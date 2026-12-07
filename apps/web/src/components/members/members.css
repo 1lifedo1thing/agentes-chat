@@ -20,7 +20,7 @@
   --side-chosen: color-mix(in srgb, var(--ink) 11%, var(--pane));
 }
 /* The groups, in the column's Members section (`SideSection`): their rows' plates reach 8 past the section's margin of
-   24, their headings and faces stand on it. */
+   16, their headings and faces stand on it. */
 .members-side__groups {
   display: flex;
   flex-direction: column;

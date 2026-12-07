@@ -1,7 +1,7 @@
 import type { Artifact } from "@agenteschat/client";
 import { isLiveFileKind, useArtifacts } from "@agenteschat/client";
 import { relativeTime } from "@agenteschat/client/lib/format";
-import { Button, CloseButton, cx, Icon, type IconName, InfoHint, KindMark } from "@agenteschat/ui";
+import { CloseButton, cx, Icon, type IconName, InfoHint, KindMark } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, type RefObject, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -34,11 +34,11 @@ export function SideHead({ onClose }: { onClose?: (() => void) | undefined }) {
 }
 
 /**
- * A section of a conversation's right column (a DM's details, a channel's files), as a coding session's sections are:
- * its header is one toggle (its chevron, its icon, its title and a quiet count) that folds it, then an ⓘ and an action
- * at its end; it stays on top while its body scrolls by, a hairline parts it from the one before (side-column.css).
+ * A section of a conversation's right column (a DM's details, a channel's files): its header is one toggle (its icon,
+ * its title and a quiet count) whose plate is the whole row, then an ⓘ after the title, its action and a chevron at the
+ * row's end; it stays on top while its body scrolls by, a hairline parts it from the one before (side-column.css).
  * Folded, its body goes (a picture asks for nothing), and the person's choice is kept for every conversation
- * (`sideColumnFolded`). Without children the header is the whole section and folds nothing ("Usage this month").
+ * (`sideColumnFolded`). Without children the header is the whole section and folds nothing.
  */
 export function SideSection({
   id,
@@ -76,25 +76,22 @@ export function SideSection({
     <section className={cx("side-sec", className)} aria-label={title} data-folded={(folds && folded) || undefined}>
       <div className="side-sec__head">
         {folds ? (
-          <Button
-            size="sm"
-            variant="ghost"
+          <button
+            type="button"
             className="side-sec__toggle"
             aria-expanded={open}
             aria-controls={open ? bodyId : undefined}
             onClick={toggle}
           >
-            <Icon name="chevronRight" size={14} className="side-sec__chev" />
             {words}
-          </Button>
+          </button>
         ) : (
-          <span className="side-sec__toggle side-sec__toggle--still">
-            <Icon name="chevronRight" size={14} className="side-sec__chev" />
-            {words}
-          </span>
+          <span className="side-sec__toggle side-sec__toggle--still">{words}</span>
         )}
         {hint && <InfoHint name={hint.name}>{hint.text}</InfoHint>}
         {action && <span className="side-sec__action">{action}</span>}
+        {/* A press on it lands on the toggle's plate under it. */}
+        {folds && <Icon name="chevronDown" size={16} className="side-sec__chev" />}
       </div>
       {open && (
         <div id={bodyId} className="side-sec__body">
