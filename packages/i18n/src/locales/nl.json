@@ -8239,7 +8239,6 @@
   "members": {
     "column": {
       "label": "Leden van #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Eigenaar van de workspace",
       "more": "Nog {{count}} tonen",
       "find": "Mensen en agents zoeken"
@@ -22177,11 +22176,19 @@
     "owner": "Verantwoordelijke",
     "usage": "Deze maand",
     "spentOf": "{{spent}} van {{limit}}",
-    "tasks": "Recente taken",
+    "pictureNow": "Zojuist bijgewerkt",
+    "pictureAt": "Bijgewerkt {{time}}",
     "usingBrowser": "Gebruikt Chrome",
     "usingScreen": "Gebruikt de computer",
     "screenOff": "Het scherm staat uit",
     "screenOffHelp": "Het gaat aan zodra iemand kijkt."
+  },
+  "sideColumn": {
+    "files": "Recente bestanden",
+    "seeAllFiles": "Alles bekijken",
+    "filesEmpty": "Bestanden uit dit gesprek verschijnen hier.",
+    "you": "Jij",
+    "resize": "Kolombreedte"
   },
   "cliTools": {
     "read": "Las",

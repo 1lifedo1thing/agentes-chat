@@ -415,6 +415,7 @@ import {
 } from "@/components/RequestCard";
 import { ReturnLine } from "@/components/ReturnLine";
 import { SectorSelect } from "@/components/SectorSelect";
+import { SideColumnGrip } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
 import { ChannelWelcome, colorOf } from "@/components/Sky";
 import { isStoppable, StopButton, useContinueRun, useStopRun, useWasContinued } from "@/components/StopRun";
@@ -1236,6 +1237,8 @@ function ChannelView({
   const [detailsOpen, setDetailsOpen] = useState(false);
   const membersColumn = useMembersColumn();
   const dmSidebar = useDmSidebar();
+  // The conversation's body, which holds the docked right column's width as the person dragged it (`SideColumnGrip`).
+  const [body, setBody] = useState<HTMLDivElement | null>(null);
   // Opened from a sidebar row's "Adicionar pessoas ou agentes": straight to adding, and closing that closes it all.
   const [addFirst, setAddFirst] = useState(false);
   // The members column's "Adicionar pessoa ou agente": the details' add flow alone, as from a sidebar row.
@@ -2934,6 +2937,10 @@ function ChannelView({
       : null;
   // It takes over from the conversation's skeleton (`ChannelSkeleton`): no second entrance of the whole view.
   const [continues] = useState(skeletonOnScreen);
+  // Beside the conversation: a DM's details, else a channel's members, unless a file docked there takes the room.
+  const dmDocked = Boolean(side && dmAgent && side.docked && !dmSidebar.sheet);
+  const membersDocked = !chrome && membersColumn.column;
+  const columnDocked = !filePlace && (dmDocked || membersDocked);
 
   return (
     <PushAskContext.Provider value={pushAsk}>
@@ -2974,7 +2981,7 @@ function ChannelView({
                   />
                 )}
                 {/* Under the header: the conversation, and the members beside it (the header spans both, as Discord's). */}
-                <div className="channel__body">
+                <div ref={setBody} className="channel__body">
                   <div
                     ref={column}
                     className="channel__col"
@@ -3603,22 +3610,23 @@ function ChannelView({
                   ) : (
                     side &&
                     dmAgent &&
-                    dmSidebar.sheet && <AgentSidebar agent={dmAgent} onClose={dmSidebar.closeSheet} />
-                  )}
-                  {/* A file docked beside the conversation takes the column's room. */}
-                  {filePlace ? null : side && dmAgent && side.docked && !dmSidebar.sheet ? (
-                    <AgentSidebar agent={dmAgent} />
-                  ) : (
-                    !chrome &&
-                    membersColumn.column && (
-                      <MembersColumn
-                        channel={channel}
-                        people={channelPeople}
-                        agents={channelAgents}
-                        pending={!members.data || dir.loading}
-                        {...(addsMembers ? { onAdd: addMembers } : {})}
-                      />
+                    dmSidebar.sheet && (
+                      <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={dmSidebar.closeSheet} />
                     )
+                  )}
+                  {/* Its handle first, so the column stays the body's last child (it stands on the column's edge). */}
+                  {columnDocked && body && <SideColumnGrip work={body} />}
+                  {/* A file docked beside the conversation takes the column's room. */}
+                  {!columnDocked ? null : dmDocked && dmAgent ? (
+                    <AgentSidebar agent={dmAgent} channelId={channel.id} />
+                  ) : (
+                    <MembersColumn
+                      channel={channel}
+                      people={channelPeople}
+                      agents={channelAgents}
+                      pending={!members.data || dir.loading}
+                      {...(addsMembers ? { onAdd: addMembers } : {})}
+                    />
                   )}
                 </div>
               </Tag>

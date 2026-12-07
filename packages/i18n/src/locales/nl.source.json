@@ -20009,9 +20009,6 @@
   "members.column.label": {
     "value": "Members of #{{channel}}"
   },
-  "members.column.group": {
-    "value": "{{name}} — {{count}}"
-  },
   "members.column.ownerTitle": {
     "value": "Workspace owner"
   },
@@ -53846,8 +53843,11 @@
   "agentSide.spentOf": {
     "value": "{{spent}} of {{limit}}"
   },
-  "agentSide.tasks": {
-    "value": "Recent tasks"
+  "agentSide.pictureNow": {
+    "value": "Updated just now"
+  },
+  "agentSide.pictureAt": {
+    "value": "Updated {{time}}"
   },
   "agentSide.usingBrowser": {
     "value": "Using Chrome"
@@ -53860,6 +53860,21 @@
   },
   "agentSide.screenOffHelp": {
     "value": "It turns on when someone watches."
+  },
+  "sideColumn.files": {
+    "value": "Recent files"
+  },
+  "sideColumn.seeAllFiles": {
+    "value": "See all"
+  },
+  "sideColumn.filesEmpty": {
+    "value": "Files from this conversation show up here."
+  },
+  "sideColumn.you": {
+    "value": "You"
+  },
+  "sideColumn.resize": {
+    "value": "Column width"
   },
   "cliTools.read": {
     "value": "Read"

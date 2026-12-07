@@ -7917,7 +7917,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} 的成员",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "工作区所有者",
       "more": "再显示 {{count}} 个",
       "find": "查找人员和智能体"
@@ -21474,11 +21473,19 @@
     "owner": "负责人",
     "usage": "本月",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "最近的任务",
+    "pictureNow": "刚刚更新",
+    "pictureAt": "更新于 {{time}}",
     "usingBrowser": "正在使用 Chrome",
     "usingScreen": "正在使用电脑",
     "screenOff": "屏幕已关闭",
     "screenOffHelp": "有人观看时屏幕会打开。"
+  },
+  "sideColumn": {
+    "files": "最近的文件",
+    "seeAllFiles": "查看全部",
+    "filesEmpty": "此对话中的文件会显示在这里。",
+    "you": "你",
+    "resize": "栏宽"
   },
   "cliTools": {
     "read": "读取了",

@@ -7915,7 +7915,6 @@
   "members": {
     "column": {
       "label": "Anggota #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Pemilik workspace",
       "more": "Tampilkan {{count}} lagi",
       "find": "Cari orang dan agen"
@@ -21411,11 +21410,19 @@
     "owner": "Penanggung jawab",
     "usage": "Bulan ini",
     "spentOf": "{{spent}} dari {{limit}}",
-    "tasks": "Tugas terbaru",
+    "pictureNow": "Baru saja diperbarui",
+    "pictureAt": "Diperbarui {{time}}",
     "usingBrowser": "Menggunakan Chrome",
     "usingScreen": "Menggunakan komputer",
     "screenOff": "Layar mati",
     "screenOffHelp": "Layar menyala saat ada yang menonton."
+  },
+  "sideColumn": {
+    "files": "File terbaru",
+    "seeAllFiles": "Lihat semua",
+    "filesEmpty": "File dari percakapan ini muncul di sini.",
+    "you": "Kamu",
+    "resize": "Lebar kolom"
   },
   "cliTools": {
     "read": "Membaca",

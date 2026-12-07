@@ -1,0 +1,126 @@
+/*
+ * A conversation's right column (SideColumn.tsx), a DM's details and a channel's members: the sections stand apart by
+ * space alone, no hairline between them, and each keeps one margin of 16 for its heading, its text, a picture and its
+ * buttons; a row's plate reaches 8 past that margin, its words stay on it. Two sizes: 14 for the thing, 13 for what is
+ * said about it, both wrapping whole. The column is the scroller's container, so a scrollbar's room comes back out of
+ * its end (threads.css).
+ */
+.side-col__scroll {
+  box-sizing: border-box;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--space-4) 0 var(--space-6);
+}
+.side-sec {
+  padding: 0 var(--space-4);
+}
+.side-sec + .side-sec {
+  margin-top: var(--space-6);
+}
+/* A heading with nothing under it is the whole section: a figure on its line ("Usage this month"). */
+.side-sec__head.ac-grouphead:only-child {
+  margin-bottom: 0;
+}
+.side-sec__all {
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.side-sec__all:hover {
+  color: var(--ink);
+}
+html:not([data-pointer]) .side-sec__all:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
+}
+.side-sec__value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.side-sec__empty {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.side-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0;
+  list-style: none;
+}
+/* Its words can wrap, so nothing centres on them: a lead mark takes the face line (`.ac-faceline`, the title's capitals
+   on its top), what ends the row takes the first line (`.ac-captail`). */
+.side-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: inherit;
+  text-align: left;
+}
+.side-row--press {
+  cursor: pointer;
+}
+.side-row--press:hover {
+  background: var(--side-hover);
+}
+html:not([data-pointer]) .side-row--press:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.side-row > .ac-kindmark {
+  flex: none;
+}
+.side-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.side-row__title,
+.side-row__sub {
+  overflow-wrap: anywhere;
+}
+.side-row__title {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.side-row__sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/* The handle on the docked column's left edge (`SideColumnGrip`, talk-grip.css): 12 wide, centered on the edge, the
+   column's whole height; under a finger 24, still centered. */
+.lf-talk-grip.side-col-grip {
+  top: 0;
+  bottom: 0;
+  right: calc(var(--side-col-w, 300px) - 6px);
+}
+@media (hover: none) {
+  .lf-talk-grip.side-col-grip {
+    right: calc(var(--side-col-w, 300px) - 12px);
+  }
+}
+/* No docked column on a phone (members.css): its sheet is the phone's own width. */
+@media (max-width: 760px) {
+  .lf-talk-grip.side-col-grip {
+    display: none;
+  }
+}

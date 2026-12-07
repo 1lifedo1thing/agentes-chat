@@ -172,16 +172,17 @@ describe("the picture in a DM's sidebar", () => {
     return side() as HTMLElement;
   };
 
-  test("opens the panel over the conversation, the sidebar staying under it out of reach", async () => {
+  // The conversation's header already shows the agent (its picture opens its profile there): the column starts at its
+  // computer, no head of its own.
+  test("isn't there: the column has no head", async () => {
     const aside = await openDm(seedState());
-    await click(within(aside).getByRole("button", PICTURE));
-    expect(panel()).toBeTruthy();
-    expect(side()?.closest("[inert]")).toBeTruthy();
+    expect(within(aside).queryByRole("button", PICTURE)).toBeNull();
+    expect(aside.querySelector(".side-sec")?.getAttribute("aria-label")).toBe("Computador");
   });
 
-  test("stays plain for who sees only its head", async () => {
+  test("isn't there for who sees only the conversation's files", async () => {
     const aside = await openDm(noDetails());
     expect(within(aside).queryByRole("button", PICTURE)).toBeNull();
-    expect(aside.querySelector(".dm-side__face .ac-avatar")).toBeTruthy();
+    expect(aside.querySelector(".side-sec")?.getAttribute("aria-label")).toBe("Arquivos recentes");
   });
 });

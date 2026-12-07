@@ -33,6 +33,12 @@ afterEach(() => {
 });
 
 const COLUMN_KEY = `${STORAGE_KEYS.membersColumn}.u-walter.${ORG_ID}`;
+/** A group's heading as read: its name, then its count apart ("Dono 1"). */
+const headText = (head: Element | null | undefined) =>
+  [...(head?.querySelector(".ac-grouphead__title")?.childNodes ?? [])]
+    .map((n) => n.textContent)
+    .filter(Boolean)
+    .join(" ");
 const toggle = () => screen().getByRole("button", { name: "Membros do canal (4)" });
 const column = () => screen().queryByRole("complementary", { name: "Membros de #eng" });
 const sheet = () => screen().queryByRole("dialog", { name: "Membros de #eng" });
@@ -114,18 +120,21 @@ describe("the members column", () => {
     expect(localStorage.getItem(COLUMN_KEY)).toBe("1");
   });
 
-  test("groups: the owner with the crown, the hoisted Admin, the agents, then offline; you, and the agents' lines", async () => {
+  test("groups: the owner, the hoisted Admin, the agents, then offline; you, and the agents' lines", async () => {
     widthIs(DESKTOP_QUERY);
     const state = seedState();
     state.online.add("u-joao");
     const { sockets } = await open(state);
     const side = column() as HTMLElement;
-    const heads = [...side.querySelectorAll(".members-side__head")].map((h) => h.textContent);
-    expect(heads).toEqual(["Dono — 1", "Admin — 1", "Agentes — 2"]);
+    // No "Membros" title over them: the column's groups are its sections, each heading with its count apart.
+    expect(within(side).queryByRole("heading", { name: "Membros" })).toBeNull();
+    const heads = [...side.querySelectorAll(".members-side__head")].map(headText);
+    expect(heads).toEqual(["Dono 1", "Admin 1", "Agentes 2"]);
     // The owner's and each role's group carry their mark.
     expect(side.querySelectorAll(".members-side__head .ac-rolemark")).toHaveLength(2);
+    // In the owner's group its heading says it: no crown on the row too.
     const owner = within(side).getByRole("region", { name: "Dono" });
-    expect(within(owner).getByRole("img", { name: "Dono do workspace" })).toBeTruthy();
+    expect(within(owner).queryByRole("img", { name: "Dono do workspace" })).toBeNull();
     expect(owner.textContent).toContain("você");
     expect(within(side).getByRole("region", { name: "Admin" }).textContent).toContain("João");
     const agents = within(side).getByRole("region", { name: "Agentes" });
@@ -287,7 +296,7 @@ describe("the members column", () => {
     expect(within(side).queryByRole("region", { name: "Agentes" })).toBeNull();
     const offline = within(side).getByRole("region", { name: "Offline" });
     expect(offline.hasAttribute("data-off")).toBe(true);
-    expect(offline.querySelector(".members-side__head")?.textContent).toBe("Offline — 3");
+    expect(headText(offline.querySelector(".members-side__head"))).toBe("Offline 3");
     // By name with the people there.
     expect([...offline.querySelectorAll(".members-side__label")].map((l) => l.textContent)).toEqual([
       "Ada",

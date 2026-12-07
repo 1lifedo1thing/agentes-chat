@@ -505,8 +505,7 @@ p {
   .shell__main,
   .shell__main .page-split > *,
   .issues-col > .issues-col__cards,
-  .members-side,
-  .dm-side__scroll,
+  .side-col__scroll,
   .thread-panel__page,
   .wiki-nav,
   .wiki__center,
@@ -911,6 +910,7 @@ html:not([data-pointer]) .sidebar__user:focus-visible {
 /* Under the header: the conversation's column, and the members column beside it, so the header and its line
    span both (Discord's). */
 .channel__body {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -1118,10 +1118,6 @@ span.work-line {
   flex: none;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
-}
-/* In the role tag's place, at its height (its 1px above included): the row doesn't move when work starts or ends. */
-.members-side__line.work-line {
-  margin-top: 1px;
 }
 .sidebar__item[data-status="active"] .work-line__time {
   color: var(--muted);
