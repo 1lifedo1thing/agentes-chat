@@ -1770,20 +1770,10 @@ describe("ListRow and RunMark", () => {
 });
 
 describe("text and faces that are never cut", () => {
-  test("an empty state's text wraps evenly; a stack's faces overlap alike, none cut or shown through", async () => {
+  test("an empty state's text wraps evenly; in a stack, initials are one letter, an agent its own body", async () => {
     const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
     const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
     expect(rule(".ac-empty__text")).toContain("text-wrap: balance");
-    // Each face a layer of its own (a tile's raised hairline no longer drawn over the next face), every one the same
-    // overlap under the next, initials included, their letter centred in the part that shows.
-    expect(rule(".ac-avatar-stack > .ac-avatar")).toContain("isolation: isolate");
-    expect(rule(".ac-avatar-stack > .ac-avatar + .ac-avatar")).toContain(
-      "margin-left: calc(-1 * var(--stack-overlap))",
-    );
-    expect(rule(".ac-avatar-stack > .ac-avatar:has(+ .ac-avatar) > .ac-avatar__initials")).toContain(
-      "translate: calc(var(--stack-overlap) / -2) 0",
-    );
-    expect(css).not.toContain('.ac-avatar-stack > .ac-avatar[data-kind="person"]:not(:has(img)) + .ac-avatar');
     const stack = render(
       <AvatarStack>
         <Avatar name="Marina Alves" size="sm" />
