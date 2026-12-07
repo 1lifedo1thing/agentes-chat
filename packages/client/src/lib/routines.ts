@@ -1,5 +1,5 @@
 import type { AgentMailbox, Routine, RoutineHookOutcome, ScopeGrant } from "../api/types";
-import { clockHour, dateFormat } from "./format";
+import { clockHour, dateFormat, lowerFirst } from "./format";
 
 /** A plain reminder the agent posted (`meta.reminder`): shown as the agent's message with a "Reminder" label. */
 export const isReminderMessage = (meta: Record<string, unknown> | undefined) => meta?.reminder === true;
@@ -228,6 +228,15 @@ export const timezoneName = (timeZone: string, locale?: string) =>
   timeZone === "UTC" || timeZone === "Etc/UTC"
     ? "UTC"
     : (namesFor(locale)[timeZone] ?? platformZoneName(timeZone, locale) ?? timeZone);
+
+/**
+ * The zone as a line of words says it after a name ("Acme · horário de Brasília"): lower case where the language
+ * writes it so, but English zone names start with a place ("Brasília time"), whose capital stays.
+ */
+export const zoneWords = (zone: string, locale: string) => {
+  const name = timezoneName(zone, locale);
+  return locale.startsWith("en") ? name : lowerFirst(name, locale);
+};
 
 /**
  * The platform's name for a zone in `locale` ("Horário do Nepal"). Never a bare offset ("GMT-03:00", what an engine

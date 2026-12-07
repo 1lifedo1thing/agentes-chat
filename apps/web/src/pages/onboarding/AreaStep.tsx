@@ -2,9 +2,8 @@ import type { FirstAgents } from "@agenteschat/client";
 import type { AppClient } from "@agenteschat/client/lib/app-clients";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { areasFor, FIRST_AREAS, type FirstArea } from "@agenteschat/client/lib/first-areas";
-import { lowerFirst } from "@agenteschat/client/lib/format";
 import type { ImportCard } from "@agenteschat/client/lib/import/flow";
-import { browserTimezone, timezoneName } from "@agenteschat/client/lib/routines";
+import { browserTimezone, zoneWords } from "@agenteschat/client/lib/routines";
 import {
   Button,
   Dialog,
@@ -476,6 +475,3 @@ function PlaceDialog({
     </Dialog>
   );
 }
-
-/** The zone as the footer says it, in the sentence's case ("horário de Brasília"). */
-export const zoneWords = (zone: string, locale: string) => lowerFirst(timezoneName(zone, locale), locale);
