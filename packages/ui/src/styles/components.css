@@ -2806,7 +2806,7 @@ html:not([data-pointer]) .ac-menu__item:focus-visible,
 .ac-menu__inline {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: inherit;
   padding-inline-start: var(--space-6);
 }
 .ac-menu__item[aria-selected="true"],
