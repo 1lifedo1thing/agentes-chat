@@ -21933,6 +21933,7 @@
     "screenOffHelp": "Biri izleyince açılır."
   },
   "sideColumn": {
+    "title": "Ayrıntılar",
     "files": "Son dosyalar",
     "seeAllFiles": "Tümünü gör",
     "filesEmpty": "Bu sohbetin dosyaları burada görünür.",

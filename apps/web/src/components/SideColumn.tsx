@@ -1,9 +1,9 @@
 import type { Artifact } from "@agenteschat/client";
 import { isLiveFileKind, useArtifacts } from "@agenteschat/client";
 import { relativeTime } from "@agenteschat/client/lib/format";
-import { cx, GroupHeading, InfoHint, KindMark } from "@agenteschat/ui";
+import { CloseButton, cx, KindMark, Section } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
-import { type ReactNode, type RefObject, useLayoutEffect } from "react";
+import { type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { itemIcon, markColor } from "@/components/artifacts/kind-mark";
@@ -19,9 +19,24 @@ import "./side-column.css";
 const FILES = 3;
 
 /**
- * A section of a conversation's right column (a DM's details, a channel's members): its heading, with a count, an ⓘ
- * after the title and an action at its end, over what it shows. The sections stand apart by space alone, every one on
- * the column's one margin (side-column.css). Without children the heading is the whole section ("Usage this month").
+ * The column's header (a panel's, threads.css): its title and the × that closes it, as tall as the conversation's
+ * header beside it (`--side-head-h`, set by `SideSheet`), so the lines under the two meet.
+ */
+export function SideHead({ onClose }: { onClose?: (() => void) | undefined }) {
+  const { t } = useTranslation();
+  return (
+    <header className="channel__header side-col__head">
+      <h2 className="channel__title side-col__title">{t("sideColumn.title")}</h2>
+      {onClose && <CloseButton onClick={onClose} />}
+    </header>
+  );
+}
+
+/**
+ * A section of a conversation's right column (a DM's details, a channel's members): the kit's `Section`, its title with
+ * a quiet count, an ⓘ after it and an action at its end, over what it shows. A hairline from edge to edge parts it from
+ * the one before (side-column.css), every one on the column's one margin. Without children the heading is the whole
+ * section ("Usage this month").
  */
 export function SideSection({
   title,
@@ -40,25 +55,15 @@ export function SideSection({
   className?: string;
 }) {
   return (
-    <section className={cx("side-sec", className)} aria-label={title}>
-      <GroupHeading
-        level={3}
-        className="side-sec__head"
-        title={
-          hint ? (
-            <span className="ac-hintline">
-              <span>{title}</span>
-              <InfoHint name={hint.name}>{hint.text}</InfoHint>
-            </span>
-          ) : (
-            title
-          )
-        }
-        count={count}
-        aside={action}
-      />
-      {children}
-    </section>
+    <Section
+      className={cx("side-sec", className)}
+      title={title}
+      {...(count === undefined ? {} : { count })}
+      {...(hint ? { info: hint } : {})}
+      {...(action ? { action } : {})}
+    >
+      {children ?? null}
+    </Section>
   );
 }
 
@@ -152,6 +157,7 @@ export function SideSheet({
   children: ReactNode;
 }) {
   const { t } = useTranslation();
+  const head = useRef<{ of: Element; stop: () => void } | null>(null);
   useLayoutEffect(() => {
     const sheet = pages.querySelector<HTMLElement>(":scope > .members-side:not([data-leaving])");
     const byHand = () => performance.now() - moved.current < MOVED_MS;
@@ -166,11 +172,33 @@ export function SideSheet({
     return () => {
       sheet?.removeEventListener("animationend", entered);
       if (!sheet || !byHand()) return;
-      // Its width stays with the copy that leaves: the handle takes the person's off the work's sheet as it goes.
+      // Its width and its header's height stay with the copy that leaves: the work's sheet loses both as it goes.
       sheet.style.setProperty("--side-col-w", `${sheet.offsetWidth}px`);
+      sheet.style.setProperty("--side-head-h", pages.style.getPropertyValue("--side-head-h"));
       leaveAnimated([sheet]);
     };
   }, [pages, moved]);
+  // Its header as tall as the page's (`SideHead`), followed as that one grows or another takes its place.
+  useLayoutEffect(() => {
+    const of = pages.querySelector(":scope > .shell__main > .channel__header");
+    if (head.current?.of === of) return;
+    head.current?.stop();
+    head.current = null;
+    if (!(of instanceof HTMLElement)) return;
+    const fit = () => pages.style.setProperty("--side-head-h", `${of.offsetHeight}px`);
+    fit();
+    const watch = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+    watch?.observe(of);
+    head.current = { of, stop: () => watch?.disconnect() };
+  });
+  useLayoutEffect(
+    () => () => {
+      head.current?.stop();
+      head.current = null;
+      pages.style.removeProperty("--side-head-h");
+    },
+    [pages],
+  );
   return createPortal(
     <>
       {children}

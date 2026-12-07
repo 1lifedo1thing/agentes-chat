@@ -21418,6 +21418,7 @@
     "screenOffHelp": "Layar menyala saat ada yang menonton."
   },
   "sideColumn": {
+    "title": "Detail",
     "files": "File terbaru",
     "seeAllFiles": "Lihat semua",
     "filesEmpty": "File dari percakapan ini muncul di sini.",

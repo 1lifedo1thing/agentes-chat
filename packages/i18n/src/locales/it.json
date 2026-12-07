@@ -22784,6 +22784,7 @@
     "screenOffHelp": "Si accende quando qualcuno guarda."
   },
   "sideColumn": {
+    "title": "Dettagli",
     "files": "File recenti",
     "seeAllFiles": "Vedi tutti",
     "filesEmpty": "I file di questa conversazione appaiono qui.",

@@ -1,7 +1,7 @@
 /* The right side of a DM with an agent (AgentSidebar.tsx): docked, the members column's place, width and surface
    (members.css); floating (narrow windows), the panels' sheet on the same surface. Its sections are the right column's
-   (side-column.css): no head, since the conversation's header already shows who the agent is, whose it is and how it
-   thinks, and no hairlines. */
+   (side-column.css), under the column's own header (its title and ×): nothing about who the agent is, whose it is and
+   how it thinks, which the conversation's header already shows. */
 .thread-panel.dm-side--float {
   background: var(--pane);
   --presence-ring: var(--pane);
@@ -16,16 +16,6 @@
   flex: 1;
   min-height: 0;
   height: auto;
-}
-.dm-side__close.ac-btn {
-  position: absolute;
-  z-index: 1;
-  top: 8px;
-  right: 8px;
-}
-/* Floating, the × stands at the top right: the first heading's end keeps clear of it. */
-.dm-side--float .dm-side__secs > .side-sec:first-child > .side-sec__head {
-  padding-right: var(--space-8);
 }
 /* The sections (`Sections`), one block, so the scrollbar's room comes back out of its end (threads.css): laid out but
    unseen until each has its data, then shown together. */

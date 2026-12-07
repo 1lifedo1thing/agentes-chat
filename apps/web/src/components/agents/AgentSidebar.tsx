@@ -30,7 +30,7 @@ import { usageShown } from "@agenteschat/client/lib/plan-usage";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { siteHost } from "@agenteschat/client/lib/secret-requests";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Button, CloseButton, type ComputerKind, ComputerPortrait, Icon, Switch } from "@agenteschat/ui";
+import { Button, type ComputerKind, ComputerPortrait, Icon, Switch } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -40,7 +40,7 @@ import { useAgentComputer } from "@/components/computer/facts";
 import { useOpenComputer } from "@/components/computer/open";
 import { useOrg } from "@/components/org-context";
 import { RightHandMineRow, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
-import { RecentFiles, SideSection as Section } from "@/components/SideColumn";
+import { RecentFiles, SideSection as Section, SideHead } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
 import { ComputerSky, colorOf } from "@/components/Sky";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -59,10 +59,18 @@ const ROWS = 3;
  * The right side of a DM with an agent, where a channel's members sit: its computer, its routines, the conversation's
  * recent files and its month's usage, in one scroll. Who it is, whose it is and how it thinks are in the header above,
  * so they aren't said again here (the right hand's AI is each person's own, so its Como pensa stays). What the viewer
- * may not see isn't drawn: without the details (`seesDetails`), only the files. `onClose`: it floats over the chat, as
- * the app's panels do. `channelId`: the DM's conversation, whose files it lists.
+ * may not see isn't drawn: without the details (`seesDetails`), only the files. `floating`: it floats over the chat, as
+ * the app's panels do. `onClose`: its header's ×. `channelId`: the DM's conversation, whose files it lists.
  */
-export function AgentSidebar({ agent, channelId, onClose }: { agent: Agent; channelId: string; onClose?: () => void }) {
+export function AgentSidebar({
+  agent,
+  channelId,
+  floating = false,
+  onClose,
+}: { agent: Agent; channelId: string } & (
+  | { floating?: false; onClose?: (() => void) | undefined }
+  | { floating: true; onClose: () => void }
+)) {
   const { t } = useTranslation();
   const mineHint = useRightHandMineHint(agent);
   const details = seesDetails(agent);
@@ -86,9 +94,10 @@ export function AgentSidebar({ agent, channelId, onClose }: { agent: Agent; chan
       </Sections>
     </ErrorBoundary>
   );
-  if (!onClose) {
+  if (!floating || !onClose) {
     return (
       <aside className="members-side dm-side" aria-label={t("agentSide.label")}>
+        <SideHead onClose={onClose} />
         <div className="side-col__scroll">{body}</div>
       </aside>
     );
@@ -120,7 +129,7 @@ function FloatingSide({ onClose, children }: { onClose: () => void; children: Re
   useEscClose(onClose);
   return (
     <SidePanel className="dm-side dm-side--float" label={t("agentSide.label")} onClose={onClose}>
-      <CloseButton className="agp-glass dm-side__close" onClick={onClose} />
+      <SideHead onClose={onClose} />
       <div className="side-col__scroll">{children}</div>
     </SidePanel>
   );

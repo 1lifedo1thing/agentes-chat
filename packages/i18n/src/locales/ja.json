@@ -21312,6 +21312,7 @@
     "screenOffHelp": "誰かが見ると画面がオンになります。"
   },
   "sideColumn": {
+    "title": "詳細",
     "files": "最近のファイル",
     "seeAllFiles": "すべて見る",
     "filesEmpty": "この会話のファイルがここに表示されます。",

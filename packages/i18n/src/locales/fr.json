@@ -22769,6 +22769,7 @@
     "screenOffHelp": "Il s’allume quand quelqu’un regarde."
   },
   "sideColumn": {
+    "title": "Détails",
     "files": "Fichiers récents",
     "seeAllFiles": "Tout voir",
     "filesEmpty": "Les fichiers de cette conversation apparaissent ici.",

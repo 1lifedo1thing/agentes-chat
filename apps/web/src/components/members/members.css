@@ -1,8 +1,10 @@
-/* A conversation's right column, a channel's members and a DM's details (agent-sidebar.css): under the header, on the
-   work's sheet, as wide as the person dragged it (`--side-col-w`, `SideColumnGrip`), scrolling in its
+/* A conversation's right column, a channel's members and a DM's details (agent-sidebar.css): a sheet of its own beside
+   the conversation's (`SideSheet`), as wide as the person dragged it (`--side-col-w`), its header over its
    `.side-col__scroll` (side-column.css), whose scrollbar's room it takes back as its container (threads.css). The
    thread, search and agent panels float over it. */
 .members-side {
+  display: flex;
+  flex-direction: column;
   flex: 0 0 var(--side-col-w, 300px);
   width: var(--side-col-w, 300px);
   overflow: hidden;
@@ -17,16 +19,13 @@
   --side-hover: color-mix(in srgb, var(--ink) 6%, var(--pane));
   --side-chosen: color-mix(in srgb, var(--ink) 11%, var(--pane));
 }
-/* The groups, under the conversation's recent files: their rows' plates reach 8 past the column's margin of 16, their
-   headings and faces stand on it. */
+/* The groups, under the conversation's recent files (a hairline between, side-column.css): their rows' plates reach 8
+   past the column's margin of 24, their headings and faces stand on it. */
 .members-side__groups {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: 0 var(--space-2);
-}
-.side-sec + .members-side__groups {
-  margin-top: var(--space-6);
+  padding: 0 var(--space-4);
 }
 /* Its members still loading (MembersColumn.tsx): unseen until they are in, then shown whole. */
 .members-side__groups[data-pending] {

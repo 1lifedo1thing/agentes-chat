@@ -172,17 +172,24 @@ describe("the picture in a DM's sidebar", () => {
     return side() as HTMLElement;
   };
 
-  // The conversation's header already shows the agent (its picture opens its profile there): the column starts at its
-  // computer, no head of its own.
-  test("isn't there: the column has no head", async () => {
+  // The conversation's header already shows the agent (its picture opens its profile there): the column's own header
+  // has only its title and ×, and its sections start at the computer.
+  test("isn't there: the column's header is its title and ×", async () => {
     const aside = await openDm(seedState());
     expect(within(aside).queryByRole("button", PICTURE)).toBeNull();
-    expect(aside.querySelector(".side-sec")?.getAttribute("aria-label")).toBe("Computador");
+    const head = aside.querySelector(":scope > .side-col__head") as HTMLElement;
+    expect(within(head).getByRole("heading", { level: 2 }).textContent).toBe("Detalhes");
+    expect(
+      within(head)
+        .getAllByRole("button")
+        .map((b) => b.getAttribute("aria-label")),
+    ).toEqual(["Fechar"]);
+    expect(aside.querySelector(".side-sec .ac-section__title > span")?.textContent).toBe("Computador");
   });
 
   test("isn't there for who sees only the conversation's files", async () => {
     const aside = await openDm(noDetails());
     expect(within(aside).queryByRole("button", PICTURE)).toBeNull();
-    expect(aside.querySelector(".side-sec")?.getAttribute("aria-label")).toBe("Arquivos recentes");
+    expect(aside.querySelector(".side-sec .ac-section__title > span")?.textContent).toBe("Arquivos recentes");
   });
 });

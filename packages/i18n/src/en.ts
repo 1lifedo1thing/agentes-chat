@@ -23414,6 +23414,8 @@ export const en = {
   },
   /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
   sideColumn: {
+    /** The column's header, over its sections: a DM's details or a channel's files and members. */
+    title: "Details",
     files: "Recent files",
     /** Opens the Drive on this conversation's files. */
     seeAllFiles: "See all",

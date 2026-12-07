@@ -221,7 +221,7 @@ describe("what the viewer sees", () => {
     expect(aside.querySelector(".ac-avatar, .agp-cover")).toBeNull();
     expect(section("Como pensa")).toBeNull();
     // It starts with its computer.
-    expect(aside.querySelector(".side-sec")?.getAttribute("aria-label")).toBe("Computador");
+    expect(aside.querySelector(".side-sec .ac-section__title > span")?.textContent).toBe("Computador");
   });
 
   test("whoever may watch: the picture, Assumir o controle, the eye", async () => {
@@ -275,7 +275,7 @@ describe("what the viewer sees", () => {
     }
     await openDm({ state });
     const aside = side() as HTMLElement;
-    expect([...aside.querySelectorAll(".side-sec")].map((s) => s.getAttribute("aria-label"))).toEqual([
+    expect([...aside.querySelectorAll(".side-sec .ac-section__title > span")].map((s) => s.textContent)).toEqual([
       "Arquivos recentes",
     ]);
     expect(section("Arquivos recentes")?.textContent).toContain("Os arquivos desta conversa aparecem aqui.");
@@ -351,7 +351,7 @@ describe("what the viewer sees", () => {
       },
     });
     const rows = section("Rotinas") as HTMLElement;
-    expect(rows.querySelector(".ac-grouphead__count")?.textContent).toBe("4");
+    expect(rows.querySelector(".ac-section__count")?.textContent).toBe("4");
     const switches = within(rows).getAllByRole("switch") as HTMLButtonElement[];
     expect(switches.map((s) => s.disabled)).toEqual([false, true, false]);
     expect(within(rows).getByRole("link", { name: "Ver todas" }).getAttribute("href")).toContain("/routines");
@@ -385,7 +385,7 @@ describe("what the viewer sees", () => {
       },
     });
     const rows = section("Rotinas") as HTMLElement;
-    expect(rows.querySelector(".ac-grouphead__count")?.textContent).toBe("2");
+    expect(rows.querySelector(".ac-section__count")?.textContent).toBe("2");
     expect(rows.textContent).toContain("Reunião de sexta");
     expect(rows.textContent).not.toContain("Dentista");
   });
@@ -432,7 +432,7 @@ describe("what the viewer sees", () => {
     const usage = section("Uso no mês") as HTMLElement;
     // Spent of the limit for who manages it, else the share.
     expect(usage.querySelector(".side-sec__value")?.textContent).toMatch(/ de |%/);
-    expect(usage.querySelectorAll(".side-sec__head:only-child")).toHaveLength(1);
+    expect(usage.querySelectorAll(".ac-section__head:only-child")).toHaveLength(1);
   });
 });
 

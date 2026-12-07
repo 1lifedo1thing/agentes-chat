@@ -2953,13 +2953,14 @@ function ChannelView({
   const pages = page?.parentElement?.classList.contains("shell__pages") ? page.parentElement : null;
   const sideColumn =
     dmDocked && dmAgent ? (
-      <AgentSidebar agent={dmAgent} channelId={channel.id} />
+      <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={side?.toggle} />
     ) : (
       <MembersColumn
         channel={channel}
         people={channelPeople}
         agents={channelAgents}
         pending={!members.data || dir.loading}
+        onClose={() => toggleColumn(membersColumn)}
         {...(addsMembers ? { onAdd: addMembers } : {})}
       />
     );
@@ -3633,7 +3634,7 @@ function ChannelView({
                     side &&
                     dmAgent &&
                     dmSidebar.sheet && (
-                      <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={dmSidebar.closeSheet} />
+                      <AgentSidebar agent={dmAgent} channelId={channel.id} floating onClose={dmSidebar.closeSheet} />
                     )
                   )}
                   {/* A file docked beside the conversation takes the column's room. Docked, the column is a sheet

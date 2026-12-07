@@ -53861,6 +53861,9 @@
   "agentSide.screenOffHelp": {
     "value": "It turns on when someone watches."
   },
+  "sideColumn.title": {
+    "value": "Details"
+  },
   "sideColumn.files": {
     "value": "Recent files"
   },

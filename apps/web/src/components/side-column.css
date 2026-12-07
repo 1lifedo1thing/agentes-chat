@@ -1,10 +1,21 @@
 /*
- * A conversation's right column (SideColumn.tsx), a DM's details and a channel's members: the sections stand apart by
- * space alone, no hairline between them, and each keeps one margin of 16 for its heading, its text, a picture and its
- * buttons; a row's plate reaches 8 past that margin, its words stay on it. Two sizes: 14 for the thing, 13 for what is
- * said about it, both wrapping whole. The column is the scroller's container, so a scrollbar's room comes back out of
- * its end (threads.css).
+ * A conversation's right column (SideColumn.tsx), a DM's details and a channel's members: its header (`SideHead`, a
+ * panel's), then its sections, the kit's `Section`, each parted from the one before by a hairline from edge to edge with
+ * 16 on each side of it, in the header's tone (the kit's `divider`). Every section keeps one margin of 24, the
+ * conversation header's, for its title, its text, a picture and its buttons; a row's plate reaches 8 past that margin,
+ * its words stay on it. Two sizes: 14 for the thing, 13 for what is said about it, both wrapping whole. The column is
+ * the scroller's container, so a scrollbar's room comes back out of its end (threads.css).
  */
+.side-col__head.channel__header {
+  flex: none;
+  flex-wrap: nowrap;
+  min-height: var(--side-head-h, 56px);
+  padding-block: var(--space-2);
+}
+.side-col__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .side-col__scroll {
   box-sizing: border-box;
   height: 100%;
@@ -12,15 +23,19 @@
   overflow-y: auto;
   padding: var(--space-4) 0 var(--space-6);
 }
+.members-side > .side-col__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
 .side-sec {
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-6);
 }
-.side-sec + .side-sec {
-  margin-top: var(--space-6);
-}
-/* A heading with nothing under it is the whole section: a figure on its line ("Usage this month"). */
-.side-sec__head.ac-grouphead:only-child {
-  margin-bottom: 0;
+.side-col__scroll .side-sec + .side-sec,
+.side-col__scroll .side-sec + .members-side__groups {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
 }
 .side-sec__all {
   font-weight: 500;
@@ -135,8 +150,9 @@ html:not([data-pointer]) .side-row--press:focus-visible {
     --bg: var(--pane);
     --surface: var(--pane);
   }
-  /* Its sections keep the column's width while it comes or goes: they slide with its edge, never wrap again. */
-  .shell__pages > .members-side > .side-col__scroll {
+  /* Its header and sections keep the column's width while it comes or goes: they slide with its edge, never wrap
+     again. */
+  .shell__pages > .members-side > :is(.side-col__head, .side-col__scroll) {
     width: var(--side-col-w, 300px);
   }
 }

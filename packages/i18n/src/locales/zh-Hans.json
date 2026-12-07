@@ -21481,6 +21481,7 @@
     "screenOffHelp": "有人观看时屏幕会打开。"
   },
   "sideColumn": {
+    "title": "详情",
     "files": "最近的文件",
     "seeAllFiles": "查看全部",
     "filesEmpty": "此对话中的文件会显示在这里。",

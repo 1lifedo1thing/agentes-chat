@@ -74,6 +74,16 @@ describe("the members column", () => {
     expect(toggle().getAttribute("aria-pressed")).toBe("false");
   });
 
+  test("its own header: its title, and a × that closes it as the toggle does", async () => {
+    widthIs(DESKTOP_QUERY);
+    await open();
+    const head = column()?.querySelector(":scope > .side-col__head") as HTMLElement;
+    expect(within(head).getByRole("heading", { level: 2 }).textContent).toBe("Detalhes");
+    await act(async () => fireEvent.click(within(head).getByRole("button", { name: "Fechar" })));
+    expect(column()).toBeNull();
+    expect(localStorage.getItem(COLUMN_KEY)).toBe("0");
+  });
+
   test("a sheet of its own beside the conversation's page, whose header stays over the chat", async () => {
     widthIs(DESKTOP_QUERY);
     await open();

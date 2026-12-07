@@ -22184,6 +22184,7 @@
     "screenOffHelp": "Het gaat aan zodra iemand kijkt."
   },
   "sideColumn": {
+    "title": "Details",
     "files": "Recente bestanden",
     "seeAllFiles": "Alles bekijken",
     "filesEmpty": "Bestanden uit dit gesprek verschijnen hier.",

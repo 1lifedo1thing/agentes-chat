@@ -22019,6 +22019,7 @@
     "screenOffHelp": "Er geht an, wenn jemand zusieht."
   },
   "sideColumn": {
+    "title": "Details",
     "files": "Neueste Dateien",
     "seeAllFiles": "Alle ansehen",
     "filesEmpty": "Dateien aus diesem Gespräch erscheinen hier.",

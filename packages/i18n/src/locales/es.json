@@ -22630,6 +22630,7 @@
     "screenOffHelp": "Se enciende cuando alguien la mira."
   },
   "sideColumn": {
+    "title": "Detalles",
     "files": "Archivos recientes",
     "seeAllFiles": "Ver todos",
     "filesEmpty": "Los archivos de esta conversación aparecen aquí.",

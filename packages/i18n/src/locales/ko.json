@@ -21304,6 +21304,7 @@
     "screenOffHelp": "누군가 보면 화면이 켜집니다."
   },
   "sideColumn": {
+    "title": "세부 정보",
     "files": "최근 파일",
     "seeAllFiles": "모두 보기",
     "filesEmpty": "이 대화의 파일이 여기에 표시돼요.",

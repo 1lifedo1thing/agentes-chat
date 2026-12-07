@@ -23392,6 +23392,7 @@
     "screenOffHelp": "Włącza się, gdy ktoś ogląda."
   },
   "sideColumn": {
+    "title": "Szczegóły",
     "files": "Ostatnie pliki",
     "seeAllFiles": "Zobacz wszystkie",
     "filesEmpty": "Pliki z tej rozmowy pojawią się tutaj.",
