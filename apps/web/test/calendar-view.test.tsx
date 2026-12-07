@@ -258,6 +258,7 @@ describe("Calendário: views, moves and series", () => {
         end: at(7, i + 2),
         allDay: false,
         recurring: false,
+        people: [],
       }),
     );
     await renderPage(
