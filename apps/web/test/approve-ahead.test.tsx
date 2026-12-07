@@ -75,6 +75,21 @@ describe("an action approved ahead, in the conversation", () => {
     ]);
     expect(screen().getByRole("status").textContent).toContain("Cancelado. A ação não vai rodar.");
   });
+
+  test("its time reads in its routine's zone, as on the routine's page, whatever the device's clock", async () => {
+    const state = withAhead("approved");
+    const base = createFakeApi(state);
+    const tokyo = {
+      id: "rt-post",
+      trigger: { type: "once", at: RUN_AT, timezone: "Asia/Tokyo" },
+    } as unknown as Routine;
+    await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, {
+      api: { ...base, routines: { ...base.routines, list: async () => [tokyo] } },
+    });
+    await settle(4);
+    const card = screen().getByRole("group", { name: "Aprovação concluída" });
+    expect(card.textContent).toContain(`Agendado para ${nextLabel("pt-BR", RUN_AT, "Asia/Tokyo")}`);
+  });
 });
 
 describe("actions approved ahead, on one shared card", () => {

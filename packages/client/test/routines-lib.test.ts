@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import type { TFunction } from "i18next";
 import type { Message, Routine } from "../src/index";
-import { nextLabel } from "../src/lib/format";
+import { daysBetween, nextLabel, upcomingAt } from "../src/lib/format";
 import {
   connectionReader,
   hookCurl,
@@ -99,6 +100,17 @@ describe("time zones", () => {
     const monday9 = "2026-10-19T12:00:00.000Z";
     expect(nextLabel("en-US", monday9, "America/Sao_Paulo")).toMatch(/^Mon, Oct 19\b.*\b9:00\sAM$/);
     expect(nextLabel("en-US", monday9, "Asia/Tokyo")).toMatch(/^Mon, Oct 19\b.*\b9:00\sPM$/);
+  });
+
+  test("today and tomorrow are the routine zone's days, not the device's", () => {
+    const t = ((key: string, o: { time: string }) => `${key} ${o.time}`) as unknown as TFunction;
+    const run = "2026-10-19T12:00:00.000Z";
+    // Sunday 23:00 in São Paulo, already Monday 11:00 in Tokyo.
+    const now = new Date("2026-10-19T02:00:00.000Z");
+    expect(upcomingAt(t, "en-US", run, now, "America/Sao_Paulo")).toMatch(/^format\.tomorrowAt 9:00\sAM$/);
+    expect(upcomingAt(t, "en-US", run, now, "Asia/Tokyo")).toMatch(/^format\.todayAt 9:00\sPM$/);
+    expect(upcomingAt(t, "en-US", "2026-10-30T12:00:00.000Z", now, "Asia/Tokyo")).toBe("Oct 30");
+    expect(daysBetween(run, now, "America/Sao_Paulo")).toBe(-1);
   });
 });
 

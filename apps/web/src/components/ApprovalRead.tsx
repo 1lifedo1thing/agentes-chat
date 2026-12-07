@@ -5,6 +5,7 @@ import {
   useApprovals,
   useApprovalsDeciding,
   useChannels,
+  useRoutineZone,
 } from "@agenteschat/client";
 import { approvalLine } from "@agenteschat/client/lib/approval-card";
 import { aheadPhase } from "@agenteschat/client/lib/approval-kind";
@@ -49,6 +50,7 @@ export function ApprovalRead({
   const deciding = useApprovalsDeciding(org.id, [row.id]);
   const known = useApprovals(org.id).data;
   const channel = useChannels(org.id).data?.find((c) => c.id === row.channelId);
+  const zone = useRoutineZone(org.id, row.routineId);
   const expired = useExpired(row.status === "pending" ? row.expiresAt : null);
   const approval: Approval = expired && row.status === "pending" ? { ...row, status: "expired" } : row;
   const pending = approval.status === "pending";
@@ -71,7 +73,7 @@ export function ApprovalRead({
   // One approved ahead says when it runs or ran, or that it didn't in time, under how it ended.
   const aheadNote =
     ahead === "scheduled" && approval.runAt
-      ? t("approval.ahead.scheduled", { when: nextLabel(i18n.language, approval.runAt) })
+      ? t("approval.ahead.scheduled", { when: nextLabel(i18n.language, approval.runAt, zone) })
       : ahead === "ran" && approval.executedAt
         ? t("approval.ahead.ran", { when: whenAt(t, i18n.language, approval.executedAt) })
         : aheadEndLine(t, approval);
