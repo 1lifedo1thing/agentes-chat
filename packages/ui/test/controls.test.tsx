@@ -368,7 +368,12 @@ describe("Tabs", () => {
 
   test("a strip wider than its box marks the side with more to see, as it slides", () => {
     render(
-      <Tabs value="a" onValueChange={() => {}} label="Faixa" items={["a", "b", "c"].map((v) => ({ value: v, label: v }))}>
+      <Tabs
+        value="a"
+        onValueChange={() => {}}
+        label="Faixa"
+        items={["a", "b", "c"].map((v) => ({ value: v, label: v }))}
+      >
         {null}
       </Tabs>,
     );
