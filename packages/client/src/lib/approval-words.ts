@@ -238,7 +238,11 @@ function wordedTitle(t: TFunction, approval: TitledApproval): string | null {
   const parts = partsOf(own);
   // The action is guessed from any word of the name: a read that names one ("list_merge_requests") is still a read.
   const action = approvalAction({ tool: approval.tool, scope: approval.scope ?? "" });
-  if (action !== "other" && !(parts.verb && READ_VERBS.has(parts.verb))) return t(`approval.titles.action.${action}`);
+  if (action !== "other" && !(parts.verb && READ_VERBS.has(parts.verb))) {
+    // A deletion names what goes when the call carries it plainly, so the approver knows what they let go.
+    const target = action === "delete" ? say(p.key ?? p.name ?? p.path ?? p.title).trim() : "";
+    return target ? t("approval.titles.deleteNamed", { target }) : t(`approval.titles.action.${action}`);
+  }
   // A custom server's tool someone named on its review keeps that name (the server's title says it after the colon).
   const named = approval.title.includes(": ") ? said : "";
   if (approval.connector?.startsWith("custom") && named && !labelIsName(named, own)) return null;

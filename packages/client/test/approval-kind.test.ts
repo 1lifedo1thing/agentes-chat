@@ -247,6 +247,14 @@ describe("an approval's title", () => {
     ).toBe("Criar issue (GitHub), Listar canais (Slack)");
   });
 
+  test("a deletion names what goes when the call carries it, and stays general when it doesn't", () => {
+    const title = (params: Record<string, unknown>) =>
+      approvalTitle(pt, { tool: "secrets_delete", title: "Secrets: Delete", params, email: null, connector: "custom" });
+    expect(title({ key: "OLD_KEY" })).toBe("Apagar OLD_KEY");
+    expect(title({ path: "docs/old.md" })).toBe("Apagar docs/old.md");
+    expect(title({ id: "0192f0a0" })).toBe("Apagar dados");
+  });
+
   test("a read that names an action reads as the read, never as doing it", () => {
     const title = (tool: string, label: string) =>
       approvalTitle(pt, { tool, title: label, params: {}, email: null, connector: "custom" });

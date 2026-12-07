@@ -56,6 +56,8 @@ test("signed in here as the person, the first approval chooses the PIN, typed tw
   const { state } = await open({
     page: page({ pin: { set: false, lockedUntil: null, canChoose: true, resetByEmail: true } }),
   });
+  // The deletion it asks names what goes.
+  expect(screen().getByRole("heading", { level: 1 }).textContent).toBe("Apagar OLD_KEY");
   const first = screen().getByLabelText("Escolha um PIN") as HTMLInputElement;
   expect(first.type).toBe("password");
   const approve = () => screen().getByRole("button", { name: /Aprovar/ }) as HTMLButtonElement;
