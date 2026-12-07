@@ -34,7 +34,7 @@ import { useOrg } from "@/components/org-context";
 import { StatusLine } from "@/components/Presence";
 import { ProfileTrigger } from "@/components/ProfileCard";
 import { unshownRow } from "@/components/Sidebar";
-import { RecentFiles, SideHead } from "@/components/SideColumn";
+import { RecentFiles, SideHead, SideSection } from "@/components/SideColumn";
 import { ChannelThreadsButton } from "@/components/threads/ThreadLines";
 import { useArrived } from "@/hooks/useArrived";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -68,7 +68,7 @@ interface Lists {
 }
 
 /**
- * The channel's right column: its recent files, then its members, as Discord's: grouped by the owner, hoisted roles,
+ * The channel's right column: its recent files, then its members (a section that folds), grouped by the owner, hoisted roles,
  * agents, online, offline. The groups wait unseen for the files too, so the files coming in never push them down.
  * `onClose`: its header's ×.
  */
@@ -81,12 +81,22 @@ export function MembersColumn({
   const { t } = useTranslation();
   const { org } = useOrg();
   const files = useArtifacts(org.id, { channelId: channel.id });
+  const waiting = Boolean(pending) || files.isPending;
   return (
     <aside className="members-side" aria-label={t("members.column.label", { channel: channel.name })}>
       <SideHead onClose={onClose} />
       <div className="side-col__scroll">
         <RecentFiles channelId={channel.id} />
-        <MembersList channelId={channel.id} pending={Boolean(pending) || files.isPending} {...lists} />
+        {/* Unseen with its count until the files are in too, so their section never pushes it down. */}
+        <SideSection
+          id="members"
+          icon="members"
+          title={t("members.title")}
+          count={lists.people.length + lists.agents.length}
+          className={waiting ? "members-side__sec is-waiting" : "members-side__sec"}
+        >
+          <MembersList channelId={channel.id} pending={waiting} {...lists} />
+        </SideSection>
       </div>
     </aside>
   );

@@ -28,12 +28,8 @@
   min-height: 0;
   height: auto;
 }
-.side-col__scroll .side-sec + .side-sec,
-.side-col__scroll .side-sec + .members-side__groups {
+.side-col__scroll .side-sec + .side-sec {
   border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
-}
-.side-col__scroll .side-sec + .members-side__groups {
-  padding-top: var(--space-4);
 }
 /* Its header, 36 tall: the toggle (the kit's small ghost button) is the row, the chevron's stroke on the body's margin
    of 24 (its glyph starts 3 inside its box, the box 9 inside the button's edge, 12 from the column's); its ⓘ after the

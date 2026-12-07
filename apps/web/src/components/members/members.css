@@ -19,13 +19,16 @@
   --side-hover: color-mix(in srgb, var(--ink) 6%, var(--pane));
   --side-chosen: color-mix(in srgb, var(--ink) 11%, var(--pane));
 }
-/* The groups, under the conversation's recent files (a hairline between, side-column.css): their rows' plates reach 8
-   past the column's margin of 24, their headings and faces stand on it. */
+/* The groups, in the column's Members section (`SideSection`): their rows' plates reach 8 past the section's margin of
+   24, their headings and faces stand on it. */
 .members-side__groups {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: 0 var(--space-4);
+  margin: 0 calc(-1 * var(--space-2));
+}
+.members-side__sec.is-waiting {
+  visibility: hidden;
 }
 /* Its members still loading (MembersColumn.tsx): unseen until they are in, then shown whole. */
 .members-side__groups[data-pending] {
@@ -276,5 +279,5 @@ html:not([data-pointer]) .members-side__row.profile-trigger:focus-visible {
 }
 /* The sheet keeps its own sides: rows' plates 10 from its edge, headings and faces on its head's 18. */
 .members-sheet__list .members-side__groups {
-  padding: 0;
+  margin: 0;
 }

@@ -139,8 +139,14 @@ describe("the members column", () => {
     state.online.add("u-joao");
     const { sockets } = await open(state);
     const side = column() as HTMLElement;
-    // No "Membros" title over them: the column's groups are its sections, each heading with its count apart.
-    expect(within(side).queryByRole("heading", { name: "Membros" })).toBeNull();
+    // Under the column's Membros section, which folds: its count is everyone's, each group's heading its own.
+    const members = within(side).getByRole("region", { name: "Membros" });
+    expect(members.querySelector(".side-sec__count")?.textContent).toBe("4");
+    expect(
+      within(members)
+        .getByRole("button", { name: /^Membros/ })
+        .getAttribute("aria-expanded"),
+    ).toBe("true");
     const heads = [...side.querySelectorAll(".members-side__head")].map(headText);
     expect(heads).toEqual(["Dono 1", "Admin 1", "Agentes 2"]);
     // The owner's and each role's group carry their mark.
