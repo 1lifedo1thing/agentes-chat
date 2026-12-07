@@ -8504,12 +8504,17 @@ a.machine-row__name:hover {
     padding-block: calc(var(--action-clear) + var(--control-h-sm) / 2 - 11px);
   }
 }
-/* An offline computer's faces on the title's line, a hold's way: one line tall to the row, overhanging it evenly. */
+/* An offline computer's faces on the title's line, a hold's way: one line tall to the row, overhanging it evenly.
+   Without the lh unit they start on the line's top, a pixel low. */
 @media (min-width: 641px) {
   .outage--wraps > .outage__crew {
     align-self: flex-start;
     align-items: center;
-    height: 1lh;
+  }
+  @supports (top: 1lh) {
+    .outage--wraps > .outage__crew {
+      height: 1lh;
+    }
   }
 }
 /* Where to write for help: the address reads as part of the sentence. */
