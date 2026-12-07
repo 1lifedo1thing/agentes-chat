@@ -3226,17 +3226,13 @@ html:not([data-pointer]) .ac-pill:has(:focus-visible) .ac-check {
   display: none;
 }
 /* What follows the tabs ("More") stays at the strip's end on the strip's face (`--tabs-face`, the page's by default),
-   so it never goes past the edge. The strip's fade would fade it there: a strip with it has none, and the tab cut under
-   it says the strip slides. */
+   so it never goes past the edge: the tab cut under it says the strip slides. */
 .ac-tabs__end {
   position: sticky;
   right: 0;
   display: flex;
   flex: none;
   background: var(--tabs-face, var(--bg));
-}
-.ac-tabs:has(> .ac-tabs__end) {
-  animation: none;
 }
 .ac-tabpanel {
   display: flex;
@@ -6547,24 +6543,45 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   }
 }
 /* Only where scroll timelines exist: elsewhere the animation would run at once and keep its last frame, a fade on the
-   start edge of every row, scrolling or not. It follows the row's scroll, never the clock, so it stays with reduced
-   motion too: without it a cut label was the only sign that the row slides. */
-@supports (animation-timeline: scroll()) {
-  .ac-seg,
-  .ac-toolbar__filters,
-  .ac-toolbar__filters > .ac-filterbar,
-  .ac-tabs,
-  .level-matrix {
-    --ac-fade: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--ac-fade-start),
-      #000 calc(100% - var(--ac-fade-end)),
-      transparent
-    );
-    animation: ac-scroll-fade linear both;
-    animation-timeline: scroll(self inline);
+   start edge of every row, scrolling or not. With reduced motion the row keeps its plain edge, as such a browser's. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .ac-toolbar__filters,
+    .ac-toolbar__filters > .ac-filterbar,
+    .level-matrix {
+      --ac-fade: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ac-fade-start),
+        #000 calc(100% - var(--ac-fade-end)),
+        transparent
+      );
+      animation: ac-scroll-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
   }
+}
+/*
+ * Tabs and segmented choices fade the same way from flags their component keeps as the row scrolls (`useScrollEdges`),
+ * with no animation, so the fade is there with reduced motion too: without it a cut label was the only sign that the
+ * row slides. What is pinned at the tabs' end (`.ac-tabs__end`) is never faded.
+ */
+:is(.ac-seg, .ac-tabs):is([data-fade-start="true"], [data-fade-end="true"]) {
+  --ac-row-fade: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--ac-row-fade-start, 0px),
+    #000 calc(100% - var(--ac-row-fade-end, 0px)),
+    transparent
+  );
+  -webkit-mask-image: var(--ac-row-fade);
+  mask-image: var(--ac-row-fade);
+}
+:is(.ac-seg, .ac-tabs)[data-fade-start="true"] {
+  --ac-row-fade-start: 40px;
+}
+:is(.ac-seg, .ac-tabs)[data-fade-end="true"]:not(:has(> .ac-tabs__end)) {
+  --ac-row-fade-end: 40px;
 }
 .ac-seg::-webkit-scrollbar {
   display: none;
@@ -6820,8 +6837,9 @@ html:not([data-pointer]) .ac-seg__item:focus-visible {
 }
 
 /*
- * Glass: popovers, suggestions, toasts (solid where backdrop-filter isn't supported). Menus and selects stay solid:
- * their rows are short words over whatever the page has under them, and through the glass that text still read.
+ * Glass: toasts and `.ac-glass` (solid where backdrop-filter isn't supported). Every panel built on `.ac-menu` (menus,
+ * selects, popovers, pickers, suggestions) stays solid: it holds words over whatever the page has under them, and
+ * through the glass that text still read.
  */
 .ac-menu,
 .ac-toast,

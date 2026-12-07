@@ -175,8 +175,8 @@ export function ReposBlock() {
               {r.mode === "all" ? t("repos.choose") : t("repos.change")}
             </Button>
           )}
-          {changeOf("repos") && <ChangedTag changeKey="repos" />}
         </LineWithEnd>
+        {changeOf("repos") && <ChangedTag changeKey="repos" />}
       </span>
       {r.mode === "some" && r.list.length > 1 && start && (
         <span className="small muted agp-repos__start">

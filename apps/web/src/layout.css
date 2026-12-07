@@ -11408,10 +11408,10 @@ html:not([data-pointer]) .agp-subnav__item:focus-visible {
   flex-direction: column;
   gap: 14px;
 }
+/* The words beside the portrait, never under it: their first line's capitals start at its top (`.ac-captop`). */
 .agp-pc__now {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 /* The computer's portrait, on the surface. */
@@ -11419,7 +11419,7 @@ html:not([data-pointer]) .agp-subnav__item:focus-visible {
   flex: none;
 }
 .agp-pc__text {
-  flex: 1 1 220px;
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;

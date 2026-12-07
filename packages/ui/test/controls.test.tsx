@@ -349,7 +349,7 @@ describe("Tabs", () => {
     }
   });
 
-  test("what follows the tabs stays in view at the strip's end, and the strip doesn't fade it", async () => {
+  test("what follows the tabs goes in the strip's end, where it stays in view", () => {
     render(
       <Tabs
         value="a"
@@ -364,10 +364,22 @@ describe("Tabs", () => {
     const end = body().getByRole("tablist", { name: "Faixa" }).lastElementChild as HTMLElement;
     expect(end.className).toBe("ac-tabs__end");
     expect(end.textContent).toBe("Mais");
-    const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
-    const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
-    expect(rule(".ac-tabs__end")).toContain("position: sticky;");
-    expect(rule(".ac-tabs:has(> .ac-tabs__end)")).toContain("animation: none;");
+  });
+
+  test("a strip wider than its box marks the side with more to see, as it slides", () => {
+    render(
+      <Tabs value="a" onValueChange={() => {}} label="Faixa" items={["a", "b", "c"].map((v) => ({ value: v, label: v }))}>
+        {null}
+      </Tabs>,
+    );
+    const list = body().getByRole("tablist", { name: "Faixa" });
+    Object.defineProperty(list, "clientWidth", { value: 200, configurable: true });
+    Object.defineProperty(list, "scrollWidth", { value: 450, configurable: true });
+    list.dispatchEvent(new Event("scroll"));
+    expect([list.dataset.fadeStart, list.dataset.fadeEnd]).toEqual(["false", "true"]);
+    list.scrollLeft = 250;
+    list.dispatchEvent(new Event("scroll"));
+    expect([list.dataset.fadeStart, list.dataset.fadeEnd]).toEqual(["true", "false"]);
   });
 });
 
