@@ -5,7 +5,7 @@ import { logPerf } from "@/lib/perf-bench";
 import { router } from "@/ui/navigation";
 import { useTheme } from "@/ui/theme";
 
-/** Rounds of each way of moving a view: the issue's reproduction crashed on most pops of a release build on an emulator. */
+/** Rounds of each way of moving a view: the issue's reproduction crashed on most pops of a release build. */
 const ROUNDS = 12;
 /** Long enough for a push or a pop to finish on a slow emulator before the next. */
 const STEP_MS = 1100;
