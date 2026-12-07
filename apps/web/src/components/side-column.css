@@ -1,10 +1,10 @@
 /*
  * A conversation's right column (SideColumn.tsx), a DM's details and a channel's members: its header (`SideHead`, a
- * panel's), then its sections, the kit's `Section`, each parted from the one before by a hairline from edge to edge with
- * 16 on each side of it, in the header's tone (the kit's `divider`). Every section keeps one margin of 24, the
- * conversation header's, for its title, its text, a picture and its buttons; a row's plate reaches 8 past that margin,
- * its words stay on it. Two sizes: 14 for the thing, 13 for what is said about it, both wrapping whole. The column is
- * the scroller's container, so a scrollbar's room comes back out of its end (threads.css).
+ * panel's), then its sections (`SideSection`), as a coding session's are: a header that folds the section and stays on
+ * top while its body scrolls by, a hairline from edge to edge between two. Every body keeps one margin of 24, the
+ * conversation header's, for its text, a picture and its buttons; a row's plate reaches 8 past that margin, its words
+ * stay on it. Two sizes: 14 for the thing, 13 for what is said about it, both wrapping whole. The column is the
+ * scroller's container, so a scrollbar's room comes back out of its end (threads.css).
  */
 .side-col__head.channel__header {
   flex: none;
@@ -21,21 +21,93 @@
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: var(--space-4) 0 var(--space-6);
+  padding: var(--space-2) 0 var(--space-6);
 }
 .members-side > .side-col__scroll {
   flex: 1 1 auto;
   min-height: 0;
   height: auto;
 }
-.side-sec {
-  padding: 0 var(--space-6);
-}
 .side-col__scroll .side-sec + .side-sec,
 .side-col__scroll .side-sec + .members-side__groups {
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
   border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+.side-col__scroll .side-sec + .members-side__groups {
+  padding-top: var(--space-4);
+}
+/* Its header, 36 tall: the toggle (the kit's small ghost button) is the row, the chevron's stroke on the body's margin
+   of 24 (its glyph starts 3 inside its box, the box 9 inside the button's edge, 12 from the column's); its ⓘ after the
+   title, its action at the row's end on the same margin. Held down it keeps its place. */
+.side-sec__head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-lifted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: calc(var(--control-h-sm) + var(--space-1));
+  padding: 0 var(--space-6) 0 var(--space-3);
+  background: var(--pane);
+}
+.side-sec__toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 0 var(--space-2);
+}
+.side-sec__toggle:active {
+  transform: none;
+}
+.side-sec__head:has(> .ac-hint) > .side-sec__toggle {
+  flex: 0 1 auto;
+}
+/* Nothing to fold ("Usage this month"): its icon and title where a folding section's are, an unseen chevron before. */
+.side-sec__toggle--still {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+.side-sec__toggle--still > .side-sec__chev {
+  visibility: hidden;
+}
+.side-sec__chev {
+  flex: none;
+  color: var(--faint);
+}
+.side-sec__toggle[aria-expanded="true"] > .side-sec__chev {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .side-sec__chev {
+    transition: transform var(--dur-fast) ease;
+  }
+}
+.side-sec__icon {
+  flex: none;
+  color: var(--muted);
+}
+.side-sec__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  text-align: start;
+}
+.side-sec__count {
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--faint);
+}
+.side-sec__action {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--text-sm);
+}
+/* What it shows, on the body's margin, 16 over the next hairline. */
+.side-sec__body {
+  padding: var(--space-1) var(--space-6) var(--space-4);
 }
 .side-sec__all {
   font-weight: 500;
@@ -50,9 +122,10 @@ html:not([data-pointer]) .side-sec__all:focus-visible {
   border-radius: var(--radius-sm);
   box-shadow: var(--focus-ring);
 }
+/* A figure at the header's end ("$0.75 of $50"): the header's size, in ink. */
 .side-sec__value {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--ink);
 }
 .side-sec__empty {

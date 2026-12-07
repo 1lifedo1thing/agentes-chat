@@ -184,12 +184,12 @@ describe("the picture in a DM's sidebar", () => {
         .getAllByRole("button")
         .map((b) => b.getAttribute("aria-label")),
     ).toEqual(["Fechar"]);
-    expect(aside.querySelector(".side-sec .ac-section__title > span")?.textContent).toBe("Computador");
+    expect(aside.querySelector(".side-sec .side-sec__title")?.textContent).toBe("Computador");
   });
 
   test("isn't there for who sees only the conversation's files", async () => {
     const aside = await openDm(noDetails());
     expect(within(aside).queryByRole("button", PICTURE)).toBeNull();
-    expect(aside.querySelector(".side-sec .ac-section__title > span")?.textContent).toBe("Arquivos recentes");
+    expect(aside.querySelector(".side-sec .side-sec__title")?.textContent).toBe("Arquivos recentes");
   });
 });

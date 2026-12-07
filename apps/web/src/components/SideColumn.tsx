@@ -1,9 +1,9 @@
 import type { Artifact } from "@agenteschat/client";
 import { isLiveFileKind, useArtifacts } from "@agenteschat/client";
 import { relativeTime } from "@agenteschat/client/lib/format";
-import { CloseButton, cx, KindMark, Section } from "@agenteschat/ui";
+import { Button, CloseButton, cx, Icon, type IconName, InfoHint, KindMark } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
-import { type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { itemIcon, markColor } from "@/components/artifacts/kind-mark";
@@ -13,6 +13,7 @@ import { useOrg } from "@/components/org-context";
 import { PanelGrip, SIDE_COLUMN_DOCK } from "@/components/PanelGrip";
 import { useNow } from "@/hooks/useNow";
 import { leaveAnimated } from "@/lib/leave";
+import { STORAGE_KEYS, storage, storedStrings } from "@/lib/storage";
 import "./side-column.css";
 
 /** Files listed before "See all". */
@@ -33,20 +34,26 @@ export function SideHead({ onClose }: { onClose?: (() => void) | undefined }) {
 }
 
 /**
- * A section of a conversation's right column (a DM's details, a channel's members): the kit's `Section`, its title with
- * a quiet count, an ⓘ after it and an action at its end, over what it shows. A hairline from edge to edge parts it from
- * the one before (side-column.css), every one on the column's one margin. Without children the heading is the whole
- * section ("Usage this month").
+ * A section of a conversation's right column (a DM's details, a channel's files), as a coding session's sections are:
+ * its header is one toggle (its chevron, its icon, its title and a quiet count) that folds it, then an ⓘ and an action
+ * at its end; it stays on top while its body scrolls by, a hairline parts it from the one before (side-column.css).
+ * Folded, its body goes (a picture asks for nothing), and the person's choice is kept for every conversation
+ * (`sideColumnFolded`). Without children the header is the whole section and folds nothing ("Usage this month").
  */
 export function SideSection({
+  id,
   title,
+  icon,
   count,
   action,
   hint,
   children,
   className,
 }: {
+  /** What the person's fold is kept by. */
+  id: string;
   title: string;
+  icon: IconName;
   count?: number;
   action?: ReactNode;
   /** What the section is for, behind an ⓘ after its title. */
@@ -54,17 +61,61 @@ export function SideSection({
   children?: ReactNode;
   className?: string;
 }) {
-  return (
-    <Section
-      className={cx("side-sec", className)}
-      title={title}
-      {...(count === undefined ? {} : { count })}
-      {...(hint ? { info: hint } : {})}
-      {...(action ? { action } : {})}
-    >
-      {children ?? null}
-    </Section>
+  const bodyId = useId();
+  const [folded, toggle] = useFolded(id);
+  const folds = children !== undefined && children !== null && children !== false;
+  const open = folds && !folded;
+  const words = (
+    <>
+      <Icon name={icon} size={16} className="side-sec__icon" />
+      <span className="side-sec__title">{title}</span>
+      {count !== undefined && <span className="side-sec__count">{count}</span>}
+    </>
   );
+  return (
+    <section className={cx("side-sec", className)} aria-label={title} data-folded={(folds && folded) || undefined}>
+      <div className="side-sec__head">
+        {folds ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            className="side-sec__toggle"
+            aria-expanded={open}
+            aria-controls={open ? bodyId : undefined}
+            onClick={toggle}
+          >
+            <Icon name="chevronRight" size={14} className="side-sec__chev" />
+            {words}
+          </Button>
+        ) : (
+          <span className="side-sec__toggle side-sec__toggle--still">
+            <Icon name="chevronRight" size={14} className="side-sec__chev" />
+            {words}
+          </span>
+        )}
+        {hint && <InfoHint name={hint.name}>{hint.text}</InfoHint>}
+        {action && <span className="side-sec__action">{action}</span>}
+      </div>
+      {open && (
+        <div id={bodyId} className="side-sec__body">
+          {children}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Whether the person folded the section `id`, kept per person and workspace in this browser, and what folds it. */
+function useFolded(id: string): [boolean, () => void] {
+  const { org, me } = useOrg();
+  const key = `${STORAGE_KEYS.sideColumnFolded}.${me.user.id}.${org.id}`;
+  const [folded, setFolded] = useState(() => storedStrings(key).includes(id));
+  const toggle = () => {
+    const rest = storedStrings(key).filter((k) => k !== id);
+    storage.set(key, JSON.stringify(folded ? rest : [...rest, id]));
+    setFolded(!folded);
+  };
+  return [folded, toggle];
 }
 
 /**
@@ -82,13 +133,15 @@ export function RecentFiles({ channelId, alone = false }: { channelId: string; a
   if (shown.length === 0) {
     if (!alone || files.isPending) return null;
     return (
-      <SideSection title={title}>
+      <SideSection id="files" icon="file" title={title}>
         <p className="side-sec__empty">{t("sideColumn.filesEmpty")}</p>
       </SideSection>
     );
   }
   return (
     <SideSection
+      id="files"
+      icon="file"
       title={title}
       action={
         <Link to="/org/$orgId/drive" params={{ orgId: org.id }} search={{ in: channelId }} className="side-sec__all">

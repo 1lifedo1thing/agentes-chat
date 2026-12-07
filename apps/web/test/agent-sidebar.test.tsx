@@ -111,7 +111,9 @@ describe("the toggle", () => {
     await openDm();
     expect(side()).toBeTruthy();
     expect(toggle()?.getAttribute("aria-pressed")).toBe("true");
-    expect(screen().queryByRole("button", { name: "Computador" })).toBeNull();
+    // The conversation's header: the column's own Computador folds its section.
+    const head = () => screen().getByRole("main").querySelector(":scope > .channel__header") as HTMLElement;
+    expect(within(head()).queryByRole("button", { name: "Computador" })).toBeNull();
     await act(async () => fireEvent.click(toggle() as HTMLElement));
     expect(side()).toBeNull();
     expect(localStorage.getItem(KEY)).toBe("0");
@@ -221,7 +223,7 @@ describe("what the viewer sees", () => {
     expect(aside.querySelector(".ac-avatar, .agp-cover")).toBeNull();
     expect(section("Como pensa")).toBeNull();
     // It starts with its computer.
-    expect(aside.querySelector(".side-sec .ac-section__title > span")?.textContent).toBe("Computador");
+    expect(aside.querySelector(".side-sec .side-sec__title")?.textContent).toBe("Computador");
   });
 
   test("whoever may watch: the picture, Assumir o controle, the eye", async () => {
@@ -275,12 +277,13 @@ describe("what the viewer sees", () => {
     }
     await openDm({ state });
     const aside = side() as HTMLElement;
-    expect([...aside.querySelectorAll(".side-sec .ac-section__title > span")].map((s) => s.textContent)).toEqual([
+    expect([...aside.querySelectorAll(".side-sec .side-sec__title")].map((s) => s.textContent)).toEqual([
       "Arquivos recentes",
     ]);
     expect(section("Arquivos recentes")?.textContent).toContain("Os arquivos desta conversa aparecem aqui.");
     // The column has no computer, so one who may still watch keeps the header's way in.
-    expect(screen().queryByRole("button", { name: "Computador" })).toBeTruthy();
+    const head = screen().getByRole("main").querySelector(":scope > .channel__header") as HTMLElement;
+    expect(within(head).queryByRole("button", { name: "Computador" })).toBeTruthy();
   });
 
   test("its right hand: its computer as any agent's, and the viewer's own plan for it", async () => {
@@ -351,7 +354,7 @@ describe("what the viewer sees", () => {
       },
     });
     const rows = section("Rotinas") as HTMLElement;
-    expect(rows.querySelector(".ac-section__count")?.textContent).toBe("4");
+    expect(rows.querySelector(".side-sec__count")?.textContent).toBe("4");
     const switches = within(rows).getAllByRole("switch") as HTMLButtonElement[];
     expect(switches.map((s) => s.disabled)).toEqual([false, true, false]);
     expect(within(rows).getByRole("link", { name: "Ver todas" }).getAttribute("href")).toContain("/routines");
@@ -385,9 +388,26 @@ describe("what the viewer sees", () => {
       },
     });
     const rows = section("Rotinas") as HTMLElement;
-    expect(rows.querySelector(".ac-section__count")?.textContent).toBe("2");
+    expect(rows.querySelector(".side-sec__count")?.textContent).toBe("2");
     expect(rows.textContent).toContain("Reunião de sexta");
     expect(rows.textContent).not.toContain("Dentista");
+  });
+
+  test("a section folds from its header, as a coding session's, and stays folded for that person", async () => {
+    widthIs(DM_SIDE_WIDE_QUERY);
+    await openDm();
+    const computer = section("Computador") as HTMLElement;
+    const toggle = within(computer).getByRole("button", { name: "Computador" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(computer.querySelector(".side-sec__body")).toBeTruthy();
+    await act(async () => fireEvent.click(toggle));
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(computer.querySelector(".side-sec__body")).toBeNull();
+    cleanup();
+    await openDm();
+    const again = section("Computador") as HTMLElement;
+    expect(within(again).getByRole("button", { name: "Computador" }).getAttribute("aria-expanded")).toBe("false");
+    expect(again.querySelector(".side-sec__body")).toBeNull();
   });
 
   test("recent files: the conversation's newest three, each opens; See all opens the Drive on this conversation", async () => {
@@ -432,7 +452,9 @@ describe("what the viewer sees", () => {
     const usage = section("Uso no mês") as HTMLElement;
     // Spent of the limit for who manages it, else the share.
     expect(usage.querySelector(".side-sec__value")?.textContent).toMatch(/ de |%/);
-    expect(usage.querySelectorAll(".ac-section__head:only-child")).toHaveLength(1);
+    // Under it, the kit's meter of the month's budget; folded, the figure stays on the header.
+    expect(usage.querySelector(".side-sec__head .side-sec__value")).toBeTruthy();
+    expect(within(usage).getByRole("meter")).toBeTruthy();
   });
 });
 

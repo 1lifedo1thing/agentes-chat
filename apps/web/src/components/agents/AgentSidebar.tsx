@@ -30,7 +30,7 @@ import { usageShown } from "@agenteschat/client/lib/plan-usage";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { siteHost } from "@agenteschat/client/lib/secret-requests";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Button, type ComputerKind, ComputerPortrait, Icon, Switch } from "@agenteschat/ui";
+import { Button, type ComputerKind, ComputerPortrait, Icon, Meter, Switch } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -85,7 +85,7 @@ export function AgentSidebar({
         )}
         {isRightHand(agent) && (
           // Each person's DM with the right hand thinks with their own AI (ADR 0137 §11): the header has no model.
-          <Section title={t("agentSide.thinks")} hint={mineHint}>
+          <Section id="thinks" icon="sparkle" title={t("agentSide.thinks")} hint={mineHint}>
             <RightHandMineRow agent={agent} />
           </Section>
         )}
@@ -158,7 +158,7 @@ function ComputerSection({ agent }: { agent: Agent }) {
   // The right hand's computer is the workspace's own, never chosen: where there is none, why, and the way to one.
   if (noneForHand && view.ready) {
     return (
-      <Section title={t("agentComputer.button")}>
+      <Section id="computer" icon="computer" title={t("agentComputer.button")}>
         <ComputerCover
           kind={f ? entryKind(f.edition, view.machine) : WORKSPACE_COMPUTER_KIND}
           agent={agent}
@@ -171,7 +171,7 @@ function ComputerSection({ agent }: { agent: Agent }) {
   // Its place is kept: the sections under it are faster, and would jump down when it comes.
   if (!view.ready || !f) {
     return (
-      <Section title={t("agentComputer.button")}>
+      <Section id="computer" icon="computer" title={t("agentComputer.button")}>
         <div className="dm-side__noscreen" />
       </Section>
     );
@@ -274,7 +274,7 @@ function ComputerSection({ agent }: { agent: Agent }) {
   // Nothing can show: the computer's cover in small, its state and the way out on it, in the picture's place.
   if (!picture && !shows) {
     return (
-      <Section title={t("agentComputer.button")}>
+      <Section id="computer" icon="computer" title={t("agentComputer.button")}>
         <ComputerCover
           kind={entryKind(f.edition, view.machine)}
           dimmed={!RESTS_DARK.has(state.kind)}
@@ -287,7 +287,7 @@ function ComputerSection({ agent }: { agent: Agent }) {
     );
   }
   return (
-    <Section title={t("agentComputer.button")}>
+    <Section id="computer" icon="computer" title={t("agentComputer.button")}>
       {picture ? (
         <button
           type="button"
@@ -362,6 +362,8 @@ function RoutinesSection({ agent }: { agent: Agent }) {
   if (mine.length === 0) return null;
   return (
     <Section
+      id="routines"
+      icon="routines"
       title={t("agentPage.overview.routines")}
       count={mine.length}
       action={
@@ -422,5 +424,14 @@ function UsageSection({ agent }: { agent: Agent }) {
     managesAgent(agent) && spent !== undefined && limit !== undefined
       ? t("agentSide.spentOf", { spent: formatUsd(i18n.language, spent), limit: usd(t, i18n.language, limit) })
       : formatPercent(i18n.language, used);
-  return <Section title={t("agentSide.usage")} action={<span className="side-sec__value ac-num">{value}</span>} />;
+  return (
+    <Section
+      id="usage"
+      icon="chart"
+      title={t("agentSide.usage")}
+      action={<span className="side-sec__value ac-num">{value}</span>}
+    >
+      <Meter value={used} max={100} label={t("agentSide.usage")} />
+    </Section>
+  );
 }

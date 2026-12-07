@@ -12921,12 +12921,6 @@ html:not([data-pointer])
   font-weight: 650;
   letter-spacing: -0.015em;
 }
-/* Its count after the words, quiet, as a group heading's. */
-.ac-section__count {
-  margin-inline-start: var(--space-2);
-  font-weight: 500;
-  color: var(--faint);
-}
 /* Small text's own 13/18 line wherever it sits: a dialog's or a page's 22px line spreads a note's lines apart. */
 .ac-setnote {
   margin: 12px 0 0;

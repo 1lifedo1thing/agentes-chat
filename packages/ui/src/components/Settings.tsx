@@ -13,11 +13,10 @@ import { useKitWords } from "./KitWords";
 /**
  * A group of settings or content: a title (an ⓘ and an action on its line, optional), then what it holds 12 under it.
  * Sections stand 24 apart, grouped by space alone; `divider` adds a hairline with 16 on each side. Lays out the same in
- * a card, a page or a dialog. `count` follows the title, quiet ("Routines 3"). The section is named by its title alone.
+ * a card, a page or a dialog.
  */
 export function Section({
   title,
-  count,
   info,
   action,
   divider = false,
@@ -25,7 +24,6 @@ export function Section({
   children,
 }: {
   title?: ReactNode;
-  count?: ReactNode;
   /** What the section is for, behind an ⓘ beside its title. */
   info?: { name: string; text: ReactNode };
   /** One action at the end of the title's line ("Add", "Edit"). */
@@ -42,9 +40,8 @@ export function Section({
     >
       {title && (
         <div className="ac-section__head ac-actline">
-          <h3 className="ac-section__title ac-hintline">
-            <span id={id}>{title}</span>
-            {count !== undefined && <span className="ac-section__count">{count}</span>}
+          <h3 className="ac-section__title ac-hintline" id={id}>
+            <span>{title}</span>
             {info && <InfoHint name={info.name}>{info.text}</InfoHint>}
           </h3>
           {action && <span className="ac-section__action ac-acts">{action}</span>}
