@@ -1,5 +1,5 @@
 import { Text as RNText, StyleSheet, View } from "react-native";
-import { POP_MODES, popLeave, type PopMode } from "@/features/preview/pop";
+import { POP_MODES, type PopMode, popLeave } from "@/features/preview/pop";
 import { type TourStep, useTour } from "@/features/preview/tour";
 import { logPerf } from "@/lib/perf-bench";
 import { router } from "@/ui/navigation";
