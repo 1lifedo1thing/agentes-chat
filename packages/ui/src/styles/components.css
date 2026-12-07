@@ -3225,14 +3225,14 @@ html:not([data-pointer]) .ac-pill:has(:focus-visible) .ac-check {
 .ac-tabs::-webkit-scrollbar {
   display: none;
 }
-/* What follows the tabs ("More") stays at the strip's end on the strip's face (`--tabs-face`, the page's by default),
-   so it never goes past the edge: the tab cut under it says the strip slides. */
+/* What follows the tabs ("More") stays at the strip's end on the page's face, so it never goes past the edge: the
+   tab cut under it says the strip slides. */
 .ac-tabs__end {
   position: sticky;
   right: 0;
   display: flex;
   flex: none;
-  background: var(--tabs-face, var(--bg));
+  background: var(--bg);
 }
 .ac-tabpanel {
   display: flex;
@@ -6852,9 +6852,9 @@ html:not([data-pointer]) .ac-seg__item:focus-visible {
 }
 
 /*
- * Glass: toasts and `.ac-glass` (solid where backdrop-filter isn't supported). Every panel built on `.ac-menu` (menus,
- * selects, popovers, pickers, suggestions) stays solid: it holds words over whatever the page has under them, and
- * through the glass that text still read.
+ * Glass: toasts and `.ac-glass` bars (solid where backdrop-filter isn't supported). A panel that holds words over
+ * the page stays solid: menus and everything built on `.ac-menu` (selects, popovers, pickers, suggestions), the ⓘ
+ * bubbles, the note tips and the command palette. Through the glass, the page's own text still reads under theirs.
  */
 .ac-menu,
 .ac-toast,
@@ -6866,7 +6866,7 @@ html:not([data-pointer]) .ac-seg__item:focus-visible {
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .ac-toast,
-  .ac-glass {
+  :where(.ac-glass):not(.ac-hint__bubble, .ac-msg__note-tip, .ac-palette) {
     background: var(--glass);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
