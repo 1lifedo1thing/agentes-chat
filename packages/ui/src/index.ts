@@ -508,7 +508,7 @@ export {
   type HoverCardOpen,
   useHoverCard,
 } from "./hooks/useHoverCard";
-export { HOVERLESS, matchesNow, TOUCH, useMatchMedia } from "./hooks/useMatchMedia";
+export { HOVERLESS, matchesNow, PHONE_QUERY, TOUCH, useMatchMedia, useSideWithRoom } from "./hooks/useMatchMedia";
 export { useNearScreen } from "./hooks/useNearScreen";
 export { useNow } from "./hooks/useNow";
 export { useScrollEdges } from "./hooks/useScrollEdges";

@@ -8500,8 +8500,7 @@ a.machine-row__name:hover {
   margin-block: calc(11px - var(--control-h-sm) / 2);
 }
 @media (min-width: 641px) {
-  .outage.hold-banner:has(> .outage__acts > .ac-btn:not(.ac-btn--ghost)),
-  .outage.outage--wraps {
+  .outage:is(.hold-banner, .outage--wraps):has(> .outage__acts > .ac-btn:not(.ac-btn--ghost)) {
     padding-block: calc(var(--action-clear) + var(--control-h-sm) / 2 - 11px);
   }
 }

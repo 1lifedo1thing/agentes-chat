@@ -337,6 +337,8 @@ export function ThreadStartLine({
  */
 export function ClosedThreadLine({ thread, under }: { thread: ThreadInfo; under?: boolean }) {
   const { t } = useTranslation();
+  const { org } = useOrg();
+  const dir = useDirectory(org.id);
   return (
     <div
       className={under ? "thread-closed thread-closed--under" : "thread-closed"}
@@ -344,7 +346,9 @@ export function ClosedThreadLine({ thread, under }: { thread: ThreadInfo; under?
     >
       <span className="thread-closed__text ac-iconline">
         <Icon name="check" size={16} />
-        <span>{t("threads.line.closed", { title: threadTitle(thread), count: threadMessageCount(thread) })}</span>
+        <span>
+          {t("threads.line.closed", { title: threadTitle(thread, dir.mentionName), count: threadMessageCount(thread) })}
+        </span>
       </span>
       <span className="thread-closed__actions">
         <Button variant="link" asChild>

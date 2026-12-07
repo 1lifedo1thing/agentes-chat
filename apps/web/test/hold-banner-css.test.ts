@@ -68,4 +68,11 @@ test("what ships wraps a hold from its top, its lead and its button on the first
   expect(last(phone, ".outage>.outage__text:first-child", "grid-column")).toBe("1/-1");
   expect(last(phone, ".outage>.outage__text:first-child", "translate")).toBe("none");
   expect(last(shipped, ".hold-banner>.outage__text:first-child", "translate")).toBe("none");
+  // On a wider screen a hold or an offline computer's notice with a plated button keeps the notice's room above and
+  // below it. With a ghost button alone the notice keeps the 44px strip.
+  const wide = atRule(css, "@media (min-width: 641px)");
+  const plated = ".outage:is(.hold-banner,.outage--wraps):has(>.outage__acts>.ac-btn:not(.ac-btn--ghost))";
+  const room = "calc(var(--action-clear) + var(--control-h-sm) / 2 - 11px)";
+  expect(last(wide, plated, "padding-block")).toBe(room);
+  expect(last(wide, ".outage.outage--wraps", "padding-block")).toBeUndefined();
 });
