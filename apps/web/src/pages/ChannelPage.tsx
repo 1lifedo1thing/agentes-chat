@@ -415,7 +415,7 @@ import {
 } from "@/components/RequestCard";
 import { ReturnLine } from "@/components/ReturnLine";
 import { SectorSelect } from "@/components/SectorSelect";
-import { SideColumnGrip } from "@/components/SideColumn";
+import { SideSheet } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
 import { ChannelWelcome, colorOf } from "@/components/Sky";
 import { isStoppable, StopButton, useContinueRun, useStopRun, useWasContinued } from "@/components/StopRun";
@@ -1237,8 +1237,14 @@ function ChannelView({
   const [detailsOpen, setDetailsOpen] = useState(false);
   const membersColumn = useMembersColumn();
   const dmSidebar = useDmSidebar();
-  // The conversation's body, which holds the docked right column's width as the person dragged it (`SideColumnGrip`).
-  const [body, setBody] = useState<HTMLDivElement | null>(null);
+  // The conversation's page: the docked right column stands beside it, a sheet of its own on the work's (`SideSheet`).
+  const [page, setPage] = useState<HTMLElement | null>(null);
+  // When the person last opened or closed the column by hand.
+  const columnMoved = useRef(0);
+  const pageRef = useCallback((el: HTMLElement | null) => {
+    root.current = el;
+    setPage(el);
+  }, []);
   // Opened from a sidebar row's "Adicionar pessoas ou agentes": straight to adding, and closing that closes it all.
   const [addFirst, setAddFirst] = useState(false);
   // The members column's "Adicionar pessoa ou agente": the details' add flow alone, as from a sidebar row.
@@ -2917,6 +2923,8 @@ function ChannelView({
   // Anything open in the column's place: its toggle closes that and shows the column.
   const paneOpen = Boolean(panel || profile || searchOpen || tasksOpen || filePlace);
   const toggleColumn = (column: { open: boolean; toggle: () => void }) => {
+    // The column opens or closes by hand: it glides in or out (`SideSheet`), never on a page's first paint.
+    columnMoved.current = performance.now();
     if (!paneOpen) return column.toggle();
     if (profileKeeps()) return;
     setPanel(null);
@@ -2941,6 +2949,20 @@ function ChannelView({
   const dmDocked = Boolean(side && dmAgent && side.docked && !dmSidebar.sheet);
   const membersDocked = !chrome && membersColumn.column;
   const columnDocked = !filePlace && (dmDocked || membersDocked);
+  // The work's sheet the page stands on, where the docked column goes beside it.
+  const pages = page?.parentElement?.classList.contains("shell__pages") ? page.parentElement : null;
+  const sideColumn =
+    dmDocked && dmAgent ? (
+      <AgentSidebar agent={dmAgent} channelId={channel.id} />
+    ) : (
+      <MembersColumn
+        channel={channel}
+        people={channelPeople}
+        agents={channelAgents}
+        pending={!members.data || dir.loading}
+        {...(addsMembers ? { onAdd: addMembers } : {})}
+      />
+    );
 
   return (
     <PushAskContext.Provider value={pushAsk}>
@@ -2953,7 +2975,7 @@ function ChannelView({
               {/* A DM with an agent reads as one centered column; channels, threads and DMs between people
             are a left-aligned team chat. */}
               <Tag
-                ref={root}
+                ref={pageRef}
                 className={cx("shell__main shell__main--chat", chrome?.panel && "thread-panel__chat")}
                 data-continues={continues || undefined}
               >
@@ -2980,8 +3002,8 @@ function ChannelView({
                     searching={searchOpen}
                   />
                 )}
-                {/* Under the header: the conversation, and the members beside it (the header spans both, as Discord's). */}
-                <div ref={setBody} className="channel__body">
+                {/* Under the header: the conversation. */}
+                <div className="channel__body">
                   <div
                     ref={column}
                     className="channel__col"
@@ -3614,22 +3636,16 @@ function ChannelView({
                       <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={dmSidebar.closeSheet} />
                     )
                   )}
-                  {/* Its handle first, so the column stays the body's last child (it stands on the column's edge). */}
-                  {columnDocked && body && <SideColumnGrip work={body} />}
-                  {/* A file docked beside the conversation takes the column's room. */}
-                  {!columnDocked ? null : dmDocked && dmAgent ? (
-                    <AgentSidebar agent={dmAgent} channelId={channel.id} />
-                  ) : (
-                    <MembersColumn
-                      channel={channel}
-                      people={channelPeople}
-                      agents={channelAgents}
-                      pending={!members.data || dir.loading}
-                      {...(addsMembers ? { onAdd: addMembers } : {})}
-                    />
-                  )}
+                  {/* A file docked beside the conversation takes the column's room. Docked, the column is a sheet
+                  beside the page's (`SideSheet`); where the page has no sheet around it, it stays in the body. */}
+                  {columnDocked && page && !pages && sideColumn}
                 </div>
               </Tag>
+              {columnDocked && pages && (
+                <SideSheet pages={pages} moved={columnMoved}>
+                  {sideColumn}
+                </SideSheet>
+              )}
               {consultId && (
                 /* Rows from more than the two people of a DM: they keep their names there too. */
                 <MessageLookContext.Provider value={namedLook}>

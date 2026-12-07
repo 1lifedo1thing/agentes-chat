@@ -74,7 +74,7 @@ describe("the members column", () => {
     expect(toggle().getAttribute("aria-pressed")).toBe("false");
   });
 
-  test("under the channel's header: the header spans the chat and the column, which starts below it", async () => {
+  test("a sheet of its own beside the conversation's page, whose header stays over the chat", async () => {
     widthIs(DESKTOP_QUERY);
     await open();
     const main = screen().getByRole("main");
@@ -83,7 +83,10 @@ describe("the members column", () => {
     const body = header.nextElementSibling as HTMLElement;
     expect(body.classList.contains("channel__body")).toBe(true);
     expect(body.firstElementChild?.classList.contains("channel__col")).toBe(true);
-    expect(body.lastElementChild).toBe(column());
+    // On the work's sheet, after the page: the two stand side by side (side-column.css).
+    expect(body.querySelector(".members-side")).toBeNull();
+    expect(main.parentElement?.classList.contains("shell__pages")).toBe(true);
+    expect(main.nextElementSibling === column()).toBe(true);
     // The messages and the composer stay in the chat's column, not under the members.
     expect(body.querySelector(":scope > .channel__col .channel__messages")).toBeTruthy();
     expect(body.querySelector(":scope > .channel__col .channel__composer")).toBeTruthy();

@@ -91,8 +91,11 @@ describe("the computer section", () => {
     const computer = section("Computador") as HTMLElement;
     expect(computer.textContent).toContain("O Box ainda não mostra telas");
     expect(computer.textContent).not.toContain("Não dá para mostrar agora");
-    // In the picture's place, never an empty box: its computer drawn dark, on the agent's sky.
-    expect(side()?.querySelector(".dm-side__rest .ac-computer")?.getAttribute("data-state")).toBe("offline");
+    // In the picture's place, one block: its computer drawn dark on the agent's sky, its line and its way out on it.
+    const cover = side()?.querySelector(".dm-side__cover") as HTMLElement;
+    expect(cover.querySelector(".ac-computer")?.getAttribute("data-state")).toBe("offline");
+    expect(cover.textContent).toContain("O Box ainda não mostra telas");
+    expect(within(cover).getByRole("button", { name: "Abrir" })).toBeTruthy();
     // The way out: its computer, whose cover says what to do there and tries again.
     await act(async () => fireEvent.click(within(computer).getByRole("button", { name: "Abrir" })));
     await settle(6);
@@ -162,12 +165,11 @@ describe("the toggle", () => {
     expect(side()).toBeNull();
   });
 
-  test("sits under the header, in the members' place, and stays under the agent's page floating over it", async () => {
+  test("stands beside the conversation's page, in the members' place, and stays under the agent's page over it", async () => {
     widthIs(DM_SIDE_WIDE_QUERY);
     await openDm();
-    const body = screen().getByRole("main").querySelector(":scope > .channel__body") as HTMLElement;
     const column = side();
-    expect(body.lastElementChild).toBe(column);
+    expect(screen().getByRole("main").nextElementSibling === column).toBe(true);
     const header = screen().getByRole("main").querySelector(".channel__header") as HTMLElement;
     await act(async () => fireEvent.click(within(header).getByRole("button", { name: "Perfil de Ada" })));
     await settle(6);

@@ -3,7 +3,8 @@ import { isLiveFileKind, useArtifacts } from "@agenteschat/client";
 import { relativeTime } from "@agenteschat/client/lib/format";
 import { cx, GroupHeading, InfoHint, KindMark } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, type RefObject, useLayoutEffect } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { itemIcon, markColor } from "@/components/artifacts/kind-mark";
 import { useArtifactViewer, useAuthorName } from "@/components/artifacts/viewer-context";
@@ -11,6 +12,7 @@ import { useOpenLive } from "@/components/live/open";
 import { useOrg } from "@/components/org-context";
 import { PanelGrip, SIDE_COLUMN_DOCK } from "@/components/PanelGrip";
 import { useNow } from "@/hooks/useNow";
+import { leaveAnimated } from "@/lib/leave";
 import "./side-column.css";
 
 /** Files listed before "See all". */
@@ -131,19 +133,55 @@ function FileLine({ file: a }: { file: Artifact }) {
   );
 }
 
+/** How soon after the person's toggle a column that comes or goes glides (a page's first paint never does). */
+const MOVED_MS = 600;
+
 /**
- * The handle on the docked right column's left edge (`PanelGrip`): one width for a DM's column and a channel's, set on
- * the conversation's body (`work`), which places it (side-column.css).
+ * The docked right column as a sheet of its own (side-column.css): beside the conversation's page on the work's sheet
+ * (`pages`), which steps back so both stand on the sidebar's paper, 8 apart, as a file's page and its conversation do.
+ * Its handle is the gap between them (`PanelGrip`, its width on `pages`). Opened or closed by hand (`moved`, when the
+ * toggle was pressed), it glides in and out, the page giving it its room as it comes (`leaveAnimated` plays the exit).
  */
-export function SideColumnGrip({ work }: { work: HTMLElement }) {
+export function SideSheet({
+  pages,
+  moved,
+  children,
+}: {
+  pages: HTMLElement;
+  moved: RefObject<number>;
+  children: ReactNode;
+}) {
   const { t } = useTranslation();
-  return (
-    <PanelGrip
-      work={work}
-      dock={SIDE_COLUMN_DOCK}
-      label={t("sideColumn.resize")}
-      hint={t("live.conversation.resizeHint")}
-      className="side-col-grip"
-    />
+  useLayoutEffect(() => {
+    const sheet = pages.querySelector<HTMLElement>(":scope > .members-side:not([data-leaving])");
+    const byHand = () => performance.now() - moved.current < MOVED_MS;
+    // Only its own glide ends it: what moves inside it (a row coming in) bubbles up here too.
+    const entered = (e: AnimationEvent) => {
+      if (sheet && e.target === sheet) delete sheet.dataset.entering;
+    };
+    if (sheet && byHand()) {
+      sheet.dataset.entering = "";
+      sheet.addEventListener("animationend", entered);
+    }
+    return () => {
+      sheet?.removeEventListener("animationend", entered);
+      if (!sheet || !byHand()) return;
+      // Its width stays with the copy that leaves: the handle takes the person's off the work's sheet as it goes.
+      sheet.style.setProperty("--side-col-w", `${sheet.offsetWidth}px`);
+      leaveAnimated([sheet]);
+    };
+  }, [pages, moved]);
+  return createPortal(
+    <>
+      {children}
+      <PanelGrip
+        work={pages}
+        dock={SIDE_COLUMN_DOCK}
+        label={t("sideColumn.resize")}
+        hint={t("live.conversation.resizeHint")}
+        className="side-col-grip"
+      />
+    </>,
+    pages,
   );
 }

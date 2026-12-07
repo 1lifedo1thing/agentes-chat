@@ -32,7 +32,7 @@ import { siteHost } from "@agenteschat/client/lib/secret-requests";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { Button, CloseButton, type ComputerKind, ComputerPortrait, Icon, Switch } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { type ReactNode, useRef } from "react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { usd } from "@/components/AgentFields";
 import { stepText } from "@/components/browser/BrowserCard";
@@ -150,11 +150,12 @@ function ComputerSection({ agent }: { agent: Agent }) {
   if (noneForHand && view.ready) {
     return (
       <Section title={t("agentComputer.button")}>
-        <ComputerRest agent={agent} kind={f ? entryKind(f.edition, view.machine) : WORKSPACE_COMPUTER_KIND} />
-        <p className="dm-side__using">
-          <span>{noneForHand.line}</span>
-        </p>
-        {noneForHand.action && <div className="dm-side__acts">{noneForHand.action}</div>}
+        <ComputerCover
+          kind={f ? entryKind(f.edition, view.machine) : WORKSPACE_COMPUTER_KIND}
+          agent={agent}
+          line={noneForHand.line}
+          actions={noneForHand.action}
+        />
       </Section>
     );
   }
@@ -215,6 +216,67 @@ function ComputerSection({ agent }: { agent: Agent }) {
       },
     );
   const watch = t("browser.card.watch");
+  const what = using
+    ? t(using.screen === "browser" ? "agentSide.usingBrowser" : "agentSide.usingScreen")
+    : stopped
+      ? t("agentSide.screenOff")
+      : line;
+  const acts =
+    button === "help" ? (
+      <Button size="sm" variant="primary" onClick={() => openComputer(agent.id)}>
+        {t("agentComputer.help")}
+      </Button>
+    ) : button === "choose" ? (
+      !isRightHand(agent) &&
+      (managesAgent(agent) || ownsAgentAs(agent, me.user.id, dir.rolesOf(me.user.id))) && (
+        <Button
+          size="sm"
+          variant="primary"
+          onClick={() =>
+            void navigate({
+              to: "/org/$orgId/agents/$agentId",
+              params: { orgId: org.id, agentId: agent.id },
+              search: { tab: "settings", sec: "computer" },
+            })
+          }
+        >
+          {t("agentComputer.choose")}
+        </Button>
+      )
+    ) : takes ? (
+      <>
+        <Button size="sm" icon="pointer" loading={actions.takeover.isPending} onClick={takeControl}>
+          {t("desktop.takeover")}
+        </Button>
+        <Button size="sm" iconOnly icon="eye" aria-label={watch} title={watch} onClick={() => openComputer(agent.id)} />
+      </>
+    ) : shows ? (
+      <Button size="sm" icon="eye" onClick={() => openComputer(agent.id)}>
+        {watch}
+      </Button>
+    ) : (
+      // Nothing to show: the cover says why, and the computer's own cover the way out (try again, what to run there).
+      state.kind === "unavailable" && (
+        <Button size="sm" variant="primary" icon="computer" onClick={() => openComputer(agent.id)}>
+          {t("agentComputer.open")}
+        </Button>
+      )
+    );
+  // Nothing can show: the computer's cover in small, its state and the way out on it, in the picture's place.
+  if (!picture && !shows) {
+    return (
+      <Section title={t("agentComputer.button")}>
+        <ComputerCover
+          kind={entryKind(f.edition, view.machine)}
+          dimmed={!RESTS_DARK.has(state.kind)}
+          agent={agent}
+          line={what}
+          sub={sub}
+          actions={acts}
+        />
+      </Section>
+    );
+  }
   return (
     <Section title={t("agentComputer.button")}>
       {picture ? (
@@ -230,71 +292,16 @@ function ComputerSection({ agent }: { agent: Agent }) {
             <Icon name="fullscreen" size={14} />
           </span>
         </button>
-      ) : shows ? (
+      ) : (
         <div className="dm-side__noscreen">
           <ComputerPortrait kind={entryKind(f.edition, view.machine)} state={entryPortrait(state, f.setup)} />
         </div>
-      ) : (
-        <ComputerRest agent={agent} kind={entryKind(f.edition, view.machine)} dimmed={!RESTS_DARK.has(state.kind)} />
       )}
       <p className="dm-side__using">
-        <span>
-          {using
-            ? t(using.screen === "browser" ? "agentSide.usingBrowser" : "agentSide.usingScreen")
-            : stopped
-              ? t("agentSide.screenOff")
-              : line}
-        </span>
+        <span>{what}</span>
         {sub && <span className="dm-side__sub">{sub}</span>}
       </p>
-      <div className="dm-side__acts">
-        {button === "help" ? (
-          <Button size="sm" variant="primary" onClick={() => openComputer(agent.id)}>
-            {t("agentComputer.help")}
-          </Button>
-        ) : button === "choose" ? (
-          !isRightHand(agent) &&
-          (managesAgent(agent) || ownsAgentAs(agent, me.user.id, dir.rolesOf(me.user.id))) && (
-            <Button
-              size="sm"
-              onClick={() =>
-                void navigate({
-                  to: "/org/$orgId/agents/$agentId",
-                  params: { orgId: org.id, agentId: agent.id },
-                  search: { tab: "settings", sec: "computer" },
-                })
-              }
-            >
-              {t("agentComputer.choose")}
-            </Button>
-          )
-        ) : takes ? (
-          <>
-            <Button size="sm" icon="pointer" loading={actions.takeover.isPending} onClick={takeControl}>
-              {t("desktop.takeover")}
-            </Button>
-            <Button
-              size="sm"
-              iconOnly
-              icon="eye"
-              aria-label={watch}
-              title={watch}
-              onClick={() => openComputer(agent.id)}
-            />
-          </>
-        ) : shows ? (
-          <Button size="sm" icon="eye" onClick={() => openComputer(agent.id)}>
-            {watch}
-          </Button>
-        ) : (
-          // Nothing to show: the line says why, and the computer's cover the way out (try again, what to run there).
-          state.kind === "unavailable" && (
-            <Button size="sm" icon="computer" onClick={() => openComputer(agent.id)}>
-              {t("agentComputer.open")}
-            </Button>
-          )
-        )}
-      </div>
+      <div className="dm-side__acts">{acts}</div>
     </Section>
   );
 }
@@ -304,17 +311,35 @@ const RESTS_DARK = new Set<EntryState["kind"]>(["offline", "unavailable", "noScr
 
 /**
  * In the picture's place when none can show (its computer off, away, without screens or a browser, or none): the
- * computer resting on the agent's sky, the computer dialog's cover in small, so the section keeps its shape and says it
- * before the words under it do.
+ * computer dialog's cover in small. Its portrait on the agent's still sky, what it is (`line`, why under it) and the way
+ * out, one block on the picture's frame: never a picture alone with loose words under it.
  */
-function ComputerRest({ agent, kind, dimmed = false }: { agent: Agent; kind: ComputerKind; dimmed?: boolean }) {
-  const art = useRef<HTMLSpanElement>(null);
+function ComputerCover({
+  agent,
+  kind,
+  dimmed = false,
+  line,
+  sub,
+  actions,
+}: {
+  agent: Agent;
+  kind: ComputerKind;
+  dimmed?: boolean;
+  line: ReactNode;
+  sub?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
-    <div className="dm-side__noscreen dm-side__rest">
-      <ComputerSky color={colorOf(agent)} clear={() => [art.current]} />
-      <span ref={art} className="dm-side__rest-art">
+    <div className="dm-side__cover">
+      <ComputerSky color={colorOf(agent)} still />
+      <div className="dm-side__cover-in">
         <ComputerPortrait kind={kind} state={dimmed ? "paused" : "offline"} size={96} />
-      </span>
+        <p className="dm-side__cover-text">
+          <span className="dm-side__cover-line">{line}</span>
+          {sub && <span className="dm-side__sub">{sub}</span>}
+        </p>
+        {actions && <div className="dm-side__acts">{actions}</div>}
+      </div>
     </div>
   );
 }

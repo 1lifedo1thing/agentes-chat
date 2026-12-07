@@ -33,13 +33,13 @@ const SIDE_COLUMN_CHAT = 420;
 
 /**
  * The right column of a conversation, a DM's details (`AgentSidebar`) or a channel's members (`MembersColumn`): one
- * width for both, so moving between a channel and a DM never moves the column. Set on the conversation's body
- * (`.channel__body`), whose column reads it (agent-sidebar.css, members.css).
+ * width for both, so moving between a channel and a DM never moves the column. Set on the work's sheet
+ * (`.shell__pages`), whose column reads it (`SideSheet`, side-column.css, members.css).
  */
 export const SIDE_COLUMN_DOCK: GripDock = {
   prop: "--side-col-w",
   key: STORAGE_KEYS.sideColumnWidth,
-  panel: ":scope > .members-side",
+  panel: ":scope > .members-side:not([data-leaving])",
   min: SIDE_COLUMN_MIN,
   max: (work) => Math.max(SIDE_COLUMN_MIN, Math.min(SIDE_COLUMN_MAX, work.clientWidth - SIDE_COLUMN_CHAT)),
   fallback: () => null,

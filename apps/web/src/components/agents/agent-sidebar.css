@@ -88,16 +88,43 @@ html:not([data-pointer]) .dm-side__screen:focus-visible .dm-side__open {
   background: var(--raised-2);
   box-shadow: 0 0 0 1px var(--line);
 }
-/* No picture can show: the computer resting on the agent's sky (`ComputerRest`), the sky on the surface it is drawn for,
-   the portrait over it. */
-.dm-side__rest {
+/* Nothing can show (`ComputerCover`): the computer dialog's cover in small, on the picture's frame. The agent's sky
+   fades out under the words; its portrait, its state at 14 and why at 13, and the way out, centered. */
+.dm-side__cover {
   position: relative;
   overflow: hidden;
+  border-radius: 10px;
   background: var(--raised);
+  box-shadow: 0 0 0 1px var(--line);
 }
-.dm-side__rest-art {
+.dm-side__cover > .cmp-sky {
+  mask-image: linear-gradient(#000 25%, transparent 72%);
+}
+.dm-side__cover-in {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  text-align: center;
+}
+.dm-side__cover-text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.dm-side__cover-line {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink);
+}
+.dm-side__cover .dm-side__acts {
+  justify-content: center;
+  margin-top: 0;
 }
 /* Under the picture: what it is doing (14, ink), and under that, quiet, where and since when, why the screen is off,
    or how fresh the picture is. */
