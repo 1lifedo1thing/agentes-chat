@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { HELP } from "../src/help/index";
 import { helpEn } from "../src/help/pages.en";
 import { helpPtBR } from "../src/help/pages.pt-BR";
 import { en, ptBR } from "../src/index";
@@ -11,6 +12,11 @@ test("the app's words and the help pages: no semicolon, no em dash", () => {
 
 test("English quotes with curly quotes, never guillemets", () => {
   expect([en, helpEn].flatMap((tree) => leaves(tree)).filter(([, text]) => /[«»]/.test(String(text)))).toEqual([]);
+});
+
+// A dash is grammar in some languages (Russian writes "X — Y" for "X is Y"); a semicolon is not, in any of them.
+test("the help pages in every language: no semicolon", () => {
+  expect(Object.values(HELP).flatMap((pages) => unplainLeaves(pages, /;/))).toEqual([]);
 });
 
 test("code keeps its marks, words don't", () => {
