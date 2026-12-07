@@ -34,20 +34,21 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
   const release = build.data ?? null;
   const name = buildName({ target: target.target, arm });
   const hero = useRef<HTMLElement>(null);
+  const bar = useRef<HTMLElement>(null);
   const stores = usePhoneStores();
   useDocumentTitle(t("install.page.docTitle"));
   const origin = typeof window === "undefined" ? "" : window.location.origin;
 
   return (
     <div className="dlp">
-      <DownloadSky clear={() => [hero.current]} />
-      <header className="dlp__bar">
+      <DownloadSky clear={() => [hero.current, ...(bar.current?.children ?? [])]} />
+      <header className="dlp__bar" ref={bar}>
         <Link to="/" aria-label={t("legal.home")}>
           <Logo size={24} />
         </Link>
         <span className="dlp__bar-end">
           <LanguageSelect signedIn={false} align="end" />
-          <Button asChild size="sm" variant="ghost">
+          <Button asChild size="sm">
             <Link to="/">{t("install.page.open")}</Link>
           </Button>
         </span>
