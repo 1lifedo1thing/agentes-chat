@@ -33,12 +33,9 @@ export const Grid: StoryObj = screen(drive, {});
 export const DiagramThumbnail: StoryObj = screen(drive, {
   keepDiagram: true,
   play: async () => {
-    await waitFor(
-      () => expect(document.querySelector(".artifact-tile__cover .artifact-diagram--failed")).not.toBeNull(),
-      {
-        timeout: 5000,
-      },
-    );
+    await waitFor(() => expect(document.querySelector(".drive-pv__diagram .artifact-diagram--failed")).not.toBeNull(), {
+      timeout: 5000,
+    });
   },
 });
 
