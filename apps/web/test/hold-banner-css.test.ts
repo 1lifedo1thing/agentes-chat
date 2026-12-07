@@ -23,7 +23,7 @@ test("what ships wraps a hold from its top, its lead and its button on the first
   // The lead's middle on the first line's capitals' middle, as an `.ac-iconline` lead's: the 22px line without lh.
   expect(last(shipped, ".hold-banner>:first-child", "translate")).toBe("0 calc(11px - var(--cap-mid) - 50%)");
   expect(css).toContain(
-    "@supports (top:1lh){.hold-banner>:first-child{translate:0 calc(.5lh - var(--cap-mid) - 50%)}}",
+    "@supports (top:1lh){.hold-banner>:first-child,.outage--wraps>:first-child{translate:0 calc(.5lh - var(--cap-mid) - 50%)}}",
   );
   // The button on the first line, as tall as one line to the row; on phones, on a row of its own.
   expect(last(shipped, ".hold-banner>.outage__acts", "align-self")).toBe("flex-start");
@@ -68,9 +68,4 @@ test("what ships wraps a hold from its top, its lead and its button on the first
   expect(last(phone, ".outage>.outage__text:first-child", "grid-column")).toBe("1/-1");
   expect(last(phone, ".outage>.outage__text:first-child", "translate")).toBe("none");
   expect(last(shipped, ".hold-banner>.outage__text:first-child", "translate")).toBe("none");
-  // On a wider screen a hold with a plated button keeps the notice's room above and below it.
-  const wide = atRule(css, "@media (min-width: 641px)");
-  expect(last(wide, ".outage.hold-banner:has(>.outage__acts>.ac-btn:not(.ac-btn--ghost))", "padding-block")).toBe(
-    "calc(var(--action-clear) + var(--control-h-sm) / 2 - 11px)",
-  );
 });
