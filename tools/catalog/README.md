@@ -229,6 +229,11 @@ window marks any element with `data-whole-window` and is pictured as the window 
 The app draws Chinese, Japanese and Korean in the system's own face, so the runner gets one (Noto Sans CJK, pinned
 in `catalog.yml`); `scripts/catalog/fonts.test.ts` fails when a language's own name has no font on the machine.
 
+A picture keeps the alpha channel Chrome gives it, so pixels Chrome's compositor never drew are see-through. On the
+runner some screens whose main column scrolls get about 170 of them just outside the work sheet's right-hand rounded
+corners, at 1280: Chrome drew neither the sidebar colour the app paints there nor the page under it (under a dialog
+only its dimming is there). It is the runner's rendering, not the app's styling, and it does not change between takes.
+
 `scripts/catalog/compare.ts` compares the hashes with main's run for the commit the pull request sits on
 (`scripts/catalog/base.ts` finds it), and the summary names that commit ("Compared with main at `<sha>`"). A run that
 could not compare says so ("Not compared", at the end of this file). A pull request says what it meant to change
