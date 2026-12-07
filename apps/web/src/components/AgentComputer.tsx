@@ -62,14 +62,11 @@ function MachineTargetView({ target }: { target: Extract<ComputerTarget, { kind:
   const away = maintenanceOf(row);
   return (
     <span className="stack-4" style={{ gap: 4 }}>
-      <span className="row" style={{ gap: 8, alignItems: "center" }}>
-        <span className="ac-hintline">
-          <span className="computer-machine__name">{target.name}</span>
-          <InfoHint name={t("common.about", { label: target.name })}>
-            {managed ? t("computerSetup.managedHint") : t("computer.machineHint")}
-          </InfoHint>
-        </span>
-        <MachineChip online={target.online} maintenance={away} />
+      <span className="ac-hintline ac-captop">
+        <span className="computer-machine__name">{target.name}</span>
+        <InfoHint name={t("common.about", { label: target.name })}>
+          {managed ? t("computerSetup.managedHint") : t("computer.machineHint")}
+        </InfoHint>
       </span>
       {!managed && !target.online && !away?.away && (
         <span className="small muted">{here ? t("machines.thisMac.offline") : t("computer.machineOffline")}</span>
@@ -111,6 +108,17 @@ export function NoComputerIcon({ choice }: { choice: NoComputer }) {
   return <ComputerIcon kind={WORKSPACE_COMPUTER_KIND} size={16} />;
 }
 
+/** Whether that computer is on, or away for our work on it: at the row's end, on its first line (`ac-captail`). */
+function TargetChip({ target }: { target: Extract<ComputerTarget, { kind: "machine" }> }) {
+  const { org } = useOrg();
+  const row = useMachines(org.id).data?.find((m) => m.id === target.machineId);
+  return (
+    <span className="ac-captail ac-captop">
+      <MachineChip online={target.online} maintenance={maintenanceOf(row)} />
+    </span>
+  );
+}
+
 /** The connected computer the agent uses, as its portrait: its kind and pause from the computers list. */
 function TargetPortrait({ target }: { target: Extract<ComputerTarget, { kind: "machine" }> }) {
   const { org } = useOrg();
@@ -129,7 +137,7 @@ function TargetPortrait({ target }: { target: Extract<ComputerTarget, { kind: "m
 function WaitingForComputer({ view, title }: { view: SetupView; title: string }) {
   return (
     <span className="stack-4" style={{ gap: 6 }}>
-      <span className="computer-machine__name">{title}</span>
+      <span className="computer-machine__name ac-captop">{title}</span>
       <SetupProgress view={view} />
     </span>
   );
@@ -152,7 +160,7 @@ export function AgentComputerPanel({ agent, machineNote }: { agent: Agent; machi
   const waiting = choice === "workspace" ? noComputer.setup : null;
   return (
     <div className="agp-pc">
-      <div className="agp-pc__now">
+      <div className="agp-pc__now ac-faceline">
         {waiting ? (
           <ComputerPortrait
             className="agp-pc__logo"
@@ -174,6 +182,7 @@ export function AgentComputerPanel({ agent, machineNote }: { agent: Agent; machi
             </span>
           )}
         </span>
+        {!waiting && target.kind === "machine" && <TargetChip target={target} />}
       </div>
       {machineNote && (
         <div className="stack-4" style={{ gap: 6 }}>

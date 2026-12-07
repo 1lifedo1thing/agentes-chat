@@ -159,7 +159,8 @@
   width: min(820px, calc(100% - 64px));
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  /* The title's block, the field (or why there is none) and an error under it, each this far from the next. */
+  gap: var(--space-6);
   transform: translate(-50%, -50%);
 }
 .code-mid__t {
@@ -174,8 +175,6 @@
 }
 /* The mode's name and its Beta mark on one line, in the middle (the name is one short line, so the mark sits on it). */
 .code-mid__head {
-  /* The field stands this far under the title's block. */
-  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -460,9 +459,10 @@
   gap: 6px;
   padding-top: 8px;
 }
+/* Never a stub beside the pickers: too narrow for its start, it goes under them with "Start" at its end. */
 .code-start__hint {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: 10em;
   margin-left: 8px;
   overflow: hidden;
   color: var(--faint);
@@ -1091,6 +1091,31 @@ html:not([data-pointer]) .code-tabs :is(.code-tabs__tab, .code-tabs__open):focus
   box-sizing: border-box;
   width: min(100cqw, 100cqh * 1280 / 900);
   aspect-ratio: 1280 / 900;
+}
+/*
+ * The computer dialog on a phone (computer.css, up to 720) grows its stage to what it shows, the sheet scrolling. A
+ * section has the height the overview gives it: the stage keeps it, and a cover taller than it scrolls inside it.
+ */
+@media (max-width: 720px) {
+  .code-sstage .cmp-body > .cmp-stage,
+  .code-sstage .cmp-body > .dsk,
+  .code-sstage .cmp-body .dsk-stage,
+  .code-sstage .cmp-body > .brw-ac.is-surface,
+  .code-sstage .cmp-body > .brw-ac.is-surface > .brw-ac__body {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .code-sstage .cmp-body > .cmp-stage,
+  .code-sstage .cmp-body .dsk-stage,
+  .code-sstage .cmp-body > .brw-ac.is-surface .brw-ac__stage {
+    container-type: size;
+  }
+  .code-sstage .cmp-body .dsk-screen {
+    width: min(100cqw, 100cqh * 1280 / 900);
+  }
+  .code-sstage .cmp-body .brw-ac__page {
+    width: min(100cqw, 100cqh * 16 / 10);
+  }
 }
 /*
  * A section too short for the screen's shape to leave the opening's card its words on a line or two (the shape under

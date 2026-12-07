@@ -11404,18 +11404,10 @@ html:not([data-pointer]) .agp-subnav__item:focus-visible {
   flex-direction: column;
   gap: 14px;
 }
-.agp-pc__now {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-/* The computer's portrait, on the surface. */
-.agp-pc__logo {
-  flex: none;
-}
-.agp-pc__text {
-  flex: 1 1 220px;
+/* The computer's portrait and its lines (`ac-faceline`): the first line's capitals on the portrait's top, at any width.
+   The lines take what the portrait leaves, also where they come first (no computer). */
+.agp-pc__now.ac-faceline > .agp-pc__text {
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -14972,7 +14964,8 @@ html:not([data-pointer]) .store-back:focus-visible {
   justify-content: flex-end;
   gap: var(--space-2) var(--space-3);
   max-width: calc(100vw - 2 * var(--space-4));
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  /* As the kit's toast: its icon as far from its start as its button from its end. */
+  padding: var(--space-2);
   /* Round on one line, still round-cornered when the words take two on a phone. */
   border-radius: 20px;
   background: var(--glass-solid);
