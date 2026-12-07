@@ -793,7 +793,7 @@ describe("only for long work nobody is watching (ADR 0210 addendum of 2026-12-07
     expect(push.liveActivities).toEqual([]);
     const again = await f.db.select().from(outbox).where(eq(outbox.kind, LIVE_ACTIVITY_JOB));
     expect(again.map((j) => j.payload)).toEqual([{ userId: f.owner.id }]);
-    expect((again[0]?.runAt.getTime() ?? 0) - Date.now()).toBeGreaterThan(50_000);
+    expect((again[0]?.nextAttemptAt.getTime() ?? 0) - Date.now()).toBeGreaterThan(50_000);
 
     // A minute on, still at it: it starts, the question leading.
     now = new Date(now.getTime() + 60_000);
@@ -803,7 +803,7 @@ describe("only for long work nobody is watching (ADR 0210 addendum of 2026-12-07
     expect(propsOf(push.liveActivities[0])).toMatchObject({ tone: "waiting", headline: "Iris tem uma pergunta" });
   });
 
-  test("with an app open nothing starts and \"done\" ends at once; work back while it says \"done\" updates it", async () => {
+  test('with an app open nothing starts and "done" ends at once; work back while it says "done" updates it', async () => {
     f = await setup();
     const push = createFakePushSender();
     let now = new Date();
@@ -884,7 +884,9 @@ describe("when it is computed again", () => {
     await asksAna(f.agent.id, "q1", "Qual ambiente?");
     expect(await jobs()).toEqual([{ userId: f.owner.id }]);
 
-    // The run's job finds the person behind it; someone else's run reaches nobody's phone.
+    // The run's job finds the person behind it; someone else's run reaches nobody's phone. Answered first: a request
+    // stands for its agent's work, and a request alone starts no activity.
+    await resolveNotifications({ db: f.db }, f.org.id, { groupKey: "agent_question:q1" });
     await f.db
       .update(agentRuns)
       .set({ status: "running", heartbeatAt: new Date(), startedAt: new Date(Date.now() - 2 * 60_000) })
