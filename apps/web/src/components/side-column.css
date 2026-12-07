@@ -57,6 +57,12 @@
 .side-sec__head:has(> .ac-hint) > .side-sec__toggle {
   flex: 0 1 auto;
 }
+/* The ⓘ sits on the title's line in the row's middle (not a sentence's line, the kit's default), 6 after its last
+   letter: its target reaches back over the toggle's end. */
+.side-sec__head > .ac-hint {
+  translate: none;
+  margin-inline-start: calc(-1 * var(--space-3));
+}
 /* Nothing to fold ("Usage this month"): its icon and title where a folding section's are, an unseen chevron before. */
 .side-sec__toggle--still {
   display: inline-flex;
@@ -193,8 +199,10 @@ html:not([data-pointer]) .side-row--press:focus-visible {
 /*
  * Docked beside a conversation (`SideSheet`), the column is a sheet of its own on the work's (`.shell__pages`), which
  * steps back so the two stand on the sidebar's paper 8 apart, as a file's page and its conversation do (live.css): the
- * page keeps the work sheet's shape, edge and lift (layout.css), its header over the chat only; the column has the same
- * shape. Each clips its own content. Never on a phone, where the column is a sheet over the chat.
+ * page keeps the work sheet's edge and lift (layout.css), its header over the chat only; the column has the sheet's
+ * shape. The page's cut corner moves to its bottom right, so the two cut corners face each other across the gap and the
+ * pair reads as one sheet parted. Each clips its own content. Never on a phone, where the column is a sheet over the
+ * chat.
  */
 @media (min-width: 761px) {
   .shell__work > .shell__pages:has(> .members-side) {
@@ -207,6 +215,9 @@ html:not([data-pointer]) .side-row--press:focus-visible {
   .shell__work > .shell__pages > .members-side {
     border-radius: var(--radius-section) var(--radius-section) var(--radius-section) 4px;
     box-shadow: 0 0 0 1px var(--line);
+  }
+  .shell__work > .shell__pages:has(> .members-side) > .shell__main {
+    border-radius: var(--radius-section) var(--radius-section) 4px var(--radius-section);
   }
   [data-theme="light"] .shell__work > .shell__pages:has(> .members-side) > .shell__main,
   [data-theme="light"] .shell__work > .shell__pages > .members-side {
