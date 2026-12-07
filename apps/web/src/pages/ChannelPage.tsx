@@ -243,6 +243,7 @@ import {
   SkeletonGroup,
   Spinner,
   skeletonOnScreen,
+  useScrollSides,
   type VoiceNotice,
 } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -5765,6 +5766,8 @@ function ChannelDetails({
   const [addingHere, setAdding] = useState(false);
   const adding = addingHere || (startAdding && editable);
   const [section, setSection] = useState<SettingsSection>("overview");
+  const sectionsNav = useRef<HTMLElement>(null);
+  const sectionsMore = useScrollSides(sectionsNav);
   // Who can join (ADR 0125): saved on each change once it means something (a role picked under "Departamentos").
   const [access, setAccess] = useState<ChannelAccess>(() => accessOf(channel));
   const accessKey = `${channel.visibility}:${(channel.audienceRoleIds ?? []).join(",")}`;
@@ -6087,7 +6090,12 @@ function ChannelDetails({
         {editable ? (
           // Discord's channel settings in our words (ADR 0134): a nav on the left, one section at a time.
           <div className="channel-settings">
-            <nav className="channel-settings__nav" aria-label={t("channel.settingsNav.label")}>
+            <nav
+              ref={sectionsNav}
+              className="channel-settings__nav"
+              data-more={sectionsMore}
+              aria-label={t("channel.settingsNav.label")}
+            >
               <ul>
                 {SETTINGS_SECTIONS.map((s) => (
                   <li key={s.id}>
