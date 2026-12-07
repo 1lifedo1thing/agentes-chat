@@ -4,12 +4,13 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 setupDom();
 
 import type { CalendarReminder } from "@agenteschat/client";
-import { HOUR_PX, mondayOf } from "@agenteschat/client/lib/calendar";
+import { type CalItem, HOUR_PX, mondayOf, startOfDay, viewDays } from "@agenteschat/client/lib/calendar";
 import { toYmd } from "@agenteschat/client/lib/format";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { MonthView } from "@/components/calendar/MonthView";
 import { pinFileClock } from "./clock";
 import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
-import { renderApp, screen, settle } from "./render";
+import { renderApp, renderPage, screen, settle } from "./render";
 
 pinFileClock();
 
@@ -241,6 +242,56 @@ describe("Calendário: views, moves and series", () => {
     const names = [...list.querySelectorAll(".cal-chip__title")].map((n) => n.textContent);
     expect(names.indexOf("Lembrete 1")).toBeLessThan(names.indexOf("Lembrete 7"));
     expect(names.length).toBe(rows.length + Number(/\d+/.exec(more.textContent ?? "")?.[0]));
+  });
+
+  test("Mês: +N mais opens beside its day when the month's first render already has its items", async () => {
+    // Mounted alone, nothing renders the month again: the day it opens beside must be known by the time it opens.
+    const day = startOfDay(today);
+    const items = Array.from(
+      { length: 5 },
+      (_, i): CalItem => ({
+        key: `rem-${i}`,
+        kind: "reminder",
+        source: "reminder",
+        title: `Lembrete ${i + 1}`,
+        start: at(7, i + 1),
+        end: at(7, i + 2),
+        allDay: false,
+        recurring: false,
+      }),
+    );
+    await renderPage(
+      <MonthView
+        days={viewDays("month", day)}
+        month={day.getMonth()}
+        items={items}
+        today={day}
+        now={today}
+        focusDay={day}
+        openKey={null}
+        onOpenKey={() => {}}
+        details={() => null}
+        onFocusDay={() => {}}
+      />,
+      { api: createFakeApi(seedState()), org: true },
+    );
+    const native = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function () {
+      const top = this.matches(".cal-month__cell") ? 100 : 0;
+      const height = top ? 200 : 0;
+      return { top, bottom: top + height, left: 0, right: 150, width: 150, height, x: 0, y: top } as DOMRect;
+    };
+    try {
+      const cell = document.querySelector(`.cal-month__cell[data-day="${toYmd(day)}"]`) as HTMLElement;
+      await click(within(cell).getByRole("button", { name: /^\+\d+ mais$/ }));
+      await act(() => new Promise((r) => setTimeout(r, 20)));
+      const wrapper = document.querySelector("[data-radix-popper-content-wrapper]") as HTMLElement;
+      // Past the whole day (100 to 300), under it or over it: never beside "+N mais" alone, inside the day.
+      const y = Number(/translate\([^,]+, (-?[\d.]+)px\)/.exec(wrapper.style.transform)?.[1]);
+      expect([94, 306]).toContain(y);
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = native;
+    }
   });
 
   test("Agenda: a day's reminders are rows among its events", async () => {

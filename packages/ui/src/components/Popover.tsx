@@ -56,8 +56,8 @@ export function Popover({
    */
   anchor?: boolean;
   /**
-   * The box it opens beside instead of its trigger, which still opens it: the trigger's whole calendar day, so the card
-   * opens clear of that day rather than over the part of it above or below the trigger.
+   * The box it opens beside instead of its trigger, which still opens it. Read each time the card renders: pass one ref
+   * object for good, filled by the time the card opens, not a new object each render.
    */
   placeBy?: RefObject<HTMLElement | null>;
 }) {
