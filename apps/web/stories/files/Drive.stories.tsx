@@ -29,6 +29,19 @@ const page = () => within(document.body);
 /** Everything the agents and people made, as cards. */
 export const Grid: StoryObj = screen(drive, {});
 
+/** A diagram's card before it is drawn: the thumbnail shows its code, which fades out at the card's foot. */
+export const DiagramThumbnail: StoryObj = screen(drive, {
+  keepDiagram: true,
+  play: async () => {
+    await waitFor(
+      () => expect(document.querySelector(".artifact-tile__cover .artifact-diagram--failed")).not.toBeNull(),
+      {
+        timeout: 5000,
+      },
+    );
+  },
+});
+
 /** The same files in the list, grouped. */
 export const List: StoryObj = screen(drive, {
   play: async () => {
