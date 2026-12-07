@@ -226,6 +226,9 @@ spends at most 25 second tries, so a catalog that is broken as a whole still end
 A picture on a plain page is trimmed to what is drawn, with 24 px of page around it. A story that shows a whole
 window marks any element with `data-whole-window` and is pictured as the window shows it.
 
+The app draws Chinese, Japanese and Korean in the system's own face, so the runner gets one (Noto Sans CJK, pinned
+in `catalog.yml`); `scripts/catalog/fonts.test.ts` fails when a language's own name has no font on the machine.
+
 `scripts/catalog/compare.ts` compares the hashes with main's run for the commit the pull request sits on
 (`scripts/catalog/base.ts` finds it), and the summary names that commit ("Compared with main at `<sha>`"). A run that
 could not compare says so ("Not compared", at the end of this file). A pull request says what it meant to change
