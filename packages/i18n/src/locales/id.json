@@ -21615,6 +21615,7 @@
     "state": {
       "working": "Bekerja",
       "ok": "Menunggumu",
+      "okOther": "Menunggu persetujuan",
       "answer": "Menunggu jawaban",
       "computerOffline": "Menunggu komputer",
       "plan": "Menunggu kuota paket",
