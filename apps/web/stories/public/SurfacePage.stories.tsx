@@ -17,7 +17,7 @@ const page = () => within(document.body);
 type Approval = NonNullable<SurfacePage["approval"]>;
 const PIN_SET: SurfacePage["pin"] = { set: true, lockedUntil: null, canChoose: false, resetByEmail: true };
 
-/** The action a link sent in the chat app asks to approve: deleting a key from the vault. */
+/** The action a link sent in the chat app asks to approve: deleting a key through a connected secrets manager. */
 const linked = (over: Partial<SurfacePage> = {}, approval: Partial<Approval> = {}): SurfacePage => ({
   kind: "confirm",
   expiresAt: new Date(NOW.getTime() + 3_600_000).toISOString(),
@@ -26,12 +26,12 @@ const linked = (over: Partial<SurfacePage> = {}, approval: Partial<Approval> = {
   pin: PIN_SET,
   approval: {
     id: "a-1",
-    tool: "vault_delete",
+    tool: "secrets_delete",
     params: { key: "OLD_KEY" },
-    title: "Delete the key OLD_KEY",
-    detail: "{}",
+    title: "Secrets: Delete",
+    detail: '{"key":"OLD_KEY"}',
     why: null,
-    kind: "vault_delete",
+    kind: "secrets_delete",
     titleParams: {},
     status: "pending",
     canDecide: true,

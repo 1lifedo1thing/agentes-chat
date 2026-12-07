@@ -253,6 +253,7 @@ describe("an approval's title", () => {
     expect(title({ key: "OLD_KEY" })).toBe("Apagar OLD_KEY");
     expect(title({ path: "docs/old.md" })).toBe("Apagar docs/old.md");
     expect(title({ id: "0192f0a0" })).toBe("Apagar dados");
+    expect(title({ path: "docs/\n  old.md" })).toBe("Apagar docs/ old.md");
   });
 
   test("a read that names an action reads as the read, never as doing it", () => {

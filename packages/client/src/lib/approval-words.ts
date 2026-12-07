@@ -240,7 +240,7 @@ function wordedTitle(t: TFunction, approval: TitledApproval): string | null {
   const action = approvalAction({ tool: approval.tool, scope: approval.scope ?? "" });
   if (action !== "other" && !(parts.verb && READ_VERBS.has(parts.verb))) {
     // A deletion names what goes when the call carries it plainly, so the approver knows what they let go.
-    const target = action === "delete" ? say(p.key ?? p.name ?? p.path ?? p.title).trim() : "";
+    const target = action === "delete" ? oneLine(say(p.key ?? p.name ?? p.path ?? p.title)) : "";
     return target ? t("approval.titles.deleteNamed", { target }) : t(`approval.titles.action.${action}`);
   }
   // A custom server's tool someone named on its review keeps that name (the server's title says it after the colon).
