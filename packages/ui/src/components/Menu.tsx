@@ -2,6 +2,7 @@ import { DropdownMenu } from "radix-ui";
 import { type ReactNode, useEffect, useState } from "react";
 import { cx } from "../cx";
 import { EDGE_ROOM } from "../floating";
+import { PHONE, useMatchMedia } from "../hooks/useMatchMedia";
 import { Icon, type IconName } from "../icons/Icon";
 import { Button } from "./Button";
 import { useKitWords } from "./KitWords";
@@ -209,8 +210,31 @@ export function MenuRadioGroup({
   );
 }
 
-/** An item that opens a menu of its own beside it (→, Enter or the pointer). ← goes back to the item. */
+/**
+ * An item that opens a menu of its own beside it (→, Enter or the pointer). ← goes back to the item. On a phone there
+ * is no room beside the menu on either side, so its items open under it, in the same menu.
+ */
 export function MenuSub({ icon, label, children }: { icon?: IconName; label: ReactNode; children: ReactNode }) {
+  const phone = useMatchMedia(PHONE);
+  const [open, setOpen] = useState(false);
+  if (phone)
+    return (
+      <>
+        <DropdownMenu.Item
+          className="ac-menu__item"
+          aria-expanded={open}
+          onSelect={(e) => {
+            e.preventDefault();
+            setOpen(!open);
+          }}
+        >
+          {icon && <Icon name={icon} />}
+          <span className="ac-menu__label">{label}</span>
+          <Icon name={open ? "chevronUp" : "chevronDown"} size={16} className="ac-menu__chevron" />
+        </DropdownMenu.Item>
+        {open && <DropdownMenu.Group className="ac-menu__inline">{children}</DropdownMenu.Group>}
+      </>
+    );
   return (
     <DropdownMenu.Sub>
       <DropdownMenu.SubTrigger className="ac-menu__item">

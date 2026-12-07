@@ -2802,6 +2802,13 @@ html:not([data-pointer]) .ac-menu__item:focus-visible,
   margin-left: auto;
   color: var(--faint);
 }
+/* A submenu opened in place on a phone (`MenuSub`): its rows start under the label of the row that opened them. */
+.ac-menu__inline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline-start: var(--space-6);
+}
 .ac-menu__item[aria-selected="true"],
 .ac-menu__item[data-state="checked"] {
   font-weight: 600;

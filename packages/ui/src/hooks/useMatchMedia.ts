@@ -6,6 +6,9 @@ export const TOUCH = "(pointer: coarse)";
 /** A screen whose main pointer can't rest over anything (a phone, a tablet): no hover, so no tooltip shows. */
 export const HOVERLESS = "(hover: none)";
 
+/** A phone's width: too narrow for a menu to open another beside it. */
+export const PHONE = "(max-width: 640px)";
+
 /** Whether `query` (a CSS media query) matches at this moment. */
 export const matchesNow = (query: string) =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;

@@ -31,6 +31,7 @@ import {
   MenuItem,
   MenuRadioGroup,
   MenuReactions,
+  MenuSub,
   Message,
   MessageText,
   Meter,
@@ -906,6 +907,37 @@ describe("Menu", () => {
     expect(more).toBe(1);
     expect(picked).toBe("");
     expect(body().queryByRole("menu")).toBeNull();
+  });
+
+  test("on a phone a submenu opens its items under it, in the same menu, which stays open", async () => {
+    const real = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      ...real.call(window, query),
+      matches: query === "(max-width: 640px)",
+    })) as typeof window.matchMedia;
+    try {
+      render(
+        <Menu trigger={<Button>João</Button>} label="Mais">
+          <MenuSub icon="shield" label="Cargos">
+            <MenuCheckboxItem checked onCheckedChange={() => {}}>
+              Admin
+            </MenuCheckboxItem>
+          </MenuSub>
+        </Menu>,
+      );
+      const trigger = body().getByRole("button", { name: "João" });
+      trigger.focus();
+      await act(async () => fireEvent.keyDown(trigger, { key: "Enter" }));
+      const roles = within(body().getByRole("menu")).getByRole("menuitem", { name: "Cargos" });
+      expect(roles.getAttribute("aria-expanded")).toBe("false");
+      expect(body().queryByRole("menuitemcheckbox")).toBeNull();
+      await act(async () => fireEvent.click(roles));
+      expect(body().getAllByRole("menu")).toHaveLength(1);
+      expect(roles.getAttribute("aria-expanded")).toBe("true");
+      expect(within(body().getByRole("menu")).getByRole("menuitemcheckbox").textContent).toBe("Admin");
+    } finally {
+      window.matchMedia = real;
+    }
   });
 
   test("a face on top that changes it is the first item the keys reach, named, with its glyph hidden from readers", async () => {
