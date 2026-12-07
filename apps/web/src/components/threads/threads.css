@@ -297,6 +297,84 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .thread-head__dot {
   margin-inline: var(--meta-gap);
 }
+/* The thread's own header (`ThreadHeader`), two rows: the bar (back, faces, where it lives and its state, the glyphs)
+   and the title under it, at the header's width. A phone keeps its top's safe area and the header's sides. */
+.channel__header.thread-head--rows {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding-block: 12px 14px;
+}
+@media (max-width: 760px) {
+  .channel__header.thread-head--rows {
+    padding-block: calc(env(safe-area-inset-top, 0px) + 8px) 12px;
+  }
+  /* The phone's header starts 8 in, for the back's glyph: the title starts at its words, 12 in as on the right. */
+  .thread-head--rows > .thread-title {
+    padding-inline-start: 4px;
+  }
+}
+.thread-head__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 28px;
+}
+/* Nothing beside the faces to rise to: they centre on the bar's line. */
+.thread-head__bar > .thread-head__who {
+  align-self: center;
+}
+/* Its ⋯, full screen and × stand 8 apart, as every header's glyphs: the bar's own gap is wider from the words. */
+.thread-head__bar > .ac-btn + .ac-btn {
+  margin-inline-start: calc(var(--space-2) - var(--space-3));
+}
+/* "#eng · Closed": the place shortens first, the state never. */
+.thread-head__place {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.thread-head__place > * {
+  flex: none;
+}
+.thread-head__place > .thread-head__where {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The state in words, in its colour, never a pill: closed is done, archived is put away. */
+.thread-head__state--closed {
+  color: var(--ok);
+}
+.thread-head__state--archived {
+  color: var(--faint);
+}
+/* The title under the bar, the conversation's size: two lines at most, then "…". The whole of it is the thread's
+   first message, right below. */
+.thread-head--rows > .thread-title {
+  display: block;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.thread-head--rows .thread-title__text,
+.thread-head--rows .thread-title__button {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* The title's line while the thread loads (`ChannelSkeleton`), as tall as the title's. */
+.channel__skeleton-title.thread-head__skeleton-title {
+  height: 22px;
+}
 /* A phone: the back and the actions keep the top row, and the faces, the title and its line take the row under it,
    whole. Beside the back and three actions the line had 42px at 320 and cut its replies and time. */
 @media (max-width: 760px) {
@@ -900,11 +978,6 @@ html:not([data-pointer]) .thread-line:focus-visible {
 .thread-line__who {
   display: inline-flex;
   flex: none;
-}
-/* Framed faces, agents and people one size: they barely overlap, so none is cut. Not after a person's initials, which
-   fill their tile (the kit's `.ac-avatar-stack` keeps the next face past it). */
-.thread-line__who .ac-avatar-stack > .ac-avatar:where(:not([data-kind="person"]:not(:has(img)))) + .ac-avatar {
-  margin-left: -3px;
 }
 .thread-line__state {
   display: inline-flex;
