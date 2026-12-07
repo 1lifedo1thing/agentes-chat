@@ -128,20 +128,20 @@ describe("the composer's picker: Emojis, GIFs and Figurinhas (ADR 0091)", () => 
     const has = (n: Node, role: string) =>
       n instanceof Element && (n.matches(`[role="${role}"]`) || n.querySelector(`[role="${role}"]`) !== null);
     let menuOpen = false;
-    let menuUnder: boolean | null = null;
+    const seen: { menuUnder?: boolean } = {};
     const watch = new MutationObserver((records) => {
       for (const r of records) {
         for (const n of r.removedNodes) if (has(n, "menu")) menuOpen = false;
         for (const n of r.addedNodes) {
           if (has(n, "menu")) menuOpen = true;
-          if (menuUnder === null && has(n, "dialog")) menuUnder = menuOpen;
+          if (seen.menuUnder === undefined && has(n, "dialog")) seen.menuUnder = menuOpen;
         }
       }
     });
     watch.observe(document.body, { childList: true, subtree: true });
     const dialog = await openPicker();
     watch.disconnect();
-    expect(menuUnder).toBe(false);
+    expect(seen.menuUnder).toBe(false);
     expect(dialog.contains(document.activeElement)).toBe(true);
   });
 
