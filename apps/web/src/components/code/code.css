@@ -1093,29 +1093,28 @@ html:not([data-pointer]) .code-tabs :is(.code-tabs__tab, .code-tabs__open):focus
   aspect-ratio: 1280 / 900;
 }
 /*
- * The computer dialog on a phone (computer.css, up to 720) grows its stage to what it shows, the sheet scrolling. A
- * section has the height the overview gives it: the stage keeps it, and a cover taller than it scrolls inside it.
+ * The computer dialog's layout for a phone (computer.css) grows its stage to what it shows, the sheet scrolling. A
+ * section has the height the overview gives it, at any width: the stage keeps it (these are the dialog's own values on a
+ * wide window), and a cover taller than it scrolls inside it.
  */
-@media (max-width: 720px) {
-  .code-sstage .cmp-body > .cmp-stage,
-  .code-sstage .cmp-body > .dsk,
-  .code-sstage .cmp-body .dsk-stage,
-  .code-sstage .cmp-body > .brw-ac.is-surface,
-  .code-sstage .cmp-body > .brw-ac.is-surface > .brw-ac__body {
-    flex: 1 1 0;
-    min-height: 0;
-  }
-  .code-sstage .cmp-body > .cmp-stage,
-  .code-sstage .cmp-body .dsk-stage,
-  .code-sstage .cmp-body > .brw-ac.is-surface .brw-ac__stage {
-    container-type: size;
-  }
-  .code-sstage .cmp-body .dsk-screen {
-    width: min(100cqw, 100cqh * 1280 / 900);
-  }
-  .code-sstage .cmp-body .brw-ac__page {
-    width: min(100cqw, 100cqh * 16 / 10);
-  }
+.code-sstage .cmp-body > .cmp-stage,
+.code-sstage .cmp-body > .dsk,
+.code-sstage .cmp-body .dsk-stage,
+.code-sstage .cmp-body > .brw-ac.is-surface,
+.code-sstage .cmp-body > .brw-ac.is-surface > .brw-ac__body {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.code-sstage .cmp-body > .cmp-stage,
+.code-sstage .cmp-body .dsk-stage,
+.code-sstage .cmp-body > .brw-ac.is-surface .brw-ac__stage {
+  container-type: size;
+}
+.code-sstage .cmp-body .dsk-screen {
+  width: min(100cqw, 100cqh * 1280 / 900);
+}
+.code-sstage .cmp-body .brw-ac__page {
+  width: min(100cqw, 100cqh * 16 / 10);
 }
 /*
  * A section too short for the screen's shape to leave the opening's card its words on a line or two (the shape under

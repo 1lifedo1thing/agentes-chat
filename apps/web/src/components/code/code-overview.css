@@ -278,6 +278,8 @@ html:not([data-pointer]) .code-sec__toggle[data-draggable]:focus-visible .code-s
 }
 
 /* The body: what the section shows, folded away with it (the Terminal's only hidden, its shell running). */
+/* On the panel's ground, as its header is: what it holds (a cover's words and button) stands inside it, not on the
+   panel's edge when the overview scrolls it out of view. */
 .code-sec__body {
   position: relative;
   flex: 1;
@@ -285,6 +287,7 @@ html:not([data-pointer]) .code-sec__toggle[data-draggable]:focus-visible .code-s
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: var(--pane);
 }
 .code-sec__body[hidden] {
   display: none;

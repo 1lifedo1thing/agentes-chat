@@ -108,15 +108,11 @@ export function NoComputerIcon({ choice }: { choice: NoComputer }) {
   return <ComputerIcon kind={WORKSPACE_COMPUTER_KIND} size={16} />;
 }
 
-/** Whether that computer is on, or away for our work on it: at the row's end, on its first line (`ac-captail`). */
+/** Whether that computer is on, or away for our work on it. */
 function TargetChip({ target }: { target: Extract<ComputerTarget, { kind: "machine" }> }) {
   const { org } = useOrg();
   const row = useMachines(org.id).data?.find((m) => m.id === target.machineId);
-  return (
-    <span className="ac-captail ac-captop">
-      <MachineChip online={target.online} maintenance={maintenanceOf(row)} />
-    </span>
-  );
+  return <MachineChip online={target.online} maintenance={maintenanceOf(row)} />;
 }
 
 /** The connected computer the agent uses, as its portrait: its kind and pause from the computers list. */
@@ -182,7 +178,12 @@ export function AgentComputerPanel({ agent, machineNote }: { agent: Agent; machi
             </span>
           )}
         </span>
-        {!waiting && target.kind === "machine" && <TargetChip target={target} />}
+        {/* At the row's end, on its first line. */}
+        {!waiting && target.kind === "machine" && (
+          <span className="ac-captail ac-captop">
+            <TargetChip target={target} />
+          </span>
+        )}
       </div>
       {machineNote && (
         <div className="stack-4" style={{ gap: 6 }}>
