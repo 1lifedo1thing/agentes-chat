@@ -3,7 +3,7 @@ import type { AppClient } from "@agenteschat/client/lib/app-clients";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { areasFor, FIRST_AREAS, type FirstArea } from "@agenteschat/client/lib/first-areas";
 import type { ImportCard } from "@agenteschat/client/lib/import/flow";
-import { browserTimezone, zoneWords } from "@agenteschat/client/lib/routines";
+import { browserTimezone, timezoneName } from "@agenteschat/client/lib/routines";
 import {
   Button,
   Dialog,
@@ -160,7 +160,7 @@ export function AreaStep({
           // The workspace's name, from the work e-mail, and its time zone: the name step's two answers, in one line.
           <span className="onbx__note onb-place-line">
             <span>
-              {t("onboarding.areas.place", { name: place.name, zone: zoneWords(place.zone, i18n.language) })} ·{" "}
+              {t("onboarding.areas.place", { name: place.name, zone: timezoneName(place.zone, i18n.language) })} ·{" "}
               <button type="button" className="ac-link onb__link" onClick={() => setChanging(true)}>
                 {t("onboarding.areas.change")}
               </button>
