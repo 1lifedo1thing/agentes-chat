@@ -275,8 +275,10 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
   height: 24px;
   color: var(--faint);
 }
-/* "DM com Theo · 4 respostas · há 2 min": the place may shorten, the count and time never do. */
-.thread-head__meta {
+/* "DM com Theo · 4 respostas · há 2 min", and the thread's own "#eng · Closed" (`.thread-head__place`): the place
+   may shorten, the rest never does. */
+.thread-head__meta,
+.thread-head__place {
   --meta-gap: 6px;
   display: flex;
   align-items: baseline;
@@ -284,10 +286,12 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
   min-width: 0;
   white-space: nowrap;
 }
-.thread-head__meta > * {
+.thread-head__meta > *,
+.thread-head__place > * {
   flex: none;
 }
-.thread-head__meta > .thread-head__where {
+.thread-head__meta > .thread-head__where,
+.thread-head__place > .thread-head__where {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -304,15 +308,15 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
   flex-wrap: nowrap;
   align-items: stretch;
   gap: var(--space-2);
-  padding-block: 12px 14px;
+  padding-block: var(--space-3);
 }
 @media (max-width: 760px) {
   .channel__header.thread-head--rows {
-    padding-block: calc(env(safe-area-inset-top, 0px) + 8px) 12px;
+    padding-block: calc(env(safe-area-inset-top, 0px) + var(--space-2)) var(--space-3);
   }
   /* The phone's header starts 8 in, for the back's glyph: the title starts at its words, 12 in as on the right. */
   .thread-head--rows > .thread-title {
-    padding-inline-start: 4px;
+    padding-inline-start: var(--space-1);
   }
 }
 .thread-head__bar {
@@ -330,23 +334,9 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .thread-head__bar > .ac-btn + .ac-btn {
   margin-inline-start: calc(var(--space-2) - var(--space-3));
 }
-/* "#eng · Closed": the place shortens first, the state never. */
+/* Where it lives takes the bar's room, pushing the glyphs to its end. */
 .thread-head__place {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
   flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-}
-.thread-head__place > * {
-  flex: none;
-}
-.thread-head__place > .thread-head__where {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 /* The state in words, in its colour, never a pill: closed is done, archived is put away. */
 .thread-head__state--closed {
@@ -359,7 +349,7 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
    first message, right below. */
 .thread-head--rows > .thread-title {
   display: block;
-  font-size: 16px;
+  font-size: var(--text-lg);
   line-height: 22px;
   font-weight: 600;
   letter-spacing: -0.005em;
