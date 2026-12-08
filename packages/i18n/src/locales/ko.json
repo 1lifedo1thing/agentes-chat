@@ -7854,7 +7854,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} 멤버",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "워크스페이스 소유자",
       "more": "{{count}}명 더 보기",
       "find": "사람과 에이전트 찾기"
@@ -21269,11 +21268,20 @@
     "owner": "담당자",
     "usage": "이번 달",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "최근 작업",
+    "pictureNow": "방금 업데이트됨",
+    "pictureAt": "{{time}} 업데이트됨",
     "usingBrowser": "Chrome 사용 중",
     "usingScreen": "컴퓨터 사용 중",
     "screenOff": "화면이 꺼져 있습니다",
     "screenOffHelp": "누군가 보면 화면이 켜집니다."
+  },
+  "sideColumn": {
+    "title": "세부 정보",
+    "files": "최근 파일",
+    "seeAllFiles": "모두 보기",
+    "filesEmpty": "이 대화의 파일이 여기에 표시돼요.",
+    "you": "나",
+    "resize": "열 너비"
   },
   "cliTools": {
     "read": "읽기",

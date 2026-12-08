@@ -8864,7 +8864,6 @@ export const ptBR = {
     /** The channel's members column (and its sheet on a phone). */
     column: {
       label: "Membros de #{{channel}}",
-      group: "{{name}} — {{count}}",
       ownerTitle: "Dono do workspace",
       more: "Mostrar mais {{count}}",
       find: "Buscar pessoas e agentes",
@@ -23113,11 +23112,27 @@ export const ptBR = {
     owner: "Responsável",
     usage: "Uso no mês",
     spentOf: "{{spent}} de {{limit}}",
-    tasks: "Tarefas recentes",
+    /** Under the computer's state, how fresh the picture of its screen is (a picture is never live). */
+    pictureNow: "Atualizada agora há pouco",
+    pictureAt: "Atualizada em {{time}}",
     usingBrowser: "Usando o Chrome",
     usingScreen: "Usando o computador",
     screenOff: "A tela está desligada",
     screenOffHelp: "Ela liga quando alguém assiste.",
+  },
+  /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
+  sideColumn: {
+    /** The column's header, over its sections: a DM's details or a channel's files and members. */
+    title: "Detalhes",
+    files: "Arquivos recentes",
+    /** Opens the Drive on this conversation's files. */
+    seeAllFiles: "Ver todos",
+    /** Only when the files are the column's one section and there are none yet. */
+    filesEmpty: "Os arquivos desta conversa aparecem aqui.",
+    /** Who changed a file last, when it was the viewer: "Você · 2 h". */
+    you: "Você",
+    /** The handle on the column's left edge, for a screen reader. */
+    resize: "Largura da coluna",
   },
   /** A coding agent's own tool calls in a code session, one line each as in a terminal: "Read src/app.ts". */
   cliTools: {

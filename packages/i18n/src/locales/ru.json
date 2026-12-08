@@ -8712,7 +8712,6 @@
   "members": {
     "column": {
       "label": "Участники #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Владелец рабочего пространства",
       "more": "Показать ещё {{count}}",
       "find": "Найти людей и агентов"
@@ -23280,11 +23279,20 @@
     "owner": "Ответственный",
     "usage": "В этом месяце",
     "spentOf": "{{spent}} из {{limit}}",
-    "tasks": "Недавние задачи",
+    "pictureNow": "Обновлено только что",
+    "pictureAt": "Обновлено {{time}}",
     "usingBrowser": "Использует Chrome",
     "usingScreen": "Использует компьютер",
     "screenOff": "Экран выключен",
     "screenOffHelp": "Он включается, когда кто-то смотрит."
+  },
+  "sideColumn": {
+    "title": "Подробности",
+    "files": "Недавние файлы",
+    "seeAllFiles": "Показать все",
+    "filesEmpty": "Файлы из этого разговора появятся здесь.",
+    "you": "Вы",
+    "resize": "Ширина колонки"
   },
   "cliTools": {
     "read": "Прочитал",

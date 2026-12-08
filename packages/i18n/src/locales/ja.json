@@ -7857,7 +7857,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} のメンバー",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "ワークスペースのオーナー",
       "more": "さらに {{count}} 件表示",
       "find": "人とエージェントを検索"
@@ -21277,11 +21276,20 @@
     "owner": "担当者",
     "usage": "今月",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "最近のタスク",
+    "pictureNow": "たった今更新",
+    "pictureAt": "{{time}} に更新",
     "usingBrowser": "Chrome を使用中",
     "usingScreen": "コンピューターを使用中",
     "screenOff": "画面はオフです",
     "screenOffHelp": "誰かが見ると画面がオンになります。"
+  },
+  "sideColumn": {
+    "title": "詳細",
+    "files": "最近のファイル",
+    "seeAllFiles": "すべて見る",
+    "filesEmpty": "この会話のファイルがここに表示されます。",
+    "you": "あなた",
+    "resize": "列の幅"
   },
   "cliTools": {
     "read": "読み取り",

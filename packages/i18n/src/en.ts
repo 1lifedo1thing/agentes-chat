@@ -8984,7 +8984,6 @@ export const en = {
     /** The channel's members column (and its sheet on a phone). */
     column: {
       label: "Members of #{{channel}}",
-      group: "{{name}} — {{count}}",
       ownerTitle: "Workspace owner",
       more: "Show {{count}} more",
       find: "Find people and agents",
@@ -23385,11 +23384,27 @@ export const en = {
     owner: "Owner",
     usage: "This month",
     spentOf: "{{spent}} of {{limit}}",
-    tasks: "Recent tasks",
+    /** Under the computer's state, how fresh the picture of its screen is (a picture is never live). */
+    pictureNow: "Updated just now",
+    pictureAt: "Updated {{time}}",
     usingBrowser: "Using Chrome",
     usingScreen: "Using the computer",
     screenOff: "The screen is off",
     screenOffHelp: "It turns on when someone watches.",
+  },
+  /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
+  sideColumn: {
+    /** The column's header, over its sections: a DM's details or a channel's files and members. */
+    title: "Details",
+    files: "Recent files",
+    /** Opens the Drive on this conversation's files. */
+    seeAllFiles: "See all",
+    /** Only when the files are the column's one section and there are none yet. */
+    filesEmpty: "Files from this conversation show up here.",
+    /** Who changed a file last, when it was the viewer: "You · 2h ago". */
+    you: "You",
+    /** The handle on the column's left edge, for a screen reader. */
+    resize: "Column width",
   },
   /**
    * A coding agent's own tool calls in a code session, one quiet line each as in a terminal: the verb, then what it

@@ -8126,7 +8126,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} üyeleri",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Çalışma alanının sahibi",
       "more": "{{count}} tane daha göster",
       "find": "Kişi ve ajan ara"
@@ -21898,11 +21897,20 @@
     "owner": "Sorumlu",
     "usage": "Bu ay",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "Son görevler",
+    "pictureNow": "Az önce güncellendi",
+    "pictureAt": "{{time}} güncellendi",
     "usingBrowser": "Chrome kullanıyor",
     "usingScreen": "Bilgisayarı kullanıyor",
     "screenOff": "Ekran kapalı",
     "screenOffHelp": "Biri izleyince açılır."
+  },
+  "sideColumn": {
+    "title": "Ayrıntılar",
+    "files": "Son dosyalar",
+    "seeAllFiles": "Tümünü gör",
+    "filesEmpty": "Bu sohbetin dosyaları burada görünür.",
+    "you": "Siz",
+    "resize": "Sütun genişliği"
   },
   "cliTools": {
     "read": "Okudu",

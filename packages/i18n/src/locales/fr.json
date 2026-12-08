@@ -8467,7 +8467,6 @@
   "members": {
     "column": {
       "label": "Membres de #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Propriétaire du workspace",
       "more": "Afficher {{count}} de plus",
       "find": "Chercher des personnes et des agents"
@@ -22734,11 +22733,20 @@
     "owner": "Responsable",
     "usage": "Ce mois-ci",
     "spentOf": "{{spent}} sur {{limit}}",
-    "tasks": "Tâches récentes",
+    "pictureNow": "Mise à jour à l'instant",
+    "pictureAt": "Mise à jour {{time}}",
     "usingBrowser": "Utilise Chrome",
     "usingScreen": "Utilise l’ordinateur",
     "screenOff": "L’écran est éteint",
     "screenOffHelp": "Il s’allume quand quelqu’un regarde."
+  },
+  "sideColumn": {
+    "title": "Détails",
+    "files": "Fichiers récents",
+    "seeAllFiles": "Tout voir",
+    "filesEmpty": "Les fichiers de cette conversation apparaissent ici.",
+    "you": "Vous",
+    "resize": "Largeur de la colonne"
   },
   "cliTools": {
     "read": "A lu",
