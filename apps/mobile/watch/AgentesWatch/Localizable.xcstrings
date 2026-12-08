@@ -32,16 +32,6 @@
         }
       }
     },
-    "All caught up": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tudo em dia"
-          }
-        }
-      }
-    },
     "Already decided": {
       "localizations": {
         "pt-BR": {
@@ -162,6 +152,16 @@
         }
       }
     },
+    "Free right now": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livre agora"
+          }
+        }
+      }
+    },
     "Hold to approve": {
       "localizations": {
         "pt-BR": {
@@ -202,12 +202,12 @@
         }
       }
     },
-    "Nobody working now": {
+    "No agents yet": {
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ninguém trabalhando agora"
+            "value": "Nenhum agente ainda"
           }
         }
       }
@@ -438,16 +438,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trabalhando nisso…"
-          }
-        }
-      }
-    },
-    "working": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "trabalhando"
           }
         }
       }

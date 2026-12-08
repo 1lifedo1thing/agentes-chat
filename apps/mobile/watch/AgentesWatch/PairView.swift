@@ -31,7 +31,7 @@ struct PairView: View {
         }
         .disabled(asked)
       }
-      .padding(.horizontal, 6)
+      .padding(.horizontal, Brand.edge)
     }
     .containerBackground(for: .navigation) {
       PixelSky(tones: Palette.night, reach: 0.7, stars: true)

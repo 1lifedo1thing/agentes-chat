@@ -70,7 +70,7 @@ struct AgentView: View {
           .tint(Palette.action(look.color).color)
         }
       }
-      .padding(.horizontal, 4)
+      .padding(.horizontal, Brand.edge)
     }
     .containerBackground(for: .navigation) {
       PixelSky(tones: Palette.glow(look.color), reach: 0.55)

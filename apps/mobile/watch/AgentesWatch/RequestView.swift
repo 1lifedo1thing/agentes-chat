@@ -65,7 +65,7 @@ struct RequestView: View {
               .foregroundStyle(Palette.waiting)
             }
           }
-          .padding(.horizontal, 4)
+          .padding(.horizontal, Brand.edge)
         }
         .overlay {
           if let burstAt { PixelBurst(color: item.look.color, start: burstAt) }

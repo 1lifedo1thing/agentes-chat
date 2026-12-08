@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The app's pages, one under the other (the Digital Crown moves between them): now (the night sky with the agents at
-/// work standing on its horizon, how many work and the first thing waiting on you), what waits on you, the work under
-/// way, and who you can talk to. Each page carries its own backdrop, which the system blends as the pages turn.
+/// The app's pages, one under the other (the Digital Crown moves between them): the agents, one at a time and big,
+/// each saying in a balloon what it is up to (swipe sideways for the next); what waits on you; the work under way; and
+/// who you can talk to. Each page carries its own backdrop, which the system blends as the pages turn.
 struct NowView: View {
   @Environment(WatchStore.self) private var store
   @State private var page = 0
@@ -35,71 +35,239 @@ struct NowView: View {
   }
 }
 
-/// The first page: the agents at work on the night sky's horizon, in their auras; the count; what waits on you first.
+/// An agent on the first page, with what it waits on you for or is doing, if anything.
+struct Standing: Identifiable, Equatable {
+  var id: String
+  var name: String
+  var look: AgentLook
+  var role: String
+  var agent: WatchAgent?
+  var item: WatchItem?
+
+  var working: Bool { item?.kind == "working" || (agent?.working ?? false) }
+
+  /// A tap on its balloon: the request it waits on you for, or the agent.
+  var route: Route {
+    if let item, item.isRequest { return .request(item.id) }
+    return .agent(id)
+  }
+}
+
+extension WatchSnapshot {
+  /// Everyone on the first page, in the order they come: who waits on you, then who is at work, then the rest of the
+  /// team.
+  var standing: [Standing] {
+    var seen = Set<String>()
+    var out: [Standing] = []
+    for item in waiting + working where seen.insert(item.agentId).inserted {
+      let agent = team.first { $0.id == item.agentId }
+      out.append(
+        Standing(
+          id: item.agentId, name: item.agentName, look: item.look, role: agent?.role ?? "", agent: agent, item: item))
+    }
+    for agent in team where seen.insert(agent.id).inserted {
+      out.append(Standing(id: agent.id, name: agent.name, look: agent.look, role: agent.role, agent: agent, item: nil))
+    }
+    return out
+  }
+}
+
+/// The first page: one agent at a time, big, in its aura while at work, saying in a balloon what it waits on you for
+/// or is doing; its neighbors wait small at the sides, and a swipe brings the next one to the middle. The sky takes
+/// the color of the agent in the middle, and the microphone talks to it.
 private struct HeroPage: View {
   @Environment(WatchStore.self) private var store
+  @State private var focus: String? = {
+    #if DEBUG
+      return Demo.focus
+    #else
+      return nil
+    #endif
+  }()
 
   var body: some View {
-    let snapshot = store.snapshot
-    let working = snapshot.working
-    let waiting = snapshot.waiting
-    VStack(spacing: 6) {
+    let all = store.snapshot.standing
+    let current = all.first { $0.id == focus } ?? all.first
+    VStack(spacing: 2) {
       Spacer(minLength: 0)
-      Horizon(working: working, team: snapshot.team)
-      if working.isEmpty {
-        Text(waiting.isEmpty ? "All caught up" : "Nobody working now")
+      if let current {
+        ZStack(alignment: .bottom) {
+          Balloon(standing: current)
+            .id(current.id)
+            .transition(
+              .asymmetric(
+                insertion: .scale(scale: 0.82, anchor: .bottom).combined(with: .opacity),
+                removal: .opacity))
+        }
+        .padding(.horizontal, Brand.edge)
+        FaceStrip(all: all, current: current.id, focus: $focus)
+        Text(current.name)
           .font(Brand.name)
           .foregroundStyle(.white)
+          .lineLimit(1)
+          .contentTransition(.opacity)
+          .padding(.horizontal, Brand.edge)
       } else {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-          Text("\(working.count)")
-            .font(Brand.count(38))
-            .foregroundStyle(.white)
-            .contentTransition(.numericText())
-          Text("working")
-            .font(Brand.name)
-            .foregroundStyle(.white.opacity(0.75))
-        }
-        .accessibilityElement(children: .combine)
+        Text("No agents yet")
+          .font(Brand.name)
+          .foregroundStyle(.white)
       }
-      if let first = waiting.first {
-        NavigationLink(value: Route.request(first.id)) {
-          HStack(spacing: 8) {
-            AgentFaceView(look: first.look, size: 22, framed: true, seed: AgentEngine.seed(first.agentId))
-            Text(askWords(first))
-              .font(Brand.line)
-              .foregroundStyle(Palette.waiting)
-              .lineLimit(2)
-              .fixedSize(horizontal: false, vertical: true)
-              .frame(maxWidth: .infinity, alignment: .leading)
-            if waiting.count > 1 {
-              Text("+\(waiting.count - 1)")
-                .font(Brand.small)
-                .foregroundStyle(.secondary)
-            }
-          }
-          .padding(.horizontal, 10)
-          .padding(.vertical, 8)
-          .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.card.opacity(0.92)))
-        }
-        .buttonStyle(.plain)
-      } else if !store.reachable {
+      if !store.reachable {
         Text("Can't reach the server")
           .font(Brand.small)
           .foregroundStyle(.secondary)
       }
+      Spacer(minLength: 0)
     }
-    .padding(.bottom, 4)
+    .animation(.snappy(duration: 0.3), value: current?.id)
+    .sensoryFeedback(.selection, trigger: current?.id)
     .containerBackground(for: .tabView) {
-      PixelSky(tones: Palette.night, reach: 0.78, stars: true)
+      HeroSky(color: current?.look.color)
     }
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
-        NavigationLink(value: Route.talkPicker) {
-          Image(systemName: "mic.fill")
+        if let agent = current?.agent {
+          NavigationLink(value: Route.talk(agent.id)) {
+            Image(systemName: "mic.fill")
+          }
+          .accessibilityLabel(Text("Talk to \(agent.name)"))
+        } else {
+          NavigationLink(value: Route.talkPicker) {
+            Image(systemName: "mic.fill")
+          }
+          .accessibilityLabel(Text("Talk to an agent"))
         }
-        .accessibilityLabel(Text("Talk to an agent"))
       }
+    }
+  }
+}
+
+/// The first page's sky: the glow of the agent in the middle, with stars, blending into the next agent's as you swipe.
+private struct HeroSky: View {
+  var color: String?
+
+  var body: some View {
+    ZStack {
+      PixelSky(tones: color.map { Palette.glow($0) } ?? Palette.night, reach: 0.55, stars: true)
+        .id(color ?? "")
+        .transition(.opacity)
+    }
+    .animation(.easeInOut(duration: 0.45), value: color)
+  }
+}
+
+/// What the agent in the middle says: what it waits on you for (and where), what it is doing (and for how long), or
+/// that it is free. A tap opens the request, or the agent.
+private struct Balloon: View {
+  var standing: Standing
+
+  var body: some View {
+    NavigationLink(value: standing.route) {
+      VStack(spacing: -1) {
+        VStack(alignment: .leading, spacing: 3) {
+          words
+            .font(Brand.line)
+            .foregroundStyle(.white)
+            .lineLimit(3)
+            .fixedSize(horizontal: false, vertical: true)
+          if let item = standing.item {
+            ItemState(item: item)
+          } else if !standing.role.isEmpty {
+            Text(standing.role)
+              .font(Brand.small)
+              .foregroundStyle(.secondary)
+              .lineLimit(1)
+          }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Palette.card))
+        BalloonTail()
+          .fill(Palette.card)
+          .frame(width: 14, height: 7)
+      }
+    }
+    .buttonStyle(.plain)
+  }
+
+  private var words: Text {
+    if let item = standing.item {
+      return Text(item.approval?.title ?? item.line)
+    }
+    if let line = standing.agent?.line, !line.isEmpty { return Text(line) }
+    return Text("Free right now")
+  }
+}
+
+/// The balloon's point, toward the face under it.
+private struct BalloonTail: Shape {
+  func path(in rect: CGRect) -> Path {
+    var p = Path()
+    p.move(to: CGPoint(x: rect.minX, y: rect.minY))
+    p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+    p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+    p.closeSubpath()
+    return p
+  }
+}
+
+/// The agents' faces side by side, the one in the middle big and the others shrinking toward the edges; a swipe snaps
+/// the next one to the middle, a tap on a side one brings it there, and a tap on the middle one opens it.
+private struct FaceStrip: View {
+  @Environment(WatchStore.self) private var store
+  var all: [Standing]
+  var current: String
+  @Binding var focus: String?
+
+  var body: some View {
+    GeometryReader { geo in
+      let cell = geo.size.width / 3
+      let side = min(cell - 8, 60)
+      ScrollView(.horizontal) {
+        LazyHStack(spacing: 0) {
+          ForEach(all) { standing in
+            face(standing, side: side)
+              .frame(width: cell, height: geo.size.height)
+              .visualEffect { content, proxy in
+                let frame = proxy.frame(in: .scrollView(axis: .horizontal))
+                let width = proxy.bounds(of: .scrollView(axis: .horizontal))?.width ?? frame.width * 3
+                let away = min(1, abs(frame.midX - width / 2) / max(frame.width, 1))
+                return content.scaleEffect(1 - 0.44 * away).opacity(1 - 0.5 * away)
+              }
+              .id(standing.id)
+          }
+        }
+        .scrollTargetLayout()
+      }
+      .contentMargins(.horizontal, cell, for: .scrollContent)
+      .scrollTargetBehavior(.viewAligned)
+      .scrollPosition(id: $focus, anchor: .center)
+      .scrollIndicators(.hidden)
+      .scrollClipDisabled()
+    }
+    .frame(height: 74)
+  }
+
+  @ViewBuilder
+  private func face(_ standing: Standing, side: CGFloat) -> some View {
+    let seed = AgentEngine.seed(standing.id)
+    let drawn = AgentFaceView(
+      look: standing.look, size: side, mode: standing.working ? .run : standing.item != nil ? .think : .idle,
+      seed: seed, formingSince: store.formingSince("hero:\(standing.id)")
+    )
+    .aura(standing.working, color: standing.look.color, side: side, phase: seed)
+    if standing.id == current {
+      NavigationLink(value: Route.agent(standing.id)) { drawn }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(standing.name))
+    } else {
+      Button {
+        withAnimation(.snappy) { focus = standing.id }
+      } label: {
+        drawn
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(Text(standing.name))
     }
   }
 }
@@ -110,47 +278,6 @@ func askWords(_ item: WatchItem) -> LocalizedStringKey {
   case "approval": return "\(item.agentName) asks for approval"
   case "question": return "\(item.agentName) asks you something"
   default: return "\(item.agentName) needs a secret"
-  }
-}
-
-/// The agents at work standing on the horizon, in their auras (at most three; the rest counted). With nobody at work,
-/// the team's first few, idle, looking around.
-private struct Horizon: View {
-  @Environment(WatchStore.self) private var store
-  var working: [WatchItem]
-  var team: [WatchAgent]
-
-  private struct Standing: Identifiable {
-    var id: String
-    var look: AgentLook
-    var working: Bool
-  }
-
-  var body: some View {
-    let standing: [Standing] =
-      working.isEmpty
-      ? team.prefix(3).map { Standing(id: $0.id, look: $0.look, working: false) }
-      : working.prefix(3).map { Standing(id: $0.agentId, look: $0.look, working: true) }
-    let side: CGFloat = standing.count <= 1 ? 52 : standing.count == 2 ? 44 : 38
-    HStack(alignment: .bottom, spacing: 16) {
-      ForEach(standing) { agent in
-        NavigationLink(value: Route.agent(agent.id)) {
-          AgentFaceView(
-            look: agent.look, size: side, mode: agent.working ? .run : .idle, seed: AgentEngine.seed(agent.id),
-            formingSince: store.formingSince("hero:\(agent.id)")
-          )
-          .aura(agent.working, color: agent.look.color, side: side, phase: AgentEngine.seed(agent.id))
-        }
-        .buttonStyle(.plain)
-      }
-      if working.count > 3 {
-        Text("+\(working.count - 3)")
-          .font(Brand.name)
-          .foregroundStyle(.white.opacity(0.7))
-          .padding(.bottom, 4)
-      }
-    }
-    .frame(height: 60, alignment: .bottom)
   }
 }
 
@@ -168,7 +295,7 @@ private struct ItemsPage: View {
           .buttonStyle(.plain)
         }
       }
-      .padding(.horizontal, 2)
+      .padding(.horizontal, Brand.edge)
     }
     .containerBackground(for: .tabView) {
       PixelSky(tones: Palette.glow(items.first?.look.color ?? "sky"), reach: 0.38)
@@ -176,32 +303,31 @@ private struct ItemsPage: View {
   }
 }
 
-/// One request or work: the agent's face (in its aura while at work), its name, its line, and when or where.
+/// One request or work, laid out like a notification: the agent's face (in its aura while at work) and name on top,
+/// its line under them across the whole card, and what it waits for or how long it has been going, and where.
 struct ItemRow: View {
   var item: WatchItem
 
   var body: some View {
     let seed = AgentEngine.seed(item.agentId)
-    HStack(alignment: .top, spacing: 10) {
-      AgentFaceView(
-        look: item.look, size: 30, mode: item.kind == "working" ? .run : .idle, framed: true,
-        live: item.kind == "working", seed: seed
-      )
-      .aura(item.kind == "working", color: item.look.color, side: 30, phase: seed)
-      .padding(.top, 2)
-      VStack(alignment: .leading, spacing: 2) {
+    let working = item.kind == "working"
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(spacing: 8) {
+        AgentFaceView(look: item.look, size: 22, mode: working ? .run : .idle, framed: true, live: working, seed: seed)
+          .aura(working, color: item.look.color, side: 22, phase: seed)
         Text(item.agentName)
           .font(Brand.name)
           .lineLimit(1)
-        Text(item.line)
-          .font(Brand.line)
-          .foregroundStyle(.secondary)
-          .lineLimit(3)
-        ItemState(item: item)
       }
-      Spacer(minLength: 0)
+      Text(item.line)
+        .font(Brand.line)
+        .foregroundStyle(.white.opacity(0.86))
+        .lineLimit(3)
+        .fixedSize(horizontal: false, vertical: true)
+      ItemState(item: item)
     }
-    .padding(10)
+    .padding(.horizontal, 12)
+    .padding(.vertical, 10)
     .frame(maxWidth: .infinity, alignment: .leading)
     .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.card))
     .accessibilityElement(children: .combine)
@@ -255,6 +381,7 @@ private struct TeamPage: View {
   var body: some View {
     ScrollView {
       TeamGrid(team: store.snapshot.team)
+        .padding(.horizontal, Brand.edge)
     }
     .containerBackground(for: .tabView) {
       PixelSky(tones: Palette.night, reach: 0.4)
@@ -301,6 +428,7 @@ struct TalkPicker: View {
   var body: some View {
     ScrollView {
       TeamGrid(team: store.snapshot.team)
+        .padding(.horizontal, Brand.edge)
     }
     .navigationTitle(Text("Talk to"))
     .containerBackground(for: .navigation) {

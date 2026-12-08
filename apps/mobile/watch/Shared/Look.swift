@@ -220,4 +220,8 @@ enum Brand {
   static let body = Font.system(size: 15)
   static let line = Font.system(size: 13)
   static let small = Font.system(size: 12)
+
+  /// How far a screen's content keeps from the display's sides: in line with the back button, and clear of the page
+  /// indicator on the right.
+  static let edge: CGFloat = 10
 }

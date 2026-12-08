@@ -34,7 +34,7 @@ struct TalkView: View {
               .padding(.top, 2)
           }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Brand.edge)
       }
       .onChange(of: talk.reply) { _, _ in
         withAnimation(.snappy) { scroller.scrollTo("answer", anchor: .top) }

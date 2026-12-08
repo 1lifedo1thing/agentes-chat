@@ -2,8 +2,8 @@
   import Foundation
 
   /// Sample data for screenshots in a debug build (the CI's watch pictures): launched with `-demo <scene>`, the app
-  /// shows invented agents and requests and never reaches a server. Scenes: now (default), waiting, working, team,
-  /// request, holding, approved, agent, talk, thinking, pair, empty.
+  /// shows invented agents and requests and never reaches a server. Scenes: now (default), swiped, waiting, working,
+  /// team, request, holding, approved, agent, talk, thinking, pair, empty.
   enum Demo {
     static var scene: String? {
       let s = UserDefaults.standard.string(forKey: "demo")
@@ -19,6 +19,9 @@
       default: return nil
       }
     }
+
+    /// The agent in the middle of the first page.
+    static var focus: String? { scene == "swiped" ? iris : nil }
 
     /// The screens pushed over the first one.
     static var path: [Route] {
