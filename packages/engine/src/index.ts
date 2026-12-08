@@ -74,6 +74,10 @@ export * from "./chat-prefs";
 export * from "./chat-tools";
 export * from "./claude-auth-policy";
 export * from "./cli-fetch";
+export * from "./code-session-devices";
+export * from "./code-session-events";
+export * from "./code-session-terminals";
+export * from "./code-session-write";
 export * from "./code-sessions";
 export * from "./code-suggestions";
 export * from "./codes";
@@ -222,7 +226,14 @@ export * from "./key-line";
 export * from "./kpis";
 export * from "./limits";
 export * from "./link-preview-scope";
-export * from "./link-previews";
+export {
+  createLinkPreviews,
+  LINK_PREVIEW_LIMITS,
+  type LinkPreview,
+  type LinkPreviewDeps,
+  type LinkPreviews,
+  linkPreviewKey,
+} from "./link-previews";
 export * from "./live";
 export * from "./live-activity";
 export * from "./live-activity-channels";
@@ -380,6 +391,7 @@ export * from "./settings-proposals";
 export * from "./setup-checklist";
 export * from "./setup-tools";
 export * from "./sidebar-items";
+export { createSiteIcons, SITE_ICON_LIMITS, type SiteIcons } from "./site-icons";
 export * from "./skill-library";
 export * from "./skill-tools";
 export * from "./skill-updates";
@@ -446,6 +458,7 @@ export * from "./waiting";
 export * from "./waitlist";
 export * from "./wake-intent";
 export * from "./wallpaper-photos";
+export * from "./watch";
 export * from "./web-push";
 export * from "./web-tools";
 export * from "./webhooks";
