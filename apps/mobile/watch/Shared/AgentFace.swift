@@ -7,7 +7,7 @@ import SwiftUI
 
 enum EyeKind { case pill, arc, lid, cup, spiral, heart, star, cross, ring, slant }
 
-enum Expression: String, CaseIterable {
+enum FaceExpression: String, CaseIterable {
   case closed, happy, dizzy, heart, star, cross, surprised, angry, wink
 }
 
@@ -26,7 +26,7 @@ struct Pose {
   var look: (Double, Double) = (0, 0)
   var turn: (Double, Double) = (0, 0)
   var squash = 0.0
-  var expression: Expression? = nil
+  var expression: FaceExpression? = nil
 }
 
 /// How a face moves: idle (looks around, now and then happy or a wink), at work (eyes as dashes, words arriving),
@@ -53,7 +53,7 @@ enum AgentEngine {
     "sleepy": Eye(w: 0.13, h: 0.07, cy: 0.52, kind: .lid),
   ]
   private static let writingEye = Eye(w: 0.15, h: 0.065, cy: 0.52)
-  private static let expressions: [Expression: (Eye, Eye?)] = [
+  private static let expressions: [FaceExpression: (Eye, Eye?)] = [
     .closed: (Eye(w: 0.17, h: 0.08, cy: 0.5, kind: .cup), nil),
     .happy: (Eye(w: 0.17, h: 0.1, cy: 0.45, kind: .arc), nil),
     .dizzy: (Eye(w: 0.23, h: 0.23, cy: 0.465, kind: .spiral), nil),
@@ -156,7 +156,7 @@ enum AgentEngine {
   }
 
   /// An agent's idle life at `t` seconds (`idlePose`).
-  static func idle(_ t: Double, seed: Double, active: Bool = false, expressions list: [Expression] = [], every: Double = 6.5) -> Pose {
+  static func idle(_ t: Double, seed: Double, active: Bool = false, expressions list: [FaceExpression] = [], every: Double = 6.5) -> Pose {
     let period = active ? 1.2 : 2.6
     let at = t / period + seed * 3.1
     let i = floor(at)
@@ -351,9 +351,10 @@ enum AgentEngine {
         p.addLine(to: CGPoint(x: ex + lw / 2, y: ey + h - lw / 2))
         ctx.stroke(p, with: .color(color), style: stroke)
       case .ring:
-        ctx.stroke(
-          Path(ellipseIn: CGRect(x: cx - max(0.5, w / 2 - lw / 2), y: cy - max(0.5, h / 2 - lw / 2), width: 2 * max(0.5, w / 2 - lw / 2), height: 2 * max(0.5, h / 2 - lw / 2))),
-          with: .color(color), style: stroke)
+        let rx: Double = max(0.5, w / 2 - lw / 2)
+        let ry: Double = max(0.5, h / 2 - lw / 2)
+        let box = CGRect(x: cx - rx, y: cy - ry, width: 2 * rx, height: 2 * ry)
+        ctx.stroke(Path(ellipseIn: box), with: .color(color), style: stroke)
       case .slant:
         let inner = e.side == 0 ? ex + w : ex
         let outer = e.side == 0 ? ex : ex + w

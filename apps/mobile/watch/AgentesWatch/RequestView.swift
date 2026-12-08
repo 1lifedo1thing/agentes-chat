@@ -171,7 +171,7 @@ struct HoldToApprove: View {
     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     .scaleEffect(progress > 0 && !done ? 0.97 : 1)
     .contentShape(Rectangle())
-    .onLongPressGesture(minimumDuration: duration, maximumDistance: 24) {
+    .onLongPressGesture(minimumDuration: duration) {
       guard !done else { return }
       done = true
       withAnimation(.snappy(duration: 0.2)) { progress = 1 }
