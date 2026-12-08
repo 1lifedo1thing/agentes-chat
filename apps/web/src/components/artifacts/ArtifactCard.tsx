@@ -695,7 +695,7 @@ function FileCover({ content }: { content: ArtifactFileContent }) {
   );
 }
 
-/** An HTML file's cover: its page drawn small once its text is here; its type if it can't be read. */
+/** An HTML file's cover: its page drawn small, not run, once its text is here; its type if it can't be read. */
 function FilePageCover({
   content,
   artifactId,
@@ -711,7 +711,15 @@ function FilePageCover({
   const { html, failed } = usePageText(content, artifactId, version, true);
   if (failed) return <TypeCover content={content} />;
   if (html === null) return null;
-  return <PageThumbnail html={html} label={t("artifacts.htmlPreview")} title={t("artifacts.htmlFrame", { title })} />;
+  // Drawn with its scripts off: a file's code (an upload, an e-mail's attachment) runs only once someone opens it.
+  return (
+    <PageThumbnail
+      html={html}
+      label={t("artifacts.htmlPreview")}
+      title={t("artifacts.htmlFrame", { title })}
+      scripts={false}
+    />
+  );
 }
 
 /** No preview: the type's icon and its extension, quiet in the middle. */
@@ -727,7 +735,18 @@ function TypeCover({ content }: { content: ArtifactFileContent }) {
 
 /** The page drawn at `PAGE_WIDTH` and scaled to the tile's width. */
 const PAGE_WIDTH = 1000;
-function PageThumbnail({ html, label, title }: { html: string; label: string; title: string }) {
+function PageThumbnail({
+  html,
+  label,
+  title,
+  scripts = true,
+}: {
+  html: string;
+  label: string;
+  title: string;
+  /** Off for an HTML file: drawn, nothing in it run (`HtmlFrame`). */
+  scripts?: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.25);
   useEffect(() => {
@@ -749,7 +768,7 @@ function PageThumbnail({ html, label, title }: { html: string; label: string; ti
       aria-label={label}
       style={{ "--page-scale": scale } as CSSProperties}
     >
-      <HtmlFrame html={html} title={title} className="artifact-tile__page-frame" thumbnail />
+      <HtmlFrame html={html} title={title} className="artifact-tile__page-frame" thumbnail scripts={scripts} />
     </div>
   );
 }

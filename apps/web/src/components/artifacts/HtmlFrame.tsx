@@ -82,19 +82,25 @@ export function HtmlFrame({
   title,
   className,
   thumbnail = false,
+  scripts = true,
 }: {
   html: string;
   title: string;
   className?: string;
   /** A small non-interactive picture of the page (message cards): no notes, no scrollbar, out of the tab order. */
   thumbnail?: boolean;
+  /**
+   * Off: the page is drawn and nothing in it runs (sandbox with no flags), for an HTML file's card, whose code runs
+   * only once someone opens it (ADR 0025 §3). Such a page never says it started, so it is taken as started.
+   */
+  scripts?: boolean;
 }) {
   const { t } = useTranslation();
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const page = useMemo(() => withShim(html), [html]);
-  const { url, failed } = usePageUrl(page, ready);
+  const { url, failed } = usePageUrl(page, ready || !scripts);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new page starts over
   useEffect(() => {
@@ -119,7 +125,7 @@ export function HtmlFrame({
       className={className ?? "artifact-html"}
       src={url}
       title={title}
-      sandbox={HTML_SANDBOX}
+      sandbox={scripts ? HTML_SANDBOX : ""}
       referrerPolicy="no-referrer"
       tabIndex={thumbnail ? -1 : undefined}
       aria-hidden={thumbnail || undefined}
