@@ -30,5 +30,5 @@ export function useKindWord() {
 }
 
 const styles = StyleSheet.create({
-  tag: { flexDirection: "row", alignItems: "center", gap: 3, flexShrink: 0 },
+  tag: { flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 0 },
 });

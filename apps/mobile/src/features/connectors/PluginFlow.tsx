@@ -258,6 +258,7 @@ function Bolded({ text }: { text: string }) {
     <>
       {boldParts(text).map((part, i) =>
         part.bold ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one fixed sentence, in order
           <Text key={i} variant="small" style={styles.bold}>
             {part.text}
           </Text>
@@ -936,8 +937,8 @@ const ICONS: Record<"paid" | "unofficial", IconName> = { paid: "wallet", unoffic
 export const noticeIcon = (notice: "paid" | "unofficial") => ICONS[notice];
 
 const styles = StyleSheet.create({
-  body: { gap: 14 },
-  stack: { gap: 14, alignItems: "stretch" },
+  body: { gap: 16 },
+  stack: { gap: 16, alignItems: "stretch" },
   spinning: { minHeight: 160, alignItems: "center", justifyContent: "center" },
   grow: { flex: 1, minWidth: 0 },
   bold: { fontWeight: "600" },
@@ -945,28 +946,28 @@ const styles = StyleSheet.create({
   face: { alignSelf: "center", width: FACE, height: FACE, marginVertical: 8 },
   faceMark: { position: "absolute", right: -8, bottom: -8, borderWidth: 2 },
   steps: { gap: 8 },
-  dashes: { flexDirection: "row", gap: 6 },
+  dashes: { flexDirection: "row", gap: 4 },
   dash: { flex: 1, height: 3, borderRadius: 999 },
-  list: { gap: 6 },
+  list: { gap: 4 },
   line: { flexDirection: "row", alignItems: "center", gap: 8 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
-  field: { gap: 6 },
+  field: { gap: 4 },
   input: {
     borderRadius: 14,
     borderWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     ...fieldText("body"),
   },
   copy: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: 8,
     borderRadius: 14,
     borderWidth: StyleSheet.hairlineWidth,
     paddingLeft: 12,
-    paddingRight: 6,
-    paddingVertical: 6,
+    paddingRight: 4,
+    paddingVertical: 4,
   },
   code: {
     flexDirection: "row",
@@ -980,5 +981,5 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   codeText: { fontFamily: MONO, letterSpacing: 2 },
-  said: { fontFamily: MONO, padding: 10, borderRadius: 10, overflow: "hidden" },
+  said: { fontFamily: MONO, padding: 12, borderRadius: 10, overflow: "hidden" },
 });

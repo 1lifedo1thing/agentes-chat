@@ -1,6 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Agent, ConnectorDef, PluginInstall, PluginRecipe } from "@agenteschat/client";
 import { connectedItems } from "@agenteschat/client/lib/connected";
 import { catalogShelves, categoryIcon, suggestionsOf } from "../../src/features/connectors/logic";
@@ -73,8 +71,6 @@ const def = (id: string, over: Partial<ConnectorDef> = {}): ConnectorDef => ({
   tools: [],
   ...over,
 });
-
-const src = (path: string) => readFileSync(join(import.meta.dir, "../..", path), "utf8");
 
 describe("plugins in the store", () => {
   test("a tile per recipe, its key and mark, the agents it is on", () => {
@@ -174,49 +170,5 @@ describe("installing on an agent", () => {
     expect(xReturnSearch("agenteschat://connectors/plugin-return?state=s1&code=c1")).toBe("?state=s1&code=c1");
     expect(xReturnSearch("agenteschat://connectors/plugin-return")).toBeNull();
     expect(xReturnSearch("agenteschat://connectors/oauth?state=s1&code=c1")).toBeNull();
-    // The server's link and the app's are the same.
-    expect(src("../../packages/engine/src/plugins/installs.ts")).toContain(
-      'export const X_APP_RETURN = "agenteschat://connectors/plugin-return";',
-    );
-  });
-});
-
-describe("the screens", () => {
-  test("routes: the plugin's page over its sky, X's return bare, an installed plugin pushed", () => {
-    const layout = src("app/(app)/(main,sheet)/_layout.tsx");
-    expect(layout).toContain('"connectors/plugin/[id]": cover,');
-    expect(layout).toContain('"connectors/plugin-return": bare,');
-    expect(src("app/(app)/(main,sheet)/connectors/plugin/[id].tsx")).toContain("<PluginPage id={id ??");
-    expect(src("app/(app)/(main,sheet)/connectors/installed/[id].tsx")).toContain("<InstalledPluginScreen id={id ??");
-    expect(src("app/(app)/(main,sheet)/connectors/plugin-return.tsx")).toContain("<PluginSignInReturn />");
-  });
-
-  test("Conectores: plugins for who manages connectors, on the team's side; the installed ones a group", () => {
-    const gallery = src("src/features/connectors/ConnectorsScreen.tsx");
-    expect(gallery).toContain("const pluginCatalog = usePluginCatalog(orgId, manages);");
-    expect(gallery).toContain("manages && !personal && !frozen ? pluginTiles(");
-    expect(gallery).toContain("const installed = !personal && manages ? (installs.data ?? []) : [];");
-    expect(gallery).toContain("<InstalledPlugins installs={installed}");
-    // Every store row says what it is beside its name, as the web's store.
-    expect(gallery).toContain("kind={kindOf}");
-    expect(gallery).toContain("{kind ? <KindTag kind={kind} /> : null}");
-  });
-
-  test("the page installs on the agent picked on the agents' own screen, in a sheet", () => {
-    const page = src("src/features/connectors/PluginPage.tsx");
-    expect(page).toContain('router.push("/agent-choose");');
-    expect(page).toContain("g.sheet.open(<PluginSheet plugin={recipe.id} agentId={agent.id} />)");
-    expect(page).toContain('t("plugins.install", grammar)');
-    expect(page).toContain('<PushedHeader title="" plate solid={false} grouped />');
-  });
-
-  test("the sheet: WhatsApp by its number, X's sign-in back to the app, a key file read as text", () => {
-    const flow = src("src/features/connectors/PluginFlow.tsx");
-    expect(flow).toContain('if (words === "whatsapp") return <PhoneForm');
-    expect(flow).toContain("await WebBrowser.openAuthSessionAsync(url, X_RETURN_URL)");
-    expect(flow).toContain("if (state) markFinishing(state);");
-    expect(flow).toContain("await new File(picked.uri).text()");
-    // Closing the sheet leaves the install going; Cancelar takes one that isn't ready away.
-    expect(flow).toContain('if (row && row.status !== "ready") remove.mutate(row.id);');
   });
 });

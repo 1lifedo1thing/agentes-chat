@@ -959,7 +959,7 @@ const styles = StyleSheet.create({
   grow: { flex: 1, minWidth: 0 },
   bold: { fontWeight: "600" },
   // A name and its kind on one line, the kind centered on it; a long name gives way first.
-  nameRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  nameRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   name: { flexShrink: 1 },
   // A grouped header over a shelf: at the screen's sides, as the grouped lists over it.
   groupedHead: { paddingHorizontal: 16 },

@@ -243,18 +243,18 @@ function Page({ plugin, g }: { plugin: PluginTile; g: ReturnType<typeof useGalle
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   sky: { position: "absolute", top: 0, left: 0, right: 0, height: SKY },
-  hero: { alignItems: "center", gap: 2, paddingHorizontal: 16, paddingBottom: 18 },
-  mark: { marginBottom: 10, borderRadius: Math.round(MARK * 0.3) },
+  hero: { alignItems: "center", gap: 4, paddingHorizontal: 16, paddingBottom: 16 },
+  mark: { marginBottom: 8, borderRadius: Math.round(MARK * 0.3) },
   // The name and "Plugin" on one line, centered on it (never on its baseline); a long name gives way first.
   nameRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, maxWidth: "100%" },
   shrink: { flexShrink: 1, textAlign: "center" },
   center: { textAlign: "center" },
-  act: { alignSelf: "stretch", alignItems: "center", gap: 4, marginTop: 14 },
+  act: { alignSelf: "stretch", alignItems: "center", gap: 4, marginTop: 12 },
   on: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    paddingVertical: 6,
+    gap: 4,
+    paddingVertical: 8,
     paddingHorizontal: 8,
     maxWidth: "100%",
   },
@@ -268,5 +268,5 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   // The grouped lists at the screen's sides, under the strip.
-  groups: { paddingHorizontal: 16, paddingTop: 10 },
+  groups: { paddingHorizontal: 16, paddingTop: 8 },
 });

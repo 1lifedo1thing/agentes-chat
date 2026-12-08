@@ -184,6 +184,6 @@ function Installed({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
-  head: { alignItems: "center", paddingTop: 4, paddingBottom: 20 },
-  group: { marginTop: 28 },
+  head: { alignItems: "center", paddingTop: 4, paddingBottom: 24 },
+  group: { marginTop: 32 },
 });
