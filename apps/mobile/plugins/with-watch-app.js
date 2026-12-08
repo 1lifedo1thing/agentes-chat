@@ -24,7 +24,7 @@ const FONTS = ["FunnelDisplay-Light.ttf", "Doto-Rond100-SemiBold.ttf"];
 /** An embedded product's copy settings. */
 const EMBED = { ATTRIBUTES: ["RemoveHeadersOnCopy"] };
 
-const quote = (s) => `"${String(s).replace(/"/g, '\\"')}"`;
+const quote = (s) => `"${String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 
 /** Files under `dir` (recursively), as paths relative to `root`; an asset catalog counts as one file. */
 function listFiles(root, dir) {
