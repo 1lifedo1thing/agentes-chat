@@ -1,4 +1,5 @@
 import { originOf } from "@agenteschat/client/lib/server";
+import { readWidgetMessage, supportTokenToSave, widgetCloses, widgetToken } from "@agenteschat/client/lib/support-chat";
 
 /**
  * The support chat's page in a WebView (`SupportChatPage`). Pure, so the tests run it. In a WebView the page is the
@@ -21,3 +22,18 @@ export const postToPage = (messages: string[]) =>
  */
 export const staysInChat = (chatUrl: string, url: string, topFrame: boolean) =>
   !topFrame || url === "about:blank" || (originOf(url) === chatUrl && new URL(url).pathname.startsWith("/widget"));
+
+/**
+ * What a message from the page (`onMessage`) asks of the view: `keep`, the token to save for this person (from its
+ * first word and any new one), `loaded` to tell it who the person is, `close` to go back. Null for anything else.
+ */
+export function pageSays(data: unknown, meId: string) {
+  const message = readWidgetMessage(data);
+  if (!message) return null;
+  const token = widgetToken(message);
+  return {
+    keep: token ? supportTokenToSave(meId, token) : null,
+    loaded: message.event === "loaded",
+    close: widgetCloses(message),
+  };
+}

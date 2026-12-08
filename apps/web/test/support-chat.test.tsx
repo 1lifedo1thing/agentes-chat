@@ -39,16 +39,16 @@ const fromPage = (data: object, origin = CHAT.url) =>
 describe("Chat with us", () => {
   test("no row where the server has no support chat, nor in the desktop app", async () => {
     await open(seedState());
-    expect(screen().queryByRole("button", { name: ROW })).toBeNull();
+    expect(screen().queryByRole("link", { name: ROW })).toBeNull();
     cleanup();
     (window as { __agentesDesktop?: unknown }).__agentesDesktop = {};
     await open();
-    expect(screen().queryByRole("button", { name: ROW })).toBeNull();
+    expect(screen().queryByRole("link", { name: ROW })).toBeNull();
   });
 
   test("the row opens the chat's page in a panel, told who I am once it loads; its token is kept for next time", async () => {
     const { router, state } = await open();
-    await click(screen().getByRole("button", { name: ROW }));
+    await click(screen().getByRole("link", { name: ROW }));
     await settle(4);
     expect(router.state.location.search).toMatchObject({ support: "chat" });
     expect(screen().getByRole("complementary", { name: ROW })).toBeTruthy();
@@ -87,7 +87,7 @@ describe("Chat with us", () => {
     expect(screen().queryByRole("complementary", { name: ROW })).toBeNull();
 
     // Opened again, the page opens the same conversation.
-    await click(screen().getByRole("button", { name: ROW }));
+    await click(screen().getByRole("link", { name: ROW }));
     await settle(4);
     expect(frame()?.getAttribute("src")).toContain("&cw_conversation=tok-1");
   });
@@ -147,7 +147,7 @@ describe("Chat with us", () => {
     await settle(2);
     try {
       expect(nav.getAttribute("data-rail")).toBe("true");
-      expect(screen().queryByRole("button", { name: ROW })).toBeNull();
+      expect(screen().queryByRole("link", { name: ROW })).toBeNull();
       const account = screen().getByRole("button", { name: /^Conta: / });
       account.focus();
       await act(async () => {

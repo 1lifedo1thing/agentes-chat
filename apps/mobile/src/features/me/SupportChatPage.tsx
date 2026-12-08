@@ -1,14 +1,10 @@
 import { useAuthConfig, useSupportChatIdentity } from "@agenteschat/client";
 import {
-  readWidgetMessage,
   SUPPORT_CHAT_LOAD_MS,
   type SupportChat,
   savedSupportToken,
   supportChatHello,
   supportChatUrl,
-  supportTokenToSave,
-  widgetCloses,
-  widgetToken,
 } from "@agenteschat/client/lib/support-chat";
 import Constants from "expo-constants";
 import { useHeaderHeight } from "expo-router/react-navigation";
@@ -25,7 +21,7 @@ import { openPage } from "../ai/parts";
 import { LoadFailed } from "../shared/FirstUse";
 import { useColors, useMeId } from "../shared/hooks";
 import { PushedHeader } from "../shared/parts";
-import { FORWARD_TOKENS, postToPage, staysInChat } from "./support-chat";
+import { FORWARD_TOKENS, pageSays, postToPage, staysInChat } from "./support-chat";
 
 /** Fale com a gente, pushed from Você where the server has a support chat (`AuthConfig.supportChat`). */
 export function SupportChatPage() {
@@ -118,12 +114,11 @@ function ChatView({ chat, meId }: { chat: SupportChat; meId: string }) {
                 return false;
               }}
               onMessage={(e) => {
-                const message = readWidgetMessage(e.nativeEvent.data);
-                if (!message) return;
-                const token = widgetToken(message);
-                if (token) void writeValue(STORED.supportChat, supportTokenToSave(meId, token));
-                if (message.event === "loaded") setLoads((n) => n + 1);
-                if (widgetCloses(message)) goBack("/me");
+                const says = pageSays(e.nativeEvent.data, meId);
+                if (!says) return;
+                if (says.keep) void writeValue(STORED.supportChat, says.keep);
+                if (says.loaded) setLoads((n) => n + 1);
+                if (says.close) goBack("/me");
               }}
               onError={() => setFailed(true)}
               onHttpError={() => setFailed(true)}

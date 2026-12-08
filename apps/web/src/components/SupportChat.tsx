@@ -11,6 +11,7 @@ import {
   widgetToken,
 } from "@agenteschat/client/lib/support-chat";
 import { Button, CloseButton, EmptyState, Icon, PixelSpinner } from "@agenteschat/ui";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useEscClose } from "@/hooks/useEscClose";
@@ -36,17 +37,22 @@ export function useSupportChat() {
   };
 }
 
-/** Chat with us: a quiet row at the sidebar's bottom, over Send feedback's. */
+/** Chat with us: a quiet row at the sidebar's bottom, over Send feedback's, a link to this page with the chat open. */
 export function SupportChatRow() {
   const { t } = useTranslation();
-  const { chat, show } = useSupportChat();
+  const { chat } = useSupportChat();
   if (!chat) return null;
   return (
     <div className="sidebar__feedback">
-      <button type="button" className="sidebar__item" onClick={() => show(true)}>
+      <Link
+        to="."
+        replace
+        search={((prev: Record<string, unknown>) => ({ ...prev, support: "chat" })) as never}
+        className="sidebar__item"
+      >
         <Icon name="comment" />
         <span className="sidebar__item-label">{t("supportChat.open")}</span>
-      </button>
+      </Link>
     </div>
   );
 }

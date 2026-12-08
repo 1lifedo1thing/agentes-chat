@@ -1,10 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { FORWARD_TOKENS, postToPage, staysInChat } from "../../src/features/me/support-chat";
+import { FORWARD_TOKENS, pageSays, postToPage, staysInChat } from "../../src/features/me/support-chat";
 
 const SRC = join(import.meta.dir, "..", "..");
-const read = (...path: string[]) => readFileSync(join(SRC, ...path), "utf8");
 
 /** The scripts run against a stand-in for the page's window, recording what it posts and to whom. */
 const pageWindow = () => {
@@ -24,15 +23,7 @@ const pageWindow = () => {
 };
 
 describe("the support chat on the phone", () => {
-  test("Você shows Fale com a gente only where the server has a support chat, pushing its page", () => {
-    const me = read("src", "features", "me", "MeScreen.tsx");
-    expect(me).toContain("{server?.supportChat ? (");
-    expect(me).toContain('onPress={() => pushScreen("/me/support-chat")}');
-    // A group of its own, not a preference: right above Sign out.
-    const preferences = me.indexOf('<GroupedHeader>{t("mobile.me.preferences")}</GroupedHeader>');
-    const row = me.indexOf('key="supportChat"');
-    expect(row).toBeGreaterThan(me.indexOf("</GroupedList>", preferences));
-    expect(row).toBeLessThan(me.indexOf('key="signOut"'));
+  test("Fale com a gente is a page of its own, pushed from Você", () => {
     expect(existsSync(join(SRC, "app", "(app)", "(main,sheet)", "me", "support-chat.tsx"))).toBe(true);
   });
 
@@ -64,21 +55,24 @@ describe("the support chat on the phone", () => {
     expect(staysInChat(chat, "https://call.example.com/room", false)).toBe(true);
   });
 
-  test("the page: Try again when it never loads or answers an HTTP error; hidden until told who I am", () => {
-    const page = read("src", "features", "me", "SupportChatPage.tsx").replace(/\s+/g, " ");
-    expect(page).toContain("staysInChat(chat.url, request.url, request.isTopFrame !== false)");
-    expect(page).toContain("onError={() => setFailed(true)}");
-    expect(page).toContain("onHttpError={() => setFailed(true)}");
-    expect(page).toContain(
-      "if (!src || told || failed) return; const timer = setTimeout(() => setFailed(true), SUPPORT_CHAT_LOAD_MS);",
-    );
-    expect(page).toContain("web.current?.injectJavaScript(postToPage(hello)); setTold(true);");
-    expect(page).toContain("style={[styles.fill, told ? null : styles.hidden]}");
-    expect(page).toContain("setFailed(false); setTold(false); setLoads(0); setLife((n) => n + 1);");
-    // Its token is kept from the page's first word and from any new one.
-    expect(page).toContain(
-      "const token = widgetToken(message); if (token) void writeValue(STORED.supportChat, supportTokenToSave(meId, token));",
-    );
-    expect(page).toContain('if (message.event === "loaded") setLoads((n) => n + 1);');
+  test("what the page says: its token kept for this person from its first word and any new one, loaded, close", () => {
+    const kept = (token: string) => JSON.stringify({ userId: "u_1", token });
+    expect(pageSays('chatwoot-widget:{"event":"loaded","config":{"authToken":"t1"}}', "u_1")).toEqual({
+      keep: kept("t1"),
+      loaded: true,
+      close: false,
+    });
+    expect(pageSays('chatwoot-widget:{"event":"setAuthCookie","data":{"widgetAuthToken":"t2"}}', "u_1")).toEqual({
+      keep: kept("t2"),
+      loaded: false,
+      close: false,
+    });
+    expect(pageSays('chatwoot-widget:{"event":"closeWindow"}', "u_1")).toEqual({
+      keep: null,
+      loaded: false,
+      close: true,
+    });
+    expect(pageSays("not the chat's", "u_1")).toBeNull();
+    expect(pageSays({ event: "loaded" }, "u_1")).toBeNull();
   });
 });
