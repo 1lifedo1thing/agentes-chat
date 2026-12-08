@@ -29,6 +29,7 @@ export const SAMPLE_DATA = [
   "apps/web/test/fake-socket.ts",
   "apps/web/test/fakes/",
   "apps/web/test/fixtures/devices.ts",
+  "apps/web/test/view-fixtures.ts",
   "scripts/catalog/emails.ts",
 ];
 
