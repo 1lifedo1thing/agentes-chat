@@ -287,7 +287,8 @@ describe("the talk line before the reply that asked (ConsultPairRow)", () => {
     await settle(3);
     Element.prototype.scrollIntoView = scrollIntoView;
     expect(panel()?.textContent).toContain("Subiu 6 pb.");
-    expect(meta()).toContain("3 mensagens");
+    // The header stays its own exchange's.
+    expect(meta()).toContain("1 mensagem");
     expect(landed.at(-1)?.nextElementSibling?.textContent).toContain("E o câmbio?");
     expect(within(panel() as HTMLElement).queryByRole("button", { name: "Ver a conversa inteira" })).toBeNull();
   });

@@ -229,8 +229,12 @@ export function ConsultationDialog({
               channelName ? t("chat.consultPanel.where", { channel: channelName }) : t("chat.consultPanel.whereDm")
             }
             parts={
-              c && list && list.length > 0
-                ? [t("chat.consultPanel.messages", { count: list.length }), clockAt(i18n.language, c.createdAt)]
+              // Its own exchange's, also with the whole conversation around it.
+              c && query.data?.messages.length
+                ? [
+                    t("chat.consultPanel.messages", { count: query.data.messages.length }),
+                    clockAt(i18n.language, c.createdAt),
+                  ]
                 : []
             }
           />

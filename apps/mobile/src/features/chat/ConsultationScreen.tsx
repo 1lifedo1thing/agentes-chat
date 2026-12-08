@@ -159,9 +159,11 @@ function Consultation({
             : to.name,
       })
     : "";
+  // Its own exchange's, also with the whole conversation around it.
+  const ownCount = query.data?.messages.length ?? 0;
   const meta =
-    q && list.length > 0
-      ? `${t("chat.consultPanel.messages", { count: list.length })} · ${clockAt(i18n.language, q.createdAt)}`
+    q && ownCount > 0
+      ? `${t("chat.consultPanel.messages", { count: ownCount })} · ${clockAt(i18n.language, q.createdAt)}`
       : "";
   const head = useMemo(
     () => (
