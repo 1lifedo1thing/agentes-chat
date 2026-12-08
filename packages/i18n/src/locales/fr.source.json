@@ -53819,23 +53819,11 @@
   "agentSide.spentOf": {
     "value": "{{spent}} of {{limit}}"
   },
-  "agentSide.pictureNow": {
-    "value": "Updated just now"
-  },
-  "agentSide.pictureAt": {
-    "value": "Updated {{time}}"
-  },
   "agentSide.usingBrowser": {
     "value": "Using Chrome"
   },
   "agentSide.usingScreen": {
     "value": "Using the computer"
-  },
-  "agentSide.screenOff": {
-    "value": "The screen is off"
-  },
-  "agentSide.screenOffHelp": {
-    "value": "It turns on when someone watches."
   },
   "sideColumn.title": {
     "value": "Details"

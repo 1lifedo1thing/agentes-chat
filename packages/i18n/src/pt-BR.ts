@@ -23127,13 +23127,8 @@ export const ptBR = {
     owner: "Responsável",
     usage: "Uso no mês",
     spentOf: "{{spent}} de {{limit}}",
-    /** Under the computer's state, how fresh the picture of its screen is (a picture is never live). */
-    pictureNow: "Atualizada agora há pouco",
-    pictureAt: "Atualizada em {{time}}",
     usingBrowser: "Usando o Chrome",
     usingScreen: "Usando o computador",
-    screenOff: "A tela está desligada",
-    screenOffHelp: "Ela liga quando alguém assiste.",
   },
   /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
   sideColumn: {

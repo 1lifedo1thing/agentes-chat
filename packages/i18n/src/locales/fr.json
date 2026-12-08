@@ -22749,12 +22749,8 @@
     "owner": "Responsable",
     "usage": "Ce mois-ci",
     "spentOf": "{{spent}} sur {{limit}}",
-    "pictureNow": "Mise à jour à l'instant",
-    "pictureAt": "Mise à jour {{time}}",
     "usingBrowser": "Utilise Chrome",
-    "usingScreen": "Utilise l’ordinateur",
-    "screenOff": "L’écran est éteint",
-    "screenOffHelp": "Il s’allume quand quelqu’un regarde."
+    "usingScreen": "Utilise l’ordinateur"
   },
   "sideColumn": {
     "title": "Détails",
