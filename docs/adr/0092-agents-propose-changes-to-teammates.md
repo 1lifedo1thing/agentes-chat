@@ -171,3 +171,25 @@ the person's own gesture: it is applied as them, with no review.
 **Rejected.** Reading a turn that met other people's text as clean once a new message starts: a session may still hold
 the mail it read earlier. Applying anything whose name appears in the person's message: "don't give it Gmail" names
 Gmail too. Letting the model that read the mail judge itself: it is the one the mail may have steered.
+
+## Amendment (2026-12-08): a change in the conversation is the agent's words
+
+**Why.** A change the agent made showed as its quiet line, but the same change still waiting for its review, left out,
+gone stale or asking a person was a request card: a "Proposes a change" title, the agent's face, the skill's name twice,
+the new text's first line with its raw "##", and a time of its own beside the message's. One change looked like two
+different things depending on where it stood.
+
+**The rule.** Every change in a conversation (`ChangeInChat`, `apps/web/src/components/ChangeLine.tsx`) is one bubble
+of the agent's, with no title, mark or face, whatever state it is in:
+
+- One sentence in the agent's voice (`changeSentence`, `packages/client/src/lib/proposals.ts`): "Fixed the skill
+  **x**" when it was made, "Proposed fixing the skill **x**" while it waits or after it was left out, "Should I fix the
+  skill **x**?" when it asks the person. Deleting an agent asks "Should I delete **X** for good?".
+- Under it, muted: what changes. The new words in at most two lines, headings skipped (`addedWords`); a setting's old and
+  new value; the apps turned on and off.
+- One quiet line: the real button first when it asks ("Make the change", "Delete"), then how it stands ("Reviewing…",
+  "Waiting for an admin", "Left out: why", "Stale: the text changed first", "Undone by you"), then "See the change" and
+  Undo. Its state is one of `changeState`.
+- Several agents changed at once are said once ("of **Atlas** and **Ada**"). A line per agent ("Atlas · Applied by Ada
+  · Undo") appears only when their outcomes differ, or when each changes a setting of its own. A question stays its own
+  bubble, apart from what is already settled.
