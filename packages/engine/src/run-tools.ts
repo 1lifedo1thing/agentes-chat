@@ -168,6 +168,8 @@ export interface BrowserTrailStep {
   detail?: string;
   at: string;
   failed?: true;
+  /** An open its browser ran, so the site was asked already: not one refused, or waiting for an approval. */
+  opened?: true;
   /** It ran in a shared browser profile (ADR 0110): its id and its name then (a renamed one still reads). */
   profileId?: string;
   profileName?: string;
@@ -207,12 +209,12 @@ const withTrail = (list: BrowserTrailStep[] | undefined, more: BrowserTrailStep[
  * Adds a browser, desktop or phone call to `t`'s trail of that screen; any
  * other tool leaves it as it is. A plan (`browser_do`, `desktop_do`) isn't one
  * step: its steps come in its result (`absorbToolData`), each as the tool it
- * stands for.
+ * stands for. `failed` null: it hasn't run (it waits for a person).
  */
 export function absorbBrowserCall(
   t: ToolSideEffects,
   call: { name: string; input: unknown },
-  failed: boolean,
+  failed: boolean | null,
   at = new Date(),
 ) {
   const found = screenTool(call.name);
@@ -221,7 +223,13 @@ export function absorbBrowserCall(
   const { tool, screen } = found;
   const detail = toolDetail(tool, call.input as Record<string, unknown> | undefined);
   t[screen] = withTrail(t[screen], [
-    { tool, ...(detail ? { detail } : {}), at: at.toISOString(), ...(failed ? { failed: true as const } : {}) },
+    {
+      tool,
+      ...(detail ? { detail } : {}),
+      at: at.toISOString(),
+      ...(failed ? { failed: true as const } : {}),
+      ...(tool === "browser_open" && failed === false ? { opened: true as const } : {}),
+    },
   ]);
 }
 
@@ -311,7 +319,7 @@ export function absorbToolData(t: ToolSideEffects, data: Record<string, unknown>
     const list = data[TRAIL_DATA[screen].data];
     if (!Array.isArray(list)) continue;
     const steps = list.flatMap((s): BrowserTrailStep[] => {
-      const step = s as { tool?: unknown; detail?: unknown; failed?: unknown };
+      const step = s as { tool?: unknown; detail?: unknown; failed?: unknown; opened?: unknown };
       if (typeof step.tool !== "string" || !step.tool.startsWith(`${screen}_`)) return [];
       return [
         {
@@ -319,6 +327,7 @@ export function absorbToolData(t: ToolSideEffects, data: Record<string, unknown>
           ...(typeof step.detail === "string" ? { detail: step.detail } : {}),
           at,
           ...(step.failed === true ? { failed: true as const } : {}),
+          ...(step.opened === true ? { opened: true as const } : {}),
         },
       ];
     });
@@ -418,7 +427,7 @@ async function recordBridgeEffects(
   outcome: InvokeResult,
 ) {
   const effects: ToolSideEffects = {};
-  absorbBrowserCall(effects, call, outcome.type === "result" && outcome.output.isError === true);
+  absorbBrowserCall(effects, call, outcome.type === "result" ? outcome.output.isError === true : null);
   const update = outcome.type === "result" ? absorbToolData(effects, outcome.output.data) : null;
   // Its line on the way (`say_now`, ADR 0207) is talk, never counted as work done.
   const executed = outcome.type === "result" && !isSayNow(call.name) ? 1 : 0;

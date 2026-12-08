@@ -1045,6 +1045,10 @@ export const ptBR = {
       switchNote: "Dá para trocar depois, sem perder nada.",
       /** `\u2060` (word joiner) keeps "e-mail" on one line. */
       usage: {
+        /** Instead, where the law asks first (the EEA, the UK, Switzerland): off until they allow it. The privacy policy's link follows. */
+        ask: "Para melhorar o app, podemos registrar como você o usa, junto com o seu e-\u2060mail? Nunca o que você escreve.",
+        allow: "Permitir",
+        deny: "Não permitir",
         on: "Para melhorar o app, registramos como você o usa, junto com o seu e-\u2060mail. Nunca o que você escreve.",
         off: "Registro de uso desativado.",
         turnOff: "Desativar",
@@ -1095,7 +1099,7 @@ export const ptBR = {
       title: "Como se chama o seu workspace?",
       lead: "É onde o time e os agentes conversam.",
       zone: "Fuso horário: {{zone}}",
-      zoneChange: "trocar",
+      zoneChange: "Trocar",
       logoHelp: "PNG com fundo transparente fica melhor. Aparece na barra lateral para todo mundo.",
       logoPick: "Escolher o logo",
       logoChange: "Trocar o logo",
@@ -2454,6 +2458,7 @@ export const ptBR = {
     phoneOpen: "Abrir",
     mac: "App do Mac",
     macHelp: "Enquanto o app estiver aberto, mesmo em segundo plano",
+    macGet: "Baixar",
     on: "Ligado",
     failed: "Não deu para salvar. Tente de novo.",
     loadFailed: "Não deu para carregar suas escolhas agora.",
@@ -2859,6 +2864,10 @@ export const ptBR = {
       confirmTitle: "Este é o seu {{surface}}?",
       sentBy: "Este remetente enviou seu código",
       onlyYou: "Vincule só se for você.",
+      askedBy: "Este remetente pediu para vincular sua conta",
+      onlyIfAsked: "Vincule só se for você e se você pediu isso no {{surface}} agora há pouco.",
+      digits: "Os dois dígitos da conversa",
+      digitsHint: "Digite os dois dígitos que o {{surface}} mostra para você. Você tem uma tentativa.",
       workspace: "Responde em {{workspace}}",
       confirm: "Sim, vincular",
       notMe: "Não sou eu",
@@ -2876,6 +2885,11 @@ export const ptBR = {
       unlinkTitle: "Desvincular o {{surface}}?",
       unlinkText: "{{assistant}} para de responder você por lá. Você pode vincular de novo quando quiser.",
       unlinked: "{{surface}} desvinculado",
+    },
+    workspace: {
+      title: "Responde em",
+      hint: "No {{surface}} você fala com um workspace por vez.",
+      choose: "Escolha um workspace",
     },
     /** Settings › Notifications: the unread nudge under the linked chat app's row (ADR 0234). */
     nudge: {
@@ -2900,54 +2914,24 @@ export const ptBR = {
       gone: "Este link para desfazer não funciona mais",
       sender: "Esse remetente",
     },
-    /** A page a link sent in the chat app opens (ADR 0226): one action the person approves with their PIN. */
-    page: {
-      opening: "Abrindo a página",
-      gone: "Este link não funciona mais",
-      lead: "Digite seu PIN para aprovar.",
-      leadFirst: "Escolha um PIN de 6 dígitos para aprovar. Ele confirma ações como esta pelo {{surface}}.",
-      choosePin: "Escolha um PIN",
-      repeatPin: "Digite de novo",
-      pin: "Seu PIN",
-      mismatch: "Os dois PINs não são iguais. Digite o segundo de novo.",
-      approve: "Aprovar",
-      refuse: "Recusar",
-      forgot: "Esqueceu seu PIN?",
-      emailed: "Enviamos um link por e-mail. Escolha seu PIN lá e depois volte para esta página.",
-      notYours: "{{who}} decide isso no app.",
-      notYoursSomeone: "Quem pode aprovar decide isso no app.",
-      approved: "Aprovado",
-      refused: "Recusado",
-      expired: "Este pedido expirou",
-      back: "Volte ao {{surface}}. Seu assistente continua por lá.",
-      setFirst: "Escolha seu PIN primeiro",
-      setFirstLead:
-        "Aprovar pelo {{surface}} pede um PIN, e um link do chat não pode escolhê-lo. Escolha no app, com sua conta, e depois volte para esta página.",
-      setFirstLeadEmail:
-        "Aprovar pelo {{surface}} pede um PIN, e um link do chat não pode escolhê-lo. Escolha no app, com sua conta, ou por um link que enviamos por e-mail. Depois volte para esta página.",
-      openApp: "Escolher no app",
-      emailMe: "Enviar um link por e-mail",
-    },
-    /** The page the "Reset your PIN" email opens. Signed out, so it learns the app's name only from the answer. */
-    pinReset: {
-      title: "Escolha seu PIN",
-      lead: "Seis dígitos. Você vai digitá-lo para aprovar ações que pedir pelo seu app de chat.",
-      button: "Salvar meu PIN",
-      done: "PIN salvo",
-      doneLead: "Volte para a página do {{surface}} e aprove com ele.",
-      gone: "Este link não funciona mais",
-    },
     via: "via {{surface}}",
     viaTip: "Enviada por {{person}} pelo {{surface}}",
     forwarded: "encaminhada via {{surface}}",
     forwardedTip: "{{person}} encaminhou isto do {{surface}}. As palavras são de outra pessoa.",
-    pin: {
-      set: "Definir PIN",
-      change: "Trocar PIN",
-      title: "Seu PIN do {{surface}}",
-      row: "Seu PIN",
-      text: "Seis dígitos que você digita para aprovar ações que pedir pelo {{surface}}. Ele nunca é enviado no chat.",
-      save: "Salvar PIN",
+    approval: {
+      sendEmail: "Enviar um novo e-mail",
+      merge: "Fazer merge de um pull request no GitHub",
+      deleteBranches: "Apagar branches no GitHub",
+      deleteSecret: "Apagar um item do Cofre",
+      text: "Texto",
+      name: "Nome",
+      branch: "Branch",
+      repository: "Repositório",
+      pullRequest: "Pull request",
+      method: "Método de merge",
+      commitTitle: "Título do commit",
+      commitMessage: "Mensagem do commit",
+      empty: "(vazio)",
     },
   },
   team: {
@@ -3237,6 +3221,7 @@ export const ptBR = {
     replyingTo: "Respondendo a {{name}}",
     quoteFull: "Esta mensagem já tem {{max}} citações. Envie e continue na próxima.",
     selectText: "Selecionar texto",
+    selectDone: "Pronto",
     cancelReply: "Cancelar resposta",
     jumpMissing: "Essa mensagem não está disponível. Ela pode ter sido apagada ou não estar visível para você.",
     emoji: "Emoji",
@@ -3774,6 +3759,7 @@ export const ptBR = {
       deleteTitle_one: "Apagar {{count}} agente para sempre?",
       deleteTitle_other: "Apagar {{count}} agentes para sempre?",
       deleteHelp: "Instruções, memória e rotinas vão embora para sempre. As mensagens ficam.",
+      deleteNow: "Apagar",
     },
     /** The right hand's people card (`propose_member_changes`, ADR 0137 §4): a row per change. */
     people: {
@@ -4580,7 +4566,7 @@ export const ptBR = {
     risky: {
       title: "Só o arriscado",
       text: "Pergunta antes de apagar, enviar ou pagar.",
-      when: "Só no arriscado",
+      when: "Só o arriscado",
     },
     never: {
       title: "Nunca perguntar",
@@ -4591,10 +4577,10 @@ export const ptBR = {
     change: "Mudar quando perguntar",
     /**
      * On a request's screen (phone): the row that sets when its agent asks, with the choices' own verb, its value the
-     * choice in a word or two (`always.when`…): "Ask before acting: Only when risky". A tap opens the three choices.
+     * choice in a word or two (`always.when`…): "Ask before acting: Only what is risky". A tap opens the three choices.
      */
     whenAsks: "Perguntar antes de agir",
-    /** After that value while the agent follows the workspace's choice: "Only when risky · like the workspace". */
+    /** After that value while the agent follows the workspace's choice: "Only what is risky · like the workspace". */
     likeWorkspace: "como o workspace",
     /**
      * The same row as one line of words, under the right hand's digest of routine requests (phone). {{level}}: the
@@ -4947,6 +4933,7 @@ export const ptBR = {
       settings_changed_instructions: "Mudei as instruções de <b>{{agentName}}</b>",
       settings_changed_role: "Mudei a função de <b>{{agentName}}</b>",
       settings_changed_apps: "Mudei os apps de <b>{{agentName}}</b>",
+      settings_changed_context: "Mudei o que <b>todos os agentes</b> sabem",
     },
     pr: {
       merged: "Fiz o merge do PR <b>#{{number}}</b> em <b>{{repo}}</b>",
@@ -5065,9 +5052,6 @@ export const ptBR = {
         created: "Transformei o que aprendi nas skills {{refs}}",
         created_asked: "Criei as skills {{refs}}",
         updated: "Corrigi as skills {{refs}}",
-      },
-      agent: {
-        settings_changed: "Mudei as configurações de {{refs}}",
       },
       pr: {
         merged: "Fiz o merge em <b>{{repo}}</b> dos PRs {{refs}}",
@@ -6008,6 +5992,10 @@ export const ptBR = {
       location: "Pediu sua localização",
       browser: "Precisou de você no navegador",
       desktop: "Precisou de você no computador",
+      proposal: "Propôs uma mudança",
+      agent: "Propôs um novo agente",
+      team: "Propôs um time",
+      code: "Sugeriu uma sessão de código",
     },
     kindDoneOther: {
       approval: "Pediu aprovação",
@@ -6136,6 +6124,7 @@ export const ptBR = {
       doneRoutine: "Aprovado. {{routine}} não pede mais para isso.",
       undoRoutine: "Para desfazer, vá nas configurações da rotina.",
     },
+    valueLine: "{{label}}: {{value}}",
     email: {
       from: "De",
       to: "Para",
@@ -7960,19 +7949,19 @@ export const ptBR = {
     leftOutBy_female: "Não aplicado pela {{name}}",
     leftOut: "Não aplicado",
     reviewLine: {
-      noReview:
-        "Não aplicado: nenhuma conta de IA daqui pôde revisar. Adicione uma com chave de API em Configurações\u00a0›\u00a0IA e uso, ou faça a mudança por conta própria.",
       noAnswer: "A revisão não respondeu sobre isso.",
       leftOut: "A revisão não viu motivo para aplicar agora.",
       ruleRefused: "A regra que isso adicionaria foi recusada pelas verificações de conteúdo.",
       noRule: "A lição não virou uma regra que caiba nas instruções atuais.",
       nobodyMay: "Ninguém no workspace pode fazer essa mudança.",
       notApplied: "Não deu para aplicar como foi proposto.",
+      waits: "Espera o OK de quem pediu.",
     },
     undoneBy: "Desfeito por {{name}}",
     undoneByYou: "Desfeito por você",
     undo: "Desfazer",
-    applyAnyway: "Aplicar mesmo assim",
+    askChange: "Faço esta mudança?",
+    makeChange: "Fazer a mudança",
     /** A card whose rows ended apart. */
     appliedSome: "{{done}} de {{total}} aplicadas",
     waitingAdmin: "Aguardando um admin",
@@ -8894,7 +8883,6 @@ export const ptBR = {
     /** The channel's members column (and its sheet on a phone). */
     column: {
       label: "Membros de #{{channel}}",
-      group: "{{name}} — {{count}}",
       ownerTitle: "Dono do workspace",
       more: "Mostrar mais {{count}}",
       find: "Buscar pessoas e agentes",
@@ -11840,6 +11828,7 @@ export const ptBR = {
       editTitle: "Alterar evento recorrente",
       deleteTitle: "Apagar evento recorrente",
       body: "Este evento se repete. O que você quer mudar?",
+      deleteBody: "Este evento se repete. Quais eventos você quer apagar?",
       this: "Só este",
       following: "Este e os próximos",
       all: "Todos",
@@ -17775,14 +17764,9 @@ export const ptBR = {
       undoGone: "Este link de desfazer já foi usado ou expirou. Desvincule nas suas configurações de notificações.",
       codeGone:
         "Este código está errado, já foi usado ou expirou depois de 10 minutos. Gere um novo código e envie de novo.",
-      pageGone: "Este link expirou. Peça um novo ao seu assistente no chat.",
-      pageElsewhere: "Este link foi aberto em outro aparelho. Peça um novo ao seu assistente no chat.",
-      pinWrong: "PIN errado. Tentativas restantes: {{left}}.",
-      pinLocked: "PINs errados demais. Tente mais tarde ou escolha um PIN novo no app.",
-      pinShape: "Seu PIN tem 6 dígitos.",
-      pinResetGone: "Este link já foi usado ou expirou. Peça um novo em “Esqueceu seu PIN?”.",
-      pinUnset: "Escolha seu PIN primeiro. Escolha no app, com sua conta.",
-      emailUnverified: "Seu e-mail ainda não foi confirmado. Escolha seu PIN no app.",
+      digitsWrong:
+        "Esses não eram os dígitos certos, então o pedido foi cancelado. Peça de novo pelo app de chat ou gere um código aqui.",
+      digitsNeeded: "Digite os dois dígitos que o app de chat mostra e confirme.",
     },
     wallpaper: {
       notYours: "Essa foto não é sua.",
@@ -21030,6 +21014,60 @@ export const ptBR = {
       handedOff: "{{to}} trabalha no que o {{from}} passou",
       handedOff_female: "{{to}} trabalha no que a {{from}} passou",
     },
+    /**
+     * The phone's working line while one agent asked another or handed it work: the step on a line of its own, under
+     * the name of whoever does the work now ("Atlas · 12 s" over "Respondendo ao Theo"), starting with a capital.
+     */
+    consultLine: {
+      /** The agent asked answers whoever asked. */
+      answering: "Respondendo ao {{name}}",
+      answering_female: "Respondendo à {{name}}",
+      /** The agent handed work is on it, for whoever handed it. */
+      helping: "Ajudando o {{name}}",
+      helping_female: "Ajudando a {{name}}",
+      /** It waits on the person reading: the step turns amber. */
+      yourApproval: "Espera sua aprovação",
+      yourAnswer: "Espera sua resposta",
+      waitingApproval: "Espera uma aprovação",
+      waitingInput: "Espera uma resposta",
+      waitingComputer: "Espera o computador voltar",
+      waitingProvider: "A IA não está respondendo · tenta de novo sozinho",
+      waitingAgents: "Passou uma parte adiante e espera o retorno",
+      queued: "Na fila",
+      /** Whoever asked writes now, under its own name: what the other agent did. */
+      answered: "Escrevendo, o {{name}} respondeu",
+      answered_female: "Escrevendo, a {{name}} respondeu",
+      done: "Escrevendo, o {{name}} terminou",
+      done_female: "Escrevendo, a {{name}} terminou",
+      notDone: "Escrevendo, o {{name}} não terminou",
+      notDone_female: "Escrevendo, a {{name}} não terminou",
+      writing: "Escrevendo",
+    },
+    /**
+     * The phone's card for agents asking one another (`AgentTalkCard`). Its footer's state is a line of its own,
+     * so it starts as a sentence does: the pair's words (`chat.consultPair`) written that way (ADR 0122).
+     */
+    talkCard: {
+      /** The footer, while the talk is on: what it is at ("Respondendo", "Esperando sua aprovação"), no clock. */
+      state: {
+        answering: "Respondendo",
+        working: "Trabalhando",
+        waitingApproval: "Esperando aprovação",
+        waitingInput: "Esperando uma resposta",
+        waitingComputer: "Esperando o computador",
+        waitingProvider: "IA não responde",
+        waitingYourApproval: "Esperando sua aprovação",
+        waitingYourAnswer: "Esperando sua resposta",
+        queued: "Na fila",
+        handedOn: "Esperando outros agentes",
+        noAnswer: "Não respondeu",
+        notFinished: "Não terminou",
+        stopped: "Parou",
+        neverStarted: "Não começou",
+        noReply: "Terminou sem responder",
+        someAnswered: "{{done}} de {{total}} responderam",
+      },
+    },
     /** The card on top of a reply when the agent asked another agent (`meta.consulted`). */
     consultation: {
       answered: "{{name}} respondeu",
@@ -23286,11 +23324,27 @@ export const ptBR = {
     owner: "Responsável",
     usage: "Uso no mês",
     spentOf: "{{spent}} de {{limit}}",
-    tasks: "Tarefas recentes",
+    /** Under the computer's state, how fresh the picture of its screen is (a picture is never live). */
+    pictureNow: "Atualizada agora há pouco",
+    pictureAt: "Atualizada em {{time}}",
     usingBrowser: "Usando o Chrome",
     usingScreen: "Usando o computador",
     screenOff: "A tela está desligada",
     screenOffHelp: "Ela liga quando alguém assiste.",
+  },
+  /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
+  sideColumn: {
+    /** The column's header, over its sections: a DM's details or a channel's files and members. */
+    title: "Detalhes",
+    files: "Arquivos recentes",
+    /** Opens the Drive on this conversation's files. */
+    seeAllFiles: "Ver todos",
+    /** Only when the files are the column's one section and there are none yet. */
+    filesEmpty: "Os arquivos desta conversa aparecem aqui.",
+    /** Who changed a file last, when it was the viewer: "Você · 2 h". */
+    you: "Você",
+    /** The handle on the column's left edge, for a screen reader. */
+    resize: "Largura da coluna",
   },
   /** A coding agent's own tool calls in a code session, one line each as in a terminal: "Read src/app.ts". */
   cliTools: {
@@ -23536,6 +23590,8 @@ export const ptBR = {
     state: {
       working: "Trabalhando",
       ok: "Esperando você",
+      /** Someone else's ok, not the reader's. */
+      okOther: "Espera aprovação",
       answer: "Espera resposta",
       computerOffline: "Computador desligado",
       plan: "Esperando o plano",

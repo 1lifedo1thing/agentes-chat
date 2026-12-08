@@ -35,6 +35,7 @@ import { forgetComposioAccount } from "./connectors/composio";
 import { CONNECTOR_FORGET_JOB, type ConnectorDeps } from "./connectors/connections";
 import { startNoteRun } from "./consultations";
 import { getChannelCached } from "./context";
+import { ASKED_JOB, settleAskedLater } from "./context/asked";
 import { consolidateOrg } from "./context/consolidate";
 import { applyReactionFeedback } from "./context/feedback";
 import { LEARN_JOB, learnRun } from "./context/learn";
@@ -120,7 +121,14 @@ import { enqueue, type JobHandlers, type OutboxJob, PermanentJobError } from "./
 import { checkParkedRun, EARLY_CHECK_JOB, scheduleParkedChecks } from "./parked-asks";
 import { PARTNER_WAITLIST_CONTACT_JOB, savePartnerWaitlistContact } from "./partner-waitlist";
 import { notifyPersonLimit, PERSON_LIMIT_JOB } from "./person-usage";
-import { PRODUCT_EVENT_JOB, type ProductEventPayload, sendProductEvents } from "./product-events";
+import {
+  PRODUCT_DELETE_JOB,
+  PRODUCT_EVENT_JOB,
+  type ProductDeletePayload,
+  type ProductEventPayload,
+  sendProductDelete,
+  sendProductEvents,
+} from "./product-events";
 import { deliverPush } from "./push";
 import { reachOf, settleReach } from "./reach";
 import { routineCreatorOf } from "./requester";
@@ -1021,6 +1029,18 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
       );
       if (res.applied.length > 0) await publishListChanged(deps.pubsub, orgOf(job), "memory");
     },
+    // A change a person asked for, checked once the turn that held the only plan that can check it ended.
+    [ASKED_JOB]: (job) =>
+      settleAskedLater(
+        {
+          db: deps.db,
+          pubsub: deps.pubsub,
+          judge: deps.context?.judge,
+          blobs: deps.artifacts?.blobs,
+          context: deps.context,
+        },
+        job,
+      ),
     // A reply a while ago: the thread's title and "resolved?" suggestion, unless a newer reply came.
     "threads.assess": async (job) => {
       if (!deps.context) return;
@@ -1203,6 +1223,9 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
         job.payload as unknown as ProductEventPayload,
       );
     },
+    [PRODUCT_DELETE_JOB]: async (job) => {
+      await sendProductDelete(deps.productAnalytics, job.payload as unknown as ProductDeletePayload);
+    },
     [ACCOUNT_CONTACT_JOB]: async (job) => {
       if (!deps.email) throw new PermanentJobError("no email sender configured");
       await saveAccountContact(deps.db, deps.email, {
@@ -1354,7 +1377,7 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
     },
     // The Live Activity of a person's agents at work, on their iPhones (ADR 0210): sent when what it shows changed.
     [LIVE_ACTIVITY_JOB]: async (job) => {
-      await runLiveActivityJob({ db: deps.db, push: deps.push, log: deps.log }, job);
+      await runLiveActivityJob({ db: deps.db, push: deps.push, presence: deps.presence, log: deps.log }, job);
     },
     // A skill's name, line and icon for people, after it is installed or made (or its name or "when to use" changed).
     [SKILL_DESCRIBE_JOB]: async (job) => {

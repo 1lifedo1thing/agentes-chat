@@ -3,22 +3,22 @@ import { keys, useFileUnread, useThreadMessages } from "@agenteschat/client";
 import { mayAsk } from "@agenteschat/client/lib/audience";
 import { rightHandOf } from "@agenteschat/client/lib/right-hand";
 import { badgeCount } from "@agenteschat/client/lib/unread";
-import { Button, CountBadge, CountChip, cx, ResizeHandle } from "@agenteschat/ui";
+import { Button, CountBadge, CountChip, cx } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
-import { type KeyboardEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
+import { type GripDock, PanelGrip } from "@/components/PanelGrip";
 import { SidePanel } from "@/components/SidePanel";
 import { useDirectory } from "@/hooks/useDirectory";
 import { nearerEsc } from "@/hooks/useEscClose";
-import { STORAGE_KEYS, storage } from "@/lib/storage";
+import { STORAGE_KEYS } from "@/lib/storage";
 import { ChannelSkeleton } from "@/pages/ChannelPage";
 import { ThreadPage } from "@/pages/ThreadPage";
 import { useChannelEvents } from "@/realtime/context";
 import "@/components/threads/threads.css";
 import "@/pages/issues.css";
-import "./talk-grip.css";
 
 /*
  * A live file's own conversation (ADR 0199), the task's (ADR 0145) beside a file: "Conversa 4" in the page's header
@@ -195,20 +195,6 @@ export const TALK_MIN = 340;
 export const TALK_MAX = 720;
 const talkMax = () => Math.max(TALK_MIN, Math.min(TALK_MAX, Math.round(window.innerWidth / 2)));
 
-/** What a grip sizes: the panel it measures, the length on the work area it sets, and that length's bounds. */
-export interface GripDock {
-  /** The custom property on the work area that holds the panel's width. */
-  prop: string;
-  /** Where the person's width is kept (`.<user id>.<org id>` after it). */
-  key: string;
-  /** The panel, a child of the work area. */
-  panel: string;
-  min: number;
-  max: (work: HTMLElement) => number;
-  /** The width when the person never dragged it; null leaves it to the stylesheet. */
-  fallback: (work: HTMLElement) => number | null;
-}
-
 /**
  * A file's conversation docked beside it: the page's, the viewer's beside a picture, a video or a PDF, or the column
  * inside a file opened from a conversation.
@@ -222,100 +208,22 @@ const TALK_DOCK: GripDock = {
   fallback: () => null,
 };
 
-/** A width within what `dock` allows in `work` now. */
-export const clampTo = (dock: GripDock, work: HTMLElement, width: number) =>
-  Math.round(Math.min(dock.max(work), Math.max(dock.min, width)));
-
 /**
- * The handle on a docked panel's left edge (ADR 0199), the kit's `ResizeHandle`: dragged, the panel takes that width
- * and what is beside it follows as it moves; ←/→ change it a step, Home and End go to the narrowest and the widest, a
- * double click or a double tap gives back the default. The width is the person's, kept per person and workspace, and
- * set on `work`: the page's work area, whose right padding keeps the page clear of it, the viewer's body beside a
- * picture, a video or a PDF (ADR 0208), or the body of a file opened from a conversation, whose column follows it.
- * `dock`: which panel (a file's conversation by default). `className` places it there.
+ * The handle on the docked conversation's left edge (`PanelGrip`, ADR 0199), set on `work`: the page's work area,
+ * whose right padding keeps the page clear of it, the viewer's body beside a picture, a video or a PDF (ADR 0208), or
+ * the body of a file opened from a conversation, whose column follows it. `className` places it there.
  */
-export function TalkGrip({
-  work,
-  className,
-  dock = TALK_DOCK,
-}: {
-  work: HTMLElement;
-  className?: string;
-  dock?: GripDock;
-}) {
+export function TalkGrip({ work, className }: { work: HTMLElement; className?: string }) {
   const { t } = useTranslation();
-  const { org, me } = useOrg();
-  const key = `${dock.key}.${me.user.id}.${org.id}`;
-  const [saved, setSaved] = useState<number | null>(() => readWidth(storage.get(key)));
-  const [shown, setShown] = useState<number | null>(null);
-  // The widest `dock` allows now (a file's conversation: half the window), read again as the window resizes, during a
-  // drag too: the handle clamps to it, and the panel's own width may not change when the window does.
-  const [widest, setWidest] = useState(() => dock.max(work));
-  // A drag or a key is drawing the width: the window's resize leaves it be until it ends.
-  const moving = useRef(false);
-
-  // The person's width while docked (within what the window allows now, again as it resizes); the default after.
-  // Before the first paint, so the panel never shows at another width first.
-  useLayoutEffect(() => {
-    const apply = () => {
-      setWidest(dock.max(work));
-      if (moving.current) return;
-      showWidth(work, dock, saved === null ? dock.fallback(work) : clampTo(dock, work, saved));
-      setShown(panelWidth(work, dock));
-    };
-    apply();
-    window.addEventListener("resize", apply);
-    return () => {
-      window.removeEventListener("resize", apply);
-      showWidth(work, dock, null);
-    };
-  }, [saved, work, dock]);
-
-  const save = (width: number | null) => {
-    if (width === null) storage.remove(key);
-    else storage.set(key, String(width));
-    setSaved(width);
-  };
-  // The handle is the panel's left edge: the panel is after it, so leftwards widens it.
   return (
-    <ResizeHandle
-      axis="x"
-      grows="after"
-      variant="edge"
-      className={cx("lf-talk-grip", className)}
-      value={shown ?? dock.min}
-      min={dock.min}
-      max={widest}
-      measure={() => panelWidth(work, dock)}
-      onResize={(width) => {
-        moving.current = true;
-        showWidth(work, dock, width);
-      }}
-      onCommit={save}
-      onEnd={() => {
-        moving.current = false;
-      }}
-      onReset={() => save(null)}
+    <PanelGrip
+      work={work}
+      dock={TALK_DOCK}
       label={t("live.conversation.resize")}
-      title={t("live.conversation.resizeHint")}
+      hint={t("live.conversation.resizeHint")}
+      className={className}
     />
   );
-}
-
-/** The docked panel's width on screen now. */
-const panelWidth = (work: HTMLElement, dock: GripDock) =>
-  Math.round(work.querySelector<HTMLElement>(dock.panel)?.getBoundingClientRect().width ?? dock.min);
-
-/** Sets the panel's width on the work area (its width and the room kept for it). */
-function showWidth(work: HTMLElement, dock: GripDock, width: number | null) {
-  if (width === null) work.style.removeProperty(dock.prop);
-  else work.style.setProperty(dock.prop, `${width}px`);
-}
-
-/** A stored width, or null for none (or one that isn't a width). */
-function readWidth(value: string | null): number | null {
-  const width = value === null ? Number.NaN : Number(value);
-  return Number.isFinite(width) && width > 0 ? Math.round(width) : null;
 }
 
 /**

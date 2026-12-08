@@ -108,6 +108,10 @@ export const STORAGE_KEYS = {
    * session opens, never followed from another window, forgotten when the session closes.
    */
   codeTabs: "agentes.code.tabs",
+  /** Prefix (`.<user id>.<org id>`): the width (px) of a conversation's right column, a DM's or a channel's (`PanelGrip`). */
+  sideColumnWidth: "agentes.sideColumn.width",
+  /** Prefix (`.<user id>.<org id>`): the right column's sections that person folded there (JSON array of ids). */
+  sideColumnFolded: "agentes.sideColumn.folded",
   /** The server release whose notice this browser already showed (`ServerUpdateNotice`). */
   serverUpdateSeen: "agentes.serverUpdate.seen",
   /** Offline-computer notices the person closed (`machineId@offlineSince`), until that computer comes back. */
