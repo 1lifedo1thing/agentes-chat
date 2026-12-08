@@ -2928,6 +2928,7 @@
     "replyingTo": "{{name}}님에게 답장 중",
     "quoteFull": "이 메시지에는 이미 인용이 {{max}}개 있습니다. 보낸 뒤 다음 메시지에서 이어서 작성하세요.",
     "selectText": "텍스트 선택",
+    "selectDone": "완료",
     "cancelReply": "답장 취소",
     "jumpMissing": "이 메시지를 볼 수 없어요. 삭제되었거나 볼 수 있는 권한이 없어요.",
     "emoji": "이모지",

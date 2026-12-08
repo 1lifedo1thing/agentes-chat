@@ -3051,6 +3051,7 @@
     "replyingTo": "Antwoord aan {{name}}",
     "quoteFull": "Dit bericht heeft al {{max}} citaten. Verstuur het en ga verder in het volgende.",
     "selectText": "Tekst selecteren",
+    "selectDone": "Klaar",
     "cancelReply": "Antwoord annuleren",
     "jumpMissing": "Dit bericht is niet beschikbaar. Het is misschien verwijderd, of je kunt het niet zien.",
     "emoji": "Emoji",

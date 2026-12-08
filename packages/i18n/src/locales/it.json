@@ -3166,6 +3166,7 @@
     "replyingTo": "Risposta a {{name}}",
     "quoteFull": "Questo messaggio ha già {{max}} citazioni. Invialo e continua nel prossimo.",
     "selectText": "Seleziona testo",
+    "selectDone": "Fatto",
     "cancelReply": "Annulla risposta",
     "jumpMissing": "Questo messaggio non è disponibile. Potrebbe essere stato eliminato, oppure non puoi vederlo.",
     "emoji": "Emoji",

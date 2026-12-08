@@ -3288,6 +3288,7 @@
     "replyingTo": "Odpowiadasz: {{name}}",
     "quoteFull": "Ta wiadomość ma już {{max}} cytatów. Wyślij ją i kontynuuj w następnej.",
     "selectText": "Zaznacz tekst",
+    "selectDone": "Gotowe",
     "cancelReply": "Anuluj odpowiedź",
     "jumpMissing": "Ta wiadomość jest niedostępna. Mogła zostać usunięta albo nie masz do niej dostępu.",
     "emoji": "Emoji",

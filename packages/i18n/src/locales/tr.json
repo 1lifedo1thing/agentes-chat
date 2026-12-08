@@ -3046,6 +3046,7 @@
     "replyingTo": "{{name}} yanıtlanıyor",
     "quoteFull": "Bu mesajda zaten {{max}} alıntı var. Gönderin ve bir sonrakinde devam edin.",
     "selectText": "Metni seç",
+    "selectDone": "Bitti",
     "cancelReply": "Yanıtı iptal et",
     "jumpMissing": "Bu mesaj kullanılamıyor. Silinmiş olabilir ya da sen göremiyor olabilirsin.",
     "emoji": "Emoji",

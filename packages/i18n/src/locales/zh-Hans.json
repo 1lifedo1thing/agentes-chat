@@ -2928,6 +2928,7 @@
     "replyingTo": "正在回复 {{name}}",
     "quoteFull": "这条消息已有 {{max}} 条引用。请先发送，再在下一条中继续。",
     "selectText": "选择文本",
+    "selectDone": "完成",
     "cancelReply": "取消回复",
     "jumpMissing": "这条消息不可用。它可能已被删除,或者你无权查看。",
     "emoji": "表情",
