@@ -142,6 +142,7 @@ private struct SayButton: View {
   var body: some View {
     let link = TextFieldLink(prompt: Text("Message \(agent.name)")) {
       Label(first ? "Speak" : "Reply", systemImage: "mic.fill")
+        .foregroundStyle(.white)
         .frame(maxWidth: .infinity)
     } onSubmit: { text in
       Task { await store.say(text, to: agent) }

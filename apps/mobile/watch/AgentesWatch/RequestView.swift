@@ -73,7 +73,16 @@ struct RequestView: View {
         .containerBackground(for: .navigation) {
           PixelSky(tones: Palette.glow(item.look.color), reach: 0.5)
         }
-        .onAppear { if held == nil { held = item } }
+        .onAppear {
+          if held == nil { held = item }
+          #if DEBUG
+            // The moment after holding, for the pictures: glad, the pixels mid-burst when the picture is taken.
+            if Demo.scene == "approved" {
+              decided = true
+              burstAt = Date().addingTimeInterval(4.3)
+            }
+          #endif
+        }
       } else {
         VStack(spacing: 8) {
           Image(systemName: "checkmark.circle")
@@ -119,20 +128,23 @@ private struct Header: View {
   var body: some View {
     let mode: FaceMode = decided == true ? .glad : decided == false ? .rest : .think
     HStack(alignment: .top, spacing: 10) {
-      AgentFaceView(look: item.look, size: 40, mode: mode, framed: true, seed: AgentEngine.seed(item.agentId))
+      AgentFaceView(look: item.look, size: 34, mode: mode, framed: true, seed: AgentEngine.seed(item.agentId))
       VStack(alignment: .leading, spacing: 1) {
         Text(item.agentName)
           .font(Brand.name)
           .lineLimit(1)
-        Text(item.where)
-          .font(Brand.small)
-          .foregroundStyle(.secondary)
-          .lineLimit(1)
-        if let approval = item.approval, approval.expiresAt > 0, decided == nil {
-          Text("Until \(Text(Date(timeIntervalSince1970: approval.expiresAt / 1000), style: .time))")
-            .font(Brand.small)
-            .foregroundStyle(.tertiary)
+        HStack(spacing: 4) {
+          Text(item.where)
+            .lineLimit(1)
+          if let approval = item.approval, approval.expiresAt > 0, decided == nil {
+            Text("·").foregroundStyle(.tertiary)
+            Text("Until \(Text(Date(timeIntervalSince1970: approval.expiresAt / 1000), style: .time))")
+              .lineLimit(1)
+              .fixedSize()
+          }
         }
+        .font(Brand.small)
+        .foregroundStyle(.secondary)
       }
     }
   }
@@ -184,6 +196,12 @@ struct HoldToApprove: View {
       } else {
         withAnimation(.snappy(duration: 0.25)) { progress = 0 }
       }
+    }
+    .onAppear {
+      #if DEBUG
+        // Mid-hold, for the pictures.
+        if Demo.scene == "holding" { progress = 0.62 }
+      #endif
     }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(Text("Approve"))

@@ -70,6 +70,7 @@ private struct HeroPage: View {
               .font(Brand.line)
               .foregroundStyle(Palette.waiting)
               .lineLimit(2)
+              .fixedSize(horizontal: false, vertical: true)
               .frame(maxWidth: .infinity, alignment: .leading)
             if waiting.count > 1 {
               Text("+\(waiting.count - 1)")
@@ -214,25 +215,30 @@ struct ItemState: View {
 
   var body: some View {
     HStack(spacing: 4) {
-      switch item.kind {
-      case "approval":
-        Text("Approve?").foregroundStyle(Palette.waiting)
-      case "question":
-        Text("Answer?").foregroundStyle(Palette.waiting)
-      case "secret":
-        Text("Needs a secret").foregroundStyle(Palette.waiting)
-      case "paused":
-        if let back = item.resumesAt {
-          Text("Back at \(Text(Date(timeIntervalSince1970: back / 1000), style: .time))")
-            .foregroundStyle(.secondary)
-        } else {
-          Text("Paused").foregroundStyle(.secondary)
+      Group {
+        switch item.kind {
+        case "approval":
+          Text("Approve?").foregroundStyle(Palette.waiting)
+        case "question":
+          Text("Answer?").foregroundStyle(Palette.waiting)
+        case "secret":
+          Text("Needs a secret").foregroundStyle(Palette.waiting)
+        case "paused":
+          if let back = item.resumesAt {
+            Text("Back at \(Text(Date(timeIntervalSince1970: back / 1000), style: .time))")
+              .foregroundStyle(.secondary)
+          } else {
+            Text("Paused").foregroundStyle(.secondary)
+          }
+        default:
+          Text(timerInterval: item.sinceDate...Date.distantFuture, countsDown: false)
+            .monospacedDigit()
+            .foregroundStyle(Color(white: 0.8))
         }
-      default:
-        Text(timerInterval: item.sinceDate...Date.distantFuture, countsDown: false)
-          .monospacedDigit()
-          .foregroundStyle(Color(white: 0.8))
       }
+      // What it waits for stays whole; where it is gives way.
+      .lineLimit(1)
+      .fixedSize()
       Text("·").foregroundStyle(.tertiary)
       Text(item.where)
         .foregroundStyle(.tertiary)

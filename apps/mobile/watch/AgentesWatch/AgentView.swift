@@ -64,6 +64,7 @@ struct AgentView: View {
         if agent != nil {
           NavigationLink(value: Route.talk(agentId)) {
             Label("Talk", systemImage: "mic.fill")
+              .foregroundStyle(.white)
               .frame(maxWidth: .infinity)
           }
           .tint(Palette.action(look.color).color)
@@ -71,7 +72,6 @@ struct AgentView: View {
       }
       .padding(.horizontal, 4)
     }
-    .navigationTitle(Text(name))
     .containerBackground(for: .navigation) {
       PixelSky(tones: Palette.glow(look.color), reach: 0.55)
     }

@@ -3,7 +3,7 @@
 
   /// Sample data for screenshots in a debug build (the CI's watch pictures): launched with `-demo <scene>`, the app
   /// shows invented agents and requests and never reaches a server. Scenes: now (default), waiting, working, team,
-  /// request, agent, talk, pair, empty.
+  /// request, holding, approved, agent, talk, thinking, pair, empty.
   enum Demo {
     static var scene: String? {
       let s = UserDefaults.standard.string(forKey: "demo")
@@ -23,9 +23,9 @@
     /// The screens pushed over the first one.
     static var path: [Route] {
       switch scene {
-      case "request": return [.request("approval:\(otto)")]
+      case "request", "holding", "approved": return [.request("approval:\(otto)")]
       case "agent": return [.agent(iris)]
-      case "talk": return [.talk(dev)]
+      case "talk", "thinking": return [.talk(dev)]
       default: return []
       }
     }
@@ -92,6 +92,11 @@
         store.snapshot = WatchSnapshot(v: 1, at: now, now: [], team: team.map { var a = $0; a.working = false; return a }, orgs: [])
       default:
         store.snapshot = WatchSnapshot(v: 1, at: now, now: items, team: team, orgs: [WatchOrg(id: org, name: "Acme")])
+      }
+      if scene == "thinking" {
+        store.talks[dev] = Talk(
+          agentId: dev, said: say("Is the login fix live yet?", "A correção do login já está no ar?"), reply: "",
+          phase: .working("running"))
       }
       if scene == "talk" {
         store.talks[dev] = Talk(
