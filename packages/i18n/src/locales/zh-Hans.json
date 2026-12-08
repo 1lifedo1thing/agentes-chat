@@ -21470,7 +21470,8 @@
     "filesEmpty": "此对话中的文件会显示在这里。",
     "you": "你",
     "resize": "栏宽",
-    "seeAllThreads": "查看全部"
+    "seeAllThreads": "查看全部",
+    "threadBy": "{{name}} 的话题"
   },
   "cliTools": {
     "read": "读取了",

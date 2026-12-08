@@ -21301,7 +21301,8 @@
     "filesEmpty": "この会話のファイルがここに表示されます。",
     "you": "あなた",
     "resize": "列の幅",
-    "seeAllThreads": "すべて見る"
+    "seeAllThreads": "すべて見る",
+    "threadBy": "{{name}}のスレッド"
   },
   "cliTools": {
     "read": "読み取り",

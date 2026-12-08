@@ -35,20 +35,17 @@
   flex: 0 1 auto;
   min-width: 0;
   display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  padding-block: 3px;
 }
 /* The name is its menu's trigger: the # and the name as they read, a chevron after them on the name's first line, and
-   the plate of the header's glyphs around them on hover and while the menu is open. The plate reaches 8 past the #
-   and 3 over and under the name, so neither moves. */
+   the plate of the header's glyphs around them on hover and while the menu is open. It holds the 3 over and under the
+   name, and reaches 8 past the # and the chevron into the line's room, so nothing moves. */
 .channel__name-menu {
   flex: 0 1 auto;
   min-width: 0;
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  margin: -3px calc(-1 * var(--space-2));
+  margin-inline: calc(-1 * var(--space-2));
   padding: 3px var(--space-2);
   border: 0;
   border-radius: var(--control-r-sm);
@@ -71,7 +68,7 @@ html:not([data-pointer]) .channel__name-menu:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
-.channel__name-caret.ac-icon {
+.channel__name-menu > .channel__name-caret {
   flex: none;
   color: var(--faint);
   translate: 0 calc(12px - var(--cap-mid) - 50%);

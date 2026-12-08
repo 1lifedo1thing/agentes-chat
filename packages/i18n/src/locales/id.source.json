@@ -53843,6 +53843,9 @@
   "sideColumn.seeAllThreads": {
     "value": "See all"
   },
+  "sideColumn.threadBy": {
+    "value": "Thread by {{name}}"
+  },
   "cliTools.read": {
     "value": "Read"
   },

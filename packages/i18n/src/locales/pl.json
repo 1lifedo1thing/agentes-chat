@@ -23381,7 +23381,8 @@
     "filesEmpty": "Pliki z tej rozmowy pojawią się tutaj.",
     "you": "Ty",
     "resize": "Szerokość kolumny",
-    "seeAllThreads": "Zobacz wszystkie"
+    "seeAllThreads": "Zobacz wszystkie",
+    "threadBy": "Wątek: {{name}}"
   },
   "cliTools": {
     "read": "Przeczytano",

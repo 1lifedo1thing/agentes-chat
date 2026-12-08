@@ -49,10 +49,17 @@ export function useChannelSideRead(channelId: string, member: boolean): ChannelS
 export function ChannelThreadsSection({ channelId, read }: { channelId: string; read: ChannelSideRead }) {
   const { t, i18n } = useTranslation();
   const { org } = useOrg();
+  const dir = useDirectory(org.id);
   const navigate = useNavigate();
   const actions = useChannelActions();
   const now = useNow(60_000);
   const { threads } = read;
+  // No title and a first message with no words (a file, a GIF, a card): named by who started it.
+  const titleOf = (thread: ThreadInfo) =>
+    threadTitle(thread) ||
+    t("sideColumn.threadBy", {
+      name: dir.authorName(thread.rootAuthor as Parameters<typeof dir.authorName>[0]),
+    });
   if (threads.length === 0) return null;
   const go = (threadId: string) => {
     if (actions?.openThread) actions.openThread(threadId);
@@ -80,7 +87,7 @@ export function ChannelThreadsSection({ channelId, read }: { channelId: string; 
           <SideLine
             key={thread.id}
             icon="thread"
-            title={threadTitle(thread)}
+            title={titleOf(thread)}
             at={thread.lastActivityAt}
             when={relativeTime(t, i18n.language, thread.lastActivityAt, new Date(now))}
             sub={t("threads.messages", { count: threadMessageCount(thread) })}

@@ -13247,6 +13247,14 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
   margin: 0;
   padding: var(--space-4) var(--card-pad) var(--space-2);
 }
+/* `SettingRows dialog`: a dialog's own section under its body, no card around it. The rows take the dialog's inset and
+   its full width, so a row's hover reaches the dialog's sides, and the last ends on the dialog's bottom edge; 4 over
+   them and the body's ring room make the 8 under its last field. */
+.ac-setrows--dialog {
+  --card-pad: var(--dialog-pad);
+  flex: none;
+  margin: var(--space-1) 0 0;
+}
 /* Enter motion for the live note: only without reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .ac-setnote--live {

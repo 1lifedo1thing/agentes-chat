@@ -23304,7 +23304,8 @@
     "filesEmpty": "Файлы из этого разговора появятся здесь.",
     "you": "Вы",
     "resize": "Ширина колонки",
-    "seeAllThreads": "Показать все"
+    "seeAllThreads": "Показать все",
+    "threadBy": "Ветка: {{name}}"
   },
   "cliTools": {
     "read": "Прочитал",

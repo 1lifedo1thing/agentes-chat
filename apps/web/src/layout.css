@@ -12426,21 +12426,10 @@ html:not([data-pointer]) .sidebar__section-toggle:focus-visible {
   flex: none;
   overflow: visible;
 }
-/* Channel settings (ADR 0134): one page, its fields and then the app's settings rows, each from edge to edge of the
-   dialog with a hairline over it, so a row's hover reaches the dialog's sides; the last ends on the dialog's own
-   bottom edge. A row that opens a page (permissions, members) opens it in the dialog, the way back before its title. */
-.channel-settings.ac-dialog__body {
-  flex: none;
-  overflow: visible;
-}
-.ac-dialog > .channel-settings.ac-dialog__body:last-child {
-  padding-bottom: 0;
-}
-.channel-settings__rows.ac-setrows {
-  --card-pad: var(--dialog-pad);
-  margin: var(--space-2) calc(-1 * var(--dialog-pad)) 0;
-}
-.channel-settings__rows > .ac-setrow {
+/* Channel settings (ADR 0134): one page, its fields and then the settings rows, a section of the dialog's own
+   (`SettingRows dialog`), a hairline over each row. A row that opens a page (permissions, members) opens it in the
+   dialog, the way back before its title. */
+.channel-settings__row {
   border-top: 1px solid var(--line);
 }
 /* A channel's exceptions: who on the left, their keys on the right. */

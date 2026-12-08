@@ -22173,7 +22173,8 @@
     "filesEmpty": "Bestanden uit dit gesprek verschijnen hier.",
     "you": "Jij",
     "resize": "Kolombreedte",
-    "seeAllThreads": "Alles bekijken"
+    "seeAllThreads": "Alles bekijken",
+    "threadBy": "Thread van {{name}}"
   },
   "cliTools": {
     "read": "Las",

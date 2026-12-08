@@ -22008,7 +22008,8 @@
     "filesEmpty": "Dateien aus diesem Gespräch erscheinen hier.",
     "you": "Du",
     "resize": "Spaltenbreite",
-    "seeAllThreads": "Alle ansehen"
+    "seeAllThreads": "Alle ansehen",
+    "threadBy": "Thread von {{name}}"
   },
   "cliTools": {
     "read": "Gelesen",

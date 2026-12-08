@@ -21293,7 +21293,8 @@
     "filesEmpty": "이 대화의 파일이 여기에 표시돼요.",
     "you": "나",
     "resize": "열 너비",
-    "seeAllThreads": "모두 보기"
+    "seeAllThreads": "모두 보기",
+    "threadBy": "{{name}}의 스레드"
   },
   "cliTools": {
     "read": "읽기",

@@ -23147,6 +23147,8 @@ export const ptBR = {
     resize: "Largura da coluna",
     /** Opens Threads on this channel's threads. */
     seeAllThreads: "Ver todas",
+    /** A thread with no title whose first message has no words (a file, a GIF, a card): who started it. */
+    threadBy: "Thread de {{name}}",
   },
   /** A coding agent's own tool calls in a code session, one line each as in a terminal: "Read src/app.ts". */
   cliTools: {

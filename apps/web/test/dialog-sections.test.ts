@@ -125,6 +125,8 @@ function offendersIn(file: string): string[] {
         const tag = tagName(n.openingElement.name);
         // Another dialog opens over this one (its own portal), checked where it is written.
         if (SECTIONS.has(tag) || /Dialog$/.test(tag) || SECTION_COMPONENTS.has(tag)) return;
+        // The kit's settings rows as a dialog's own section, on its inset.
+        if (tag === "SettingRows" && n.openingElement.attributes.some((a: Node) => a.name?.name === "dialog")) return;
         if (OWN_INSET.test(className(n, source))) return;
         if (WRAPPERS.has(tag)) {
           for (const c of n.children) check(c, depth);

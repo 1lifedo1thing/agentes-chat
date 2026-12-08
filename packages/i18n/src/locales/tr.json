@@ -21922,7 +21922,8 @@
     "filesEmpty": "Bu sohbetin dosyaları burada görünür.",
     "you": "Siz",
     "resize": "Sütun genişliği",
-    "seeAllThreads": "Tümünü gör"
+    "seeAllThreads": "Tümünü gör",
+    "threadBy": "{{name}} adlı kişinin ileti dizisi"
   },
   "cliTools": {
     "read": "Okudu",

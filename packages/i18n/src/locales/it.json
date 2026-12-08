@@ -22773,7 +22773,8 @@
     "filesEmpty": "I file di questa conversazione appaiono qui.",
     "you": "Tu",
     "resize": "Larghezza della colonna",
-    "seeAllThreads": "Vedi tutti"
+    "seeAllThreads": "Vedi tutti",
+    "threadBy": "Thread di {{name}}"
   },
   "cliTools": {
     "read": "Ha letto",

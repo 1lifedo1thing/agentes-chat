@@ -21407,7 +21407,8 @@
     "filesEmpty": "File dari percakapan ini muncul di sini.",
     "you": "Kamu",
     "resize": "Lebar kolom",
-    "seeAllThreads": "Lihat semua"
+    "seeAllThreads": "Lihat semua",
+    "threadBy": "Utas dari {{name}}"
   },
   "cliTools": {
     "read": "Membaca",

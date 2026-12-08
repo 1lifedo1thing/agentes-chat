@@ -653,3 +653,22 @@ describe("an agent out of office", () => {
     expect(atlas.querySelector(".ac-avatar")?.getAttribute("data-state")).toBe("idle");
   });
 });
+
+describe("the column's Threads", () => {
+  test("a thread with no title and no words in its first message (a file, a GIF) is named for who started it", async () => {
+    widthIs(DESKTOP_QUERY);
+    const api = createFakeApi(seedState());
+    await api.threads.create(ORG_ID, {
+      id: "th-file",
+      channelId: ENG_ID,
+      firstMessageId: "m-1",
+      lastMessageId: "m-1",
+      title: "",
+    } as Parameters<typeof api.threads.create>[1]);
+    await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api });
+    await settle(8);
+    const threads = within(column() as HTMLElement).getByRole("region", { name: "Threads" });
+    const [line] = within(threads).getAllByRole("button", { name: /^Thread de / });
+    expect(line?.querySelector(".side-row__title")?.textContent).toMatch(/^Thread de \S/);
+  });
+});

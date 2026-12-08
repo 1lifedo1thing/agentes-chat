@@ -22619,7 +22619,8 @@
     "filesEmpty": "Los archivos de esta conversación aparecen aquí.",
     "you": "Tú",
     "resize": "Ancho de la columna",
-    "seeAllThreads": "Ver todos"
+    "seeAllThreads": "Ver todos",
+    "threadBy": "Hilo de {{name}}"
   },
   "cliTools": {
     "read": "Leyó",

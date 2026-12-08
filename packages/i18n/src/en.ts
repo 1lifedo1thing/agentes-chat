@@ -23429,6 +23429,8 @@ export const en = {
     resize: "Column width",
     /** Opens Threads on this channel's threads. */
     seeAllThreads: "See all",
+    /** A thread with no title whose first message has no words (a file, a GIF, a card): who started it. */
+    threadBy: "Thread by {{name}}",
   },
   /**
    * A coding agent's own tool calls in a code session, one quiet line each as in a terminal: the verb, then what it
