@@ -69,6 +69,8 @@ export function useInstallPlugin(orgId: string) {
     mutationFn: (input: PluginInstallInput) => pluginsOf(api).install(orgId, input),
     onSuccess: (install) => refresh(install),
     gcTime: 0,
+    // The flow says a refusal in place (the form's alert, or the screen it stopped on): not again in a toast.
+    meta: { silent: true },
   });
 }
 

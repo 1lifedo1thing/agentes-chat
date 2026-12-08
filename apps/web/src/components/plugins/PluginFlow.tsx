@@ -36,6 +36,7 @@ import { useCopied } from "@/components/invite/copied";
 import { useOrg } from "@/components/org-context";
 import { PluginMark, pluginName, pluginWords } from "@/components/plugins/plugin-store";
 import { useDirectory } from "@/hooks/useDirectory";
+import { navigateAway } from "@/lib/navigate";
 
 /**
  * A plugin's install (ADR 0280), from "Install on <agent>" to done: what the person gives first (keys, a key file, a
@@ -566,7 +567,7 @@ function SignIn({
   useEffect(() => {
     if (!sent || !url || row.detail.expired) return;
     onOpened();
-    window.location.assign(url);
+    navigateAway(url);
   }, [sent, url, row.detail.expired, onOpened]);
   const error = restart.error ? errorText(t, restart.error, i18n.language) : null;
   if (row.detail.expired) {
