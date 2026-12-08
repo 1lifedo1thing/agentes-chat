@@ -4,7 +4,7 @@ import {
   NativeLinkPreviewAction,
   NativeLinkPreviewContent,
 } from "expo-router/build/link/preview/native";
-import { type ComponentProps, type ReactNode, useRef } from "react";
+import { type ComponentProps, type ComponentRef, type ReactNode, useRef } from "react";
 import { Platform, View } from "react-native";
 
 /** The system's symbol beside a menu action. */
@@ -64,7 +64,7 @@ export function SystemMenu({
   onClosed?: (() => void) | undefined;
   children: ReactNode;
 }) {
-  const box = useRef<View>(null);
+  const box = useRef<ComponentRef<typeof View>>(null);
   if (!HAS_SYSTEM_MENU) return <>{children}</>;
   const touched =
     onArm || onSize

@@ -66,7 +66,10 @@ export function useSelectingNow(store: SelectingStore | null): Selecting | null 
   return useSyncExternalStore(store?.subscribe ?? NO_STORE, store?.get ?? NOTHING, store?.get ?? NOTHING);
 }
 
-const plain = (text: string) => plainInline(text).replace(/[ \t]+/g, " ").trim();
+const plain = (text: string) =>
+  plainInline(text)
+    .replace(/[ \t]+/g, " ")
+    .trim();
 
 /**
  * A message's words as they read, to select: each block its own paragraph (a blank line between), a list's items with

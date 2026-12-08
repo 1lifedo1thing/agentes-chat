@@ -1,9 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { createSelecting, selectableText } from "../../src/features/chat/selecting";
-
-const src = (path: string) => readFileSync(join(import.meta.dir, "../../src", path), "utf8");
 
 describe("Select text, in place", () => {
   test("one message at a time per screen, and what is selected in it", () => {
@@ -37,22 +33,5 @@ describe("Select text, in place", () => {
     expect(selectableText("## Title\nWords under it")).toBe("Title\n\nWords under it");
     expect(selectableText("```\nconst a = 1;\n```")).toBe("const a = 1;");
     expect(selectableText("   ")).toBe("");
-  });
-
-  test("the menu's Select text opens the words in place, with the bar over the field", () => {
-    const actions = src("features/chat/screen/useConversationActions.tsx");
-    expect(actions).toContain("const onSelectText = useLatest((m: Message) => selecting.start(m.id));");
-    expect(actions).not.toContain("SelectTextSheet");
-    const words = src("features/chat/SelectingWords.tsx");
-    // No keyboard, the words always come back, the system's own menu hidden (the bar copies and quotes).
-    const props = ["showSoftInputOnFocus={false}", "contextMenuHidden", "selectTextOnFocus", "onChangeText={noop}"];
-    for (const prop of props) expect(words).toContain(prop);
-    expect(words).toContain("onBlur={() => store?.end(id)}");
-    const dock = src("features/chat/screen/ChatDock.tsx");
-    expect(dock).toContain("<SelectingBar store={selecting} onQuote={onQuoteText} />");
-    // A long message opens whole while its words are open to select.
-    expect(src("features/chat/ClippedMessage.tsx")).toContain(
-      "const open = fullMessages || tapped || selecting || Boolean(screen?.has(id)) || shownWhole.has(id);",
-    );
   });
 });

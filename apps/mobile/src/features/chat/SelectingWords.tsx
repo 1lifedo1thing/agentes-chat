@@ -129,6 +129,7 @@ function BarItem({
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       style={[styles.item, disabled && styles.off]}
+      contentStyle={styles.itemContent}
     >
       <Text variant="body" tone="ink" style={strong ? styles.strong : undefined}>
         {label}
@@ -148,9 +149,10 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
     ...(Platform.OS === "android" ? { textAlignVertical: "top" as const } : null),
   },
-  at: { alignSelf: "center", marginBottom: 10 },
+  at: { alignSelf: "center", marginBottom: 8 },
   bar: { flexDirection: "row", alignItems: "center", height: BAR, borderRadius: BAR / 2, paddingHorizontal: 4 },
-  item: { height: BAR, minWidth: 64, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
+  item: { height: BAR, minWidth: 64, paddingHorizontal: 16 },
+  itemContent: { alignItems: "center", justifyContent: "center" },
   off: { opacity: 0.4 },
   strong: { fontWeight: "600" },
   sep: { width: StyleSheet.hairlineWidth, height: 20 },

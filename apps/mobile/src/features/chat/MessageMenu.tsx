@@ -192,6 +192,6 @@ function MessagePreview({ message: m, width }: { message: Message; width: number
 }
 
 const styles = StyleSheet.create({
-  preview: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 14, gap: 2 },
+  preview: { paddingHorizontal: 16, paddingVertical: 12, gap: 4 },
   name: { fontWeight: "600", fontSize: 14, lineHeight: 19 },
 });
