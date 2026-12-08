@@ -829,7 +829,8 @@ describe("a pull request's run, from main's code", () => {
       ...github(),
     });
     const none: Diff = { ...diff, changed: [], added: [], unlisted: [], state: "none" };
-    const sample = { only: [{ story: "kit-button--primary", mode: "light-1280" }], mixed: [] };
+    const only = [{ story: "kit-button--primary", mode: "light-1280" }];
+    const sample = { only, newContent: [], mainContent: [], mixed: [] };
     const input = { ...run, pr: pull("Pictures: none"), diff: { ...none, sample } };
     const said = "No picture changed (1 story only shows new sample content)";
     expect(await fromMain(input, { ...SITE, ...GH }, fetch, () => {}, RUN)).toEqual({

@@ -354,6 +354,7 @@ describe("a pull request that changes the stories' sample data", () => {
   };
   const compared = (swapped?: Swapped, listed: string[] | null = null) =>
     compare(pull, main, listed, true, undefined, [], true, swapped);
+  const NONE = { newContent: [], mainContent: [], mixed: [] };
 
   test("both apps draw both contents alike: no change, nobody is asked, listed apart", () => {
     const d = compared(
@@ -368,7 +369,7 @@ describe("a pull request that changes the stories' sample data", () => {
         { story: "Drive--Grid", mode: "m" },
         { story: "Drive--List", mode: "m" },
       ],
-      mixed: [],
+      ...NONE,
     });
     const text = summary(d, pull, null);
     expect(text).toContain("\nNo picture changed. 2 stories only show new sample content.\n");
@@ -383,9 +384,28 @@ describe("a pull request that changes the stories' sample data", () => {
     // What only shows new content asks nothing of the author's line; what the app changed still does.
     expect(d.unlisted).toEqual([{ story: "Drive--Grid", mode: "m" }]);
     expect(d.state).toBe("needs_person");
-    expect(d.sample).toEqual({ only: [{ story: "Drive--List", mode: "m" }], mixed: [] });
-    expect(summary(d, pull, null)).toContain(
+    expect(d.sample).toEqual({ only: [{ story: "Drive--List", mode: "m" }], ...NONE, newContent: ["Drive--Grid"] });
+    const text = summary(d, pull, null);
+    expect(text).toContain(
       "1 changed in the shared components. A person looks at those. 1 story only shows new sample content.",
+    );
+    expect(text).toContain(
+      "\n- Kit/Drive/Grid\n\nIn 1 of these, the picture before is main's app with this pull request's sample content, so only what the app changed differs.\n",
+    );
+  });
+
+  // A story can draw anything: its own copy of a button the app made red, or a file too small for the new warning.
+  test("main's app draws the new content alike and this pull request's app draws main's otherwise: that picture is the after, main's content on both sides", () => {
+    const d = compared(
+      both({ "Drive--Grid": h("G2"), "Drive--List": h("L2") }, { "Drive--Grid": h("g3"), "Drive--List": h("l1") }),
+      ["Kit/Drive/List"],
+    );
+    expect(d.changed).toEqual([{ story: "Drive--Grid", mode: "m", before: "g1", after: "g3" }]);
+    expect(d.unlisted).toEqual([{ story: "Drive--Grid", mode: "m" }]);
+    expect(d.state).toBe("needs_person");
+    expect(d.sample).toEqual({ only: [{ story: "Drive--List", mode: "m" }], ...NONE, mainContent: ["Drive--Grid"] });
+    expect(summary(d, pull, null)).toContain(
+      "\n- Kit/Drive/Grid\n\nIn 1 of these, the picture after is this pull request's app with main's sample content, because the new content does not show what the app changed.\n",
     );
   });
 
@@ -397,23 +417,25 @@ describe("a pull request that changes the stories' sample data", () => {
     ],
     ["is unstable on main's app", { "Drive--Grid": { unstable: true } }, { "Drive--Grid": h("g1") }],
     ["is in no take", {}, {}],
-    // A story can draw anything: its own copy of a button the app made red, or a file too small for the new warning.
     [
-      "hides what the app changed, which main's own story shows",
+      "is drawn alike by main's app, and breaks on this pull request's app with main's content",
       { "Drive--Grid": h("G2") },
-      { "Drive--Grid": h("g3") },
+      { "Drive--Grid": { error: "no such row" } },
     ],
-    ["hides what main's own story breaks on", { "Drive--Grid": h("G2") }, { "Drive--Grid": { error: "no such row" } }],
-    ["hides what main's own story was not pictured with", { "Drive--Grid": h("G2") }, {}],
+    [
+      "is drawn alike by main's app, and not pictured on this pull request's app with main's content",
+      { "Drive--Grid": h("G2") },
+      {},
+    ],
   ] as [string, Record<string, Shot>, Record<string, Shot>][])(
     "a story that %s is compared with main's picture, as any other, and the summary says so in one line",
     (_, mainApp, mainData) => {
       const d = compared(both({ "Drive--List": h("L2"), ...mainApp }, { "Drive--List": h("l1"), ...mainData }));
       expect(d.changed).toEqual([{ story: "Drive--Grid", mode: "m", before: "g1", after: "G2" }]);
       expect(d.state).toBe("needs_person");
-      expect(d.sample?.mixed).toEqual(["Drive--Grid"]);
+      expect(d.sample).toEqual({ only: [{ story: "Drive--List", mode: "m" }], ...NONE, mixed: ["Drive--Grid"] });
       expect(summary(d, pull, null)).toContain(
-        "\n- Kit/Drive/Grid\n\nIn 1 of these the picture before still shows main's sample content: with the new content on both sides there was no difference, or no picture.\n",
+        "\n- Kit/Drive/Grid\n\nIn 1 of these, the picture before is main's own with main's sample content: swapping the sample data could not tell new content from a change of the app.\n",
       );
     },
   );
@@ -421,7 +443,23 @@ describe("a pull request that changes the stories' sample data", () => {
   test("no take at all: everything is compared with main's pictures", () => {
     const { sample, ...d } = compared({ mainApp: null, mainData: null });
     expect(d).toEqual(compared());
-    expect(sample).toEqual({ only: [], mixed: ["Drive--Grid", "Drive--List"] });
+    expect(sample).toEqual({ only: [], ...NONE, mixed: ["Drive--Grid", "Drive--List"] });
+  });
+
+  test("a story whose pictures went three ways is counted in each", () => {
+    const at = (a: string, b: string, c: string) => manifest({ "Drive--Grid": { a: h(a), b: h(b), c: h(c) } });
+    const d = compare(at("A2", "B2", "C2"), at("a1", "b1", "c1"), null, false, undefined, [], true, {
+      mainApp: at("A1", "B2", "C2"),
+      mainData: at("a1", "b3", "c1"),
+    });
+    expect(d.changed).toEqual([
+      { story: "Drive--Grid", mode: "a", before: "A1", after: "A2" },
+      { story: "Drive--Grid", mode: "b", before: "b1", after: "b3" },
+    ]);
+    expect(d.sample).toEqual({ only: [], newContent: ["Drive--Grid"], mainContent: ["Drive--Grid"], mixed: [] });
+    expect(summary(d, at("A2", "B2", "C2"), null)).toContain(
+      "\n- Kit/Drive/Grid\n\nIn 1 of these, the picture before is main's app with this pull request's sample content, so only what the app changed differs.\n\nIn 1 of these, the picture after is this pull request's app with main's sample content, because the new content does not show what the app changed.\n",
+    );
   });
 
   test("a story with one picture the app changed counts as changed, with that picture alone", () => {
@@ -431,7 +469,7 @@ describe("a pull request that changes the stories' sample data", () => {
       mainData: at("l1", "d3"),
     });
     expect(d.changed).toEqual([{ story: "Drive--Grid", mode: "dark", before: "D1", after: "D2" }]);
-    expect(d.sample).toEqual({ only: [], mixed: [] });
+    expect(d.sample).toEqual({ only: [], ...NONE, newContent: ["Drive--Grid"] });
   });
 });
 
@@ -533,7 +571,7 @@ test("the command: a push's second take, read from files", () => {
   }
 });
 
-test("the command: the takes with the sample data swapped count, and are kept, when sample data is among the files", () => {
+test("the command: the takes with the sample data swapped count, and are kept, when sample data is among the files and its list is not, as main's code decides", () => {
   const dir = mkdtempSync(join(tmpdir(), "catalog-compare-"));
   try {
     const file = (name: string, text: string) => {
@@ -561,10 +599,12 @@ test("the command: the takes with the sample data swapped count, and are kept, w
     const data = run("apps/web/src/Card.tsx\napps/web/test/fake-api.ts\n");
     expect(data.diff).toMatchObject({ changed: [], sample: { only: [{ story: "A--x", mode: "m" }] } });
     expect(data.kept).toEqual(["main-app.json", "main-data.json"]);
-    const app = run("apps/web/src/Card.tsx\n");
-    expect(app.diff.changed).toEqual([{ story: "A--x", mode: "m", before: "a1", after: "A1" }]);
-    expect(app.diff).not.toHaveProperty("sample");
-    expect(app.kept).toEqual([]);
+    for (const files of ["apps/web/src/Card.tsx\n", "apps/web/test/fake-api.ts\nscripts/catalog/sample-data.ts\n"]) {
+      const app = run(files);
+      expect(app.diff.changed).toEqual([{ story: "A--x", mode: "m", before: "a1", after: "A1" }]);
+      expect(app.diff).not.toHaveProperty("sample");
+      expect(app.kept).toEqual([]);
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -294,25 +294,32 @@ jobs:
           bun scripts/catalog/compare.ts "${args[@]}" --again catalog-out/again/manifest.json
       # A pull request that changes the stories' sample data (scripts/catalog/sample-data.ts) changes pictures of screens
       # whose app is as it was. So what changed is pictured with the sample data swapped: main's app with the pull
-      # request's, then the stories that does not settle on the pull request's app with main's (`compare` in compare.ts).
-      # A catalog that does not build or a story that breaks that way leaves the comparison as it was, and a sweeping
-      # change is not pictured again here either. Each side gets its own install: a dependency is part of the app.
+      # request's, then the pull request's app with main's, each time the stories compare.ts leaves `mixed` (`compare`
+      # there). It leaves none when main's code would not count the takes (`swapsCount`), as when the pull request
+      # changes the list itself. A catalog that does not build or a story that breaks that way leaves the comparison as
+      # it was, and a sweeping change is not pictured again here either. Each side gets its own install: a dependency is
+      # part of the app.
       - name: Picture what changed with the sample data swapped
+        id: swap
         if: github.event_name == 'pull_request'
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          jq -r '.changed[].story' catalog-out/result/diff.json | sort -u > catalog-out/swap-ids.txt
-          if [ ! -s catalog-out/swap-ids.txt ] || [ ! -f catalog-out/again-ids.txt ]; then exit 0; fi
+          if [ ! -f catalog-out/again-ids.txt ]; then exit 0; fi
           start=$SECONDS
           git diff --name-only HEAD^1 HEAD > catalog-out/changed.txt
           mapfile -t args < catalog-out/compare-args.txt
           args+=(--again catalog-out/again/manifest.json --files catalog-out/changed.txt)
-          # swap <main-app|main-data> <the app's commit> <the sample data's commit>
-          swap() {
+          bun scripts/catalog/compare.ts "${args[@]}"
+          if ! jq -e '.sample.mixed | length > 0' catalog-out/result/diff.json > /dev/null; then exit 0; fi
+          # take <main-app|main-data> <the app's commit> <the sample data's commit>: the stories left `mixed`, then
+          # compared again with that take.
+          take() {
+            jq -r '.sample.mixed[]?' catalog-out/result/diff.json > catalog-out/swap-ids.txt
             local tree="$RUNNER_TEMP/$1"
+            if [ ! -s catalog-out/swap-ids.txt ]; then return; fi
             bun scripts/catalog/sample-data.ts --app "$2" --data "$3" --out "$tree"
-            if [ ! -d "$tree" ]; then exit 0; fi
+            if [ ! -d "$tree" ]; then return; fi
             (cd "$tree" && bun install --frozen-lockfile && cd tools/catalog && bun install --frozen-lockfile)
             (cd "$tree" && bun run catalog:build)
             timeout 240 bun scripts/catalog/capture.ts --site "$tree/tools/catalog/dist" --out "catalog-out/$1" \
@@ -320,13 +327,15 @@ jobs:
             args+=("--$1" "catalog-out/$1/manifest.json")
             bun scripts/catalog/compare.ts "${args[@]}"
           }
-          swap main-app "$(git rev-parse HEAD^1)" "$(git rev-parse HEAD)"
-          jq -r '.sample.mixed[]?' catalog-out/result/diff.json > catalog-out/swap-ids.txt
-          if [ -s catalog-out/swap-ids.txt ]; then swap main-data "$(git rev-parse HEAD)" "$(git rev-parse HEAD^1)"; fi
+          take main-app "$(git rev-parse HEAD^1)" "$(git rev-parse HEAD)"
+          take main-data "$(git rev-parse HEAD)" "$(git rev-parse HEAD^1)"
           echo "Pictured with the sample data swapped: $(jq '.sample.only | length' catalog-out/result/diff.json) pictures only show new content (added $((SECONDS - start)) s)" \
             | tee -a "$GITHUB_STEP_SUMMARY"
-      # On a pull request the pictures that changed (and repeated) or were added, with the befores pictured above; on
-      # main every picture. Both kinds also get the two takes of every unstable picture, in takes/
+      - name: The takes with the sample data swapped did not finish
+        if: steps.swap.outcome == 'failure'
+        run: echo "::notice::The takes of quarter $SHARD with the sample data swapped did not finish, so what they did not settle is compared with main's pictures as before."
+      # On a pull request the pictures that changed (and repeated) or were added, with any before or after the takes
+      # above gave; on main every picture. Both kinds also get the two takes of every unstable picture, in takes/
       # (tools/catalog/README.md).
       - name: Seal the pictures
         id: seal
@@ -344,8 +353,9 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             src=catalog-out/to-seal
             mkdir -p "$src"
-            jq -r '(.changed[], .added[]) | .after' catalog-out/result/diff.json | sort -u \
-              | while read -r hash; do cp "catalog-out/head/pictures/$hash.png" "$src/"; done
+            jq -r '(.changed[], .added[]) | .after' catalog-out/result/diff.json | sort -u | while read -r hash; do
+              cp "catalog-out/head/pictures/$hash.png" "$src/" 2>/dev/null || cp "catalog-out/main-data/pictures/$hash.png" "$src/"
+            done
             jq -r '.changed[].before' catalog-out/result/diff.json | sort -u \
               | while read -r hash; do cp "catalog-out/main-app/pictures/$hash.png" "$src/" 2>/dev/null || true; done
             cp -R "$takes" "$src/"
@@ -382,7 +392,8 @@ jobs:
           PICTURES_TOKEN: ${{ github.event_name == 'pull_request' && secrets.PICTURES_STORE_TOKEN || github.event_name != 'pull_request' && secrets.PICTURES_MAIN_TOKEN || '' }}
         run: |
           r=catalog-out/result
-          args=(--part blobs --manifest "$r/manifest.json" --pictures catalog-out/head/pictures --pictures catalog-out/main-app/pictures)
+          args=(--part blobs --manifest "$r/manifest.json" --pictures catalog-out/head/pictures)
+          args+=(--pictures catalog-out/main-app/pictures --pictures catalog-out/main-data/pictures)
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             args+=(--diff "$r/diff.json")
           elif [ "$SHARD" = 1 ]; then

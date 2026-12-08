@@ -8,9 +8,9 @@
  * `--head`, `--base`, `--again`, `--main-app` and `--main-data` may each be given once per shard: the shards' manifests
  * are read as one. `--again` is a second take of the stories whose pictures differed from main's: a picture counts as
  * changed only when the second take repeats it. `--seen` (once per manifest) is an earlier run of main: a look main drew
- * there is no change. `--files` lists the paths a pull request changes, one a line. When the stories' sample data is
- * among them (sample-data.ts), `--main-app` and `--main-data` are the takes with it swapped (`Swapped`), also written to
- * `<out>/main-app.json` and `<out>/main-data.json`.
+ * there is no change. `--files` lists the paths a pull request changes, one a line. When they change the stories' sample
+ * data and not its list (`swapsCount` in sample-data.ts), `--main-app` and `--main-data` are the takes with it swapped
+ * (`Swapped`), also written to `<out>/main-app.json` and `<out>/main-data.json`.
  * `--body` is a pull request's description: without it the run is not a pull request's, and a pull request's run with no
  * pictures of main's to compare with is `not_compared`, never `none`. Writes `<out>/diff.json`, `<out>/summary.md` (text only) and `<out>/manifest.json` (the
  * head's shards as one, a picture the second take did not repeat recorded as unstable). Changed pictures never fail it.
@@ -21,7 +21,7 @@ import { parseArgs } from "node:util";
 import type { Manifest, Shot } from "./capture";
 import { matches, parseIntent } from "./intent";
 import type { Difference } from "./png";
-import { isSampleData } from "./sample-data";
+import { swapsCount } from "./sample-data";
 import { type Suite, suiteOf, WEB } from "./suites";
 
 export type Diff = {
@@ -38,9 +38,10 @@ export type Diff = {
   not_compared?: string;
   /**
    * When a pull request changes the stories' sample data: `only`, the pictures that only show new content, which are no
-   * change; `mixed`, the changed stories whose `before` still shows main's content.
+   * change; then the changed stories by what the two sides of a picture show: both the new content (`before` is main's
+   * app with it), both main's (`after` is this pull request's app with it), or one each, as without the swap (`mixed`).
    */
-  sample?: { only: { story: string; mode: string }[]; mixed: string[] };
+  sample?: { only: { story: string; mode: string }[]; newContent: string[]; mainContent: string[]; mixed: string[] };
 };
 
 /**
@@ -106,8 +107,9 @@ function looksOf(seen: Manifest[]) {
  * With `swapped`, a picture that differs from main's is no change when the two apps draw both contents alike: main's app
  * draws the pull request's as the pull request does, and the pull request's app draws main's as main did. The second is
  * what no edit of the sample data gets around: a story can draw anything, or stop showing what the app changed, and
- * there main's own stories are drawn. Where main's app draws the new content differently, that picture is the `before`,
- * so that both sides hold the same content.
+ * there main's own stories are drawn. Otherwise both sides hold the same content where the takes allow: where main's app
+ * draws the new content differently, that picture is the `before`; where it draws it alike and the pull request's app
+ * draws main's differently, that one is the `after`.
  */
 export function compare(
   head: Manifest,
@@ -130,6 +132,8 @@ export function compare(
   const mainApp = shotsOf(swapped?.mainApp ?? null);
   const mainData = shotsOf(swapped?.mainData ?? null);
   const only: { story: string; mode: string }[] = [];
+  const newContent = new Set<string>();
+  const mainContent = new Set<string>();
   const mixed = new Set<string>();
   const diff: Diff = {
     base_commit: base?.commit ?? null,
@@ -158,13 +162,19 @@ export function compare(
         else if (again && hashOf(second.get(key)) !== shot.hash) diff.unstable.push({ story: s.id, mode });
         else {
           const onMain = hashOf(mainApp.get(key));
-          if (onMain === shot.hash && hashOf(mainData.get(key)) === was.hash) {
+          const onData = hashOf(mainData.get(key));
+          if (onMain === shot.hash && onData === was.hash) {
             only.push({ story: s.id, mode });
             continue;
           }
-          const alike = onMain === shot.hash ? null : onMain;
-          if (!alike) mixed.add(s.id);
-          diff.changed.push({ story: s.id, mode, before: alike ?? was.hash, after: shot.hash });
+          const [before, after, sides]: [string, string, Set<string>] =
+            onMain && onMain !== shot.hash
+              ? [onMain, shot.hash, newContent]
+              : onMain && onData
+                ? [was.hash, onData, mainContent]
+                : [was.hash, shot.hash, mixed];
+          sides.add(s.id);
+          diff.changed.push({ story: s.id, mode, before, after });
           if (!matches(listed ?? [], s)) diff.unlisted.push({ story: s.id, mode });
         }
       }
@@ -177,7 +187,12 @@ export function compare(
   }
   if (swapped) {
     const changed = new Set(diff.changed.map((x) => x.story));
-    diff.sample = { only: only.filter((x) => !changed.has(x.story)), mixed: [...mixed] };
+    diff.sample = {
+      only: only.filter((x) => !changed.has(x.story)),
+      newContent: [...newContent],
+      mainContent: [...mainContent],
+      mixed: [...mixed],
+    };
   }
   diff.state = !diff.changed.length ? "none" : kit ? "needs_person" : diff.unlisted.length ? "unlisted" : "listed";
   if (pr && !comparable) {
@@ -294,11 +309,21 @@ export function details(diff: Diff, head: Manifest, reason?: (x: { story: string
   const title = (x: { story: string }) => titles.get(x.story) ?? x.story;
   const lines: string[] = [];
   if (diff.changed.length) lines.push("", "Changed:", ...names(diff.changed.map(title)));
-  if (diff.sample?.mixed.length) {
-    lines.push(
-      "",
-      `In ${diff.sample.mixed.length} of these the picture before still shows main's sample content: with the new content on both sides there was no difference, or no picture.`,
-    );
+  for (const [stories = [], why] of [
+    [
+      diff.sample?.newContent,
+      "the picture before is main's app with this pull request's sample content, so only what the app changed differs",
+    ],
+    [
+      diff.sample?.mainContent,
+      "the picture after is this pull request's app with main's sample content, because the new content does not show what the app changed",
+    ],
+    [
+      diff.sample?.mixed,
+      "the picture before is main's own with main's sample content: swapping the sample data could not tell new content from a change of the app",
+    ],
+  ] as const) {
+    if (stories.length) lines.push("", `In ${stories.length} of these, ${why}.`);
   }
   if (diff.unlisted.length && diff.listed)
     lines.push("", "Not listed by the author:", ...names(diff.unlisted.map(title)));
@@ -424,7 +449,7 @@ if (import.meta.main) {
   const again = merged(values.again) ?? undefined;
   const seen = (values.seen ?? []).map(read);
   const swapped =
-    values.files && readFileSync(values.files, "utf8").split("\n").some(isSampleData)
+    values.files && swapsCount(readFileSync(values.files, "utf8").split("\n"))
       ? { mainApp: merged(values["main-app"]), mainData: merged(values["main-data"]) }
       : undefined;
   const diff = compare(head, base, listed, values.kit === "true", again, seen, values.body !== undefined, swapped);

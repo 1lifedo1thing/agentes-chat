@@ -26,7 +26,7 @@ import type { Manifest, Shot } from "./capture";
 import { compare, incomparable, type Swapped, summary } from "./compare";
 import { parseIntent } from "./intent";
 import { asCode, contexts, github, HttpError, type PullRequest, reportPull } from "./report";
-import { isSampleData } from "./sample-data";
+import { swapsCount } from "./sample-data";
 
 /** The only workflow whose runs are reported: `workflow_run` matches workflows by name, which any pull request can take. */
 export const CATALOG = ".github/workflows/catalog.yml";
@@ -79,13 +79,6 @@ export const runsOfPull = (runs: CatalogRun[], pr: PullRequest) =>
 
 /** Whether a pull request touches the shared components, from its changed paths (a rename's old path included). */
 export const touchesKit = (paths: string[]) => paths.some((p) => /^packages\/(ui\/src|tokens)\//.test(p));
-
-/**
- * Whether a run's takes with the sample data swapped count: the pull request changes sample data, by main's list, and
- * not the list. Its run swaps what its own copy of the list names, which could then be the app's.
- */
-export const swapsCount = (paths: string[]) =>
-  paths.some(isSampleData) && !paths.includes("scripts/catalog/sample-data.ts");
 
 /** A pull request's changed paths, a rename's old path included; null past the 3,000 files the API lists. */
 export async function filesOf(get: Get, repo: string, pr: number) {

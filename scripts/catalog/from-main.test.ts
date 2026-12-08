@@ -16,7 +16,6 @@ import {
   readManifest,
   reportOne,
   runsOfPull,
-  swapsCount,
   targetOf,
   touchesKit,
   whatToReport,
@@ -110,16 +109,6 @@ describe("the kit flag", () => {
     [[], false],
   ])("%p", (paths, want) => {
     expect(touchesKit(paths)).toBe(want);
-  });
-});
-
-describe("the takes with the sample data swapped count", () => {
-  test.each([
-    ["with a story's data changed", ["apps/web/src/App.tsx", "apps/web/stories/files/page.ts"], true],
-    ["never with the app's files alone", ["apps/web/src/App.tsx", "apps/web/test/app.test.tsx"], false],
-    ["never with the list changed too", ["apps/web/stories/app.tsx", "scripts/catalog/sample-data.ts"], false],
-  ])("%s", (_, paths, want) => {
-    expect(swapsCount(paths)).toBe(want);
   });
 });
 
@@ -607,6 +596,22 @@ describe("one pull request's result", () => {
       expect(statuses().map((s) => s.description)).toEqual([said]);
     },
   );
+
+  test("a run whose pull request's app draws main's sample content otherwise: that take is the after, main's content on both sides", async () => {
+    const { io, statuses } = setup(
+      answers({ "GET /repos/acme/app/pulls/7/files?per_page=100&page=1": [{ filename: DATA }] }),
+      drawn,
+    );
+    const done = await reportOne(pull(7, { head: own }), look("2"), {
+      ...io,
+      swapped: { mainApp: look("2"), mainData: look("3") },
+    });
+    expect(done?.diff.changed.map((c) => [c.before, c.after])).toEqual([["1".repeat(64), "3".repeat(64)]]);
+    expect(statuses().map((s) => s.description)).toEqual(["1 changed that the author did not list"]);
+    expect(done?.text).toContain(
+      "In 1 of these, the picture after is this pull request's app with main's sample content, because the new content does not show what the app changed.",
+    );
+  });
 
   test("a run pictured against another base: not compared, and main's pictures are not fetched", async () => {
     const { io, statuses, asked } = setup(

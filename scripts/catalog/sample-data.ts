@@ -35,6 +35,14 @@ export const SAMPLE_DATA = [
 export const isSampleData = (path: string) =>
   SAMPLE_DATA.some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p));
 
+/**
+ * Whether the takes with the sample data swapped count, from the paths a pull request changes: it changes sample data,
+ * and not this list, which its run swaps by and could then name the app's files. The run's compare.ts and main's
+ * from-main.ts both decide with it, so the run sends every picture main's code then needs.
+ */
+export const swapsCount = (paths: string[]) =>
+  paths.some(isSampleData) && !paths.includes("scripts/catalog/sample-data.ts");
+
 /** A checkout of `app` in `out` with the sample data of `data`; false, and none made, when both hold the same. */
 export function swap(repo: string, app: string, data: string, out: string) {
   const git = (cwd: string, ...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" });
