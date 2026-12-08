@@ -1,5 +1,20 @@
-import type { AgentBrain, AgentBrainInput, BrainKind, MachineAccount, MachineAccountKind } from "@agenteschat/client";
-import { useAgents, useAiChoice, useAiStatus, useApi, useSetComputerTarget, useUpdateAgent } from "@agenteschat/client";
+import type {
+  AgentBrain,
+  AgentBrainInput,
+  BrainKind,
+  Credential,
+  MachineAccount,
+  MachineAccountKind,
+} from "@agenteschat/client";
+import {
+  useAddCredential,
+  useAgents,
+  useAiChoice,
+  useAiStatus,
+  useApi,
+  useSetComputerTarget,
+  useUpdateAgent,
+} from "@agenteschat/client";
 import { CLI_OF_BRAIN } from "@agenteschat/client/lib/activity";
 import type { BrainScreen } from "@agenteschat/client/lib/agent-edit";
 import { accountInLine } from "@agenteschat/client/lib/ai-accounts";
@@ -8,7 +23,8 @@ import { EVERYONE_AUDIENCE } from "@agenteschat/client/lib/audience";
 
 import { type Advanced, advancedDefaults } from "@agenteschat/client/lib/brain-advanced";
 import { contextSize } from "@agenteschat/client/lib/context-limits";
-import { keyRefusal } from "@agenteschat/client/lib/errors";
+import { CUSTOM_PROVIDER } from "@agenteschat/client/lib/endpoints";
+import { errorText, keyRefusal } from "@agenteschat/client/lib/errors";
 import { heldWhole, namesText } from "@agenteschat/client/lib/format";
 import { brainTool, cliCommandWayOut, installableCli } from "@agenteschat/client/lib/machines";
 import {
@@ -23,7 +39,14 @@ import {
 import { can as canDo } from "@agenteschat/client/lib/permissions";
 import { usageWhen } from "@agenteschat/client/lib/plan-usage";
 import { geminiPersonal, isPlanId, signInProviderOf } from "@agenteschat/client/lib/plans";
-import { AUTO, isAuto, modelOnKey } from "@agenteschat/client/lib/providers";
+import {
+  AUTO,
+  isAuto,
+  keyLooksValid,
+  modelOnKey,
+  providerGuess,
+  providerLabel,
+} from "@agenteschat/client/lib/providers";
 import {
   Button,
   CloseButton,
@@ -47,13 +70,15 @@ import { AddAccount, OpenPage } from "@/components/ai/AddAccountFlow";
 import { type AiChoiceExtra, AiChoiceFields } from "@/components/ai/AiChoice";
 import { CliFetchLine } from "@/components/ai/CliFetchLine";
 import { CliMissing } from "@/components/ai/CliMissing";
+import { type KeyDraft, KeyPanel } from "@/components/ai/ConnectAiSteps";
+import { EndpointForm } from "@/components/ai/EndpointForm";
 import { PlanHold } from "@/components/ai/plan-hold";
 import { UseOnAgentsDialog } from "@/components/ai/UseOnAgents";
 import { TeamScene, useDawn } from "@/components/arrival/TeamScene";
-import { useConnectAi } from "@/components/connect-ai-context";
 import { ToolOffWayOut } from "@/components/devices/ToolOneClick";
 import { FootNote } from "@/components/FootNote";
 import { useOrg } from "@/components/org-context";
+import { ProviderKeySelect } from "@/components/ProviderKey";
 import { useWidenAsk } from "@/components/ReachLines";
 import { ToolsOffHereNote, useIsThisMac } from "@/components/ThisMac";
 import { useAdminsLock } from "@/hooks/usePersonalView";
@@ -72,13 +97,16 @@ import "./brain-dialog.css";
  * the model and "Mais opções", one line each. Picking another account switches at once: a note under it says so with
  * "Desfazer", and offers the other agents still on the account it left ("Trocar também"). An account signed out, at its
  * limit or none at all is said there too, the footer's button being the way out. "Adicionar conta" (the account list's
- * foot) opens a screen of its own in the same dialog: one line per AI, then that AI's sign-in on the agent's computer,
- * after which the agent thinks with the new account. Where it can't sign in there (no computer, nobody to sign in, its
- * CLI missing) and for an API key, Connect takes over, its Back leading here again. Screens slide in from the side they
- * come from, and the dialog's height glides between them.
+ * foot) opens a screen of its own in the same dialog: one line per AI and the API key, for whoever may change the
+ * agent's AI (a plan serves the whole workspace, ADR 0059 §3 amended 2026-11-12). An AI's line leads to its sign-in on
+ * the agent's computer, after which the agent thinks with the new account; where it can't sign in there yet (no
+ * computer, its CLI missing or off, someone else's computer), that screen says why and offers the way out. The key's
+ * line leads to the key's steps, saved here, after which the agent thinks with it. The whole flow stays in this dialog:
+ * nothing closes it for another one. Screens slide in from the side they come from, and the dialog's height glides
+ * between them.
  */
 
-type Screen = "glance" | "more" | "computer" | "add" | "signin";
+type Screen = "glance" | "more" | "computer" | "add" | "signin" | "key";
 
 /** What this agent thought with before a switch, for "Desfazer". */
 interface Before {
@@ -139,33 +167,14 @@ const BROWSER_SIGN_IN: readonly MachineAccountKind[] = [
  * `switch` opens the first one with its account list shown; `model` the first one. One this person can't change opens
  * the first screen.
  */
-export function BrainDialog({
-  onClose,
-  at,
-  onReopen,
-}: {
-  onClose: () => void;
-  at?: BrainScreen;
-  /** Opens it again on `at`: Connect, which it closes for, comes back to it by its Back. */
-  onReopen?: (at?: BrainScreen) => void;
-}) {
+export function BrainDialog({ onClose, at }: { onClose: () => void; at?: BrainScreen }) {
   const work = useWork();
   // Every screen starts from what is saved: the dialog mounts once it is loaded.
   if (!work.brain.data || !work.computer.data) return null;
-  return <BrainFlow view={work.brain.data} onClose={onClose} at={at} onReopen={onReopen} />;
+  return <BrainFlow view={work.brain.data} onClose={onClose} at={at} />;
 }
 
-function BrainFlow({
-  view,
-  onClose,
-  at,
-  onReopen,
-}: {
-  view: AgentBrain;
-  onClose: () => void;
-  at?: BrainScreen;
-  onReopen?: ((at?: BrainScreen) => void) | undefined;
-}) {
+function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => void; at?: BrainScreen }) {
   const { t, i18n } = useTranslation();
   const { org } = useOrg();
   const api = useApi();
@@ -177,7 +186,7 @@ function BrainFlow({
   const work = useWork();
   const update = useUpdateAgent(org.id, agent.id);
   const setTarget = useSetComputerTarget(org.id);
-  const connect = useConnectAi();
+  const addKey = useAddCredential(org.id, true);
   const asks = useWidenAsk(agent);
   const hasOthers = (useAgents(org.id).data ?? []).some((a) => a.id !== agent.id);
   const aiState = useAiStatus(org.id).data?.agents.find((a) => a.agentId === agent.id);
@@ -187,12 +196,13 @@ function BrainFlow({
   const s = useBrainState(view, { added, signingIn });
 
   // ── adding an account ──
-  // A plan signs in on the agent's computer by its owner (or whoever connected that computer, ADR 0059 §1); a key is
-  // the workspace's, which only who manages keys adds. Anything else goes through Connect, which says what is missing.
+  // Whoever may change the agent's AI adds a plan of their own for it, since a plan serves the whole workspace (ADR
+  // 0059 §3, amended 2026-11-12): it signs in on the agent's computer, where they add accounts (ADR 0059 §1). A key is
+  // the workspace's, which only who manages keys adds. Both stay in this dialog.
   const signs = view.canManageAccounts && !s.hold && view.computer !== null && view.accountsSupported;
-  const plansAdd = view.canUsePlans && !s.hold && (!!connect || signs);
-  const keysAdd = canDo(org, "manage_credentials") && !s.hold && !!connect;
-  const mayAdd = can("brain") && (plansAdd || keysAdd);
+  const plansAdd = can("brain") && !s.hold;
+  const keysAdd = can("brain") && canDo(org, "manage_credentials") && !s.hold;
+  const mayAdd = plansAdd || keysAdd;
   const signsHere = (c: PlanChoice) =>
     signs &&
     (isPlanId(c)
@@ -273,11 +283,12 @@ function BrainFlow({
         if (key !== (saved.key ?? null)) {
           // A key kept earlier may have run out of credit: "now thinks with it" has to be true. Whoever may not try
           // keys gets no answer here, and the run says it if it fails.
-          if (key)
+          // One saved here a moment ago was just tested.
+          if (key && !row.credential)
             await api.agents.checkCredential(org.id, key).catch((e) => {
               if (keyRefusal(t, e)) throw e;
             });
-          const cred = s.credentials.find((c) => c.id === key);
+          const cred = row.credential ?? s.credentials.find((c) => c.id === key);
           // The agent's model where the key runs it, else one the key does (an endpoint's own for an endpoint key).
           await update.mutateAsync({
             credentialId: key,
@@ -518,16 +529,53 @@ function BrainFlow({
     if (match) confirm(match);
   };
 
-  /** Connect on one AI's steps, for what can't sign in here and for a key: its Back opens "Adicionar conta" again. */
-  const connectOn = (start: AiChoice) => {
-    if (!connect) return;
-    onClose();
-    connect.open({ agentId: agent.id, chat: true, start, ...(onReopen ? { onBack: () => onReopen("add") } : {}) });
-  };
+  /** An AI's line in "Adicionar conta": its sign-in, or, where it can't sign in on the agent's computer yet, why. */
   const addPlan = (c: PlanChoice) => {
-    if (!signsHere(c)) return connectOn(c);
     setAdding({ choice: c });
     go("signin");
+  };
+
+  // ── an API key, added here ──
+  const [keyDraft, setKeyDraft] = useState<KeyDraft>(() => ({ provider: providerGuess(undefined), apiKey: "" }));
+  const [keyRefused, setKeyRefused] = useState<ReturnType<typeof keyRefusal>>(null);
+  const keyValid = keyDraft.provider !== CUSTOM_PROVIDER && keyLooksValid(keyDraft.provider, keyDraft.apiKey);
+  /** The agent onto a key just saved, as any switch here: the first screen says so, with "Desfazer". */
+  const onKey = (key: Credential) =>
+    switchTo({
+      id: `key:${key.id}`,
+      kind: "key",
+      choice: "key",
+      brain: "model",
+      keyId: key.id,
+      credential: key,
+      act: "use",
+      current: false,
+      title: key.label,
+      whose: t("connectAi.chat.keys"),
+      group: { key: "keys", label: t("connectAi.chat.keys") },
+      mark: <ProviderLogo id={key.provider} size="xs" />,
+      usage: null,
+      isKey: true,
+      lends: false,
+      moves: null,
+    });
+  const saveKey = () => {
+    if (keyDraft.provider === CUSTOM_PROVIDER || !keyValid) return;
+    setKeyRefused(null);
+    addKey.mutate(
+      { provider: keyDraft.provider, label: providerLabel(keyDraft.provider), apiKey: keyDraft.apiKey.trim() },
+      {
+        onError: (e) => {
+          const refusal = keyRefusal(t, e);
+          setKeyRefused(refusal);
+          if (!refusal) toast.show(errorText(t, e), "error");
+        },
+        onSuccess: (key) => {
+          setKeyDraft((d) => ({ ...d, apiKey: "" }));
+          void onKey(key);
+        },
+      },
+    );
   };
   // What the accounts don't list, from "Quem pensa"'s own rows: its computer's own sign-ins, a plan that would move it to
   // another computer. Drawn in the same list, each picked the way a switch goes here; one whose program doesn't run
@@ -681,7 +729,7 @@ function BrainFlow({
       : null;
   const pairer = work.machines.data?.find((x) => x.id === view.computer?.machineId)?.pairedBy?.name.split(" ")[0];
   // On someone else's computer only whoever connected it adds a sign-in: "Adicionar conta" says so over the AIs.
-  const lockedHere = view.canUsePlans && !view.canManageAccounts && view.computer !== null;
+  const lockedHere = !view.canManageAccounts && view.computer !== null && view.accountsSupported;
   // No AI to think with at all (nothing signed in, no key): the first screen offers to add one.
   const empty =
     !switched &&
@@ -705,7 +753,9 @@ function BrainFlow({
       ? "slot"
       : screen === "signin"
         ? addPlanOf
-        : (switched?.row.choice ?? s.savedCard);
+        : screen === "key"
+          ? "key"
+          : (switched?.row.choice ?? s.savedCard);
   const title =
     screen === "more"
       ? t("agentPage.work.brain.v2.moreTitle", g)
@@ -713,15 +763,17 @@ function BrainFlow({
         ? t("agentPage.work.computer.title", g)
         : screen === "add"
           ? t("agentPage.work.brain.add.pickTitle")
-          : screen === "signin"
-            ? adding?.again
-              ? addCoding
-                ? t("aiAccounts.page.newKey")
-                : t("agentPage.work.brain.add.againTitle", { brand })
-              : addCoding
-                ? t("agentPage.work.brain.add.titlePlan", { plan: planLabel(t, addCoding) })
-                : t(`agentPage.work.brain.add.title.${addKind}`)
-            : t("agentPage.work.brain.v2.title", g);
+          : screen === "key"
+            ? t("connectAi.title.api_key")
+            : screen === "signin"
+              ? adding?.again
+                ? addCoding
+                  ? t("aiAccounts.page.newKey")
+                  : t("agentPage.work.brain.add.againTitle", { brand })
+                : addCoding
+                  ? t("agentPage.work.brain.add.titlePlan", { plan: planLabel(t, addCoding) })
+                  : t(`agentPage.work.brain.add.title.${addKind}`)
+              : t("agentPage.work.brain.v2.title", g);
 
   /** What the account in use and the last change say, under the account. */
   const accountNotes = (): ReactNode => {
@@ -864,7 +916,7 @@ function BrainFlow({
             mark={<ProviderLogo id={planMark(c)} size="xs" />}
             inner={inner}
             value={n > 0 ? t("agentPage.work.brain.add.have", { count: n }) : undefined}
-            disabled={busy || (!signsHere(c) && !connect)}
+            disabled={busy || lockedHere}
             onOpen={() => addPlan(c)}
           />
         );
@@ -907,13 +959,52 @@ function BrainFlow({
                 label={t("agentPage.work.brain.add.key")}
                 mark={<Icon name="key" size={16} />}
                 value={t("agentPage.work.brain.add.keyLine")}
-                opensDialog
                 disabled={busy}
-                onOpen={() => connectOn("key")}
+                onOpen={() => go("key")}
               />
             )}
           </div>
         </>
+      );
+    }
+    if (screen === "key")
+      return (
+        <div className="arrival-main__steps">
+          <ProviderKeySelect
+            value={keyDraft.provider}
+            disabled={addKey.isPending || busy}
+            onChange={(provider) => setKeyDraft((d) => ({ ...d, provider }))}
+          />
+          <KeyPanel
+            draft={keyDraft}
+            onDraft={setKeyDraft}
+            forLine={t("connectAi.key.forAgent", { agent: agent.name })}
+            refused={keyRefused}
+            saving={addKey.isPending || busy}
+            onSave={saveKey}
+            saveInline={false}
+            endpoint={<EndpointForm orgId={org.id} onDone={onKey} />}
+          />
+        </div>
+      );
+    // A new account of an AI that can't sign in on the agent's computer yet: why, and the way out where there is one.
+    // Once the computer can (its CLI installed, back online), the sign-in takes this screen's place.
+    if (screen === "signin" && adding && !acc && addPlanOf && (!view.computer || !signsHere(addPlanOf))) {
+      const k = kindOf(addPlanOf);
+      const reason = view.options.find((o) => o.kind === k)?.reason;
+      const machine = offOn && offOn.kind !== "managed" ? offOn : null;
+      return (
+        <div className="arrival-main__steps">
+          {machine && reason === "tool_off" ? (
+            <ToolOffWayOut machine={machine} tool={brainTool(k)} />
+          ) : machine &&
+            (reason === "not_installed" || reason === "cant_start" || reason === "cli_outdated") &&
+            (installableCli(k) || cliCommandWayOut(t, k, machine, reason, machine.name)) ? (
+            <CliMissing machine={machine} kind={k} computer={s.computerName} reason={reason} />
+          ) : (
+            <SettingNote icon="alert">{s.addGate(addPlanOf)}</SettingNote>
+          )}
+        </div>
       );
     }
     if (screen === "signin" && adding && view.computer) {
@@ -1129,6 +1220,20 @@ function BrainFlow({
       });
     }
     if (screen === "add") return footer({ icon: "lock", note: t("agentPage.work.brain.add.pickFoot"), main: cancel });
+    // The key's own save is the footer's button; an endpoint's form has its own.
+    if (screen === "key")
+      return footer({
+        icon: "lock",
+        note: t("agentPage.settings.keySafe"),
+        main:
+          keyDraft.provider === CUSTOM_PROVIDER ? (
+            cancel
+          ) : (
+            <Button variant="primary" disabled={!keyValid || busy} loading={addKey.isPending || busy} onClick={saveKey}>
+              {t("settings.saveKey")}
+            </Button>
+          ),
+      });
     if (screen === "signin")
       return footer({
         icon: "lock",
