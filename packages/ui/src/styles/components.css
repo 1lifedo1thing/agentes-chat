@@ -4712,6 +4712,14 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
   gap: 4px;
   white-space: nowrap;
 }
+/* Two actions in a row ("Change model · Try again"): the next dot 4px after the action before it, as after the words. */
+.ac-receipt__then + .ac-receipt__then {
+  margin-inline-start: var(--space-1);
+}
+/* Who couldn't answer, in the failure's color: the line's only mark of it, no icon before it. */
+.ac-receipt__failed {
+  color: var(--danger);
+}
 /* "5 agentes viram · Ada respondeu por todos": the 18px faces centre on the first 16px line, also when the words
    wrap under it. */
 .ac-receipt--everyone {
@@ -4731,19 +4739,27 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
 .ac-receipt[data-done="true"]:focus-within .ac-receipt__text {
   display: inline;
 }
+/* An action in the line reads by its ink against the muted words; underlined only under the pointer. */
 .ac-receipt__action {
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   color: var(--ink);
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
+}
+.ac-receipt__action:hover:not(:disabled) {
+  text-decoration: underline;
+}
+/* A kit link in the line ("Use an API key", "Report a problem") is sized like the line's other actions ("Try again"):
+   its press area doesn't grow past the line, where under the last message it would reach out of the list's end. */
+.ac-receipt__action.ac-link--action::after {
+  content: none;
 }
 /* On its way (a retry, opening the plans): muted words, and its spinner (which sits on the capitals) before them. */
 .ac-receipt__action:disabled {
   color: var(--ink-muted);
-  text-decoration: none;
   cursor: default;
 }
 .ac-receipt__action > .ac-pixspin {
