@@ -222,6 +222,15 @@ const KNOWN = {
   "code_session.file_locked": "errors.codeSession.fileLocked",
   "code_session.suggestion_gone": "errors.codeSession.suggestionGone",
   "code_session.suggestion_not_yours": "errors.codeSession.suggestionNotYours",
+  // The session's phones (ADR 0215 §18): its cap comes as `max`.
+  "code_session.devices_full": "errors.codeSession.devicesFull",
+  "code_session.device_not_allowed": "errors.codeSession.deviceNotAllowed",
+  "code_session.device_gone": "errors.codeSession.deviceGone",
+  // Closing one of its terminals from its list (ADR 0215 §4).
+  "code_session.terminal_not_yours": "errors.codeSession.terminalNotYours",
+  "code_session.terminal_gone": "errors.codeSession.terminalGone",
+  // One more conversation in a session that has as many as it takes (ADR 0215 §16).
+  "code_session.too_many_conversations": "errors.codeSession.tooManyConversations",
   "mission.exec_disabled": "errors.mission.execDisabled",
   "mission.runner_outdated": "errors.mission.runnerOutdated",
   "mission.codex_windows": "errors.mission.codexWindows",
@@ -746,7 +755,7 @@ const KNOWN = {
   "github_app.callback_missing": "githubApp.callback.missing",
   "sign_in.last": "signIns.last",
   github_app_env: "githubApp.server.line.env",
-  // Installing a plugin on an agent (ADR 0279).
+  // Installing a plugin on an agent (ADR 0280).
   "plugin.not_found": "plugins.error.not_found",
   "plugin.unknown": "plugins.error.not_found",
   "plugin.field_missing": "plugins.error.field_missing",

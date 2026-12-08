@@ -1,5 +1,5 @@
 /**
- * Plugins (ADR 0279): programs set up on one agent's computer from the connector store, as the server's
+ * Plugins (ADR 0280): programs set up on one agent's computer from the connector store, as the server's
  * `apps/server/src/routes/app/plugins.ts` sends them, field for field.
  */
 

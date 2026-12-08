@@ -113,7 +113,7 @@ export function pluginDepsOf(deps: AppDeps): PluginDeps {
 }
 
 /**
- * Plugins (ADR 0279): programs set up on one agent's computer from the connector store. The catalog, each agent's
+ * Plugins (ADR 0280): programs set up on one agent's computer from the connector store. The catalog, each agent's
  * installs, installing (the person's keys go to the Vault, the server drives the rest), a new code or sign-in mid-way,
  * removing, and X's return after a person allowed their app.
  */

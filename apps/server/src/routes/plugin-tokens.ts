@@ -8,7 +8,7 @@ import { vaultDepsOf } from "./app/vault";
 const TOKENS = { limit: 60, windowMs: 60_000 };
 
 /**
- * `POST /api/plugins/token` (ADR 0279 §4): a plugin's program on an agent's computer asks for a short-lived token
+ * `POST /api/plugins/token` (ADR 0280 §4): a plugin's program on an agent's computer asks for a short-lived token
  * with its install's credential (`Authorization: Bearer agp_…`), sent by the `token` script its `configure` step
  * wrote. No session: the credential is the install's own. The answer is the token alone, as text, never cached.
  */

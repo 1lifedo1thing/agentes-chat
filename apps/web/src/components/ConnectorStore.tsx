@@ -42,7 +42,7 @@ import { PluginFlow, type PluginFlowState } from "@/components/plugins/PluginFlo
  * features, a tab per category, search, and a line per service that opens its dialog (`?service=`), where it connects; a
  * service the store doesn't list connects by its address in the connect dialog. Who manages
  * connectors adds the team's by default, everyone else their own; the connect flow still asks "For whom". Who manages
- * connectors also installs plugins on an agent (ADR 0279). What is connected is cared for in Settings › Connectors,
+ * connectors also installs plugins on an agent (ADR 0280). What is connected is cared for in Settings › Connectors,
  * where Settings at the top goes back.
  */
 export function ConnectorStorePage({ service }: { service?: string }) {

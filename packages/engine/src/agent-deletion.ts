@@ -88,7 +88,7 @@ export async function eraseAgent(deps: AgentDeletionDeps, actorId: string, orgId
   );
   // Before the tombstone: the runner finds a secret's file by the agent's handle.
   await removeAgentSecrets({ db, machines: deps.hub ? { hub: deps.hub } : null }, actorId, orgId, agentId);
-  // Its plugins leave its computer and their keys the Vault (ADR 0279 §9), also run as the agent by its handle.
+  // Its plugins leave its computer and their keys the Vault (ADR 0280 §9), also run as the agent by its handle.
   await removeAgentPlugins(
     { db, pubsub: deps.pubsub, machines: deps.hub ?? undefined, publicUrl: deps.publicUrl ?? "" },
     actorId,

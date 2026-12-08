@@ -56,7 +56,7 @@ export const CATEGORIES: ConnectorCategory[] = [
   "social",
 ];
 
-/** The store's categories: the connectors' and the plugins' own (ADR 0279), by what they're about. */
+/** The store's categories: the connectors' and the plugins' own (ADR 0280), by what they're about. */
 export type StoreCategory = ConnectorCategory | "email" | PluginRecipe["category"];
 
 const PLUGIN_CATEGORIES = ["messaging", "appStores"] as const;
@@ -79,7 +79,7 @@ export function authKind(d: ConnectorDef): "oneClick" | "oauthOrKey" | "key" {
 /** How a service connects, for the detail pane. */
 type HowKind = ReturnType<typeof authKind> | "appPassword" | "addressPassword";
 
-/** A plugin in the store (ADR 0279): its recipe, the agents that have it, and installing it on one. */
+/** A plugin in the store (ADR 0280): its recipe, the agents that have it, and installing it on one. */
 export interface PluginEntry {
   recipe: PluginRecipe;
   /** The agents it is on already (whatever its state): another one is offered first. */
@@ -193,7 +193,7 @@ const ROW = 4;
 
 /**
  * Every service the store offers, ready to connect first: the mailboxes this server connects (ADR 0038), the Postgres
- * database (ADR 0039), the plugins (ADR 0279) and the catalog's connectors. Without Composio here, the services that
+ * database (ADR 0039), the plugins (ADR 0280) and the catalog's connectors. Without Composio here, the services that
  * connect only through it are left out (who manages connectors reads why: `composioOff`).
  */
 export function useCatalogEntries({
@@ -665,7 +665,7 @@ export function StoreBack({ onBack }: { onBack: () => void }) {
  * A service's dialog in the store: its brand's art on top, its mark on the art's edge, its name with what it is and
  * what it does; a strip saying how it connects, who uses it and whether something asks a person; what agents could do
  * and what connecting changes; how it connects beside its one button. Connecting closes it and opens the connect flow.
- * A plugin's (ADR 0279) opens with what to know first, says what it needs, and installs on the agent its footer picks.
+ * A plugin's (ADR 0280) opens with what to know first, says what it needs, and installs on the agent its footer picks.
  */
 export function ServiceDialog({
   entry,

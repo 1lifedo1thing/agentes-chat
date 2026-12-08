@@ -37,7 +37,7 @@ import { PluginMark, pluginName, pluginWords } from "@/components/plugins/plugin
 import { useDirectory } from "@/hooks/useDirectory";
 
 /**
- * A plugin's install (ADR 0279), from "Install on <agent>" to done: what the person gives first (keys, a key file, a
+ * A plugin's install (ADR 0280), from "Install on <agent>" to done: what the person gives first (keys, a key file, a
  * bot's token) as a form; then the server's steps on the agent's computer as the agent at work with the service's mark
  * and the steps as bars; and the person's own part where it comes (a code to scan or type, the service's sign-in page,
  * an invitation in Play Console). Closing it leaves the install going: Settings › Connectors shows it.

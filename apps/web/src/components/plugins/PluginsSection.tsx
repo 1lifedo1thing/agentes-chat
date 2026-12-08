@@ -19,7 +19,7 @@ import { useDirectory } from "@/hooks/useDirectory";
 import { useToast } from "@/lib/toast";
 
 /**
- * Settings › Connectors' plugins (ADR 0279), for who manages connectors: a line each with its account and its state in
+ * Settings › Connectors' plugins (ADR 0280), for who manages connectors: a line each with its account and its state in
  * words, and its agent; what needs the person (an install mid-way, one that stopped or signed out) is the line's
  * button. A line opens the plugin: where it runs, its version, and Remove.
  */

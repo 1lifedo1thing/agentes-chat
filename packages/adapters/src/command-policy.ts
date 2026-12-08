@@ -404,7 +404,7 @@ const SECRET_DIRS = [
   SYSTEM_RUNNER_HOME.slice(1),
   ".config/gh",
   ".config/gcloud",
-  // Plugins (ADR 0279): their sessions and keys, and the programs' own stores (WhatsApp's link, X's tokens).
+  // Plugins (ADR 0280): their sessions and keys, and the programs' own stores (WhatsApp's link, X's tokens).
   ".agentes-plugins",
   ".local/state/wacli",
   ".wacli",
@@ -1096,7 +1096,7 @@ export function readOnlyCall(
 }
 
 /**
- * A plugin program's rules (ADR 0279): as typed (`wacli send …`) and by the path the agent is told to run it from
+ * A plugin program's rules (ADR 0280): as typed (`wacli send …`) and by the path the agent is told to run it from
  * (`~/.local/share/agentes-plugins/bin/wacli send …`), which Claude Code's own rules read as written; our checks read
  * the program's name either way (`normalizedCommand`).
  */
@@ -1167,7 +1167,7 @@ const SENSITIVE_KINDS: ReadonlyArray<{ what: string; rules: readonly string[] }>
     what: "This calls the GitHub API directly, which can merge, delete or change settings",
     rules: ["Bash(gh api *)"],
   },
-  // Plugins (ADR 0279): what they do outside, by the program's own name or the path the agent is told to run.
+  // Plugins (ADR 0280): what they do outside, by the program's own name or the path the agent is told to run.
   {
     what: "This sends a WhatsApp message or changes the WhatsApp account",
     rules: pluginRules("wacli", [
@@ -1250,7 +1250,7 @@ const SENSITIVE_KINDS: ReadonlyArray<{ what: string; rules: readonly string[] }>
   },
 ];
 
-/** The person's GitHub token, printed: refused like any secret, never asked. So is a plugin's X token (ADR 0279). */
+/** The person's GitHub token, printed: refused like any secret, never asked. So is a plugin's X token (ADR 0280). */
 const TOKEN_RULES: readonly string[] = [
   "Bash(gh auth token*)",
   "Bash(gh auth status *--show-token*)",

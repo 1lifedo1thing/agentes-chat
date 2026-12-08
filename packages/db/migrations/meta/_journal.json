@@ -2826,8 +2826,15 @@
     {
       "idx": 408,
       "version": "7",
-      "when": 1796736609051,
-      "tag": "0408_agent_plugins",
+      "when": 1796707460353,
+      "tag": "0408_code_session_work",
+      "breakpoints": true
+    },
+    {
+      "idx": 409,
+      "version": "7",
+      "when": 1796717460353,
+      "tag": "0409_agent_plugins",
       "breakpoints": true
     }
   ]

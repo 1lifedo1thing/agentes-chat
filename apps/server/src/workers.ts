@@ -158,7 +158,7 @@ export interface WorkerDeps {
   browserLive?: BrowserLive;
   /** Connected computers: plans stuck at their limit are read again there (`recheckStuckPlans`). */
   machines?: Pick<MachineCaller, "call" | "status">;
-  /** Plugins on agents' computers (ADR 0279): installs left mid-way, invitations, and ready ones looked at again. */
+  /** Plugins on agents' computers (ADR 0280): installs left mid-way, invitations, and ready ones looked at again. */
   plugins?: PluginDeps;
   /** Agents' desktops (ADR 0058): the ones with an open handoff stay up. */
   desktops?: Pick<DesktopControl, "keepAlive">;
@@ -287,7 +287,7 @@ export const WORKER_INTERVALS_MS = {
   connectorTokens: 12 * 3600_000,
   /** What Telegram bots heard past 30 days. */
   telegramPurge: 6 * 3600_000,
-  /** Plugins (ADR 0279): each install's own cadence is in `sweepPlugins`. */
+  /** Plugins (ADR 0280): each install's own cadence is in `sweepPlugins`. */
   plugins: 60_000,
   /** Composio accounts' state: mailboxes (expired → "Reconnect") and connectors marked to reconnect (working again → active). */
   mailReconcile: 15 * 60_000,

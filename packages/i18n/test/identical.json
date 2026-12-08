@@ -376,7 +376,8 @@
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
       "plugins.kind.plugin",
-      "plugins.settings.title"
+      "plugins.settings.title",
+      "codeSessions.summary.offline"
     ],
     "es": [
       "surface.approval.pullRequest",
@@ -1265,7 +1266,9 @@
       "plugins.kind.plugin",
       "plugins.settings.title",
       "plugins.agentLabel",
-      "plugins.settings.versionLabel"
+      "plugins.settings.versionLabel",
+      "codeSessions.tabs.conversationN",
+      "codeSessions.tabs.newConversation"
     ],
     "de": [
       "surface.approval.text",
@@ -1818,7 +1821,9 @@
       "plugins.settings.title",
       "plugins.agentLabel",
       "plugins.settings.computerLabel",
-      "plugins.settings.versionLabel"
+      "plugins.settings.versionLabel",
+      "codeSessions.summary.offline",
+      "codeSessions.tabs.screenshot"
     ],
     "it": [
       "surface.approval.branch",
@@ -2259,7 +2264,9 @@
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
       "plugins.kind.plugin",
-      "plugins.settings.computerLabel"
+      "plugins.settings.computerLabel",
+      "codeSessions.summary.offline",
+      "codeSessions.tabs.screenshot"
     ],
     "nl": [
       "surface.approval.branch",
@@ -2986,7 +2993,9 @@
       "plugins.kind.plugin",
       "plugins.settings.title",
       "plugins.agentLabel",
-      "plugins.settings.computerLabel"
+      "plugins.settings.computerLabel",
+      "codeSessions.summary.offline",
+      "codeSessions.tabs.screenshot"
     ],
     "ja": [
       "live.sheet.args.k",
@@ -3938,7 +3947,8 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
-      "plugins.kind.plugin"
+      "plugins.kind.plugin",
+      "codeSessions.summary.offline"
     ],
     "tr": [
       "surface.approval.pullRequest",
@@ -4549,7 +4559,8 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
-      "plugins.agentLabel"
+      "plugins.agentLabel",
+      "codeSessions.summary.offline"
     ],
     "ru": [
       "live.canvas.sizes.short.s",

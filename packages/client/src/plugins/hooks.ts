@@ -5,7 +5,7 @@ import { keys } from "../api/keys";
 import { type PluginInstall, type PluginInstallInput, pluginBusy } from "./types";
 
 /*
- * Plugins in the apps (ADR 0279). A key typed into an install goes in its mutation only, forgotten as soon as nothing
+ * Plugins in the apps (ADR 0280). A key typed into an install goes in its mutation only, forgotten as soon as nothing
  * watches it (`gcTime: 0`), as the Vault's are: no answer ever brings it back.
  */
 

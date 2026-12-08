@@ -2536,7 +2536,7 @@ export interface ApiClient {
     request(orgId: string, agentId: string): Promise<void>;
   };
   /**
-   * Plugins (ADR 0279): programs set up on one agent's computer from the connector store. Installing and removing take
+   * Plugins (ADR 0280): programs set up on one agent's computer from the connector store. Installing and removing take
    * managing the agent and the connectors. Optional so older fakes type-check (`createHttpApi` has it).
    */
   plugins?: {

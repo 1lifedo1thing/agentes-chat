@@ -1,5 +1,5 @@
 /**
- * What an agent is told of its plugins (ADR 0279), apart from the installs so the context builder imports only this.
+ * What an agent is told of its plugins (ADR 0280), apart from the installs so the context builder imports only this.
  */
 import { and, type Database, eq, schema } from "@agenteschat/db";
 import { isPluginId, pluginRecipe } from "./catalog";
@@ -8,7 +8,7 @@ import { pluginCommand } from "./scripts";
 const { agentPlugins, agents } = schema;
 
 /**
- * The agent's ready plugins, as its context says them (ADR 0279): each recipe's own words, its program's path in
+ * The agent's ready plugins, as its context says them (ADR 0280): each recipe's own words, its program's path in
  * them. A plugin on a computer the agent no longer works on isn't told.
  */
 export async function pluginsContext(db: Database, orgId: string, agentId: string): Promise<string | null> {

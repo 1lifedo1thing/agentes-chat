@@ -1,5 +1,5 @@
 /**
- * The plugins the connector store installs on one agent (ADR 0279): each a recipe of data. A recipe names the program
+ * The plugins the connector store installs on one agent (ADR 0280): each a recipe of data. A recipe names the program
  * (a pinned release, checked by its SHA-256), what the flow asks a person for (`steps`, `fields`), where the program
  * keeps its session and keys (`private`, refused to every read the agent makes), what the store warns about
  * (`notice`) and what the agent is told about it (`teach`). Commands that act outside (send, post, publish) ask a person

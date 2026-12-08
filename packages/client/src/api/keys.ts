@@ -295,7 +295,7 @@ export const keys = {
   browserProfiles: (orgId: string) => ["org", orgId, "browser", "profiles"] as const,
   /** Under the devices list: `devices.changed` reads it again too. */
   agentProxies: (orgId: string) => ["org", orgId, "machines", "devices", "proxies"] as const,
-  /** Plugins (ADR 0279): the catalog, the workspace's installs (the prefix `plugins.changed` refreshes) and one. */
+  /** Plugins (ADR 0280): the catalog, the workspace's installs (the prefix `plugins.changed` refreshes) and one. */
   plugins: (orgId: string) => ["org", orgId, "plugins"] as const,
   pluginCatalog: (orgId: string) => ["org", orgId, "plugins", "catalog"] as const,
   pluginList: (orgId: string) => ["org", orgId, "plugins", "list"] as const,

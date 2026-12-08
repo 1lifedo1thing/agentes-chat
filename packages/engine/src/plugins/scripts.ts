@@ -1,5 +1,5 @@
 /**
- * The shell scripts a plugin's install runs on the agent's computer (ADR 0279), each one `exec` as the agent, approved
+ * The shell scripts a plugin's install runs on the agent's computer (ADR 0280), each one `exec` as the agent, approved
  * by the person who clicked Install. Plain POSIX `sh` for Linux and macOS. Every script ends its work with one line
  * `AGENTES_PLUGIN <word>` the server reads (`markerOf`); what a program prints besides is only read where a step needs
  * it (a code to scan, a sign-in link, an account).
@@ -230,7 +230,7 @@ export const xCheckScript = () => [prelude("x-api"), '"$B/xurl" /2/users/me', `e
 export const PLUGIN_CREDENTIAL = "AGENTES_PLUGIN_CREDENTIAL";
 
 /**
- * The person's key stays in the Vault (ADR 0279 §4): the computer keeps only the install's credential, as a header
+ * The person's key stays in the Vault (ADR 0280 §4): the computer keeps only the install's credential, as a header
  * file curl reads (never on a command line), a `token` script that asks the server for a short-lived token with it,
  * and a launcher under the program's name that points the program's variable at that script. A person's own
  * profile or token for the same program is set aside by the launcher, never touched.

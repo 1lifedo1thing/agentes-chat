@@ -6,7 +6,7 @@ import { ConnectorIcon } from "@/components/ConnectorIcon";
 import "@/components/plugins.css";
 
 /*
- * Plugins in the connectors store (ADR 0279): their words, their marks, what an entry is beside its name and the notice
+ * Plugins in the connectors store (ADR 0280): their words, their marks, what an entry is beside its name and the notice
  * a plugin's page opens with.
  */
 

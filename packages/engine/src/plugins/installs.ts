@@ -1,5 +1,5 @@
 /**
- * Installing a plugin on one agent (ADR 0279). The person fills in what the recipe asks (`keys`, `file`, `token`);
+ * Installing a plugin on one agent (ADR 0280). The person fills in what the recipe asks (`keys`, `file`, `token`);
  * the server keeps it in the Vault, shared with that agent only, then drives the rest on the agent's computer, one
  * `exec` at a time as the agent, approved by the person's click: the program (`program`), its keys (`configure`, the
  * values sealed to the computer as the Vault's keys are, ADR 0144), a sign-in a person finishes (`scan`, `signIn`,
@@ -382,7 +382,7 @@ export async function installPlugin(
           title: "",
           keyName,
           secret: value,
-          // A key the server signs with stays out of every agent's reach: the computer gets only tokens (ADR 0279 §4).
+          // A key the server signs with stays out of every agent's reach: the computer gets only tokens (ADR 0280 §4).
           access: {
             everyone: false,
             roleIds: [],
@@ -1114,7 +1114,7 @@ export async function removePlugin(deps: PluginDeps, actorId: string, orgId: str
 }
 
 /**
- * An agent being deleted (ADR 0082, ADR 0279 §9): each of its plugins goes as Remove takes it, before its tombstone
+ * An agent being deleted (ADR 0082, ADR 0280 §9): each of its plugins goes as Remove takes it, before its tombstone
  * (the computer runs the removal as the agent, by its handle). A computer that doesn't answer keeps the program; its
  * keys, connection and row go anyway.
  */

@@ -6,7 +6,7 @@ import { machines } from "./machines";
 import { organizations } from "./tenancy";
 
 /**
- * A plugin installed for one agent (ADR 0279): a program on that agent's computer, signed in to one account, set up
+ * A plugin installed for one agent (ADR 0280): a program on that agent's computer, signed in to one account, set up
  * from the connector store in one flow. Telegram's has no program: the server talks to its bot.
  *
  * `status`: `installing` (the server is doing a step), `waiting` (a person has something to do: `step` says what),

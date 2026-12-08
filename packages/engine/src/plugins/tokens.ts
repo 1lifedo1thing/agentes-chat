@@ -1,5 +1,5 @@
 /**
- * Short-lived tokens a plugin's program asks us for (ADR 0279 §4). The person's key stays in the Vault; the computer
+ * Short-lived tokens a plugin's program asks us for (ADR 0280 §4). The person's key stays in the Vault; the computer
  * holds only the install's own credential (`agp_<install id>_<secret>`, its SHA-256 on the row), sealed to it at the
  * install's `configure` step, and each call gets a token that lasts minutes. Removing the install, or deleting its
  * agent, takes the credential back at once; a held agent or a paused workspace gets none.
