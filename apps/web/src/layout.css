@@ -4785,17 +4785,17 @@ html:not([data-pointer]) .settings__link:focus-visible {
     white-space: nowrap;
   }
 }
-/* A strip of sections wider than the screen (settings', a channel's) fades out at the side with more past it, so no
-   section shows as a cut word (`data-more` from `useScrollSides`). */
-:is(.settings__groups, .channel-settings__nav)[data-more="end"] {
+/* The settings' strip of sections, when wider than the screen, fades out at the side with more past it, so no section
+   shows as a cut word (`data-more` from `useScrollSides`). */
+.settings__groups[data-more="end"] {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
 }
-:is(.settings__groups, .channel-settings__nav)[data-more="start"] {
+.settings__groups[data-more="start"] {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--space-8));
   mask-image: linear-gradient(to right, transparent, #000 var(--space-8));
 }
-:is(.settings__groups, .channel-settings__nav)[data-more="both"] {
+.settings__groups[data-more="both"] {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -7650,10 +7650,12 @@ html:not([data-pointer]) .run-continue:focus-visible {
   padding: 0 20px 12px;
   margin-top: -8px;
 }
-/* "✓ Salvo" (SavedNote) beside the dialog's title. */
+/* "✓ Salvo" (SavedNote) beside the dialog's title: no taller than its own words, so the title's line keeps its height
+   (and a page's way back its place beside it) when it shows. */
 .channel-topic__saved {
   margin-left: 10px;
   vertical-align: 2px;
+  line-height: 1;
 }
 @media (max-width: 640px) {
   .channel-topic {
@@ -12497,81 +12499,11 @@ html:not([data-pointer]) .sidebar__section-toggle:focus-visible {
   flex: none;
   overflow: visible;
 }
-/* Channel settings (ADR 0134): a nav on the left as in Settings, one section in the pane; stacked on a phone. The
-   nav is a column of its own (a soft ground and a hairline to the pane, down to the dialog's cut corner): without it
-   the sections floated in the dialog's empty left side and the current one read as a stray key. */
-.channel-settings {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
+/* Channel settings (ADR 0134): one page, its fields and then the settings rows, a section of the dialog's own
+   (`SettingRows dialog`), a hairline over each row. A row that opens a page (permissions, members) opens it in the
+   dialog, the way back before its title. */
+.channel-settings__row {
   border-top: 1px solid var(--line);
-}
-.channel-settings__nav {
-  flex: 0 0 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
-  border-right: 1px solid var(--line);
-  border-bottom-left-radius: 4px;
-  background: var(--plate-soft);
-}
-.channel-settings__nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-/* No background of its own here: the nav's hover plate and its current section's key are the links' own. */
-.channel-settings__nav .settings__link {
-  width: 100%;
-  border: 0;
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-.channel-settings__pane {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: min(420px, 60vh);
-  display: flex;
-  flex-direction: column;
-  padding-top: 12px;
-}
-.channel-settings__pane > .ac-dialog__list {
-  padding-bottom: var(--dialog-pad);
-}
-@media (max-width: 640px) {
-  .channel-settings {
-    flex-direction: column;
-  }
-  .channel-settings__nav {
-    flex: none;
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 8px var(--dialog-pad);
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    scrollbar-width: none;
-  }
-  .channel-settings__nav::-webkit-scrollbar {
-    display: none;
-  }
-  .channel-settings__nav ul {
-    flex-direction: row;
-  }
-  .channel-settings__nav .settings__link {
-    width: auto;
-    white-space: nowrap;
-  }
-  .channel-settings__pane {
-    min-height: 0;
-    padding-top: 12px;
-  }
 }
 /* A channel's exceptions: who on the left, their keys on the right. */
 .channel-perms {

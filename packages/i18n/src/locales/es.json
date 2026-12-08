@@ -3102,8 +3102,6 @@
   "channel": {
     "teamStalled": "Equipo detenido",
     "settingsNav": {
-      "label": "Configuración del canal",
-      "overview": "General",
       "permissions": "Permisos",
       "members": "Miembros"
     },
@@ -3159,13 +3157,10 @@
     },
     "header": {
       "pins": "Mensajes fijados",
-      "showMembers": "Mostrar miembros",
-      "hideMembers": "Ocultar miembros",
+      "showDetails": "Mostrar detalles",
+      "hideDetails": "Ocultar detalles",
       "more": "Más opciones"
     },
-    "membersButton_one": "Miembros del canal ({{count}})",
-    "membersButton_many": "Miembros del canal ({{count}})",
-    "membersButton_other": "Miembros del canal ({{count}})",
     "membersAgents": "Agentes",
     "you": "tú",
     "agentState": {
@@ -3238,7 +3233,6 @@
     "topicPlaceholder": "¿De qué trata este canal?",
     "noTopic": "Sin descripción",
     "nameLabel": "Nombre",
-    "nameHelp": "Cambia para todos. Los enlaces antiguos siguen funcionando.",
     "replyInThreads": "Los agentes responden en hilos",
     "agentsReply": "Los agentes responden",
     "replyWhere": {
@@ -3246,10 +3240,9 @@
       "thread": "En un hilo"
     },
     "replyInChannel": "Los agentes responden en el canal",
-    "replyInThreadsHelp": "Un agente llamado en el canal responde en el hilo bajo ese mensaje, y el canal muestra una línea para él. El trabajo en curso se queda donde está.",
+    "agentsReplySub": "En un hilo, la respuesta va bajo el mensaje y el canal muestra solo una línea.",
     "nameTaken": "Ya existe #{{name}}.",
     "nameTakenPersonal": "Ya existe una conversación en grupo llamada “{{name}}”.",
-    "generalName": "#general mantiene su nombre.",
     "duplicate": "Duplicar canal",
     "duplicated": "#{{channel}} creado con la misma configuración.",
     "duplicatedPersonal": "“{{channel}}” creada con la misma configuración.",
@@ -3283,7 +3276,9 @@
     "deleteOrArchive": "Para conservar la conversación, archiva el canal en lugar de eliminarlo.",
     "deleteTypeName": "Escribe {{channel}} para confirmar",
     "deleteDone": "#{{channel}} se eliminó.",
-    "detailsSub": "{{category}} · {{visibility}}",
+    "memberCount_one": "{{count}} miembro",
+    "memberCount_many": "{{count}} miembros",
+    "memberCount_other": "{{count}} miembros",
     "visibilityPublic": "Público",
     "visibilityPrivate": "Privado",
     "actions": "Acciones del mensaje de {{name}}",
@@ -22736,7 +22731,9 @@
     "seeAllFiles": "Ver todos",
     "filesEmpty": "Los archivos de esta conversación aparecen aquí.",
     "you": "Tú",
-    "resize": "Ancho de la columna"
+    "resize": "Ancho de la columna",
+    "seeAllThreads": "Ver todos",
+    "threadBy": "Hilo de {{name}}"
   },
   "cliTools": {
     "read": "Leyó",

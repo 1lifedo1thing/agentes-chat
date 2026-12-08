@@ -2868,8 +2868,6 @@
   "channel": {
     "teamStalled": "团队停滞",
     "settingsNav": {
-      "label": "频道设置",
-      "overview": "概览",
       "permissions": "权限",
       "members": "成员"
     },
@@ -2923,11 +2921,10 @@
     },
     "header": {
       "pins": "置顶消息",
-      "showMembers": "显示成员",
-      "hideMembers": "隐藏成员",
+      "showDetails": "显示详情",
+      "hideDetails": "隐藏详情",
       "more": "更多选项"
     },
-    "membersButton_other": "频道成员（{{count}}）",
     "membersAgents": "智能体",
     "you": "你",
     "agentState": {
@@ -3000,7 +2997,6 @@
     "topicPlaceholder": "这个频道是关于什么的？",
     "noTopic": "无描述",
     "nameLabel": "名称",
-    "nameHelp": "对所有人生效。旧链接仍然有效。",
     "replyInThreads": "智能体在话题中回复",
     "agentsReply": "智能体回复位置",
     "replyWhere": {
@@ -3008,10 +3004,9 @@
       "thread": "在话题中"
     },
     "replyInChannel": "智能体在频道中回复",
-    "replyInThreadsHelp": "在频道中被叫到的智能体会在该消息下的话题中回答，频道只为它显示一行。已在进行的工作保持原处。",
+    "agentsReplySub": "在话题中，回复位于消息下方，频道只显示一行。",
     "nameTaken": "已存在 #{{name}}。",
     "nameTakenPersonal": "已经有名为“{{name}}”的群组对话。",
-    "generalName": "#general 的名称不能更改。",
     "duplicate": "复制频道",
     "duplicated": "已用相同设置创建 #{{channel}}。",
     "duplicatedPersonal": "已用相同设置创建“{{channel}}”。",
@@ -3041,7 +3036,7 @@
     "deleteOrArchive": "想保留对话的话，请归档频道而不是删除。",
     "deleteTypeName": "输入 {{channel}} 以确认",
     "deleteDone": "#{{channel}} 已删除。",
-    "detailsSub": "{{category}} · {{visibility}}",
+    "memberCount_other": "{{count}} 位成员",
     "visibilityPublic": "公开",
     "visibilityPrivate": "私密",
     "actions": "{{name}} 的消息的操作",
@@ -21577,7 +21572,9 @@
     "seeAllFiles": "查看全部",
     "filesEmpty": "此对话中的文件会显示在这里。",
     "you": "你",
-    "resize": "栏宽"
+    "resize": "栏宽",
+    "seeAllThreads": "查看全部",
+    "threadBy": "{{name}} 的话题"
   },
   "cliTools": {
     "read": "读取了",
