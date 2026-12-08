@@ -81,10 +81,12 @@ export function useApprovalGlance(approval: Approval) {
   const { org } = useOrg();
   const via = useApprovalVia(approval);
   const title = approvalTitle(t, approval);
-  // Never empty: the read draws the service's mark before these words, and a mark alone says nothing.
+  // The read draws the service's mark before these words, and a mark alone says nothing: the tool is named beside a
+  // place, and a connector even alone; the app's own tool with no place gives no words, so the read draws no line.
+  const place = approvalPlace(approval);
   const where = approval.email
     ? t("approval.from", { mailbox: approval.email.from || approval.email.mailbox })
-    : [approvalPlace(approval), via.name].filter(Boolean).join(" · ");
+    : [place, place || via.kind === "connector" ? via.name : null].filter(Boolean).join(" · ") || undefined;
   const tt = t as unknown as (key: string, options?: Record<string, unknown>) => string;
   const found = approvalWarning(approval);
   const warning = found
