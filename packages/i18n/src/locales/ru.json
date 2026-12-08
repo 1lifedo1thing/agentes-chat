@@ -14950,6 +14950,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "без канала",
+    "sentIn": "{{name}} в <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Закрыть версии",
     "download": "Скачать",
     "downloadCsv": "Скачать CSV",
     "downloadPdf": "Скачать PDF",
@@ -18170,6 +18173,16 @@
         "pdf_few": "{{count}} комментария в PDF",
         "pdf_many": "{{count}} комментариев в PDF",
         "pdf_other": "{{count}} комментария в PDF"
+      },
+      "empty": {
+        "title": "Комментариев пока нет",
+        "text": "Прокомментируйте файл или позовите агента через @.",
+        "ask": {
+          "image": "Прокомментируйте изображение или позовите через @ для проверки: {{names}}.",
+          "video": "Прокомментируйте видео или позовите через @ для проверки: {{names}}.",
+          "pdf": "Прокомментируйте PDF или позовите через @ для проверки: {{names}}."
+        },
+        "another": "другой агент"
       },
       "write": {
         "image": "Напишите об изображении…",

@@ -13866,6 +13866,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "kanal yok",
+    "sentIn": "{{name}} · <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Sürümleri kapat",
     "download": "İndir",
     "downloadCsv": "CSV indir",
     "downloadPdf": "PDF indir",
@@ -16956,6 +16959,16 @@
         "video_other": "Videoda {{count}} yorum",
         "pdf_one": "PDF'te {{count}} yorum",
         "pdf_other": "PDF'te {{count}} yorum"
+      },
+      "empty": {
+        "title": "Henüz yorum yok",
+        "text": "Dosyaya yorum yapın veya @ ile bir ajan çağırın.",
+        "ask": {
+          "image": "Görsele yorum yapın veya incelemesi için @ ile çağırın: {{names}}.",
+          "video": "Videoya yorum yapın veya incelemesi için @ ile çağırın: {{names}}.",
+          "pdf": "PDF'e yorum yapın veya incelemesi için @ ile çağırın: {{names}}."
+        },
+        "another": "başka bir ajan"
       },
       "write": {
         "image": "Görsel hakkında yazın…",
