@@ -12,6 +12,7 @@
   "apps/web/src/components/auth.css": 1,
   "apps/web/src/components/browser/agent-cursor.css": 1,
   "apps/web/src/components/browser/browser.css": 12,
+  "apps/web/src/components/channel-header.css": 1,
   "apps/web/src/components/code/code.css": 15,
   "apps/web/src/components/computer/computer.css": 3,
   "apps/web/src/components/desktop/desktop.css": 2,

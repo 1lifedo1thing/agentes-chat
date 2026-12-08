@@ -63,12 +63,15 @@
   content: "";
   height: 30px;
 }
-/* Its words decide whether it fits (their one line is its size), and on the hidden line it takes the box's width, its
-   words wrapping out of sight below instead of past the box's edge. */
+/* Its one line decides whether it fits (its size), and on the hidden line it takes the box's width, cut there instead
+   of running past the box's edge: that "…" never shows, only a topic that fits whole does. */
 .channel__head-text .channel__topic > span {
   flex: 0 1 auto;
   min-width: 0;
+  overflow: hidden;
   line-height: 30px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--muted);
 }
 /* The header's glyphs: 32 boxes 8 apart at every width, the last one's ink on the header's padding line. */
