@@ -12,6 +12,7 @@ import {
 import { errorText } from "@agenteschat/client/lib/errors";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import {
+  AffixInput,
   Alert,
   Button,
   Dialog,
@@ -668,30 +669,37 @@ function InviteLine({ email, agentName }: { email: string; agentName: string }) 
           components={{ b: <b /> }}
         />
       }
-      group
     >
       <CopyLine value={email} />
     </Field>
   );
 }
 
-/** A value to copy as it is: its text, then Copy. */
+/**
+ * A value to copy as it is: in the kit's one-line field, read only, Copy inside its end. A long address scrolls in the
+ * field, whole, and is copied whole.
+ */
 function CopyLine({ value }: { value: string }) {
   const { t } = useTranslation();
   const [copied, copy] = useCopied();
   return (
-    <div className="plugin-copy">
-      <code className="ac-inlinecode">{value}</code>
-      <Button size="sm" variant="ghost" onClick={() => copy("value", value)}>
-        <SwapLabel
-          icon="copy"
-          altIcon="check"
-          label={t("common.copy")}
-          alt={t("common.copied")}
-          showAlt={copied === "value"}
-        />
-      </Button>
-    </div>
+    <AffixInput
+      readOnly
+      value={value}
+      className="plugin-copy"
+      onFocus={(e) => e.currentTarget.select()}
+      action={
+        <Button size="sm" variant="ghost" onClick={() => copy("value", value)}>
+          <SwapLabel
+            icon="copy"
+            altIcon="check"
+            label={t("common.copy")}
+            alt={t("common.copied")}
+            showAlt={copied === "value"}
+          />
+        </Button>
+      }
+    />
   );
 }
 
@@ -766,7 +774,7 @@ function PluginForm({
         {words === "xApi" && (
           <>
             <p className="muted cflow__text">{t("plugins.xFlow.text")}</p>
-            <Field label={t("plugins.xFlow.callback")} group>
+            <Field label={t("plugins.xFlow.callback")}>
               <CopyLine value={xCallbackUrl} />
             </Field>
           </>
@@ -875,7 +883,7 @@ function KeyFileField({
   onPick: (file: KeyFile) => void;
   onRefuse: () => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const picker = useFilePicker({
     label,
     accept: field.accept,
@@ -885,28 +893,30 @@ function KeyFileField({
       void picked.text().then((text) => onPick({ name: picked.name, size: picked.size, text }));
     },
   });
-  const size = (n: number) =>
-    n < 1024
-      ? `${new Intl.NumberFormat(i18n.language).format(n)} B`
-      : `${new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(n / 1024)} KB`;
+  // A picked key reads in the kit's one-line field, read only, its name whole (it scrolls), Change inside its end.
+  if (file)
+    return (
+      <Field label={label} error={error}>
+        <AffixInput
+          readOnly
+          value={file.name}
+          className="plugin-file"
+          action={
+            <Button size="sm" variant="ghost" className="plugin-file__pick" onClick={picker.open}>
+              {t("plugins.flow.changeFile")}
+            </Button>
+          }
+        />
+        {picker.input}
+      </Field>
+    );
   return (
     <Field label={label} error={error} group>
       <div className="ac-input plugin-file">
         {picker.input}
-        {file ? (
-          <>
-            <Icon name="file" size={16} />
-            <b>{file.name}</b>
-            <small>{size(file.size)}</small>
-            <Button size="sm" variant="ghost" className="plugin-file__pick" onClick={picker.open}>
-              {t("plugins.flow.changeFile")}
-            </Button>
-          </>
-        ) : (
-          <Button size="sm" variant="ghost" icon="upload" className="plugin-file__pick" onClick={picker.open}>
-            {t("plugins.flow.chooseFile")}
-          </Button>
-        )}
+        <Button size="sm" variant="ghost" icon="upload" className="plugin-file__pick" onClick={picker.open}>
+          {t("plugins.flow.chooseFile")}
+        </Button>
       </div>
     </Field>
   );
@@ -932,7 +942,7 @@ function Done({
       <DialogBody className="cflow__body plugin-stack">
         <p className="cflow__text">{t(`plugins.${words}.done`, { ...agentGrammar(agentName), account })}</p>
         {row.detail.link && (
-          <Field label={t("plugins.telegramFlow.link")} group>
+          <Field label={t("plugins.telegramFlow.link")}>
             <CopyLine value={row.detail.link} />
           </Field>
         )}

@@ -418,8 +418,7 @@ describe("Settings › Connectors: the Plugins group (ADR 0280)", () => {
     await choose(file, [new File([key], "AuthKey_ACME123456.p8")]);
     await settle(4);
     // The file shows by name and size, to change; a blank ID still holds Connect.
-    expect(flow.querySelector(".plugin-file b")?.textContent).toBe("AuthKey_ACME123456.p8");
-    expect(flow.querySelector(".plugin-file small")?.textContent).toBe(`${key.length} B`);
+    expect(flow.querySelector<HTMLInputElement>(".plugin-file input")?.value).toBe("AuthKey_ACME123456.p8");
     expect(button(flow, "Trocar")).toBeTruthy();
     expect(isOff(connect)).toBe(true);
     await type(field(flow, "ID da chave"), "ACME123456");
@@ -671,7 +670,7 @@ describe("the connectors store: plugins (ADR 0280)", () => {
 
     const flow = dialogNamed("X API na Ada");
     // The address the person's X app must allow, to copy.
-    expect(flow.querySelector(".plugin-copy code")?.textContent).toBe(X_CALLBACK);
+    expect(flow.querySelector<HTMLInputElement>(".plugin-copy input")?.value).toBe(X_CALLBACK);
     expect(flow.textContent).toContain("URI de redirecionamento");
     expect(flow.querySelector(".plugin-lock")?.textContent).toBe(
       "A chave fica no Cofre e vai para o computador da Ada como segredo: só o programa lê.",
@@ -806,16 +805,16 @@ describe("the connectors store: plugins (ADR 0280)", () => {
       await choose(file, [new File(["x".repeat(8193)], "big.json")]);
       await settle(4);
       expect(flow.textContent).toContain("Esse arquivo é grande demais para ser a chave pedida.");
-      expect(flow.querySelector(".plugin-file b")).toBeNull();
+      expect(flow.querySelector(".plugin-file input[readonly]")).toBeNull();
       expect(isOff(send)).toBe(true);
 
       const json = JSON.stringify({ type: "service_account", project_id: "acme-play", client_email: PLAY_EMAIL });
       await choose(fileInput(flow), [new File([json], "acme-play.json")]);
       await settle(4);
-      expect(flow.querySelector(".plugin-file b")?.textContent).toBe("acme-play.json");
+      expect(flow.querySelector<HTMLInputElement>(".plugin-file input")?.value).toBe("acme-play.json");
       expect(flow.textContent).not.toContain("Esse arquivo é grande demais");
       // The address to invite, as soon as the key is read: Play Console can take it meanwhile.
-      expect(flow.querySelector(".plugin-copy code")?.textContent).toBe(PLAY_EMAIL);
+      expect(flow.querySelector<HTMLInputElement>(".plugin-copy input")?.value).toBe(PLAY_EMAIL);
       expect(flow.textContent).toContain(
         "Em Usuários e permissões\u00a0›\u00a0Convidar novos usuários, com acesso aos apps de que a Ada vai cuidar.",
       );
@@ -832,7 +831,7 @@ describe("the connectors store: plugins (ADR 0280)", () => {
 
       // Waiting for the invitation: the address to copy, the agent checking by itself.
       flow = dialogNamed("Google Play Console na Ada");
-      expect(flow.querySelector(".plugin-copy code")?.textContent).toBe(PLAY_EMAIL);
+      expect(flow.querySelector<HTMLInputElement>(".plugin-copy input")?.value).toBe(PLAY_EMAIL);
       expect(within(flow).getByRole("status").textContent).toBe("Esperando o convite. Ada confere sozinha.");
       expect(noteOf(flow)).toBe("Segue sozinho quando o convite chegar.");
       await click(button(flow, "Copiar"));
@@ -908,6 +907,6 @@ describe("the connectors store: plugins (ADR 0280)", () => {
       "O @acme_bot já fala com a Ada. Quem escrever para ele vira uma conversa aqui, e as respostas pedem você.",
     );
     expect(done.textContent).toContain("O link do bot");
-    expect(done.querySelector(".plugin-copy code")?.textContent).toBe("https://t.me/acme_bot");
+    expect(done.querySelector<HTMLInputElement>(".plugin-copy input")?.value).toBe("https://t.me/acme_bot");
   });
 });

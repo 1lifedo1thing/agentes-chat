@@ -125,39 +125,12 @@
   gap: var(--space-2);
 }
 
-/* A value to copy as it is (the address X asks for, the one to invite): its text, then Copy. */
-.plugin-copy {
+/* Before a key file is picked: Choose file at the end of the input's frame, the kit's height. */
+.ac-input.plugin-file {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-width: 0;
-  /* As tall as the fields beside it in the form. */
-  min-height: var(--control-h-md);
-}
-/* An address is copied whole: a long one wraps where it must, never cut. */
-.plugin-copy code {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* A key file in the input's frame: its name, its size and Change; Choose file before one is picked. */
-.plugin-file {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  /* The input's own height (the kit's), its button inside it; a long name wraps and the field grows with it. */
-  height: auto;
-  min-height: var(--control-h-md);
   padding: 0 var(--space-1) 0 var(--space-3);
-}
-.plugin-file > b {
-  font-weight: 500;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.plugin-file > small {
-  color: var(--ink-muted);
-  white-space: nowrap;
 }
 .plugin-file__pick {
   margin-left: auto;
