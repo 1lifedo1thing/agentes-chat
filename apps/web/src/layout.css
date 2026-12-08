@@ -7306,6 +7306,10 @@ html:not([data-pointer]) .run-continue:focus-visible {
 .working-tail__words:not(:has(.ac-typing__step)) :is(.ac-typing__and, .ac-typing__people) {
   white-space: pre-wrap;
 }
+/* "Ver código" ends the line, as the globe and "Ver" do: after the time, it moved under the pointer as the step turned. */
+.working-tail__words > .run-tail + .ac-typing__sep {
+  margin-left: auto;
+}
 /* A phone's line with "Ver código" too: the button takes a second row, there from the first command to the reply, so
    the step keeps its room. The step's width is its words' (up to what is left), never a reason to wrap. */
 @container (max-width: 20rem) {
@@ -13238,11 +13242,13 @@ html:not([data-pointer]) .channel__latest-btn.ac-btn:focus-visible {
   font-weight: 400;
 }
 /* "Theo pensando… · 2 s": the time right after the words (a bare line has no end of its own to hold it), and so with
-   someone typing after it ("Ada · 2 s · Marina digitando…"). One agent's step grows nothing (its pieces are the bar's
-   own): what ends the bar (the globe, Ver) is at its end before the time comes too, and the time comes in on their left
-   and moves none of them. */
+   someone typing after it ("Ada · 2 s · Marina digitando…") and a question's clock ("… perguntando para Atlas… · 0:41").
+   One agent's step grows nothing (its pieces are the bar's own): what ends the bar (the globe, Ver) is at its end
+   before the time comes too, and the time comes in on their left and moves none of them. The words grow only to their
+   own width: short of room they wrap or end in "…" and the time stays on their row, never alone on one below. */
 .ac-typing[data-active="true"] .ac-typing__text:has(+ .ac-typing__elapsed) {
-  flex: 0 1 auto;
+  flex: 1 1 0;
+  max-width: max-content;
 }
 .ac-typing__text + .ac-typing__elapsed::before {
   content: "· ";

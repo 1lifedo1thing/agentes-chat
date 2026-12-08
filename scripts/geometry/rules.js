@@ -2595,9 +2595,10 @@
     },
     /**
      * Words a background is clipped to (`background-clip: text`, a light running across them) are that box's own:
-     * WebKit (Safari, the Mac app's window) leaves out of the clip the words of a box inside it that it can draw apart
-     * (a box of its own: not inline, positioned, transformed, clipping or faded), and words with no colour of their
-     * own then show as a gap. A name in a colour of its own is no such word.
+     * WebKit (Safari, the Mac app's window) leaves out of the clip the words of a box inside it that it draws apart (an
+     * inline-block, or a box while it animates), and words with no colour of their own then show as a gap. The check
+     * runs with animations off, so it counts every box of its own in between (not inline, positioned, transformed,
+     * clipping or faded): stricter than WebKit, never looser. A name in a colour of its own is no such word.
      */
     textclip(out) {
       for (const el of document.querySelectorAll("[class],[style]")) {

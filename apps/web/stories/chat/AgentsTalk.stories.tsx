@@ -1,9 +1,9 @@
 import type { Message, RunConsultation, WorkView } from "@agenteschat/client";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { userEvent, waitFor } from "storybook/test";
+import { userEvent } from "storybook/test";
 import { type FakeState, LODI_ID, seedDm, withRightHand } from "../../test/fake-api";
 import { ADA_ID, ATLAS_ID, NOW, ORG_ID, screen } from "../app";
-import { dialogOpen } from "../plays";
+import { dialogOpen, onPage } from "../plays";
 
 const meta = {
   title: "Web/Chat/Agents talk",
@@ -73,27 +73,35 @@ const question = (over: Partial<RunConsultation>): RunConsultation => ({
   ...over,
 });
 
-/** Lodi asked Ada twice and Atlas once: `answered` of them came back. */
+/**
+ * Lodi asked Ada and Atlas a question each (one row: a second question to the same agent is a row of its own):
+ * `answered` of them came back.
+ */
 const asksTwo = (answered: number) => (s: FakeState) => {
   lodiDm(s, {});
-  const three = [
+  const both = [
     question({}),
-    question({ id: "q2", question: "And how many were returned?" }),
     question({ id: "q3", consultedAgentId: ATLAS_ID, consultedRunId: "r-atlas", question: "How many tickets?" }),
   ];
   s.consultations = {
-    [DM_ID]: three.map((q, i) =>
-      i >= 3 - answered ? { ...q, status: "answered", answer: "128.", answeredAt: at(-1) } : q,
+    [DM_ID]: both.map((q, i) =>
+      i >= both.length - answered ? { ...q, status: "answered", answer: "128.", answeredAt: at(-1) } : q,
     ),
   };
   return s;
 };
 
-/** One agent asked two, none answered yet: each face right before its name, the arrows at work; "0 of 3" in the tip. */
+/** One agent asked two, none answered yet: each face right before its name, the arrows at work; "0 of 2" in the tip. */
 export const OneAsksTwo: StoryObj = screen(DM, { state: asksTwo(0) });
 
-/** One of the three came back: the same line, "1 of 3" in its tip. */
-export const OneAsksTwoOneAnswered: StoryObj = screen(DM, { state: asksTwo(1) });
+/** One of the two came back: the same line, its tip (open here) saying "1 of 2". */
+export const OneAsksTwoOneAnswered: StoryObj = screen(DM, {
+  state: asksTwo(1),
+  play: async () => {
+    await userEvent.hover(await onPage(".talk-line button"));
+    await onPage(".ac-tip");
+  },
+});
 
 const work = (over: Partial<WorkView> = {}): WorkView => ({
   id: "w-handed",
@@ -148,11 +156,14 @@ export const HandedWaitsOnYou: StoryObj = screen(DM, {
   ),
 });
 
-/** The line opens the two agents' conversation: its header names them as the line does, each face by its name. */
+/**
+ * One agent asked one: the line opens their conversation, its header naming the two as the line does, each face by its
+ * name. The press that opened it leaves no tip over the dialog.
+ */
 export const TalkOpened: StoryObj = screen(DM, {
   state: (s) => {
     asksTwo(0)(s);
-    const one = s.consultations?.[DM_ID]?.[2] as RunConsultation;
+    const one = s.consultations?.[DM_ID]?.find((q) => q.id === "q3") as RunConsultation;
     s.consultations = { [DM_ID]: [one] };
     s.consultationConversations = {
       q3: {
@@ -174,15 +185,7 @@ export const TalkOpened: StoryObj = screen(DM, {
     return s;
   },
   play: async () => {
-    const line = await waitFor(
-      () => {
-        const button = document.querySelector<HTMLElement>(".talk-line button");
-        if (!button) throw new Error("no talk line yet");
-        return button;
-      },
-      { timeout: 5000 },
-    );
-    await userEvent.click(line);
+    await userEvent.click(await onPage(".talk-line button"));
     await dialogOpen();
   },
 });

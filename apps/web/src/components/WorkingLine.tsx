@@ -119,7 +119,7 @@ export function RecordingMark() {
 /**
  * One agent at work: its name and its step ("Nina consultando o Email · 2 min"). The step is as wide as its words, its
  * time right after them; short of room it gives way first, cut with "…" (the whole step stays for screen readers and
- * as the tip). What ends the line (the globe, Ver) stands at its end, so a turning step never moves it.
+ * as the tip). Its controls (the globe, "Ver código") stand at the line's end, so a turning step never moves them.
  */
 export function BarStep({ name, step }: { name: string; step: string }) {
   return (
@@ -189,8 +189,9 @@ export function WorkingStack({
 }
 
 /**
- * "0:41" next to the question the line tells while its colleague is at it (tabular figures); null when it tells none
- * (`barAsking`), or tells work handed off or a wait (they carry their own time, `barConsultTime`).
+ * "0:41" right after the question the line tells while its colleague is at it, in the look of a hand-off's time
+ * (`ac-typing__elapsed`); null when it tells none (`barAsking`), or tells work handed off or a wait (they carry their
+ * own time, `barConsultTime`).
  */
 export function ConsultClock({ entries, now }: { entries: ActivityEntry[]; now: number }) {
   const { t } = useTranslation();
@@ -198,7 +199,11 @@ export function ConsultClock({ entries, now }: { entries: ActivityEntry[]; now: 
   if (!asking || asking.kind === "note" || asking.wait || asking.yours) return null;
   const time = elapsedClock(now - asking.since);
   return (
-    <span className="ac-typing__clock ac-num" role="timer" aria-label={t("chat.consult.clock", { time })}>
+    <span
+      className="ac-typing__elapsed ac-typing__clock ac-num"
+      role="timer"
+      aria-label={t("chat.consult.clock", { time })}
+    >
       {time}
     </span>
   );

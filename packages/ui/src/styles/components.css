@@ -4874,12 +4874,6 @@ html:not([data-pointer]) .ac-color__hue:focus-visible {
   color: var(--ink);
   font-weight: 650;
 }
-/* How long the question has been out (tabular figures, like every count) */
-.ac-typing__clock {
-  flex: none;
-  font-size: 12px;
-  color: var(--muted);
-}
 @media (prefers-reduced-motion: no-preference) {
   .ac-typing__tok {
     animation: ac-typing-pop 0.4s var(--spring) both;
