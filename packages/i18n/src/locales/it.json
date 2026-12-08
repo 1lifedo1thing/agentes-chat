@@ -3716,8 +3716,12 @@
     },
     "open": {
       "open": "Apri",
-      "web": "Apri sul sito",
-      "notAllowed": "Non hai accesso a questa schermata"
+      "notAllowed": "Non hai accesso a questa schermata",
+      "screen": "Apri “{{screen}}”",
+      "screenWeb": "Apri “{{screen}}” sul sito",
+      "agent": "Apri la pagina di {{name}}",
+      "channel": "Apri #{{channel}}",
+      "suggests": "{{agent}} ti suggerisce di aprire questa schermata."
     },
     "action": {
       "title": "Modifica nello spazio di lavoro",

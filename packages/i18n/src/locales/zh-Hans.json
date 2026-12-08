@@ -3429,8 +3429,12 @@
     },
     "open": {
       "open": "打开",
-      "web": "在网站上打开",
-      "notAllowed": "你无权访问此页面"
+      "notAllowed": "你无权访问此页面",
+      "screen": "打开“{{screen}}”",
+      "screenWeb": "在网站上打开“{{screen}}”",
+      "agent": "打开 {{name}} 的页面",
+      "channel": "打开 #{{channel}}",
+      "suggests": "{{agent}} 建议你打开这个页面。"
     },
     "action": {
       "title": "工作区更改",
