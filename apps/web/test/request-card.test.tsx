@@ -23,7 +23,7 @@ describe("a request card on the compact rhythm", () => {
     expect(last(top, ".rq__foot", "margin")).toBe("14px 0 0");
     expect(last(top, ".rq__foot", "padding")).toBeUndefined();
     expect(last(top, ".rq__foot", "min-height")).toBeUndefined();
-    expect(last(top, ".rq:not(.rq--ask) .rq__foot > .ac-btn", "height")).toBe("32px");
+    expect(last(top, ".rq:not(.rq--ask) .rq__foot > .ac-btn:not(.ac-btn--wrap)", "height")).toBe("32px");
     expect(last(top, ".rq__foot", "column-gap")).toBe("var(--space-2)");
     expect(last(top, ".rq__item-acts", "column-gap")).toBe("var(--space-2)");
     // A ghost keeps its own padding: no reach into the gap, so its plate never meets the button before it.
