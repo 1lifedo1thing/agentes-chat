@@ -1,11 +1,12 @@
-import { useAiStatus } from "@agenteschat/client";
-import type { BrainScreen } from "@agenteschat/client/lib/agent-edit";
+import { type ConnectIntent, useAiStatus } from "@agenteschat/client";
+import { type BrainLink, brainLink } from "@agenteschat/client/lib/agent-edit";
 import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
 import { managesAgent } from "@agenteschat/client/lib/audience";
 import { aiStateOf } from "@agenteschat/client/lib/no-ai";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { useAgentBrainPanel } from "@/components/agent-brain-panel-context";
 import { type AgentPanelOpener, useOpenAgentPanel } from "@/components/agent-panel-context";
 import { useConnectAi } from "@/components/connect-ai-context";
 import { useOrg } from "@/components/org-context";
@@ -16,32 +17,47 @@ import { STORAGE_KEYS, sessionStore } from "@/lib/storage";
 const openedFromKey = (messageId: string) => `${STORAGE_KEYS.noAiOpened}.from.${messageId}`;
 
 /**
- * An agent's own "Quem pensa" on the screen asked for (ADR 0032 §5), from a no-AI notice about that one agent: in the
- * panel beside the conversation, or on its page out of one. Adding an account, a plan or an API key, all happens in that
- * one dialog. Null where Connect stays the way: the right hand (its own settings), an agent whose AI the person can't
- * change on its page (neither who manages it nor its owner, by name or by role, as the page's `viewer`: Connect says who
- * connects it), or an agent not known here. `from`: the message it was opened from, answered
- * once the agent can think (`useAnswerOnceConnected`). `panel`: the conversation's panel, for a caller above its
- * provider.
+ * Where a notice's ask lands in "Quem pensa": a key on the key's screen with its provider picked, a plan on its sign-in,
+ * anything else on the account list (what the workspace already has, one click away, "Adicionar conta" at its foot).
+ */
+export const brainLinkFor = (intent: ConnectIntent | undefined, provider?: string): BrainLink =>
+  intent === "api_key"
+    ? brainLink("key", provider)
+    : intent === "claude" || intent === "chatgpt"
+      ? brainLink("add", intent)
+      : "switch";
+
+/**
+ * An agent's own "Quem pensa" on the screen asked for (ADR 0032 §5), from a notice about that one agent: in the panel
+ * beside the conversation, in the same panel over any other page (`AgentBrainPanelHost`), or in place on its own page.
+ * Adding an account, a plan or an API key, all happens in that one dialog. Null where Connect stays the way: the right
+ * hand (its own settings), an agent whose AI the person can't change on its page (neither who manages it nor its owner,
+ * by name or by role, as the page's `viewer`: Connect says who connects it), or an agent not known here. `from`: the
+ * message it was opened from, answered once the agent can think (`useAnswerOnceConnected`). `panel`: the conversation's
+ * panel, for a caller above its provider.
  */
 export function useAgentBrainOpener(panel?: AgentPanelOpener | null) {
   const { org, me } = useOrg();
   const dir = useDirectory(org.id);
   const shown = useOpenAgentPanel();
   const openPanel = panel === undefined ? shown : panel;
+  const host = useAgentBrainPanel();
+  const path = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
-  return (agentId: string | undefined, screen: BrainScreen, from?: string) => {
+  return (agentId: string | undefined, link: BrainLink, from?: string) => {
     const agent = agentId ? dir.agentById.get(agentId) : undefined;
     if (!agent || isRightHand(agent)) return null;
     if (!managesAgent(agent) && !ownsAgentAs(agent, me.user.id, dir.rolesOf(me.user.id))) return null;
+    const page = `/org/${org.id}/agents/${agent.id}`;
     return () => {
       if (from) sessionStore.set(openedFromKey(from), "1");
-      if (openPanel) openPanel(agent.id, "settings", `brain:${screen}`);
+      if (openPanel) openPanel(agent.id, "settings", `brain:${link}`);
+      else if (host && path !== page && !path.startsWith(`${page}/`)) host(agent.id, "settings", `brain:${link}`);
       else
         void navigate({
           to: "/org/$orgId/agents/$agentId",
           params: { orgId: org.id, agentId: agent.id },
-          search: { tab: "settings", sec: "brain", brain: screen },
+          search: { tab: "settings", sec: "brain", brain: link },
         });
     };
   };

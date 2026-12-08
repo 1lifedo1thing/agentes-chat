@@ -53,12 +53,18 @@ import { BandDialog } from "./BandDialog";
  */
 export function AddAccountDialog({
   start,
+  provider,
   poll,
   onClose,
   onPairComputer,
 }: {
-  /** The maker already picked (Connect an AI's "Add another"): it opens on its sign-in. */
-  start?: PlanChoice;
+  /**
+   * The maker already picked (Connect an AI's "Add another"): it opens on its sign-in; `key` (an agent's card asking
+   * for the workspace's key) on the API key.
+   */
+  start?: PlanChoice | "key";
+  /** With `start` "key": the provider to pick. */
+  provider?: string;
   poll: number | false;
   onClose: () => void;
   /** Connect a computer, over this dialog; none on the onboarding. */
@@ -71,9 +77,9 @@ export function AddAccountDialog({
   const hold = usePlanHold();
   const status = useAiStatus(org.id, true, poll);
   const gates = useGatesWithoutAgent(org.id, true, poll);
-  const [choice, setChoice] = useState<PlanChoice | null>(start ?? null);
+  const [choice, setChoice] = useState<PlanChoice | null>(start && start !== "key" ? start : null);
   // "Chave de API": its own screen here, never Connect's dialog.
-  const [keyOn, setKeyOn] = useState(false);
+  const [keyOn, setKeyOn] = useState(start === "key");
   const [keyDone, setKeyDone] = useState<Credential | null>(null);
   // Each "Add another" is a new sign-in from its first step.
   const [round, setRound] = useState(0);
@@ -161,7 +167,7 @@ export function AddAccountDialog({
       {hold ? (
         <PlanHold hold={hold} />
       ) : keyOn ? (
-        <KeyStep onSaved={setKeyDone} />
+        <KeyStep provider={provider} onSaved={setKeyDone} />
       ) : added ? (
         <SettingNote icon="check" live>
           {t("aiHub.order.sub")}
@@ -195,7 +201,7 @@ export function AddAccountDialog({
  * agents without an AI of their own, or becomes the workspace's default where the default can't think (`settleSavedKey`,
  * as in Connect); otherwise the line says who still thinks with the other one and offers to use this one for all.
  */
-function KeyStep({ onSaved }: { onSaved: (key: Credential) => void }) {
+function KeyStep({ provider, onSaved }: { provider?: string; onSaved: (key: Credential) => void }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const api = useApi();
@@ -203,7 +209,7 @@ function KeyStep({ onSaved }: { onSaved: (key: Credential) => void }) {
   const toast = useToast();
   const models = useModels();
   const add = useAddCredential(org.id, true);
-  const [draft, setDraft] = useState<KeyDraft>(() => ({ provider: providerGuess(undefined), apiKey: "" }));
+  const [draft, setDraft] = useState<KeyDraft>(() => ({ provider: providerGuess(undefined, provider), apiKey: "" }));
   const [refused, setRefused] = useState<ReturnType<typeof keyRefusal>>(null);
   const [saved, setSaved] = useState<{ key: Credential; outcome: SavedKey }>();
   const [makingDefault, setMakingDefault] = useState(false);

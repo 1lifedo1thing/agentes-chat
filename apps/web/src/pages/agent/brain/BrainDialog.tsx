@@ -16,10 +16,11 @@ import {
   useUpdateAgent,
 } from "@agenteschat/client";
 import { CLI_OF_BRAIN } from "@agenteschat/client/lib/activity";
-import type { BrainScreen } from "@agenteschat/client/lib/agent-edit";
+import { type BrainLink, brainLinkParts } from "@agenteschat/client/lib/agent-edit";
+import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
 import { accountInLine } from "@agenteschat/client/lib/ai-accounts";
 import type { AiChoiceRow, AiChoice as AiChoiceValue } from "@agenteschat/client/lib/ai-choice";
-import { EVERYONE_AUDIENCE } from "@agenteschat/client/lib/audience";
+import { EVERYONE_AUDIENCE, managesAgent } from "@agenteschat/client/lib/audience";
 
 import { type Advanced, advancedDefaults } from "@agenteschat/client/lib/brain-advanced";
 import { contextSize } from "@agenteschat/client/lib/context-limits";
@@ -29,6 +30,7 @@ import { heldWhole, namesText } from "@agenteschat/client/lib/format";
 import { brainTool, cliCommandWayOut, installableCli } from "@agenteschat/client/lib/machines";
 import {
   type AiChoice,
+  aiStateOf,
   kindOf,
   PLAN_CHOICES,
   type PlanChoice,
@@ -47,6 +49,7 @@ import {
   providerGuess,
   providerLabel,
 } from "@agenteschat/client/lib/providers";
+import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import {
   Button,
   CloseButton,
@@ -81,6 +84,7 @@ import { useOrg } from "@/components/org-context";
 import { ProviderKeySelect } from "@/components/ProviderKey";
 import { useWidenAsk } from "@/components/ReachLines";
 import { ToolsOffHereNote, useIsThisMac } from "@/components/ThisMac";
+import { useDirectory } from "@/hooks/useDirectory";
 import { useAdminsLock } from "@/hooks/usePersonalView";
 import { modelLimitText } from "@/lib/plan-usage";
 import { useToast } from "@/lib/toast";
@@ -123,7 +127,15 @@ interface Before {
 interface Switched {
   row: BrainRow;
   before: Before;
-  others: { id: string; name: string; brain: BrainKind; account: string | null; model: string | null }[];
+  others: {
+    id: string;
+    name: string;
+    brain: BrainKind;
+    account: string | null;
+    model: string | null;
+    /** Given the key by "Usar também": it had none of its own, and has none again on "Desfazer". */
+    keyGiven?: boolean;
+  }[];
   /** What it thinks with now, in a sentence: the account ("ana@acme.com"), else the plan or the key. */
   said: string;
   line: string;
@@ -134,6 +146,11 @@ interface Switched {
   added: boolean;
   /** The others of the person's agents still on the account it left, for "Trocar também". */
   team: { id: string; name: string }[];
+  /**
+   * It had no AI, and the new one thinks for its owner's other agents with none yet: "Usar também" gives it to them,
+   * as Connect gave one account to all of them.
+   */
+  idle: { id: string; name: string }[];
   /** The account it left, in a sentence. */
   from: string;
 }
@@ -164,19 +181,24 @@ const BROWSER_SIGN_IN: readonly MachineAccountKind[] = [
 
 /**
  * `at`: a screen to open on (a link's): "Mais opções" or "Adicionar conta" past the first one, which "back" leads to;
- * `switch` opens the first one with its account list shown; `model` the first one. One this person can't change opens
- * the first screen.
+ * `switch` opens the first one with its account list shown; `model` the first one; `key:<provider>` the API key with
+ * that provider picked, `add:<plan>` that plan's sign-in (`BrainLink`). One this person can't change opens the first
+ * screen.
  */
-export function BrainDialog({ onClose, at }: { onClose: () => void; at?: BrainScreen }) {
+export function BrainDialog({ onClose, at }: { onClose: () => void; at?: BrainLink }) {
   const work = useWork();
   // Every screen starts from what is saved: the dialog mounts once it is loaded.
   if (!work.brain.data || !work.computer.data) return null;
   return <BrainFlow view={work.brain.data} onClose={onClose} at={at} />;
 }
 
-function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => void; at?: BrainScreen }) {
+function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () => void; at?: BrainLink }) {
+  // What a notice asked for: the key's provider, or the plan whose sign-in opens past "Add account".
+  const { screen: at, ai: atAi } = link ? brainLinkParts(link) : { screen: undefined, ai: undefined };
+  const planAt = at === "add" ? PLAN_CHOICES.find((c) => c === atAi) : undefined;
   const { t, i18n } = useTranslation();
-  const { org } = useOrg();
+  const { org, me } = useOrg();
+  const directory = useDirectory(org.id);
   const api = useApi();
   const toast = useToast();
   const navigate = useNavigate();
@@ -189,7 +211,8 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
   const addKey = useAddCredential(org.id, true);
   const asks = useWidenAsk(agent);
   const hasOthers = (useAgents(org.id).data ?? []).some((a) => a.id !== agent.id);
-  const aiState = useAiStatus(org.id).data?.agents.find((a) => a.agentId === agent.id);
+  const status = useAiStatus(org.id).data;
+  const aiState = status?.agents.find((a) => a.agentId === agent.id);
   // Accounts a sign-in here just brought, before the next fetch has them.
   const [added, setAdded] = useState<MachineAccount[]>([]);
   const [signingIn, setSigningIn] = useState(false);
@@ -217,14 +240,16 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
       ? ["glance", "more"]
       : at === "key" && keysAdd
         ? ["glance", "add", "key"]
-        : (at === "add" || at === "key") && mayAdd
-          ? ["glance", "add"]
-          : ["glance"],
+        : planAt && plansAdd
+          ? ["glance", "add", "signin"]
+          : (at === "add" || at === "key") && mayAdd
+            ? ["glance", "add"]
+            : ["glance"],
   );
   const screen: Screen = trail[trail.length - 1] ?? "glance";
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
   const choice = useAiChoice(org.id, { kind: "agent", agentId: agent.id });
-  const [adding, setAdding] = useState<Adding>();
+  const [adding, setAdding] = useState<Adding | undefined>(() => (planAt && plansAdd ? { choice: planAt } : undefined));
   const [othersOpen, setOthersOpen] = useState(false);
   const [arrived, setArrived] = useState<MachineAccount | null>(null);
   const [more, setMore] = useState<Advanced | null>(null);
@@ -324,6 +349,7 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
    */
   const switchTo = async (row: BrainRow, fresh = false) => {
     const team = s.takesTeam(row) ? s.team.map((a) => ({ id: a.id, name: a.name })) : [];
+    const idle = idleFor(row);
     const from = s.currentAccount ? accountInLine(t, s.currentAccount) : (s.currentRow?.title ?? "");
     setBusy(true);
     try {
@@ -370,6 +396,7 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
         onlyOwnerAfter: result?.onlyOwner ?? view.onlyOwner,
         added: fresh,
         team,
+        idle,
         from,
       });
       home();
@@ -400,9 +427,36 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
   };
 
   /** "Trocar também": the others left on the old account onto the new one, each by the server's own rules. */
-  const switchTeam = async () => {
-    if (!switched || switched.team.length === 0) return;
-    const { row, team } = switched;
+  /**
+   * Its owner's other agents with no AI yet, when this one had none (the first screen said so) and `row` thinks for
+   * them too: a key, the computer's own sign-in or an account shared with all of them. Only the ones this person may
+   * change, never the right hand; for a key, only the ones with no key of their own.
+   */
+  const idleFor = (row: BrainRow) => {
+    const serves =
+      row.kind === "key"
+        ? row.keyId !== undefined && row.keyId !== DEFAULT_KEY
+        : row.kind === "own" || (row.kind === "account" && row.account?.shared === true && row.act === "use");
+    if (!empty || !serves || !agent.ownerUserId) return [];
+    const roles = directory.rolesOf(me.user.id);
+    return directory.agents
+      .filter(
+        (a) =>
+          a.id !== agent.id &&
+          a.ownerUserId === agent.ownerUserId &&
+          !isRightHand(a) &&
+          aiStateOf(status, a.id) === "no_ai" &&
+          (row.kind !== "key" || !a.hasCredential) &&
+          (managesAgent(a) || ownsAgentAs(a, me.user.id, roles)),
+      )
+      .map((a) => ({ id: a.id, name: a.name }));
+  };
+
+  /** "Trocar também" (`team`) or "Usar também" (`idle`): those agents onto the row this one just took. */
+  const takeAlong = async (which: "team" | "idle") => {
+    if (!switched || switched[which].length === 0) return;
+    const { row } = switched;
+    const team = switched[which];
     setBusy(true);
     try {
       // What each had, read before anything changes ("Desfazer" puts it back).
@@ -419,18 +473,30 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
       for (const [i, a] of team.entries()) {
         const was = theirs[i];
         // One the server refuses keeps what it had, said by name.
-        const ok =
-          was &&
-          (await api.agents
-            .setBrain(org.id, a.id, {
+        const keyId = row.kind === "key" && row.keyId !== DEFAULT_KEY ? row.keyId : undefined;
+        const onto = async () => {
+          if (!keyId) {
+            await api.agents.setBrain(org.id, a.id, {
               brain: row.brain,
               account: row.kind === "account" ? (row.account?.id ?? null) : null,
-            })
-            .then(
-              () => true,
-              () => false,
-            ));
-        if (ok && was) others.push(was);
+            });
+            return;
+          }
+          // A key: it thinks with models, on that key, with a model the key runs.
+          if (was?.brain !== "model") await api.agents.setBrain(org.id, a.id, { brain: "model" });
+          const cred = row.credential ?? s.credentials.find((c) => c.id === keyId);
+          await api.agents.update(org.id, a.id, {
+            credentialId: keyId,
+            ...(cred ? modelOnKey(cred, directory.agentById.get(a.id)?.model, s.models) : {}),
+          });
+        };
+        const ok =
+          was &&
+          (await onto().then(
+            () => true,
+            () => false,
+          ));
+        if (ok && was) others.push(keyId ? { ...was, keyGiven: true } : was);
         else missed.push(a.name);
       }
       refresh(team.map((a) => a.id));
@@ -439,7 +505,7 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
         ...switched,
         others,
         missed,
-        team: [],
+        [which]: [],
         line:
           names.length > 1
             ? t("connectAi.doneAll", { names: namesText(t, names, 2), label: switched.said })
@@ -473,10 +539,12 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
             ? { brain: "model", ...share }
             : { brain: b.brain, account: b.account, model: b.model, ...share },
         );
-      for (const o of others)
+      for (const o of others) {
+        if (o.keyGiven) await api.agents.update(org.id, o.id, { credentialId: null }).catch(() => undefined);
         await api.agents
           .setBrain(org.id, o.id, { brain: o.brain, account: o.account, model: o.model })
           .catch(() => undefined);
+      }
       refresh(others.map((o) => o.id));
       setSwitched(null);
       toast.show(t("agentPage.work.brain.v2.undone"));
@@ -542,7 +610,10 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
   };
 
   // ── an API key, added here ──
-  const [keyDraft, setKeyDraft] = useState<KeyDraft>(() => ({ provider: providerGuess(undefined), apiKey: "" }));
+  const [keyDraft, setKeyDraft] = useState<KeyDraft>(() => ({
+    provider: providerGuess(undefined, at === "key" ? atAi : undefined),
+    apiKey: "",
+  }));
   const [keyRefused, setKeyRefused] = useState<ReturnType<typeof keyRefusal>>(null);
   const keyValid = keyDraft.provider !== CUSTOM_PROVIDER && keyLooksValid(keyDraft.provider, keyDraft.apiKey);
   /** The agent onto a key just saved, as any switch here: the first screen says so, with "Desfazer". */
@@ -818,8 +889,23 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
               ),
               account: switched.from,
             })}{" "}
-            <Button variant="link" disabled={busy} onClick={() => void switchTeam()}>
+            <Button variant="link" disabled={busy} onClick={() => void takeAlong("team")}>
               {t("agentPage.work.brain.v2.alsoSwitch")}
+            </Button>
+          </SettingNote>
+        )}
+        {switched && switched.idle.length > 0 && (
+          <SettingNote icon="layers" live>
+            {t("agentPage.work.brain.v2.idleToo", {
+              count: switched.idle.length,
+              names: namesText(
+                t,
+                switched.idle.map((a) => a.name),
+                2,
+              ),
+            })}{" "}
+            <Button variant="link" disabled={busy} onClick={() => void takeAlong("idle")}>
+              {t("agentPage.work.brain.v2.idleUse")}
             </Button>
           </SettingNote>
         )}

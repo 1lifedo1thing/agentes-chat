@@ -73,7 +73,7 @@ import {
   AGENT_TABS,
   type AgentSection,
   type AgentTab,
-  type BrainScreen,
+  type BrainLink,
   budgetValue,
   canEdit,
   changedKeys,
@@ -136,7 +136,7 @@ export interface AgentPageProps {
   tab: AgentTab;
   section?: AgentSection;
   /** With the section "brain": the screen "Quem pensa" opens on (a notification's "Escolher outro modelo"). */
-  brainAt?: BrainScreen;
+  brainAt?: BrainLink;
   /** The memory or skill a link opened Memória at. */
   item?: string;
   /** Changes the tab (and section) in the URL. */

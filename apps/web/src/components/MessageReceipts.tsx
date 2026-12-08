@@ -22,7 +22,7 @@ import { AvatarStack, HintLine, Icon, type IconName, PixelSpinner, Popover } fro
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar, AgentAvatar } from "@/components/AgentAvatar";
-import { useAgentBrainOpener, useAnswerOnceConnected } from "@/components/agent-brain-opener";
+import { brainLinkFor, useAgentBrainOpener, useAnswerOnceConnected } from "@/components/agent-brain-opener";
 import { usePlanHold } from "@/components/ai/plan-hold";
 import { useOpenBilling } from "@/components/BillingLinkButton";
 import { FanOutStrip } from "@/components/ComputerQueue";
@@ -419,7 +419,7 @@ export function MessageReceipts({ message, part }: { message: Message; part: "ch
                   type="button"
                   className="ac-receipt__action"
                   onClick={
-                    brainOf(only, receipt?.noAi?.intent === "api_key" ? "key" : "switch", message.id) ??
+                    brainOf(only, brainLinkFor(receipt?.noAi?.intent, receipt?.noAi?.provider), message.id) ??
                     (() =>
                       connect.open({
                         intent: receipt?.noAi?.intent,

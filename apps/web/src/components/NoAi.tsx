@@ -35,7 +35,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useAgentBrainOpener, useAnswerOnceConnected } from "@/components/agent-brain-opener";
+import { brainLinkFor, useAgentBrainOpener, useAnswerOnceConnected } from "@/components/agent-brain-opener";
 import type { AgentPanelOpener } from "@/components/agent-panel-context";
 import { usePlanHold } from "@/components/ai/plan-hold";
 import { useOpenBilling } from "@/components/BillingLinkButton";
@@ -200,7 +200,11 @@ export function NoAiCard({ message }: { message: Message }) {
     );
   const mine = connect !== null && mayConnectAi(agent, me.user.id, org);
   // Its own account signed out: "Quem pensa" signs it in again from its first screen.
-  const toBrain = brainOf(card.agentId, card.intent === "api_key" ? "key" : again ? "model" : "switch", message.id);
+  const toBrain = brainOf(
+    card.agentId,
+    card.intent !== "api_key" && again ? "model" : brainLinkFor(card.intent, card.provider),
+    message.id,
+  );
   return (
     <RequestOpen
       mine={mine}
@@ -528,7 +532,8 @@ export function NoAiChip({ agentId }: { agentId: string }) {
 /**
  * The agents of `agentIds` whose own account is signed out or held by its provider (`signedOut` of their AI status), on
  * an agent's page and on its computer's: it can't think, or another account thinks for it meanwhile. Whose account it
- * is signs it in again from here, or appeals a hold; a held one's agent can be given another account.
+ * is signs it in again from here, or appeals a hold; a held one's agent can be given another account. Both in the
+ * agent's own "Quem pensa" for whoever may change it there (its first screen signs in again, its list switches).
  */
 export function SignedOutLines({ agentIds }: { agentIds: readonly string[] }) {
   const { t } = useTranslation();
@@ -536,6 +541,7 @@ export function SignedOutLines({ agentIds }: { agentIds: readonly string[] }) {
   const dir = useDirectory(org.id);
   const status = useAiStatus(org.id);
   const connect = useConnectAi();
+  const brainOf = useAgentBrainOpener();
   const rows = (status.data?.agents ?? []).filter((a) => a.signedOut && agentIds.includes(a.agentId));
   if (rows.length === 0) return null;
   return (
@@ -566,7 +572,10 @@ export function SignedOutLines({ agentIds }: { agentIds: readonly string[] }) {
                   </Button>
                 )}
                 {connect && mayConnectAi(agent, me.user.id, org) && (
-                  <Button size="sm" onClick={() => connect.open({ agentId, ...(plan ? { plan } : {}) })}>
+                  <Button
+                    size="sm"
+                    onClick={brainOf(agentId, "switch") ?? (() => connect.open({ agentId, ...(plan ? { plan } : {}) }))}
+                  >
                     {t("noAi.heldSwitch")}
                   </Button>
                 )}
@@ -584,7 +593,10 @@ export function SignedOutLines({ agentIds }: { agentIds: readonly string[] }) {
               </b>
             </span>
             {connect && mine && (
-              <Button size="sm" onClick={() => connect.open({ agentId, ...(plan ? { plan } : {}) })}>
+              <Button
+                size="sm"
+                onClick={brainOf(agentId, "model") ?? (() => connect.open({ agentId, ...(plan ? { plan } : {}) }))}
+              >
                 {t("agentPage.work.brain.signInAgain")}
               </Button>
             )}
@@ -721,8 +733,8 @@ export function useNoAiAutoOpen(channelId: string, enabled: boolean, openPanel: 
     const key = `${STORAGE_KEYS.noAiOpened}.${target.id}`;
     if (sessionStore.get(key)) return;
     sessionStore.set(key, "1");
-    const { intent, agentId, from } = target.request;
-    const toBrain = openPanel ? brainOf(agentId, intent === "api_key" ? "key" : "switch", from) : null;
+    const { intent, provider, agentId, from } = target.request;
+    const toBrain = openPanel ? brainOf(agentId, brainLinkFor(intent, provider), from) : null;
     if (toBrain) toBrain();
     else connect.open({ ...target.request, auto: true });
   });
