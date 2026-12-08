@@ -9,12 +9,11 @@ import {
   markFaced,
   markInk,
 } from "@agenteschat/client/lib/activity";
-import { Avatar, Icon } from "@agenteschat/ui";
-import { Fragment, type ReactNode, useState } from "react";
+import { Avatar } from "@agenteschat/ui";
+import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, AgentWho } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";
-import { WaitMark } from "@/components/RequestCard";
 import { useDirectory } from "@/hooks/useDirectory";
 
 /**
@@ -118,9 +117,9 @@ export function RecordingMark() {
 }
 
 /**
- * One agent whose row is out of view: its name and its row's step ("Nina consultando o Email · …"). The step keeps
- * one width (cut with "…"), so its time and the controls after it never move under the pointer as it turns; the
- * whole step stays for screen readers and as the tip.
+ * One agent at work: its name and its step ("Nina consultando o Email · 2 min"). The step is as wide as its words, its
+ * time right after them; short of room it gives way first, cut with "…" (the whole step stays for screen readers and
+ * as the tip). What ends the line (the globe, Ver) stands at its end, so a turning step never moves it.
  */
 export function BarStep({ name, step }: { name: string; step: string }) {
   return (
@@ -161,9 +160,7 @@ export function TurnText({ text }: { text: string }) {
 /**
  * The faces of who is on it, a few at most (`barFaces`, or the `faces` given). Agents stand in their tile, as the one
  * in the row's face column, side by side so each one's aura (an agent at work) shows whole; people stack on a plate so
- * overlaps stay readable. An agent on its own asking another, or handing it work, shows both, with an arrow (the one
- * asked is thinking). When the one asked waits on the person reading, the pulsing wait mark takes the arrow's place
- * and it looks up; when it waits on someone else, a quiet clock does and it rests. Nothing when there is no face.
+ * overlaps stay readable. Nothing when there is no face.
  */
 export function WorkingStack({
   entries,
@@ -174,7 +171,6 @@ export function WorkingStack({
 }) {
   const { org } = useOrg();
   const dir = useDirectory(org.id);
-  const asking = barAsking(entries);
   if (faces.length === 0) return null;
   const tok = (key: string, node: ReactNode, agent = true) => (
     <span key={key} className="ac-typing__tok" data-agent={agent || undefined}>
@@ -186,30 +182,6 @@ export function WorkingStack({
       {faces.map((e) => {
         if (e.type === "person")
           return tok(`p:${e.id}`, <Avatar size="xs" name={e.name} imageUrl={dir.memberById.get(e.id)?.image} />, false);
-        if (asking && e.consult === asking)
-          return (
-            <Fragment key={`c:${e.id}`}>
-              {tok(`a:${e.id}`, <AgentAvatar agentId={e.id} size="sm" name={e.name} state="idle" />)}
-              <span className="ac-typing__to">
-                {asking.yours ? (
-                  <WaitMark />
-                ) : asking.wait ? (
-                  <Icon name="clock" size={14} />
-                ) : (
-                  <Icon name="arrowRight" size={14} />
-                )}
-              </span>
-              {tok(
-                `t:${asking.to}`,
-                <AgentAvatar
-                  agentId={asking.to}
-                  size="sm"
-                  name={asking.toName}
-                  state={asking.yours ? "waiting" : asking.wait ? "idle" : "thinking"}
-                />,
-              )}
-            </Fragment>
-          );
         return tok(`a:${e.id}`, <AgentAvatar agentId={e.id} size="sm" name={e.name} state="writing" />);
       })}
     </span>
