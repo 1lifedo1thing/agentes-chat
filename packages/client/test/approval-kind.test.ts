@@ -287,6 +287,9 @@ describe("an approval's title", () => {
       approvalTitle(pt, { tool: "secrets_delete", title: "Secrets: Delete", params, email: null, connector: "custom" });
     expect(title({ key: "OLD_KEY" })).toBe("Apagar OLD_KEY");
     expect(title({ path: "docs/old.md" })).toBe("Apagar docs/old.md");
+    expect(title({ title: "Plano do trimestre" })).toBe("Apagar Plano do trimestre");
+    // A value called `name` may be another tool's: never the target, even next to one.
+    expect(title({ name: "get_report", key: "OLD_KEY" })).toBe("Apagar OLD_KEY");
     expect(title({ id: "0192f0a0" })).toBe("Apagar dados");
     expect(title({ path: "docs/\n  old.md" })).toBe("Apagar docs/ old.md");
   });
