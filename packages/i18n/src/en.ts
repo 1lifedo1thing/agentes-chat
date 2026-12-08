@@ -1077,6 +1077,10 @@ export const en = {
        * and this is where the person hears of it and turns it off (or on again).
        */
       usage: {
+        /** Instead, where the law asks first (the EEA, the UK, Switzerland): off until they allow it. The privacy policy's link follows. */
+        ask: "To improve the app, can we record how you use it, along with your email? Never what you write.",
+        allow: "Allow",
+        deny: "Don't allow",
         on: "To improve the app, we record how you use it, along with your email. Never what you write.",
         off: "Usage data is off.",
         turnOff: "Turn off",
@@ -1134,7 +1138,7 @@ export const en = {
       title: "What's your workspace called?",
       lead: "It's where the team and the agents talk.",
       zone: "Time zone: {{zone}}",
-      zoneChange: "change",
+      zoneChange: "Change",
       logoHelp: "A PNG with a transparent background looks best. It shows in the sidebar for everyone.",
       logoPick: "Choose the logo",
       logoChange: "Change the logo",
@@ -2546,6 +2550,8 @@ export const en = {
     phoneOpen: "Open",
     mac: "Mac app",
     macHelp: "While the app is open, even in the background",
+    /** In a browser, at the end of the Mac app's row: opens the app's download in these settings. */
+    macGet: "Download",
     on: "On",
     failed: "Couldn't save that. Try again.",
     loadFailed: "Couldn't load your choices right now.",
@@ -2818,7 +2824,7 @@ export const en = {
     moveDown: "Move down",
     delete: "Delete department",
     deleteTitle: "Delete the department {{name}}?",
-    deleteText: "Its agents go back to Agents.",
+    deleteText: "Its agents move to No department.",
     /** After deleteText when the department holds channels (ADR 0240). */
     deleteChannels: "Its channels go back to Channels.",
     dropHere: "Drag agents here",
@@ -2996,6 +3002,14 @@ export const en = {
       sentBy: "This sender sent your code",
       /** Under the sender: the one line that says to stop before linking someone else's sender. */
       onlyYou: "Link it only if this is you.",
+      /** Over the sender, in place of `sentBy`, when they asked from the chat app with the person's email address. */
+      askedBy: "This sender asked to link your account",
+      /** Under that sender, in place of `onlyYou`. */
+      onlyIfAsked: "Link it only if this is you and you asked for it on {{surface}} just now.",
+      /** The name of the two boxes that take the digits the chat app shows the sender. */
+      digits: "The two digits from the chat",
+      /** Under the boxes. Wrong digits cancel the request. */
+      digitsHint: "Type the two digits {{surface}} shows you. You get one try.",
       /** The workspace whose assistant answers on the chat app. */
       workspace: "Answers in {{workspace}}",
       confirm: "Yes, link it",
@@ -3019,6 +3033,17 @@ export const en = {
       unlinkTitle: "Unlink {{surface}}?",
       unlinkText: "{{assistant}} stops answering you there. You can link it again any time.",
       unlinked: "{{surface}} unlinked",
+    },
+    /** Settings › Notifications: the workspace that answers on the linked chat app, for someone in several. */
+    workspace: {
+      /**
+       * The row's name: the workspace's own name follows at the row's end, in a select. A language that can't end on
+       * "in" names the thing instead ("Workspace that answers").
+       */
+      title: "Answering in",
+      hint: "On {{surface}} you talk to one workspace at a time.",
+      /** In the select while the workspace that answered is gone. */
+      choose: "Choose a workspace",
     },
     /** Settings › Notifications: the unread nudge under the linked chat app's row (ADR 0234). */
     nudge: {
@@ -3045,58 +3070,33 @@ export const en = {
       /** In place of the sender's name when the server has none. */
       sender: "That sender",
     },
-    /** A page a link sent in the chat app opens (ADR 0226): one action the person approves with their PIN. */
-    page: {
-      opening: "Opening the page",
-      gone: "This link no longer works",
-      lead: "Type your PIN to approve it.",
-      leadFirst: "Choose a 6-digit PIN to approve it. It confirms actions like this one from {{surface}}.",
-      choosePin: "Choose a PIN",
-      repeatPin: "Type it again",
-      pin: "Your PIN",
-      mismatch: "The two PINs don't match. Type the second one again.",
-      approve: "Approve",
-      refuse: "Refuse",
-      forgot: "Forgot your PIN?",
-      emailed: "We emailed you a link. Choose your PIN there, then come back to this page.",
-      notYours: "{{who}} decides this in the app.",
-      notYoursSomeone: "Someone who can approve it decides this in the app.",
-      approved: "Approved",
-      refused: "Refused",
-      expired: "This request ran out",
-      back: "Go back to {{surface}}. Your assistant goes on there.",
-      setFirst: "Set your PIN first",
-      setFirstLead:
-        "Approving from {{surface}} takes a PIN, and a link from the chat can't choose one. Choose it in the app, signed in, then come back to this page.",
-      setFirstLeadEmail:
-        "Approving from {{surface}} takes a PIN, and a link from the chat can't choose one. Choose it in the app, signed in, or with a link we email you. Then come back to this page.",
-      openApp: "Choose it in the app",
-      emailMe: "Email me a link",
-    },
-    /** The page the "Choose your PIN" email opens. Signed out, so it learns the app's name only from the answer. */
-    pinReset: {
-      title: "Choose your PIN",
-      lead: "Six digits. You'll type it to approve actions you ask for from your chat app.",
-      button: "Save my PIN",
-      done: "PIN saved",
-      doneLead: "Go back to the page from {{surface}} and approve with it.",
-      gone: "This link no longer works",
-    },
     /** The tag on a person's message written in the chat app. */
     via: "via {{surface}}",
     viaTip: "Sent by {{person}} on {{surface}}",
     /** The same, for a message the person forwarded there: someone else's words. */
     forwarded: "forwarded via {{surface}}",
     forwardedTip: "{{person}} forwarded this from {{surface}}. The words are someone else's.",
-    /** Choosing the PIN in the app's settings, where the signed-in session proves who chooses it (ADR 0226). */
-    pin: {
-      set: "Set PIN",
-      change: "Change PIN",
-      title: "Your {{surface}} PIN",
-      /** The settings row's name, right under the app's own row: the app's name, which can be long, stays out of it. */
-      row: "Your PIN",
-      text: "Six digits you type to approve actions you ask for from {{surface}}. It's never sent in the chat.",
-      save: "Save PIN",
+    /**
+     * The few approvals decided on the chat app itself, as its message says them above two buttons: what it does, then
+     * a line per value (`approval.valueLine`). Plain text, no formatting.
+     */
+    approval: {
+      sendEmail: "Send a new email",
+      merge: "Merge a pull request on GitHub",
+      deleteBranches: "Delete branches on GitHub",
+      deleteSecret: "Delete an item from the Vault",
+      /** The email's text, on the lines after this label. */
+      text: "Text",
+      name: "Name",
+      branch: "Branch",
+      repository: "Repository",
+      pullRequest: "Pull request",
+      /** How GitHub merges it: merge, squash or rebase, as GitHub's API names them. */
+      method: "Merge method",
+      commitTitle: "Commit title",
+      commitMessage: "Commit message",
+      /** A value given with nothing in it. */
+      empty: "(empty)",
     },
   },
   team: {
@@ -3392,8 +3392,10 @@ export const en = {
     replyingTo: "Replying to {{name}}",
     /** "Quote" refused: one message holds at most {{max}} quotes. */
     quoteFull: "This message already has {{max}} quotes. Send it and continue in the next one.",
-    /** Phone: a message's menu opens its words to select a passage and quote it. */
+    /** Phone: a message's menu opens its words in place, to select a passage and copy or quote it. */
     selectText: "Select text",
+    /** Phone: ends selecting a message's words in place (the bar over the field). */
+    selectDone: "Done",
     cancelReply: "Cancel reply",
     jumpMissing: "That message isn't available. It may have been deleted, or you can't see it.",
     emoji: "Emoji",
@@ -3921,6 +3923,8 @@ export const en = {
       deleteTitle_one: "Delete {{count}} agent for good?",
       deleteTitle_other: "Delete {{count}} agents for good?",
       deleteHelp: "Their instructions, memory and routines go for good. Their messages stay.",
+      /** The button under that question. */
+      deleteNow: "Delete",
     },
     /** The right hand's people card (`propose_member_changes`, ADR 0137 §4): a row per change. */
     people: {
@@ -4727,7 +4731,7 @@ export const en = {
     risky: {
       title: "Only what is risky",
       text: "Asks before deleting, sending or paying.",
-      when: "Only when risky",
+      when: "Only what is risky",
     },
     never: {
       title: "Never ask",
@@ -4738,10 +4742,10 @@ export const en = {
     change: "Change when it asks",
     /**
      * On a request's screen (phone): the row that sets when its agent asks, with the choices' own verb, its value the
-     * choice in a word or two (`always.when`…): "Ask before acting: Only when risky". A tap opens the three choices.
+     * choice in a word or two (`always.when`…): "Ask before acting: Only what is risky". A tap opens the three choices.
      */
     whenAsks: "Ask before acting",
-    /** After that value while the agent follows the workspace's choice: "Only when risky · like the workspace". */
+    /** After that value while the agent follows the workspace's choice: "Only what is risky · like the workspace". */
     likeWorkspace: "like the workspace",
     /**
      * The same row as one line of words, under the right hand's digest of routine requests (phone). {{level}}: the
@@ -5113,6 +5117,8 @@ export const en = {
       settings_changed_instructions: "Changed the instructions of <b>{{agentName}}</b>",
       settings_changed_role: "Changed the role of <b>{{agentName}}</b>",
       settings_changed_apps: "Changed the apps of <b>{{agentName}}</b>",
+      /** The workspace's context: what all its agents read. */
+      settings_changed_context: "Changed what <b>every agent</b> knows",
     },
     /** A merge the agent did without asking, in a repository its owner or an admin chose. Nothing undoes it. */
     pr: {
@@ -5231,9 +5237,6 @@ export const en = {
         created: "Turned what I learned into the skills {{refs}}",
         created_asked: "Created the skills {{refs}}",
         updated: "Fixed the skills {{refs}}",
-      },
-      agent: {
-        settings_changed: "Changed the settings of {{refs}}",
       },
       pr: {
         merged: "Merged in <b>{{repo}}</b>: PRs {{refs}}",
@@ -6199,6 +6202,10 @@ export const en = {
       location: "Asked for your location",
       browser: "Needed you in the browser",
       desktop: "Needed you on the computer",
+      proposal: "Proposed a change",
+      agent: "Proposed a new agent",
+      team: "Proposed a team",
+      code: "Suggested a code session",
     },
     kindDoneOther: {
       approval: "Asked for approval",
@@ -6321,6 +6328,8 @@ export const en = {
       doneRoutine: "Approved. {{routine}} won't ask for this again.",
       undoRoutine: "To undo it, go to the routine's settings.",
     },
+    /** One value of a request where no card is drawn (a line on an outside chat): its label, then the value. */
+    valueLine: "{{label}}: {{value}}",
     email: {
       from: "From",
       to: "To",
@@ -7543,6 +7552,8 @@ export const en = {
       handle: "Mentions",
     },
     lines: {
+      changed_one: "{{count}} line changed",
+      changed_other: "{{count}} lines changed",
       added_one: "{{count}} new line",
       added_other: "{{count}} new lines",
       removed_one: "{{count}} removed",
@@ -8116,24 +8127,24 @@ export const en = {
     leftOut: "Left out",
     /**
      * Why it was applied or left out, when the server writes it itself (ADR 0219), stored in the language of whoever
-     * the change is for: no AI account could review it, the review gave no answer or no reason, the lesson's rule was
+     * the change is for: the review gave no answer or no reason, the lesson's rule was
      * refused or didn't fit, nobody may make the change, or it couldn't be made as proposed.
      */
     reviewLine: {
-      noReview:
-        "Not applied: no AI account here could review it. Add one with an API key in Settings\u00a0›\u00a0AI and usage, or make the change yourself.",
       noAnswer: "The review gave no answer about it.",
       leftOut: "The review saw no reason to apply it now.",
       ruleRefused: "The rule it would add was refused by the content checks.",
       noRule: "The lesson didn't make a rule that fits the current instructions.",
       nobodyMay: "Nobody in the workspace may make this change.",
       notApplied: "It couldn't be applied as proposed.",
+      waits: "Waits for the OK of the person who asked.",
     },
     undoneBy: "Undone by {{name}}",
     undoneByYou: "Undone by you",
     undo: "Undo",
-    /** On a change the agent's review left out: whoever may make it applies it themselves. */
-    applyAnyway: "Apply anyway",
+    /** The one question about a change an agent didn't make on its own, over what changes, and its one button. */
+    askChange: "Should I make this change?",
+    makeChange: "Make the change",
     /** A card whose rows ended apart. */
     appliedSome: "{{done}} of {{total}} applied",
     waitingAdmin: "Waiting for an admin",
@@ -9000,7 +9011,6 @@ export const en = {
     /** The channel's members column (and its sheet on a phone). */
     column: {
       label: "Members of #{{channel}}",
-      group: "{{name}} — {{count}}",
       ownerTitle: "Workspace owner",
       more: "Show {{count}} more",
       find: "Find people and agents",
@@ -11951,6 +11961,7 @@ export const en = {
       editTitle: "Change recurring event",
       deleteTitle: "Delete recurring event",
       body: "This event repeats. What do you want to change?",
+      deleteBody: "This event repeats. Which events do you want to delete?",
       this: "This event",
       following: "This and following",
       all: "All events",
@@ -13336,7 +13347,7 @@ export const en = {
       agent: "Agent",
       repo: "Where to work",
       repoPlaceholder: "Repository or project",
-      repoSearch: "Search, or type owner/name, a repository's address or a new name",
+      repoSearch: "Search or type owner/name",
       /** A name with no owner: a new project only on the agent's computer, no remote. */
       newLocal: "New project on the computer: {{name}}",
       useRepo: "Use {{repo}}",
@@ -15427,7 +15438,7 @@ export const en = {
       /** The one line a screen shows, with `help` behind its ⓘ. */
       short: "In these repositories a merge runs with no approval card.",
       dialogTitle: "Where {{name}} merges without asking",
-      dialogDesc: "Only repositories it already uses. A merge anywhere else asks for approval.",
+      dialogDesc: "Only repositories {{name}} already uses. A merge anywhere else asks for approval.",
     },
     label: "Which repositories",
     all: "All repositories",
@@ -16916,12 +16927,12 @@ export const en = {
     },
     one: { read: "only looks", write: "changes things", approval: "asks for approval", off: "off" },
     many: {
-      read_one: "{{count}} looks",
-      read_other: "{{count}} look",
-      write_one: "{{count}} changes",
-      write_other: "{{count}} change",
-      approval_one: "{{count}} asks for approval",
-      approval_other: "{{count}} ask for approval",
+      read_one: "{{count}} only looks",
+      read_other: "{{count}} only look",
+      write_one: "{{count}} changes things",
+      write_other: "{{count}} change things",
+      approval_one: "{{count}} needs approval",
+      approval_other: "{{count}} need approval",
       off_one: "{{count}} off",
       off_other: "{{count}} off",
     },
@@ -17756,14 +17767,9 @@ export const en = {
       taken: "That sender is linked to another agentes.chat account. Unlink it there, then send a new code.",
       undoGone: "This undo link was already used or ran out. Unlink in your notification settings instead.",
       codeGone: "This code is wrong, used or ran out after 10 minutes. Make a new code and send it again.",
-      pageGone: "This link ran out. Ask your assistant in the chat for a new one.",
-      pageElsewhere: "This link was opened on another device. Ask your assistant in the chat for a new one.",
-      pinWrong: "Wrong PIN. Tries left: {{left}}.",
-      pinLocked: "Too many wrong PINs. Try again later, or choose a new PIN in the app.",
-      pinShape: "Your PIN has 6 digits.",
-      pinResetGone: "This link was already used or ran out. Ask for a new one with “Forgot your PIN?”.",
-      pinUnset: "Set your PIN first. Choose it in the app, signed in.",
-      emailUnverified: "Your email address isn't verified yet. Choose your PIN in the app instead.",
+      digitsWrong:
+        "Those weren't the right digits, so the request was canceled. Ask again from the chat app, or make a code here.",
+      digitsNeeded: "Type the two digits the chat app shows you, then confirm.",
     },
     wallpaper: {
       notYours: "That photo isn't yours.",
@@ -23405,11 +23411,22 @@ export const en = {
     owner: "Owner",
     usage: "This month",
     spentOf: "{{spent}} of {{limit}}",
-    tasks: "Recent tasks",
     usingBrowser: "Using Chrome",
     usingScreen: "Using the computer",
-    screenOff: "The screen is off",
-    screenOffHelp: "It turns on when someone watches.",
+  },
+  /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
+  sideColumn: {
+    /** The column's header, over its sections: a DM's details or a channel's files and members. */
+    title: "Details",
+    files: "Recent files",
+    /** Opens the Drive on this conversation's files. */
+    seeAllFiles: "See all",
+    /** Only when the files are the column's one section and there are none yet. */
+    filesEmpty: "Files from this conversation show up here.",
+    /** Who changed a file last, when it was the viewer: "You · 2h ago". */
+    you: "You",
+    /** The handle on the column's left edge, for a screen reader. */
+    resize: "Column width",
   },
   /**
    * A coding agent's own tool calls in a code session, one quiet line each as in a terminal: the verb, then what it
@@ -23835,7 +23852,7 @@ export const en = {
       hour: "Every hour",
       day: "Every day · 8:00",
       week: "Every Monday",
-      manual: "When I ask",
+      manual: "When you ask",
     },
     /** After a name and a time in a widget's footer: "Theo · 12 min ago · every hour". */
     schedulesInline: {
@@ -23969,7 +23986,7 @@ export const en = {
       alerted: "alerted: {{text}}",
       changed: "Changed: {{text}}",
       ask: "Ask for a change",
-      askPlaceholder: "E.g.: another period or another comparison",
+      askPlaceholder: "E.g.: another period",
       askTo: "to {{name}}",
       send: "Send",
       sent: "{{name}} is redoing the widget.",
@@ -25122,8 +25139,9 @@ export const en = {
       brought: "{{name}} is in the file now",
       notFont: "This file isn't a font. Pick a .ttf, .otf or .woff file.",
       done: "Done",
-      text: "Text style",
-      /** The text style menu's button: a sample of letters, as the language writes them. */
+      /** The "Aa" menu: weight, spacing, caps, highlight and effects (not the paragraph style). */
+      text: "Text formatting",
+      /** The text formatting menu's button: a sample of letters, as the language writes them. */
       glyph: "Aa",
       weight: "Weight",
       weights: {

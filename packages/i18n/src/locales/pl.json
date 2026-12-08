@@ -1025,6 +1025,9 @@
       "account": "Twoje konto",
       "switchNote": "Możesz to później zmienić bez utraty czegokolwiek.",
       "usage": {
+        "ask": "Czy możemy zapisywać, jak korzystasz z aplikacji, razem z twoim e-⁠mailem, aby ją ulepszać? Nigdy tego, co piszesz.",
+        "allow": "Zezwól",
+        "deny": "Nie zezwalaj",
         "on": "Aby ulepszać aplikację, zapisujemy, jak z niej korzystasz, razem z twoim e-⁠mailem. Nigdy tego, co piszesz.",
         "off": "Dane o użyciu są wyłączone.",
         "turnOff": "Wyłącz",
@@ -1079,7 +1082,7 @@
       "title": "Jak nazywa się twoja przestrzeń robocza?",
       "lead": "To tu rozmawiają zespół i agenci.",
       "zone": "Strefa czasowa: {{zone}}",
-      "zoneChange": "zmień",
+      "zoneChange": "Zmień",
       "logoHelp": "Najlepiej wygląda PNG z przezroczystym tłem. Wszyscy widzą je na pasku bocznym.",
       "logoPick": "Wybierz logo",
       "logoChange": "Zmień logo",
@@ -2462,6 +2465,7 @@
     "phoneOpen": "Otwórz",
     "mac": "Aplikacja na Maca",
     "macHelp": "Gdy aplikacja jest otwarta, nawet w tle",
+    "macGet": "Pobierz",
     "on": "Włączone",
     "failed": "Nie udało się tego zapisać. Spróbuj ponownie.",
     "loadFailed": "Nie udało się teraz wczytać twoich wyborów.",
@@ -2749,7 +2753,7 @@
     "moveDown": "Przesuń w dół",
     "delete": "Usuń dział",
     "deleteTitle": "Usunąć dział {{name}}?",
-    "deleteText": "Jej agenci wrócą do sekcji Agenci.",
+    "deleteText": "Jej agenci trafią do sekcji Bez działu.",
     "deleteChannels": "Jej kanały wrócą do sekcji Kanały.",
     "dropHere": "Przeciągnij tu agentów",
     "moved": "{{name}} trafia do działu {{group}}",
@@ -2895,6 +2899,10 @@
       "confirmTitle": "Czy to twój {{surface}}?",
       "sentBy": "Ten nadawca wysłał twój kod",
       "onlyYou": "Połącz tylko, jeśli to ty.",
+      "askedBy": "Ten nadawca poprosił o połączenie twojego konta",
+      "onlyIfAsked": "Połącz tylko, jeśli to ty i ta prośba przed chwilą wyszła od ciebie w {{surface}}.",
+      "digits": "Dwie cyfry z czatu",
+      "digitsHint": "Wpisz dwie cyfry, które pokazuje ci {{surface}}. Masz jedną próbę.",
       "workspace": "Odpowiada w {{workspace}}",
       "confirm": "Tak, połącz",
       "notMe": "To nie ja",
@@ -2912,6 +2920,11 @@
       "unlinkTitle": "Rozłączyć {{surface}}?",
       "unlinkText": "{{assistant}} przestanie ci tam odpowiadać. Możesz połączyć ponownie w każdej chwili.",
       "unlinked": "{{surface}} rozłączony"
+    },
+    "workspace": {
+      "title": "Odpowiada w",
+      "hint": "W {{surface}} rozmawiasz z jedną przestrzenią roboczą naraz.",
+      "choose": "Wybierz przestrzeń roboczą"
     },
     "nudge": {
       "title": "Przypomnienie o nieprzeczytanych",
@@ -2935,50 +2948,24 @@
       "gone": "Ten link do cofnięcia już nie działa",
       "sender": "Ten nadawca"
     },
-    "page": {
-      "opening": "Otwieranie strony",
-      "gone": "Ten link już nie działa",
-      "lead": "Wpisz PIN, aby to zatwierdzić.",
-      "leadFirst": "Wybierz 6-cyfrowy PIN, aby to zatwierdzić. Potwierdza on takie działania z {{surface}}.",
-      "choosePin": "Wybierz PIN",
-      "repeatPin": "Wpisz go ponownie",
-      "pin": "Twój PIN",
-      "mismatch": "Oba PIN-y się różnią. Wpisz drugi ponownie.",
-      "approve": "Zatwierdź",
-      "refuse": "Odrzuć",
-      "forgot": "Nie pamiętasz PIN-u?",
-      "emailed": "Wysłaliśmy Ci link e-mailem. Wybierz tam PIN, a potem wróć na tę stronę.",
-      "notYours": "{{who}} decyduje o tym w aplikacji.",
-      "notYoursSomeone": "Decyduje o tym w aplikacji osoba, która może to zatwierdzić.",
-      "approved": "Zatwierdzono",
-      "refused": "Odrzucono",
-      "expired": "Ta prośba wygasła",
-      "back": "Wróć do {{surface}}. Asystent kontynuuje tam.",
-      "setFirst": "Najpierw wybierz PIN",
-      "setFirstLead": "Zatwierdzanie z {{surface}} wymaga PIN-u, a link z czatu nie może go wybrać. Wybierz go w aplikacji po zalogowaniu, a potem wróć na tę stronę.",
-      "setFirstLeadEmail": "Zatwierdzanie z {{surface}} wymaga PIN-u, a link z czatu nie może go wybrać. Wybierz go w aplikacji po zalogowaniu albo przez link, który wyślemy Ci e-mailem. Potem wróć na tę stronę.",
-      "openApp": "Wybierz w aplikacji",
-      "emailMe": "Wyślij mi link e-mailem"
-    },
-    "pinReset": {
-      "title": "Wybierz PIN",
-      "lead": "Sześć cyfr. Wpiszesz go, aby zatwierdzać działania, o które prosisz w aplikacji czatu.",
-      "button": "Zapisz mój PIN",
-      "done": "PIN zapisany",
-      "doneLead": "Wróć na stronę otwartą z {{surface}} i zatwierdź tym PIN-em.",
-      "gone": "Ten link już nie działa"
-    },
     "via": "przez {{surface}}",
     "viaTip": "Wysłane przez {{person}} na {{surface}}",
     "forwarded": "przekazane przez {{surface}}",
     "forwardedTip": "{{person}} przekazał(a) to z {{surface}}. To słowa kogoś innego.",
-    "pin": {
-      "set": "Ustaw PIN",
-      "change": "Zmień PIN",
-      "title": "Twój PIN do {{surface}}",
-      "row": "Twój PIN",
-      "text": "Sześć cyfr, które wpisujesz, aby zatwierdzać działania, o które prosisz w {{surface}}. Nigdy nie jest wysyłany na czacie.",
-      "save": "Zapisz PIN"
+    "approval": {
+      "sendEmail": "Wyślij nowy e-mail",
+      "merge": "Wykonaj merge pull requesta na GitHubie",
+      "deleteBranches": "Usuń gałęzie na GitHubie",
+      "deleteSecret": "Usuń element z Vault",
+      "text": "Treść",
+      "name": "Nazwa",
+      "branch": "Gałąź",
+      "repository": "Repozytorium",
+      "pullRequest": "Pull request",
+      "method": "Metoda merge",
+      "commitTitle": "Tytuł commita",
+      "commitMessage": "Wiadomość commita",
+      "empty": "(puste)"
     }
   },
   "team": {
@@ -3317,6 +3304,7 @@
     "replyingTo": "Odpowiadasz: {{name}}",
     "quoteFull": "Ta wiadomość ma już {{max}} cytatów. Wyślij ją i kontynuuj w następnej.",
     "selectText": "Zaznacz tekst",
+    "selectDone": "Gotowe",
     "cancelReply": "Anuluj odpowiedź",
     "jumpMissing": "Ta wiadomość jest niedostępna. Mogła zostać usunięta albo nie masz do niej dostępu.",
     "emoji": "Emoji",
@@ -3806,7 +3794,8 @@
       "deleteTitle_few": "Usunąć {{count}} agentów na zawsze?",
       "deleteTitle_many": "Usunąć {{count}} agentów na zawsze?",
       "deleteTitle_other": "Usunąć {{count}} agenta na zawsze?",
-      "deleteHelp": "Ich instrukcje, pamięć i rutyny znikną na zawsze. Ich wiadomości zostaną."
+      "deleteHelp": "Ich instrukcje, pamięć i rutyny znikną na zawsze. Ich wiadomości zostaną.",
+      "deleteNow": "Usuń"
     },
     "people": {
       "title": "Zmień osoby",
@@ -4544,7 +4533,7 @@
     "risky": {
       "title": "Tylko to, co ryzykowne",
       "text": "Pyta przed usunięciem, wysłaniem lub płatnością.",
-      "when": "Tylko przy ryzyku"
+      "when": "Tylko to, co ryzykowne"
     },
     "never": {
       "title": "Nigdy nie pytaj",
@@ -4891,7 +4880,8 @@
       "settings_changed": "Zmieniono ustawienia <b>{{agentName}}</b>",
       "settings_changed_instructions": "Zmieniono instrukcje <b>{{agentName}}</b>",
       "settings_changed_role": "Zmieniono rolę <b>{{agentName}}</b>",
-      "settings_changed_apps": "Zmieniono aplikacje <b>{{agentName}}</b>"
+      "settings_changed_apps": "Zmieniono aplikacje <b>{{agentName}}</b>",
+      "settings_changed_context": "Zmieniono to, co wiedzą <b>wszyscy agenci</b>"
     },
     "pr": {
       "merged": "Scalono PR <b>#{{number}}</b> w <b>{{repo}}</b>",
@@ -5004,9 +4994,6 @@
         "created": "Zamieniono zdobytą wiedzę w umiejętności {{refs}}",
         "created_asked": "Utworzono umiejętności {{refs}}",
         "updated": "Poprawiono umiejętności {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "Zmieniono ustawienia {{refs}}"
       },
       "pr": {
         "merged": "Scalono w <b>{{repo}}</b> PR {{refs}}"
@@ -5964,7 +5951,11 @@
       "question": "Zadano pytanie",
       "location": "Poproszono o twoją lokalizację",
       "browser": "Potrzebna była twoja pomoc w przeglądarce",
-      "desktop": "Potrzebna była twoja pomoc przy komputerze"
+      "desktop": "Potrzebna była twoja pomoc przy komputerze",
+      "proposal": "Zaproponowano zmianę",
+      "agent": "Zaproponowano nowego agenta",
+      "team": "Zaproponowano zespół",
+      "code": "Zaproponowano sesję kodu"
     },
     "kindDoneOther": {
       "approval": "Poproszono o zatwierdzenie",
@@ -6079,6 +6070,7 @@
       "doneRoutine": "Zatwierdzono. {{routine}}: już nie zapyta o to.",
       "undoRoutine": "Aby to cofnąć, przejdź do ustawień rutyny."
     },
+    "valueLine": "{{label}}: {{value}}",
     "email": {
       "from": "Od",
       "to": "Do",
@@ -7329,6 +7321,10 @@
       "handle": "Wzmianki"
     },
     "lines": {
+      "changed_one": "{{count}} wiersz zmieniony",
+      "changed_few": "{{count}} wiersze zmienione",
+      "changed_many": "{{count}} wierszy zmienionych",
+      "changed_other": "{{count}} wiersza zmienione",
       "added_one": "{{count}} nowa linia",
       "added_few": "{{count}} nowe linie",
       "added_many": "{{count}} nowych linii",
@@ -7895,18 +7891,19 @@
     "leftOutBy_female": "Pominęła {{name}}",
     "leftOut": "Pominięte",
     "reviewLine": {
-      "noReview": "Nie zastosowano: żadne konto AI tutaj nie mogło tego ocenić. Dodaj je z kluczem API w Ustawienia › AI i zużycie albo wprowadź zmianę samodzielnie.",
       "noAnswer": "Ocena nie dała w tej sprawie odpowiedzi.",
       "leftOut": "Ocena nie znalazła powodu, by zastosować to teraz.",
       "ruleRefused": "Reguła, którą by to dodało, została odrzucona przez kontrole treści.",
       "noRule": "Z tej lekcji nie powstała reguła pasująca do obecnych instrukcji.",
       "nobodyMay": "Nikt w przestrzeni roboczej nie może wprowadzić tej zmiany.",
-      "notApplied": "Nie udało się tego zastosować w zaproponowanej formie."
+      "notApplied": "Nie udało się tego zastosować w zaproponowanej formie.",
+      "waits": "Czeka na zgodę osoby, która o to prosiła."
     },
     "undoneBy": "Cofnięte przez: {{name}}",
     "undoneByYou": "Cofnięte przez ciebie",
     "undo": "Cofnij",
-    "applyAnyway": "Zastosuj mimo to",
+    "askChange": "Wprowadzić tę zmianę?",
+    "makeChange": "Wprowadź zmianę",
     "appliedSome": "Zastosowano {{done}} z {{total}}",
     "waitingAdmin": "Czeka na administratora",
     "stale": "Nieaktualna",
@@ -8775,7 +8772,6 @@
   "members": {
     "column": {
       "label": "Członkowie #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Właściciel workspace",
       "more": "Pokaż jeszcze {{count}}",
       "find": "Szukaj osób i agentów"
@@ -12029,6 +12025,7 @@
       "editTitle": "Zmień wydarzenie cykliczne",
       "deleteTitle": "Usuń wydarzenie cykliczne",
       "body": "To wydarzenie się powtarza. Co chcesz zmienić?",
+      "deleteBody": "To wydarzenie się powtarza. Które wydarzenia chcesz usunąć?",
       "this": "To wydarzenie",
       "following": "To i następne",
       "all": "Wszystkie wydarzenia"
@@ -13390,7 +13387,7 @@
       "agent": "Agent",
       "repo": "Gdzie pracować",
       "repoPlaceholder": "Repozytorium lub projekt",
-      "repoSearch": "Szukaj albo wpisz owner/name, adres repozytorium lub nową nazwę",
+      "repoSearch": "Szukaj albo wpisz owner/name",
       "newLocal": "Nowy projekt na komputerze: {{name}}",
       "useRepo": "Użyj {{repo}}",
       "repoNote": "Nazwa bez owner tworzy projekt tylko na komputerze agenta, bez zdalnego repozytorium.",
@@ -15551,7 +15548,7 @@
       "help": "W tych repozytoriach scalanie odbywa się bez karty zatwierdzenia, trafia do audytu i zostawia potwierdzenie w rozmowie. Agent, który zawsze pyta, nadal pyta.",
       "short": "W tych repozytoriach scalanie odbywa się bez karty zatwierdzenia.",
       "dialogTitle": "Gdzie {{name}} scala bez pytania",
-      "dialogDesc": "Tylko repozytoria, których już używa. Scalanie gdzie indziej prosi o zatwierdzenie."
+      "dialogDesc": "Tylko repozytoria, których {{name}} już używa. Scalanie gdzie indziej wymaga zatwierdzenia."
     },
     "label": "Które repozytoria",
     "all": "Wszystkie repozytoria",
@@ -17238,18 +17235,18 @@
       "off": "wyłączone"
     },
     "many": {
-      "read_one": "{{count}} patrzy",
-      "read_few": "{{count}} patrzą",
-      "read_many": "{{count}} patrzy",
-      "read_other": "{{count}} patrzą",
-      "write_one": "{{count}} zmienia",
-      "write_few": "{{count}} zmieniają",
-      "write_many": "{{count}} zmienia",
-      "write_other": "{{count}} zmieniają",
-      "approval_one": "{{count}} prosi o zatwierdzenie",
-      "approval_few": "{{count}} proszą o zatwierdzenie",
-      "approval_many": "{{count}} prosi o zatwierdzenie",
-      "approval_other": "{{count}} proszą o zatwierdzenie",
+      "read_one": "{{count}} tylko patrzy",
+      "read_few": "{{count}} tylko patrzą",
+      "read_many": "{{count}} tylko patrzy",
+      "read_other": "{{count}} tylko patrzą",
+      "write_one": "{{count}} coś zmienia",
+      "write_few": "{{count}} coś zmieniają",
+      "write_many": "{{count}} coś zmienia",
+      "write_other": "{{count}} coś zmieniają",
+      "approval_one": "{{count}} wymaga zatwierdzenia",
+      "approval_few": "{{count}} wymagają zatwierdzenia",
+      "approval_many": "{{count}} wymaga zatwierdzenia",
+      "approval_other": "{{count}} wymaga zatwierdzenia",
       "off_one": "{{count}} wyłączone",
       "off_few": "{{count}} wyłączone",
       "off_many": "{{count}} wyłączonych",
@@ -18168,14 +18165,8 @@
       "taken": "Ten nadawca jest połączony z innym kontem agentes.chat. Odłącz go tam, a potem wyślij nowy kod.",
       "undoGone": "Ten link do cofnięcia został już użyty albo wygasł. Odłącz zamiast tego w ustawieniach powiadomień.",
       "codeGone": "Ten kod jest błędny, już użyty albo wygasł po 10 minutach. Utwórz nowy kod i wyślij go ponownie.",
-      "pageGone": "Ten link wygasł. Poproś asystenta na czacie o nowy.",
-      "pageElsewhere": "Ten link został otwarty na innym urządzeniu. Poproś asystenta na czacie o nowy.",
-      "pinWrong": "Błędny PIN. Pozostałe próby: {{left}}.",
-      "pinLocked": "Zbyt wiele błędnych PIN-ów. Spróbuj później albo wybierz nowy PIN w aplikacji.",
-      "pinShape": "PIN ma 6 cyfr.",
-      "pinResetGone": "Ten link został już użyty lub wygasł. Poproś o nowy przez „Nie pamiętasz PIN-u?”.",
-      "pinUnset": "Najpierw wybierz PIN. Wybierz go w aplikacji po zalogowaniu.",
-      "emailUnverified": "Twój adres e-mail nie jest jeszcze potwierdzony. Wybierz PIN w aplikacji."
+      "digitsWrong": "To nie były właściwe cyfry, więc prośba została anulowana. Poproś ponownie z aplikacji czatu albo utwórz kod tutaj.",
+      "digitsNeeded": "Wpisz dwie cyfry, które pokazuje aplikacja czatu, a potem potwierdź."
     },
     "wallpaper": {
       "notYours": "To zdjęcie nie jest twoje.",
@@ -23385,11 +23376,16 @@
     "owner": "Osoba odpowiedzialna",
     "usage": "W tym miesiącu",
     "spentOf": "{{spent}} z {{limit}}",
-    "tasks": "Ostatnie zadania",
     "usingBrowser": "Używa Chrome",
-    "usingScreen": "Używa komputera",
-    "screenOff": "Ekran jest wyłączony",
-    "screenOffHelp": "Włącza się, gdy ktoś ogląda."
+    "usingScreen": "Używa komputera"
+  },
+  "sideColumn": {
+    "title": "Szczegóły",
+    "files": "Ostatnie pliki",
+    "seeAllFiles": "Zobacz wszystkie",
+    "filesEmpty": "Pliki z tej rozmowy pojawią się tutaj.",
+    "you": "Ty",
+    "resize": "Szerokość kolumny"
   },
   "cliTools": {
     "read": "Przeczytano",
@@ -23852,7 +23848,7 @@
       "hour": "Co godzinę",
       "day": "Codziennie · 8:00",
       "week": "Co poniedziałek",
-      "manual": "Na prośbę"
+      "manual": "Na twoją prośbę"
     },
     "schedulesInline": {
       "half": "co 30 minut",
@@ -23991,7 +23987,7 @@
       "alerted": "alert: {{text}}",
       "changed": "Zmieniono: {{text}}",
       "ask": "Poproś o zmianę",
-      "askPlaceholder": "Np.: inny okres albo inne porównanie",
+      "askPlaceholder": "Np.: inny okres",
       "askTo": "do: {{name}}",
       "send": "Wyślij",
       "sent": "{{name}} tworzy widżet od nowa.",
@@ -25104,7 +25100,7 @@
       "brought": "{{name}} jest teraz w pliku",
       "notFont": "Ten plik nie jest czcionką. Wybierz plik .ttf, .otf lub .woff.",
       "done": "Gotowe",
-      "text": "Styl tekstu",
+      "text": "Formatowanie tekstu",
       "glyph": "Aa",
       "weight": "Grubość",
       "weights": {

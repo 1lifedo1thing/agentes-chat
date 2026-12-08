@@ -1034,6 +1034,8 @@ export function BrowserCard({
   // The page as last seen, for the title: none while closed, opening or hidden.
   const pic = closed || opening || hidden ? null : (frame ?? still);
   const [host, path] = hostAndPath(closed || hidden ? null : browserSiteUrl(pic?.metadata.url, steps));
+  // The address bar's site only for the page its browser shows: until then the host is what the agent asked to open.
+  const onPage = host === hostAndPath(pic?.metadata.url)[0];
   const ask = handoff?.kind === "ask" ? handoff.instructions : null;
   const working = !inControl && !otherInControl;
   // The frame (the conversation, not full screen): the steps are its history on hover, not a column.
@@ -1365,7 +1367,7 @@ export function BrowserCard({
         <AddressBar
           grammar={g}
           url={pageUrl}
-          host={host}
+          host={onPage ? host : ""}
           readOnly={!inControl}
           focus={inControl && goFocus}
           onOpen={openSite}

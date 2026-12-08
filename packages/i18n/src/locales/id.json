@@ -962,6 +962,9 @@
       "account": "Akunmu",
       "switchNote": "Kamu bisa beralih nanti tanpa kehilangan apa pun.",
       "usage": {
+        "ask": "Untuk meningkatkan aplikasi, bolehkah kami mencatat cara kamu memakainya, bersama emailmu? Tidak pernah apa yang kamu tulis.",
+        "allow": "Izinkan",
+        "deny": "Jangan izinkan",
         "on": "Untuk meningkatkan aplikasi, kami mencatat cara kamu memakainya, bersama emailmu. Tidak pernah apa yang kamu tulis.",
         "off": "Data penggunaan nonaktif.",
         "turnOff": "Nonaktifkan",
@@ -1010,7 +1013,7 @@
       "title": "Apa nama ruang kerjamu?",
       "lead": "Tempat tim dan agen berbicara.",
       "zone": "Zona waktu: {{zone}}",
-      "zoneChange": "ubah",
+      "zoneChange": "Ubah",
       "logoHelp": "PNG dengan latar transparan terlihat paling bagus. Logo tampil di bilah samping untuk semua orang.",
       "logoPick": "Pilih logo",
       "logoChange": "Ganti logo",
@@ -2233,6 +2236,7 @@
     "phoneOpen": "Buka",
     "mac": "Aplikasi Mac",
     "macHelp": "Selama aplikasi terbuka, bahkan di latar belakang",
+    "macGet": "Unduh",
     "on": "Aktif",
     "failed": "Tidak bisa menyimpan. Coba lagi.",
     "loadFailed": "Tidak bisa memuat pilihanmu saat ini.",
@@ -2493,7 +2497,7 @@
     "moveDown": "Pindah ke bawah",
     "delete": "Hapus departemen",
     "deleteTitle": "Hapus departemen {{name}}?",
-    "deleteText": "Agen di dalamnya kembali ke Agen.",
+    "deleteText": "Agen di dalamnya pindah ke Tanpa departemen.",
     "deleteChannels": "Kanal di dalamnya kembali ke Kanal.",
     "dropHere": "Seret agen ke sini",
     "moved": "{{name}} pindah ke {{group}}",
@@ -2618,6 +2622,10 @@
       "confirmTitle": "Apakah ini {{surface}} milikmu?",
       "sentBy": "Pengirim ini mengirim kodemu",
       "onlyYou": "Tautkan hanya jika ini kamu.",
+      "askedBy": "Pengirim ini meminta menautkan akunmu",
+      "onlyIfAsked": "Tautkan hanya jika ini kamu dan kamu baru saja memintanya di {{surface}}.",
+      "digits": "Dua angka dari chat",
+      "digitsHint": "Ketik dua angka yang ditampilkan {{surface}} kepadamu. Kamu punya satu kali percobaan.",
       "workspace": "Menjawab di {{workspace}}",
       "confirm": "Ya, tautkan",
       "notMe": "Bukan aku",
@@ -2635,6 +2643,11 @@
       "unlinkTitle": "Lepas tautan {{surface}}?",
       "unlinkText": "{{assistant}} berhenti menjawabmu di sana. Kamu bisa menautkannya lagi kapan saja.",
       "unlinked": "Tautan {{surface}} dilepas"
+    },
+    "workspace": {
+      "title": "Menjawab di",
+      "hint": "Di {{surface}} kamu berbicara dengan satu ruang kerja dalam satu waktu.",
+      "choose": "Pilih ruang kerja"
     },
     "nudge": {
       "title": "Pengingat belum dibaca",
@@ -2658,50 +2671,24 @@
       "gone": "Tautan pembatalan ini sudah tidak berfungsi",
       "sender": "Pengirim itu"
     },
-    "page": {
-      "opening": "Membuka halaman",
-      "gone": "Tautan ini sudah tidak berlaku",
-      "lead": "Ketik PIN kamu untuk menyetujuinya.",
-      "leadFirst": "Pilih PIN 6 digit untuk menyetujuinya. PIN ini mengonfirmasi tindakan seperti ini dari {{surface}}.",
-      "choosePin": "Pilih PIN",
-      "repeatPin": "Ketik sekali lagi",
-      "pin": "PIN kamu",
-      "mismatch": "Kedua PIN tidak sama. Ketik ulang yang kedua.",
-      "approve": "Setujui",
-      "refuse": "Tolak",
-      "forgot": "Lupa PIN?",
-      "emailed": "Kami sudah mengirim tautan lewat email. Pilih PIN kamu di sana, lalu kembali ke halaman ini.",
-      "notYours": "{{who}} yang memutuskan ini di aplikasi.",
-      "notYoursSomeone": "Orang yang bisa menyetujuinya memutuskan ini di aplikasi.",
-      "approved": "Disetujui",
-      "refused": "Ditolak",
-      "expired": "Permintaan ini sudah kedaluwarsa",
-      "back": "Kembali ke {{surface}}. Asistenmu melanjutkan di sana.",
-      "setFirst": "Pilih PIN kamu dulu",
-      "setFirstLead": "Menyetujui dari {{surface}} butuh PIN, dan tautan dari chat tidak bisa memilihnya. Pilih di aplikasi dalam keadaan masuk, lalu kembali ke halaman ini.",
-      "setFirstLeadEmail": "Menyetujui dari {{surface}} butuh PIN, dan tautan dari chat tidak bisa memilihnya. Pilih di aplikasi dalam keadaan masuk, atau lewat tautan yang kami kirim ke email kamu. Lalu kembali ke halaman ini.",
-      "openApp": "Pilih di aplikasi",
-      "emailMe": "Kirim tautan ke email saya"
-    },
-    "pinReset": {
-      "title": "Pilih PIN kamu",
-      "lead": "Enam digit. Kamu akan mengetiknya untuk menyetujui tindakan yang kamu minta dari aplikasi chat.",
-      "button": "Simpan PIN saya",
-      "done": "PIN tersimpan",
-      "doneLead": "Kembali ke halaman dari {{surface}} dan setujui dengan PIN itu.",
-      "gone": "Tautan ini sudah tidak berlaku"
-    },
     "via": "via {{surface}}",
     "viaTip": "Dikirim oleh {{person}} di {{surface}}",
     "forwarded": "diteruskan via {{surface}}",
     "forwardedTip": "{{person}} meneruskan ini dari {{surface}}. Kata-kata ini milik orang lain.",
-    "pin": {
-      "set": "Atur PIN",
-      "change": "Ganti PIN",
-      "title": "PIN {{surface}} kamu",
-      "row": "PIN kamu",
-      "text": "Enam digit yang kamu ketik untuk menyetujui tindakan yang kamu minta dari {{surface}}. PIN ini tidak pernah dikirim di chat.",
-      "save": "Simpan PIN"
+    "approval": {
+      "sendEmail": "Kirim email baru",
+      "merge": "Lakukan merge pull request di GitHub",
+      "deleteBranches": "Hapus branch di GitHub",
+      "deleteSecret": "Hapus item dari Vault",
+      "text": "Teks",
+      "name": "Nama",
+      "branch": "Branch",
+      "repository": "Repositori",
+      "pullRequest": "Pull request",
+      "method": "Metode merge",
+      "commitTitle": "Judul commit",
+      "commitMessage": "Pesan commit",
+      "empty": "(kosong)"
     }
   },
   "team": {
@@ -2957,6 +2944,7 @@
     "replyingTo": "Membalas {{name}}",
     "quoteFull": "Pesan ini sudah berisi {{max}} kutipan. Kirim dulu, lalu lanjutkan di pesan berikutnya.",
     "selectText": "Pilih teks",
+    "selectDone": "Selesai",
     "cancelReply": "Batalkan balasan",
     "jumpMissing": "Pesan itu tidak tersedia. Mungkin sudah dihapus, atau kamu tidak bisa melihatnya.",
     "emoji": "Emoji",
@@ -3384,7 +3372,8 @@
     "remove": {
       "archiveTitle_other": "Arsipkan {{count}} agen?",
       "deleteTitle_other": "Hapus {{count}} agen selamanya?",
-      "deleteHelp": "Instruksi, memori, dan rutinnya hilang selamanya. Pesannya tetap ada."
+      "deleteHelp": "Instruksi, memori, dan rutinnya hilang selamanya. Pesannya tetap ada.",
+      "deleteNow": "Hapus"
     },
     "people": {
       "title": "Ubah orang",
@@ -4054,7 +4043,7 @@
     "risky": {
       "title": "Hanya yang berisiko",
       "text": "Bertanya sebelum menghapus, mengirim, atau membayar.",
-      "when": "Hanya jika berisiko"
+      "when": "Hanya yang berisiko"
     },
     "never": {
       "title": "Jangan pernah tanya",
@@ -4380,7 +4369,8 @@
       "settings_changed": "Mengubah pengaturan <b>{{agentName}}</b>",
       "settings_changed_instructions": "Mengubah instruksi <b>{{agentName}}</b>",
       "settings_changed_role": "Mengubah peran <b>{{agentName}}</b>",
-      "settings_changed_apps": "Mengubah aplikasi <b>{{agentName}}</b>"
+      "settings_changed_apps": "Mengubah aplikasi <b>{{agentName}}</b>",
+      "settings_changed_context": "Mengubah apa yang diketahui <b>semua agen</b>"
     },
     "pr": {
       "merged": "Merge PR <b>#{{number}}</b> di <b>{{repo}}</b>",
@@ -4490,9 +4480,6 @@
         "created": "Mengubah yang aku pelajari menjadi skill {{refs}}",
         "created_asked": "Membuat skill {{refs}}",
         "updated": "Memperbaiki skill {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "Mengubah pengaturan {{refs}}"
       },
       "pr": {
         "merged": "Merge di <b>{{repo}}</b>: PR {{refs}}"
@@ -5357,7 +5344,11 @@
       "question": "Telah bertanya",
       "location": "Telah meminta lokasimu",
       "browser": "Telah membutuhkanmu di browser",
-      "desktop": "Telah membutuhkanmu di komputer"
+      "desktop": "Telah membutuhkanmu di komputer",
+      "proposal": "Telah mengusulkan perubahan",
+      "agent": "Telah mengusulkan agen baru",
+      "team": "Telah mengusulkan tim",
+      "code": "Telah menyarankan sesi kode"
     },
     "kindDoneOther": {
       "approval": "Telah meminta persetujuan",
@@ -5453,6 +5444,7 @@
       "doneRoutine": "Disetujui. {{routine}} tidak akan meminta ini lagi.",
       "undoRoutine": "Untuk membatalkannya, buka pengaturan rutinitas."
     },
+    "valueLine": "{{label}}: {{value}}",
     "email": {
       "from": "Dari",
       "to": "Kepada",
@@ -6547,6 +6539,7 @@
       "handle": "Sebutan"
     },
     "lines": {
+      "changed_other": "{{count}} baris diubah",
       "added_other": "{{count}} baris baru",
       "removed_other": "{{count}} dihapus",
       "edited": "teks disesuaikan"
@@ -7056,18 +7049,19 @@
     "leftOutBy_female": "Tidak diterapkan oleh {{name}}",
     "leftOut": "Tidak diterapkan",
     "reviewLine": {
-      "noReview": "Tidak diterapkan: tidak ada akun AI di sini yang bisa meninjaunya. Tambahkan satu dengan kunci API di Pengaturan › AI dan pemakaian, atau lakukan perubahannya sendiri.",
       "noAnswer": "Peninjauan tidak memberi jawaban soal ini.",
       "leftOut": "Peninjauan tidak melihat alasan untuk menerapkannya sekarang.",
       "ruleRefused": "Aturan yang akan ditambahkannya ditolak oleh pemeriksaan konten.",
       "noRule": "Pelajaran ini tidak menghasilkan aturan yang cocok dengan instruksi saat ini.",
       "nobodyMay": "Tidak ada orang di ruang kerja yang boleh membuat perubahan ini.",
-      "notApplied": "Tidak bisa diterapkan seperti yang diusulkan."
+      "notApplied": "Tidak bisa diterapkan seperti yang diusulkan.",
+      "waits": "Menunggu OK dari orang yang meminta."
     },
     "undoneBy": "Diurungkan oleh {{name}}",
     "undoneByYou": "Diurungkan olehmu",
     "undo": "Urungkan",
-    "applyAnyway": "Tetap terapkan",
+    "askChange": "Saya lakukan perubahan ini?",
+    "makeChange": "Lakukan perubahan",
     "appliedSome": "{{done}} dari {{total}} diterapkan",
     "waitingAdmin": "Menunggu admin",
     "stale": "Kedaluwarsa",
@@ -7915,7 +7909,6 @@
   "members": {
     "column": {
       "label": "Anggota #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Pemilik workspace",
       "more": "Tampilkan {{count}} lagi",
       "find": "Cari orang dan agen"
@@ -10789,6 +10782,7 @@
       "editTitle": "Ubah acara berulang",
       "deleteTitle": "Hapus acara berulang",
       "body": "Acara ini berulang. Apa yang ingin kamu ubah?",
+      "deleteBody": "Acara ini berulang. Acara mana yang ingin kamu hapus?",
       "this": "Acara ini",
       "following": "Acara ini dan berikutnya",
       "all": "Semua acara"
@@ -12030,7 +12024,7 @@
       "agent": "Agen",
       "repo": "Di mana bekerja",
       "repoPlaceholder": "Repositori atau proyek",
-      "repoSearch": "Cari, atau ketik owner/name, alamat repositori, atau nama baru",
+      "repoSearch": "Cari atau ketik owner/name",
       "newLocal": "Proyek baru di komputer: {{name}}",
       "useRepo": "Pakai {{repo}}",
       "repoNote": "Nama tanpa owner membuat proyek hanya di komputer agen, tanpa repositori remote.",
@@ -13940,7 +13934,7 @@
       "help": "Di repositori ini merge berjalan tanpa kartu persetujuan, tercatat di audit, dan meninggalkan tanda terima di percakapan. Agen yang selalu bertanya tetap bertanya.",
       "short": "Di repositori ini merge berjalan tanpa kartu persetujuan.",
       "dialogTitle": "Tempat {{name}} merge tanpa bertanya",
-      "dialogDesc": "Hanya repositori yang sudah digunakan. Merge di tempat lain meminta persetujuan."
+      "dialogDesc": "Hanya repositori yang sudah digunakan {{name}}. Merge di tempat lain perlu persetujuan."
     },
     "label": "Repositori mana",
     "all": "Semua repositori",
@@ -15583,9 +15577,9 @@
       "off": "mati"
     },
     "many": {
-      "read_other": "{{count}} melihat",
-      "write_other": "{{count}} mengubah",
-      "approval_other": "{{count}} minta persetujuan",
+      "read_other": "{{count}} hanya melihat",
+      "write_other": "{{count}} mengubah sesuatu",
+      "approval_other": "{{count}} perlu persetujuan",
       "off_other": "{{count}} mati"
     },
     "legend": {
@@ -16408,14 +16402,8 @@
       "taken": "Pengirim itu tertaut ke akun agentes.chat lain. Lepaskan tautannya di sana, lalu kirim kode baru.",
       "undoGone": "Tautan pembatalan ini sudah dipakai atau kedaluwarsa. Lepaskan tautan lewat pengaturan notifikasimu saja.",
       "codeGone": "Kode ini salah, sudah dipakai, atau kedaluwarsa setelah 10 menit. Buat kode baru dan kirim lagi.",
-      "pageGone": "Tautan ini sudah kedaluwarsa. Minta yang baru ke asistenmu di chat.",
-      "pageElsewhere": "Tautan ini sudah dibuka di perangkat lain. Minta yang baru ke asistenmu di chat.",
-      "pinWrong": "PIN salah. Sisa percobaan: {{left}}.",
-      "pinLocked": "Terlalu banyak PIN salah. Coba lagi nanti, atau pilih PIN baru di aplikasi.",
-      "pinShape": "PIN kamu terdiri dari 6 digit.",
-      "pinResetGone": "Tautan ini sudah dipakai atau kedaluwarsa. Minta yang baru lewat “Lupa PIN?”.",
-      "pinUnset": "Pilih PIN kamu dulu. Pilih di aplikasi dalam keadaan masuk.",
-      "emailUnverified": "Alamat email kamu belum diverifikasi. Pilih PIN kamu di aplikasi saja."
+      "digitsWrong": "Angkanya tidak tepat, jadi permintaan dibatalkan. Minta lagi dari aplikasi chat, atau buat kode di sini.",
+      "digitsNeeded": "Ketik dua angka yang ditampilkan aplikasi chat, lalu konfirmasi."
     },
     "wallpaper": {
       "notYours": "Foto itu bukan milikmu.",
@@ -21411,11 +21399,16 @@
     "owner": "Penanggung jawab",
     "usage": "Bulan ini",
     "spentOf": "{{spent}} dari {{limit}}",
-    "tasks": "Tugas terbaru",
     "usingBrowser": "Menggunakan Chrome",
-    "usingScreen": "Menggunakan komputer",
-    "screenOff": "Layar mati",
-    "screenOffHelp": "Layar menyala saat ada yang menonton."
+    "usingScreen": "Menggunakan komputer"
+  },
+  "sideColumn": {
+    "title": "Detail",
+    "files": "File terbaru",
+    "seeAllFiles": "Lihat semua",
+    "filesEmpty": "File dari percakapan ini muncul di sini.",
+    "you": "Kamu",
+    "resize": "Lebar kolom"
   },
   "cliTools": {
     "read": "Membaca",
@@ -21789,7 +21782,7 @@
       "hour": "Setiap jam",
       "day": "Setiap hari · 8.00",
       "week": "Setiap Senin",
-      "manual": "Saat saya minta"
+      "manual": "Saat kamu minta"
     },
     "schedulesInline": {
       "half": "setiap 30 menit",
@@ -21928,7 +21921,7 @@
       "alerted": "memperingatkan: {{text}}",
       "changed": "Diubah: {{text}}",
       "ask": "Minta perubahan",
-      "askPlaceholder": "Mis.: periode lain atau perbandingan lain",
+      "askPlaceholder": "Mis.: periode lain",
       "askTo": "ke {{name}}",
       "send": "Kirim",
       "sent": "{{name}} sedang membuat ulang widget-nya.",
@@ -22995,7 +22988,7 @@
       "brought": "{{name}} sekarang ada di file",
       "notFont": "File ini bukan font. Pilih file .ttf, .otf, atau .woff.",
       "done": "Selesai",
-      "text": "Gaya teks",
+      "text": "Format teks",
       "glyph": "Aa",
       "weight": "Ketebalan",
       "weights": {
