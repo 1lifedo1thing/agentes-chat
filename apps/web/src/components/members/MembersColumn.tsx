@@ -166,12 +166,12 @@ export function MembersSheet({
         <header className="members-sheet__head">
           <div className="ac-actline members-sheet__line">
             <span className="members-sheet__title">
-              <Icon name="channel" size={18} />
+              <Icon name={channel.visibility === "private" ? "lock" : "channel"} size={18} />
               <span>{channel.name}</span>
             </span>
             <span className="members-sheet__acts">
-              {isMember && <ChannelThreadsButton channelId={channel.id} channelName={channel.name} />}
-              {isMember && <ChannelPinsButton channelId={channel.id} channelName={channel.name} />}
+              {isMember && <ChannelThreadsButton channelId={channel.id} channelName={channel.name} sheet />}
+              {isMember && <ChannelPinsButton channelId={channel.id} channelName={channel.name} sheet />}
             </span>
           </div>
           <CloseButton onClick={onClose} />

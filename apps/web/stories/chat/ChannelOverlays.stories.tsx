@@ -103,7 +103,7 @@ export const PinnedMessages: StoryObj = screen(ENG, {
   },
   play: async () => {
     await press(/^Pinned messages \(/);
-    await dialogOpen("Pinned messages in #eng");
+    await dialogOpen(/^Pinned (messages )?in #eng$/);
   },
 });
 
@@ -122,7 +122,7 @@ export const NoPinnedMessages: StoryObj = screen(ENG, {
     }
     await press("Details");
     await press("Pinned messages");
-    await dialogOpen("Pinned messages in #eng");
+    await dialogOpen(/^Pinned (messages )?in #eng$/);
   },
 });
 

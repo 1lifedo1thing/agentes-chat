@@ -77,7 +77,7 @@ export function ChannelHeader({
           <div className="channel__head-text" {...entityMenu(entries)}>
             <h1 className="channel__title">
               <ConversationNameMenu build={entries}>
-                <Icon name="channel" className="channel__title-hash" />
+                <Icon name={channel.visibility === "private" ? "lock" : "channel"} className="channel__title-hash" />
                 <span>{channel.name}</span>
               </ConversationNameMenu>
             </h1>
