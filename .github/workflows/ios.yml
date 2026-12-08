@@ -205,13 +205,33 @@ jobs:
           scheme="${workspace%.xcworkspace}"
           # The whole log is long: only its end is shown, here in the run's log, where GitHub masks the secrets
           # (an artifact of the file would carry the team id unmasked).
-          xcodebuild archive \
-            -workspace "$workspace" -scheme "$scheme" -configuration Release \
-            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/app.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
-            -authenticationKeyID "$ASC_API_KEY_ID" -authenticationKeyIssuerID "$ASC_API_ISSUER_ID" \
-            > "$RUNNER_TEMP/archive.log" 2>&1 || { tail -300 "$RUNNER_TEMP/archive.log"; exit 1; }
+          archive() {
+            xcodebuild archive \
+              -workspace "$workspace" -scheme "$scheme" -configuration Release \
+              -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/app.xcarchive" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+              -authenticationKeyID "$ASC_API_KEY_ID" -authenticationKeyIssuerID "$ASC_API_ISSUER_ID" \
+              > "$RUNNER_TEMP/archive.log" 2>&1
+          }
+          if ! archive; then
+            # A target whose profile Xcode makes during the build (a new bundle id, such as the Apple Watch app's the
+            # first time) can find it missing on disk when it packages. Built once more, Xcode fetches it at the start.
+            if grep -q "Build input file cannot be found: .*\.mobileprovision" "$RUNNER_TEMP/archive.log"; then
+              echo "::warning::A provisioning profile made during the build wasn't on disk yet: archiving again."
+              # Xcode keeps profiles in one of two folders, by version: each gets what the other has.
+              old="$HOME/Library/MobileDevice/Provisioning Profiles"
+              new="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+              mkdir -p "$old" "$new"
+              cp -n "$old"/*.mobileprovision "$new"/ 2> /dev/null || true
+              cp -n "$new"/*.mobileprovision "$old"/ 2> /dev/null || true
+              rm -rf "$RUNNER_TEMP/app.xcarchive"
+              archive || { tail -300 "$RUNNER_TEMP/archive.log"; exit 1; }
+            else
+              tail -300 "$RUNNER_TEMP/archive.log"
+              exit 1
+            fi
+          fi
           tail -20 "$RUNNER_TEMP/archive.log"
           test -d "$RUNNER_TEMP/app.xcarchive"
       # With "Send to TestFlight", Xcode uploads the build itself; without it, the .ipa is written to the folder.
