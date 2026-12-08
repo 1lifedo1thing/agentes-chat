@@ -84,10 +84,10 @@ function ChatView({ chat, meId }: { chat: SupportChat; meId: string }) {
 
   // A wrong token, a closed account or a server that is down shows no error of its own: the page just never loads.
   useEffect(() => {
-    if (!src || told) return;
+    if (!src || told || failed) return;
     const timer = setTimeout(() => setFailed(true), SUPPORT_CHAT_LOAD_MS);
     return () => clearTimeout(timer);
-  }, [src, told, life]);
+  }, [src, told, failed]);
 
   const retry = () => {
     setFailed(false);

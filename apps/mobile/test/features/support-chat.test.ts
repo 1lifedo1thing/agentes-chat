@@ -70,7 +70,7 @@ describe("the support chat on the phone", () => {
     expect(page).toContain("onError={() => setFailed(true)}");
     expect(page).toContain("onHttpError={() => setFailed(true)}");
     expect(page).toContain(
-      "if (!src || told) return; const timer = setTimeout(() => setFailed(true), SUPPORT_CHAT_LOAD_MS);",
+      "if (!src || told || failed) return; const timer = setTimeout(() => setFailed(true), SUPPORT_CHAT_LOAD_MS);",
     );
     expect(page).toContain("web.current?.injectJavaScript(postToPage(hello)); setTold(true);");
     expect(page).toContain("style={[styles.fill, told ? null : styles.hidden]}");
