@@ -51,7 +51,7 @@ function ChatView({ chat, meId }: { chat: SupportChat; meId: string }) {
   const { scheme } = useTheme();
   const top = useHeaderHeight();
   const { bottom } = useSafeAreaInsets();
-  const web = useRef<WebView>(null);
+  const web = useRef<WebView<object>>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [loads, setLoads] = useState(0);
   const [failed, setFailed] = useState(false);
