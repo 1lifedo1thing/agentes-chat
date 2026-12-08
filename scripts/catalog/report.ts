@@ -21,7 +21,7 @@ import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import type { Manifest } from "./capture";
-import { type Diff, details, hint, inlineCode, storyCount } from "./compare";
+import { type Diff, details, hint, inlineCode, onlyContent, storyCount } from "./compare";
 import { parseIntent } from "./intent";
 import { packCatalog } from "./pack";
 import { type Suite, suiteOf, WEB } from "./suites";
@@ -49,40 +49,50 @@ export const MARKER = markerOf(WEB);
 export const BOT = "github-actions[bot]";
 /** The status for a comparison; the pull request's run and the one from main's code both word it here, so they agree. */
 export const statusOfDiff = (diff: Diff, state: Parameters<typeof statusOf>[0] = diff.state) =>
-  statusOf(state, storyCount(diff.changed), storyCount(diff.unlisted), diff.not_compared, {
-    added: storyCount(diff.added),
-    broken: storyCount(diff.errors),
-  });
+  statusOf(state, storyCount(diff.changed), storyCount(diff.unlisted), diff.not_compared, moreOf(diff));
 
-/** What a later decision needs to rewrite the comment's first lines: the counts and the page. */
-export type CommentData = {
+/**
+ * Stories no state counts: added, broken (an app that breaks every screen changes no picture), and those that only show
+ * new sample content.
+ */
+type More = { added?: number; broken?: number; content?: number };
+const moreOf = (diff: Diff): More => ({
+  added: storyCount(diff.added),
+  broken: storyCount(diff.errors),
+  ...(diff.sample?.only.length ? { content: storyCount(diff.sample.only) } : {}),
+});
+
+/**
+ * What a later decision needs to rewrite the comment's first lines: the counts and the page. Its status repeats `More`,
+ * absent in comments written before it was kept.
+ */
+export type CommentData = More & {
   commit: string;
   changed: number;
   unlisted: number;
   url: string | null;
   fork: boolean;
-  /** Stories added and broken, which a decision's status repeats. Absent in comments written before they were kept. */
-  added?: number;
-  broken?: number;
 };
 
 /**
  * The commit status for a state, worded as people read it in the pull request's checks. `why` says why a run was not
- * compared. `more`: the stories added and broken, which no state counts: an app that breaks every screen changes no
- * picture.
+ * compared.
  */
 export function statusOf(
   state: Diff["state"] | ServerState | "not_taken",
   changed: number | null,
   unlisted = 0,
   why = "",
-  more: { added: number; broken: number } = { added: 0, broken: 0 },
+  more: More = {},
 ): { state: "success" | "pending" | "failure" | "error"; description: string } {
   const n = changed === null ? "" : `${changed} changed. `;
   const extra = [
-    ...(more.added ? [`${more.added} added`] : []),
-    ...(more.broken ? [`${more.broken} broken`] : []),
-  ].join(", ");
+    onlyContent(more.content ?? 0),
+    more.added ? `${more.added} added` : "",
+    more.broken ? `${more.broken} broken` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
   const tail = extra ? ` (${extra})` : "";
   switch (state) {
     case "none":
@@ -519,7 +529,8 @@ export async function reportPull(
           commit: pr.head.sha,
           kit,
           manifest,
-          diff,
+          // `sample` is worded on GitHub only.
+          diff: { ...diff, sample: undefined },
         })) as { state: ServerState; url: string; waiting: boolean };
         state = answer.state;
         url = answer.url;
@@ -549,8 +560,7 @@ export async function reportPull(
     unlisted: storyCount(diff.unlisted),
     url,
     fork,
-    added: storyCount(diff.added),
-    broken: storyCount(diff.errors),
+    ...moreOf(diff),
   };
   const gh = github(fetch, env, suite);
   try {
@@ -560,7 +570,7 @@ export async function reportPull(
         repo,
         pr.number,
         comment(diff, manifest, data, status.description, suite, run),
-        state !== "none" || diff.added.length > 0 || diff.errors.length > 0,
+        state !== "none" || !!(data.added || data.broken || data.content),
       );
   } catch (e) {
     // A token that may only read: the job summary still has it all. A rate limit is a 403 too, and fails the job.

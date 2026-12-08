@@ -17,6 +17,7 @@ install and build never pay for it.
 | The web app inside the desktop app | `apps/web/stories/desktop/<Screen>.stories.tsx`, title `Desktop/Web app/<Screen>` |
 | Desktop window stories | `apps/desktop/stories/<Window>.stories.tsx`, title `Desktop/<Window>` |
 | The harness screens mount in | `apps/web/stories/app.tsx` (`screen()`), `apps/web/stories/english.ts` |
+| The stories' sample data, as one list | `SAMPLE_DATA` in `scripts/catalog/sample-data.ts` |
 | Picture, compare, coverage, seal, report | `scripts/catalog/*.ts` (each file starts with its usage) |
 | Web and phone twins | `scripts/catalog/parity.ts`, `scripts/catalog/twins.json` |
 | CI | `.github/workflows/catalog.yml`, `.github/workflows/catalog-decisions.yml` |
@@ -112,6 +113,45 @@ To picture one area while you write its stories, start the workflow by hand with
 ```
 gh workflow run catalog.yml --ref <your branch> -f only='Web/Settings/**'
 ```
+
+## Sample data
+
+New sample data goes into a new story. An existing story's data changes only when that story is what the change is
+about: one more file in the fake Drive changes every picture the Drive is in, so CI pictures all of them again, and
+where the app changed there too, the picture before is no longer main's own.
+
+Sample data is what only stories and tests read: the stories themselves, the fake workspace and its server, the emails'
+made-up values. `SAMPLE_DATA` in `scripts/catalog/sample-data.ts` lists the files. A file the app reads, itself or
+through another file, is the app's: `scripts/catalog/sample-data.test.ts`, part of "CI result", fails when one is on
+the list.
+
+When a pull request changes sample data, leaves that list alone and pictures changed, the picture jobs take the changed
+stories again with the sample data swapped: main's app with the pull request's sample data, then the pull request's
+app with main's. For each picture that changed:
+
+- **Both apps draw both contents alike.** Only the content is new. The picture does not count as changed and asks
+  nobody: the status says how many stories there are ("12 stories only show new sample content") and the comment lists
+  them.
+- **Main's app draws the new content differently.** The app changed. That picture becomes the `before`, so both sides
+  hold the new content and only what the app changed differs.
+- **Main's app draws the new content alike, the pull request's app draws main's differently.** The app changed, and the
+  new content does not show it (the app now breaks long file names, and the new content's names are all short, say).
+  The pull request's app with main's content becomes the `after`, so both sides hold main's content.
+- **The swap can't tell.** Main's app breaks on the new content, its catalog does not build (it lacks a part the
+  stories import), the pull request's app breaks on main's content, or a take is missing. The picture is compared with
+  main's own, as any other.
+
+The comment says in how many stories each of the last three happened. For a picture that changed, the pull request's
+app with main's stories is what an edit of the sample data can't get around: a story can draw anything, its own copy of
+a button included, and main's story still draws the app's. A story whose picture did not change is not taken with the
+sample data swapped, so a story that draws its own copy of the old button still hides a change of the app, as it does
+when no sample data changed.
+
+The takes add about a minute to a picture job with a few changed stories, and up to about seven minutes near the 375
+changed pictures past which a quarter is not pictured again. At most they add about nine: each take stops after four
+minutes and leaves the comparison as it was. The four jobs run side by side, so that is how much later the pictures'
+result comes, not "CI result". Nothing is added when no sample data or no existing story changed, or when the pull
+request changes the list.
 
 ## Emails
 
@@ -254,11 +294,11 @@ same pull request: the check's log names the story and the error.
 
 Pictures never leave CI as they are. Four jobs each picture a quarter of the stories. The run uploads text (story
 ids, hashes, counts): the whole run's as the artifact `picture-manifest`, and each quarter's as `shard-1` to `shard-4`
-(its two takes' manifests and the main runs it compared with). The pictures go sealed with
+(its takes' manifests and the main runs it compared with). The pictures go sealed with
 `scripts/catalog/pictures-public.pem` as `pictures-sealed-1` to `pictures-sealed-4`, one per quarter. On a pull request
-only the pictures that changed or were added are sealed, so a quarter with none has no such file, and a run with no
-changed picture has none at all (the download then says no artifact matches). Only the holder of the private key opens
-them:
+only the pictures that changed or were added are sealed (with a `before` or `after` taken with the sample data
+swapped, see "Sample data"), so a quarter with none has no such file, and a run with no changed picture has none at all
+(the download then says no artifact matches). Only the holder of the private key opens them:
 
 ```
 gh run download <run id> -R agentes-chat/agentes-chat -p 'pictures-sealed-*'
@@ -329,7 +369,9 @@ the default branch, which is all it checks out. `scripts/catalog/from-main.ts` t
   newer one's result. The comment names the Catalog run it speaks for;
 - reads only `manifest.json` from the run's `picture-manifest`, streamed out of the zip with nothing extracted, refuses
   it when it is larger than 32 MB, out of shape or holds a control character in a text, and keeps only the fields
-  `compare.ts` reads. The run's own `diff.json` and `summary.md` are never read;
+  `compare.ts` reads. The run's own `diff.json` and `summary.md` are never read. The takes with the sample data swapped
+  (`main-app.json` and `main-data.json`) are read the same way, and count only when the pull request changes sample
+  data by main's list and leaves that list alone;
 - reads the description and the changed files through the API (the kit flag: a path under `packages/ui/src/` or
   `packages/tokens/`, a rename's old path included; more than the 3,000 files the API lists counts as the kit);
 - finds main's pictures with `base.ts` for the commit the run's test merge sits on (the merge base when the manifest
@@ -366,9 +408,9 @@ GITHUB_EVENT_NAME=workflow_run GITHUB_EVENT_PATH=event.json GITHUB_REPOSITORY=ag
   GITHUB_TOKEN=$(gh auth token) bun scripts/catalog/from-main.ts --out <dir> --dry-run
 ```
 
-What a pull request can still fake: its whole manifest, because its own run writes it. That is the hashes, which
-pictures are marked unstable or broken, the story ids and titles, the environment (another one makes the run not
-compared) and the commit it names. A change can be hidden that way. Each of these takes
+What a pull request can still fake: its whole manifest, because its own run writes it. That is the hashes, those of the
+swapped takes included, which pictures are marked unstable or broken, the story ids and titles, the environment (another
+one makes the run not compared) and the commit it names. A change can be hidden that way. Each of these takes
 an edit to `catalog.yml` or to the picture scripts, which the diff shows to whoever reviews it. What it cannot fake:
 the kit flag, the `Pictures:` line, main's pictures, the comparison and the wording. That is accepted: taking the
 pictures means running the pull request's code, and running it in a job that holds a token able to write is exactly

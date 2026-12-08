@@ -38,9 +38,8 @@ export async function carry(env: Env, fetch: Fetch, log: (line: string) => void)
       const found = optedIn(env, pr.body) ? await gh.findComment(d.repo, d.pr) : null;
       const { data, rest } = parseComment(found?.body ?? "");
       const same = data?.commit === d.commit ? data : null;
-      // The same added and broken counts as the run's own status, so a decision changes only what it decides.
-      const more = { added: same?.added ?? 0, broken: same?.broken ?? 0 };
-      const status = statusOf(d.state, same?.changed ?? null, 0, "", more);
+      // With the counts the run's own status had, so a decision changes only what it decides.
+      const status = statusOf(d.state, same?.changed ?? null, 0, "", same ?? {});
       for (const context of contexts(env, pr.body))
         await gh.status(d.repo, d.commit, status, same?.url ?? null, context);
       // A comment about a newer commit stays as it is: this decision is about an older one.

@@ -91,20 +91,19 @@ describe("decisions", () => {
     expect(calls.some((c) => c.method === "PATCH")).toBe(false);
   });
 
-  test("accepted: the status keeps the run's added and broken counts", async () => {
+  test("accepted: the status keeps the run's other counts", async () => {
+    const more = "(3 stories only show new sample content, 2 added, 1 broken)";
     const counted = commentHead(
-      { ...data, added: 2, broken: 1 },
-      "12 changed. Waiting for a person. (2 added, 1 broken)",
+      { ...data, added: 2, broken: 1, content: 3 },
+      `12 changed. Waiting for a person. ${more}`,
     );
     const { fetch, calls } = service([decision({})], "Pictures: none", [{ id: 42, body: counted }]);
     await carry(ENV, fetch, () => {});
     const described = calls
       .filter((c) => c.url.includes("/statuses/"))
       .map((c) => (c.body as { description: string }).description);
-    expect(described).toEqual([
-      "12 changed. Accepted by a maintainer. (2 added, 1 broken)",
-      "12 changed. Accepted by a maintainer. (2 added, 1 broken)",
-    ]);
+    const said = `12 changed. Accepted by a maintainer. ${more}`;
+    expect(described).toEqual([said, said]);
   });
 
   test("a pull request that didn't opt in gets the earlier status name only; another repository's decision waits", async () => {
