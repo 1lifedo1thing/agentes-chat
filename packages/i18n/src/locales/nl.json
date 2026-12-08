@@ -14012,6 +14012,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "geen kanaal",
+    "sentIn": "{{name}} in <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Versies sluiten",
     "download": "Downloaden",
     "downloadCsv": "CSV downloaden",
     "downloadPdf": "PDF downloaden",
@@ -17100,6 +17103,16 @@
         "video_other": "{{count}} opmerkingen in de video",
         "pdf_one": "{{count}} opmerking in de PDF",
         "pdf_other": "{{count}} opmerkingen in de PDF"
+      },
+      "empty": {
+        "title": "Nog geen opmerkingen",
+        "text": "Plaats een opmerking bij het bestand of roep een agent op met @.",
+        "ask": {
+          "image": "Plaats een opmerking bij de afbeelding of roep {{names}} op met @ om ernaar te kijken.",
+          "video": "Plaats een opmerking bij de video of roep {{names}} op met @ om ernaar te kijken.",
+          "pdf": "Plaats een opmerking bij de PDF of roep {{names}} op met @ om ernaar te kijken."
+        },
+        "another": "een andere agent"
       },
       "write": {
         "image": "Schrijf over de afbeelding…",

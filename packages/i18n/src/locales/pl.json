@@ -15006,6 +15006,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "bez kanału",
+    "sentIn": "{{name}} w <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Zamknij wersje",
     "download": "Pobierz",
     "downloadCsv": "Pobierz CSV",
     "downloadPdf": "Pobierz PDF",
@@ -18224,6 +18227,16 @@
         "pdf_few": "{{count}} komentarze w pliku PDF",
         "pdf_many": "{{count}} komentarzy w pliku PDF",
         "pdf_other": "{{count}} komentarza w pliku PDF"
+      },
+      "empty": {
+        "title": "Nie ma jeszcze komentarzy",
+        "text": "Skomentuj plik albo przywołaj agenta przez @.",
+        "ask": {
+          "image": "Skomentuj obraz albo przywołaj przez @, żeby go sprawdzić: {{names}}.",
+          "video": "Skomentuj film albo przywołaj przez @, żeby go sprawdzić: {{names}}.",
+          "pdf": "Skomentuj PDF albo przywołaj przez @, żeby go sprawdzić: {{names}}."
+        },
+        "another": "inny agent"
       },
       "write": {
         "image": "Napisz o obrazie…",

@@ -13422,6 +13422,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "tanpa kanal",
+    "sentIn": "{{name}} di <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Tutup versi",
     "download": "Unduh",
     "downloadCsv": "Unduh CSV",
     "downloadPdf": "Unduh PDF",
@@ -16449,6 +16452,16 @@
         "image_other": "{{count}} komentar di gambar",
         "video_other": "{{count}} komentar di video",
         "pdf_other": "{{count}} komentar di PDF"
+      },
+      "empty": {
+        "title": "Belum ada komentar",
+        "text": "Komentari file ini atau panggil agen dengan @.",
+        "ask": {
+          "image": "Komentari gambar ini atau panggil {{names}} dengan @ untuk meninjaunya.",
+          "video": "Komentari video ini atau panggil {{names}} dengan @ untuk meninjaunya.",
+          "pdf": "Komentari PDF ini atau panggil {{names}} dengan @ untuk meninjaunya."
+        },
+        "another": "agen lain"
       },
       "write": {
         "image": "Tulis tentang gambar…",
