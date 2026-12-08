@@ -27,7 +27,3 @@
   color: var(--muted);
   font-size: 13.5px;
 }
-/* Straight in a dialog's body (an account's detail), the body's gap already spaces it from the bars: no margin on top. */
-.ac-dialog__body > .plan-models {
-  margin-top: 0;
-}

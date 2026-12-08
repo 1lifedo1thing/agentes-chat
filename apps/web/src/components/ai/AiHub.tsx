@@ -731,7 +731,7 @@ function AccountLimits({
   const line = shown ? planLine(shown, text) : null;
   const listed = Boolean(used && accountShares(used).shown.length > 0);
   return (
-    <>
+    <div className="aa-limits">
       {used?.usage && listed ? (
         <PlanMeter usage={splitUsage(used.usage, (id) => agentGradient(colorOf(dir.agentById.get(id))))} text={text} />
       ) : (
@@ -739,7 +739,7 @@ function AccountLimits({
       )}
       <PlanModels usage={shown} provider={provider} />
       {used && line && line.state !== "ok" && <HandoffNudge account={used} />}
-    </>
+    </div>
   );
 }
 
