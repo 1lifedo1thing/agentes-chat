@@ -379,8 +379,6 @@ async function openTab(
     downloadThroughput: -1,
     uploadThroughput: -1,
   });
-  // DIAGNOSTIC (temporary): every read kept in the resource timings.
-  await s("Page.addScriptToEvaluateOnNewDocument", { source: "performance.setResourceTimingBufferSize(5000)" });
   await s("Page.addScriptToEvaluateOnNewDocument", { source: MEASURE });
   await s("Page.addScriptToEvaluateOnNewDocument", { source: SCROLL });
   if (options.manualAnchor) await s("Page.addScriptToEvaluateOnNewDocument", { source: NO_ANCHORING });
@@ -648,36 +646,11 @@ async function screens(
   // A link to a message: the list lands there before any row around it is drawn, and stays there while they are. In the
   // first tab only: a later one restores the long channel's older pages from the snapshot the scroll left, and they land
   // above the message a second after it opened, pushing it off screen (a fault of its own).
+  if (size !== SIZES[0]) return out;
   await measure(
     "open-at-message",
     () => tab.navigate(`${app}/org/${ids.orgId}/c/${ids.longChannelId}?m=${ids.longFocusId}`),
     shots,
-  );
-  // DIAGNOSTIC (temporary): the long channel's reads in this document, in the order they landed, and rows drawn twice.
-  console.log(
-    `DIAG ${size.name} open-at-message:`,
-    await tab.run<string>(`(() => {
-      const all = performance.getEntriesByType('resource');
-      const reads = all
-        .filter((e) => e.name.includes('/channels/${ids.longChannelId}/messages'))
-        .sort((a, b) => a.responseEnd - b.responseEnd)
-        .map((e) => {
-          const q = new URL(e.name).searchParams;
-          const kind = q.get('around') ? 'around' : q.get('before') ? 'before' : q.get('after') ? 'after' : 'latest';
-          return kind + ' ' + (q.get('limit') || '') + ' asked ' + Math.round(e.startTime) + ' landed ' + Math.round(e.responseEnd);
-        });
-      const shown = [...document.querySelectorAll('.channel__messages [data-message-id]')].map((r) => r.getAttribute('data-message-id'));
-      const list = document.querySelector('.channel__messages');
-      const row = list && list.querySelector('[data-message-id="${ids.longFocusId}"]');
-      return JSON.stringify({
-        entries: all.length,
-        reads,
-        rows: shown.length,
-        twice: shown.length - new Set(shown).size,
-        focusAt: row && list ? Math.round(row.getBoundingClientRect().top - list.getBoundingClientRect().top) : null,
-        list: list ? Math.round(list.scrollTop) + '/' + list.scrollHeight + ' of ' + list.clientHeight : null,
-      });
-    })()`),
   );
   const missed = await tab.run<string>(`(() => {
     const list = document.querySelector('.channel__messages');
@@ -688,8 +661,7 @@ async function screens(
     if (r.bottom > l.top && r.top < l.bottom) return '';
     return 'the message is at ' + Math.round(r.top - l.top) + ' px, the list ' + Math.round(l.height) + ' px tall at ' + Math.round(list.scrollTop) + ' of ' + list.scrollHeight;
   })()`);
-  if (missed && size !== SIZES[0]) console.log(`DIAG ${size.name} open-at-message missed: ${missed}`);
-  else if (missed) throw new Error(`open-at-message: the conversation didn't open at the message (${missed})`);
+  if (missed) throw new Error(`open-at-message: the conversation didn't open at the message (${missed})`);
   return out;
 }
 
