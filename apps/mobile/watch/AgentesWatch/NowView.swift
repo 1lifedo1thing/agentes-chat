@@ -253,34 +253,40 @@ private struct FaceStrip: View {
     GeometryReader { geo in
       let cell = (geo.size.width * 0.4).rounded()
       let side = max(36, min(geo.size.height - 8, geo.size.width * 0.44, 96).rounded())
-      ScrollView(.horizontal) {
-        LazyHStack(spacing: 0) {
-          ForEach(Array(all.enumerated()), id: \.element.id) { index, standing in
-            // The ones beside it look at the one in the middle.
-            face(standing, side: side, lean: index < middle ? 0.7 : index > middle ? -0.7 : nil)
-              .frame(width: cell, height: geo.size.height)
-              .visualEffect { content, proxy in
-                let frame = proxy.frame(in: .scrollView(axis: .horizontal))
-                let width = proxy.bounds(of: .scrollView(axis: .horizontal))?.width ?? frame.width * 3
-                let away = min(1, abs(frame.midX - width / 2) / max(frame.width, 1))
-                return content.scaleEffect(1 - 0.5 * away).opacity(1 - 0.5 * away)
-              }
-              .id(standing.id)
+      ScrollViewReader { reader in
+        ScrollView(.horizontal) {
+          LazyHStack(spacing: 0) {
+            ForEach(Array(all.enumerated()), id: \.element.id) { index, standing in
+              // The ones beside it look at the one in the middle.
+              face(standing, side: side, lean: index < middle ? 0.7 : index > middle ? -0.7 : nil)
+                .frame(width: cell, height: geo.size.height)
+                .visualEffect { content, proxy in
+                  let frame = proxy.frame(in: .scrollView(axis: .horizontal))
+                  let width = proxy.bounds(of: .scrollView(axis: .horizontal))?.width ?? frame.width * 3
+                  let away = min(1, abs(frame.midX - width / 2) / max(frame.width, 1))
+                  return content.scaleEffect(1 - 0.5 * away).opacity(1 - 0.5 * away)
+                }
+                .id(standing.id)
+            }
           }
+          .scrollTargetLayout()
         }
-        .scrollTargetLayout()
-      }
-      .contentMargins(.horizontal, (geo.size.width - cell) / 2, for: .scrollContent)
-      .scrollTargetBehavior(.viewAligned)
-      .scrollPosition(id: $focus, anchor: .center)
-      .scrollIndicators(.hidden)
-      .scrollClipDisabled()
-      .onAppear {
-        let frame = geo.frame(in: .global)
-        mark = StageMark(center: CGPoint(x: frame.midX, y: frame.midY), side: side)
-      }
-      .onChange(of: geo.frame(in: .global)) { _, frame in
-        mark = StageMark(center: CGPoint(x: frame.midX, y: frame.midY), side: side)
+        .contentMargins(.horizontal, (geo.size.width - cell) / 2, for: .scrollContent)
+        .scrollTargetBehavior(.viewAligned)
+        .scrollPosition(id: $focus, anchor: .center)
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+        .onAppear {
+          let frame = geo.frame(in: .global)
+          mark = StageMark(center: CGPoint(x: frame.midX, y: frame.midY), side: side)
+          // A position bound before the strip is laid out isn't scrolled to: bring the agent in the middle there once
+          // it is, and again when the order changes.
+          Task { @MainActor in center(reader) }
+        }
+        .onChange(of: all.map(\.id)) { _, _ in center(reader) }
+        .onChange(of: geo.frame(in: .global)) { _, frame in
+          mark = StageMark(center: CGPoint(x: frame.midX, y: frame.midY), side: side)
+        }
       }
     }
     .onChange(of: current) { _, id in
@@ -290,6 +296,10 @@ private struct FaceStrip: View {
         if greeted == id { greeted = nil }
       }
     }
+  }
+
+  private func center(_ reader: ScrollViewProxy) {
+    if let focus { reader.scrollTo(focus, anchor: .center) }
   }
 
   @ViewBuilder
