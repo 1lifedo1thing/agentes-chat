@@ -912,7 +912,7 @@ function KeyFileField({
     );
   return (
     <Field label={label} error={error} group>
-      <div className="ac-input plugin-file">
+      <div className="ac-input plugin-choose">
         {picker.input}
         <Button size="sm" variant="ghost" icon="upload" className="plugin-file__pick" onClick={picker.open}>
           {t("plugins.flow.chooseFile")}
