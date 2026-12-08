@@ -2608,6 +2608,39 @@
     "passwordNudge": "以后想用邮箱在那里登录，<a>请设置密码</a>。"
   },
   "surface": {
+    "view": {
+      "title": {
+        "screen": "{{name}} 的屏幕",
+        "board": "任务"
+      },
+      "closes": "{{time}} 关闭",
+      "opening": "正在打开页面",
+      "gone": {
+        "title": "此链接已过期",
+        "lead": "链接只能在 10 分钟内打开一次。请在聊天中再要一个。"
+      },
+      "opened": {
+        "title": "此链接已被打开过",
+        "lead": "链接只能打开一次。请在聊天中再要一个。"
+      },
+      "closed": {
+        "title": "此页面已关闭",
+        "lead": "请在 {{surface}} 中再要一个链接。"
+      },
+      "failed": {
+        "title": "此页面未能加载"
+      },
+      "board": {
+        "empty": "这里还没有任务。"
+      },
+      "task": {
+        "all": "全部任务"
+      },
+      "screen": {
+        "hint": "拖动以移动。轻点以点击。按住以拖拽。双指滚动。",
+        "pasteFailed": "无法读取你复制的内容。请粘贴到输入框中。"
+      }
+    },
     "link": {
       "consent": "agentes.chat 的 {{assistant}} 可能会在 {{surface}} 上给你发关于你的工作区的消息，只有在事情紧急且你允许时才会给你打电话。发送 stop 即可关闭。",
       "title": "在{{surface}}上和{{assistant}}聊天",
@@ -2625,6 +2658,7 @@
       "onlyYou": "只有这是你本人时才关联。",
       "askedBy": "这个发送者请求关联你的账号",
       "onlyIfAsked": "只有这是你本人，并且你刚刚在{{surface}}上发起了请求时才关联。",
+      "shared": "这个发送者已关联到另一个账号。两个账号都会保持关联，你可以在 {{surface}} 中选择和哪个账号对话。",
       "digits": "聊天中显示的两位数字",
       "digitsHint": "输入{{surface}}显示给你的两位数字。你只有一次机会。",
       "workspace": "在{{workspace}}中回复",
@@ -2643,6 +2677,7 @@
       "unlink": "取消关联",
       "unlinkTitle": "要取消关联{{surface}}吗？",
       "unlinkText": "{{assistant}}将不再在那里回复你。你随时可以重新关联。",
+      "unlinkTextShared": "{{assistant}}将不再在那里为这个账号回复你。关联到同一发送者的另一个账号仍保持关联。",
       "unlinked": "已取消关联{{surface}}"
     },
     "workspace": {
@@ -15578,6 +15613,7 @@
       "react": "回应消息",
       "send_gif": "发送 GIF",
       "send_sticker": "发送贴纸",
+      "send_view_link": "发送页面链接",
       "start_poll": "启动投票",
       "show_block": "显示卡片",
       "hand_off": "移交工作",
@@ -16508,7 +16544,7 @@
       "noAssistant": "此工作区的助手未设置为与你交谈。请选择另一个工作区进行关联。",
       "noWorkspace": "你已不在此工作区。请选择另一个工作区进行关联。",
       "linkGone": "此关联已不再等待：它在 10 分钟后过期或已被取消。请生成新代码重新开始。",
-      "taken": "该发送者已关联到另一个 agentes.chat 账号。请先在那里取消关联，再发送新代码。",
+      "accountsFull": "该发送者关联的账号数量已达上限。请先解除其中一个关联，再生成新代码。",
       "undoGone": "此撤销链接已被使用或已过期。请改在通知设置中取消关联。",
       "codeGone": "此代码错误、已被使用或已在 10 分钟后过期。请生成新代码并重新发送。",
       "digitsWrong": "数字不正确，请求已取消。请在聊天应用中重新发起请求，或在这里生成代码。",
@@ -20222,6 +20258,8 @@
       "issue_work_start": "请完成任务 #{{number}}。",
       "issue_taken": "接手了任务 #{{number}}。",
       "surfaceUnlinked": "{{surface}} 因身份变更已解除关联。如果是你，请在设置中重新关联。",
+      "surfaceShared": "你的 {{surface}} 刚刚又关联到了另一个 agentes.chat 账号。你自己的关联照常可用。如果不是你，请在设置中解除关联。",
+      "surfaceRelay": "{{name}} 让我转告你：",
       "surfaceVoiceDropped": "我没听清那条语音消息。可以再发一次，或者打字告诉我吗？",
       "done": "完成。",
       "no_reply": "AI 结束了这一轮，但没有写回复。它所做的更改在下方。请再次向它要回复。",
@@ -20879,7 +20917,11 @@
         "Tab": "Tab",
         "Enter": "Enter",
         "Backspace": "删除",
-        "Escape": "Esc"
+        "Escape": "Esc",
+        "ArrowLeft": "左箭头",
+        "ArrowUp": "上箭头",
+        "ArrowDown": "下箭头",
+        "ArrowRight": "右箭头"
       },
       "doneTitle": "完成。",
       "doneText": "{{name}} 会确认是否成功，然后继续。你可以关闭这个界面了。",
