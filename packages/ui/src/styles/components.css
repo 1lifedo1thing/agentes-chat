@@ -4908,21 +4908,9 @@ html:not([data-pointer]) .ac-color__hue:focus-visible {
 .ac-typing__tok + .ac-typing__tok {
   margin-left: -5px;
 }
-/* Dev → Infra: the arrow between the one asking and the one asked */
-.ac-typing__to {
-  display: inline-flex;
-  color: var(--faint);
-  margin: 0 1px;
-}
 .ac-typing__text b {
   color: var(--ink);
   font-weight: 650;
-}
-/* How long the question has been out (tabular figures, like every count) */
-.ac-typing__clock {
-  flex: none;
-  font-size: 12px;
-  color: var(--muted);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ac-typing__tok {
