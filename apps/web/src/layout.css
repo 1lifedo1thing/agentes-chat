@@ -6024,10 +6024,11 @@ html:not([data-pointer]) .tr-ok:focus-visible {
   font-weight: 600;
 }
 /* The unread pill stands whole inside the sidebar, 4 in from its edge: flush with the edge it was cut in half by the
-   window, and the phone's drawer drew its frame through it. */
+   window, and the phone's drawer drew its frame through it. A mark over the row, not its hover plate under it. */
 .sidebar__item[data-kind="channel"][data-unread="true"]::before {
   content: "";
   position: absolute;
+  z-index: 1;
   left: -8px;
   top: 50%;
   width: 4px;

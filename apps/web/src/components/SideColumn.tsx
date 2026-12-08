@@ -115,20 +115,46 @@ function useFolded(id: string): [boolean, () => void] {
   return [folded, toggle];
 }
 
+/** What `useRecentFiles` read: the newest files to list, and whether its first read is still out. */
+export interface RecentFilesRead {
+  shown: Artifact[];
+  pending: boolean;
+}
+
 /**
- * The conversation's newest files (a DM is a conversation too), newest change first: each opens where a file clicked
- * in the conversation does (a live file beside it, the rest in the viewer); "See all" opens the Drive on this
- * conversation's files. Blocks and polls stay in their messages (`inDrive: false`). None: nothing, unless the section
- * is the column's only one (`alone`), which then says where files will show.
+ * The conversation's newest files (a DM is a conversation too), newest change first; blocks and polls stay in their
+ * messages (`inDrive: false`). The column reads them once, waits on that read and hands it to `RecentFiles`: two reads
+ * of one list hear its answer in turn, so the column's other sections showed a frame before the files pushed them down.
  */
-export function RecentFiles({ channelId, alone = false }: { channelId: string; alone?: boolean }) {
-  const { t } = useTranslation();
+export function useRecentFiles(channelId: string): RecentFilesRead {
   const { org } = useOrg();
   const files = useArtifacts(org.id, { channelId });
-  const shown = (files.artifacts ?? []).filter((a) => a.inDrive !== false).slice(0, FILES);
+  return {
+    shown: (files.artifacts ?? []).filter((a) => a.inDrive !== false).slice(0, FILES),
+    pending: files.isPending,
+  };
+}
+
+/**
+ * The files `useRecentFiles` read: each opens where a file clicked in the conversation does (a live file beside it,
+ * the rest in the viewer); "See all" opens the Drive on this conversation's files. None: nothing, unless the section
+ * is the column's only one (`alone`), which then says where files will show.
+ */
+export function RecentFiles({
+  channelId,
+  files,
+  alone = false,
+}: {
+  channelId: string;
+  files: RecentFilesRead;
+  alone?: boolean;
+}) {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  const { shown } = files;
   const title = t("sideColumn.files");
   if (shown.length === 0) {
-    if (!alone || files.isPending) return null;
+    if (!alone || files.pending) return null;
     return (
       <SideSection id="files" icon="file" title={title}>
         <p className="side-sec__empty">{t("sideColumn.filesEmpty")}</p>

@@ -3,7 +3,6 @@ import {
   asksPicture,
   browserSiteUrl,
   useAgentDetail,
-  useArtifacts,
   useBrowserHandoffMutations,
   useComputerSetup,
   useDesktopPicture,
@@ -40,7 +39,7 @@ import { useAgentComputer } from "@/components/computer/facts";
 import { useOpenComputer } from "@/components/computer/open";
 import { useOrg } from "@/components/org-context";
 import { RightHandMineRow, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
-import { RecentFiles, SideSection as Section, SideHead } from "@/components/SideColumn";
+import { RecentFiles, SideSection as Section, SideHead, useRecentFiles } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
 import { ComputerSky, colorOf } from "@/components/Sky";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -74,9 +73,10 @@ export function AgentSidebar({
   const { t } = useTranslation();
   const mineHint = useRightHandMineHint(agent);
   const details = seesDetails(agent);
+  const files = useRecentFiles(channelId);
   const body = (
     <ErrorBoundary resetKey={agent} fallback={() => null}>
-      <Sections agent={agent} channelId={channelId}>
+      <Sections agent={agent} filesPending={files.pending}>
         {details && (
           <>
             <ComputerSection agent={agent} />
@@ -89,7 +89,7 @@ export function AgentSidebar({
             <RightHandMineRow agent={agent} />
           </Section>
         )}
-        <RecentFiles channelId={channelId} alone={!details && !isRightHand(agent)} />
+        <RecentFiles channelId={channelId} files={files} alone={!details && !isRightHand(agent)} />
         {details && !isRightHand(agent) && <UsageSection agent={agent} />}
       </Sections>
     </ErrorBoundary>
@@ -109,14 +109,22 @@ export function AgentSidebar({
  * Its computer, routines, files and usage: they show together, once each has what it draws (or failed to get it), so
  * none pushes the next down when its data comes (laid out but unseen until then).
  */
-function Sections({ agent, channelId, children }: { agent: Agent; channelId: string; children: ReactNode }) {
+function Sections({
+  agent,
+  filesPending,
+  children,
+}: {
+  agent: Agent;
+  /** The files' read (`useRecentFiles`), the one `RecentFiles` draws. */
+  filesPending: boolean;
+  children: ReactNode;
+}) {
   const { org } = useOrg();
   const computer = useAgentComputer(agent);
   const setup = useComputerSetup(org.id);
-  const files = useArtifacts(org.id, { channelId });
   const reads = [useRoutines(org.id), useAgentDetail(org.id, agent.id), useUsage(org.id), useModels()];
   const computerKnown = computer.ready || computer.desktopQ.isError || setup.isError;
-  const pending = files.isPending || (seesDetails(agent) && (!computerKnown || reads.some((q) => q.isPending)));
+  const pending = filesPending || (seesDetails(agent) && (!computerKnown || reads.some((q) => q.isPending)));
   return (
     <div className="dm-side__secs" data-pending={pending || undefined}>
       {children}

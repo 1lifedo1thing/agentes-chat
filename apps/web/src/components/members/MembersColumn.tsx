@@ -1,5 +1,5 @@
 import type { Agent, Channel, Member } from "@agenteschat/client";
-import { agentStateIn, useArtifacts, useChannelName, useRoles } from "@agenteschat/client";
+import { agentStateIn, useChannelName, useRoles } from "@agenteschat/client";
 import { WORK_TICK_MS, workLine } from "@agenteschat/client/lib/agent-work";
 import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
 import { relativeTime } from "@agenteschat/client/lib/format";
@@ -35,7 +35,7 @@ import { useOrg } from "@/components/org-context";
 import { StatusLine } from "@/components/Presence";
 import { ProfileTrigger } from "@/components/ProfileCard";
 import { unshownRow } from "@/components/Sidebar";
-import { RecentFiles, SideHead, SideSection } from "@/components/SideColumn";
+import { RecentFiles, SideHead, SideSection, useRecentFiles } from "@/components/SideColumn";
 import { ChannelThreadsButton } from "@/components/threads/ThreadLines";
 import { useArrived } from "@/hooks/useArrived";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -80,14 +80,13 @@ export function MembersColumn({
   ...lists
 }: Omit<Lists, "channelId"> & { channel: Channel; onClose?: () => void }) {
   const { t } = useTranslation();
-  const { org } = useOrg();
-  const files = useArtifacts(org.id, { channelId: channel.id });
-  const waiting = Boolean(pending) || files.isPending;
+  const files = useRecentFiles(channel.id);
+  const waiting = Boolean(pending) || files.pending;
   return (
     <aside className="members-side" aria-label={t("members.column.label", { channel: channel.name })}>
       <SideHead onClose={onClose} />
       <div className="side-col__scroll">
-        <RecentFiles channelId={channel.id} />
+        <RecentFiles channelId={channel.id} files={files} />
         {/* Unseen with its count until the files are in too, so their section never pushes it down. */}
         <SideSection
           id="members"
