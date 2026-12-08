@@ -3070,6 +3070,7 @@
     "replyingTo": "Antwort an {{name}}",
     "quoteFull": "Diese Nachricht hat schon {{max}} Zitate. Sende sie und mach in der nächsten weiter.",
     "selectText": "Text auswählen",
+    "selectDone": "Fertig",
     "cancelReply": "Antwort abbrechen",
     "jumpMissing": "Diese Nachricht ist nicht verfügbar. Sie wurde vielleicht gelöscht, oder du kannst sie nicht sehen.",
     "emoji": "Emoji",

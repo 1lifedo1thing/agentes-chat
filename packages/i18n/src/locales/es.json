@@ -3182,6 +3182,7 @@
     "replyingTo": "Respondiendo a {{name}}",
     "quoteFull": "Este mensaje ya tiene {{max}} citas. Envíalo y sigue en el siguiente.",
     "selectText": "Seleccionar texto",
+    "selectDone": "Listo",
     "cancelReply": "Cancelar respuesta",
     "jumpMissing": "Ese mensaje no está disponible. Puede que se haya borrado o que no puedas verlo.",
     "emoji": "Emoji",

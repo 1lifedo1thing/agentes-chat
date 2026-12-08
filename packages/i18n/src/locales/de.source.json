@@ -7588,6 +7588,9 @@
   "channel.selectText": {
     "value": "Select text"
   },
+  "channel.selectDone": {
+    "value": "Done"
+  },
   "channel.cancelReply": {
     "value": "Cancel reply"
   },

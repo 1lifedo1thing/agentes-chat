@@ -3219,6 +3219,7 @@ export const ptBR = {
     replyingTo: "Respondendo a {{name}}",
     quoteFull: "Esta mensagem já tem {{max}} citações. Envie e continue na próxima.",
     selectText: "Selecionar texto",
+    selectDone: "Pronto",
     cancelReply: "Cancelar resposta",
     jumpMissing: "Essa mensagem não está disponível. Ela pode ter sido apagada ou não estar visível para você.",
     emoji: "Emoji",

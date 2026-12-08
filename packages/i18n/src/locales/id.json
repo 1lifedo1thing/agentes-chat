@@ -2944,6 +2944,7 @@
     "replyingTo": "Membalas {{name}}",
     "quoteFull": "Pesan ini sudah berisi {{max}} kutipan. Kirim dulu, lalu lanjutkan di pesan berikutnya.",
     "selectText": "Pilih teks",
+    "selectDone": "Selesai",
     "cancelReply": "Batalkan balasan",
     "jumpMissing": "Pesan itu tidak tersedia. Mungkin sudah dihapus, atau kamu tidak bisa melihatnya.",
     "emoji": "Emoji",
