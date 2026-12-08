@@ -20705,6 +20705,7 @@
       "missing": "Esta conversación ya no está aquí.",
       "helping": "ayudando a {{name}}",
       "see": "Ver conversación",
+      "whole": "Ver la conversación completa",
       "relay": "Respuesta de {{name}}: {{excerpt}}. Ver la conversación"
     },
     "unshown": "Este mensaje no se pudo mostrar",

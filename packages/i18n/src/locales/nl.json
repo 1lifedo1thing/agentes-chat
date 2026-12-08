@@ -20228,6 +20228,7 @@
       "helping": "helpt {{name}}",
       "helping_female": "helpt {{name}}",
       "see": "Gesprek bekijken",
+      "whole": "Hele gesprek bekijken",
       "relay": "Antwoord van {{name}}: {{excerpt}}. Gesprek bekijken"
     },
     "unshown": "Dit bericht kon niet getoond worden",
