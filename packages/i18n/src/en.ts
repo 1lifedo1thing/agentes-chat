@@ -8197,6 +8197,30 @@ export const en = {
     /** The one question about a change an agent didn't make on its own, over what changes, and its one button. */
     askChange: "Should I make this change?",
     makeChange: "Make the change",
+    /** A change in a conversation, in the agent's words (ADR 0092 §5): proposed, asked of the viewer, how it stands. */
+    line: {
+      proposedInstructions: "Proposed changing the instructions of <b>{{agentName}}</b>",
+      proposedRole: "Proposed changing the role of <b>{{agentName}}</b>",
+      proposedApps: "Proposed changing the apps of <b>{{agentName}}</b>",
+      proposedSettings: "Proposed changing the settings of <b>{{agentName}}</b>",
+      proposedContext: "Proposed changing what <b>every agent</b> knows",
+      proposedSkill: "Proposed fixing the skill <b>{{name}}</b>",
+      /** Changes of different kinds, for one or more agents. */
+      proposedChanges: "Proposed changes for <b>{{agentName}}</b>",
+      askInstructions: "Should I change the instructions of <b>{{agentName}}</b>?",
+      askRole: "Should I change the role of <b>{{agentName}}</b>?",
+      askApps: "Should I change the apps of <b>{{agentName}}</b>?",
+      askSettings: "Should I change the settings of <b>{{agentName}}</b>?",
+      askContext: "Should I change what <b>every agent</b> knows?",
+      askSkill: "Should I fix the skill <b>{{name}}</b>?",
+      askChanges: "Should I make the changes for <b>{{agentName}}</b>?",
+      askDelete: "Should I delete <b>{{agentName}}</b> for good?",
+      madeChanges: "Made changes for <b>{{agentName}}</b>",
+      /** Left out by the agent's review, and the review's why. */
+      leftOut: "Left out: {{why}}",
+      stale: "Stale: the text changed first",
+      staleAgent: "Stale: the agent changed first",
+    },
     /** A card whose rows ended apart. */
     appliedSome: "{{done}} of {{total}} applied",
     waitingAdmin: "Waiting for an admin",

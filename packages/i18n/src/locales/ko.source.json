@@ -18145,6 +18145,63 @@
   "proposals.makeChange": {
     "value": "Make the change"
   },
+  "proposals.line.proposedInstructions": {
+    "value": "Proposed changing the instructions of <b>{{agentName}}</b>"
+  },
+  "proposals.line.proposedRole": {
+    "value": "Proposed changing the role of <b>{{agentName}}</b>"
+  },
+  "proposals.line.proposedApps": {
+    "value": "Proposed changing the apps of <b>{{agentName}}</b>"
+  },
+  "proposals.line.proposedSettings": {
+    "value": "Proposed changing the settings of <b>{{agentName}}</b>"
+  },
+  "proposals.line.proposedContext": {
+    "value": "Proposed changing what <b>every agent</b> knows"
+  },
+  "proposals.line.proposedSkill": {
+    "value": "Proposed fixing the skill <b>{{name}}</b>"
+  },
+  "proposals.line.proposedChanges": {
+    "value": "Proposed changes for <b>{{agentName}}</b>"
+  },
+  "proposals.line.askInstructions": {
+    "value": "Should I change the instructions of <b>{{agentName}}</b>?"
+  },
+  "proposals.line.askRole": {
+    "value": "Should I change the role of <b>{{agentName}}</b>?"
+  },
+  "proposals.line.askApps": {
+    "value": "Should I change the apps of <b>{{agentName}}</b>?"
+  },
+  "proposals.line.askSettings": {
+    "value": "Should I change the settings of <b>{{agentName}}</b>?"
+  },
+  "proposals.line.askContext": {
+    "value": "Should I change what <b>every agent</b> knows?"
+  },
+  "proposals.line.askSkill": {
+    "value": "Should I fix the skill <b>{{name}}</b>?"
+  },
+  "proposals.line.askChanges": {
+    "value": "Should I make the changes for <b>{{agentName}}</b>?"
+  },
+  "proposals.line.askDelete": {
+    "value": "Should I delete <b>{{agentName}}</b> for good?"
+  },
+  "proposals.line.madeChanges": {
+    "value": "Made changes for <b>{{agentName}}</b>"
+  },
+  "proposals.line.leftOut": {
+    "value": "Left out: {{why}}"
+  },
+  "proposals.line.stale": {
+    "value": "Stale: the text changed first"
+  },
+  "proposals.line.staleAgent": {
+    "value": "Stale: the agent changed first"
+  },
   "proposals.appliedSome": {
     "value": "{{done}} of {{total}} applied"
   },
