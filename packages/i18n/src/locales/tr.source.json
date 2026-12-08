@@ -62215,7 +62215,7 @@
     "value": "This agent already has this plugin."
   },
   "plugins.error.no_computers": {
-    "value": "This server has no computers for agents."
+    "value": "There are no computers for agents here."
   },
   "plugins.error.no_computer": {
     "value": "This agent has no computer yet. Connect one in Settings › Computers."
@@ -62242,10 +62242,10 @@
     "value": "{{agent}} already has this plugin on {{computer}}. Agents there share one user, so one each."
   },
   "plugins.error.no_vault": {
-    "value": "The Vault isn't available on this server."
+    "value": "The Vault isn't available here."
   },
   "plugins.error.no_connectors": {
-    "value": "Connectors aren't available on this server."
+    "value": "Connectors aren't available here."
   },
   "plugins.error.telegram_taken": {
     "value": "This workspace already has a Telegram bot connected."
@@ -62266,7 +62266,7 @@
     "value": "This computer can't run the program: there's no build of it for its system."
   },
   "plugins.error.program_no_downloader": {
-    "value": "The computer has neither curl nor wget to download the program."
+    "value": "The computer can't download the program: install curl, then try again."
   },
   "plugins.error.program_download": {
     "value": "The program's download didn't finish. Check the computer's internet and try again."

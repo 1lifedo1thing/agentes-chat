@@ -164,7 +164,7 @@ function FlowDialog({
           recipe={recipe}
           agentName={agentName}
           xCallbackUrl={xCallbackUrl}
-          loading={install.isPending}
+          busy={install.isPending}
           error={sentError}
           onCancel={onClose}
           onSend={send}
