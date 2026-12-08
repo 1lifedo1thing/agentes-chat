@@ -2703,7 +2703,7 @@ html:not([data-pointer]) .ac-select__trigger:focus-visible,
 /* An item that explains itself (a switch with its sentence under it) wraps its sentence at a menu's width, never
    stretches the whole menu across the page. A list of people keeps its one-line descriptions. */
 .ac-menu--dropdown:has(.ac-menu__desc):not(:has(.ac-menu__leading > .ac-avatar)) {
-  max-width: min(360px, calc(100vw - 24px));
+  max-width: min(360px, calc(100vw - 24px), var(--radix-dropdown-menu-content-available-width, 100vw));
 }
 /* The right click (MenuAt): at the pointer at once, like the system's menus. */
 .ac-menu.ac-menu--at[data-state="open"] {
@@ -11948,6 +11948,17 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
 .ac-menu--dropdown,
 .ac-menu--select {
   max-width: calc(100vw - 24px);
+}
+/* Beside its trigger it can't slide along the screen as one under it does: never wider than the room on its side, its
+   least width included. No more specific than the class alone, so a popover's own narrower cap still wins. A phone
+   opens it under its trigger instead (`sideWithRoom`): only a submenu still opens beside. */
+.ac-popover:where([data-side="left"], [data-side="right"]) {
+  min-width: min(220px, var(--radix-popover-content-available-width, 100vw));
+  max-width: min(calc(100vw - 24px), var(--radix-popover-content-available-width, 100vw));
+}
+.ac-menu--dropdown:where([data-side="left"], [data-side="right"]) {
+  min-width: min(200px, var(--radix-dropdown-menu-content-available-width, 100vw));
+  max-width: min(calc(100vw - 24px), var(--radix-dropdown-menu-content-available-width, 100vw));
 }
 /* And a name wider than that wraps in its row, never cut at the menu's edge. A row with a face keeps its one line. */
 :is(.ac-menu--dropdown, .ac-menu--select) .ac-menu__item:not(:has(> .ac-menu__leading > .ac-avatar)) > .ac-menu__label {
