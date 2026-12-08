@@ -14087,7 +14087,6 @@
     "rendering": "Tekenen…",
     "showDiagram": "Diagram tonen",
     "htmlFrame": "Pagina: {{title}}",
-    "htmlNote": "De pagina draait afgeschermd, zonder toegang tot je account.",
     "htmlFailed": "De pagina opende niet in deze browser. Download hem om hem elders te openen.",
     "htmlError": "De pagina liep tegen een fout aan: {{message}}",
     "markdownSource": "Markdown-tekst"
