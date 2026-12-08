@@ -3385,6 +3385,11 @@ html:not([data-pointer]) .ac-tab:focus-visible {
 .ac-dialog__lead:has(+ .ac-actline > .ac-dialog__titles) {
   translate: 0 calc(12px - var(--cap-mid) - 50%);
 }
+/* A way back as the lead (a page opened inside the dialog): its glyph on the head's padding line, where a face's edge
+   would be, not the button's box. */
+.ac-dialog__lead > .ac-btn--icon:only-child {
+  margin-inline-start: calc((16px - var(--control-h-sm)) / 2);
+}
 .ac-dialog__acts,
 .ac-dialog__close {
   flex: none;
@@ -13294,6 +13299,16 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
 .ac-setrows > .ac-grouphead {
   margin: 0;
   padding: var(--space-4) var(--card-pad) var(--space-2);
+}
+/* `SettingRows dialog`: a dialog's settings rows in its body, after its fields, with no card around them. On the
+   dialog's inset and from edge to edge, so a row's hover reaches the dialog's sides; in a body with nothing under it,
+   the last ends on the dialog's bottom edge. */
+.ac-dialog__body > .ac-setrows--dialog {
+  --card-pad: var(--dialog-pad);
+  margin: 0 calc(-1 * var(--dialog-pad));
+}
+.ac-dialog__body:last-child > .ac-setrows--dialog:last-child {
+  margin-bottom: calc(-1 * var(--dialog-pad));
 }
 /* Enter motion for the live note: only without reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
