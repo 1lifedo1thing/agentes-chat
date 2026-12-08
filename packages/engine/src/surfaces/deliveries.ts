@@ -16,6 +16,7 @@ import {
   ne,
   not,
   or,
+  rowsOf,
   schema,
   sql,
 } from "@agenteschat/db";
@@ -33,7 +34,7 @@ import { ForbiddenError, NotFoundError } from "../errors";
 import { isMediaAfterReply, mediaOf } from "../media";
 import { messageLink } from "../message-links";
 import { inMillisecondOf, postedBySql, readMarkFor } from "../message-place";
-import { fileIdsOf } from "../messages";
+import { fileIdsOf, mentionsAsNames, parseMentionHandles } from "../messages";
 import { notifyMessage, quietForPeople, waitsOnPerson } from "../notification-producers";
 import { getMembership } from "../organizations";
 import { enqueue } from "../outbox";
@@ -771,7 +772,7 @@ async function contentOf(
   const offered = offer ? await firstOffer(db, m, offer.hash).catch(() => false) : false;
   return {
     messageId: m.id,
-    text: approval?.text ?? charts.text,
+    text: await withMentionNames(db, orgId, approval?.text ?? charts.text),
     files: [...files, ...charts.files.map(({ body: _, ...file }) => file)],
     media: media
       ? media.kind === "gif"
@@ -786,6 +787,20 @@ async function contentOf(
     nudge: null,
     relay: null,
   };
+}
+
+/** `mentionsAsNames` for a delivery's text, over the workspace's people and agents. */
+async function withMentionNames(db: Executor, orgId: string, text: string): Promise<string> {
+  if (parseMentionHandles(text).length === 0) return text;
+  // Every name, and the twins are counted in JS: under a C collation SQL's lower() leaves accented letters' case alone.
+  // ponytail: one row per member for each delivery that has a handle; narrow it if a workspace's size calls for it.
+  const members = rowsOf<{ name: string | null; handle: string | null; person: boolean }>(
+    await db.execute(sql`select om.handle, u.name, true as person from ${schema.organizationMembers} om
+        join ${schema.users} u on u.id = om.user_id where om.org_id = ${orgId}::uuid
+      union all
+      select a.handle, a.name, false from ${agents} a where a.org_id = ${orgId}::uuid and a.archived_at is null`),
+  );
+  return mentionsAsNames(text, members);
 }
 
 /**
