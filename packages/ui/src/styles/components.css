@@ -2503,8 +2503,7 @@ html:not([data-pointer]) .ac-chip--button:focus-visible {
   color: var(--ink-muted);
 }
 .ac-logo--mono .ac-logo__chat {
-  background: var(--ink);
-  color: var(--surface);
+  color: inherit;
 }
 
 /* Select: our own trigger + listbox, never the native <select> */
@@ -12183,6 +12182,7 @@ html:not([data-pointer]) .ac-run-bars__bar:focus-visible {
 }
 .ac-inlinename--fit {
   width: auto;
+  max-width: 100%;
 }
 .ac-inlinename[aria-busy] {
   opacity: 0.6;
