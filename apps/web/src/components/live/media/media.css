@@ -96,14 +96,14 @@
 /* A long name wraps under its face, whole. */
 .viewer-talk__face-name {
   max-width: 72px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 16px;
   color: var(--ink-muted);
   overflow-wrap: anywhere;
 }
 .viewer-talk__none-title {
   margin: 0 0 var(--space-1);
-  font-size: 16px;
+  font-size: var(--text-lg);
   line-height: 22px;
   font-weight: 600;
   color: var(--ink);
@@ -111,54 +111,15 @@
 .viewer-talk__none-text {
   max-width: 280px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-md);
   line-height: 20px;
   color: var(--ink-muted);
   text-wrap: balance;
 }
-/* The conversation's field before there is one: the composer's card (`.ac-composer`) in its place (its bar is a
-   `.channel__composer`, the thread's own, at every width) and its row, so the first click changes nothing in view. */
+/* The conversation's field before there is one (`ComposerStart`), in the bar the thread's own composer has
+   (`.channel__composer`), so the first click changes nothing in view. */
 .viewer-talk__startbar {
   flex: none;
-}
-/* The card, a button: its row (`.ac-composer__row`) keeps the circles at the foot, as the composer's while its words
-   grow. */
-.viewer-talk__start.ac-composer {
-  display: flex;
-  width: 100%;
-  font: inherit;
-  text-align: left;
-  cursor: text;
-}
-.viewer-talk__start-key {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--composer-btn);
-  height: var(--composer-btn);
-  border-radius: 50%;
-}
-.viewer-talk__start-key .ac-icon {
-  width: var(--composer-icon);
-  height: var(--composer-icon);
-}
-.viewer-talk__start-key--plus {
-  background: var(--composer-face);
-  color: var(--ink2);
-}
-/* Send at rest, as the composer's with nothing to send. */
-.viewer-talk__start-key--send {
-  background: var(--composer-rest);
-  color: var(--composer-rest-ink);
-}
-/* The composer's placeholder: centred on its row while one line, wrapping whole when the column is narrow. */
-.viewer-talk__start-words {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: calc((var(--composer-row) - var(--composer-line)) / 2) var(--space-2);
-  font-size: var(--msg-text);
-  line-height: var(--composer-line);
-  color: var(--faint);
 }
 
 /* A video's or a PDF's stage, the size the viewer gives a picture's. */

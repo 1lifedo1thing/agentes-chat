@@ -3,7 +3,7 @@ import { keys, useApi, useFileConversation, useThreadMessages } from "@agentesch
 import { mayAsk } from "@agenteschat/client/lib/audience";
 import { MAX_PREVIEW_BYTES } from "@agenteschat/client/lib/files";
 import { formatPercent } from "@agenteschat/client/lib/format";
-import { Button, cx, Icon } from "@agenteschat/ui";
+import { Button, ComposerStart, cx } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { type MouseEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -604,24 +604,10 @@ function NoComments({
         </p>
       </div>
       <div className="channel__composer viewer-talk__startbar">
-        {/* The composer's own parts (its row, its tools on each side of the words), drawn, not working yet. */}
-        <button type="button" className="ac-composer viewer-talk__start" onClick={onStart}>
-          <span className="ac-composer__row">
-            <span className="ac-composer__tools" aria-hidden="true">
-              <span className="viewer-talk__start-key viewer-talk__start-key--plus">
-                <Icon name="plus" />
-              </span>
-            </span>
-            <span className="viewer-talk__start-words">
-              {t(`files.comments.write.${media}` as "files.comments.write.image")}
-            </span>
-            <span className="ac-composer__tools" aria-hidden="true">
-              <span className="viewer-talk__start-key viewer-talk__start-key--send">
-                <Icon name="send" />
-              </span>
-            </span>
-          </span>
-        </button>
+        <ComposerStart
+          placeholder={t(`files.comments.write.${media}` as "files.comments.write.image")}
+          onStart={onStart}
+        />
       </div>
     </div>
   );

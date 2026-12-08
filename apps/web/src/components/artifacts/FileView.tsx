@@ -242,6 +242,7 @@ export function FileView({
           artifactId={artifactId}
           version={version}
           content={content}
+          size="lg"
           fallback={<p className="small muted">{t("files.previewFailed")}</p>}
         />
       </div>
@@ -311,7 +312,7 @@ function NoPreview({
   return (
     <div className="file-none">
       <div className="ac-card file-none__card">
-        <KindMark color={markColor(icon)} icon={icon} size={56} />
+        <KindMark className="file-none__mark" color={markColor(icon)} icon={icon} size={56} />
         <p className="file-none__name">{content.name}</p>
         <p className="file-none__meta tabular">
           {[ext, formatBytes(i18n.language, content.size)].filter(Boolean).join(" · ")}

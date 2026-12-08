@@ -21,7 +21,6 @@ import {
   DetailsDialog,
   Field,
   FormActions,
-  Icon,
   Input,
   KindMark,
   Locked,
@@ -98,6 +97,7 @@ export function ArtifactViewer({
   const query = useArtifact(org.id, id, version);
   const [editing, setEditing] = useState(false);
   const remover = useDeleteArtifact(onClose);
+  const fileEntries = useArtifactEntries();
   const a = query.data;
   const navigate = useNavigate();
   const search = useRouterState({ select: (s) => s.location.search }) as Record<string, unknown>;
@@ -253,6 +253,14 @@ export function ArtifactViewer({
           : []),
       ]
     : [];
+  // The name's menu, as a channel's name opens the channel's: Compartilhar, Copiar link, where it was posted, what
+  // this view adds (before Versões and the trash), Versões, Lixeira.
+  const fileMenu = (file: ArtifactDetail) => {
+    const list = fileEntries(file, { onVersions: openVersions, onDelete: () => remover.ask(file) });
+    const cut = list.findIndex((e) => e.kind === "separator" || (e.kind === "item" && e.id === "versions"));
+    list.splice(cut < 0 ? list.length : cut, 0, ...extras);
+    return list;
+  };
   // On the head's right only what is used while looking: the comments and Baixar. The rest is the name's menu.
   const actions = a && (
     <>
@@ -329,6 +337,7 @@ export function ArtifactViewer({
           <Button
             ref={prevRef}
             className="artifact-nav artifact-nav--prev"
+            variant="ghost"
             iconOnly
             icon="chevronLeft"
             aria-label={t("files.nav.previous")}
@@ -341,6 +350,7 @@ export function ArtifactViewer({
           <Button
             ref={nextRef}
             className="artifact-nav artifact-nav--next"
+            variant="ghost"
             iconOnly
             icon="chevronRight"
             aria-label={t("files.nav.next")}
@@ -395,14 +405,11 @@ export function ArtifactViewer({
       className="artifact-sheet artifact-sheet--image"
       // A conversation's head (ADR 0208 amendment): the kind's mark where a channel has its # and a DM its face, the
       // name opening the file's menu as a channel's name opens the channel's, who sent it and where on the line under.
-      title={
-        a ? (
-          <FileNameMenu artifact={a} extras={extras} onVersions={openVersions} onDelete={() => remover.ask(a)} />
-        ) : (
-          t("artifacts.loading")
-        )
+      title={a ? a.title : t("artifacts.loading")}
+      titleMenu={
+        a ? { label: t("artifacts.more", { title: a.title }), items: <MenuEntries entries={fileMenu(a)} /> } : undefined
       }
-      icon={kindIcon ? <KindMark color={markColor(kindIcon)} icon={kindIcon} size={36} /> : undefined}
+      icon={kindIcon ? <KindMark color={markColor(kindIcon)} icon={kindIcon} size={32} /> : undefined}
       subtitle={
         a ? (
           <span className="artifact-sheet__by">
@@ -481,6 +488,7 @@ export function ArtifactViewer({
             )
           ))}
         {remover.dialog}
+        {fileEntries.dialog}
         {picker.input}
         {over && (
           <Suspense fallback={null}>
@@ -492,48 +500,6 @@ export function ArtifactViewer({
   );
 }
 
-/**
- * The file's name in the viewer's head, opening the file's menu as a channel's name opens the channel's: Compartilhar,
- * Copiar link, where it was posted, what this view adds (Copiar texto, Enviar nova versão, Editar), Versões, Lixeira.
- */
-function FileNameMenu({
-  artifact,
-  extras,
-  onVersions,
-  onDelete,
-}: {
-  artifact: ArtifactDetail;
-  extras: MenuEntry[];
-  onVersions: (() => void) | undefined;
-  onDelete: () => void;
-}) {
-  const { t } = useTranslation();
-  const entries = useArtifactEntries();
-  const list = entries(artifact, { onVersions, onDelete });
-  // This view's own entries go before Versões and the trash.
-  const cut = list.findIndex((e) => e.kind === "separator" || (e.kind === "item" && e.id === "versions"));
-  list.splice(cut < 0 ? list.length : cut, 0, ...extras);
-  return (
-    <>
-      <Menu
-        label={t("artifacts.more", { title: artifact.title })}
-        trigger={
-          // Its name is the file's (the dialog's name too), a menu button; the whole name on hover.
-          <button type="button" className="artifact-sheet__name">
-            <span className="artifact-sheet__title" title={artifact.title}>
-              {artifact.title}
-            </span>
-            <Icon name="chevronDown" size={16} />
-          </button>
-        }
-      >
-        <MenuEntries entries={list} />
-      </Menu>
-      {entries.dialog}
-    </>
-  );
-}
-
 /** "Ana Souza em #design": who sent the file and, when it was posted somewhere, that place, a way back to it. */
 function FileSender({ name, where, onWhere }: { name: string; where: string | null; onWhere: () => void }) {
   if (!where) return <>{keepWhole(name)}</>;
@@ -542,7 +508,8 @@ function FileSender({ name, where, onWhere }: { name: string; where: string | nu
       i18nKey="artifacts.sentIn"
       values={{ name: keepWhole(name), where }}
       components={{
-        where: <button type="button" className="artifact-sheet__where" onClick={onWhere} />,
+        // The kit's link in a sentence, in the line's own ink.
+        where: <Button variant="link" className="ac-link--muted" onClick={onWhere} />,
       }}
     />
   );

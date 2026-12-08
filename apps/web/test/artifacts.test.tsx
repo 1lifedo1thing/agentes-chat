@@ -864,7 +864,7 @@ describe("Drive", () => {
     await click(card("Organograma do time"));
     await settle(6);
     const viewer = screen().getByRole("dialog", { name: "Organograma do time" });
-    expect(viewer.querySelector(".artifact-sheet__title")?.textContent).toBe("Organograma do time");
+    expect(viewer.querySelector(".ac-details__name-words")?.textContent).toBe("Organograma do time");
     // The file itself, its name opening its actions: no step with "Abrir" in between.
     expect(document.querySelector(".drive-details")).toBeNull();
     expect(within(viewer).queryByRole("button", { name: "Abrir" })).toBeNull();
@@ -1132,7 +1132,7 @@ describe("deleting a file", () => {
   test("the viewer header: one-line name with a tooltip, Baixar ▾, and the name's menu with Editar and Mover para a lixeira", async () => {
     await openChannel();
     const dialog = await openCard("Pedidos mais comuns nos reviews");
-    const title = dialog.querySelector(".artifact-sheet__title") as HTMLElement;
+    const title = dialog.querySelector(".ac-details__name-words") as HTMLElement;
     expect(title.getAttribute("title")).toBe("Pedidos mais comuns nos reviews");
     expect(within(dialog).getByRole("button", { name: "Baixar" }).getAttribute("title")).toBe("Baixar");
     expect(within(dialog).queryByRole("button", { name: "Baixar PDF" })).toBeNull();
