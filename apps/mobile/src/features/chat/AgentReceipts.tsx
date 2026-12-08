@@ -155,7 +155,7 @@ export const AgentReceiptLine = memo(function AgentReceiptLine({
         ? null
         : line.action;
   // One agent's no-AI line, for who may change its AI: its own brain screens at the step the line asked for (the web's
-  // "Quem pensa"), the message answered once it can think; else Connect, which says who connects it.
+  // "Who thinks"), the message answered once it can think; else Connect, which says who connects it.
   const connect = () => {
     if (only && opensAgentBrain(dir.agentById.get(only), meId, dir.memberById))
       return openAgentBrain(

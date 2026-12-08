@@ -262,7 +262,7 @@ describe("My Home as a mural (ADR 0135)", () => {
     expect(within(card).queryByRole("button", { name: "Resolver" })).toBeNull();
     expect(calls(noAi.state, "dashboards.refreshWidget")).toEqual([]);
     await click(within(card).getByRole("button", { name: "Conectar" }));
-    // Her own "Quem pensa", her account list open, over Home: never Connect's dialog.
+    // Her own "Who thinks", her account list open, over Home: never Connect's dialog.
     expect(await screen().findByRole("dialog", { name: "Quem pensa pela Ada" })).toBeTruthy();
     expect(screen().queryByRole("dialog", { name: /Conectar uma IA/ })).toBeNull();
     cleanup();
@@ -319,7 +319,7 @@ describe("My Home as a mural (ADR 0135)", () => {
     // Nothing is asked of the server while there's no AI: a build would only fail.
     expect(calls(state, "dashboards.refreshWidget")).toEqual([]);
     await click(within(card).getByRole("button", { name: "Conectar" }));
-    // Her own "Quem pensa", her account list open, in her page's panel over Home, which stays: never Connect's dialog.
+    // Her own "Who thinks", her account list open, in her page's panel over Home, which stays: never Connect's dialog.
     expect(await screen().findByRole("dialog", { name: "Quem pensa pela Ada" })).toBeTruthy();
     expect(screen().queryByRole("dialog", { name: /Conectar uma IA/ })).toBeNull();
     expect(router.state.location.pathname).toBe(`/org/${ORG_ID}/home`);

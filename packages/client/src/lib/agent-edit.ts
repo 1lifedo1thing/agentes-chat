@@ -49,7 +49,7 @@ export type BrainScreen = (typeof BRAIN_SCREENS)[number];
 export const isBrainScreen = (v: unknown): v is BrainScreen => BRAIN_SCREENS.includes(v as BrainScreen);
 
 /**
- * A screen of "Quem pensa" with what a notice asked for on it: `key:<provider>` picks that provider for the key,
+ * A screen of "Who thinks" with what a notice asked for on it: `key:<provider>` picks that provider for the key,
  * `add:<plan>` opens that plan's sign-in past "Add account" (Back leads to it). A plain screen otherwise.
  */
 export type BrainLink = BrainScreen | `key:${string}` | `add:${string}`;
@@ -105,7 +105,7 @@ export function shownAgentTab(tab: AgentTab, sec: AgentSection | undefined, pers
 
 /**
  * `?tab=settings&sec=brain` (unknown values are dropped; the old `sec=model` lands on "Quem pensa"), with `&brain=model`
- * (or `more`, `switch`, `add`, `key`, `key:<provider>`, `add:<plan>`: a `BrainLink`) opening "Quem pensa" on that screen.
+ * (or `more`, `switch`, `add`, `key`, `key:<provider>`, `add:<plan>`: a `BrainLink`) opening "Who thinks" on that screen.
  * `?computer=1` opens the agent's computer; `?browser=1`, `?desktop=1` and `?terminal=1` are older links to it
  * (notifications, the Mac app's tray).
  */

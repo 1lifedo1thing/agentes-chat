@@ -105,7 +105,7 @@ export interface BrainRow extends HaveItem {
   account?: MachineAccount;
   /** A key row's credential, or `DEFAULT_KEY`; none: whatever key the agent has. */
   keyId?: string;
-  /** A key just saved in "Adicionar conta": not in the fetched keys yet. */
+  /** A key just saved in "Add account": not in the fetched keys yet. */
   credential?: Credential;
   act: RowAct;
   current: boolean;
@@ -234,7 +234,7 @@ export function useBrainState(view: AgentBrain, opts: { added: readonly MachineA
   };
 
   /**
-   * Why a plan can't sign in on the agent's computer yet ("Adicionar conta"), in Connect an AI's words: no computer, it
+   * Why a plan can't sign in on the agent's computer yet ("Add account"), in Connect an AI's words: no computer, it
    * is offline, its CLI isn't there or is off, the app there is too old.
    */
   const addGate = (c: PlanChoice) =>

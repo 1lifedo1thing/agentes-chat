@@ -155,7 +155,7 @@ describe("Add account: one more account, then another", () => {
     await click(within(dialog).getByRole("button", { name: "Salvar chave" }));
     await settle(6);
     expect(calls(state, "agents.addCredential")).toHaveLength(1);
-    // Saved: whom it thinks for, and Pronto closes; nobody's AI moved without being asked.
+    // Saved: whom it thinks for, and Done closes; nobody's AI moved without being asked.
     expect(shownText(dialog)).toContain("Salva.");
     expect(calls(state, "agents.setBrain")).toHaveLength(0);
     await click(within(dialog).getByRole("button", { name: "Pronto" }));

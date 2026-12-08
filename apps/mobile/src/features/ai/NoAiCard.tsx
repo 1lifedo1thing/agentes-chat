@@ -49,7 +49,7 @@ type Answer = "pending" | "answering" | "still_missing";
 export const openConnectAi = (request: ConnectAiAsk = {}) => router.push(connectAiStartHref(request) as never);
 
 /**
- * Opens an agent's own brain screens at `step` (`brain-flow.ts`): "Pensa com", then "Adicionar conta" and the key's or
+ * Opens an agent's own brain screens at `step` (`brain-flow.ts`): "Thinks with", then "Add account" and the key's or
  * a plan's page when the notice asked for one, each a pushed screen, so the system's back walks back through them.
  * `from`: the message the notice came from, answered once the agent can think.
  */
@@ -168,7 +168,7 @@ export function NoAiCard({ message: m }: { message: Message }) {
       />
     );
   // Still waiting for an AI: the waiting pill, Connect (or the plan's fix) tinted for who may press it. For who may
-  // change the agent's AI, its own brain screens at the step the card asked for (the web's "Quem pensa"): a key on
+  // change the agent's AI, its own brain screens at the step the card asked for (the web's "Who thinks"): a key on
   // the key's page, a plan on its sign-in, its own account signed out on signing it in again; else Connect.
   const toBrain = opensAgentBrain(agent, meId, dir.memberById);
   const keys = can(org, "manage_credentials");

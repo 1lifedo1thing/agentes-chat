@@ -13,8 +13,8 @@ import { openAgentBrain, openConnectAi } from "./NoAiCard";
 /**
  * As the web's `SignedOutLines`: the agents of `agentIds` whose own account is signed out or held by its provider, on an
  * agent's page and on its computer's. It can't think, or another account thinks for it meanwhile; whose account it is signs it in again
- * from the row, everyone else reads it. For who may change the agent's AI, a row opens its own brain screens: "Pensa
- * com" to switch from an account on hold, or signing its account in again right over it (as its "Entrar de novo");
+ * from the row, everyone else reads it. For who may change the agent's AI, a row opens its own brain screens:
+ * "Thinks with" to switch from an account on hold, or signing its account in again right over it (as its "Sign in again");
  * anyone else, Connect an AI.
  */
 export function SignedOutRows({ agentIds }: { agentIds: readonly string[] }) {

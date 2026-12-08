@@ -162,7 +162,7 @@ export function MessageReceipts({ message, part }: { message: Message; part: "ch
   const view = receiptView(receipt);
   const status = view.status;
   const aiStatus = useAiStatus(org.id, status?.kind === "no_ai").data;
-  // The one agent with no AI it waited on: Connect opens that agent's "Quem pensa", and the message is answered once it
+  // The one agent with no AI it waited on: Connect opens that agent's "Who thinks", and the message is answered once it
   // thinks.
   const only = status?.kind === "no_ai" && status.agents.length === 1 ? status.agents[0] : undefined;
   const brainOf = useAgentBrainOpener();

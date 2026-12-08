@@ -1589,7 +1589,7 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
 });
 
 describe("Add account for an agent (the web's add screen on the phone)", () => {
-  test("one row per AI, the others folded under Outro plano, then the key; each row opens its own step for the agent", async () => {
+  test("one row per AI, the others folded under Another plan, then the key; each row opens its own step for the agent", async () => {
     const read = (f: string) => Bun.file(new URL(`../../${f}`, import.meta.url).pathname).text();
     const [screen, route] = await Promise.all([
       read("src/features/ai/AgentAddAccountScreen.tsx"),

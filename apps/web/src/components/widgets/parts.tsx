@@ -135,7 +135,7 @@ export function useWidgetAiWay(
   const held = usePlanHold() !== null;
   const agent = agentId ? dir.agentById.get(agentId) : undefined;
   if (!agent || !connect || held) return null;
-  // Who owns or manages it: its own "Quem pensa", where an account or a key is added (the right hand: Connect).
+  // Who owns or manages it: its own "Who thinks", where an account or a key is added (the right hand: Connect).
   const toBrain = overDialog ? null : brainOf(agent.id, "switch");
   if (toBrain) return { connect: toBrain };
   if (maySetAgentAi(agent, me.user.id, org))

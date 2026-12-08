@@ -42,8 +42,8 @@ describe("the flow's pages are routes of their own", () => {
       expect(source).not.toContain("setView(");
     }
     expect(steps).not.toContain("flowBack");
-    // A page past the first is pushed one deeper; Pronto takes them all, down to the first (and, as a step of an
-    // agent's brain screens, its "Adicionar conta" too).
+    // A page past the first is pushed one deeper; Done takes them all, down to the first (and, as a step of an
+    // agent's brain screens, its "Add account" too).
     expect(sheet).toContain("router.push(connectAiHref(flowId, depth + 1, next) as never)");
     expect(sheet).toContain('const leave = () => router.dismiss(depth + (ask.brain === "1" ? 1 : 0));');
     expect(sheet).toMatch(/label=\{t\("connectAi\.done"\)\} onPress=\{leave\} \/>/);

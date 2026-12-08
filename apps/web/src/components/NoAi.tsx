@@ -62,8 +62,8 @@ const VaultNewDialog = lazyDialog(() => import("@/components/vault/VaultNewDialo
 /**
  * Above the composer: this DM's agent has no AI, or (anywhere with agents) the organization has none, its ⓘ saying
  * it can also be asked for in the chat. Everyone sees it; the dialog says what each person may connect. The DM's agent,
- * for who owns or manages it: its own "Quem pensa", in the panel beside the conversation, on its account list
- * ("Adicionar conta" at its foot), the one place an account is added for it. The right hand, or someone else's agent:
+ * for who owns or manages it: its own "Who thinks", in the panel beside the conversation, on its account list
+ * ("Add account" at its foot), the one place an account is added for it. The right hand, or someone else's agent:
  * Connect, which says who connects it.
  */
 export function NoAiBanner({ agentIds, dmAgentId }: { agentIds: string[]; dmAgentId?: string }) {
@@ -98,7 +98,7 @@ export function NoAiBanner({ agentIds, dmAgentId }: { agentIds: string[]; dmAgen
   if (status.data.any || agentIds.length === 0) return null;
   const action = t("noAi.banner.orgAction");
   // The workspace has no AI at all: Connect for the whole team, whoever is in the channel (ADR 0160, "For the whole
-  // team"). Only someone else's agent alone in it opens its own dialog: its "Quem pensa" for who manages it, else
+  // team"). Only someone else's agent alone in it opens its own dialog: its "Who thinks" for who manages it, else
   // Connect, which says who connects it.
   const lone = agentIds.length === 1 ? dir.agentById.get(agentIds[0] ?? "") : undefined;
   const theirs = lone !== undefined && !ownsAgentMe(lone, me.user.id) && !isRightHand(lone);
@@ -128,7 +128,7 @@ export function NoAiBanner({ agentIds, dmAgentId }: { agentIds: string[]; dmAgen
 /**
  * The agent's pill in the conversation (`meta.noAi`): it won't answer, waiting for the viewer with "Connect" at the
  * step the message asked for, or for whoever may connect (a quiet mark and who that is, under it). "Connect" opens the
- * agent's own "Quem pensa" for who owns or manages it (Add account, its API key, or its own account to sign in again),
+ * agent's own "Who thinks" for who owns or manages it (Add account, its API key, or its own account to sign in again),
  * else Connect. Once its agent has an AI, a decided request's pill with "Answer now" (it answers by itself when
  * connected from here).
  */
@@ -199,7 +199,7 @@ export function NoAiCard({ message }: { message: Message }) {
       </RequestDone>
     );
   const mine = connect !== null && mayConnectAi(agent, me.user.id, org);
-  // Its own account signed out: "Quem pensa" signs it in again from its first screen.
+  // Its own account signed out: "Who thinks" signs it in again from its first screen.
   const toBrain = brainOf(
     card.agentId,
     card.intent !== "api_key" && again ? "model" : brainLinkFor(card.intent, card.provider),
@@ -466,7 +466,7 @@ function PlanLineCard({
 
 /**
  * Beside a failed run's reason: the one thing that fixes it, for who can do it, a key, another model or another account
- * ("Quem pensa" on that screen; a key for an agent the person doesn't manage, the Connect dialog).
+ * ("Who thinks" on that screen; a key for an agent the person doesn't manage, the Connect dialog).
  */
 export function FailedRunFix({ code, agentId }: { code: string | undefined; agentId: string }) {
   const { t } = useTranslation();
@@ -501,7 +501,7 @@ export function FailedRunFix({ code, agentId }: { code: string | undefined; agen
 }
 
 /**
- * "Sem IA" by an agent's name (its page, its profile card): it opens the agent's "Quem pensa" on its account list for
+ * "No AI" by an agent's name (its page, its profile card): it opens the agent's "Who thinks" on its account list for
  * who owns or manages it, else Connect.
  */
 export function NoAiChip({ agentId }: { agentId: string }) {
@@ -533,7 +533,7 @@ export function NoAiChip({ agentId }: { agentId: string }) {
  * The agents of `agentIds` whose own account is signed out or held by its provider (`signedOut` of their AI status), on
  * an agent's page and on its computer's: it can't think, or another account thinks for it meanwhile. Whose account it
  * is signs it in again from here, or appeals a hold; a held one's agent can be given another account. Both in the
- * agent's own "Quem pensa" for whoever may change it there (its first screen signs in again, its list switches).
+ * agent's own "Who thinks" for whoever may change it there (its first screen signs in again, its list switches).
  */
 export function SignedOutLines({ agentIds }: { agentIds: readonly string[] }) {
   const { t } = useTranslation();
@@ -699,7 +699,7 @@ export function KeyGuardDialog({
  * The Connect dialog opens by itself where Jev was sure the person asked to connect an AI: at that step,
  * for the message's author only, once per message in this tab, in a window they're looking at, and never
  * over another dialog. Live events only, so a reload or another tab never opens it again. For an agent the person
- * owns or manages, its own "Quem pensa" opens instead in the conversation's panel (`openPanel`), as the card's
+ * owns or manages, its own "Who thinks" opens instead in the conversation's panel (`openPanel`), as the card's
  * "Connect" does; never a page of its own by itself.
  */
 export function useNoAiAutoOpen(channelId: string, enabled: boolean, openPanel: AgentPanelOpener | null) {

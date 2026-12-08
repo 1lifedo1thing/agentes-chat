@@ -34,8 +34,8 @@ export interface ConnectAiAsk {
   /** "1": one more account of `plan` ("Add another"): a new sign-in for nobody in particular. */
   more?: string;
   /**
-   * "1": a step of the agent's own brain screens (`brain-flow.ts`), opened over its "Adicionar conta": Pronto leaves
-   * that too, back on its "Pensa com".
+   * "1": a step of the agent's own brain screens (`brain-flow.ts`), opened over its "Add account": Done leaves
+   * that too, back on its "Thinks with".
    */
   brain?: string;
 }
@@ -168,7 +168,7 @@ const answering = new Set<string>();
 
 /**
  * Has the agent answer the message a no-AI notice came from, once: Connect answers it when its step connects an AI, and
- * the agent's "Pensa com" when it sees the agent able to think, both maybe for the same message. A refused answer
+ * the agent's "Thinks with" when it sees the agent able to think, both maybe for the same message. A refused answer
  * (the agent still has no AI) may be asked again.
  */
 export function answerOnce(messageId: string, send: (messageId: string) => Promise<unknown>) {

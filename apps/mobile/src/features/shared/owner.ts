@@ -38,7 +38,7 @@ export const ownsIn = (
  * Whether `meId` may change an agent's AI, as the web's agent page decides it (`canEdit(viewer, "brain")`): who manages
  * it (the server's `canManage`, ADR 0085 addendum of 2026-11-17), or its owner, by name or by the role that answers
  * for it (the server's `owns`, else the roles read from `memberById`, ADR 0085 addendum of 2026-11-21). They open its
- * "Pensa com" and add an account there, a plan included: a plan serves the whole workspace (ADR 0059 §3).
+ * "Thinks with" and add an account there, a plan included: a plan serves the whole workspace (ADR 0059 §3).
  */
 export const changesAgentAi = (
   memberById: ReadonlyMap<string, Pick<Member, "roleIds">>,

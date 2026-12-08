@@ -232,7 +232,7 @@ describe("Quem pensa: a coding plan's models", () => {
     expect(brainScreen(d)).toBe("Quem pensa pela Ada");
     expect(brainNotes(d).join(" ")).toContain("A Ada agora pensa com Plano.");
   });
-  test("Adicionar conta: the AIs and the API key in this same dialog; a key saved there is what the agent thinks with", async () => {
+  test("Add account: the AIs and the API key in this same dialog; a key saved there is what the agent thinks with", async () => {
     const { state } = await onPlan("opencode");
     let d = await brainDialog();
     await addAccount(d);

@@ -50,7 +50,7 @@ const withBrain = (state: State, agentId: string, kind: NonNullable<Agent["brain
 };
 
 describe("an agent's Connect card", () => {
-  test("in place of its text: the step for the agents it names, the agent's line; one agent's own Quem pensa opens on that step, Connect for several", async () => {
+  test("in place of its text: the step for the agents it names, the agent's line; one agent's own Who thinks opens on that step, Connect for several", async () => {
     const state = seedState();
     // A plan thinks only for its owner's agents (ADR 0059 §3): Walter connects his for his own.
     for (const a of state.agents) a.ownerUserId = "u-walter";
@@ -62,7 +62,7 @@ describe("an agent's Connect card", () => {
     const ada = cardRow("Conectar o plano do Claude para Ada");
     expect(ada.textContent).toContain("Você pediu para a Ada usar o seu plano.");
     expect(ada.textContent).not.toContain("server text");
-    // One agent named: her own "Quem pensa", on Claude's sign-in, never Connect's dialog.
+    // One agent named: her own "Who thinks", on Claude's sign-in, never Connect's dialog.
     await click(within(ada).getByRole("button", { name: "Conectar" }), 10);
     expect(dialog("Conectar uma IA para a Ada")).toBeNull();
     const plan = dialog("Adicionar conta do Claude") as HTMLElement;

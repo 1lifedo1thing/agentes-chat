@@ -283,7 +283,7 @@ export function WorkCard({
             sub={t("connectAi.title.any")}
             muted
             openLabel={t("connectAi.title.any")}
-            // Who may change its AI adds an account or a key in "Quem pensa"; anyone else reads in Connect who does.
+            // Who may change its AI adds an account or a key in "Who thinks"; anyone else reads in Connect who does.
             onOpen={
               can("brain") ? () => onOpen("brain") : connect ? () => connect.open({ agentId: agent.id }) : undefined
             }

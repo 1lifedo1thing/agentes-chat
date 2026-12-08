@@ -161,7 +161,7 @@ export function ActionCard({ message }: { message: Message }) {
       </RequestDone>
     );
   }
-  // One agent the person may change: its own "Quem pensa", on the step asked. A key named for no agent is the
+  // One agent the person may change: its own "Who thinks", on the step asked. A key named for no agent is the
   // workspace's: "Add account" on its key, as in Settings. Several agents (or any of the person's): Connect, which gives
   // each one an AI and says what each person may do.
   const one = card.agentIds.length === 1 ? card.agentIds[0] : undefined;

@@ -13,12 +13,12 @@ import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";
 import { STORAGE_KEYS, sessionStore } from "@/lib/storage";
 
-/** A message whose "Conectar" opened its agent's "Quem pensa" in this tab: answered once the agent can think. */
+/** A message whose "Connect" opened its agent's "Who thinks" in this tab: answered once the agent can think. */
 const openedFromKey = (messageId: string) => `${STORAGE_KEYS.noAiOpened}.from.${messageId}`;
 
 /**
- * Where a notice's ask lands in "Quem pensa": a key on the key's screen with its provider picked, a plan on its sign-in,
- * anything else on the account list (what the workspace already has, one click away, "Adicionar conta" at its foot).
+ * Where a notice's ask lands in "Who thinks": a key on the key's screen with its provider picked, a plan on its sign-in,
+ * anything else on the account list (what the workspace already has, one click away, "Add account" at its foot).
  */
 export const brainLinkFor = (intent: ConnectIntent | undefined, provider?: string): BrainLink =>
   intent === "api_key"
@@ -28,7 +28,7 @@ export const brainLinkFor = (intent: ConnectIntent | undefined, provider?: strin
       : "switch";
 
 /**
- * An agent's own "Quem pensa" on the screen asked for (ADR 0032 §5), from a notice about that one agent: in the panel
+ * An agent's own "Who thinks" on the screen asked for (ADR 0032 §5), from a notice about that one agent: in the panel
  * beside the conversation, in the same panel over any other page (`AgentBrainPanelHost`), or in place on its own page.
  * Adding an account, a plan or an API key, all happens in that one dialog. Null where Connect stays the way: the right
  * hand (its own settings), an agent whose AI the person can't change on its page (neither who manages it nor its owner,
@@ -64,7 +64,7 @@ export function useAgentBrainOpener(panel?: AgentPanelOpener | null) {
 }
 
 /**
- * A message whose "Connect" opened its agent's "Quem pensa" (`useAgentBrainOpener`): once the agent can think, the
+ * A message whose "Connect" opened its agent's "Who thinks" (`useAgentBrainOpener`): once the agent can think, the
  * message is answered, as Connect answers the one it was opened from. Once per tab; "Answer now" stays if refused.
  */
 export function useAnswerOnceConnected(messageId: string, agentId: string | undefined) {

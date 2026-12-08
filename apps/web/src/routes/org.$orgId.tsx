@@ -196,7 +196,7 @@ function OrgLayout() {
                           <div className="shell__pages">
                             <ComputerDialogProvider>
                               <DetailsHost>
-                                {/* An agent's "Quem pensa" over a page with no conversation's panel (a no-AI notice). */}
+                                {/* An agent's "Who thinks" over a page with no conversation's panel (a no-AI notice). */}
                                 <AgentBrainPanelHost>
                                   <PushOpens />
                                   {/* What reaches me while I'm here, at the top of the work area (ADR 0071 §9). */}

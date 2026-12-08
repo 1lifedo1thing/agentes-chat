@@ -575,8 +575,8 @@ function Profile({ id, view }: { id: string; view?: ProfileView | undefined }) {
               label={t("noAi.agent", agentGrammar(agent?.name ?? ""))}
               labelLines={3}
               chevron
-              // Its own "Pensa com" for who may change its AI (its accounts, "Adicionar conta" at their foot), as the
-              // web's "Sem IA"; anyone else Connect, which says who connects it.
+              // Its own "Thinks with" for who may change its AI (its accounts, "Add account" at their foot), as the
+              // web's "No AI"; anyone else Connect, which says who connects it.
               onPress={() =>
                 opensAgentBrain(agent, meId, dir.memberById)
                   ? openAgentBrain(id, BRAIN_LIST)

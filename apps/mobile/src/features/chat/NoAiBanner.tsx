@@ -17,7 +17,7 @@ import type { NoAiBannerView } from "./no-ai-banner";
  * Above the box, as on the web (ADR 0061): an agent's DM whose agent has no AI says so, and a conversation
  * with agents in a workspace with no AI at all says the agents don't have one yet, each with "Connect"
  * (./no-ai-banner.ts decides which, and when the agent's no-AI card right above says it already): the DM's agent's
- * own "Pensa com" for who may change its AI, else Connect an AI. On iOS 26's glass it stands on the box's ground with
+ * own "Thinks with" for who may change its AI, else Connect an AI. On iOS 26's glass it stands on the box's ground with
  * no plate of its own (`linePlate`).
  */
 export function NoAiBanner({ banner }: { banner: NoAiBannerView }) {
@@ -32,8 +32,8 @@ export function NoAiBanner({ banner }: { banner: NoAiBannerView }) {
   const agent = banner.kind === "agent" ? dir.agentById.get(banner.agentId) : undefined;
   const name = banner.kind === "agent" ? (agent?.name ?? t("channel.unknownAgent")) : "";
   const action = banner.kind === "agent" ? t("noAi.action") : t("noAi.banner.orgAction");
-  // The DM's agent, for who may change its AI: its own "Pensa com", its accounts and "Adicionar conta" (the web's
-  // "Quem pensa"). Anyone else, and the whole workspace without an AI, Connect.
+  // The DM's agent, for who may change its AI: its own "Thinks with", its accounts and "Add account" (the web's
+  // "Who thinks"). Anyone else, and the whole workspace without an AI, Connect.
   const connect = () =>
     banner.kind === "agent" && opensAgentBrain(agent, meId, dir.memberById)
       ? openAgentBrain(banner.agentId, BRAIN_LIST)

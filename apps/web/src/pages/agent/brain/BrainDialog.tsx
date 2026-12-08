@@ -133,7 +133,7 @@ interface Switched {
     brain: BrainKind;
     account: string | null;
     model: string | null;
-    /** Given the key by "Usar também": it had none of its own, and has none again on "Desfazer". */
+    /** Given the key by "Use it for them too": it had none of its own, and has none again on "Undo". */
     keyGiven?: boolean;
   }[];
   /** What it thinks with now, in a sentence: the account ("ana@acme.com"), else the plan or the key. */
@@ -147,7 +147,7 @@ interface Switched {
   /** The others of the person's agents still on the account it left, for "Trocar também". */
   team: { id: string; name: string }[];
   /**
-   * It had no AI, and the new one thinks for its owner's other agents with none yet: "Usar também" gives it to them,
+   * It had no AI, and the new one thinks for its owner's other agents with none yet: "Use it for them too" gives it to them,
    * as Connect gave one account to all of them.
    */
   idle: { id: string; name: string }[];
@@ -452,7 +452,7 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
       .map((a) => ({ id: a.id, name: a.name }));
   };
 
-  /** "Trocar também" (`team`) or "Usar também" (`idle`): those agents onto the row this one just took. */
+  /** "Switch them too" (`team`) or "Use it for them too" (`idle`): those agents onto the row this one just took. */
   const takeAlong = async (which: "team" | "idle") => {
     if (!switched || switched[which].length === 0) return;
     const { row } = switched;
@@ -603,7 +603,7 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
     if (match) confirm(match);
   };
 
-  /** An AI's line in "Adicionar conta": its sign-in, or, where it can't sign in on the agent's computer yet, why. */
+  /** An AI's line in "Add account": its sign-in, or, where it can't sign in on the agent's computer yet, why. */
   const addPlan = (c: PlanChoice) => {
     setAdding({ choice: c });
     go("signin");
@@ -616,7 +616,7 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
   }));
   const [keyRefused, setKeyRefused] = useState<ReturnType<typeof keyRefusal>>(null);
   const keyValid = keyDraft.provider !== CUSTOM_PROVIDER && keyLooksValid(keyDraft.provider, keyDraft.apiKey);
-  /** The agent onto a key just saved, as any switch here: the first screen says so, with "Desfazer". */
+  /** The agent onto a key just saved, as any switch here: the first screen says so, with "Undo". */
   const onKey = (key: Credential) =>
     switchTo({
       id: `key:${key.id}`,

@@ -30,7 +30,7 @@ export const openAgentAddAccount = (agentId: string, from?: string) =>
  * under "Another plan" and opened in place, then "API key" for who adds the workspace's keys. The plans are for
  * whoever may change the agent's AI (`changesAgentAi`: a plan serves the whole workspace, ADR 0059 §3). A row opens
  * its step, pushed over this screen: that AI's sign-in (Connect an AI's page for it) or the API key's page, for this
- * agent (`brainStepHref`); once done, its Pronto goes back to the agent's AI, which says the change with "Undo". On a
+ * agent (`brainStepHref`); once done, its Done goes back to the agent's AI, which says the change with "Undo". On a
  * computer where someone else adds accounts the plans stay listed, dimmed, under the line that says who adds them
  * there. `from`: the message a notice opened these screens from, answered once the agent can think.
  */

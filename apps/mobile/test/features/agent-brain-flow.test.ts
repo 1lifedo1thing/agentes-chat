@@ -13,8 +13,8 @@ import { answerOnce, askOf, connectAiStartHref } from "../../src/features/ai/con
 import { changesAgentAi } from "../../src/features/shared/owner";
 
 /**
- * An agent's own brain screens as the one place an account is added for it, as the web's "Quem pensa" (ADR 0032 §5):
- * "Pensa com", its "Adicionar conta" and Connect an AI's key or plan page as the step after it, each a pushed screen. A
+ * An agent's own brain screens as the one place an account is added for it, as the web's "Who thinks" (ADR 0032 §5):
+ * "Thinks with", its "Add account" and Connect an AI's key or plan page as the step after it, each a pushed screen. A
  * notice about one agent opens them at the step it asked for, for whoever may change its AI. Each decision is a value
  * from `brain-flow.ts`, `connect-flow.ts` or `shared/owner.ts`, the screens' only source of them.
  */
@@ -57,7 +57,7 @@ describe("the step a notice lands on", () => {
     expect(brainStepOf({ plan: "nonsense" }, may)).toEqual(BRAIN_LIST);
   });
 
-  test("a key for who doesn't add the workspace's keys stops on Adicionar conta; on a billing hold, the list", () => {
+  test("a key for who doesn't add the workspace's keys stops on Add account; on a billing hold, the list", () => {
     expect(brainStepOf({ intent: "api_key", provider: "openai" }, { keys: false, hold: false })).toEqual({ at: "add" });
     expect(brainStepOf({ intent: "api_key" }, { keys: true, hold: true })).toEqual(BRAIN_LIST);
     expect(brainStepOf({ intent: "claude" }, { keys: true, hold: true })).toEqual(BRAIN_LIST);
@@ -82,7 +82,7 @@ describe("the screens a notice pushes", () => {
       "/agent-add-account/a1?still=1",
       "/connect-ai?agentId=a1&plan=chatgpt&brain=1",
     ]);
-    // Its own account signed in again: right over the list, as its "Entrar de novo", whose Pronto lands on the list.
+    // Its own account signed in again: right over the list, as its "Sign in again", whose Done lands on the list.
     expect(brainFlowHrefs("a1", { at: "again", plan: "claude" }, "m1")).toEqual([
       "/agent-ai/a1?from=m1&still=1",
       "/connect-ai?agentId=a1&plan=claude&from=m1",
@@ -101,7 +101,7 @@ describe("the screens a notice pushes", () => {
   });
 });
 
-describe("Adicionar conta", () => {
+describe("Add account", () => {
   const view = { canManageAccounts: true, computer: { machineId: "m1" }, accountsSupported: true } as never;
   test("plans for whoever may change the agent's AI, the key for who also adds the workspace's keys", () => {
     expect(addAccountOffers({ change: true, keys: true, hold: false }, view)).toEqual({
@@ -144,7 +144,7 @@ describe("Adicionar conta", () => {
   });
 });
 
-describe("Pensa com", () => {
+describe("Thinks with", () => {
   test("answerOnce asks once per message, and again after a refusal", async () => {
     const asked: string[] = [];
     let refuse = true;

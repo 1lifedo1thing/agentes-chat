@@ -78,7 +78,7 @@ export function AddAccountDialog({
   const status = useAiStatus(org.id, true, poll);
   const gates = useGatesWithoutAgent(org.id, true, poll);
   const [choice, setChoice] = useState<PlanChoice | null>(start && start !== "key" ? start : null);
-  // "Chave de API": its own screen here, never Connect's dialog.
+  // "API key": its own screen here, never Connect's dialog.
   const [keyOn, setKeyOn] = useState(start === "key");
   const [keyDone, setKeyDone] = useState<Credential | null>(null);
   // Each "Add another" is a new sign-in from its first step.

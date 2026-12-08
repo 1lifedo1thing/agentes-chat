@@ -96,7 +96,7 @@ import { useSaveBrain } from "./useSaveBrain";
  * could think instead, and
  * "Configuração avançada" (ADR 0086: effort, context window, "Atende outras pessoas", "Só esta conta", on a screen of
  * its own). Each choice saves at once. Another AI, or one more login of an account other agents think with where it
- * may have one per agent ("Também usada por Theo"), goes through Connect an AI. Whoever may change its AI opens it (its
+ * may have one per agent ("Also used by Theo"), goes through Connect an AI. Whoever may change its AI opens it (its
  * owner, by name or by role, and who manages it: `changesAgentAi`) and adds an account there, a plan included (ADR 0059
  * §3); only its owner picks an account or lets other people talk to it on the plan (`canUsePlans`). A notice
  * about the agent opens it at the step it asked for (`brain-flow.ts`), the message answered once the agent can think.

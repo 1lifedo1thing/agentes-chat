@@ -15,7 +15,7 @@ interface Shown {
 
 /**
  * An agent's page in the panel a conversation opens it in, for pages without one (Home, the team, a dashboard): a no-AI
- * notice's "Quem pensa" (`useAgentBrainOpener`) opens there, over the page, which stays where it was. Closed when the
+ * notice's "Who thinks" (`useAgentBrainOpener`) opens there, over the page, which stays where it was. Closed when the
  * page changes: the address doesn't hold it.
  */
 export function AgentBrainPanelHost({ children }: { children: ReactNode }) {
