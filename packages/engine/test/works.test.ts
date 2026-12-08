@@ -953,7 +953,10 @@ test("post_update names a work nothing could name, and its own thread; a named w
   expect(auto?.work.title).toBe("");
   const out = await postWorkUpdate(deps(), run.id, { text: "Rodando os testes do app.", title: "Build do app" });
   expect(out.ok).toBe(true);
-  const [work] = await f.db.select().from(schema.agentWorks).where(eq(schema.agentWorks.id, auto?.work.id as string));
+  const [work] = await f.db
+    .select()
+    .from(schema.agentWorks)
+    .where(eq(schema.agentWorks.id, auto?.work.id as string));
   expect(work).toMatchObject({ title: "Build do app", lastUpdateText: "Rodando os testes do app." });
   const [thread] = await f.db
     .select()
