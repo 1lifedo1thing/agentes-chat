@@ -1743,6 +1743,12 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         if (state.referralsLinkError) throw state.referralsLinkError;
         return { url: "https://refer.example.com/link?t=v1", expiresAt: NOW.toISOString() };
       },
+      supportChatIdentity: async () => {
+        log("account.supportChatIdentity");
+        const user = meNow()?.user;
+        if (!user) throw new ApiError(401, "unauthorized", "Not signed in");
+        return { identifier: user.id, identifierHash: "fake-hash", name: user.name, email: user.email };
+      },
       signInOptions: async (input, humanCheck) => {
         if (humanCheck !== undefined) state.calls.push({ method: "account.signInOptions", args: [input, humanCheck] });
         return state.signInOptions ?? { account: false, password: false, providers: [], canSignUp: true };
