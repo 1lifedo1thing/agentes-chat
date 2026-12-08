@@ -4193,6 +4193,14 @@ html:not([data-pointer]) .ac-row:focus-visible {
     opacity: 0.35;
   }
 }
+/* Steps under a square (`Steps centered`): the words centre under the bars and may run wider before they wrap. */
+.ac-steps-block--centered > .ac-eyebrow {
+  align-self: center;
+  width: max-content;
+  max-width: min(440px, 80vw);
+  text-align: center;
+  text-wrap: balance;
+}
 .ac-eyebrow {
   font-size: 12px;
   line-height: 16px;
