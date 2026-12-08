@@ -193,7 +193,8 @@ export function github(fetch: Fetch, env: Env, suite: Suite = WEB) {
       req("POST", `/repos/${repo}/statuses/${sha}`, {
         context,
         state: s.state,
-        description: s.description,
+        // GitHub refuses the whole status when its description passes 140 characters.
+        description: s.description.length > 140 ? `${s.description.slice(0, 139)}…` : s.description,
         ...(url ? { target_url: url } : {}),
       }),
     /** Edits the comment, or writes it when `create`. */

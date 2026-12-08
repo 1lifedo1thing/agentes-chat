@@ -918,6 +918,29 @@ describe("a pull request's run, from main's code", () => {
     }
   });
 
+  test("a status past the 140 characters GitHub takes is cut there; the comment keeps every word", async () => {
+    const { fetch, calls } = fakeFetch({
+      ...HELD,
+      "POST /api/ci/runs": () => new Response("down", { status: 502 }),
+      ...github(),
+    });
+    const stories = (n: number) => Array.from({ length: n }, (_, i) => ({ story: `kit-s--n${i}`, mode: "light-1280" }));
+    const many: Diff = {
+      ...diff,
+      changed: stories(12).map((s) => ({ ...s, before: "a0", after: "aa" })),
+      added: stories(2).map((s) => ({ ...s, after: "cc" })),
+      errors: [{ story: "kit-e--n", mode: "light-1280", message: "the app closed" }],
+      sample: { only: stories(12), newContent: [], mainContent: [], mixed: [] },
+    };
+    const said =
+      "12 changed. The review site did not take this run: run Catalog again (all jobs). (12 stories only show new sample content, 2 added, 1 broken)";
+    await fromMain({ ...run, diff: many, pr: pull("Pictures: none") }, { ...SITE, ...GH }, fetch, () => {}, RUN);
+    const described = statuses(calls).map((s) => (s as { description: string }).description);
+    expect(described).toEqual([`${said.slice(0, 139)}…`, `${said.slice(0, 139)}…`]);
+    const post = calls.find((c) => c.method === "POST" && c.url.includes("/comments"))?.body as { body: string };
+    expect(post.body).toContain(`**Pictures:** ${said}`);
+  });
+
   test("an answer that stops before its end is no answer: both statuses wait, and no failure", async () => {
     const stalled = new ReadableStream({ start: (c) => c.error(new DOMException("timed out", "TimeoutError")) });
     const { fetch, calls } = fakeFetch({ "POST /api/ci/blobs/missing": () => new Response(stalled), ...github() });

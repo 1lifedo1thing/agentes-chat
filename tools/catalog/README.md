@@ -323,6 +323,11 @@ Catalog's own jobs):
 - It ends on an error message: a call to GitHub failed, or the newest commit has no check yet, right after a push. Start
   it again.
 
+One pending line never ends it: `Pictures` saying "The review site did not take this run: run Catalog again (all
+jobs).". The site was down, refused the run or lacked its pictures, so nobody will answer it. Look at the watch's output
+now and then, not only at its end; on that line re-run the Catalog run (`gh run rerun <run id>` re-runs all of its
+jobs) and watch again. If it says so again, tell a maintainer.
+
 It ends when nothing on the newest commit is pending any more, commit statuses included, or when one check failed
 (`--fail-fast`: without it a red test is told only after the person's answer). A comment does not end it, nor does a
 push, unless a look comes before the new commit has a check (the error above): each look reads the newest commit.
@@ -355,8 +360,9 @@ site only when it holds every picture the run relies on: otherwise the site keep
 says so, and a later run sends them. Main's run also sends the built catalog there, packed as one body
 (`scripts/catalog/pack.ts`) in a step of its own, and a catalog that does not arrive is a warning in the run, never a
 failure. A pull request whose change needs a person's look and whose run the site did not take, for any reason, waits:
-its check stays pending and says to run the Catalog workflow again, all of its jobs. A site that is down never fails a
-run; a refused token does. Forks get the summary, the status and comment with names only, and the sealed pictures.
+its check stays pending and says to run the Catalog workflow again, all of its jobs (see "While a person looks"). A
+site that is down never fails a run; a refused token does. Forks get the summary, the status and comment with names
+only, and the sealed pictures.
 
 ### An unstable picture's two takes
 
