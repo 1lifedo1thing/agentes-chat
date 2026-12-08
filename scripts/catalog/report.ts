@@ -174,9 +174,11 @@ export class HttpError extends Error {
 
 async function call(fetch: Fetch, url: string, init: RequestInit) {
   const r = await fetch(url, init);
-  if (!r.ok)
-    throw new HttpError(r.status, `${init.method ?? "GET"} ${url}: ${r.status} ${(await r.text()).slice(0, 300)}`);
-  const text = await r.text();
+  // An answer that stops before its end is no answer, as from a site that never answers.
+  const text = await r.text().catch((e) => {
+    throw new HttpError(0, `${init.method ?? "GET"} ${url}: no answer (${e})`);
+  });
+  if (!r.ok) throw new HttpError(r.status, `${init.method ?? "GET"} ${url}: ${r.status} ${text.slice(0, 300)}`);
   return text ? JSON.parse(text) : null;
 }
 
@@ -424,8 +426,10 @@ export async function report(
     if (!service) return log("Pictures: PICTURES_URL is not set, so the catalog stays in CI.");
     const { body, list, sha256 } = packCatalog(input.catalog);
     const said = new URLSearchParams({ order: env.GITHUB_RUN_ID ?? "", list: String(list), sha256 });
-    await service.bytes(`/api/ci/catalog/${input.manifest.commit}?${said}`, body, "application/octet-stream");
-    return log(`Pictures: the catalog sent (${(body.length / 1e6).toFixed(1)} MB).`);
+    const path = `/api/ci/catalog/${input.manifest.commit}?${said}`;
+    const { stored } = ((await service.bytes(path, body, "application/octet-stream")) ?? {}) as { stored?: boolean };
+    const had = stored === false ? "; the review site already has this run's or a newer one" : "";
+    return log(`Pictures: the catalog sent (${(body.length / 1e6).toFixed(1)} MB)${had}.`);
   }
 
   if (input.part === "blobs") {
@@ -485,7 +489,7 @@ export type PullInput = {
  * A pull request's run: posted to the review service when it is configured (not a fork's, whose run sent no picture)
  * and holds every picture the post relies on, and the service's state then words the status; then the statuses
  * (`contexts`) on the pull request's head and, when the author opted in, the comment. `link` is where a status points
- * when the service gives no page. Returns the status.
+ * when the service gives no page. Returns the status, or throws the service's refusal once the statuses are written.
  */
 export async function reportPull(
   { pr, manifest, diff, kit, run, suite = WEB, pictures = null, names: given }: PullInput,
@@ -497,9 +501,10 @@ export async function reportPull(
 ) {
   const repo = pr.base.repo.full_name;
   const fork = isFork(pr);
-  const { say, down } = sayer(env, log);
+  const { say } = sayer(env, log);
   let state: Parameters<typeof statusOf>[0] = diff.state;
   let url: string | null = null;
+  let refused: unknown = null;
   // A run that compared nothing is not one to review.
   if (env.PICTURES_URL && env.PICTURES_TOKEN && !fork && diff.state !== "not_compared") {
     const service = site(fetch, env, wait);
@@ -521,16 +526,22 @@ export async function reportPull(
         log(`Pictures: ${state}, ${url}${blobs ? ` (${blobs.sent} pictures sent)` : ""}`);
       }
     } catch (e) {
-      down(e);
+      if (siteDown(e)) say(downLine(e));
+      else refused = e;
     }
   }
 
   const status = statusOfDiff(diff, state);
+  // A refused request fails the job only once the statuses are written: a run that needs a look keeps its wait.
+  const done = () => {
+    if (refused) throw refused;
+    return status;
+  };
   const opted = optedIn(env, pr.body);
   const names = !env.GITHUB_TOKEN ? [] : (given ?? (opted ? [suite.context] : []));
   if (!names.length) {
     log("Pictures: no status or comment on this pull request (its author didn't opt in); see the job summary.");
-    return status;
+    return done();
   }
   const data: CommentData = {
     commit: pr.head.sha,
@@ -555,14 +566,14 @@ export async function reportPull(
     // A token that may only read: the job summary still has it all. A rate limit is a 403 too, and fails the job.
     if (e instanceof HttpError && e.status === 403 && !/rate limit/i.test(e.message)) {
       log("Pictures: GitHub refused the status and comment (403).");
-      return status;
+      return done();
     }
     throw e;
   }
   log(
     `Pictures: "${status.description}" (${status.state}) as ${names.join(" and ")} on ${pr.head.sha.slice(0, 7)}${opted ? ", and the comment" : ": the author didn't opt in to the comment"}.`,
   );
-  return status;
+  return done();
 }
 
 if (import.meta.main) {

@@ -349,7 +349,13 @@ describe("report", () => {
       gunzipSync(body.slice(start + at, start + at + length)).toString(),
     ]);
     expect(Object.fromEntries(unpacked)).toEqual(files);
-    expect(lines).toEqual(["Pictures: the catalog sent (0.0 MB)."]);
+    // The same run again: sent, and not stored.
+    answers.push(Response.json({ stored: false }));
+    await report(send, { ...SITE, GITHUB_RUN_ID: "41" }, fetch, (l) => lines.push(l));
+    expect(lines).toEqual([
+      "Pictures: the catalog sent (0.0 MB).",
+      "Pictures: the catalog sent (0.0 MB); the review site already has this run's or a newer one.",
+    ]);
   });
 
   test("main's phone run: its pictures, and main's manifest under the suite's name", async () => {
@@ -879,6 +885,27 @@ describe("a pull request's run, from main's code", () => {
       { context: OLD_CONTEXT, ...words },
       { context: "Pictures", ...words },
     ]);
+  });
+
+  test("a site that refuses the run: both statuses still wait, then the refusal fails the job", async () => {
+    for (const status of [400, 401, 403, 413]) {
+      const { fetch, calls } = fakeFetch({
+        "POST /api/ci/blobs/missing": () => new Response("refused", { status }),
+        ...github(),
+      });
+      const sent = fromMain({ ...run, pr: pull("Pictures: none") }, { ...SITE, ...GH }, fetch, () => {}, RUN);
+      await expect(sent).rejects.toThrow(`${status} refused`);
+      expect(statuses(calls).map((s) => (s as { state: string }).state)).toEqual(["pending", "pending"]);
+    }
+  });
+
+  test("an answer that stops before its end is no answer: both statuses wait, and no failure", async () => {
+    const stalled = new ReadableStream({ start: (c) => c.error(new DOMException("timed out", "TimeoutError")) });
+    const { fetch, calls } = fakeFetch({ "POST /api/ci/blobs/missing": () => new Response(stalled), ...github() });
+    const lines: string[] = [];
+    await fromMain({ ...run, pr: pull("Pictures: none") }, { ...SITE, ...GH }, fetch, (l) => lines.push(l), RUN);
+    expect(lines[0]).toContain("the review site is not working (no answer)");
+    expect(statuses(calls).map((s) => (s as { state: string }).state)).toEqual(["pending", "pending"]);
   });
 
   test("the comment keeps the added and broken counts, which a decision's status repeats", async () => {
