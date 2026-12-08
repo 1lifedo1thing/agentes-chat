@@ -228,7 +228,9 @@ window marks any element with `data-whole-window` and is pictured as the window 
 
 A picture has no see-through pixel. On the runner, Chrome leaves about 170 undrawn on some screens whose main column
 scrolls, at 1280: just outside the work sheet's right-hand rounded corners, which a desktop browser draws. They take
-the colour the page has there (`overPage` in `capture.ts`).
+the colour the page has there (`overPage` in `capture.ts`), read from the story's own page where the picture is most
+see-through. Inside an email's frame, or below the window in a picture taller than it, the page answers with its body's
+colour (or white) instead of what is drawn there; no picture has see-through pixels there today.
 
 `scripts/catalog/compare.ts` compares the hashes with main's run for the commit the pull request sits on
 (`scripts/catalog/base.ts` finds it), and the summary names that commit ("Compared with main at `<sha>`"). A run that
