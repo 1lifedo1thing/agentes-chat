@@ -13947,6 +13947,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "kein Kanal",
+    "sentIn": "{{name}} in <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Versionen schließen",
     "download": "Herunterladen",
     "downloadCsv": "CSV herunterladen",
     "downloadPdf": "PDF herunterladen",
@@ -17039,6 +17042,16 @@
         "video_other": "{{count}} Kommentare im Video",
         "pdf_one": "{{count}} Kommentar im PDF",
         "pdf_other": "{{count}} Kommentare im PDF"
+      },
+      "empty": {
+        "title": "Noch keine Kommentare",
+        "text": "Kommentier die Datei oder ruf einen Agenten mit @.",
+        "ask": {
+          "image": "Kommentier das Bild oder ruf {{names}} mit @, um es zu prüfen.",
+          "video": "Kommentier das Video oder ruf {{names}} mit @, um es zu prüfen.",
+          "pdf": "Kommentier das PDF oder ruf {{names}} mit @, um es zu prüfen."
+        },
+        "another": "einen anderen Agenten"
       },
       "write": {
         "image": "Schreib über das Bild…",

@@ -14917,6 +14917,10 @@ export const en = {
     subtitle: "{{kind}} · {{name}} · {{where}} · {{when}}",
     subtitleSize: "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     noChannel: "no channel",
+    /** The viewer's line under the name: who sent the file and where (a way back to the message). */
+    sentIn: "{{name}} in <where>{{where}}</where>",
+    versionShort: "v{{version}}",
+    closeVersions: "Close versions",
     download: "Download",
     downloadCsv: "Download CSV",
     downloadPdf: "Download PDF",
@@ -17891,6 +17895,17 @@ export const en = {
         video_other: "{{count}} comments on the video",
         pdf_one: "{{count}} comment on the PDF",
         pdf_other: "{{count}} comments on the PDF",
+      },
+      /** The comments' column before the file has any: who can be called (`names`, "Ada, Atlas, or another agent"). */
+      empty: {
+        title: "No comments yet",
+        text: "Comment on the file or call an agent with @.",
+        ask: {
+          image: "Comment on the image or call {{names}} with @ to review it.",
+          video: "Comment on the video or call {{names}} with @ to review it.",
+          pdf: "Comment on the PDF or call {{names}} with @ to review it.",
+        },
+        another: "another agent",
       },
       /** The phone's composer in a picture's, a video's or a PDF's conversation: one line. */
       write: {

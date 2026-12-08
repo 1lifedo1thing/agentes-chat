@@ -2048,8 +2048,15 @@ html:not([data-pointer]) .artifact-tile__open:focus-visible {
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
 }
-.artifact-viewer__versions h3 {
+/* "Versões" and its ×: the column opens from the name's menu and closes here. */
+.artifact-viewer__vtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin: 0 0 8px;
+}
+.artifact-viewer__versions h3 {
+  margin: 0;
 }
 .artifact-viewer__versions ol {
   list-style: none;
@@ -7634,11 +7641,112 @@ html:not([data-pointer]) .run-continue:focus-visible {
     padding: 0 16px 12px;
   }
 }
-/* Artifact viewer header: the title (wraps at the dialog's width) with its meta; Baixar ▾, Compartilhar, Copiar texto,
-   Enviar nova versão, Editar, … and × on the bar. On a phone the actions are their icons alone: with their words the
-   title's column shrank until a file's name wrapped letter by letter. */
+/* The viewer's head (ADR 0208), a conversation's: the kind's mark (36, in its colour) where a channel has its # and a
+   DM its face; the file's name, which opens its menu as a channel's name does; who sent it, where and when under it.
+   On the right only the comments and Baixar, then ×, on the dialog's padding line as the mark is on the other side
+   (24 on a wide window: the dialog's round corner never crowds them). */
+.ac-details.artifact-sheet > .ac-details__head {
+  padding-top: var(--space-4);
+}
+.artifact-sheet .ac-details__bar,
+.artifact-sheet .ac-details__lead {
+  align-items: center;
+}
+.artifact-sheet .ac-details__heading:has(> .ac-details__icon) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.artifact-sheet .ac-details__heading > .ac-details__icon {
+  float: none;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+.artifact-sheet .ac-details__heading:has(> .ac-details__icon) > .ac-details__titles {
+  display: flex;
+}
+.artifact-sheet .ac-details__heading:has(> .ac-details__icon) > .ac-details__titles > .ac-details__subtitle {
+  margin-top: 0;
+}
+.artifact-sheet .ac-details__title {
+  display: flex;
+  min-width: 0;
+  font-size: var(--text-lg);
+  line-height: 24px;
+}
+/* The name: its menu's button, the plate only on hover and while the menu is open; the words keep their place. A long
+   name wraps whole (never cut), its ▾ on the first line. */
+.artifact-sheet__name {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.artifact-sheet__name:hover,
+.artifact-sheet__name[data-state="open"] {
+  background: var(--plate);
+}
+html:not([data-pointer]) .artifact-sheet__name:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* Centred on the name's 24 line. */
+.artifact-sheet__name > .ac-icon {
+  flex: none;
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+}
 .artifact-sheet__title {
   display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* "Ana Souza em #design · 4 dez · 1,2 MB" after the sender's face (18, the line's height: it stands on the first line);
+   a narrow head breaks the line between facts. */
+.artifact-sheet__by {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.artifact-sheet__by > .ac-avatar {
+  flex: none;
+}
+.artifact-sheet__byline {
+  min-width: 0;
+}
+/* Where it was posted: a way back to the message, the line's words in a darker ink. */
+.artifact-sheet__where {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink2);
+  cursor: pointer;
+}
+.artifact-sheet__where:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html:not([data-pointer]) .artifact-sheet__where:focus-visible {
+  outline: none;
+  border-radius: 2px;
+  box-shadow: var(--focus-ring);
 }
 /* Narrow: the bar's buttons are their icons (named by their titles), so the title keeps the width. */
 @media (max-width: 720px) {
@@ -7896,6 +8004,38 @@ html:not([data-pointer]) .sky-welcome__close:focus-visible {
   justify-content: center;
   padding: var(--space-6) 0;
 }
+/* In the viewer's frame, the window's height: in its middle, on a card the file's size. */
+.ac-details.artifact-sheet .ac-details__body > .artifact-viewer,
+.artifact-sheet .artifact-viewer__main > .file-view {
+  flex: 1 1 auto;
+}
+.artifact-viewer__main > .file-view--audio {
+  align-items: center;
+}
+.artifact-viewer__main > .file-view--audio .ac-voice {
+  flex: none;
+  width: 100%;
+  max-width: 640px;
+}
+.artifact-viewer__main > .file-view--audio .ac-voice__card {
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: 20px 20px 20px 4px;
+}
+.artifact-viewer__main > .file-view--audio .ac-voice__bar {
+  gap: var(--space-4);
+}
+.artifact-viewer__main > .file-view--audio .ac-voice__play {
+  width: 44px;
+  height: 44px;
+}
+.artifact-viewer__main > .file-view--audio .ac-voice__wave {
+  height: 64px;
+}
+/* A code or text file in the viewer: the chat's code card at the frame's height, its lines whole (the body scrolls). */
+.artifact-viewer__main .code-card__code {
+  max-height: none;
+}
 .file-view--audio .ac-voice {
   flex: 1;
   max-width: 560px;
@@ -7920,12 +8060,18 @@ html:not([data-pointer]) .sky-welcome__close:focus-visible {
    picture's stage taking all of it (the zoom bar floats over the stage). Phones keep the full-screen sheet. */
 @media (min-width: 641px) {
   .ac-details.artifact-sheet--image {
-    --details-pad: 16px;
+    --details-pad: var(--space-6);
+    --bleed: var(--space-4);
     width: calc(100% - 32px);
     height: calc(100vh - 32px - var(--window-top));
     /* biome-ignore lint/suspicious/noDuplicateProperties: dvh with a vh fallback for older browsers */
     height: calc(100dvh - 32px - var(--window-top));
     max-height: none;
+  }
+  /* The file keeps the window's room: 16 around it, under the head's 24. */
+  .ac-details.artifact-sheet--image .ac-details__body {
+    padding-inline: var(--space-4);
+    padding-bottom: var(--space-4);
   }
 }
 .ac-details__body > .artifact-viewer--image {
@@ -8100,23 +8246,58 @@ html:not([data-pointer]) .izoom__stage:focus-visible {
 .izoom:not(:has(.izoom__img[data-ready])) .izoom__bar {
   visibility: hidden;
 }
-/* Moving through a message's pictures: square buttons on the stage's sides, halfway down, raised like the zoom bar so
-   they read on any picture, and "2 de 4" in the head before Baixar. */
+/* Moving through a message's pictures: the arrows' glyphs in the margins beside the picture, halfway down (no plate:
+   the picture never runs under them), and "2 de 4" under it. */
 .artifact-viewer--image .artifact-viewer__main {
   position: relative;
+}
+/* A 48 lane each side for an arrow (its 36 and the air around it). */
+.artifact-viewer--image .artifact-viewer__main:has(> .artifact-nav) > .file-view--image {
+  margin-inline: var(--control-h-lg);
 }
 .artifact-nav {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: calc(50% - 16px);
   translate: 0 -50%;
-  box-shadow: var(--e2);
+}
+.artifact-nav.ac-btn {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-muted);
+}
+.artifact-nav.ac-btn:hover {
+  background: var(--plate);
+  color: var(--ink);
 }
 .artifact-nav--prev {
-  left: 12px;
+  left: 0;
 }
 .artifact-nav--next {
-  right: 12px;
+  right: 0;
+}
+.artifact-viewer__place {
+  flex: none;
+  align-self: center;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+/* The picture on the frame's own surface, in the chat tile's shape (rounded, the bottom-left corner cut) under a
+   hairline, its corners a steady size on screen at any zoom (`--izoom-k`, the picture's scale). */
+.artifact-sheet .izoom__stage {
+  border-radius: 0;
+  background: transparent;
+}
+.artifact-sheet .izoom__img {
+  --tile-r: calc(12px / var(--izoom-k, 1));
+  border-radius: var(--tile-r) var(--tile-r) var(--tile-r) calc(4px / var(--izoom-k, 1));
+}
+/* The hairline inside the picture's edge: a picture as wide as the stage keeps it on every side. */
+.artifact-sheet .izoom__overlay {
+  border-radius: 12px 12px 12px 4px;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .artifact-sheet__place {
   font-size: 13px;
@@ -8143,6 +8324,43 @@ html:not([data-pointer]) .izoom__stage:focus-visible {
     opacity: 0;
     translate: -32px 0;
   }
+}
+/* A file with nothing to draw: its own card in the viewer's middle (`NoPreview`). */
+.file-none {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+.file-none__card {
+  width: min(340px, 100%);
+  box-sizing: border-box;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  border-radius: 20px 20px 20px 4px;
+  text-align: center;
+}
+.file-none__card > .ac-kindmark {
+  margin: 0 auto var(--space-4);
+}
+.file-none__name {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.file-none__meta {
+  margin: var(--space-1) 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+}
+.file-none__why {
+  margin: var(--space-4) 0 var(--space-4);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+  text-wrap: balance;
 }
 .file-view__pdf {
   width: 100%;

@@ -13366,6 +13366,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "チャンネルなし",
+    "sentIn": "{{name}} · <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "バージョンを閉じる",
     "download": "ダウンロード",
     "downloadCsv": "CSVをダウンロード",
     "downloadPdf": "PDFをダウンロード",
@@ -16393,6 +16396,16 @@
         "image_other": "画像のコメント{{count}}件",
         "video_other": "動画のコメント{{count}}件",
         "pdf_other": "PDFのコメント{{count}}件"
+      },
+      "empty": {
+        "title": "まだコメントはありません",
+        "text": "ファイルにコメントするか、@でエージェントを呼びましょう。",
+        "ask": {
+          "image": "画像にコメントするか、{{names}}を@で呼んでレビューを頼みましょう。",
+          "video": "動画にコメントするか、{{names}}を@で呼んでレビューを頼みましょう。",
+          "pdf": "PDFにコメントするか、{{names}}を@で呼んでレビューを頼みましょう。"
+        },
+        "another": "ほかのエージェント"
       },
       "write": {
         "image": "画像について書く…",
