@@ -2867,8 +2867,6 @@
   "channel": {
     "teamStalled": "팀 작업 중단",
     "settingsNav": {
-      "label": "채널 설정",
-      "overview": "개요",
       "permissions": "권한",
       "members": "멤버"
     },
@@ -2922,11 +2920,10 @@
     },
     "header": {
       "pins": "고정된 메시지",
-      "showMembers": "멤버 보기",
-      "hideMembers": "멤버 숨기기",
+      "showDetails": "세부 정보 보기",
+      "hideDetails": "세부 정보 숨기기",
       "more": "옵션 더보기"
     },
-    "membersButton_other": "채널 멤버({{count}})",
     "membersAgents": "에이전트",
     "you": "나",
     "agentState": {
@@ -2999,7 +2996,6 @@
     "topicPlaceholder": "어떤 채널인가요?",
     "noTopic": "설명 없음",
     "nameLabel": "이름",
-    "nameHelp": "모두에게 바뀌어요. 예전 링크도 계속 작동해요.",
     "replyInThreads": "에이전트가 스레드에서 답장",
     "agentsReply": "에이전트 답장 위치",
     "replyWhere": {
@@ -3007,10 +3003,9 @@
       "thread": "스레드에서"
     },
     "replyInChannel": "에이전트가 채널에서 답장",
-    "replyInThreadsHelp": "채널에서 부른 에이전트는 그 메시지 아래 스레드에서 답하고, 채널에는 그 스레드가 한 줄로 보여요. 이미 진행 중인 작업은 그대로예요.",
+    "agentsReplySub": "스레드에서는 답장이 메시지 아래에 달리고, 채널에는 한 줄만 보여요.",
     "nameTaken": "#{{name}}이(가) 이미 있어요.",
     "nameTakenPersonal": "“{{name}}”(이)라는 그룹 대화가 이미 있어요.",
-    "generalName": "#general은 이름을 바꿀 수 없어요.",
     "duplicate": "채널 복제",
     "duplicated": "같은 설정으로 #{{channel}}을(를) 만들었어요.",
     "duplicatedPersonal": "같은 설정으로 “{{channel}}”을(를) 만들었어요.",
@@ -3040,7 +3035,7 @@
     "deleteOrArchive": "대화를 남기려면 삭제 대신 채널을 보관하세요.",
     "deleteTypeName": "확인하려면 {{channel}} 입력",
     "deleteDone": "#{{channel}} 채널을 삭제했어요.",
-    "detailsSub": "{{category}} · {{visibility}}",
+    "memberCount_other": "멤버 {{count}}명",
     "visibilityPublic": "공개",
     "visibilityPrivate": "비공개",
     "actions": "{{name}}의 메시지 작업",
@@ -21297,7 +21292,8 @@
     "seeAllFiles": "모두 보기",
     "filesEmpty": "이 대화의 파일이 여기에 표시돼요.",
     "you": "나",
-    "resize": "열 너비"
+    "resize": "열 너비",
+    "seeAllThreads": "모두 보기"
   },
   "cliTools": {
     "read": "읽기",

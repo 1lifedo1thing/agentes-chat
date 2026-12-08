@@ -2867,8 +2867,6 @@
   "channel": {
     "teamStalled": "チームが停止中",
     "settingsNav": {
-      "label": "チャンネル設定",
-      "overview": "概要",
       "permissions": "権限",
       "members": "メンバー"
     },
@@ -2922,11 +2920,10 @@
     },
     "header": {
       "pins": "ピン留めしたメッセージ",
-      "showMembers": "メンバーを表示",
-      "hideMembers": "メンバーを隠す",
+      "showDetails": "詳細を表示",
+      "hideDetails": "詳細を隠す",
       "more": "その他のオプション"
     },
-    "membersButton_other": "チャンネルのメンバー（{{count}}）",
     "membersAgents": "エージェント",
     "you": "あなた",
     "agentState": {
@@ -2999,7 +2996,6 @@
     "topicPlaceholder": "このチャンネルは何についてのものですか？",
     "noTopic": "説明なし",
     "nameLabel": "名前",
-    "nameHelp": "全員に対して変更されます。古いリンクも引き続き使えます。",
     "replyInThreads": "エージェントはスレッドで返信",
     "agentsReply": "エージェントの返信先",
     "replyWhere": {
@@ -3007,10 +3003,9 @@
       "thread": "スレッド内"
     },
     "replyInChannel": "エージェントはチャンネルで返信",
-    "replyInThreadsHelp": "チャンネルで呼ばれたエージェントは、そのメッセージの下のスレッドで答え、チャンネルにはそのスレッドが1行で表示されます。進行中の作業はそのままです。",
+    "agentsReplySub": "スレッドでは、返信がメッセージの下に入り、チャンネルには1行だけ表示されます。",
     "nameTaken": "#{{name}}はすでにあります。",
     "nameTakenPersonal": "「{{name}}」というグループ会話はすでにあります。",
-    "generalName": "#generalの名前は変更できません。",
     "duplicate": "チャンネルを複製",
     "duplicated": "同じ設定で #{{channel}} を作成しました。",
     "duplicatedPersonal": "同じ設定で「{{channel}}」を作成しました。",
@@ -3040,7 +3035,7 @@
     "deleteOrArchive": "会話を残したい場合は、削除せずにアーカイブしてください。",
     "deleteTypeName": "確認のため {{channel}} と入力してください",
     "deleteDone": "#{{channel}} を削除しました。",
-    "detailsSub": "{{category}} · {{visibility}}",
+    "memberCount_other": "メンバー{{count}}人",
     "visibilityPublic": "公開",
     "visibilityPrivate": "非公開",
     "actions": "{{name}}のメッセージの操作",
@@ -21305,7 +21300,8 @@
     "seeAllFiles": "すべて見る",
     "filesEmpty": "この会話のファイルがここに表示されます。",
     "you": "あなた",
-    "resize": "列の幅"
+    "resize": "列の幅",
+    "seeAllThreads": "すべて見る"
   },
   "cliTools": {
     "read": "読み取り",

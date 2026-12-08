@@ -3221,8 +3221,6 @@
   "channel": {
     "teamStalled": "Zespół stoi",
     "settingsNav": {
-      "label": "Ustawienia kanału",
-      "overview": "Przegląd",
       "permissions": "Uprawnienia",
       "members": "Członkowie"
     },
@@ -3279,14 +3277,10 @@
     },
     "header": {
       "pins": "Przypięte wiadomości",
-      "showMembers": "Pokaż członków",
-      "hideMembers": "Ukryj członków",
+      "showDetails": "Pokaż szczegóły",
+      "hideDetails": "Ukryj szczegóły",
       "more": "Więcej opcji"
     },
-    "membersButton_one": "Członkowie kanału ({{count}})",
-    "membersButton_few": "Członkowie kanału ({{count}})",
-    "membersButton_many": "Członkowie kanału ({{count}})",
-    "membersButton_other": "Członkowie kanału ({{count}})",
     "membersAgents": "Agenci",
     "you": "ty",
     "agentState": {
@@ -3359,7 +3353,6 @@
     "topicPlaceholder": "O czym jest ten kanał?",
     "noTopic": "Brak opisu",
     "nameLabel": "Nazwa",
-    "nameHelp": "Zmienia się dla wszystkich. Stare linki nadal działają.",
     "replyInThreads": "Agenci odpowiadają w wątkach",
     "agentsReply": "Agenci odpowiadają",
     "replyWhere": {
@@ -3367,10 +3360,9 @@
       "thread": "W wątku"
     },
     "replyInChannel": "Agenci odpowiadają na kanale",
-    "replyInThreadsHelp": "Agent wywołany na kanale odpowiada w wątku pod tą wiadomością, a kanał pokazuje dla wątku jedną linię. Praca, która już trwa, zostaje tam, gdzie jest.",
+    "agentsReplySub": "W wątku odpowiedź trafia pod wiadomość, a kanał pokazuje tylko jedną linię.",
     "nameTaken": "Kanał #{{name}} już istnieje.",
     "nameTakenPersonal": "Rozmowa grupowa o nazwie „{{name}}” już istnieje.",
-    "generalName": "#general zachowuje swoją nazwę.",
     "duplicate": "Duplikuj kanał",
     "duplicated": "Utworzono #{{channel}} z tymi samymi ustawieniami.",
     "duplicatedPersonal": "Utworzono „{{channel}}” z tymi samymi ustawieniami.",
@@ -3406,7 +3398,10 @@
     "deleteOrArchive": "Aby zachować rozmowę, zarchiwizuj kanał zamiast go usuwać.",
     "deleteTypeName": "Wpisz {{channel}}, aby potwierdzić",
     "deleteDone": "Kanał #{{channel}} został usunięty.",
-    "detailsSub": "{{category}} · {{visibility}}",
+    "memberCount_one": "{{count}} członek",
+    "memberCount_few": "{{count}} członków",
+    "memberCount_many": "{{count}} członków",
+    "memberCount_other": "{{count}} członków",
     "visibilityPublic": "Publiczny",
     "visibilityPrivate": "Prywatny",
     "actions": "Akcje wiadomości od: {{name}}",
@@ -23385,7 +23380,8 @@
     "seeAllFiles": "Zobacz wszystkie",
     "filesEmpty": "Pliki z tej rozmowy pojawią się tutaj.",
     "you": "Ty",
-    "resize": "Szerokość kolumny"
+    "resize": "Szerokość kolumny",
+    "seeAllThreads": "Zobacz wszystkie"
   },
   "cliTools": {
     "read": "Przeczytano",
