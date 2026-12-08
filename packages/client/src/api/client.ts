@@ -8,6 +8,7 @@ import type { OnboardingStepId } from "../lib/onboarding";
 import type { LegacyPrefsPatch, LodiPrefs, LodiPrefsPatch } from "../lib/right-hand-prefs";
 import type { Seat } from "../lib/seat";
 import type { ServerRelease } from "../lib/server-release";
+import type { SurfaceView, ViewBoard, ViewScreen, ViewTask } from "../lib/surface-view";
 import type { TeamWeekAct } from "../lib/team-week";
 import type { UnreadThreads } from "../lib/unread";
 import type { Wallpaper } from "../lib/wallpaper";
@@ -597,6 +598,23 @@ export interface ApiClient {
      */
     undoEmailChange(token: string): Promise<{ email: string }>;
   };
+  /**
+   * A page opened from a link in an outside chat (ADR 0187 §12). No sign-in: `open` trades the link's token, once,
+   * for the `session` every other call carries. `view.gone` (404) once the link or the page ran out, or its person
+   * lost what it shows; `view.opened` (409) for a link traded before; `view.not_allowed` (403) for another view's read.
+   */
+  views: {
+    open(token: string): Promise<{ session: string; view: SurfaceView }>;
+    me(session: string): Promise<SurfaceView>;
+    board(session: string): Promise<ViewBoard>;
+    /** A task's page reads its own task; a board's page any task its person sees. */
+    task(session: string, taskId: string): Promise<ViewTask>;
+    screen(session: string): Promise<ViewScreen>;
+    /** Takes control of the screen, by the app's rule of who may: the page then closes sooner (`view`). */
+    takeover(session: string): Promise<{ handoff: BrowserHandoff; view: SurfaceView }>;
+    /** Hands the screen back; `handoff` null when the person held none. */
+    done(session: string): Promise<{ handoff: BrowserHandoff | null }>;
+  };
   /** Linking an outside chat surface to my account (ADR 0187). Per person, not per organization. */
   surfaces: {
     /** The surface, whether I may link it, and my links; the "off" shape when the server bridges none. */
@@ -608,11 +626,11 @@ export interface ApiClient {
     mintCode(orgId: string): Promise<SurfaceLinkCode>;
     /**
      * The pending link's sender is me. An `asked` link takes `digits`, the two the surface's chat shows: wrong ones end
-     * the request (`surface.digits_wrong`, 403). `surface.link_gone` (404), `surface.taken`, `surface.digits_needed`
-     * and the workspace's refusals (409).
+     * the request (`surface.digits_wrong`, 403). `surface.link_gone` (404), `surface.accounts_full` (the sender is
+     * linked to as many accounts as it can be), `surface.digits_needed` and the workspace's refusals (409).
      */
     confirm(linkId: string, digits?: string): Promise<SurfaceLink>;
-    /** Cancels a pending link or unlinks an active one. `surface.link_gone` (404). */
+    /** Cancels a pending link or unlinks an active one, mine only. `surface.link_gone` (404). */
     remove(linkId: string): Promise<void>;
     /**
      * The workspace my active link answers in: one of mine whose assistant may talk to me. The link stays as it is.

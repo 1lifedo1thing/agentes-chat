@@ -2885,6 +2885,39 @@
     "passwordNudge": "Żeby logować się tam później e-mailem, <a>dodaj hasło</a>."
   },
   "surface": {
+    "view": {
+      "title": {
+        "screen": "Ekran agenta {{name}}",
+        "board": "Zadania"
+      },
+      "closes": "Zamknie się o {{time}}",
+      "opening": "Otwieranie strony",
+      "gone": {
+        "title": "Ten link wygasł",
+        "lead": "Link otwiera się raz, w ciągu 10 minut. Poproś o nowy na czacie."
+      },
+      "opened": {
+        "title": "Ten link został już otwarty",
+        "lead": "Link otwiera się tylko raz. Poproś o nowy na czacie."
+      },
+      "closed": {
+        "title": "Ta strona została zamknięta",
+        "lead": "Poproś o nowy link w {{surface}}."
+      },
+      "failed": {
+        "title": "Ta strona się nie wczytała"
+      },
+      "board": {
+        "empty": "Nie ma tu jeszcze zadań."
+      },
+      "task": {
+        "all": "Wszystkie zadania"
+      },
+      "screen": {
+        "hint": "Przeciągnij, aby przesunąć. Dotknij, aby kliknąć. Przytrzymaj, aby przeciągnąć. Dwa palce, aby przewinąć.",
+        "pasteFailed": "Nie udało się odczytać skopiowanej treści. Wklej ją w polu."
+      }
+    },
     "link": {
       "consent": "{{assistant}} od agentes.chat może pisać do ciebie na {{surface}} w sprawie twoich przestrzeni roboczych i dzwonić tylko wtedy, gdy coś jest pilne i na to pozwolisz. Napisz stop, aby to wyłączyć.",
       "title": "Rozmawiaj z {{assistant}} w {{surface}}",
@@ -2902,6 +2935,7 @@
       "onlyYou": "Połącz tylko, jeśli to ty.",
       "askedBy": "Ten nadawca poprosił o połączenie twojego konta",
       "onlyIfAsked": "Połącz tylko, jeśli to ty i ta prośba przed chwilą wyszła od ciebie w {{surface}}.",
+      "shared": "Ten nadawca jest już połączony z innym kontem. Oba pozostają połączone, a w {{surface}} wybierasz, z którym rozmawiasz.",
       "digits": "Dwie cyfry z czatu",
       "digitsHint": "Wpisz dwie cyfry, które pokazuje ci {{surface}}. Masz jedną próbę.",
       "workspace": "Odpowiada w {{workspace}}",
@@ -2920,6 +2954,7 @@
       "unlink": "Rozłącz",
       "unlinkTitle": "Rozłączyć {{surface}}?",
       "unlinkText": "{{assistant}} przestanie ci tam odpowiadać. Możesz połączyć ponownie w każdej chwili.",
+      "unlinkTextShared": "{{assistant}} przestanie ci tam odpowiadać dla tego konta. Drugie konto połączone z tym samym nadawcą pozostaje połączone.",
       "unlinked": "{{surface}} rozłączony"
     },
     "workspace": {
@@ -7207,6 +7242,11 @@
           "alsoUses_many": "{{names}} też myślą z kontem {{account}}.",
           "alsoUses_other": "{{names}} też myślą z kontem {{account}}.",
           "alsoSwitch": "Zmień też",
+          "idleToo_one": "{{names}} też nie ma AI.",
+          "idleToo_few": "{{names}} też nie mają AI.",
+          "idleToo_many": "{{names}} też nie mają AI.",
+          "idleToo_other": "{{names}} też nie mają AI.",
+          "idleUse": "Użyj też",
           "signedOut": "Konto {{account}} wylogowało się z {{brand}}. {{name}} nie odpowie, dopóki nie zalogujesz się ponownie albo nie wybierzesz innego konta.",
           "empty": "{{name}} nie ma jeszcze konta AI do myślenia."
         }
@@ -7698,7 +7738,6 @@
       "channels": "Kanały",
       "computer": "Komputer",
       "danger": "Archiwizacja lub usuwanie",
-      "keySafe": "Klucz pozostaje zaszyfrowany na serwerze. Nikt go nie widzi.",
       "spentOf": "wydano w {{month}}, z {{amount}}",
       "spentOfDefault": "wydano w {{month}}, z {{amount}} (domyślny dla przestrzeni roboczej)",
       "used": "budżetu agenta wykorzystano w {{month}}",
@@ -17245,6 +17284,7 @@
       "react": "Zareaguj na wiadomość",
       "send_gif": "Wyślij GIF",
       "send_sticker": "Wyślij naklejkę",
+      "send_view_link": "Wyślij link do strony",
       "start_poll": "Rozpocznij ankietę",
       "show_block": "Pokaż kartę",
       "hand_off": "Przekaż pracę dalej",
@@ -18289,7 +18329,7 @@
       "noAssistant": "Asystent w tej przestrzeni roboczej nie ma ustawionej rozmowy z tobą. Wybierz inną przestrzeń roboczą do połączenia.",
       "noWorkspace": "Nie należysz już do tej przestrzeni roboczej. Wybierz inną przestrzeń roboczą do połączenia.",
       "linkGone": "To połączenie już nie czeka: wygasło po 10 minutach albo zostało anulowane. Utwórz nowy kod, aby zacząć od nowa.",
-      "taken": "Ten nadawca jest połączony z innym kontem agentes.chat. Odłącz go tam, a potem wyślij nowy kod.",
+      "accountsFull": "Ten nadawca jest już połączony z tyloma kontami, z iloma może. Najpierw odłącz jedno z nich, a potem utwórz nowy kod.",
       "undoGone": "Ten link do cofnięcia został już użyty albo wygasł. Odłącz zamiast tego w ustawieniach powiadomień.",
       "codeGone": "Ten kod jest błędny, już użyty albo wygasł po 10 minutach. Utwórz nowy kod i wyślij go ponownie.",
       "digitsWrong": "To nie były właściwe cyfry, więc prośba została anulowana. Poproś ponownie z aplikacji czatu albo utwórz kod tutaj.",
@@ -22167,6 +22207,8 @@
       "issue_work_start": "Zrób proszę zadanie #{{number}}.",
       "issue_taken": "Biorę zadanie #{{number}}.",
       "surfaceUnlinked": "{{surface}} odłączono, bo zmieniła się tożsamość. Połącz ponownie w Ustawieniach, jeśli to Ty.",
+      "surfaceShared": "{{surface}}, z którego piszesz, właśnie połączono też z innym kontem agentes.chat. Twoje połączenie działa jak dotąd. Jeśli to nie Ty, odłącz je w Ustawieniach.",
+      "surfaceRelay": "{{name}} prosi o przekazanie:",
       "surfaceVoiceDropped": "Nie udało mi się zrozumieć tej wiadomości głosowej. Wyślesz ją jeszcze raz albo napiszesz?",
       "done": "Gotowe.",
       "no_reply": "AI zakończyło swoją turę bez napisania odpowiedzi. To, co zmieniło, jest poniżej. Poproś ponownie o odpowiedź.",
@@ -22845,7 +22887,11 @@
         "Tab": "Tab",
         "Enter": "Enter",
         "Backspace": "Usuń",
-        "Escape": "Esc"
+        "Escape": "Esc",
+        "ArrowLeft": "Strzałka w lewo",
+        "ArrowUp": "Strzałka w górę",
+        "ArrowDown": "Strzałka w dół",
+        "ArrowRight": "Strzałka w prawo"
       },
       "doneTitle": "Gotowe.",
       "doneText": "{{name}} sprawdzi, czy zadziałało, i będzie kontynuować. Możesz zamknąć ten ekran.",

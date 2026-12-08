@@ -2699,6 +2699,39 @@
     "passwordNudge": "Orada daha sonra e-postanızla oturum açmak için <a>bir şifre ekleyin</a>."
   },
   "surface": {
+    "view": {
+      "title": {
+        "screen": "{{name}} ekranı",
+        "board": "Görevler"
+      },
+      "closes": "{{time}} saatinde kapanır",
+      "opening": "Sayfa açılıyor",
+      "gone": {
+        "title": "Bu bağlantının süresi doldu",
+        "lead": "Bir bağlantı 10 dakika içinde, bir kez açılır. Sohbette yenisini isteyin."
+      },
+      "opened": {
+        "title": "Bu bağlantı zaten açıldı",
+        "lead": "Bir bağlantı yalnızca bir kez açılır. Sohbette yenisini isteyin."
+      },
+      "closed": {
+        "title": "Bu sayfa kapandı",
+        "lead": "{{surface}} üzerinden yeni bir bağlantı isteyin."
+      },
+      "failed": {
+        "title": "Bu sayfa yüklenmedi"
+      },
+      "board": {
+        "empty": "Burada henüz görev yok."
+      },
+      "task": {
+        "all": "Tüm görevler"
+      },
+      "screen": {
+        "hint": "Taşımak için sürükleyin. Tıklamak için dokunun. Sürüklemek için basılı tutun. Kaydırmak için iki parmak.",
+        "pasteFailed": "Kopyaladığınız okunamadı. Alana yapıştırın."
+      }
+    },
     "link": {
       "consent": "agentes.chat'ten {{assistant}}, çalışma alanlarınız hakkında size {{surface}} üzerinden mesaj gönderebilir ve sizi yalnızca acil bir durum olduğunda ve siz izin verdiğinizde arar. Kapatmak için stop yazın.",
       "title": "{{surface}} üzerinden {{assistant}} ile konuşun",
@@ -2716,6 +2749,7 @@
       "onlyYou": "Yalnızca bu sizseniz bağlayın.",
       "askedBy": "Bu gönderen hesabınızı bağlamak istedi",
       "onlyIfAsked": "Yalnızca bu sizseniz ve bunu az önce {{surface}} üzerinden siz istediyseniz bağlayın.",
+      "shared": "Bu gönderen zaten başka bir hesaba bağlı. İkisi de bağlı kalır ve {{surface}} üzerinde hangisiyle konuşacağınızı siz seçersiniz.",
       "digits": "Sohbetteki iki rakam",
       "digitsHint": "{{surface}} uygulamasının size gösterdiği iki rakamı yazın. Tek deneme hakkınız var.",
       "workspace": "{{workspace}} içinde yanıtlar",
@@ -2734,6 +2768,7 @@
       "unlink": "Bağlantıyı kaldır",
       "unlinkTitle": "{{surface}} bağlantısı kaldırılsın mı?",
       "unlinkText": "{{assistant}} size orada artık yanıt vermez. İstediğiniz zaman yeniden bağlayabilirsiniz.",
+      "unlinkTextShared": "{{assistant}} bu hesap için size orada artık yanıt vermez. Aynı gönderene bağlı diğer hesap bağlı kalır.",
       "unlinked": "{{surface}} bağlantısı kaldırıldı"
     },
     "workspace": {
@@ -6662,6 +6697,9 @@
           "alsoUses_one": "{{names}} da {{account}} ile düşünüyor.",
           "alsoUses_other": "{{names}} da {{account}} ile düşünüyor.",
           "alsoSwitch": "Onları da değiştir",
+          "idleToo_one": "{{names}} için de yapay zeka yok.",
+          "idleToo_other": "{{names}} için de yapay zeka yok.",
+          "idleUse": "Onlar için de kullan",
           "signedOut": "{{account}}, {{brand}} hesabından çıktı. Yeniden giriş yapana ya da başka bir hesap seçene kadar {{name}} yanıt vermeyecek.",
           "empty": "{{name}} için henüz düşünecek bir yapay zekâ hesabı yok."
         }
@@ -7109,7 +7147,6 @@
       "channels": "Kanallar",
       "computer": "Bilgisayar",
       "danger": "Arşivle veya sil",
-      "keySafe": "Anahtar sunucuda şifreli kalır. Kimse göremez.",
       "spentOf": "{{month}} ayında harcanan, toplam {{amount}}",
       "spentOfDefault": "{{month}} ayında harcanan, toplam {{amount}} (çalışma alanı varsayılanı)",
       "used": "{{month}} ayında kullanılan ajan bütçesi",
@@ -16048,6 +16085,7 @@
       "react": "Mesaja tepki ver",
       "send_gif": "GIF gönder",
       "send_sticker": "Çıkartma gönder",
+      "send_view_link": "Sayfa bağlantısı gönder",
       "start_poll": "Anket başlat",
       "show_block": "Kartı göster",
       "hand_off": "İşi devret",
@@ -17016,7 +17054,7 @@
       "noAssistant": "Bu çalışma alanındaki asistan sizinle konuşacak şekilde ayarlı değil. Bağlamak için başka bir çalışma alanı seçin.",
       "noWorkspace": "Artık bu çalışma alanında değilsiniz. Bağlamak için başka bir çalışma alanı seçin.",
       "linkGone": "Bu bağlantı artık beklemiyor: 10 dakika sonra süresi doldu ya da iptal edildi. Yeniden başlamak için yeni bir kod oluşturun.",
-      "taken": "Bu gönderen başka bir agentes.chat hesabına bağlı. Önce oradaki bağlantıyı kaldırın, sonra yeni bir kod gönderin.",
+      "accountsFull": "Bu gönderen bağlanabileceği kadar hesaba zaten bağlı. Önce bunlardan birinin bağlantısını kaldırın, sonra yeni bir kod oluşturun.",
       "undoGone": "Bu geri alma bağlantısı zaten kullanılmış ya da süresi dolmuş. Bunun yerine bildirim ayarlarınızdan bağlantıyı kaldırın.",
       "codeGone": "Bu kod yanlış, kullanılmış ya da 10 dakika sonra süresi dolmuş. Yeni bir kod oluşturup tekrar gönderin.",
       "digitsWrong": "Rakamlar doğru değildi, bu yüzden istek iptal edildi. Sohbet uygulamasından yeniden isteyin ya da burada bir kod oluşturun.",
@@ -20771,6 +20809,8 @@
       "issue_work_start": "Lütfen #{{number}} görevini yap.",
       "issue_taken": "#{{number}} görevini aldım.",
       "surfaceUnlinked": "{{surface}} kimliği değiştiği için ayrıldı. Sensen Ayarlar'dan yeniden bağla.",
+      "surfaceShared": "{{surface}} az önce başka bir agentes.chat hesabına da bağlandı. Senin bağlantın eskisi gibi çalışıyor. Sen değilsen bağlantını Ayarlar'dan kaldır.",
+      "surfaceRelay": "{{name}} sana şunu söylememi istedi:",
       "surfaceVoiceDropped": "O sesli mesajı anlayamadım. Tekrar gönderebilir ya da yazabilir misin?",
       "done": "Bitti.",
       "no_reply": "Yapay zeka yanıt yazmadan sırasını bitirdi. Değiştirdikleri aşağıda. Yanıtını yeniden isteyin.",
@@ -21413,7 +21453,11 @@
         "Tab": "Tab",
         "Enter": "Enter",
         "Backspace": "Sil",
-        "Escape": "Esc"
+        "Escape": "Esc",
+        "ArrowLeft": "Sol ok",
+        "ArrowUp": "Yukarı ok",
+        "ArrowDown": "Aşağı ok",
+        "ArrowRight": "Sağ ok"
       },
       "doneTitle": "Bitti.",
       "doneText": "{{name}} işe yarayıp yaramadığını kontrol edip devam edecek. Bu ekranı kapatabilirsiniz.",
