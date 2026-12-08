@@ -6851,7 +6851,6 @@
       "channels": "チャンネル",
       "computer": "コンピューター",
       "danger": "アーカイブまたは削除",
-      "keySafe": "キーはサーバー上で暗号化されたままです。誰にも見えません。",
       "spentOf": "{{month}}の支出 / {{amount}}",
       "spentOfDefault": "{{month}}の支出 / {{amount}}（ワークスペースのデフォルト）",
       "used": "{{month}}に使用したエージェントの予算",

@@ -6849,7 +6849,6 @@
       "channels": "채널",
       "computer": "컴퓨터",
       "danger": "보관 또는 삭제",
-      "keySafe": "키는 서버에 암호화되어 보관돼요. 아무도 볼 수 없어요.",
       "spentOf": "{{month}} 지출, {{amount}} 중",
       "spentOfDefault": "{{month}} 지출, {{amount}} 중(워크스페이스 기본값)",
       "used": "{{month}}에 사용한 에이전트 예산",

@@ -7151,7 +7151,6 @@
       "channels": "Kanäle",
       "computer": "Computer",
       "danger": "Archivieren oder löschen",
-      "keySafe": "Der Schlüssel bleibt verschlüsselt auf dem Server. Niemand sieht ihn.",
       "spentOf": "im {{month}} ausgegeben, von {{amount}}",
       "spentOfDefault": "im {{month}} ausgegeben, von {{amount}} (Standard des Workspace)",
       "used": "des Agenten-Budgets im {{month}} verbraucht",

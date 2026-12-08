@@ -7708,7 +7708,6 @@
       "channels": "Kanały",
       "computer": "Komputer",
       "danger": "Archiwizacja lub usuwanie",
-      "keySafe": "Klucz pozostaje zaszyfrowany na serwerze. Nikt go nie widzi.",
       "spentOf": "wydano w {{month}}, z {{amount}}",
       "spentOfDefault": "wydano w {{month}}, z {{amount}} (domyślny dla przestrzeni roboczej)",
       "used": "budżetu agenta wykorzystano w {{month}}",

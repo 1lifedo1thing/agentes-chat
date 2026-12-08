@@ -6883,7 +6883,6 @@
       "channels": "频道",
       "computer": "电脑",
       "danger": "归档或删除",
-      "keySafe": "密钥加密保存在服务器上，任何人都看不到。",
       "spentOf": "{{month}}已花费，共 {{amount}}",
       "spentOfDefault": "{{month}}已花费，共 {{amount}}（工作区默认值）",
       "used": "{{month}}已用的智能体预算",

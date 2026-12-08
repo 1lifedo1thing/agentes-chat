@@ -7426,7 +7426,6 @@
       "channels": "Canaux",
       "computer": "Ordinateur",
       "danger": "Archiver ou supprimer",
-      "keySafe": "La clé reste chiffrée sur le serveur. Personne ne la voit.",
       "spentOf": "dépensé en {{month}}, sur {{amount}}",
       "spentOfDefault": "dépensé en {{month}}, sur {{amount}} (valeur par défaut de l'espace de travail)",
       "used": "du budget de l'agent utilisé en {{month}}",

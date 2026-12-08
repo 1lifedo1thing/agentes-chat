@@ -7117,7 +7117,6 @@
       "channels": "Kanallar",
       "computer": "Bilgisayar",
       "danger": "Arşivle veya sil",
-      "keySafe": "Anahtar sunucuda şifreli kalır. Kimse göremez.",
       "spentOf": "{{month}} ayında harcanan, toplam {{amount}}",
       "spentOfDefault": "{{month}} ayında harcanan, toplam {{amount}} (çalışma alanı varsayılanı)",
       "used": "{{month}} ayında kullanılan ajan bütçesi",

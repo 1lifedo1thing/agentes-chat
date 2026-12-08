@@ -7386,7 +7386,6 @@
       "channels": "Canales",
       "computer": "Computadora",
       "danger": "Archivar o eliminar",
-      "keySafe": "La clave queda cifrada en el servidor. Nadie la ve.",
       "spentOf": "gastado en {{month}}, de {{amount}}",
       "spentOfDefault": "gastado en {{month}}, de {{amount}} (predeterminado del espacio de trabajo)",
       "used": "del presupuesto del agente usado en {{month}}",

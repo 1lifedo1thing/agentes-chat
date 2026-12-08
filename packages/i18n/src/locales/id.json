@@ -6873,7 +6873,6 @@
       "channels": "Kanal",
       "computer": "Komputer",
       "danger": "Arsipkan atau hapus",
-      "keySafe": "Kunci tetap terenkripsi di server. Tidak ada yang bisa melihatnya.",
       "spentOf": "terpakai di {{month}}, dari {{amount}}",
       "spentOfDefault": "terpakai di {{month}}, dari {{amount}} (default ruang kerja)",
       "used": "dari anggaran agen terpakai di {{month}}",

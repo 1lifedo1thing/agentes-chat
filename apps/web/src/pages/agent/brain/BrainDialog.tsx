@@ -1315,8 +1315,6 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
     // The key's own save is the footer's button; an endpoint's form has its own.
     if (screen === "key")
       return footer({
-        icon: "lock",
-        note: t("agentPage.settings.keySafe"),
         main:
           keyDraft.provider === CUSTOM_PROVIDER ? (
             cancel

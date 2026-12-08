@@ -17655,9 +17655,6 @@
   "agentPage.settings.danger": {
     "value": "Archive or delete"
   },
-  "agentPage.settings.keySafe": {
-    "value": "The key stays encrypted on the server. Nobody sees it."
-  },
   "agentPage.settings.spentOf": {
     "value": "spent in {{month}}, of {{amount}}"
   },
