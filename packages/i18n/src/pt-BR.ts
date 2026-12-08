@@ -17768,10 +17768,13 @@ export const ptBR = {
       mark: "Marcar",
       markOff: "Parar de marcar: o clique volta a mover o arquivo",
       markOn: "Marcar: o clique comenta um ponto ou uma área",
+      markOffPage: "Parar de marcar: o clique volta a usar a página",
+      markOnPage: "Marcar: o clique comenta um elemento da página",
       hint: {
         image: "Clique para marcar um ponto ou arraste para marcar uma área",
         video: "Clique no vídeo para comentar neste momento, ou arraste para marcar uma área",
         pdf: "Clique numa página para marcar um ponto ou arraste para marcar uma área",
+        page: "Clique num elemento da página para comentar nele",
       },
       line: {
         image_one: "{{count}} comentário na imagem",
@@ -17780,6 +17783,8 @@ export const ptBR = {
         video_other: "{{count}} comentários no vídeo",
         pdf_one: "{{count}} comentário no PDF",
         pdf_other: "{{count}} comentários no PDF",
+        page_one: "{{count}} comentário na página",
+        page_other: "{{count}} comentários na página",
       },
       /** The comments' column before the file has any: who can be called (`names`, "Ada, Atlas ou outro agente"). */
       empty: {
@@ -17789,6 +17794,7 @@ export const ptBR = {
           image: "Comente na imagem ou chame {{names}} com @ para revisar.",
           video: "Comente no vídeo ou chame {{names}} com @ para revisar.",
           pdf: "Comente no PDF ou chame {{names}} com @ para revisar.",
+          page: "Comente na página ou chame {{names}} com @ para revisar.",
         },
         another: "outro agente",
       },
@@ -17796,6 +17802,7 @@ export const ptBR = {
         image: "Escrever sobre a imagem…",
         video: "Escrever sobre o vídeo…",
         pdf: "Escrever sobre o PDF…",
+        page: "Escrever sobre a página…",
       },
     },
     zoom: {
@@ -25634,6 +25641,7 @@ export const ptBR = {
         image: "Conversa da imagem",
         video: "Conversa do vídeo",
         pdf: "Conversa do PDF",
+        page: "Conversa da página",
       },
       placeholder: {
         canvas: "Escrever no quadro · use @ para chamar um agente",
@@ -25644,6 +25652,7 @@ export const ptBR = {
         image: "Escrever sobre a imagem · use @ para chamar um agente",
         video: "Escrever sobre o vídeo · use @ para chamar um agente",
         pdf: "Escrever sobre o PDF · use @ para chamar um agente",
+        page: "Escrever sobre a página · use @ para chamar um agente",
       },
       this: {
         canvas: "este quadro",
@@ -25653,6 +25662,7 @@ export const ptBR = {
         image: "esta imagem",
         video: "este vídeo",
         pdf: "este PDF",
+        page: "esta página",
       },
       origin: {
         from: "<0>{{name}}</0> criou {{what}} a partir da <1>{{place}}</1>",
@@ -25672,21 +25682,26 @@ export const ptBR = {
         imagePoint: "Sobre o ponto {{n}} da imagem",
         videoAt: "Sobre {{time}} do vídeo",
         pdfPage: "Sobre a página {{page}} do PDF",
+        pageElement: "Sobre o elemento {{n}} da página",
         image: "Sobre a imagem",
         video: "Sobre o vídeo",
         pdf: "Sobre o PDF",
+        page: "Sobre a página",
       },
       what: {
         area: "Área {{n}}",
         point: "Ponto {{n}}",
         anArea: "Uma área",
         aPoint: "Um ponto",
+        element: "Elemento {{n}}",
+        anElement: "Um elemento",
         page: "Página {{page}}",
       },
       where: {
         image: "na imagem",
         video: "no vídeo",
         pdf: "no PDF",
+        page: "na página",
       },
       drop: "Não mandar a seleção",
       aboutLine: "Mostrar {{what}} ({{where}}) no arquivo",

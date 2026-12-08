@@ -17949,10 +17949,13 @@ export const en = {
       mark: "Mark",
       markOff: "Stop marking: a click moves the file again",
       markOn: "Mark: a click comments on a point or an area",
+      markOffPage: "Stop marking: a click uses the page again",
+      markOnPage: "Mark: a click comments on an element of the page",
       hint: {
         image: "Click to mark a point or drag to mark an area",
         video: "Click the video to comment at this moment, or drag to mark an area",
         pdf: "Click a page to mark a point or drag to mark an area",
+        page: "Click an element of the page to comment on it",
       },
       line: {
         image_one: "{{count}} comment on the image",
@@ -17961,6 +17964,8 @@ export const en = {
         video_other: "{{count}} comments on the video",
         pdf_one: "{{count}} comment on the PDF",
         pdf_other: "{{count}} comments on the PDF",
+        page_one: "{{count}} comment on the page",
+        page_other: "{{count}} comments on the page",
       },
       /** The comments' column before the file has any: who can be called (`names`, "Ada, Atlas, or another agent"). */
       empty: {
@@ -17970,6 +17975,7 @@ export const en = {
           image: "Comment on the image or call {{names}} with @ to review it.",
           video: "Comment on the video or call {{names}} with @ to review it.",
           pdf: "Comment on the PDF or call {{names}} with @ to review it.",
+          page: "Comment on the page or call {{names}} with @ to review it.",
         },
         another: "another agent",
       },
@@ -17978,6 +17984,7 @@ export const en = {
         image: "Write about the image…",
         video: "Write about the video…",
         pdf: "Write about the PDF…",
+        page: "Write about the page…",
       },
     },
     zoom: {
@@ -26057,6 +26064,7 @@ export const en = {
         image: "Image conversation",
         video: "Video conversation",
         pdf: "PDF conversation",
+        page: "Page conversation",
       },
       placeholder: {
         canvas: "Write about this canvas · use @ to call an agent",
@@ -26067,6 +26075,7 @@ export const en = {
         image: "Write about this image · use @ to call an agent",
         video: "Write about this video · use @ to call an agent",
         pdf: "Write about this PDF · use @ to call an agent",
+        page: "Write about this page · use @ to call an agent",
       },
       /** In the origin line: what was made. */
       this: {
@@ -26077,6 +26086,7 @@ export const en = {
         image: "this image",
         video: "this video",
         pdf: "this PDF",
+        page: "this page",
       },
       /** At the conversation's top: where the file was made. */
       origin: {
@@ -26101,9 +26111,11 @@ export const en = {
         imagePoint: "About point {{n}} of the image",
         videoAt: "About {{time}} of the video",
         pdfPage: "About page {{page}} of the PDF",
+        pageElement: "About element {{n}} of the page",
         image: "About the image",
         video: "About the video",
         pdf: "About the PDF",
+        page: "About the page",
       },
       /** A comment's line over its message: what it points at, short. */
       what: {
@@ -26111,6 +26123,8 @@ export const en = {
         point: "Point {{n}}",
         anArea: "An area",
         aPoint: "A point",
+        element: "Element {{n}}",
+        anElement: "An element",
         page: "Page {{page}}",
       },
       /** …and where. */
@@ -26118,6 +26132,7 @@ export const en = {
         image: "on the image",
         video: "on the video",
         pdf: "on the PDF",
+        page: "on the page",
       },
       drop: "Don't send the selection",
       /** The line over a message about part of a file. */
