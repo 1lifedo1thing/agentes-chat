@@ -23372,12 +23372,8 @@
     "owner": "Osoba odpowiedzialna",
     "usage": "W tym miesiącu",
     "spentOf": "{{spent}} z {{limit}}",
-    "pictureNow": "Zaktualizowano przed chwilą",
-    "pictureAt": "Zaktualizowano {{time}}",
     "usingBrowser": "Używa Chrome",
-    "usingScreen": "Używa komputera",
-    "screenOff": "Ekran jest wyłączony",
-    "screenOffHelp": "Włącza się, gdy ktoś ogląda."
+    "usingScreen": "Używa komputera"
   },
   "sideColumn": {
     "title": "Szczegóły",

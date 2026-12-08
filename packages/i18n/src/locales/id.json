@@ -21398,12 +21398,8 @@
     "owner": "Penanggung jawab",
     "usage": "Bulan ini",
     "spentOf": "{{spent}} dari {{limit}}",
-    "pictureNow": "Baru saja diperbarui",
-    "pictureAt": "Diperbarui {{time}}",
     "usingBrowser": "Menggunakan Chrome",
-    "usingScreen": "Menggunakan komputer",
-    "screenOff": "Layar mati",
-    "screenOffHelp": "Layar menyala saat ada yang menonton."
+    "usingScreen": "Menggunakan komputer"
   },
   "sideColumn": {
     "title": "Detail",

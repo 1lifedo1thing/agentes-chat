@@ -21292,12 +21292,8 @@
     "owner": "担当者",
     "usage": "今月",
     "spentOf": "{{spent}} / {{limit}}",
-    "pictureNow": "たった今更新",
-    "pictureAt": "{{time}} に更新",
     "usingBrowser": "Chrome を使用中",
-    "usingScreen": "コンピューターを使用中",
-    "screenOff": "画面はオフです",
-    "screenOffHelp": "誰かが見ると画面がオンになります。"
+    "usingScreen": "コンピューターを使用中"
   },
   "sideColumn": {
     "title": "詳細",
