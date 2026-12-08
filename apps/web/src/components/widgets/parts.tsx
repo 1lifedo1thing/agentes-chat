@@ -19,6 +19,7 @@ import type { TFunction } from "i18next";
 import { type MouseEvent, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
+import { useAgentBrainOpener } from "@/components/agent-brain-opener";
 import { usePlanHold } from "@/components/ai/plan-hold";
 import { useOpenComputer } from "@/components/computer/open";
 import { useConnectAi } from "@/components/connect-ai-context";
@@ -127,9 +128,13 @@ export function useWidgetAiWay(
   const { org, me } = useOrg();
   const dir = useDirectory(org.id);
   const connect = useConnectAi();
+  const brainOf = useAgentBrainOpener();
   const held = usePlanHold() !== null;
   const agent = agentId ? dir.agentById.get(agentId) : undefined;
   if (!agent || !connect || held) return null;
+  // Who owns or manages it: its own "Quem pensa", where an account or a key is added (the right hand: Connect).
+  const toBrain = brainOf(agent.id, "switch");
+  if (toBrain) return { connect: toBrain };
   if (maySetAgentAi(agent, me.user.id, org))
     return { connect: () => connect.open({ agentId: agent.id, ...planKeyIntent(agent, reason) }) };
   return { locked: noAiLockedLine(t, agent, dir.ownerName(agent)) };

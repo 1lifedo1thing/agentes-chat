@@ -213,7 +213,13 @@ function BrainFlow({ view, onClose, at }: { view: AgentBrain; onClose: () => voi
 
   // The way through the screens: back pops one, a save lands on the first again.
   const [trail, setTrail] = useState<Screen[]>(() =>
-    at === "more" ? ["glance", "more"] : at === "add" && mayAdd ? ["glance", "add"] : ["glance"],
+    at === "more"
+      ? ["glance", "more"]
+      : at === "key" && keysAdd
+        ? ["glance", "add", "key"]
+        : (at === "add" || at === "key") && mayAdd
+          ? ["glance", "add"]
+          : ["glance"],
   );
   const screen: Screen = trail[trail.length - 1] ?? "glance";
   const [dir, setDir] = useState<"fwd" | "back">("fwd");

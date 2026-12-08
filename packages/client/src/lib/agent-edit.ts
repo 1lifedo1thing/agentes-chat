@@ -41,9 +41,10 @@ export const isAgentSection = (v: unknown): v is AgentSection => AGENT_SECTIONS.
 
 /**
  * The screens "Quem pensa" can open on from a link (ADR 0032 §5, addendum 2026-11-10): `switch` is its first screen
- * with the account list open, `add` its "Add account" screen (Back leads to the first one).
+ * with the account list open, `add` its "Add account" screen (Back leads to the first one), `key` that screen's API key
+ * (Back leads to "Add account").
  */
-export const BRAIN_SCREENS = ["model", "more", "switch", "add"] as const;
+export const BRAIN_SCREENS = ["model", "more", "switch", "add", "key"] as const;
 export type BrainScreen = (typeof BRAIN_SCREENS)[number];
 export const isBrainScreen = (v: unknown): v is BrainScreen => BRAIN_SCREENS.includes(v as BrainScreen);
 

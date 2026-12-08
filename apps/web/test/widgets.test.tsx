@@ -262,8 +262,9 @@ describe("My Home as a mural (ADR 0135)", () => {
     expect(within(card).queryByRole("button", { name: "Resolver" })).toBeNull();
     expect(calls(noAi.state, "dashboards.refreshWidget")).toEqual([]);
     await click(within(card).getByRole("button", { name: "Conectar" }));
-    // Connect an AI shows once the reads that decide what it opens on are in.
-    expect(await screen().findByRole("dialog", { name: /Conectar uma IA/ })).toBeTruthy();
+    // Her own "Quem pensa", on her page, her account list open: never Connect's dialog.
+    expect(await screen().findByRole("dialog", { name: "Quem pensa pela Ada" })).toBeTruthy();
+    expect(screen().queryByRole("dialog", { name: /Conectar uma IA/ })).toBeNull();
     cleanup();
 
     // An AI is there again: nothing starts it by itself (it stopped), and Resolver does, never Conectar.
@@ -318,8 +319,9 @@ describe("My Home as a mural (ADR 0135)", () => {
     // Nothing is asked of the server while there's no AI: a build would only fail.
     expect(calls(state, "dashboards.refreshWidget")).toEqual([]);
     await click(within(card).getByRole("button", { name: "Conectar" }));
-    // Connect an AI shows once the reads that decide what it opens on are in.
-    expect(await screen().findByRole("dialog", { name: /Conectar uma IA/ })).toBeTruthy();
+    // Her own "Quem pensa", on her page, her account list open: never Connect's dialog.
+    expect(await screen().findByRole("dialog", { name: "Quem pensa pela Ada" })).toBeTruthy();
+    expect(screen().queryByRole("dialog", { name: /Conectar uma IA/ })).toBeNull();
     cleanup();
 
     // Someone who may not connect Ada's AI reads the real cause and who can, in place of a Conectar.
