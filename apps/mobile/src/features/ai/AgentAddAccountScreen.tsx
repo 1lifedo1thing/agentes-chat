@@ -13,7 +13,7 @@ import { Gap, SettingsPage } from "../settings/parts";
 import { LoadFailed } from "../shared/FirstUse";
 import { useDirectory, useMeId } from "../shared/hooks";
 import { changesAgentAi } from "../shared/owner";
-import { agentAddAccountHref, brainStepHref } from "./brain-flow";
+import { addAccountOffers, agentAddAccountHref, brainStepHref } from "./brain-flow";
 import { Note, usePlanHold } from "./parts";
 
 /** The AIs "Add account" lists first, the most used; the others fold under "Another plan", as on the web. */
@@ -43,12 +43,14 @@ export function AgentAddAccountScreen({ agentId, from }: { agentId: string; from
   const brain = useAgentBrain(orgId, agentId, true);
   const view = brain.data;
   const [others, setOthers] = useState(false);
-  const mayChange = changesAgentAi(dir.memberById, meId, dir.agentById.get(agentId));
-  const plans = mayChange && !hold;
-  const keys = mayChange && can(org, "manage_credentials") && !hold;
-  // On someone else's computer only whoever connected it adds a sign-in: the plans stay, dimmed, under who that is.
-  const lockedHere =
-    plans && view !== undefined && !view.canManageAccounts && view.computer !== null && view.accountsSupported;
+  const { plans, keys, lockedHere } = addAccountOffers(
+    {
+      change: changesAgentAi(dir.memberById, meId, dir.agentById.get(agentId)),
+      keys: can(org, "manage_credentials"),
+      hold: Boolean(hold),
+    },
+    view,
+  );
   const pairer = useMachines(orgId, lockedHere).data?.find((m) => m.id === view?.computer?.machineId)?.pairedBy;
   const computer = computerNameOf(t, org?.name ?? "", view?.computer?.name ?? "", isPersonal(org));
   // The person's accounts of a plan on the agent's computer.

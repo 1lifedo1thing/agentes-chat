@@ -1,4 +1,4 @@
-import type { Agent, Member } from "@agenteschat/client";
+import type { Agent, AgentBrain, Member } from "@agenteschat/client";
 import type { AgentOwnerLike } from "@agenteschat/client/lib/agent-owner";
 import { PLAN_CHOICES, type PlanChoice } from "@agenteschat/client/lib/no-ai";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
@@ -54,6 +54,24 @@ export const opensAgentBrain = (
   meId: string | null | undefined,
   memberById: ReadonlyMap<string, Pick<Member, "roleIds">>,
 ) => Boolean(agent) && !isRightHand(agent) && changesAgentAi(memberById, meId, agent);
+
+/**
+ * What an agent's "Adicionar conta" offers, as the web's: the plans to whoever may change its AI (`change`), the
+ * workspace's API key to who also adds the workspace's keys (`keys`), nothing on a billing hold. On someone else's
+ * computer only whoever connected it adds a sign-in: the plans stay listed, dimmed (`lockedHere`), under who that is.
+ */
+export function addAccountOffers(
+  may: { change: boolean; keys: boolean; hold: boolean },
+  view: Pick<AgentBrain, "canManageAccounts" | "computer" | "accountsSupported"> | undefined,
+) {
+  const plans = may.change && !may.hold;
+  return {
+    plans,
+    keys: plans && may.keys,
+    lockedHere:
+      plans && view !== undefined && !view.canManageAccounts && view.computer !== null && view.accountsSupported,
+  };
+}
 
 const withQuery = (path: string, query: Record<string, string | undefined>) => {
   const q = Object.entries(query)
