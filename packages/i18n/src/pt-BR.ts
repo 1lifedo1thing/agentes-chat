@@ -24876,6 +24876,10 @@ export const ptBR = {
     },
   },
   /** The feedback form behind the Beta mark (ADR 0160): what the person writes goes by email. */
+  supportChat: {
+    open: "Fale com a gente",
+    failed: "O chat não abriu",
+  },
   feedback: {
     mark: "Beta",
     open: "Enviar feedback",

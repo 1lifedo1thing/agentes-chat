@@ -24454,6 +24454,10 @@
       "later": "Non ora"
     }
   },
+  "supportChat": {
+    "open": "Chatta con noi",
+    "failed": "La chat non si è aperta"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Invia feedback",

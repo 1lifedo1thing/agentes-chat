@@ -57612,6 +57612,12 @@
   "arrival.connect.later": {
     "value": "Not now"
   },
+  "supportChat.open": {
+    "value": "Chat with us"
+  },
+  "supportChat.failed": {
+    "value": "The chat didn't open"
+  },
   "feedback.mark": {
     "value": "Beta"
   },

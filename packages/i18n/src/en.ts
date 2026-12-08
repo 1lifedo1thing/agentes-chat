@@ -25234,6 +25234,12 @@ export const en = {
     },
   },
   /** The feedback form behind the Beta mark (ADR 0160): what the person writes goes by email. */
+  supportChat: {
+    /** The row under the sidebar's list and its entry in the person's menu; also the chat panel's title. */
+    open: "Chat with us",
+    /** The chat's page or who the person is to it didn't load. Followed by "Try again". */
+    failed: "The chat didn't open",
+  },
   feedback: {
     /** The small label at the end of the Send feedback row. */
     mark: "Beta",

@@ -22879,6 +22879,10 @@
       "later": "나중에"
     }
   },
+  "supportChat": {
+    "open": "채팅으로 문의",
+    "failed": "채팅을 열지 못했어요"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "피드백 보내기",

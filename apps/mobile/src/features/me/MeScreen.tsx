@@ -618,6 +618,15 @@ function MePage() {
                 onPress={() => referrals.mutate()}
               />
             ) : null}
+            {server?.supportChat ? (
+              <GroupedRow
+                key="supportChat"
+                icon="comment"
+                label={t("supportChat.open")}
+                chevron
+                onPress={() => pushScreen("/me/support-chat")}
+              />
+            ) : null}
             {about ? (
               <GroupedRow
                 key="about"

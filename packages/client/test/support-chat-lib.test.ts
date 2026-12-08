@@ -36,7 +36,13 @@ describe("the support chat's contract", () => {
       appVersion: "2026.12.08.1",
       framed: true,
     }).map(parse);
-    expect(sent.map((m) => m.event)).toEqual(["config-set", "set-user", "set-locale", "set-color-scheme", "toggle-open"]);
+    expect(sent.map((m) => m.event)).toEqual([
+      "config-set",
+      "set-user",
+      "set-locale",
+      "set-color-scheme",
+      "toggle-open",
+    ]);
     expect(sent[0]).toMatchObject({ locale: "de", hideMessageBubble: true, darkMode: "dark" });
     expect(sent[1]).toEqual({
       event: "set-user",

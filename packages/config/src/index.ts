@@ -186,7 +186,11 @@ export interface ProductAnalyticsSetup {
 export function supportChatOf(
   config: Pick<Config, "SUPPORT_CHAT_URL" | "SUPPORT_CHAT_WEBSITE_TOKEN" | "SUPPORT_CHAT_HMAC_TOKEN">,
 ) {
-  const { SUPPORT_CHAT_URL: url, SUPPORT_CHAT_WEBSITE_TOKEN: websiteToken, SUPPORT_CHAT_HMAC_TOKEN: hmacToken } = config;
+  const {
+    SUPPORT_CHAT_URL: url,
+    SUPPORT_CHAT_WEBSITE_TOKEN: websiteToken,
+    SUPPORT_CHAT_HMAC_TOKEN: hmacToken,
+  } = config;
   return url && websiteToken && hmacToken ? { url: new URL(url).origin, websiteToken, hmacToken } : null;
 }
 

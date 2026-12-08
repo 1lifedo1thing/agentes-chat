@@ -494,13 +494,10 @@ export function accountRoutes(deps: AppDeps) {
                 description:
                   "The same for the phone app (`SENTRY_MOBILE_DSN`, else `SENTRY_WEB_DSN`); `release` is the server's, the app files its reports under its own.",
               }),
-            supportChat: z
-              .object({ url: z.string(), websiteToken: z.string() })
-              .nullable()
-              .openapi({
-                description:
-                  "A Chatwoot-compatible support chat (`SUPPORT_CHAT_*`): the apps offer Chat with us, which opens `{url}/widget` signed in through `GET /api/app/support-chat/identity`. Null: no chat, and nothing loads from it.",
-              }),
+            supportChat: z.object({ url: z.string(), websiteToken: z.string() }).nullable().openapi({
+              description:
+                "A Chatwoot-compatible support chat (`SUPPORT_CHAT_*`): the apps offer Chat with us, which opens `{url}/widget` signed in through `GET /api/app/support-chat/identity`. Null: no chat, and nothing loads from it.",
+            }),
             analytics: z
               .object({
                 cookiePrefix: z.string(),

@@ -38,6 +38,7 @@ import { RemoveMemberProvider } from "@/components/RemoveMember";
 import { Sidebar } from "@/components/Sidebar";
 import { BootSplash } from "@/components/Sky";
 import { DeletingBanner, HoldBanner, SuspendedScreen } from "@/components/Standing";
+import { SupportChatHost } from "@/components/SupportChat";
 import { useWebPushClear, useWebPushRefresh } from "@/components/WebPush";
 import { WereAt } from "@/components/WereAt";
 import { ComputerSetupNotice } from "@/components/WorkspaceComputer";
@@ -201,6 +202,7 @@ function OrgLayout() {
                                 <Arrival />
                                 <WereAt />
                                 <FeedbackHost />
+                                <SupportChatHost />
                                 <ServerUpdateNotice />
                                 <Outlet />
                               </DetailsHost>

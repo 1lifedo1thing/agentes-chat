@@ -24286,6 +24286,10 @@
       "later": "Ahora no"
     }
   },
+  "supportChat": {
+    "open": "Chatea con nosotros",
+    "failed": "El chat no se abrió"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Enviar feedback",

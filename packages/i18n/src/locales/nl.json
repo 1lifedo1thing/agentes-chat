@@ -23819,6 +23819,10 @@
       "later": "Niet nu"
     }
   },
+  "supportChat": {
+    "open": "Chat met ons",
+    "failed": "De chat ging niet open"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Feedback sturen",

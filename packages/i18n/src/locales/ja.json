@@ -22887,6 +22887,10 @@
       "later": "あとで"
     }
   },
+  "supportChat": {
+    "open": "チャットで相談",
+    "failed": "チャットを開けませんでした"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "フィードバックを送る",
