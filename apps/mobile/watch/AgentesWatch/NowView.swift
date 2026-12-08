@@ -125,6 +125,9 @@ private struct HeroPage: View {
         Spacer(minLength: 0)
       }
     }
+    // The page's bottom margin is empty room on a watch: the face grows into it.
+    .padding(.bottom, 8)
+    .ignoresSafeArea(.container, edges: .bottom)
     .animation(.spring(response: 0.38, dampingFraction: 0.66), value: current?.id)
     .sensoryFeedback(.selection, trigger: current?.id)
     .containerBackground(for: .tabView) {
@@ -252,7 +255,7 @@ private struct FaceStrip: View {
     let middle = all.firstIndex { $0.id == current } ?? 0
     GeometryReader { geo in
       let cell = (geo.size.width * 0.4).rounded()
-      let side = max(36, min(geo.size.height - 8, geo.size.width * 0.44, 96).rounded())
+      let side = max(36, min(geo.size.height - 2, geo.size.width * 0.46, 96).rounded())
       ScrollViewReader { reader in
         ScrollView(.horizontal) {
           LazyHStack(spacing: 0) {
