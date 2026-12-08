@@ -43,7 +43,6 @@ export type PullRequest = {
 };
 
 const markerOf = (suite: Suite) => `<!-- ${suite.marker} -->`;
-const detailsOf = (suite: Suite) => `<!-- ${suite.marker}-details -->`;
 export const MARKER = markerOf(WEB);
 /** Who writes the comment: every workflow here posts with its own GITHUB_TOKEN. */
 export const BOT = "github-actions[bot]";
@@ -61,18 +60,6 @@ const moreOf = (diff: Diff): More => ({
   broken: storyCount(diff.errors),
   ...(diff.sample?.only.length ? { content: storyCount(diff.sample.only) } : {}),
 });
-
-/**
- * What a later decision needs to rewrite the comment's first lines: the counts and the page. Its status repeats `More`,
- * absent in comments written before it was kept.
- */
-export type CommentData = More & {
-  commit: string;
-  changed: number;
-  unlisted: number;
-  url: string | null;
-  fork: boolean;
-};
 
 /**
  * The commit status for a state, worded as people read it in the pull request's checks. `why` says why a run was not
@@ -121,22 +108,6 @@ export function statusOf(
   }
 }
 
-/** The comment's first lines: what the status says, the page, and a sent-back note. */
-export function commentHead(data: CommentData, description: string, note?: string, suite: Suite = WEB) {
-  return [
-    markerOf(suite),
-    `<!-- ${suite.marker}-data ${JSON.stringify(data)} -->`,
-    `**${suite.heading}:** ${description}`,
-    ...(note ? ["", `Note: ${note}`] : []),
-    ...(data.fork
-      ? ["", "Pictures are not available for pull requests from forks: names only."]
-      : data.url
-        ? ["", `[See the pictures](${data.url})`]
-        : []),
-    detailsOf(suite),
-  ].join("\n");
-}
-
 /**
  * A listed name as inline code: titles, modes and errors come from the pull request's run, and as Markdown they could
  * write a line, a link, an image or a mention under the bot's name. No list item but "- and N more" lacks a slash.
@@ -144,33 +115,28 @@ export function commentHead(data: CommentData, description: string, note?: strin
 export const asCode = (line: string) =>
   line.startsWith("- ") && !/^- and \d+ more$/.test(line) ? `- ${inlineCode(line.slice(2))}` : line;
 
-/** `run` is the Catalog run whose pictures the comment speaks for, with its page. */
+/** `url` is the pictures' page on the review site; `run` the Catalog run the comment speaks for, with its page. */
 export function comment(
   diff: Diff,
   manifest: Manifest,
-  data: CommentData,
+  { commit, url, fork }: { commit: string; url: string | null; fork: boolean },
   description: string,
   suite: Suite = WEB,
   run?: { id: number; url: string },
 ) {
   return [
-    commentHead(data, description, undefined, suite),
+    markerOf(suite),
+    `**${suite.heading}:** ${description}`,
+    ...(fork
+      ? ["", "Pictures are not available for pull requests from forks: names only."]
+      : url
+        ? ["", `[See the pictures](${url})`]
+        : []),
     ...details(diff, manifest).map(asCode),
     ...(diff.changed.length && !diff.listed ? ["", hint(suite.example)] : []),
     "",
-    `For commit ${data.commit.slice(0, 7)}${run ? `, from [Catalog run ${run.id}](${run.url})` : ""}.`,
+    `For commit ${commit.slice(0, 7)}${run ? `, from [Catalog run ${run.id}](${run.url})` : ""}.`,
   ].join("\n");
-}
-
-/** The data `commentHead` wrote, and the details after it. */
-export function parseComment(body: string, suite: Suite = WEB) {
-  const data = new RegExp(`<!-- ${suite.marker}-data (\\{.*\\}) -->`).exec(body)?.[1];
-  const end = detailsOf(suite);
-  const at = body.indexOf(end);
-  return {
-    data: data ? (JSON.parse(data) as CommentData) : null,
-    rest: at < 0 ? "" : body.slice(at + end.length),
-  };
 }
 
 export class HttpError extends Error {
@@ -202,7 +168,7 @@ export function github(fetch: Fetch, env: Env, suite: Suite = WEB) {
   };
   const req = (method: string, path: string, body?: unknown) =>
     call(fetch, `${api}${path}`, { method, headers, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
-  /** The bot's comment: anyone can post the marker, and a comment of theirs must never be edited or believed. */
+  /** The bot's comment: anyone can post the marker, and a comment of theirs must never be edited. */
   const findComment = async (repo: string, pr: number) => {
     for (let page = 1; ; page++) {
       const list = (await req("GET", `/repos/${repo}/issues/${pr}/comments?per_page=100&page=${page}`)) as {
@@ -230,7 +196,6 @@ export function github(fetch: Fetch, env: Env, suite: Suite = WEB) {
         description: s.description,
         ...(url ? { target_url: url } : {}),
       }),
-    findComment,
     /** Edits the comment, or writes it when `create`. */
     putComment: async (repo: string, pr: number, body: string, create: boolean) => {
       const found = await findComment(repo, pr);
@@ -293,7 +258,7 @@ export function site(fetch: Fetch, env: Env, wait: Wait = sleep) {
 }
 
 /** Whether the pull request asked for its status and comment. */
-export const optedIn = (env: Env, body: string | null) => env.PICTURES_COMMENTS === "on" || parseIntent(body) !== null;
+const optedIn = (env: Env, body: string | null) => env.PICTURES_COMMENTS === "on" || parseIntent(body) !== null;
 
 /**
  * The status main's code first wrote beside the pull request's own `Pictures`. Some still read it, so it keeps being
@@ -554,14 +519,6 @@ export async function reportPull(
     log("Pictures: no status or comment on this pull request (its author didn't opt in); see the job summary.");
     return done();
   }
-  const data: CommentData = {
-    commit: pr.head.sha,
-    changed: storyCount(diff.changed),
-    unlisted: storyCount(diff.unlisted),
-    url,
-    fork,
-    ...moreOf(diff),
-  };
   const gh = github(fetch, env, suite);
   try {
     for (const context of names) await gh.status(repo, pr.head.sha, status, url ?? link, context);
@@ -569,8 +526,8 @@ export async function reportPull(
       await gh.putComment(
         repo,
         pr.number,
-        comment(diff, manifest, data, status.description, suite, run),
-        state !== "none" || !!(data.added || data.broken || data.content),
+        comment(diff, manifest, { commit: pr.head.sha, url, fork }, status.description, suite, run),
+        state !== "none" || diff.added.length > 0 || diff.errors.length > 0 || !!diff.sample?.only.length,
       );
   } catch (e) {
     // A token that may only read: the job summary still has it all. A rate limit is a 403 too, and fails the job.
