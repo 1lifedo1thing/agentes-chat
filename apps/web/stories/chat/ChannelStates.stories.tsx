@@ -24,9 +24,9 @@ export default meta;
 
 const ENG = `/org/${ORG_ID}/c/${ENG_ID}`;
 const page = () => within(document.body);
-/** The header's "More options": a narrow window can hold a second header's copy out of sight. */
-const headerMore = async () => {
-  const all = await page().findAllByRole("button", { name: "More options" }, { timeout: 5000 });
+/** The channel's name in the header, which opens its menu: a narrow window can hold a second header's copy out of sight. */
+const headerMenu = async () => {
+  const all = await page().findAllByRole("button", { name: "eng" }, { timeout: 5000 });
   return all.find((b) => b.closest(".channel__header") && b.checkVisibility()) ?? (all[0] as HTMLElement);
 };
 const UNBROKEN =
@@ -172,14 +172,14 @@ export const MessageMenuOpen: StoryObj = screen(ENG, {
 
 export const HeaderMenuOpen: StoryObj = screen(ENG, {
   play: async () => {
-    await userEvent.click(await headerMore());
+    await userEvent.click(await headerMenu());
     await expect(await page().findByRole("menu", {}, { timeout: 5000 })).toBeVisible();
   },
 });
 
 export const DetailsDialogOpen: StoryObj = screen(ENG, {
   play: async () => {
-    await userEvent.click(await headerMore());
+    await userEvent.click(await headerMenu());
     await userEvent.click(await page().findByRole("menuitem", { name: "Edit channel" }, { timeout: 5000 }));
     await expect(await page().findByRole("dialog", {}, { timeout: 5000 })).toBeVisible();
   },
@@ -187,3 +187,15 @@ export const DetailsDialogOpen: StoryObj = screen(ENG, {
 
 /** An agent's page in the panel beside the conversation. */
 export const AgentPanel: StoryObj = screen(`${ENG}?agent=${ADA_ID}`);
+
+/** A finger held on a message: the message's menu as a phone opens it, with no hover bar. */
+export const MessageLongPress: StoryObj = screen(ENG, {
+  play: async () => {
+    const [question] = await page().findAllByText(/login has been answering/, {}, { timeout: 5000 });
+    const target = question as HTMLElement;
+    await userEvent.pointer({ keys: "[TouchA>]", target });
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    await userEvent.pointer({ keys: "[/TouchA]", target });
+    await expect(await page().findByRole("menu", {}, { timeout: 5000 })).toBeVisible();
+  },
+});

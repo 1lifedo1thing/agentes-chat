@@ -23,16 +23,19 @@ export const BUDGET = {
   startCss: 119,
   /**
    * Any one script of the app, a page's or a library's (not the diagram frame's own files; 230: the legal pages' text in
-   * every language, loaded by `/terms` and `/privacy` alone, with the Privacy Policy's product analytics, ADR 0274).
+   * every language, loaded by `/terms` and `/privacy` alone, with the Privacy Policy's product analytics, ADR 0274; 233:
+   * and its websites' icons, ADR 0278 §9).
    */
-  chunk: 230,
+  chunk: 233,
   /**
    * One language's words (loaded with the app, the person's language only; 365: the widgets' six kinds, ADR 0135; 366:
    * an AI account its provider put on hold, a state of its own, and product analytics' note and switch, ADR 0274; 367:
    * the numbers a person names to lead their right hand's weekly card, and the one question asking for them; 368: an
-   * agent's week against its usual, its card row and its page's Desempenho, ADR 0177).
+   * agent's week against its usual, its card row and its page's Desempenho, ADR 0177; 370: a code session's overview,
+   * its conversations, phones and terminals' caps, and its milestones in the chat, ADR 0215 §15–§19; 375: plugins, their
+   * store entries, each one's steps and Settings' group, ADR 0280).
    */
-  locale: 368,
+  locale: 375,
 } as const;
 
 const kib = (bytes: number) => Math.round(bytes / 1024);

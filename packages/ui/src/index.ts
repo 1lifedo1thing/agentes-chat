@@ -153,6 +153,7 @@ export {
   type ComposerFormatLabels,
   type ComposerMentions,
   type ComposerProps,
+  ComposerStart,
   type ComposerSuggestion,
   type ComposerVoice,
   type ComposerWorking,
@@ -344,6 +345,7 @@ export {
   RecurrencePicker,
   type RecurrencePickerProps,
 } from "./components/RecurrencePicker";
+export { ResizeHandle, type ResizeHandleProps } from "./components/ResizeHandle";
 export { KindMark, RoleMark } from "./components/RoleMark";
 export {
   BrowserMark,
@@ -508,7 +510,7 @@ export {
   type HoverCardOpen,
   useHoverCard,
 } from "./hooks/useHoverCard";
-export { HOVERLESS, matchesNow, TOUCH, useMatchMedia } from "./hooks/useMatchMedia";
+export { HOVERLESS, matchesNow, PHONE_QUERY, TOUCH, useMatchMedia, useSideWithRoom } from "./hooks/useMatchMedia";
 export { useNearScreen } from "./hooks/useNearScreen";
 export { useNow } from "./hooks/useNow";
 export { useScrollEdges } from "./hooks/useScrollEdges";
@@ -550,7 +552,16 @@ export {
   zonedInstant,
 } from "./recurrence";
 export { fold, matchesWords } from "./search";
-export { IDLE_MS, lastInputAt, onSight, type Sight, sight, watchSight } from "./sight";
+export {
+  IDLE_MS,
+  lastInputAt,
+  onSight,
+  outOfSight,
+  type Sight,
+  setWindowSeen,
+  sight,
+  watchSight,
+} from "./sight";
 export { workspaceSky } from "./sky/accent";
 export { pixelBurst, pixelConfetti, pixelVeil } from "./sky/burst";
 export { ditherCells, ditherSvg, ditherTones, ditherUrl } from "./sky/dither";
