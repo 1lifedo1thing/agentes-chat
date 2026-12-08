@@ -23,7 +23,8 @@
   visibility: hidden;
 }
 /* The picture: the screen from its top left corner, a click opens the computer. Its corner glyph shows only for a
-   pointer on it or the keyboard on it (under a finger the picture itself says it opens). */
+   pointer on it or the keyboard on it (under a finger the picture itself says it opens): unseen until then, so the
+   picture is never read as a button that is only an icon. */
 .dm-side__screen {
   position: relative;
   display: block;
@@ -60,14 +61,18 @@ html:not([data-pointer]) .dm-side__screen:focus-visible {
   color: #fff;
   background: rgba(9, 20, 34, 0.55);
   opacity: 0;
+  visibility: hidden;
 }
 .dm-side__screen:hover .dm-side__open,
 html:not([data-pointer]) .dm-side__screen:focus-visible .dm-side__open {
   opacity: 1;
+  visibility: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
   .dm-side__open {
-    transition: opacity var(--dur-fast);
+    transition:
+      opacity var(--dur-fast),
+      visibility var(--dur-fast);
   }
 }
 .dm-side__noscreen {

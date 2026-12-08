@@ -114,6 +114,11 @@ html:not([data-pointer]) .members-side__row.profile-trigger:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* With a line under the name (an agent's role, a status), the face line: the name's capitals on the face's top
+   (`.ac-captop` on the name); a name alone centres on the face. */
+.members-side__inner:has(> .members-side__text > .members-side__line) {
+  align-items: flex-start;
+}
 .members-side__inner > .ac-avatar {
   flex: none;
   width: var(--name-face);

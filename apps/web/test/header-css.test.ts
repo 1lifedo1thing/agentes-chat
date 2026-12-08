@@ -56,7 +56,9 @@ test("the channel header's icons take every icon button's plate on hover, are 32
   expect(last(shipped, ".channel__head-text", "height")).toBeUndefined();
   expect(last(shipped, ".channel__head-text .channel__topic", "contain")).toBe("inline-size");
   expect(last(shipped, ".channel__head-text .channel__topic", "overflow")).toBe("hidden");
-  expect(last(shipped, ".channel__head-text .channel__topic>span", "white-space")).toBe("nowrap");
+  // Its one line decides whether it fits; on the hidden line it shrinks to the box and wraps out of sight.
+  expect(last(shipped, ".channel__head-text .channel__topic>span", "flex")).toBe("0 auto");
+  expect(last(shipped, ".channel__head-text .channel__topic>span", "min-width")).toBe("0");
 
   // The field: a soft plate with no line at rest, and it grows while it is used.
   expect(last(shipped, ".channel__search.search-box", "width")).toBe("220px");

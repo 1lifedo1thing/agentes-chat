@@ -1,7 +1,7 @@
 import type { Artifact } from "@agenteschat/client";
 import { isLiveFileKind, useArtifacts } from "@agenteschat/client";
 import { relativeTime } from "@agenteschat/client/lib/format";
-import { CloseButton, cx, Icon, type IconName, InfoHint, KindMark } from "@agenteschat/ui";
+import { Button, CloseButton, cx, Icon, type IconName, InfoHint, KindMark } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, type RefObject, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -76,15 +76,15 @@ export function SideSection({
     <section className={cx("side-sec", className)} aria-label={title} data-folded={(folds && folded) || undefined}>
       <div className="side-sec__head">
         {folds ? (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             className="side-sec__toggle"
             aria-expanded={open}
             aria-controls={open ? bodyId : undefined}
             onClick={toggle}
           >
             {words}
-          </button>
+          </Button>
         ) : (
           <span className="side-sec__toggle side-sec__toggle--still">{words}</span>
         )}
@@ -155,7 +155,10 @@ export function RecentFiles({ channelId, alone = false }: { channelId: string; a
   );
 }
 
-/** Its kind's mark, its name, and who changed it last and when. */
+/**
+ * Its kind's mark on its name's first line (a side list's small lead, as `ListRow`'s: a long name wraps under nothing but
+ * its own words), its name, and who changed it last and when.
+ */
 function FileLine({ file: a }: { file: Artifact }) {
   const { t, i18n } = useTranslation();
   const { me } = useOrg();
@@ -169,21 +172,21 @@ function FileLine({ file: a }: { file: Artifact }) {
     a.updatedBy.type === "person" && a.updatedBy.id === me.user.id ? t("sideColumn.you") : authorName(a.updatedBy);
   return (
     <li>
-      <button
-        type="button"
-        className="side-row side-row--press ac-faceline"
+      <Button
+        variant="ghost"
+        className="side-row side-row--press"
         // A live file opens beside the conversation, the rest in the viewer (a dialog).
         aria-haspopup={live ? undefined : "dialog"}
         onClick={() => (live ? openLive(a.id) : viewer.open(a.id))}
       >
-        <KindMark size={32} color={markColor(icon)} icon={icon} />
+        <KindMark size={20} color={markColor(icon)} icon={icon} />
         <span className="side-row__text">
-          <span className="side-row__title ac-captop">{a.title}</span>
+          <span className="side-row__title">{a.title}</span>
           <span className="side-row__sub">
             {who} · {relativeTime(t, i18n.language, a.updatedAt, new Date(now))}
           </span>
         </span>
-      </button>
+      </Button>
     </li>
   );
 }

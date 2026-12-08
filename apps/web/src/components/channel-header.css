@@ -63,10 +63,12 @@
   content: "";
   height: 30px;
 }
+/* Its words decide whether it fits (their one line is its size), and on the hidden line it takes the box's width, its
+   words wrapping out of sight below instead of past the box's edge. */
 .channel__head-text .channel__topic > span {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   line-height: 30px;
-  white-space: nowrap;
   color: var(--muted);
 }
 /* The header's glyphs: 32 boxes 8 apart at every width, the last one's ink on the header's padding line. */

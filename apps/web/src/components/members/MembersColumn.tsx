@@ -15,6 +15,7 @@ import {
   Avatar,
   Button,
   CloseButton,
+  cx,
   GroupHeading,
   Icon,
   matchesWords,
@@ -348,6 +349,7 @@ function PersonRow({
   const looks = presence === "hidden" ? "offline" : presence;
   const line = shown?.status ? personLine(shown.status) : null;
   const word = t(`presence.${presence}`);
+  const saysAway = presence === "away" || presence === "busy" || presence === "out";
   const seen = looks === "offline" ? shown?.person.lastSeenAt : null;
   const owner = t("members.column.ownerTitle");
   const shows = useId();
@@ -368,7 +370,7 @@ function PersonRow({
       >
         <Avatar size="sm" name={m.name} imageUrl={m.avatarUrl ?? m.image} presence={presence} presenceLabel={word} />
         <span className="members-side__text">
-          <span className="members-side__name">
+          <span className={cx("members-side__name", (line || saysAway) && "ac-captop")}>
             <span className="members-side__label">{m.name}</span>
             {m.role === "owner" && crowned && (
               <span className="members-side__crown" role="img" aria-label={owner} title={owner}>
@@ -380,9 +382,7 @@ function PersonRow({
           {line ? (
             <StatusLine emoji={line.emoji} text={line.text} className="members-side__line" />
           ) : (
-            (presence === "away" || presence === "busy" || presence === "out") && (
-              <span className="members-side__line">{word}</span>
-            )
+            saysAway && <span className="members-side__line">{word}</span>
           )}
         </span>
       </span>
@@ -475,7 +475,12 @@ function AgentRow({
       >
         {face}
         <span className="members-side__text">
-          <span className="members-side__name">
+          <span
+            className={cx(
+              "members-side__name",
+              Boolean(under?.work || under?.line || under?.why || agent.role || word) && "ac-captop",
+            )}
+          >
             <span className="members-side__label">{agent.name}</span>
           </span>
           {/* What it does, for screen readers, after its name (the aura before it says it to the eye). */}
