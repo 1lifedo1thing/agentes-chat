@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { createHmac } from "node:crypto";
-import { browser, createTestServer, signUp, type TestServer } from "./harness";
+import { eq, schema } from "@agenteschat/db";
+import { browser, createTestServer, signUp, type TestServer, unconfirm } from "./harness";
 
 let t: TestServer | undefined;
 afterEach(async () => {
@@ -47,9 +48,20 @@ describe("the support chat", () => {
     await signUp(person, "ana@example.com");
     const res = await person("/api/app/support-chat/identity");
     expect(res.status).toBe(200);
-    const who = (await res.json()) as { identifier: string; identifierHash: string; name: string; email: string };
-    expect(who.email).toBe("ana@example.com");
+    const who = (await res.json()) as { identifier: string; identifierHash: string; name: string; email?: string };
     expect(who.identifier).not.toContain("@");
     expect(who.identifierHash).toBe(createHmac("sha256", "hmac-key-fake").update(who.identifier).digest("hex"));
+  });
+
+  test("identity: the email only once confirmed, so a sign-up with someone else's address can't take their contact", async () => {
+    t = await createTestServer({ env: CHAT });
+    const person = browser(t);
+    await signUp(person, "ana@example.com");
+    await unconfirm(t, "ana@example.com");
+    const unconfirmed = (await (await person("/api/app/support-chat/identity")).json()) as Record<string, unknown>;
+    expect(unconfirmed).not.toHaveProperty("email");
+    expect(unconfirmed.identifierHash).toBeString();
+    await t.db.update(schema.users).set({ emailVerified: true }).where(eq(schema.users.email, "ana@example.com"));
+    expect(await (await person("/api/app/support-chat/identity")).json()).toMatchObject({ email: "ana@example.com" });
   });
 });

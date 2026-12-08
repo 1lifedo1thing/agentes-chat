@@ -1747,7 +1747,12 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         log("account.supportChatIdentity");
         const user = meNow()?.user;
         if (!user) throw new ApiError(401, "unauthorized", "Not signed in");
-        return { identifier: user.id, identifierHash: "fake-hash", name: user.name, email: user.email };
+        return {
+          identifier: user.id,
+          identifierHash: "fake-hash",
+          name: user.name,
+          ...(user.emailVerified ? { email: user.email } : {}),
+        };
       },
       signInOptions: async (input, humanCheck) => {
         if (humanCheck !== undefined) state.calls.push({ method: "account.signInOptions", args: [input, humanCheck] });

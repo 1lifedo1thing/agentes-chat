@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { supportChatOf } from "@agenteschat/config";
+import { isEmailVerified } from "@agenteschat/engine";
 import { createRoute, z } from "@hono/zod-openapi";
 import { apiError } from "../../http/errors";
 import { type AppDeps, createAppRouter, errors, json, requireSession, security } from "./context";
@@ -18,14 +19,17 @@ export function supportChatRoutes(deps: AppDeps) {
       security,
       summary: "Who I am to the support chat",
       description:
-        "My id signed with the support chat's identity key (HMAC-SHA256, hex), with my name and email, for its `set-user`. 404 `support_chat.off` when this server has no support chat (`auth-config`'s `supportChat` is null).",
+        "My id signed with the support chat's identity key (HMAC-SHA256, hex), with my name and, once confirmed, my email, for its `set-user`. 404 `support_chat.off` when this server has no support chat (`auth-config`'s `supportChat` is null).",
       responses: {
         200: json(
           z.object({
             identifier: z.string(),
             identifierHash: z.string(),
             name: z.string(),
-            email: z.string(),
+            email: z.string().optional().openapi({
+              description:
+                "Absent until the address is confirmed: the chat merges an earlier contact with the same email into this one.",
+            }),
           }),
         ),
         ...errors,
@@ -34,12 +38,13 @@ export function supportChatRoutes(deps: AppDeps) {
     async (c) => {
       if (!chat) return apiError(c, 404, "support_chat.off", "This server has no support chat");
       const user = c.get("user");
+      const verified = (await isEmailVerified(deps.db, user.id)) === true;
       return c.json(
         {
           identifier: user.id,
           identifierHash: createHmac("sha256", chat.hmacToken).update(user.id).digest("hex"),
           name: user.name,
-          email: user.email,
+          ...(verified ? { email: user.email } : {}),
         },
         200,
       );

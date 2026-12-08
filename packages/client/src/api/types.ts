@@ -334,7 +334,8 @@ export interface SupportChatIdentity {
   identifier: string;
   identifierHash: string;
   name: string;
-  email: string;
+  /** Absent until the address is confirmed: the chat would merge someone else's earlier contact with that email. */
+  email?: string;
 }
 
 /**
