@@ -28,7 +28,7 @@ const route = createRoute({
   tags: ["System"],
   summary: "The product guide, as one Markdown file",
   description:
-    'Public. Every help page in English, each with the edition it speaks to, then every label of the app\'s main screens as `section.key: "Label"` lines. For a support assistant to answer from; it changes with each release. Answers 304 to a matching `If-None-Match`.',
+    'Public. Every help page in English, each with the edition it speaks to, then every label of the app\'s main screens as `section.key: "Label"` lines. For a support assistant to answer from. It changes with each release. Answers 304 to a matching `If-None-Match`.',
   responses: {
     200: { description: "The guide", content: { "text/markdown": { schema: z.string() } } },
     304: { description: "Unchanged since the `ETag` sent" },
