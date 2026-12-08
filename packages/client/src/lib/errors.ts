@@ -36,15 +36,9 @@ const KNOWN = {
   "surface.link_gone": "errors.surface.linkGone",
   "surface.taken": "errors.surface.taken",
   "surface.undo_gone": "errors.surface.undoGone",
-  "surface.page_gone": "errors.surface.pageGone",
-  "surface.page_elsewhere": "errors.surface.pageElsewhere",
-  "surface.pin_wrong": "errors.surface.pinWrong",
-  "surface.pin_locked": "errors.surface.pinLocked",
-  "surface.pin_shape": "errors.surface.pinShape",
-  "surface.pin_unset": "errors.surface.pinUnset",
-  "surface.email_unverified": "errors.surface.emailUnverified",
-  "surface.pin_reset_gone": "errors.surface.pinResetGone",
   "surface.code_gone": "errors.surface.codeGone",
+  "surface.digits_wrong": "errors.surface.digitsWrong",
+  "surface.digits_needed": "errors.surface.digitsNeeded",
   // A new-password link an owner can't make (ADR 0158).
   "password_link.email": "errors.passwordLink.email",
   "password_link.server_owner": "errors.passwordLink.serverOwner",
@@ -228,6 +222,15 @@ const KNOWN = {
   "code_session.file_locked": "errors.codeSession.fileLocked",
   "code_session.suggestion_gone": "errors.codeSession.suggestionGone",
   "code_session.suggestion_not_yours": "errors.codeSession.suggestionNotYours",
+  // The session's phones (ADR 0215 §18): its cap comes as `max`.
+  "code_session.devices_full": "errors.codeSession.devicesFull",
+  "code_session.device_not_allowed": "errors.codeSession.deviceNotAllowed",
+  "code_session.device_gone": "errors.codeSession.deviceGone",
+  // Closing one of its terminals from its list (ADR 0215 §4).
+  "code_session.terminal_not_yours": "errors.codeSession.terminalNotYours",
+  "code_session.terminal_gone": "errors.codeSession.terminalGone",
+  // One more conversation in a session that has as many as it takes (ADR 0215 §16).
+  "code_session.too_many_conversations": "errors.codeSession.tooManyConversations",
   "mission.exec_disabled": "errors.mission.execDisabled",
   "mission.runner_outdated": "errors.mission.runnerOutdated",
   "mission.codex_windows": "errors.mission.codexWindows",

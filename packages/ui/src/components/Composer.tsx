@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { channelQuery, insertChannelRef } from "../channel-refs";
 import { cx } from "../cx";
 import { composes, onScreenKeyboard } from "../device";
@@ -532,17 +533,36 @@ function useOneLinePlaceholder(ref: RefObject<HTMLTextAreaElement | null>, place
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !placeholder?.includes(" · ")) return;
-    const pen = document.createElement("canvas").getContext("2d");
-    if (!pen) return;
     let live = true;
     const measure = () => {
       // Hidden (a closed panel): it keeps the last answer.
       if (!live || !el.clientWidth) return;
       const s = getComputedStyle(el);
-      pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      // The words laid out in the box's own type. A canvas can't stand in for it: it knows neither the app's
+      // font-size-adjust nor its font features, so it measured them narrower than the box draws them.
+      const probe = document.createElement("span");
+      probe.textContent = placeholder;
+      const { fontFamily, fontSize, fontStyle, fontWeight, fontStretch, fontSizeAdjust, fontFeatureSettings } = s;
+      Object.assign(probe.style, {
+        position: "absolute",
+        visibility: "hidden",
+        whiteSpace: "pre",
+        fontFamily,
+        fontSize,
+        fontStyle,
+        fontWeight,
+        fontStretch,
+        fontSizeAdjust,
+        fontFeatureSettings,
+        letterSpacing: s.letterSpacing,
+      });
+      (el.parentElement ?? document.body).append(probe);
+      const width = probe.getBoundingClientRect().width;
+      probe.remove();
       // A style not computed yet gives "" (NaN), which would read as no room at all.
       const room = el.clientWidth - (Number.parseFloat(s.paddingLeft) || 0) - (Number.parseFloat(s.paddingRight) || 0);
-      setFits(pen.measureText(placeholder).width + 2 <= room);
+      // No slack: the probe is the box's own layout, so words that end flush with its edge still draw whole.
+      setFits(width <= room);
     };
     measure();
     // The web font may land after the first measure, a little wider than the fallback.
@@ -697,7 +717,9 @@ export function Composer({
   const [dragging, setDragging] = useState(false);
   // The emoji picker, opened from the "+" menu and placed on the "+".
   const [picking, setPicking] = useState(false);
-  // The menu closing after its emoji item leaves the focus in the picker (given back to the box, it would close it).
+  // The menu's emoji item was chosen: the picker opens once the menu is gone. Opened while the menu fades out, it lands
+  // under the pointer on top of the menu, the item gets a pointer leave and the menu takes the focus back, which
+  // closes the picker (a non-modal popover closes when the focus leaves it) before it was ever seen.
   const toPicker = useRef(false);
   const caretAfter = useRef<number | null>(null);
   // A selection to restore after the text changes (formatting, an emoji).
@@ -1193,10 +1215,15 @@ export function Composer({
         side="top"
         align="start"
         label={add.button}
-        // Back to the text box, unless the emoji item opened the picker, which has the focus.
+        // Back to the text box, or into the picker when the emoji item was chosen: rendered now, so the picker has
+        // the focus before the menu would give it back to the "+".
         onClosed={() => {
-          if (!toPicker.current) ref.current?.focus();
+          if (!toPicker.current) {
+            ref.current?.focus();
+            return;
+          }
           toPicker.current = false;
+          if (!disabled) flushSync(() => setPicking(true));
         }}
         trigger={
           <Button
@@ -1226,7 +1253,6 @@ export function Composer({
             description={add.emojiText}
             onSelect={() => {
               toPicker.current = true;
-              setPicking(true);
             }}
           >
             {emoji.button}

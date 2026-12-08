@@ -1,6 +1,8 @@
 {
   "app": {
     "pt-BR": [
+      "surface.approval.branch",
+      "surface.approval.pullRequest",
       "rightHand.place.online",
       "devices.threads",
       "surface.nudge.hours",
@@ -367,9 +369,11 @@
       "widgets.kinds.rank",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "codeSessions.summary.offline"
     ],
     "es": [
+      "surface.approval.pullRequest",
       "surface.nudge.hours",
       "aiHub.modes.roles",
       "devices.iphone.path.general",
@@ -684,6 +688,7 @@
       "routines.github.pathsPlaceholder"
     ],
     "fr": [
+      "surface.approval.pullRequest",
       "devices.threads",
       "agentPage.facts.budget",
       "surface.nudge.hours",
@@ -1238,9 +1243,15 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "codeSessions.tabs.conversationN",
+      "codeSessions.tabs.newConversation"
     ],
     "de": [
+      "surface.approval.text",
+      "surface.approval.name",
+      "surface.approval.branch",
+      "surface.approval.repository",
       "rightHand.place.online",
       "devices.permission.names.automation",
       "agentPage.facts.budget",
@@ -1667,6 +1678,7 @@
       "routines.setup.sentry.url",
       "browser.live.emulated.tablet",
       "browser.live.emulated.desktop",
+      "sideColumn.title",
       "team.chart.supervisor",
       "team.sectors.supervisor",
       "share.agent",
@@ -1776,9 +1788,14 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "codeSessions.summary.offline",
+      "codeSessions.tabs.screenshot"
     ],
     "it": [
+      "surface.approval.branch",
+      "surface.approval.repository",
+      "surface.approval.pullRequest",
       "rightHand.place.online",
       "devices.threads",
       "devices.cores",
@@ -2207,9 +2224,14 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "codeSessions.summary.offline",
+      "codeSessions.tabs.screenshot"
     ],
     "nl": [
+      "surface.approval.branch",
+      "surface.approval.repository",
+      "surface.approval.pullRequest",
       "rightHand.place.online",
       "devices.threads",
       "devices.permission.names.camera",
@@ -2758,6 +2780,7 @@
       "routines.setup.sentry.url",
       "browser.live.emulated.tablet",
       "browser.live.emulated.desktop",
+      "sideColumn.title",
       "team.chart.supervisor",
       "team.map.band",
       "team.sectors.supervisor",
@@ -2921,7 +2944,9 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "codeSessions.summary.offline",
+      "codeSessions.tabs.screenshot"
     ],
     "ja": [
       "live.sheet.args.k",
@@ -3487,6 +3512,8 @@
       "routines.github.pathsPlaceholder"
     ],
     "id": [
+      "surface.approval.branch",
+      "surface.approval.pullRequest",
       "rightHand.place.online",
       "drive.folder",
       "drive.folders",
@@ -3850,9 +3877,11 @@
       "composer.add.tipEmoji",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "codeSessions.summary.offline"
     ],
     "tr": [
+      "surface.approval.pullRequest",
       "live.canvas.inspector.model",
       "live.canvas.sizes.short.s",
       "live.canvas.sizes.short.m",
@@ -4088,6 +4117,7 @@
       "routines.github.pathsPlaceholder"
     ],
     "pl": [
+      "surface.approval.pullRequest",
       "rightHand.place.online",
       "drive.folder",
       "storage.computer.part.system",
@@ -4448,7 +4478,8 @@
       "composer.add.tipAgent",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "codeSessions.summary.offline"
     ],
     "ru": [
       "live.canvas.sizes.short.s",

@@ -861,6 +861,7 @@
     10px / 15px var(--font-mono),
     ui-monospace,
     monospace;
+  font-variant-ligatures: none;
 }
 .isc-term__bar {
   height: 22px;
@@ -1298,8 +1299,11 @@
 }
 .dlp__bar-end {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   /* Wrapped under the logo on a narrow phone, it keeps to the right. */
   margin-inline-start: auto;
 }

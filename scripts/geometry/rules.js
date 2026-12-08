@@ -1375,7 +1375,11 @@
           const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
           for (let n = walker.nextNode(); n; n = walker.nextNode())
             if (n.textContent.trim() && !glyph.contains(n) && seen(n.parentElement)) lines.push(...textRects(n));
-          if (lineCount(lines) === 1 && lines.some((t) => sameLine(t, box))) caps = capsAt(before);
+          if (lineCount(lines) === 1 && lines.some((t) => sameLine(t, box))) {
+            caps = capsAt(before, () => glyph.getBoundingClientRect());
+            // As for a lead: the probe moved the glyph, so this layout can't be measured this way.
+            if (caps && Math.abs(caps.beside.top - box.top) > 0.5) continue;
+          }
         }
         if (!caps) continue;
         const px = (box.top + box.bottom) / 2 - caps.mid;
@@ -2824,10 +2828,13 @@
     async load(html) {
       document.body.innerHTML = html;
       // The tests' DOM measures nothing, so a captured popover says it has no room (-24px) and its cap folds it to
-      // nothing: it gets the window's, as Radix gives a card on a side with the room.
+      // nothing: it gets the window's, as Radix gives a card on a side with the room. Its width as well: a card beside
+      // its button is held to the room on that side.
       for (const w of document.querySelectorAll("[data-radix-popper-content-wrapper]")) {
         if (parseFloat(w.style.getPropertyValue("--radix-popper-available-height")) <= 0)
           w.style.setProperty("--radix-popper-available-height", "calc(100vh - 24px)");
+        if (parseFloat(w.style.getPropertyValue("--radix-popper-available-width")) <= 0)
+          w.style.setProperty("--radix-popper-available-width", "calc(100vw - 24px)");
       }
       await document.fonts.ready;
     },

@@ -40,6 +40,7 @@
     "code": "Code source",
     "fullScreen": "Plein écran",
     "wrapLines": "Retour à la ligne",
+    "resizeHint": "Faites glisser pour redimensionner · double-cliquez pour rétablir",
     "raw": "Brut",
     "table": "Tableau",
     "tableRows_one": "Tableau · {{count}} ligne",
@@ -1005,6 +1006,9 @@
       "account": "Votre compte",
       "switchNote": "Vous pourrez changer plus tard sans rien perdre.",
       "usage": {
+        "ask": "Pour améliorer l'app, pouvons-nous enregistrer la façon dont vous l'utilisez, avec votre e-⁠mail ? Jamais ce que vous écrivez.",
+        "allow": "Autoriser",
+        "deny": "Ne pas autoriser",
         "on": "Pour améliorer l'app, nous enregistrons la façon dont vous l'utilisez, avec votre e-⁠mail. Jamais ce que vous écrivez.",
         "off": "Les données d'utilisation sont désactivées.",
         "turnOff": "Désactiver",
@@ -1057,7 +1061,7 @@
       "title": "Comment s'appelle votre espace de travail ?",
       "lead": "C'est là que l'équipe et les agents se parlent.",
       "zone": "Fuseau horaire : {{zone}}",
-      "zoneChange": "changer",
+      "zoneChange": "Changer",
       "logoHelp": "Un PNG à fond transparent rend le mieux. Il s'affiche dans la barre latérale pour tout le monde.",
       "logoPick": "Choisir le logo",
       "logoChange": "Changer le logo",
@@ -2390,6 +2394,7 @@
     "phoneOpen": "Ouvrir",
     "mac": "App Mac",
     "macHelp": "Tant que l'app est ouverte, même en arrière-plan",
+    "macGet": "Télécharger",
     "on": "Activé",
     "failed": "Impossible d'enregistrer. Réessayez.",
     "loadFailed": "Impossible de charger vos choix pour le moment.",
@@ -2668,7 +2673,7 @@
     "moveDown": "Descendre",
     "delete": "Supprimer le service",
     "deleteTitle": "Supprimer le service {{name}} ?",
-    "deleteText": "Ses agents retournent dans Agents.",
+    "deleteText": "Ses agents passent dans Sans service.",
     "deleteChannels": "Ses canaux retournent dans Canaux.",
     "dropHere": "Faites glisser des agents ici",
     "moved": "{{name}} est passé dans {{group}}",
@@ -2807,6 +2812,10 @@
       "confirmTitle": "Est-ce bien votre {{surface}} ?",
       "sentBy": "Cet expéditeur a envoyé votre code",
       "onlyYou": "Liez-le uniquement si c'est vous.",
+      "askedBy": "Cet expéditeur a demandé à lier votre compte",
+      "onlyIfAsked": "Liez-le uniquement si c'est vous et si vous venez de le demander sur {{surface}}.",
+      "digits": "Les deux chiffres de la conversation",
+      "digitsHint": "Saisissez les deux chiffres que {{surface}} vous affiche. Vous avez un seul essai.",
       "workspace": "Répond dans {{workspace}}",
       "confirm": "Oui, lier",
       "notMe": "Ce n'est pas moi",
@@ -2824,6 +2833,11 @@
       "unlinkTitle": "Délier {{surface}} ?",
       "unlinkText": "{{assistant}} ne vous répondra plus là-bas. Vous pouvez le lier à nouveau quand vous voulez.",
       "unlinked": "{{surface}} délié"
+    },
+    "workspace": {
+      "title": "Répond dans",
+      "hint": "Sur {{surface}}, tu parles avec un seul espace de travail à la fois.",
+      "choose": "Choisis un espace de travail"
     },
     "nudge": {
       "title": "Rappel des non-lus",
@@ -2847,50 +2861,24 @@
       "gone": "Ce lien d'annulation ne fonctionne plus",
       "sender": "Cet expéditeur"
     },
-    "page": {
-      "opening": "Ouverture de la page",
-      "gone": "Ce lien ne fonctionne plus",
-      "lead": "Saisis ton code PIN pour l'approuver.",
-      "leadFirst": "Choisis un code PIN à 6 chiffres pour l'approuver. Il confirme les actions comme celle-ci depuis {{surface}}.",
-      "choosePin": "Choisis un code PIN",
-      "repeatPin": "Saisis-le à nouveau",
-      "pin": "Ton code PIN",
-      "mismatch": "Les deux codes PIN ne correspondent pas. Saisis à nouveau le second.",
-      "approve": "Approuver",
-      "refuse": "Refuser",
-      "forgot": "Code PIN oublié ?",
-      "emailed": "Nous t'avons envoyé un lien par e-mail. Choisis ton code PIN là-bas, puis reviens sur cette page.",
-      "notYours": "{{who}} décide de ceci dans l'app.",
-      "notYoursSomeone": "Une personne qui peut l'approuver en décide dans l'app.",
-      "approved": "Approuvé",
-      "refused": "Refusé",
-      "expired": "Cette demande a expiré",
-      "back": "Retourne sur {{surface}}. Ton assistant continue là-bas.",
-      "setFirst": "Choisis d'abord ton code PIN",
-      "setFirstLead": "Pour approuver depuis {{surface}}, il faut un code PIN, et un lien du chat ne peut pas le choisir. Choisis-le dans l'app, connecté, puis reviens sur cette page.",
-      "setFirstLeadEmail": "Pour approuver depuis {{surface}}, il faut un code PIN, et un lien du chat ne peut pas le choisir. Choisis-le dans l'app, connecté, ou avec un lien qu'on t'envoie par e-mail. Puis reviens sur cette page.",
-      "openApp": "Le choisir dans l'app",
-      "emailMe": "M'envoyer un lien par e-mail"
-    },
-    "pinReset": {
-      "title": "Choisis ton code PIN",
-      "lead": "Six chiffres. Tu le saisiras pour approuver les actions que tu demandes depuis ton app de chat.",
-      "button": "Enregistrer mon code PIN",
-      "done": "Code PIN enregistré",
-      "doneLead": "Retourne sur la page venue de {{surface}} et approuve avec lui.",
-      "gone": "Ce lien ne fonctionne plus"
-    },
     "via": "via {{surface}}",
     "viaTip": "Envoyé par {{person}} sur {{surface}}",
     "forwarded": "transféré via {{surface}}",
     "forwardedTip": "{{person}} a transféré ceci depuis {{surface}}. Ce sont les mots de quelqu'un d'autre.",
-    "pin": {
-      "set": "Choisir un code PIN",
-      "change": "Changer de code PIN",
-      "title": "Ton code PIN {{surface}}",
-      "row": "Ton code PIN",
-      "text": "Six chiffres que tu saisis pour approuver les actions que tu demandes depuis {{surface}}. Il n'est jamais envoyé dans le chat.",
-      "save": "Enregistrer le code PIN"
+    "approval": {
+      "sendEmail": "Envoyer un nouvel e-mail",
+      "merge": "Faire le merge d'une pull request sur GitHub",
+      "deleteBranches": "Supprimer des branches sur GitHub",
+      "deleteSecret": "Supprimer un élément du Vault",
+      "text": "Texte",
+      "name": "Nom",
+      "branch": "Branche",
+      "repository": "Dépôt",
+      "pullRequest": "Pull request",
+      "method": "Méthode de merge",
+      "commitTitle": "Titre du commit",
+      "commitMessage": "Message du commit",
+      "empty": "(vide)"
     }
   },
   "team": {
@@ -3201,6 +3189,7 @@
     "replyingTo": "Réponse à {{name}}",
     "quoteFull": "Ce message contient déjà {{max}} citations. Envoyez-le et continuez dans le suivant.",
     "selectText": "Sélectionner le texte",
+    "selectDone": "Terminé",
     "cancelReply": "Annuler la réponse",
     "jumpMissing": "Ce message n'est pas disponible. Il a peut-être été supprimé, ou vous ne pouvez pas le voir.",
     "emoji": "Emoji",
@@ -3672,7 +3661,8 @@
       "deleteTitle_one": "Supprimer {{count}} agent définitivement ?",
       "deleteTitle_many": "Supprimer {{count}} agents définitivement ?",
       "deleteTitle_other": "Supprimer {{count}} agents définitivement ?",
-      "deleteHelp": "Leurs instructions, leur mémoire et leurs routines disparaissent définitivement. Leurs messages restent."
+      "deleteHelp": "Leurs instructions, leur mémoire et leurs routines disparaissent définitivement. Leurs messages restent.",
+      "deleteNow": "Supprimer"
     },
     "people": {
       "title": "Modifier des personnes",
@@ -4384,7 +4374,7 @@
     "risky": {
       "title": "Seulement ce qui est risqué",
       "text": "Demande avant de supprimer, envoyer ou payer.",
-      "when": "Seulement si c’est risqué"
+      "when": "Seulement ce qui est risqué"
     },
     "never": {
       "title": "Ne jamais demander",
@@ -4725,7 +4715,8 @@
       "settings_changed": "J'ai modifié les paramètres de <b>{{agentName}}</b>",
       "settings_changed_instructions": "J'ai modifié les instructions de <b>{{agentName}}</b>",
       "settings_changed_role": "J'ai modifié le rôle de <b>{{agentName}}</b>",
-      "settings_changed_apps": "J'ai modifié les apps de <b>{{agentName}}</b>"
+      "settings_changed_apps": "J'ai modifié les apps de <b>{{agentName}}</b>",
+      "settings_changed_context": "J'ai changé ce que savent <b>tous les agents</b>"
     },
     "pr": {
       "merged": "J'ai mergé la PR <b>#{{number}}</b> dans <b>{{repo}}</b>",
@@ -4838,9 +4829,6 @@
         "created_asked": "J'ai créé les compétences {{refs}}",
         "updated": "J'ai corrigé les compétences {{refs}}"
       },
-      "agent": {
-        "settings_changed": "J'ai modifié les paramètres de {{refs}}"
-      },
       "pr": {
         "merged": "J'ai mergé dans <b>{{repo}}</b> les PR {{refs}}"
       }
@@ -4868,7 +4856,6 @@
     "name": "Nom",
     "namePlaceholder": "par ex. marketing",
     "namePlaceholderPersonal": "par ex. voyage",
-    "nameHelp": "Lettres minuscules, chiffres et tirets. S'affiche comme #{{name}}.",
     "nameInvalid": "Utilisez des lettres minuscules, des chiffres et des tirets, en commençant par une lettre ou un chiffre.",
     "nameInvalidPersonal": "Donnez-lui un nom de 80 caractères maximum, sur une seule ligne.",
     "nameTaken": "Il existe déjà un canal #{{name}}.",
@@ -5749,7 +5736,11 @@
       "question": "A demandé",
       "location": "A demandé votre position",
       "browser": "Avait besoin de vous dans le navigateur",
-      "desktop": "Avait besoin de vous sur l'ordinateur"
+      "desktop": "Avait besoin de vous sur l'ordinateur",
+      "proposal": "A proposé une modification",
+      "agent": "A proposé un nouvel agent",
+      "team": "A proposé une équipe",
+      "code": "A suggéré une session de code"
     },
     "kindDoneOther": {
       "approval": "A demandé une approbation",
@@ -5858,6 +5849,7 @@
       "doneRoutine": "Approuvé. {{routine}} ne demandera plus cela.",
       "undoRoutine": "Pour l'annuler, allez dans les paramètres de la routine."
     },
+    "valueLine": "{{label}} : {{value}}",
     "email": {
       "from": "De",
       "to": "À",
@@ -7066,6 +7058,9 @@
       "handle": "Mentions"
     },
     "lines": {
+      "changed_one": "{{count}} ligne modifiée",
+      "changed_many": "{{count}} lignes modifiées",
+      "changed_other": "{{count}} lignes modifiées",
       "added_one": "{{count}} nouvelle ligne",
       "added_many": "{{count}} nouvelles lignes",
       "added_other": "{{count}} nouvelles lignes",
@@ -7578,7 +7573,8 @@
       "lesson": "Appris",
       "recorded": "Enregistré",
       "someone": "une personne",
-      "inChannel": " dans #{{channel}}"
+      "inChannel": " dans #{{channel}}",
+      "inSession": " dans la session « {{title}} »"
     }
   },
   "proposals": {
@@ -7621,18 +7617,19 @@
     "leftOutBy_female": "Écarté par {{name}}",
     "leftOut": "Écarté",
     "reviewLine": {
-      "noReview": "Non appliqué : aucun compte d'IA ici n'a pu l'examiner. Ajoutez-en un avec une clé d'API dans Paramètres › IA et utilisation, ou faites le changement vous-même.",
       "noAnswer": "L'examen n'a donné aucune réponse à ce sujet.",
       "leftOut": "L'examen n'a vu aucune raison de l'appliquer maintenant.",
       "ruleRefused": "La règle qu'il ajouterait a été refusée par les vérifications de contenu.",
       "noRule": "La leçon n'a pas donné de règle qui s'accorde avec les instructions actuelles.",
       "nobodyMay": "Personne dans l'espace de travail ne peut faire ce changement.",
-      "notApplied": "Impossible de l'appliquer tel qu'il a été proposé."
+      "notApplied": "Impossible de l'appliquer tel qu'il a été proposé.",
+      "waits": "Attend l’accord de la personne qui l’a demandé."
     },
     "undoneBy": "Annulé par {{name}}",
     "undoneByYou": "Annulé par vous",
     "undo": "Annuler",
-    "applyAnyway": "Appliquer quand même",
+    "askChange": "Je fais ce changement ?",
+    "makeChange": "Faire le changement",
     "appliedSome": "{{done}} sur {{total}} appliquées",
     "waitingAdmin": "En attente d'un admin",
     "stale": "Obsolète",
@@ -8491,7 +8488,6 @@
   "members": {
     "column": {
       "label": "Membres de #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Propriétaire du workspace",
       "more": "Afficher {{count}} de plus",
       "find": "Chercher des personnes et des agents"
@@ -11621,6 +11617,7 @@
       "editTitle": "Modifier l'événement récurrent",
       "deleteTitle": "Supprimer l'événement récurrent",
       "body": "Cet événement se répète. Que voulez-vous modifier ?",
+      "deleteBody": "Cet événement se répète. Quels événements voulez-vous supprimer ?",
       "this": "Cet événement",
       "following": "Celui-ci et les suivants",
       "all": "Tous les événements"
@@ -12950,7 +12947,7 @@
       "agent": "Agent",
       "repo": "Où travailler",
       "repoPlaceholder": "Dépôt ou projet",
-      "repoSearch": "Recherchez, ou saisissez owner/name, l’adresse d’un dépôt ou un nouveau nom",
+      "repoSearch": "Recherchez ou saisissez owner/name",
       "newLocal": "Nouveau projet sur l'ordinateur : {{name}}",
       "useRepo": "Utiliser {{repo}}",
       "repoNote": "Un nom sans owner crée un projet uniquement sur l’ordinateur de l’agent, sans dépôt distant.",
@@ -12965,15 +12962,28 @@
       "openPr": "Ouvrir la PR #{{number}}",
       "close": "Fermer cette session",
       "closeHint": "Elle quitte la liste : le worktree est supprimé, la branche reste",
+      "closeHintKeeps": "Elle quitte la liste : le worktree est supprimé, la branche reste et ce qui n'est pas commité est conservé sur l'ordinateur",
+      "closeDirtyTitle": "Fermer la session sans enregistrer ?",
+      "closeDirty_one": "{{count}} fichier ouvert a des modifications que vous n'avez pas enregistrées. Elles seront perdues à la fermeture.",
+      "closeDirty_many": "{{count}} fichiers ouverts ont des modifications que vous n'avez pas enregistrées. Elles seront perdues à la fermeture.",
+      "closeDirty_other": "{{count}} fichiers ouverts ont des modifications que vous n'avez pas enregistrées. Elles seront perdues à la fermeture.",
       "failed": "Le worktree n'a pas pu être préparé.",
       "retry": "Réessayer",
       "githubAccess": "Cet espace de travail n’a pas accès à ce dépôt. Connectez l’endroit où il se trouve (GitHub, GitLab ou Bitbucket) dans Paramètres › Connecteurs, ou démarrez une session sur un projet de l’ordinateur (juste un nom)."
     },
+    "leave": {
+      "title": "Partir sans enregistrer ?",
+      "text_one": "{{count}} fichier a des modifications que vous n'avez pas enregistrées. Si vous partez maintenant, elles seront perdues.",
+      "text_many": "{{count}} fichiers ont des modifications que vous n'avez pas enregistrées. Si vous partez maintenant, elles seront perdues.",
+      "text_other": "{{count}} fichiers ont des modifications que vous n'avez pas enregistrées. Si vous partez maintenant, elles seront perdues."
+    },
+    "writer": {
+      "main": "{{agent}} modifie des fichiers dans la conversation principale. Ici, il se contente de lire jusqu'à ce que ce soit terminé.",
+      "other": "{{agent}} modifie des fichiers dans la Conversation {{n}}. Ici, il se contente de lire jusqu'à ce que ce soit terminé.",
+      "task": "La tâche « {{title}} » modifie des fichiers. Ici, {{agent}} se contente de lire jusqu'à ce qu'elle soit terminée."
+    },
     "panel": {
-      "label": "Panneau de la session",
-      "screen": "Écran",
       "terminal": "Terminal",
-      "terminalHeight": "Hauteur du terminal",
       "notReady": "Le worktree est encore en préparation.",
       "agent_preparing": "prépare le worktree",
       "agent_failed": "n'a pas pu préparer le worktree",
@@ -12981,10 +12991,59 @@
       "agent_waiting": "vous attend",
       "agent_idle": "est libre"
     },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "label": "Vue d'ensemble de la session",
+      "addScreen": "Écran",
+      "addScreenLabel": "Afficher l'écran d'un téléphone",
+      "phones": "Téléphones",
+      "inSession": "Dans la session",
+      "noPhones": "Aucun téléphone que vous pouvez utiliser n'est connecté.",
+      "connectPhone": "Connecter un téléphone",
+      "sharesNote": "Tous les participants de la session verront l'écran du téléphone.",
+      "more": "Plus d'options pour la vue d'ensemble",
+      "collapseAll": "Tout réduire",
+      "expandAll": "Tout développer",
+      "reset": "Revenir à la disposition par défaut"
+    },
+    "section": {
+      "changes": "Modifications",
+      "phone": "Téléphone",
+      "more": "Plus d'options pour {{name}}",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "collapse": "Réduire",
+      "expand": "Développer",
+      "removePhone": "Retirer de la session",
+      "moved": "{{name}} : position {{n}} sur {{total}}",
+      "height": "Hauteur de {{name}}",
+      "drag": "Faites glisser pour réorganiser"
+    },
+    "summary": {
+      "changes_one": "+{{added}} −{{removed}} dans {{count}} fichier",
+      "changes_many": "+{{added}} −{{removed}} dans {{count}} fichiers",
+      "changes_other": "+{{added}} −{{removed}} dans {{count}} fichiers",
+      "noChanges": "Rien n'a encore changé",
+      "on": "allumé",
+      "offline": "hors ligne",
+      "paused": "en pause",
+      "agentUses": "{{name}} l'utilise",
+      "personControls": "{{name}} a le contrôle",
+      "elsewhere": "la session est sur un autre ordinateur",
+      "watching_one": "{{count}} personne regarde",
+      "watching_many": "{{count}} personnes regardent",
+      "watching_other": "{{count}} personnes regardent",
+      "phone": "sur {{host}} · {{status}}",
+      "terminalClosed": "Ouvre un terminal dans le dossier de la session",
+      "terminalOpen": "{{name}} · ouvert",
+      "open": "ouvert"
+    },
     "gitTab": {
       "openFile": "Ouvrir le fichier",
       "label": "Git",
       "from": "depuis {{base}}",
+      "startedCached": "Créée à partir de {{branch}}, dans l'état où elle était la dernière fois que l'ordinateur a contacté le dépôt distant ({{sha}}).",
+      "startedCheckout": "Créée à partir de la branche {{branch}} de cet ordinateur ({{sha}}), et non de la version la plus récente du dépôt distant. Avant la PR, vérifiez qu'elle ne contient que les commits de cette session.",
       "ahead_one": "{{count}}{{more}} commit d'avance",
       "ahead_many": "{{count}}{{more}} commits d'avance",
       "ahead_other": "{{count}}{{more}} commits d'avance",
@@ -13046,18 +13105,38 @@
     "tabs": {
       "label": "Onglets de la session",
       "talk": "Conversation",
+      "conversationN": "Conversation {{n}}",
       "terminalN": "Terminal {{n}}",
+      "inOverview": "{{name}} (dans la vue d'ensemble)",
       "close": "Fermer {{name}}",
-      "add": "Nouvel onglet"
+      "add": "Nouvel onglet",
+      "newConversation": "Conversation",
+      "newConversationHint": "Une autre conversation dans le même worktree",
+      "terminalCount": "Terminal ({{open}} sur {{max}})",
+      "terminalsFull": "Cette session a déjà {{max}} terminaux ouverts. Fermez-en un pour en ouvrir un autre :",
+      "computerFull": "L'ordinateur a déjà {{max}} terminaux ouverts, toutes sessions et tous agents confondus. Fermez-en un dans une autre session pour en ouvrir un ici.",
+      "working": "Au travail",
+      "more": "Plus",
+      "moreLabel": "Onglets qui ne tiennent pas ici",
+      "recording": "Enregistrement · {{phone}}",
+      "screenshot": "Capture · {{phone}}"
+    },
+    "terminals": {
+      "yours": "Ouvert par vous",
+      "by": "Ouvert par {{name}}",
+      "someone": "Ouvert par quelqu'un",
+      "watched": "Ouvert dans une fenêtre en ce moment"
     },
     "screen": {
       "computer": "Ordinateur de {{name}}",
       "computer_female": "Ordinateur de {{name}}",
-      "menu": "Écrans utilisés par {{name}}",
-      "menu_female": "Écrans utilisés par {{name}}",
-      "computerHint": "Où se trouve le worktree",
-      "onHost": "sur {{host}}",
-      "exitFull": "Quitter le plein écran"
+      "exitFull": "Quitter le plein écran",
+      "elsewhere": "La session est sur {{computer}}",
+      "elsewhereText": "{{name}} est sur un autre ordinateur pour le moment. L'écran revient ici dès que {{name}} est de nouveau sur {{computer}}.",
+      "elsewhereText_female": "{{name}} est sur un autre ordinateur pour le moment. L'écran revient ici dès que {{name}} est de nouveau sur {{computer}}.",
+      "alt": "Écran de {{name}}, en direct : {{state}}.",
+      "altStep": "Dernière étape : {{step}}.",
+      "thisPhone": "ce téléphone"
     },
     "who": {
       "label": "Dans cette session",
@@ -13072,7 +13151,15 @@
     },
     "screenLine": {
       "show": "Voir dans Écran",
-      "held": "Une personne a pris le contrôle de l'écran"
+      "held": "Une personne a pris le contrôle de l'écran",
+      "phone": "Testé sur {{phone}}",
+      "phoneNow": "Test en cours sur {{phone}}"
+    },
+    "media": {
+      "recorded": "A enregistré l'écran de {{phone}}",
+      "captured": "A pris une capture d'écran de {{phone}}",
+      "open": "Ouvrir",
+      "download": "Télécharger"
     },
     "suggestion": {
       "label": "Suggestion de session de code",
@@ -13090,6 +13177,15 @@
       "dm": "Ouverte depuis votre conversation avec {{name}}",
       "channel": "Ouverte depuis #{{name}}",
       "see": "Voir la conversation"
+    },
+    "link": {
+      "label": "Session de code « {{title}} »",
+      "state": {
+        "open": "En cours",
+        "pr": "PR ouverte",
+        "merged": "Fusionnée",
+        "closed": "Session fermée"
+      }
     }
   },
   "code": {
@@ -15002,7 +15098,7 @@
       "help": "Dans ces dépôts, le merge se fait sans carte d'approbation, figure dans l'audit et laisse un reçu dans la conversation. Un agent qui demande toujours continue de demander.",
       "short": "Dans ces dépôts, le merge se fait sans carte d'approbation.",
       "dialogTitle": "Où {{name}} merge sans demander",
-      "dialogDesc": "Uniquement les dépôts déjà utilisés. Un merge ailleurs demande une approbation."
+      "dialogDesc": "Uniquement les dépôts que {{name}} utilise déjà. Un merge ailleurs a besoin d'une approbation."
     },
     "label": "Quels dépôts",
     "all": "Tous les dépôts",
@@ -16677,15 +16773,15 @@
       "off": "désactivé"
     },
     "many": {
-      "read_one": "{{count}} regarde",
-      "read_many": "{{count}} regardent",
-      "read_other": "{{count}} regardent",
-      "write_one": "{{count}} modifie",
-      "write_many": "{{count}} modifient",
-      "write_other": "{{count}} modifient",
-      "approval_one": "{{count}} demande une approbation",
-      "approval_many": "{{count}} demandent une approbation",
-      "approval_other": "{{count}} demandent une approbation",
+      "read_one": "{{count}} regarde seulement",
+      "read_many": "{{count}} regardent seulement",
+      "read_other": "{{count}} regardent seulement",
+      "write_one": "{{count}} modifie des choses",
+      "write_many": "{{count}} modifient des choses",
+      "write_other": "{{count}} modifient des choses",
+      "approval_one": "{{count}} a besoin d'approbation",
+      "approval_many": "{{count}} ont besoin d'approbation",
+      "approval_other": "{{count}} ont besoin d'approbation",
       "off_one": "{{count}} désactivé",
       "off_many": "{{count}} désactivés",
       "off_other": "{{count}} désactivés"
@@ -17570,14 +17666,8 @@
       "taken": "Cet expéditeur est relié à un autre compte agentes.chat. Supprimez la liaison là-bas, puis envoyez un nouveau code.",
       "undoGone": "Ce lien d'annulation a déjà servi ou a expiré. Supprimez plutôt la liaison dans vos paramètres de notifications.",
       "codeGone": "Ce code est erroné, déjà utilisé ou expiré après 10 minutes. Créez un nouveau code et renvoyez-le.",
-      "pageGone": "Ce lien a expiré. Demande-en un nouveau à ton assistant dans le chat.",
-      "pageElsewhere": "Ce lien a été ouvert sur un autre appareil. Demande-en un nouveau à ton assistant dans le chat.",
-      "pinWrong": "Code PIN incorrect. Essais restants : {{left}}.",
-      "pinLocked": "Trop de codes PIN incorrects. Réessaie plus tard ou choisis un nouveau code PIN dans l'app.",
-      "pinShape": "Ton code PIN compte 6 chiffres.",
-      "pinResetGone": "Ce lien a déjà servi ou a expiré. Demandes-en un nouveau avec « Code PIN oublié ? ».",
-      "pinUnset": "Choisis d'abord ton code PIN. Choisis-le dans l'app, connecté.",
-      "emailUnverified": "Ton adresse e-mail n'est pas encore vérifiée. Choisis ton code PIN dans l'app."
+      "digitsWrong": "Ce n'étaient pas les bons chiffres, la demande a donc été annulée. Refaites la demande depuis l'app de chat ou créez un code ici.",
+      "digitsNeeded": "Saisissez les deux chiffres que l'app de chat vous affiche, puis confirmez."
     },
     "wallpaper": {
       "notYours": "Cette photo n'est pas à vous.",
@@ -17661,7 +17751,13 @@
       "fileChanged": "Ce fichier a changé sur l'ordinateur après que vous l'avez ouvert.",
       "fileLocked": "Ce fichier ne peut pas être modifié ici.",
       "suggestionGone": "Cette suggestion a déjà reçu une réponse.",
-      "suggestionNotYours": "Seule la personne qui a demandé décide d'ouvrir la session."
+      "suggestionNotYours": "Seule la personne qui a demandé décide d'ouvrir la session.",
+      "devicesFull": "Cette session affiche déjà {{max}} téléphones. Retirez-en un pour en ajouter un autre.",
+      "deviceNotAllowed": "Vous ne pouvez pas encore utiliser ce téléphone : demandez à son propriétaire.",
+      "deviceGone": "Ce téléphone n'est plus dans l'espace de travail.",
+      "terminalNotYours": "Seuls la personne qui a ouvert ce terminal, celle qui a ouvert la session ou un administrateur peuvent le fermer.",
+      "terminalGone": "Ce terminal est déjà fermé.",
+      "tooManyConversations": "Cette session a déjà le nombre maximal de conversations."
     },
     "webhook": {
       "githubNoAccess": "Le GitHub de ce workspace ne peut pas créer de webhooks dans {{repo}}. Suis les étapes ci-dessous pour le créer à la main.",
@@ -18572,7 +18668,6 @@
       "noTake": "Seuls son propriétaire, un admin ou la personne pour qui {{agent}} travaille peuvent prendre le contrôle.",
       "personControls": "{{name}} a la main",
       "home": "Accueil",
-      "fullExit": "Quitter le plein écran",
       "opening": "Ouverture de l'écran…",
       "offline": "{{name}} n'est pas joignable pour le moment",
       "offlineText": "L'écran revient tout seul dès que {{host}} voit le téléphone.",
@@ -19092,6 +19187,7 @@
       "join": "<b>{{name}}</b> veut rejoindre {{org}}",
       "inUse": "<b>{{who}}</b> utilise <b>{{deviceName}}</b>",
       "access": "<b>{{who}}</b> demande à utiliser <b>{{deviceName}}</b>",
+      "sessionLine": "C'est pour une session de code : tous ses participants, maintenant ou plus tard, voient son écran tant que la session est ouverte.",
       "waiting": "<b>{{who}}</b> attend <b>{{deviceName}}</b>",
       "toolRequest": "<b>{{who}}</b> vous demande d'activer {{tool}} sur votre <b>{{deviceName}}</b>",
       "cliRequest": "<b>{{who}}</b> vous demande d'installer {{tool}} sur votre <b>{{deviceName}}</b>",
@@ -19103,10 +19199,12 @@
       "internetOff": "Désactiver",
       "internetOffDone": "Les agents n’utilisent plus la connexion internet de {{deviceName}}.",
       "once": "Autoriser une fois",
+      "onceSession": "Autoriser pour cette session",
       "always": "Toujours",
       "no": "Non",
       "decided": {
         "once": "Autorisé une fois.",
+        "onceSession": "Autorisé pour cette session.",
         "always": "{{deviceName}} est maintenant partagé avec eux.",
         "no": "Vous avez dit non."
       }
@@ -20868,6 +20966,11 @@
         "checkFailedCommit": "La vérification « {{check}} » a échoué pour le commit {{commit}} ({{repo}}) sur GitHub",
         "ask": "Demander une réponse",
         "asked": "{{asker}} a demandé à {{name}} de répondre à {{who}} sur GitHub"
+      },
+      "codeSession": {
+        "prOpened": "Session « {{title}} » : PR #{{number}} ouverte",
+        "prMerged": "Session « {{title}} » : PR #{{number}} fusionnée",
+        "closed": "Session « {{title}} » fermée"
       },
       "show": "Afficher",
       "hide": "Masquer",
@@ -22763,11 +22866,16 @@
     "owner": "Responsable",
     "usage": "Ce mois-ci",
     "spentOf": "{{spent}} sur {{limit}}",
-    "tasks": "Tâches récentes",
     "usingBrowser": "Utilise Chrome",
-    "usingScreen": "Utilise l’ordinateur",
-    "screenOff": "L’écran est éteint",
-    "screenOffHelp": "Il s’allume quand quelqu’un regarde."
+    "usingScreen": "Utilise l’ordinateur"
+  },
+  "sideColumn": {
+    "title": "Détails",
+    "files": "Fichiers récents",
+    "seeAllFiles": "Tout voir",
+    "filesEmpty": "Les fichiers de cette conversation apparaissent ici.",
+    "you": "Vous",
+    "resize": "Largeur de la colonne"
   },
   "cliTools": {
     "read": "A lu",
@@ -22944,6 +23052,9 @@
     "unavailable": "L'ordinateur de cet agent n'ouvre pas de terminal",
     "off": "Le terminal est désactivé sur {{computer}}",
     "busy": "Cet ordinateur a déjà autant de terminaux ouverts qu'il peut en accepter. Fermez-en un et réessayez.",
+    "sessionFull": "Cette session a déjà {{max}} terminaux ouverts. Fermez-en un pour en ouvrir un autre.",
+    "ownFull": "Cet agent a déjà {{max}} terminaux ouverts dans son propre dossier. Fermez-en un pour en ouvrir un autre.",
+    "machineFull": "Cet ordinateur a déjà {{max}} terminaux ouverts, tous agents et toutes sessions confondus. Fermez-en un pour en ouvrir un autre.",
     "paused": "L'ordinateur est en pause",
     "failed": "Impossible d'ouvrir le terminal",
     "agentFolder": "Le terminal s'est ouvert dans le dossier de l'agent. Mettez à jour l'ordinateur pour l'ouvrir dans le dossier de la session."
@@ -23206,7 +23317,7 @@
       "hour": "Toutes les heures",
       "day": "Chaque jour · 8 h",
       "week": "Chaque lundi",
-      "manual": "À la demande"
+      "manual": "Quand vous le demandez"
     },
     "schedulesInline": {
       "half": "toutes les 30 minutes",
@@ -23345,7 +23456,7 @@
       "alerted": "alerte : {{text}}",
       "changed": "Modifié : {{text}}",
       "ask": "Demander une modification",
-      "askPlaceholder": "Ex. : une autre période ou une autre comparaison",
+      "askPlaceholder": "Ex. : une autre période",
       "askTo": "à {{name}}",
       "send": "Envoyer",
       "sent": "{{name}} refait le widget.",
@@ -24434,7 +24545,7 @@
       "brought": "{{name}} est maintenant dans le fichier",
       "notFont": "Ce fichier n'est pas une police. Choisissez un .ttf, .otf ou .woff.",
       "done": "Terminé",
-      "text": "Style du texte",
+      "text": "Mise en forme du texte",
       "glyph": "Aa",
       "weight": "Graisse",
       "weights": {

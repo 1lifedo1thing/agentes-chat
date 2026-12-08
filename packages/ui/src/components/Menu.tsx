@@ -2,7 +2,7 @@ import { DropdownMenu } from "radix-ui";
 import { type ReactNode, useEffect, useState } from "react";
 import { cx } from "../cx";
 import { EDGE_ROOM } from "../floating";
-import { PHONE, useMatchMedia } from "../hooks/useMatchMedia";
+import { PHONE_QUERY, useMatchMedia, useSideWithRoom } from "../hooks/useMatchMedia";
 import { Icon, type IconName } from "../icons/Icon";
 import { Button } from "./Button";
 import { useKitWords } from "./KitWords";
@@ -27,6 +27,7 @@ export function Menu({
   /** Once it has closed, just before focus goes back to the trigger. */
   onClosed?: () => void;
 }) {
+  const placed = useSideWithRoom(side);
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
@@ -34,7 +35,7 @@ export function Menu({
         <DropdownMenu.Content
           className={cx("ac-menu ac-menu--dropdown", className)}
           align={align}
-          side={side}
+          side={placed}
           sideOffset={4}
           collisionPadding={EDGE_ROOM}
           aria-label={label}
@@ -53,7 +54,8 @@ export function Menu({
 
 /**
  * The ⋯ of a row, a card or a head: a 32 ghost icon trigger at the end of its line, its menu aligned to the trigger's
- * end. Long lists of choices inside go in a `MenuSub` ("Department ▸").
+ * end (`align="start"` for a trigger at the start of its line, so the menu opens over what it acts on). Long lists of
+ * choices inside go in a `MenuSub` ("Department ▸").
  */
 export function MoreMenu({
   label,
@@ -65,6 +67,7 @@ export function MoreMenu({
   title,
   className,
   side,
+  align = "end",
   onClosed,
 }: {
   /** The trigger's and the menu's name ("Actions for Ada"); "More options" in the person's language by default. */
@@ -82,13 +85,14 @@ export function MoreMenu({
   /** On the trigger (a row's place for it). */
   className?: string;
   side?: "top" | "bottom" | "left" | "right";
+  align?: "start" | "end";
   onClosed?: () => void;
 }) {
   const words = useKitWords();
   const name = label ?? words.more;
   return (
     <Menu
-      align="end"
+      align={align}
       side={side}
       label={name}
       onClosed={onClosed}
@@ -211,15 +215,15 @@ export function MenuRadioGroup({
 }
 
 /**
- * An item that opens a menu of its own beside it (→, Enter or the pointer). ← goes back to the item. On a phone there
- * is no room beside the menu on either side, so its items open under it, in the same menu.
+ * An item that opens a menu of its own beside it (→, Enter or the pointer). ← goes back to the item. A phone has no
+ * room beside a menu: there the item unfolds its choices under it, in the same menu.
  */
 export function MenuSub({ icon, label, children }: { icon?: IconName; label: ReactNode; children: ReactNode }) {
-  const phone = useMatchMedia(PHONE);
+  const phone = useMatchMedia(PHONE_QUERY);
   const [open, setOpen] = useState(false);
   if (phone)
     return (
-      <>
+      <DropdownMenu.Group>
         <DropdownMenu.Item
           className="ac-menu__item"
           aria-expanded={open}
@@ -230,10 +234,10 @@ export function MenuSub({ icon, label, children }: { icon?: IconName; label: Rea
         >
           {icon && <Icon name={icon} />}
           <span className="ac-menu__label">{label}</span>
-          <Icon name={open ? "chevronUp" : "chevronDown"} size={16} className="ac-menu__chevron" />
+          <Icon name={open ? "chevronDown" : "chevronRight"} size={16} className="ac-menu__chevron" />
         </DropdownMenu.Item>
-        {open && <DropdownMenu.Group className="ac-menu__inline">{children}</DropdownMenu.Group>}
-      </>
+        {open && children}
+      </DropdownMenu.Group>
     );
   return (
     <DropdownMenu.Sub>

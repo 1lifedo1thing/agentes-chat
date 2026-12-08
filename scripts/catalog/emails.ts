@@ -245,7 +245,7 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     items: [
       { agentName: "Ada", agentColor: "green", title: "Merge pull request #42: new order form", ageHours: 5 },
       { agentName: "Atlas", agentColor: "amber", title: "Deploy the site to production", ageHours: 4.6 },
-      { agentName: "Lodi", agentColor: "teal", title: "Send the October newsletter to 1,240 customers", ageHours: 4.2 },
+      { agentName: "Lodi", agentColor: "sky", title: "Send the October newsletter to 1,240 customers", ageHours: 4.2 },
       {
         agentName: "Atlas",
         agentColor: "amber",
@@ -388,18 +388,12 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     display: "+1 202 555 0123",
     url: APP,
   },
-  surface_pin_reset: {
-    kind: "surface_pin_reset",
+  surface_request: {
+    kind: "surface_request",
     locale: "en",
     surface: "Example Chat",
-    url: `${APP}/email-undo?kind=surface-pin&token=${TOKEN}`,
-  },
-  surface_pin_locked: {
-    kind: "surface_pin_locked",
-    locale: "en",
-    surface: "Example Chat",
-    step: 1,
-    url: `${ORG_URL}/settings/notifications`,
+    display: "+1 202 555 0123",
+    url: `${ORG_URL}/settings/notifications?link=1`,
   },
 
   // To the people who run the server
