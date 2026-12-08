@@ -445,6 +445,7 @@ export * from "./waiting";
 export * from "./waitlist";
 export * from "./wake-intent";
 export * from "./wallpaper-photos";
+export * from "./watch";
 export * from "./web-push";
 export * from "./web-tools";
 export * from "./webhooks";
