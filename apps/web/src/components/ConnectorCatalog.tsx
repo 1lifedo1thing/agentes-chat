@@ -21,7 +21,7 @@ import {
   SkeletonGroup,
 } from "@agenteschat/ui";
 import type { TFunction } from "i18next";
-import { type ReactNode, useState } from "react";
+import { type ButtonHTMLAttributes, type ReactNode, useState } from "react";
 import { ConnectorIcon } from "./ConnectorIcon";
 
 export { ConnectorIcon };
@@ -574,9 +574,7 @@ export function StoreRows({ entries, onOpen }: { entries: CatalogEntry[]; onOpen
           className={e.soon ? "store-item" : "store-item store-item--link"}
           data-soon={!e.available || undefined}
         >
-          <button
-            type="button"
-            className="store-item__open"
+          <StoreItemOpen
             disabled={e.soon}
             aria-label={
               e.connected
@@ -595,7 +593,7 @@ export function StoreRows({ entries, onOpen }: { entries: CatalogEntry[]; onOpen
               </span>
               <small>{e.description}</small>
             </span>
-          </button>
+          </StoreItemOpen>
           {e.connected ? (
             <span className="store-state" data-s="ok">
               {t("connectors.store.connected")}
@@ -648,6 +646,11 @@ export function StoreFoot({ onOther, composioOff }: { onOther: () => void; compo
       {composioOff && <p className="small muted">{codeAndBold(composioOff)}</p>}
     </>
   );
+}
+
+/** A store row's own button (its picture and words, opening its page): the store's rows and Settings › Connectors'. */
+export function StoreItemOpen(props: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type="button" {...props} className="store-item__open" />;
 }
 
 /** "Connectors" over a connection's page in Settings › Connectors: back to the list. */

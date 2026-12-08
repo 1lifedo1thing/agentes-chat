@@ -71,7 +71,14 @@ import { Trans, useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { ConnectedRow } from "@/components/ConnectedRow";
 import { ConnectFlow, type FlowState, HeaderNames } from "@/components/ConnectFlow";
-import { ConnectedSkeleton, StoreBack, StoreBand, StoreFoot, useCatalogEntries } from "@/components/ConnectorCatalog";
+import {
+  ConnectedSkeleton,
+  StoreBack,
+  StoreBand,
+  StoreFoot,
+  StoreItemOpen,
+  useCatalogEntries,
+} from "@/components/ConnectorCatalog";
 import { ConnectorIcon } from "@/components/ConnectorIcon";
 import {
   DatabaseConnectFlow,
@@ -779,13 +786,13 @@ export function ConnectorsSection({
     );
   const linkedRow = (l: Linked, step = false) => (
     <li key={l.key} className={step ? "store-item store-item--link store-item--step" : "store-item store-item--link"}>
-      <button type="button" className="store-item__open" onClick={() => openService(l.key)}>
+      <StoreItemOpen onClick={() => openService(l.key)}>
         {l.icon}
         <span className="store-item__text">
           <b className={step ? undefined : "ac-captop"}>{l.name}</b>
           {!step && <small>{stateLine(l)}</small>}
         </span>
-      </button>
+      </StoreItemOpen>
       {l.need?.run && l.mayChange ? (
         <Button size="sm" variant="primary" aria-label={l.need.name ?? l.need.label} onClick={l.need.run}>
           {l.need.label}

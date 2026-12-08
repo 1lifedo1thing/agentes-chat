@@ -1,5 +1,5 @@
 import type { PluginId, PluginRecipe } from "@agenteschat/client";
-import { Alert, Icon } from "@agenteschat/ui";
+import { Alert, Button, Icon } from "@agenteschat/ui";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { ConnectorIcon } from "@/components/ConnectorIcon";
@@ -41,8 +41,8 @@ export function KindTag({ kind }: { kind: "plugin" | "mcp" }) {
   const { t } = useTranslation();
   return (
     <span className="store-kind">
-      <Icon name={kind === "plugin" ? "agent" : "plug"} size={14} className="ac-icon--inline" />
-      {t(`plugins.kind.${kind}`)}
+      <Icon name={kind === "plugin" ? "agent" : "plug"} size={14} inline />
+      <span className="store-kind__text">{t(`plugins.kind.${kind}`)}</span>
     </span>
   );
 }
@@ -57,14 +57,14 @@ export function PluginNotice({ recipe, onOther }: { recipe: PluginRecipe; onOthe
   const words = WORDS[recipe.id];
   if (words !== "whatsapp" && words !== "xApi") return null;
   return (
-    <Alert tone="neutral" icon={recipe.notice === "paid" ? "coin" : "alert"} className="plugin-notice">
+    <Alert tone="neutral" icon={recipe.notice === "paid" ? "coin" : "alert"} iconTone="warn" className="plugin-notice">
       <b>{t(`plugins.${words}.notice.title`)}</b>
       <span className="plugin-notice__text">{t(`plugins.${words}.notice.text`)}</span>
       {onOther && (
-        <button type="button" className="ac-link ac-link--action" onClick={onOther}>
+        <Button variant="link" className="plugin-notice__other" onClick={onOther}>
           {t(`plugins.${words}.notice.other`)}
           <Icon name="chevronRight" size={14} />
-        </button>
+        </Button>
       )}
     </Alert>
   );

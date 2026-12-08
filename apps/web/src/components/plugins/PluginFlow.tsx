@@ -33,6 +33,7 @@ import { AgentAvatar } from "@/components/AgentAvatar";
 import { FlowTitle } from "@/components/FlowTitle";
 import { useCopied } from "@/components/invite/copied";
 import { useOrg } from "@/components/org-context";
+import { useFilePicker } from "@/components/artifacts/Upload";
 import { PluginMark, pluginName, pluginWords } from "@/components/plugins/plugin-store";
 import { useDirectory } from "@/hooks/useDirectory";
 
@@ -270,7 +271,7 @@ function Shell({
 function WorkingFace({ recipe, agentId, agentName }: { recipe: PluginRecipe; agentId: string; agentName: string }) {
   return (
     <span className="plugin-wait__face">
-      <AgentAvatar agentId={agentId} name={agentName} size="lg" state="thinking" />
+      <AgentAvatar agentId={agentId} name={agentName} size="fill" state="thinking" />
       <span className="plugin-wait__mark">
         <PluginMark recipe={recipe} />
       </span>
@@ -287,6 +288,7 @@ function StepBars({ recipe, step }: { recipe: PluginRecipe; step: PluginStep }) 
   return (
     <div className="setup-progress setup-progress--steps plugin-steps" role="status">
       <Steps
+        centered
         current={at + 1}
         total={steps.length}
         label={t("plugins.flow.stepOf", { n: at + 1, total: steps.length, step: words })}
@@ -483,7 +485,12 @@ function Scan({
                   onChange={(e) => setPhone(e.target.value)}
                 />
               </Field>
-              <Button type="submit" loading={restart.isPending} disabled={!phone.trim()}>
+              <Button
+                type="submit"
+                className="plugin-stack__action"
+                loading={restart.isPending}
+                disabled={!phone.trim()}
+              >
                 {t("plugins.whatsappFlow.makeCode")}
               </Button>
             </form>
@@ -868,7 +875,15 @@ function KeyFileField({
   onRefuse: () => void;
 }) {
   const { t, i18n } = useTranslation();
-  const input = useRef<HTMLInputElement>(null);
+  const picker = useFilePicker({
+    label,
+    accept: field.accept,
+    onFiles: ([picked]) => {
+      if (!picked) return;
+      if (field.maxBytes && picked.size > field.maxBytes) return onRefuse();
+      void picked.text().then((text) => onPick({ name: picked.name, size: picked.size, text }));
+    },
+  });
   const size = (n: number) =>
     n < 1024
       ? `${new Intl.NumberFormat(i18n.language).format(n)} B`
@@ -876,31 +891,18 @@ function KeyFileField({
   return (
     <Field label={label} error={error} group>
       <div className="ac-input plugin-file">
-        <input
-          ref={input}
-          type="file"
-          accept={field.accept}
-          tabIndex={-1}
-          aria-hidden="true"
-          onChange={(e) => {
-            const picked = e.target.files?.[0];
-            e.target.value = "";
-            if (!picked) return;
-            if (field.maxBytes && picked.size > field.maxBytes) return onRefuse();
-            void picked.text().then((text) => onPick({ name: picked.name, size: picked.size, text }));
-          }}
-        />
+        {picker.input}
         {file ? (
           <>
             <Icon name="file" size={16} />
             <b>{file.name}</b>
             <small>{size(file.size)}</small>
-            <Button size="sm" variant="ghost" onClick={() => input.current?.click()}>
+            <Button size="sm" variant="ghost" className="plugin-file__pick" onClick={picker.open}>
               {t("plugins.flow.changeFile")}
             </Button>
           </>
         ) : (
-          <Button size="sm" variant="ghost" icon="upload" onClick={() => input.current?.click()}>
+          <Button size="sm" variant="ghost" icon="upload" className="plugin-file__pick" onClick={picker.open}>
             {t("plugins.flow.chooseFile")}
           </Button>
         )}

@@ -11,6 +11,7 @@ import { AvatarStack, Button, Dialog, DialogBody, DialogFooter } from "@agentesc
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
+import { StoreItemOpen } from "@/components/ConnectorCatalog";
 import { FlowTitle } from "@/components/FlowTitle";
 import { useOrg } from "@/components/org-context";
 import { PluginFlow, type PluginFlowState, pluginErrorText } from "@/components/plugins/PluginFlow";
@@ -50,7 +51,7 @@ export function PluginsSection() {
           const stopped = p.status === "failed" || p.status === "broken";
           return (
             <li key={p.id} className="store-item store-item--link">
-              <button type="button" className="store-item__open" onClick={() => setShown(p.id)}>
+              <StoreItemOpen onClick={() => setShown(p.id)}>
                 <PluginMark recipe={recipe} />
                 <span className="store-item__text">
                   <b className="ac-captop">{name}</b>
@@ -58,7 +59,7 @@ export function PluginsSection() {
                     <PluginState install={p} errorText={pluginErrorText(t, exists, p)} />
                   </small>
                 </span>
-              </button>
+              </StoreItemOpen>
               {pluginBusy(p) || stopped ? (
                 <Button
                   size="sm"

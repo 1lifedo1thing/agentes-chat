@@ -28,21 +28,20 @@
   flex: none;
   white-space: nowrap;
   color: var(--ink-muted);
-  font: 500 13px / 18px var(--font-sans);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
   letter-spacing: 0;
   text-transform: none;
 }
-.store-kind > .ac-icon {
-  --glyph: 14px;
-  margin-inline-end: 4px;
+.store-kind__text {
+  margin-inline-start: 4px;
 }
 
 /* The notice first on a plugin's page: Surfaces' Alert (neutral), its icon in the warn tone, the other way under it. */
 .plugin-notice {
   padding: 12px 14px;
-}
-.plugin-notice > .ac-icon {
-  color: var(--warn);
 }
 .plugin-notice > span {
   display: flex;
@@ -58,13 +57,9 @@
   color: var(--ink2);
   text-wrap: pretty;
 }
-.plugin-notice .ac-link {
+.plugin-notice__other {
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
   margin-top: 6px;
-  font-size: 14px;
 }
 
 /* The footer's agent: "On" and its picker. */
@@ -91,8 +86,6 @@
 .plugin-wait__face {
   position: relative;
   display: inline-grid;
-}
-.plugin-wait__face > .ac-avatar {
   width: 88px;
   height: 88px;
 }
@@ -112,17 +105,6 @@
 .plugin-steps {
   width: 216px;
 }
-.plugin-steps .ac-steps {
-  align-self: stretch;
-}
-/* The words may run wider than the bars (the square's width), centred under them, before they wrap. */
-.plugin-steps .ac-eyebrow {
-  align-self: center;
-  width: max-content;
-  max-width: min(440px, 80vw);
-  text-align: center;
-  text-wrap: balance;
-}
 .plugin-meanwhile {
   align-self: stretch;
   margin: 6px 0 -4px;
@@ -134,7 +116,7 @@
   flex-direction: column;
   gap: 16px;
 }
-.plugin-stack > .ac-btn {
+.plugin-stack__action {
   align-self: flex-start;
 }
 .plugin-lock {
@@ -177,11 +159,8 @@
   color: var(--ink-muted);
   white-space: nowrap;
 }
-.plugin-file > .ac-btn {
+.plugin-file__pick {
   margin-left: auto;
-}
-.plugin-file > input {
-  display: none;
 }
 
 /* The code to type on the phone: eight characters in two halves. */
@@ -191,7 +170,10 @@
   justify-content: center;
   gap: 6px;
   padding: 6px 0 2px;
-  font: 600 30px / 36px var(--font-sans);
+  font-family: var(--font-sans);
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 36px;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -208,7 +190,7 @@
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
-  font-size: 12.5px;
+  font-size: var(--text-xs);
   line-height: 18px;
   color: var(--ink2);
 }
@@ -217,6 +199,7 @@
 .plugin-warn {
   color: var(--warn);
 }
-.store-item__open > .store-item__text > .store-namerow.ac-captop {
+/* A store row's name with its kind keeps its line where it is: the rise to the picture's top is for a name alone. */
+.store-item__text > .store-namerow {
   margin-block-start: 0;
 }
