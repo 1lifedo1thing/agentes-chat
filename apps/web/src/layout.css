@@ -5955,9 +5955,11 @@ html:not([data-pointer]) .tr-ok:focus-visible {
 /*
  * With scroll anchoring, the first row on screen keeps the person's place, so it must never move by itself: not a row
  * skipped and never drawn (`markDrawn`, chat/anchor.ts), which stands at the placeholder's height and, once drawn,
- * grows down over what is read. A row never skipped (below) is always at its height: `:where` lets that rule win.
+ * grows down over what is read. A row never skipped (below) is always at its height: `:where` lets that rule win. The
+ * message the person is taken to (`highlightMessage`) keeps the place though never drawn: the list lands there before
+ * any row around it is drawn, and with no row on screen to hold it, those drawn above would push it away for a frame.
  */
-:where(.channel__messages[data-anchor-drawn]) .ac-msg:not([data-sized]) {
+:where(.channel__messages[data-anchor-drawn]) .ac-msg:not([data-sized], .ac-msg--focus) {
   overflow-anchor: none;
 }
 /* A shift held back while a touch scroll runs (`listMover`, chat/anchor.ts): writing scrollTop would stop it. */
