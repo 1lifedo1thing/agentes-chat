@@ -254,11 +254,13 @@ so a point in fractions of it (§1) would land elsewhere the next time it opens.
   the element's path and words as outside text (`elementBlock`, `untrustedBlock`), since the page, not the server,
   wrote them; `look_at_comment` adds the element's markup; `comment_on_file` takes `element`, a CSS selector from the
   page's HTML, kept as a person's is (one refused is said back).
-- **The phone.** It shows a page's conversation line and opens its conversation about the page, as a PDF's; a
-  comment's line there says "Element 2" on the page. Marking an element on the phone is still to come.
+- **The phone.** As a PDF's: the line under a posted page once it has comments ("3 comments on the page"), the page
+  on its own screen with its conversation under it, and a comment's line there says "Element 2" on the page. Marking
+  an element on the phone is still to come.
 - **Code.** Engine `live/media.ts` (`mediaOfFile`), `live/conversation.ts` (`cleanSelection`, `isPinned`,
   `markWords`, `elementBlock`, `liveRefLine`, `pageBrief`), `live/comment-tools.ts`; server `routes/app/schemas.ts`
   (`LiveSelection.element`, `snippet`); client `live/types.ts`, `lib/files.ts` (`mediaKindOfType`,
   `mediaKindOfArtifact`); web `components/live/media/PageStage.tsx`, `ViewerComments.tsx` (`PageCommentStage`),
   `components/artifacts/HtmlFrame.tsx` (`withShim`'s `extra`), `components/live/talk.ts`; phone
-  `features/files/DocumentViewer.tsx`, `features/live-files/talk/logic.ts`, `features/live-files/routes.ts`.
+  `features/files/DocumentViewer.tsx`, `features/files/MessageFiles.tsx`, `features/live-files/talk/logic.ts`,
+  `features/live-files/routes.ts`.

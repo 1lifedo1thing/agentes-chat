@@ -74,13 +74,16 @@ const isRect = (v: unknown): v is Rect =>
 const unit = (v: number) => Math.min(1, Math.max(0, v));
 const round = (v: number) => Math.round(v * 10_000) / 10_000;
 
+/** How far inside the frame's edges a box is drawn (CSS pixels): its outline and shadow are never cut by the frame. */
+const EDGE = 4;
+
 /** An element's box as a mark over the frame (fractions of its view), or null when it is out of sight. */
 function markOfRect([x, y, w, h]: Rect, view: { w: number; h: number }): Mark | null {
-  if (view.w <= 0 || view.h <= 0 || x + w <= 0 || y + h <= 0 || x >= view.w || y >= view.h) return null;
-  const left = unit(x / view.w);
-  const top = unit(y / view.h);
-  const right = unit((x + w) / view.w);
-  const bottom = unit((y + h) / view.h);
+  if (view.w <= 2 * EDGE || view.h <= 2 * EDGE || x + w <= 0 || y + h <= 0 || x >= view.w || y >= view.h) return null;
+  const left = unit(Math.max(x, EDGE) / view.w);
+  const top = unit(Math.max(y, EDGE) / view.h);
+  const right = unit(Math.min(x + w, view.w - EDGE) / view.w);
+  const bottom = unit(Math.min(y + h, view.h - EDGE) / view.h);
   if (right - left <= 0 || bottom - top <= 0) return { x: round(left), y: round(top) };
   return { x: round(left), y: round(top), w: round(right - left), h: round(bottom - top) };
 }
@@ -182,11 +185,25 @@ export function PageStage({
     if (ready) tell({ agentesMark: "mode", on: marking });
   }, [ready, marking, tell]);
 
+  // An element asked for before the page said it is ready is shown once it is.
+  const readyNow = useRef(false);
+  readyNow.current = ready;
+  const revealWaiting = useRef<string | null>(null);
   useEffect(() => {
     if (!onHandle) return;
-    onHandle({ reveal: (element) => tell({ agentesMark: "reveal", element }) });
+    onHandle({
+      reveal: (element) => {
+        if (readyNow.current) tell({ agentesMark: "reveal", element });
+        else revealWaiting.current = element;
+      },
+    });
     return () => onHandle(null);
   }, [onHandle, tell]);
+  useEffect(() => {
+    if (!ready || !revealWaiting.current) return;
+    tell({ agentesMark: "reveal", element: revealWaiting.current });
+    revealWaiting.current = null;
+  }, [ready, tell]);
 
   // Each comment's pin on its element's box, while it is in sight; one whose element the page lacks has none.
   const pins = useMemo(

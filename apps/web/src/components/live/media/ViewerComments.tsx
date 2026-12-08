@@ -125,6 +125,12 @@ export function ViewerComments({
   const [prefill, setPrefill] = useState<{ text: string; key: number } | null>(null);
   const video = useRef<VideoHandle | null>(null);
   const pageView = useRef<PageHandle | null>(null);
+  /** An element to show once the page is there (a link to a comment opens the viewer before its page loads). */
+  const revealWaiting = useRef<string | null>(null);
+  const revealElement = useCallback((element: string) => {
+    if (pageView.current) pageView.current.reveal(element);
+    else revealWaiting.current = element;
+  }, []);
   // The viewer's body the conversation is a column of: its handle sets the column's width there.
   const [body, setBody] = useState<HTMLElement | null>(null);
   const placeGrip = useCallback((el: HTMLElement | null) => {
@@ -172,12 +178,12 @@ export function ViewerComments({
       setFocusId(messageId);
       const pin = pins.find((p) => p.message.id === messageId);
       if (pin?.selection.time !== undefined) video.current?.seek(pin.selection.time);
-      if (pin?.selection.element) pageView.current?.reveal(pin.selection.element);
+      if (pin?.selection.element) revealElement(pin.selection.element);
       onOpen(true);
       setJump(undefined);
       requestAnimationFrame(() => setJump(messageId));
     },
-    [pins, onOpen],
+    [pins, onOpen, revealElement],
   );
 
   /** A message's line about this file: its pin, its moment, its page, its element. */
@@ -199,13 +205,13 @@ export function ViewerComments({
         setFocusId(pin.message.id);
         setJump(pin.message.id);
       }
-      if (part.element) pageView.current?.reveal(part.element);
+      if (part.element) revealElement(part.element);
       if (part.time !== undefined) {
         video.current?.pause();
         video.current?.seek(part.time);
       }
     },
-    [pins],
+    [pins, revealElement],
   );
   // A message's line elsewhere opened this file at part of it: the comments open there.
   // biome-ignore lint/correctness/useExhaustiveDependencies: once the comments are read
@@ -327,6 +333,8 @@ export function ViewerComments({
   }, []);
   const onPageHandle = useCallback((h: PageHandle | null) => {
     pageView.current = h;
+    if (h && revealWaiting.current) h.reveal(revealWaiting.current);
+    if (h) revealWaiting.current = null;
   }, []);
 
   // ── The file with its pins ───────────────────────────────────────────────────────────────────────────────────

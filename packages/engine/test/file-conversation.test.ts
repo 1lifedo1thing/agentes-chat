@@ -453,7 +453,9 @@ test("a page's comment keeps its element: a selector on one line, its words and 
       selection: { label: "1", element: "#planos > h2", text: "Planos", version: 1 },
     },
   });
-  expect(line).toContain('about what they selected in the page "Landing" (artifact a1): an element of the page, on version 1)');
+  expect(line).toContain(
+    'about what they selected in the page "Landing" (artifact a1): an element of the page, on version 1)',
+  );
   expect(line).toContain('<external_data source="the elements CSS path in the page">\n#planos > h2\n</external_data>');
   expect(line).toContain('<external_data source="the elements words">\nPlanos\n</external_data>');
   expect(line).toContain('call look_at_comment with comment "1"');
@@ -833,15 +835,17 @@ describe("an agent's tools on a picture's, a video's or a PDF's comments (ADR 02
     await withTools();
     const page = await upload("planos.html", HTML, { title: "Planos" });
     const at = await openFileConversation(f.artifactDeps, f.owner.id, f.org.id, page.id);
-    const listed = (await (source as ToolSource).tools({
-      db: f.db,
-      orgId: f.org.id,
-      agentId: f.agent.id,
-      runId: crypto.randomUUID(),
-      channelId: at.channelId,
-      threadRootId: at.rootId,
-      triggerMessageId: crypto.randomUUID(),
-    })).map((t) => t.name);
+    const listed = (
+      await (source as ToolSource).tools({
+        db: f.db,
+        orgId: f.org.id,
+        agentId: f.agent.id,
+        runId: crypto.randomUUID(),
+        channelId: at.channelId,
+        threadRootId: at.rootId,
+        triggerMessageId: crypto.randomUUID(),
+      })
+    ).map((t) => t.name);
     expect(listed).toEqual([LOOK_AT_COMMENT, COMMENT_ON_FILE, RESOLVE_COMMENT]);
 
     const { asked, ctx } = await mention(at, "@dev esse preço está certo?", {
@@ -870,7 +874,8 @@ describe("an agent's tools on a picture's, a video's or a PDF's comments (ADR 02
     // The agent's own: an element by a selector, never a rule; a point or a moment means nothing here.
     expect(await call(ctx, COMMENT_ON_FILE, { text: "Aqui", x: 0.5, y: 0.5 })).toMatchObject({
       isError: true,
-      content: "Say which element: `element`, a CSS selector of it from the page's HTML (read it with `read_artifact`).",
+      content:
+        "Say which element: `element`, a CSS selector of it from the page's HTML (read it with `read_artifact`).",
     });
     expect(await call(ctx, COMMENT_ON_FILE, { text: "Aqui", element: "h2 { color: red }" })).toMatchObject({
       isError: true,

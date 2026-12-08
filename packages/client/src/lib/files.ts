@@ -280,6 +280,6 @@ export function mediaKindOfArtifact(
   artifact: { kind: string; content?: { kind?: string; contentType?: string } } | null | undefined,
 ): "image" | "video" | "pdf" | "page" | null {
   if (artifact?.kind === "html") return "page";
-  if (!artifact || artifact.kind !== "file" || artifact.content?.kind !== "file") return null;
+  if (artifact?.kind !== "file" || artifact.content?.kind !== "file") return null;
   return mediaKindOfType(artifact.content.contentType);
 }

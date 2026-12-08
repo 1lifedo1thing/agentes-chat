@@ -676,8 +676,17 @@ describe("a page's comments in the viewer", () => {
     expect(frame.getAttribute("sandbox")).toBe("allow-scripts allow-forms");
     expect(document.getElementById("planos")).toBeNull();
     expect(comments(dialog).textContent).toBe("1");
+    // What the viewer tells the page: the elements to follow once it is ready, and one to scroll to.
+    const told: Record<string, unknown>[] = [];
+    // The test's DOM loads no page in a frame: a window of its own stands for the page's.
+    Object.defineProperty(frame, "contentWindow", {
+      configurable: true,
+      value: { postMessage: (m: Record<string, unknown>) => told.push(m) },
+    });
     // Where the element is in the frame's view (1000 × 700): the pin on its box's top right corner.
     await fromPage(frame, { agentesHtml: "ready" });
+    await settle(2);
+    expect(told).toContainEqual({ agentesMark: "track", list: [{ id: "c-1", element: "#planos > p" }] });
     await fromPage(frame, { agentesHtml: "rects", rects: { "c-1": [100, 70, 300, 40] }, hover: null, w: 1000, h: 700 });
     await settle(4);
     const pin = await waitFor(() => {
@@ -687,8 +696,18 @@ describe("a page's comments in the viewer", () => {
     });
     expect(pin.getAttribute("aria-label")).toBe("Comentário 1 de João");
     expect([pin.style.left, pin.style.top]).toEqual(["40%", "10%"]);
+    // Pressed, the page scrolls to its element.
+    await click(pin);
+    await settle(2);
+    expect(told).toContainEqual({ agentesMark: "reveal", element: "#planos > p" });
     // Scrolled out of sight, or gone from the page: no pin.
-    await fromPage(frame, { agentesHtml: "rects", rects: { "c-1": [100, -90, 300, 40] }, hover: null, w: 1000, h: 700 });
+    await fromPage(frame, {
+      agentesHtml: "rects",
+      rects: { "c-1": [100, -90, 300, 40] },
+      hover: null,
+      w: 1000,
+      h: 700,
+    });
     await settle(2);
     expect(dialog.querySelector(".mf-pagebox .mf-pin")).toBeNull();
     // Whatever else the page sends is not ours to read.

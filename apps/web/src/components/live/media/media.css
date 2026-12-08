@@ -272,11 +272,11 @@
   gap: var(--space-2);
   overflow: visible;
 }
+/* The frame rounds itself: the box doesn't clip, so a pin on an element at the page's top stands whole over its edge. */
 .mf-pagebox {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
   border-radius: var(--radius-sm);
   box-shadow: 0 0 0 1px var(--line);
   background: #fff;
@@ -288,7 +288,7 @@
   height: 100%;
   min-height: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: inherit;
 }
 /* The element under the pointer while marking: what a click comments on. */
 .mf-area--hover {
