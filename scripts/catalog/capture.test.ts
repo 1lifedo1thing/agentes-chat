@@ -9,6 +9,7 @@ import {
   openTab,
   pngSize,
   type Shot,
+  screenshot,
   serve,
   storiesOf,
   storyUrl,
@@ -392,6 +393,64 @@ test("a story that looks different on every load seems changed, a slowed second 
     for (const out of outs) rmSync(out, { recursive: true, force: true });
   }
 }, 180_000);
+
+test("a picture has no see-through pixel: what Chrome did not draw takes the colour the page has there", async () => {
+  const profile = mkdtempSync(join(tmpdir(), "catalog-chrome-"));
+  const browser = await launch(findChrome(), profile);
+  try {
+    const tab = await openTab(browser);
+    await tab.call("Emulation.setDeviceMetricsOverride", {
+      width: 200,
+      height: 100,
+      deviceScaleFactor: 2,
+      mobile: false,
+    });
+    // The browser's own white taken away: only what the page draws is drawn.
+    await tab.call("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
+    /** A 40 px body in `color` (its root's own background keeps it from filling the page), then `rest`. */
+    const draw = async (color: string, rest = "") => {
+      await tab.run(`document.documentElement.style.background = "rgba(0, 0, 0, 0.004)";
+        document.body.style = "margin: 0; width: 40px; height: 40px; background: ${color}";
+        document.body.innerHTML = ${JSON.stringify(rest)};
+        new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))`);
+      const png = Buffer.from(await screenshot(tab, { x: 10, y: 0, width: 190, height: 100 }, 2), "base64");
+      const { width, height, channels, pixels } = decode(png);
+      expect([width, height]).toEqual([380, 200]);
+      for (let i = 3; channels === 4 && i < pixels.length; i += 4)
+        if (pixels[i] !== 255) throw new Error("see-through");
+      /** The colour at a point of the page, within a level: the root's own alpha is a level. */
+      return (x: number, y: number) => {
+        const i = (y * 2 * width + (x - 10) * 2) * channels;
+        return [...pixels.subarray(i, i + 3)];
+      };
+    };
+    const near = (got: number[], want: number[]) => {
+      for (const [i, n] of want.entries()) expect(Math.abs((got[i] as number) - n)).toBeLessThanOrEqual(1);
+    };
+    // The page's own background, in a light look and a dark one.
+    for (const [color, rgb] of [
+      ["#fbfbfa", [251, 251, 250]],
+      ["#16161a", [22, 22, 26]],
+    ] as const) {
+      const at = await draw(color);
+      near(at(20, 20), [...rgb]);
+      near(at(150, 80), [...rgb]);
+    }
+    // A pane's colour where the page says it is and nothing drew it, under a see-through layer that was drawn.
+    const at = await draw(
+      "#16161a",
+      '<div style="position: fixed; inset: 0 0 0 100px; background: #0b7d11; opacity: 0"></div>' +
+        '<div style="position: fixed; inset: 0 100px 0 40px; background: #f00"></div>' +
+        '<div style="position: fixed; inset: 40px 0 0 0; background: rgb(255 0 0 / 20%)"></div>',
+    );
+    near(at(150, 20), [11, 125, 17]);
+    near(at(150, 80), [60, 100, 14]);
+    near(at(70, 20), [255, 0, 0]);
+  } finally {
+    browser.close();
+    rmSync(profile, { recursive: true, force: true });
+  }
+}, 60_000);
 
 test("a slowed tab runs the same work several times slower", async () => {
   const profile = mkdtempSync(join(tmpdir(), "catalog-chrome-"));

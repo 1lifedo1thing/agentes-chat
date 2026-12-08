@@ -309,6 +309,45 @@ export function trimmed(clip: Clip, box: ReturnType<typeof contentBox>, scale: n
   return saved >= 8 ? { x: left, y: top, width: right - left, height: bottom - top } : null;
 }
 
+/**
+ * Runs in the page, on a picture of it with see-through pixels (`png`, `clip`, at `scale`): the same picture over the
+ * colour the page has where it is most see-through, so that no pixel is. On the runner, Chrome leaves what is outside
+ * the rounded corners of a pane that scrolls undrawn.
+ */
+async function overPage(png: string, clip: Clip, scale: number) {
+  const image = new Image();
+  image.src = `data:image/png;base64,${png}`;
+  await image.decode();
+  const { width, height } = image;
+  const canvas = Object.assign(document.createElement("canvas"), { width, height });
+  const g = canvas.getContext("2d") as CanvasRenderingContext2D;
+  g.drawImage(image, 0, 0);
+  const { data } = g.getImageData(0, 0, width, height);
+  let most = 3;
+  for (let i = 3; i < data.length; i += 4) if ((data[i] as number) < (data[most] as number)) most = i;
+  const at = most >> 2;
+  const x = clip.x + ((at % width) + 0.5) / scale;
+  const y = clip.y + (Math.floor(at / width) + 0.5) / scale;
+  // The topmost background there with no alpha, the body's (which fills the page) after those, or Chrome's own white.
+  const colors = [...document.elementsFromPoint(x, y), document.body].map((el) => getComputedStyle(el).backgroundColor);
+  g.globalCompositeOperation = "destination-over";
+  g.fillStyle = colors.find((color) => !/rgba|\//.test(color)) ?? "#fff";
+  g.fillRect(0, 0, width, height);
+  return canvas.toDataURL().replace(/^.*,/, "");
+}
+
+/** What `clip` of the page shows, as a PNG in base64 with no see-through pixel. */
+export async function screenshot(tab: Tab, clip: Clip, scale: number, captureBeyondViewport = false) {
+  const { data } = await tab.call<{ data: string }>("Page.captureScreenshot", {
+    format: "png",
+    clip: { ...clip, scale: 1 },
+    captureBeyondViewport,
+  });
+  // A PNG's byte 25 is its colour type. Chrome writes 6, with alpha, only for a picture that needs it.
+  if (Buffer.from(data.slice(0, 36), "base64")[25] !== 6) return data;
+  return tab.run<string>(`(${overPage})(${JSON.stringify(data)}, ${JSON.stringify(clip)}, ${scale})`);
+}
+
 /** Where a story's two takes that differ are kept: never named by a hash, so never taken for a picture. */
 export const takesOf = (pictures: string, story: string, mode: string) =>
   [1, 2].map((n) => join(pictures, "takes", `${story}.${mode}.${n}.png`)) as [string, string];
@@ -330,15 +369,8 @@ async function stablePicture(
   })()`);
   // Only when it must: it resizes the window for the shot, which a `100vh` screen would follow. Every shot of a story
   // keeps the first one's choice, so the trimmed box is measured on the same layout.
-  const captureBeyondViewport = painted.y + painted.height > mode.height;
-  const shot = async (clip: Clip) =>
-    (
-      await tab.call<{ data: string }>("Page.captureScreenshot", {
-        format: "png",
-        clip: { ...clip, scale: 1 },
-        captureBeyondViewport,
-      })
-    ).data;
+  const beyond = painted.y + painted.height > mode.height;
+  const shot = (clip: Clip) => screenshot(tab, clip, mode.scale, beyond);
   const twice = async (clip: Clip): Promise<{ same: string } | { takes: [Buffer, Buffer] }> => {
     let a = await shot(clip);
     let b = await shot(clip);
