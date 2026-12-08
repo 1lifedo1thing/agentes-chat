@@ -138,8 +138,10 @@ picture that changed:
   other, and one line says in how many stories.
 
 The pull request's app with main's stories is what an edit of the sample data can't get around: a story can draw
-anything, its own copy of a button included, and main's story still draws the app's. More than 375 changed pictures in
-a quarter are a sweeping change, which is not taken again.
+anything, its own copy of a button included, and main's story still draws the app's.
+
+The takes add about a minute to a picture job with a few changed stories, and nothing when no sample data or no existing
+story changed. More than 375 changed pictures in a quarter are a sweeping change, which is not taken again.
 
 ## Emails
 
