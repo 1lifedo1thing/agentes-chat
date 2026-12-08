@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import Observation
 import SwiftUI
 import UIKit
@@ -163,13 +164,25 @@ final class WatchStore {
     guard !demo, let api, !loadingImages.contains(address) else { return nil }
     loadingImages.insert(address)
     Task {
-      if let data = try? await api.image(address),
-        let image = UIImage(data: data)?.preparingThumbnail(of: CGSize(width: 120, height: 120))
-      {
+      if let data = try? await api.image(address), let image = Self.thumbnail(data, pixels: 120) {
         images[address] = image
       }
     }
     return nil
+  }
+
+  /// A photo read small (ImageIO): a wrist never draws one bigger than a face.
+  nonisolated static func thumbnail(_ data: Data, pixels: Int) -> UIImage? {
+    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+    let options: [CFString: Any] = [
+      kCGImageSourceCreateThumbnailFromImageAlways: true,
+      kCGImageSourceCreateThumbnailWithTransform: true,
+      kCGImageSourceThumbnailMaxPixelSize: pixels,
+    ]
+    guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+      return UIImage(data: data)
+    }
+    return UIImage(cgImage: image)
   }
 
   // MARK: Conversations
