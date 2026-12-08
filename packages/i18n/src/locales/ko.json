@@ -6415,6 +6415,8 @@
           "added": "계정을 추가했어요. 이제 {{name}}이(가) {{account}}(으)로 생각해요.",
           "alsoUses_other": "{{names}}도 {{account}}(으)로 생각해요.",
           "alsoSwitch": "함께 바꾸기",
+          "idleToo_other": "{{names}}도 AI가 없어요.",
+          "idleUse": "함께 쓰기",
           "signedOut": "{{account}}이(가) {{brand}}에서 로그아웃됐어요. 다시 로그인하거나 다른 계정을 고를 때까지 {{name}}은(는) 답하지 않아요.",
           "empty": "{{name}}에게는 아직 생각할 AI 계정이 없어요."
         }

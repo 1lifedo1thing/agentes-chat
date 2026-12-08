@@ -6667,6 +6667,9 @@
           "alsoUses_one": "{{names}} da {{account}} ile düşünüyor.",
           "alsoUses_other": "{{names}} da {{account}} ile düşünüyor.",
           "alsoSwitch": "Onları da değiştir",
+          "idleToo_one": "{{names}} için de yapay zeka yok.",
+          "idleToo_other": "{{names}} için de yapay zeka yok.",
+          "idleUse": "Onlar için de kullan",
           "signedOut": "{{account}}, {{brand}} hesabından çıktı. Yeniden giriş yapana ya da başka bir hesap seçene kadar {{name}} yanıt vermeyecek.",
           "empty": "{{name}} için henüz düşünecek bir yapay zekâ hesabı yok."
         }

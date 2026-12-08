@@ -6438,6 +6438,8 @@
           "added": "已添加账号。{{name}} 现在用 {{account}} 思考。",
           "alsoUses_other": "{{names}} 也在用 {{account}} 思考。",
           "alsoSwitch": "也切换",
+          "idleToo_other": "{{names}} 也没有 AI。",
+          "idleUse": "也用这个",
           "signedOut": "{{account}} 已退出 {{brand}}。在你重新登录或选择其他账号之前，{{name}} 不会回复。",
           "empty": "{{name}} 还没有用来思考的 AI 账号。"
         }

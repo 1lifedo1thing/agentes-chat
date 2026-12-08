@@ -6954,6 +6954,10 @@
           "alsoUses_many": "Anche {{names}} pensano con {{account}}.",
           "alsoUses_other": "Anche {{names}} pensano con {{account}}.",
           "alsoSwitch": "Cambia anche loro",
+          "idleToo_one": "Anche {{names}} non ha un’IA.",
+          "idleToo_many": "Anche {{names}} non hanno un’IA.",
+          "idleToo_other": "Anche {{names}} non hanno un’IA.",
+          "idleUse": "Usa anche per loro",
           "signedOut": "{{account}} è uscito da {{brand}}. {{name}} non risponderà finché non accedi di nuovo o scegli un altro account.",
           "empty": "{{name}} non ha ancora un account di IA per pensare."
         }

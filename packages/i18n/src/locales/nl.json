@@ -6719,6 +6719,9 @@
           "alsoUses_one": "{{names}} denkt ook met {{account}}.",
           "alsoUses_other": "{{names}} denken ook met {{account}}.",
           "alsoSwitch": "Ook wisselen",
+          "idleToo_one": "{{names}} heeft ook geen AI.",
+          "idleToo_other": "{{names}} hebben ook geen AI.",
+          "idleUse": "Ook gebruiken",
           "signedOut": "{{account}} is uitgelogd bij {{brand}}. {{name}} antwoordt niet tot je opnieuw inlogt of een ander account kiest.",
           "empty": "{{name}} heeft nog geen AI-account om mee te denken."
         }

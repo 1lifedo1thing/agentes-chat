@@ -6949,6 +6949,10 @@
           "alsoUses_many": "{{names}} réfléchissent aussi avec {{account}}.",
           "alsoUses_other": "{{names}} réfléchissent aussi avec {{account}}.",
           "alsoSwitch": "Changer aussi",
+          "idleToo_one": "{{names}} n’a pas d’IA non plus.",
+          "idleToo_many": "{{names}} n’ont pas d’IA non plus.",
+          "idleToo_other": "{{names}} n’ont pas d’IA non plus.",
+          "idleUse": "Utiliser aussi",
           "signedOut": "{{account}} s'est déconnecté de {{brand}}. {{name}} ne répondra pas tant que vous ne vous serez pas reconnecté ou n'aurez pas choisi un autre compte.",
           "empty": "{{name}} n'a pas encore de compte d'IA pour réfléchir."
         }
