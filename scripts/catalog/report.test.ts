@@ -124,6 +124,16 @@ describe("statuses, worded as the table says", () => {
       "2 changed, all listed by the author (1 added, 3 broken)",
     );
   });
+
+  test("with stories that only show new sample content, which are no change", () => {
+    expect(statusOf("none", 0, 0, "", { content: 12 })).toEqual({
+      state: "success",
+      description: "No picture changed (12 stories only show new sample content)",
+    });
+    expect(statusOf("waiting", 2, 0, "", { content: 1, added: 3 }).description).toBe(
+      "2 changed. Waiting for a person. (1 story only shows new sample content, 3 added)",
+    );
+  });
 });
 
 describe("report", () => {
@@ -810,6 +820,29 @@ describe("a pull request's run, from main's code", () => {
       "No picture changed",
     ]);
     expect(calls.some((c) => c.method !== "GET" && c.url.includes("/comments"))).toBe(false);
+  });
+
+  test("only new sample content: a success, a comment that lists it apart, and the site told of no change", async () => {
+    const { fetch, calls } = fakeFetch({
+      ...HELD,
+      "POST /api/ci/runs": () => ({ state: "none", url: "https://pictures.example.com/pr/7", waiting: false }),
+      ...github(),
+    });
+    const none: Diff = { ...diff, changed: [], added: [], unlisted: [], state: "none" };
+    const sample = { only: [{ story: "kit-button--primary", mode: "light-1280" }], mixed: [] };
+    const input = { ...run, pr: pull("Pictures: none"), diff: { ...none, sample } };
+    const said = "No picture changed (1 story only shows new sample content)";
+    expect(await fromMain(input, { ...SITE, ...GH }, fetch, () => {}, RUN)).toEqual({
+      state: "success",
+      description: said,
+    });
+    expect(calls.find((c) => c.url.endsWith("/api/ci/runs"))?.body).toHaveProperty("diff", none);
+    const post = calls.find((c) => c.method === "POST" && c.url.includes("/comments"))?.body as { body: string };
+    expect(post.body).toContain(`**Pictures:** ${said}`);
+    expect(post.body).toContain(
+      "\nOnly new sample content (not counted as changed):\n- `Kit/Actions/Button/Primary`\n",
+    );
+    expect(parseComment(post.body).data?.content).toBe(1);
   });
 
   test("a fork: never sent to the service, names only, and its status and comment written all the same", async () => {
