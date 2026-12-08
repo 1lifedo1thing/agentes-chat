@@ -1005,6 +1005,9 @@
       "account": "Votre compte",
       "switchNote": "Vous pourrez changer plus tard sans rien perdre.",
       "usage": {
+        "ask": "Pour améliorer l'app, pouvons-nous enregistrer la façon dont vous l'utilisez, avec votre e-⁠mail ? Jamais ce que vous écrivez.",
+        "allow": "Autoriser",
+        "deny": "Ne pas autoriser",
         "on": "Pour améliorer l'app, nous enregistrons la façon dont vous l'utilisez, avec votre e-⁠mail. Jamais ce que vous écrivez.",
         "off": "Les données d'utilisation sont désactivées.",
         "turnOff": "Désactiver",
@@ -1057,7 +1060,7 @@
       "title": "Comment s'appelle votre espace de travail ?",
       "lead": "C'est là que l'équipe et les agents se parlent.",
       "zone": "Fuseau horaire : {{zone}}",
-      "zoneChange": "changer",
+      "zoneChange": "Changer",
       "logoHelp": "Un PNG à fond transparent rend le mieux. Il s'affiche dans la barre latérale pour tout le monde.",
       "logoPick": "Choisir le logo",
       "logoChange": "Changer le logo",
@@ -2390,6 +2393,7 @@
     "phoneOpen": "Ouvrir",
     "mac": "App Mac",
     "macHelp": "Tant que l'app est ouverte, même en arrière-plan",
+    "macGet": "Télécharger",
     "on": "Activé",
     "failed": "Impossible d'enregistrer. Réessayez.",
     "loadFailed": "Impossible de charger vos choix pour le moment.",
@@ -2668,7 +2672,7 @@
     "moveDown": "Descendre",
     "delete": "Supprimer le service",
     "deleteTitle": "Supprimer le service {{name}} ?",
-    "deleteText": "Ses agents retournent dans Agents.",
+    "deleteText": "Ses agents passent dans Sans service.",
     "deleteChannels": "Ses canaux retournent dans Canaux.",
     "dropHere": "Faites glisser des agents ici",
     "moved": "{{name}} est passé dans {{group}}",
@@ -2807,6 +2811,10 @@
       "confirmTitle": "Est-ce bien votre {{surface}} ?",
       "sentBy": "Cet expéditeur a envoyé votre code",
       "onlyYou": "Liez-le uniquement si c'est vous.",
+      "askedBy": "Cet expéditeur a demandé à lier votre compte",
+      "onlyIfAsked": "Liez-le uniquement si c'est vous et si vous venez de le demander sur {{surface}}.",
+      "digits": "Les deux chiffres de la conversation",
+      "digitsHint": "Saisissez les deux chiffres que {{surface}} vous affiche. Vous avez un seul essai.",
       "workspace": "Répond dans {{workspace}}",
       "confirm": "Oui, lier",
       "notMe": "Ce n'est pas moi",
@@ -2824,6 +2832,11 @@
       "unlinkTitle": "Délier {{surface}} ?",
       "unlinkText": "{{assistant}} ne vous répondra plus là-bas. Vous pouvez le lier à nouveau quand vous voulez.",
       "unlinked": "{{surface}} délié"
+    },
+    "workspace": {
+      "title": "Répond dans",
+      "hint": "Sur {{surface}}, tu parles avec un seul espace de travail à la fois.",
+      "choose": "Choisis un espace de travail"
     },
     "nudge": {
       "title": "Rappel des non-lus",
@@ -2847,50 +2860,24 @@
       "gone": "Ce lien d'annulation ne fonctionne plus",
       "sender": "Cet expéditeur"
     },
-    "page": {
-      "opening": "Ouverture de la page",
-      "gone": "Ce lien ne fonctionne plus",
-      "lead": "Saisis ton code PIN pour l'approuver.",
-      "leadFirst": "Choisis un code PIN à 6 chiffres pour l'approuver. Il confirme les actions comme celle-ci depuis {{surface}}.",
-      "choosePin": "Choisis un code PIN",
-      "repeatPin": "Saisis-le à nouveau",
-      "pin": "Ton code PIN",
-      "mismatch": "Les deux codes PIN ne correspondent pas. Saisis à nouveau le second.",
-      "approve": "Approuver",
-      "refuse": "Refuser",
-      "forgot": "Code PIN oublié ?",
-      "emailed": "Nous t'avons envoyé un lien par e-mail. Choisis ton code PIN là-bas, puis reviens sur cette page.",
-      "notYours": "{{who}} décide de ceci dans l'app.",
-      "notYoursSomeone": "Une personne qui peut l'approuver en décide dans l'app.",
-      "approved": "Approuvé",
-      "refused": "Refusé",
-      "expired": "Cette demande a expiré",
-      "back": "Retourne sur {{surface}}. Ton assistant continue là-bas.",
-      "setFirst": "Choisis d'abord ton code PIN",
-      "setFirstLead": "Pour approuver depuis {{surface}}, il faut un code PIN, et un lien du chat ne peut pas le choisir. Choisis-le dans l'app, connecté, puis reviens sur cette page.",
-      "setFirstLeadEmail": "Pour approuver depuis {{surface}}, il faut un code PIN, et un lien du chat ne peut pas le choisir. Choisis-le dans l'app, connecté, ou avec un lien qu'on t'envoie par e-mail. Puis reviens sur cette page.",
-      "openApp": "Le choisir dans l'app",
-      "emailMe": "M'envoyer un lien par e-mail"
-    },
-    "pinReset": {
-      "title": "Choisis ton code PIN",
-      "lead": "Six chiffres. Tu le saisiras pour approuver les actions que tu demandes depuis ton app de chat.",
-      "button": "Enregistrer mon code PIN",
-      "done": "Code PIN enregistré",
-      "doneLead": "Retourne sur la page venue de {{surface}} et approuve avec lui.",
-      "gone": "Ce lien ne fonctionne plus"
-    },
     "via": "via {{surface}}",
     "viaTip": "Envoyé par {{person}} sur {{surface}}",
     "forwarded": "transféré via {{surface}}",
     "forwardedTip": "{{person}} a transféré ceci depuis {{surface}}. Ce sont les mots de quelqu'un d'autre.",
-    "pin": {
-      "set": "Choisir un code PIN",
-      "change": "Changer de code PIN",
-      "title": "Ton code PIN {{surface}}",
-      "row": "Ton code PIN",
-      "text": "Six chiffres que tu saisis pour approuver les actions que tu demandes depuis {{surface}}. Il n'est jamais envoyé dans le chat.",
-      "save": "Enregistrer le code PIN"
+    "approval": {
+      "sendEmail": "Envoyer un nouvel e-mail",
+      "merge": "Faire le merge d'une pull request sur GitHub",
+      "deleteBranches": "Supprimer des branches sur GitHub",
+      "deleteSecret": "Supprimer un élément du Vault",
+      "text": "Texte",
+      "name": "Nom",
+      "branch": "Branche",
+      "repository": "Dépôt",
+      "pullRequest": "Pull request",
+      "method": "Méthode de merge",
+      "commitTitle": "Titre du commit",
+      "commitMessage": "Message du commit",
+      "empty": "(vide)"
     }
   },
   "team": {
@@ -3201,6 +3188,7 @@
     "replyingTo": "Réponse à {{name}}",
     "quoteFull": "Ce message contient déjà {{max}} citations. Envoyez-le et continuez dans le suivant.",
     "selectText": "Sélectionner le texte",
+    "selectDone": "Terminé",
     "cancelReply": "Annuler la réponse",
     "jumpMissing": "Ce message n'est pas disponible. Il a peut-être été supprimé, ou vous ne pouvez pas le voir.",
     "emoji": "Emoji",
@@ -3672,7 +3660,8 @@
       "deleteTitle_one": "Supprimer {{count}} agent définitivement ?",
       "deleteTitle_many": "Supprimer {{count}} agents définitivement ?",
       "deleteTitle_other": "Supprimer {{count}} agents définitivement ?",
-      "deleteHelp": "Leurs instructions, leur mémoire et leurs routines disparaissent définitivement. Leurs messages restent."
+      "deleteHelp": "Leurs instructions, leur mémoire et leurs routines disparaissent définitivement. Leurs messages restent.",
+      "deleteNow": "Supprimer"
     },
     "people": {
       "title": "Modifier des personnes",
@@ -4384,7 +4373,7 @@
     "risky": {
       "title": "Seulement ce qui est risqué",
       "text": "Demande avant de supprimer, envoyer ou payer.",
-      "when": "Seulement si c’est risqué"
+      "when": "Seulement ce qui est risqué"
     },
     "never": {
       "title": "Ne jamais demander",
@@ -4725,7 +4714,8 @@
       "settings_changed": "J'ai modifié les paramètres de <b>{{agentName}}</b>",
       "settings_changed_instructions": "J'ai modifié les instructions de <b>{{agentName}}</b>",
       "settings_changed_role": "J'ai modifié le rôle de <b>{{agentName}}</b>",
-      "settings_changed_apps": "J'ai modifié les apps de <b>{{agentName}}</b>"
+      "settings_changed_apps": "J'ai modifié les apps de <b>{{agentName}}</b>",
+      "settings_changed_context": "J'ai changé ce que savent <b>tous les agents</b>"
     },
     "pr": {
       "merged": "J'ai mergé la PR <b>#{{number}}</b> dans <b>{{repo}}</b>",
@@ -4837,9 +4827,6 @@
         "created": "J'ai fait de ce que j'ai appris les compétences {{refs}}",
         "created_asked": "J'ai créé les compétences {{refs}}",
         "updated": "J'ai corrigé les compétences {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "J'ai modifié les paramètres de {{refs}}"
       },
       "pr": {
         "merged": "J'ai mergé dans <b>{{repo}}</b> les PR {{refs}}"
@@ -5748,7 +5735,11 @@
       "question": "A demandé",
       "location": "A demandé votre position",
       "browser": "Avait besoin de vous dans le navigateur",
-      "desktop": "Avait besoin de vous sur l'ordinateur"
+      "desktop": "Avait besoin de vous sur l'ordinateur",
+      "proposal": "A proposé une modification",
+      "agent": "A proposé un nouvel agent",
+      "team": "A proposé une équipe",
+      "code": "A suggéré une session de code"
     },
     "kindDoneOther": {
       "approval": "A demandé une approbation",
@@ -5857,6 +5848,7 @@
       "doneRoutine": "Approuvé. {{routine}} ne demandera plus cela.",
       "undoRoutine": "Pour l'annuler, allez dans les paramètres de la routine."
     },
+    "valueLine": "{{label}} : {{value}}",
     "email": {
       "from": "De",
       "to": "À",
@@ -7064,6 +7056,9 @@
       "handle": "Mentions"
     },
     "lines": {
+      "changed_one": "{{count}} ligne modifiée",
+      "changed_many": "{{count}} lignes modifiées",
+      "changed_other": "{{count}} lignes modifiées",
       "added_one": "{{count}} nouvelle ligne",
       "added_many": "{{count}} nouvelles lignes",
       "added_other": "{{count}} nouvelles lignes",
@@ -7619,18 +7614,19 @@
     "leftOutBy_female": "Écarté par {{name}}",
     "leftOut": "Écarté",
     "reviewLine": {
-      "noReview": "Non appliqué : aucun compte d'IA ici n'a pu l'examiner. Ajoutez-en un avec une clé d'API dans Paramètres › IA et utilisation, ou faites le changement vous-même.",
       "noAnswer": "L'examen n'a donné aucune réponse à ce sujet.",
       "leftOut": "L'examen n'a vu aucune raison de l'appliquer maintenant.",
       "ruleRefused": "La règle qu'il ajouterait a été refusée par les vérifications de contenu.",
       "noRule": "La leçon n'a pas donné de règle qui s'accorde avec les instructions actuelles.",
       "nobodyMay": "Personne dans l'espace de travail ne peut faire ce changement.",
-      "notApplied": "Impossible de l'appliquer tel qu'il a été proposé."
+      "notApplied": "Impossible de l'appliquer tel qu'il a été proposé.",
+      "waits": "Attend l’accord de la personne qui l’a demandé."
     },
     "undoneBy": "Annulé par {{name}}",
     "undoneByYou": "Annulé par vous",
     "undo": "Annuler",
-    "applyAnyway": "Appliquer quand même",
+    "askChange": "Je fais ce changement ?",
+    "makeChange": "Faire le changement",
     "appliedSome": "{{done}} sur {{total}} appliquées",
     "waitingAdmin": "En attente d'un admin",
     "stale": "Obsolète",
@@ -8489,7 +8485,6 @@
   "members": {
     "column": {
       "label": "Membres de #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Propriétaire du workspace",
       "more": "Afficher {{count}} de plus",
       "find": "Chercher des personnes et des agents"
@@ -11619,6 +11614,7 @@
       "editTitle": "Modifier l'événement récurrent",
       "deleteTitle": "Supprimer l'événement récurrent",
       "body": "Cet événement se répète. Que voulez-vous modifier ?",
+      "deleteBody": "Cet événement se répète. Quels événements voulez-vous supprimer ?",
       "this": "Cet événement",
       "following": "Celui-ci et les suivants",
       "all": "Tous les événements"
@@ -12948,7 +12944,7 @@
       "agent": "Agent",
       "repo": "Où travailler",
       "repoPlaceholder": "Dépôt ou projet",
-      "repoSearch": "Recherchez, ou saisissez owner/name, l’adresse d’un dépôt ou un nouveau nom",
+      "repoSearch": "Recherchez ou saisissez owner/name",
       "newLocal": "Nouveau projet sur l'ordinateur : {{name}}",
       "useRepo": "Utiliser {{repo}}",
       "repoNote": "Un nom sans owner crée un projet uniquement sur l’ordinateur de l’agent, sans dépôt distant.",
@@ -15000,7 +14996,7 @@
       "help": "Dans ces dépôts, le merge se fait sans carte d'approbation, figure dans l'audit et laisse un reçu dans la conversation. Un agent qui demande toujours continue de demander.",
       "short": "Dans ces dépôts, le merge se fait sans carte d'approbation.",
       "dialogTitle": "Où {{name}} merge sans demander",
-      "dialogDesc": "Uniquement les dépôts déjà utilisés. Un merge ailleurs demande une approbation."
+      "dialogDesc": "Uniquement les dépôts que {{name}} utilise déjà. Un merge ailleurs a besoin d'une approbation."
     },
     "label": "Quels dépôts",
     "all": "Tous les dépôts",
@@ -16675,15 +16671,15 @@
       "off": "désactivé"
     },
     "many": {
-      "read_one": "{{count}} regarde",
-      "read_many": "{{count}} regardent",
-      "read_other": "{{count}} regardent",
-      "write_one": "{{count}} modifie",
-      "write_many": "{{count}} modifient",
-      "write_other": "{{count}} modifient",
-      "approval_one": "{{count}} demande une approbation",
-      "approval_many": "{{count}} demandent une approbation",
-      "approval_other": "{{count}} demandent une approbation",
+      "read_one": "{{count}} regarde seulement",
+      "read_many": "{{count}} regardent seulement",
+      "read_other": "{{count}} regardent seulement",
+      "write_one": "{{count}} modifie des choses",
+      "write_many": "{{count}} modifient des choses",
+      "write_other": "{{count}} modifient des choses",
+      "approval_one": "{{count}} a besoin d'approbation",
+      "approval_many": "{{count}} ont besoin d'approbation",
+      "approval_other": "{{count}} ont besoin d'approbation",
       "off_one": "{{count}} désactivé",
       "off_many": "{{count}} désactivés",
       "off_other": "{{count}} désactivés"
@@ -17568,14 +17564,8 @@
       "taken": "Cet expéditeur est relié à un autre compte agentes.chat. Supprimez la liaison là-bas, puis envoyez un nouveau code.",
       "undoGone": "Ce lien d'annulation a déjà servi ou a expiré. Supprimez plutôt la liaison dans vos paramètres de notifications.",
       "codeGone": "Ce code est erroné, déjà utilisé ou expiré après 10 minutes. Créez un nouveau code et renvoyez-le.",
-      "pageGone": "Ce lien a expiré. Demande-en un nouveau à ton assistant dans le chat.",
-      "pageElsewhere": "Ce lien a été ouvert sur un autre appareil. Demande-en un nouveau à ton assistant dans le chat.",
-      "pinWrong": "Code PIN incorrect. Essais restants : {{left}}.",
-      "pinLocked": "Trop de codes PIN incorrects. Réessaie plus tard ou choisis un nouveau code PIN dans l'app.",
-      "pinShape": "Ton code PIN compte 6 chiffres.",
-      "pinResetGone": "Ce lien a déjà servi ou a expiré. Demandes-en un nouveau avec « Code PIN oublié ? ».",
-      "pinUnset": "Choisis d'abord ton code PIN. Choisis-le dans l'app, connecté.",
-      "emailUnverified": "Ton adresse e-mail n'est pas encore vérifiée. Choisis ton code PIN dans l'app."
+      "digitsWrong": "Ce n'étaient pas les bons chiffres, la demande a donc été annulée. Refaites la demande depuis l'app de chat ou créez un code ici.",
+      "digitsNeeded": "Saisissez les deux chiffres que l'app de chat vous affiche, puis confirmez."
     },
     "wallpaper": {
       "notYours": "Cette photo n'est pas à vous.",
@@ -22761,11 +22751,16 @@
     "owner": "Responsable",
     "usage": "Ce mois-ci",
     "spentOf": "{{spent}} sur {{limit}}",
-    "tasks": "Tâches récentes",
     "usingBrowser": "Utilise Chrome",
-    "usingScreen": "Utilise l’ordinateur",
-    "screenOff": "L’écran est éteint",
-    "screenOffHelp": "Il s’allume quand quelqu’un regarde."
+    "usingScreen": "Utilise l’ordinateur"
+  },
+  "sideColumn": {
+    "title": "Détails",
+    "files": "Fichiers récents",
+    "seeAllFiles": "Tout voir",
+    "filesEmpty": "Les fichiers de cette conversation apparaissent ici.",
+    "you": "Vous",
+    "resize": "Largeur de la colonne"
   },
   "cliTools": {
     "read": "A lu",
@@ -23204,7 +23199,7 @@
       "hour": "Toutes les heures",
       "day": "Chaque jour · 8 h",
       "week": "Chaque lundi",
-      "manual": "À la demande"
+      "manual": "Quand vous le demandez"
     },
     "schedulesInline": {
       "half": "toutes les 30 minutes",
@@ -23343,7 +23338,7 @@
       "alerted": "alerte : {{text}}",
       "changed": "Modifié : {{text}}",
       "ask": "Demander une modification",
-      "askPlaceholder": "Ex. : une autre période ou une autre comparaison",
+      "askPlaceholder": "Ex. : une autre période",
       "askTo": "à {{name}}",
       "send": "Envoyer",
       "sent": "{{name}} refait le widget.",
@@ -24432,7 +24427,7 @@
       "brought": "{{name}} est maintenant dans le fichier",
       "notFont": "Ce fichier n'est pas une police. Choisissez un .ttf, .otf ou .woff.",
       "done": "Terminé",
-      "text": "Style du texte",
+      "text": "Mise en forme du texte",
       "glyph": "Aa",
       "weight": "Graisse",
       "weights": {

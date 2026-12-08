@@ -24,6 +24,7 @@ export * from "./appearance";
 export * from "./approval-covers";
 export * from "./approval-requests";
 export * from "./approval-rules";
+export * from "./approval-wording";
 export * from "./approvals";
 export * from "./approvals-digest";
 export * from "./apps";
@@ -220,7 +221,15 @@ export * from "./judge";
 export * from "./key-line";
 export * from "./kpis";
 export * from "./limits";
-export * from "./link-previews";
+export * from "./link-preview-scope";
+export {
+  createLinkPreviews,
+  LINK_PREVIEW_LIMITS,
+  type LinkPreview,
+  type LinkPreviewDeps,
+  type LinkPreviews,
+  linkPreviewKey,
+} from "./link-previews";
 export * from "./live";
 export * from "./live-activity";
 export * from "./live-activity-channels";
@@ -378,6 +387,7 @@ export * from "./settings-proposals";
 export * from "./setup-checklist";
 export * from "./setup-tools";
 export * from "./sidebar-items";
+export { createSiteIcons, SITE_ICON_LIMITS, type SiteIcons } from "./site-icons";
 export * from "./skill-library";
 export * from "./skill-tools";
 export * from "./skill-updates";
@@ -392,12 +402,14 @@ export * from "./streams";
 export * from "./stretch";
 export * from "./stuck";
 export * from "./support-requests";
+export * from "./surfaces/approval-offer";
+export * from "./surfaces/approvals";
 export * from "./surfaces/config";
 export * from "./surfaces/deliveries";
 export * from "./surfaces/inbound";
 export * from "./surfaces/links";
 export * from "./surfaces/nudge";
-export * from "./surfaces/pages";
+export * from "./surfaces/pictures";
 export * from "./surfaces/turn";
 export * from "./talk-asks";
 export * from "./talker";
