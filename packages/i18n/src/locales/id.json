@@ -3150,7 +3150,19 @@
       "passed": "Tidak menjawab",
       "reacted": "Bereaksi"
     },
-    "failedShort": "Tidak bisa menjawab",
+    "failedWho": "{{agent}} tidak bisa menjawab",
+    "failedWhy": "{{agent}} tidak bisa menjawab:",
+    "refusedWhy": "{{agent}} tidak menjawab:",
+    "why": {
+      "provider_model_unavailable": "model tidak tersedia di {{provider}}",
+      "model_unlisted": "OpenRouter tidak lagi menyediakan {{model}}",
+      "empty_reply": "AI selesai tanpa menulis jawaban",
+      "empty_reply_limit": "AI mencapai batas output sebelum menjawab",
+      "account_missing": "akun yang dipilih sudah tidak ada di komputer",
+      "provider_no_credit": "kredit di {{provider}} habis",
+      "provider_invalid_key": "kunci ditolak oleh {{provider}}",
+      "credential_unreadable": "kunci yang tersimpan tidak bisa dibuka"
+    },
     "popoverTitle": "Agen",
     "sentToday": "Dikirim hari ini pukul {{time}}",
     "sentYesterday": "Dikirim kemarin pukul {{time}}",

@@ -3423,7 +3423,19 @@
       "passed": "No respondió",
       "reacted": "Reaccionó"
     },
-    "failedShort": "No pudo responder",
+    "failedWho": "{{agent}} no pudo responder",
+    "failedWhy": "{{agent}} no pudo responder:",
+    "refusedWhy": "{{agent}} no respondió:",
+    "why": {
+      "provider_model_unavailable": "modelo no disponible en {{provider}}",
+      "model_unlisted": "OpenRouter ya no ofrece {{model}}",
+      "empty_reply": "la IA terminó sin escribir una respuesta",
+      "empty_reply_limit": "la IA llegó a su límite de salida antes de responder",
+      "account_missing": "la cuenta elegida ya no está en la computadora",
+      "provider_no_credit": "sin crédito en {{provider}}",
+      "provider_invalid_key": "clave rechazada por {{provider}}",
+      "credential_unreadable": "la clave guardada no se puede abrir"
+    },
     "popoverTitle": "Agentes",
     "sentToday": "Enviado hoy a las {{time}}",
     "sentYesterday": "Enviado ayer a las {{time}}",
