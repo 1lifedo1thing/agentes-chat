@@ -2773,7 +2773,22 @@
     "via": "via {{surface}}",
     "viaTip": "Gesendet von {{person}} über {{surface}}",
     "forwarded": "weitergeleitet über {{surface}}",
-    "forwardedTip": "{{person}} hat das aus {{surface}} weitergeleitet. Die Worte stammen von jemand anderem."
+    "forwardedTip": "{{person}} hat das aus {{surface}} weitergeleitet. Die Worte stammen von jemand anderem.",
+    "approval": {
+      "sendEmail": "Eine neue E-Mail senden",
+      "merge": "Einen Pull Request auf GitHub mergen",
+      "deleteBranches": "Branches auf GitHub löschen",
+      "deleteSecret": "Einen Eintrag aus dem Vault löschen",
+      "text": "Text",
+      "name": "Name",
+      "branch": "Branch",
+      "repository": "Repository",
+      "pullRequest": "Pull Request",
+      "method": "Merge-Methode",
+      "commitTitle": "Commit-Titel",
+      "commitMessage": "Commit-Nachricht",
+      "empty": "(leer)"
+    }
   },
   "team": {
     "title": "Team",

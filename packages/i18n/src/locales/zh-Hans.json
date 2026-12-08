@@ -2674,7 +2674,22 @@
     "via": "通过 {{surface}}",
     "viaTip": "由 {{person}} 通过 {{surface}} 发送",
     "forwarded": "通过 {{surface}} 转发",
-    "forwardedTip": "{{person}} 从 {{surface}} 转发了这条消息。这是别人的话。"
+    "forwardedTip": "{{person}} 从 {{surface}} 转发了这条消息。这是别人的话。",
+    "approval": {
+      "sendEmail": "发送新邮件",
+      "merge": "合并 GitHub 上的拉取请求",
+      "deleteBranches": "删除 GitHub 上的分支",
+      "deleteSecret": "从 Vault 中删除一个项目",
+      "text": "正文",
+      "name": "名称",
+      "branch": "分支",
+      "repository": "仓库",
+      "pullRequest": "拉取请求",
+      "method": "合并方式",
+      "commitTitle": "提交标题",
+      "commitMessage": "提交说明",
+      "empty": "（空）"
+    }
   },
   "team": {
     "title": "团队",

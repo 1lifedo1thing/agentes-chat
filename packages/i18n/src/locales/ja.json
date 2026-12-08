@@ -2674,7 +2674,22 @@
     "via": "{{surface}}経由",
     "viaTip": "{{person}}が{{surface}}から送信",
     "forwarded": "{{surface}}から転送",
-    "forwardedTip": "{{person}}が{{surface}}から転送しました。ほかの人の言葉です。"
+    "forwardedTip": "{{person}}が{{surface}}から転送しました。ほかの人の言葉です。",
+    "approval": {
+      "sendEmail": "新しいメールを送信",
+      "merge": "GitHubのプルリクエストをマージ",
+      "deleteBranches": "GitHubのブランチを削除",
+      "deleteSecret": "Vaultの項目を削除",
+      "text": "本文",
+      "name": "名前",
+      "branch": "ブランチ",
+      "repository": "リポジトリ",
+      "pullRequest": "プルリクエスト",
+      "method": "マージ方法",
+      "commitTitle": "コミットのタイトル",
+      "commitMessage": "コミットメッセージ",
+      "empty": "（空）"
+    }
   },
   "team": {
     "title": "チーム",
