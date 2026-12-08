@@ -29,16 +29,6 @@ const page = () => within(document.body);
 /** Everything the agents and people made, as cards. */
 export const Grid: StoryObj = screen(drive, {});
 
-/** A diagram's card before it is drawn: the thumbnail shows its code, which fades out at the card's foot. */
-export const DiagramThumbnail: StoryObj = screen(drive, {
-  keepDiagram: true,
-  play: async () => {
-    await waitFor(() => expect(document.querySelector(".drive-pv__diagram .artifact-diagram--failed")).not.toBeNull(), {
-      timeout: 5000,
-    });
-  },
-});
-
 /** The same files in the list, grouped. */
 export const List: StoryObj = screen(drive, {
   play: async () => {
@@ -150,6 +140,15 @@ export const Viewer: StoryObj = screen(drive, {
   play: async () => {
     await press("Most asked for in reviews");
     await dialogOpen();
+  },
+});
+
+/** A diagram opened in the viewer: its code with "Show diagram" where the drawing waits to be asked for. */
+export const DiagramViewer: StoryObj = screen(drive, {
+  play: async () => {
+    await press("Team chart");
+    const viewer = await dialogOpen();
+    await within(viewer).findByRole("button", { name: "Show diagram" }, { timeout: 15000 });
   },
 });
 
