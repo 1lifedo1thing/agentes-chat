@@ -6143,41 +6143,39 @@ function ChannelDetails({
       >
         {editable ? (
           page === "main" ? (
-            <>
-              <DialogBody>
-                {/* #general keeps its name: the title says which channel this is. */}
-                {channel.name !== "general" && (
-                  <Field label={t("channel.nameLabel")} id="channel-edit-name" error={nameError}>
-                    <AffixInput
-                      prefix={groupName ? undefined : "#"}
-                      value={name}
-                      maxLength={groupName ? 80 : undefined}
-                      onChange={(e) => {
-                        setName(groupName ? toGroupName(e.target.value) : toChannelName(e.target.value));
-                        setNameError(undefined);
-                      }}
-                      onBlur={saveName}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") e.currentTarget.blur();
-                      }}
-                      autoComplete="off"
-                    />
-                  </Field>
-                )}
-                <Field label={t("newChannel.topic")} id="channel-edit-topic">
-                  <Input
-                    value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
-                    onBlur={saveTopic}
+            <DialogBody>
+              {/* #general keeps its name: the title says which channel this is. */}
+              {channel.name !== "general" && (
+                <Field label={t("channel.nameLabel")} id="channel-edit-name" error={nameError}>
+                  <AffixInput
+                    prefix={groupName ? undefined : "#"}
+                    value={name}
+                    maxLength={groupName ? 80 : undefined}
+                    onChange={(e) => {
+                      setName(groupName ? toGroupName(e.target.value) : toChannelName(e.target.value));
+                      setNameError(undefined);
+                    }}
+                    onBlur={saveName}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") e.currentTarget.blur();
                     }}
-                    placeholder={t("channel.topicPlaceholder")}
-                    maxLength={250}
+                    autoComplete="off"
                   />
                 </Field>
-              </DialogBody>
-              {/* The rows are the dialog's own section, from edge to edge, the last on its bottom edge. */}
+              )}
+              <Field label={t("newChannel.topic")} id="channel-edit-topic">
+                <Input
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  onBlur={saveTopic}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") e.currentTarget.blur();
+                  }}
+                  placeholder={t("channel.topicPlaceholder")}
+                  maxLength={250}
+                />
+              </Field>
+              {/* The rows after the fields, from edge to edge of the dialog, the last on its bottom edge. */}
               <SettingRows dialog>
                 {/* Both choices on screen, and what the second does under the title. */}
                 <SettingRow
@@ -6240,7 +6238,7 @@ function ChannelDetails({
                   onOpen={() => setPage("members")}
                 />
               </SettingRows>
-            </>
+            </DialogBody>
           ) : page === "permissions" ? (
             <DialogBody className="channel-category__fields">
               {channel.name !== "general" && (
