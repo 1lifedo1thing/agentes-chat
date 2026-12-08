@@ -2554,7 +2554,7 @@
     "value": "Time zone: {{zone}}"
   },
   "onboarding.workspace.zoneChange": {
-    "value": "change"
+    "value": "Change"
   },
   "onboarding.workspace.logoHelp": {
     "value": "A PNG with a transparent background looks best. It shows in the sidebar for everyone."
@@ -5731,6 +5731,9 @@
   "noticePrefs.macHelp": {
     "value": "While the app is open, even in the background"
   },
+  "noticePrefs.macGet": {
+    "value": "Download"
+  },
   "noticePrefs.on": {
     "value": "On"
   },
@@ -7586,7 +7589,7 @@
     "value": "Loading earlier messages…"
   },
   "channel.routineTag": {
-    "value": "Routine «{{name}}»"
+    "value": "Routine “{{name}}”"
   },
   "channel.routineTagTip": {
     "value": "Open the routine"
@@ -10289,7 +10292,7 @@
     "value": "Asks before deleting, sending or paying."
   },
   "approvalsLevel.risky.when": {
-    "value": "Only when risky"
+    "value": "Only what is risky"
   },
   "approvalsLevel.never.title": {
     "value": "Never ask"
@@ -13699,13 +13702,13 @@
     "value": "Reason: {{reason}}"
   },
   "approval.origin.routine": {
-    "value": "Asked by the routine «{{name}}» while nobody was watching"
+    "value": "Asked by the routine “{{name}}” while nobody was watching"
   },
   "approval.origin.unattended": {
     "value": "Asked while nobody was watching"
   },
   "approval.originShort.routine": {
-    "value": "routine «{{name}}»"
+    "value": "routine “{{name}}”"
   },
   "approval.originShort.unattended": {
     "value": "nobody watching"
@@ -19948,9 +19951,6 @@
   },
   "members.column.label": {
     "value": "Members of #{{channel}}"
-  },
-  "members.column.group": {
-    "value": "{{name}} — {{count}}"
   },
   "members.column.ownerTitle": {
     "value": "Workspace owner"
@@ -27129,6 +27129,9 @@
   },
   "calendar.series.body": {
     "value": "This event repeats. What do you want to change?"
+  },
+  "calendar.series.deleteBody": {
+    "value": "This event repeats. Which events do you want to delete?"
   },
   "calendar.series.this": {
     "value": "This event"
@@ -49532,7 +49535,7 @@
     "value": "Part of this message couldn't be shown"
   },
   "chat.notice.routineHandoff": {
-    "value": "Routine «{{routine}}» delivered a report"
+    "value": "Routine “{{routine}}” delivered a report"
   },
   "chat.notice.routineHandoffAnon": {
     "value": "A routine delivered a report"
@@ -49619,10 +49622,10 @@
     "value": "{{who}} closed issue #{{number}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.checkFailed": {
-    "value": "Check «{{check}}» didn't pass on PR #{{number}} ({{repo}}) on GitHub"
+    "value": "Check “{{check}}” didn't pass on PR #{{number}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.checkFailedCommit": {
-    "value": "Check «{{check}}» didn't pass on commit {{commit}} ({{repo}}) on GitHub"
+    "value": "Check “{{check}}” didn't pass on commit {{commit}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.ask": {
     "value": "Ask for a reply"
@@ -53768,8 +53771,11 @@
   "agentSide.spentOf": {
     "value": "{{spent}} of {{limit}}"
   },
-  "agentSide.tasks": {
-    "value": "Recent tasks"
+  "agentSide.pictureNow": {
+    "value": "Updated just now"
+  },
+  "agentSide.pictureAt": {
+    "value": "Updated {{time}}"
   },
   "agentSide.usingBrowser": {
     "value": "Using Chrome"
@@ -53782,6 +53788,24 @@
   },
   "agentSide.screenOffHelp": {
     "value": "It turns on when someone watches."
+  },
+  "sideColumn.title": {
+    "value": "Details"
+  },
+  "sideColumn.files": {
+    "value": "Recent files"
+  },
+  "sideColumn.seeAllFiles": {
+    "value": "See all"
+  },
+  "sideColumn.filesEmpty": {
+    "value": "Files from this conversation show up here."
+  },
+  "sideColumn.you": {
+    "value": "You"
+  },
+  "sideColumn.resize": {
+    "value": "Column width"
   },
   "cliTools.read": {
     "value": "Read"
@@ -54435,7 +54459,7 @@
     "value": "Direct conversation"
   },
   "taskManager.where.routine": {
-    "value": "Routine «{{name}}»"
+    "value": "Routine “{{name}}”"
   },
   "taskManager.where.background": {
     "value": "In the background"
@@ -54588,7 +54612,7 @@
     "value": "{{name}} stopped {{agent}}"
   },
   "taskManager.stopped.reason": {
-    "value": "Reason: «{{reason}}»"
+    "value": "Reason: “{{reason}}”"
   },
   "taskManager.stopped.sayWhy": {
     "value": "Add a reason"
