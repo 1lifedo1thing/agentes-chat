@@ -2554,7 +2554,7 @@
     "value": "Time zone: {{zone}}"
   },
   "onboarding.workspace.zoneChange": {
-    "value": "change"
+    "value": "Change"
   },
   "onboarding.workspace.logoHelp": {
     "value": "A PNG with a transparent background looks best. It shows in the sidebar for everyone."
@@ -5731,6 +5731,9 @@
   "noticePrefs.macHelp": {
     "value": "While the app is open, even in the background"
   },
+  "noticePrefs.macGet": {
+    "value": "Download"
+  },
   "noticePrefs.on": {
     "value": "On"
   },
@@ -6413,7 +6416,7 @@
     "value": "Delete the department {{name}}?"
   },
   "agentGroups.deleteText": {
-    "value": "Its agents go back to Agents."
+    "value": "Its agents move to No department."
   },
   "agentGroups.deleteChannels": {
     "value": "Its channels go back to Channels."
@@ -6870,6 +6873,45 @@
   },
   "surface.forwardedTip": {
     "value": "{{person}} forwarded this from {{surface}}. The words are someone else's."
+  },
+  "surface.approval.sendEmail": {
+    "value": "Send a new email"
+  },
+  "surface.approval.merge": {
+    "value": "Merge a pull request on GitHub"
+  },
+  "surface.approval.deleteBranches": {
+    "value": "Delete branches on GitHub"
+  },
+  "surface.approval.deleteSecret": {
+    "value": "Delete an item from the Vault"
+  },
+  "surface.approval.text": {
+    "value": "Text"
+  },
+  "surface.approval.name": {
+    "value": "Name"
+  },
+  "surface.approval.branch": {
+    "value": "Branch"
+  },
+  "surface.approval.repository": {
+    "value": "Repository"
+  },
+  "surface.approval.pullRequest": {
+    "value": "Pull request"
+  },
+  "surface.approval.method": {
+    "value": "Merge method"
+  },
+  "surface.approval.commitTitle": {
+    "value": "Commit title"
+  },
+  "surface.approval.commitMessage": {
+    "value": "Commit message"
+  },
+  "surface.approval.empty": {
+    "value": "(empty)"
   },
   "team.title": {
     "value": "Team"
@@ -7546,6 +7588,9 @@
   "channel.selectText": {
     "value": "Select text"
   },
+  "channel.selectDone": {
+    "value": "Done"
+  },
   "channel.cancelReply": {
     "value": "Cancel reply"
   },
@@ -7586,7 +7631,7 @@
     "value": "Loading earlier messages…"
   },
   "channel.routineTag": {
-    "value": "Routine «{{name}}»"
+    "value": "Routine “{{name}}”"
   },
   "channel.routineTagTip": {
     "value": "Open the routine"
@@ -8721,6 +8766,9 @@
   },
   "rightHand.remove.deleteHelp": {
     "value": "Their instructions, memory and routines go for good. Their messages stay."
+  },
+  "rightHand.remove.deleteNow": {
+    "value": "Delete"
   },
   "rightHand.people.title": {
     "value": "Change people"
@@ -10289,7 +10337,7 @@
     "value": "Asks before deleting, sending or paying."
   },
   "approvalsLevel.risky.when": {
-    "value": "Only when risky"
+    "value": "Only what is risky"
   },
   "approvalsLevel.never.title": {
     "value": "Never ask"
@@ -11086,6 +11134,9 @@
   "agentActions.agent.settings_changed_apps": {
     "value": "Changed the apps of <b>{{agentName}}</b>"
   },
+  "agentActions.agent.settings_changed_context": {
+    "value": "Changed what <b>every agent</b> knows"
+  },
   "agentActions.pr.merged": {
     "value": "Merged PR <b>#{{number}}</b> in <b>{{repo}}</b>"
   },
@@ -11352,9 +11403,6 @@
   },
   "agentActions.several.skill.updated": {
     "value": "Fixed the skills {{refs}}"
-  },
-  "agentActions.several.agent.settings_changed": {
-    "value": "Changed the settings of {{refs}}"
   },
   "agentActions.several.pr.merged": {
     "value": "Merged in <b>{{repo}}</b>: PRs {{refs}}"
@@ -13699,13 +13747,13 @@
     "value": "Reason: {{reason}}"
   },
   "approval.origin.routine": {
-    "value": "Asked by the routine «{{name}}» while nobody was watching"
+    "value": "Asked by the routine “{{name}}” while nobody was watching"
   },
   "approval.origin.unattended": {
     "value": "Asked while nobody was watching"
   },
   "approval.originShort.routine": {
-    "value": "routine «{{name}}»"
+    "value": "routine “{{name}}”"
   },
   "approval.originShort.unattended": {
     "value": "nobody watching"
@@ -16705,6 +16753,12 @@
   "agentPage.fields.handle": {
     "value": "Mentions"
   },
+  "agentPage.lines.changed": {
+    "value": {
+      "one": "{{count}} line changed",
+      "other": "{{count}} lines changed"
+    }
+  },
   "agentPage.lines.added": {
     "value": {
       "one": "{{count}} new line",
@@ -18010,9 +18064,6 @@
   "proposals.leftOut": {
     "value": "Left out"
   },
-  "proposals.reviewLine.noReview": {
-    "value": "Not applied: no AI account here could review it. Add one with an API key in Settings › AI and usage, or make the change yourself."
-  },
   "proposals.reviewLine.noAnswer": {
     "value": "The review gave no answer about it."
   },
@@ -18031,6 +18082,9 @@
   "proposals.reviewLine.notApplied": {
     "value": "It couldn't be applied as proposed."
   },
+  "proposals.reviewLine.waits": {
+    "value": "Waits for the OK of the person who asked."
+  },
   "proposals.undoneBy": {
     "value": "Undone by {{name}}"
   },
@@ -18040,8 +18094,11 @@
   "proposals.undo": {
     "value": "Undo"
   },
-  "proposals.applyAnyway": {
-    "value": "Apply anyway"
+  "proposals.askChange": {
+    "value": "Should I make this change?"
+  },
+  "proposals.makeChange": {
+    "value": "Make the change"
   },
   "proposals.appliedSome": {
     "value": "{{done}} of {{total}} applied"
@@ -19948,9 +20005,6 @@
   },
   "members.column.label": {
     "value": "Members of #{{channel}}"
-  },
-  "members.column.group": {
-    "value": "{{name}} — {{count}}"
   },
   "members.column.ownerTitle": {
     "value": "Workspace owner"
@@ -27130,6 +27184,9 @@
   "calendar.series.body": {
     "value": "This event repeats. What do you want to change?"
   },
+  "calendar.series.deleteBody": {
+    "value": "This event repeats. Which events do you want to delete?"
+  },
   "calendar.series.this": {
     "value": "This event"
   },
@@ -30261,7 +30318,7 @@
     "value": "Repository or project"
   },
   "codeSessions.home.repoSearch": {
-    "value": "Search, or type owner/name, a repository's address or a new name"
+    "value": "Search or type owner/name"
   },
   "codeSessions.home.newLocal": {
     "value": "New project on the computer: {{name}}"
@@ -35288,7 +35345,7 @@
     "value": "Where {{name}} merges without asking"
   },
   "repos.merge.dialogDesc": {
-    "value": "Only repositories it already uses. A merge anywhere else asks for approval."
+    "value": "Only repositories {{name}} already uses. A merge anywhere else asks for approval."
   },
   "repos.label": {
     "value": "Which repositories"
@@ -39538,20 +39595,20 @@
   },
   "toolReview.many.read": {
     "value": {
-      "one": "{{count}} looks",
-      "other": "{{count}} look"
+      "one": "{{count}} only looks",
+      "other": "{{count}} only look"
     }
   },
   "toolReview.many.write": {
     "value": {
-      "one": "{{count}} changes",
-      "other": "{{count}} change"
+      "one": "{{count}} changes things",
+      "other": "{{count}} change things"
     }
   },
   "toolReview.many.approval": {
     "value": {
-      "one": "{{count}} asks for approval",
-      "other": "{{count}} ask for approval"
+      "one": "{{count}} needs approval",
+      "other": "{{count}} need approval"
     }
   },
   "toolReview.many.off": {
@@ -49532,7 +49589,7 @@
     "value": "Part of this message couldn't be shown"
   },
   "chat.notice.routineHandoff": {
-    "value": "Routine «{{routine}}» delivered a report"
+    "value": "Routine “{{routine}}” delivered a report"
   },
   "chat.notice.routineHandoffAnon": {
     "value": "A routine delivered a report"
@@ -49619,10 +49676,10 @@
     "value": "{{who}} closed issue #{{number}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.checkFailed": {
-    "value": "Check «{{check}}» didn't pass on PR #{{number}} ({{repo}}) on GitHub"
+    "value": "Check “{{check}}” didn't pass on PR #{{number}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.checkFailedCommit": {
-    "value": "Check «{{check}}» didn't pass on commit {{commit}} ({{repo}}) on GitHub"
+    "value": "Check “{{check}}” didn't pass on commit {{commit}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.ask": {
     "value": "Ask for a reply"
@@ -53768,20 +53825,29 @@
   "agentSide.spentOf": {
     "value": "{{spent}} of {{limit}}"
   },
-  "agentSide.tasks": {
-    "value": "Recent tasks"
-  },
   "agentSide.usingBrowser": {
     "value": "Using Chrome"
   },
   "agentSide.usingScreen": {
     "value": "Using the computer"
   },
-  "agentSide.screenOff": {
-    "value": "The screen is off"
+  "sideColumn.title": {
+    "value": "Details"
   },
-  "agentSide.screenOffHelp": {
-    "value": "It turns on when someone watches."
+  "sideColumn.files": {
+    "value": "Recent files"
+  },
+  "sideColumn.seeAllFiles": {
+    "value": "See all"
+  },
+  "sideColumn.filesEmpty": {
+    "value": "Files from this conversation show up here."
+  },
+  "sideColumn.you": {
+    "value": "You"
+  },
+  "sideColumn.resize": {
+    "value": "Column width"
   },
   "cliTools.read": {
     "value": "Read"
@@ -54435,7 +54501,7 @@
     "value": "Direct conversation"
   },
   "taskManager.where.routine": {
-    "value": "Routine «{{name}}»"
+    "value": "Routine “{{name}}”"
   },
   "taskManager.where.background": {
     "value": "In the background"
@@ -54588,7 +54654,7 @@
     "value": "{{name}} stopped {{agent}}"
   },
   "taskManager.stopped.reason": {
-    "value": "Reason: «{{reason}}»"
+    "value": "Reason: “{{reason}}”"
   },
   "taskManager.stopped.sayWhy": {
     "value": "Add a reason"
@@ -54753,7 +54819,7 @@
     "value": "Every Monday"
   },
   "widgets.schedulesShort.manual": {
-    "value": "When I ask"
+    "value": "When you ask"
   },
   "widgets.schedulesInline.half": {
     "value": "every 30 min"
@@ -55074,7 +55140,7 @@
     "value": "Ask for a change"
   },
   "widgets.panel.askPlaceholder": {
-    "value": "E.g.: another period or another comparison"
+    "value": "E.g.: another period"
   },
   "widgets.panel.askTo": {
     "value": "to {{name}}"
@@ -57559,7 +57625,7 @@
     "value": "Done"
   },
   "live.type.text": {
-    "value": "Text style"
+    "value": "Text formatting"
   },
   "live.type.glyph": {
     "value": "Aa"

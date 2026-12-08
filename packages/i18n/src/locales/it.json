@@ -1059,7 +1059,7 @@
       "title": "Come si chiama il tuo spazio di lavoro?",
       "lead": "È dove il team e gli agenti parlano.",
       "zone": "Fuso orario: {{zone}}",
-      "zoneChange": "cambia",
+      "zoneChange": "Cambia",
       "logoHelp": "Un PNG con sfondo trasparente rende al meglio. Appare nella barra laterale per tutti.",
       "logoPick": "Scegli il logo",
       "logoChange": "Cambia il logo",
@@ -2388,6 +2388,7 @@
     "phoneOpen": "Apri",
     "mac": "App per Mac",
     "macHelp": "Mentre l'app è aperta, anche in background",
+    "macGet": "Scarica",
     "on": "Attive",
     "failed": "Impossibile salvare. Riprova.",
     "loadFailed": "Impossibile caricare le tue scelte adesso.",
@@ -2666,7 +2667,7 @@
     "moveDown": "Sposta giù",
     "delete": "Elimina reparto",
     "deleteTitle": "Eliminare il reparto {{name}}?",
-    "deleteText": "I suoi agenti tornano in Agenti.",
+    "deleteText": "I suoi agenti passano in Nessun reparto.",
     "deleteChannels": "I suoi canali tornano in Canali.",
     "dropHere": "Trascina qui gli agenti",
     "moved": "{{name}} è passato a {{group}}",
@@ -2857,7 +2858,22 @@
     "via": "tramite {{surface}}",
     "viaTip": "Inviato da {{person}} su {{surface}}",
     "forwarded": "inoltrato tramite {{surface}}",
-    "forwardedTip": "{{person}} ha inoltrato questo da {{surface}}. Le parole sono di qualcun altro."
+    "forwardedTip": "{{person}} ha inoltrato questo da {{surface}}. Le parole sono di qualcun altro.",
+    "approval": {
+      "sendEmail": "Invia una nuova email",
+      "merge": "Fai il merge di una pull request su GitHub",
+      "deleteBranches": "Elimina dei branch su GitHub",
+      "deleteSecret": "Elimina un elemento dal Vault",
+      "text": "Testo",
+      "name": "Nome",
+      "branch": "Branch",
+      "repository": "Repository",
+      "pullRequest": "Pull request",
+      "method": "Metodo di merge",
+      "commitTitle": "Titolo del commit",
+      "commitMessage": "Messaggio del commit",
+      "empty": "(vuoto)"
+    }
   },
   "team": {
     "title": "Team",
@@ -3166,6 +3182,7 @@
     "replyingTo": "Risposta a {{name}}",
     "quoteFull": "Questo messaggio ha già {{max}} citazioni. Invialo e continua nel prossimo.",
     "selectText": "Seleziona testo",
+    "selectDone": "Fatto",
     "cancelReply": "Annulla risposta",
     "jumpMissing": "Questo messaggio non è disponibile. Potrebbe essere stato eliminato, oppure non puoi vederlo.",
     "emoji": "Emoji",
@@ -3633,7 +3650,8 @@
       "deleteTitle_one": "Eliminare {{count}} agente per sempre?",
       "deleteTitle_many": "Eliminare {{count}} agenti per sempre?",
       "deleteTitle_other": "Eliminare {{count}} agenti per sempre?",
-      "deleteHelp": "Istruzioni, memoria e routine se ne vanno per sempre. I messaggi restano."
+      "deleteHelp": "Istruzioni, memoria e routine se ne vanno per sempre. I messaggi restano.",
+      "deleteNow": "Elimina"
     },
     "people": {
       "title": "Modifica persone",
@@ -4360,7 +4378,7 @@
     "risky": {
       "title": "Solo ciò che è rischioso",
       "text": "Chiede prima di eliminare, inviare o pagare.",
-      "when": "Solo se è rischioso"
+      "when": "Solo ciò che è rischioso"
     },
     "never": {
       "title": "Non chiedere mai",
@@ -4700,7 +4718,8 @@
       "settings_changed": "Ho cambiato le impostazioni di <b>{{agentName}}</b>",
       "settings_changed_instructions": "Ho cambiato le istruzioni di <b>{{agentName}}</b>",
       "settings_changed_role": "Ho cambiato il ruolo di <b>{{agentName}}</b>",
-      "settings_changed_apps": "Ho cambiato le app di <b>{{agentName}}</b>"
+      "settings_changed_apps": "Ho cambiato le app di <b>{{agentName}}</b>",
+      "settings_changed_context": "Ho cambiato ciò che sanno <b>tutti gli agenti</b>"
     },
     "pr": {
       "merged": "Ho fatto il merge della PR <b>#{{number}}</b> in <b>{{repo}}</b>",
@@ -4812,9 +4831,6 @@
         "created": "Ho trasformato ciò che ho imparato nelle skill {{refs}}",
         "created_asked": "Ho creato le skill {{refs}}",
         "updated": "Ho corretto le skill {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "Ho cambiato le impostazioni di {{refs}}"
       },
       "pr": {
         "merged": "Ho fatto il merge in <b>{{repo}}</b> delle PR {{refs}}"
@@ -7046,6 +7062,9 @@
       "handle": "Menzioni"
     },
     "lines": {
+      "changed_one": "{{count}} riga modificata",
+      "changed_many": "{{count}} righe modificate",
+      "changed_other": "{{count}} righe modificate",
       "added_one": "{{count}} riga nuova",
       "added_many": "{{count}} righe nuove",
       "added_other": "{{count}} righe nuove",
@@ -7603,18 +7622,19 @@
     "leftOutBy_female": "Scartato da {{name}}",
     "leftOut": "Scartato",
     "reviewLine": {
-      "noReview": "Non applicato: nessun account IA qui ha potuto valutarlo. Aggiungine uno con una chiave API in Impostazioni › IA e consumi, oppure fai la modifica tu.",
       "noAnswer": "La valutazione non ha dato una risposta su questo.",
       "leftOut": "La valutazione non ha visto motivi per applicarlo ora.",
       "ruleRefused": "La regola che aggiungerebbe è stata rifiutata dai controlli sui contenuti.",
       "noRule": "La lezione non è diventata una regola adatta alle istruzioni attuali.",
       "nobodyMay": "Nessuno nello spazio di lavoro può fare questa modifica.",
-      "notApplied": "Non è stato possibile applicarlo come proposto."
+      "notApplied": "Non è stato possibile applicarlo come proposto.",
+      "waits": "Aspetta l’OK di chi l’ha chiesto."
     },
     "undoneBy": "Annullato da {{name}}",
     "undoneByYou": "Annullato da te",
     "undo": "Annulla",
-    "applyAnyway": "Applica comunque",
+    "askChange": "Faccio questa modifica?",
+    "makeChange": "Fai la modifica",
     "appliedSome": "{{done}} di {{total}} applicati",
     "waitingAdmin": "In attesa di un admin",
     "stale": "Superata",
@@ -8482,7 +8502,6 @@
   "members": {
     "column": {
       "label": "Membri di #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Proprietario del workspace",
       "more": "Mostra altri {{count}}",
       "find": "Cerca persone e agenti"
@@ -11621,6 +11640,7 @@
       "editTitle": "Modifica evento ricorrente",
       "deleteTitle": "Elimina evento ricorrente",
       "body": "Questo evento si ripete. Cosa vuoi modificare?",
+      "deleteBody": "Questo evento si ripete. Quali eventi vuoi eliminare?",
       "this": "Questo evento",
       "following": "Questo e i successivi",
       "all": "Tutti gli eventi"
@@ -12952,7 +12972,7 @@
       "agent": "Agente",
       "repo": "Dove lavorare",
       "repoPlaceholder": "Repository o progetto",
-      "repoSearch": "Cerca, oppure scrivi owner/name, l’indirizzo del repository o un nome nuovo",
+      "repoSearch": "Cerca o scrivi owner/name",
       "newLocal": "Nuovo progetto sul computer: {{name}}",
       "useRepo": "Usa {{repo}}",
       "repoNote": "Un nome senza owner crea un progetto solo sul computer dell’agente, senza repository remoto.",
@@ -15002,7 +15022,7 @@
       "help": "In questi repository il merge avviene senza scheda di approvazione, finisce nell'audit e lascia una ricevuta nella conversazione. Un agente che chiede sempre continua a chiedere.",
       "short": "In questi repository il merge avviene senza scheda di approvazione.",
       "dialogTitle": "Dove {{name}} fa il merge senza chiedere",
-      "dialogDesc": "Solo repository che usa già. Un merge altrove chiede l'approvazione."
+      "dialogDesc": "Solo repository che {{name}} usa già. Un merge altrove ha bisogno di approvazione."
     },
     "label": "Quali repository",
     "all": "Tutti i repository",
@@ -16679,9 +16699,9 @@
       "write_one": "{{count}} fa modifiche",
       "write_many": "{{count}} fanno modifiche",
       "write_other": "{{count}} fanno modifiche",
-      "approval_one": "{{count}} chiede l'approvazione",
-      "approval_many": "{{count}} chiedono l'approvazione",
-      "approval_other": "{{count}} chiedono l'approvazione",
+      "approval_one": "{{count}} ha bisogno di approvazione",
+      "approval_many": "{{count}} hanno bisogno di approvazione",
+      "approval_other": "{{count}} hanno bisogno di approvazione",
       "off_one": "{{count}} disattivato",
       "off_many": "{{count}} disattivati",
       "off_other": "{{count}} disattivati"
@@ -22747,11 +22767,16 @@
     "owner": "Responsabile",
     "usage": "Questo mese",
     "spentOf": "{{spent}} su {{limit}}",
-    "tasks": "Attività recenti",
     "usingBrowser": "Sta usando Chrome",
-    "usingScreen": "Sta usando il computer",
-    "screenOff": "Lo schermo è spento",
-    "screenOffHelp": "Si accende quando qualcuno guarda."
+    "usingScreen": "Sta usando il computer"
+  },
+  "sideColumn": {
+    "title": "Dettagli",
+    "files": "File recenti",
+    "seeAllFiles": "Vedi tutti",
+    "filesEmpty": "I file di questa conversazione appaiono qui.",
+    "you": "Tu",
+    "resize": "Larghezza della colonna"
   },
   "cliTools": {
     "read": "Ha letto",
@@ -23190,7 +23215,7 @@
       "hour": "Ogni ora",
       "day": "Ogni giorno · 8:00",
       "week": "Ogni lunedì",
-      "manual": "Su richiesta"
+      "manual": "Quando lo chiedi"
     },
     "schedulesInline": {
       "half": "ogni 30 minuti",
@@ -23329,7 +23354,7 @@
       "alerted": "ha avvisato: {{text}}",
       "changed": "Modificato: {{text}}",
       "ask": "Chiedi una modifica",
-      "askPlaceholder": "Es.: un altro periodo o un altro confronto",
+      "askPlaceholder": "Es.: un altro periodo",
       "askTo": "a {{name}}",
       "send": "Invia",
       "sent": "{{name}} sta rifacendo il widget.",
@@ -24417,7 +24442,7 @@
       "brought": "{{name}} ora è nel file",
       "notFont": "Questo file non è un carattere. Scegli un .ttf, .otf o .woff.",
       "done": "Fatto",
-      "text": "Stile del testo",
+      "text": "Formattazione del testo",
       "glyph": "Aa",
       "weight": "Peso",
       "weights": {

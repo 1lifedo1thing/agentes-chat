@@ -75,6 +75,7 @@ import { replyOf } from "../lib/reply";
 import { firstVisitOf, teamAnswered } from "../lib/right-hand";
 import { type LodiPrefs, type LodiPrefsPatch, legacyPatch } from "../lib/right-hand-prefs";
 import { usagePauseRefetchMs } from "../lib/routine-view";
+import { zoneOf } from "../lib/routines";
 import { withRead } from "../lib/seen";
 import {
   knownToolOrder,
@@ -5836,6 +5837,7 @@ export function useCardProposals(orgId: string, ids: string[]) {
   const query = useQuery({
     queryKey: keys.cardProposals(orgId, ids),
     queryFn: () => api.proposals.list(orgId, { ids }),
+    enabled: ids.length > 0,
   });
   return (query.data ?? []).filter((p) => ids.includes(p.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 }
@@ -5888,7 +5890,7 @@ export function useUndoProposal(orgId: string) {
   });
 }
 
-/** "Apply anyway" on a change the agent's review left out: applied as the viewer, the row then reads applied by them. */
+/** "Make the change" on one not made yet: applied as the viewer, the row then reads applied by them. */
 export function useApplyProposal(orgId: string) {
   const api = useApi();
   const qc = useQueryClient();
@@ -6780,6 +6782,16 @@ export const routinesQuery = (api: ApiClient, orgId: string) =>
 export const useRoutines = (orgId: string) => {
   const api = useApi();
   return useQuery({ ...routinesQuery(api, orgId), refetchInterval: (q) => usagePauseRefetchMs(q.state.data) });
+};
+
+/**
+ * The zone the routine `id` runs in, so a time of one of its runs shown elsewhere (an action approved ahead) reads as
+ * on its page. "" (the device's clock) with no id, or when this person's list of routines doesn't have it.
+ */
+export const useRoutineZone = (orgId: string, id: string | null | undefined) => {
+  const api = useApi();
+  const { data } = useQuery({ ...routinesQuery(api, orgId), enabled: Boolean(id) });
+  return id ? zoneOf(data?.find((r) => r.id === id)) : "";
 };
 
 export const useRoutineRuns = (orgId: string, id: string | null) => {

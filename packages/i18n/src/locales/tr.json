@@ -1036,7 +1036,7 @@
       "title": "Çalışma alanınızın adı ne?",
       "lead": "Ekibin ve ajanların konuştuğu yer.",
       "zone": "Saat dilimi: {{zone}}",
-      "zoneChange": "değiştir",
+      "zoneChange": "Değiştir",
       "logoHelp": "Şeffaf arka planlı bir PNG en iyi görünür. Kenar çubuğunda herkese gösterilir.",
       "logoPick": "Logoyu seç",
       "logoChange": "Logoyu değiştir",
@@ -2311,6 +2311,7 @@
     "phoneOpen": "Aç",
     "mac": "Mac uygulaması",
     "macHelp": "Uygulama açıkken, arka planda bile",
+    "macGet": "İndir",
     "on": "Açık",
     "failed": "Kaydedilemedi. Tekrar deneyin.",
     "loadFailed": "Seçimleriniz şu an yüklenemedi.",
@@ -2580,7 +2581,7 @@
     "moveDown": "Aşağı taşı",
     "delete": "Departmanı sil",
     "deleteTitle": "{{name}} departmanı silinsin mi?",
-    "deleteText": "Ajanları Ajanlar bölümüne geri döner.",
+    "deleteText": "Ajanları Departman yok bölümüne geçer.",
     "deleteChannels": "Kanalları Kanallar bölümüne geri döner.",
     "dropHere": "Ajanları buraya sürükleyin",
     "moved": "{{name}}, {{group}} departmanına geçti",
@@ -2764,7 +2765,22 @@
     "via": "{{surface}} aracılığıyla",
     "viaTip": "{{person}} tarafından {{surface}} üzerinden gönderildi",
     "forwarded": "{{surface}} üzerinden iletildi",
-    "forwardedTip": "{{person}} bunu {{surface}} üzerinden iletti. Bu sözler başka birine ait."
+    "forwardedTip": "{{person}} bunu {{surface}} üzerinden iletti. Bu sözler başka birine ait.",
+    "approval": {
+      "sendEmail": "Yeni bir e-posta gönder",
+      "merge": "GitHub'da bir pull request birleştir",
+      "deleteBranches": "GitHub'da dal sil",
+      "deleteSecret": "Vault'tan bir öğe sil",
+      "text": "Metin",
+      "name": "Ad",
+      "branch": "Dal",
+      "repository": "Depo",
+      "pullRequest": "Pull request",
+      "method": "Birleştirme yöntemi",
+      "commitTitle": "Commit başlığı",
+      "commitMessage": "Commit mesajı",
+      "empty": "(boş)"
+    }
   },
   "team": {
     "title": "Ekip",
@@ -3046,6 +3062,7 @@
     "replyingTo": "{{name}} yanıtlanıyor",
     "quoteFull": "Bu mesajda zaten {{max}} alıntı var. Gönderin ve bir sonrakinde devam edin.",
     "selectText": "Metni seç",
+    "selectDone": "Bitti",
     "cancelReply": "Yanıtı iptal et",
     "jumpMissing": "Bu mesaj kullanılamıyor. Silinmiş olabilir ya da sen göremiyor olabilirsin.",
     "emoji": "Emoji",
@@ -3490,7 +3507,8 @@
       "archiveTitle_other": "{{count}} ajan arşivlensin mi?",
       "deleteTitle_one": "{{count}} ajan kalıcı olarak silinsin mi?",
       "deleteTitle_other": "{{count}} ajan kalıcı olarak silinsin mi?",
-      "deleteHelp": "Talimatları, hafızaları ve rutinleri kalıcı olarak silinir. Mesajları kalır."
+      "deleteHelp": "Talimatları, hafızaları ve rutinleri kalıcı olarak silinir. Mesajları kalır.",
+      "deleteNow": "Sil"
     },
     "people": {
       "title": "Kişileri değiştir",
@@ -4171,7 +4189,7 @@
     "risky": {
       "title": "Yalnızca riskli olanlar",
       "text": "Silmeden, göndermeden veya ödemeden önce sorar.",
-      "when": "Yalnızca riskliyse"
+      "when": "Yalnızca riskli olanlar"
     },
     "never": {
       "title": "Hiç sorma",
@@ -4502,7 +4520,8 @@
       "settings_changed": "<b>{{agentName}}</b> ayarlarını değiştirdim",
       "settings_changed_instructions": "<b>{{agentName}}</b> talimatlarını değiştirdim",
       "settings_changed_role": "<b>{{agentName}}</b> rolünü değiştirdim",
-      "settings_changed_apps": "<b>{{agentName}}</b> uygulamalarını değiştirdim"
+      "settings_changed_apps": "<b>{{agentName}}</b> uygulamalarını değiştirdim",
+      "settings_changed_context": "<b>Tüm ajanların</b> bildiklerini değiştirdim"
     },
     "pr": {
       "merged": "<b>{{repo}}</b> içindeki <b>#{{number}}</b> PR'ını birleştirdim",
@@ -4613,9 +4632,6 @@
         "created": "Öğrendiklerimi becerilere dönüştürdüm: {{refs}}",
         "created_asked": "Becerileri oluşturdum: {{refs}}",
         "updated": "Becerileri düzelttim: {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "Ayarlarını değiştirdim: {{refs}}"
       },
       "pr": {
         "merged": "<b>{{repo}}</b> içindeki PR'ları birleştirdim: {{refs}}"
@@ -6752,6 +6768,8 @@
       "handle": "Bahsetmeler"
     },
     "lines": {
+      "changed_one": "{{count}} satır değişti",
+      "changed_other": "{{count}} satır değişti",
       "added_one": "{{count}} yeni satır",
       "added_other": "{{count}} yeni satır",
       "removed_one": "{{count}} kaldırıldı",
@@ -7269,18 +7287,19 @@
     "leftOutBy_female": "{{name}} uygulamadı",
     "leftOut": "Uygulanmadı",
     "reviewLine": {
-      "noReview": "Uygulanmadı: buradaki hiçbir yapay zeka hesabı bunu inceleyemedi. Ayarlar › Yapay zeka ve kullanım bölümünde API anahtarıyla bir hesap ekleyin ya da değişikliği kendiniz yapın.",
       "noAnswer": "İnceleme bu konuda yanıt vermedi.",
       "leftOut": "İnceleme bunu şimdi uygulamak için bir neden görmedi.",
       "ruleRefused": "Ekleyeceği kural içerik denetimleri tarafından reddedildi.",
       "noRule": "Bu dersten mevcut talimatlara uyan bir kural çıkmadı.",
       "nobodyMay": "Çalışma alanında bu değişikliği yapabilecek kimse yok.",
-      "notApplied": "Önerildiği şekilde uygulanamadı."
+      "notApplied": "Önerildiği şekilde uygulanamadı.",
+      "waits": "İsteyen kişinin onayını bekliyor."
     },
     "undoneBy": "{{name}} tarafından geri alındı",
     "undoneByYou": "Sizin tarafınızdan geri alındı",
     "undo": "Geri al",
-    "applyAnyway": "Yine de uygula",
+    "askChange": "Bu değişikliği yapayım mı?",
+    "makeChange": "Değişikliği yap",
     "appliedSome": "{{total}} iyileştirmeden {{done}} tanesi uygulandı",
     "waitingAdmin": "Bir yönetici bekleniyor",
     "stale": "Eskidi",
@@ -8125,7 +8144,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} üyeleri",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Çalışma alanının sahibi",
       "more": "{{count}} tane daha göster",
       "find": "Kişi ve ajan ara"
@@ -11109,6 +11127,7 @@
       "editTitle": "Yinelenen etkinliği değiştir",
       "deleteTitle": "Yinelenen etkinliği sil",
       "body": "Bu etkinlik yineleniyor. Neyi değiştirmek istiyorsunuz?",
+      "deleteBody": "Bu etkinlik yineleniyor. Hangi etkinlikleri silmek istiyorsunuz?",
       "this": "Bu etkinlik",
       "following": "Bu ve sonrakiler",
       "all": "Tüm etkinlikler"
@@ -12379,7 +12398,7 @@
       "agent": "Ajan",
       "repo": "Nerede çalışılacak",
       "repoPlaceholder": "Depo veya proje",
-      "repoSearch": "Arayın ya da owner/name, deponun adresini veya yeni bir ad yazın",
+      "repoSearch": "Arayın ya da owner/name yazın",
       "newLocal": "Bilgisayarda yeni proje: {{name}}",
       "useRepo": "{{repo}} kullan",
       "repoNote": "owner içermeyen bir ad, yalnızca ajanın bilgisayarında, uzak depo olmadan bir proje oluşturur.",
@@ -14370,7 +14389,7 @@
       "help": "Bu depolarda birleştirme onay kartı olmadan çalışır, denetim kaydına geçer ve konuşmaya bir makbuz bırakır. Her zaman soran bir ajan sormaya devam eder.",
       "short": "Bu depolarda birleştirme onay kartı olmadan çalışır.",
       "dialogTitle": "{{name}} nerede sormadan birleştirir",
-      "dialogDesc": "Yalnızca zaten kullandığı depolar. Başka bir yerdeki birleştirme onay ister."
+      "dialogDesc": "Yalnızca {{name}} adlı ajanın zaten kullandığı depolar. Başka bir yerdeki birleştirme onay gerektirir."
     },
     "label": "Hangi depolar",
     "all": "Tüm depolar",
@@ -16025,12 +16044,12 @@
       "off": "kapalı"
     },
     "many": {
-      "read_one": "{{count}} bakar",
-      "read_other": "{{count}} bakar",
-      "write_one": "{{count}} değiştirir",
-      "write_other": "{{count}} değiştirir",
-      "approval_one": "{{count}} onay ister",
-      "approval_other": "{{count}} onay ister",
+      "read_one": "{{count}} yalnızca bakar",
+      "read_other": "{{count}} yalnızca bakar",
+      "write_one": "{{count}} değişiklik yapar",
+      "write_other": "{{count}} değişiklik yapar",
+      "approval_one": "{{count}} onay gerektirir",
+      "approval_other": "{{count}} onay gerektirir",
       "off_one": "{{count}} kapalı",
       "off_other": "{{count}} kapalı"
     },
@@ -21896,11 +21915,16 @@
     "owner": "Sorumlu",
     "usage": "Bu ay",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "Son görevler",
     "usingBrowser": "Chrome kullanıyor",
-    "usingScreen": "Bilgisayarı kullanıyor",
-    "screenOff": "Ekran kapalı",
-    "screenOffHelp": "Biri izleyince açılır."
+    "usingScreen": "Bilgisayarı kullanıyor"
+  },
+  "sideColumn": {
+    "title": "Ayrıntılar",
+    "files": "Son dosyalar",
+    "seeAllFiles": "Tümünü gör",
+    "filesEmpty": "Bu sohbetin dosyaları burada görünür.",
+    "you": "Siz",
+    "resize": "Sütun genişliği"
   },
   "cliTools": {
     "read": "Okudu",
@@ -22300,7 +22324,7 @@
       "hour": "Saatte bir",
       "day": "Her gün · 8:00",
       "week": "Her pazartesi",
-      "manual": "İstediğimde"
+      "manual": "İstediğinizde"
     },
     "schedulesInline": {
       "half": "30 dakikada bir",
@@ -22439,7 +22463,7 @@
       "alerted": "uyardı: {{text}}",
       "changed": "Değişti: {{text}}",
       "ask": "Değişiklik iste",
-      "askPlaceholder": "Örn.: başka bir dönem ya da başka bir karşılaştırma",
+      "askPlaceholder": "Örn.: başka bir dönem",
       "askTo": "alıcı: {{name}}",
       "send": "Gönder",
       "sent": "{{name}} widget'ı yeniden yapıyor.",
@@ -23521,7 +23545,7 @@
       "brought": "{{name}} artık dosyada",
       "notFont": "Bu dosya bir yazı tipi değil. Bir .ttf, .otf veya .woff seçin.",
       "done": "Tamam",
-      "text": "Metin stili",
+      "text": "Metin biçimi",
       "glyph": "Aa",
       "weight": "Kalınlık",
       "weights": {

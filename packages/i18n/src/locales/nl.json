@@ -1037,7 +1037,7 @@
       "title": "Hoe heet je werkruimte?",
       "lead": "Hier praten het team en de agents.",
       "zone": "Tijdzone: {{zone}}",
-      "zoneChange": "wijzigen",
+      "zoneChange": "Wijzigen",
       "logoHelp": "Een PNG met transparante achtergrond ziet er het mooist uit. Hij staat voor iedereen in de zijbalk.",
       "logoPick": "Het logo kiezen",
       "logoChange": "Het logo wijzigen",
@@ -2316,6 +2316,7 @@
     "phoneOpen": "Openen",
     "mac": "Mac-app",
     "macHelp": "Zolang de app open is, ook op de achtergrond",
+    "macGet": "Downloaden",
     "on": "Aan",
     "failed": "Kon dat niet opslaan. Probeer het opnieuw.",
     "loadFailed": "Kon je keuzes nu niet laden.",
@@ -2585,7 +2586,7 @@
     "moveDown": "Omlaag",
     "delete": "Afdeling verwijderen",
     "deleteTitle": "De afdeling {{name}} verwijderen?",
-    "deleteText": "De agents gaan terug naar Agents.",
+    "deleteText": "De agents gaan naar Geen afdeling.",
     "deleteChannels": "De kanalen gaan terug naar Kanalen.",
     "dropHere": "Sleep agents hierheen",
     "moved": "{{name}} zit nu in {{group}}",
@@ -2769,7 +2770,22 @@
     "via": "via {{surface}}",
     "viaTip": "Verstuurd door {{person}} via {{surface}}",
     "forwarded": "doorgestuurd via {{surface}}",
-    "forwardedTip": "{{person}} heeft dit doorgestuurd vanuit {{surface}}. Het zijn de woorden van iemand anders."
+    "forwardedTip": "{{person}} heeft dit doorgestuurd vanuit {{surface}}. Het zijn de woorden van iemand anders.",
+    "approval": {
+      "sendEmail": "Een nieuwe e-mail versturen",
+      "merge": "Een pull request mergen op GitHub",
+      "deleteBranches": "Branches verwijderen op GitHub",
+      "deleteSecret": "Een item uit de Vault verwijderen",
+      "text": "Tekst",
+      "name": "Naam",
+      "branch": "Branch",
+      "repository": "Repository",
+      "pullRequest": "Pull request",
+      "method": "Merge-methode",
+      "commitTitle": "Committitel",
+      "commitMessage": "Commitbericht",
+      "empty": "(leeg)"
+    }
   },
   "team": {
     "title": "Team",
@@ -3051,6 +3067,7 @@
     "replyingTo": "Antwoord aan {{name}}",
     "quoteFull": "Dit bericht heeft al {{max}} citaten. Verstuur het en ga verder in het volgende.",
     "selectText": "Tekst selecteren",
+    "selectDone": "Klaar",
     "cancelReply": "Antwoord annuleren",
     "jumpMissing": "Dit bericht is niet beschikbaar. Het is misschien verwijderd, of je kunt het niet zien.",
     "emoji": "Emoji",
@@ -3498,7 +3515,8 @@
       "archiveTitle_other": "{{count}} agents archiveren?",
       "deleteTitle_one": "{{count}} agent definitief verwijderen?",
       "deleteTitle_other": "{{count}} agents definitief verwijderen?",
-      "deleteHelp": "Hun instructies, geheugen en routines verdwijnen definitief. Hun berichten blijven."
+      "deleteHelp": "Hun instructies, geheugen en routines verdwijnen definitief. Hun berichten blijven.",
+      "deleteNow": "Verwijderen"
     },
     "people": {
       "title": "Personen wijzigen",
@@ -4197,7 +4215,7 @@
     "risky": {
       "title": "Alleen wat riskant is",
       "text": "Vraagt voor verwijderen, verzenden of betalen.",
-      "when": "Alleen bij risico"
+      "when": "Alleen wat riskant is"
     },
     "never": {
       "title": "Nooit vragen",
@@ -4529,7 +4547,8 @@
       "settings_changed": "Heb de instellingen van <b>{{agentName}}</b> gewijzigd",
       "settings_changed_instructions": "Heb de instructies van <b>{{agentName}}</b> gewijzigd",
       "settings_changed_role": "Heb de rol van <b>{{agentName}}</b> gewijzigd",
-      "settings_changed_apps": "Heb de apps van <b>{{agentName}}</b> gewijzigd"
+      "settings_changed_apps": "Heb de apps van <b>{{agentName}}</b> gewijzigd",
+      "settings_changed_context": "Heb gewijzigd wat <b>alle agenten</b> weten"
     },
     "pr": {
       "merged": "PR <b>#{{number}}</b> in <b>{{repo}}</b> gemerged",
@@ -4640,9 +4659,6 @@
         "created": "Wat ik leerde omgezet in de skills {{refs}}",
         "created_asked": "De skills {{refs}} gemaakt",
         "updated": "Skills verbeterd: {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "Instellingen gewijzigd van {{refs}}"
       },
       "pr": {
         "merged": "Gemerged in <b>{{repo}}</b>: PR's {{refs}}"
@@ -6810,6 +6826,8 @@
       "handle": "Vermeldingen"
     },
     "lines": {
+      "changed_one": "{{count}} regel gewijzigd",
+      "changed_other": "{{count}} regels gewijzigd",
       "added_one": "{{count}} nieuwe regel",
       "added_other": "{{count}} nieuwe regels",
       "removed_one": "{{count}} verwijderd",
@@ -7349,18 +7367,19 @@
     "leftOutBy_female": "Niet toegepast door {{name}}",
     "leftOut": "Niet toegepast",
     "reviewLine": {
-      "noReview": "Niet toegepast: geen enkel AI-account hier kon het beoordelen. Voeg er een toe met een API-sleutel in Instellingen › AI en gebruik, of voer de wijziging zelf door.",
       "noAnswer": "De beoordeling gaf hierover geen antwoord.",
       "leftOut": "De beoordeling zag geen reden om het nu toe te passen.",
       "ruleRefused": "De regel die het zou toevoegen, werd door de inhoudscontroles geweigerd.",
       "noRule": "De les leverde geen regel op die bij de huidige instructies past.",
       "nobodyMay": "Niemand in de werkruimte mag deze wijziging doorvoeren.",
-      "notApplied": "Het kon niet worden toegepast zoals voorgesteld."
+      "notApplied": "Het kon niet worden toegepast zoals voorgesteld.",
+      "waits": "Wacht op het akkoord van wie het vroeg."
     },
     "undoneBy": "Door {{name}} ongedaan gemaakt",
     "undoneByYou": "Door jou ongedaan gemaakt",
     "undo": "Ongedaan maken",
-    "applyAnyway": "Toch toepassen",
+    "askChange": "Zal ik dit wijzigen?",
+    "makeChange": "Wijziging doorvoeren",
     "appliedSome": "{{done}} van {{total}} toegepast",
     "waitingAdmin": "Wacht op een beheerder",
     "stale": "Verouderd",
@@ -8215,7 +8234,6 @@
   "members": {
     "column": {
       "label": "Leden van #{{channel}}",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "Eigenaar van de workspace",
       "more": "Nog {{count}} tonen",
       "find": "Mensen en agents zoeken"
@@ -11221,6 +11239,7 @@
       "editTitle": "Terugkerende afspraak wijzigen",
       "deleteTitle": "Terugkerende afspraak verwijderen",
       "body": "Deze afspraak herhaalt zich. Wat wil je wijzigen?",
+      "deleteBody": "Deze afspraak herhaalt zich. Welke afspraken wil je verwijderen?",
       "this": "Deze afspraak",
       "following": "Deze en volgende",
       "all": "Alle afspraken"
@@ -12521,7 +12540,7 @@
       "agent": "Agent",
       "repo": "Waar te werken",
       "repoPlaceholder": "Repository of project",
-      "repoSearch": "Zoek, of typ owner/name, het adres van een repository of een nieuwe naam",
+      "repoSearch": "Zoek of typ owner/name",
       "newLocal": "Nieuw project op de computer: {{name}}",
       "useRepo": "{{repo}} gebruiken",
       "repoNote": "Een naam zonder owner maakt een project alleen op de computer van de agent, zonder externe repository.",
@@ -14515,7 +14534,7 @@
       "help": "In deze repositories loopt een merge zonder goedkeuringskaart, komt in de audit en laat een bewijs achter in het gesprek. Een agent die altijd vraagt, blijft vragen.",
       "short": "In deze repositories loopt een merge zonder goedkeuringskaart.",
       "dialogTitle": "Waar {{name}} merget zonder te vragen",
-      "dialogDesc": "Alleen repositories die al gebruikt worden. Een merge ergens anders vraagt om goedkeuring."
+      "dialogDesc": "Alleen repositories die {{name}} al gebruikt. Een merge ergens anders heeft goedkeuring nodig."
     },
     "label": "Welke repositories",
     "all": "Alle repositories",
@@ -16170,12 +16189,12 @@
       "off": "uit"
     },
     "many": {
-      "read_one": "{{count}} kijkt",
-      "read_other": "{{count}} kijken",
-      "write_one": "{{count}} wijzigt",
-      "write_other": "{{count}} wijzigen",
-      "approval_one": "{{count}} vraagt om goedkeuring",
-      "approval_other": "{{count}} vragen om goedkeuring",
+      "read_one": "{{count}} kijkt alleen",
+      "read_other": "{{count}} kijken alleen",
+      "write_one": "{{count}} wijzigt dingen",
+      "write_other": "{{count}} wijzigen dingen",
+      "approval_one": "{{count}} heeft goedkeuring nodig",
+      "approval_other": "{{count}} hebben goedkeuring nodig",
       "off_one": "{{count}} uit",
       "off_other": "{{count}} uit"
     },
@@ -22147,11 +22166,16 @@
     "owner": "Verantwoordelijke",
     "usage": "Deze maand",
     "spentOf": "{{spent}} van {{limit}}",
-    "tasks": "Recente taken",
     "usingBrowser": "Gebruikt Chrome",
-    "usingScreen": "Gebruikt de computer",
-    "screenOff": "Het scherm staat uit",
-    "screenOffHelp": "Het gaat aan zodra iemand kijkt."
+    "usingScreen": "Gebruikt de computer"
+  },
+  "sideColumn": {
+    "title": "Details",
+    "files": "Recente bestanden",
+    "seeAllFiles": "Alles bekijken",
+    "filesEmpty": "Bestanden uit dit gesprek verschijnen hier.",
+    "you": "Jij",
+    "resize": "Kolombreedte"
   },
   "cliTools": {
     "read": "Las",
@@ -22565,7 +22589,7 @@
       "hour": "Elk uur",
       "day": "Elke dag · 8:00",
       "week": "Elke maandag",
-      "manual": "Op verzoek"
+      "manual": "Als je erom vraagt"
     },
     "schedulesInline": {
       "half": "elke 30 minuten",
@@ -22704,7 +22728,7 @@
       "alerted": "gemeld: {{text}}",
       "changed": "Gewijzigd: {{text}}",
       "ask": "Om een wijziging vragen",
-      "askPlaceholder": "Bijv.: een andere periode of een andere vergelijking",
+      "askPlaceholder": "Bijv.: een andere periode",
       "askTo": "aan {{name}}",
       "send": "Versturen",
       "sent": "{{name}} maakt de widget opnieuw.",
@@ -23787,7 +23811,7 @@
       "brought": "{{name}} staat nu in het bestand",
       "notFont": "Dit bestand is geen lettertype. Kies een .ttf, .otf of .woff.",
       "done": "Klaar",
-      "text": "Tekststijl",
+      "text": "Tekstopmaak",
       "glyph": "Aa",
       "weight": "Dikte",
       "weights": {

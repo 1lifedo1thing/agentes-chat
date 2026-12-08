@@ -2236,6 +2236,7 @@
     "phoneOpen": "열기",
     "mac": "Mac 앱",
     "macHelp": "앱이 열려 있는 동안, 백그라운드에서도",
+    "macGet": "다운로드",
     "on": "켜짐",
     "failed": "저장하지 못했어요. 다시 시도하세요.",
     "loadFailed": "지금은 설정을 불러올 수 없어요.",
@@ -2496,7 +2497,7 @@
     "moveDown": "아래로 이동",
     "delete": "부서 삭제",
     "deleteTitle": "{{name}} 부서를 삭제할까요?",
-    "deleteText": "그룹의 에이전트는 에이전트 목록으로 돌아가요.",
+    "deleteText": "그룹의 에이전트는 부서 없음으로 옮겨져요.",
     "deleteChannels": "그룹의 채널은 채널 목록으로 돌아가요.",
     "dropHere": "에이전트를 여기로 드래그하세요",
     "moved": "{{name}}이(가) {{group}}(으)로 옮겨졌어요",
@@ -2673,7 +2674,22 @@
     "via": "{{surface}} 경유",
     "viaTip": "{{person}}님이 {{surface}}에서 보냄",
     "forwarded": "{{surface}}에서 전달됨",
-    "forwardedTip": "{{person}}님이 {{surface}}에서 전달했어요. 다른 사람이 쓴 글이에요."
+    "forwardedTip": "{{person}}님이 {{surface}}에서 전달했어요. 다른 사람이 쓴 글이에요.",
+    "approval": {
+      "sendEmail": "새 이메일 보내기",
+      "merge": "GitHub의 풀 리퀘스트 병합",
+      "deleteBranches": "GitHub의 브랜치 삭제",
+      "deleteSecret": "Vault의 항목 삭제",
+      "text": "본문",
+      "name": "이름",
+      "branch": "브랜치",
+      "repository": "저장소",
+      "pullRequest": "풀 리퀘스트",
+      "method": "병합 방식",
+      "commitTitle": "커밋 제목",
+      "commitMessage": "커밋 메시지",
+      "empty": "(비어 있음)"
+    }
   },
   "team": {
     "title": "팀",
@@ -2928,6 +2944,7 @@
     "replyingTo": "{{name}}님에게 답장 중",
     "quoteFull": "이 메시지에는 이미 인용이 {{max}}개 있습니다. 보낸 뒤 다음 메시지에서 이어서 작성하세요.",
     "selectText": "텍스트 선택",
+    "selectDone": "완료",
     "cancelReply": "답장 취소",
     "jumpMissing": "이 메시지를 볼 수 없어요. 삭제되었거나 볼 수 있는 권한이 없어요.",
     "emoji": "이모지",
@@ -3355,7 +3372,8 @@
     "remove": {
       "archiveTitle_other": "에이전트 {{count}}개를 보관할까요?",
       "deleteTitle_other": "에이전트 {{count}}개를 영구 삭제할까요?",
-      "deleteHelp": "지시, 메모리, 루틴은 영구히 사라져요. 메시지는 남아요."
+      "deleteHelp": "지시, 메모리, 루틴은 영구히 사라져요. 메시지는 남아요.",
+      "deleteNow": "삭제"
     },
     "people": {
       "title": "사람 변경",
@@ -4006,7 +4024,7 @@
     "risky": {
       "title": "위험한 것만",
       "text": "삭제, 전송, 결제 전에 묻습니다.",
-      "when": "위험할 때만"
+      "when": "위험한 것만"
     },
     "never": {
       "title": "묻지 않기",
@@ -4331,7 +4349,8 @@
       "settings_changed": "<b>{{agentName}}</b>의 설정을 변경했어요",
       "settings_changed_instructions": "<b>{{agentName}}</b>의 지침을 변경했어요",
       "settings_changed_role": "<b>{{agentName}}</b>의 역할을 변경했어요",
-      "settings_changed_apps": "<b>{{agentName}}</b>의 앱을 변경했어요"
+      "settings_changed_apps": "<b>{{agentName}}</b>의 앱을 변경했어요",
+      "settings_changed_context": "<b>모든 에이전트</b>가 아는 내용을 바꿨어요"
     },
     "pr": {
       "merged": "<b>{{repo}}</b>의 PR <b>#{{number}}</b>을 병합했어요",
@@ -4441,9 +4460,6 @@
         "created": "배운 내용을 스킬로 만들었어요: {{refs}}",
         "created_asked": "스킬을 만들었어요: {{refs}}",
         "updated": "스킬을 수정했어요: {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "설정을 변경했어요: {{refs}}"
       },
       "pr": {
         "merged": "<b>{{repo}}</b>의 PR을 병합했어요: {{refs}}"
@@ -6499,6 +6515,7 @@
       "handle": "멘션"
     },
     "lines": {
+      "changed_other": "{{count}}줄 변경됨",
       "added_other": "새 줄 {{count}}개",
       "removed_other": "{{count}}개 삭제",
       "edited": "텍스트 수정됨"
@@ -7005,18 +7022,19 @@
     "leftOutBy_female": "{{name}}이(가) 적용하지 않음",
     "leftOut": "적용 안 됨",
     "reviewLine": {
-      "noReview": "적용 안 됨: 여기에는 이 변경을 검토할 수 있는 AI 계정이 없어요. 설정 › AI와 사용량에서 API 키로 계정을 추가하거나 직접 변경하세요.",
       "noAnswer": "검토에서 이에 대한 답이 없었어요.",
       "leftOut": "검토 결과 지금 적용할 이유가 없었어요.",
       "ruleRefused": "추가될 규칙이 콘텐츠 검사에서 거부됐어요.",
       "noRule": "이 교훈으로는 현재 지침에 맞는 규칙을 만들지 못했어요.",
       "nobodyMay": "워크스페이스에 이 변경을 할 수 있는 사람이 없어요.",
-      "notApplied": "제안된 대로 적용할 수 없었어요."
+      "notApplied": "제안된 대로 적용할 수 없었어요.",
+      "waits": "요청한 사람의 확인을 기다리고 있어요."
     },
     "undoneBy": "{{name}}님이 되돌림",
     "undoneByYou": "내가 되돌림",
     "undo": "되돌리기",
-    "applyAnyway": "그래도 적용",
+    "askChange": "이렇게 변경할까요?",
+    "makeChange": "변경하기",
     "appliedSome": "{{total}}개 중 {{done}}개 적용됨",
     "waitingAdmin": "관리자 대기 중",
     "stale": "만료됨",
@@ -7853,7 +7871,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} 멤버",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "워크스페이스 소유자",
       "more": "{{count}}명 더 보기",
       "find": "사람과 에이전트 찾기"
@@ -10703,6 +10720,7 @@
       "editTitle": "반복 일정 변경",
       "deleteTitle": "반복 일정 삭제",
       "body": "반복되는 일정이에요. 무엇을 바꿀까요?",
+      "deleteBody": "반복되는 일정이에요. 어떤 일정을 삭제할까요?",
       "this": "이 일정",
       "following": "이 일정 및 이후 일정",
       "all": "모든 일정"
@@ -11941,7 +11959,7 @@
       "agent": "에이전트",
       "repo": "작업할 곳",
       "repoPlaceholder": "저장소 또는 프로젝트",
-      "repoSearch": "검색하거나 owner/name, 저장소 주소 또는 새 이름을 입력하세요",
+      "repoSearch": "검색하거나 owner/name 입력",
       "newLocal": "컴퓨터의 새 프로젝트: {{name}}",
       "useRepo": "{{repo}} 사용",
       "repoNote": "owner 없는 이름은 원격 저장소 없이 에이전트의 컴퓨터에만 프로젝트를 만듭니다.",
@@ -13850,7 +13868,7 @@
       "help": "이 저장소에서는 병합이 승인 카드 없이 실행되고, 감사 기록에 남으며, 대화에 영수증을 남겨요. 항상 묻는 에이전트는 계속 물어봐요.",
       "short": "이 저장소에서는 병합이 승인 카드 없이 실행돼요.",
       "dialogTitle": "{{name}}이 묻지 않고 병합하는 곳",
-      "dialogDesc": "이미 사용하는 저장소만 가능해요. 다른 곳의 병합은 승인을 요청해요."
+      "dialogDesc": "{{name}}이(가) 이미 사용하는 저장소만 가능해요. 다른 곳의 병합은 승인이 필요해요."
     },
     "label": "저장소",
     "all": "모든 저장소",
@@ -15495,7 +15513,7 @@
     "many": {
       "read_other": "{{count}}개 조회만",
       "write_other": "{{count}}개 변경 가능",
-      "approval_other": "{{count}}개 승인 요청",
+      "approval_other": "{{count}}개 승인 필요",
       "off_other": "{{count}}개 꺼짐"
     },
     "legend": {
@@ -21267,11 +21285,16 @@
     "owner": "담당자",
     "usage": "이번 달",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "최근 작업",
     "usingBrowser": "Chrome 사용 중",
-    "usingScreen": "컴퓨터 사용 중",
-    "screenOff": "화면이 꺼져 있습니다",
-    "screenOffHelp": "누군가 보면 화면이 켜집니다."
+    "usingScreen": "컴퓨터 사용 중"
+  },
+  "sideColumn": {
+    "title": "세부 정보",
+    "files": "최근 파일",
+    "seeAllFiles": "모두 보기",
+    "filesEmpty": "이 대화의 파일이 여기에 표시돼요.",
+    "you": "나",
+    "resize": "열 너비"
   },
   "cliTools": {
     "read": "읽기",
@@ -21785,7 +21808,7 @@
       "alerted": "알림: {{text}}",
       "changed": "변경: {{text}}",
       "ask": "변경 요청",
-      "askPlaceholder": "예: 다른 기간이나 다른 비교",
+      "askPlaceholder": "예: 다른 기간",
       "askTo": "받는 사람: {{name}}",
       "send": "보내기",
       "sent": "{{name}}이(가) 위젯을 다시 만들고 있어요.",
@@ -22852,7 +22875,7 @@
       "brought": "{{name}}이(가) 파일에 추가되었습니다",
       "notFont": "이 파일은 글꼴이 아닙니다. .ttf, .otf 또는 .woff 파일을 고르세요.",
       "done": "완료",
-      "text": "텍스트 스타일",
+      "text": "텍스트 서식",
       "glyph": "가",
       "weight": "굵기",
       "weights": {

@@ -2236,6 +2236,7 @@
     "phoneOpen": "開く",
     "mac": "Macアプリ",
     "macHelp": "アプリが開いている間。バックグラウンドでも届きます",
+    "macGet": "ダウンロード",
     "on": "オン",
     "failed": "保存できませんでした。もう一度お試しください。",
     "loadFailed": "今は設定を読み込めませんでした。",
@@ -2496,7 +2497,7 @@
     "moveDown": "下へ移動",
     "delete": "部署を削除",
     "deleteTitle": "部署「{{name}}」を削除しますか?",
-    "deleteText": "グループ内のエージェントは「エージェント」に戻ります。",
+    "deleteText": "グループ内のエージェントは「部署なし」に移ります。",
     "deleteChannels": "グループ内のチャンネルは「チャンネル」に戻ります。",
     "dropHere": "ここにエージェントをドラッグ",
     "moved": "{{name}} は {{group}} に移動しました",
@@ -2673,7 +2674,22 @@
     "via": "{{surface}}経由",
     "viaTip": "{{person}}が{{surface}}から送信",
     "forwarded": "{{surface}}から転送",
-    "forwardedTip": "{{person}}が{{surface}}から転送しました。ほかの人の言葉です。"
+    "forwardedTip": "{{person}}が{{surface}}から転送しました。ほかの人の言葉です。",
+    "approval": {
+      "sendEmail": "新しいメールを送信",
+      "merge": "GitHubのプルリクエストをマージ",
+      "deleteBranches": "GitHubのブランチを削除",
+      "deleteSecret": "Vaultの項目を削除",
+      "text": "本文",
+      "name": "名前",
+      "branch": "ブランチ",
+      "repository": "リポジトリ",
+      "pullRequest": "プルリクエスト",
+      "method": "マージ方法",
+      "commitTitle": "コミットのタイトル",
+      "commitMessage": "コミットメッセージ",
+      "empty": "（空）"
+    }
   },
   "team": {
     "title": "チーム",
@@ -2928,6 +2944,7 @@
     "replyingTo": "{{name}} に返信中",
     "quoteFull": "このメッセージにはすでに{{max}}件の引用があります。送信して次のメッセージで続けてください。",
     "selectText": "テキストを選択",
+    "selectDone": "完了",
     "cancelReply": "返信をキャンセル",
     "jumpMissing": "このメッセージは表示できません。削除されたか、あなたには表示されないメッセージです。",
     "emoji": "絵文字",
@@ -3355,7 +3372,8 @@
     "remove": {
       "archiveTitle_other": "{{count}}体のエージェントをアーカイブしますか？",
       "deleteTitle_other": "{{count}}体のエージェントを完全に削除しますか？",
-      "deleteHelp": "指示、メモリー、ルーティンは完全に消えます。メッセージは残ります。"
+      "deleteHelp": "指示、メモリー、ルーティンは完全に消えます。メッセージは残ります。",
+      "deleteNow": "削除"
     },
     "people": {
       "title": "メンバーを変更",
@@ -4008,7 +4026,7 @@
     "risky": {
       "title": "リスクのあるものだけ",
       "text": "削除、送信、支払いの前に確認します。",
-      "when": "リスクがあるときだけ"
+      "when": "リスクのあるものだけ"
     },
     "never": {
       "title": "確認しない",
@@ -4333,7 +4351,8 @@
       "settings_changed": "<b>{{agentName}}</b>の設定を変更しました",
       "settings_changed_instructions": "<b>{{agentName}}</b>の指示を変更しました",
       "settings_changed_role": "<b>{{agentName}}</b>の役割を変更しました",
-      "settings_changed_apps": "<b>{{agentName}}</b>のアプリを変更しました"
+      "settings_changed_apps": "<b>{{agentName}}</b>のアプリを変更しました",
+      "settings_changed_context": "<b>すべてのエージェント</b>が知っていることを変更しました"
     },
     "pr": {
       "merged": "<b>{{repo}}</b>のPR <b>#{{number}}</b>をマージしました",
@@ -4443,9 +4462,6 @@
         "created": "学んだことをスキルにまとめました: {{refs}}",
         "created_asked": "スキルを作りました: {{refs}}",
         "updated": "スキルを修正しました: {{refs}}"
-      },
-      "agent": {
-        "settings_changed": "設定を変更しました: {{refs}}"
       },
       "pr": {
         "merged": "<b>{{repo}}</b>のPRをマージしました: {{refs}}"
@@ -6501,6 +6517,7 @@
       "handle": "メンション"
     },
     "lines": {
+      "changed_other": "{{count}}行を変更",
       "added_other": "{{count}}行追加",
       "removed_other": "{{count}}行削除",
       "edited": "文章を調整"
@@ -7007,18 +7024,19 @@
     "leftOutBy_female": "{{name}}が見送り",
     "leftOut": "見送り",
     "reviewLine": {
-      "noReview": "適用されていません。ここには確認できるAIアカウントがありません。設定 › AIと使用量でAPIキー付きのアカウントを追加するか、ご自身で変更してください。",
       "noAnswer": "確認からこの件についての回答がありませんでした。",
       "leftOut": "確認の結果、今は適用する理由がないと判断されました。",
       "ruleRefused": "追加されるはずのルールは、内容のチェックで拒否されました。",
       "noRule": "この学びからは、今の指示に合うルールを作れませんでした。",
       "nobodyMay": "ワークスペースには、この変更を行える人がいません。",
-      "notApplied": "提案どおりには適用できませんでした。"
+      "notApplied": "提案どおりには適用できませんでした。",
+      "waits": "頼んだ人の OK を待っています。"
     },
     "undoneBy": "{{name}}が元に戻しました",
     "undoneByYou": "あなたが元に戻しました",
     "undo": "元に戻す",
-    "applyAnyway": "それでも適用",
+    "askChange": "この変更をしますか？",
+    "makeChange": "変更する",
     "appliedSome": "{{total}}件中{{done}}件を適用",
     "waitingAdmin": "管理者の対応待ち",
     "stale": "古い提案",
@@ -7856,7 +7874,6 @@
   "members": {
     "column": {
       "label": "#{{channel}} のメンバー",
-      "group": "{{name}} — {{count}}",
       "ownerTitle": "ワークスペースのオーナー",
       "more": "さらに {{count}} 件表示",
       "find": "人とエージェントを検索"
@@ -10709,6 +10726,7 @@
       "editTitle": "繰り返しの予定を変更",
       "deleteTitle": "繰り返しの予定を削除",
       "body": "この予定は繰り返します。どれを変更しますか？",
+      "deleteBody": "この予定は繰り返します。どれを削除しますか？",
       "this": "この予定",
       "following": "この予定以降",
       "all": "すべての予定"
@@ -11947,7 +11965,7 @@
       "agent": "エージェント",
       "repo": "作業場所",
       "repoPlaceholder": "リポジトリまたはプロジェクト",
-      "repoSearch": "検索するか、owner/name、リポジトリのアドレス、または新しい名前を入力",
+      "repoSearch": "検索、または owner/name を入力",
       "newLocal": "コンピューター上の新しいプロジェクト: {{name}}",
       "useRepo": "{{repo}}を使う",
       "repoNote": "owner のない名前は、エージェントのコンピューター上だけにプロジェクトを作ります。リモートリポジトリはありません。",
@@ -13856,7 +13874,7 @@
       "help": "これらのリポジトリでは、マージは承認カードなしで実行され、監査に記録され、会話に記録が残ります。「常に確認する」のエージェントは引き続き確認します。",
       "short": "これらのリポジトリでは、マージは承認カードなしで実行されます。",
       "dialogTitle": "{{name}}が確認なしでマージできる場所",
-      "dialogDesc": "すでに使用しているリポジトリのみです。それ以外の場所でのマージは承認を求めます。"
+      "dialogDesc": "{{name}}がすでに使っているリポジトリのみです。それ以外の場所でのマージには承認が必要です。"
     },
     "label": "対象のリポジトリ",
     "all": "すべてのリポジトリ",
@@ -15501,7 +15519,7 @@
     "many": {
       "read_other": "{{count}}個が閲覧のみ",
       "write_other": "{{count}}個が変更する",
-      "approval_other": "{{count}}個が承認を求める",
+      "approval_other": "{{count}}個は承認が必要",
       "off_other": "{{count}}個がオフ"
     },
     "legend": {
@@ -21275,11 +21293,16 @@
     "owner": "担当者",
     "usage": "今月",
     "spentOf": "{{spent}} / {{limit}}",
-    "tasks": "最近のタスク",
     "usingBrowser": "Chrome を使用中",
-    "usingScreen": "コンピューターを使用中",
-    "screenOff": "画面はオフです",
-    "screenOffHelp": "誰かが見ると画面がオンになります。"
+    "usingScreen": "コンピューターを使用中"
+  },
+  "sideColumn": {
+    "title": "詳細",
+    "files": "最近のファイル",
+    "seeAllFiles": "すべて見る",
+    "filesEmpty": "この会話のファイルがここに表示されます。",
+    "you": "あなた",
+    "resize": "列の幅"
   },
   "cliTools": {
     "read": "読み取り",
@@ -21793,7 +21816,7 @@
       "alerted": "アラート: {{text}}",
       "changed": "変更: {{text}}",
       "ask": "変更を頼む",
-      "askPlaceholder": "例: 別の期間、または別の比較",
+      "askPlaceholder": "例: 別の期間",
       "askTo": "宛先: {{name}}",
       "send": "送信",
       "sent": "{{name}}がウィジェットを作り直しています。",
@@ -22860,7 +22883,7 @@
       "brought": "{{name}} をファイルに追加しました",
       "notFont": "このファイルはフォントではありません。.ttf、.otf、.woff を選んでください。",
       "done": "完了",
-      "text": "文字のスタイル",
+      "text": "文字の書式",
       "glyph": "Aa",
       "weight": "太さ",
       "weights": {
