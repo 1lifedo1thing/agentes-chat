@@ -1464,6 +1464,12 @@ function ChannelView({
   const [gap, setGap] = useState(false);
   const [newerLoading, setNewerLoading] = useState(false);
   const anchor = useRef<{ row: HTMLElement; top: number } | null>(null);
+  /** Keeps what's on screen where it is as older rows land: the list moves down by what lands above its first row. */
+  const keepPlace = () => {
+    const el = scroller.current;
+    const row = el?.querySelector<HTMLElement>(".ac-msg");
+    if (el && row) anchor.current = { row, top: topInList(el, row) };
+  };
   const loadOlder = (limit = OLDER_PAGE) => {
     // A thread view loads its whole conversation at once.
     if (thread || olderState !== "idle" || !messages.data) return;
@@ -1476,10 +1482,7 @@ function ChannelView({
     api.chat
       .messages(org.id, channel.id, { before: oldest.createdAt, limit, onCards: cardsInto(qc, org.id) })
       .then((page) => {
-        // Keep what's on screen where it is: the list moves down by what lands above the oldest row it holds.
-        const el = scroller.current;
-        const row = el?.querySelector<HTMLElement>(".ac-msg");
-        if (el && row) anchor.current = { row, top: topInList(el, row) };
+        keepPlace();
         // Drawn in slices: fifty rows in one task would hold the page still while the person scrolls on.
         startTransition(() => {
           setOlder((prev) => {
@@ -1495,6 +1498,8 @@ function ChannelView({
   };
   /** Shows the page around a message: joined to the latest page when they meet, apart (`gap`) when not. */
   const showAround = (page: MessageType[]) => {
+    // Asked before the latest page landed, it can land after that page brought the message on screen: above it.
+    keepPlace();
     const start = channelMessages.data?.[0]?.createdAt;
     const joins = !start || (page.at(-1)?.createdAt ?? "") >= start;
     const kept = joins && start ? page.filter((m) => m.createdAt < start) : page;
