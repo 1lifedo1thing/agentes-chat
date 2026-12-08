@@ -704,6 +704,7 @@
       "plugins.settings.title"
     ],
     "fr": [
+      "aiHub.detail.agents",
       "artifacts.versionShort",
       "surface.approval.pullRequest",
       "devices.threads",
@@ -2276,6 +2277,7 @@
       "codeSessions.tabs.screenshot"
     ],
     "nl": [
+      "aiHub.detail.agents",
       "artifacts.versionShort",
       "artifacts.sentIn",
       "surface.approval.branch",
