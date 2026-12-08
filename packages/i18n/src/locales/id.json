@@ -4026,7 +4026,7 @@
     "risky": {
       "title": "Hanya yang berisiko",
       "text": "Bertanya sebelum menghapus, mengirim, atau membayar.",
-      "when": "Hanya jika berisiko"
+      "when": "Hanya yang berisiko"
     },
     "never": {
       "title": "Jangan pernah tanya",
@@ -10766,6 +10766,7 @@
       "editTitle": "Ubah acara berulang",
       "deleteTitle": "Hapus acara berulang",
       "body": "Acara ini berulang. Apa yang ingin kamu ubah?",
+      "deleteBody": "Acara ini berulang. Acara mana yang ingin kamu hapus?",
       "this": "Acara ini",
       "following": "Acara ini dan berikutnya",
       "all": "Semua acara"
