@@ -83,11 +83,6 @@ async function englishFakes(api: ApiClient) {
     }
   }
 
-  await api.artifacts.create(ORG_ID, {
-    title: "Launch checklist",
-    content: { kind: "document", markdown: "# Launch checklist\n\n- Test the checkout\n- Tell support\n" },
-  });
-
   for (const page of await api.wiki.tree(ORG_ID)) await api.wiki.remove(ORG_ID, page.slug);
   await api.wiki.purge(
     ORG_ID,
