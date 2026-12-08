@@ -50,7 +50,6 @@
   min-width: 0;
 }
 .plugin-notice b {
-  font-weight: 650;
   color: var(--ink);
 }
 .plugin-notice__text {
@@ -132,6 +131,8 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
+  /* As tall as the fields beside it in the form. */
+  min-height: var(--control-h-md);
 }
 .plugin-copy code {
   overflow: hidden;
@@ -144,9 +145,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: auto;
-  min-height: 36px;
-  padding: 3px 3px 3px 12px;
+  /* The input's own height (the kit's), its button inside it. */
+  padding: 0 3px 0 12px;
 }
 .plugin-file > b {
   font-weight: 500;
