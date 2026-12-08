@@ -12,16 +12,22 @@ const { agentPlugins, agents } = schema;
  * them. A plugin on a computer the agent no longer works on isn't told.
  */
 export async function pluginsContext(db: Database, orgId: string, agentId: string): Promise<string | null> {
+  // One statement on every run's hot path: the agent's computer comes with its plugins.
   const rows = await db
-    .select({ plugin: agentPlugins.plugin, machineId: agentPlugins.machineId, account: agentPlugins.account })
+    .select({
+      plugin: agentPlugins.plugin,
+      machineId: agentPlugins.machineId,
+      account: agentPlugins.account,
+      agentMachineId: agents.machineId,
+    })
     .from(agentPlugins)
+    .innerJoin(agents, eq(agents.id, agentPlugins.agentId))
     .where(and(eq(agentPlugins.orgId, orgId), eq(agentPlugins.agentId, agentId), eq(agentPlugins.status, "ready")));
-  const [agent] = await db.select({ machineId: agents.machineId }).from(agents).where(eq(agents.id, agentId));
   const parts: string[] = [];
   for (const row of rows) {
     if (!isPluginId(row.plugin)) continue;
     const recipe = pluginRecipe(row.plugin);
-    if (recipe.program && row.machineId !== agent?.machineId) continue;
+    if (recipe.program && row.machineId !== row.agentMachineId) continue;
     const text = recipe.teach.replaceAll("{cmd}", pluginCommand(recipe));
     parts.push(`${text}${row.account ? `\n- Signed in as ${row.account}.` : ""}`);
   }
