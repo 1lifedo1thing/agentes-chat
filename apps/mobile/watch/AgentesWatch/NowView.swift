@@ -341,7 +341,7 @@ private struct BalloonTail: Shape {
 }
 
 /// Where a swipe of the strip comes to rest: always a whole cell from the start, so the face that lands is exactly in
-/// the middle (the strip's ends are room inside its content, so offset 0 is the first face in the middle).
+/// the middle (the strip's ends are room inside its content, laid out exactly, so offset 0 is the first face there).
 private struct CellSnap: ScrollTargetBehavior {
   var cell: CGFloat
 
@@ -377,11 +377,15 @@ private struct FaceStrip: View {
       let side = max(36, min(geo.size.height - 2, geo.size.width * 0.46, 96).rounded())
       ScrollViewReader { reader in
         ScrollView(.horizontal) {
-          LazyHStack(spacing: 0) {
+          // Not lazy: a lazy stack guesses where faces it hasn't drawn are, and the strip's ends aren't a face wide, so
+          // it brought the one asked for near the middle, not to it. Faces away from the middle stand still instead.
+          HStack(spacing: 0) {
             Color.clear.frame(width: room, height: 1)
             ForEach(Array(all.enumerated()), id: \.element.id) { index, standing in
               // The ones beside it look at the one in the middle.
-              face(standing, side: side, lean: index < middle ? 0.7 : index > middle ? -0.7 : nil)
+              face(
+                standing, side: side, lean: index < middle ? 0.7 : index > middle ? -0.7 : nil,
+                live: abs(index - middle) <= 2)
                 .frame(width: cell, height: geo.size.height)
                 .visualEffect { content, proxy in
                   let frame = proxy.frame(in: .scrollView(axis: .horizontal))
@@ -426,7 +430,7 @@ private struct FaceStrip: View {
   }
 
   @ViewBuilder
-  private func face(_ standing: Standing, side: CGFloat, lean: Double?) -> some View {
+  private func face(_ standing: Standing, side: CGFloat, lean: Double?, live: Bool) -> some View {
     let drawn = Group {
       if let person = standing.person {
         // A person's tile is as big as an agent's body, not its whole drawing.
@@ -435,7 +439,7 @@ private struct FaceStrip: View {
         let mode: FaceMode =
           standing.id == greeted ? .glad : standing.working ? .run : standing.item != nil ? .think : .idle
         AgentFaceView(
-          look: standing.look, size: side, mode: mode, seed: AgentEngine.seed(standing.id),
+          look: standing.look, size: side, mode: mode, live: live, seed: AgentEngine.seed(standing.id),
           formingSince: store.formingSince("hero:\(standing.id)"), lean: lean
         )
       }
