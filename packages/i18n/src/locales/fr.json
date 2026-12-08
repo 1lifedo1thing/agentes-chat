@@ -2797,6 +2797,39 @@
     "passwordNudge": "Pour vous y connecter plus tard avec votre e-mail, <a>ajoutez un mot de passe</a>."
   },
   "surface": {
+    "view": {
+      "title": {
+        "screen": "Écran de {{name}}",
+        "board": "Tâches"
+      },
+      "closes": "Ferme à {{time}}",
+      "opening": "Ouverture de la page",
+      "gone": {
+        "title": "Ce lien a expiré",
+        "lead": "Un lien s'ouvre une seule fois, dans les 10 minutes. Demandez-en un nouveau dans la conversation."
+      },
+      "opened": {
+        "title": "Ce lien a déjà été ouvert",
+        "lead": "Un lien s'ouvre une seule fois. Demandez-en un nouveau dans la conversation."
+      },
+      "closed": {
+        "title": "Cette page s'est fermée",
+        "lead": "Demandez un nouveau lien dans {{surface}}."
+      },
+      "failed": {
+        "title": "Cette page ne s'est pas chargée"
+      },
+      "board": {
+        "empty": "Aucune tâche ici pour l'instant."
+      },
+      "task": {
+        "all": "Toutes les tâches"
+      },
+      "screen": {
+        "hint": "Faites glisser pour déplacer. Touchez pour cliquer. Maintenez pour faire glisser. Deux doigts pour faire défiler.",
+        "pasteFailed": "Impossible de lire ce que vous avez copié. Collez-le dans le champ."
+      }
+    },
     "link": {
       "consent": "{{assistant}} d'agentes.chat peut vous écrire sur {{surface}} à propos de vos espaces de travail, et vous appeler seulement en cas d'urgence si vous l'autorisez. Écrivez stop pour désactiver.",
       "title": "Parlez à {{assistant}} sur {{surface}}",
@@ -2814,6 +2847,7 @@
       "onlyYou": "Liez-le uniquement si c'est vous.",
       "askedBy": "Cet expéditeur a demandé à lier votre compte",
       "onlyIfAsked": "Liez-le uniquement si c'est vous et si vous venez de le demander sur {{surface}}.",
+      "shared": "Cet expéditeur est déjà lié à un autre compte. Les deux restent liés, et sur {{surface}} vous choisissez celui auquel vous parlez.",
       "digits": "Les deux chiffres de la conversation",
       "digitsHint": "Saisissez les deux chiffres que {{surface}} vous affiche. Vous avez un seul essai.",
       "workspace": "Répond dans {{workspace}}",
@@ -2832,6 +2866,7 @@
       "unlink": "Délier",
       "unlinkTitle": "Délier {{surface}} ?",
       "unlinkText": "{{assistant}} ne vous répondra plus là-bas. Vous pouvez le lier à nouveau quand vous voulez.",
+      "unlinkTextShared": "{{assistant}} ne vous répondra plus là-bas pour ce compte. L'autre compte lié au même expéditeur reste lié.",
       "unlinked": "{{surface}} délié"
     },
     "workspace": {
@@ -16668,6 +16703,7 @@
       "react": "Réagir à un message",
       "send_gif": "Envoyer un GIF",
       "send_sticker": "Envoyer un sticker",
+      "send_view_link": "Envoyer un lien vers une page",
       "start_poll": "Démarrer un sondage",
       "show_block": "Afficher une carte",
       "hand_off": "Passer le relais",
@@ -17672,7 +17708,7 @@
       "noAssistant": "L'assistant de cet espace de travail n'est pas autorisé à vous parler. Choisissez un autre espace de travail à relier.",
       "noWorkspace": "Vous n'êtes plus dans cet espace de travail. Choisissez un autre espace de travail à relier.",
       "linkGone": "Cette liaison n'attend plus : elle a expiré après 10 minutes ou a été annulée. Créez un nouveau code pour recommencer.",
-      "taken": "Cet expéditeur est relié à un autre compte agentes.chat. Supprimez la liaison là-bas, puis envoyez un nouveau code.",
+      "accountsFull": "Cet expéditeur est déjà lié à autant de comptes que possible. Supprimez d'abord l'une des liaisons, puis créez un nouveau code.",
       "undoGone": "Ce lien d'annulation a déjà servi ou a expiré. Supprimez plutôt la liaison dans vos paramètres de notifications.",
       "codeGone": "Ce code est erroné, déjà utilisé ou expiré après 10 minutes. Créez un nouveau code et renvoyez-le.",
       "digitsWrong": "Ce n'étaient pas les bons chiffres, la demande a donc été annulée. Refaites la demande depuis l'app de chat ou créez un code ici.",
@@ -21498,6 +21534,8 @@
       "issue_work_start": "Merci de faire la tâche #{{number}}.",
       "issue_taken": "A pris la tâche #{{number}}.",
       "surfaceUnlinked": "{{surface}} a été délié parce que son identité a changé. Lie-le à nouveau dans les Paramètres si c'était toi.",
+      "surfaceShared": "Ton {{surface}} vient aussi d'être lié à un autre compte agentes.chat. Ton lien fonctionne comme avant. Si ce n'était pas toi, délie-le dans les Paramètres.",
+      "surfaceRelay": "{{name}} m'a demandé de te dire :",
       "surfaceVoiceDropped": "Je n'ai pas compris ce message vocal. Tu peux le renvoyer ou l'écrire ?",
       "done": "C'est fait.",
       "no_reply": "L'IA a terminé son tour sans écrire de réponse. Ce qu'elle a modifié est ci-dessous. Redemandez-lui sa réponse.",
@@ -22169,7 +22207,11 @@
         "Tab": "Tab",
         "Enter": "Entrée",
         "Backspace": "Effacer",
-        "Escape": "Échap"
+        "Escape": "Échap",
+        "ArrowLeft": "Flèche gauche",
+        "ArrowUp": "Flèche haut",
+        "ArrowDown": "Flèche bas",
+        "ArrowRight": "Flèche droite"
       },
       "doneTitle": "C'est fait.",
       "doneText": "{{name}} va vérifier que cela a fonctionné et continuer. Vous pouvez fermer cet écran.",

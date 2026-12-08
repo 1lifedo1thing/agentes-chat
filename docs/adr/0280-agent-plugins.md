@@ -4,7 +4,7 @@
 - Date: 2026-12-08
 - Code: `packages/engine/src/plugins/*` (`catalog.ts` recipes, `scripts.ts` the computer's scripts, `installs.ts` the
   driver, `context.ts` what the agent is taught), `packages/db/src/schema/plugins.ts` (`agent_plugins`, migration
-  0409), `apps/server/src/routes/app/plugins.ts` (`/api/app/organizations/{orgId}/plugins*`,
+  0411), `apps/server/src/routes/app/plugins.ts` (`/api/app/organizations/{orgId}/plugins*`,
   `/api/app/plugins/x-api/callback`), `apps/server/src/routes/plugin-tokens.ts` (`/api/plugins/token`,
   `plugins/tokens.ts`), the `plugins` sweep in `apps/server/src/workers.ts`, the plugin rules in
   `packages/adapters/src/command-policy.ts`; apps: `packages/client/src/plugins/*`,

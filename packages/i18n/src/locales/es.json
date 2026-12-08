@@ -2792,6 +2792,39 @@
     "passwordNudge": "Para entrar allí más tarde con tu correo, <a>agrega una contraseña</a>."
   },
   "surface": {
+    "view": {
+      "title": {
+        "screen": "Pantalla de {{name}}",
+        "board": "Tareas"
+      },
+      "closes": "Se cierra a las {{time}}",
+      "opening": "Abriendo la página",
+      "gone": {
+        "title": "Este enlace caducó",
+        "lead": "Un enlace se abre una vez, en un máximo de 10 minutos. Pide uno nuevo en el chat."
+      },
+      "opened": {
+        "title": "Este enlace ya se abrió",
+        "lead": "Un enlace se abre una sola vez. Pide uno nuevo en el chat."
+      },
+      "closed": {
+        "title": "Esta página se cerró",
+        "lead": "Pide un enlace nuevo en {{surface}}."
+      },
+      "failed": {
+        "title": "Esta página no cargó"
+      },
+      "board": {
+        "empty": "Aún no hay tareas aquí."
+      },
+      "task": {
+        "all": "Todas las tareas"
+      },
+      "screen": {
+        "hint": "Arrastra para mover. Toca para hacer clic. Mantén pulsado para arrastrar. Dos dedos para desplazarte.",
+        "pasteFailed": "No se pudo leer lo que copiaste. Pégalo en el campo."
+      }
+    },
     "link": {
       "consent": "{{assistant}} de agentes.chat puede escribirte en {{surface}} sobre tus espacios de trabajo, y llamarte solo cuando algo sea urgente y lo permitas. Escribe stop para desactivarlo.",
       "title": "Habla con {{assistant}} en {{surface}}",
@@ -2809,6 +2842,7 @@
       "onlyYou": "Vincúlalo solo si eres tú.",
       "askedBy": "Este remitente pidió vincular tu cuenta",
       "onlyIfAsked": "Vincúlalo solo si eres tú y lo pediste en {{surface}} hace un momento.",
+      "shared": "Este remitente ya está vinculado a otra cuenta. Las dos siguen vinculadas, y en {{surface}} eliges con cuál hablas.",
       "digits": "Los dos dígitos del chat",
       "digitsHint": "Escribe los dos dígitos que te muestra {{surface}}. Tienes un solo intento.",
       "workspace": "Responde en {{workspace}}",
@@ -2827,6 +2861,7 @@
       "unlink": "Desvincular",
       "unlinkTitle": "¿Desvincular {{surface}}?",
       "unlinkText": "{{assistant}} deja de responderte allí. Puedes vincularlo de nuevo cuando quieras.",
+      "unlinkTextShared": "{{assistant}} deja de responderte allí para esta cuenta. La otra cuenta vinculada al mismo remitente sigue vinculada.",
       "unlinked": "{{surface}} desvinculado"
     },
     "workspace": {
@@ -16589,6 +16624,7 @@
       "react": "Reaccionar a un mensaje",
       "send_gif": "Enviar GIF",
       "send_sticker": "Enviar sticker",
+      "send_view_link": "Enviar enlace a una página",
       "start_poll": "Iniciar encuesta",
       "show_block": "Mostrar tarjeta",
       "hand_off": "Delegar el trabajo",
@@ -17593,7 +17629,7 @@
       "noAssistant": "El asistente de este espacio de trabajo no está configurado para hablar contigo. Elige otro espacio de trabajo para vincular.",
       "noWorkspace": "Ya no estás en este espacio de trabajo. Elige otro espacio de trabajo para vincular.",
       "linkGone": "Este vínculo ya no está esperando: venció después de 10 minutos o se canceló. Crea un código nuevo para empezar de nuevo.",
-      "taken": "Ese remitente está vinculado a otra cuenta de agentes.chat. Desvincúlalo allí y luego envía un código nuevo.",
+      "accountsFull": "Ese remitente ya está vinculado a todas las cuentas que puede tener. Desvincula una primero y luego crea un código nuevo.",
       "undoGone": "Este enlace para deshacer ya se usó o venció. Desvincula desde tu configuración de notificaciones.",
       "codeGone": "Este código es incorrecto, ya se usó o venció después de 10 minutos. Crea un código nuevo y envíalo otra vez.",
       "digitsWrong": "Esos no eran los dígitos correctos, así que la solicitud se canceló. Pídelo otra vez desde la app de chat o crea un código aquí.",
@@ -21406,6 +21442,8 @@
       "issue_work_start": "Por favor, haz la tarea #{{number}}.",
       "issue_taken": "Tomé la tarea #{{number}}.",
       "surfaceUnlinked": "{{surface}} se desvinculó porque su identidad cambió. Vincúlalo de nuevo en Configuración si fuiste tú.",
+      "surfaceShared": "Tu {{surface}} acaba de vincularse también a otra cuenta de agentes.chat. Tu vínculo sigue como antes. Si no fuiste tú, desvincúlalo en Configuración.",
+      "surfaceRelay": "{{name}} me pidió que te dijera:",
       "surfaceVoiceDropped": "No pude entender esa nota de voz. ¿Puedes enviarla de nuevo o escribirlo?",
       "done": "Listo.",
       "no_reply": "La IA terminó su turno sin escribir una respuesta. Lo que cambió está abajo. Pídele de nuevo la respuesta.",
@@ -22055,7 +22093,11 @@
         "Tab": "Tab",
         "Enter": "Enter",
         "Backspace": "Borrar",
-        "Escape": "Esc"
+        "Escape": "Esc",
+        "ArrowLeft": "Flecha izquierda",
+        "ArrowUp": "Flecha arriba",
+        "ArrowDown": "Flecha abajo",
+        "ArrowRight": "Flecha derecha"
       },
       "doneTitle": "Listo.",
       "doneText": "{{name}} va a comprobar que funcionó y seguirá. Puedes cerrar esta pantalla.",

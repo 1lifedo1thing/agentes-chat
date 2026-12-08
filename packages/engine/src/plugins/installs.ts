@@ -258,10 +258,12 @@ export interface PluginInstallInput {
 
 /** A Vault key's variable for this agent: `ASC_KEY_ID` → `ASC_KEY_ID_NICO`. */
 export function pluginKeyName(base: string, handle: string): string {
+  // Runs of anything else become one `_`, none at either end (a split, linear on any handle).
   const suffix = handle
     .toUpperCase()
-    .replace(/[^A-Z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
+    .split(/[^A-Z0-9]+/)
+    .filter(Boolean)
+    .join("_");
   const name = `${base}_${suffix || "AGENT"}`.slice(0, 60);
   return SECRET_NAME.test(name) ? name : base;
 }
