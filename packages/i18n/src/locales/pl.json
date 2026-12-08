@@ -7242,6 +7242,11 @@
           "alsoUses_many": "{{names}} też myślą z kontem {{account}}.",
           "alsoUses_other": "{{names}} też myślą z kontem {{account}}.",
           "alsoSwitch": "Zmień też",
+          "idleToo_one": "{{names}} też nie ma AI.",
+          "idleToo_few": "{{names}} też nie mają AI.",
+          "idleToo_many": "{{names}} też nie mają AI.",
+          "idleToo_other": "{{names}} też nie mają AI.",
+          "idleUse": "Użyj też",
           "signedOut": "Konto {{account}} wylogowało się z {{brand}}. {{name}} nie odpowie, dopóki nie zalogujesz się ponownie albo nie wybierzesz innego konta.",
           "empty": "{{name}} nie ma jeszcze konta AI do myślenia."
         }
@@ -7733,7 +7738,6 @@
       "channels": "Kanały",
       "computer": "Komputer",
       "danger": "Archiwizacja lub usuwanie",
-      "keySafe": "Klucz pozostaje zaszyfrowany na serwerze. Nikt go nie widzi.",
       "spentOf": "wydano w {{month}}, z {{amount}}",
       "spentOfDefault": "wydano w {{month}}, z {{amount}} (domyślny dla przestrzeni roboczej)",
       "used": "budżetu agenta wykorzystano w {{month}}",

@@ -6469,6 +6469,8 @@
           "added": "Akun ditambahkan. {{name}} sekarang berpikir dengan {{account}}.",
           "alsoUses_other": "{{names}} juga berpikir dengan {{account}}.",
           "alsoSwitch": "Ganti juga",
+          "idleToo_other": "{{names}} juga belum punya AI.",
+          "idleUse": "Pakai juga",
           "signedOut": "{{account}} keluar dari {{brand}}. {{name}} tidak akan menjawab sampai kamu masuk lagi atau memilih akun lain.",
           "empty": "{{name}} belum punya akun AI untuk berpikir."
         }
@@ -6901,7 +6903,6 @@
       "channels": "Kanal",
       "computer": "Komputer",
       "danger": "Arsipkan atau hapus",
-      "keySafe": "Kunci tetap terenkripsi di server. Tidak ada yang bisa melihatnya.",
       "spentOf": "terpakai di {{month}}, dari {{amount}}",
       "spentOfDefault": "terpakai di {{month}}, dari {{amount}} (default ruang kerja)",
       "used": "dari anggaran agen terpakai di {{month}}",

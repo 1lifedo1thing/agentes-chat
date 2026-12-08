@@ -6731,6 +6731,9 @@
           "alsoUses_one": "{{names}} denkt auch mit {{account}}.",
           "alsoUses_other": "{{names}} denken auch mit {{account}}.",
           "alsoSwitch": "Auch wechseln",
+          "idleToo_one": "{{names}} hat auch keine KI.",
+          "idleToo_other": "{{names}} haben auch keine KI.",
+          "idleUse": "Auch verwenden",
           "signedOut": "{{account}} ist bei {{brand}} abgemeldet. {{name}} antwortet nicht, bis du dich erneut anmeldest oder ein anderes Konto wählst.",
           "empty": "{{name}} hat noch kein KI-Konto zum Denken."
         }
@@ -7178,7 +7181,6 @@
       "channels": "Kanäle",
       "computer": "Computer",
       "danger": "Archivieren oder löschen",
-      "keySafe": "Der Schlüssel bleibt verschlüsselt auf dem Server. Niemand sieht ihn.",
       "spentOf": "im {{month}} ausgegeben, von {{amount}}",
       "spentOfDefault": "im {{month}} ausgegeben, von {{amount}} (Standard des Workspace)",
       "used": "des Agenten-Budgets im {{month}} verbraucht",
