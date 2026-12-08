@@ -6,12 +6,14 @@
  * main's code; its own run only sends its pictures (`--diff --part blobs`).
  *
  *   bun scripts/catalog/report.ts --manifest <file> [--diff <file> --kit true|false] [--pictures <dir>]...
- *     [--coverage <file>] [--catalog <built catalog .tar.gz>] [--part blobs|run] [--suite web|phone]
+ *     [--coverage <file>] [--part blobs|run] [--suite web|phone]
+ *   bun scripts/catalog/report.ts --part catalog --manifest <file> --catalog <built catalog's folder>
  *
  * With `--diff` it reports a pull request (from GITHUB_EVENT_PATH); without, main's run with every picture and the
  * coverage. Changed pictures never fail it, nor does a service that is down: it keeps what it showed before. `--part`
- * does one half where the run is reported from several jobs: `blobs` sends the pictures the service lacks (and the
- * catalog, when given) and nothing else, and fails when one could not be sent; `run` all the rest, no picture.
+ * does one half where the run is reported from several jobs: `blobs` sends the pictures the service lacks and nothing
+ * else, and fails when one could not be sent; `run` all the rest, no picture. `--part catalog` sends main's built
+ * catalog (`packCatalog`) alone: it needs GITHUB_RUN_ID, which tells the service which of two catalogs is newer.
  * `--suite phone` reports the phone app's pictures under their own status (`Phone pictures`) and comment.
  */
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
@@ -21,6 +23,7 @@ import { parseArgs } from "node:util";
 import type { Manifest } from "./capture";
 import { type Diff, details, hint, inlineCode, storyCount } from "./compare";
 import { parseIntent } from "./intent";
+import { packCatalog } from "./pack";
 import { type Suite, suiteOf, WEB } from "./suites";
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
@@ -45,7 +48,7 @@ export const MARKER = markerOf(WEB);
 /** Who writes the comment: every workflow here posts with its own GITHUB_TOKEN. */
 export const BOT = "github-actions[bot]";
 /** The status for a comparison; the pull request's run and the one from main's code both word it here, so they agree. */
-export const statusOfDiff = (diff: Diff, state: Diff["state"] | ServerState = diff.state) =>
+export const statusOfDiff = (diff: Diff, state: Parameters<typeof statusOf>[0] = diff.state) =>
   statusOf(state, storyCount(diff.changed), storyCount(diff.unlisted), diff.not_compared, {
     added: storyCount(diff.added),
     broken: storyCount(diff.errors),
@@ -69,7 +72,7 @@ export type CommentData = {
  * picture.
  */
 export function statusOf(
-  state: Diff["state"] | ServerState,
+  state: Diff["state"] | ServerState | "not_taken",
   changed: number | null,
   unlisted = 0,
   why = "",
@@ -95,6 +98,12 @@ export function statusOf(
       return { state: "error", description: `Not compared with main: ${why}` };
     case "waiting":
       return { state: "pending", description: `${n}Waiting for a person.${tail}` };
+    // Nobody can look at a run the review site does not have: a success would let it merge unseen.
+    case "not_taken":
+      return {
+        state: "pending",
+        description: `${n}The review site did not take this run: run Catalog again (all jobs).${tail}`,
+      };
     case "accepted":
       return { state: "success", description: `${n}Accepted by a maintainer.${tail}` };
     case "sent_back":
@@ -165,9 +174,11 @@ export class HttpError extends Error {
 
 async function call(fetch: Fetch, url: string, init: RequestInit) {
   const r = await fetch(url, init);
-  if (!r.ok)
-    throw new HttpError(r.status, `${init.method ?? "GET"} ${url}: ${r.status} ${(await r.text()).slice(0, 300)}`);
-  const text = await r.text();
+  // An answer that stops before its end is no answer, as from a site that never answers.
+  const text = await r.text().catch((e) => {
+    throw new HttpError(0, `${init.method ?? "GET"} ${url}: no answer (${e})`);
+  });
+  if (!r.ok) throw new HttpError(r.status, `${init.method ?? "GET"} ${url}: ${r.status} ${text.slice(0, 300)}`);
   return text ? JSON.parse(text) : null;
 }
 
@@ -251,7 +262,7 @@ export function site(fetch: Fetch, env: Env, wait: Wait = sleep) {
   const base = (env.PICTURES_URL ?? "").replace(/\/+$/, "");
   const headers = { authorization: `Bearer ${env.PICTURES_TOKEN}` };
   const again = retrying(fetch, wait, WAITS, 30_000);
-  // The catalog is a whole site, which the review site unpacks and stores file by file.
+  // The catalog is one body of many megabytes.
   const slow = retrying(fetch, wait, WAITS, 120_000);
   // Every call but a pull request's run is safe to repeat: the site stores a repeated run twice.
   const once = retrying(fetch, wait, [], 30_000);
@@ -358,9 +369,10 @@ export type ReportInput = {
   kit: boolean;
   pictures: string[];
   coverage: unknown;
-  catalog: Uint8Array | null;
-  /** One half of the report; both when absent. */
-  part?: "blobs" | "run";
+  /** The built catalog's folder, for the part `catalog`. */
+  catalog: string | null;
+  /** One half of the report, or the catalog alone; both halves when absent. */
+  part?: "blobs" | "run" | "catalog";
   suite?: Suite;
 };
 
@@ -409,12 +421,21 @@ export async function report(
   const { say, down } = sayer(env, log);
   const pictures = input.part === "run" ? null : input.pictures;
 
+  if (input.part === "catalog") {
+    if (!input.catalog) throw new Error("--part catalog needs --catalog <built catalog's folder>");
+    if (!service) return log("Pictures: PICTURES_URL is not set, so the catalog stays in CI.");
+    const { body, list, sha256 } = packCatalog(input.catalog);
+    const said = new URLSearchParams({ order: env.GITHUB_RUN_ID ?? "", list: String(list), sha256 });
+    const path = `/api/ci/catalog/${input.manifest.commit}?${said}`;
+    const { stored } = ((await service.bytes(path, body, "application/octet-stream")) ?? {}) as { stored?: boolean };
+    const had = stored === false ? "; the review site already has this run's or a newer one" : "";
+    return log(`Pictures: the catalog sent (${(body.length / 1e6).toFixed(1)} MB)${had}.`);
+  }
+
   if (input.part === "blobs") {
     if (!service) return log("Pictures: PICTURES_URL is not set, so the pictures stay in CI.");
     const blobs = await sendBlobs(service, hashesToSend(input.manifest, input.diff), input.pictures);
-    if (input.catalog)
-      await service.bytes(`/api/ci/catalog/${input.manifest.commit}`, input.catalog, "application/gzip");
-    const line = `Pictures: ${blobs.sent} new pictures sent${input.catalog ? " and the catalog" : ""}${blobs.failed ? `, ${blobs.failed} could not be sent (${blobs.reason})` : ""}${blobs.absent ? `, ${blobs.absent} not found here` : ""}.`;
+    const line = `Pictures: ${blobs.sent} new pictures sent${blobs.failed ? `, ${blobs.failed} could not be sent (${blobs.reason})` : ""}${blobs.absent ? `, ${blobs.absent} not found here` : ""}.`;
     if (blobs.failed) throw new Error(line);
     return log(line);
   }
@@ -424,9 +445,6 @@ export async function report(
     try {
       const { blobs, held: ok } = await held(service, hashesToSend(input.manifest, null), pictures, say);
       if (!ok) return;
-      // The catalog first: once main is posted, the site no longer keeps what it showed before.
-      if (input.catalog)
-        await service.bytes(`/api/ci/catalog/${input.manifest.commit}`, input.catalog, "application/gzip");
       await service.json("POST", "/api/ci/main", {
         ...namedOf(suite),
         commit: input.manifest.commit,
@@ -434,7 +452,7 @@ export async function report(
         coverage: input.coverage ?? NO_COVERAGE,
       });
       return log(
-        `Pictures: main at ${input.manifest.commit.slice(0, 7)} sent${blobs ? `, ${blobs.sent} new pictures` : ""}${input.catalog ? " and the catalog" : ""}.`,
+        `Pictures: main at ${input.manifest.commit.slice(0, 7)} sent${blobs ? `, ${blobs.sent} new pictures` : ""}.`,
       );
     } catch (e) {
       return down(e);
@@ -471,7 +489,7 @@ export type PullInput = {
  * A pull request's run: posted to the review service when it is configured (not a fork's, whose run sent no picture)
  * and holds every picture the post relies on, and the service's state then words the status; then the statuses
  * (`contexts`) on the pull request's head and, when the author opted in, the comment. `link` is where a status points
- * when the service gives no page. Returns the status.
+ * when the service gives no page. Returns the status, or throws the service's refusal once the statuses are written.
  */
 export async function reportPull(
   { pr, manifest, diff, kit, run, suite = WEB, pictures = null, names: given }: PullInput,
@@ -483,12 +501,14 @@ export async function reportPull(
 ) {
   const repo = pr.base.repo.full_name;
   const fork = isFork(pr);
-  const { say, down } = sayer(env, log);
-  let state: Diff["state"] | ServerState = diff.state;
+  const { say } = sayer(env, log);
+  let state: Parameters<typeof statusOf>[0] = diff.state;
   let url: string | null = null;
+  let refused: unknown = null;
   // A run that compared nothing is not one to review.
   if (env.PICTURES_URL && env.PICTURES_TOKEN && !fork && diff.state !== "not_compared") {
     const service = site(fetch, env, wait);
+    if (diff.state === "needs_person") state = "not_taken";
     try {
       const { blobs, held: ok } = await held(service, hashesToSend(manifest, diff), pictures, say);
       if (ok) {
@@ -506,16 +526,22 @@ export async function reportPull(
         log(`Pictures: ${state}, ${url}${blobs ? ` (${blobs.sent} pictures sent)` : ""}`);
       }
     } catch (e) {
-      down(e);
+      if (siteDown(e)) say(downLine(e));
+      else refused = e;
     }
   }
 
   const status = statusOfDiff(diff, state);
+  // A refused request fails the job only once the statuses are written: a run that needs a look keeps its wait.
+  const done = () => {
+    if (refused) throw refused;
+    return status;
+  };
   const opted = optedIn(env, pr.body);
   const names = !env.GITHUB_TOKEN ? [] : (given ?? (opted ? [suite.context] : []));
   if (!names.length) {
     log("Pictures: no status or comment on this pull request (its author didn't opt in); see the job summary.");
-    return status;
+    return done();
   }
   const data: CommentData = {
     commit: pr.head.sha,
@@ -540,14 +566,14 @@ export async function reportPull(
     // A token that may only read: the job summary still has it all. A rate limit is a 403 too, and fails the job.
     if (e instanceof HttpError && e.status === 403 && !/rate limit/i.test(e.message)) {
       log("Pictures: GitHub refused the status and comment (403).");
-      return status;
+      return done();
     }
     throw e;
   }
   log(
     `Pictures: "${status.description}" (${status.state}) as ${names.join(" and ")} on ${pr.head.sha.slice(0, 7)}${opted ? ", and the comment" : ": the author didn't opt in to the comment"}.`,
   );
-  return status;
+  return done();
 }
 
 if (import.meta.main) {
@@ -563,12 +589,12 @@ if (import.meta.main) {
       suite: { type: "string" },
     },
   });
-  if (values.part !== undefined && values.part !== "blobs" && values.part !== "run") {
-    throw new Error(`--part ${values.part}: write blobs or run`);
+  if (values.part !== undefined && values.part !== "blobs" && values.part !== "run" && values.part !== "catalog") {
+    throw new Error(`--part ${values.part}: write blobs, run or catalog`);
   }
   if (!values.manifest) {
     throw new Error(
-      "Usage: report.ts --manifest <file> [--diff <file> --kit true|false] [--pictures <dir>]... [--coverage <file>] [--catalog <tar.gz>] [--part blobs|run]",
+      "Usage: report.ts --manifest <file> [--diff <file> --kit true|false] [--pictures <dir>]... [--coverage <file>] [--part blobs|run], or --part catalog --manifest <file> --catalog <dir>",
     );
   }
   const json = (file?: string) => (file ? JSON.parse(readFileSync(file, "utf8")) : null);
@@ -579,7 +605,7 @@ if (import.meta.main) {
       kit: values.kit === "true",
       pictures: values.pictures ?? [],
       coverage: json(values.coverage),
-      catalog: values.catalog ? readFileSync(values.catalog) : null,
+      catalog: values.catalog ?? null,
       part: values.part,
       suite: suiteOf(values.suite),
     },
