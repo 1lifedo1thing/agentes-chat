@@ -3,6 +3,7 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 
 setupDom();
 
+import { keys } from "@agenteschat/client";
 import { messagePath } from "@agenteschat/client/lib/message-links";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { messageLink } from "@/components/MessageMore";
@@ -224,6 +225,43 @@ describe("a link to a message far back", () => {
     );
     expect(document.body.textContent).not.toContain("para trás");
     expect(row("far-299")).not.toBeNull();
+  });
+
+  test("opened from the saved copy of the newest 50, each message shows once when the full page lands after the page around it", async () => {
+    const state = longChannel(300);
+    const api = createFakeApi(state);
+    const real = api.chat.messages;
+    let release = () => {};
+    const held = new Promise<void>((done) => {
+      release = done;
+    });
+    api.chat.messages = async (orgId, channelId, options = {}) => {
+      const latest = !options.threadId && !options.around && !options.before && !options.after;
+      if (channelId === GENERAL_ID && latest) await held;
+      return real(orgId, channelId, options);
+    };
+    const { services, router } = await renderApp(`/org/${ORG_ID}/issues`, { api });
+    // As the snapshot restores it: the newest 50, read again once the conversation opens.
+    const key = keys.messages(ORG_ID, GENERAL_ID);
+    services.queryClient.setQueryData(key, await real(ORG_ID, GENERAL_ID, { limit: 50 }));
+    await services.queryClient.invalidateQueries({ queryKey: key, refetchType: "none" });
+    await act(() =>
+      router.navigate({
+        to: "/org/$orgId/c/$channelId",
+        params: { orgId: ORG_ID, channelId: GENERAL_ID },
+        search: { m: "far-230" },
+      }),
+    );
+    await settle(10);
+    expect(row("far-230")?.classList.contains("ac-msg--focus")).toBe(true);
+    await act(async () => release());
+    await settle(10);
+    const ids = [...document.querySelectorAll(".channel__messages [data-message-id]")].map((r) =>
+      r.getAttribute("data-message-id"),
+    );
+    expect(ids).toContain("far-230");
+    expect(ids.filter((id) => id === "far-210")).toHaveLength(1);
+    expect(ids.length).toBe(new Set(ids).size);
   });
 });
 

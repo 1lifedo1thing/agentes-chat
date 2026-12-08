@@ -1555,7 +1555,9 @@ function ChannelView({
   // The channel's messages: only what was said in the channel (agents asked there answer there).
   const channelList = useMemo(() => {
     if (thread) return null;
-    const top = gap ? older : [...older, ...(channelMessages.data ?? [])];
+    // By id: the page around a message was cut where the latest page started then, and the latest page read again
+    // can start further back (the snapshot's newest 50 replaced by the server's page), over that page's end.
+    const top = gap ? older : mergeTimeline([...older, ...(channelMessages.data ?? [])], []);
     const hidden = hiddenByThreads(threadList, top);
     // My replies from the panel wait in the channel's page until sent: they belong to the thread.
     const visible = top.filter((m) => !m.threadId && !hidden(m));
