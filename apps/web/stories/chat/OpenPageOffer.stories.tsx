@@ -52,6 +52,6 @@ export const Channel: StoryObj = screen(DM, {
 export const NoAnswerNote: StoryObj = screen(DM, {
   state: offer(
     { page: "agent", agentId: ADA_ID },
-    { bodyCode: "no_reply_mention_only", bodyParams: { agent: "Ada", channel: "general" } },
+    { bodyCode: "no_reply_budget", bodyParams: { agent: "Ada", channel: "general" } },
   ),
 });

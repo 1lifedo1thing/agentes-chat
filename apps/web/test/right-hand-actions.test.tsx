@@ -221,9 +221,10 @@ describe("opening a screen", () => {
     const card = state.messages.at(-1);
     if (!card) throw new Error("no card");
     card.body = "Your messages got no answer today.";
-    card.meta = { ...card.meta, bodyCode: "no_reply_mention_only", bodyParams: { agent: "Ada", channel: "suporte" } };
+    card.meta = { ...card.meta, bodyCode: "no_reply_budget", bodyParams: { agent: "Ada", channel: "suporte" } };
     await go(state);
-    const said = "Suas mensagens em #suporte ficaram sem resposta hoje. Lá, Ada só responde com menção.";
+    const said =
+      "Suas mensagens em #suporte ficaram sem resposta hoje. Ada, responsável pelo canal, usou todo o orçamento do mês.";
     expect(offerIn("m-card").textContent).toContain(said);
     expect(document.querySelector('[data-message-id="m-card"]')?.textContent?.split(said).length).toBe(2);
     expect(screen().getByRole("button", { name: "Abrir a página da Ada" })).toBeTruthy();

@@ -61,6 +61,22 @@ describe("a request card on the compact rhythm", () => {
     expect(shipped).not.toContain(".rq__well>.rq__more");
   });
 
+  test("the agent's words on a card are a message's words: the person's text size on its line, as the bubbles beside it", () => {
+    for (const words of [".rq__lead", ".rq__why"])
+      for (const p of ["font-size", "line-height"]) expect(last(top, words, p)).toBe(last(top, ".ac-msg__text", p));
+  });
+
+  test("in a message, an ask or an offer in the agent's words is a bubble: on a narrow window as wide as a bubble may be; a note with a title keeps the column", () => {
+    const bubble = ".ac-msg__body > :is(.rq--ask, .rq--note:has(> .rq__lead))";
+    expect(last(top, bubble, "width")).toBe("fit-content");
+    // Bolhas lets any bubble take the row under 600 (chat/looks.css, a layer under this sheet): so does the card here.
+    const narrow = atRule(shipped, "@media (max-width: 600px)");
+    const look = '.ac-msg[data-look="bubbles"]';
+    expect(last(narrow, `${look} ${bubble}`, "max-width")).toBe(last(narrow, `${look} .ac-msg__text`, "--bubble-w"));
+    // A note with a title (a plan's hold, an AI to connect) is no bubble: the column's width, as before.
+    expect(declarations(top, ".ac-msg__body > :is(.rq--ask, .rq--note)")).toEqual([]);
+  });
+
   test("a grouped request is an action line: its decision beside its words while they fit on one line, else under them", () => {
     expect(declarations(top, ".rq__item").map(([p]) => p)).not.toContain("display");
     // `1 1 100%`, which the build writes as `100%`.

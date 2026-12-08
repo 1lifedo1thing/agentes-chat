@@ -3692,8 +3692,8 @@
     "open": {
       "open": "Ouvrir",
       "notAllowed": "Vous n'avez pas accès à cet écran",
-      "screen": "Ouvrir « {{screen}} »",
-      "screenWeb": "Ouvrir « {{screen}} » sur le site",
+      "screen": "Ouvrir « {{screen}} »",
+      "screenWeb": "Ouvrir « {{screen}} » sur le site",
       "agent": "Ouvrir la page de {{name}}",
       "channel": "Ouvrir #{{channel}}",
       "suggests": "{{agent}} vous suggère d'ouvrir cet écran."
