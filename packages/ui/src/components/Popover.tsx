@@ -4,6 +4,7 @@ import { cx } from "../cx";
 import { focusHeld } from "../device";
 import { EDGE_ROOM, fitsBeside, pullToFit } from "../floating";
 import type { HoverCard } from "../hooks/useHoverCard";
+import { useSideWithRoom } from "../hooks/useMatchMedia";
 
 /** Contents that opened without taking the focus: closing gives none back. */
 const keptFocus = new WeakSet<EventTarget>();
@@ -61,6 +62,7 @@ export function Popover({
    */
   placeBy?: RefObject<HTMLElement | null>;
 }) {
+  const placed = useSideWithRoom(side);
   const anchorBox = useRef<HTMLSpanElement>(null);
   // How far it moves over its trigger to fit the window (`pullToFit`): only ever for a card the room on its side cuts.
   const [pull, setPull] = useState(0);
@@ -71,8 +73,8 @@ export function Popover({
   hoverRef.current = hover?.content.ref;
   // A card asked to open beside its trigger with room on neither side opens under it instead (`fitsBeside`).
   const [under, setUnder] = useState(false);
-  const placing = useRef({ side, sideOffset });
-  placing.current = { side, sideOffset };
+  const placing = useRef({ side: placed, sideOffset });
+  placing.current = { side: placed, sideOffset };
   const fit = useCallback((el: HTMLDivElement | null) => {
     hoverRef.current?.(el);
     watch.current?.disconnect();
@@ -151,7 +153,7 @@ export function Popover({
       <RPopover.Portal>
         <RPopover.Content
           className={cx("ac-menu ac-popover", className)}
-          side={under ? "bottom" : side}
+          side={under ? "bottom" : placed}
           align={align}
           sideOffset={sideOffset - pull}
           collisionPadding={EDGE_ROOM}
