@@ -182,8 +182,8 @@ export function RecentFiles({
 }
 
 /**
- * Its kind's mark on its name's first line (a side list's small lead, as `ListRow`'s: a long name wraps under nothing but
- * its own words), its name, and who changed it last and when.
+ * Its kind's mark (a side list's small lead, as `ListRow`'s) on its name's line, the name kept to that one line with an
+ * ellipsis (the whole name on hover) and when it last changed at the line's end; who changed it under the name.
  */
 function FileLine({ file: a }: { file: Artifact }) {
   const { t, i18n } = useTranslation();
@@ -203,14 +203,18 @@ function FileLine({ file: a }: { file: Artifact }) {
         className="side-row side-row--press"
         // A live file opens beside the conversation, the rest in the viewer (a dialog).
         aria-haspopup={live ? undefined : "dialog"}
+        title={a.title}
         onClick={() => (live ? openLive(a.id) : viewer.open(a.id))}
       >
         <KindMark size={20} color={markColor(icon)} icon={icon} />
         <span className="side-row__text">
-          <span className="side-row__title">{a.title}</span>
-          <span className="side-row__sub">
-            {who} · {relativeTime(t, i18n.language, a.updatedAt, new Date(now))}
+          <span className="side-row__line">
+            <span className="side-row__title">{a.title}</span>
+            <time className="side-row__time" dateTime={a.updatedAt}>
+              {relativeTime(t, i18n.language, a.updatedAt, new Date(now))}
+            </time>
           </span>
+          <span className="side-row__sub">{who}</span>
         </span>
       </Button>
     </li>

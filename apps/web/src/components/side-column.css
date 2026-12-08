@@ -3,8 +3,8 @@
  * panel's), then its sections (`SideSection`): a header that folds the section and stays on top while its body scrolls
  * by, a hairline from edge to edge between two. The column keeps one margin of 16, its header's title, the sections'
  * headers and their bodies' text, pictures and buttons on it; a row's plate reaches 8 past it, its words stay on it.
- * Two sizes: 14 for the thing, 13 for what is said about it, both wrapping whole. The column is the scroller's
- * container, so a scrollbar's room comes back out of its end (threads.css).
+ * Two sizes: 14 for the thing, 13 for what is said about it, wrapping whole but a file's name, which keeps its one
+ * line. The column is the scroller's container, so a scrollbar's room comes back out of its end (threads.css).
  */
 .side-col__head.channel__header {
   flex: none;
@@ -176,9 +176,9 @@ html:not([data-pointer]) .side-sec__all:focus-visible {
   padding: 0;
   list-style: none;
 }
-/* Its words can wrap, so nothing centres on them: a lead mark (20, a side list's, as `ListRow`'s) sits on the title's
-   first line, what ends the row takes the first line (`.ac-captail`). A row that opens is the kit's ghost button, laid
-   out as the row: its words' size, weight and wrap, its own plate, held still when pressed. */
+/* A lead mark (20, a side list's, as `ListRow`'s) on the title's line, what is said about it under the title. A row
+   that opens is the kit's ghost button, laid out as the row: its words' size, weight and wrap, its own plate, held
+   still when pressed. */
 .side-row {
   display: flex;
   align-items: flex-start;
@@ -222,14 +222,34 @@ html:not([data-pointer]) .side-row--press:focus-visible {
   display: flex;
   flex-direction: column;
 }
-.side-row__title,
-.side-row__sub {
-  overflow-wrap: anywhere;
+/* A file's name keeps its one line, cut with an ellipsis (the person's call: a list of files is read down its names),
+   and when it changed ends that line on the same baseline. */
+.side-row__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
 }
 .side-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 14px;
   line-height: 20px;
   color: var(--ink);
+}
+.side-row__time {
+  flex: none;
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.side-row__sub {
+  overflow-wrap: anywhere;
 }
 .side-row__sub {
   font-size: 13px;

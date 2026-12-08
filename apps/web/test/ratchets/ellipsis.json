@@ -31,6 +31,7 @@
   "apps/web/src/components/request-card.css": 4,
   "apps/web/src/components/roles/roles.css": 1,
   "apps/web/src/components/search/search.css": 1,
+  "apps/web/src/components/side-column.css": 1,
   "apps/web/src/components/skills/skills.css": 3,
   "apps/web/src/components/tasks/tasks.css": 2,
   "apps/web/src/components/team-week.css": 1,
