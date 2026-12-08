@@ -1,61 +1,114 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import type { Proposal } from "@agenteschat/client";
+import { changeBubbleWords } from "../../src/features/agents/logic";
+import { translator } from "./fixtures";
 
 /**
  * A change in a conversation on the phone, as on the web (ADR 0092, amendment of 2026-12-08): one bubble of the agent's
- * in every state, its sentence and states from the shared library (`changeSentence`, `changeState`, `addedWords`,
- * tested in packages/client), in the message card's frame, with the request's button in the agent's tone.
+ * in every state. Its sentence and states come from the shared library (`changeSentence`, `changeState`, tested in
+ * packages/client); here, how the bubble reads its rows: whether it asks, how the change stands in its foot line, and a
+ * line per agent only when they ended apart.
  */
 
-const src = (f: string) => readFileSync(join(import.meta.dir, "../../src/features", f), "utf8");
-const between = (text: string, from: string, to: string) => text.slice(text.indexOf(from), text.indexOf(to));
-const card = src("agents/InstructionProposalCard.tsx");
-const bubble = between(card, "function ChangeBubble(", "export function ChangeEnd(");
+const row = (patch: Partial<Proposal>): Proposal =>
+  ({
+    id: "p-atlas",
+    agentId: "atlas",
+    status: "accepted",
+    stale: false,
+    applicable: false,
+    undoable: false,
+    askedAt: null,
+    decidedBy: null,
+    decidedByAgent: { agentId: "ada", name: "Ada" },
+    reviewed: true,
+    review: null,
+    reviewLocale: null,
+    undoneBy: null,
+    undoneAt: null,
+    decidedAt: "2026-12-08T12:00:00.000Z",
+    target: { type: "agent_instructions", agentId: "atlas" },
+    ...patch,
+  }) as Proposal;
 
-describe("a change in a conversation", () => {
-  test("every state is the bubble: no request card, no title, face or icon in the chat", () => {
-    const chat = between(card, "export function InstructionProposalCard(", "const hasText");
-    expect(chat).toContain("return rows.length > 0 ? <ChangeInChat rows={rows} /> : null;");
-    expect(chat).not.toContain("ProposalRowsCard");
-    for (const gone of ["<AskCard", "<Face", "<LineIcon", "<IconTile", "proposalTitle("])
-      expect([gone, bubble.includes(gone)]).toEqual([gone, false]);
-    // Settled rows in one bubble, the viewer's question in its own.
-    expect(card).toContain("{rest.length > 0 ? <ChangeBubble rows={rest} /> : null}");
-    expect(card).toContain("{ask.length > 0 ? <ChangeBubble rows={ask} /> : null}");
+describe("how a change's bubble reads its rows", () => {
+  test("made: no state in the foot (the sentence says it), on its own line who made it", async () => {
+    const t = await translator("en");
+    const made = changeBubbleWords(t, "en", [row({ undoable: true })], "me");
+    expect(made).toMatchObject({ asking: false, made: true, undone: false, deleting: false, each: false, state: null });
+    expect(made.rows).toEqual([t("mobile.proposals.appliedBy", { name: "Ada" })]);
   });
 
-  test("its words come from the shared library, said in the agent's voice", () => {
-    expect(bubble).toContain(
-      'changeSentence(t, i18n.language, rows, agentName, asking ? "ask" : made ? "made" : "proposed")',
+  test("the viewer's to make: it asks, with no state; a lone delete asks to delete", async () => {
+    const t = await translator("en");
+    const ask = changeBubbleWords(t, "en", [row({ status: "pending", applicable: true })], "me");
+    expect(ask).toMatchObject({ asking: true, made: false, deleting: false, state: null });
+    const del = changeBubbleWords(
+      t,
+      "en",
+      [
+        row({
+          status: "pending",
+          applicable: true,
+          target: { type: "agent_settings", agentId: "atlas" },
+          settings: [{ field: "delete", from: null, to: true }],
+        } as Partial<Proposal>),
+      ],
+      "me",
     );
-    expect(bubble).toContain("const states = rows.map(changeState);");
-    expect(bubble).toContain("const words = addedWords(texts[0]?.lines);");
-    // What changes in two lines at most; a removal struck through.
-    expect(bubble).toContain(
-      '<Text variant="footnote" tone="muted" numberOfLines={2} style={words.gone ? styles.struck : undefined}>',
-    );
-    expect(card).toContain('t("proposals.line.leftOut", { why: lowerFirst(why, p.reviewLocale ?? locale) })');
+    expect(del).toMatchObject({ asking: true, deleting: true, each: false });
   });
 
-  test("in the message card's frame, so the bubbles' own corners", () => {
-    expect(bubble).toContain("const card = useMessageCardFrame();");
-    expect(bubble).toContain("<View style={[styles.bubble, card.style]}>");
-    expect(card).not.toContain("borderTopLeftRadius");
+  test("how it stands, in the foot: reviewing, waiting for an admin, left out with the review's why, stale", async () => {
+    const t = await translator("en");
+    const one = (patch: Partial<Proposal>) => changeBubbleWords(t, "en", [row(patch)], "me").state;
+    expect(one({ status: "pending" })).toBe(t("mobile.proposals.reviewing"));
+    expect(one({ status: "pending", askedAt: "2026-12-08T12:00:00.000Z" })).toBe(t("proposals.waitingAdmin"));
+    expect(one({ status: "refused", review: "Nobody asked for this in the conversation.", reviewLocale: "en" })).toBe(
+      "Left out: nobody asked for this in the conversation.",
+    );
+    // With no why it can say, the plain outcome.
+    expect(one({ status: "refused" })).toBe(t("mobile.proposals.leftOutBy", { name: "Ada" }));
+    expect(one({ stale: true, status: "pending" })).toBe(t("proposals.line.stale"));
+    expect(one({ stale: true, status: "pending", target: { type: "agent_settings", agentId: "atlas" } })).toBe(
+      t("proposals.line.staleAgent"),
+    );
   });
 
-  test("a question's one button is a request's, in the asking agent's tone; Undo and See the change are its words", () => {
-    expect(bubble).toContain("const tint = useAskTint(proposerOf(rows[0] as Proposal));");
-    const at = bubble.indexOf("<Button");
-    const button = bubble.slice(at, bubble.indexOf("/>", at));
-    expect(button).toContain('size="ask"');
-    expect(button).toContain("tint={tint}");
-    expect(button).toContain('label={t(deleting ? "rightHand.remove.deleteNow" : "proposals.makeChange")}');
-    expect(bubble).toContain('<RowAction label={t("ask.seeChange")} onPress={() => setOpen(!open)} />');
-    expect(bubble).toContain("onPress={() => undoThese(undoable.map((p) => p.id))}");
-    // A line per agent only when they ended apart, or each changes a setting of its own.
-    expect(bubble).toContain(
-      "const each = rows.length > 1 && (said.some((w) => w !== said[0]) || (settings.length > 0 && !deleting));",
+  test("several agents: said once while they agree, a line each when they ended apart", async () => {
+    const t = await translator("en");
+    const ada = { id: "p-ada", agentId: "ada", target: { type: "agent_instructions" as const, agentId: "ada" } };
+    const together = changeBubbleWords(t, "en", [row({ status: "pending" }), row({ ...ada, status: "pending" })], "me");
+    expect(together).toMatchObject({ each: false, state: t("mobile.proposals.reviewing") });
+    const apart = changeBubbleWords(
+      t,
+      "en",
+      [
+        row({ undoable: true }),
+        row({ ...ada, status: "refused", review: "Beyond what was asked.", reviewLocale: "en" }),
+      ],
+      "me",
     );
+    expect(apart.each).toBe(true);
+    expect(apart.state).toBeNull();
+    expect(apart.rows).toEqual([t("mobile.proposals.appliedBy", { name: "Ada" }), "Left out: beyond what was asked."]);
+  });
+
+  test("several agents' settings: a line each, so each shows its own values", async () => {
+    const t = await translator("en");
+    const settings = (agentId: string) =>
+      row({ id: `p-${agentId}`, agentId, status: "pending", target: { type: "agent_settings", agentId } });
+    expect(changeBubbleWords(t, "en", [settings("atlas"), settings("ada")], "me").each).toBe(true);
+  });
+
+  test("undone: every row undone dims the sentence; who undid it is the state", async () => {
+    const t = await translator("en");
+    const undone = changeBubbleWords(
+      t,
+      "en",
+      [row({ status: "undone", undoneBy: { userId: "me", name: "Me" }, undoneAt: "2026-12-08T13:00:00.000Z" })],
+      "me",
+    );
+    expect(undone).toMatchObject({ made: true, undone: true, state: t("mobile.proposals.undoneByYou") });
   });
 });

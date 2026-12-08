@@ -8,28 +8,23 @@ import {
   useModelLabel,
   useUndoProposal,
 } from "@agenteschat/client";
-import { lowerFirst, upperFirst } from "@agenteschat/client/lib/format";
+import { upperFirst } from "@agenteschat/client/lib/format";
 import {
   addedWords,
   appLabel,
   type ChangedLine,
-  type ChangeState,
   cardHead,
   changedLines,
   changeSentence,
-  changeState,
   firstChange,
   messageProposalCards,
   proposalSections,
   proposalTarget,
   proposalTitle,
   proposerOf,
-  removalOf,
-  reviewWords,
   settingLineText,
 } from "@agenteschat/client/lib/proposals";
 import { useQueryClient } from "@tanstack/react-query";
-import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -45,7 +40,7 @@ import { IconTile } from "../connectors/ConnectorIcon";
 import { useFailed } from "../routines/hooks";
 import { Face } from "../shared/Face";
 import { useDirectory, useMeId, useWhen } from "../shared/hooks";
-import { proposalOutcome } from "./logic";
+import { changeBubbleWords, changesText, proposalOutcome } from "./logic";
 
 /** The proposal cards an agent's message carries (`meta.memoryUpdates`, or an older `meta.proposalId`). */
 export function InstructionProposals({ message: m }: { message: Message }) {
@@ -68,9 +63,6 @@ export function InstructionProposalCard({ ids }: { ids: string[] }) {
   return rows.length > 0 ? <ChangeInChat rows={rows} /> : null;
 }
 
-const hasText = (p: Proposal) =>
-  p.target.type === "agent_instructions" || p.target.type === "org_context" || p.target.type === "skill";
-
 /** A change's rows in a conversation: one bubble for those already settled, one question for those the viewer may make. */
 export function ChangeInChat({ rows }: { rows: Proposal[] }) {
   const ask = rows.filter((p) => p.applicable);
@@ -81,19 +73,6 @@ export function ChangeInChat({ rows }: { rows: Proposal[] }) {
       {ask.length > 0 ? <ChangeBubble rows={ask} /> : null}
     </>
   );
-}
-
-/**
- * How one row stands, in words, or null when its sentence says it all (made, or the viewer's to make): "Reviewing…",
- * "Waiting for an admin", "Left out: <the review's why>", "Stale: the text changed first", "Undone by you".
- */
-function stateWords(t: TFunction, locale: string, p: Proposal, state: ChangeState, meId: string | null) {
-  if (state === "made" || state === "ask") return null;
-  if (state === "stale") return t(hasText(p) ? "proposals.line.stale" : "proposals.line.staleAgent");
-  const why = state === "leftOut" ? reviewWords(t, p) : null;
-  return why
-    ? t("proposals.line.leftOut", { why: lowerFirst(why, p.reviewLocale ?? locale) })
-    : proposalOutcome(t, p, meId).words;
 }
 
 /**
@@ -115,19 +94,20 @@ function ChangeBubble({ rows }: { rows: Proposal[] }) {
   const tint = useAskTint(proposerOf(rows[0] as Proposal));
   const [open, setOpen] = useState(false);
   const agentName = (id: string) => dir.anyAgent(id)?.name || t("channel.unknownAgent");
-  const states = rows.map(changeState);
-  const asking = states.every((s) => s === "ask");
-  const made = states.every((s) => s === "made" || s === "undone");
-  const undone = states.every((s) => s === "undone");
+  const {
+    states,
+    asking,
+    made,
+    undone,
+    deleting,
+    each,
+    state,
+    rows: rowSaid,
+  } = changeBubbleWords(t, i18n.language, rows, meId);
   const runs = boldRuns(changeSentence(t, i18n.language, rows, agentName, asking ? "ask" : made ? "made" : "proposed"));
-  const deleting = asking && removalOf(rows) === "delete";
   const texts = proposalSections(rows).flatMap((g) => (g.kind === "text" ? [g] : []));
   const words = addedWords(texts[0]?.lines);
-  const settings = rows.filter((p) => !hasText(p));
-  const said = rows.map((p, i) => stateWords(t, i18n.language, p, states[i] as ChangeState, meId));
-  const each = rows.length > 1 && (said.some((w) => w !== said[0]) || (settings.length > 0 && !deleting));
-  // On its own line a made row says who made it.
-  const rowSaid = rows.map((p, i) => said[i] ?? (states[i] === "made" ? proposalOutcome(t, p, meId).words : null));
+  const settings = rows.filter((p) => !changesText(p));
   const undoable = rows.filter((p) => p.undoable);
   const kinds = new Set(rows.map((p) => p.target.type)).size;
   const rowName = (p: Proposal) =>
@@ -137,7 +117,6 @@ function ChangeBubble({ rows }: { rows: Proposal[] }) {
         ? p.target.name
         : agentName(p.agentId);
   const undoThese = (ids: string[]) => undo.mutate({ undo: ids }, { onError: failed });
-  const state = !each && said[0] ? said[0] : null;
   const seeing = texts.length > 0;
   const undoing = !each && undoable.length > 0;
   const tone = undone ? "muted" : "ink";
@@ -200,7 +179,7 @@ function ChangeBubble({ rows }: { rows: Proposal[] }) {
                     />
                   ) : null}
                 </View>
-                {!hasText(p) && !deleting ? <SettingChange p={p} /> : null}
+                {!changesText(p) && !deleting ? <SettingChange p={p} /> : null}
               </View>
             ))}
           </View>
@@ -247,7 +226,7 @@ function ChangeBubble({ rows }: { rows: Proposal[] }) {
 export function ChangeEnd({ p }: { p: Proposal }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const text = hasText(p);
+  const text = changesText(p);
   return (
     <>
       <SettingChange p={p} />
