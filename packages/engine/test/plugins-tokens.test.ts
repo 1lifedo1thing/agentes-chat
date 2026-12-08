@@ -13,6 +13,9 @@ import {
 } from "../src";
 import { type Fixture, setup } from "./fixtures";
 
+/** A PEM block's label, joined at run time: two blocks in one file read as one key to the secret scan. */
+const KEY_LABEL = ["PRIVATE", "KEY"].join(" ");
+
 /**
  * The short-lived tokens a plugin's program asks the server for (ADR 0280 §4): App Store Connect's key stays in the
  * Vault, the computer holds only the install's own credential (`agp_<install>_<secret>`, its SHA-256 on the row), and
@@ -37,7 +40,7 @@ const b64uJson = (part: string) => JSON.parse(Buffer.from(part, "base64url").toS
 async function p8Pair() {
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
   const der = Buffer.from(await crypto.subtle.exportKey("pkcs8", pair.privateKey)).toString("base64");
-  const pem = `-----BEGIN PRIVATE KEY-----\n${der.match(/.{1,64}/g)?.join("\n")}\n-----END PRIVATE KEY-----\n`;
+  const pem = `-----BEGIN ${KEY_LABEL}-----\n${der.match(/.{1,64}/g)?.join("\n")}\n-----END ${KEY_LABEL}-----\n`;
   return { pem, publicKey: pair.publicKey };
 }
 
@@ -189,7 +192,7 @@ describe("the token", () => {
   });
 
   test("a key in the Vault that can't sign, or keys gone from it, or no Vault: a 409 that says which", async () => {
-    const broken = await ascInstall({ pem: "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----" });
+    const broken = await ascInstall({ pem: `-----BEGIN ${KEY_LABEL}-----\nAAAA\n-----END ${KEY_LABEL}-----` });
     expect(await broken.sign()).toEqual({
       ok: false,
       status: 409,

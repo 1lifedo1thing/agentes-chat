@@ -20,6 +20,9 @@ import {
   type TestServer,
 } from "./harness";
 
+/** A PEM block's label, joined at run time: two blocks in one file read as one key to the secret scan. */
+const KEY_LABEL = ["PRIVATE", "KEY"].join(" ");
+
 /*
  * Plugins' routes (ADR 0280): the store's catalog, installing on one agent (who manages it and "Connect apps"), what
  * the workspace's list shows of an install, removing, X's sign-in coming back, and the short-lived tokens App Store
@@ -272,7 +275,7 @@ const listOf = async (api: Api, agentId?: string) => {
 async function appleKey() {
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
   const der = Buffer.from(await crypto.subtle.exportKey("pkcs8", pair.privateKey)).toString("base64");
-  const pem = `-----BEGIN PRIVATE KEY-----\n${der.match(/.{1,64}/g)?.join("\n")}\n-----END PRIVATE KEY-----\n`;
+  const pem = `-----BEGIN ${KEY_LABEL}-----\n${der.match(/.{1,64}/g)?.join("\n")}\n-----END ${KEY_LABEL}-----\n`;
   return { pem, publicKey: pair.publicKey };
 }
 
@@ -430,7 +433,7 @@ test("values that don't fit are refused with the code the app says, naming the f
   expect(
     await refusal({
       plugin: "app-store-connect",
-      values: { issuerId: ISSUER, keyId: KEY_ID, privateKey: `-----BEGIN PRIVATE KEY-----\n${"A".repeat(5000)}\n` },
+      values: { issuerId: ISSUER, keyId: KEY_ID, privateKey: `-----BEGIN ${KEY_LABEL}-----\n${"A".repeat(5000)}\n` },
     }),
   ).toMatchObject({ status: 400, code: "plugin.file_too_large", params: { field: "privateKey" } });
   expect(

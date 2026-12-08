@@ -37,6 +37,9 @@ import { openItemValue } from "../src/vault/seal";
 import { addMember, type Fixture, setup } from "./fixtures";
 import { pairMachine } from "./machine-fixtures";
 
+/** A PEM block's label, joined at run time: two blocks in one file read as one key to the secret scan. */
+const KEY_LABEL = ["PRIVATE", "KEY"].join(" ");
+
 /**
  * Installing a plugin on one agent (ADR 0280 §3–9): the person's keys go to the Vault shared with that agent alone
  * (or with none, for a key the server signs with), then the server drives the steps on the agent's computer, one
@@ -73,7 +76,7 @@ const SERVICE_ACCOUNT = JSON.stringify({
   type: "service_account",
   project_id: "acme-play",
   client_email: "agents@acme-play.iam.gserviceaccount.com",
-  private_key: "-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----\n",
+  private_key: `-----BEGIN ${KEY_LABEL}-----\nMIIE\n-----END ${KEY_LABEL}-----\n`,
 });
 
 /** A sign-in's status as `loginStatusScript` prints it. */
@@ -87,7 +90,7 @@ const X_PAGE = "Open https://x.com/i/oauth2/authorize?response_type=code&client_
 async function p8Pair() {
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
   const der = Buffer.from(await crypto.subtle.exportKey("pkcs8", pair.privateKey)).toString("base64");
-  const pem = `-----BEGIN PRIVATE KEY-----\n${der.match(/.{1,64}/g)?.join("\n")}\n-----END PRIVATE KEY-----\n`;
+  const pem = `-----BEGIN ${KEY_LABEL}-----\n${der.match(/.{1,64}/g)?.join("\n")}\n-----END ${KEY_LABEL}-----\n`;
   return { pem, publicKey: pair.publicKey };
 }
 

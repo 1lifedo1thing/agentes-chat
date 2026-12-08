@@ -18,6 +18,9 @@ import { openService, openStore, service } from "./catalog";
 import { ADA_ID, ATLAS_ID, CATALOG, createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 
+/** A PEM block's label, joined at run time: two blocks in one file read as one key to the secret scan. */
+const KEY_LABEL = ["PRIVATE", "KEY"].join(" ");
+
 /** A made-up bot token, built at run time so no secret scanner reads it as a token. */
 const BOT_TOKEN = `123456789:${"x".repeat(35)}`;
 
@@ -411,7 +414,7 @@ describe("Settings › Connectors: the Plugins group (ADR 0280)", () => {
 
     await type(field(flow, "ID do emissor"), "00000000-0000-4000-8000-0000000000c1");
     await type(field(flow, "ID da chave"), "   ");
-    const key = "-----BEGIN PRIVATE KEY-----\nAcmeKey0001\n-----END PRIVATE KEY-----\n";
+    const key = `-----BEGIN ${KEY_LABEL}-----\nAcmeKey0001\n-----END ${KEY_LABEL}-----\n`;
     await choose(file, [new File([key], "AuthKey_ACME123456.p8")]);
     await settle(4);
     // The file shows by name and size, to change; a blank ID still holds Connect.
