@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One agent: its face, big, in its aura while at work; what it is doing and for how long; what it waits on you for;
+/// One agent: its face, big, with its aura running round the display's edge while at work; what it is doing and for how long; what it waits on you for;
 /// and talking to it.
 struct AgentView: View {
   @Environment(WatchStore.self) private var store
@@ -19,10 +19,9 @@ struct AgentView: View {
     ScrollView {
       VStack(spacing: 8) {
         AgentFaceView(
-          look: look, size: 72, mode: working ? .run : .idle, seed: seed,
+          look: look, size: 88, mode: working ? .run : .idle, seed: seed,
           formingSince: store.formingSince("agent:\(agentId)")
         )
-        .aura(working, color: look.color, side: 72, phase: seed)
         .padding(.top, 4)
         VStack(spacing: 2) {
           Text(name)
@@ -73,7 +72,10 @@ struct AgentView: View {
       .padding(.horizontal, Brand.edge)
     }
     .containerBackground(for: .navigation) {
-      PixelSky(tones: Palette.glow(look.color), reach: 0.55)
+      ZStack {
+        PixelSky(tones: Palette.glow(look.color), reach: 0.55)
+        if working { EdgeAura(color: look.color, phase: seed) }
+      }
     }
   }
 }

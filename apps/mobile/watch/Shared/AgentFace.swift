@@ -403,6 +403,9 @@ struct AgentFaceView: View {
   var live = true
   var seed: Double = 0
   var formingSince: Date? = nil
+  /// Turned this far to a side (-1...1, right positive) instead of looking around: the faces beside the first page's
+  /// middle one, looking at it.
+  var lean: Double? = nil
 
   @Environment(\.isLuminanceReduced) private var dimmed
   @Environment(\.accessibilityReduceMotion) private var reduced
@@ -415,7 +418,11 @@ struct AgentFaceView: View {
       Canvas { ctx, canvasSize in
         let t = moving ? timeline.date.timeIntervalSinceReferenceDate : 2
         let side = Double(min(canvasSize.width, canvasSize.height))
-        let pose = AgentEngine.pose(mode, t, seed: seed)
+        var pose = AgentEngine.pose(mode, t, seed: seed)
+        if let lean {
+          pose.turn = (lean, pose.turn.1 * 0.5)
+          pose.look = (lean * 0.16, 0)
+        }
         var progress = 1.0
         if let since = formingSince, moving {
           progress = min(1, max(0, timeline.date.timeIntervalSince(since) / Self.formingSeconds))

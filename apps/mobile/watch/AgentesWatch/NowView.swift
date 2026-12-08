@@ -77,6 +77,7 @@ extension WatchSnapshot {
 /// the color of the agent in the middle, and the microphone talks to it.
 private struct HeroPage: View {
   @Environment(WatchStore.self) private var store
+  @State private var mark: StageMark?
   @State private var focus: String? = {
     #if DEBUG
       return Demo.focus
@@ -89,40 +90,45 @@ private struct HeroPage: View {
     let all = store.snapshot.standing
     let current = all.first { $0.id == focus } ?? all.first
     VStack(spacing: 2) {
-      Spacer(minLength: 0)
       if let current {
+        // The balloon's room stays the same whatever it says, so the faces keep their size from one agent to the next.
         ZStack(alignment: .bottom) {
+          // It springs out of the face under it; the one it replaces shrinks back into its point.
           Balloon(standing: current)
             .id(current.id)
             .transition(
               .asymmetric(
-                insertion: .scale(scale: 0.82, anchor: .bottom).combined(with: .opacity),
-                removal: .opacity))
+                insertion: .scale(scale: 0.55, anchor: .bottom).combined(with: .opacity).combined(
+                  with: .offset(y: 6)),
+                removal: .scale(scale: 0.72, anchor: .bottom).combined(with: .opacity)))
         }
+        .frame(maxWidth: .infinity)
+        .frame(height: Balloon.room, alignment: .bottom)
         .padding(.horizontal, Brand.edge)
-        FaceStrip(all: all, current: current.id, focus: $focus)
-        Text(current.name)
-          .font(Brand.name)
-          .foregroundStyle(.white)
+        FaceStrip(all: all, current: current.id, focus: $focus, mark: $mark)
+        Text(store.reachable ? current.name : String(localized: "Can't reach the server"))
+          .font(store.reachable ? Brand.name : Brand.small)
+          .foregroundStyle(store.reachable ? .white : .secondary)
           .lineLimit(1)
           .contentTransition(.opacity)
           .padding(.horizontal, Brand.edge)
       } else {
+        Spacer(minLength: 0)
         Text("No agents yet")
           .font(Brand.name)
           .foregroundStyle(.white)
+        if !store.reachable {
+          Text("Can't reach the server")
+            .font(Brand.small)
+            .foregroundStyle(.secondary)
+        }
+        Spacer(minLength: 0)
       }
-      if !store.reachable {
-        Text("Can't reach the server")
-          .font(Brand.small)
-          .foregroundStyle(.secondary)
-      }
-      Spacer(minLength: 0)
     }
-    .animation(.snappy(duration: 0.3), value: current?.id)
+    .animation(.spring(response: 0.38, dampingFraction: 0.66), value: current?.id)
     .sensoryFeedback(.selection, trigger: current?.id)
     .containerBackground(for: .tabView) {
-      HeroSky(color: current?.look.color)
+      HeroSky(standing: current, mark: mark)
     }
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
@@ -142,17 +148,32 @@ private struct HeroPage: View {
   }
 }
 
-/// The first page's sky: the glow of the agent in the middle, with stars, blending into the next agent's as you swipe.
+/// Where the face in the middle of the first page is (global points) and how big: the light behind it is drawn there.
+struct StageMark: Equatable {
+  var center: CGPoint
+  var side: CGFloat
+}
+
+/// The first page's backdrop: the sky in the color of the agent in the middle, poured in pixel by pixel as you swipe,
+/// with a pixel light behind that agent and stars; on the display's edge, its aura while at work, or a warm light
+/// while it waits on you.
 private struct HeroSky: View {
-  var color: String?
+  var standing: Standing?
+  var mark: StageMark?
 
   var body: some View {
+    let color = standing?.look.color ?? "sky"
+    let waits = standing?.item?.isRequest ?? false
+    let works = !waits && (standing?.working ?? false)
     ZStack {
-      PixelSky(tones: color.map { Palette.glow($0) } ?? Palette.night, reach: 0.55, stars: true)
-        .id(color ?? "")
-        .transition(.opacity)
+      StageSky(color: color, halo: mark?.center, radius: mark?.side ?? 60)
+      if let standing, waits || works {
+        EdgeAura(color: color, phase: AgentEngine.seed(standing.id), running: works)
+          .id(standing.id)
+          .transition(.opacity)
+      }
     }
-    .animation(.easeInOut(duration: 0.45), value: color)
+    .animation(.easeInOut(duration: 0.4), value: standing?.id)
   }
 }
 
@@ -161,6 +182,9 @@ private struct HeroSky: View {
 private struct Balloon: View {
   var standing: Standing
 
+  /// The height kept for it: two lines of words, the line under them and the point.
+  static let room: CGFloat = 74
+
   var body: some View {
     NavigationLink(value: standing.route) {
       VStack(spacing: -1) {
@@ -168,7 +192,7 @@ private struct Balloon: View {
           words
             .font(Brand.line)
             .foregroundStyle(.white)
-            .lineLimit(3)
+            .lineLimit(2)
             .fixedSize(horizontal: false, vertical: true)
           if let item = standing.item {
             ItemState(item: item)
@@ -211,51 +235,81 @@ private struct BalloonTail: Shape {
   }
 }
 
-/// The agents' faces side by side, the one in the middle big and the others shrinking toward the edges; a swipe snaps
-/// the next one to the middle, a tap on a side one brings it there, and a tap on the middle one opens it.
+/// The agents' faces side by side, the one in the middle as big as the room under the balloon allows and the others
+/// half its size toward the edges; a swipe snaps the next one to the middle, a tap on a side one brings it there, and a
+/// tap on the middle one opens it. No ring round them: the aura of the one in the middle is on the display's edge.
 private struct FaceStrip: View {
   @Environment(WatchStore.self) private var store
+  @Environment(\.accessibilityReduceMotion) private var reduced
   var all: [Standing]
   var current: String
   @Binding var focus: String?
+  @Binding var mark: StageMark?
+  /// The one that just came to the middle, smiling for a moment.
+  @State private var greeted: String?
 
   var body: some View {
+    let middle = all.firstIndex { $0.id == current } ?? 0
     GeometryReader { geo in
-      let cell = geo.size.width / 3
-      let side = min(cell - 8, 60)
+      let cell = (geo.size.width * 0.4).rounded()
+      let side = max(36, min(geo.size.height - 8, geo.size.width * 0.44, 96).rounded())
       ScrollView(.horizontal) {
         LazyHStack(spacing: 0) {
-          ForEach(all) { standing in
-            face(standing, side: side)
+          ForEach(Array(all.enumerated()), id: \.element.id) { index, standing in
+            // The ones beside it look at the one in the middle.
+            face(standing, side: side, lean: index < middle ? 0.7 : index > middle ? -0.7 : nil)
               .frame(width: cell, height: geo.size.height)
               .visualEffect { content, proxy in
                 let frame = proxy.frame(in: .scrollView(axis: .horizontal))
                 let width = proxy.bounds(of: .scrollView(axis: .horizontal))?.width ?? frame.width * 3
                 let away = min(1, abs(frame.midX - width / 2) / max(frame.width, 1))
-                return content.scaleEffect(1 - 0.44 * away).opacity(1 - 0.5 * away)
+                return content.scaleEffect(1 - 0.5 * away).opacity(1 - 0.5 * away)
               }
               .id(standing.id)
           }
         }
         .scrollTargetLayout()
       }
-      .contentMargins(.horizontal, cell, for: .scrollContent)
+      .contentMargins(.horizontal, (geo.size.width - cell) / 2, for: .scrollContent)
       .scrollTargetBehavior(.viewAligned)
       .scrollPosition(id: $focus, anchor: .center)
       .scrollIndicators(.hidden)
       .scrollClipDisabled()
+      .onAppear {
+        let frame = geo.frame(in: .global)
+        mark = StageMark(center: CGPoint(x: frame.midX, y: frame.midY), side: side)
+      }
+      .onChange(of: geo.frame(in: .global)) { _, frame in
+        mark = StageMark(center: CGPoint(x: frame.midX, y: frame.midY), side: side)
+      }
     }
-    .frame(height: 74)
+    .onChange(of: current) { _, id in
+      greeted = id
+      Task {
+        try? await Task.sleep(for: .seconds(1.3))
+        if greeted == id { greeted = nil }
+      }
+    }
   }
 
   @ViewBuilder
-  private func face(_ standing: Standing, side: CGFloat) -> some View {
+  private func face(_ standing: Standing, side: CGFloat, lean: Double?) -> some View {
     let seed = AgentEngine.seed(standing.id)
+    let mode: FaceMode =
+      standing.id == greeted ? .glad : standing.working ? .run : standing.item != nil ? .think : .idle
     let drawn = AgentFaceView(
-      look: standing.look, size: side, mode: standing.working ? .run : standing.item != nil ? .think : .idle,
-      seed: seed, formingSince: store.formingSince("hero:\(standing.id)")
+      look: standing.look, size: side, mode: mode, seed: seed,
+      formingSince: store.formingSince("hero:\(standing.id)"), lean: lean
     )
-    .aura(standing.working, color: standing.look.color, side: side, phase: seed)
+    // The one arriving in the middle gives a little hop.
+    .keyframeAnimator(initialValue: 0.0, trigger: current) { content, hop in
+      content.offset(y: standing.id == current && !reduced ? hop : 0)
+    } keyframes: { _ in
+      KeyframeTrack {
+        CubicKeyframe(-10, duration: 0.17)
+        SpringKeyframe(0, duration: 0.45, spring: .bouncy)
+      }
+    }
     if standing.id == current {
       NavigationLink(value: Route.agent(standing.id)) { drawn }
         .buttonStyle(.plain)
@@ -313,8 +367,8 @@ struct ItemRow: View {
     let working = item.kind == "working"
     VStack(alignment: .leading, spacing: 4) {
       HStack(spacing: 8) {
-        AgentFaceView(look: item.look, size: 22, mode: working ? .run : .idle, framed: true, live: working, seed: seed)
-          .aura(working, color: item.look.color, side: 22, phase: seed)
+        AgentFaceView(look: item.look, size: 28, mode: working ? .run : .idle, framed: true, live: working, seed: seed)
+          .aura(working, color: item.look.color, side: 28, phase: seed)
         Text(item.agentName)
           .font(Brand.name)
           .lineLimit(1)
@@ -404,8 +458,8 @@ struct TeamGrid: View {
         ForEach(team) { agent in
           NavigationLink(value: Route.talk(agent.id)) {
             VStack(spacing: 4) {
-              AgentFaceView(look: agent.look, size: 40, framed: true, live: agent.working, seed: AgentEngine.seed(agent.id))
-                .aura(agent.working, color: agent.look.color, side: 40, phase: AgentEngine.seed(agent.id))
+              AgentFaceView(look: agent.look, size: 46, framed: true, live: agent.working, seed: AgentEngine.seed(agent.id))
+                .aura(agent.working, color: agent.look.color, side: 46, phase: AgentEngine.seed(agent.id))
               Text(agent.name)
                 .font(Brand.small)
                 .lineLimit(1)

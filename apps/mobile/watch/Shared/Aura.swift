@@ -70,6 +70,58 @@ struct AuraView: View {
   }
 }
 
+/// The work aura on the display's own edge, where one agent is the whole screen (the first page's agent in the middle,
+/// an agent's page): a soft light in the agent's tones along the screen's rounded border, breathing, with a brighter
+/// light running round it once a lap (the face's aura, `AuraView`, at the size of the watch). Not `running`: the warm
+/// light of a request waiting on you, breathing, with nothing running round. With Reduce Motion or in Always On, the
+/// soft light alone, steady.
+struct EdgeAura: View {
+  var color: String
+  /// Where the light starts in its lap (seconds).
+  var phase: Double = 0
+  var running = true
+
+  @Environment(\.isLuminanceReduced) private var dimmed
+  @Environment(\.accessibilityReduceMotion) private var reduced
+
+  var body: some View {
+    let still = dimmed || reduced
+    let tones = Palette.tones(running ? color : "amber")
+    TimelineView(.animation(minimumInterval: 1.0 / 30, paused: still)) { timeline in
+      let t = timeline.date.timeIntervalSinceReferenceDate
+      let turn = still ? 0 : ((t + phase) / AuraView.lap).truncatingRemainder(dividingBy: 1)
+      let breath =
+        still ? 1 : running ? 0.75 + 0.25 * (0.5 - 0.5 * cos(turn * 2 * .pi)) : 0.55 + 0.45 * (0.5 - 0.5 * cos(t * 2.4))
+      GeometryReader { geo in
+        // The display's corners, near enough: the light is soft, and the display's own edge clips the rest.
+        let shape = RoundedRectangle(cornerRadius: min(geo.size.width, geo.size.height) * 0.24, style: .continuous)
+        let start = 1 - AuraView.tail
+        let comet = AngularGradient(
+          gradient: Gradient(stops: [
+            .init(color: tones[3].color.opacity(0), location: 0),
+            .init(color: tones[3].color.opacity(0), location: start),
+            .init(color: tones[3].color.opacity(0.7 * breath), location: start + AuraView.tail * 0.47),
+            .init(color: tones[4].color.opacity(breath), location: 0.92),
+            .init(color: Color.white.opacity(breath), location: 1),
+          ]),
+          center: .center, angle: .degrees(turn * 360))
+        ZStack {
+          shape
+            .strokeBorder(tones[3].color.opacity((still || !running ? 0.45 : 0.34) * breath), lineWidth: 10)
+            .blur(radius: 8)
+          if !still && running {
+            shape.strokeBorder(comet, lineWidth: 12).blur(radius: 7)
+            shape.strokeBorder(comet, lineWidth: 3).blur(radius: 1)
+          }
+        }
+      }
+    }
+    .ignoresSafeArea()
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+}
+
 extension View {
   /// This face in its aura while `on`.
   func aura(_ on: Bool, color: String, side: CGFloat, phase: Double = 0) -> some View {

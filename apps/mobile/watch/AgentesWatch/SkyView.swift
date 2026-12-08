@@ -43,13 +43,13 @@ struct PixelSky: View {
   }
 }
 
-/// A handful of star pixels that come and go, slowly, in the upper sky.
+/// A handful of star pixels that come and go, slowly, in the upper sky; now and then one falls.
 private struct Stars: View {
   var cell: CGFloat
   var reach: Double
 
   var body: some View {
-    TimelineView(.animation(minimumInterval: 1.0 / 8)) { timeline in
+    TimelineView(.animation(minimumInterval: 1.0 / 20)) { timeline in
       Canvas { ctx, size in
         let t = timeline.date.timeIntervalSinceReferenceDate
         let cols = Int(size.width / cell)
@@ -70,7 +70,112 @@ private struct Stars: View {
             Path(CGRect(x: CGFloat(x) * cell, y: CGFloat(y) * cell, width: size, height: size)),
             with: .color(Palette.star.color.opacity(alpha * 0.85)))
         }
+        // Now and then a shooting star: a short streak of pixels falling across the upper sky.
+        let every = 6.5
+        let run = 0.75
+        let n = (t / every).rounded(.down)
+        let local = t - n * every
+        if local < run {
+          let k = local / run
+          let h = abs(sin(n * 91.7) * 1000).truncatingRemainder(dividingBy: 1)
+          let x0 = Int(Double(cols) * (0.35 + 0.55 * h))
+          let y0 = Int(Double(rows) * 0.15)
+          for j in 0..<6 {
+            let x = x0 - Int(k * 14) + j
+            let y = y0 + Int(k * 7) - j / 2
+            ctx.fill(
+              Path(CGRect(x: CGFloat(x) * cell, y: CGFloat(y) * cell, width: cell, height: cell)),
+              with: .color(Palette.star.color.opacity((1 - Double(j) / 6) * (1 - k) * 0.95)))
+          }
+        }
       }
+    }
+  }
+}
+
+/// The first page's backdrop: the pixel sky in the color of the agent in the middle, a pixel light behind that agent
+/// (`halo`, in global points, as wide as `radius`, breathing), and stars. When the agent changes, its color pours down
+/// the sky pixel by pixel, top first, in the dither's order. Still in Always On and with Reduce Motion.
+struct StageSky: View {
+  var color: String
+  var halo: CGPoint?
+  var radius: CGFloat
+
+  @State private var from: String?
+  @State private var since = Date.distantPast
+  @Environment(\.isLuminanceReduced) private var dimmed
+  @Environment(\.accessibilityReduceMotion) private var reduced
+
+  /// A light sky: it reaches less far down than a page's, and its top is the agent's own deep tone, not the lighter mix.
+  static let reach = 0.42
+  static let pour = 0.55
+
+  var body: some View {
+    let still = dimmed || reduced
+    ZStack {
+      GeometryReader { geo in
+        let origin = geo.frame(in: .global).origin
+        TimelineView(.animation(minimumInterval: 1.0 / 24, paused: still)) { timeline in
+          Canvas { ctx, size in
+            let k = still ? 1 : min(1, max(0, timeline.date.timeIntervalSince(since) / Self.pour))
+            let breath = still ? 0 : sin(timeline.date.timeIntervalSinceReferenceDate * 1.3)
+            let center = halo.map { CGPoint(x: $0.x - origin.x, y: $0.y - origin.y) }
+            Self.draw(
+              ctx, size: size, from: k < 1 ? from : nil, to: color, k: 1 - pow(1 - k, 3), halo: center,
+              radius: radius * (0.92 + 0.04 * breath))
+          }
+        }
+      }
+      if !dimmed { Stars(cell: 4, reach: 0.5) }
+    }
+    .background(Color.black)
+    .opacity(dimmed ? 0.45 : 1)
+    .ignoresSafeArea()
+    .accessibilityHidden(true)
+    .onChange(of: color) { old, _ in
+      from = old
+      since = .now
+    }
+  }
+
+  private static func draw(
+    _ ctx: GraphicsContext, size: CGSize, from: String?, to: String, k: Double, halo: CGPoint?, radius: CGFloat
+  ) {
+    let cell: CGFloat = 4
+    let cols = Int(ceil(size.width / cell))
+    let rows = Int(ceil(size.height / cell))
+    let next = Palette.glow(to)
+    let last = from.map { Palette.glow($0) } ?? next
+    let top = Double(next.count - 2)
+    var runs = Array(repeating: Path(), count: next.count * 2)
+    for y in 0..<rows {
+      let v = (Double(y) + 0.5) / Double(rows)
+      let f = max(0, 1 - v / reach)
+      let sk = pow(f, 1.35) * top
+      let lo = floor(sk)
+      for x in 0..<cols {
+        let d = Dither.at(x, y)
+        var i = min(Int(top), Int(sk - lo > d ? lo + 1 : lo))
+        if let halo {
+          let dx = Double((CGFloat(x) + 0.5) * cell - halo.x)
+          let dy = Double(((CGFloat(y) + 0.5) * cell - halo.y) * 1.1)
+          let hf = max(0, 1 - (dx * dx + dy * dy).squareRoot() / Double(radius))
+          if hf > 0 {
+            let hk = pow(hf, 1.4) * 2.3
+            let hlo = floor(hk)
+            i = max(i, min(3, Int(hk - hlo > d ? hlo + 1 : hlo)))
+          }
+        }
+        if i == 0 { continue }
+        // The new color reaches a pixel once the pour passes it: top rows first, in the dither's order.
+        let poured = k * 1.05 > d * 0.45 + v * 0.55
+        runs[poured ? i : i + next.count].addRect(
+          CGRect(x: CGFloat(x) * cell, y: CGFloat(y) * cell, width: cell, height: cell))
+      }
+    }
+    for i in 1...Int(top) {
+      ctx.fill(runs[i], with: .color(next[i].color))
+      ctx.fill(runs[i + next.count], with: .color(last[i].color))
     }
   }
 }

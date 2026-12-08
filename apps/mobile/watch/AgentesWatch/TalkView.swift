@@ -16,7 +16,7 @@ struct TalkView: View {
         VStack(alignment: .leading, spacing: 10) {
           if talk.phase == .idle {
             VStack(spacing: 8) {
-              AgentFaceView(look: look, size: 56, seed: AgentEngine.seed(agentId))
+              AgentFaceView(look: look, size: 68, seed: AgentEngine.seed(agentId))
               Text(agent.map { name -> LocalizedStringKey in "Say something to \(name.name)" } ?? "Say something")
                 .font(Brand.line)
                 .foregroundStyle(.secondary)
