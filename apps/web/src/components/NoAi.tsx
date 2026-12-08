@@ -503,9 +503,9 @@ export function FailedRunFix({
   if (fix === "useKey" && connect) {
     const open = brainOf(agentId, "key") ?? (() => connect.open({ agentId, intent: "api_key" }));
     return className ? (
-      <button type="button" className={className} onClick={open}>
+      <Button variant="link" className={className} onClick={open}>
         {t("noAi.rightHand.useKey")}
-      </button>
+      </Button>
     ) : (
       <Button size="sm" onClick={open}>
         {t("noAi.rightHand.useKey")}
