@@ -179,8 +179,9 @@ gone stale or asking a person was a request card: a "Proposes a change" title, t
 the new text's first line with its raw "##", and a time of its own beside the message's. One change looked like two
 different things depending on where it stood.
 
-**The rule.** Every change in a conversation (`ChangeInChat`, `apps/web/src/components/ChangeLine.tsx`) is one bubble
-of the agent's, with no title, mark or face, whatever state it is in:
+**The rule.** Every change in a conversation is one bubble of the agent's, with no title, mark or face, whatever state
+it is in, on the web (`ChangeInChat`, `apps/web/src/components/ChangeLine.tsx`) and on the phone (`ChangeInChat`,
+`apps/mobile/src/features/agents/InstructionProposalCard.tsx`):
 
 - One sentence in the agent's voice (`changeSentence`, `packages/client/src/lib/proposals.ts`): "Fixed the skill
   **x**" when it was made, "Proposed fixing the skill **x**" while it waits or after it was left out, "Should I fix the
@@ -189,7 +190,12 @@ of the agent's, with no title, mark or face, whatever state it is in:
   new value; the apps turned on and off.
 - One quiet line: the real button first when it asks ("Make the change", "Delete"), then how it stands ("Reviewing…",
   "Waiting for an admin", "Left out: why", "Stale: the text changed first", "Undone by you"), then "See the change" and
-  Undo. Its state is one of `changeState`.
+  Undo. Its state is one of `changeState`. The button is a request's, as every agent asking a person: in the asking
+  agent's deep tone (`ButtonTint` on the web, `Button size="ask"` with `useAskTint` on the phone).
 - Several agents changed at once are said once ("of **Atlas** and **Ada**"). A line per agent ("Atlas · Applied by Ada
   · Undo") appears only when their outcomes differ, or when each changes a setting of its own. A question stays its own
   bubble, apart from what is already settled.
+- It has the shape of the bubble above it, never one of its own. On the web every card under someone else's words in
+  bubbles (a request, a receipt, a change) takes the bubble's 18px on every corner, where it joined the bubble at the
+  top and cut the corner under it (`over-pages.css`); on the phone it is the conversation's one shape
+  (`MESSAGE_CARD_CORNERS`), as every bubble and card there.

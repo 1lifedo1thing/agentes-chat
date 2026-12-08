@@ -103,7 +103,7 @@
   display: none;
 }
 /* The button stands clear of the words over it. */
-.ag-chg__foot:has(> .ac-btn--primary, > .ac-btn--danger) {
+.ag-chg__foot:has(> .ac-btn--primary) {
   margin-top: var(--space-3);
 }
 .ag-chg__state {
