@@ -382,6 +382,8 @@ export const AGENT_BROWSER_PROFILE = ".agentes/browser";
 /** Whether a path (either separator) is an agent browser's profile or inside one, whoever's folder it is in. */
 export const inBrowserProfile = (p: string) => /(^|[\\/])\.agentes[\\/]browser([\\/]|$)/i.test(p);
 
+/** Plugins (ADR 0280): their sessions and keys, and the programs' own stores (WhatsApp's link, X's tokens). */
+const PLUGIN_DIRS = [".agentes-plugins", ".local/state/wacli", ".wacli", ".xurl", ".asc", ".gplay"] as const;
 /**
  * Folders that hold keys and tokens, anywhere (the runner's own home and its agents' workers' too): nothing
  * under them is read. One list for the server's checks (`SECRET_PATH`) and Claude Code's own rules
@@ -404,13 +406,7 @@ const SECRET_DIRS = [
   SYSTEM_RUNNER_HOME.slice(1),
   ".config/gh",
   ".config/gcloud",
-  // Plugins (ADR 0280): their sessions and keys, and the programs' own stores (WhatsApp's link, X's tokens).
-  ".agentes-plugins",
-  ".local/state/wacli",
-  ".wacli",
-  ".xurl",
-  ".asc",
-  ".gplay",
+  ...PLUGIN_DIRS,
 ] as const;
 /**
  * Files that hold tokens, anywhere (a project's `.npmrc` or service account too; Claude Code's own sign-in;
@@ -1314,6 +1310,7 @@ export const SECRET_BASH_DENY_RULES: readonly string[] = [
   ".netrc",
   ".pgpass",
   "Library/Keychains",
+  ...PLUGIN_DIRS,
 ]
   .flatMap((p) => [`Bash(*~/${p}*)`, `Bash(*/${p}/*)`])
   .concat(HOME_SECRETS.map((p) => `Bash(*~/${p}*)`))

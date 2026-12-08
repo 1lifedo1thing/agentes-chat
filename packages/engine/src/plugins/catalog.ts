@@ -23,7 +23,7 @@ export interface PluginBuild {
 }
 
 export interface PluginProgram {
-  /** Its command, as the agent types it: also its file in `~/.local/bin`. */
+  /** Its command, as the agent types it: also its file in `~/.local/share/agentes-plugins/bin`. */
   name: string;
   version: string;
   /** Where it comes from, for people and the ADR. */

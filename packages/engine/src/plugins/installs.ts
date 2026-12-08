@@ -238,6 +238,13 @@ const resumable = (row: Row, now: Date) =>
   !row.detail.expired &&
   !(row.status === "waiting" && row.step === "ask" && now.getTime() - row.updatedAt.getTime() < ASK_EVERY_MS);
 
+/**
+ * An install in place or under way, whether a replica drives it now or not: only a failed or broken one, or one whose
+ * code or sign-in page ran out, is installed again.
+ */
+const inPlace = (row: Row) =>
+  row.status === "ready" || row.status === "installing" || (row.status === "waiting" && !row.detail.expired);
+
 // ── Installing ───────────────────────────────────────────────────
 
 export interface PluginInstallInput {
@@ -316,7 +323,7 @@ export async function installPlugin(
     .select()
     .from(agentPlugins)
     .where(and(eq(agentPlugins.agentId, agent.id), eq(agentPlugins.plugin, recipe.id)));
-  if (existing && (existing.status === "ready" || resumable(existing, nowOf(deps)))) {
+  if (existing && inPlace(existing)) {
     throw new ConflictError("This agent already has this plugin", "plugin.installed");
   }
 
@@ -583,16 +590,24 @@ async function claim(deps: PluginDeps, id: string): Promise<Row | null> {
   return row ?? null;
 }
 
-/** Changes an install (and renews its lease, so a long wait keeps it), telling the apps. */
+/**
+ * Changes an install still under way (and renews its lease, so a long wait keeps it), telling the apps. One that
+ * someone ended meanwhile (a sign-in refused on the service's page, Remove) stays as they left it: the install as it is
+ * now comes back, so whoever drives it stops there.
+ */
 async function save(deps: PluginDeps, row: Row, patch: Partial<typeof agentPlugins.$inferInsert>): Promise<Row> {
   const now = nowOf(deps);
   const [next] = await deps.db
     .update(agentPlugins)
     .set({ ...patch, updatedAt: now, leaseUntil: new Date(now.getTime() + LEASE_MS) })
-    .where(eq(agentPlugins.id, row.id))
+    .where(and(eq(agentPlugins.id, row.id), inArray(agentPlugins.status, ["installing", "waiting"])))
     .returning();
+  if (!next) {
+    const [current] = await deps.db.select().from(agentPlugins).where(eq(agentPlugins.id, row.id));
+    return current ?? { ...row, status: "failed" };
+  }
   await publishPluginsChanged(deps.pubsub, row.orgId);
-  return next ?? row;
+  return next;
 }
 
 async function fail(deps: PluginDeps, row: Row, error: string, said?: string): Promise<Row> {

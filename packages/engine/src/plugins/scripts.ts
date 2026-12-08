@@ -141,7 +141,8 @@ export function loginStatusScript(plugin: PluginId, seen: number, waitSeconds: n
 /** Reads `loginStatusScript`'s answer. */
 export function loginStatusOf(stdout: string): { size: number; exit: number | null; out: string; none: boolean } {
   if (markerOf(stdout)?.word === "none") return { size: 0, exit: null, out: "", none: true };
-  const size = Number(/^SIZE (\d+)/m.exec(stdout)?.[1] ?? 0);
+  // macOS's `wc -c` pads its count with spaces (`SIZE        42`): read as 0, every long-poll would return at once.
+  const size = Number(/^SIZE +(\d+)/m.exec(stdout)?.[1] ?? 0);
   const exitText = /^EXIT ?(\d*)/m.exec(stdout)?.[1] ?? "";
   const at = stdout.indexOf("\n---\n");
   const out = at === -1 ? "" : stdout.slice(at + 5).replace(new RegExp(`\\n?${MARK} status\\s*$`), "");
