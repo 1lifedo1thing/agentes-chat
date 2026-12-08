@@ -254,29 +254,40 @@ same pull request: the check's log names the story and the error.
 
 Once a review site is set (below), a pull request that touches the shared components (`packages/ui/src`,
 `packages/tokens`) and changes a picture waits for a maintainer: its status `Pictures` says "Waiting for a person." and
-stays pending until the answer, minutes or days later. GitHub would let you merge before that: wait for the answer. It
-turns the status and merges nothing, so never leave such a pull request waiting with nobody watching. Whether you are
-a person or an agent, keep this running in the background:
+stays pending until the answer, minutes or days later. One that did not opt in (above) has only `Pictures (from main)`,
+with the same words: read it as `Pictures` below. GitHub would let you merge before the answer: wait for it. It turns
+the status and merges nothing, so never leave such a pull request waiting with nobody watching. Whether you are a
+person or an agent, keep this running in the background:
 
 ```
 gh pr checks <number> --watch --fail-fast --interval 60
 ```
 
-- It ends green (exit code 0) with a line named `Pictures`: the pictures are accepted and the other checks passed. Take
-  main in if it moved, watch the new commit's checks the same way, and merge. The answer holds for exactly those
-  pictures: a commit that changes one of them asks again.
-- It ends green with no such line: not done yet. The status comes a minute or two after the Catalog check ends, later
-  when GitHub is busy: start it again. No Catalog check either: the pull request conflicts with main, and GitHub starts
-  no workflow on it until you take main in and push.
+When it ends, read the line named exactly `Pictures` and what it says (`Pictures (1 of 4)` and the like are the
+Catalog's own jobs):
+
+- It ends green (exit code 0) and `Pictures` says "Accepted by a maintainer." or "No picture changed": the other checks
+  passed too. Take main in if it moved, watch the new commit's checks the same way, and merge. The answer holds for
+  exactly those pictures: a commit that changes one of them asks again.
+- It ends green and `Pictures` says "… changed in the shared components": the review site never got this run, so
+  nobody will answer it. Re-run the pull request's Catalog run (`gh run rerun <run id>`, the number after `/runs/` in
+  the Catalog check's link) or push, and watch again. If it says so again, tell a maintainer.
+- It ends green with no `Pictures` line: not done yet. The status comes a minute or two after the Catalog check ends,
+  later when GitHub is busy: start it again a few minutes later. Still none ten minutes after the Catalog check ended:
+  the run that writes it was skipped or failed, so re-run the Catalog run as above, or tell a maintainer. No Catalog
+  check either: the pull request conflicts with main, and GitHub starts no workflow on it until you take main in and
+  push.
 - It ends red (exit code 1) and `Pictures` failed, "Sent back with a note.": read the note on the page the check links
-  to, fix it, push, and start it again. Another check that failed is yours to fix as always.
+  to (if that page asks you to sign in, ask a maintainer for the note), fix it, push, and start it again. Another check
+  that failed is yours to fix as always.
 - It ends on an error message: a call to GitHub failed, or the newest commit has no check yet, right after a push. Start
   it again.
 
 It ends when nothing on the newest commit is pending any more, commit statuses included, or when one check failed
 (`--fail-fast`: without it a red test is told only after the person's answer). A comment does not end it, nor does a
-push: each look reads the newest commit. `--interval 60` looks once a minute: every 10 seconds, the default, takes 360
-of the 5,000 calls an hour that everything signed in as you shares.
+push, unless a look comes before the new commit has a check (the error above): each look reads the newest commit.
+`--interval 60` looks once a minute: every 10 seconds, the default, takes 360 of the 5,000 calls an hour that
+everything signed in as you shares. Outside a terminal it prints every line at each look: read the end of its output.
 
 ## Pictures stay private
 
