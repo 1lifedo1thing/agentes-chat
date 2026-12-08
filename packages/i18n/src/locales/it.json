@@ -14489,6 +14489,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "nessun canale",
+    "sentIn": "{{name}} in <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "Chiudi le versioni",
     "download": "Scarica",
     "downloadCsv": "Scarica CSV",
     "downloadPdf": "Scarica PDF",
@@ -17640,6 +17643,16 @@
         "pdf_one": "{{count}} commento sul PDF",
         "pdf_many": "{{count}} commenti sul PDF",
         "pdf_other": "{{count}} commenti sul PDF"
+      },
+      "empty": {
+        "title": "Ancora nessun commento",
+        "text": "Commenta il file o chiama un agente con @.",
+        "ask": {
+          "image": "Commenta l'immagine o chiama {{names}} con @ per rivederla.",
+          "video": "Commenta il video o chiama {{names}} con @ per rivederlo.",
+          "pdf": "Commenta il PDF o chiama {{names}} con @ per rivederlo."
+        },
+        "another": "un altro agente"
       },
       "write": {
         "image": "Scrivi sull'immagine…",

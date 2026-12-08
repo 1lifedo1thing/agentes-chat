@@ -33964,6 +33964,15 @@
   "artifacts.noChannel": {
     "value": "no channel"
   },
+  "artifacts.sentIn": {
+    "value": "{{name}} in <where>{{where}}</where>"
+  },
+  "artifacts.versionShort": {
+    "value": "v{{version}}"
+  },
+  "artifacts.closeVersions": {
+    "value": "Close versions"
+  },
   "artifacts.download": {
     "value": "Download"
   },
@@ -41761,6 +41770,24 @@
       "one": "{{count}} comment on the PDF",
       "other": "{{count}} comments on the PDF"
     }
+  },
+  "files.comments.empty.title": {
+    "value": "No comments yet"
+  },
+  "files.comments.empty.text": {
+    "value": "Comment on the file or call an agent with @."
+  },
+  "files.comments.empty.ask.image": {
+    "value": "Comment on the image or call {{names}} with @ to review it."
+  },
+  "files.comments.empty.ask.video": {
+    "value": "Comment on the video or call {{names}} with @ to review it."
+  },
+  "files.comments.empty.ask.pdf": {
+    "value": "Comment on the PDF or call {{names}} with @ to review it."
+  },
+  "files.comments.empty.another": {
+    "value": "another agent"
   },
   "files.comments.write.image": {
     "value": "Write about the image…"

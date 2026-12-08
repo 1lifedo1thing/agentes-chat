@@ -13434,6 +13434,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "无频道",
+    "sentIn": "{{name}} 发在 <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "关闭版本",
     "download": "下载",
     "downloadCsv": "下载 CSV",
     "downloadPdf": "下载 PDF",
@@ -16457,6 +16460,16 @@
         "image_other": "图片上有 {{count}} 条评论",
         "video_other": "视频中有 {{count}} 条评论",
         "pdf_other": "PDF 中有 {{count}} 条评论"
+      },
+      "empty": {
+        "title": "还没有评论",
+        "text": "评论这个文件，或用 @ 叫一个智能体。",
+        "ask": {
+          "image": "在图片上评论，或用 @ 叫 {{names}} 来看看。",
+          "video": "在视频上评论，或用 @ 叫 {{names}} 来看看。",
+          "pdf": "在 PDF 上评论，或用 @ 叫 {{names}} 来看看。"
+        },
+        "another": "其他智能体"
       },
       "write": {
         "image": "聊聊这张图片…",

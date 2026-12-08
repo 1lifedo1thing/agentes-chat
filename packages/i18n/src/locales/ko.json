@@ -13355,6 +13355,9 @@
     "subtitle": "{{kind}} · {{name}} · {{where}} · {{when}}",
     "subtitleSize": "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     "noChannel": "채널 없음",
+    "sentIn": "{{name}} · <where>{{where}}</where>",
+    "versionShort": "v{{version}}",
+    "closeVersions": "버전 닫기",
     "download": "다운로드",
     "downloadCsv": "CSV 다운로드",
     "downloadPdf": "PDF 다운로드",
@@ -16382,6 +16385,16 @@
         "image_other": "이미지 댓글 {{count}}개",
         "video_other": "동영상 댓글 {{count}}개",
         "pdf_other": "PDF 댓글 {{count}}개"
+      },
+      "empty": {
+        "title": "아직 댓글이 없습니다",
+        "text": "파일에 댓글을 남기거나 @로 에이전트를 부르세요.",
+        "ask": {
+          "image": "이미지에 댓글을 남기거나, @로 불러 검토를 맡기세요: {{names}}.",
+          "video": "동영상에 댓글을 남기거나, @로 불러 검토를 맡기세요: {{names}}.",
+          "pdf": "PDF에 댓글을 남기거나, @로 불러 검토를 맡기세요: {{names}}."
+        },
+        "another": "다른 에이전트"
       },
       "write": {
         "image": "이미지에 대해 쓰기…",
