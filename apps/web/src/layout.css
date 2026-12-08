@@ -5953,12 +5953,11 @@ html:not([data-pointer]) .tr-ok:focus-visible {
   content-visibility: visible;
 }
 /*
- * With scroll anchoring, the first thing on screen keeps the person's place, so it must never move by itself. Not a
- * day's divider: it goes to the top of its day when older messages of that day land above it. Not a row never drawn
- * (`markDrawn`, chat/anchor.ts): it stands at the placeholder's height, and once drawn grows down over what is read.
+ * With scroll anchoring, the first row on screen keeps the person's place, so it must never move by itself: not a row
+ * skipped and never drawn (`markDrawn`, chat/anchor.ts), which stands at the placeholder's height and, once drawn,
+ * grows down over what is read. A row never skipped (below) is always at its height: `:where` lets that rule win.
  */
-.channel__messages > .ac-divider,
-.channel__messages[data-anchor-drawn] .ac-msg:not([data-sized]) {
+:where(.channel__messages[data-anchor-drawn]) .ac-msg:not([data-sized]) {
   overflow-anchor: none;
 }
 /* A shift held back while a touch scroll runs (`listMover`, chat/anchor.ts): writing scrollTop would stop it. */
@@ -5969,12 +5968,15 @@ html:not([data-pointer]) .tr-ok:focus-visible {
  * The newest rows are never skipped either (the last three): a row that just came in starts skipped, at the 56px
  * placeholder, until the next frame finds it on screen. The glide down to a message I sent reads the list's end in
  * that state, stops short of the row's real height (a bubble and its time: ~72px), and the end is caught up with a
- * jump once the glide is over: the whole list moved up a few pixels after every send.
+ * jump once the glide is over: the whole list moved up a few pixels after every send. Never skipped, these rows may
+ * keep the person's place though `markDrawn` never marks them (above): reading just above the end on a phone, the last
+ * three can fill the screen, and with no anchor on screen whatever grows above would push the conversation down.
  */
 .channel__messages .ac-msg:is(:hover, :focus-within, .ac-msg--streaming),
 .channel__messages .ac-msg:has(.ac-msg__actions[data-open="true"], [aria-expanded="true"]),
 .channel__messages > .ac-msg:nth-last-of-type(-n + 3) {
   content-visibility: visible;
+  overflow-anchor: auto;
 }
 
 /* ── Design system 2026-10 in the app (docs/design/refresh-2026-10.md) ── */

@@ -36,8 +36,8 @@ export const anchorsScroll = () =>
  * Scroll anchoring keeps the first row on screen where it is. A row the browser never drew stands at its placeholder's
  * height (layout.css) and, once drawn, grows down from its top: as the anchor, it pushes what the person reads down by
  * as much. A list moved by hand brings such rows on screen: an older page landing at its very top, where Chromium
- * doesn't anchor. Marks each row once drawn (`data-sized`), and the list (`data-anchor-drawn`) anchors on those alone;
- * a browser that never says which rows it drew, on any row. Returns the cleanup.
+ * doesn't anchor. Marks each row once drawn (`data-sized`), and the list (`data-anchor-drawn`) never anchors on a row
+ * skipped and not drawn since; a browser that never says which rows it drew, on any row. Returns the cleanup.
  */
 export function markDrawn(list: HTMLElement) {
   if (typeof ContentVisibilityAutoStateChangeEvent === "undefined") return undefined;

@@ -1901,7 +1901,8 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
     opacity: 0;
   }
 }
-/* Day divider */
+/* Day divider. Never the scroll anchor: a list moves it to the top of its day when older messages of that day land
+   above it, and the person's place would move along with it. */
 .ac-divider {
   display: flex;
   align-items: center;
@@ -1910,6 +1911,7 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
   color: var(--ink-muted);
   font-size: 12px;
   font-weight: 600;
+  overflow-anchor: none;
 }
 .ac-divider::before,
 .ac-divider::after {
