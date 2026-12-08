@@ -259,7 +259,8 @@ export function Notice({
   className,
 }: {
   tone?: "neutral" | "warn" | "danger";
-  icon: IconName;
+  /** None where a sign beside the notice says its state already (a status pill). */
+  icon?: IconName;
   title?: ReactNode;
   /** One button, or a group of them in an `.ac-acts`. */
   action?: ReactNode;
@@ -271,8 +272,8 @@ export function Notice({
       role={tone === "danger" ? "alert" : "status"}
       className={cx("ac-notice ac-actline", tone !== "neutral" && `ac-notice--${tone}`, className)}
     >
-      <p className="ac-notice__text ac-iconline">
-        <Icon name={icon} size={16} />
+      <p className={cx("ac-notice__text", icon && "ac-iconline")}>
+        {icon && <Icon name={icon} size={16} />}
         <span>
           {title && <b>{title}</b>}
           {title && children ? " " : null}

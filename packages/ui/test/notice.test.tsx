@@ -59,3 +59,38 @@ test("two ways out stay one group after the words", () => {
     "Use another account",
   ]);
 });
+
+test("the one way out a group holds is that group's only child, the button a phone gives the notice's width", () => {
+  const { container } = render(
+    <Notice
+      icon="alert"
+      title="João's AI account is on hold."
+      action={
+        <span className="ac-acts">
+          {false}
+          <Button size="sm">Use another account</Button>
+        </span>
+      }
+    />,
+  );
+  const [, group] = [...line(container).children];
+  expect(group?.matches("span.ac-acts")).toBe(true);
+  expect(group?.children.length).toBe(1);
+  expect(group?.firstElementChild?.matches("button.ac-btn:only-child:not(.ac-btn--ghost)")).toBe(true);
+});
+
+test("with no icon the words lead alone, so the action under them starts at their edge", () => {
+  const { container } = render(
+    <Notice tone="warn" action={<Button size="sm">Show me how</Button>}>
+      Developer Mode is off.
+    </Notice>,
+  );
+  const notice = line(container);
+  expect(notice.classList.contains("ac-notice--warn")).toBe(true);
+  const [words, action] = [...notice.children];
+  expect(words?.matches("p.ac-notice__text")).toBe(true);
+  expect(words?.classList.contains("ac-iconline")).toBe(false);
+  expect(words?.querySelector("svg")).toBeNull();
+  expect(words?.textContent).toBe("Developer Mode is off.");
+  expect(action?.matches("button.ac-btn")).toBe(true);
+});

@@ -83,3 +83,54 @@ export const TwoActions: Story = {
 
 /** For someone who can't act on it: the words alone. */
 export const NoAction: Story = { name: "No action" };
+
+/** The one way out of two this person has (the other is the account owner's): as wide as the notice on a phone. */
+export const OneOfTwoActions: Story = {
+  name: "One of two actions",
+  args: {
+    icon: "alert",
+    title: "João's AI account is on hold.",
+    action: (
+      <span className="ac-acts">
+        <Button size="sm" onClick={fn()}>
+          Use another account
+        </Button>
+      </span>
+    ),
+  },
+};
+
+/** Two ways out wider than a phone's notice: the second goes under the first, never past the notice's edge. */
+export const TwoLongActions: Story = {
+  name: "Two long actions",
+  args: {
+    icon: "alert",
+    title: "Claude put walter@example.com on hold.",
+    action: (
+      <span className="ac-acts">
+        <Button size="sm" onClick={fn()}>
+          Appeal to the provider
+        </Button>
+        <Button size="sm" onClick={fn()}>
+          Choose another account for Ada
+        </Button>
+      </span>
+    ),
+  },
+};
+
+/** A pill beside it says the state already: no icon, the action from the words' edge. */
+export const NoIcon: Story = {
+  name: "No icon",
+  args: {
+    tone: "warn",
+    icon: undefined,
+    title: undefined,
+    children: "Developer Mode is off on Sam's iPhone 16.",
+    action: (
+      <Button size="sm" onClick={fn()}>
+        Show me how
+      </Button>
+    ),
+  },
+};

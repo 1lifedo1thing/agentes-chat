@@ -2230,8 +2230,8 @@
     },
     /**
      * On a phone a notice's action (the kit's `Notice`) goes under its words, never beside them where it squeezes them
-     * into a column, and its lone plated button takes 90% or more of the notice's width inside its padding. A ghost
-     * keeps its own width. Phone widths only (`PHONE_ONLY` in check.ts).
+     * into a column, and its lone plated button takes 90% or more of the notice's width inside its padding, the one a
+     * group of actions holds too. A ghost keeps its own width. Phone widths only (`PHONE_ONLY` in check.ts).
      */
     noticeact(out) {
       if (innerWidth >= 640) return;
@@ -2241,11 +2241,12 @@
         if (!text || !acts.length) continue;
         const under = text.getBoundingClientRect().bottom - 1;
         const beside = acts.find((a) => a.getBoundingClientRect().top < under);
-        const [only] = acts;
+        const lone = acts.length === 1 && acts[0].matches(".ac-acts") ? flow(acts[0]) : acts;
+        const only = lone.length === 1 && lone[0].matches(".ac-btn:not(.ac-btn--ghost)") ? lone[0] : null;
         const s = style(box);
         const inside = box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
-        const share = only.getBoundingClientRect().width / inside;
-        const narrow = acts.length === 1 && only.matches(".ac-btn:not(.ac-btn--ghost)") && share < 0.9;
+        const share = only ? only.getBoundingClientRect().width / inside : 1;
+        const narrow = share < 0.9;
         if (beside || narrow)
           out.push({
             rule: "noticeact",

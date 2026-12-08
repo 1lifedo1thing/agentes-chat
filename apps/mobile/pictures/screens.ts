@@ -1,5 +1,13 @@
 import { ADA_ID, ENG_ID } from "../../web/test/fake-api";
-import { DESIGN_ID, DM_ADA_ID, EMPTY_FOLDER_ID, FIRST_FILE_ID, QUESTION_ID, REPORTS_FOLDER_ID } from "./worlds";
+import {
+  DESIGN_ID,
+  DM_ADA_ID,
+  EMPTY_FOLDER_ID,
+  FAILED_SESSION_ID,
+  FIRST_FILE_ID,
+  QUESTION_ID,
+  REPORTS_FOLDER_ID,
+} from "./worlds";
 
 /**
  * The phone pictures' shots (.github/workflows/phone.yml, scripts/catalog/phone.ts), in the order they are taken. Add a
@@ -262,6 +270,30 @@ export const SHOTS: Shot[] = [
     world: "working",
     route: "(app)/(main,sheet)/(tabs)/agents/index.tsx",
     path: "/agents",
+  },
+  {
+    area: "Chat",
+    screen: "Conversation",
+    state: "No AI yet",
+    world: "failures",
+    route: "(app)/(main,sheet)/chat/[channelId].tsx",
+    path: `/chat/${ENG_ID}`,
+  },
+  {
+    area: "Chat",
+    screen: "Conversation",
+    state: "DM with no AI, no way out",
+    world: "failures",
+    route: "(app)/(main,sheet)/chat/[channelId].tsx",
+    path: `/chat/${DM_ADA_ID}`,
+  },
+  {
+    area: "Files",
+    screen: "Code session",
+    state: "Worktree failed",
+    world: "failures",
+    route: "(app)/(main,sheet)/coding/[sessionId]/index.tsx",
+    path: `/coding/${FAILED_SESSION_ID}`,
   },
   {
     area: "Onboarding",

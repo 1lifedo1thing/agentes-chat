@@ -143,7 +143,7 @@ describe("nothing dark stands on or beside the glass", () => {
     );
     const lines = {
       "features/chat/QuoteLine.tsx": "<View style={[styles.bar, ANDROID && styles.barTall, linePlate(c, glass)]}>",
-      "ui/Notice.tsx": "style={[styles.notice, beside ? styles.besideEnd : null, linePlate(colors, glass)]}",
+      "ui/Notice.tsx": "danger ? { backgroundColor: withAlpha(colors.danger, 0.09) } : linePlate(colors, glass),",
     };
     for (const [file, plate] of Object.entries(lines)) {
       const line = src(file);

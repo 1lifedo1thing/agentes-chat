@@ -1,27 +1,34 @@
 import type { ReactNode } from "react";
-import { StyleSheet, View } from "react-native";
+import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { FadeInDown, FadeOut } from "react-native-reanimated";
 import { ACT_LINE } from "./ActLine";
 import { BUTTON_SIZES, Button } from "./Button";
 import { linePlate, useFieldGlass } from "./Composer";
 import { Icon, type IconName } from "./Icon";
 import { LineIcon } from "./LineIcon";
+import { withAlpha } from "./palette";
 import { useWide } from "./TwoPane";
 import { useReducedMotion, useTheme } from "./theme";
 
 /**
- * A notice and its way out above the box (an agent with no AI and Connect, agents paused on their budget and Raise
- * budget), as the web kit's `Notice`: its icon on the words' first line. On a phone the action goes under the words, as
- * wide as the notice. On a wide screen it sits beside them while they fit on one line (`ACT_LINE`), the icon and their
- * first line on the button's middle. With no plate of its own on iOS 26's glass (`linePlate`).
+ * A notice and its way out (an agent with no AI and Connect above the box, a session that failed and Try again), as
+ * the web kit's `Notice`: its icon on the words' first line. On a phone the action goes under the words, as wide as
+ * the notice. On a wide screen it sits beside them while they fit on one line (`ACT_LINE`), the icon and their first
+ * line on the button's middle. A quiet one has no plate of its own on iOS 26's glass (`linePlate`); a failure keeps
+ * its tint there.
  */
 export function Notice({
+  tone = "neutral",
   icon,
   action,
+  style,
   children,
 }: {
+  tone?: "neutral" | "danger";
   icon: IconName;
-  action?: { label: string; onPress: () => void };
+  action?: { label: string; onPress: () => void; loading?: boolean };
+  /** Where it stands: above the box by default. */
+  style?: StyleProp<ViewStyle>;
   /** The words, in the small type. */
   children: ReactNode;
 }) {
@@ -29,20 +36,35 @@ export function Notice({
   const glass = useFieldGlass();
   const reduced = useReducedMotion();
   const beside = useWide() && action !== undefined;
+  const danger = tone === "danger";
+  const sign = danger ? colors.danger : colors.ink2;
   const button = action ? (
-    <Button variant="secondary" size="sm" wide={!beside} label={action.label} onPress={action.onPress} />
+    <Button
+      variant="secondary"
+      size="sm"
+      wide={!beside}
+      label={action.label}
+      loading={action.loading}
+      onPress={action.onPress}
+    />
   ) : null;
   return (
     <Animated.View
       entering={reduced ? undefined : FadeInDown.duration(220)}
       exiting={reduced ? undefined : FadeOut.duration(160)}
+      accessibilityRole={danger ? "alert" : undefined}
       accessibilityLiveRegion="polite"
-      style={[styles.notice, beside ? styles.besideEnd : null, linePlate(colors, glass)]}
+      style={[
+        styles.notice,
+        beside ? styles.besideEnd : null,
+        danger ? { backgroundColor: withAlpha(colors.danger, 0.09) } : linePlate(colors, glass),
+        style,
+      ]}
     >
       {beside ? (
         <View style={styles.row}>
           <View style={styles.atButton}>
-            <Icon name={icon} size={15} color={colors.ink2} />
+            <Icon name={icon} size={15} color={sign} />
           </View>
           <View style={[ACT_LINE.row, styles.line]}>
             <View style={[ACT_LINE.text, styles.atButtonText]}>{children}</View>
@@ -52,7 +74,7 @@ export function Notice({
       ) : (
         <>
           <View style={styles.row}>
-            <LineIcon variant="small" name={icon} size={15} color={colors.ink2} />
+            <LineIcon variant="small" name={icon} size={15} color={sign} />
             <View style={styles.words}>{children}</View>
           </View>
           {button}

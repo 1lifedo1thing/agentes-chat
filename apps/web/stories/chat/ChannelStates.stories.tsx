@@ -1,7 +1,7 @@
 import type { Message } from "@agenteschat/client";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
-import { ADA_ID, ENG_ID, GENERAL_ID, ORG_ID, screen } from "../app";
+import { ADA_ID, ATLAS_ID, ENG_ID, GENERAL_ID, ORG_ID, screen } from "../app";
 import { onPage } from "../plays";
 import { said } from "./said";
 import { listStill } from "./still";
@@ -208,6 +208,23 @@ export const NoAi: StoryObj = screen(ENG, {
       any: false,
       agents: s.agents.map((a) => ({ agentId: a.id, state: "no_ai" as const, reason: "no_key" as const })),
     };
+    return s;
+  },
+  play: async () => {
+    await expect(await onPage(".noai-banner .ac-btn")).toBeVisible();
+  },
+});
+
+/** Ada and Atlas wait on their monthly budget: #general's line over the box, Raise budget under it on a phone. */
+export const TeamStalled: StoryObj = screen(`/org/${ORG_ID}/c/${GENERAL_ID}`, {
+  state: (s) => {
+    s.agentStatuses = s.agents.map((a) => ({
+      agentId: a.id,
+      presence: "online" as const,
+      status: null,
+      activeAt: null,
+      ...(a.id === ADA_ID || a.id === ATLAS_ID ? { budgetPaused: true as const } : {}),
+    }));
     return s;
   },
   play: async () => {
