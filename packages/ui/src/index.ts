@@ -409,6 +409,7 @@ export {
   ListRow,
   type ListRowProps,
   Meter,
+  Notice,
   OptionCard,
   Steps,
   settleOnNextFrame,

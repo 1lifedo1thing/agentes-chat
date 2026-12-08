@@ -30,7 +30,17 @@ import {
 import { can } from "@agenteschat/client/lib/permissions";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Button, Chip, Dialog, DialogFooter, EventPill, EventPillAction, Icon, InfoHint } from "@agenteschat/ui";
+import {
+  Button,
+  Chip,
+  Dialog,
+  DialogFooter,
+  EventPill,
+  EventPillAction,
+  Icon,
+  InfoHint,
+  Notice,
+} from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -84,24 +94,25 @@ export function NoAiBanner({ agentIds, dmAgentId }: { agentIds: string[]; dmAgen
       return a.state === "no_ai" && ownsAgentMe(other, me.user.id) && !isRightHand(other);
     });
     return (
-      <div className="noai-banner ac-actline" role="status">
-        <span className="noai-banner__text ac-iconline">
-          <Icon name="plug" size={16} />
-          <b>{t(noAiStatusKey(status.data, dmAgentId), agentGrammar(name))}</b>
-        </span>
-        {mayConnectAi(agent, me.user.id, org) && (
-          <Button
-            size="sm"
-            onClick={() =>
-              openPanel && alone
-                ? openPanel(dmAgentId, "settings", "brain:switch")
-                : connect.open({ agentId: dmAgentId, chat: true })
-            }
-          >
-            {t("noAi.action")}
-          </Button>
-        )}
-      </div>
+      <Notice
+        icon="plug"
+        className="noai-banner"
+        title={t(noAiStatusKey(status.data, dmAgentId), agentGrammar(name))}
+        action={
+          mayConnectAi(agent, me.user.id, org) && (
+            <Button
+              size="sm"
+              onClick={() =>
+                openPanel && alone
+                  ? openPanel(dmAgentId, "settings", "brain:switch")
+                  : connect.open({ agentId: dmAgentId, chat: true })
+              }
+            >
+              {t("noAi.action")}
+            </Button>
+          )
+        }
+      />
     );
   }
   if (status.data.any || agentIds.length === 0) return null;
@@ -111,24 +122,26 @@ export function NoAiBanner({ agentIds, dmAgentId }: { agentIds: string[]; dmAgen
   const lone = agentIds.length === 1 ? dir.agentById.get(agentIds[0] ?? "") : undefined;
   const theirs = lone !== undefined && !ownsAgentMe(lone, me.user.id) && !isRightHand(lone);
   return (
-    <div className="noai-banner ac-actline" role="status">
-      <span className="noai-banner__text ac-iconline">
-        <Icon name="plug" size={16} />
-        {/* Asking in the chat is understood only where Jev reads the message (`ai-intent.ts`). */}
-        {status.data.routing?.by === "jev" ? (
-          <span className="ac-hintline">
-            <b>{t("noAi.banner.org")}</b>
-            {/* Named by its topic, the button's: the line beside it is a whole sentence. */}
-            <InfoHint name={t("common.about", { label: action })}>{t("noAi.banner.orgHint")}</InfoHint>
-          </span>
-        ) : (
+    <Notice
+      icon="plug"
+      className="noai-banner"
+      action={
+        <Button size="sm" onClick={() => connect.open(theirs ? { agentId: lone.id } : {})}>
+          {action}
+        </Button>
+      }
+    >
+      {/* Asking in the chat is understood only where Jev reads the message (`ai-intent.ts`). */}
+      {status.data.routing?.by === "jev" ? (
+        <span className="ac-hintline">
           <b>{t("noAi.banner.org")}</b>
-        )}
-      </span>
-      <Button size="sm" onClick={() => connect.open(theirs ? { agentId: lone.id } : {})}>
-        {action}
-      </Button>
-    </div>
+          {/* Named by its topic, the button's: the line beside it is a whole sentence. */}
+          <InfoHint name={t("common.about", { label: action })}>{t("noAi.banner.orgHint")}</InfoHint>
+        </span>
+      ) : (
+        <b>{t("noAi.banner.org")}</b>
+      )}
+    </Notice>
   );
 }
 
@@ -539,46 +552,49 @@ export function SignedOutLines({ agentIds }: { agentIds: readonly string[] }) {
         const { hold } = signedOut;
         if (hold)
           return (
-            <div key={agentId} className="noai-banner ac-actline" role="status">
-              <span className="noai-banner__text ac-iconline">
-                <Icon name="alert" size={16} />
-                <b>
-                  {signedOut.via ? t("noAi.heldVia", { ...words, via: signedOut.via }) : t("noAi.heldAccount", words)}
-                </b>
-              </span>
-              <span className="ac-acts">
-                {mine && hold.appealUrl && (
-                  <Button asChild size="sm">
-                    <a href={hold.appealUrl} target="_blank" rel="noopener noreferrer">
-                      <Icon name="external" size={14} />
-                      {t("aiAccounts.held.appeal")}
-                    </a>
-                  </Button>
-                )}
-                {connect && mayConnectAi(agent, me.user.id, org) && (
-                  <Button size="sm" onClick={() => connect.open({ agentId, ...(plan ? { plan } : {}) })}>
-                    {t("noAi.heldSwitch")}
-                  </Button>
-                )}
-              </span>
-            </div>
+            <Notice
+              key={agentId}
+              icon="alert"
+              className="noai-banner"
+              title={signedOut.via ? t("noAi.heldVia", { ...words, via: signedOut.via }) : t("noAi.heldAccount", words)}
+              action={
+                <span className="ac-acts">
+                  {mine && hold.appealUrl && (
+                    <Button asChild size="sm">
+                      <a href={hold.appealUrl} target="_blank" rel="noopener noreferrer">
+                        <Icon name="external" size={14} />
+                        {t("aiAccounts.held.appeal")}
+                      </a>
+                    </Button>
+                  )}
+                  {connect && mayConnectAi(agent, me.user.id, org) && (
+                    <Button size="sm" onClick={() => connect.open({ agentId, ...(plan ? { plan } : {}) })}>
+                      {t("noAi.heldSwitch")}
+                    </Button>
+                  )}
+                </span>
+              }
+            />
           );
         return (
-          <div key={agentId} className="noai-banner ac-actline" role="status">
-            <span className="noai-banner__text ac-iconline">
-              <Icon name="plug" size={16} />
-              <b>
-                {signedOut.via
-                  ? t("noAi.signedOutVia", { ...words, via: signedOut.via })
-                  : t("noAi.signedOutAccount", words)}
-              </b>
-            </span>
-            {connect && mine && (
-              <Button size="sm" onClick={() => connect.open({ agentId, ...(plan ? { plan } : {}) })}>
-                {t("agentPage.work.brain.signInAgain")}
-              </Button>
-            )}
-          </div>
+          <Notice
+            key={agentId}
+            icon="plug"
+            className="noai-banner"
+            title={
+              signedOut.via
+                ? t("noAi.signedOutVia", { ...words, via: signedOut.via })
+                : t("noAi.signedOutAccount", words)
+            }
+            action={
+              connect &&
+              mine && (
+                <Button size="sm" onClick={() => connect.open({ agentId, ...(plan ? { plan } : {}) })}>
+                  {t("agentPage.work.brain.signInAgain")}
+                </Button>
+              )
+            }
+          />
         );
       })}
     </>
