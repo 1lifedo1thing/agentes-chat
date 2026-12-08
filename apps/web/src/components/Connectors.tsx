@@ -101,6 +101,7 @@ import {
 import { CommandBlock } from "@/components/machine-bits";
 import { type OwnerTab, OwnerTabs, PersonalOf } from "@/components/OwnerScope";
 import { useOrg } from "@/components/org-context";
+import { PluginsSection } from "@/components/plugins/PluginsSection";
 import { useAgentsAccess } from "@/hooks/useAgentsAccess";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useFocusHome } from "@/hooks/useFocusHome";
@@ -928,6 +929,7 @@ export function ConnectorsSection({
               <ul className="store-list">{listed.map((l) => linkedRow(l))}</ul>
             </section>
           )}
+          {!loading && admin && !personal && <PluginsSection />}
           {!loading && !personal && (
             <GitHubAppPanel
               onConnectAccount={() => {

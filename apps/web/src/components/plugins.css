@@ -1,0 +1,222 @@
+/*
+ * Plugins in the connectors store (ADR 0279): what an entry is beside its name, the notice on a plugin's page, its
+ * install flow's wait (the agent at work with the service's mark) and key files.
+ */
+
+/* A name with what it is beside it, centred on the name's line; a long name ends in an ellipsis, never the tag. */
+.store-namerow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.store-namerow > :first-child {
+  min-width: 0;
+}
+.store-hero__name.store-namerow,
+.store-role__text > .store-namerow,
+.store-item__text > .store-namerow {
+  display: flex;
+}
+.cflow__title .store-namerow {
+  font: inherit;
+}
+/* Quiet text with its icon, never a pill: the icon on the text's cap middle as the app's inline icons sit. */
+.store-kind {
+  display: inline-block;
+  flex: none;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font: 500 13px / 18px var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.store-kind > .ac-icon {
+  --glyph: 14px;
+  margin-inline-end: 4px;
+}
+
+/* The notice first on a plugin's page: Surfaces' Alert (neutral), its icon in the warn tone, the other way under it. */
+.plugin-notice {
+  padding: 12px 14px;
+}
+.plugin-notice > .ac-icon {
+  color: var(--warn);
+}
+.plugin-notice > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.plugin-notice b {
+  font-weight: 650;
+  color: var(--ink);
+}
+.plugin-notice__text {
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+.plugin-notice .ac-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* The footer's agent: "On" and its picker. */
+.plugin-foot-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The wait: the agent at work where the code will be, the service's mark on its corner, the steps under it. */
+/* Over the code's square, whose white comes with the code. */
+.plugin-wait,
+.phone-code__qr.plugin-wait {
+  --wait-ground: color-mix(in srgb, var(--ink) 5%, var(--surface-raised));
+  display: grid;
+  place-items: center;
+  background: var(--wait-ground);
+}
+.plugin-wait--open {
+  --wait-ground: var(--surface-raised);
+  width: 216px;
+  height: 168px;
+}
+.plugin-wait__face {
+  position: relative;
+  display: inline-grid;
+}
+.plugin-wait__face > .ac-avatar {
+  width: 88px;
+  height: 88px;
+}
+.plugin-wait__mark {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  display: inline-grid;
+}
+.plugin-wait__mark .connector-icon {
+  width: 34px;
+  height: 34px;
+  box-shadow:
+    0 0 0 3px var(--wait-ground),
+    inset 0 0 0 1px var(--line2);
+}
+.plugin-steps {
+  width: 216px;
+}
+.plugin-steps .ac-steps {
+  align-self: stretch;
+}
+/* The words may run wider than the bars (the square's width), centred under them, before they wrap. */
+.plugin-steps .ac-eyebrow {
+  align-self: center;
+  width: max-content;
+  max-width: min(440px, 80vw);
+  text-align: center;
+  text-wrap: balance;
+}
+.plugin-meanwhile {
+  align-self: stretch;
+  margin: 6px 0 -4px;
+}
+
+/* A form's screen: its lines one under another. */
+.plugin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.plugin-stack > .ac-btn {
+  align-self: flex-start;
+}
+.plugin-lock {
+  margin: 0;
+}
+.plugin-line {
+  gap: 8px;
+}
+
+/* A value to copy as it is (the address X asks for, the one to invite): its text, then Copy. */
+.plugin-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.plugin-copy code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A key file in the input's frame: its name, its size and Change; Choose file before one is picked. */
+.plugin-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: auto;
+  min-height: 36px;
+  padding: 3px 3px 3px 12px;
+}
+.plugin-file > b {
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plugin-file > small {
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.plugin-file > .ac-btn {
+  margin-left: auto;
+}
+.plugin-file > input {
+  display: none;
+}
+
+/* The code to type on the phone: eight characters in two halves. */
+.plugin-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0 2px;
+  font: 600 30px / 36px var(--font-sans);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.plugin-pair__dash {
+  color: var(--ink-muted);
+  padding: 0 6px;
+}
+
+/* What the program said on a failure. */
+.plugin-said {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink2);
+}
+
+/* Settings › Connectors: a plugin's state when it needs the person, in the warn tone (text, no pill). */
+.plugin-warn {
+  color: var(--warn);
+}
+.store-item__open > .store-item__text > .store-namerow.ac-captop {
+  margin-block-start: 0;
+}

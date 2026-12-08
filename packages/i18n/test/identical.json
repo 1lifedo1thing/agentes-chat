@@ -369,7 +369,14 @@
       "widgets.kinds.rank",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin",
+      "plugins.settings.title"
     ],
     "es": [
       "surface.approval.pullRequest",
@@ -684,7 +691,14 @@
       "composer.add.tipEmoji",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin",
+      "plugins.settings.title"
     ],
     "fr": [
       "surface.approval.pullRequest",
@@ -1242,7 +1256,16 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin",
+      "plugins.settings.title",
+      "plugins.agentLabel",
+      "plugins.settings.versionLabel"
     ],
     "de": [
       "surface.approval.text",
@@ -1785,7 +1808,17 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin",
+      "plugins.settings.title",
+      "plugins.agentLabel",
+      "plugins.settings.computerLabel",
+      "plugins.settings.versionLabel"
     ],
     "it": [
       "surface.approval.branch",
@@ -2219,7 +2252,14 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin",
+      "plugins.settings.computerLabel"
     ],
     "nl": [
       "surface.approval.branch",
@@ -2937,7 +2977,16 @@
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
       "routines.github.pathsPlaceholder",
-      "channel.routineKind"
+      "channel.routineKind",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin",
+      "plugins.settings.title",
+      "plugins.agentLabel",
+      "plugins.settings.computerLabel"
     ],
     "ja": [
       "live.sheet.args.k",
@@ -3133,7 +3182,12 @@
       "sidebarDms.agentTag",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name"
     ],
     "ko": [
       "live.sheet.args.k",
@@ -3322,7 +3376,12 @@
       "sidebarDms.agentTag",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name"
     ],
     "zh-Hans": [
       "channel.tooLong.fileName",
@@ -3500,7 +3559,12 @@
       "sidebarDms.agentTag",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name"
     ],
     "id": [
       "surface.approval.branch",
@@ -3868,7 +3932,13 @@
       "composer.add.tipEmoji",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.kind.plugin"
     ],
     "tr": [
       "surface.approval.pullRequest",
@@ -4104,7 +4174,12 @@
       "composer.add.tipEmoji",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name"
     ],
     "pl": [
       "surface.approval.pullRequest",
@@ -4468,7 +4543,13 @@
       "composer.add.tipAgent",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name",
+      "plugins.agentLabel"
     ],
     "ru": [
       "live.canvas.sizes.short.s",
@@ -4660,7 +4741,12 @@
       "connectors.names.datadog_ap2",
       "routines.github.reposPlaceholder",
       "routines.github.authorsPlaceholder",
-      "routines.github.pathsPlaceholder"
+      "routines.github.pathsPlaceholder",
+      "plugins.whatsapp.name",
+      "plugins.xApi.name",
+      "plugins.telegram.name",
+      "plugins.appStoreConnect.name",
+      "plugins.googlePlay.name"
     ]
   },
   "mobile-base": {
