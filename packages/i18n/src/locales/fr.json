@@ -1005,6 +1005,9 @@
       "account": "Votre compte",
       "switchNote": "Vous pourrez changer plus tard sans rien perdre.",
       "usage": {
+        "ask": "Pour améliorer l'app, pouvons-nous enregistrer la façon dont vous l'utilisez, avec votre e-⁠mail ? Jamais ce que vous écrivez.",
+        "allow": "Autoriser",
+        "deny": "Ne pas autoriser",
         "on": "Pour améliorer l'app, nous enregistrons la façon dont vous l'utilisez, avec votre e-⁠mail. Jamais ce que vous écrivez.",
         "off": "Les données d'utilisation sont désactivées.",
         "turnOff": "Désactiver",
@@ -5749,7 +5752,11 @@
       "question": "A demandé",
       "location": "A demandé votre position",
       "browser": "Avait besoin de vous dans le navigateur",
-      "desktop": "Avait besoin de vous sur l'ordinateur"
+      "desktop": "Avait besoin de vous sur l'ordinateur",
+      "proposal": "A proposé une modification",
+      "agent": "A proposé un nouvel agent",
+      "team": "A proposé une équipe",
+      "code": "A suggéré une session de code"
     },
     "kindDoneOther": {
       "approval": "A demandé une approbation",
@@ -20705,6 +20712,42 @@
       "notDone": "{{to}} n'a pas terminé. {{from}} écrit",
       "handedOff": "{{to}} travaille sur ce que {{from}} lui a confié"
     },
+    "consultLine": {
+      "answering": "Répond à {{name}}",
+      "helping": "Aide {{name}}",
+      "yourApproval": "Attend votre approbation",
+      "yourAnswer": "Attend votre réponse",
+      "waitingApproval": "Attend une approbation",
+      "waitingInput": "Attend une réponse",
+      "waitingComputer": "Attend l'ordinateur",
+      "waitingProvider": "L'IA ne répond pas · réessaie toute seule",
+      "waitingAgents": "A confié une partie à d'autres et attend leur retour",
+      "queued": "Dans la file",
+      "answered": "Écrit, {{name}} a répondu",
+      "done": "Écrit, {{name}} a terminé",
+      "notDone": "Écrit, {{name}} n'a pas terminé",
+      "writing": "Écrit"
+    },
+    "talkCard": {
+      "state": {
+        "answering": "Répond",
+        "working": "Au travail",
+        "waitingApproval": "Attend une approbation",
+        "waitingInput": "Attend une réponse",
+        "waitingComputer": "Attend son ordinateur",
+        "waitingProvider": "L’IA ne répond pas",
+        "waitingYourApproval": "Attend votre approbation",
+        "waitingYourAnswer": "Attend votre réponse",
+        "queued": "Dans la file",
+        "handedOn": "Attend d’autres agents",
+        "noAnswer": "N’a pas répondu",
+        "notFinished": "N’a pas terminé",
+        "stopped": "Arrêté",
+        "neverStarted": "Jamais commencé",
+        "noReply": "A terminé sans répondre",
+        "someAnswered": "{{done}} sur {{total}} ont répondu"
+      }
+    },
     "consultation": {
       "answered": "{{name}} a répondu",
       "expired": "{{name}} n'a pas répondu à temps",
@@ -22977,6 +23020,7 @@
     "state": {
       "working": "Au travail",
       "ok": "Vous attend",
+      "okOther": "Attend une approbation",
       "answer": "Attend une réponse",
       "computerOffline": "Attend l'ordinateur",
       "plan": "Attend l'abonnement",

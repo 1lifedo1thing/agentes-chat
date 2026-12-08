@@ -50,7 +50,7 @@ describe("the approval card in a conversation", () => {
     // The face where the row doesn't draw it beside the card (a DM's bubbles, a screen of its own), the message's name
     // in bubbles, then the words.
     expect(card).toContain("const face = !inRow || !look.faces;");
-    expect(head).toContain("{face && !headless ? <AgentFace agentId={agentId} size={FACE} live={false} /> : null}");
+    expect(head).toContain("{face && !headless ? <AgentFace agentId={agentId} size={ASK_FACE} live={false} /> : null}");
     expect(head.indexOf("<AgentFace")).toBeLessThan(
       head.indexOf("{who ? <View style={styles.who}>{who}</View> : null}"),
     );
@@ -75,17 +75,20 @@ describe("the approval card in a conversation", () => {
     expect(entries).toContain('label: t("approvalsLevel.change"), value: when.value');
   });
 
-  test("when its agent asks is on the request's own screen: a row that says what it changes, with the choice now", async () => {
-    const sheet = src("approvals/ApprovalSheet.tsx");
-    const row = between(sheet, "{when.shown ? (", ") : null}");
-    expect(row).toContain('label={t("approvalsLevel.whenAsks")}');
-    expect(row).toContain("value={when.value}");
-    // While the agent follows the workspace's choice, its value says so.
-    expect(row).toContain("valueNote={when.note}");
-    // It changes in its row through the picker (the value's up-down mark), never on a screen of its own.
-    expect(row).toContain("menu");
-    expect(row).not.toContain("chevron");
-    expect(row).toContain("onPress={when.open}");
+  test("when its agent asks is in the request's details: its group, the choice and what it does, for the next ones", async () => {
+    const details = src("approvals/RequestScreens.tsx");
+    const group = between(details, "{pending && when.shown ? (", ") : null}");
+    expect(group).toContain('t("mobile.approval.sheet.whenAsks", { name })');
+    expect(group).toContain("label={when.title}");
+    expect(group).toContain("sub={when.text}");
+    // While the agent follows the workspace's choice, the line under it says so.
+    expect(group).toContain('when.follows ? t("mobile.approval.sheet.nextOnesLikeWorkspace")');
+    // It changes in its row through the picker (the up-down mark), never on a screen of its own.
+    expect(group).toContain("menu");
+    expect(group).not.toContain("chevron");
+    expect(group).toContain("onPress={when.open}");
+    // The request's own sheet has no row for it.
+    expect(src("approvals/ApprovalSheet.tsx")).not.toContain("useWhenAsks");
     // While a choice saves, the row says the one asked for, a choice for every agent following the workspace; saved,
     // the agents' list already holds it (`changeWhenAsksMutation`), so the old one never shows again in between.
     const when = src("approvals/when-asks.tsx");
@@ -202,7 +205,7 @@ describe("the approval card in a conversation", () => {
     // How it ended where the buttons were: after what it did.
     expect(card.indexOf("{answer ? (")).toBeGreaterThan(card.indexOf("{see ? ("));
     const folded = card.slice(card.indexOf("{answer ? ("), card.indexOf(") : waits && !foot ? ("));
-    expect(folded).toContain("<AskResult answer={answer} />");
+    expect(folded).toContain("<AskResult answer={answer} column={marked || (face && !headless)} />");
     expect(folded).not.toContain("styles.edge");
     // The sky goes fainter once decided.
     expect(fn(asks, "CardSky")).toContain("const opacity = SKY_OPACITY[scheme] * (ended ? SKY_ENDED : 1);");

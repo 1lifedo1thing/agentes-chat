@@ -1043,6 +1043,10 @@ export const ptBR = {
       switchNote: "Dá para trocar depois, sem perder nada.",
       /** `\u2060` (word joiner) keeps "e-mail" on one line. */
       usage: {
+        /** Instead, where the law asks first (the EEA, the UK, Switzerland): off until they allow it. The privacy policy's link follows. */
+        ask: "Para melhorar o app, podemos registrar como você o usa, junto com o seu e-\u2060mail? Nunca o que você escreve.",
+        allow: "Permitir",
+        deny: "Não permitir",
         on: "Para melhorar o app, registramos como você o usa, junto com o seu e-\u2060mail. Nunca o que você escreve.",
         off: "Registro de uso desativado.",
         turnOff: "Desativar",
@@ -6006,6 +6010,10 @@ export const ptBR = {
       location: "Pediu sua localização",
       browser: "Precisou de você no navegador",
       desktop: "Precisou de você no computador",
+      proposal: "Propôs uma mudança",
+      agent: "Propôs um novo agente",
+      team: "Propôs um time",
+      code: "Sugeriu uma sessão de código",
     },
     kindDoneOther: {
       approval: "Pediu aprovação",
@@ -20840,6 +20848,60 @@ export const ptBR = {
       handedOff: "{{to}} trabalha no que o {{from}} passou",
       handedOff_female: "{{to}} trabalha no que a {{from}} passou",
     },
+    /**
+     * The phone's working line while one agent asked another or handed it work: the step on a line of its own, under
+     * the name of whoever does the work now ("Atlas · 12 s" over "Respondendo ao Theo"), starting with a capital.
+     */
+    consultLine: {
+      /** The agent asked answers whoever asked. */
+      answering: "Respondendo ao {{name}}",
+      answering_female: "Respondendo à {{name}}",
+      /** The agent handed work is on it, for whoever handed it. */
+      helping: "Ajudando o {{name}}",
+      helping_female: "Ajudando a {{name}}",
+      /** It waits on the person reading: the step turns amber. */
+      yourApproval: "Espera sua aprovação",
+      yourAnswer: "Espera sua resposta",
+      waitingApproval: "Espera uma aprovação",
+      waitingInput: "Espera uma resposta",
+      waitingComputer: "Espera o computador voltar",
+      waitingProvider: "A IA não está respondendo · tenta de novo sozinho",
+      waitingAgents: "Passou uma parte adiante e espera o retorno",
+      queued: "Na fila",
+      /** Whoever asked writes now, under its own name: what the other agent did. */
+      answered: "Escrevendo, o {{name}} respondeu",
+      answered_female: "Escrevendo, a {{name}} respondeu",
+      done: "Escrevendo, o {{name}} terminou",
+      done_female: "Escrevendo, a {{name}} terminou",
+      notDone: "Escrevendo, o {{name}} não terminou",
+      notDone_female: "Escrevendo, a {{name}} não terminou",
+      writing: "Escrevendo",
+    },
+    /**
+     * The phone's card for agents asking one another (`AgentTalkCard`). Its footer's state is a line of its own,
+     * so it starts as a sentence does: the pair's words (`chat.consultPair`) written that way (ADR 0122).
+     */
+    talkCard: {
+      /** The footer, while the talk is on: what it is at ("Respondendo", "Esperando sua aprovação"), no clock. */
+      state: {
+        answering: "Respondendo",
+        working: "Trabalhando",
+        waitingApproval: "Esperando aprovação",
+        waitingInput: "Esperando uma resposta",
+        waitingComputer: "Esperando o computador",
+        waitingProvider: "IA não responde",
+        waitingYourApproval: "Esperando sua aprovação",
+        waitingYourAnswer: "Esperando sua resposta",
+        queued: "Na fila",
+        handedOn: "Esperando outros agentes",
+        noAnswer: "Não respondeu",
+        notFinished: "Não terminou",
+        stopped: "Parou",
+        neverStarted: "Não começou",
+        noReply: "Terminou sem responder",
+        someAnswered: "{{done}} de {{total}} responderam",
+      },
+    },
     /** The card on top of a reply when the agent asked another agent (`meta.consulted`). */
     consultation: {
       answered: "{{name}} respondeu",
@@ -23332,6 +23394,8 @@ export const ptBR = {
     state: {
       working: "Trabalhando",
       ok: "Esperando você",
+      /** Someone else's ok, not the reader's. */
+      okOther: "Espera aprovação",
       answer: "Espera resposta",
       computerOffline: "Computador desligado",
       plan: "Esperando o plano",

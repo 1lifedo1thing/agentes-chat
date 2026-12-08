@@ -962,6 +962,9 @@
       "account": "あなたのアカウント",
       "switchNote": "あとから何も失わずに切り替えられます。",
       "usage": {
+        "ask": "アプリの改善のため、使い方をメールアドレスとあわせて記録してもよいですか？書いた内容は記録しません。",
+        "allow": "許可する",
+        "deny": "許可しない",
         "on": "アプリの改善のため、使い方をメールアドレスとあわせて記録します。書いた内容は記録しません。",
         "off": "利用データの送信はオフです。",
         "turnOff": "オフにする",
@@ -5339,7 +5342,11 @@
       "question": "質問しました",
       "location": "あなたの位置情報を求めました",
       "browser": "ブラウザであなたの操作が必要でした",
-      "desktop": "コンピューターであなたの操作が必要でした"
+      "desktop": "コンピューターであなたの操作が必要でした",
+      "proposal": "変更を提案しました",
+      "agent": "新しいエージェントを提案しました",
+      "team": "チームを提案しました",
+      "code": "コードセッションを提案しました"
     },
     "kindDoneOther": {
       "approval": "承認を求めました",
@@ -19389,6 +19396,42 @@
       "notDone": "{{to}}は完了できませんでした。{{from}}が書いています",
       "handedOff": "{{to}}は{{from}}から任された作業をしています"
     },
+    "consultLine": {
+      "answering": "{{name}}に回答中",
+      "helping": "{{name}}を手伝っています",
+      "yourApproval": "あなたの承認を待っています",
+      "yourAnswer": "あなたの回答を待っています",
+      "waitingApproval": "承認を待っています",
+      "waitingInput": "回答を待っています",
+      "waitingComputer": "コンピューターを待っています",
+      "waitingProvider": "AIが応答していません · 自動で再試行します",
+      "waitingAgents": "一部を引き継ぎ、返事を待っています",
+      "queued": "順番待ちです",
+      "answered": "書いています。{{name}}が回答しました",
+      "done": "書いています。{{name}}が完了しました",
+      "notDone": "書いています。{{name}}は完了できませんでした",
+      "writing": "書いています"
+    },
+    "talkCard": {
+      "state": {
+        "answering": "回答中",
+        "working": "作業中",
+        "waitingApproval": "承認待ち",
+        "waitingInput": "回答待ち",
+        "waitingComputer": "コンピューター待ち",
+        "waitingProvider": "AIが応答していません",
+        "waitingYourApproval": "あなたの承認待ち",
+        "waitingYourAnswer": "あなたの回答待ち",
+        "queued": "順番待ち",
+        "handedOn": "ほかのエージェント待ち",
+        "noAnswer": "回答なし",
+        "notFinished": "完了せず",
+        "stopped": "停止",
+        "neverStarted": "未着手",
+        "noReply": "返信せずに終了",
+        "someAnswered": "{{total}}件中{{done}}件回答"
+      }
+    },
     "consultation": {
       "answered": "{{name}}が回答しました",
       "expired": "{{name}}は時間内に回答しませんでした",
@@ -21474,6 +21517,7 @@
     "state": {
       "working": "作業中",
       "ok": "あなたの対応待ち",
+      "okOther": "承認待ち",
       "answer": "回答待ち",
       "computerOffline": "コンピューター待ち",
       "plan": "プランのリセット待ち",
