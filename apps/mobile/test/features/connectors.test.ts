@@ -152,7 +152,7 @@ describe("connectors gallery", () => {
     expect(gallery).toContain("const shelves = useMemo(() => catalogShelves(offered), [offered]);");
     // The suggested services are featured cards above what is connected: those that open here, six at most, each
     // opening its page (no button of their own).
-    expect(gallery).toContain("return suggestionsOf(list, items, FEATURED * 2)");
+    expect(gallery).toContain("return suggestionsOf(list, items, FEATURED * 2, plugins)");
     expect(gallery).toContain(".filter((d) => opens.has(d.id))");
     expect(gallery).toMatch(/<FeaturedCards\s+defs=\{featured\}[\s\S]*?onOpen=\{open\}/);
     const cards = readFileSync(join(import.meta.dir, "../../src/features/connectors/FeaturedCards.tsx"), "utf8");
