@@ -265,7 +265,6 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .consult-dialog__whole {
   display: flex;
   justify-content: center;
-  padding-block: var(--space-1) var(--space-2);
 }
 /* The answer on its own, when the consulted agent's words in the DM are left out: under the messages, at their text. */
 .consult-answer {

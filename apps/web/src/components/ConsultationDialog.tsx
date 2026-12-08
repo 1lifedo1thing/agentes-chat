@@ -297,7 +297,7 @@ export function ConsultationDialog({
           {query.isSuccess && !query.data && <p className="thread-origin">{t("chat.consultPanel.missing")}</p>}
           {Boolean(query.data?.others) && !whole && (
             <div className="consult-dialog__whole">
-              <Button variant="link" loading={all.isFetching} onClick={openWhole}>
+              <Button variant="quiet" size="sm" loading={all.isFetching} onClick={openWhole}>
                 {t("chat.consultPanel.whole")}
               </Button>
             </div>
