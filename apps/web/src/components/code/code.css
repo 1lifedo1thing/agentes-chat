@@ -316,6 +316,7 @@
 }
 .code-block__sig {
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
   font-size: 22px;
   font-weight: 700;
   line-height: 40px;
@@ -452,6 +453,13 @@
   resize: none;
   outline: none;
 }
+/* Two rows tall: its hint wraps onto the second row where the kit keeps a composer's to one line with "…". */
+.code-start .code-start__text:placeholder-shown {
+  white-space: pre-wrap;
+}
+.code-start .code-start__text::placeholder {
+  white-space: normal;
+}
 .code-start__opts {
   display: flex;
   align-items: center;
@@ -459,10 +467,10 @@
   gap: 6px;
   padding-top: 8px;
 }
-/* Never a stub beside the pickers: too narrow for its start, it goes under them with "Start" at its end. */
+/* Whole beside the pickers, or on a line of its own under them (a phone): never cut while it fits a line. */
 .code-start__hint {
-  flex: 1 1 0;
-  min-width: 10em;
+  flex: 1 0 auto;
+  max-width: calc(100% - 8px);
   margin-left: 8px;
   overflow: hidden;
   color: var(--faint);
@@ -870,6 +878,7 @@ html:not([data-pointer]) .code-tabs :is(.code-tabs__tab, .code-tabs__open):focus
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
 }
 .code-ftab__n {
   flex: none;
@@ -1325,6 +1334,7 @@ html:not([data-pointer]) .code-tabs :is(.code-tabs__tab, .code-tabs__open):focus
   overflow: hidden;
   color: var(--ink2);
   font: 600 12.5px / 18px var(--font-mono);
+  font-variant-ligatures: none;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1437,6 +1447,7 @@ html:not([data-pointer]) .code-tree__row:focus-visible {
   width: 14px;
   color: var(--warn);
   font: 700 11.5px / 1 var(--font-mono);
+  font-variant-ligatures: none;
   text-align: center;
 }
 .code-vcs__letter[data-status="added"],
@@ -1507,6 +1518,7 @@ html:not([data-pointer]) .code-tree__row:focus-visible {
   flex: none;
   color: var(--faint);
   font: 12px / 18px var(--font-mono);
+  font-variant-ligatures: none;
 }
 .code-vcs__when {
   flex: none;
@@ -1528,6 +1540,7 @@ html:not([data-pointer]) .code-tree__row:focus-visible {
   overflow: hidden;
   color: var(--ink);
   font: 600 12.5px / 18px var(--font-mono);
+  font-variant-ligatures: none;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1643,6 +1656,7 @@ html:not([data-pointer]) .code-tree__row:focus-visible {
   flex: none;
   width: 10px;
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
   font-weight: 700;
 }
 .code-beta__diff li[data-kind="add"] {
@@ -1661,6 +1675,7 @@ html:not([data-pointer]) .code-tree__row:focus-visible {
 }
 .code-beta__count {
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
   font-size: var(--text-sm);
 }
 @media (prefers-reduced-motion: no-preference) {

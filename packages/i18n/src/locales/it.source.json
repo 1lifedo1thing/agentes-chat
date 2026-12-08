@@ -6419,7 +6419,7 @@
     "value": "Delete the department {{name}}?"
   },
   "agentGroups.deleteText": {
-    "value": "Its agents go back to Agents."
+    "value": "Its agents move to No department."
   },
   "agentGroups.deleteChannels": {
     "value": "Its channels go back to Channels."
@@ -16755,6 +16755,12 @@
   },
   "agentPage.fields.handle": {
     "value": "Mentions"
+  },
+  "agentPage.lines.changed": {
+    "value": {
+      "one": "{{count}} line changed",
+      "other": "{{count}} lines changed"
+    }
   },
   "agentPage.lines.added": {
     "value": {
@@ -30318,7 +30324,7 @@
     "value": "Repository or project"
   },
   "codeSessions.home.repoSearch": {
-    "value": "Search, or type owner/name, a repository's address or a new name"
+    "value": "Search or type owner/name"
   },
   "codeSessions.home.newLocal": {
     "value": "New project on the computer: {{name}}"
@@ -35576,7 +35582,7 @@
     "value": "Where {{name}} merges without asking"
   },
   "repos.merge.dialogDesc": {
-    "value": "Only repositories it already uses. A merge anywhere else asks for approval."
+    "value": "Only repositories {{name}} already uses. A merge anywhere else asks for approval."
   },
   "repos.label": {
     "value": "Which repositories"
@@ -39826,20 +39832,20 @@
   },
   "toolReview.many.read": {
     "value": {
-      "one": "{{count}} looks",
-      "other": "{{count}} look"
+      "one": "{{count}} only looks",
+      "other": "{{count}} only look"
     }
   },
   "toolReview.many.write": {
     "value": {
-      "one": "{{count}} changes",
-      "other": "{{count}} change"
+      "one": "{{count}} changes things",
+      "other": "{{count}} change things"
     }
   },
   "toolReview.many.approval": {
     "value": {
-      "one": "{{count}} asks for approval",
-      "other": "{{count}} ask for approval"
+      "one": "{{count}} needs approval",
+      "other": "{{count}} need approval"
     }
   },
   "toolReview.many.off": {
@@ -55092,7 +55098,7 @@
     "value": "Every Monday"
   },
   "widgets.schedulesShort.manual": {
-    "value": "When I ask"
+    "value": "When you ask"
   },
   "widgets.schedulesInline.half": {
     "value": "every 30 min"
@@ -55413,7 +55419,7 @@
     "value": "Ask for a change"
   },
   "widgets.panel.askPlaceholder": {
-    "value": "E.g.: another period or another comparison"
+    "value": "E.g.: another period"
   },
   "widgets.panel.askTo": {
     "value": "to {{name}}"
@@ -57898,7 +57904,7 @@
     "value": "Done"
   },
   "live.type.text": {
-    "value": "Text style"
+    "value": "Text formatting"
   },
   "live.type.glyph": {
     "value": "Aa"
