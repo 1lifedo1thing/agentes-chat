@@ -11538,17 +11538,9 @@ html:not([data-pointer]) .agp-subnav__item:focus-visible {
   flex-direction: column;
   gap: 14px;
 }
-/* The words beside the portrait, never under it: their first line's capitals start at its top (`.ac-captop`). */
-.agp-pc__now {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-/* The computer's portrait, on the surface. */
-.agp-pc__logo {
-  flex: none;
-}
-.agp-pc__text {
+/* The computer's portrait and its lines (`ac-faceline`): the first line's capitals on the portrait's top, at any width.
+   The lines take what the portrait leaves, also where they come first (no computer). */
+.agp-pc__now.ac-faceline > .agp-pc__text {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -15105,7 +15097,8 @@ html:not([data-pointer]) .store-back:focus-visible {
   justify-content: flex-end;
   gap: var(--space-2) var(--space-3);
   max-width: calc(100vw - 2 * var(--space-4));
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  /* As the kit's toast: its icon as far from its start as its button from its end. */
+  padding: var(--space-2);
   /* Round on one line, still round-cornered when the words take two on a phone. */
   border-radius: 20px;
   background: var(--glass-solid);
@@ -15325,8 +15318,8 @@ html:not([data-pointer]) .sidebar__tile:focus-visible {
   display: none;
 }
 /*
- * The handle on the sidebar's right edge (`SidebarGrip`), as the docked conversation's (talk-grip.css): nothing shows
- * until the pointer is on it, then a bar of ink down the edge, whole while it moves or holds the keys.
+ * The handle on the sidebar's right edge (`SidebarGrip`, the kit's `ResizeHandle`, which draws its bar): 8 wide over
+ * the edge, its bar on the edge itself.
  */
 .sidebar__resize {
   position: absolute;
@@ -15335,35 +15328,10 @@ html:not([data-pointer]) .sidebar__tile:focus-visible {
   right: 0;
   bottom: 0;
   width: var(--space-2);
-  cursor: col-resize;
-  touch-action: none;
 }
 .sidebar__resize::after {
-  content: "";
-  position: absolute;
-  inset-block: var(--space-6);
   right: 0;
-  width: 3px;
-  border-radius: var(--radius-full);
-  background: transparent;
-}
-.sidebar__resize:hover::after {
-  background: color-mix(in srgb, var(--ink) 30%, transparent);
-}
-.sidebar__resize[data-active]::after {
-  background: var(--ink);
-}
-html:not([data-pointer]) .sidebar__resize:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-html:not([data-pointer]) .sidebar__resize:focus-visible::after {
-  background: var(--ink);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sidebar__resize::after {
-    transition: background-color var(--dur-fast);
-  }
+  left: auto;
 }
 .sidebar[data-layout="column"][data-rail="true"] .sidebar__col {
   border-right: 0;
