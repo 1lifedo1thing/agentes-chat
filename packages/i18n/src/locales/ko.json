@@ -21390,12 +21390,8 @@
     "owner": "담당자",
     "usage": "이번 달",
     "spentOf": "{{spent}} / {{limit}}",
-    "pictureNow": "방금 업데이트됨",
-    "pictureAt": "{{time}} 업데이트됨",
     "usingBrowser": "Chrome 사용 중",
-    "usingScreen": "컴퓨터 사용 중",
-    "screenOff": "화면이 꺼져 있습니다",
-    "screenOffHelp": "누군가 보면 화면이 켜집니다."
+    "usingScreen": "컴퓨터 사용 중"
   },
   "sideColumn": {
     "title": "세부 정보",

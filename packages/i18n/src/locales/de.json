@@ -22109,12 +22109,8 @@
     "owner": "Verantwortlich",
     "usage": "Diesen Monat",
     "spentOf": "{{spent}} von {{limit}}",
-    "pictureNow": "Gerade aktualisiert",
-    "pictureAt": "Aktualisiert {{time}}",
     "usingBrowser": "Nutzt Chrome",
-    "usingScreen": "Nutzt den Computer",
-    "screenOff": "Der Bildschirm ist aus",
-    "screenOffHelp": "Er geht an, wenn jemand zusieht."
+    "usingScreen": "Nutzt den Computer"
   },
   "sideColumn": {
     "title": "Details",

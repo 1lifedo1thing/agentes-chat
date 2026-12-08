@@ -23610,13 +23610,8 @@ export const en = {
     owner: "Owner",
     usage: "This month",
     spentOf: "{{spent}} of {{limit}}",
-    /** Under the computer's state, how fresh the picture of its screen is (a picture is never live). */
-    pictureNow: "Updated just now",
-    pictureAt: "Updated {{time}}",
     usingBrowser: "Using Chrome",
     usingScreen: "Using the computer",
-    screenOff: "The screen is off",
-    screenOffHelp: "It turns on when someone watches.",
   },
   /** A conversation's right column, a DM's details and a channel's members (`SideColumn`). */
   sideColumn: {

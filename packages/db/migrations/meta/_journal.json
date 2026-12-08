@@ -2819,8 +2819,15 @@
     {
       "idx": 407,
       "version": "7",
-      "when": 1796694027863,
-      "tag": "0407_code_session_work",
+      "when": 1796697460353,
+      "tag": "0407_site_icons",
+      "breakpoints": true
+    },
+    {
+      "idx": 408,
+      "version": "7",
+      "when": 1796707460353,
+      "tag": "0408_code_session_work",
       "breakpoints": true
     }
   ]

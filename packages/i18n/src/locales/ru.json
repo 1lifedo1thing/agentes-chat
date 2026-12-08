@@ -23413,12 +23413,8 @@
     "owner": "Ответственный",
     "usage": "В этом месяце",
     "spentOf": "{{spent}} из {{limit}}",
-    "pictureNow": "Обновлено только что",
-    "pictureAt": "Обновлено {{time}}",
     "usingBrowser": "Использует Chrome",
-    "usingScreen": "Использует компьютер",
-    "screenOff": "Экран выключен",
-    "screenOffHelp": "Он включается, когда кто-то смотрит."
+    "usingScreen": "Использует компьютер"
   },
   "sideColumn": {
     "title": "Подробности",

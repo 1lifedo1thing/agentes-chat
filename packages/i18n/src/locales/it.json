@@ -22878,12 +22878,8 @@
     "owner": "Responsabile",
     "usage": "Questo mese",
     "spentOf": "{{spent}} su {{limit}}",
-    "pictureNow": "Aggiornata poco fa",
-    "pictureAt": "Aggiornata {{time}}",
     "usingBrowser": "Sta usando Chrome",
-    "usingScreen": "Sta usando il computer",
-    "screenOff": "Lo schermo è spento",
-    "screenOffHelp": "Si accende quando qualcuno guarda."
+    "usingScreen": "Sta usando il computer"
   },
   "sideColumn": {
     "title": "Dettagli",

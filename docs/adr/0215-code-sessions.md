@@ -17,7 +17,7 @@
   `apps/server/src/routes/app/code-sessions.ts`, `engine.ts` (the computer-online hook); client
   `packages/client/src/code/*`, `lib/work-context.ts` (`CodeConversation`); web `apps/web/src/components/code/*`,
   routes `org.$orgId.code.index.tsx` and
-  `org.$orgId.code.$sessionId.tsx`, the sidebar tool `code`; §3 and §15–§19 (migration `0407_code_session_work`,
+  `org.$orgId.code.$sessionId.tsx`, the sidebar tool `code`; §3 and §15–§19 (migration `0408_code_session_work`,
   protocol 107) name their own code at their end
 
 ## Context
@@ -160,7 +160,7 @@ tools refuse; it is never read in the agent's own folder instead.
 Code: engine `code-sessions.ts` (`baseFromOf`, `startedLine`, `codeSessionResume`), `executor.ts`, `session-paths.ts`
 and the tools that take a path (`sandbox-tools.ts`, `device-tools.ts`, `browser/tools.ts`, `desktop/tools.ts`,
 `skill-tools.ts`, `secret-request-tool.ts`); runner `mission-worktree.ts` (`remoteDefaultTip`); migration
-`0407_code_session_work` (`base_from`).
+`0408_code_session_work` (`base_from`).
 
 ### 4. The page: a list, a home in the agents' sky, and a session
 
@@ -545,7 +545,7 @@ as before. Several turns writing in one worktree at once, or several worktrees o
 Code: engine `code-session-write.ts`, `code-sessions.ts` (`codeSessionContext`), `sandbox-tools.ts` (`sessionGate`),
 `machine-tasks.ts` (`claimQueuedTask`), `cancel.ts` and `mission-worktree.ts` (the line walked as the writer ends),
 `context.ts`; server `engine.ts` (`turnPermissions`); web `CodeSessionView.tsx` (the line under the composer);
-migration `0407_code_session_work` (`writer_run_id`).
+migration `0408_code_session_work` (`writer_run_id`).
 
 ### 16. More conversations in one session (addendum 2026-12-06)
 
@@ -572,7 +572,7 @@ Parallel work in separate worktrees, as child sessions of one request, comes lat
 
 Code: engine `code-sessions.ts` (`createCodeConversation`, `codeSessionConversations`, `recordCodeSessionPush`),
 `code-session-write.ts` (`conversationOf`), `git/proxy.ts`, `git/github-events.ts`, `context.ts`; server
-`routes/app/code-sessions.ts`; web `SessionTabs.tsx`, `CodeSessionView.tsx`; migration `0407_code_session_work`
+`routes/app/code-sessions.ts`; web `SessionTabs.tsx`, `CodeSessionView.tsx`; migration `0408_code_session_work`
 (`conversations`, `push_thread_id`).
 
 ### 17. Closing keeps uncommitted work (addendum 2026-12-06)
@@ -607,7 +607,7 @@ with files not saved in their tabs asks first. Reopening a closed session comes 
 Code: engine `code-sessions.ts` (`archiveCodeSession`, `closeCodeSessionWork`, `stopCodeSessionWork`,
 `closeCodeWorktree`, `hasSavedWork`), `run-inbox.ts`, `machine-tasks.ts` (`cancelOrgTasks` by conversation),
 `cancel.ts`; adapters `machine-protocol.ts` (`WorktreeSaved`, `parseWorktreeSaved`); runner `mission-worktree.ts`
-(`saveUncommitted`, `worktreeLines`); migration `0407_code_session_work` (`saved_sha`).
+(`saveUncommitted`, `worktreeLines`); migration `0408_code_session_work` (`saved_sha`).
 
 ### 18. The session's phones (addendum 2026-12-06)
 
@@ -662,7 +662,7 @@ Code: db `schema/code.ts` (`CodeSessionDevice`), `schema/machines.ts`; engine `c
 `streams.ts`, `executor.ts` and `run-tools.ts` (`meta.phone`); server `routes/app/code-sessions.ts`,
 `realtime/streams.ts`; client `code/*`, `lib/devices.ts`; apps the device request card (web `DeviceNotice.tsx`, the
 phone app's `devices/notices.tsx`) and the overview's phone sections (`CodePanel.tsx`, `CodeScreen.tsx`,
-`PhoneScreenLine.tsx`); migration `0407_code_session_work` (`devices`, `device_access_requests.code_session_id`).
+`PhoneScreenLine.tsx`); migration `0408_code_session_work` (`devices`, `device_access_requests.code_session_id`).
 
 ### 19. A session in its people's other conversations (addendum 2026-12-06)
 

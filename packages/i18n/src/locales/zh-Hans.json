@@ -21567,12 +21567,8 @@
     "owner": "负责人",
     "usage": "本月",
     "spentOf": "{{spent}} / {{limit}}",
-    "pictureNow": "刚刚更新",
-    "pictureAt": "更新于 {{time}}",
     "usingBrowser": "正在使用 Chrome",
-    "usingScreen": "正在使用电脑",
-    "screenOff": "屏幕已关闭",
-    "screenOffHelp": "有人观看时屏幕会打开。"
+    "usingScreen": "正在使用电脑"
   },
   "sideColumn": {
     "title": "详情",
