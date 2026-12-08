@@ -8086,7 +8086,7 @@ export const en = {
       someone: "a person",
       inChannel: " in #{{channel}}",
       /** After how a memory came to be, when it came from a code session, not a channel: `title` is the session's. */
-      inSession: " in the session «{{title}}»",
+      inSession: " in the session “{{title}}”",
     },
   },
   proposals: {
@@ -13660,7 +13660,7 @@ export const en = {
     /** A code session's card in the conversation it was opened from (ADR 0215 §19). */
     link: {
       /** The name of a code session's card in a conversation, for screen readers: `title` is the session's. */
-      label: "Code session «{{title}}»",
+      label: "Code session “{{title}}”",
       state: {
         /** A session's state on its card (In progress, PR open, Merged, Session closed), in the state's color. */
         open: "In progress",
@@ -21595,9 +21595,9 @@ export const en = {
       /** A code session's milestones, each told once in the conversation it was opened from (ADR 0215 §19). */
       codeSession: {
         /** In the conversation a code session was opened from: `title` is the session's, `number` its PR's. */
-        prOpened: "Session «{{title}}»: PR #{{number}} opened",
-        prMerged: "Session «{{title}}»: PR #{{number}} merged",
-        closed: "Session «{{title}}» closed",
+        prOpened: "Session “{{title}}”: PR #{{number}} opened",
+        prMerged: "Session “{{title}}”: PR #{{number}} merged",
+        closed: "Session “{{title}}” closed",
       },
       show: "Show",
       hide: "Hide",

@@ -308,9 +308,11 @@ describe("in the conversation", () => {
   test("a run at work only on a phone draws its row in a session, with its line, and brings the phone into view", async () => {
     const panel = fakePanel();
     const page = await renderPage(
-      <ScreenPanelContext.Provider value={panel}>
-        <ChannelPage channelId={ENG_ID} />
-      </ScreenPanelContext.Provider>,
+      <ArtifactViewerProvider>
+        <ScreenPanelContext.Provider value={panel}>
+          <ChannelPage channelId={ENG_ID} />
+        </ScreenPanelContext.Provider>
+      </ArtifactViewerProvider>,
       { api: withReply(false), org: true },
     );
     await settle(8);

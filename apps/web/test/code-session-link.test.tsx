@@ -84,7 +84,7 @@ async function open(notices: ReturnType<typeof milestone>[], links: Record<strin
   return { ...app, asked };
 }
 
-const card = (title: string) => screen().getByRole("region", { name: `Code session «${title}»` });
+const card = (title: string) => screen().getByRole("region", { name: `Code session “${title}”` });
 const cards = () => [...document.querySelectorAll(".mi-linkcard[aria-label]")].map((c) => c.getAttribute("aria-label"));
 
 test("only each session's newest milestone is its card; the older ones stay lines", async () => {
@@ -99,9 +99,9 @@ test("only each session's newest milestone is its card; the older ones stay line
       "m-search-closed": link({ sessionId: "cs-search", title: "Search by tag", state: "closed" }),
     },
   );
-  expect(cards()).toEqual(["Code session «Search by tag»", "Code session «Fix the login form»"]);
+  expect(cards()).toEqual(["Code session “Search by tag”", "Code session “Fix the login form”"]);
   // The pull request it opened before it was merged: the milestone's own line.
-  expect(document.body.textContent).toContain("Session «Fix the login form»: PR #12 opened");
+  expect(document.body.textContent).toContain("Session “Fix the login form”: PR #12 opened");
   expect(document.querySelector('.mi-linkrow[data-message-id="m-login-pr"]')).toBeNull();
   // The card is read only for the notices it stands on.
   expect([...new Set(asked)].sort()).toEqual(["m-login-merged", "m-search-closed"]);
@@ -200,5 +200,5 @@ test("someone outside the session only reads where it got to: no link and no See
 test("a session the card can't read (gone, or not this reader's) keeps the milestone's line", async () => {
   await open([milestone("m-merged", "cs-gone", "Old work", "pr_merged", 5)], {});
   expect(cards()).toEqual([]);
-  expect(document.body.textContent).toContain("Session «Old work»: PR #12 merged");
+  expect(document.body.textContent).toContain("Session “Old work”: PR #12 merged");
 });
