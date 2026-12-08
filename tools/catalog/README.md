@@ -19,7 +19,7 @@ install and build never pay for it.
 | The harness screens mount in | `apps/web/stories/app.tsx` (`screen()`), `apps/web/stories/english.ts` |
 | Picture, compare, coverage, seal, report | `scripts/catalog/*.ts` (each file starts with its usage) |
 | Web and phone twins | `scripts/catalog/parity.ts`, `scripts/catalog/twins.json` |
-| CI | `.github/workflows/catalog.yml`, `.github/workflows/catalog-decisions.yml` |
+| CI | `.github/workflows/catalog.yml`, `.github/workflows/catalog-report.yml` |
 
 Stories live outside `src/`, so no app build, test or boundary check sees them.
 
@@ -250,6 +250,34 @@ of the run's pictures, and more than 5, are unstable in its own takes (the run t
 them). A changed picture never fails it. When a part's props or a screen's words change, fix their stories in the
 same pull request: the check's log names the story and the error.
 
+## While a person looks
+
+Once a review site is set (below), a pull request that touches the shared components (`packages/ui/src`,
+`packages/tokens`) and changes a picture waits for a maintainer: its status `Pictures` says "Waiting for a person." and
+stays pending until the answer, minutes or days later. GitHub would let you merge before that: wait for the answer. It
+turns the status and merges nothing, so never leave such a pull request waiting with nobody watching. Whether you are
+a person or an agent, keep this running in the background:
+
+```
+gh pr checks <number> --watch --fail-fast --interval 60
+```
+
+- It ends green (exit code 0) with a line named `Pictures`: the pictures are accepted and the other checks passed. Take
+  main in if it moved, watch the new commit's checks the same way, and merge. The answer holds for exactly those
+  pictures: a commit that changes one of them asks again.
+- It ends green with no such line: not done yet. The status comes a minute or two after the Catalog check ends, later
+  when GitHub is busy: start it again. No Catalog check either: the pull request conflicts with main, and GitHub starts
+  no workflow on it until you take main in and push.
+- It ends red (exit code 1) and `Pictures` failed, "Sent back with a note.": read the note on the page the check links
+  to, fix it, push, and start it again. Another check that failed is yours to fix as always.
+- It ends on an error message: a call to GitHub failed, or the newest commit has no check yet, right after a push. Start
+  it again.
+
+It ends when nothing on the newest commit is pending any more, commit statuses included, or when one check failed
+(`--fail-fast`: without it a red test is told only after the person's answer). A comment does not end it, nor does a
+push: each look reads the newest commit. `--interval 60` looks once a minute: every 10 seconds, the default, takes 360
+of the 5,000 calls an hour that everything signed in as you shares.
+
 ## Pictures stay private
 
 Pictures never leave CI as they are. Four jobs each picture a quarter of the stories. The run uploads text (story
@@ -268,8 +296,8 @@ done
 ```
 
 When the repository variable `PICTURES_URL` names a review site, runs of this repository's own branches also send the
-pictures there (`scripts/catalog/report.ts`), the run is reported there from main's code (below), and what a reviewer
-decides comes back to the pull request (`scripts/catalog/decisions.ts`). A call the site may safely get twice is tried four times on no answer, 429 or 5xx; a
+pictures there (`scripts/catalog/report.ts`), the run is reported there from main's code (below), and the site writes
+what a reviewer decides to the pull request. A call the site may safely get twice is tried four times on no answer, 429 or 5xx; a
 picture that still fails does not stop the others, though three that found the site down end the sending. A quarter
 whose pictures did not reach the site says so in the summary, and the run is still compared. The run is reported to the
 site only when it holds every picture the run relies on: otherwise the site keeps what it showed before, the summary
@@ -343,7 +371,7 @@ the default branch, which is all it checks out. `scripts/catalog/from-main.ts` t
   workflow still reports a run reads that name, and with it unset sends nothing;
 - writes the status `Pictures` and the comment when the author opted in, linked to the site's page or else to its job
   summary, which says which of main's runs it compared with. The comment and the job summary show every story name
-  as code, and only a comment of `github-actions[bot]` is ever edited or read back.
+  as code, and only a comment of `github-actions[bot]` is ever edited.
 
 An edit of the description or the base is recomputed in seconds from the last finished Catalog run of the head commit,
 with no new pictures, after the pull request is read again. Every such edit is, not only one that changes the

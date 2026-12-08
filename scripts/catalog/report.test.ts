@@ -13,7 +13,6 @@ import {
   MARKER,
   OLD_CONTEXT,
   type PullRequest,
-  parseComment,
   report,
   reportPull,
   statusOf,
@@ -208,8 +207,6 @@ describe("report", () => {
     const posted = calls.find((c) => c.method === "POST" && c.url.endsWith("/comments"))?.body as { body: string };
     expect(posted.body).toStartWith("<!-- phone-pictures -->");
     expect(posted.body).toContain("**Phone pictures:**");
-    expect(parseComment(posted.body, suiteOf("phone")).data).toMatchObject({ changed: 1 });
-    expect(parseComment(posted.body).data).toBeNull();
     await report(input, { ...SITE, GITHUB_EVENT_PATH: event(null) }, fetch, () => {});
     expect(calls.filter((c) => c.url.endsWith("/api/ci/runs")).at(-1)?.body).not.toHaveProperty("suite");
   });
@@ -258,15 +255,6 @@ describe("report", () => {
     });
     const patched = calls.find((c) => c.method === "PATCH")?.body as { body: string };
     expect(patched.body).toContain("[See the pictures](https://pictures.example.com/pr/7)");
-    expect(parseComment(patched.body).data).toEqual({
-      commit: "head2222abc",
-      changed: 1,
-      unlisted: 1,
-      url: "https://pictures.example.com/pr/7",
-      fork: false,
-      added: 1,
-      broken: 0,
-    });
   });
 
   test("a fork: names only, a line that pictures aren't available, and a read-only token is no failure", async () => {
@@ -280,7 +268,7 @@ describe("report", () => {
     const body = comment(
       diff,
       manifest,
-      { commit: "head2222abc", changed: 1, unlisted: 1, url: null, fork: true },
+      { commit: "head2222abc", url: null, fork: true },
       "1 changed in the shared components",
     );
     expect(body).toContain("Pictures are not available for pull requests from forks");
@@ -771,9 +759,8 @@ describe("a pull request's run, from main's code", () => {
     );
   });
 
-  test("a comment with the marker by anyone but the bot is neither edited nor read", async () => {
-    const forged = `${MARKER}\n<!-- pictures-data {"commit":"head2222abc","url":"https://phish.example"} -->`;
-    const { fetch, calls } = fakeFetch(github([{ id: 5, body: forged, user: { login: "mallory" } }]));
+  test("a comment with the marker by anyone but the bot is not edited", async () => {
+    const { fetch, calls } = fakeFetch(github([{ id: 5, body: `${MARKER}\nforged`, user: { login: "mallory" } }]));
     await fromMain({ ...run, pr: pull("Pictures: none") }, GH, fetch, () => {}, RUN);
     expect(calls.some((c) => c.method === "PATCH")).toBe(false);
     expect(calls.some((c) => c.method === "POST" && c.url.endsWith("/issues/7/comments"))).toBe(true);
@@ -820,7 +807,6 @@ describe("a pull request's run, from main's code", () => {
     const posted = calls.find((c) => c.method === "POST" && c.url.endsWith("/comments"))?.body as { body: string };
     expect(posted.body).toContain("Pictures are not available for pull requests from forks");
     expect(posted.body).not.toContain("See the pictures");
-    expect(parseComment(posted.body).data).toMatchObject({ url: null, fork: true });
   });
 
   test("a site that lacks a picture of the run: no run posted, both statuses from this run", async () => {
@@ -850,12 +836,5 @@ describe("a pull request's run, from main's code", () => {
       { context: OLD_CONTEXT, ...words },
       { context: "Pictures", ...words },
     ]);
-  });
-
-  test("the comment keeps the added and broken counts, which a decision's status repeats", async () => {
-    const { fetch, calls } = fakeFetch(github());
-    await fromMain({ ...run, pr: pull("Pictures: none") }, GH, fetch, () => {}, RUN);
-    const posted = calls.find((c) => c.method === "POST" && c.url.endsWith("/comments"))?.body as { body: string };
-    expect(parseComment(posted.body).data).toMatchObject({ added: 1, broken: 0 });
   });
 });
