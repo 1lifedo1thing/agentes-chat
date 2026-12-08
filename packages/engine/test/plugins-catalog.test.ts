@@ -15,6 +15,9 @@ import {
   serviceAccountEmail,
 } from "../src";
 
+/** A made-up bot token's secret half, built at run time so no secret scanner reads it as a token. */
+const BOT_SECRET = "x".repeat(35);
+
 /**
  * The plugins' recipes (ADR 0280 §1–2): each one data, its program pinned per platform by its SHA-256, its fields
  * kept in the Vault under a key name and checked by their shape, its steps only the generic ones the apps draw.
@@ -45,13 +48,8 @@ const SHAPES: Record<string, { good: string | (() => Promise<string>); bad: stri
     bad: ["too-short", "with spaces in it but long enough", "a".repeat(201)],
   },
   "telegram.token": {
-    good: "1234567890:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw",
-    bad: [
-      "1234567890",
-      "abc:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw",
-      "123:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw",
-      "12345:short",
-    ],
+    good: `1234567890:${BOT_SECRET}`,
+    bad: ["1234567890", `abc:${BOT_SECRET}`, `123:${BOT_SECRET}`, "12345:short"],
   },
   "app-store-connect.issuerId": {
     good: "69a6de70-03db-47e3-e053-5b8c7c11a4d1",

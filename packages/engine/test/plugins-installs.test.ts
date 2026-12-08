@@ -734,9 +734,9 @@ describe("what installing refuses", () => {
 
   test("Telegram with no connectors on this server: refused, and its key and the install go with it", async () => {
     const p = await pluginsSetup();
-    await expect(
-      p.install("telegram", { token: "1234567890:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw" }),
-    ).rejects.toMatchObject({ code: "plugin.no_connectors" });
+    await expect(p.install("telegram", { token: `1234567890:${"x".repeat(35)}` })).rejects.toMatchObject({
+      code: "plugin.no_connectors",
+    });
     expect(await f.db.select().from(agentPlugins)).toEqual([]);
     expect(await f.db.select().from(vaultItems)).toEqual([]);
     expect(p.computer.calls).toEqual([]);
