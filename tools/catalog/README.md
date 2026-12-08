@@ -217,7 +217,11 @@ export const Paused: StoryObj = desktopWindow("window=popover&scenario=selfhost&
 wide (plus German at 390 for `long-text`, light at 768 and 1024 for `mid-width`). A `fixed-size` story is pictured at
 1280 only (plus German at 1280) and gets no middle widths. Each is pictured twice. Two equal pictures give the story's
 hash for that mode. Two that still differ after one retry mark it `unstable`. A story that throws is `broken`. A
-picture of one flat colour is `blank`. None of these fails the run on its own: the run's summary lists them.
+picture of one flat colour is `blank`. None of these fails the run on its own: the run's summary lists them. A story
+that throws, shows the error screen or does not finish rendering in time is opened once more, as a wait in a `play` function can run
+out on a busy machine: it is `broken` only when that second try fails too, with the first try's error. One pictured
+on the second try is listed in the summary under "Pictured on a second try" as a warning, never a failure. A run
+spends at most 25 second tries, so a catalog that is broken as a whole still ends in time.
 
 A picture on a plain page is trimmed to what is drawn, with 24 px of page around it. A story that shows a whole
 window marks any element with `data-whole-window` and is pictured as the window shows it.
@@ -403,9 +407,15 @@ Main's own runs (a push) have no one to tell: the first one, or one after a new 
 added and says "No picture changed".
 
 The job asks GitHub a few times per run: one list of main's runs, one compare for which of them the commit descends
-from, and two calls for each list of main's it does not have yet. Main's lists are kept between runs in the Actions
-cache (`catalog-main-runs-<run id>`, saved by main's own runs only), so most runs download one or two. Its summary
-ends with how many calls it made ("Asked GitHub's API 4 times."). A pull request waits up to 20 minutes for main's
+from, and two calls for each list of main's it does not have yet. A commit main has moved on from (a description
+edited hours or days after the run) usually takes two calls more, whatever its age: main's runs as they were when it
+left main (those created up to half an hour after the commit the two share), and one compare among them. A run GitHub
+made later than that half hour is not seen, and the run before it is compared with, unless it is that very commit's
+run and still among main's newest forty. Main's lists are kept
+between runs in the Actions cache (`catalog-main-runs-<run id>`, saved by main's own runs only): those of main's
+newest forty runs, so most runs download one or two. Its summary ends with how many calls it made ("Asked GitHub's API
+4 times."), and the log of a report from main's code with all of that report's ("GitHub's API was asked 19 times in
+all."). A pull request waits up to 20 minutes for main's
 run of the commit it sits on; main's own runs never wait for the run before them. One earlier run of main's whose list has expired is
 skipped and said ("1 more no longer have their list"); one whose list GitHub does not give fails the job like the rest.
 
