@@ -3113,7 +3113,7 @@
     "reactions": "Reacties",
     "reactionCount": "{{name}}, {{count}}",
     "loadingOlder": "Eerdere berichten laden…",
-    "routineTag": "Routine «{{name}}»",
+    "routineTag": "Routine “{{name}}”",
     "routineTagTip": "Routine openen",
     "routineReport": "Rapport bekijken",
     "routineReportHide": "Rapport verbergen",
@@ -5639,11 +5639,11 @@
     "waitingAdmin": "Wacht op een beheerder",
     "reasonLine": "Reden: {{reason}}",
     "origin": {
-      "routine": "Gevraagd door de routine «{{name}}» terwijl niemand meekeek",
+      "routine": "Gevraagd door de routine “{{name}}” terwijl niemand meekeek",
       "unattended": "Gevraagd terwijl niemand meekeek"
     },
     "originShort": {
-      "routine": "routine «{{name}}»",
+      "routine": "routine “{{name}}”",
       "unattended": "niemand keek mee"
     },
     "said": "<b>{{name}}:</b> “{{text}}”",
@@ -20404,7 +20404,7 @@
     "unshown": "Dit bericht kon niet getoond worden",
     "unshownPart": "Een deel van dit bericht kon niet getoond worden",
     "notice": {
-      "routineHandoff": "Routine «{{routine}}» leverde een rapport",
+      "routineHandoff": "Routine “{{routine}}” leverde een rapport",
       "routineHandoffAnon": "Een routine leverde een rapport",
       "consultReply": "{{from}} heeft geantwoord",
       "consultReplyAnon": "Een andere agent heeft geantwoord",
@@ -20434,8 +20434,8 @@
         "merged": "{{who}} heeft PR #{{number}} ({{repo}}) gemerged op GitHub",
         "closed": "{{who}} sloot PR #{{number}} ({{repo}}) op GitHub",
         "closedIssue": "{{who}} sloot issue #{{number}} ({{repo}}) op GitHub",
-        "checkFailed": "De controle «{{check}}» is niet geslaagd bij PR #{{number}} ({{repo}}) op GitHub",
-        "checkFailedCommit": "De controle «{{check}}» is niet geslaagd bij commit {{commit}} ({{repo}}) op GitHub",
+        "checkFailed": "De controle “{{check}}” is niet geslaagd bij PR #{{number}} ({{repo}}) op GitHub",
+        "checkFailedCommit": "De controle “{{check}}” is niet geslaagd bij commit {{commit}} ({{repo}}) op GitHub",
         "ask": "Vraag om antwoord",
         "asked": "{{asker}} vroeg {{name}} om {{who}} op GitHub te antwoorden"
       },
@@ -22617,7 +22617,7 @@
     },
     "where": {
       "dm": "Direct bericht",
-      "routine": "Routine «{{name}}»",
+      "routine": "Routine “{{name}}”",
       "background": "Op de achtergrond",
       "here": "Dit gesprek"
     },
@@ -22662,8 +22662,7 @@
       "failed": "Niet afgemaakt",
       "returnCanceled": "Opvolging geannuleerd",
       "returnCanceledYou": "Je hebt de opvolging geannuleerd",
-      "returnCanceledBy": "Opvolging geannuleerd door {{name}}",
-      "none": "Vandaag is er nog niets afgelopen."
+      "returnCanceledBy": "Opvolging geannuleerd door {{name}}"
     },
     "empty": {
       "title": "Er werkt nu geen agent",
@@ -22682,7 +22681,7 @@
     "stopped": {
       "line": "Je hebt {{agent}} gestopt",
       "lineBy": "{{name}} heeft {{agent}} gestopt",
-      "reason": "Reden: «{{reason}}»",
+      "reason": "Reden: “{{reason}}”",
       "sayWhy": "Zeg waarom",
       "whyPlaceholder": "Wil je zeggen waarom? (optioneel)",
       "send": "Versturen"
