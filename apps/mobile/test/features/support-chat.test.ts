@@ -28,6 +28,11 @@ describe("the support chat on the phone", () => {
     const me = read("src", "features", "me", "MeScreen.tsx");
     expect(me).toContain("{server?.supportChat ? (");
     expect(me).toContain('onPress={() => pushScreen("/me/support-chat")}');
+    // A group of its own, not a preference: right above Sign out.
+    const preferences = me.indexOf('<GroupedHeader>{t("mobile.me.preferences")}</GroupedHeader>');
+    const row = me.indexOf('key="supportChat"');
+    expect(row).toBeGreaterThan(me.indexOf("</GroupedList>", preferences));
+    expect(row).toBeLessThan(me.indexOf('key="signOut"'));
     expect(existsSync(join(SRC, "app", "(app)", "(main,sheet)", "me", "support-chat.tsx"))).toBe(true);
   });
 
@@ -48,9 +53,32 @@ describe("the support chat on the phone", () => {
     expect(page.toSelf).toEqual([tricky]);
   });
 
-  test("only the chat's own server stays in the view", () => {
-    expect(staysInChat("https://chat.example.com", "https://chat.example.com/widget?x=1")).toBe(true);
-    expect(staysInChat("https://chat.example.com", "https://files.example.com/a.pdf")).toBe(false);
-    expect(staysInChat("https://chat.example.com", "not a url")).toBe(false);
+  test("only the chat's own page stays in the view; a file it opens, even on its own server, goes to the browser", () => {
+    const chat = "https://chat.example.com";
+    expect(staysInChat(chat, "https://chat.example.com/widget?x=1", true)).toBe(true);
+    expect(staysInChat(chat, "about:blank", true)).toBe(true);
+    expect(staysInChat(chat, "https://chat.example.com/rails/active_storage/blobs/a.pdf", true)).toBe(false);
+    expect(staysInChat(chat, "https://files.example.com/a.pdf", true)).toBe(false);
+    expect(staysInChat(chat, "not a url", true)).toBe(false);
+    // What the page frames inside itself loads there.
+    expect(staysInChat(chat, "https://call.example.com/room", false)).toBe(true);
+  });
+
+  test("the page: Try again when it never loads or answers an HTTP error; hidden until told who I am", () => {
+    const page = read("src", "features", "me", "SupportChatPage.tsx").replace(/\s+/g, " ");
+    expect(page).toContain("staysInChat(chat.url, request.url, request.isTopFrame !== false)");
+    expect(page).toContain("onError={() => setFailed(true)}");
+    expect(page).toContain("onHttpError={() => setFailed(true)}");
+    expect(page).toContain(
+      "if (!src || told) return; const timer = setTimeout(() => setFailed(true), SUPPORT_CHAT_LOAD_MS);",
+    );
+    expect(page).toContain("web.current?.injectJavaScript(postToPage(hello)); setTold(true);");
+    expect(page).toContain("style={[styles.fill, told ? null : styles.hidden]}");
+    expect(page).toContain("setFailed(false); setTold(false); setLoads(0); setLife((n) => n + 1);");
+    // Its token is kept from the page's first word and from any new one.
+    expect(page).toContain(
+      "const token = widgetToken(message); if (token) void writeValue(STORED.supportChat, supportTokenToSave(meId, token));",
+    );
+    expect(page).toContain('if (message.event === "loaded") setLoads((n) => n + 1);');
   });
 });

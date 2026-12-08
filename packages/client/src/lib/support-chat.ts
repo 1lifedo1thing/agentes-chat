@@ -10,6 +10,9 @@ const PREFIX = "chatwoot-widget:";
 
 export type SupportChat = NonNullable<AuthConfig["supportChat"]>;
 
+/** How long the chat's page has to say it loaded, and be told who the person is, before the apps offer Try again. */
+export const SUPPORT_CHAT_LOAD_MS = 20_000;
+
 /** What the chat's page sends that the apps act on. */
 export interface WidgetMessage {
   event?: string;

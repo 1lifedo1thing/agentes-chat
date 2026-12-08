@@ -1,6 +1,7 @@
 import { type SupportChatIdentity, useAuthConfig, useSupportChatIdentity } from "@agenteschat/client";
 import {
   readWidgetMessage,
+  SUPPORT_CHAT_LOAD_MS,
   type SupportChat,
   savedSupportToken,
   supportChatHello,
@@ -20,9 +21,6 @@ import { STORAGE_KEYS, storage } from "@/lib/storage";
 import { useTheme } from "@/lib/theme";
 import { useOrg } from "./org-context";
 import { SidePanel } from "./SidePanel";
-
-/** How long the chat's page has to say it loaded before the panel offers Try again. */
-const LOAD_MS = 20_000;
 
 /**
  * The support chat where this server has one (`AuthConfig.supportChat`), open while the address says `?support=chat`.
@@ -145,7 +143,7 @@ function ChatFrame({
     window.addEventListener("message", onMessage);
     const timer = setTimeout(() => {
       if (!toldNow.current) latest.current.onStuck();
-    }, LOAD_MS);
+    }, SUPPORT_CHAT_LOAD_MS);
     return () => {
       window.removeEventListener("message", onMessage);
       clearTimeout(timer);
