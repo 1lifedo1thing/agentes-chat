@@ -121,6 +121,7 @@ type RowReceipts = ReturnType<typeof useRowReceipts>;
  */
 export function useListPlacement({
   focusId,
+  atEnd,
   meId,
   asks,
   keyboardAt,
@@ -137,6 +138,8 @@ export function useListPlacement({
   data,
 }: {
   focusId: string | null;
+  /** Opened at its latest message whatever is unread (a tapped push): no "Novas" line, no unread thread's root. */
+  atEnd: boolean;
   meId: string | null;
   asks: AskStore;
   keyboardAt: ReturnType<typeof useReanimatedKeyboardAnimation>;
@@ -323,11 +326,12 @@ export function useListPlacement({
 
   // "Última mensagem lida" with something unread: it opens at the "Novas" line, kept as it was on opening because
   // reading moves it. Threads open at their end, and a conversation asked to open at a message (a pin) at that message.
-  // Read as the lists arrive: a notification can open it before them; one they don't have opens at its end.
+  // Read as the lists arrive: a notification can open it before them; one they don't have opens at its end. A tapped
+  // push opens at its end whatever the setting (`atEnd`): the message it was sent for may be far above by then.
   const readFrom = useRef<{ at: string | null | undefined } | null | undefined>(undefined);
-  if (readFrom.current === undefined && (isThread || focusId || channel || dm || unlisted))
+  if (readFrom.current === undefined && (isThread || focusId || atEnd || channel || dm || unlisted))
     readFrom.current =
-      !isThread && !focusId && opensAtLastRead(org?.chatPrefs, channel?.unreadCount ?? dm?.unread ?? 0)
+      !isThread && !focusId && !atEnd && opensAtLastRead(org?.chatPrefs, channel?.unreadCount ?? dm?.unread ?? 0)
         ? { at: channel?.lastReadAt ?? dm?.lastReadAt }
         : null;
   const openFrom = readFrom.current;
@@ -440,11 +444,11 @@ export function useListPlacement({
 
   // Opened with something unread that isn't at its end: a reply in a thread, one link under its root, maybe far
   // above. That root comes into view, flashed, instead of an end with nothing new (as on the web). Once, with what
-  // was unread on opening; never over a message the screen was asked to open at.
+  // was unread on opening; never over a message the screen was asked to open at, nor when asked for its end.
   const openedUnread = useRef<{ count: number; at: string | null | undefined } | undefined>(undefined);
   if (openedUnread.current === undefined && (channel || dm))
     openedUnread.current = {
-      count: isThread || focusId ? 0 : (channel?.unreadCount ?? dm?.unread ?? 0),
+      count: isThread || focusId || atEnd ? 0 : (channel?.unreadCount ?? dm?.unread ?? 0),
       at: channel?.lastReadAt ?? dm?.lastReadAt,
     };
   const threadLanded = useRef(false);

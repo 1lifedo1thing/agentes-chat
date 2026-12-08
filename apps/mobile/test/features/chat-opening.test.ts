@@ -183,3 +183,17 @@ describe("the conversation's pieces", () => {
     expect(chatFile).not.toContain("reachStep");
   });
 });
+
+describe("a conversation a push opened", () => {
+  test("it opens at its latest message: never at the \"Novas\" line, an unread thread's root or the push's message", () => {
+    const route = readFileSync(join(import.meta.dir, "../../app/(app)/(main,sheet)/chat/[channelId].tsx"), "utf8");
+    expect(route).toContain('atEnd={end === "1"}');
+    expect(chatFile).toContain("atEnd={atEnd}");
+    const list = chatScreenPiece("ChatList.tsx");
+    expect(list).toContain(
+      "!isThread && !focusId && !atEnd && opensAtLastRead(org?.chatPrefs, channel?.unreadCount ?? dm?.unread ?? 0)",
+    );
+    expect(list).toContain("count: isThread || focusId || atEnd ? 0 : (channel?.unreadCount ?? dm?.unread ?? 0),");
+    expect(list).toContain("opensAtEnd.current = openFrom === null && !focusId;");
+  });
+});
