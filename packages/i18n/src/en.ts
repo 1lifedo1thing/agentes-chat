@@ -2980,6 +2980,46 @@ export const en = {
   },
   /** An outside chat app linked to a person's account (ADR 0187). {{surface}} is that app's name, as the server sets it. */
   surface: {
+    /** A page of ours a link in the outside chat opens, with no sign-in (ADR 0187 §12): its bar and how it ends. */
+    view: {
+      /** The view's name: the link's button in the chat and the page's bar. */
+      title: {
+        screen: "{{name}}'s screen",
+        board: "Tasks",
+      },
+      /** In the page's bar: when it stops working. {{time}} is a time of day. */
+      closes: "Closes at {{time}}",
+      opening: "Opening the page",
+      /** The link is past its 10 minutes, or never was one. */
+      gone: {
+        title: "This link ran out",
+        lead: "A link opens once, within 10 minutes. Ask for a new one in the chat.",
+      },
+      opened: {
+        title: "This link was already opened",
+        lead: "A link opens once. Ask for a new one in the chat.",
+      },
+      /** The page was open and its time ended. {{surface}} is the chat app's name. */
+      closed: {
+        title: "This page closed",
+        lead: "Ask for a new link in {{surface}}.",
+      },
+      failed: {
+        title: "This page didn't load",
+      },
+      board: {
+        empty: "No tasks here yet.",
+      },
+      task: {
+        /** Back from one task to the board. */
+        all: "All tasks",
+      },
+      screen: {
+        /** Under the trackpad: its four gestures. */
+        hint: "Drag to move. Tap to click. Hold to drag. Two fingers to scroll.",
+        pasteFailed: "Couldn't read what you copied. Paste it in the field instead.",
+      },
+    },
     link: {
       /**
        * The words are a recorded consent: a change of meaning needs a new key, never an edit. {{assistant}} is the
@@ -3008,6 +3048,9 @@ export const en = {
       askedBy: "This sender asked to link your account",
       /** Under that sender, in place of `onlyYou`. */
       onlyIfAsked: "Link it only if this is you and you asked for it on {{surface}} just now.",
+      /** On the confirm step when the sender is linked to another account too. It never says which account. */
+      shared:
+        "This sender is already linked to another account. Both stay linked, and on {{surface}} you choose which one you talk to.",
       /** The name of the two boxes that take the digits the chat app shows the sender. */
       digits: "The two digits from the chat",
       /** Under the boxes. Wrong digits cancel the request. */
@@ -3034,6 +3077,9 @@ export const en = {
       unlink: "Unlink",
       unlinkTitle: "Unlink {{surface}}?",
       unlinkText: "{{assistant}} stops answering you there. You can link it again any time.",
+      /** In place of `unlinkText` when the sender is linked to another account too: only this account's link ends. */
+      unlinkTextShared:
+        "{{assistant}} stops answering you there for this account. The other account linked to the same sender stays linked.",
       unlinked: "{{surface}} unlinked",
     },
     /** Settings › Notifications: the workspace that answers on the linked chat app, for someone in several. */
@@ -7442,6 +7488,13 @@ export const en = {
           alsoUses_one: "{{names}} also thinks with {{account}}.",
           alsoUses_other: "{{names}} also think with {{account}}.",
           alsoSwitch: "Switch them too",
+          /**
+           * After an agent with no AI got one: the others of its owner's agents with none yet, which it may think for
+           * too (`names` lists them).
+           */
+          idleToo_one: "{{names}} has no AI either.",
+          idleToo_other: "{{names}} have no AI either.",
+          idleUse: "Use it for them too",
           /** The account in use signed out on its computer. `brand`: its AI ("Claude"). */
           signedOut:
             "{{account}} signed out of {{brand}}. {{name}} won't answer until you sign in again or pick another account.",
@@ -7960,7 +8013,6 @@ export const en = {
       channels: "Channels",
       computer: "Computer",
       danger: "Archive or delete",
-      keySafe: "The key stays encrypted on the server. Nobody sees it.",
       spentOf: "spent in {{month}}, of {{amount}}",
       spentOfDefault: "spent in {{month}}, of {{amount}} (workspace default)",
       used: "of the agent's budget used in {{month}}",
@@ -14914,6 +14966,10 @@ export const en = {
     subtitle: "{{kind}} · {{name}} · {{where}} · {{when}}",
     subtitleSize: "{{kind}} · {{name}} · {{where}} · {{when}} · {{size}}",
     noChannel: "no channel",
+    /** The viewer's line under the name: who sent the file and where (a way back to the message). */
+    sentIn: "{{name}} in <where>{{where}}</where>",
+    versionShort: "v{{version}}",
+    closeVersions: "Close versions",
     download: "Download",
     downloadCsv: "Download CSV",
     downloadPdf: "Download PDF",
@@ -15758,6 +15814,8 @@ export const en = {
       automation: "Automation",
       social: "Social",
       email: "Email",
+      messaging: "Messaging",
+      appStores: "App stores",
     },
     emptyCategory: "No connectors in this category yet",
     soon: "Soon",
@@ -17011,6 +17069,7 @@ export const en = {
       react: "React to a message",
       send_gif: "Send GIF",
       send_sticker: "Send sticker",
+      send_view_link: "Send a link to a page",
       start_poll: "Start poll",
       show_block: "Show card",
       hand_off: "Hand off the work",
@@ -17889,6 +17948,17 @@ export const en = {
         pdf_one: "{{count}} comment on the PDF",
         pdf_other: "{{count}} comments on the PDF",
       },
+      /** The comments' column before the file has any: who can be called (`names`, "Ada, Atlas, or another agent"). */
+      empty: {
+        title: "No comments yet",
+        text: "Comment on the file or call an agent with @.",
+        ask: {
+          image: "Comment on the image or call {{names}} with @ to review it.",
+          video: "Comment on the video or call {{names}} with @ to review it.",
+          pdf: "Comment on the PDF or call {{names}} with @ to review it.",
+        },
+        another: "another agent",
+      },
       /** The phone's composer in a picture's, a video's or a PDF's conversation: one line. */
       write: {
         image: "Write about the image…",
@@ -17934,7 +18004,8 @@ export const en = {
       noWorkspace: "You're no longer in this workspace. Pick another workspace to link.",
       linkGone:
         "This link isn't waiting anymore: it ran out after 10 minutes or was canceled. Make a new code to start again.",
-      taken: "That sender is linked to another agentes.chat account. Unlink it there, then send a new code.",
+      accountsFull:
+        "That sender is linked to as many accounts as it can be. Unlink one of them first, then make a new code.",
       undoGone: "This undo link was already used or ran out. Unlink in your notification settings instead.",
       codeGone: "This code is wrong, used or ran out after 10 minutes. Make a new code and send it again.",
       digitsWrong:
@@ -22201,6 +22272,11 @@ export const en = {
       /** An outside chat surface (ADR 0187) unlinked the account on its own; the surface no longer reaches them. */
       surfaceUnlinked:
         "{{surface}} was unlinked because its identity changed. Link it again in Settings if it was you.",
+      /** The person's sender on an outside chat surface was linked to another account too. It never says which. */
+      surfaceShared:
+        "Your {{surface}} was just linked to another agentes.chat account too. Your own link works as before. If that wasn't you, unlink it in Settings.",
+      /** Starts a message the right hand passes on to a teammate's outside chat when asked to (ADR 0187 §13). */
+      surfaceRelay: "{{name}} asked me to tell you:",
       /** A voice note sent from an outside chat surface had no words to post; the line goes back out there. */
       surfaceVoiceDropped: "I couldn't make out that voice note. Could you send it again, or type it?",
       /** Older messages only: a run no longer stands in for a reply the model didn't write. */
@@ -22865,7 +22941,16 @@ export const en = {
       send: "Send",
       secure: "Password",
       secureLabel: "Hide what I type (password)",
-      keys: { Tab: "Tab", Enter: "Enter", Backspace: "Delete", Escape: "Esc" },
+      keys: {
+        Tab: "Tab",
+        Enter: "Enter",
+        Backspace: "Delete",
+        Escape: "Esc",
+        ArrowLeft: "Left arrow",
+        ArrowUp: "Up arrow",
+        ArrowDown: "Down arrow",
+        ArrowRight: "Right arrow",
+      },
       doneTitle: "Done.",
       doneText: "{{name}} will check it worked and go on. You can close this screen.",
       backToChat: "Back to the chat",
@@ -23976,7 +24061,6 @@ export const en = {
       returnCanceled: "Follow-up canceled",
       returnCanceledYou: "You canceled the follow-up",
       returnCanceledBy: "Follow-up canceled by {{name}}",
-      none: "Nothing ended today yet.",
     },
     empty: {
       title: "No agent is working now",
@@ -26939,6 +27023,248 @@ export const en = {
         YEAR: "The year of a date",
         YEARFRAC: "The share of a year between two dates",
       },
+    },
+  },
+  /** Plugins (ADR 0280): a program or a bot installed on one agent from the connectors store. */
+  plugins: {
+    /** What a store entry is, beside its name: no pill, its icon and a word. */
+    kind: {
+      plugin: "Plugin",
+      mcp: "MCP",
+    },
+    whoOne: "Only the agent you choose",
+    canTitle: "What {{name}} will be able to do",
+    needsTitle: "You'll need",
+    on: "On",
+    agentLabel: "Agent",
+    install: "Install on {{name}}",
+    noAgents: "Create an agent first",
+    whatsapp: {
+      name: "WhatsApp",
+      text: "An agent reads, searches and answers your WhatsApp chats, and sends only with your OK.",
+      how: "Scanning a code, in a minute",
+      asks: "Sending asks you",
+      can: {
+        "1": "Read and search your chats and groups",
+        "2": "Download the photos, audio and files that came in",
+        "3": "Find what still waits for an answer",
+        ask: "Sending a message always asks for your approval",
+      },
+      needs:
+        "The phone with your WhatsApp, to scan a code. The agent stays connected as a linked device, like WhatsApp Web.",
+      notice: {
+        title: "Not an official WhatsApp app",
+        text: "WhatsApp may sign out or even ban numbers that use programs like this.",
+        other: "See WhatsApp Business, the official one",
+      },
+      done: "{{name}} reads the WhatsApp of {{account}}. Recent chats arrive within a few minutes, and sending asks you.",
+    },
+    xApi: {
+      name: "X API",
+      text: "All of X for one agent: posts, DMs, lists, bookmarks and metrics.",
+      how: "With your team's own X app",
+      asks: "Posting asks you",
+      can: {
+        "1": "Read posts, mentions, lists and bookmarks",
+        "2": "Search posts and profiles",
+        "3": "See your posts' metrics",
+        ask: "Posting, replying, following and sending DMs always ask for your approval",
+      },
+      needs:
+        "An X developer account with an app made there. You paste the app's keys and sign in to the X account the agent will use.",
+      notice: {
+        title: "Uses your X account's credits",
+        text: "X charges every read and every post to your developer account, apart from agentes.chat.",
+        other: "See the X connector, with usage included",
+      },
+      done: "{{name}} uses X as {{account}}, on your app's credits. Posting, replying and sending DMs ask you.",
+    },
+    telegram: {
+      name: "Telegram",
+      text: "A bot of your own on Telegram: whoever writes to it talks to the agent.",
+      how: "With a bot of your own",
+      asks: "Replying asks you",
+      can: {
+        "1": "Read what reaches the bot, from people and from the groups it's in",
+        "2": "See the photos, audio and files people send",
+        ask: "Replying and sending messages always ask for your approval",
+      },
+      needs: "A bot made with @BotFather, in Telegram itself. It takes a minute, and the next screen shows how.",
+      done: "{{account}} talks to {{name}}. Whoever writes to it becomes a chat here, and replies ask you.",
+    },
+    appStoreConnect: {
+      name: "App Store Connect",
+      text: "An agent looks after your Apple apps: builds, TestFlight, reviews and submissions.",
+      how: "With an Apple API key",
+      asks: "Submitting and releasing ask you",
+      can: {
+        "1": "See apps, builds, TestFlight and where review stands",
+        "2": "Read ratings, reviews and what testers send",
+        ask: "Submitting for review, releasing and anything else that changes the store always ask for your approval",
+      },
+      needs:
+        "An App Store Connect API key: the .p8 file, its key ID and the issuer ID. An Admin of the account makes it in Users and Access › Integrations.",
+      done: "{{name}} sees your apps: {{account}}. Submitting for review and releasing ask you.",
+    },
+    googlePlay: {
+      name: "Google Play Console",
+      text: "An agent looks after your Android apps: releases, tests, reviews and rollouts.",
+      how: "With a service account",
+      asks: "Every release asks you",
+      can: {
+        "1": "See releases, test tracks, reviews, crashes and ANRs",
+        "2": "Read and search reviews",
+        ask: "Releasing to any track, changing a rollout and replying to reviews always ask for your approval",
+      },
+      needs:
+        "A Google Cloud service account with its JSON key, invited in Play Console. The next screens show the address to invite.",
+      done: "{{name}} sees your apps: {{account}}. Every release asks you.",
+    },
+    flow: {
+      title: "{{plugin}} on {{name}}",
+      doneTitle: "{{plugin}} connected",
+      stepOf: "Step {{n}} of {{total}} · {{step}}",
+      step: {
+        program: "Installing on the computer",
+        configure: "Saving the key",
+        scan: "Making the code",
+        signIn: "Signing in",
+        ask: "Waiting for access",
+        check: "Checking the account",
+      },
+      goesOn: "It goes on by itself. You can close this window.",
+      codeSoon: "The code shows here in a few seconds.",
+      whenScanned: "It goes on by itself once the phone scans the code.",
+      whenAccepted: "It goes on by itself once the phone accepts it.",
+      whenAllowed: "It goes on by itself once you allow it on the service's page.",
+      whenInvited: "It goes on by itself once the invitation arrives.",
+      whenApiOn: "It goes on by itself once the API is on.",
+      continue: "Continue",
+      connect: "Connect",
+      tryAgain: "Try again",
+      done: "Done",
+      said: "What the program said",
+      lockVault: "The key stays in the Vault, and only the server uses it.",
+      lockComputer:
+        "The key stays in the Vault and goes to {{name}}'s computer as a secret: only the program reads it.",
+      chooseFile: "Choose file",
+      changeFile: "Change",
+      fileLabel: "{{label}} ({{ext}})",
+      theComputer: "The computer",
+    },
+    whatsappFlow: {
+      meanwhile: "Meanwhile, on the phone:",
+      step1: "Open WhatsApp on the phone.",
+      step2: "Tap <b>Linked devices</b>, in Settings or the ⋮ menu.",
+      step3: "Tap <b>Link a device</b> and point the camera at the code.",
+      qr: "Code to scan with WhatsApp",
+      byPhone: "Link with phone number instead",
+      phoneText: "For when WhatsApp is on this same phone, or there's no camera.",
+      phoneLabel: "WhatsApp number",
+      phonePlaceholder: "+1 555 123 4567",
+      makeCode: "Get the code",
+      codeLabel: "Code to type on the phone",
+      codeStep1: "In WhatsApp, open <b>Linked devices</b> › <b>Link a device</b>.",
+      codeStep2: "Tap <b>Link with phone number instead</b> and type this code.",
+      backToQr: "Back to the code",
+      expired: "The code ran out.",
+      newCode: "Get another code",
+      linked: "Linked. Bringing in the recent chats…",
+    },
+    xFlow: {
+      text: "In the X Developer Console, make an app, add this return address to it and paste its keys. They stay in the Vault. X charges the use to that app's credits.",
+      callback: "Callback URI",
+      clientId: "Client ID",
+      clientSecret: "Client Secret",
+      continue: "Continue on X",
+      openX: "Open X",
+      signInText: "Sign in on X with the account the agent will use, and allow the app.",
+      expired: "The sign-in page ran out.",
+      again: "Sign in again",
+    },
+    telegramFlow: {
+      text: "Make the bot in Telegram itself and paste here the token @BotFather sends.",
+      step1: "In Telegram, open <b>@BotFather</b> and send <b>/newbot</b>.",
+      step2: "Choose the bot's name and username (it ends in <b>bot</b>).",
+      step3: "Copy the token it sends and paste it here.",
+      open: "Open @BotFather",
+      token: "Bot token",
+      link: "The bot's link",
+    },
+    ascFlow: {
+      text: "In App Store Connect, open <b>Users and Access › Integrations</b>, make an API key with <b>App Manager</b> access and download its file. Apple lets you download it only once.",
+      issuerId: "Issuer ID",
+      keyId: "Key ID",
+      file: "Key file",
+    },
+    playFlow: {
+      text: "In Google Cloud, make a service account, turn on the Google Play Android Developer API and download its key as JSON.",
+      file: "Service account key",
+      invite: "Invite this address in Play Console",
+      inviteHow:
+        "In <b>Users and permissions › Invite new users</b>, with access to the apps {{name}} will look after.",
+      inviteHow_female:
+        "In <b>Users and permissions › Invite new users</b>, with access to the apps {{name}} will look after.",
+      waiting: "Waiting for the invitation. {{name}} checks by itself.",
+      waitingApi: "Waiting for the API. {{name}} checks by itself.",
+      apiText: "One more step: turn on the Google Play Developer Reporting API in the service account's project.",
+      openApi: "Open in Google Cloud",
+    },
+    state: {
+      ready: "Up to date",
+      installing: "Installing",
+      waiting: "Waiting for you",
+      failed: "The install stopped",
+    },
+    settings: {
+      title: "Plugins",
+      computerLabel: "Computer",
+      versionLabel: "Version",
+      resume: "Continue",
+      reconnect: "Connect again",
+      remove: "Remove",
+      removeName: "Remove {{plugin}} from {{name}}",
+      removeTitle: "Remove {{plugin}} from {{name}}?",
+      removeText: "The program leaves the computer, the account signs out and its keys leave the Vault.",
+      removed: "{{plugin}} removed from {{name}}.",
+    },
+    error: {
+      not_found: "This plugin isn't here anymore.",
+      field_missing: "Fill in every field.",
+      field_wrong: "One of the fields doesn't look right. Check it and try again.",
+      file_wrong: "That file isn't the key asked for.",
+      file_too_large: "That file is too large to be the key asked for.",
+      phone_wrong: "That number doesn't look right. Use it with the country code.",
+      right_hand: "Plugins go on the team's agents, not on someone's right hand.",
+      installed: "This agent already has this plugin.",
+      no_computers: "There are no computers for agents here.",
+      no_computer: "This agent has no computer yet. Connect one in Settings › Computers.",
+      computer_offline: "{{computer}} is off. Turn it on and try again.",
+      computer_paused: "{{computer}} is paused.",
+      computer_slow: "{{computer}} took too long to answer.",
+      commands_off: "{{computer}} doesn't run commands. Turn that on in the computer's settings.",
+      unsupported_os: "Plugins run on Linux and macOS computers.",
+      computer_update: "{{computer}} needs an update to take plugins.",
+      computer_taken: "{{agent}} already has this plugin on {{computer}}. Agents there share one user, so one each.",
+      no_vault: "The Vault isn't available here.",
+      no_connectors: "Connectors aren't available here.",
+      telegram_taken: "This workspace already has a Telegram bot connected.",
+      token_refused: "Telegram refused that token. Check it and paste it again.",
+      configure_refused: "The program refused the key. Check what you entered and try again.",
+      keys_gone: "The keys left the Vault. Install it again.",
+      not_waiting: "It isn't waiting for that anymore.",
+      program_unsupported: "This computer can't run the program: there's no build of it for its system.",
+      program_no_downloader: "The computer can't download the program: install curl, then try again.",
+      program_download: "The program's download didn't finish. Check the computer's internet and try again.",
+      program_checksum: "The downloaded file didn't match the checked version, so it wasn't installed.",
+      program_unpack: "The computer couldn't open the program's file.",
+      program_runs: "The program was installed but doesn't start on the computer.",
+      program_failed: "The program's install stopped halfway.",
+      check_failed: "The account didn't answer. Check the key and its access and try again.",
+      signin_failed: "The sign-in didn't finish.",
+      signin_refused: "The sign-in was refused on the service's page.",
+      signed_out: "The account signed out: sign in again.",
+      failed: "Something went wrong with the install.",
     },
   },
 };
