@@ -457,6 +457,11 @@ export interface SurfaceLink {
    * digits the chat there shows, in one try. Absent on a server from before it.
    */
   asked?: boolean;
+  /**
+   * The same sender is linked to another account too, never said which: confirming adds mine beside it, and unlinking
+   * ends only mine. Absent on a server from before it.
+   */
+  shared?: boolean;
   /** The unread nudge on the surface (ADR 0234), the person's own. */
   nudge: SurfaceNudge;
 }
@@ -7571,6 +7576,17 @@ export interface AccountAudience {
   userIds: string[];
   /** With `roles`. */
   roleIds: string[];
+}
+
+/** Where an agent taken off an account thinks then (`POST …/ai-accounts/{id}/release`). */
+export type AccountReleaseTo = { kind: "account"; accountId: string; name: string } | { kind: "own" } | { kind: "api" };
+
+/** One agent of an account's "Agentes" taken off it: `moved` (in a preview, would be) and where, or why it stays. */
+export interface AccountReleaseResult {
+  agentId: string;
+  status: "moved" | "skipped";
+  reason?: "not_allowed" | "not_on_account";
+  to?: AccountReleaseTo;
 }
 
 /**

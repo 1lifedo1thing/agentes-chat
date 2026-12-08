@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { requireUserIn } from "@/app/guards";
 import { usePageTextSize } from "@/chat/look";
 import { ServerUpdateNotice } from "@/components/AboutSettings";
+import { AgentBrainPanelHost } from "@/components/AgentBrainPanel";
 import { useFollowPickedAgent } from "@/components/AppIconPicker";
 import { Arrival } from "@/components/arrival/Arrival";
 import { FeedbackHost } from "@/components/arrival/FeedbackDialog";
@@ -196,15 +197,18 @@ function OrgLayout() {
                           <div className="shell__pages">
                             <ComputerDialogProvider>
                               <DetailsHost>
-                                <PushOpens />
-                                {/* What reaches me while I'm here, at the top of the work area (ADR 0071 §9). */}
-                                {!focused && <NoticeIsland />}
-                                <Arrival />
-                                <WereAt />
-                                <FeedbackHost />
-                                <SupportChatHost />
-                                <ServerUpdateNotice />
-                                <Outlet />
+                                {/* An agent's "Who thinks" over a page with no conversation's panel (a no-AI notice). */}
+                                <AgentBrainPanelHost>
+                                  <PushOpens />
+                                  {/* What reaches me while I'm here, at the top of the work area (ADR 0071 §9). */}
+                                  {!focused && <NoticeIsland />}
+                                  <Arrival />
+                                  <WereAt />
+                                  <FeedbackHost />
+                                  <SupportChatHost />
+                                  <ServerUpdateNotice />
+                                  <Outlet />
+                                </AgentBrainPanelHost>
                               </DetailsHost>
                             </ComputerDialogProvider>
                           </div>

@@ -75,6 +75,7 @@ import { missionRoutes } from "./routes/app/missions";
 import { notificationRoutes } from "./routes/app/notifications";
 import { personUsageRoutes } from "./routes/app/person-usage";
 import { planUsageRoutes } from "./routes/app/plan-usage";
+import { pluginRoutes } from "./routes/app/plugins";
 import { problemReportRoutes } from "./routes/app/problem-reports";
 import { pushRoutes } from "./routes/app/push";
 import { questionRoutes } from "./routes/app/questions";
@@ -94,6 +95,7 @@ import { thumbRoutes } from "./routes/app/thumbs";
 import { toolLabelRoutes } from "./routes/app/tool-labels";
 import { trackerRoutes } from "./routes/app/tracker";
 import { vaultRoutes } from "./routes/app/vault";
+import { viewRoutes } from "./routes/app/views";
 import { speechKeyRoutes, voiceRoutes } from "./routes/app/voice";
 import { waitingRoutes } from "./routes/app/waiting";
 import { watchRoutes } from "./routes/app/watch";
@@ -113,6 +115,7 @@ import { registerInstance } from "./routes/instance";
 import { registerIntegrationApi } from "./routes/integration-api";
 import { machineAppRoutes, registerMachinePublicRoutes } from "./routes/machines";
 import { type AppsRouteOptions, registerAppsRoot, registerOauthRoutes } from "./routes/oauth";
+import { registerPluginTokens } from "./routes/plugin-tokens";
 import { pushRelayRoutes } from "./routes/push-relay";
 import { registerSiteIcons } from "./routes/site-icons";
 import { registerWaitlist } from "./routes/waitlist";
@@ -154,6 +157,7 @@ export interface AppOptions {
  * - `/api/github-app/webhook` our GitHub App's events (installs, suspensions), signature-checked
  * - `/api/git/*`          git proxy for agents' computers (their own credential, ADR 0024)
  * - `/api/machines/*`     connected computers' runner: device-code connection, uploads, install.sh, a connect link's info (ADR 0025, 0036)
+ * - `/api/plugins/token` a plugin's program on an agent's computer: a short-lived token, its install's credential (ADR 0280)
  * - `/api/desktop/*`      public: the desktop app's latest build and its download (ADR 0036)
  * - `/api/native/*`       public: the packages that run agentes.chat without Docker, for the installer (ADR 0060);
  *                         `/api/native/here-id` is answered in front of the app by a native server only (ADR 0265 §4)
@@ -186,6 +190,12 @@ export function createApp(options: AppOptions) {
     in: "cookie",
     name: "better-auth.session_token",
     description: "Session cookie set by `/api/auth/sign-in/*`.",
+  });
+
+  api.openAPIRegistry.registerComponent("securitySchemes", "viewSession", {
+    type: "http",
+    scheme: "bearer",
+    description: "The secret `POST /api/app/view/open` answers, for the page a view link opened (ADR 0187).",
   });
 
   registerFonts(api);
@@ -257,6 +267,8 @@ export function createApp(options: AppOptions) {
     api.route("/app", watchRoutes(deps));
     api.route("/app", secretRoutes(deps));
     api.route("/app", vaultRoutes(deps));
+    // Plugins (ADR 0280): programs set up on an agent's computer from the connector store.
+    api.route("/app", pluginRoutes(deps));
     api.route("/app", inviteRoutes(deps));
     api.route("/app", roleRoutes(deps));
     api.route("/app", storageRoutes(deps));
@@ -298,6 +310,7 @@ export function createApp(options: AppOptions) {
     api.route("/app", speechKeyRoutes(deps));
     api.route("/app", voiceRoutes(deps));
     api.route("/app", surfaceRoutes(deps));
+    api.route("/app", viewRoutes(deps));
     api.route("/app", webhookAdminRoutes(deps));
     // Integration apps (ADR 0251): Settings › Integrations, and their own public API.
     api.route("/app", integrationAppRoutes(deps));
@@ -308,6 +321,8 @@ export function createApp(options: AppOptions) {
     registerRoutineHooks(api, deps);
     registerGitHubAppWebhook(api, deps);
     registerMachinePublicRoutes(api, deps);
+    // A plugin's program asks for its short-lived token here, with its install's credential (ADR 0280).
+    registerPluginTokens(api, deps);
     registerConnectLinkInfo(api, deps);
     registerDesktopRoutes(
       api,
