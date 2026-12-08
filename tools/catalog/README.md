@@ -273,8 +273,11 @@ decides comes back to the pull request (`scripts/catalog/decisions.ts`). A call 
 picture that still fails does not stop the others, though three that found the site down end the sending. A quarter
 whose pictures did not reach the site says so in the summary, and the run is still compared. The run is reported to the
 site only when it holds every picture the run relies on: otherwise the site keeps what it showed before, the summary
-says so, and a later run sends them. A site that is down never fails a run; a refused token does. Forks get the summary,
-the status and comment with names only, and the sealed pictures.
+says so, and a later run sends them. Main's run also sends the built catalog there, packed as one body
+(`scripts/catalog/pack.ts`) in a step of its own, and a catalog that does not arrive is a warning in the run, never a
+failure. A pull request whose change needs a person's look and whose run the site did not take, for any reason, waits:
+its check stays pending and says to run the Catalog workflow again, all of its jobs. A site that is down never fails a
+run; a refused token does. Forks get the summary, the status and comment with names only, and the sealed pictures.
 
 ### An unstable picture's two takes
 
