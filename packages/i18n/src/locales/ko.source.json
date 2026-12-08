@@ -34138,9 +34138,6 @@
   "artifacts.htmlFrame": {
     "value": "Page: {{title}}"
   },
-  "artifacts.htmlNote": {
-    "value": "The page runs isolated, with no access to your account."
-  },
   "artifacts.htmlFailed": {
     "value": "The page didn't open in this browser. Download it to open elsewhere."
   },

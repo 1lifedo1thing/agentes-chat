@@ -14018,7 +14018,6 @@
     "rendering": "Wird gezeichnet…",
     "showDiagram": "Diagramm anzeigen",
     "htmlFrame": "Seite: {{title}}",
-    "htmlNote": "Die Seite läuft isoliert, ohne Zugriff auf dein Konto.",
     "htmlFailed": "Die Seite ließ sich in diesem Browser nicht öffnen. Lade sie herunter, um sie anderswo zu öffnen.",
     "htmlError": "Auf der Seite ist ein Fehler aufgetreten: {{message}}",
     "markdownSource": "Markdown-Text"
