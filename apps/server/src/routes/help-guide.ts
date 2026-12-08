@@ -5,14 +5,16 @@ import { leaves } from "@agenteschat/i18n/tree";
 import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
 import { etagMatches } from "../http/byte-range";
 
-/** The app's string sections a support reader is most often asked about, in the guide's "Where things are in the app". */
+/**
+ * The app's string sections a support reader is most often asked about, in the guide's "Where things are in the app".
+ * `devices` (about 41k characters) is left out to keep the guide near 90k tokens: the computers help pages cover it.
+ */
 export const GUIDE_SECTIONS = [
   "shell",
   "settings",
   "agentPage",
   "newAgent",
   "connectors",
-  "devices",
   "routines",
   "approvals",
   "wiki",

@@ -42,7 +42,6 @@ test("the guide's sections stay this list, and the guide stays a size an assista
     "agentPage",
     "newAgent",
     "connectors",
-    "devices",
     "routines",
     "approvals",
     "wiki",
@@ -52,7 +51,8 @@ test("the guide's sections stay this list, and the guide stays a size an assista
     "errors",
   ]);
   const body = await (await app.request("/api/help/guide.md")).text();
-  // About 4 characters a token: 60k to 100k tokens, above the model's caching floor and well inside its window.
+  // Key paths and prose run about 3.8 characters a token: 240k to 340k characters is about 60k to 90k tokens,
+  // above the model's caching floor, and every answer pays for the whole guide.
   expect(body.length).toBeGreaterThan(240_000);
-  expect(body.length).toBeLessThan(400_000);
+  expect(body.length).toBeLessThan(340_000);
 });
