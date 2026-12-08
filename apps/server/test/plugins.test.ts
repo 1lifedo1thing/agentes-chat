@@ -692,6 +692,7 @@ test("X's page refused on the phone: the app's link says so, and the install sto
   });
   expect(res.status).toBe(200);
   expect(((await res.json()) as { plugin: Install }).plugin).toMatchObject({
+    id: plugin.id,
     status: "failed",
     error: "signin_refused",
   });

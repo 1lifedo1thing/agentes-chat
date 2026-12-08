@@ -90,7 +90,7 @@ import {
 import { MailboxSheet } from "./MailboxSheet";
 import { connectorsHref } from "./nav";
 import { InstalledPlugins } from "./PluginRows";
-import { isPluginTile, type PluginTile, pluginTiles, searchPlugins, type StoreDef } from "./plugins";
+import { isPluginTile, type PluginTile, pluginTiles, type StoreDef, searchPlugins } from "./plugins";
 import { openTools } from "./ToolsScreen";
 
 /** What a store row draws of a service or a plugin: its key, its mark. */
@@ -199,8 +199,7 @@ export function useGallery(picked: ConnectionTab | null) {
   const pluginCatalog = usePluginCatalog(orgId, manages);
   const installs = usePlugins(orgId, manages);
   const plugins: PluginTile[] = useMemo(
-    () =>
-      manages && !personal && !frozen ? pluginTiles(pluginCatalog.data?.plugins ?? [], installs.data ?? []) : [],
+    () => (manages && !personal && !frozen ? pluginTiles(pluginCatalog.data?.plugins ?? [], installs.data ?? []) : []),
     [manages, personal, frozen, pluginCatalog.data, installs.data],
   );
   const open = (def: StoreDef) => (isPluginTile(def) ? openPlugin(def.recipe.id) : openService(def.id, personal));

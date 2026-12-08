@@ -34,7 +34,11 @@ const recipe = (id: PluginRecipe["id"], over: Partial<PluginRecipe> = {}): Plugi
   ...over,
 });
 
-const install = (plugin: PluginInstall["plugin"], agentId: string, over: Partial<PluginInstall> = {}): PluginInstall => ({
+const install = (
+  plugin: PluginInstall["plugin"],
+  agentId: string,
+  over: Partial<PluginInstall> = {},
+): PluginInstall => ({
   id: `i-${plugin}-${agentId}`,
   plugin,
   agentId,

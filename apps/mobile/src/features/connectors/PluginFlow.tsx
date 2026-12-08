@@ -38,8 +38,8 @@ import { copyText, errorHaptic, MONO, successHaptic } from "../shared/parts";
 import { useSheet } from "../shared/SheetHost";
 import { ConnectorIcon } from "./ConnectorIcon";
 import { doneFinishing, markFinishing, stateOf } from "./logic";
-import { pluginMarkOf, X_RETURN_URL, xReturnSearch } from "./plugins";
 import { Problem } from "./Problem";
+import { pluginMarkOf, X_RETURN_URL, xReturnSearch } from "./plugins";
 
 /**
  * A plugin's install on the phone (ADR 0280), in a sheet over its page or Conectores, as the web's flow: what the
@@ -62,9 +62,7 @@ export function PluginSheet({
   const catalog = usePluginCatalog(orgId);
   const recipe = catalog.data?.plugins.find((r) => r.id === plugin);
   if (!recipe) return <Spinning />;
-  return (
-    <Flow recipe={recipe} agentId={agentId} startId={installId} xCallbackUrl={catalog.data?.xCallbackUrl ?? ""} />
-  );
+  return <Flow recipe={recipe} agentId={agentId} startId={installId} xCallbackUrl={catalog.data?.xCallbackUrl ?? ""} />;
 }
 
 function Flow({
@@ -194,7 +192,7 @@ function StepBars({ recipe, step }: { recipe: PluginRecipe; step: PluginStep }) 
   const c = useColors();
   const steps = drivenSteps(recipe);
   const at = Math.max(0, steps.indexOf(step));
-  const words = t(`plugins.flow.step.${steps[at] ?? "program"}` as "plugins.flow.step.program");
+  const words = t(`plugins.flow.step.${steps[at] ?? "program"}`);
   const said = t("plugins.flow.stepOf", { n: at + 1, total: steps.length, step: words });
   return (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={said} style={styles.steps}>
@@ -260,7 +258,6 @@ function Bolded({ text }: { text: string }) {
     <>
       {boldParts(text).map((part, i) =>
         part.bold ? (
-          // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one fixed sentence, in order
           <Text key={i} variant="small" style={styles.bold}>
             {part.text}
           </Text>
@@ -386,15 +383,7 @@ function PhoneCode({ row, onCancel }: { row: PluginInstall; onCancel: () => void
 }
 
 /** WhatsApp's number, to make the code to type there. */
-function PhoneForm({
-  busy,
-  error,
-  onSend,
-}: {
-  busy: boolean;
-  error: string | null;
-  onSend: (phone: string) => void;
-}) {
+function PhoneForm({ busy, error, onSend }: { busy: boolean; error: string | null; onSend: (phone: string) => void }) {
   const { t } = useTranslation();
   const [phone, setPhone] = useState("");
   const send = () => {
@@ -641,9 +630,7 @@ function LockLine({ recipe, agentName }: { recipe: PluginRecipe; agentName: stri
     <View style={styles.line}>
       <Icon name="lock" size={15} color={c.faint} />
       <Text variant="footnote" tone="faint" style={styles.grow}>
-        {keyOnComputer(recipe)
-          ? t("plugins.flow.lockComputer", agentGrammar(agentName))
-          : t("plugins.flow.lockVault")}
+        {keyOnComputer(recipe) ? t("plugins.flow.lockComputer", agentGrammar(agentName)) : t("plugins.flow.lockVault")}
       </Text>
     </View>
   );
@@ -897,12 +884,7 @@ function Stopped({ row, onRetry }: { row: PluginInstall; onRetry: () => void }) 
       <Problem text={pluginErrorText(t, (key) => i18n.exists(key), row)} />
       {row.detail.said ? (
         <>
-          <Button
-            variant="text"
-            size="sm"
-            label={t("plugins.flow.said")}
-            onPress={() => setSaid((v) => !v)}
-          />
+          <Button variant="text" size="sm" label={t("plugins.flow.said")} onPress={() => setSaid((v) => !v)} />
           {said ? (
             <Text variant="footnote" tone="muted" selectable style={[styles.said, { backgroundColor: c.sunken }]}>
               {row.detail.said}

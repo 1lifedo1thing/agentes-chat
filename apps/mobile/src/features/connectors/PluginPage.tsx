@@ -172,13 +172,7 @@ function Page({ plugin, g }: { plugin: PluginTile; g: ReturnType<typeof useGalle
                     <Disclosure />
                   </RowPressable>
                   <View style={styles.button}>
-                    <Button
-                      variant="primary"
-                      size="md"
-                      wide
-                      label={t("plugins.install", grammar)}
-                      onPress={install}
-                    />
+                    <Button variant="primary" size="md" wide label={t("plugins.install", grammar)} onPress={install} />
                   </View>
                 </>
               ) : (
@@ -200,26 +194,24 @@ function Page({ plugin, g }: { plugin: PluginTile; g: ReturnType<typeof useGalle
         <View style={styles.groups}>
           {/* What to know first, as a row of its own; the store's other way to the service under it. */}
           {notice ? (
-            <>
-              <GroupedList>
+            <GroupedList>
+              <GroupedRow
+                leading={<IconTile icon={noticeIcon(notice)} tint="orange" />}
+                label={t(`plugins.${words}.notice.title`)}
+                labelLines={0}
+                sub={t(`plugins.${words}.notice.text`)}
+                subLines={0}
+              />
+              {other ? (
                 <GroupedRow
-                  leading={<IconTile icon={noticeIcon(notice)} tint="orange" />}
-                  label={t(`plugins.${words}.notice.title`)}
+                  leading={<ConnectorIcon def={other} label="" size={30} />}
+                  label={t(`plugins.${words}.notice.other`)}
                   labelLines={0}
-                  sub={t(`plugins.${words}.notice.text`)}
-                  subLines={0}
+                  chevron
+                  onPress={() => openService(other.id, false)}
                 />
-                {other ? (
-                  <GroupedRow
-                    leading={<ConnectorIcon def={other} label="" size={30} />}
-                    label={t(`plugins.${words}.notice.other`)}
-                    labelLines={0}
-                    chevron
-                    onPress={() => openService(other.id, false)}
-                  />
-                ) : null}
-              </GroupedList>
-            </>
+              ) : null}
+            </GroupedList>
           ) : null}
           {/* What the agent could do; what always asks for approval is the orange shield's row. */}
           {caps.length > 0 ? (
