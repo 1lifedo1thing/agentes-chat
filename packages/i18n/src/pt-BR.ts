@@ -3789,7 +3789,16 @@ export const ptBR = {
       each: "Um por um",
     },
     /** Its "Abrir" card (`offer_open_page`): one of the app's screens. */
-    open: { open: "Abrir", web: "Abrir no site", notAllowed: "Você não tem acesso a esta tela" },
+    open: {
+      open: "Abrir",
+      notAllowed: "Você não tem acesso a esta tela",
+      screen: "Abrir “{{screen}}”",
+      screenWeb: "Abrir “{{screen}}” no site",
+      agent: "Abrir a página do {{name}}",
+      agent_female: "Abrir a página da {{name}}",
+      channel: "Abrir #{{channel}}",
+      suggests: "{{agent}} sugere que você abra esta tela.",
+    },
     action: {
       title: "Mudança no workspace",
       only: "Só quem pode fazer essa mudança aplica",

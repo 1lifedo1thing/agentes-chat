@@ -3534,8 +3534,12 @@
     },
     "open": {
       "open": "Aç",
-      "web": "Sitede aç",
-      "notAllowed": "Bu ekrana erişiminiz yok"
+      "notAllowed": "Bu ekrana erişiminiz yok",
+      "screen": "“{{screen}}” ekranını aç",
+      "screenWeb": "“{{screen}}” ekranını sitede aç",
+      "agent": "{{name}} ajanının sayfasını aç",
+      "channel": "#{{channel}} kanalını aç",
+      "suggests": "{{agent}} bu ekranı açmanızı öneriyor."
     },
     "action": {
       "title": "Çalışma alanında değişiklik",

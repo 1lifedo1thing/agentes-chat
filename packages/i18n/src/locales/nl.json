@@ -3542,8 +3542,12 @@
     },
     "open": {
       "open": "Openen",
-      "web": "Openen op de website",
-      "notAllowed": "Je hebt geen toegang tot dit scherm"
+      "notAllowed": "Je hebt geen toegang tot dit scherm",
+      "screen": "“{{screen}}” openen",
+      "screenWeb": "“{{screen}}” openen op de website",
+      "agent": "Pagina van {{name}} openen",
+      "channel": "#{{channel}} openen",
+      "suggests": "{{agent}} stelt voor dat je dit scherm opent."
     },
     "action": {
       "title": "Wijziging in de werkruimte",

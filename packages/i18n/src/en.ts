@@ -3956,7 +3956,23 @@ export const en = {
       each: "One by one",
     },
     /** Its "Abrir" card (`offer_open_page`): one of the app's screens. */
-    open: { open: "Open", web: "Open on the website", notAllowed: "You don't have access to this screen" },
+    open: {
+      open: "Open",
+      notAllowed: "You don't have access to this screen",
+      /**
+       * The card's button, which names where it goes. `screen`: the screen's name as the app shows it ("Vault",
+       * "Delete workspace"), in quotes so the sentence holds whatever the name's gender or case.
+       */
+      screen: "Open “{{screen}}”",
+      /** The same on the phone, for a screen only the website has. */
+      screenWeb: "Open “{{screen}}” on the website",
+      /** The button to an agent's page. `name`: the agent's. */
+      agent: "Open {{name}}'s page",
+      /** The button to a channel. `channel`: its name, without the `#`. */
+      channel: "Open #{{channel}}",
+      /** The card's line when the agent gave no reason, above the button. `agent`: the agent that posted it. */
+      suggests: "{{agent}} suggests you open this screen.",
+    },
     /** Its card of a change in the workspace (`workspace_action`): applied as whoever clicks, Undo on it after. */
     action: {
       title: "Change in the workspace",

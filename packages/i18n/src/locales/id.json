@@ -3395,8 +3395,12 @@
     },
     "open": {
       "open": "Buka",
-      "web": "Buka di situs",
-      "notAllowed": "Kamu tidak punya akses ke layar ini"
+      "notAllowed": "Kamu tidak punya akses ke layar ini",
+      "screen": "Buka “{{screen}}”",
+      "screenWeb": "Buka “{{screen}}” di situs",
+      "agent": "Buka halaman {{name}}",
+      "channel": "Buka #{{channel}}",
+      "suggests": "{{agent}} menyarankan kamu membuka layar ini."
     },
     "action": {
       "title": "Perubahan di ruang kerja",

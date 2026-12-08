@@ -3395,8 +3395,12 @@
     },
     "open": {
       "open": "開く",
-      "web": "サイトで開く",
-      "notAllowed": "この画面へのアクセス権がありません"
+      "notAllowed": "この画面へのアクセス権がありません",
+      "screen": "「{{screen}}」を開く",
+      "screenWeb": "「{{screen}}」をサイトで開く",
+      "agent": "{{name}}のページを開く",
+      "channel": "#{{channel}}を開く",
+      "suggests": "{{agent}}がこの画面を開くことをおすすめしています。"
     },
     "action": {
       "title": "ワークスペースの変更",

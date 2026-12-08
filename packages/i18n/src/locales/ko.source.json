@@ -8821,11 +8821,23 @@
   "rightHand.open.open": {
     "value": "Open"
   },
-  "rightHand.open.web": {
-    "value": "Open on the website"
-  },
   "rightHand.open.notAllowed": {
     "value": "You don't have access to this screen"
+  },
+  "rightHand.open.screen": {
+    "value": "Open “{{screen}}”"
+  },
+  "rightHand.open.screenWeb": {
+    "value": "Open “{{screen}}” on the website"
+  },
+  "rightHand.open.agent": {
+    "value": "Open {{name}}'s page"
+  },
+  "rightHand.open.channel": {
+    "value": "Open #{{channel}}"
+  },
+  "rightHand.open.suggests": {
+    "value": "{{agent}} suggests you open this screen."
   },
   "rightHand.action.title": {
     "value": "Change in the workspace"

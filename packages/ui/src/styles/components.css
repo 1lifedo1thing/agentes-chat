@@ -6366,6 +6366,28 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   height: var(--control-icon-lg);
 }
 /*
+ * A label that carries a name someone set (`wrap`: an agent's, a channel's) wraps inside the button instead of running
+ * out of it, never cut: the button grows down from its size's height, its lines centred and balanced, a word broken
+ * only when it can't fit a line of its own.
+ */
+.ac-btn--wrap {
+  height: auto;
+  min-height: var(--control-h-md);
+  max-width: 100%;
+  padding-block: var(--space-2);
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ac-btn--wrap.ac-btn--sm {
+  min-height: var(--control-h-sm);
+  padding-block: var(--space-1);
+}
+.ac-btn--wrap.ac-btn--lg {
+  min-height: var(--control-h-lg);
+}
+/*
  * A leading icon by its ink. A button that says how much air its icon's drawing leaves before it (`--lead-air`) and
  * how far to lift it (`--lead-rise`: the capitals' `--cap-mid`, plus as far as its ink's middle sits under its box's)
  * keeps the same padding to the ink at both ends, and the icon's middle on its words' capitals' middle. Unset (a button

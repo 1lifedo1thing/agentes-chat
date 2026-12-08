@@ -18,11 +18,11 @@
   margin: 4px 0 8px;
 }
 /*
- * In a message, an agent asking a person (`.rq--ask`) is one of its bubbles: as wide as its words, from 340 (or the
- * column, when narrower) up to a bubble's width. Not a size container there: a container's width can't come from its
- * words, so its narrow layouts follow the nearest column that is one.
+ * In a message, an agent asking a person (`.rq--ask`) or offering a way on (`.rq--note`) is one of its bubbles: as wide
+ * as its words, from 340 (or the column, when narrower) up to a bubble's width. Not a size container there: a
+ * container's width can't come from its words, so its narrow layouts follow the nearest column that is one.
  */
-.ac-msg__body > .rq--ask {
+.ac-msg__body > :is(.rq--ask, .rq--note) {
   width: fit-content;
   min-width: min(340px, 100%);
   max-width: min(76%, var(--msg-card-w));
@@ -538,8 +538,9 @@ html:not([data-pointer]) .rq__more:focus-visible {
   row-gap: 8px;
   margin: 14px 0 0;
 }
-/* The kit's 32; an agent asking a person keeps the tinted and quiet buttons' own 30 (`ButtonTint`). */
-.rq:not(.rq--ask) .rq__foot > .ac-btn {
+/* The kit's 32; an agent asking a person keeps the tinted and quiet buttons' own 30 (`ButtonTint`). One that wraps a
+   name (`wrap`) grows from the kit's 32 instead. */
+.rq:not(.rq--ask) .rq__foot > .ac-btn:not(.ac-btn--wrap) {
   height: 32px;
 }
 .rq--headed > .rq__more + .ac-locked > .rq__foot,

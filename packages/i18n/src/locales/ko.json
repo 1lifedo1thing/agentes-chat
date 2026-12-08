@@ -3395,8 +3395,12 @@
     },
     "open": {
       "open": "열기",
-      "web": "사이트에서 열기",
-      "notAllowed": "이 화면에 접근할 수 없어요"
+      "notAllowed": "이 화면에 접근할 수 없어요",
+      "screen": "“{{screen}}” 열기",
+      "screenWeb": "사이트에서 “{{screen}}” 열기",
+      "agent": "{{name}} 페이지 열기",
+      "channel": "#{{channel}} 열기",
+      "suggests": "{{agent}}이(가) 이 화면을 열어 보라고 제안해요."
     },
     "action": {
       "title": "워크스페이스 변경",
