@@ -3,7 +3,9 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 
 setupDom();
 
-import { act, cleanup, fireEvent } from "@testing-library/react";
+import { ApiError } from "@agenteschat/client";
+import { SUPPORT_CHAT_LOAD_MS } from "@agenteschat/client/lib/support-chat";
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 
@@ -88,5 +90,84 @@ describe("Chat with us", () => {
     await click(screen().getByRole("button", { name: ROW }));
     await settle(4);
     expect(frame()?.getAttribute("src")).toContain("&cw_conversation=tok-1");
+  });
+
+  test("the page never saying it loaded: The chat didn't open, and Try again opens it anew", async () => {
+    // Only the panel's wait for the page is held back, so the test runs it when it likes.
+    const realSetTimeout = globalThis.setTimeout;
+    let giveUp: (() => void) | undefined;
+    globalThis.setTimeout = ((fn: () => void, ms?: number, ...rest: unknown[]) => {
+      if (ms === SUPPORT_CHAT_LOAD_MS) {
+        giveUp = fn;
+        return 0 as unknown as ReturnType<typeof setTimeout>;
+      }
+      return realSetTimeout(fn, ms, ...rest);
+    }) as typeof setTimeout;
+    try {
+      await open(undefined, "?support=chat");
+      expect(frame()).not.toBeNull();
+      await act(async () => giveUp?.());
+      await settle(2);
+      expect(frame()).toBeNull();
+      expect(screen().getByText("O chat não abriu")).toBeTruthy();
+      await click(screen().getByRole("button", { name: "Tentar de novo" }));
+      await settle(4);
+      expect(frame()).not.toBeNull();
+    } finally {
+      globalThis.setTimeout = realSetTimeout;
+    }
+  });
+
+  test("who I am failing to load: The chat didn't open, and Try again asks again; no email before it is confirmed", async () => {
+    const state = seedState({ authConfig: { supportChat: CHAT } });
+    state.supportChatIdentityError = new ApiError(503, "unavailable", "Down");
+    await open(state, "?support=chat");
+    expect(frame()).toBeNull();
+    expect(screen().getByText("O chat não abriu")).toBeTruthy();
+
+    state.supportChatIdentityError = undefined;
+    if (state.me) state.me.user.emailVerified = false;
+    await click(screen().getByRole("button", { name: "Tentar de novo" }));
+    await settle(4);
+    const iframe = frame();
+    const sent: string[] = [];
+    if (iframe) Object.defineProperty(iframe, "contentWindow", { value: { postMessage: (m: string) => sent.push(m) } });
+    await fromPage({ event: "loaded", config: {} });
+    await settle(2);
+    const setUser = sent.map((m) => JSON.parse(m.slice("chatwoot-widget:".length))).find((e) => e.event === "set-user");
+    expect(setUser.user.identifier_hash).toBe("fake-hash");
+    expect(setUser.user).not.toHaveProperty("email");
+  });
+
+  test("on the rail, the person's menu has Chat with us, and it opens the panel", async () => {
+    const { router } = await open();
+    const nav = document.getElementById("app-nav") as HTMLElement;
+    const toggle = () => within(nav).getByRole("button", { name: /barra lateral$/ });
+    await click(toggle());
+    await settle(2);
+    try {
+      expect(nav.getAttribute("data-rail")).toBe("true");
+      expect(screen().queryByRole("button", { name: ROW })).toBeNull();
+      const account = screen().getByRole("button", { name: /^Conta: / });
+      account.focus();
+      await act(async () => {
+        fireEvent.keyDown(account, { key: "Enter" });
+        fireEvent.keyUp(account, { key: "Enter" });
+      });
+      await settle(2);
+      const menu = screen().getAllByRole("menu")[0] as HTMLElement;
+      const item = within(menu).getByRole("menuitem", { name: ROW });
+      item.focus();
+      await act(async () => {
+        fireEvent.keyDown(item, { key: "Enter" });
+        fireEvent.keyUp(item, { key: "Enter" });
+      });
+      await settle(6);
+      expect(router.state.location.search).toMatchObject({ support: "chat" });
+      expect(screen().getByRole("complementary", { name: ROW })).toBeTruthy();
+    } finally {
+      // The rail is kept for the whole page: back to the full sidebar for the other tests.
+      await click(toggle());
+    }
   });
 });
