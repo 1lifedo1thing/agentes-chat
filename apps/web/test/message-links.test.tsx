@@ -227,17 +227,16 @@ describe("a link to a message far back", () => {
     expect(row("far-299")).not.toBeNull();
   });
 
-  test("opened from the saved copy of the newest 50, each message shows once when the full page lands after the page around it", async () => {
+  test("opened from the saved copy of the newest 50, it waits for the message, then shows each message once", async () => {
     const state = longChannel(300);
     const api = createFakeApi(state);
     const real = api.chat.messages;
-    let release = () => {};
-    const held = new Promise<void>((done) => {
-      release = done;
-    });
+    const around = Promise.withResolvers<void>();
+    const latest = Promise.withResolvers<void>();
     api.chat.messages = async (orgId, channelId, options = {}) => {
-      const latest = !options.threadId && !options.around && !options.before && !options.after;
-      if (channelId === GENERAL_ID && latest) await held;
+      const page = !options.threadId && !options.around && !options.before && !options.after;
+      if (channelId === GENERAL_ID && options.around) await around.promise;
+      if (channelId === GENERAL_ID && page) await latest.promise;
       return real(orgId, channelId, options);
     };
     const { services, router } = await renderApp(`/org/${ORG_ID}/issues`, { api });
@@ -253,15 +252,22 @@ describe("a link to a message far back", () => {
       }),
     );
     await settle(10);
-    expect(row("far-230")?.classList.contains("ac-msg--focus")).toBe(true);
-    await act(async () => release());
+    const shown = () =>
+      [...document.querySelectorAll(".channel__messages [data-message-id]")].map((r) =>
+        r.getAttribute("data-message-id"),
+      );
+    // Not the saved rows from their top, to jump from once the message is in: the skeleton.
+    expect(shown()).toEqual([]);
+    expect(screen().getByRole("status", { name: "Carregando mensagens" })).toBeTruthy();
+    await act(async () => around.resolve());
     await settle(10);
-    const ids = [...document.querySelectorAll(".channel__messages [data-message-id]")].map((r) =>
-      r.getAttribute("data-message-id"),
-    );
-    expect(ids).toContain("far-230");
-    expect(ids.filter((id) => id === "far-210")).toHaveLength(1);
-    expect(ids.length).toBe(new Set(ids).size);
+    expect(row("far-230")?.classList.contains("ac-msg--focus")).toBe(true);
+    // The server's latest page lands last, starting 50 before the saved copy.
+    await act(async () => latest.resolve());
+    await settle(10);
+    expect(shown()).toContain("far-230");
+    expect(shown().filter((id) => id === "far-210")).toHaveLength(1);
+    expect(shown().length).toBe(new Set(shown()).size);
   });
 });
 

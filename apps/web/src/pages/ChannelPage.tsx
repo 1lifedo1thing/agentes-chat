@@ -2271,8 +2271,12 @@ function ChannelView({
   const [around, setAround] = useState<{ id: string; done: boolean } | null>(null);
   const jumping = useRef(false);
   const found = focusTarget ? timeline.some((i) => i.kind === "message" && i.message.id === focusTarget) : false;
+  // Opened at a message the rows don't hold yet (a saved copy's newest 50, a latest page short of it): they wait as the
+  // skeleton, then show landed at it, never first somewhere else to jump from. A jump from here keeps them.
+  const seeking = serverRead && !focusDone && !found && !jumping.current;
+  // Before paint: the rows show at the message in the frame they first draw.
   // biome-ignore lint/correctness/useExhaustiveDependencies: steps while the timeline grows
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (focusDone || !focusTarget || !serverRead) return;
     if (found) {
       setFocusDone(true);
@@ -3178,7 +3182,7 @@ function ChannelView({
                             <div className="channel__spacer" aria-hidden="true" />
                             {chrome?.top}
                             {!introPending && startLoaded && chrome?.intro}
-                            {(messages.isLoading || introPending) && <LoadingConversation />}
+                            {(messages.isLoading || introPending || seeking) && <LoadingConversation />}
                             {messages.isError && !messages.data && (
                               <ErrorState error={messages.error} onRetry={() => void messages.refetch()} />
                             )}
@@ -3248,9 +3252,9 @@ function ChannelView({
                             ) : (
                               <>
                                 <Timeline
-                                  items={repliesPending || introPending ? NO_ROWS : timeline}
+                                  items={repliesPending || introPending || seeking ? NO_ROWS : timeline}
                                   // Held rows aren't its first load: counted then, they would all enter as new ones.
-                                  ready={serverRead && !repliesPending && !introPending}
+                                  ready={serverRead && !repliesPending && !introPending && !seeking}
                                   slots={gap ? NO_SLOTS : slots}
                                   runKeys={runKeys.current}
                                   divider={divider}
