@@ -54992,9 +54992,6 @@
   "taskManager.ended.returnCanceledBy": {
     "value": "Follow-up canceled by {{name}}"
   },
-  "taskManager.ended.none": {
-    "value": "Nothing ended today yet."
-  },
   "taskManager.empty.title": {
     "value": "No agent is working now"
   },
