@@ -62,7 +62,7 @@ describe("the conversation screen hands its place over (ADR 0212)", () => {
     const chat = chatScreenSource();
     // Nor when it was asked for its latest message (a tapped push).
     expect(chat).toMatch(
-      /const \[handed\] = useState\(\(\) =>\s*focusId \|\| atEnd \? null : takeHandedPlace\(placeKey\(channelId, threadId \?\? null\)\),?\s*\);/,
+      /const \[handed\] = useState\(\(\) =>\s*focusId \|\| openAtEnd \? null : takeHandedPlace\(placeKey\(channelId, threadId \?\? null\)\),?\s*\);/,
     );
     expect(chat).toContain("focusId={focusId ?? handed}");
     expect(chat).toContain("quietFocus={!focusId && handed !== null}");

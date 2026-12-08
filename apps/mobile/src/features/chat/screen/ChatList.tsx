@@ -57,7 +57,7 @@ import { peekAgentOf } from "../peek";
 import { useRowMyHandle, useRowNamesComputers } from "../row-data";
 import { useRowEnv } from "../row-env";
 import { prepareRows } from "../row-text";
-import { appendedKeys, readFromTop, STICK_TO_END_THRESHOLD } from "../scroll";
+import { appendedKeys, readFromTop, STICK_TO_END_THRESHOLD, unreadOnOpening } from "../scroll";
 import { SelectingContext, type SelectingStore } from "../selecting";
 import { StoppedRunsContext, StopsMovedOnContext } from "../stopped-runs";
 import { SwipeTimeFrame } from "../swipe-time";
@@ -121,7 +121,7 @@ type RowReceipts = ReturnType<typeof useRowReceipts>;
  */
 export function useListPlacement({
   focusId,
-  atEnd,
+  openAtEnd,
   meId,
   asks,
   keyboardAt,
@@ -139,7 +139,7 @@ export function useListPlacement({
 }: {
   focusId: string | null;
   /** Opened at its latest message whatever is unread (a tapped push): no "Novas" line, no unread thread's root. */
-  atEnd: boolean;
+  openAtEnd: boolean;
   meId: string | null;
   asks: AskStore;
   keyboardAt: ReturnType<typeof useReanimatedKeyboardAnimation>;
@@ -327,13 +327,18 @@ export function useListPlacement({
   // "Última mensagem lida" with something unread: it opens at the "Novas" line, kept as it was on opening because
   // reading moves it. Threads open at their end, and a conversation asked to open at a message (a pin) at that message.
   // Read as the lists arrive: a notification can open it before them; one they don't have opens at its end. A tapped
-  // push opens at its end whatever the setting (`atEnd`): the message it was sent for may be far above by then.
+  // push opens at its end whatever the setting (`openAtEnd`): the message it was sent for may be far above by then.
+  const unreadAtOpening = unreadOnOpening({
+    thread: isThread,
+    focus: Boolean(focusId),
+    end: openAtEnd,
+    unread: channel?.unreadCount ?? dm?.unread ?? 0,
+  });
   const readFrom = useRef<{ at: string | null | undefined } | null | undefined>(undefined);
-  if (readFrom.current === undefined && (isThread || focusId || atEnd || channel || dm || unlisted))
-    readFrom.current =
-      !isThread && !focusId && !atEnd && opensAtLastRead(org?.chatPrefs, channel?.unreadCount ?? dm?.unread ?? 0)
-        ? { at: channel?.lastReadAt ?? dm?.lastReadAt }
-        : null;
+  if (readFrom.current === undefined && (isThread || focusId || openAtEnd || channel || dm || unlisted))
+    readFrom.current = opensAtLastRead(org?.chatPrefs, unreadAtOpening)
+      ? { at: channel?.lastReadAt ?? dm?.lastReadAt }
+      : null;
   const openFrom = readFrom.current;
   opensAtEnd.current = openFrom === null && !focusId;
   // The list laid out (`onReady`) shows only once where it opens is settled: placed at its end and taken to the line
@@ -448,7 +453,7 @@ export function useListPlacement({
   const openedUnread = useRef<{ count: number; at: string | null | undefined } | undefined>(undefined);
   if (openedUnread.current === undefined && (channel || dm))
     openedUnread.current = {
-      count: isThread || focusId || atEnd ? 0 : (channel?.unreadCount ?? dm?.unread ?? 0),
+      count: unreadAtOpening,
       at: channel?.lastReadAt ?? dm?.lastReadAt,
     };
   const threadLanded = useRef(false);

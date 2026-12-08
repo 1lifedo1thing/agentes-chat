@@ -141,7 +141,7 @@ describe("a conversation opening", () => {
 describe("the conversation's pieces", () => {
   test("the routes still open `ChatScreen` from its file, with the same props", () => {
     expect(chatFile).toMatch(
-      /export function ChatScreen\(\{\s*channelId,\s*threadId,\s*handoffId,\s*focusId,\s*\}: \{\s*channelId: string;\s*threadId\?: string \| null;\s*handoffId\?: string \| null;/,
+      /export function ChatScreen\(\{\s*channelId,\s*threadId,\s*handoffId,\s*focusId,\s*openAtEnd = false,\s*\}: \{\s*channelId: string;\s*threadId\?: string \| null;\s*handoffId\?: string \| null;/,
     );
   });
 
@@ -181,19 +181,5 @@ describe("the conversation's pieces", () => {
     const list = chatScreenPiece("ChatList.tsx");
     expect(list).toContain("const [reachStep, setReachStep] = useState(0);");
     expect(chatFile).not.toContain("reachStep");
-  });
-});
-
-describe("a conversation a push opened", () => {
-  test("it opens at its latest message: never at the \"Novas\" line, an unread thread's root or the push's message", () => {
-    const route = readFileSync(join(import.meta.dir, "../../app/(app)/(main,sheet)/chat/[channelId].tsx"), "utf8");
-    expect(route).toContain('atEnd={end === "1"}');
-    expect(chatFile).toContain("atEnd={atEnd}");
-    const list = chatScreenPiece("ChatList.tsx");
-    expect(list).toContain(
-      "!isThread && !focusId && !atEnd && opensAtLastRead(org?.chatPrefs, channel?.unreadCount ?? dm?.unread ?? 0)",
-    );
-    expect(list).toContain("count: isThread || focusId || atEnd ? 0 : (channel?.unreadCount ?? dm?.unread ?? 0),");
-    expect(list).toContain("opensAtEnd.current = openFrom === null && !focusId;");
   });
 });

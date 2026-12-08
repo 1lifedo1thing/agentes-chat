@@ -49,7 +49,7 @@ export default function ChatRoute() {
         threadId={threadId}
         handoffId={isSafeId(handoff) ? handoff : null}
         focusId={isSafeId(m) ? m : null}
-        atEnd={end === "1"}
+        openAtEnd={end === "1"}
       />
     </FocusLive>
   );

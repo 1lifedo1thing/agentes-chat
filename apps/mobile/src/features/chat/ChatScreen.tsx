@@ -120,7 +120,7 @@ export function ChatScreen({
   threadId,
   handoffId,
   focusId,
-  atEnd = false,
+  openAtEnd = false,
 }: {
   channelId: string;
   threadId?: string | null;
@@ -128,7 +128,7 @@ export function ChatScreen({
   /** Open at this message: paged in, scrolled to and lit for a moment (a pin). */
   focusId?: string | null;
   /** Open at the latest message, never at the "Novas" line or an unread thread's root (a tapped push). */
-  atEnd?: boolean;
+  openAtEnd?: boolean;
 }) {
   // Measuring builds only: the screen's first render starts the opening's moments, and its first commit is one of them,
   // as are the end of the task that made it (its views handed to the system: the push can start) and the next frame.
@@ -141,7 +141,7 @@ export function ChatScreen({
   // Where the same conversation was being read on the other display (ADR 0212: an iPhone Duo opened or closed), taken
   // once as it opens, when no message was asked for: it opens there, as a pin opens at its message, without the light.
   const [handed] = useState(() =>
-    focusId || atEnd ? null : takeHandedPlace(placeKey(channelId, threadId ?? null)),
+    focusId || openAtEnd ? null : takeHandedPlace(placeKey(channelId, threadId ?? null)),
   );
   // A thread's screen: its message stays marked in the conversation under it, and its first rows fade in, in turn.
   useMarkThreadOpen(threadId ?? null);
@@ -157,7 +157,7 @@ export function ChatScreen({
                 threadId={threadId ?? null}
                 focusId={focusId ?? handed}
                 quietFocus={!focusId && handed !== null}
-                atEnd={atEnd}
+                openAtEnd={openAtEnd}
               />
             </OpenHandoffProvider>
           </FocusLive>
@@ -172,14 +172,14 @@ function Chat({
   threadId,
   focusId,
   quietFocus,
-  atEnd,
+  openAtEnd,
 }: {
   channelId: string;
   threadId: string | null;
   focusId: string | null;
   /** `focusId` is a place handed from the other display (ADR 0212): gone to without the light. */
   quietFocus: boolean;
-  atEnd: boolean;
+  openAtEnd: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const orgId = useOrgId();
@@ -700,7 +700,7 @@ function Chat({
   const { listFade, listFrame, listScroll, onListReady, onListScroll, peekAgentId, placed, pull, watchList } =
     useListPlacement({
       focusId,
-      atEnd,
+      openAtEnd,
       meId,
       asks,
       keyboardAt,
