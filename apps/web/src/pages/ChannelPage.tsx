@@ -1728,7 +1728,10 @@ function ChannelView({
   const trimNow = useRef(() => {});
   trimNow.current = () => {
     const el = scroller.current;
-    if (thread || gap || olderState === "loading" || !stick.current || (el && !nearBottom(el))) return;
+    // Off its end, the browser scrolled the list for the person before the page heard of it. Hidden, nobody scrolls,
+    // and a glide down waits for frames: a pinned list stays short of its end there.
+    if (thread || gap || olderState === "loading" || !stick.current || (el && !document.hidden && !nearBottom(el)))
+      return;
     if (older.length > 0) {
       setOlder([]);
       setOlderState("idle");

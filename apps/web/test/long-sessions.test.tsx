@@ -116,9 +116,14 @@ test("scrolled up by the browser before the page heard of it, the list is off it
   expect(messages()).toHaveLength(MESSAGES_KEPT + 60);
 });
 
-test("in a hidden tab, where frames wait, the trim runs as its wait ends", async () => {
+test("in a hidden tab, where frames wait, the trim runs as its wait ends, short of the list's end too", async () => {
   const messages = await openWith(MESSAGES_KEPT + 60);
   expect(due).not.toBeNull();
+  // A glide down started in a hidden tab moves only with frames: pinned, the list stays short of its end.
+  const el = list();
+  Object.defineProperty(el, "scrollHeight", { configurable: true, value: 20_000 });
+  Object.defineProperty(el, "clientHeight", { configurable: true, value: 800 });
+  el.scrollTop = 18_800;
   Object.defineProperty(document, "hidden", { configurable: true, value: true });
   act(waitEnds);
   expect(messages()).toHaveLength(MESSAGES_KEPT);
