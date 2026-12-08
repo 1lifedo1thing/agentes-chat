@@ -252,12 +252,11 @@ export const workIsOver = (w: Pick<WorkView, "status">) =>
 
 /**
  * The anchor's words once the work is over: the promise of the next update goes, since the line under it now says how
- * it ended ("Terminou em 38 min"). The server's own anchor has a version without it; an agent's keeps all but a last
- * sentence that promises a time ("O próximo update deve sair em ~10 min.").
+ * it ended ("Finished in 38 min"). The server's own anchor never promised one; an agent's keeps all but a last sentence
+ * that promises a time ("Next update in ~10 min.").
  */
-export function workAnchorBody(t: TFunction, body: string, meta: Record<string, unknown> | undefined, w: WorkView) {
+export function workAnchorBody(body: string, w: WorkView) {
   if (!workIsOver(w)) return body;
-  if (meta?.bodyCode === "work_auto_moved") return loose(t)("chat.body.work_auto_movedOver", { defaultValue: body });
   const kept = body.replace(/(^|[.!?…]\s+)[^.!?…\n]*~\s?\d+\s?min[^.!?…\n]*[.!?…]?\s*$/i, "$1").trim();
   return kept || body;
 }
