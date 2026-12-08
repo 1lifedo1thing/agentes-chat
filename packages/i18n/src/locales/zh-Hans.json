@@ -23153,6 +23153,10 @@
       "later": "暂时不用"
     }
   },
+  "supportChat": {
+    "open": "在线咨询",
+    "failed": "聊天未能打开"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "发送反馈",

@@ -24531,6 +24531,10 @@
       "later": "Pas maintenant"
     }
   },
+  "supportChat": {
+    "open": "Discuter avec nous",
+    "failed": "Le chat ne s'est pas ouvert"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Envoyer un retour",

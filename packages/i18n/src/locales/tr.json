@@ -23640,6 +23640,10 @@
       "later": "Şimdi değil"
     }
   },
+  "supportChat": {
+    "open": "Bizimle sohbet et",
+    "failed": "Sohbet açılmadı"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Geri bildirim gönder",

@@ -23076,6 +23076,10 @@
       "later": "Nanti saja"
     }
   },
+  "supportChat": {
+    "open": "Chat dengan kami",
+    "failed": "Chat tidak terbuka"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Kirim masukan",

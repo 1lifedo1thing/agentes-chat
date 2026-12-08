@@ -25212,6 +25212,10 @@
       "later": "Nie teraz"
     }
   },
+  "supportChat": {
+    "open": "Czat z nami",
+    "failed": "Czat się nie otworzył"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Wyślij opinię",

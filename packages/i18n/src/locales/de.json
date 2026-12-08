@@ -23727,6 +23727,10 @@
       "later": "Nicht jetzt"
     }
   },
+  "supportChat": {
+    "open": "Chat mit uns",
+    "failed": "Der Chat hat sich nicht geöffnet"
+  },
   "feedback": {
     "mark": "Beta",
     "open": "Feedback senden",
