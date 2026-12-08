@@ -28466,38 +28466,68 @@
   "aiHub.detail.noLimits": {
     "value": "No limits read yet."
   },
-  "aiHub.detail.permissions": {
-    "value": "Permissions"
-  },
   "aiHub.detail.saved": {
     "value": "Permissions saved."
   },
   "aiHub.detail.more": {
     "value": "More for {{name}}"
   },
-  "aiHub.detail.manage": {
-    "value": "Manage"
+  "aiHub.detail.agents": {
+    "value": "Agents"
   },
-  "aiHub.detail.manageLine": {
-    "value": "Rename, sign in again, remove"
+  "aiHub.detail.agentsNone": {
+    "value": "None"
+  },
+  "aiHub.detail.usage": {
+    "value": "Usage"
+  },
+  "aiHub.detail.shareWeek": {
+    "value": "{{share}} of the week"
+  },
+  "aiHub.detail.shareOf": {
+    "value": "{{share}} of {{window}}"
+  },
+  "aiHub.detail.movesTo": {
+    "value": "Moves to {{name}}"
+  },
+  "aiHub.detail.movesOwn": {
+    "value": "Moves to the computer's account"
+  },
+  "aiHub.detail.movesApi": {
+    "value": "Moves to the API key"
+  },
+  "aiHub.detail.leaves": {
+    "value": "Leaves this account"
+  },
+  "aiHub.detail.cantMove": {
+    "value": "You can't take this agent off"
+  },
+  "aiHub.detail.saveChanges": {
+    "value": {
+      "one": "Save 1 change",
+      "other": "Save {{count}} changes"
+    }
+  },
+  "aiHub.detail.agentsSaved": {
+    "value": {
+      "one": "1 agent changed.",
+      "other": "{{count}} agents changed."
+    }
+  },
+  "aiHub.detail.manage": {
+    "value": "Who manages it"
   },
   "aiHub.detail.manageHint": {
     "value": "Who may rename this account, sign in to it again, remove it and change these permissions."
   },
   "aiHub.detail.use": {
-    "value": "Use in agents"
-  },
-  "aiHub.detail.useLine": {
-    "value": "Pick it in Who thinks"
+    "value": "Who can put agents on it"
   },
   "aiHub.detail.useHint": {
     "value": "Whose agents may think with this account."
   },
   "aiHub.detail.reply": {
-    "value": "Answer everyone"
-  },
-  "aiHub.detail.replyLine": {
-    "value": "Who agents on it talk to"
+    "value": "Whom its agents answer"
   },
   "aiHub.detail.replyHint": {
     "value": "Who an agent on this account answers besides its own owner."
@@ -28519,6 +28549,9 @@
   },
   "aiHub.detail.nobody": {
     "value": "Nobody to pick."
+  },
+  "aiHub.detail.pickAgain": {
+    "value": "Change"
   },
   "aiHub.modes.owner": {
     "value": "Only you"
