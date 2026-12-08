@@ -16542,6 +16542,15 @@
   "agentPage.work.brain.v2.alsoSwitch": {
     "value": "Switch them too"
   },
+  "agentPage.work.brain.v2.idleToo": {
+    "value": {
+      "one": "{{names}} has no AI either.",
+      "other": "{{names}} have no AI either."
+    }
+  },
+  "agentPage.work.brain.v2.idleUse": {
+    "value": "Use it for them too"
+  },
   "agentPage.work.brain.v2.signedOut": {
     "value": "{{account}} signed out of {{brand}}. {{name}} won't answer until you sign in again or pick another account."
   },
@@ -17681,9 +17690,6 @@
   },
   "agentPage.settings.danger": {
     "value": "Archive or delete"
-  },
-  "agentPage.settings.keySafe": {
-    "value": "The key stays encrypted on the server. Nobody sees it."
   },
   "agentPage.settings.spentOf": {
     "value": "spent in {{month}}, of {{amount}}"

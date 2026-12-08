@@ -7293,6 +7293,13 @@ export const ptBR = {
           alsoUses_one: "{{names}} também pensa com {{account}}.",
           alsoUses_other: "{{names}} também pensam com {{account}}.",
           alsoSwitch: "Trocar também",
+          /**
+           * After an agent with no AI got one: the others of its owner's agents with none yet, which it may think for
+           * too (`names` lists them).
+           */
+          idleToo_one: "{{names}} também está sem IA.",
+          idleToo_other: "{{names}} também estão sem IA.",
+          idleUse: "Usar também",
           /** The account in use signed out on its computer. `brand`: its AI ("Claude"). */
           signedOut:
             "{{account}} saiu do {{brand}}. O {{name}} não responde até você entrar de novo ou escolher outra conta.",
@@ -7798,7 +7805,6 @@ export const ptBR = {
       channels: "Canais",
       computer: "Computador",
       danger: "Arquivar ou apagar",
-      keySafe: "A chave fica cifrada no servidor. Ninguém vê.",
       spentOf: "gastos em {{month}}, de {{amount}}",
       spentOfDefault: "gastos em {{month}}, de {{amount}} (padrão do workspace)",
       used: "do orçamento do agente usado em {{month}}",

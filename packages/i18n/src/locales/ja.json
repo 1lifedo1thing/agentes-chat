@@ -6447,6 +6447,8 @@
           "added": "アカウントを追加しました。{{name}}は今、{{account}}で考えています。",
           "alsoUses_other": "{{names}}も{{account}}で考えています。",
           "alsoSwitch": "こちらも切り替える",
+          "idleToo_other": "{{names}}もAIがありません。",
+          "idleUse": "こちらにも使う",
           "signedOut": "{{account}}は{{brand}}からログアウトしました。もう一度ログインするか別のアカウントを選ぶまで、{{name}}は返信しません。",
           "empty": "{{name}}にはまだ考えるためのAIアカウントがありません。"
         }
@@ -6879,7 +6881,6 @@
       "channels": "チャンネル",
       "computer": "コンピューター",
       "danger": "アーカイブまたは削除",
-      "keySafe": "キーはサーバー上で暗号化されたままです。誰にも見えません。",
       "spentOf": "{{month}}の支出 / {{amount}}",
       "spentOfDefault": "{{month}}の支出 / {{amount}}（ワークスペースのデフォルト）",
       "used": "{{month}}に使用したエージェントの予算",

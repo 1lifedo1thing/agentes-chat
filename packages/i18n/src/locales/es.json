@@ -6950,6 +6950,10 @@
           "alsoUses_many": "{{names}} también piensan con {{account}}.",
           "alsoUses_other": "{{names}} también piensan con {{account}}.",
           "alsoSwitch": "Cambiar también",
+          "idleToo_one": "{{names}} tampoco tiene IA.",
+          "idleToo_many": "{{names}} tampoco tienen IA.",
+          "idleToo_other": "{{names}} tampoco tienen IA.",
+          "idleUse": "Usar también",
           "signedOut": "{{account}} cerró sesión en {{brand}}. {{name}} no responderá hasta que vuelvas a iniciar sesión o elijas otra cuenta.",
           "empty": "{{name}} todavía no tiene una cuenta de IA para pensar."
         }
@@ -7412,7 +7416,6 @@
       "channels": "Canales",
       "computer": "Computadora",
       "danger": "Archivar o eliminar",
-      "keySafe": "La clave queda cifrada en el servidor. Nadie la ve.",
       "spentOf": "gastado en {{month}}, de {{amount}}",
       "spentOfDefault": "gastado en {{month}}, de {{amount}} (predeterminado del espacio de trabajo)",
       "used": "del presupuesto del agente usado en {{month}}",
