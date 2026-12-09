@@ -14,7 +14,7 @@ import {
   schema,
   sql,
 } from "@agenteschat/db";
-import { isAppLocale, localeInfo } from "@agenteschat/i18n/locale";
+import { type AppLocale, isAppLocale, localeInfo } from "@agenteschat/i18n/locale";
 import type { ModelMessage, SystemBlock } from "@agenteschat/providers";
 import { UNDO_WINDOW_MS } from "./agent-actions";
 import { agentStyleLine, isAgentStyle } from "./agent-style";
@@ -73,6 +73,7 @@ import { handoffGuidance, noticeForOthers, noticeText } from "./notices";
 import { openRequestsBlock, openRequestsOf } from "./open-requests";
 import { parkedOnBlock } from "./parked-asks";
 import { peopleHere, peoplePrompt } from "./people-here";
+import { placeName } from "./places";
 import { pluginsContext } from "./plugins/context";
 import { reachNote, reachOf } from "./reach";
 import {
@@ -781,6 +782,8 @@ export interface RunContext {
   sessionPrompt: string[];
   /** A personal workspace (ADR 0159): the blocks the executor adds speak of one person and their agents too. */
   personal: boolean;
+  /** The app language of the person the run is for (English for nobody): how the executor names the app's places. */
+  appLocale: AppLocale;
   /** The run's own thread is a confidential one (ADR 0190), as read when this was built. */
   confidential: boolean;
 }
@@ -1105,69 +1108,70 @@ export async function buildRunContext(
     channel.kind === "dm" && !agentsDm && !background && !options.routine && trigger.authorUserId
       ? handedFor(db, run.orgId, agent.id, trigger.authorUserId).catch(() => [])
       : Promise.resolve([]);
-  const [names, members, zone, talks, personLines, origins, handedRows, people] = await Promise.all([
-    authorNames(db, history),
-    caches.channelMembers.getOrLoad(`${run.orgId}:${run.channelId}`, () =>
-      db
-        .select({
-          userId: channelMembers.userId,
-          userName: users.name,
-          userHandle: schema.organizationMembers.handle,
-          userZone: schema.organizationMembers.timezone,
-          agentId: agents.id,
-          agentName: agents.name,
-          agentHandle: agents.handle,
-          agentRole: agents.role,
-        })
-        .from(channelMembers)
-        .leftJoin(users, eq(users.id, channelMembers.userId))
-        .leftJoin(
-          schema.organizationMembers,
-          and(
-            eq(schema.organizationMembers.userId, channelMembers.userId),
-            eq(schema.organizationMembers.orgId, run.orgId),
-          ),
-        )
-        .leftJoin(agents, eq(agents.id, channelMembers.agentId))
-        // An archived agent keeps its memberships, but nothing reaches it: never named as here.
-        .where(
-          and(
-            eq(channelMembers.channelId, run.channelId),
-            or(isNull(channelMembers.agentId), isNull(agents.archivedAt)),
-          ),
-        )
-        .orderBy(asc(channelMembers.createdAt)),
-    ) as Promise<
-      {
-        userId: string | null;
-        userName: string | null;
-        userHandle: string | null;
-        userZone: string | null;
-        agentId: string | null;
-        agentName: string | null;
-        agentHandle: string | null;
-        agentRole: string | null;
-      }[]
-    >,
-    zoneOf(db, run.orgId, trigger.authorUserId),
-    // Who "# Your team" lists (below) depends on it: read with the rest, not one more round trip before the model call.
-    options.team ? speakerFor(db, run.orgId, trigger.authorUserId) : NO_PERSON,
-    // No person reads the agents' DM: the asking agent words the answer for its person.
-    personNotes(db, run, trigger.authorUserId, { language: !background, style: !agentsDm }),
-    originNotes(db, run.orgId, agent.id, run.channelId, history, trigger.authorUserId),
-    handedHere,
-    // Whom the agent DMed for someone is marked only where that person reads the run alone: their own DM with it.
-    options.team
-      ? peopleHere(
-          db,
-          run.orgId,
-          agent.id,
-          trigger.authorUserId && channel.dmKey === personAgentDmKey(trigger.authorUserId, agent.id)
-            ? trigger.authorUserId
-            : null,
-        )
-      : [],
-  ]);
+  const [names, members, zone, talks, { lines: personLines, locale: appLocale }, origins, handedRows, people] =
+    await Promise.all([
+      authorNames(db, history),
+      caches.channelMembers.getOrLoad(`${run.orgId}:${run.channelId}`, () =>
+        db
+          .select({
+            userId: channelMembers.userId,
+            userName: users.name,
+            userHandle: schema.organizationMembers.handle,
+            userZone: schema.organizationMembers.timezone,
+            agentId: agents.id,
+            agentName: agents.name,
+            agentHandle: agents.handle,
+            agentRole: agents.role,
+          })
+          .from(channelMembers)
+          .leftJoin(users, eq(users.id, channelMembers.userId))
+          .leftJoin(
+            schema.organizationMembers,
+            and(
+              eq(schema.organizationMembers.userId, channelMembers.userId),
+              eq(schema.organizationMembers.orgId, run.orgId),
+            ),
+          )
+          .leftJoin(agents, eq(agents.id, channelMembers.agentId))
+          // An archived agent keeps its memberships, but nothing reaches it: never named as here.
+          .where(
+            and(
+              eq(channelMembers.channelId, run.channelId),
+              or(isNull(channelMembers.agentId), isNull(agents.archivedAt)),
+            ),
+          )
+          .orderBy(asc(channelMembers.createdAt)),
+      ) as Promise<
+        {
+          userId: string | null;
+          userName: string | null;
+          userHandle: string | null;
+          userZone: string | null;
+          agentId: string | null;
+          agentName: string | null;
+          agentHandle: string | null;
+          agentRole: string | null;
+        }[]
+      >,
+      zoneOf(db, run.orgId, trigger.authorUserId),
+      // Who "# Your team" lists (below) depends on it: read with the rest, not one more round trip before the model call.
+      options.team ? speakerFor(db, run.orgId, trigger.authorUserId) : NO_PERSON,
+      // No person reads the agents' DM: the asking agent words the answer for its person.
+      personNotes(db, run, trigger.authorUserId, { language: !background, style: !agentsDm }),
+      originNotes(db, run.orgId, agent.id, run.channelId, history, trigger.authorUserId),
+      handedHere,
+      // Whom the agent DMed for someone is marked only where that person reads the run alone: their own DM with it.
+      options.team
+        ? peopleHere(
+            db,
+            run.orgId,
+            agent.id,
+            trigger.authorUserId && channel.dmKey === personAgentDmKey(trigger.authorUserId, agent.id)
+              ? trigger.authorUserId
+              : null,
+          )
+        : [],
+    ]);
   // One statement, three parts: what agents already did in this thread (or DM, or code session, where the CLIs' own
   // calls of work count too, ADR 0215 §7), this agent's own work in other conversations the requester is in, and,
   // apart so it never crowds out the rest, the work its CLI did right in code sessions there.
@@ -1808,6 +1812,7 @@ export async function buildRunContext(
       JSON.stringify(options.skills ?? []),
     ],
     personal,
+    appLocale,
     confidential: sealedHere,
   };
 }
@@ -2269,10 +2274,10 @@ async function personNotes(
   run: AgentRun,
   authorUserId: string | null,
   want: { language: boolean; style: boolean },
-): Promise<string[]> {
-  if (!want.language && !want.style) return [];
+): Promise<{ lines: string[]; locale: AppLocale }> {
+  if (!want.language && !want.style) return { lines: [], locale: "en" };
   const person = authorUserId ?? wikiPersonOf(await runAuthority(db, run));
-  if (!person) return [];
+  if (!person) return { lines: [], locale: "en" };
   const { organizationMembers } = schema;
   const [[row], said] = await Promise.all([
     db
@@ -2296,7 +2301,10 @@ async function personNotes(
           } Write all that people read (your reply, the text of an approval or a question) in their language, whatever language other agents use.`
         : null;
   const style = want.style ? agentStyleLine(isAgentStyle(row?.style) ? row.style : null) : null;
-  return [language, style].filter((l): l is string => !!l);
+  return {
+    lines: [language, style].filter((l): l is string => !!l),
+    locale: isAppLocale(row?.locale) ? row.locale : "en",
+  };
 }
 
 /**
@@ -2748,9 +2756,9 @@ export function workspaceComputerText({ billing }: WorkspaceComputer) {
     "# The computer",
     `The workspace computer is the agents' computer, always on and self-updating. When full, work queues: stop what can wait (Task manager), one heavy job at a time. ${
       billing
-        ? "Past that: a bigger plan may bring a bigger one (Settings › Plan and billing); another workspace, on its own plan, has its own."
+        ? `Past that: a bigger plan may bring a bigger one (${placeName("billing")}); another workspace, on its own plan, has its own.`
         : "Past that: only whoever runs this server can give it a bigger one."
-    } People may connect their own devices (computers, phones, a server or a VPS) under Settings › Devices; suggest it when a task needs a phone, a Mac or more power.`,
+    } People may connect their own devices (computers, phones, a server or a VPS) under ${placeName("devices")}; suggest it when a task needs a phone, a Mac or more power.`,
   ].join("\n");
 }
 
