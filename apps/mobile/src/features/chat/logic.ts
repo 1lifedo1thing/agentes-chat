@@ -218,6 +218,81 @@ export function mergeTimeline(topLevel: Message[], threads: (Message[] | undefin
   return [...seen.values()].sort(byTime);
 }
 
+// ── Older pages ──────────────────────────────────────────────────────────────
+
+/**
+ * What a conversation holds besides its latest page: older pages read as the person scrolls up, or the page around a
+ * message gone to, with the pages read above and under it.
+ */
+export interface Older {
+  /** Oldest first, with nothing missing between the first and `to`. */
+  rows: Message[];
+  /** How far `rows` reach: the latest page joins them while it starts at or before this (`olderView`). */
+  to?: string;
+  /** The conversation's first message is among them, or is the latest page's: nothing above to read. */
+  done: boolean;
+  /** Counts the times `rows` were set anew: a page asked for before that is dropped when it lands. */
+  epoch: number;
+}
+
+export const NO_OLDER: Older = { rows: [], done: false, epoch: 0 };
+
+/** A read of older or newer rows, as it was asked: under which rows (`epoch`) and which latest page. */
+export interface PageAsk {
+  epoch: number;
+  latest: readonly Message[] | undefined;
+}
+
+const later = (a: string | undefined, b: string | undefined) => (a === undefined || (b !== undefined && b > a) ? b : a);
+
+/** Where a latest page starts: its first message the server wrote (not my copies on their way). */
+export const latestStartOf = (latest: readonly Message[] | undefined) => latest?.find((m) => !m.local)?.createdAt;
+
+/**
+ * The rows as the list shows them with the latest page, decided against that page as it is now (a saved copy gives
+ * way to the server's page; a page read whole, back after a while, starts later): up to its first message, joined to
+ * it, while it starts within them; alone (`gap`) while it starts after them, newer pages coming as the person scrolls
+ * down.
+ */
+export function olderView(older: Older, latestStart: string | undefined): { gap: boolean; above: Message[] } {
+  const gap = older.to !== undefined && latestStart !== undefined && older.to < latestStart;
+  if (gap || latestStart === undefined) return { gap, above: older.rows };
+  return { gap, above: older.rows.filter((m) => m.createdAt < latestStart) };
+}
+
+/**
+ * The latest page's messages kept with the rows it joins: they stay on screen when that page is replaced by one that
+ * starts after them (a copy read again, a page read whole). Rows apart from it are left as they are.
+ */
+export function latestKept(older: Older, latest: readonly Message[] | undefined): Older {
+  const kept = latest?.filter((m) => !m.local) ?? [];
+  const start = kept[0]?.createdAt;
+  if (start === undefined || (older.to !== undefined && older.to < start)) return older;
+  return { ...older, rows: mergeTimeline([...older.rows, ...kept], []), to: later(older.to, kept.at(-1)?.createdAt) };
+}
+
+/** The page around a message: whole, in place of the rows there were. */
+export const aroundLanded = (older: Older, page: Message[], latest: readonly Message[] | undefined): Older =>
+  latestKept({ rows: page, to: page.at(-1)?.createdAt, done: false, epoch: older.epoch + 1 }, latest);
+
+/** An older page landed; `done`: it was the conversation's first. */
+export function olderLanded(older: Older, page: Message[], ask: PageAsk, done: boolean): Older {
+  if (ask.epoch !== older.epoch) return older;
+  // Asked with nothing above the latest page, it reaches that page's first message.
+  const to = older.to ?? latestStartOf(ask.latest);
+  return latestKept({ ...older, rows: mergeTimeline([...page, ...older.rows], []), to, done }, ask.latest);
+}
+
+/** A newer page landed under rows apart from the latest page. */
+export function newerLanded(older: Older, page: Message[], ask: PageAsk): Older {
+  if (ask.epoch !== older.epoch) return older;
+  const rows = mergeTimeline([...older.rows, ...page], []);
+  return latestKept({ ...older, rows, to: later(older.to, page.at(-1)?.createdAt) }, ask.latest);
+}
+
+/** Back to the latest page alone (the round button while apart). */
+export const latestOnly = (older: Older): Older => ({ ...NO_OLDER, epoch: older.epoch + 1 });
+
 export const GROUP_WINDOW_MS = 5 * 60_000;
 
 /** Same author again within 5 minutes, nothing special in between: the row drops its name and avatar. */

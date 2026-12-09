@@ -117,7 +117,7 @@ describe("the conversation's live data reads again only what an event changed", 
   test("a short page restored from the snapshot is never taken for the conversation's start", () => {
     const data = src("features/chat/screen/useChatData.ts");
     expect(data).toContain("const topFull = (top.data?.length ?? 0) >= MESSAGES_PAGE;");
-    expect(data).toMatch(/if \(topFull && older\.length === 0\) setOlderDone\(false\);/);
+    expect(data).toContain("if (topFull && above.length === 0) setOlder((o) => (o.done ? { ...o, done: false } : o));");
   });
 });
 
