@@ -4,11 +4,13 @@ import {
   aroundLanded,
   latestKept,
   latestOnly,
+  latestReplaced,
   latestStartOf,
   mergeTimeline,
   NO_OLDER,
   newerLanded,
   type Older,
+  olderBefore,
   olderLanded,
   olderView,
 } from "../../src/features/chat/logic";
@@ -59,8 +61,8 @@ class Server {
 
 /**
  * One conversation as `useChatData` and the seek of `useConversationActions` run it: the rows besides the latest page
- * (`Older`), the latest page (`top.data`, `refreshing` while it is read again), and each read landing later with what
- * the render that asked for it held.
+ * (`Older`), the latest page (`top.data`, `refreshing` while it is read again, each new one passed through
+ * `latestReplaced`), and each read landing later with what the render that asked for it held.
  */
 class Conversation {
   older: Older = NO_OLDER;
@@ -69,7 +71,6 @@ class Conversation {
   private seek: string | null = null;
   private around: { id: string; done: boolean } | null = null;
   private aroundRead: (() => void) | null = null;
-  private startDeps = "";
 
   constructor(
     private server: Server,
@@ -87,8 +88,14 @@ class Conversation {
     const { gap, above } = this.view();
     return mergeTimeline(gap ? above : [...above, ...(this.top ?? [])], []);
   }
+  /** `before`: where `fetchOlder` reads from; none is `atStart`. */
+  private before = () => olderBefore(this.older, this.view().above, this.top, PAGE);
   get atStart() {
-    return this.older.done || ((this.top?.length ?? 0) < PAGE && this.view().above.length === 0);
+    return this.before() === undefined;
+  }
+  private setTop(top: Message[]) {
+    this.older = latestReplaced(this.older, this.top, top);
+    this.top = top;
   }
 
   /** Opened at a message (`?m=`, a pin, a quote). */
@@ -109,27 +116,21 @@ class Conversation {
   }
   /** It comes back. */
   latestLands() {
-    this.top = this.server.latest();
+    this.setTop(this.server.latest());
     this.refreshing = false;
     this.render();
   }
   /** Live messages, added to the latest page. */
   live(messages: Message[]) {
-    this.top = mergeTimeline([...(this.top ?? []), ...messages], []);
+    this.setTop(mergeTimeline([...(this.top ?? []), ...messages], []));
     this.render();
   }
 
   /** `fetchOlder`: the read it asks for, to land when the test says; null when it asks for none. */
   scrollUp(): (() => void) | null {
-    const { above } = this.view();
-    if (this.older.done || !this.top) return null;
-    const oldest = above[0] ?? this.top[0];
-    if (!oldest || (above.length === 0 && this.top.length < PAGE)) {
-      this.older = { ...this.older, done: true };
-      this.render();
-      return null;
-    }
-    const page = this.server.before(oldest.createdAt);
+    const before = this.before();
+    if (before === undefined || !this.top) return null;
+    const page = this.server.before(before);
     const ask = { epoch: this.older.epoch, latest: this.top };
     return () => {
       this.older = olderLanded(this.older, page, ask, page.length < PAGE);
@@ -153,15 +154,8 @@ class Conversation {
     this.render();
   }
 
-  /** What runs after each render: the start's reset (when its inputs change) and the seek. */
+  /** What runs after each render: the seek. */
   private render() {
-    const { above } = this.view();
-    const topFull = (this.top?.length ?? 0) >= PAGE;
-    const deps = `${topFull} ${above.length}`;
-    if (deps !== this.startDeps) {
-      this.startDeps = deps;
-      if (topFull && above.length === 0 && this.older.done) this.older = { ...this.older, done: false };
-    }
     this.seekStep();
   }
   private seekStep() {
@@ -273,6 +267,26 @@ describe("going to a message while an old saved copy shows and is read again", (
     expect(span(c)).toBe("far-210..far-309");
     expect(c.gap).toBe(false);
   });
+
+  for (const order of ["page around it first", "server's page first"]) {
+    test(`one of the newest, more than a page past an old page (${order}): the old page doesn't join, no hole`, () => {
+      const server = new Server(400);
+      const c = new Conversation(server, server.copy(300, 399), true);
+      server.add(150);
+      c.open("far-549");
+      if (order === "page around it first") {
+        c.aroundLands();
+        c.latestLands();
+      } else {
+        c.latestLands();
+        expect(span(c)).toBe("far-450..far-549");
+        c.aroundLands();
+      }
+      expect(c.landed).toEqual(["far-549"]);
+      expect(span(c)).toBe("far-449..far-549");
+      expect(c.gap).toBe(false);
+    });
+  }
 });
 
 describe("older pages when the latest page is read whole again", () => {
@@ -302,11 +316,67 @@ describe("older pages when the latest page is read whole again", () => {
     expect(span(c)).toBe("far-200..far-549");
     expect(c.gap).toBe(false);
   });
+
+  test("more than a page came while shown (a long message reads it whole): one list to the newest, each time", () => {
+    const server = new Server(400);
+    const c = new Conversation(server, server.latest());
+    land(c.scrollUp());
+    c.live(server.add(120));
+    c.refetch();
+    c.latestLands();
+    expect(span(c)).toBe("far-200..far-519");
+    expect(c.gap).toBe(false);
+    c.live(server.add(60));
+    c.refetch();
+    c.latestLands();
+    expect(span(c)).toBe("far-200..far-579");
+    expect(c.gap).toBe(false);
+  });
+
+  test("the page around a message on its way while it is read whole from later on: they join, no hole", () => {
+    const server = new Server(400);
+    const c = new Conversation(server, server.latest());
+    c.open("far-250");
+    c.live(server.add(60));
+    c.refetch();
+    c.latestLands();
+    c.aroundLands();
+    expect(c.landed).toEqual(["far-250"]);
+    expect(span(c)).toBe("far-150..far-459");
+    expect(c.gap).toBe(false);
+  });
+
+  test("an older page on its way while it is read whole from later on: they join, no hole", () => {
+    const server = new Server(400);
+    const c = new Conversation(server, server.latest());
+    const read = c.scrollUp();
+    server.add(30);
+    c.refetch();
+    c.latestLands();
+    land(read);
+    expect(span(c)).toBe("far-200..far-429");
+    expect(c.gap).toBe(false);
+  });
+
+  test("a newer page on its way while it is read whole from later on: they join, no hole", () => {
+    const server = new Server(400);
+    const c = new Conversation(server, server.latest());
+    c.open("far-150");
+    c.aroundLands();
+    const read = c.scrollDown();
+    server.add(60);
+    c.refetch();
+    c.latestLands();
+    expect(span(c)).toBe("far-50..far-249");
+    land(read);
+    expect(span(c)).toBe("far-50..far-459");
+    expect(c.gap).toBe(false);
+  });
 });
 
-describe("a page asked for before the round button", () => {
+describe("a page on its way when the rows it was asked for are replaced", () => {
   for (const kind of ["an older", "a newer"]) {
-    test(`${kind} page landing after it is dropped: the latest page alone, no hole`, () => {
+    test(`${kind} page landing after the round button: dropped, the latest page alone, no hole`, () => {
       const server = new Server(600);
       const c = new Conversation(server, server.latest());
       c.open("far-150");
@@ -321,6 +391,18 @@ describe("a page asked for before the round button", () => {
       expect(c.gap).toBe(false);
     });
   }
+
+  test("an older page landing after the page around a message far back: dropped, no hole", () => {
+    const server = new Server(1000);
+    const c = new Conversation(server, server.latest());
+    const read = c.scrollUp();
+    c.open("far-30");
+    c.aroundLands();
+    expect(span(c)).toBe("far-0..far-199");
+    land(read);
+    expect(span(c)).toBe("far-0..far-199");
+    expect(c.gap).toBe(true);
+  });
 });
 
 describe("the conversation's start", () => {
@@ -341,7 +423,7 @@ describe("the conversation's start", () => {
     expect(c.atStart).toBe(true);
   });
 
-  test("a scroll up while the copy shows alone waits for the server's page, then reads above it", () => {
+  test("a saved copy's short page is never taken for the start: a scroll up waits for the server's page", () => {
     const server = new Server(400);
     const c = new Conversation(server, server.copy(350, 399), true);
     expect(c.scrollUp()).toBeNull();

@@ -47,12 +47,14 @@ import {
   aroundLanded,
   latestKept,
   latestOnly,
+  latestReplaced,
   latestStartOf,
   mayStopRun,
   mergeTimeline,
   NO_OLDER,
   newerLanded,
   type Older,
+  olderBefore,
   olderLanded,
   olderView,
   pinnedAsListed,
@@ -158,17 +160,19 @@ export function useChatData({
   // Older pages, or the page around a message gone to: joined to the latest page, or apart from it (`gap`), newer
   // pages coming as the person scrolls down until they reach it. Decided against the latest page as it is now.
   const [older, setOlder] = useState<Older>(NO_OLDER);
+  // The latest page replaced by one that starts later: the rows joined to it keep what it showed (`latestReplaced`).
+  // Set as it renders, so no frame draws the rows without it.
+  const [latestWas, setLatestWas] = useState(top.data);
+  if (latestWas !== top.data) {
+    setLatestWas(top.data);
+    setOlder((o) => latestReplaced(o, latestWas, top.data));
+  }
   const latestStart = latestStartOf(top.data);
   const { gap, above } = useMemo(() => olderView(older, latestStart), [older, latestStart]);
-  // A page restored from the snapshot holds fewer messages than a page (`SNAPSHOT_MESSAGES`): asked for older ones
-  // before the server's page lands, that short page read as the conversation's start, for good. A full page since says
-  // there is more above it.
-  const topFull = (top.data?.length ?? 0) >= MESSAGES_PAGE;
-  useEffect(() => {
-    if (topFull && above.length === 0) setOlder((o) => (o.done ? { ...o, done: false } : o));
-  }, [topFull, above.length]);
-  // The conversation's first message is loaded (a thread loads whole): what sits above it can show.
-  const atStart = isThread || older.done || (!topFull && above.length === 0);
+  // Where scrolling up reads from. None: the conversation's first message is loaded (a thread loads whole), and what
+  // sits above it can show.
+  const before = isThread ? undefined : olderBefore(older, above, top.data, MESSAGES_PAGE);
+  const atStart = before === undefined;
   // Something is pinned here: its lines wait above the first message (`PinnedLines`). Older pages take their pins from
   // it (`pinnedAsListed`): no cache update reaches them.
   const pinsData = usePins(orgId, channelId, member).data;
@@ -336,25 +340,20 @@ export function useChatData({
   // time, whatever the state says this render.
   const fetchingOlder = useRef(false);
   const fetchOlder = useCallback(() => {
-    if (isThread || older.done || fetchingOlder.current || !top.data) return;
-    const oldest = above[0] ?? top.data[0];
-    if (!oldest || (above.length === 0 && top.data.length < MESSAGES_PAGE)) {
-      setOlder((o) => ({ ...o, done: true }));
-      return;
-    }
+    if (before === undefined || fetchingOlder.current || !top.data) return;
     const ask = { epoch: older.epoch, latest: top.data };
     fetchingOlder.current = true;
     setLoadingOlder(true);
     setOlderFailed(false);
     api.chat
-      .messages(orgId, channelId, { before: oldest.createdAt, limit: MESSAGES_PAGE, onCards: cardsInto(qc, orgId) })
+      .messages(orgId, channelId, { before, limit: MESSAGES_PAGE, onCards: cardsInto(qc, orgId) })
       .then((page) => setOlder((o) => olderLanded(o, page, ask, page.length < MESSAGES_PAGE)))
       .catch(() => setOlderFailed(true))
       .finally(() => {
         fetchingOlder.current = false;
         setLoadingOlder(false);
       });
-  }, [api, qc, orgId, channelId, isThread, older, above, top.data]);
+  }, [api, qc, orgId, channelId, before, older.epoch, top.data]);
   // The list's own asks (reaching the top, a layout) stop after a page failed: without a connection they would ask
   // again at every layout. "Try again" on the row asks again.
   const loadOlder = useCallback(() => {

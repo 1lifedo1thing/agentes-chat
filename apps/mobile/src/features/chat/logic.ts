@@ -262,13 +262,49 @@ export function olderView(older: Older, latestStart: string | undefined): { gap:
 
 /**
  * The latest page's messages kept with the rows it joins: they stay on screen when that page is replaced by one that
- * starts after them (a copy read again, a page read whole). Rows apart from it are left as they are.
+ * starts after them (a copy read again, a page read whole). Rows apart from it are left as they are, whether it starts
+ * after them or ends before them (an old copy under the page around one of the newest messages): joined, the messages
+ * between would be missing with nothing to say so.
  */
 export function latestKept(older: Older, latest: readonly Message[] | undefined): Older {
   const kept = latest?.filter((m) => !m.local) ?? [];
   const start = kept[0]?.createdAt;
-  if (start === undefined || (older.to !== undefined && older.to < start)) return older;
-  return { ...older, rows: mergeTimeline([...older.rows, ...kept], []), to: later(older.to, kept.at(-1)?.createdAt) };
+  const end = kept.at(-1)?.createdAt;
+  const first = older.rows[0]?.createdAt;
+  if (start === undefined || end === undefined) return older;
+  if ((older.to !== undefined && older.to < start) || (first !== undefined && first > end)) return older;
+  return { ...older, rows: mergeTimeline([...older.rows, ...kept], []), to: later(older.to, end) };
+}
+
+/**
+ * The latest page replaced by one that starts later (read whole after a long message, a thread move or a while away):
+ * rows joined to it keep what it showed, so the newest messages the person saw stay, joined to the new page. Only
+ * messages never shown can leave the rows apart. With no rows there is nothing to join.
+ */
+export function latestReplaced(
+  older: Older,
+  was: readonly Message[] | undefined,
+  now: readonly Message[] | undefined,
+): Older {
+  const from = latestStartOf(now);
+  const wasFrom = latestStartOf(was);
+  if (older.rows.length === 0 || from === undefined || wasFrom === undefined || from <= wasFrom) return older;
+  return latestKept(older, was);
+}
+
+/**
+ * Where scrolling up reads from: before the first row shown. Nothing while the conversation's start shows: reached, or
+ * a latest page shorter than a page (`page`) alone, which is all there is or a saved copy's newest messages. The
+ * server's full page reads on once it is in, so a copy's short page is never taken for the start.
+ */
+export function olderBefore(
+  older: Older,
+  above: readonly Message[],
+  latest: readonly Message[] | undefined,
+  page: number,
+): string | undefined {
+  if (older.done || (above.length === 0 && (latest?.length ?? 0) < page)) return undefined;
+  return (above[0] ?? latest?.[0])?.createdAt;
 }
 
 /** The page around a message: whole, in place of the rows there were. */
