@@ -221,7 +221,7 @@ test.skipIf(!posix)(
     const steps = (e: (typeof execAll)[number]) =>
       e.type === "usage" ? { ...e, calls: 1, maxContext: 200, lastContext: 200 } : e;
     // Only the app-server says a command as it starts and what it prints meanwhile (a code session's live lines).
-    const live = (e: CodexBrainEvent) => e.type === "tool_started" || e.type === "tool_output";
+    const live = (e: CodexBrainEvent): boolean => e.type === "tool_started" || e.type === "tool_output";
     expect(notDeltas(second.events).filter((e) => !live(e))).toEqual(notDeltas(execAll.map(steps)));
     expect(second.events.filter(live)).toEqual([
       { type: "tool_started", id: "c-1", name: "shell", input: { command: "npm test" } },

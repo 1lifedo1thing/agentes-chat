@@ -217,7 +217,7 @@ describe("a conversation's name, closing it", () => {
       orgId: f.org.id,
       channelId: row.channelId,
       threadId: second,
-      author: { type: "agent", agentId: f.agent.id },
+      author: { type: "agent", agentId: f.agent.id, runId: null, hop: 0, stretchId: null },
       body: "On it",
     });
     await insertMessage(f.db, {

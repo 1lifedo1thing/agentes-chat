@@ -46,7 +46,7 @@ const plain = (text: string) =>
     .map((line) => line.slice(line.lastIndexOf("\r") + 1))
     .join("\n");
 
-const fromHistory = (c: CodeCommand): CommandLine => ({
+export const fromHistory = (c: CodeCommand): CommandLine => ({
   id: c.id,
   command: c.command,
   threadId: c.threadId,
@@ -96,16 +96,24 @@ function useSessionCommands(session: CodeSession, orgId: string): CommandLine[] 
   const heard = useRef(new Map<string, CommandLine>());
   return useMemo(() => {
     for (const line of JSON.parse(live) as CommandLine[]) heard.current.set(line.id, line);
-    const kept = new Map((history ?? []).map((c) => [c.id, fromHistory(c)]));
-    const out: CommandLine[] = [...kept.values()];
-    for (const line of heard.current.values()) {
-      const saved = kept.get(line.id);
-      if (!saved) out.push(line);
-      else if (line.output.length > saved.output.length) saved.output = line.output;
-    }
-    for (const id of kept.keys()) heard.current.delete(id);
-    return out;
+    return mergeCommands(history ?? [], heard.current);
   }, [live, history]);
+}
+
+/**
+ * The kept commands, then the ones heard live that they don't have yet, in the order heard; a kept one heard live
+ * shows the longer of the two outputs (its step keeps only the start). Once kept, a command is no longer held here.
+ */
+export function mergeCommands(history: readonly CodeCommand[], heard: Map<string, CommandLine>): CommandLine[] {
+  const kept = new Map(history.map((c) => [c.id, fromHistory(c)]));
+  const out: CommandLine[] = [...kept.values()];
+  for (const line of heard.values()) {
+    const saved = kept.get(line.id);
+    if (!saved) out.push(line);
+    else if (line.output.length > saved.output.length) saved.output = line.output;
+  }
+  for (const id of kept.keys()) heard.delete(id);
+  return out;
 }
 
 /** A command's state, in words: running for how long, how long it took, its tests, its exit code. */

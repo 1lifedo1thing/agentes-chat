@@ -520,7 +520,7 @@ test("a conversation named and closed by whoever posts in the session; the main 
   const main = await owner(at(s.rootId, "/close"), { method: "POST", json: {} });
   expect(main.status).toBe(409);
   expect((await errorOf(main)).code).toBe("code_session.main_conversation");
-  expect((await owner(at(two.rootId, "/close"), { method: "POST" })).status).toBe(204);
+  expect((await owner(at(two.rootId, "/close"), { method: "POST", json: {} })).status).toBe(204);
   expect((await read()).map((c) => c.closed)).toEqual([false, true]);
   expect((await owner(at(two.rootId, "/open"), { method: "POST", json: {} })).status).toBe(204);
   expect((await read()).map((c) => c.closed)).toEqual([false, false]);
