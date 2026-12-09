@@ -22356,19 +22356,13 @@
     },
     "sizes": {
       "label": "大小",
-      "s": "小",
-      "m": "中",
-      "l": "大"
-    },
-    "sizeNames": {
-      "s": "小",
-      "m": "中",
-      "l": "大"
-    },
-    "sizeHints": {
-      "s": "一列",
-      "m": "两列",
-      "l": "两列，更大的图表"
+      "wide": {
+        "quarter": "四分之一宽",
+        "half": "一半宽",
+        "full": "全宽"
+      },
+      "rows_other": "{{count}} 行",
+      "hint": "{{wide}} · {{rows}}"
     },
     "status": {
       "building": "{{name}} 正在创建小组件和负责更新它的例行工作…",

@@ -56078,32 +56078,23 @@
   "widgets.sizes.label": {
     "value": "Size"
   },
-  "widgets.sizes.s": {
-    "value": "S"
+  "widgets.sizes.wide.quarter": {
+    "value": "A quarter of the width"
   },
-  "widgets.sizes.m": {
-    "value": "M"
+  "widgets.sizes.wide.half": {
+    "value": "Half the width"
   },
-  "widgets.sizes.l": {
-    "value": "L"
+  "widgets.sizes.wide.full": {
+    "value": "The whole width"
   },
-  "widgets.sizeNames.s": {
-    "value": "Small"
+  "widgets.sizes.rows": {
+    "value": {
+      "one": "{{count}} row",
+      "other": "{{count}} rows"
+    }
   },
-  "widgets.sizeNames.m": {
-    "value": "Medium"
-  },
-  "widgets.sizeNames.l": {
-    "value": "Large"
-  },
-  "widgets.sizeHints.s": {
-    "value": "One column"
-  },
-  "widgets.sizeHints.m": {
-    "value": "Two columns"
-  },
-  "widgets.sizeHints.l": {
-    "value": "Two columns, bigger charts"
+  "widgets.sizes.hint": {
+    "value": "{{wide}} · {{rows}}"
   },
   "widgets.status.building": {
     "value": "{{name}} is building the widget and the routine that will update it…"

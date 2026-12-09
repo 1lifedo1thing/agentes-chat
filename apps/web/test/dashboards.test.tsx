@@ -96,7 +96,7 @@ describe("Dashboards: in the sidebar's More, and the list (ADR 0135 §14)", () =
         canManage: false,
       });
       const mine = fake.addBoard({ title: "Minhas metas", audience: "private" });
-      fake.addWidget(mine.id, { agentId: ATLAS_ID, title: "Meta", layout: { position: 0, w: 2, h: 1 } });
+      fake.addWidget(mine.id, { agentId: ATLAS_ID, title: "Meta", layout: { position: 0, w: 4, h: 2 } });
     });
     const home = within(section("Meu Início")).getByRole("link", { name: /Meu Início/ });
     expect(home.getAttribute("href")).toBe(`/org/${ORG_ID}/home`);
@@ -302,7 +302,7 @@ describe("a board in a workspace being deleted (ADR 0088 §7)", () => {
         `/org/${ORG_ID}/dashboards/dash-m`,
         (fake) => {
           fake.addBoard({ id: "dash-m", title: "Metas", owner: { kind: "person", id: "u-walter", name: "Walter" } });
-          fake.addWidget("dash-m", { agentId: ATLAS_ID, title: "Receita hoje", layout: { position: 0, w: 1, h: 1 } });
+          fake.addWidget("dash-m", { agentId: ATLAS_ID, title: "Receita hoje", layout: { position: 0, w: 2, h: 2 } });
         },
         state,
       );
@@ -337,7 +337,7 @@ describe("a board in a workspace being deleted (ADR 0088 §7)", () => {
 describe("a board on Início (ADR 0135 §18)", () => {
   const metas = (fake: FakeDashboards) => {
     fake.addBoard({ id: "dash-m", title: "Metas", owner: { kind: "person", id: "u-walter", name: "Walter" } });
-    fake.addWidget("dash-m", { agentId: ATLAS_ID, title: "Receita hoje", layout: { position: 0, w: 1, h: 1 } });
+    fake.addWidget("dash-m", { agentId: ATLAS_ID, title: "Receita hoje", layout: { position: 0, w: 2, h: 2 } });
   };
 
   test("Use on Home in the board's menu, for whoever sees it", async () => {

@@ -2945,11 +2945,6 @@
     },
     "pinned": "En üste sabitlendi",
     "unpinned": "Sabitleme kaldırıldı",
-    "sizeHint": {
-      "s": "Telefonda yarım satır, web'de panonun dörtte biri.",
-      "m": "Telefonda tam satır, web'de panonun yarısı.",
-      "l": "Tam satır, büyük çizilir. Web'de panonun yarısı ve iki kat yüksek."
-    },
     "widget": {
       "caresFor": "Onunla {{name}} ilgileniyor",
       "refreshing": "{{name}} onu güncelliyor.",

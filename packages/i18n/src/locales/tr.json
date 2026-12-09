@@ -22828,19 +22828,14 @@
     },
     "sizes": {
       "label": "Boyut",
-      "s": "S",
-      "m": "M",
-      "l": "L"
-    },
-    "sizeNames": {
-      "s": "Küçük",
-      "m": "Orta",
-      "l": "Büyük"
-    },
-    "sizeHints": {
-      "s": "Tek sütun",
-      "m": "İki sütun",
-      "l": "İki sütun, daha büyük grafikler"
+      "wide": {
+        "quarter": "Genişliğin dörtte biri",
+        "half": "Genişliğin yarısı",
+        "full": "Tam genişlik"
+      },
+      "rows_one": "{{count}} satır",
+      "rows_other": "{{count}} satır",
+      "hint": "{{wide}} · {{rows}}"
     },
     "status": {
       "building": "{{name}} widget'ı ve onu güncelleyecek rutini oluşturuyor…",

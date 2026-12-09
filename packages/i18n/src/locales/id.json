@@ -22279,19 +22279,13 @@
     },
     "sizes": {
       "label": "Ukuran",
-      "s": "S",
-      "m": "M",
-      "l": "L"
-    },
-    "sizeNames": {
-      "s": "Kecil",
-      "m": "Sedang",
-      "l": "Besar"
-    },
-    "sizeHints": {
-      "s": "Satu kolom",
-      "m": "Dua kolom",
-      "l": "Dua kolom, grafik lebih besar"
+      "wide": {
+        "quarter": "Seperempat lebar",
+        "half": "Setengah lebar",
+        "full": "Lebar penuh"
+      },
+      "rows_other": "{{count}} baris",
+      "hint": "{{wide}} · {{rows}}"
     },
     "status": {
       "building": "{{name}} sedang membuat widget dan rutinitas yang akan memperbaruinya…",

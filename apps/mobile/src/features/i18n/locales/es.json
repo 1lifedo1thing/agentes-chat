@@ -3059,11 +3059,6 @@
     },
     "pinned": "Fijado arriba",
     "unpinned": "Ya no está fijado",
-    "sizeHint": {
-      "s": "Media fila en el teléfono, un cuarto del panel en la web.",
-      "m": "La fila entera en el teléfono, la mitad del panel en la web.",
-      "l": "La fila entera, en grande. La mitad del panel y el doble de alto en la web."
-    },
     "widget": {
       "caresFor": "{{name}} lo cuida",
       "refreshing": "{{name}} lo está actualizando.",

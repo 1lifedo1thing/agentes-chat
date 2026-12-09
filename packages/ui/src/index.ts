@@ -650,4 +650,4 @@ export {
   type WidgetCardProps,
   type WidgetOrganize,
 } from "./widgets/WidgetCard";
-export { WidgetGlyph } from "./widgets/WidgetGlyph";
+export { WidgetGlyph, WidgetSizeGlyph } from "./widgets/WidgetGlyph";

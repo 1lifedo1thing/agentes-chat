@@ -22914,19 +22914,14 @@
     },
     "sizes": {
       "label": "Größe",
-      "s": "S",
-      "m": "M",
-      "l": "L"
-    },
-    "sizeNames": {
-      "s": "Klein",
-      "m": "Mittel",
-      "l": "Groß"
-    },
-    "sizeHints": {
-      "s": "Eine Spalte",
-      "m": "Zwei Spalten",
-      "l": "Zwei Spalten, größere Diagramme"
+      "wide": {
+        "quarter": "Ein Viertel der Breite",
+        "half": "Halbe Breite",
+        "full": "Volle Breite"
+      },
+      "rows_one": "{{count}} Zeile",
+      "rows_other": "{{count}} Zeilen",
+      "hint": "{{wide}} · {{rows}}"
     },
     "status": {
       "building": "{{name}} baut das Widget und die Routine, die es aktualisieren wird…",

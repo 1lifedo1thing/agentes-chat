@@ -3059,11 +3059,6 @@
     },
     "pinned": "Fissata in alto",
     "unpinned": "Rimossa dai fissati",
-    "sizeHint": {
-      "s": "Mezza riga sul telefono, un quarto della dashboard sul web.",
-      "m": "Tutta la riga sul telefono, metà della dashboard sul web.",
-      "l": "Tutta la riga, in grande. Metà della dashboard e alto il doppio sul web."
-    },
     "widget": {
       "caresFor": "{{name}} se ne occupa",
       "refreshing": "{{name}} lo sta aggiornando.",

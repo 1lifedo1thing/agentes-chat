@@ -2945,11 +2945,6 @@
     },
     "pinned": "Oben angeheftet",
     "unpinned": "Gelöst",
-    "sizeHint": {
-      "s": "Eine halbe Zeile auf dem Handy, ein Viertel des Dashboards im Web.",
-      "m": "Die ganze Zeile auf dem Handy, das halbe Dashboard im Web.",
-      "l": "Die ganze Zeile, groß dargestellt. Das halbe Dashboard und doppelt so hoch im Web."
-    },
     "widget": {
       "caresFor": "{{name}} kümmert sich darum",
       "refreshing": "{{name}} aktualisiert es.",
