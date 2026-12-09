@@ -3461,7 +3461,21 @@ export const ptBR = {
       passed: "Não respondeu",
       reacted: "Reagiu",
     },
-    failedShort: "Não conseguiu responder",
+    /** A failed run on the line under the message (`runFailureParts`): who, in the failure's color, then why. */
+    failedWho: "{{agent}} não conseguiu responder",
+    failedWhy: "{{agent}} não conseguiu responder:",
+    refusedWhy: "{{agent}} não respondeu:",
+    /** The reason in a few words where the line's action is the fix ("Change model", "Use an API key"). */
+    why: {
+      provider_model_unavailable: "modelo indisponível no {{provider}}",
+      model_unlisted: "a OpenRouter não oferece mais {{model}}",
+      empty_reply: "a IA terminou sem escrever uma resposta",
+      empty_reply_limit: "a IA chegou ao limite de saída antes de responder",
+      account_missing: "a conta escolhida não está mais no computador",
+      provider_no_credit: "sem crédito no {{provider}}",
+      provider_invalid_key: "chave recusada pelo {{provider}}",
+      credential_unreadable: "a chave salva não abre",
+    },
     popoverTitle: "Agentes",
     /** The receipt popover's last line: when the message went out (touch screens have no hover time). */
     sentToday: "Enviada hoje às {{time}}",
@@ -3826,7 +3840,16 @@ export const ptBR = {
       each: "Um por um",
     },
     /** Its "Abrir" card (`offer_open_page`): one of the app's screens. */
-    open: { open: "Abrir", web: "Abrir no site", notAllowed: "Você não tem acesso a esta tela" },
+    open: {
+      open: "Abrir",
+      notAllowed: "Você não tem acesso a esta tela",
+      screen: "Abrir “{{screen}}”",
+      screenWeb: "Abrir “{{screen}}” no site",
+      agent: "Abrir a página do {{name}}",
+      agent_female: "Abrir a página da {{name}}",
+      channel: "Abrir #{{channel}}",
+      suggests: "{{agent}} sugere que você abra esta tela.",
+    },
     action: {
       title: "Mudança no workspace",
       only: "Só quem pode fazer essa mudança aplica",
@@ -5234,7 +5257,10 @@ export const ptBR = {
     offline: "Offline",
     /** An agent out of office (ADR 0084 §12): its plan or budget ran out until a reset. */
     out: "Fora do escritório",
-    /** An agent's face (ADR 0084 addendum of 2026-11-13): free, at work, or waiting on you. Never a person's. */
+    /**
+     * An agent's face (ADR 0084 addendum of 2026-11-13): free, at work, or waiting on you. Never a person's face, but
+     * `available` is also the line under the name of a person online who wrote none (§30).
+     */
     available: "Disponível",
     working: "Trabalhando",
     waiting: "Esperando você",
@@ -8003,6 +8029,28 @@ export const ptBR = {
     undo: "Desfazer",
     askChange: "Faço esta mudança?",
     makeChange: "Fazer a mudança",
+    /** A change in a conversation, in the agent's words (ADR 0092 §5): proposed, asked of the viewer, how it stands. */
+    line: {
+      proposedInstructions: "Propus mudar as instruções de <b>{{agentName}}</b>",
+      proposedRole: "Propus mudar a função de <b>{{agentName}}</b>",
+      proposedApps: "Propus mudar os apps de <b>{{agentName}}</b>",
+      proposedSettings: "Propus mudar as configurações de <b>{{agentName}}</b>",
+      proposedContext: "Propus mudar o que <b>todos os agentes</b> sabem",
+      proposedSkill: "Propus corrigir a skill <b>{{name}}</b>",
+      proposedChanges: "Propus mudanças para <b>{{agentName}}</b>",
+      askInstructions: "Mudo as instruções de <b>{{agentName}}</b>?",
+      askRole: "Mudo a função de <b>{{agentName}}</b>?",
+      askApps: "Mudo os apps de <b>{{agentName}}</b>?",
+      askSettings: "Mudo as configurações de <b>{{agentName}}</b>?",
+      askContext: "Mudo o que <b>todos os agentes</b> sabem?",
+      askSkill: "Corrijo a skill <b>{{name}}</b>?",
+      askChanges: "Faço as mudanças para <b>{{agentName}}</b>?",
+      askDelete: "Apago <b>{{agentName}}</b> para sempre?",
+      madeChanges: "Fiz mudanças para <b>{{agentName}}</b>",
+      leftOut: "Não aplicado: {{why}}",
+      stale: "Ficou velha: o texto mudou antes",
+      staleAgent: "Ficou velha: o agente mudou antes",
+    },
     /** A card whose rows ended apart. */
     appliedSome: "{{done}} de {{total}} aplicadas",
     waitingAdmin: "Aguardando um admin",
@@ -12406,17 +12454,30 @@ export const ptBR = {
     detail: {
       limits: "Limites",
       noLimits: "Os limites ainda não foram lidos.",
-      permissions: "Permissões",
       saved: "Permissões salvas.",
       more: "Mais sobre {{name}}",
-      manage: "Gerenciar",
-      manageLine: "Renomear, entrar de novo, excluir",
+      /** The detail's rows, each opening its page: the agents that think with it, then its use. */
+      agents: "Agentes",
+      agentsNone: "Nenhum",
+      usage: "Uso",
+      /** An agent's line on the Agentes page: its part of the window the limits split. */
+      shareWeek: "{{share}} da semana",
+      shareOf: "{{share}} em {{window}}",
+      /** An agent unchecked there: where it goes on Salvar, as when the account is removed. */
+      movesTo: "Passa para {{name}}",
+      movesOwn: "Passa para a conta do computador",
+      movesApi: "Passa para a chave de API",
+      leaves: "Sai desta conta",
+      cantMove: "Você não pode tirar este agente",
+      saveChanges_one: "Salvar 1 mudança",
+      saveChanges_other: "Salvar {{count}} mudanças",
+      agentsSaved_one: "1 agente mudou.",
+      agentsSaved_other: "{{count}} agentes mudaram.",
+      manage: "Quem gerencia",
       manageHint: "Quem pode renomear esta conta, entrar de novo, excluir e mudar estas permissões.",
-      use: "Usar em agentes",
-      useLine: "Escolher em Quem pensa",
+      use: "Quem pode colocar agentes",
       useHint: "De quem os agentes podem pensar com esta conta.",
-      reply: "Atender todos",
-      replyLine: "Com quem os agentes falam",
+      reply: "Quem os agentes atendem",
       replyHint: "Quem um agente nesta conta atende além do próprio dono.",
       claudeTerms: "Nos termos do Claude, um plano pessoal é de uma pessoa. Dividir é uma área cinzenta.",
       pickRoles: "Quem tem estes cargos.",
@@ -12424,6 +12485,8 @@ export const ptBR = {
       searchRoles: "Buscar cargos",
       searchPeople: "Buscar pessoas",
       nobody: "Ninguém para escolher.",
+      /** On a permission's page, beside the roles or people picked: pick them again. */
+      pickAgain: "Mudar",
     },
     modes: {
       owner: "Só você",
@@ -14882,7 +14945,6 @@ export const ptBR = {
     rendering: "Desenhando…",
     showDiagram: "Ver diagrama",
     htmlFrame: "Página: {{title}}",
-    htmlNote: "A página roda isolada, sem acesso à sua conta.",
     htmlFailed: "A página não abriu neste navegador. Baixe para abrir em outro lugar.",
     htmlError: "A página teve um erro: {{message}}",
     markdownSource: "Texto em Markdown",
@@ -17754,10 +17816,13 @@ export const ptBR = {
       mark: "Marcar",
       markOff: "Parar de marcar: o clique volta a mover o arquivo",
       markOn: "Marcar: o clique comenta um ponto ou uma área",
+      markOffPage: "Parar de marcar: o clique volta a usar a página",
+      markOnPage: "Marcar: o clique comenta um elemento da página",
       hint: {
         image: "Clique para marcar um ponto ou arraste para marcar uma área",
         video: "Clique no vídeo para comentar neste momento, ou arraste para marcar uma área",
         pdf: "Clique numa página para marcar um ponto ou arraste para marcar uma área",
+        page: "Clique num elemento da página para comentar nele",
       },
       line: {
         image_one: "{{count}} comentário na imagem",
@@ -17766,6 +17831,8 @@ export const ptBR = {
         video_other: "{{count}} comentários no vídeo",
         pdf_one: "{{count}} comentário no PDF",
         pdf_other: "{{count}} comentários no PDF",
+        page_one: "{{count}} comentário na página",
+        page_other: "{{count}} comentários na página",
       },
       /** The comments' column before the file has any: who can be called (`names`, "Ada, Atlas ou outro agente"). */
       empty: {
@@ -17775,6 +17842,7 @@ export const ptBR = {
           image: "Comente na imagem ou chame {{names}} com @ para revisar.",
           video: "Comente no vídeo ou chame {{names}} com @ para revisar.",
           pdf: "Comente no PDF ou chame {{names}} com @ para revisar.",
+          page: "Comente na página ou chame {{names}} com @ para revisar.",
         },
         another: "outro agente",
       },
@@ -17782,6 +17850,7 @@ export const ptBR = {
         image: "Escrever sobre a imagem…",
         video: "Escrever sobre o vídeo…",
         pdf: "Escrever sobre o PDF…",
+        page: "Escrever sobre a página…",
       },
     },
     zoom: {
@@ -21251,6 +21320,8 @@ export const ptBR = {
       helping: "ajudando o {{name}}",
       helping_female: "ajudando a {{name}}",
       see: "Ver conversa",
+      /** Over one exchange: everything the two agents said to each other from this conversation. */
+      whole: "Ver a conversa inteira",
       /** The quote of another agent's answer at the top of the message that passes it on; opens the conversation. */
       relay: "Resposta de {{name}}: {{excerpt}}. Ver a conversa",
     },
@@ -21819,10 +21890,7 @@ export const ptBR = {
       usage_wait_anyway: "{{name}} pediu para eu responder mesmo assim.",
       usage_paused: "{{agent}} pausou este trabalho · plano do {{plan}} em {{percent}}% {{window}}",
       usage_paused_budget: "{{agent}} pausou este trabalho · orçamento do mês em {{percent}}%",
-      work_auto_moved:
-        "Isso vai levar um tempo, então sigo em segundo plano. Te aviso aqui. O próximo update deve sair em ~{{minutes}} min.",
-      /** O mesmo depois que o trabalho acabou: a linha embaixo diz como terminou, então não sobra promessa (ADR 0121). */
-      work_auto_movedOver: "Isso vai levar um tempo, então sigo em segundo plano. Te aviso aqui.",
+      work_auto_moved: "Isso vai levar um tempo, então sigo em segundo plano. Te aviso aqui.",
       moved_on: "Continua em {{link}}",
       work_end_done: "Concluído ({{minutes}} min).",
       work_end_failed: "Esse trabalho em segundo plano não terminou ({{minutes}} min).",
@@ -24932,6 +25000,11 @@ export const ptBR = {
       later: "Agora não",
     },
   },
+  /** Chat with us: the support chat a server may offer (`AuthConfig.supportChat`). */
+  supportChat: {
+    open: "Fale com a gente",
+    failed: "O chat não abriu",
+  },
   /** The feedback form behind the Beta mark (ADR 0160): what the person writes goes by email. */
   feedback: {
     mark: "Beta",
@@ -25620,6 +25693,7 @@ export const ptBR = {
         image: "Conversa da imagem",
         video: "Conversa do vídeo",
         pdf: "Conversa do PDF",
+        page: "Conversa da página",
       },
       placeholder: {
         canvas: "Escrever no quadro · use @ para chamar um agente",
@@ -25630,6 +25704,7 @@ export const ptBR = {
         image: "Escrever sobre a imagem · use @ para chamar um agente",
         video: "Escrever sobre o vídeo · use @ para chamar um agente",
         pdf: "Escrever sobre o PDF · use @ para chamar um agente",
+        page: "Escrever sobre a página · use @ para chamar um agente",
       },
       this: {
         canvas: "este quadro",
@@ -25639,6 +25714,7 @@ export const ptBR = {
         image: "esta imagem",
         video: "este vídeo",
         pdf: "este PDF",
+        page: "esta página",
       },
       origin: {
         from: "<0>{{name}}</0> criou {{what}} a partir da <1>{{place}}</1>",
@@ -25658,21 +25734,26 @@ export const ptBR = {
         imagePoint: "Sobre o ponto {{n}} da imagem",
         videoAt: "Sobre {{time}} do vídeo",
         pdfPage: "Sobre a página {{page}} do PDF",
+        pageElement: "Sobre o elemento {{n}} da página",
         image: "Sobre a imagem",
         video: "Sobre o vídeo",
         pdf: "Sobre o PDF",
+        page: "Sobre a página",
       },
       what: {
         area: "Área {{n}}",
         point: "Ponto {{n}}",
         anArea: "Uma área",
         aPoint: "Um ponto",
+        element: "Elemento {{n}}",
+        anElement: "Um elemento",
         page: "Página {{page}}",
       },
       where: {
         image: "na imagem",
         video: "no vídeo",
         pdf: "no PDF",
+        page: "na página",
       },
       drop: "Não mandar a seleção",
       aboutLine: "Mostrar {{what}} ({{where}}) no arquivo",
