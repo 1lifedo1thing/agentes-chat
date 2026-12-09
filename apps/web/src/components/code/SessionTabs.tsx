@@ -108,7 +108,7 @@ export function SessionTabs({
   // The conversation tab whose name is being written in place (a double click, or its menu's "Rename").
   const [naming, setNaming] = useState<string | null>(null);
   /** The tab the keys go back to once its name field gives way to it again (it isn't on screen until then). */
-  const refocus = useRef<string | null>(null);
+  const refocusTab = useRef<string | null>(null);
   // Read only by the "+" menu; the row names its terminals from what that read last.
   const listed = useCodeTerminals(org.id, session.id, false).data;
   // What a tab after the conversations shows: its name, icon and hover words.
@@ -245,7 +245,7 @@ export function SessionTabs({
     ]);
   };
   const rename = (tab: RowTab, title: string, byKey: boolean) => {
-    if (byKey) refocus.current = tab.key;
+    if (byKey) refocusTab.current = tab.key;
     setNaming(null);
     const rootId = tab.rootId;
     if (!rootId || title.trim() === tab.name) return;
@@ -339,7 +339,7 @@ export function SessionTabs({
                   label={t("codeSessions.tabs.nameLabel")}
                   onDone={(title, byKey) => rename(tab, title, byKey)}
                   onCancel={() => {
-                    refocus.current = tab.key;
+                    refocusTab.current = tab.key;
                     setNaming(null);
                   }}
                 />
@@ -353,8 +353,8 @@ export function SessionTabs({
                   return;
                 }
                 tabRefs.current.set(tab.key, el);
-                if (refocus.current === tab.key) {
-                  refocus.current = null;
+                if (refocusTab.current === tab.key) {
+                  refocusTab.current = null;
                   el.focus();
                 }
               }}

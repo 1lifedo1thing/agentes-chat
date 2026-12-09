@@ -184,19 +184,19 @@ and the tools that take a path (`sandbox-tools.ts`, `device-tools.ts`, `browser/
   drag, kept with the person's arrangement, and a session squeezed by the window folds the app's sidebar to its rail
   until the room comes back (`usePageRoom`, as beside a live file's conversation):
   - **The overview** (`CodePanel.tsx`, `CodeSection.tsx`, `layout.ts`): Changes, the session's computer, its agent's
-    Commands, one section per phone in the session (§18), Files and Terminal. Each folds to its header, whose one line says what it holds
-    (`summaries.ts`: "+12 −3 in 4 files", a screen's state and who uses it; a state word in its color, never a pill);
-    moves (its header dragged, its ⋯ menu, Alt+↑ and Alt+↓ on its header, said to screen readers); and shares the
-    height with the open one above it through the kit's resize handle (`ResizeHandle`). The overview's own ⋯ folds or
-    opens them all and puts back the default arrangement, and its "+ Screen" adds a phone (§18). The arrangement is the
-    person's in the workspace (`STORAGE_KEYS.codeLayout`: the order, the folds, the heights, and the list's and the
-    conversation's widths), followed by the browser's other windows, and the same default for everyone until they
-    change it: Changes, the computer and the Commands open, the rest folded, a phone open for whoever added it. What the page does
-    by itself is never saved: the agent starting to use a screen opens its section and brings it into view, once per
-    run, and on a phone-narrow window (600 px) every section starts folded. Where the window stacks the columns
-    (960 px), each open section takes a set share and none drags. A screen streams only while its section is open and
-    in view (`in-view.ts`: dropped after 1.5 s out of view or with the page hidden), and keeps its stream while the
-    person controls it or has it in full screen. The browser keys of the old tabs are dropped without migration.
+    Commands, one section per phone in the session (§18), Files and Terminal. Each folds to its header, whose one line
+    says what it holds (`summaries.ts`: "+12 −3 in 4 files", a screen's state and who uses it; a state word in its
+    color, never a pill); moves (its header dragged, its ⋯ menu, Alt+↑ and Alt+↓ on its header, said to screen readers);
+    and shares the height with the open one above it through the kit's resize handle (`ResizeHandle`). The overview's
+    own ⋯ folds or opens them all and puts back the default arrangement, and its "+ Screen" adds a phone (§18). The
+    arrangement is the person's in the workspace (`STORAGE_KEYS.codeLayout`: the order, the folds, the heights, and the
+    list's and the conversation's widths), followed by the browser's other windows, and the same default for everyone
+    until they change it: Changes, the computer and the Commands open, the rest folded, a phone open for whoever added
+    it. What the page does by itself is never saved: the agent starting to use a screen opens its section and brings it
+    into view, once per run, and on a phone-narrow window (600 px) every section starts folded. Where the window stacks
+    the columns (960 px), each open section takes a set share and none drags. A screen streams only while its section is
+    open and in view (`in-view.ts`: dropped after 1.5 s out of view or with the page hidden), and keeps its stream while
+    the person controls it or has it in full screen. The browser keys of the old tabs are dropped without migration.
   - **Changes**: read with `git` in the worktree as its agent (the runner's `exec`, read-only commands), again every few
     seconds while it works (`codeSessionGitLog`); each read is cut at 20 s on the computer and answered within 25 s,
     under the apps' own wait for a read, so a computer busy with the agent's work reads as slow (`machine.timeout`),
@@ -391,8 +391,8 @@ target and what they were for), the learning job and "Where you left off" (§3).
 
 Live, `agent.step` carries the line at its start (the runner now sends the input with `tool_started`, Codex's commands
 included since 2026-12-08) and at its end (`ended`, `failed`), and a command's output follows by its call
-(`agent.tool.output`, the overview's Commands, §4). In a session's conversation the agent's work is the conversation itself: it
-shows with the work summary off, whichever brain did it (`CodeConversation` around the conversation's rows,
+(`agent.tool.output`, the overview's Commands, §4). In a session's conversation the agent's work is the conversation
+itself: it shows with the work summary off, whichever brain did it (`CodeConversation` around the conversation's rows,
 `useShowsWork` in the apps), in a block closed like every other (the diff and the screen say what changed). Elsewhere they stay off the trail (ADR 0032
 addendum: a row per call on every turn of every chat is not worth its writes). A run that answers on the way lists
 under each reply only the work that led to it (`replySteps`, and the reply's own summary counted from the reply

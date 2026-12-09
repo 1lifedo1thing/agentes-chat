@@ -226,7 +226,7 @@ export function CommandsLog({
                 </span>
                 <span className="code-cmds__cmd">{line.command}</span>
                 <span className="code-cmds__state">
-                  {line.running && <PixelSpinner size={12} label={t("codeSessions.commands.runningLabel")} />}
+                  {line.running && <PixelSpinner size={14} label={t("codeSessions.commands.runningLabel")} />}
                   {where && <span className="code-cmds__where">{where}</span>}
                   {words && <span>{words}</span>}
                 </span>

@@ -9,6 +9,7 @@
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.45;
+  font-variant-ligatures: none;
 }
 .code-cmds__list {
   margin: 0;

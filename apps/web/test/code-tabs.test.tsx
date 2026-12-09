@@ -4,6 +4,7 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 setupDom();
 
 import type { CodeConversation, CodeSession, CodeTerminal, CodeTerminals } from "@agenteschat/client";
+import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { type CodeSessionTabs, overviewTerminalKeep, useSessionTabs } from "@/components/code/layout";
 import { SessionTabs } from "@/components/code/SessionTabs";
@@ -376,7 +377,9 @@ describe("a conversation's name, closing it", () => {
     expect(tabNames()).toEqual([t("codeSessions.tabs.talk"), "Colors", "Tests"]);
     // The ✕ is the mouse's (out of the Tab order and hidden from screen readers): found by its label.
     const xOf = (name: string) => {
-      const x = document.querySelector<HTMLElement>(`.code-tabs__x[aria-label="${t("codeSessions.tabs.close", { name })}"]`);
+      const x = document.querySelector<HTMLElement>(
+        `.code-tabs__x[aria-label="${t("codeSessions.tabs.close", { name })}"]`,
+      );
       if (!x) throw new Error(`no ✕ for ${name}`);
       return x;
     };
@@ -392,7 +395,7 @@ describe("a conversation's name, closing it", () => {
     expect(closes()).toHaveLength(1);
     const menu = opened as OpenMenu | null;
     expect(menu?.entries.map((e) => ("label" in e ? e.label : e.kind))).toEqual([
-      t("codeSessions.tabs.closeWorking", { name: "Ada", context: "female" }),
+      t("codeSessions.tabs.closeWorking", agentGrammar("Ada")),
       t("codeSessions.tabs.stopAndClose"),
     ]);
     const stop = menu?.entries.find((e) => e.kind === "item");

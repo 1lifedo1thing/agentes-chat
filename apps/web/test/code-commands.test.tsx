@@ -4,6 +4,7 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 setupDom();
 
 import { applyChannelEvent, type CodeCommand, emptyStreams, runsInChannel } from "@agenteschat/client";
+import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { cleanup } from "@testing-library/react";
 import { type CommandLine, CommandsLog, mergeCommands } from "@/components/code/CodeCommands";
 import { createFakeApi, seedState } from "./fake-api";
@@ -86,7 +87,7 @@ describe("the log", () => {
     ]);
     // A live log, read as one, with the spinner while one runs.
     const log = screen().getByRole("log", {
-      name: t("codeSessions.commands.label", { name: "Ada", context: "female" }),
+      name: t("codeSessions.commands.label", agentGrammar("Ada")),
     });
     expect(log.getAttribute("aria-live")).toBe("polite");
     expect(screen().getByRole("img", { name: t("codeSessions.commands.runningLabel") })).toBeTruthy();
@@ -97,7 +98,7 @@ describe("the log", () => {
     expect(document.querySelector(".code-cmds__where")?.textContent).toBe("Colors");
     cleanup();
     const t = await show([]);
-    expect(screen().getByText(t("codeSessions.commands.empty", { name: "Ada", context: "female" }))).toBeTruthy();
+    expect(screen().getByText(t("codeSessions.commands.empty", agentGrammar("Ada")))).toBeTruthy();
   });
 });
 

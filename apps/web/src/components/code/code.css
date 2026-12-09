@@ -787,8 +787,11 @@ span.code-tabs__tab {
   font: inherit;
   outline: none;
 }
-.code-tabs__field:focus-visible {
-  box-shadow: var(--focus-ring);
+/* A field being written in shows it however it got the keys, as the kit's fields do. */
+.code-tabs__field:focus {
+  outline: none;
+  border-color: var(--field-line);
+  box-shadow: var(--field-ring);
 }
 .code-tabs__name {
   min-width: 0;
