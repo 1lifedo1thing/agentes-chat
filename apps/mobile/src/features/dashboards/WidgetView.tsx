@@ -1307,14 +1307,7 @@ export function WidgetCard({
           ) : null}
           {trend}
           {said ? null : (
-            <RestFoot
-              widget={w}
-              waits={waits}
-              compact={compact}
-              whole={!onPress}
-              padX={padX}
-              time={footTime}
-            />
+            <RestFoot widget={w} waits={waits} compact={compact} whole={!onPress} padX={padX} time={footTime} />
           )}
         </View>
       ) : (

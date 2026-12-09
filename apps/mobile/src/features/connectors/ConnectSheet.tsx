@@ -560,13 +560,7 @@ function DoneStep({
           sheet.close();
         }}
       />
-      <Button
-        variant="secondary"
-        wide
-        label={t("connectFlow.done.adjust")}
-        disabled={!summary}
-        onPress={onAdjust}
-      />
+      <Button variant="secondary" wide label={t("connectFlow.done.adjust")} disabled={!summary} onPress={onAdjust} />
     </>
   );
 }

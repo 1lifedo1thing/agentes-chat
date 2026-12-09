@@ -577,10 +577,7 @@ describe("tools come in working (ADR 0016 addendum of 2026-12-09)", () => {
       tools: [{ name: "campaign_list", access: "off", label: "campaign_list" }],
     });
     // As an earlier version stored every new tool: no level, hidden from agents.
-    await fx.db
-      .update(schema.customTools)
-      .set({ access: null })
-      .where(ne(schema.customTools.name, "campaign_list"));
+    await fx.db.update(schema.customTools).set({ access: null }).where(ne(schema.customTools.name, "campaign_list"));
     const stored = await fx.db.select().from(schema.customTools);
     expect(stored.filter((t) => t.access !== null).map((t) => t.name)).toEqual(["campaign_list"]);
 

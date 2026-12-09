@@ -4,14 +4,7 @@ import { setupDom } from "../testing/dom";
 setupDom();
 
 import { act, render, within } from "@testing-library/react";
-import {
-  HappyAgent,
-  Segmented,
-  ToolLevelBar,
-  ToolLevelStrip,
-  ToolLevelSwatch,
-  toolLevelTones,
-} from "../src";
+import { HappyAgent, Segmented, ToolLevelBar, ToolLevelStrip, ToolLevelSwatch, toolLevelTones } from "../src";
 import * as agentEngine from "../src/agent/engine.js";
 import { useCanvas } from "../src/components/RunPixels";
 
