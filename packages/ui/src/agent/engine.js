@@ -782,10 +782,11 @@ export function accessoryTop(name) {
 /**
  * Draws an accessory on a body of side `s` in the body's own space (inside
  * drawAgent's `after`): `frame` adds the head's parallax, `t` and `active`
- * blink the antenna; `dark`: the ground behind it is dark. `zz`: the cells of
- * a sleeping agent's zz drawn over it (`sleepCells`). The parts in the ground's
- * ink (`ACCESSORY_DARK`'s letters) are as light or as dark as the zz, so beside
- * a z they would read as one shape: they leave half a cell around each.
+ * blink the antenna; `dark`: the ground behind it is dark. `zz`: a sleeping
+ * agent's zz drawn over it, their cells (`sleepCells`) and ink. A part under
+ * 2:1 against that ink reads as one shape with a z beside it (the headset's
+ * band, a flower's white on a dark ground): it leaves half a cell around each
+ * z. The bow's pink, 2.4:1 and up on any ground, still shows the z on it.
  */
 export function drawAccessory(ctx, s, name, frame, t = 0, active = false, dark = false, zz = undefined) {
   const a = ACCESSORIES[name];
@@ -801,8 +802,10 @@ export function drawAccessory(ctx, s, name, frame, t = 0, active = false, dark =
       const gx = a.ox + i;
       const gy = a.oy + j;
       if (CHECK[ch]) ch = CHECK[ch][(gx + gy) & 1];
-      if (zz && ACCESSORY_DARK[ch] && zz.some(([x, y]) => Math.abs(x - gx) < 1.5 && Math.abs(y - gy) < 1.5)) continue;
-      ctx.fillStyle = ch === "A" ? (active && Math.floor(t * 3) % 2 ? "#ffd0c9" : "#ff6b5e") : accessoryInk(ch, dark);
+      const ink = ch === "A" ? (active && Math.floor(t * 3) % 2 ? "#ffd0c9" : "#ff6b5e") : accessoryInk(ch, dark);
+      const byZ = zz?.cells.some(([x, y]) => Math.abs(x - gx) < 1.5 && Math.abs(y - gy) < 1.5);
+      if (byZ && contrastOf(ink, zz.ink) < 2) continue;
+      ctx.fillStyle = ink;
       ctx.fillRect(gx * u + hx, gy * u + hy, u + 0.6, u + 0.6);
     }
   }

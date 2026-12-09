@@ -101,6 +101,8 @@ export function agentFrame(
     after: (ctx, side, body) => {
       // A still frame shows both z's.
       const zt = reduced || t === STILL_T ? undefined : t;
+      // A sleeping agent's zz: the body's darkest tone on a light ground, white on a dark one.
+      const ink = mode === "sleep" ? (dark ? EYE_COLOR : (bodyTones(agent.color)[0] ?? EYE_COLOR)) : "";
       if (box.withAccessory && accessory)
         drawAccessory(
           ctx,
@@ -110,10 +112,9 @@ export function agentFrame(
           t,
           mode === "run",
           dark,
-          mode === "sleep" ? sleepCells(zt) : undefined,
+          mode === "sleep" ? { cells: sleepCells(zt), ink } : undefined,
         );
-      // A sleeping agent's zz: the body's darkest tone on a light ground, white on a dark one.
-      if (mode === "sleep") drawSleep(ctx, side, body, dark ? EYE_COLOR : (bodyTones(agent.color)[0] ?? EYE_COLOR), zt);
+      if (mode === "sleep") drawSleep(ctx, side, body, ink, zt);
     },
   });
   rec.restore();

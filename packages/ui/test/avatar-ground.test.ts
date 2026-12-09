@@ -1,13 +1,14 @@
 import { describe, expect, test } from "bun:test";
-import { EYE_COLOR } from "../src/agent/engine.js";
+import { accessoryInk, EYE_COLOR } from "../src/agent/engine.js";
 import { drawLive, type LiveAgent } from "../src/agent/live";
 
-/** Every color the live loop fills cells with for one agent, on a page of `theme`. */
+/** Every color the live loop fills cells with for one agent, on a page of `theme`, and how many cells each. */
 function fills(look: Partial<ReturnType<LiveAgent["look"]>>, theme: "light" | "dark") {
-  const colors = new Set<string>();
+  const colors = new Map<string, number>();
   const pen: Record<string | symbol, unknown> = { fillStyle: "" };
+  const fill = () => colors.set(String(pen.fillStyle), (colors.get(String(pen.fillStyle)) ?? 0) + 1);
   const ctx = new Proxy(pen, {
-    get: (o, k) => (k in o ? o[k] : k === "fillRect" ? () => colors.add(String(o.fillStyle)) : () => {}),
+    get: (o, k) => (k in o ? o[k] : k === "fillRect" ? fill : () => {}),
     set: (o, k, v) => {
       o[k] = v;
       return true;
@@ -30,8 +31,8 @@ function fills(look: Partial<ReturnType<LiveAgent["look"]>>, theme: "light" | "d
   return colors;
 }
 
-/** The headset's band on a dark ground (`accessoryInk`): light, where a light ground's is near black. */
-const LIGHT_BAND = "#c9ced6";
+/** The headset's band on a dark ground: light, where a light ground's is near black. */
+const LIGHT_BAND = accessoryInk("H", true);
 const lightBand = (look: Partial<ReturnType<LiveAgent["look"]>>, theme: "light" | "dark") =>
   fills({ accessory: "headset", ...look }, theme).has(LIGHT_BAND);
 
@@ -45,6 +46,13 @@ describe("an agent standing on its own ground", () => {
   test("asleep, its zz too: white on a dark ground, the body's own deep tone on a light one", () => {
     expect(fills({ state: "sleeping", ground: "dark" }, "light").has(EYE_COLOR)).toBe(true);
     expect(fills({ state: "sleeping", ground: "light" }, "dark").has(EYE_COLOR)).toBe(false);
+  });
+
+  test("asleep, the band's cells by the zz give way to them, as they meet on that ground", () => {
+    const band = (look: Partial<ReturnType<LiveAgent["look"]>>) =>
+      fills({ accessory: "headset", ground: "dark", ...look }, "light").get(LIGHT_BAND) ?? 0;
+    expect(band({})).toBeGreaterThan(0);
+    expect(band({}) - band({ state: "sleeping" })).toBe(3);
   });
 
   test("with no ground of its own it follows the page; in its tile, the tile's sky", () => {

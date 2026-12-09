@@ -327,7 +327,7 @@ function decorate(agent: LiveAgent, t: number, still: boolean): DrawAgentOptions
         still ? 0 : t,
         look.state === "thinking",
         dark,
-        sleeping ? sleepCells(zt) : undefined,
+        sleeping ? { cells: sleepCells(zt), ink } : undefined,
       );
     if (sleeping) drawSleep(g, side, frame, ink, zt);
   };

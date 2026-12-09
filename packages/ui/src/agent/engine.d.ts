@@ -157,8 +157,8 @@ export function drawAccessory(
   t?: number,
   active?: boolean,
   dark?: boolean,
-  /** The cells of a sleeping agent's zz drawn over it (`sleepCells`): the parts in the ground's ink keep clear of them. */
-  zz?: [number, number][],
+  /** A sleeping agent's zz drawn over it, their cells (`sleepCells`) and ink: a part close to that ink keeps clear. */
+  zz?: { cells: [number, number][]; ink: string },
 ): void;
 /** Where each z of `drawSleep` starts (its top-left cell), on the body's 16×16 grid; each is 3 wide and 4 tall. */
 export const SLEEP_SPOTS: [number, number][];

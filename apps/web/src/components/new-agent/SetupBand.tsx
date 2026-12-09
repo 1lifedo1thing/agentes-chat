@@ -144,13 +144,6 @@ export function SetupBand({
           state={thinks ? undefined : "sleeping"}
           reactionKey={reactKey}
         />
-        {!thinks && (
-          <span className="nac-band__zz" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-        )}
       </span>
       <span className="nac-band__path" aria-hidden="true" ref={path}>
         {slots.map((s) => (
