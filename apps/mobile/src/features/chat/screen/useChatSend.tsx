@@ -862,10 +862,11 @@ export function useChatSend({
         return;
       }
       case "file": {
-        // A large file is copied before the picker answers: the same "preparing" thumbnail meanwhile.
-        const res = await whilePicking(() =>
-          DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: true }),
-        );
+        // Android copies a large file before its picker answers: the same "preparing" thumbnail meanwhile. iOS answers
+        // only as its picker goes away, a cancel included: the thumbnail set under it came up and went on every cancel,
+        // as if a file had been picked.
+        const pickFiles = () => DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: true });
+        const res = Platform.OS === "ios" ? await pickFiles() : await whilePicking(pickFiles);
         if (!res.canceled)
           addPending(
             res.assets.map((a) => ({
