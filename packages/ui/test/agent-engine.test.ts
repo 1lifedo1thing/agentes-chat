@@ -24,6 +24,7 @@ import {
   nearestPreset,
   pickerStart,
   SLEEP_SPOTS,
+  sleepCells,
   sleepPose,
   spriteBody,
   spriteGrid,
@@ -204,6 +205,66 @@ describe("the headset beside the body", () => {
         for (const tone of avatarSkyTones(color, dark))
           for (const ink of band(dark))
             expect({ dark, color, ink, reads: contrastOf(ink, tone) >= 3 }).toEqual({ dark, color, ink, reads: true });
+  });
+});
+
+describe("a sleeping agent's zz over what it wears", () => {
+  const colors = [...Object.keys(AGENT_GRADIENTS), "#ffff00", "#00ffff", "#ff0000", "#101010", "#808080", "#f0f0f0"];
+  /** The zz as the web and the phone draw them: white on a dark ground, the body's deep tone on a light one. */
+  const zzOf = (color: string, dark: boolean, t?: number) => ({
+    cells: sleepCells(t),
+    ink: dark ? EYE_COLOR : (bodyTones(color)[0] ?? EYE_COLOR),
+  });
+  /** The cells an accessory fills ("x,y" on the grid) and each one's ink, with the zz over it or not. */
+  const drawn = (name: string, dark: boolean, zz?: ReturnType<typeof zzOf>) => {
+    const at = new Map<string, string>();
+    const ctx = { fillStyle: "", fillRect: (x: number, y: number) => at.set(`${x},${y}`, ctx.fillStyle) };
+    drawAccessory(ctx as never, 16, name, undefined, 0, false, dark, zz);
+    return at;
+  };
+  const gone = (name: string, color: string, dark: boolean) =>
+    drawn(name, dark).size - drawn(name, dark, zzOf(color, dark)).size;
+
+  test("a part close to the zz's ink keeps half a cell clear of every z: whatever it wears, on either ground", () => {
+    for (const name of Object.keys(ACCESSORIES))
+      for (const color of colors)
+        for (const dark of [false, true])
+          for (const t of [undefined, 0, 1]) {
+            const zz = zzOf(color, dark, t);
+            for (const [at, ink] of drawn(name, dark, zz)) {
+              const [x = 0, y = 0] = at.split(",").map(Number);
+              const byZ = zz.cells.some(([zx, zy]) => Math.max(Math.abs(x - zx), Math.abs(y - zy)) < 1.5);
+              if (byZ)
+                expect({ name, color, dark, at, apart: contrastOf(ink, zz.ink) >= 2 }).toMatchObject({ apart: true });
+            }
+          }
+  });
+
+  test("the headset's band gives way on either ground, a flower's white on a dark one; the bow's pink stays", () => {
+    for (const color of colors) {
+      for (const dark of [false, true]) {
+        expect(gone("headset", color, dark)).toBe(3);
+        expect(gone("bow", color, dark)).toBe(0);
+        // Whatever it wears, only a few cells by the zz go.
+        for (const name of Object.keys(ACCESSORIES)) expect(gone(name, color, dark)).toBeLessThanOrEqual(4);
+      }
+      expect(gone("flower", color, true)).toBe(3);
+      expect(gone("flower", color, false)).toBe(0);
+    }
+  });
+
+  test("the zz's cells are the ones drawSleep fills", () => {
+    for (const t of [undefined, 0, 1]) {
+      const at: [number, number][] = [];
+      drawSleep(
+        { fillStyle: "", fillRect: (x: number, y: number) => at.push([x, y]) } as never,
+        16,
+        undefined,
+        "#fff",
+        t,
+      );
+      expect(at).toEqual(sleepCells(t));
+    }
   });
 });
 

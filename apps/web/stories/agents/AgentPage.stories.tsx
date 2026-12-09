@@ -73,6 +73,14 @@ export const Activity: StoryObj = screen(page("?tab=activity"));
 export const Files: StoryObj = screen(page("?tab=files"));
 export const Usage: StoryObj = screen(page("?tab=usage"));
 export const Settings: StoryObj = screen(page("?tab=settings"));
+/** In a headset, on a light color: its look tile is its own gradient in either theme, the band reads on it. */
+export const SettingsHeadset: StoryObj = screen(page("?tab=settings"), {
+  state: (state) => {
+    const ada = state.agents.find((a) => a.id === ADA_ID);
+    if (ada) ada.appearance = { color: "violet", eyes: "round", accessory: "headset" };
+    return state;
+  },
+});
 
 export const SettingsBudget: StoryObj = screen(page("?tab=settings&sec=budget"));
 export const SettingsOwner: StoryObj = screen(page("?tab=settings&sec=owner"));

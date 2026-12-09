@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 import { LODI_ID, seedDm, withRightHand } from "../../test/fake-api";
 import { ADA_ID, ATLAS_ID, ORG_ID, screen } from "../app";
+import { withoutAi } from "../onboarding/setup";
 import { onPage } from "../plays";
 
 const meta = {
@@ -44,6 +45,18 @@ export const WithAgentNoAi: StoryObj = screen(`/org/${ORG_ID}/dm/agent/${ATLAS_I
 
 /** A direct message nobody has written in yet. */
 export const WithAgentEmpty: StoryObj = screen(`/org/${ORG_ID}/dm/agent/${ADA_ID}`);
+
+/** A new agent with no AI yet: over its checklist, its band at night and the agent asleep there, in its headset. */
+export const NewAgentAsleep: StoryObj = screen(`/org/${ORG_ID}/dm/agent/${ADA_ID}`, {
+  state: (state) => {
+    const ada = state.agents.find((a) => a.id === ADA_ID);
+    if (ada) {
+      ada.setup = { role: "dev", done: [] };
+      ada.appearance = { color: "violet", eyes: "round", accessory: "headset" };
+    }
+    return withoutAi(state);
+  },
+});
 
 /** The workspace's right hand, first time: the first-run card. */
 export const RightHandFirstRun: StoryObj = screen(`/org/${ORG_ID}/dm/agent/${LODI_ID}`, {
