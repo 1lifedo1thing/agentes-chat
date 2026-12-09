@@ -109,10 +109,10 @@ describe("Dashboards: in the sidebar's More, and the list (ADR 0135 §14)", () =
     expect(comercial.getAttribute("href")).toMatch(new RegExp(`^/org/${ORG_ID}/dashboards/`));
     const mine = within(section("Só seus")).getByRole("link", { name: "Minhas metas" });
     expect(mine.textContent).toContain("1 widget");
-    // The thumbnail: one tile per widget, as wide as the widget.
+    // The thumbnail: one tile per widget, as wide as the widget (half the board here).
     const tiles = mine.querySelectorAll(".db-thumb__tile");
     expect(tiles).toHaveLength(1);
-    expect((tiles[0] as HTMLElement).style.gridColumn).toBe("span 2");
+    expect((tiles[0] as HTMLElement).style.gridColumn).toBe("span 4");
     expect(document.querySelector(".db-group__only")).toBeNull();
   });
 
