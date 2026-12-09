@@ -32,7 +32,7 @@ let steady: Manifest | undefined;
 test("the stories of an index: no docs pages, narrowed by id or by title and name, or to exact ids", () => {
   const index = JSON.parse(readFileSync(join(SITE, "index.json"), "utf8"));
   expect(storiesOf(index).map((s) => s.id)).not.toContain("fixture-plain--docs");
-  expect(storiesOf(index)).toHaveLength(17);
+  expect(storiesOf(index)).toHaveLength(19);
   expect(storiesOf(index, "Fixture/Motion/*").map((s) => s.id)).toEqual([
     "fixture-motion--animated",
     "fixture-motion--restless",
@@ -473,3 +473,48 @@ test("a slowed tab runs the same work several times slower", async () => {
     rmSync(profile, { recursive: true, force: true });
   }
 }, 60_000);
+
+test("a desktop's pictures are of a page with a mouse and a phone's with a finger, after each other in one worker and past the window's edge, on a Chrome that finds no pointer of its own", async () => {
+  const tmp = mkdtempSync(join(tmpdir(), "catalog-pointer-"));
+  // Launched to say no pointer at all, as the Linux runner's headless Chrome finds itself (a Mac's finds its mouse).
+  // The capture's own launch values come after these and win: what the pictures show comes from the capture alone.
+  const chrome = join(tmp, "chrome");
+  writeFileSync(
+    chrome,
+    `#!/bin/sh\nexec ${JSON.stringify(findChrome())} --blink-settings=primaryPointerType=1,availablePointerTypes=1,primaryHoverType=1,availableHoverTypes=1 "$@"\n`,
+    { mode: 0o755 },
+  );
+  const was = process.env.CHROME_BIN;
+  process.env.CHROME_BIN = chrome;
+  try {
+    // One worker, so each story's desktop pictures and phone pictures follow the other story's.
+    const m = await capture({
+      site: SITE,
+      out: join(tmp, "out"),
+      ids: ["fixture-pointer--device", "fixture-pointer--again"],
+      browsers: 1,
+    });
+    const phones = new Set(m.modes.filter((mode) => mode.width < 640).map((mode) => mode.id));
+    const devices: Record<string, string> = { "51,102,204": "mouse", "51,170,51": "finger" };
+    /** What pointed at the page in a picture: the colour in the middle of its block. */
+    const deviceOf = (hash: string) => {
+      const { width, height, channels, pixels } = decode(readFileSync(join(tmp, "out", "pictures", `${hash}.png`)));
+      const i = ((height >> 1) * width + (width >> 1)) * channels;
+      return devices[[...pixels.subarray(i, i + 3)].join(",")] ?? "neither";
+    };
+    const want: Record<string, string> = {};
+    const seen: Record<string, string> = {};
+    for (const s of m.stories) {
+      for (const [mode, shot] of Object.entries(s.shots)) {
+        want[`${s.id} ${mode}`] = phones.has(mode) ? "finger" : "mouse";
+        seen[`${s.id} ${mode}`] = "hash" in shot ? deviceOf(shot.hash) : JSON.stringify(shot);
+      }
+    }
+    expect(Object.keys(seen)).toHaveLength(2 * MODES.length);
+    expect(seen).toEqual(want);
+  } finally {
+    if (was === undefined) delete process.env.CHROME_BIN;
+    else process.env.CHROME_BIN = was;
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}, 120_000);
