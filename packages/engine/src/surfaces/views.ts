@@ -363,6 +363,34 @@ async function requestView(input: Record<string, unknown>, ctx: ToolContext): Pr
   };
 }
 
+/** A view a reply sent a link to, as the app keeps it on the message (`meta.views`): what it opens, never a link. */
+export interface SurfaceViewRef {
+  kind: SurfaceViewKind;
+  /** The agent whose screen it is, the task, or the workspace for its board. */
+  id: string;
+  /** The task's number: the app opens a task by it. */
+  number?: number;
+}
+
+const IN_APP_NOTE =
+  "The same reply in the agentes.chat app carries a button that opens this page there too. Write your line so it reads right in both places: say what it opens, without saying which app the button is in.";
+
+/**
+ * `requestView`, and the same view for the app (`appView`, the reply's `meta.views`): there its button opens the page
+ * in the app, under the app's own rules for who may see it.
+ */
+async function requestViewBoth(input: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutput> {
+  const out = await requestView(input, ctx);
+  const grant = out.isError ? null : grantOf(out.data?.surfaceView);
+  if (!grant) return out;
+  const appView: SurfaceViewRef = {
+    kind: grant.kind,
+    id: grant.targetId,
+    ...(grant.kind === "task" ? { number: Number(input.task) } : {}),
+  };
+  return { ...out, content: `${out.content} ${IN_APP_NOTE}`, data: { ...out.data, appView } };
+}
+
 /**
  * A secret view for the Vault: what the person types there is saved as the login or key `input.secret` describes,
  * checked here by the Vault's own rules, so the page only takes a value. A team item falls back to a personal one for
@@ -530,7 +558,7 @@ export function createSurfaceViewToolSource(): ToolSource {
       additionalProperties: false,
     },
     describe: (input) => ({ title: `Send a link to a page (${str(input.view)})` }),
-    execute: requestView,
+    execute: requestViewBoth,
   };
   return {
     name: "surface-views",
