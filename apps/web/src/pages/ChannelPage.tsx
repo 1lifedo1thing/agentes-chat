@@ -1517,6 +1517,8 @@ function ChannelView({
     const row = el?.querySelector<HTMLElement>(".ac-msg");
     if (el && row) anchor.current = { row, top: topInList(el, row) };
   };
+  // An older page's rows on their way (`loadOlder`'s transition): a commit before theirs keeps the anchor for them.
+  const olderComing = useRef(false);
   // Opening at its end, a conversation draws its last rows first and the rest in a transition (`Timeline`), which a slow
   // machine finishes seconds later. Whoever scrolls up before then gets them at once (`letGo`), held as older pages are:
   // landing later, they would come in above what the person reached, unheld at the list's very top (Chromium doesn't
@@ -1537,6 +1539,7 @@ function ChannelView({
       .then((page) => {
         if (epoch !== olderEpoch.current) return;
         keepPlace();
+        olderComing.current = true;
         // Drawn in slices: fifty rows in one task would hold the page still while the person scrolls on.
         startTransition(() => {
           setOlder((prev) => {
@@ -1597,8 +1600,12 @@ function ChannelView({
   useLayoutEffect(() => {
     const el = scroller.current;
     const a = anchor.current;
+    // `loadOlder`'s transition ends the loading as its rows land.
+    if (olderState !== "loading") olderComing.current = false;
     if (!el || !a) return;
     anchor.current = null;
+    // Other rows drawn first (the rest at once, on the first scroll up): theirs are held from the row's place now.
+    if (olderComing.current && a.row.isConnected) anchor.current = { row: a.row, top: topInList(el, a.row) };
     // Scroll anchoring already moved a list that isn't at its very top (Chromium, measured: also when only read here).
     if (anchorsScroll() && el.scrollTop > 0) return;
     // By what came above, not back to where the list was: the person may have scrolled on since the page was asked for.
