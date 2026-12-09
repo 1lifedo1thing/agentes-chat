@@ -551,7 +551,7 @@ describe("layout", () => {
     const made = await board(f.owner.id);
     const a = await widgetRow(made.id);
     await expect(
-      saveDashboardLayout(deps, nina.id, f.org.id, made.id, { widgets: [{ id: a.id, position: 0, w: 1, h: 1 }] }),
+      saveDashboardLayout(deps, nina.id, f.org.id, made.id, { widgets: [{ id: a.id, position: 0, w: 2, h: 2 }] }),
     ).rejects.toMatchObject({ code: "dashboard.forbidden" });
   });
 });

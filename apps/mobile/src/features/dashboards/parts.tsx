@@ -443,9 +443,8 @@ export function SizeRow({ value, onChange }: { value: WidgetSize; onChange: (siz
   );
 }
 
-/** The size's small drawing: the board's 4 rows of 4 columns (2 cells each) in a square, a gap between them. */
+/** The size's small drawing: the whole board (its 8 columns, a widget's 4 rows at the most) as a square this big. */
 const FOOT = 22;
-const FOOT_GAP = 2;
 /** The square's frame around the drawing. */
 const FOOT_RIM = 2;
 /** A size's drawing settling: a reposition, no overshoot past it. */
@@ -456,8 +455,8 @@ export function SizeFootprint({ size }: { size: WidgetSize }) {
   const { colors: c } = useTheme();
   const reduced = useReducedMotion();
   const { wide, tall } = footprint(size);
-  const width = wide * (FOOT + FOOT_GAP) - FOOT_GAP;
-  const height = tall * (FOOT + FOOT_GAP) - FOOT_GAP;
+  const width = Math.round(wide * FOOT);
+  const height = Math.round(tall * FOOT);
   const fill = useAnimatedStyle(() => ({
     width: reduced ? width : withSpring(width, FOOT_SPRING),
     height: reduced ? height : withSpring(height, FOOT_SPRING),

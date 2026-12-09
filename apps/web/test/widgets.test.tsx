@@ -516,17 +516,11 @@ describe("My Home as a mural (ADR 0135)", () => {
     });
     await settle(1);
     const sizes = screen().getByRole("menu");
-    expect(within(sizes).getAllByRole("menuitemradio").map((o) => o.textContent)).toEqual([
-      "2 × 2",
-      "2 × 3",
-      "2 × 4",
-      "4 × 2",
-      "4 × 3",
-      "4 × 4",
-      "8 × 2",
-      "8 × 3",
-      "8 × 4",
-    ]);
+    expect(
+      within(sizes)
+        .getAllByRole("menuitemradio")
+        .map((o) => o.textContent),
+    ).toEqual(["2 × 2", "2 × 3", "2 × 4", "4 × 2", "4 × 3", "4 × 4", "8 × 2", "8 × 3", "8 × 4"]);
     expect(within(sizes).getByRole("menuitemradio", { name: "2 × 2" }).getAttribute("aria-checked")).toBe("true");
     await click(within(sizes).getByRole("menuitemradio", { name: "4 × 3" }));
     await settle(3);
