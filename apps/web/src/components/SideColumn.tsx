@@ -213,7 +213,9 @@ function FileLine({ file: a }: { file: Artifact }) {
               {relativeTime(t, i18n.language, a.updatedAt, new Date(now))}
             </time>
           </span>
-          <span className="side-row__sub side-row__sub--name">{who}</span>
+          <span className="side-row__sub side-row__sub--name" title={who}>
+            {who}
+          </span>
         </span>
       </Button>
     </li>
