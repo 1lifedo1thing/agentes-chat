@@ -282,7 +282,7 @@ export async function requestVideo(
   const models = await deps.gateway.availableVideoModels(ctx.orgId);
   if (models.length === 0) throw new ValidationError("No video AI is connected to this workspace", "videos.no_model");
   if (input.model && !models.includes(input.model))
-    throw new ValidationError(`${input.model} isn't available here; these are: ${models.join(", ")}`, "videos.model");
+    throw new ValidationError(`${input.model} isn't available here. These are: ${models.join(", ")}`, "videos.model");
   const model = input.model || (models[0] as string);
   const info = videoModelInfo(model);
   if (!info) throw new ValidationError(`Video model ${model} is not in the catalog`, "videos.model");
