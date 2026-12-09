@@ -12722,6 +12722,11 @@
       "fallback": "Kontynuuj z kluczem API, gdy wszystkie plany osiągną limit",
       "fallbackHint": "Wyłączone: agenci czekają, aż pierwszy plan się odnowi. Włączone: kontynuują z kluczem API przestrzeni roboczej, płatnym za użycie. Misja nigdy."
     },
+    "credits": {
+      "label": "Używaj kredytów ChatGPT po limicie",
+      "hint": "Gdy limit Codex w planie się wyczerpie, agenci pracują dalej na kredytach ChatGPT. Jeśli Automatic Reload jest włączone w ChatGPT, zapisana karta może zostać obciążona. Wyłączone: czekają na odnowienie limitu.",
+      "ownerOnly": "Zmienić to może tylko osoba, która to połączyła."
+    },
     "detail": {
       "limits": "Limity",
       "noLimits": "Limity nie zostały jeszcze odczytane.",
@@ -13004,6 +13009,15 @@
       "almost": "Prawie u limitu",
       "limited": "Limit osiągnięty",
       "limitedUntil": "Limit osiągnięty do {{when}}",
+      "paid": {
+        "credits": "Używa kredytów",
+        "extra": "Używa dodatkowego użycia"
+      },
+      "credits": {
+        "name": "Kredyty",
+        "unlimited": "Bez limitu",
+        "some": "Dostępne"
+      },
       "updated": "Zaktualizowano {{ago}}",
       "ago": "zaktualizowano {{ago}}",
       "stale": "stare dane, zaktualizowano {{ago}}",
@@ -22264,6 +22278,7 @@
       "plan_model_off_wait": "OpenCode odrzucił {{model}} z tym kluczem: model albo konto jest tam wyłączone. Włącz je w OpenCode albo zmień model agenta {{agent}}.",
       "plan_inactive_wait": "OpenCode Go nie jest aktywny na koncie OpenCode tego klucza, więc żaden z jego modeli nie odpowiada. Sprawdź subskrypcję Go w OpenCode albo podłącz klucz z konta, które ma Go.",
       "budget_wait": "Skończył mi się budżet na ten miesiąc. Będę kontynuować {{when}} albo wcześniej, jeśli administrator go zwiększy.",
+      "usage_credits_ended": "Kredyty {{plan}} też się skończyły.",
       "usage_wait_canceled": "Anulowano. Nie uruchomi się, gdy limit się odnowi.",
       "usage_wait_archived": "Nie uruchomi się: agent został zarchiwizowany.",
       "usage_wait_closed_solved": "Nie odpowiedziałem: {{name}} już się tym zajął.",

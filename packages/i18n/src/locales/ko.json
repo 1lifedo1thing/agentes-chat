@@ -11360,6 +11360,11 @@
       "fallback": "모든 플랜이 한도에 이르면 API 키로 계속하기",
       "fallbackHint": "끄기: 에이전트는 첫 플랜이 갱신될 때까지 기다립니다. 켜기: 사용한 만큼 비용을 내는 워크스페이스의 API 키로 계속합니다. 미션은 계속하지 않습니다."
     },
+    "credits": {
+      "label": "한도 후 ChatGPT 크레딧 사용",
+      "hint": "플랜의 Codex 한도를 다 쓰면 에이전트가 ChatGPT 크레딧으로 계속 작업합니다. ChatGPT에서 Automatic Reload가 켜져 있으면 등록된 카드로 결제될 수 있습니다. 끄기: 한도가 초기화될 때까지 기다립니다.",
+      "ownerOnly": "연결한 사람만 바꿀 수 있습니다."
+    },
     "detail": {
       "limits": "한도",
       "noLimits": "아직 한도를 읽지 못했습니다.",
@@ -11594,6 +11599,15 @@
       "almost": "한도에 거의 도달",
       "limited": "한도 도달",
       "limitedUntil": "{{when}}까지 한도 도달",
+      "paid": {
+        "credits": "크레딧 사용 중",
+        "extra": "추가 사용량 사용 중"
+      },
+      "credits": {
+        "name": "크레딧",
+        "unlimited": "무제한",
+        "some": "사용 가능"
+      },
       "updated": "{{ago}} 업데이트됨",
       "ago": "{{ago}} 업데이트됨",
       "stale": "오래된 수치, {{ago}} 업데이트됨",
@@ -20238,6 +20252,7 @@
       "plan_model_off_wait": "OpenCode가 이 키로 {{model}}을(를) 거부했어요. 모델이나 계정이 OpenCode에서 꺼져 있어요. OpenCode에서 켜거나 {{agent}}의 모델을 바꾸세요.",
       "plan_inactive_wait": "이 키의 OpenCode 계정에서 OpenCode Go가 활성 상태가 아니라서 어떤 모델도 답하지 않아요. OpenCode에서 Go 구독을 확인하거나 Go가 있는 계정의 키를 연결하세요.",
       "budget_wait": "이번 달 예산을 다 썼어요. {{when}}에 이어 가거나, 관리자가 한도를 올리면 더 일찍 이어 갈게요.",
+      "usage_credits_ended": "{{plan}} 크레딧도 다 썼어요.",
       "usage_wait_canceled": "취소했어요. 한도가 초기화돼도 실행되지 않아요.",
       "usage_wait_archived": "실행되지 않아요. 에이전트가 보관됐어요.",
       "usage_wait_closed_solved": "답하지 않았어요. {{name}}님이 이미 처리했어요.",
