@@ -21685,6 +21685,7 @@
       "helping": "pomaga agentowi {{name}}",
       "helping_female": "pomaga agentce {{name}}",
       "see": "Zobacz rozmowę",
+      "whole": "Zobacz całą rozmowę",
       "relay": "Odpowiedź od {{name}}: {{excerpt}}. Zobacz rozmowę"
     },
     "unshown": "Nie udało się wyświetlić tej wiadomości",

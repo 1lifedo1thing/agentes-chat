@@ -21045,6 +21045,7 @@
       "helping": "aiuta {{name}}",
       "helping_female": "aiuta {{name}}",
       "see": "Vedi conversazione",
+      "whole": "Vedi l'intera conversazione",
       "relay": "Risposta di {{name}}: {{excerpt}}. Vedi la conversazione"
     },
     "unshown": "Questo messaggio non si può mostrare",

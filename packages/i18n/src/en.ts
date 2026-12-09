@@ -21677,6 +21677,8 @@ export const en = {
       /** On a card the consulted agent posted where the person asked. */
       helping: "helping {{name}}",
       see: "See conversation",
+      /** Over one exchange: everything the two agents said to each other from this conversation. */
+      whole: "See the whole conversation",
       /** The quote of another agent's answer at the top of the message that passes it on; opens the conversation. */
       relay: "{{name}}'s answer: {{excerpt}}. See the conversation",
     },

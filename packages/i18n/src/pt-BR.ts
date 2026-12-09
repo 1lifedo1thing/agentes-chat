@@ -21320,6 +21320,8 @@ export const ptBR = {
       helping: "ajudando o {{name}}",
       helping_female: "ajudando a {{name}}",
       see: "Ver conversa",
+      /** Over one exchange: everything the two agents said to each other from this conversation. */
+      whole: "Ver a conversa inteira",
       /** The quote of another agent's answer at the top of the message that passes it on; opens the conversation. */
       relay: "Resposta de {{name}}: {{excerpt}}. Ver a conversa",
     },

@@ -206,13 +206,15 @@ export function handedRows(t: TFunction, works: readonly WorkView[]): HandedRow[
   for (const w of works) {
     if (w.status !== "failed") continue;
     const same = failed.get(w.errorCode ?? "");
+    // A second hand-off to the same agent keeps its own row.
+    if (same?.some((x) => x.agentId === w.agentId)) continue;
     if (same) same.push(w);
     else failed.set(w.errorCode ?? "", [w]);
   }
   const out: HandedRow[] = [];
   for (const w of works) {
     const same = w.status === "failed" ? failed.get(w.errorCode ?? "") : undefined;
-    if (!same || same.length < 2) out.push({ kind: "one", work: w });
+    if (!same || same.length < 2 || !same.includes(w)) out.push({ kind: "one", work: w });
     else if (same[0] === w) {
       const why = handedWhy(t, w);
       const count = same.length;
