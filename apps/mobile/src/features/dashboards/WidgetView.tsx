@@ -5,7 +5,6 @@ import type {
   LineWidgetSpec,
   ListWidgetSpec,
   TextWidgetSpec,
-  WidgetFailure,
   WidgetKind,
   WidgetSchedule,
   WidgetSpec,
@@ -1029,8 +1028,6 @@ export interface WidgetCardData {
   wait?: WidgetWait | null;
   /** While it builds or updates, the call its run is in ("reading GitHub"): the foot says it. */
   step?: WidgetStep | null;
-  /** Why it stopped updating: its agent says it in its balloon, whole on the widget's own screen. */
-  failure?: WidgetFailure | null;
 }
 
 /** The card's soft surface (no border, no shadow): its background, by theme. */
@@ -1048,8 +1045,8 @@ export function useWidgetSurface() {
  * line (whole on the widget's own screen), right under a number (its corner tight there) and closing the card under
  * any other data. A trend runs after it, edge to edge, to the card's bottom. With nothing to say the agent rests at the
  * card's foot (its face and name; on the strip, when the data was read), no hairline; what a refresh waits for in the
- * same place. A failure is the agent's word too: on a card that it couldn't update (or needs an AI for it), on the
- * widget's own screen why. While the agent builds or updates it, a light runs round the card's edge and the
+ * same place. A failure is the agent's word too, one short line: that it couldn't update (or needs an AI for it); why is
+ * its screen's history. While the agent builds or updates it, a light runs round the card's edge and the
  * balloon says the call it is in, the face in its aura; the data it had stays legible. The card has the design
  * system's cut corner and a soft surface, neutral (the agent's tones are only in the data). `head` replaces the title
  * line, `above` goes between it and the data, `body` replaces the data and `footer` the agent's word (New widget's
@@ -1107,18 +1104,16 @@ export function WidgetCard({
   // The agent's word: on every card but the ones that bring their own (`footer`), and those that want none (`null`).
   const agentFoot = footer === undefined;
   const working = agentFoot && !waits && (status === "building" || status === "updating");
-  // A failure in its agent's words (ADR 0135 §22): on a card, one short line (it opens the screen that says why and
-  // offers Resolve or Connect); on the widget's own screen, why.
+  // A failure in its agent's words (ADR 0135 §22): one short line, on a card and on the widget's own screen alike,
+  // never the reason's paragraph (its screen's history says why, beside Resolve or Connect).
   const couldnt = t(w.needsAi ? "widgets.failure.saidNoAi" : "widgets.failure.said");
   // What it says, in its balloon: the call it is in while it builds or updates (the step worded as the web's balloon
-  // says it), why it failed after a failure, else its note; nothing while a refresh waits (the foot at rest says it).
+  // says it), that it couldn't update after a failure, else its note; nothing while a refresh waits (the foot at rest says it).
   const said =
     !agentFoot || waits
       ? ""
       : status === "failed"
-        ? onPress
-          ? couldnt
-          : words.failure({ failure: w.failure ?? null, agentId: w.agentId }) || couldnt
+        ? couldnt
         : working
           ? (widgetStepActivity(t, w.step) ??
             t(status === "building" ? "widgets.doing.building" : "widgets.doing.updating"))

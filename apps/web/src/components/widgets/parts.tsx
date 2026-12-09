@@ -97,9 +97,10 @@ export function useWidgetCardParts(
 }
 
 /**
- * A failed widget's word in its agent's balloon (ADR 0135 §22), said once on the card: why it failed (never built yet
- * for the lack of an AI, that it builds by itself once there is one, `useBuildOnceAi`; with no way to connect one
- * here, who can) and, beside the balloon, the way out: Connect while its agent has no AI (`useWidgetLacksAi`,
+ * A failed widget's word in its agent's balloon (ADR 0135 §22), short as the phone's: "I couldn't update this" (or
+ * that it needs an AI), never the reason's paragraph; the reason on hover (never built yet for the lack of an AI, that
+ * it builds by itself once there is one, `useBuildOnceAi`; with no way to connect one here, who can) and in the
+ * panel's history; beside the balloon, the way out: Connect while its agent has no AI (`useWidgetLacksAi`,
  * `useWidgetAiWay`), never Resolve then; else Resolve (an update asked now) for whoever may. Undefined unless it
  * failed (`failed`: not while a refresh waits or one was just asked).
  */
@@ -107,7 +108,7 @@ function useFailureSaid(
   widget: Widget,
   name: string,
   { failed, onResolve }: { failed: boolean; onResolve?: (() => void) | undefined },
-): { line: string; action?: ReactNode } | undefined {
+): { line: string; detail: string; action?: ReactNode } | undefined {
   const { t } = useTranslation();
   const { org } = useOrg();
   const needsAi = useWidgetLacksAi(org.id, widget);
@@ -117,11 +118,13 @@ function useFailureSaid(
   const words = [failureText(t, widget.failure, name)];
   if (needsAi && !widget.spec) words.push(t("widgets.needsAi.body", { name }));
   if (way && "locked" in way) words.push(way.locked);
-  const line = words.join(" ");
+  const line = t(needsAi ? "widgets.failure.saidNoAi" : "widgets.failure.said");
+  const detail = words.join(" ");
   const press = needsAi ? (way && "connect" in way ? way.connect : undefined) : onResolve;
-  if (!press) return { line };
+  if (!press) return { line, detail };
   return {
     line,
+    detail,
     action: (
       <button
         type="button"

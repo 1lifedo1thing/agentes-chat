@@ -58,10 +58,11 @@ export type WidgetCardProps = {
   /** In the foot in place of the agent's line: what its update waits on (and what ends the wait sooner). */
   footer?: ReactNode;
   /**
-   * After a failure, the agent's word in its balloon (ADR 0135 §22): why (`line`, one line, the whole of it on hover)
-   * and the way out beside the balloon (`action`: Resolve, Connect), never wrapping. `footer` wins over it.
+   * After a failure, the agent's word in its balloon (ADR 0135 §22): a short line (`line`, "I couldn't update this"),
+   * why on hover (`detail`, the whole reason: the panel's history says it too), and the way out beside the balloon
+   * (`action`: Resolve, Connect), never wrapping. `footer` wins over it.
    */
-  failure?: { line: string; action?: ReactNode } | undefined;
+  failure?: { line: string; detail?: string; action?: ReactNode } | undefined;
   /** The words a few kinds draw with (a funnel's "went on", the days' key). */
   words?: WidgetWords;
   /** The head's own buttons (Update now, its menu), shown on hover and focus. */
@@ -236,7 +237,7 @@ export function WidgetCard({
       </div>
       {!footer && line ? (
         <div className="wg__say" role={busy || failed ? "status" : undefined} data-busy={busy || undefined}>
-          <p className="wg__saybub" title={busy ? undefined : line}>
+          <p className="wg__saybub" title={failed ? (failed.detail ?? failed.line) : busy ? undefined : line}>
             <span className="wg__sayface">{agent.face}</span>
             <span className="ac-visually-hidden">{`${agent.name}: `}</span>
             <span className="wg__line">{line}</span>

@@ -61,7 +61,6 @@ export const WidgetPeek = memo(function WidgetPeek({
       needsAi: widgetNeedsAi(w),
       wait: w.wait,
       step: w.step ?? null,
-      failure: w.failure,
     }),
     [w, compact],
   );
