@@ -207,7 +207,7 @@ function FileLine({ file: a }: { file: Artifact }) {
       >
         <DrivePreview artifact={a} size="xs" />
         <span className="side-row__text">
-          <span className="side-row__line">
+          <span className="side-row__line ac-captop">
             <span className="side-row__title">{a.title}</span>
             <time className="side-row__time" dateTime={a.updatedAt}>
               {relativeTime(t, i18n.language, a.updatedAt, new Date(now))}

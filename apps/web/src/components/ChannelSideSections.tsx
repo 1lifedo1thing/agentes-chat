@@ -55,8 +55,7 @@ export function ChannelThreadsSection({ channelId, read }: { channelId: string; 
   const actions = useChannelActions();
   const now = useNow(60_000);
   const { threads } = read;
-  const starter = (thread: ThreadInfo) =>
-    dir.authorName(thread.rootAuthor as Parameters<typeof dir.authorName>[0]);
+  const starter = (thread: ThreadInfo) => dir.authorName(thread.rootAuthor as Parameters<typeof dir.authorName>[0]);
   // No title and a first message with no words (a file, a GIF, a card): named by who started it.
   const titleOf = (thread: ThreadInfo) => threadTitle(thread) || t("sideColumn.threadBy", { name: starter(thread) });
   if (threads.length === 0) return null;
@@ -165,7 +164,7 @@ function SideLine({
           <Avatar size="sm" name={authorName} />
         )}
         <span className="side-row__text">
-          <span className="side-row__line">
+          <span className="side-row__line ac-captop">
             <span className="side-row__title">{title}</span>
             <time className="side-row__time" dateTime={at}>
               {when}

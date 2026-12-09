@@ -452,11 +452,7 @@ function UsageSection({ agent }: { agent: Agent }) {
       ? t("agentSide.spentOf", { spent: formatUsd(i18n.language, spent), limit: usd(t, i18n.language, limit) })
       : formatPercent(i18n.language, used);
   return (
-    <Section
-      id="usage"
-      title={t("agentSide.usage")}
-      action={<span className="side-sec__value ac-num">{value}</span>}
-    >
+    <Section id="usage" title={t("agentSide.usage")} action={<span className="side-sec__value ac-num">{value}</span>}>
       <Meter value={used} max={100} label={t("agentSide.usage")} />
     </Section>
   );

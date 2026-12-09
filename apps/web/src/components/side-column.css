@@ -194,11 +194,12 @@ html:not([data-pointer]) .side-sec__all:focus-visible {
   list-style: none;
 }
 /* A face (or a file in small: `DrivePreview`'s `xs`) in the faces' place, as a member's row (members.css): the words
-   12 after it, its middle on theirs; what is said about it under the title. A row that opens is the kit's ghost button,
-   laid out as the row: its words' size, weight and wrap, its own plate, held still when pressed. */
+   12 after it, the title's capitals on its top (`.ac-captop` on the title's line), what is said about it under the
+   title. A row that opens is the kit's ghost button, laid out as the row: its words' size, weight and wrap, its own
+   plate, held still when pressed. */
 .side-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
   gap: var(--space-3);
   width: 100%;
