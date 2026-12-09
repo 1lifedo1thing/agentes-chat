@@ -2613,7 +2613,10 @@
         "screen": "Layar {{name}}",
         "board": "Tugas",
         "plan": "Paket untuk {{org}}",
-        "secret": "Ketik {{title}} secara pribadi"
+        "secret": "Ketik {{title}} secara pribadi",
+        "connect": "Hubungkan {{name}}",
+        "approval": "Setujui atau tolak: {{title}}",
+        "approvalSealed": "Setujui atau tolak permintaan"
       },
       "closes": "Berlaku sampai {{when}}",
       "opening": "Membuka halaman",
@@ -2671,6 +2674,38 @@
           "notSaved": "Tidak tersimpan di Vault."
         },
         "back": "Kembali ke {{surface}}"
+      },
+      "connected": {
+        "lead": "Kamu bisa kembali ke chat sekarang."
+      },
+      "connectAi": {
+        "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API.",
+        "forAgents": "{{agents}} akan berpikir dengannya. Masuk dengan paket AI-mu, atau tambahkan kunci API.",
+        "way": "Cara menghubungkan",
+        "plan": "Paket AI-ku",
+        "claudeOpen": "Buka halaman masuk Claude",
+        "codeEmpty": "Tempel kodenya dulu.",
+        "chatgptOpen": "Buka halaman ChatGPT",
+        "waiting": "Menunggu proses masuk selesai",
+        "failed": "Proses masuk tidak selesai. Coba lagi.",
+        "provider": "Kunci milik siapa",
+        "keyEmpty": "Tempel kuncinya dulu.",
+        "keyNote": "Kunci dicek ke penyedianya, lalu disimpan terkunci. Kunci tidak pernah lewat chat."
+      },
+      "connect": {
+        "lead": {
+          "personal": "Koneksimu sendiri. Agenmu memakainya saat kamu minta.",
+          "team": "Untuk seluruh tim. Agen memakainya sesuai izin mereka."
+        },
+        "signIn": "Masuk ke {{name}}",
+        "failed": "Proses masuk ke {{name}} tidak selesai. Coba lagi.",
+        "notYet": "{{name}} belum terhubung. Coba lagi.",
+        "database": {
+          "empty": "Tempel string koneksinya dulu."
+        }
+      },
+      "approval": {
+        "lead": "Ada agen yang menunggu jawabanmu"
       },
       "screen": {
         "hint": "Geser untuk memindahkan. Ketuk untuk mengeklik. Tahan untuk menyeret. Dua jari untuk menggulir.",
@@ -20342,6 +20377,7 @@
       "surfacePlanStarted": "{{org}} sudah siap.",
       "surfacePlanNoAi": "Hubungkan AI ke {{org}} di aplikasi dan aku jawab di sini: {{url}}",
       "surfaceSecretSaved": "{{title}} tersimpan di Vault. Nilainya tidak pernah lewat obrolan ini.",
+      "surfaceConnected": "{{name}} sudah terhubung. Tidak ada yang kamu ketik di sana yang lewat chat ini.",
       "done": "Selesai.",
       "no_reply": "AI mengakhiri gilirannya tanpa menulis balasan. Yang diubahnya ada di bawah. Minta lagi jawabannya.",
       "no_reply_limit": "AI mencapai batas keluarannya sebelum menulis balasan. Yang diubahnya ada di bawah. Minta lagi jawabannya.",

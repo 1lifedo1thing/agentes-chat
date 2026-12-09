@@ -2802,7 +2802,10 @@
         "screen": "Écran de {{name}}",
         "board": "Tâches",
         "plan": "Offre pour {{org}}",
-        "secret": "Saisir {{title}} en privé"
+        "secret": "Saisir {{title}} en privé",
+        "connect": "Connecter {{name}}",
+        "approval": "Approuver ou refuser : {{title}}",
+        "approvalSealed": "Approuver ou refuser une demande"
       },
       "closes": "Fonctionne jusqu'à {{when}}",
       "opening": "Ouverture de la page",
@@ -2860,6 +2863,38 @@
           "notSaved": "Il n'a pas été enregistré dans le Vault."
         },
         "back": "Retour à {{surface}}"
+      },
+      "connected": {
+        "lead": "Tu peux revenir à la conversation."
+      },
+      "connectAi": {
+        "lead": "Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
+        "forAgents": "{{agents}} pensera avec. Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
+        "way": "Comment connecter",
+        "plan": "Mon forfait IA",
+        "claudeOpen": "Ouvrir la connexion de Claude",
+        "codeEmpty": "Colle d'abord le code.",
+        "chatgptOpen": "Ouvrir la page de ChatGPT",
+        "waiting": "En attente de la fin de la connexion",
+        "failed": "La connexion n'a pas abouti. Réessaie.",
+        "provider": "À qui est la clé",
+        "keyEmpty": "Colle d'abord la clé.",
+        "keyNote": "Elle est testée auprès de son fournisseur, puis gardée sous clé. Elle ne passe jamais par la conversation."
+      },
+      "connect": {
+        "lead": {
+          "personal": "Ta propre connexion. Tes agents l'utilisent quand tu le leur demandes.",
+          "team": "Pour toute l'équipe. Les agents l'utilisent selon leurs permissions."
+        },
+        "signIn": "Se connecter à {{name}}",
+        "failed": "La connexion à {{name}} n'a pas abouti. Réessaie.",
+        "notYet": "{{name}} n'est pas encore connecté. Réessaie.",
+        "database": {
+          "empty": "Colle d'abord la chaîne de connexion."
+        }
+      },
+      "approval": {
+        "lead": "Un agent attend ta réponse"
       },
       "screen": {
         "hint": "Faites glisser pour déplacer. Touchez pour cliquer. Maintenez pour faire glisser. Deux doigts pour faire défiler.",
@@ -21640,6 +21675,7 @@
       "surfacePlanStarted": "{{org}} est prêt.",
       "surfacePlanNoAi": "Connecte une IA à {{org}} dans l'app et je te réponds ici : {{url}}",
       "surfaceSecretSaved": "{{title}} est enregistré dans le Vault. La valeur n'est jamais passée par ce chat.",
+      "surfaceConnected": "{{name}} est connecté. Rien de ce que tu as saisi là-bas n'est passé par cette conversation.",
       "done": "C'est fait.",
       "no_reply": "L'IA a terminé son tour sans écrire de réponse. Ce qu'elle a modifié est ci-dessous. Redemandez-lui sa réponse.",
       "no_reply_limit": "L'IA a atteint sa limite de sortie avant d'écrire une réponse. Ce qu'elle a modifié est ci-dessous. Redemandez-lui sa réponse.",

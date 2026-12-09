@@ -2853,6 +2853,9 @@ export const ptBR = {
         board: "Tarefas",
         plan: "Plano de {{org}}",
         secret: "Digite {{title}} em sigilo",
+        connect: "Conectar {{name}}",
+        approval: "Aprovar ou recusar: {{title}}",
+        approvalSealed: "Aprovar ou recusar um pedido",
       },
       closes: "Funciona até {{when}}",
       opening: "Abrindo a página",
@@ -2910,6 +2913,38 @@ export const ptBR = {
           notSaved: "Não foi salvo no Cofre.",
         },
         back: "Voltar ao {{surface}}",
+      },
+      connected: {
+        lead: "Você já pode voltar para a conversa.",
+      },
+      connectAi: {
+        lead: "Entre com seu plano de IA ou adicione uma chave de API.",
+        forAgents: "{{agents}} vai pensar com ela. Entre com seu plano de IA ou adicione uma chave de API.",
+        way: "Como conectar",
+        plan: "Meu plano de IA",
+        claudeOpen: "Abrir o login do Claude",
+        codeEmpty: "Cole o código primeiro.",
+        chatgptOpen: "Abrir a página do ChatGPT",
+        waiting: "Esperando o login terminar",
+        failed: "O login não terminou. Tente de novo.",
+        provider: "De quem é a chave",
+        keyEmpty: "Cole a chave primeiro.",
+        keyNote: "Ela é testada com o provedor e guardada trancada. Nunca passa pela conversa.",
+      },
+      connect: {
+        lead: {
+          personal: "Sua própria conexão. Seus agentes usam quando você pede.",
+          team: "Para a equipe toda. Os agentes usam dentro das permissões deles.",
+        },
+        signIn: "Entrar no {{name}}",
+        failed: "O login no {{name}} não terminou. Tente de novo.",
+        notYet: "{{name}} ainda não está conectado. Tente de novo.",
+        database: {
+          empty: "Cole a string de conexão primeiro.",
+        },
+      },
+      approval: {
+        lead: "Um agente espera sua resposta",
       },
       screen: {
         hint: "Arraste para mover. Toque para clicar. Segure para arrastar. Dois dedos para rolar.",
@@ -22010,6 +22045,7 @@ export const ptBR = {
       surfacePlanStarted: "Tudo pronto em {{org}}.",
       surfacePlanNoAi: "Conecte uma IA a {{org}} no app e eu respondo aqui: {{url}}",
       surfaceSecretSaved: "Salvei {{title}} no Cofre. O valor não passou por esta conversa.",
+      surfaceConnected: "{{name}} está conectado. Nada do que você digitou lá passou por esta conversa.",
       done: "Pronto.",
       no_reply:
         "A IA terminou a vez dela sem escrever uma resposta. O que ela mudou está abaixo. Peça de novo a resposta.",
