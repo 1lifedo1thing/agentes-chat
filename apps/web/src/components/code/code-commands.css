@@ -41,9 +41,12 @@
 }
 /* How it went, at the line's end in the app's own type: quieter than the command, in red when it failed. */
 .code-cmds__state {
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 100%;
   margin-left: auto;
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--space-1);
   color: var(--muted);
@@ -54,12 +57,12 @@
 .code-cmds__item[data-state="fail"] .code-cmds__state {
   color: var(--code-term-1);
 }
-/* Which conversation ran it: a conversation's name can be its first message, cut short so the command keeps the line. */
+/* Which conversation ran it: a name can be its first message, so it wraps under the command rather than squeeze it. */
 .code-cmds__where {
   min-width: 0;
-  max-width: 24ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: end;
 }
 .code-cmds__out {
   margin: var(--space-1) 0 0;
