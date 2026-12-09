@@ -1,5 +1,5 @@
 {
-  "id": "40c5a47c-2e24-4e5b-9973-a5b60bf7d1e9",
+  "id": "18708051-64d4-4d1b-b5c7-d06f62a1f6ae",
   "prevId": "b43057e9-4c18-4474-a070-ad64ec0d4893",
   "version": "7",
   "dialect": "postgresql",
@@ -2636,6 +2636,90 @@
         }
       },
       "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.agent_pictures": {
+      "name": "agent_pictures",
+      "schema": "",
+      "columns": {
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "org_id": {
+          "name": "org_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "machine_id": {
+          "name": "machine_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "width": {
+          "name": "width",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "height": {
+          "name": "height",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "captured_at": {
+          "name": "captured_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "agent_pictures_org_id_organizations_id_fk": {
+          "name": "agent_pictures_org_id_organizations_id_fk",
+          "tableFrom": "agent_pictures",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "org_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "agent_pictures_org_id_agent_id_agents_org_id_id_fk": {
+          "name": "agent_pictures_org_id_agent_id_agents_org_id_id_fk",
+          "tableFrom": "agent_pictures",
+          "tableTo": "agents",
+          "columnsFrom": [
+            "org_id",
+            "agent_id"
+          ],
+          "columnsTo": [
+            "org_id",
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -9090,14 +9174,14 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
-          "default": 2
+          "default": 1
         },
         "h": {
           "name": "h",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
-          "default": 2
+          "default": 1
         },
         "schedule": {
           "name": "schedule",

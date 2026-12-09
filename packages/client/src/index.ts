@@ -368,7 +368,6 @@ export {
 } from "./dashboards";
 export {
   askControlWords,
-  asksPicture,
   type BrowserScreen,
   browserOnlyWhy,
   browserScreenKey,
