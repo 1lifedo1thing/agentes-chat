@@ -5257,7 +5257,10 @@ export const ptBR = {
     offline: "Offline",
     /** An agent out of office (ADR 0084 §12): its plan or budget ran out until a reset. */
     out: "Fora do escritório",
-    /** An agent's face (ADR 0084 addendum of 2026-11-13): free, at work, or waiting on you. Never a person's. */
+    /**
+     * An agent's face (ADR 0084 addendum of 2026-11-13): free, at work, or waiting on you. Never a person's face, but
+     * `available` is also the line under the name of a person online who wrote none (§30).
+     */
     available: "Disponível",
     working: "Trabalhando",
     waiting: "Esperando você",
