@@ -365,11 +365,21 @@ socket); web `pages/view/*` at `/v`; the trackpad and its camera in `packages/cl
   to, while they may see it. Each listing mints its own, so a delivery listed twice never carries a dead one
   and never ends one already sent. The daily pruning deletes what ran out.
 - The token is after the `#`: no server, proxy log or link preview gets it, and a fetch of the address opens nothing.
-  The page takes it out of the address and posts it, once, within 10 minutes. It gets a secret that it keeps in its
-  tab's own storage and sends as a bearer, never as a cookie, which a chat app's browser may not keep. A second try
-  anywhere else answers `view.opened`. Both are kept only hashed, as rows of `verifications`.
-- Open, a board or a task stays usable 60 minutes, a screen 30, and 15 from the first time its person takes control.
-  The bar says when it closes.
+  The page takes it out of the address and posts it. It gets a secret that it keeps in its tab's own storage and
+  sends as a bearer, never as a cookie, which a chat app's browser may not keep. Both are kept only hashed, as rows of
+  `verifications`.
+- How long a link lasts goes by its kind (`VIEW_LINK_MS`, amended 2026-12-08). A board's or a task's link opens as
+  often as its person likes for 48 hours from being sent: each open is a session of its own that ends with the link,
+  and the same link tapped again in the tab that holds a session goes on with it. These only show what the person
+  sees in the app, and a link that opened once within 10 minutes made people ask for a new one each time they looked.
+  Any other kind opens once, within 10 minutes, and its page stays 30 minutes, a second try answering `view.opened`.
+  So does a screen's, since its page can take control of the agent's computer, and a forwarded link that opened again
+  would give that control to whoever has it, as its person, again after each 15-minute close. So does a plan's, since
+  it moves money. So must any kind that moves money, reveals or takes a secret, decides an approval or connects an
+  account, and a kind left out of `VIEW_LINK_MS` gets this by default. The bar says until when the page works.
+- The page needs no session of the app. A session of the app that ended in the same browser (its saved snapshot
+  finding none behind it) never sends `/v` to the sign-in: the web app's 401 answer (`backToSignIn`) leaves that page
+  alone and only forgets what the old session held.
 - Every request checks again that the surface is on, the link is active and that person's, they are a member of an
   active workspace, and they may see that object, by the app's own functions (`requireDesktopAccess`, `getIssue`).
   Anything less answers `view.gone`, the same as a link that never was. A screen's socket is checked the same way
@@ -381,8 +391,9 @@ socket); web `pages/view/*` at `/v`; the trackpad and its camera in `packages/cl
   the page. A page that closes while in control lets go of it as a closed app does (`CONTROL_GRACE_MS`).
 - Only an agent's desktop has a page. An agent with a browser and no desktop, and a person whose roles give the
   browser alone, use the app.
-- Whoever opens the link first is taken for its person. What limits a link passed on is its one use, its 10 minutes
-  and the page's closing time. A stolen bridge token reads links as it reads replies, so it can open these pages as a
+- Whoever has the link is taken for its person. What limits a link passed on is its time (48 hours for a board or a
+  task, one use within 10 minutes for a screen, a plan or any other kind), and every request checking again the link,
+  the membership and what its person may see. A stolen bridge token reads links as it reads replies, so it can open these pages as a
   linked person.
 - *Amended 2026-12-08: paying from the chat.* A workspace on a billing hold (ADR 0079) gets a fourth view, `plan`,
   which core mints by itself and the right hand never asks for (`send_view_link` offers only the other three).
@@ -390,7 +401,7 @@ socket); web `pages/view/*` at `/v`; the trackpad and its camera in `packages/cl
   (`POST /api/app/view/billing-link`), whose `return` is `/v`. The billing service's own page takes the plan and
   Checkout, then sends the person back to `/v?paid=1` in the same tab, whose session says the payment arrived and asks
   `GET /api/app/view/plan` every 2 seconds until the hold lifts. It opens only for someone who may pay
-  (`manage_billing`), stays usable 30 minutes, answers `billing.off` on a server with no billing service and
+  (`manage_billing`), once, within 10 minutes, like every kind outside `VIEW_LINK_MS`, stays usable 30 minutes, answers `billing.off` on a server with no billing service and
   `billing.not_held` once the plan started. A self-hosted server never writes a billing hold, so it never mints one.
   - The kept message's card (`plan_hold`, from a surface turn) is a delivery with `planHold: true`, its `text` in the
     person's language: "choose a plan" for who may pay, "an owner or admin" for anyone else. It carries the plan view

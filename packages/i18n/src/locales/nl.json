@@ -2710,11 +2710,11 @@
         "board": "Taken",
         "plan": "Abonnement voor {{org}}"
       },
-      "closes": "Sluit om {{time}}",
+      "closes": "Werkt tot {{when}}",
       "opening": "Pagina wordt geopend",
       "gone": {
         "title": "Deze link is verlopen",
-        "lead": "Een link opent één keer, binnen 10 minuten. Vraag in de chat om een nieuwe."
+        "lead": "Links naar taken werken 2 dagen, links naar een scherm 10 minuten. Vraag in de chat om een nieuwe."
       },
       "opened": {
         "title": "Deze link is al geopend",

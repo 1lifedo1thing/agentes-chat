@@ -2705,11 +2705,11 @@
         "board": "Görevler",
         "plan": "{{org}} için plan"
       },
-      "closes": "{{time}} saatinde kapanır",
+      "closes": "{{when}} saatine kadar çalışır",
       "opening": "Sayfa açılıyor",
       "gone": {
         "title": "Bu bağlantının süresi doldu",
-        "lead": "Bir bağlantı 10 dakika içinde, bir kez açılır. Sohbette yenisini isteyin."
+        "lead": "Görev bağlantıları 2 gün, ekran bağlantıları 10 dakika çalışır. Sohbette yenisini isteyin."
       },
       "opened": {
         "title": "Bu bağlantı zaten açıldı",

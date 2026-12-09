@@ -127,7 +127,7 @@ export interface SurfaceDeliveryView {
   question: SurfaceQuestion | null;
   /**
    * Links to pages of ours the right hand asked to send with this reply (`send_view_link`): each opens one view for
-   * the linked person, once, with no sign-in. Minted as the delivery is listed.
+   * the linked person, with no sign-in. Minted as the delivery is listed.
    */
   views: SurfaceViewLink[];
   /**

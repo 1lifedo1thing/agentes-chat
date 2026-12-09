@@ -2713,11 +2713,11 @@
         "board": "Aufgaben",
         "plan": "Plan für {{org}}"
       },
-      "closes": "Schließt um {{time}}",
+      "closes": "Funktioniert bis {{when}}",
       "opening": "Seite wird geöffnet",
       "gone": {
         "title": "Dieser Link ist abgelaufen",
-        "lead": "Ein Link öffnet sich einmal, innerhalb von 10 Minuten. Bitte im Chat um einen neuen."
+        "lead": "Links zu Aufgaben funktionieren 2 Tage, Links zu einem Bildschirm 10 Minuten. Bitte im Chat um einen neuen."
       },
       "opened": {
         "title": "Dieser Link wurde schon geöffnet",

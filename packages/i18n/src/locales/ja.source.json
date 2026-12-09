@@ -6713,7 +6713,7 @@
     "value": "Plan for {{org}}"
   },
   "surface.view.closes": {
-    "value": "Closes at {{time}}"
+    "value": "Works until {{when}}"
   },
   "surface.view.opening": {
     "value": "Opening the page"
@@ -6722,7 +6722,7 @@
     "value": "This link ran out"
   },
   "surface.view.gone.lead": {
-    "value": "A link opens once, within 10 minutes. Ask for a new one in the chat."
+    "value": "Links to tasks work for 2 days, and links to a screen for 10 minutes. Ask for a new one in the chat."
   },
   "surface.view.opened.title": {
     "value": "This link was already opened"
@@ -6734,7 +6734,7 @@
     "value": "This page closed"
   },
   "surface.view.closed.lead": {
-    "value": "Ask for a new link in {{surface}}."
+    "value": "Ask for a new one in {{surface}}."
   },
   "surface.view.failed.title": {
     "value": "This page didn't load"

@@ -2614,11 +2614,11 @@
         "board": "Tugas",
         "plan": "Paket untuk {{org}}"
       },
-      "closes": "Ditutup pukul {{time}}",
+      "closes": "Berlaku sampai {{when}}",
       "opening": "Membuka halaman",
       "gone": {
         "title": "Tautan ini sudah kedaluwarsa",
-        "lead": "Tautan hanya bisa dibuka sekali, dalam 10 menit. Minta yang baru di chat."
+        "lead": "Tautan ke tugas berlaku 2 hari, dan tautan ke layar 10 menit. Minta yang baru di chat."
       },
       "opened": {
         "title": "Tautan ini sudah pernah dibuka",

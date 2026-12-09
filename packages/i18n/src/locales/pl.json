@@ -2891,11 +2891,11 @@
         "board": "Zadania",
         "plan": "Plan dla {{org}}"
       },
-      "closes": "Zamknie się o {{time}}",
+      "closes": "Działa do: {{when}}",
       "opening": "Otwieranie strony",
       "gone": {
         "title": "Ten link wygasł",
-        "lead": "Link otwiera się raz, w ciągu 10 minut. Poproś o nowy na czacie."
+        "lead": "Linki do zadań działają 2 dni, a linki do ekranu 10 minut. Poproś o nowy na czacie."
       },
       "opened": {
         "title": "Ten link został już otwarty",

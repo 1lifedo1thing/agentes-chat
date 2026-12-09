@@ -407,7 +407,7 @@ const Delivery = z
     // Views (ADR 0187 §12): links to pages of core's own, sent with a reply.
     views: z.array(View).optional().openapi({
       description:
-        "Only on a reply the right hand sent a page with, or on a `planHold` card (only with `plans=true`). Show each as a link button of your chat app under `text` (`title` as its label), or as a line with `title` and `url` where it has none. A link opens once, within 10 minutes of this listing, and only for this person: send it to nobody else, and never keep it. A delivery listed again carries new links. Absent: none.",
+        "Only on a reply the right hand sent a page with, or on a `planHold` card (only with `plans=true`). Show each as a link button of your chat app under `text` (`title` as its label), or as a line with `title` and `url` where it has none. A link to a board or a task opens as often as needed for 48 hours from this listing; any other (a screen, a plan) once, within 10 minutes. Each opens as this person for whoever has it: send it to nobody else, and never keep it. A delivery listed again carries new links. Absent: none.",
     }),
     planHold: z.boolean().openapi({
       description:
