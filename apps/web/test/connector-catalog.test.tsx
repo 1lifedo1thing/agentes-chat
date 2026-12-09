@@ -752,8 +752,8 @@ describe("the connect flow: conectar → conectado; Ajustar → o que faz → qu
       "Ler e escrever",
       "Ler e escrever",
     ]);
-    // Sensitive actions still ask, and the dialog says so.
-    expect(flow().textContent).toContain("1 ação sempre pede aprovação no chat.");
+    // Sensitive actions and the judge's guesses ask (ADR 0016 addendum of 2026-12-09), and the dialog says so.
+    expect(flow().textContent).toContain("2 ações sempre pedem aprovação no chat.");
     await click(within(flow()).getByRole("button", { name: "Liberar" }));
     await settle(8);
     expect(state.calls.filter((c) => c.method === "access.set")).toEqual([]);
@@ -1333,7 +1333,8 @@ describe("the confirmation that ends connecting", () => {
     await click(within(flow()).getByRole("button", { name: "Conectar" }));
     await settle(4);
     expect(screen().getByRole("dialog", { name: `${long} conectado` })).toBe(flow());
-    expect(buttons()).toEqual(["Ajustar", "Continuar"]);
+    // Its tools came in working: nothing left to go on to.
+    expect(buttons()).toEqual(["Ajustar", "Pronto"]);
   });
 
   test("the sentence in both languages: one action, many, none", () => {
