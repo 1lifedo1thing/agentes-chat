@@ -43,7 +43,7 @@
    the column's section it is in ("Members 6", 600): the same 13 and gray, at 400. */
 .members-side__head.ac-grouphead {
   padding: 0 var(--space-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 400;
 }
 .members-side__head .ac-grouphead__count {

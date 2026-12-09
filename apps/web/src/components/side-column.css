@@ -19,13 +19,13 @@
   min-width: 0;
 }
 .side-col__head > .side-col__title {
-  font-size: 16px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 22px;
   letter-spacing: -0.005em;
 }
 /* The ×'s glyph on the margin, as a section's chevron and its action end on it: its square's air goes past it. */
-.side-col__head > .ac-close {
+.side-col__head > .side-col__close {
   flex: none;
   margin-inline-end: calc((var(--space-4) - var(--control-h-sm)) / 2);
 }
@@ -70,7 +70,7 @@
   gap: var(--space-1);
   padding: var(--space-2) var(--space-4);
   background: var(--pane);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 20px;
 }
 /* The toggle is the kit's ghost button laid out as the header's words: their size, weight and wrap, no box of its own,
@@ -182,7 +182,7 @@ html:not([data-pointer]) .side-sec__all:focus-visible {
 }
 .side-sec__empty {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 18px;
   color: var(--muted);
 }
@@ -263,7 +263,7 @@ html:not([data-pointer]) .side-row--press:focus-visible {
 }
 .side-row__time {
   flex: none;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 18px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
@@ -272,9 +272,15 @@ html:not([data-pointer]) .side-row--press:focus-visible {
 /* What is said about it wraps whole (a routine's schedule), never cut. */
 .side-row__sub {
   overflow-wrap: anywhere;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 18px;
   color: var(--muted);
+}
+/* A file's line under its name is who changed it: a name keeps its one line, as the title does, so the words beside
+   the file never stand three lines tall in a column squeezed narrow (one letter a line). */
+.side-row__sub--name {
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 /*

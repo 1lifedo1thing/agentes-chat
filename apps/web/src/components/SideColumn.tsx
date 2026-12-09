@@ -28,7 +28,7 @@ export function SideHead({ onClose }: { onClose?: (() => void) | undefined }) {
   return (
     <header className="channel__header side-col__head">
       <h2 className="channel__title side-col__title">{t("sideColumn.title")}</h2>
-      {onClose && <CloseButton onClick={onClose} />}
+      {onClose && <CloseButton className="side-col__close" onClick={onClose} />}
     </header>
   );
 }
@@ -213,7 +213,7 @@ function FileLine({ file: a }: { file: Artifact }) {
               {relativeTime(t, i18n.language, a.updatedAt, new Date(now))}
             </time>
           </span>
-          <span className="side-row__sub">{who}</span>
+          <span className="side-row__sub side-row__sub--name">{who}</span>
         </span>
       </Button>
     </li>
