@@ -14,7 +14,15 @@ import {
   panelFrames,
 } from "../../src/features/chat/attach/geometry";
 import { menuRows, opensInPanel } from "../../src/features/chat/attach/menu";
-import { fitWithin, isLibraryUri, jpegName, LIBRARY_MAX_SIDE } from "../../src/features/chat/attach/photo-file";
+import { isLibraryUri, UPLOAD_TYPE, uploadFormat, uploadName } from "../../src/features/chat/attach/photo-file";
+import {
+  type Access,
+  accessOf,
+  answerOf,
+  cameraRoute,
+  libraryStatus,
+  photosRoute,
+} from "../../src/features/chat/attach/routes";
 
 // A 402×874 phone (iPhone 17): status bar 62, home indicator 34, screen corners 62.
 const PHONE = { screen: { w: 402, h: 874 }, insets: { top: 62, bottom: 34 }, displayRadius: 62 };
@@ -144,20 +152,80 @@ describe("the menu", () => {
 });
 
 describe("a library photo as a file", () => {
-  test("waits as the library's address and goes up as a JPEG under its own name", () => {
+  test("waits as the library's address", () => {
     expect(isLibraryUri("ph://26687849-33F9-4402-8EC0-A622CD011D70/L0/001")).toBe(true);
     expect(isLibraryUri("file:///var/mobile/photo.jpg")).toBe(false);
-    expect(jpegName("IMG_0001.HEIC")).toBe("IMG_0001.jpg");
-    expect(jpegName("beach.day.png")).toBe("beach.day.jpg");
-    expect(jpegName("README")).toBe("README.jpg");
-    expect(jpegName(null)).toBe("photo.jpg");
-    expect(jpegName("  ")).toBe("photo.jpg");
   });
 
-  test("made smaller only past the longest side it goes up at", () => {
-    expect(fitWithin(8064, 6048, LIBRARY_MAX_SIDE)).toEqual({ width: LIBRARY_MAX_SIDE });
-    expect(fitWithin(6048, 8064, LIBRARY_MAX_SIDE)).toEqual({ height: LIBRARY_MAX_SIDE });
-    expect(fitWithin(4032, 3024, LIBRARY_MAX_SIDE)).toBeNull();
-    expect(fitWithin(undefined, 3024, LIBRARY_MAX_SIDE)).toBeNull();
+  test("goes up as a JPEG, but a GIF keeps its frames and a PNG its transparency", () => {
+    expect(uploadFormat("file:///var/mobile/Media/IMG_0001.HEIC")).toBe("jpeg");
+    expect(uploadFormat("file:///tmp/FullSizeRender.jpg?edited=1")).toBe("jpeg");
+    expect(uploadFormat("file:///var/mobile/Media/IMG_0002.GIF")).toBe("gif");
+    expect(uploadFormat("Screenshot 2026-12-09.png")).toBe("png");
+    expect(uploadFormat("README")).toBe("jpeg");
+    expect(uploadFormat(null)).toBe("jpeg");
+    expect(UPLOAD_TYPE.gif).toBe("image/gif");
+  });
+
+  test("under its own name, with the extension of what it goes up as", () => {
+    expect(uploadName("IMG_0001.HEIC", "jpeg")).toBe("IMG_0001.jpg");
+    expect(uploadName("beach.day.png", "png")).toBe("beach.day.png");
+    expect(uploadName("party.GIF", "gif")).toBe("party.gif");
+    expect(uploadName("README", "jpeg")).toBe("README.jpg");
+    expect(uploadName(null, "jpeg")).toBe("photo.jpg");
+    expect(uploadName("  ", "png")).toBe("photo.png");
+  });
+});
+
+const access = (granted: boolean, canAskAgain = true, accessPrivileges?: Access["accessPrivileges"]): Access => ({
+  granted,
+  canAskAgain,
+  ...(accessPrivileges ? { accessPrivileges } : {}),
+});
+
+describe("where Photos and Camera go from the menu", () => {
+  test("the library: read only once access was given, limited access to none is empty", () => {
+    expect(libraryStatus(null, null)).toBe("unknown");
+    expect(libraryStatus(access(false), null)).toBe("ask");
+    expect(libraryStatus(access(false, false), null)).toBe("off");
+    expect(libraryStatus(access(true, true, "all"), null)).toBe("loading");
+    expect(libraryStatus(access(true, true, "all"), 0)).toBe("empty");
+    expect(libraryStatus(access(true, true, "limited"), 0)).toBe("empty");
+    expect(libraryStatus(access(true, true, "limited"), 3)).toBe("ready");
+    expect(libraryStatus(access(false, true, "limited"), 3)).toBe("ready");
+  });
+
+  test("Photos grows into the grid only with photos to show, and never asks while the panel is up", () => {
+    expect(photosRoute("ready", 10)).toBe("sheet");
+    expect(photosRoute("ask", 10)).toBe("ask");
+    expect(photosRoute("off", 10)).toBe("fallback");
+    expect(photosRoute("empty", 10)).toBe("fallback");
+    expect(photosRoute("loading", 10)).toBe("wait");
+    expect(photosRoute("unknown", 10)).toBe("wait");
+    expect(photosRoute("ready", 0)).toBe("full");
+  });
+
+  test("Camera grows into the camera only once access is given", () => {
+    expect(cameraRoute(access(true), 10)).toBe("sheet");
+    expect(cameraRoute(access(false), 10)).toBe("ask");
+    expect(cameraRoute(access(false, false), 10)).toBe("fallback");
+    expect(cameraRoute(null, 10)).toBe("wait");
+    expect(cameraRoute(access(true), 0)).toBe("full");
+  });
+
+  test("only full access opens the panel again: limited may still show the system's list of photos", () => {
+    expect(answerOf(access(true, true, "all"))).toBe("all");
+    expect(answerOf(access(true))).toBe("all");
+    expect(answerOf(access(true, true, "limited"))).toBe("limited");
+    expect(answerOf(access(false, false, "none"))).toBe("denied");
+  });
+
+  test("reads the system's answer, its photo access included", () => {
+    expect(accessOf(null)).toBeNull();
+    expect(accessOf({ granted: true, canAskAgain: true, accessPrivileges: "limited" })).toEqual(
+      access(true, true, "limited"),
+    );
+    expect(accessOf({ granted: true, canAskAgain: true, accessPrivileges: "other" })).toEqual(access(true));
+    expect(accessOf({ granted: false, canAskAgain: false })).toEqual(access(false, false));
   });
 });

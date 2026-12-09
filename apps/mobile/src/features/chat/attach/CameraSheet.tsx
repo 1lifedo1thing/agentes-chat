@@ -1,7 +1,7 @@
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { CameraView } from "expo-camera";
 import { type ReactNode, type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Linking, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Animated, {
   Extrapolation,
   interpolate,
@@ -11,8 +11,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
-import { Button, Icon, PressScale, Text, useTheme } from "@/ui";
-import { CHROME_MAX_SCALE } from "@/ui/type-scale";
+import { Icon, PressScale, useTheme } from "@/ui";
 import { PANEL } from "./geometry";
 import { GlassButton, PanelGlass } from "./PanelGlass";
 import { CROSSFADE_MS, PANEL_OUT, PANEL_SPRING } from "./useAttachPanel";
@@ -36,15 +35,15 @@ export interface CameraHandle {
 const QUALITY = 0.8;
 
 /**
- * The camera in the panel, at the sheet's full size: access is asked for once it shows (`asking`); turned off, it
- * says so with the way to Settings. The preview is cut on the frame its picture's copy starts flying (`lifted`).
+ * The camera in the panel, at the sheet's full size, shown only once access is given (`cameraRoute`: the panel never
+ * asks while it is up). The preview is cut on the frame its picture's copy starts flying (`lifted`).
  */
 export function CameraPane({
   ref,
   width,
   height,
-  bottom,
-  asking,
+  allowed,
+  running,
   facing,
   flash,
   lifted,
@@ -52,23 +51,16 @@ export function CameraPane({
   ref: Ref<CameraHandle>;
   width: number;
   height: number;
-  /** Room for the controls over the sheet's bottom edge. */
-  bottom: number;
-  asking: boolean;
+  allowed: boolean;
+  /** The session runs while the camera shows; it stops while the menu shows in its place. */
+  running: boolean;
   facing: Facing;
   flash: Flash;
   lifted: boolean;
 }) {
-  const { t } = useTranslation();
   const { colors } = useTheme();
-  const [permission, request] = useCameraPermissions();
   const camera = useRef<CameraView>(null);
   const ready = useRef(false);
-  const granted = Boolean(permission?.granted);
-  const canAsk = permission?.canAskAgain !== false;
-  useEffect(() => {
-    if (asking && permission && !granted && canAsk) void request();
-  }, [asking, permission, granted, canAsk, request]);
   useImperativeHandle(
     ref,
     () => ({
@@ -85,23 +77,7 @@ export function CameraPane({
     }),
     [],
   );
-  if (!granted)
-    return (
-      <View style={[styles.note, { width, height, paddingBottom: bottom }]}>
-        {permission && !canAsk ? (
-          <>
-            <Text variant="callout" tone="muted" style={styles.noteText} maxFontSizeMultiplier={CHROME_MAX_SCALE}>
-              {t("mobile.plus.noCamera")}
-            </Text>
-            <Button
-              variant="secondary"
-              label={t("mobile.common.openSettings")}
-              onPress={() => void Linking.openSettings()}
-            />
-          </>
-        ) : null}
-      </View>
-    );
+  if (!allowed) return <View style={{ width, height }} />;
   return (
     <View style={[styles.preview, { width, height }]}>
       <CameraView
@@ -109,8 +85,7 @@ export function CameraPane({
         facing={facing}
         flash={flash}
         mirror={facing === "front"}
-        // The session stops while the menu shows in its place, and starts again as the camera comes back.
-        active={asking}
+        active={running}
         animateShutter={false}
         onCameraReady={() => {
           ready.current = true;
@@ -268,8 +243,6 @@ function CameraOption({
 }
 
 const styles = StyleSheet.create({
-  note: { alignItems: "center", justifyContent: "center", paddingHorizontal: 32, gap: 16 },
-  noteText: { textAlign: "center" },
   preview: { overflow: "hidden" },
   lifted: { opacity: 0 },
   shutterSlot: {

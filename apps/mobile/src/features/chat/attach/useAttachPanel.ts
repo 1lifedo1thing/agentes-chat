@@ -1,3 +1,4 @@
+import { useIsFocused } from "expo-router";
 import { type ComponentRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useWindowDimensions, type View } from "react-native";
 import { KeyboardController } from "react-native-keyboard-controller";
@@ -15,8 +16,10 @@ import { scheduleOnRN } from "react-native-worklets";
 import { COMPOSER_FIELD, type PlusAnchor } from "@/ui/Composer";
 import { displayCornerRadius } from "@/ui/display-corner";
 import { motion, useTheme } from "@/ui/theme";
+import { whenActive } from "./ask";
 import { type AttachLanding, circleAt, type Flight, type Frame, type PanelFrames, panelFrames } from "./geometry";
 import { type MenuOffer, type MenuRow, menuRows } from "./menu";
+import type { AccessAnswer } from "./routes";
 
 export type PanelMode = "closed" | "menu" | "photos" | "camera";
 /** What the menu grows into. Kept apart from `mode`: it outlives it while the sheet fades on its way back to the menu. */
@@ -122,6 +125,11 @@ export interface AttachPanel {
   /** Back into the "+"; `then` once it is gone (a pick that isn't the panel's own: the files, a reminder…). */
   dismiss: (then?: () => void) => void;
   showSheet: (sheet: PanelSheet) => void;
+  /**
+   * Back into the "+", then the system's question (`request`): the panel never asks while it is up (`routes`). Given
+   * in full, the panel grows again straight into the sheet; refused, the keyboard comes back if it was up.
+   */
+  askFor: (sheet: PanelSheet, request: () => Promise<AccessAnswer>) => void;
   backToMenu: () => void;
   /** The photos picked fly to their thumbnails while the panel goes back into the "+". */
   leaveWith: (flights: Flight[]) => void;
@@ -157,6 +165,11 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
   const launching = useRef(false);
   const keyboardWasUp = useRef(false);
   const afterClose = useRef<(() => void) | null>(null);
+  const lastOffer = useRef<MenuOffer>({ paste: false, media: false });
+  const alive = useRef(true);
+  const focused = useIsFocused();
+  const focusedRef = useRef(focused);
+  focusedRef.current = focused;
   const { plusAnchor, targets } = link;
   const plusOut = plusAnchor.out;
 
@@ -168,16 +181,17 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
   const attach = useSharedValue(0);
 
   // Gone with the conversation mid-way: nothing is left hidden in the field, and the "+" has its glyph back.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
       if (lead.current !== null) clearTimeout(lead.current);
       if (handoff.current !== null) clearTimeout(handoff.current);
       if (copyWait.current !== null) clearTimeout(copyWait.current);
       link.setFlying(NONE);
       plusOut.set(0);
-    },
-    [link, plusOut],
-  );
+    };
+  }, [link, plusOut]);
 
   // With reduced motion the panel takes each shape at once and only its contents fade.
   const move = useCallback(
@@ -230,8 +244,9 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
     );
   }, [blur, reducedMotion]);
 
+  /** Out of the "+": into its menu, or straight into a sheet (`into`, access just given) with what the menu had. */
   const openPanel = useCallback(
-    (offer: MenuOffer) => {
+    (offer: MenuOffer, into?: PanelSheet, keyboard?: boolean) => {
       const plus = plusAnchor.ref.current;
       if (modeRef.current !== "closed" || lead.current !== null || !plus) return;
       plus.measureInWindow((x, y, w, h) => {
@@ -247,19 +262,20 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
             displayRadius: displayCornerRadius("ios", screen.width, screen.height, insets.bottom),
           }),
         );
-        setSheet("photos");
-        keyboardWasUp.current = KeyboardController.isVisible();
+        setSheet(into ?? "photos");
+        lastOffer.current = offer;
+        keyboardWasUp.current = keyboard ?? KeyboardController.isVisible();
         afterClose.current = null;
         plusOut.set(reducedMotion ? 1 : withSpring(1, PANEL_SPRING));
         morph.set(0);
         sheetShown.set(0);
-        menuShown.set(1);
+        menuShown.set(into ? 0 : 1);
         blur.set(reducedMotion ? 0 : 1);
         // The panel starts as the circle the glyph just left: mounted a beat later, never over the glyph leaving.
         lead.current = setTimeout(() => {
           lead.current = null;
           opening.current = true;
-          setMode("menu");
+          setMode(into ?? "menu");
         }, PLUS_LEAD_MS);
       });
     },
@@ -274,13 +290,16 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
   }, [link, openPanel]);
 
   // The panel is laid out: it grows out of the circle. A spring rather than a curve: it holds the circle small long
-  // enough to be seen as the circle.
+  // enough to be seen as the circle. Straight into a sheet, it is one growth, from the circle to the sheet.
   useLayoutEffect(() => {
-    if (mode !== "menu" || !opening.current) return;
+    if (mode === "closed" || !opening.current) return;
     opening.current = false;
     open.set(move(1, PANEL_SPRING));
     blur.set(withTiming(0, { duration: BLUR_MS, easing: EASE_FADE }));
-  }, [blur, mode, move, open]);
+    if (mode === "menu") return;
+    morph.set(move(1, PANEL_SPRING));
+    sheetShown.set(fade(1));
+  }, [blur, mode, morph, move, open, sheetShown]);
 
   const dismiss = useCallback(
     (then?: () => void) => {
@@ -335,6 +354,27 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
       sheetShown.set(fade(1));
     },
     [menuShown, morph, move, pulseBlur, sheetShown],
+  );
+
+  const askFor = useCallback(
+    (into: PanelSheet, request: () => Promise<AccessAnswer>) => {
+      dismiss(() => {
+        const keyboard = keyboardWasUp.current;
+        const offer = lastOffer.current;
+        // Gone with the window over it, the keyboard left the field focused: let go of it, so the question and what
+        // the system shows after it have the screen, and a tap on the field brings the keyboard back as always.
+        if (keyboard) void KeyboardController.dismiss();
+        void (async () => {
+          const answer = await request().catch((): AccessAnswer => "denied");
+          if (!alive.current || !focusedRef.current) return;
+          if (answer === "all") {
+            await whenActive();
+            if (alive.current && focusedRef.current && modeRef.current === "closed") openPanel(offer, into, keyboard);
+          } else if (answer === "denied" && keyboard) KeyboardController.setFocusTo("current");
+        })();
+      });
+    },
+    [dismiss, openPanel],
   );
 
   const backToMenu = useCallback(() => {
@@ -419,6 +459,7 @@ export function useAttachPanel(link: AttachLink): AttachPanel {
     targets,
     dismiss,
     showSheet,
+    askFor,
     backToMenu,
     leaveWith,
   };

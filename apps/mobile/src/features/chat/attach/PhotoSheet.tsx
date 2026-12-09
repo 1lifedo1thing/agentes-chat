@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { AssetField, MediaType, Query, usePermissions } from "expo-media-library";
 import { memo, type RefObject, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FlatList, Linking, Pressable, StyleSheet, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   type SharedValue,
   useAnimatedStyle,
@@ -10,10 +10,11 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
-import { Button, Icon, PressScale, Text, useTheme } from "@/ui";
+import { Icon, PressScale, Text, useTheme } from "@/ui";
 import { CHROME_MAX_SCALE } from "@/ui/type-scale";
 import { GRID, PANEL } from "./geometry";
 import { GlassButton, PanelGlass } from "./PanelGlass";
+import { accessOf, type LibraryStatus, libraryStatus, readable } from "./routes";
 import { CROSSFADE_MS, PANEL_OUT } from "./useAttachPanel";
 
 /** The newest photos the grid shows; "All photos" opens the whole library (and videos) in the system's picker. */
@@ -27,29 +28,24 @@ export interface LibraryPhoto {
   height: number | null;
 }
 
-export type LibraryState = "loading" | "off" | "empty" | "ready";
+export interface PhotoLibrary {
+  /** Newest first; empty until read. */
+  photos: LibraryPhoto[];
+  status: LibraryStatus;
+}
 
 /**
- * The library's newest photos, read as soon as the panel opens when access was given before (so the grid is ready
- * when Photos is tapped); access is asked for only once the grid shows (`asking`). Limited access shows the photos
+ * The library's newest photos, read as the panel opens (so the grid is ready when Photos is tapped) when access was
+ * given before. It never asks: the panel goes back into the "+" for that (`routes`). Limited access reads the photos
  * the person chose.
  */
-export function usePhotoLibrary(asking: boolean): { photos: LibraryPhoto[]; state: LibraryState } {
-  const [permission, request] = usePermissions({ granularPermissions: ["photo"] });
-  const [photos, setPhotos] = useState<LibraryPhoto[]>([]);
-  const [state, setState] = useState<LibraryState>("loading");
-  const limited = (permission as { accessPrivileges?: string } | null)?.accessPrivileges === "limited";
-  const readable = Boolean(permission?.granted) || limited;
-  const canAsk = permission?.canAskAgain !== false;
+export function usePhotoLibrary(): PhotoLibrary {
+  const [permission] = usePermissions({ granularPermissions: ["photo"] });
+  const [photos, setPhotos] = useState<LibraryPhoto[] | null>(null);
+  const access = accessOf(permission);
+  const canRead = access !== null && readable(access);
   useEffect(() => {
-    if (asking && permission && !readable && canAsk) void request();
-  }, [asking, permission, readable, canAsk, request]);
-  useEffect(() => {
-    if (!permission) return;
-    if (!readable) {
-      if (!canAsk) setState("off");
-      return;
-    }
+    if (!canRead) return;
     let live = true;
     new Query()
       .eq(AssetField.MEDIA_TYPE, MediaType.IMAGE)
@@ -57,18 +53,17 @@ export function usePhotoLibrary(asking: boolean): { photos: LibraryPhoto[]; stat
       .limit(PAGE)
       .exeForMetadata()
       .then((list) => {
-        if (!live) return;
-        setPhotos(list.map((a) => ({ id: a.id, filename: a.filename, width: a.width, height: a.height })));
-        setState(list.length > 0 ? "ready" : "empty");
+        if (live) setPhotos(list.map((a) => ({ id: a.id, filename: a.filename, width: a.width, height: a.height })));
       })
+      // Unreadable after all: the "+"'s own picker takes over (`empty`).
       .catch(() => {
-        if (live) setState("off");
+        if (live) setPhotos([]);
       });
     return () => {
       live = false;
     };
-  }, [permission, readable, canAsk]);
-  return { photos, state };
+  }, [canRead]);
+  return { photos: photos ?? [], status: libraryStatus(access, photos === null ? null : photos.length) };
 }
 
 /**
@@ -93,7 +88,7 @@ export function PhotoGrid({
   columns: number;
   /** Room under the last row for the controls over the sheet. */
   bottom: number;
-  library: { photos: LibraryPhoto[]; state: LibraryState };
+  library: PhotoLibrary;
   selected: string[];
   lifted: ReadonlySet<string>;
   /** How far the grid is scrolled, read when the picked photos leave their cells. */
@@ -102,20 +97,14 @@ export function PhotoGrid({
 }) {
   const { t } = useTranslation();
   const slot = width / columns;
-  if (library.state !== "ready")
+  // The panel grows into the grid only with photos to show (`photosRoute`); this is for the library changing under it.
+  if (library.status !== "ready")
     return (
       <View style={[styles.note, { width, height, paddingBottom: bottom }]}>
-        {library.state === "loading" ? null : (
+        {library.status === "off" || library.status === "empty" ? (
           <Text variant="callout" tone="muted" style={styles.noteText} maxFontSizeMultiplier={CHROME_MAX_SCALE}>
-            {library.state === "off" ? t("mobile.plus.noPhotos") : t("mobile.plus.photosEmpty")}
+            {library.status === "off" ? t("mobile.plus.noPhotos") : t("mobile.plus.photosEmpty")}
           </Text>
-        )}
-        {library.state === "off" ? (
-          <Button
-            variant="secondary"
-            label={t("mobile.common.openSettings")}
-            onPress={() => void Linking.openSettings()}
-          />
         ) : null}
       </View>
     );
@@ -280,7 +269,8 @@ function ConfirmPill({
   const size = useAnimatedStyle(() => (width.get() > 0 ? { width: width.get() } : {}));
   const plain = useAnimatedStyle(() => ({ opacity: (1 - ink.get()) * shown.get() }));
   const inked = useAnimatedStyle(() => ({ opacity: ink.get() * shown.get() }));
-  const fill = useAnimatedStyle(() => ({ opacity: ink.get() }));
+  // The ink goes with the words: left behind, it would stay over the field while the panel goes.
+  const fill = useAnimatedStyle(() => ({ opacity: ink.get() * shown.get() }));
   return (
     <View pointerEvents="box-none" style={styles.pillSlot}>
       <Text

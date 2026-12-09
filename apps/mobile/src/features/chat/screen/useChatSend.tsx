@@ -800,6 +800,11 @@ export function useChatSend({
         return;
     }
     await new Promise<void>((done) => sheet.close(done));
+    // The message takes no more files: said before the camera or a picker opens, not after a choice made for nothing.
+    if (pending.length >= MAX_PENDING) {
+      toast({ title: t("mobile.chat.attach.tooMany", { count: MAX_PENDING }), icon: "file" });
+      return;
+    }
     switch (pick) {
       case "camera": {
         const perm = await ImagePicker.requestCameraPermissionsAsync();

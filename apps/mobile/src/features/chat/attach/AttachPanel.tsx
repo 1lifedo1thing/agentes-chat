@@ -1,4 +1,5 @@
 import { BlurView } from "expo-blur";
+import { useCameraPermissions } from "expo-camera";
 import { File } from "expo-file-system";
 import { Image } from "expo-image";
 import { useIsFocused } from "expo-router";
@@ -7,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { OverKeyboardView } from "react-native-keyboard-controller";
 import Animated, {
+  type DerivedValue,
   Extrapolation,
   interpolate,
   type SharedValue,
@@ -18,6 +20,7 @@ import { CHROME_MAX_SCALE } from "@/ui/type-scale";
 import { MAX_PENDING, type PendingFile } from "../AttachmentStrip";
 import { TILE_H, TILE_RADIUS, tileWidth } from "../attachment-size";
 import type { PlusPick } from "../sheets";
+import { askCamera, askPhotos } from "./ask";
 import { CameraBar, type CameraHandle, CameraPane, type Facing, type Flash } from "./CameraSheet";
 import {
   barInset,
@@ -36,10 +39,22 @@ import { readyToUpload } from "./library-photo";
 import { type MenuRow, opensInPanel } from "./menu";
 import { PanelGlass } from "./PanelGlass";
 import { type LibraryPhoto, PhotoBar, PhotoGrid, usePhotoLibrary } from "./PhotoSheet";
-import { jpegName } from "./photo-file";
-import { type AttachLink, PANEL_OUT, type AttachPanel as PanelState, useAttachPanel } from "./useAttachPanel";
+import { UPLOAD_TYPE, uploadFormat, uploadName } from "./photo-file";
+import { accessOf, cameraRoute, type PanelRoute, photosRoute } from "./routes";
+import {
+  type AttachLink,
+  PANEL_OUT,
+  type PanelSheet,
+  type AttachPanel as PanelState,
+  useAttachPanel,
+} from "./useAttachPanel";
 
 const NOTHING_LIFTED: ReadonlySet<string> = new Set();
+/**
+ * The longest a pick waits for the panel to have read its access (it reads it as it opens, in a few hundredths of a
+ * second): past it, the "+"'s own way takes over rather than the tap doing nothing.
+ */
+const WAIT_MS = 1000;
 
 /** A file for the field, before it has an id. */
 export type NewFile = Omit<PendingFile, "id" | "state">;
@@ -102,7 +117,11 @@ function PanelBody({
   const camera = useRef<CameraHandle>(null);
   const capturing = useRef(false);
   const scrollY = useRef(0);
-  const library = usePhotoLibrary(mode === "photos");
+  const library = usePhotoLibrary();
+  const [cameraPermission] = useCameraPermissions();
+  const cameraAccess = accessOf(cameraPermission);
+  const waiting = useRef<PanelSheet | null>(null);
+  const waitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flying = flights.length > 0;
   const sheetActive = mode === sheet && !flying && !closing;
   const columns = gridColumns(frames.sheet.w);
@@ -114,14 +133,72 @@ function PanelBody({
     () => (panel.launched ? new Set(flights.map((f) => f.uri)) : NOTHING_LIFTED),
     [flights, panel.launched],
   );
+  const rect = usePanelRect(panel, frames);
+  const { open, sheetShown } = panel;
+  const sheetFrame = frames.sheet;
+  const openFade = useDerivedValue(() => interpolate(open.get(), [0.12, 0.6], [0, 1], Extrapolation.CLAMP));
+  // The controls' glyphs and ink: with the sheet's contents, and gone before the panel is back to the "+"'s size.
+  const controls = useDerivedValue(() => sheetShown.get() * openFade.get());
+  // The controls ride the panel's bottom edge at its scale: they grow out of the menu with the sheet, and go back into
+  // the "+" with it (a photo added, a dismiss), never left behind over the field.
+  const barLift = inset + PANEL.control;
+  const barTop = sheetFrame.y + sheetFrame.h - barLift;
+  const barRide = useAnimatedStyle(() => {
+    const r = rect.get();
+    const k = r.w / sheetFrame.w;
+    return {
+      transform: [{ translateX: r.x - sheetFrame.x }, { translateY: r.y + r.h - barLift * k - barTop }, { scale: k }],
+    };
+  });
 
-  const pick = (p: PlusPick) => {
-    if (opensInPanel(p)) {
-      panel.showSheet(p);
-      return;
-    }
-    panel.dismiss(() => onPick(p));
+  const routeOf = (into: PanelSheet): PanelRoute =>
+    into === "photos" ? photosRoute(library.status, room) : cameraRoute(cameraAccess, room);
+  const stopWaiting = () => {
+    waiting.current = null;
+    if (waitTimer.current !== null) clearTimeout(waitTimer.current);
+    waitTimer.current = null;
   };
+  const go = (into: PanelSheet, route: PanelRoute) => {
+    switch (route) {
+      case "sheet":
+        panel.showSheet(into);
+        return;
+      case "ask":
+        panel.askFor(into, into === "photos" ? askPhotos : askCamera);
+        return;
+      case "wait":
+        waiting.current = into;
+        waitTimer.current = setTimeout(() => {
+          if (waiting.current !== into) return;
+          stopWaiting();
+          panel.dismiss(() => onPick(into));
+        }, WAIT_MS);
+        return;
+      default:
+        panel.dismiss(() => onPick(into));
+    }
+  };
+  const pick = (p: PlusPick) => {
+    stopWaiting();
+    if (opensInPanel(p)) go(p, routeOf(p));
+    else panel.dismiss(() => onPick(p));
+  };
+  // A pick made before the panel had read its access goes as soon as it has (no dependencies: the answer is read
+  // from this render's library and camera).
+  useEffect(() => {
+    const into = waiting.current;
+    if (!into) return;
+    const route = routeOf(into);
+    if (route === "wait") return;
+    stopWaiting();
+    if (mode === "menu" && !closing) go(into, route);
+  });
+  useEffect(
+    () => () => {
+      if (waitTimer.current !== null) clearTimeout(waitTimer.current);
+    },
+    [],
+  );
   const back = () => {
     setSelected([]);
     panel.backToMenu();
@@ -144,7 +221,7 @@ function PanelBody({
     [room],
   );
 
-  /** Each JPEG starts being made once its photo has landed, so it is ready (or nearly) when the message goes. */
+  /** Each file starts being made once its photo has landed, so it is ready (or nearly) when the message goes. */
   const warmUp = (files: PendingFile[]) =>
     setTimeout(() => {
       for (const f of files) void readyToUpload(f).catch(() => undefined);
@@ -164,12 +241,16 @@ function PanelBody({
     });
     haptics.medium();
     const added = onAdd(
-      chosen.map(({ photo }) => ({
-        uri: photo.id,
-        name: jpegName(photo.filename),
-        type: "image/jpeg",
-        ...(photo.width && photo.height ? { width: photo.width, height: photo.height } : {}),
-      })),
+      chosen.map(({ photo }) => {
+        // What it goes up as is settled from its original at send (`readyToUpload`); its name says so meanwhile.
+        const format = uploadFormat(photo.filename);
+        return {
+          uri: photo.id,
+          name: uploadName(photo.filename, format),
+          type: UPLOAD_TYPE[format],
+          ...(photo.width && photo.height ? { width: photo.width, height: photo.height } : {}),
+        };
+      }),
     );
     const leaving = added.flatMap((file, i): Flight[] => {
       const from = chosen.find((c) => c.photo.id === file.uri);
@@ -245,6 +326,8 @@ function PanelBody({
       <PanelSurface
         panel={panel}
         frames={frames}
+        rect={rect}
+        openFade={openFade}
         interactive={mode === "menu" && !closing ? "menu" : sheetActive ? "sheet" : "none"}
         menu={<PanelMenu rows={panel.rows} width={frames.menu.w} height={frames.menu.h} onPick={pick} />}
         sheet={
@@ -253,8 +336,8 @@ function PanelBody({
               ref={camera}
               width={frames.sheet.w}
               height={frames.sheet.h}
-              bottom={barRoom}
-              asking={mode === "camera"}
+              allowed={Boolean(cameraAccess?.granted)}
+              running={mode === "camera"}
               facing={facing}
               flash={flash}
               lifted={panel.launched}
@@ -274,23 +357,19 @@ function PanelBody({
           )
         }
       />
-      {/* The sheet's controls sit beside the panel, not in it: glass under its animated layers comes out flat. */}
-      <View
+      {/* The sheet's controls sit beside the panel, not in it: glass under its faded layers draws nothing. */}
+      <Animated.View
         pointerEvents={sheetActive ? "box-none" : "none"}
         style={[
           styles.bar,
-          {
-            left: frames.sheet.x,
-            width: frames.sheet.w,
-            top: frames.sheet.y + frames.sheet.h - inset - PANEL.control,
-            paddingHorizontal: inset,
-          },
+          { left: frames.sheet.x, width: frames.sheet.w, top: barTop, paddingHorizontal: inset },
+          barRide,
         ]}
       >
         {sheet === "camera" ? (
           <CameraBar
             on={sheetActive}
-            shown={panel.sheetShown}
+            shown={controls}
             flash={flash}
             onBack={back}
             onShoot={() => void shoot()}
@@ -304,15 +383,9 @@ function PanelBody({
             }}
           />
         ) : (
-          <PhotoBar
-            on={sheetActive}
-            shown={panel.sheetShown}
-            count={selected.length}
-            onBack={back}
-            onConfirm={confirm}
-          />
+          <PhotoBar on={sheetActive} shown={controls} count={selected.length} onBack={back} onConfirm={confirm} />
         )}
-      </View>
+      </Animated.View>
       {/* Over everything, the field included: the last of the way is over the composer. */}
       {flights.map((f) => (
         <FlyingPhoto
@@ -329,29 +402,19 @@ function PanelBody({
   );
 }
 
-/**
- * The one surface: the "+"'s circle, then the menu, then the sheet, never two views handing off, so its corners and
- * its glass stay continuous. What it shows is laid out at its own size and scaled to the panel's width (the grid
- * shrinks into the menu's footprint and the menu blows up out of it). Its own opacity is never animated (it carries
- * the glass): each layer in it fades instead, a beat after it opens so the circle reads as a circle first.
- */
-function PanelSurface({
-  panel,
-  frames,
-  interactive,
-  menu,
-  sheet,
-}: {
-  panel: PanelState;
-  frames: PanelFrames;
-  interactive: "menu" | "sheet" | "none";
-  menu: ReactNode;
-  sheet: ReactNode;
-}) {
-  const { scheme } = useTheme();
-  const { open, morph, menuShown, sheetShown, blur, closing } = panel;
+interface PanelRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  r: number;
+}
+
+/** Where the panel is on the screen, frame by frame: the circle, the menu or the sheet, or on its way between them. */
+function usePanelRect(panel: PanelState, frames: PanelFrames): DerivedValue<PanelRect> {
+  const { open, morph } = panel;
   const { circle, menu: m, sheet: s, radius } = frames;
-  const rect = useDerivedValue(() => {
+  return useDerivedValue(() => {
     const k = morph.get();
     const o = open.get();
     return {
@@ -362,7 +425,35 @@ function PanelSurface({
       r: mix(o, radius.circle, mix(k, radius.menu, radius.sheet)),
     };
   });
-  const openFade = useDerivedValue(() => interpolate(open.get(), [0.12, 0.6], [0, 1], Extrapolation.CLAMP));
+}
+
+/**
+ * The one surface: the "+"'s circle, then the menu, then the sheet, never two views handing off, so its corners and
+ * its glass stay continuous. What it shows is laid out at its own size and scaled to the panel's width (the grid
+ * shrinks into the menu's footprint and the menu blows up out of it). Its own opacity is never animated (it carries
+ * the glass): each layer in it fades instead, a beat after it opens so the circle reads as a circle first.
+ */
+function PanelSurface({
+  panel,
+  frames,
+  rect,
+  openFade,
+  interactive,
+  menu,
+  sheet,
+}: {
+  panel: PanelState;
+  frames: PanelFrames;
+  rect: DerivedValue<PanelRect>;
+  /** Its contents' share of the way out of the circle: the circle reads as the circle first. */
+  openFade: DerivedValue<number>;
+  interactive: "menu" | "sheet" | "none";
+  menu: ReactNode;
+  sheet: ReactNode;
+}) {
+  const { scheme } = useTheme();
+  const { menuShown, sheetShown, blur, closing } = panel;
+  const { menu: m, sheet: s } = frames;
   const frame = useAnimatedStyle(() => {
     const r = rect.get();
     return { left: r.x, top: r.y, width: r.w, height: r.h };
@@ -500,6 +591,7 @@ const styles = StyleSheet.create({
   bar: {
     position: "absolute",
     height: PANEL.control,
+    transformOrigin: "top left",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
