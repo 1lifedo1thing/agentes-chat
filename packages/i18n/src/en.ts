@@ -1365,7 +1365,7 @@ export const en = {
       fileLabel: "Files to import",
       folderLabel: "Folder to import",
       paste: "Or paste a GitHub link or the other app's reply",
-      pastePlaceholder: "https://github.com/… or the reply's JSON",
+      pastePlaceholder: "https://github.com/… or JSON",
       readPasted: "Read",
       privacy: "Read in your browser. Key and login files are never opened.",
       privacyLabel: "Privacy",
@@ -6472,6 +6472,8 @@ export const en = {
     outcomeRefusedByYouCovering: "Refused by you, covering {{for}}",
     outcomeApprovedCoveringYou: "Approved by {{name}}, covering for you",
     outcomeRefusedCoveringYou: "Refused by {{name}}, covering for you",
+    /** Decided through an AI app (`/mcp`): the outcome, then the app's name. */
+    outcomeViaApp: "{{outcome}} through {{app}}",
     refusedByYou: "Refused by you · {{when}}",
     expiresIn: "Expires in {{time}}",
     expired: "Expired",
@@ -6528,6 +6530,8 @@ export const en = {
         send: "Send a message outside",
         draft: "Save a draft",
       },
+      /** A deletion whose call names what goes (a key, a file, a page). */
+      deleteNamed: "Delete {{target}}",
       vault_make_password: "Make a password",
       pg_query: "Query {{target}}",
       request_approval: {
@@ -12542,7 +12546,7 @@ export const en = {
       },
     },
     remove: {
-      title: "Remove the Jev key?",
+      title: "Delete the Jev key?",
       text: "Agents keep working without it.",
     },
   },
@@ -20268,9 +20272,9 @@ export const en = {
       access: "Access",
       write: "Read and send tasks to agents",
       writeHelp: "Sends messages as you and reads the replies.",
-      manage: "Create and edit agents, routines and skills",
+      manage: "Everything you can do",
       manageHelp:
-        "Also creates agents, routines, skills and memories and writes wiki pages for you, with your permissions.",
+        "Also changes agents, routines, channels and settings for you, only where your own permissions allow.",
       read: "Read only",
       readHelp: "Sees agents, channels, wiki pages and replies, without sending anything.",
       can: "Can",
@@ -20278,10 +20282,10 @@ export const en = {
       canSend: "Send messages as you, marked via {{app}}.",
       canRead: "Read the replies and what agents are doing.",
       canManage:
-        "Create and edit agents, routines and skills as you, with a notice of what it creates. Write wiki pages and move them to the trash as you.",
+        "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name.",
       never: "Never",
-      neverApprove: "Approve agents' actions. Approvals stay with people in agentes.chat.",
-      neverSettings: "Change settings, members or permissions.",
+      neverApprove: "Decide an approval you couldn't decide yourself.",
+      neverSettings: "Change anything your own permissions don't allow.",
       neverHidden: "See what you can't see.",
       loopbackWarning:
         "Any program on this computer can receive this access. Continue only if you just started this in Claude Code or another app on this computer.",
@@ -20944,12 +20948,12 @@ export const en = {
     },
     saveKey: "Save key",
     rotate: "Replace the key",
-    rotateTitle: "Replace the key {{label}}",
+    rotateTitle: "Replace {{label}}",
     rotateHelp: "Agents using this key switch to the new one right away.",
     rotated: "Key replaced.",
     revoke: "Revoke",
     remove: "Delete",
-    removeTitle: "Delete the key {{label}}",
+    removeTitle: "Delete {{label}}?",
     removeText:
       "The key is gone for good. If an agent still uses it, the server refuses: change those agents' key first.",
     removeUnused: "The key is gone for good. No agent thinks with it.",
@@ -21017,7 +21021,7 @@ export const en = {
         },
         invalid: "GIPHY didn't accept this key. Copy it again from GIPHY Developers.",
         remove: {
-          title: "Remove the GIPHY key?",
+          title: "Delete the GIPHY key?",
           text: "GIFs leave the picker in every workspace on this server. Stickers stay.",
         },
         jev: "Agents send stickers on their own only with Jev.",

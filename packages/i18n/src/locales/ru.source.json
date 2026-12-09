@@ -3070,7 +3070,7 @@
     "value": "Or paste a GitHub link or the other app's reply"
   },
   "onboarding.import.pastePlaceholder": {
-    "value": "https://github.com/… or the reply's JSON"
+    "value": "https://github.com/… or JSON"
   },
   "onboarding.import.readPasted": {
     "value": "Read"
@@ -14118,6 +14118,9 @@
   "approval.outcomeRefusedCoveringYou": {
     "value": "Refused by {{name}}, covering for you"
   },
+  "approval.outcomeViaApp": {
+    "value": "{{outcome}} through {{app}}"
+  },
   "approval.refusedByYou": {
     "value": "Refused by you · {{when}}"
   },
@@ -14252,6 +14255,9 @@
   },
   "approval.titles.action.draft": {
     "value": "Save a draft"
+  },
+  "approval.titles.deleteNamed": {
+    "value": "Delete {{target}}"
   },
   "approval.titles.vault_make_password": {
     "value": "Make a password"
@@ -28515,7 +28521,7 @@
     "value": "OpenRouter didn't accept this key. Change it in this server's settings (`TYPESAFE_API_KEY`)."
   },
   "jev.remove.title": {
-    "value": "Remove the Jev key?"
+    "value": "Delete the Jev key?"
   },
   "jev.remove.text": {
     "value": "Agents keep working without it."
@@ -46916,10 +46922,10 @@
     "value": "Sends messages as you and reads the replies."
   },
   "apps.consent.manage": {
-    "value": "Create and edit agents, routines and skills"
+    "value": "Everything you can do"
   },
   "apps.consent.manageHelp": {
-    "value": "Also creates agents, routines, skills and memories and writes wiki pages for you, with your permissions."
+    "value": "Also changes agents, routines, channels and settings for you, only where your own permissions allow."
   },
   "apps.consent.read": {
     "value": "Read only"
@@ -46940,16 +46946,16 @@
     "value": "Read the replies and what agents are doing."
   },
   "apps.consent.canManage": {
-    "value": "Create and edit agents, routines and skills as you, with a notice of what it creates. Write wiki pages and move them to the trash as you."
+    "value": "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name."
   },
   "apps.consent.never": {
     "value": "Never"
   },
   "apps.consent.neverApprove": {
-    "value": "Approve agents' actions. Approvals stay with people in agentes.chat."
+    "value": "Decide an approval you couldn't decide yourself."
   },
   "apps.consent.neverSettings": {
-    "value": "Change settings, members or permissions."
+    "value": "Change anything your own permissions don't allow."
   },
   "apps.consent.neverHidden": {
     "value": "See what you can't see."
@@ -48485,7 +48491,7 @@
     "value": "Replace the key"
   },
   "settings.rotateTitle": {
-    "value": "Replace the key {{label}}"
+    "value": "Replace {{label}}"
   },
   "settings.rotateHelp": {
     "value": "Agents using this key switch to the new one right away."
@@ -48500,7 +48506,7 @@
     "value": "Delete"
   },
   "settings.removeTitle": {
-    "value": "Delete the key {{label}}"
+    "value": "Delete {{label}}?"
   },
   "settings.removeText": {
     "value": "The key is gone for good. If an agent still uses it, the server refuses: change those agents' key first."
@@ -48689,7 +48695,7 @@
     "value": "GIPHY didn't accept this key. Copy it again from GIPHY Developers."
   },
   "settings.media.giphy.remove.title": {
-    "value": "Remove the GIPHY key?"
+    "value": "Delete the GIPHY key?"
   },
   "settings.media.giphy.remove.text": {
     "value": "GIFs leave the picker in every workspace on this server. Stickers stay."
