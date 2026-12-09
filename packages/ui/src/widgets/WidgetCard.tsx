@@ -9,6 +9,7 @@ import {
 } from "react";
 import { CardMore, useCardCut } from "../components/CardMore";
 import { CloseButton } from "../components/CloseButton";
+import { Menu, MenuRadioGroup } from "../components/Menu";
 import { cx } from "../cx";
 import { useDarkTheme } from "../hooks/useDarkTheme";
 import { Icon } from "../icons/Icon";
@@ -17,17 +18,22 @@ import { formatWidgetNumber, seriesTip } from "./format";
 import { type KpiWidgetSpec, kpiText, noteOfSpec, type WidgetSpec, type WidgetStatus } from "./spec";
 import { widgetTileVars } from "./tiles";
 import { WidgetBody, type WidgetWords } from "./WidgetBody";
+import { WidgetSizeGlyph } from "./WidgetGlyph";
 
-/** "Organize" on a board: the size button, remove, and the grip to drag (or move with the arrow keys). */
+/** "Organize" on a board: the size menu, remove, and the grip to drag (or move with the arrow keys). */
 export interface WidgetOrganize {
   /** "Size". */
   sizeLabel: string;
-  /** The size now: "S", "M", "L". */
+  /** The size now (`sizes`' `value`). */
+  size: string;
+  /** The size now as it reads on the button: "4 × 3". */
   sizeText: string;
+  /** Every size it can take, in the board's cells (ADR 0135 §23), each drawn on the board in its menu. */
+  sizes: { value: string; label: string; w: number; h: number }[];
   removeLabel: string;
   /** "Drag to move". */
   dragLabel: string;
-  onSize: () => void;
+  onSize: (size: string) => void;
   onRemove: () => void;
   /** The grip's arrow keys: one place earlier (-1) or later (1). Without it (or `grip`), only for the pointer. */
   onMove?: (delta: -1 | 1) => void;
@@ -41,7 +47,8 @@ export type WidgetCardProps = {
   status: WidgetStatus;
   /** The agent who looks after it: its color, as `AgentAvatar` takes it. */
   color: string;
-  size: { w: 1 | 2; h: 1 | 2 };
+  /** Its size in the board's cells (ADR 0135 §23): `w` of 8 columns, `h` rows. */
+  size: { w: number; h: number };
   locale: string;
   /**
    * Who looks after it: its face in its tile (an `AgentAvatar` 16 high, `xs` and framed, wearing its aura while it
@@ -72,8 +79,8 @@ export type WidgetCardProps = {
   /** On a board in Organize: its controls in place of `actions`. */
   organize?: WidgetOrganize | null;
   /**
-   * On a board: the card's height is capped (S and M one row, L two) and content past it fades out under "See more",
-   * which opens the widget (`onOpen`).
+   * On a board: the card is as tall as its rows (its cell's height, ADR 0135 §23) and content past it fades out under
+   * "See more", which opens the widget (`onOpen`).
    */
   board?: CardBoardLabels;
   className?: string;
@@ -183,15 +190,32 @@ export function WidgetCard({
         {when && status === "ok" && !organize && <span className="wg__time">{when}</span>}
         {organize ? (
           <span className="wg__arr">
-            <button
-              type="button"
-              className="wg__size"
-              aria-label={`${organize.sizeLabel}: ${organize.sizeText}`}
-              title={organize.sizeLabel}
-              onClick={organize.onSize}
+            <Menu
+              label={organize.sizeLabel}
+              align="end"
+              className="wg-sizes"
+              trigger={
+                <button
+                  type="button"
+                  className="wg__size"
+                  aria-label={`${organize.sizeLabel}: ${organize.sizeText}`}
+                  title={organize.sizeLabel}
+                >
+                  {organize.sizeText}
+                </button>
+              }
             >
-              {organize.sizeText}
-            </button>
+              <MenuRadioGroup
+                label={organize.sizeLabel}
+                value={organize.size}
+                onValueChange={organize.onSize}
+                options={organize.sizes.map((s) => ({
+                  value: s.value,
+                  label: s.label,
+                  leading: <WidgetSizeGlyph w={s.w} h={s.h} />,
+                }))}
+              />
+            </Menu>
             <CloseButton label={organize.removeLabel} onClick={organize.onRemove} />
             {organize.onMove || organize.grip ? (
               <button
@@ -278,7 +302,7 @@ export function WidgetBleed({
 }: {
   spec: WidgetSpec | null;
   color: string;
-  size: { w: 1 | 2; h: 1 | 2 };
+  size: { w: number; h: number };
   locale: string;
   /** The widget's title: the trend's name for a screen reader. */
   label?: string;
@@ -291,7 +315,8 @@ export function WidgetBleed({
         className="wk-spark"
         values={kpi.spark}
         color={color}
-        height={size.h === 2 ? 120 : 56}
+        // At the least: what a 2-row card has left under a number, its balloon and a two-line wait (ADR 0135 §23).
+        height={size.h >= 4 ? 120 : 40}
         bleed
         dot
         fill

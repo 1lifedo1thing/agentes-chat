@@ -23728,19 +23728,15 @@
     },
     "sizes": {
       "label": "Dimensione",
-      "s": "P",
-      "m": "M",
-      "l": "G"
-    },
-    "sizeNames": {
-      "s": "Piccolo",
-      "m": "Medio",
-      "l": "Grande"
-    },
-    "sizeHints": {
-      "s": "Una colonna",
-      "m": "Due colonne",
-      "l": "Due colonne, grafici più grandi"
+      "wide": {
+        "quarter": "Un quarto della larghezza",
+        "half": "Metà della larghezza",
+        "full": "Tutta la larghezza"
+      },
+      "rows_one": "{{count}} riga",
+      "rows_many": "{{count}} righe",
+      "rows_other": "{{count}} righe",
+      "hint": "{{wide}} · {{rows}}"
     },
     "status": {
       "building": "{{name}} sta creando il widget e la routine che lo aggiornerà…",

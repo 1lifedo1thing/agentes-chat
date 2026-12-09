@@ -24601,9 +24601,18 @@ export const en = {
       week: "every Monday at 8:00",
       manual: "when asked",
     },
-    sizes: { label: "Size", s: "S", m: "M", l: "L" },
-    sizeNames: { s: "Small", m: "Medium", l: "Large" },
-    sizeHints: { s: "One column", m: "Two columns", l: "Two columns, bigger charts" },
+    /**
+     * A widget's size, in the board's cells ("4 × 3", written by the app): what share of the board's width it takes and
+     * how many rows tall it is.
+     */
+    sizes: {
+      label: "Size",
+      wide: { quarter: "A quarter of the width", half: "Half the width", full: "The whole width" },
+      rows_one: "{{count}} row",
+      rows_other: "{{count}} rows",
+      /** `wide` and `rows` above: "Half the width · 3 rows". */
+      hint: "{{wide}} · {{rows}}",
+    },
     status: {
       building: "{{name}} is building the widget and the routine that will update it…",
       updating: "{{name}} updating…",

@@ -141,22 +141,24 @@ describe("the newer widget kinds on the phone (ADR 0135)", () => {
 
   test("the mosaic: half widgets in two columns in order, a wide one closing the run and taking its row", () => {
     const runs = mosaicRuns([
-      { id: "a", w: 1 },
-      { id: "b", w: 1 },
-      { id: "c", w: 1 },
-      { id: "d", w: 2 },
-      { id: "e", w: 1 },
+      { id: "a", w: 2 },
+      { id: "b", w: 2 },
+      { id: "c", w: 2 },
+      { id: "d", w: 4 },
+      { id: "e", w: 2 },
+      { id: "f", w: 8 },
     ]);
     expect(runs).toEqual([
       {
         left: [
-          { id: "a", w: 1 },
-          { id: "c", w: 1 },
+          { id: "a", w: 2 },
+          { id: "c", w: 2 },
         ],
-        right: [{ id: "b", w: 1 }],
+        right: [{ id: "b", w: 2 }],
       },
-      { wide: { id: "d", w: 2 } },
-      { left: [{ id: "e", w: 1 }], right: [] },
+      { wide: { id: "d", w: 4 } },
+      { left: [{ id: "e", w: 2 }], right: [] },
+      { wide: { id: "f", w: 8 } },
     ]);
   });
 });

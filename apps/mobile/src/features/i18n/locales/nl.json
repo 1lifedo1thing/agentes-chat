@@ -2938,11 +2938,6 @@
     },
     "pinned": "Bovenaan vastgezet",
     "unpinned": "Losgemaakt",
-    "sizeHint": {
-      "s": "Een halve rij op de telefoon, een kwart van het dashboard op het web.",
-      "m": "De hele rij op de telefoon, de helft van het dashboard op het web.",
-      "l": "De hele rij, groot getekend. De helft van het dashboard en twee keer zo hoog op het web."
-    },
     "widget": {
       "caresFor": "{{name}} zorgt ervoor",
       "refreshing": "{{name}} werkt hem bij.",

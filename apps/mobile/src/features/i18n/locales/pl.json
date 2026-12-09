@@ -3186,11 +3186,6 @@
     },
     "pinned": "Przypięto na górze",
     "unpinned": "Odpięto",
-    "sizeHint": {
-      "s": "Pół wiersza na telefonie, ćwierć dashboardu w przeglądarce.",
-      "m": "Cały wiersz na telefonie, pół dashboardu w przeglądarce.",
-      "l": "Cały wiersz, w dużym rozmiarze. Pół dashboardu i dwa razy wyżej w przeglądarce."
-    },
     "widget": {
       "caresFor": "{{name}} się nim zajmuje",
       "refreshing": "{{name}} go aktualizuje.",

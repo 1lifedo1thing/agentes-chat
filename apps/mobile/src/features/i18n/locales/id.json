@@ -2814,11 +2814,6 @@
     },
     "pinned": "Disematkan di atas",
     "unpinned": "Sematan dilepas",
-    "sizeHint": {
-      "s": "Setengah baris di ponsel, seperempat dasbor di web.",
-      "m": "Satu baris penuh di ponsel, setengah dasbor di web.",
-      "l": "Satu baris penuh, digambar besar. Setengah dasbor dan dua kali lebih tinggi di web."
-    },
     "widget": {
       "caresFor": "{{name}} mengurusnya",
       "refreshing": "{{name}} sedang memperbaruinya.",

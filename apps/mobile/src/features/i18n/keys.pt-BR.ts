@@ -3057,11 +3057,6 @@ export const featureKeysPtBR = {
     },
     pinned: "Fixado no topo",
     unpinned: "Desafixado",
-    sizeHint: {
-      s: "Meia linha no celular, um quarto do painel no web.",
-      m: "A linha inteira no celular, metade do painel no web.",
-      l: "A linha inteira, desenhado grande. Metade do painel e o dobro da altura no web.",
-    },
     widget: {
       caresFor: "{{name}} cuida",
       refreshing: "{{name}} está atualizando.",

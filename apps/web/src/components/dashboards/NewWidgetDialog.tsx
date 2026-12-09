@@ -14,6 +14,7 @@ import {
   WIDGET_STILL_MS,
   widgetAiReady,
   widgetNeedsAi,
+  widgetSizeHint,
   widgetStepWords,
   widgetWaiting,
   widgetWaitText,
@@ -40,9 +41,12 @@ import {
   WidgetBleed,
   WidgetBody,
   WidgetGlyph,
+  WidgetSizeGlyph,
   widgetTileVars,
 } from "@agenteschat/ui";
 import {
+  defaultSize,
+  sizeText,
   sizeToLayout,
   WIDGET_FORMATS,
   WIDGET_SCHEDULES,
@@ -157,7 +161,7 @@ function NewWidgetBody({
   const [alertOn, setAlertOn] = useState(true);
   const [condition, setCondition] = useState("");
   const [alertOpen, setAlertOpen] = useState(false);
-  const [size, setSize] = useState<WidgetSize>("m");
+  const [size, setSize] = useState<WidgetSize>("4x2");
   // A phone's card and the small size have no room for the whole hint beside the face and the bell.
   const compact = useMatchMedia(COMPACT_QUERY);
   const [dest, setDest] = useState<string>(dashboardId ?? HOME);
@@ -411,7 +415,7 @@ function NewWidgetBody({
     setPicked(index);
     setText(s.prompt || s.title);
     if (s.alert) setCondition(s.alert);
-    setSize(s.kind === "kpi" || s.kind === "goal" ? "s" : "m");
+    setSize(defaultSize(s.kind));
   };
   const pickAgent = (next: string) => {
     setAgentId(next);
@@ -421,7 +425,7 @@ function NewWidgetBody({
     const b = blocks[index];
     setBlock(index);
     setTitleEdit(null);
-    if (b) setSize(b.spec.kind === "kpi" || b.spec.kind === "goal" ? "s" : "m");
+    if (b) setSize(defaultSize(b.spec.kind));
   };
 
   const layout = sizeToLayout(size);
@@ -450,7 +454,7 @@ function NewWidgetBody({
       )}
     />
   );
-  /** The size, as a dropdown beside the format: its name, and how much of the board it takes. */
+  /** The size, as a dropdown beside the format: its cells ("4 × 3") drawn on the board, and what share of it it takes. */
   const sizeSelect = (boxed: boolean) => (
     <Select<WidgetSize>
       className={boxed ? "nwc-pk nwc-pk--box" : "nwc-pk"}
@@ -458,11 +462,15 @@ function NewWidgetBody({
       aria-label={t("widgets.sizes.label")}
       value={size}
       onValueChange={setSize}
-      options={WIDGET_SIZES.map((s) => ({
-        value: s,
-        label: t(`widgets.sizeNames.${s}`),
-        description: t(`widgets.sizeHints.${s}`),
-      }))}
+      options={WIDGET_SIZES.map((s) => {
+        const cells = sizeToLayout(s);
+        return {
+          value: s,
+          label: sizeText(s),
+          description: widgetSizeHint(t, s),
+          leading: <WidgetSizeGlyph w={cells.w} h={cells.h} />,
+        };
+      })}
     />
   );
   const scheduleWords = (s: WidgetSchedule, inline: boolean) => {
@@ -842,7 +850,6 @@ function NewWidgetBody({
   const card = (
     <article
       className="ac-card wg nwc"
-      data-size={size}
       data-w={layout.w}
       data-h={layout.h}
       data-state={phase === "testing" && !waiting ? "building" : "ok"}
@@ -866,7 +873,7 @@ function NewWidgetBody({
           autoComplete="off"
           aria-label={t("dashboards.newWidget.titleField")}
           placeholder={
-            mode === "pin" || compact || size === "s"
+            mode === "pin" || compact || layout.w <= 2
               ? t("dashboards.newWidget.titleField")
               : t("dashboards.newWidget.titlePlaceholder", { name })
           }

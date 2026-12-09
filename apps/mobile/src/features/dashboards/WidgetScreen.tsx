@@ -238,7 +238,7 @@ function Detail({ widget: w, refetch }: { widget: WidgetDetail; refetch: () => P
                 agentId: w.agentId,
                 refreshedAt: w.refreshedAt,
                 schedule: w.schedule,
-                w: 2,
+                w: 8,
                 needsAi,
                 wait: w.wait,
                 step: w.step ?? null,

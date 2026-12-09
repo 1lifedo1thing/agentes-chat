@@ -5,12 +5,14 @@ import type {
   LineWidgetSpec,
   ListWidgetSpec,
   TextWidgetSpec,
+  WidgetHeight,
   WidgetKind,
   WidgetSchedule,
   WidgetSpec,
   WidgetStatus,
   WidgetStep,
   WidgetWait,
+  WidgetWidth,
 } from "@agenteschat/client";
 import { widgetCardStatus, widgetStepActivity } from "@agenteschat/client";
 import type { ChartSpec } from "@agenteschat/client/lib/chart";
@@ -26,6 +28,7 @@ import {
   smoothPath,
 } from "@agenteschat/ui/sky/chart";
 import { mix } from "@agenteschat/ui/sky/math";
+import { phoneSpan } from "@agenteschat/ui/widgets/spec";
 import { Canvas, DashPathEffect, Group, Path, Rect, Skia, Line as SkiaLine } from "@shopify/react-native-skia";
 import { type ComponentRef, memo, type ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -1018,10 +1021,10 @@ export interface WidgetCardData {
   agentId: string;
   refreshedAt: string | null;
   schedule: WidgetSchedule;
-  /** Its width on the board: 2 takes the whole row on the phone. */
-  w: 1 | 2;
-  /** Its height on the board: 2 (L) stands taller on the phone. */
-  h?: 1 | 2;
+  /** Its width in the board's cells (ADR 0135 §23): half the board or more takes the whole row on the phone. */
+  w: WidgetWidth;
+  /** Its height in the board's rows: 4 stands taller on the phone, its data drawn big (`isTall`). */
+  h?: WidgetHeight;
   /** Its agent has no AI to build it with (`widgetNeedsAi`): it says so, and builds once one is connected. */
   needsAi?: boolean;
   /** What its refresh waits on: said in place of its sweep or "updating…". */
@@ -1095,8 +1098,10 @@ export function WidgetCard({
   const padX = compact ? COMPACT_PAD : PAD_X;
   const look = useAgentLook(w.agentId);
   const words = useWidgetWords();
-  // A 2-high (L) widget on a board draws its data big, as on its own screen.
-  const large = big || isTall(w.h ?? 1);
+  // A widget 4 rows tall on a board draws its data big, as on its own screen.
+  const large = big || isTall(w.h ?? 2);
+  // Half the board or more: the phone's whole row.
+  const wide = phoneSpan(w.w) === 2;
   const title = shownWidgetTitle(w.title, w.kind, (key) => t(key));
   // A refresh that waits stands still and says what for: its data as it was, or (with none yet) under a still sweep.
   const status = widgetCardStatus({ status: w.status, wait: w.wait ?? null }, words.now);
@@ -1170,7 +1175,7 @@ export function WidgetCard({
   // When it last updated, at the title line's end where there's room (a wide card, its own screen): a half-width
   // card's title stays whole, its time is on its screen.
   const when =
-    agentFoot && !working && !waits && status === "ok" && w.refreshedAt && (w.w === 2 || big) && !unitEnd && !footTime
+    agentFoot && !working && !waits && status === "ok" && w.refreshedAt && (wide || big) && !unitEnd && !footTime
       ? words.ago(w.refreshedAt)
       : "";
   // A card with room to spare under its data gets the agents' horizon at its foot, as on the web: not under a trend
@@ -1278,7 +1283,7 @@ export function WidgetCard({
             big={large}
             bleed={Boolean(bleed)}
             compact={compact}
-            wide={w.w === 2}
+            wide={wide}
             mark={number ? (mark ?? undefined) : undefined}
             pickable={!onPress}
             showNote={!agentFoot}

@@ -3251,11 +3251,6 @@ export const featureKeysEn = {
     },
     pinned: "Pinned to the top",
     unpinned: "Unpinned",
-    sizeHint: {
-      s: "Half a row on the phone, a quarter of the board on the web.",
-      m: "The whole row on the phone, half the board on the web.",
-      l: "The whole row, drawn big. Half the board and twice as tall on the web.",
-    },
     widget: {
       caresFor: "{{name}} looks after it",
       refreshing: "{{name}} is updating it.",

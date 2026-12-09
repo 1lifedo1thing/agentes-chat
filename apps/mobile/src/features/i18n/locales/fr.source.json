@@ -7238,15 +7238,6 @@
   "dashboards.unpinned": {
     "value": "Unpinned"
   },
-  "dashboards.sizeHint.s": {
-    "value": "Half a row on the phone, a quarter of the board on the web."
-  },
-  "dashboards.sizeHint.m": {
-    "value": "The whole row on the phone, half the board on the web."
-  },
-  "dashboards.sizeHint.l": {
-    "value": "The whole row, drawn big. Half the board and twice as tall on the web."
-  },
   "dashboards.widget.caresFor": {
     "value": "{{name}} looks after it"
   },

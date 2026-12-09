@@ -24228,9 +24228,13 @@ export const ptBR = {
       week: "toda segunda às 8h",
       manual: "quando pedem",
     },
-    sizes: { label: "Tamanho", s: "P", m: "M", l: "G" },
-    sizeNames: { s: "Pequeno", m: "Médio", l: "Grande" },
-    sizeHints: { s: "Uma coluna", m: "Duas colunas", l: "Duas colunas, gráficos maiores" },
+    sizes: {
+      label: "Tamanho",
+      wide: { quarter: "Um quarto da largura", half: "Metade da largura", full: "Largura toda" },
+      rows_one: "{{count}} linha",
+      rows_other: "{{count}} linhas",
+      hint: "{{wide}} · {{rows}}",
+    },
     status: {
       building: "{{name}} está montando o widget e a rotina que vai atualizar…",
       updating: "{{name}} atualizando…",

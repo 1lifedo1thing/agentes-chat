@@ -3052,11 +3052,6 @@
     },
     "pinned": "Épinglé en haut",
     "unpinned": "Désépinglé",
-    "sizeHint": {
-      "s": "Une demi-ligne sur le téléphone, un quart du tableau sur le web.",
-      "m": "Toute la ligne sur le téléphone, la moitié du tableau sur le web.",
-      "l": "Toute la ligne, en grand. La moitié du tableau et deux fois plus haut sur le web."
-    },
     "widget": {
       "caresFor": "{{name}} s'en occupe",
       "refreshing": "{{name}} le met à jour.",

@@ -24370,19 +24370,16 @@
     },
     "sizes": {
       "label": "Rozmiar",
-      "s": "S",
-      "m": "M",
-      "l": "L"
-    },
-    "sizeNames": {
-      "s": "Mały",
-      "m": "Średni",
-      "l": "Duży"
-    },
-    "sizeHints": {
-      "s": "Jedna kolumna",
-      "m": "Dwie kolumny",
-      "l": "Dwie kolumny, większe wykresy"
+      "wide": {
+        "quarter": "Ćwierć szerokości",
+        "half": "Połowa szerokości",
+        "full": "Cała szerokość"
+      },
+      "rows_one": "{{count}} wiersz",
+      "rows_few": "{{count}} wiersze",
+      "rows_many": "{{count}} wierszy",
+      "rows_other": "{{count}} wiersza",
+      "hint": "{{wide}} · {{rows}}"
     },
     "status": {
       "building": "{{name}} tworzy widżet i rutynę, która będzie go aktualizować…",
