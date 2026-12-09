@@ -2708,7 +2708,8 @@
       "title": {
         "screen": "Scherm van {{name}}",
         "board": "Taken",
-        "plan": "Abonnement voor {{org}}"
+        "plan": "Abonnement voor {{org}}",
+        "secret": "Typ {{title}} privé"
       },
       "closes": "Werkt tot {{when}}",
       "opening": "Pagina wordt geopend",
@@ -2744,6 +2745,28 @@
         "back": "Terug naar {{surface}}",
         "has": "{{org}} heeft al een abonnement.",
         "paidNoSession": "Betaling ontvangen. Je kunt terug naar de chat."
+      },
+      "secret": {
+        "lead": {
+          "vault": "Het gaat rechtstreeks naar de Vault, nooit via de chat. Agents gebruiken het zonder het te zien.",
+          "request": "{{agent}} vroeg erom. Het gaat rechtstreeks naar zijn computer, nooit via de chat."
+        },
+        "usedBy": "Gebruikt door {{agents}}",
+        "replaces": "Dit vervangt de waarde die al in de Vault staat. Wie hem mag gebruiken, blijft hetzelfde.",
+        "scope": {
+          "personal": "Alleen ik",
+          "team": "Mijn team"
+        },
+        "keep": "Ook opslaan in de Vault",
+        "save": "Opslaan",
+        "send": "Sturen",
+        "notNow": "Niet nu",
+        "done": {
+          "saved": "Opgeslagen in de Vault",
+          "sent": "Gestuurd naar {{agent}}",
+          "notSaved": "Niet in de Vault opgeslagen."
+        },
+        "back": "Terug naar {{surface}}"
       },
       "screen": {
         "hint": "Sleep om te bewegen. Tik om te klikken. Houd vast om te slepen. Twee vingers om te scrollen.",
@@ -21034,6 +21057,7 @@
       "surfacePlanHoldAsk": "Ik heb je bericht bewaard. Ik antwoord hier zodra een eigenaar of admin {{org}} een abonnement geeft in de app.",
       "surfacePlanStarted": "{{org}} is klaar.",
       "surfacePlanNoAi": "Koppel in de app een AI aan {{org}} en ik antwoord hier: {{url}}",
+      "surfaceSecretSaved": "{{title}} staat in de Vault. De waarde ging nooit via deze chat.",
       "done": "Klaar.",
       "no_reply": "De AI beëindigde zijn beurt zonder een antwoord te schrijven. Wat hij veranderde staat hieronder. Vraag opnieuw om zijn antwoord.",
       "no_reply_limit": "De AI bereikte zijn uitvoerlimiet voordat hij een antwoord schreef. Wat hij veranderde staat hieronder. Vraag opnieuw om zijn antwoord.",

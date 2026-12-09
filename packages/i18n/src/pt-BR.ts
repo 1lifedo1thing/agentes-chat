@@ -2852,6 +2852,7 @@ export const ptBR = {
         screen: "Tela de {{name}}",
         board: "Tarefas",
         plan: "Plano de {{org}}",
+        secret: "Digite {{title}} em sigilo",
       },
       closes: "Funciona até {{when}}",
       opening: "Abrindo a página",
@@ -2887,6 +2888,28 @@ export const ptBR = {
         back: "Voltar ao {{surface}}",
         has: "{{org}} já tem um plano.",
         paidNoSession: "Pagamento recebido. Você já pode voltar para a conversa.",
+      },
+      secret: {
+        lead: {
+          vault: "Vai direto para o Cofre, nunca pela conversa. Os agentes usam sem ver.",
+          request: "{{agent}} pediu. Vai direto para o computador dele, nunca pela conversa.",
+        },
+        usedBy: "Usado por {{agents}}",
+        replaces: "Isto substitui o que já está no Cofre. Quem pode usar continua igual.",
+        scope: {
+          personal: "Só eu",
+          team: "Minha equipe",
+        },
+        keep: "Salvar também no Cofre",
+        save: "Salvar",
+        send: "Enviar",
+        notNow: "Agora não",
+        done: {
+          saved: "Salvo no Cofre",
+          sent: "Enviado para {{agent}}",
+          notSaved: "Não foi salvo no Cofre.",
+        },
+        back: "Voltar ao {{surface}}",
       },
       screen: {
         hint: "Arraste para mover. Toque para clicar. Segure para arrastar. Dois dedos para rolar.",
@@ -21986,6 +22009,7 @@ export const ptBR = {
         "Guardei sua mensagem. Respondo aqui assim que um dono ou admin escolher um plano para {{org}} no app.",
       surfacePlanStarted: "Tudo pronto em {{org}}.",
       surfacePlanNoAi: "Conecte uma IA a {{org}} no app e eu respondo aqui: {{url}}",
+      surfaceSecretSaved: "Salvei {{title}} no Cofre. O valor não passou por esta conversa.",
       done: "Pronto.",
       no_reply:
         "A IA terminou a vez dela sem escrever uma resposta. O que ela mudou está abaixo. Peça de novo a resposta.",

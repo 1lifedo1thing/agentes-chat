@@ -221,6 +221,27 @@ export async function surfaceConversation(
   return { userId: latest.userId, linkId: via.linkId };
 }
 
+/**
+ * The linked person who reads what a run posts on the surface: the one whose surface message it answers, or, for what
+ * it posts later by itself, the one whose conversation here is on the surface now, unless another member started the
+ * run. Null for any other run.
+ */
+export async function surfaceReaderOfRun(
+  db: Executor,
+  orgId: string,
+  runId: string,
+  channelId: string,
+): Promise<{ userId: string; linkId: string } | null> {
+  const turn = await surfaceOfRun(db, orgId, runId);
+  if (turn) return turn;
+  // Every message posted so far counts: the newest id there can be stands for "now".
+  const now = { id: "ffffffff-ffff-ffff-ffff-ffffffffffff", channelId, createdAt: new Date() };
+  const place = await surfaceConversation(db, orgId, now);
+  // As `queueSurfaceDelivery` keeps it: what a run another member started posts here stays in the app.
+  if (!place || (await startedByAnother(db, orgId, runId, place.userId))) return null;
+  return place;
+}
+
 /** Whether a person other than `userId` started the run, or created the routine it runs for. */
 export async function startedByAnother(db: Executor, orgId: string, runId: string, userId: string): Promise<boolean> {
   const authority = await runAuthorityById(db, orgId, runId);
@@ -350,6 +371,24 @@ export async function tellSurfaceVoiceDropped(
   const link = await activeLinkOf(deps.db, clip.userId);
   if (!link || link.id !== clip.via.linkId) return;
   await tellOnSurface(deps, clip.orgId, link, { bodyCode: "surfaceVoiceDropped", push: false });
+}
+
+/**
+ * A value typed on a secret view's page went into the Vault: the right hand says so where the person is, by the
+ * item's name alone. Nothing when the link the page came from ended meanwhile.
+ */
+export async function tellSurfaceSecretSaved(
+  deps: { db: Database; pubsub?: PubSub },
+  orgId: string,
+  link: { id: string; userId: string },
+  title: string,
+): Promise<void> {
+  const [active] = await deps.db
+    .select({ id: surfaceLinks.id })
+    .from(surfaceLinks)
+    .where(and(eq(surfaceLinks.id, link.id), eq(surfaceLinks.userId, link.userId), eq(surfaceLinks.status, "active")));
+  if (!active || !surfaceOn()) return;
+  await tellOnSurface(deps, orgId, link, { bodyCode: "surfaceSecretSaved", bodyParams: { title }, push: false });
 }
 
 /** A line of the right hand on the surface that answers no message (`insertReply` with no `inReplyTo`). */
@@ -552,7 +591,7 @@ export async function listSurfaceDeliveries(
    * Nudges go only to a service that asks for them: an older one can't read their kind. Unprompted replies too: one
    * that doesn't ask can't tell them from answers, and would send them to someone who told it to stop.
    */
-  options: { nudges?: boolean; unprompted?: boolean; reactions?: boolean; plans?: boolean } = {},
+  options: { nudges?: boolean; unprompted?: boolean; reactions?: boolean; plans?: boolean; secrets?: boolean } = {},
 ): Promise<SurfaceDeliveryView[]> {
   const { db } = deps;
   if (!surfaceOn()) return [];
@@ -645,6 +684,7 @@ export async function listSurfaceDeliveries(
             ...(await contentOf(deps, row.orgId, message, link, base.locale, {
               membership,
               plans: options.plans === true,
+              secrets: options.secrets === true,
             })),
             ...(relay ? { kind: "relay" as const, relay } : {}),
           }
@@ -841,8 +881,8 @@ async function contentOf(
   m: StoredMessage,
   link: { id: string; userId: string },
   locale: AppLocale,
-  /** `plans`: the service shows the plan view (an older one can't read its kind). */
-  hold: { membership: Membership; plans: boolean },
+  /** `plans`, `secrets`: the service shows the plan view, the secret view (an older one can't read their kind). */
+  hold: { membership: Membership; plans: boolean; secrets: boolean },
 ) {
   const { artifacts, artifactVersions, agentQuestions } = schema;
   const ids = fileIdsOf(m.meta);
@@ -909,6 +949,11 @@ async function contentOf(
   const planHold = isPlanHoldCard(m);
   const mayPay = planHold && can(hold.membership, "manage_billing");
   const org = { org: hold.membership.orgName };
+  // An agent's request for a secret: a page to type it in goes in place of the card's link to the app.
+  const secretViews =
+    hold.secrets && typeof meta.secretRequestId === "string"
+      ? await views.secretViewLinks(db, orgId, link, meta.secretRequestId, locale)
+      : [];
   return {
     messageId: m.id,
     text: planHold
@@ -920,14 +965,16 @@ async function contentOf(
         ? { kind: "gif" as const, id: media.id, title: media.title }
         : { kind: "sticker" as const, mood: media.mood }
       : null,
-    card: cardKind ? { kind: cardKind, url: messageLink(orgId, m) } : null,
+    card: cardKind && secretViews.length === 0 ? { kind: cardKind, url: messageLink(orgId, m) } : null,
     approval: offer && offered ? { id: offer.id, title: offer.title } : null,
     choices: asked?.choices?.length ? asked.choices : null,
     question,
     views:
       mayPay && hold.plans
         ? await views.planViewLinks(db, orgId, link, locale)
-        : await views.viewLinksOf(db, orgId, m, link, locale),
+        : secretViews.length > 0
+          ? secretViews
+          : await views.viewLinksOf(db, orgId, m, link, locale, { secrets: hold.secrets }),
     planHold,
     nudge: null,
     relay: null,
