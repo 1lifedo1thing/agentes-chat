@@ -1341,7 +1341,6 @@ describe("the confirmation that ends connecting", () => {
     const of = (lng: "pt-BR" | "en", sensitive: number) =>
       connectedSummary(createI18n(lng).t as TFunction, {
         server: null,
-        pending: 0,
         def: {
           ...(CATALOG.connectors.find((d) => d.id === "github") as ConnectorDef),
           tools: Array.from({ length: 3 }, (_, i) => ({
