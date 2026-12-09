@@ -40,20 +40,18 @@ test("in the engine's colors and checkers", () => {
     [...literal("palette").matchAll(/"(\w)": "(#[0-9a-f]{6})"/g)].map((m) => [m[1], m[2]]),
   );
   expect(palette).toEqual(ACCESSORY_PALETTE);
+  // The watch's ground is always black: it draws every letter in its dark-ground ink.
+  const dark = Object.fromEntries([...literal("dark").matchAll(/"(\w)": "(#[0-9a-f]{6})"/g)].map((m) => [m[1], m[2]]));
+  const engineDark = Object.fromEntries(
+    Object.keys(ACCESSORY_PALETTE)
+      .filter((ch) => accessoryInk(ch, true) !== ACCESSORY_PALETTE[ch])
+      .map((ch) => [ch, accessoryInk(ch, true)]),
+  );
+  expect(dark).toEqual(engineDark);
   const check = Object.fromEntries(
     [...literal("check").matchAll(/"(\w)": \("(\w)", "(\w)"\)/g)].map((m) => [m[1], [m[2], m[3]]]),
   );
   expect(check).toEqual(ACCESSORY_CHECK);
-  // Its ground is always dark: the letters with a dark ground's ink take it.
-  const onDark = Object.fromEntries(
-    [...literal("onDark").matchAll(/"(\w)": "(#[0-9a-f]{6})"/g)].map((m) => [m[1], m[2]]),
-  );
-  const engine = Object.fromEntries(
-    Object.keys(ACCESSORY_PALETTE)
-      .filter((ch) => accessoryInk(ch, true) !== accessoryInk(ch))
-      .map((ch) => [ch, accessoryInk(ch, true)]),
-  );
-  expect(onDark).toEqual(engine);
 });
 
 test("with the antenna's light, still and blinking while it works", () => {

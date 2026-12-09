@@ -44,9 +44,9 @@ enum AccessoryArt {
     "J": "#1d1d1b",
   ]
 
-  /// The letters that change on a dark ground (`accessoryInk`): the headset's band and its cup's outer edge, which run
-  /// beside the body. The watch draws its agents on a dark ground only.
-  static let onDark: [Character: String] = [
+  /// The letters that change on a dark ground (`accessoryInk`), the watch's always: the headset's band and cup edge,
+  /// near black there, would vanish.
+  static let dark: [Character: String] = [
     "H": "#c9ced6",
     "J": "#c9ced6",
   ]
@@ -233,9 +233,7 @@ extension AgentEngine {
         var ch = letter
         if let pair = AccessoryArt.check[ch] { ch = (gx + gy) & 1 == 0 ? pair.0 : pair.1 }
         let next =
-          ch == "A"
-          ? (blink ? AccessoryArt.lightBlink : AccessoryArt.light)
-          : (AccessoryArt.onDark[ch] ?? AccessoryArt.palette[ch] ?? "#000000")
+          ch == "A" ? (blink ? AccessoryArt.lightBlink : AccessoryArt.light) : (AccessoryArt.dark[ch] ?? AccessoryArt.palette[ch] ?? "#000000")
         if next != tone {
           flush()
           tone = next
