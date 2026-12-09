@@ -24411,6 +24411,9 @@ export const en = {
     kindWords: { went: "{{pct}} went on", fewer: "fewer", more: "more" },
     failure: {
       resolve: "Resolve",
+      /** A failed widget's card, in its agent's balloon on one line (the reason is on the widget's screen). */
+      said: "I couldn't update this",
+      saidNoAi: "I need an AI to update this",
       agent_reported: "{{detail}}",
       no_update: "The last update ended without data.",
       error: "The last update failed.",

@@ -32,7 +32,6 @@ import {
   GroupedList,
   GroupedRow,
   Icon,
-  LineIcon,
   Locked,
   PressScale,
   padPastFold,
@@ -69,8 +68,8 @@ const HISTORY_SHOWN = 10;
 
 /**
  * A widget, pushed from its board (ADR 0135), its name in the compact bar (a detail, not a list: no large title) and
- * not again in its card, which draws just its data: the widget big, why it didn't update (with Resolve) or what its refresh
- * waits for (with Continue now on a pause), its title (renamed on a screen of its own; a person's title is kept: the
+ * not again in its card, which draws just its data: the widget big (after a failure its agent says why in the card, with
+ * Resolve under it) or what its refresh waits for (with Continue now on a pause), its title (renamed on a screen of its own; a person's title is kept: the
  * agent no longer changes it), how it updates (its schedule, picked in the app's picker; the alert and its condition,
  * on a screen of its own; what the agent reads; its routine), the latest updates, "Update now" and the remove; at the
  * bottom, "Ask <agent> for a change" goes to the agent, who redoes it in place.
@@ -237,6 +236,7 @@ function Detail({ widget: w, refetch }: { widget: WidgetDetail; refetch: () => P
                 needsAi,
                 wait: w.wait,
                 step: w.step ?? null,
+                failure: w.failure,
               }}
             />
             {waiting?.code === "usage_pause" && w.canEdit ? (
@@ -262,27 +262,23 @@ function Detail({ widget: w, refetch }: { widget: WidgetDetail; refetch: () => P
             ) : waiting ? (
               <WaitFix agentId={w.agentId} wait={waiting} />
             ) : null}
+            {/* Why it failed is its agent's word in the card (ADR 0135 §22), said once: here only the way out. No AI
+                to build with: Connect, or who can (never Resolve, which comes back once one is there); else Resolve. */}
             {w.status === "failed" && w.failure ? (
-              <View style={styles.failure}>
-                <View style={styles.failureLine}>
-                  <LineIcon name={needsAi ? "bolt" : "info"} size={13} color={c.warn} variant="footnote" />
-                  <View style={styles.grow}>
-                    <Text variant="footnote" style={{ color: c.warn }}>
-                      {words.failure(w)}
-                    </Text>
-                    {aiWay && "locked" in aiWay ? (
-                      <Text variant="footnote" tone="muted">
+              needsAi ? (
+                aiWay ? (
+                  <View style={styles.failure}>
+                    {"connect" in aiWay ? (
+                      <Button size="sm" variant="secondary" label={t("noAi.action")} onPress={aiWay.connect} />
+                    ) : (
+                      <Text variant="footnote" tone="muted" style={styles.grow}>
                         {aiWay.locked}
                       </Text>
-                    ) : null}
+                    )}
                   </View>
-                </View>
-                {/* No AI to build with: Connect (or who can), never Resolve, which comes back once one is there. */}
-                {needsAi ? (
-                  aiWay && "connect" in aiWay ? (
-                    <Button size="sm" variant="secondary" label={t("noAi.action")} onPress={aiWay.connect} />
-                  ) : null
-                ) : w.canEdit ? (
+                ) : null
+              ) : w.canEdit ? (
+                <View style={styles.failure}>
                   <Button
                     size="sm"
                     variant="secondary"
@@ -290,8 +286,8 @@ function Detail({ widget: w, refetch }: { widget: WidgetDetail; refetch: () => P
                     loading={refresh.isPending}
                     onPress={updateNow}
                   />
-                ) : null}
-              </View>
+                </View>
+              ) : null
             ) : null}
 
             {w.canEdit ? (
@@ -530,9 +526,8 @@ const styles = StyleSheet.create({
   in: { paddingHorizontal: 16 },
   cares: { paddingHorizontal: 4, paddingTop: 8, marginBottom: 10 },
   grow: { flex: 1, minWidth: 0 },
+  // Under the card, start-aligned: a failure's or a wait's way out (its button), or who can give it an AI.
   failure: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4, paddingTop: 10 },
-  // The icon on the reason's first line when it wraps (the button stays centered beside the reason).
-  failureLine: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "flex-start", gap: 8 },
   gap: { height: 20 },
   dock: { position: "absolute", left: 0, right: 0, bottom: 0 },
   box: { paddingHorizontal: 12, paddingTop: 16 },

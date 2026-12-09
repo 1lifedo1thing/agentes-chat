@@ -24053,6 +24053,9 @@ export const ptBR = {
     kindWords: { went: "{{pct}} seguiram", fewer: "menos", more: "mais" },
     failure: {
       resolve: "Resolver",
+      /** A failed widget's card, in its agent's balloon on one line (the reason is on the widget's screen). */
+      said: "Não consegui atualizar",
+      saidNoAi: "Preciso de uma IA para atualizar",
       agent_reported: "{{detail}}",
       no_update: "A última atualização terminou sem dados.",
       error: "A última atualização falhou.",
