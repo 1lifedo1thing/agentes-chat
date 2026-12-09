@@ -170,6 +170,25 @@ test("a reload in the same tab, or the same link tapped there again, goes on wit
   expect(screen().getByRole("heading", { level: 1, name: "Tasks" })).toBeTruthy();
 });
 
+test("a link tapped again whose tab's session fails to load says so, instead of that it was already opened", async () => {
+  const view = viewState("screen", { view: viewOf("screen", { locale: "pt-BR" }) });
+  await open(view);
+  cleanup();
+  const tapped = await open({ ...view, opened: true, meFails: new TypeError("Failed to fetch") });
+  expect(calls(tapped.state, "views.open")).toEqual([]);
+  expect(screen().getByRole("heading", { name: "Esta página não carregou" })).toBeTruthy();
+  expect(text()).not.toContain("Este link já foi aberto");
+});
+
+test("a link tapped again whose tab's session ended, as one pushed out by newer opens, opens a new one", async () => {
+  const view = viewState("board");
+  await open(view);
+  cleanup();
+  const tapped = await open({ ...view, opened: false, meFails: new ApiError(404, "view.gone", "") });
+  expect(calls(tapped.state, "views.open")).toHaveLength(1);
+  expect(screen().getByRole("heading", { level: 1, name: "Tasks" })).toBeTruthy();
+});
+
 /** What main.tsx does when a saved snapshot finds no session behind it: a 401 through the app's own handler. */
 const oldSessionEnds = async (app: Awaited<ReturnType<typeof open>>["app"]) => {
   await act(async () => {

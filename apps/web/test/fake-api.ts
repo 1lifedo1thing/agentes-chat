@@ -246,6 +246,8 @@ export interface FakeState {
     /** The link was opened before. */
     opened?: boolean;
     ended?: boolean;
+    /** Thrown by `views.me` in place of the page (no answer from the server…). */
+    meFails?: unknown;
   };
   /**
    * The outside chat surface (`surfaces.*`, ADR 0187); unset: the server bridges none. Set, `authConfig.surface` is
@@ -1893,7 +1895,10 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
           v.opened = true;
           return { session: FAKE_VIEW_SESSION, view: v.view };
         },
-        me: async (session) => page(session).view,
+        me: async (session) => {
+          if (state.view?.meFails) throw state.view.meFails;
+          return page(session).view;
+        },
         board: async (session) => {
           log("views.board");
           return page(session).board ?? { columns: [], tasks: [] };
