@@ -48,6 +48,7 @@ import {
 import { AgentSecretsList } from "@/components/AgentSecrets";
 import { LoadingLine } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
+import { agentLightGround } from "@/components/Sky";
 import { ReportsList, ReportsToField } from "@/components/team/ReportsTo";
 import { useComputerEdition } from "@/components/WorkspaceComputer";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -309,7 +310,13 @@ export function SettingsTab({
                   className="agp-id__look"
                   style={{ "--a": agentGradient(look.color)[0], "--b": agentGradient(look.color)[1] } as CSSProperties}
                 >
-                  <AgentAvatar size="lg" framed={false} name={draft.name || agent.name} appearance={look} />
+                  <AgentAvatar
+                    size="lg"
+                    framed={false}
+                    ground={agentLightGround(look.color)}
+                    name={draft.name || agent.name}
+                    appearance={look}
+                  />
                 </span>
                 <div className="agp-id__fields">
                   <IdentityCard />

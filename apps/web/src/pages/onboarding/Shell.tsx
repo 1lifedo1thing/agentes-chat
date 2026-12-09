@@ -14,6 +14,7 @@ import {
   ProviderLogo,
   Radio,
   RadioGroup,
+  teamGround,
   teamSky,
 } from "@agenteschat/ui";
 import { type CSSProperties, type ReactNode, useMemo, useRef } from "react";
@@ -291,6 +292,7 @@ export function Pass({
                   appearance={a.look}
                   size="lg"
                   framed={false}
+                  ground={teamGround(day)}
                   state={awake ? "idle" : "sleeping"}
                   expression={awake ? "happy" : undefined}
                 />

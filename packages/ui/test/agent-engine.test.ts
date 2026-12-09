@@ -24,6 +24,7 @@ import {
   nearestPreset,
   pickerStart,
   SLEEP_SPOTS,
+  sleepCells,
   sleepPose,
   spriteBody,
   spriteGrid,
@@ -204,6 +205,53 @@ describe("the headset beside the body", () => {
         for (const tone of avatarSkyTones(color, dark))
           for (const ink of band(dark))
             expect({ dark, color, ink, reads: contrastOf(ink, tone) >= 3 }).toEqual({ dark, color, ink, reads: true });
+  });
+});
+
+describe("a sleeping agent's zz over the headset", () => {
+  /** The headset's cells in the ground's ink, as the zz are: its band and its cup's outer edge, [x, y] on the grid. */
+  const groundCells = (() => {
+    const a = ACCESSORIES.headset;
+    return a.rows.flatMap((row, j) =>
+      [...row].flatMap((ch, i) => (ch === "H" || ch === "J" ? [[a.ox + i, a.oy + j]] : [])),
+    );
+  })();
+  /** Which of them the headset draws, with the zz over it or not. */
+  const drawn = (dark: boolean, zz?: [number, number][]) => {
+    const at = new Set<string>();
+    const ctx = { fillStyle: "", fillRect: (x: number, y: number) => at.add(`${x},${y}`) };
+    drawAccessory(ctx as never, 16, "headset", undefined, 0, false, dark, zz);
+    return groundCells.filter(([x, y]) => at.has(`${x},${y}`));
+  };
+
+  test("its band keeps half a cell clear of every z, on either ground, with one z or two", () => {
+    for (const t of [undefined, 0, 1]) {
+      const zz = sleepCells(t);
+      for (const dark of [false, true])
+        for (const [x = 0, y = 0] of drawn(dark, zz))
+          for (const [zx, zy] of zz) expect(Math.max(Math.abs(x - zx), Math.abs(y - zy))).toBeGreaterThanOrEqual(1.5);
+    }
+  });
+
+  test("awake it is whole; asleep only the few cells by the zz go", () => {
+    for (const dark of [false, true]) {
+      expect(drawn(dark)).toEqual(groundCells);
+      expect(groundCells.length - drawn(dark, sleepCells()).length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  test("the zz's cells are the ones drawSleep fills", () => {
+    for (const t of [undefined, 0, 1]) {
+      const at: [number, number][] = [];
+      drawSleep(
+        { fillStyle: "", fillRect: (x: number, y: number) => at.push([x, y]) } as never,
+        16,
+        undefined,
+        "#fff",
+        t,
+      );
+      expect(at).toEqual(sleepCells(t));
+    }
   });
 });
 

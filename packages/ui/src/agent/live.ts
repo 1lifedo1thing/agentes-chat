@@ -24,6 +24,7 @@ import {
   EYE_COLOR,
   idlePose,
   type Pose,
+  sleepCells,
   sleepPose,
 } from "./engine.js";
 
@@ -43,6 +44,8 @@ export interface LiveAgent {
     reactionKey?: string;
     /** Stands in its tile: its own pixel sky fills the box and the agent stands inside it. */
     framed?: boolean;
+    /** Unframed, what it stands on when that is not the page (`Avatar`'s `ground`). */
+    ground?: "light" | "dark";
   };
 }
 
@@ -295,17 +298,31 @@ function drawFramed(
   });
 }
 
-/** What sits on the body: its accessory, then a sleeping agent's zz (the body's darkest tone on a light page). */
+/**
+ * What sits on the body: its accessory, then a sleeping agent's zz (the body's darkest tone on a light ground), in the
+ * inks of the ground it stands on: its tile's sky (the page's theme), else its `ground` or the page.
+ */
 function decorate(agent: LiveAgent, t: number, still: boolean): DrawAgentOptions["after"] {
   const look = agent.look();
   const accessory = look.accessory;
   const sleeping = look.state === "sleeping";
   if (!accessory && !sleeping) return undefined;
-  const ink = sleeping ? (isDark(agent.box) ? EYE_COLOR : (bodyTones(look.color)[0] ?? EYE_COLOR)) : "";
+  const dark = !look.framed && look.ground ? look.ground === "dark" : isDark(agent.box);
+  const ink = sleeping ? (dark ? EYE_COLOR : (bodyTones(look.color)[0] ?? EYE_COLOR)) : "";
+  const zt = still ? undefined : t;
   return (g, side, frame) => {
     if (accessory)
-      drawAccessory(g, side, accessory, frame, still ? 0 : t, look.state === "thinking", isDark(agent.box));
-    if (sleeping) drawSleep(g, side, frame, ink, still ? undefined : t);
+      drawAccessory(
+        g,
+        side,
+        accessory,
+        frame,
+        still ? 0 : t,
+        look.state === "thinking",
+        dark,
+        sleeping ? sleepCells(zt) : undefined,
+      );
+    if (sleeping) drawSleep(g, side, frame, ink, zt);
   };
 }
 

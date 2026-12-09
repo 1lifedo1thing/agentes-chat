@@ -157,8 +157,12 @@ export function drawAccessory(
   t?: number,
   active?: boolean,
   dark?: boolean,
+  /** The cells of a sleeping agent's zz drawn over it (`sleepCells`): the parts in the ground's ink keep clear of them. */
+  zz?: [number, number][],
 ): void;
 /** Where each z of `drawSleep` starts (its top-left cell), on the body's 16×16 grid; each is 3 wide and 4 tall. */
 export const SLEEP_SPOTS: [number, number][];
 export function drawSleep(ctx: Ctx2D, s: number, frame: BodyFrame | undefined, color: string, t?: number): void;
+/** The cells `drawSleep` fills at `t` (both z's without it), each [x, y] of its top-left corner on the body's grid. */
+export function sleepCells(t?: number): [number, number][];
 export function sleepPose(t?: number, seed?: number): Pose;

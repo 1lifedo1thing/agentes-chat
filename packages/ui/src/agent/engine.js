@@ -782,9 +782,12 @@ export function accessoryTop(name) {
 /**
  * Draws an accessory on a body of side `s` in the body's own space (inside
  * drawAgent's `after`): `frame` adds the head's parallax, `t` and `active`
- * blink the antenna; `dark`: the ground behind it is dark.
+ * blink the antenna; `dark`: the ground behind it is dark. `zz`: the cells of
+ * a sleeping agent's zz drawn over it (`sleepCells`). The parts in the ground's
+ * ink (`ACCESSORY_DARK`'s letters) are as light or as dark as the zz, so beside
+ * a z they would read as one shape: they leave half a cell around each.
  */
-export function drawAccessory(ctx, s, name, frame, t = 0, active = false, dark = false) {
+export function drawAccessory(ctx, s, name, frame, t = 0, active = false, dark = false, zz = undefined) {
   const a = ACCESSORIES[name];
   if (!a) return;
   const u = s / 16;
@@ -798,6 +801,7 @@ export function drawAccessory(ctx, s, name, frame, t = 0, active = false, dark =
       const gx = a.ox + i;
       const gy = a.oy + j;
       if (CHECK[ch]) ch = CHECK[ch][(gx + gy) & 1];
+      if (zz && ACCESSORY_DARK[ch] && zz.some(([x, y]) => Math.abs(x - gx) < 1.5 && Math.abs(y - gy) < 1.5)) continue;
       ctx.fillStyle = ch === "A" ? (active && Math.floor(t * 3) % 2 ? "#ffd0c9" : "#ff6b5e") : accessoryInk(ch, dark);
       ctx.fillRect(gx * u + hx, gy * u + hy, u + 0.6, u + 0.6);
     }
@@ -823,15 +827,21 @@ export function drawSleep(ctx, s, frame, color, t) {
   const u = s / 16;
   const hx = (frame?.head?.[0] ?? 0) * s;
   const hy = (frame?.head?.[1] ?? 0) * s;
+  ctx.fillStyle = color;
+  for (const [x, y] of sleepCells(t)) ctx.fillRect(x * u + hx, y * u + hy, u + 0.6, u + 0.6);
+}
+
+/** The cells `drawSleep` fills at `t` (both z's without it), each [x, y] of its top-left corner on the body's grid. */
+export function sleepCells(t) {
   // The high z comes and goes (a third of the time away): both stay readable as "zz", not one "z" alone.
   const rising = t !== undefined && Math.floor(t / 0.8) % 3 === 0;
-  ctx.fillStyle = color;
+  const cells = [];
   SLEEP_SPOTS.forEach(([ox, oy], k) => {
     if (rising && k === 1) return;
     for (let j = 0; j < SLEEP_Z.length; j++)
-      for (let i = 0; i < SLEEP_Z[j].length; i++)
-        if (SLEEP_Z[j][i] === "#") ctx.fillRect((ox + i) * u + hx, (oy + j) * u + hy, u + 0.6, u + 0.6);
+      for (let i = 0; i < SLEEP_Z[j].length; i++) if (SLEEP_Z[j][i] === "#") cells.push([ox + i, oy + j]);
   });
+  return cells;
 }
 
 /** A sleeping agent's pose: eyes closed, the head a little down, breathing slowly (still: no breath). */

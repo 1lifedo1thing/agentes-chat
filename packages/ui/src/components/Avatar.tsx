@@ -57,6 +57,13 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
    * page's own sky. An agent in an `AvatarStack` is never framed, whatever this says.
    */
   framed?: boolean;
+  /**
+   * Unframed, what the agent stands on when that is not the page: a ground of its own that stays light in the dark
+   * theme (a cover's glow, its own gradient) or dark in the light one (the team's night). The ink drawn beside its body
+   * follows it: the headset's band, a sleeping agent's zz. Left out: the page's theme. Framed, its tile's sky is its
+   * ground, whatever this says.
+   */
+  ground?: "light" | "dark";
 }
 
 /** Set by `AvatarStack` around its faces. */
@@ -83,6 +90,7 @@ function AgentBody({
   name,
   reactionKey,
   framed,
+  ground,
 }: {
   appearance: AgentAppearance | undefined;
   state: AgentState;
@@ -90,6 +98,7 @@ function AgentBody({
   name: string;
   reactionKey?: string;
   framed: boolean;
+  ground: AvatarProps["ground"];
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const look = useRef<ReturnType<LiveAgent["look"]>>({ state, seed: 0 });
@@ -102,6 +111,7 @@ function AgentBody({
     seed: seedOf(name),
     reactionKey,
     framed,
+    ground,
   };
   const live = useRef<LiveAgent | null>(null);
   useLayoutEffect(() => {
@@ -124,7 +134,7 @@ function AgentBody({
     if (!live.current) return;
     drawLive(live.current, typeof performance === "object" ? performance.now() / 1000 : 0);
     wakeLiveAgents();
-  }, [color, eyes, accessory, state, expression, framed]);
+  }, [color, eyes, accessory, state, expression, framed, ground]);
   return <canvas className="ac-avatar__canvas" ref={canvas} />;
 }
 
@@ -154,6 +164,7 @@ export function Avatar({
   expression,
   reactionKey,
   framed,
+  ground,
   className,
   style,
   ...rest
@@ -199,6 +210,7 @@ export function Avatar({
           name={name}
           reactionKey={reactionKey}
           framed={tile}
+          ground={ground}
         />
       ) : portrait ? (
         <PersonPortrait recipe={portrait} />

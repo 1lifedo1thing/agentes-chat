@@ -205,6 +205,14 @@ export const SHOTS: Shot[] = [
     route: "(app)/(main,sheet)/new-agent/index.tsx",
     path: "/new-agent",
   },
+  {
+    area: "AI accounts",
+    screen: "Connect an AI",
+    state: "Start",
+    world: "team",
+    route: "(app)/(main,sheet)/connect-ai/index.tsx",
+    path: "/connect-ai",
+  },
   { area: "Shell", screen: "New", state: "At rest", world: "team", route: "(app)/new.tsx", path: "/new", sheet: true },
   {
     area: "Chat",
