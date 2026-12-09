@@ -12696,6 +12696,12 @@ export const en = {
       fallbackHint:
         "Off: agents wait for the first plan to renew. On: they go on with the workspace's API key, which is paid per use. A mission never does.",
     },
+    /** A ChatGPT plan's switch in its detail: go on into its credits once its Codex limit is used up (off by default). */
+    credits: {
+      label: "Use ChatGPT credits after the limit",
+      hint: "When the plan's Codex limit is used up, agents keep working on its ChatGPT credits. If Automatic Reload is on in ChatGPT, this may charge the card on file. Off: they wait for the limit to reset.",
+      ownerOnly: "Only the person who connected it can change this.",
+    },
     detail: {
       limits: "Limits",
       noLimits: "No limits read yet.",
@@ -12985,6 +12991,17 @@ export const en = {
       almost: "Almost at the limit",
       limited: "At the limit",
       limitedUntil: "At the limit until {{when}}",
+      /** The plan's windows are full and its agents go on into what its owner pays there: ChatGPT's credits, Claude's extra usage. */
+      paid: {
+        credits: "Using credits",
+        extra: "Using extra usage",
+      },
+      /** A ChatGPT plan's row of credits in its meter: how many are left, "Unlimited", or "Available" when only that is known. */
+      credits: {
+        name: "Credits",
+        unlimited: "Unlimited",
+        some: "Available",
+      },
       updated: "Updated {{ago}}",
       /** Mid-line, after the windows: "week 40% · 5h 12% · updated 51 min ago". */
       ago: "updated {{ago}}",
@@ -22414,6 +22431,8 @@ export const en = {
       plan_inactive_wait:
         "OpenCode Go isn't active on this key's OpenCode account, so none of its models answer. Check the Go subscription in OpenCode, or connect a key from the account that has it.",
       budget_wait: "My budget for the month ran out. I'll go on {{when}}, or sooner if an admin raises it.",
+      /** After a note that the plan hit its limit and when it resets. */
+      usage_credits_ended: "The {{plan}} credits ran out too.",
       usage_wait_canceled: "Canceled. It won't run when the limit is back.",
       usage_wait_archived: "It won't run: the agent was archived.",
       usage_wait_closed_solved: "I didn't answer: {{name}} already took care of it.",

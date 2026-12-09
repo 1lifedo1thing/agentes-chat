@@ -11366,6 +11366,11 @@
       "fallback": "すべてのプランが上限に達したらAPIキーで続ける",
       "fallbackHint": "オフ: エージェントは最初のプランの更新を待ちます。オン: 従量課金のワークスペースのAPIキーで続けます。ミッションでは続けません。"
     },
+    "credits": {
+      "label": "上限後にChatGPTクレジットを使う",
+      "hint": "プランのCodexの上限に達すると、エージェントはChatGPTクレジットで作業を続けます。ChatGPTでAutomatic Reloadがオンの場合、登録済みのカードに請求されることがあります。オフ: 上限のリセットを待ちます。",
+      "ownerOnly": "接続した人だけが変更できます。"
+    },
     "detail": {
       "limits": "上限",
       "noLimits": "上限はまだ読み取られていません。",
@@ -11600,6 +11605,15 @@
       "almost": "まもなく上限",
       "limited": "上限に達しました",
       "limitedUntil": "{{when}}まで上限に達しています",
+      "paid": {
+        "credits": "クレジットを使用中",
+        "extra": "追加使用量を使用中"
+      },
+      "credits": {
+        "name": "クレジット",
+        "unlimited": "無制限",
+        "some": "残りあり"
+      },
       "updated": "{{ago}}に更新",
       "ago": "{{ago}}に更新",
       "stale": "古い数値・{{ago}}に更新",
@@ -20265,6 +20279,7 @@
       "plan_model_off_wait": "OpenCodeがこのキーでの{{model}}を拒否しました。モデルかアカウントがOpenCodeでオフになっています。OpenCodeでオンにするか、{{agent}}のモデルを変えてください。",
       "plan_inactive_wait": "このキーのOpenCodeアカウントでOpenCode Goが有効になっていないため、どのモデルも応答しません。OpenCodeでGoのサブスクリプションを確認するか、Goがあるアカウントのキーを接続してください。",
       "budget_wait": "今月の予算を使い切りました。{{when}}に再開します。管理者が予算を引き上げればもっと早く再開します。",
+      "usage_credits_ended": "{{plan}}のクレジットもなくなりました。",
       "usage_wait_canceled": "キャンセルしました。上限がリセットされても実行されません。",
       "usage_wait_archived": "実行されません。エージェントがアーカイブされました。",
       "usage_wait_closed_solved": "返信しませんでした。{{name}}がすでに対応済みです。",
