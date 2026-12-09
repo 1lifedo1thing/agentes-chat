@@ -237,10 +237,12 @@ html:not([data-pointer]) button.wg__title:focus-visible {
    gives way first. */
 .wg__sayact {
   flex: none;
-  margin: 6px 0 0 10px;
-  padding: 5px 0;
+  /* At the balloon's foot, its words' middle as high as the balloon's: 4 + half of 20 = its 5 + half of 18. */
+  align-self: flex-end;
+  margin-left: var(--space-2);
+  padding-bottom: var(--space-1);
   font-size: 13px;
-  line-height: 18px;
+  line-height: 20px;
   white-space: nowrap;
 }
 /* At work, the step opens the balloon ("Reading GitHub"): its words are written to follow the agent's name. */
