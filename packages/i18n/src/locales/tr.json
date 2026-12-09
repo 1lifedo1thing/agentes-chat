@@ -17216,7 +17216,9 @@
       "deviceGone": "Bu telefon artık çalışma alanında değil.",
       "terminalNotYours": "Bu terminali yalnızca açan kişi, oturumu açan kişi ya da bir yönetici kapatabilir.",
       "terminalGone": "Bu terminal zaten kapatıldı.",
-      "tooManyConversations": "Bu oturum zaten en fazla sohbet sayısına ulaştı."
+      "tooManyConversations": "Bu oturum zaten en fazla sohbet sayısına ulaştı.",
+      "mainConversation": "Ana sohbet oturumla birlikte kapanır.",
+      "conversationWorking": "Ajan hâlâ bu sohbette çalışıyor. Kapatmak için önce durdurun."
     },
     "webhook": {
       "githubNoAccess": "Bu çalışma alanının GitHub'ı {{repo}} içinde webhook oluşturamıyor. Elle oluşturmak için aşağıdaki adımları izle.",

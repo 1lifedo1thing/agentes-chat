@@ -17888,7 +17888,9 @@
       "deviceGone": "Ce téléphone n'est plus dans l'espace de travail.",
       "terminalNotYours": "Seuls la personne qui a ouvert ce terminal, celle qui a ouvert la session ou un administrateur peuvent le fermer.",
       "terminalGone": "Ce terminal est déjà fermé.",
-      "tooManyConversations": "Cette session a déjà le nombre maximal de conversations."
+      "tooManyConversations": "Cette session a déjà le nombre maximal de conversations.",
+      "mainConversation": "La conversation principale se ferme avec la session.",
+      "conversationWorking": "L'agent travaille encore dans cette conversation. Arrêtez-le d'abord pour la fermer."
     },
     "webhook": {
       "githubNoAccess": "Le GitHub de ce workspace ne peut pas créer de webhooks dans {{repo}}. Suis les étapes ci-dessous pour le créer à la main.",

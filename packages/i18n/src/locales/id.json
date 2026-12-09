@@ -16703,7 +16703,9 @@
       "deviceGone": "Ponsel ini sudah tidak ada di ruang kerja.",
       "terminalNotYours": "Hanya yang membuka terminal ini, yang membuka sesi, atau administrator yang bisa menutupnya.",
       "terminalGone": "Terminal ini sudah ditutup.",
-      "tooManyConversations": "Sesi ini sudah mencapai batas jumlah percakapan."
+      "tooManyConversations": "Sesi ini sudah mencapai batas jumlah percakapan.",
+      "mainConversation": "Percakapan utama ditutup bersama sesinya.",
+      "conversationWorking": "Agen masih bekerja di percakapan ini. Hentikan dulu untuk menutupnya."
     },
     "webhook": {
       "githubNoAccess": "GitHub workspace ini tidak bisa membuat webhook di {{repo}}. Ikuti langkah di bawah untuk membuatnya manual.",

@@ -42398,6 +42398,12 @@
   "errors.codeSession.tooManyConversations": {
     "value": "This session already has as many conversations as it takes."
   },
+  "errors.codeSession.mainConversation": {
+    "value": "The main conversation closes with the session."
+  },
+  "errors.codeSession.conversationWorking": {
+    "value": "The agent is still working in this conversation. Stop it first to close it."
+  },
   "errors.webhook.githubNoAccess": {
     "value": "This workspace's GitHub can't add webhooks to {{repo}}. Follow the steps below to add it by hand."
   },

@@ -16712,7 +16712,9 @@
       "deviceGone": "这部手机已不在工作区中。",
       "terminalNotYours": "只有打开这个终端的人、打开会话的人或管理员可以关闭它。",
       "terminalGone": "这个终端已经关闭。",
-      "tooManyConversations": "此会话的对话数已达上限。"
+      "tooManyConversations": "此会话的对话数已达上限。",
+      "mainConversation": "主对话会随会话一起关闭。",
+      "conversationWorking": "智能体仍在这个对话中工作。请先停止它，再关闭对话。"
     },
     "webhook": {
       "githubNoAccess": "这个工作区的 GitHub 无法在 {{repo}} 中创建 Webhook。请按下面的步骤手动创建。",

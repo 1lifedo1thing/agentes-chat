@@ -16643,7 +16643,9 @@
       "deviceGone": "このスマートフォンはもうワークスペースにありません。",
       "terminalNotYours": "このターミナルを閉じられるのは、開いた人、セッションを開いた人、または管理者だけです。",
       "terminalGone": "このターミナルはすでに閉じています。",
-      "tooManyConversations": "このセッションの会話数は上限に達しています。"
+      "tooManyConversations": "このセッションの会話数は上限に達しています。",
+      "mainConversation": "メインの会話はセッションと一緒に閉じます。",
+      "conversationWorking": "エージェントはまだこの会話で作業中です。閉じるには先に止めてください。"
     },
     "webhook": {
       "githubNoAccess": "このワークスペースのGitHubは{{repo}}にWebhookを作成できません。下の手順で手動で作成してください。",

@@ -16637,7 +16637,9 @@
       "deviceGone": "이 휴대폰은 더 이상 워크스페이스에 없어요.",
       "terminalNotYours": "이 터미널은 연 사람, 세션을 연 사람 또는 관리자만 닫을 수 있어요.",
       "terminalGone": "이 터미널은 이미 닫혔어요.",
-      "tooManyConversations": "이 세션은 이미 대화 수가 최대예요."
+      "tooManyConversations": "이 세션은 이미 대화 수가 최대예요.",
+      "mainConversation": "메인 대화는 세션과 함께 닫혀요.",
+      "conversationWorking": "에이전트가 아직 이 대화에서 작업 중이에요. 닫으려면 먼저 멈춰 주세요."
     },
     "webhook": {
       "githubNoAccess": "이 워크스페이스의 GitHub은 {{repo}}에 웹훅을 만들 수 없어요. 아래 단계를 따라 직접 만들어 주세요.",
