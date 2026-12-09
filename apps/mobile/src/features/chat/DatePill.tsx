@@ -7,7 +7,8 @@ import { Text, useFoldRoom, useTheme } from "@/ui";
 /**
  * Android draws no ring around a raised surface (`appShadows`), and in its dark theme the raised tone is the bubbles' own:
  * over a bubble the day had no plate, its word over the message's words. There it is Material 3's outlined plate, a step
- * above the bubbles (`raised2`) inside a 1 dp outline.
+ * above the bubbles (`raised2`) inside a 1 dp outline in the outline's tone (`lineStrong`): the hairline's tone
+ * (`line2`) still read as part of the bubble under it.
  */
 const OUTLINED = Platform.OS === "android";
 
@@ -37,7 +38,7 @@ export function DatePill({ day, shown, top }: { day: string | null; shown: Share
         style={[
           styles.pill,
           { backgroundColor: colors.raised, borderColor: colors.line2, boxShadow: shadows.e1 },
-          OUTLINED && [styles.outlined, { backgroundColor: colors.raised2 }],
+          OUTLINED && [styles.outlined, { backgroundColor: colors.raised2, borderColor: colors.lineStrong }],
         ]}
       >
         <Text variant="footnote" tone="muted" style={styles.text}>
