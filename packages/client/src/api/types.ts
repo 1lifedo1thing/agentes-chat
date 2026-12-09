@@ -3048,6 +3048,8 @@ export interface ProposalAccessLine {
   on: boolean;
   /** A connection turned on at a level ("read" reads only, "write" reads and writes); none on older proposals. */
   level?: "read" | "write";
+  /** A connection's tools turned on or off one by one. */
+  tools?: { name: string; on: boolean }[];
 }
 
 /** A setting the right hand's card changes on an agent (ADR 0137). */
@@ -3066,6 +3068,11 @@ export type ProposalSettingField =
   | "look"
   | "group"
   | "reports_to"
+  | "handle"
+  | "owner_role"
+  | "editors"
+  | "media_replies"
+  | "learns_skills"
   | "archive"
   | "delete";
 
@@ -4060,6 +4067,7 @@ export const WORKSPACE_ACTION_IDS = [
   "set_approvals_level",
   "set_agent_approvals_level",
   "approve_always",
+  "approve_always_off",
   "invite_people",
   "remove_ai_key",
   "track_kpi",
