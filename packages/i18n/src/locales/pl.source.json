@@ -37076,15 +37076,6 @@
   "connectors.noToolsNow": {
     "value": "No tools right now"
   },
-  "connectors.notReviewed": {
-    "value": "Waiting for review"
-  },
-  "connectors.toReview": {
-    "value": {
-      "one": "{{count}} new tool to review",
-      "other": "{{count}} new tools to review"
-    }
-  },
   "connectors.usedBy": {
     "value": {
       "one": "{{count}} of {{total}} agents",
@@ -37093,12 +37084,6 @@
   },
   "connectors.usedByNone": {
     "value": "No agents yet"
-  },
-  "connectors.review": {
-    "value": "Review"
-  },
-  "connectors.reviewName": {
-    "value": "Review {{name}}"
   },
   "connectors.who": {
     "value": "Who uses it"
@@ -40108,8 +40093,8 @@
   },
   "toolReview.lead": {
     "value": {
-      "one": "We sorted the {{count}} tool of {{name}}. Check only what needs you.",
-      "other": "We sorted the {{count}} tools of {{name}}. Check only what needs you."
+      "one": "We sorted the {{count}} tool of {{name}}. What we couldn't tell asks for your approval.",
+      "other": "We sorted the {{count}} tools of {{name}}. What we couldn't tell asks for your approval."
     }
   },
   "toolReview.catalogLead": {
@@ -40139,32 +40124,14 @@
   "toolReview.refresh": {
     "value": "Look for new tools"
   },
-  "toolReview.decideTitle": {
-    "value": "Need your decision · {{count}}"
+  "toolReview.new": {
+    "value": "New"
   },
-  "toolReview.decideHelp": {
-    "value": "Their names don't say what they do. Confirm the suggestion or pick another."
-  },
-  "toolReview.acceptAll": {
-    "value": "Accept the suggestions"
-  },
-  "toolReview.accepted": {
+  "toolReview.newCount": {
     "value": {
-      "one": "{{count}} suggestion accepted",
-      "other": "{{count}} suggestions accepted"
+      "one": "{{count}} new",
+      "other": "{{count}} new"
     }
-  },
-  "toolReview.suggestion": {
-    "value": "Suggestion: <b>{{level}}</b> ({{reason}})"
-  },
-  "toolReview.ok": {
-    "value": "OK"
-  },
-  "toolReview.confirm": {
-    "value": "Confirm {{name}}"
-  },
-  "toolReview.moved": {
-    "value": "“{{name}}” moved to {{subject}}"
   },
   "toolReview.levelOf": {
     "value": "Level of {{name}}"
@@ -40207,18 +40174,6 @@
   },
   "toolReview.help.off": {
     "value": "Off: agents don't get it"
-  },
-  "toolReview.one.read": {
-    "value": "only looks"
-  },
-  "toolReview.one.write": {
-    "value": "changes things"
-  },
-  "toolReview.one.approval": {
-    "value": "asks for approval"
-  },
-  "toolReview.one.off": {
-    "value": "off"
   },
   "toolReview.many.read": {
     "value": {
@@ -40278,22 +40233,10 @@
     "value": "{{hits}} of {{count}} tools"
   },
   "toolReview.doneTitle": {
-    "value": "Done. All reviewed."
+    "value": "Done. It's already working."
   },
   "toolReview.doneSub": {
     "value": "The agent knows what it can do on its own in {{name}}."
-  },
-  "toolReview.review": {
-    "value": {
-      "one": "Review the suggestion",
-      "other": "Review the {{count}} suggestions"
-    }
-  },
-  "toolReview.missing": {
-    "value": {
-      "one": "{{count}} decision left. If you continue, the suggestion applies.",
-      "other": "{{count}} decisions left. If you continue, the suggestions apply."
-    }
   },
   "toolReview.later": {
     "value": "You can change all of this later."
@@ -40693,9 +40636,6 @@
   },
   "connectFlow.done.everyone": {
     "value": "Every agent can use it."
-  },
-  "connectFlow.done.waiting": {
-    "value": "Agents get the tools only when you continue, at the levels we suggest."
   },
   "connectFlow.done.asks": {
     "value": {
@@ -55648,6 +55588,12 @@
   },
   "widgets.failure.resolve": {
     "value": "Resolve"
+  },
+  "widgets.failure.said": {
+    "value": "I couldn't update this"
+  },
+  "widgets.failure.saidNoAi": {
+    "value": "I need an AI to update this"
   },
   "widgets.failure.agent_reported": {
     "value": "{{detail}}"
