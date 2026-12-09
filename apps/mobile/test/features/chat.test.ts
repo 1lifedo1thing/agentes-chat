@@ -981,7 +981,7 @@ describe("an agent's question (ask_user)", () => {
     expect(hidesBody(message({ id: "a2", author: { type: "agent", id: "dev" }, meta: { actionCard: connect } }))).toBe(
       false,
     );
-    // Why an agent gave no answer (`tellNoReply`): the card is only "Open", the explanation is the message's words.
+    // Why an agent gave no answer (`tellNoReply`): the message's words lead the Open card, never said twice.
     const noReply = { kind: "open_page", forUserId: null, params: { page: "agent", agentId: "ada", why: "" } };
     expect(
       hidesBody(
@@ -992,13 +992,13 @@ describe("an agent's question (ask_user)", () => {
           meta: { actionCard: noReply, bodyCode: "no_reply_mention_only" },
         }),
       ),
-    ).toBe(false);
+    ).toBe(true);
     // An Open card with its own line says it all: its fallback ("Open a screen") isn't printed above it.
     const opens = { ...noReply, params: { page: "roles", why: "Os cargos." } };
     expect(hidesBody(message({ id: "a5", author: { type: "agent", id: "lodi" }, meta: { actionCard: opens } }))).toBe(
       true,
     );
-    // A rule for every agent keeps its words (the rule, whom it was told); disagreeing instructions are their card.
+    // A rule card asks its question whole, for one rule as for instructions that disagree.
     const rule = (key: string) => ({
       kind: "rule_choice",
       forUserId: null,
@@ -1010,7 +1010,7 @@ describe("an agent's question (ask_user)", () => {
     });
     const ruleRow = (key: string) =>
       message({ id: "a6", author: { type: "agent", id: "lodi" }, meta: { actionCard: rule(key) } });
-    expect(hidesBody(ruleRow("all"))).toBe(false);
+    expect(hidesBody(ruleRow("all"))).toBe(true);
     expect(hidesBody(ruleRow("line"))).toBe(true);
     // A stretch's pause card says who stopped and why itself (ADR 0089).
     const paused = { kind: "stretch_paused", state: "paused", reason: "runs", limit: 50, agentIds: ["ada"] };
