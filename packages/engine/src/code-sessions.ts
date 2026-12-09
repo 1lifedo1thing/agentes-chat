@@ -1753,8 +1753,7 @@ export async function setCodeConversationClosed(
       );
     if (live.length > 0 && !options.stop)
       throw new ConflictError("Its agent is working there", "code_session.conversation_working");
-    for (const run of live)
-      await stopRun(deps, orgId, run, "code", { type: "person", id: userId }).catch(() => null);
+    for (const run of live) await stopRun(deps, orgId, run, "code", { type: "person", id: userId }).catch(() => null);
   }
   const now = new Date();
   await writeConversationThread(

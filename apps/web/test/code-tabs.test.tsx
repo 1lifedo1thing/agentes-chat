@@ -345,6 +345,8 @@ describe("a conversation's name, closing it", () => {
       [ORG_ID, session.id, "m2", "Login colors"],
     ]);
     expect(screen().queryByRole("textbox")).toBeNull();
+    // Kept with Enter: the keys are back on its tab (named again once the session is read again).
+    expect(document.activeElement).toBe(tabNamed("Colors"));
 
     // F2 on the main one; Escape leaves its name as it was, and the keys go back to its tab.
     tabNamed("Fix the login").focus();
@@ -372,8 +374,12 @@ describe("a conversation's name, closing it", () => {
     });
     const { t, calls } = await mount({ session, onNew: () => {} });
     expect(tabNames()).toEqual([t("codeSessions.tabs.talk"), "Colors", "Tests"]);
-    const xOf = (name: string) =>
-      screen().getByRole("button", { name: t("codeSessions.tabs.close", { name }), hidden: true });
+    // The ✕ is the mouse's (out of the Tab order and hidden from screen readers): found by its label.
+    const xOf = (name: string) => {
+      const x = document.querySelector<HTMLElement>(`.code-tabs__x[aria-label="${t("codeSessions.tabs.close", { name })}"]`);
+      if (!x) throw new Error(`no ✕ for ${name}`);
+      return x;
+    };
     const closes = () => calls.filter((c) => c.method === "closeConversation").map((c) => c.args);
 
     await act(async () => void fireEvent.click(xOf("Colors")));

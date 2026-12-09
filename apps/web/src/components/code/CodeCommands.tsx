@@ -118,8 +118,7 @@ export function mergeCommands(history: readonly CodeCommand[], heard: Map<string
 
 /** A command's state, in words: running for how long, how long it took, its tests, its exit code. */
 function stateWords(t: TFunction, line: CommandLine, now: number) {
-  if (line.running)
-    return t("codeSessions.commands.running", { time: formatDuration(t, now - (line.since ?? now)) });
+  if (line.running) return t("codeSessions.commands.running", { time: formatDuration(t, now - (line.since ?? now)) });
   const parts: string[] = [];
   if (line.passed !== undefined) parts.push(t("codeSessions.commands.passed", { count: line.passed }));
   if (line.failedTests) parts.push(t("codeSessions.commands.failedTests", { count: line.failedTests }));
@@ -156,7 +155,15 @@ export function useCommandsLine(session: CodeSession, orgId: string): { running:
 }
 
 /** The section's body: the session's commands, live (its own subscription: the panel never draws again for them). */
-export function CommandsPane({ session, orgId, agentName }: { session: CodeSession; orgId: string; agentName: string }) {
+export function CommandsPane({
+  session,
+  orgId,
+  agentName,
+}: {
+  session: CodeSession;
+  orgId: string;
+  agentName: string;
+}) {
   const lines = useSessionCommands(session, orgId);
   const { t } = useTranslation();
   // Which conversation ran it, only while the session has more than one open.
@@ -208,7 +215,11 @@ export function CommandsLog({
           const where = conversationOf(line.threadId);
           const output = plain(line.output).replace(/\s+$/, "");
           return (
-            <li key={line.id} className="code-cmds__item" data-state={line.running ? "run" : line.failed ? "fail" : "ok"}>
+            <li
+              key={line.id}
+              className="code-cmds__item"
+              data-state={line.running ? "run" : line.failed ? "fail" : "ok"}
+            >
               <div className="code-cmds__line">
                 <span className="code-cmds__ps" aria-hidden="true">
                   $

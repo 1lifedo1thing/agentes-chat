@@ -335,7 +335,12 @@ function appServer() {
           };
           item("item/started", cmd);
           // What it prints as it runs, in two pieces: the second ends the line.
-          note("item/commandExecution/outputDelta", { threadId: THREAD, turnId: active.id, itemId: "c-1", delta: "2 pa" });
+          note("item/commandExecution/outputDelta", {
+            threadId: THREAD,
+            turnId: active.id,
+            itemId: "c-1",
+            delta: "2 pa",
+          });
           note("item/commandExecution/outputDelta", {
             threadId: THREAD,
             turnId: active.id,

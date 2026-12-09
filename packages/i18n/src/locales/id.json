@@ -12130,7 +12130,7 @@
     },
     "writer": {
       "main": "{{agent}} sedang mengubah file di percakapan utama. Di sini ia hanya membaca sampai itu selesai.",
-      "other": "{{agent}} sedang mengubah file di Percakapan {{n}}. Di sini ia hanya membaca sampai itu selesai.",
+      "other": "{{agent}} sedang mengubah file di “{{name}}”. Di sini ia hanya membaca sampai itu selesai.",
       "task": "Tugas “{{title}}” sedang mengubah file. Di sini {{agent}} hanya membaca sampai tugas itu selesai."
     },
     "panel": {
@@ -12183,7 +12183,22 @@
       "phone": "di {{host}} · {{status}}",
       "terminalClosed": "Membuka terminal di folder sesi",
       "terminalOpen": "{{name}} · terbuka",
-      "open": "terbuka"
+      "open": "terbuka",
+      "running": "berjalan"
+    },
+    "commands": {
+      "title": "Perintah",
+      "label": "Perintah {{name}}",
+      "label_female": "Perintah {{name}}",
+      "empty": "Perintah yang dijalankan {{name}} muncul di sini, secara langsung.",
+      "empty_female": "Perintah yang dijalankan {{name}} muncul di sini, secara langsung.",
+      "running": "berjalan selama {{time}}",
+      "runningLabel": "Berjalan",
+      "passed_other": "{{count}} lulus",
+      "failedTests_other": "{{count}} gagal",
+      "exit": "keluar dengan {{code}}",
+      "failed": "gagal",
+      "count_other": "{{count}} perintah"
     },
     "gitTab": {
       "openFile": "Buka file",
@@ -12247,6 +12262,11 @@
       "label": "Tab sesi",
       "talk": "Percakapan",
       "conversationN": "Percakapan {{n}}",
+      "rename": "Ganti nama",
+      "nameLabel": "Nama percakapan",
+      "closeWorking": "{{name}} sedang bekerja di percakapan ini.",
+      "stopAndClose": "Hentikan dan tutup",
+      "closedTalks": "Percakapan yang ditutup",
       "terminalN": "Terminal {{n}}",
       "inOverview": "{{name}} (di ringkasan)",
       "close": "Tutup {{name}}",

@@ -97,7 +97,9 @@ const CodeConversation = z
 /** One command the session's agent ran (ADR 0215 §4): its CLI's own call, as its run keeps it. */
 const CodeCommand = z
   .object({
-    id: z.string().openapi({ description: "Its call's id: the live events (`agent.step`, `agent.tool.output`) name it." }),
+    id: z
+      .string()
+      .openapi({ description: "Its call's id: the live events (`agent.step`, `agent.tool.output`) name it." }),
     runId: z.uuid(),
     threadId: z.uuid().nullable().openapi({ description: "Its conversation's root." }),
     command: z.string(),

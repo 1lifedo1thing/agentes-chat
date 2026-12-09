@@ -51,7 +51,16 @@ const items = () =>
 describe("the log", () => {
   test("each command as its prompt line, what it printed in plain text, and how it went", async () => {
     const t = await show([
-      line({ id: "a", command: "bun test", failed: true, exit: 1, passed: 3, failedTests: 1, ms: 2000, output: "ok\n" }),
+      line({
+        id: "a",
+        command: "bun test",
+        failed: true,
+        exit: 1,
+        passed: 3,
+        failedTests: 1,
+        ms: 2000,
+        output: "ok\n",
+      }),
       line({ id: "b", command: "git status", ms: 400, output: "\u001b[32mclean\u001b[0m\n" }),
       line({ id: "c", command: "bun run build", running: true, since: Date.now() - 5000, output: "50%\r75%\rdone\n" }),
     ]);
@@ -76,7 +85,9 @@ describe("the log", () => {
       },
     ]);
     // A live log, read as one, with the spinner while one runs.
-    const log = screen().getByRole("log", { name: t("codeSessions.commands.label", { name: "Ada", context: "female" }) });
+    const log = screen().getByRole("log", {
+      name: t("codeSessions.commands.label", { name: "Ada", context: "female" }),
+    });
     expect(log.getAttribute("aria-live")).toBe("polite");
     expect(screen().getByRole("img", { name: t("codeSessions.commands.runningLabel") })).toBeTruthy();
   });
@@ -122,7 +133,13 @@ describe("kept and live", () => {
       toolUseId: "s2",
       cli: { verb: "run", target: "git status" },
     } as never);
-    s = applyChannelEvent(s, { type: "agent.tool.output", ...base, toolUseId: "s1", stream: "stdout", text: "3 pass\n" });
+    s = applyChannelEvent(s, {
+      type: "agent.tool.output",
+      ...base,
+      toolUseId: "s1",
+      stream: "stdout",
+      text: "3 pass\n",
+    });
     const work = runsInChannel(s, "c")[0]?.work ?? [];
     expect(work.map((w) => (w.kind === "call" ? [w.id, w.output.map((o) => o.text).join("")] : null))).toEqual([
       ["s1", "3 pass\n"],

@@ -76,7 +76,14 @@ describe("the line under a conversation's composer", () => {
       writer: writing(2),
       conversations: [
         { rootId: ROOT, n: 1, createdBy: null, createdAt: "2026-12-01T09:00:00Z", work: "idle" },
-        { rootId: "m-thread-2", n: 2, createdBy: null, createdAt: "2026-12-01T10:00:00Z", work: "working", title: "Tests" },
+        {
+          rootId: "m-thread-2",
+          n: 2,
+          createdBy: null,
+          createdAt: "2026-12-01T10:00:00Z",
+          work: "working",
+          title: "Tests",
+        },
       ],
     });
     // By its name, as its tab says it.

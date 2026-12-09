@@ -12071,7 +12071,7 @@
     },
     "writer": {
       "main": "{{agent}}がメインの会話でファイルを変更しています。それが終わるまで、ここでは読み取りだけを行います。",
-      "other": "{{agent}}が会話{{n}}でファイルを変更しています。それが終わるまで、ここでは読み取りだけを行います。",
+      "other": "{{agent}}が「{{name}}」でファイルを変更しています。それが終わるまで、ここでは読み取りだけを行います。",
       "task": "タスク「{{title}}」がファイルを変更しています。終わるまで、ここでは{{agent}}は読み取りだけを行います。"
     },
     "panel": {
@@ -12124,7 +12124,22 @@
       "phone": "{{host}}に接続 · {{status}}",
       "terminalClosed": "セッションのフォルダでシェルを開きます",
       "terminalOpen": "{{name}} · 起動中",
-      "open": "起動中"
+      "open": "起動中",
+      "running": "実行中"
+    },
+    "commands": {
+      "title": "コマンド",
+      "label": "{{name}}のコマンド",
+      "label_female": "{{name}}のコマンド",
+      "empty": "{{name}}が実行するコマンドがここにリアルタイムで表示されます。",
+      "empty_female": "{{name}}が実行するコマンドがここにリアルタイムで表示されます。",
+      "running": "{{time}}実行中",
+      "runningLabel": "実行中",
+      "passed_other": "{{count}}件成功",
+      "failedTests_other": "{{count}}件失敗",
+      "exit": "終了コード {{code}}",
+      "failed": "失敗",
+      "count_other": "{{count}}件のコマンド"
     },
     "gitTab": {
       "openFile": "ファイルを開く",
@@ -12188,6 +12203,11 @@
       "label": "セッションのタブ",
       "talk": "会話",
       "conversationN": "会話 {{n}}",
+      "rename": "名前を変更",
+      "nameLabel": "会話の名前",
+      "closeWorking": "{{name}}がこの会話で作業中です。",
+      "stopAndClose": "止めて閉じる",
+      "closedTalks": "閉じた会話",
       "terminalN": "ターミナル {{n}}",
       "inOverview": "{{name}}（概要内）",
       "close": "{{name}} を閉じる",

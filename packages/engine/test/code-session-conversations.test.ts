@@ -314,7 +314,20 @@ describe("the agent's commands", () => {
         data: { cliTool },
         createdAt: new Date(Date.now() - 60_000 + at * 1000),
       });
-    await step(main.id, { id: "c1", name: "Bash", verb: "run", target: "bun test", ok: false, output: "1 fail", meta: { passed: 3, failed: 1 }, ms: 2400 }, 1);
+    await step(
+      main.id,
+      {
+        id: "c1",
+        name: "Bash",
+        verb: "run",
+        target: "bun test",
+        ok: false,
+        output: "1 fail",
+        meta: { passed: 3, failed: 1 },
+        ms: 2400,
+      },
+      1,
+    );
     await step(main.id, { id: "c2", name: "Read", verb: "read", target: "src/app.ts", ok: true }, 2);
     await step(beside.id, { id: "c3", name: "shell", verb: "run", target: "git status", ok: true, output: "clean" }, 3);
     await step(elsewhere.id, { id: "c4", name: "Bash", verb: "run", target: "ls", ok: true }, 4);

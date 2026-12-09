@@ -107,6 +107,8 @@ export function SessionTabs({
   const talk = useCodeConversationActions(org.id, session.id);
   // The conversation tab whose name is being written in place (a double click, or its menu's "Rename").
   const [naming, setNaming] = useState<string | null>(null);
+  /** The tab the keys go back to once its name field gives way to it again (it isn't on screen until then). */
+  const refocus = useRef<string | null>(null);
   // Read only by the "+" menu; the row names its terminals from what that read last.
   const listed = useCodeTerminals(org.id, session.id, false).data;
   // What a tab after the conversations shows: its name, icon and hover words.
@@ -242,7 +244,8 @@ export function SessionTabs({
       },
     ]);
   };
-  const rename = (tab: RowTab, title: string) => {
+  const rename = (tab: RowTab, title: string, byKey: boolean) => {
+    if (byKey) refocus.current = tab.key;
     setNaming(null);
     const rootId = tab.rootId;
     if (!rootId || title.trim() === tab.name) return;
@@ -334,10 +337,10 @@ export function SessionTabs({
                 <NameField
                   name={tab.title ?? tab.name}
                   label={t("codeSessions.tabs.nameLabel")}
-                  onDone={(title) => rename(tab, title)}
+                  onDone={(title, byKey) => rename(tab, title, byKey)}
                   onCancel={() => {
+                    refocus.current = tab.key;
                     setNaming(null);
-                    tabRefs.current.get(tab.key)?.focus();
                   }}
                 />
               </span>
@@ -345,8 +348,15 @@ export function SessionTabs({
           const button = (
             <button
               ref={(el) => {
-                if (el) tabRefs.current.set(tab.key, el);
-                else tabRefs.current.delete(tab.key);
+                if (!el) {
+                  tabRefs.current.delete(tab.key);
+                  return;
+                }
+                tabRefs.current.set(tab.key, el);
+                if (refocus.current === tab.key) {
+                  refocus.current = null;
+                  el.focus();
+                }
               }}
               type="button"
               role="tab"
@@ -579,15 +589,16 @@ function NameField({
 }: {
   name: string;
   label: string;
-  onDone: (title: string) => void;
+  /** `byKey`: kept with Enter, so the keys go back to the tab (leaving the field leaves them where they went). */
+  onDone: (title: string, byKey: boolean) => void;
   onCancel: () => void;
 }) {
   const [value, setValue] = useState(name);
   const done = useRef(false);
-  const finish = (keep: boolean) => {
+  const finish = (keep: boolean, byKey = false) => {
     if (done.current) return;
     done.current = true;
-    if (keep) onDone(value);
+    if (keep) onDone(value, byKey);
     else onCancel();
   };
   return (
@@ -605,7 +616,7 @@ function NameField({
       onKeyDown={(e) => {
         if (e.key === "Enter" && !e.nativeEvent.isComposing) {
           e.preventDefault();
-          finish(true);
+          finish(true, true);
         } else if (e.key === "Escape") {
           e.preventDefault();
           finish(false);

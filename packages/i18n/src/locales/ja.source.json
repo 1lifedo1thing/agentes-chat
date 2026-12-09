@@ -30567,7 +30567,7 @@
     "value": "{{agent}} is changing files in the main conversation. Here it only reads until that's done."
   },
   "codeSessions.writer.other": {
-    "value": "{{agent}} is changing files in Conversation {{n}}. Here it only reads until that's done."
+    "value": "{{agent}} is changing files in “{{name}}”. Here it only reads until that's done."
   },
   "codeSessions.writer.task": {
     "value": "The task “{{title}}” is changing files. Here {{agent}} only reads until it ends."
@@ -30709,6 +30709,48 @@
   },
   "codeSessions.summary.open": {
     "value": "open"
+  },
+  "codeSessions.summary.running": {
+    "value": "running"
+  },
+  "codeSessions.commands.title": {
+    "value": "Commands"
+  },
+  "codeSessions.commands.label": {
+    "value": "{{name}}'s commands"
+  },
+  "codeSessions.commands.empty": {
+    "value": "The commands {{name}} runs show up here, live."
+  },
+  "codeSessions.commands.running": {
+    "value": "running for {{time}}"
+  },
+  "codeSessions.commands.runningLabel": {
+    "value": "Running"
+  },
+  "codeSessions.commands.passed": {
+    "value": {
+      "one": "{{count}} passed",
+      "other": "{{count}} passed"
+    }
+  },
+  "codeSessions.commands.failedTests": {
+    "value": {
+      "one": "{{count}} failed",
+      "other": "{{count}} failed"
+    }
+  },
+  "codeSessions.commands.exit": {
+    "value": "exited with {{code}}"
+  },
+  "codeSessions.commands.failed": {
+    "value": "failed"
+  },
+  "codeSessions.commands.count": {
+    "value": {
+      "one": "{{count}} command",
+      "other": "{{count}} commands"
+    }
   },
   "codeSessions.gitTab.openFile": {
     "value": "Open the file"
@@ -30877,6 +30919,21 @@
   },
   "codeSessions.tabs.conversationN": {
     "value": "Conversation {{n}}"
+  },
+  "codeSessions.tabs.rename": {
+    "value": "Rename"
+  },
+  "codeSessions.tabs.nameLabel": {
+    "value": "Conversation name"
+  },
+  "codeSessions.tabs.closeWorking": {
+    "value": "{{name}} is working in this conversation."
+  },
+  "codeSessions.tabs.stopAndClose": {
+    "value": "Stop and close"
+  },
+  "codeSessions.tabs.closedTalks": {
+    "value": "Closed conversations"
   },
   "codeSessions.tabs.terminalN": {
     "value": "Terminal {{n}}"

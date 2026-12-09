@@ -508,8 +508,11 @@ test("a conversation named and closed by whoever posts in the session; the main 
   };
   const at = (rootId: string, tail = "") => `/code-sessions/${s.id}/conversations/${rootId}${tail}`;
   const read = async () =>
-    ((await (await owner(`/code-sessions/${s.id}`)).json()) as { conversations: { title: string | null; closed: boolean }[] })
-      .conversations;
+    (
+      (await (await owner(`/code-sessions/${s.id}`)).json()) as {
+        conversations: { title: string | null; closed: boolean }[];
+      }
+    ).conversations;
 
   expect((await w.api(w.bia)(at(two.rootId), { method: "PATCH", json: { title: "Login colors" } })).status).toBe(204);
   expect((await read()).map((c) => c.title)).toEqual([null, "Login colors"]);
@@ -536,7 +539,14 @@ test("the agent's commands: the session's, oldest first, for whoever reads it", 
   const owner = w.api(w.owner);
   const [trigger] = await w.server.db
     .insert(schema.messages)
-    .values({ orgId: w.org.orgId, channelId: s.channelId, threadId: s.rootId, authorType: "person", authorUserId: w.ids.owner, body: "test it" })
+    .values({
+      orgId: w.org.orgId,
+      channelId: s.channelId,
+      threadId: s.rootId,
+      authorType: "person",
+      authorUserId: w.ids.owner,
+      body: "test it",
+    })
     .returning({ id: schema.messages.id });
   const [run] = await w.server.db
     .insert(schema.agentRuns)
@@ -552,8 +562,30 @@ test("the agent's commands: the session's, oldest first, for whoever reads it", 
     })
     .returning({ id: schema.agentRuns.id });
   await w.server.db.insert(schema.agentRunSteps).values([
-    { orgId: w.org.orgId, runId: run?.id ?? "", seq: 0, kind: "context", data: { cliTool: { id: "c1", name: "Bash", verb: "run", target: "bun test", ok: true, output: "4 pass", meta: { passed: 4 } } } },
-    { orgId: w.org.orgId, runId: run?.id ?? "", seq: 1, kind: "context", data: { cliTool: { id: "c2", name: "Read", verb: "read", target: "a.ts", ok: true } } },
+    {
+      orgId: w.org.orgId,
+      runId: run?.id ?? "",
+      seq: 0,
+      kind: "context",
+      data: {
+        cliTool: {
+          id: "c1",
+          name: "Bash",
+          verb: "run",
+          target: "bun test",
+          ok: true,
+          output: "4 pass",
+          meta: { passed: 4 },
+        },
+      },
+    },
+    {
+      orgId: w.org.orgId,
+      runId: run?.id ?? "",
+      seq: 1,
+      kind: "context",
+      data: { cliTool: { id: "c2", name: "Read", verb: "read", target: "a.ts", ok: true } },
+    },
   ]);
   const res = await owner(`/code-sessions/${s.id}/commands`);
   expect(res.status).toBe(200);
