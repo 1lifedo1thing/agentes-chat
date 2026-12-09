@@ -2824,11 +2824,12 @@ function ChannelView({
   // message the older pages lead into: what came between them shows in neither. Read up there, they stay, apart, as
   // the page around a message does (the round button, newer pages as the person scrolls down); else they leave, as in
   // a trim, the person kept where they read. After the landings above: a message gone to is where the person reads.
+  // Never in a thread view: it holds the conversation's older pages without showing them.
   // biome-ignore lint/correctness/useExhaustiveDependencies: when the latest page or what the older pages reach moves
   useLayoutEffect(() => {
     const end = older.at(-1)?.createdAt;
     const reach = joins !== undefined && (end === undefined || joins > end) ? joins : end;
-    if (aroundPage || reach === undefined || latestStart === undefined || latestStart <= reach) return;
+    if (thread || aroundPage || reach === undefined || latestStart === undefined || latestStart <= reach) return;
     const el = scroller.current;
     const kept = new Set(older.map((m) => m.id));
     const first = [...(el?.querySelectorAll<HTMLElement>(".ac-msg[data-message-id]") ?? [])].find(
