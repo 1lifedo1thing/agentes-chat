@@ -416,7 +416,7 @@ export {
   Steps,
   settleOnNextFrame,
 } from "./components/Surfaces";
-export { type TabItem, TabPanel, Tabs } from "./components/Tabs";
+export { type TabItem, TabPanel, Tabs, type TabsMore } from "./components/Tabs";
 export { normalizeTime, TimeSelect, type TimeSelectProps, timeOptions } from "./components/TimeSelect";
 export { TimezoneSelect, type TimezoneSelectLabels, type TimezoneSelectProps } from "./components/TimezoneSelect";
 export { TIP_HOLD_MS, Tip, type TipProps } from "./components/Tip";
@@ -499,6 +499,7 @@ export {
   type TextEdit,
   wrapSelection,
 } from "./format";
+export { useCentreCurrent } from "./hooks/useCentreCurrent";
 export { useDarkTheme } from "./hooks/useDarkTheme";
 export { DAWN_MS, useDawn } from "./hooks/useDawn";
 export { useDragScroll } from "./hooks/useDragScroll";
