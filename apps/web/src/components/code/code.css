@@ -769,15 +769,22 @@ span.code-tabs__tab {
 .code-tabs__open[data-work="waiting"] {
   color: var(--warn);
 }
-/* A conversation's name written in place (ADR 0215 §16): the field takes the name's place, in the tab's own type. */
-.code-tabs__naming {
+/*
+ * A conversation's name written in place (ADR 0215 §16): the field takes the name's place, in the tab's own type, the
+ * icon where it was. Over a file's tab rule (also a span), so it keeps a tab's room.
+ */
+.code-tabs__tab.code-tabs__naming {
   gap: var(--space-2);
   padding: 0 var(--space-2) 0 var(--space-3);
   cursor: default;
 }
-/* The kit's name field (`InlineName`), in the tab's own type; as wide as the name, never wider than a tab. */
+/*
+ * The kit's name field (`InlineName`): as wide as the name, never wider than a tab. Without the kit's pull to the
+ * side, so its 4 px ring clears the icon and the tab's edge.
+ */
 .code-tabs__naming > .code-tabs__field {
   max-width: 220px;
+  margin-inline: 0;
 }
 .code-tabs__name {
   min-width: 0;
