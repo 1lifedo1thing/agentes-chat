@@ -128,7 +128,7 @@
   color: var(--muted);
   font-size: var(--text-sm);
 }
-.code-sec__toggle.ac-btn--ghost:is(:hover, :active) {
+.code-sec__head > .code-sec__toggle:is(:hover, :active) {
   background: none;
   color: var(--ink);
 }

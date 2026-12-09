@@ -144,25 +144,25 @@ export function FilesPane({
         createPortal(
           <>
             <Button
-            size="sm"
-            variant="ghost"
-            icon="search"
-            iconOnly
-            aria-label={t("codeSessions.files.search")}
-            title={withKey(t("codeSessions.files.search"), "files")}
-            disabled={!paths?.length}
-            onClick={() => setFinding(true)}
-          />
-          <Button
-            size="sm"
-            variant="ghost"
-            icon="refresh"
-            iconOnly
-            aria-label={t("codeSessions.files.refresh")}
-            title={t("codeSessions.files.refresh")}
-            loading={list.isFetching}
-            onClick={() => void list.refetch()}
-          />
+              size="sm"
+              variant="ghost"
+              icon="search"
+              iconOnly
+              aria-label={t("codeSessions.files.search")}
+              title={withKey(t("codeSessions.files.search"), "files")}
+              disabled={!paths?.length}
+              onClick={() => setFinding(true)}
+            />
+            <Button
+              size="sm"
+              variant="ghost"
+              icon="refresh"
+              iconOnly
+              aria-label={t("codeSessions.files.refresh")}
+              title={t("codeSessions.files.refresh")}
+              loading={list.isFetching}
+              onClick={() => void list.refetch()}
+            />
           </>,
           acts,
         )}
