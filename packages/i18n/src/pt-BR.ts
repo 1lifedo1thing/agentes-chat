@@ -13388,8 +13388,8 @@ export const ptBR = {
     writer: {
       /** Under the composer of a conversation that only reads, while the main one changes the files. */
       main: "{{agent}} está mudando arquivos na conversa principal. Aqui, só lê até lá terminar.",
-      /** Under the composer of a conversation that only reads, while conversation `n` changes the files. */
-      other: "{{agent}} está mudando arquivos na Conversa {{n}}. Aqui, só lê até lá terminar.",
+      /** Under the composer of a conversation that only reads, while another conversation (`name`) changes the files. */
+      other: "{{agent}} está mudando arquivos em “{{name}}”. Aqui, só lê até lá terminar.",
       /** Under the composer of a conversation that only reads, while a task (`title`) changes the files. */
       task: "A tarefa “{{title}}” está mudando arquivos. Aqui, {{agent}} só lê até ela terminar.",
     },
@@ -13472,6 +13472,31 @@ export const ptBR = {
       terminalOpen: "{{name}} · aberto",
       /** The Terminal section while its shell is open, where the header has little room. */
       open: "aberto",
+      /** The Commands section while one runs: the command follows. */
+      running: "rodando",
+    },
+    /** The overview's Commands: what the agent runs on its computer, live, as a terminal reads (ADR 0215 §4). */
+    commands: {
+      title: "Comandos",
+      /** The log's name for assistive technology: `name` is the agent's. */
+      label: "Comandos do {{name}}",
+      label_female: "Comandos da {{name}}",
+      empty: "Os comandos que o {{name}} rodar aparecem aqui, ao vivo.",
+      empty_female: "Os comandos que a {{name}} rodar aparecem aqui, ao vivo.",
+      /** A running command's state: `time` is how long so far ("12 s"). */
+      running: "rodando há {{time}}",
+      runningLabel: "Rodando",
+      passed_one: "{{count}} passou",
+      passed_other: "{{count}} passaram",
+      /** Tests that failed in a command's run. */
+      failedTests_one: "{{count}} falhou",
+      failedTests_other: "{{count}} falharam",
+      /** A command that failed: `code` is its exit code. */
+      exit: "saiu com {{code}}",
+      failed: "falhou",
+      /** The folded section's line: how many commands the session's runs kept. */
+      count_one: "{{count}} comando",
+      count_other: "{{count}} comandos",
     },
     /** A aba Git do painel: a branch, o que não foi commitado, os commits, cada diff no lugar. */
     gitTab: {
@@ -13551,6 +13576,16 @@ export const ptBR = {
       talk: "Conversa",
       /** The tab of each conversation after the main one (ADR 0215 §16): `n` counts from 2. */
       conversationN: "Conversa {{n}}",
+      /** A conversation tab's menu: write its name in place (also a double click or F2). */
+      rename: "Renomear",
+      /** The field that takes a conversation tab's name while it is renamed, for screen readers. */
+      nameLabel: "Nome da conversa",
+      /** Over "Stop and close", when closing a conversation whose agent is working there. */
+      closeWorking: "{{name}} está trabalhando nessa conversa.",
+      /** Closes a conversation and stops what its agent is doing there. */
+      stopAndClose: "Parar e fechar",
+      /** In the + menu: the session's closed conversations, each opens again for everyone. */
+      closedTalks: "Conversas fechadas",
       terminalN: "Terminal {{n}}",
       /** In the + menu's list of the session's terminals: the one the overview's Terminal section shows. */
       inOverview: "{{name}} (na visão geral)",
