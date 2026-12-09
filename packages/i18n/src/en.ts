@@ -16285,14 +16285,9 @@ export const en = {
     active: "Active",
     /** A server by address whose tools couldn't be read last time: agents have none from it now. */
     noToolsNow: "No tools right now",
-    notReviewed: "Waiting for review",
-    toReview_one: "{{count}} new tool to review",
-    toReview_other: "{{count}} new tools to review",
     usedBy_one: "{{count}} of {{total}} agents",
     usedBy_other: "{{count}} of {{total}} agents",
     usedByNone: "No agents yet",
-    review: "Review",
-    reviewName: "Review {{name}}",
     who: "Who uses it",
     whoName: "Who uses {{name}}",
     tools: "Tools",
@@ -17350,8 +17345,8 @@ export const en = {
   },
   toolReview: {
     title: "Review what the agent can do on its own",
-    lead_one: "We sorted the {{count}} tool of {{name}}. Check only what needs you.",
-    lead_other: "We sorted the {{count}} tools of {{name}}. Check only what needs you.",
+    lead_one: "We sorted the {{count}} tool of {{name}}. What we couldn't tell asks for your approval.",
+    lead_other: "We sorted the {{count}} tools of {{name}}. What we couldn't tell asks for your approval.",
     catalogLead: "The {{name}} tools agents can get. Anything sensitive always asks for approval.",
     all_one: "The {{count}} tool, by subject",
     all_other: "All {{count}} tools, by subject",
@@ -17361,15 +17356,11 @@ export const en = {
     noTools: "The server didn't offer any tools.",
     unreadable: "Couldn't read the connector's tools: {{reason}}",
     refresh: "Look for new tools",
-    decideTitle: "Need your decision · {{count}}",
-    decideHelp: "Their names don't say what they do. Confirm the suggestion or pick another.",
-    acceptAll: "Accept the suggestions",
-    accepted_one: "{{count}} suggestion accepted",
-    accepted_other: "{{count}} suggestions accepted",
-    suggestion: "Suggestion: <b>{{level}}</b> ({{reason}})",
-    ok: "OK",
-    confirm: "Confirm {{name}}",
-    moved: "“{{name}}” moved to {{subject}}",
+    /** A tool whose level we weren't sure of and nobody set yet: it came in asking for approval. */
+    new: "New",
+    /** How many "New" tools a subject has, after its summary. */
+    newCount_one: "{{count}} new",
+    newCount_other: "{{count}} new",
     levelOf: "Level of {{name}}",
     otherSubject: "Other",
     short: { read: "Looks", write: "Changes", approval: "Approval", off: "Off" },
@@ -17380,7 +17371,6 @@ export const en = {
       approval: "Asks your approval: asks in the chat first",
       off: "Off: agents don't get it",
     },
-    one: { read: "only looks", write: "changes things", approval: "asks for approval", off: "off" },
     many: {
       read_one: "{{count}} only looks",
       read_other: "{{count}} only look",
@@ -17404,12 +17394,8 @@ export const en = {
     subjectCount_one: "{{count}} tool",
     subjectCount_other: "{{count}} tools",
     subjectHits: "{{hits}} of {{count}} tools",
-    doneTitle: "Done. All reviewed.",
+    doneTitle: "Done. It's already working.",
     doneSub: "The agent knows what it can do on its own in {{name}}.",
-    review_one: "Review the suggestion",
-    review_other: "Review the {{count}} suggestions",
-    missing_one: "{{count}} decision left. If you continue, the suggestion applies.",
-    missing_other: "{{count}} decisions left. If you continue, the suggestions apply.",
     later: "You can change all of this later.",
     sensitive: "Sensitive action: it can only ask for approval or be off.",
     reason: {
@@ -17587,8 +17573,6 @@ export const en = {
     done: {
       title: "{{name}} connected",
       everyone: "Every agent can use it.",
-      /** A server by address whose tools no one gave a level yet: "Continue" saves the ones we suggest. */
-      waiting: "Agents get the tools only when you continue, at the levels we suggest.",
       asks_one: "{{count}} action asks for approval in the chat.",
       asks_other: "{{count}} actions ask for approval in the chat.",
       adjust: "Adjust",
@@ -24446,6 +24430,9 @@ export const en = {
     kindWords: { went: "{{pct}} went on", fewer: "fewer", more: "more" },
     failure: {
       resolve: "Resolve",
+      /** A failed widget's card, in its agent's balloon on one line (the reason is on the widget's screen). */
+      said: "I couldn't update this",
+      saidNoAi: "I need an AI to update this",
       agent_reported: "{{detail}}",
       no_update: "The last update ended without data.",
       error: "The last update failed.",

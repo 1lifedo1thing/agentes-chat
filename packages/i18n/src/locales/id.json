@@ -14790,12 +14790,8 @@
     "toolsCount_other": "{{count}} alat",
     "active": "Aktif",
     "noToolsNow": "Tanpa alat untuk saat ini",
-    "notReviewed": "Menunggu ditinjau",
-    "toReview_other": "{{count}} alat baru untuk ditinjau",
     "usedBy_other": "{{count}} dari {{total}} agen",
     "usedByNone": "Belum ada agen",
-    "review": "Tinjau",
-    "reviewName": "Tinjau {{name}}",
     "who": "Siapa yang memakai",
     "whoName": "Siapa yang memakai {{name}}",
     "tools": "Alat",
@@ -15814,7 +15810,7 @@
   },
   "toolReview": {
     "title": "Tinjau apa yang bisa dilakukan agen sendiri",
-    "lead_other": "Kami sudah mengelompokkan {{count}} alat {{name}}. Periksa hanya yang butuh kamu.",
+    "lead_other": "Kami sudah mengelompokkan {{count}} alat {{name}}. Yang tidak bisa kami pastikan meminta persetujuanmu.",
     "catalogLead": "Alat {{name}} yang bisa didapat agen. Apa pun yang sensitif selalu minta persetujuan.",
     "all_other": "Semua {{count}} alat, per topik",
     "search": "Cari alat",
@@ -15823,14 +15819,8 @@
     "noTools": "Server ini tidak menyediakan alat apa pun.",
     "unreadable": "Tidak dapat membaca alat konektor: {{reason}}",
     "refresh": "Cari alat baru",
-    "decideTitle": "Butuh keputusanmu · {{count}}",
-    "decideHelp": "Namanya tidak menjelaskan fungsinya. Konfirmasi saran atau pilih yang lain.",
-    "acceptAll": "Terima saran",
-    "accepted_other": "{{count}} saran diterima",
-    "suggestion": "Saran: <b>{{level}}</b> ({{reason}})",
-    "ok": "OK",
-    "confirm": "Konfirmasi {{name}}",
-    "moved": "“{{name}}” dipindahkan ke {{subject}}",
+    "new": "Baru",
+    "newCount_other": "{{count}} baru",
     "levelOf": "Tingkat {{name}}",
     "otherSubject": "Lainnya",
     "short": {
@@ -15851,12 +15841,6 @@
       "approval": "Minta persetujuanmu: bertanya dulu di chat",
       "off": "Mati: agen tidak mendapatkannya"
     },
-    "one": {
-      "read": "hanya melihat",
-      "write": "mengubah sesuatu",
-      "approval": "minta persetujuan",
-      "off": "mati"
-    },
     "many": {
       "read_other": "{{count}} hanya melihat",
       "write_other": "{{count}} mengubah sesuatu",
@@ -15871,10 +15855,8 @@
     },
     "subjectCount_other": "{{count}} alat",
     "subjectHits": "{{hits}} dari {{count}} alat",
-    "doneTitle": "Beres. Semua sudah ditinjau.",
+    "doneTitle": "Beres. Sudah berjalan.",
     "doneSub": "Agen tahu apa yang bisa dilakukannya sendiri di {{name}}.",
-    "review_other": "Tinjau {{count}} saran",
-    "missing_other": "{{count}} keputusan tersisa. Kalau kamu lanjut, sarannya yang berlaku.",
     "later": "Kamu bisa mengubah semua ini nanti.",
     "sensitive": "Tindakan sensitif: hanya bisa minta persetujuan atau dimatikan.",
     "reason": {
@@ -16025,7 +16007,6 @@
     "done": {
       "title": "{{name}} terhubung",
       "everyone": "Semua agen bisa memakainya.",
-      "waiting": "Agen baru mendapat alat-alatnya setelah kamu melanjutkan, dengan level yang kami sarankan.",
       "asks_other": "{{count}} tindakan meminta persetujuan di chat.",
       "adjust": "Sesuaikan",
       "ok": "Selesai"
@@ -22162,6 +22143,8 @@
     },
     "failure": {
       "resolve": "Selesaikan",
+      "said": "Aku tidak bisa memperbarui ini",
+      "saidNoAi": "Aku butuh AI untuk memperbarui ini",
       "agent_reported": "{{detail}}",
       "no_update": "Pembaruan terakhir selesai tanpa data.",
       "error": "Pembaruan terakhir gagal.",

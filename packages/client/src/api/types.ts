@@ -3677,7 +3677,7 @@ export interface BudgetEvent {
 
 // ── Custom MCP servers (apps/server/src/routes/app/connectors-custom.ts) ─────
 
-/** How a tool of a custom server may be used. `null` = not classified yet (hidden from agents). */
+/** How a tool of a custom server may be used. A tool comes in with one (ADR 0016 addendum of 2026-12-09). */
 export type ToolAccess = "read" | "write" | "approval";
 /** An admin's decision on a tool: how it may be used, or `off` (never offered, not asked again). */
 export type ToolDecision = ToolAccess | "off";
@@ -3699,7 +3699,7 @@ export interface CustomTool {
   suggestionReason?: string | null;
   /** Deletes, sends, pays…: only "Pede aprovação" or "Desligada". */
   sensitive?: boolean;
-  /** The name couldn't decide it and no one confirmed the suggestion yet ("Precisam da sua decisão"). */
+  /** Its level was a guess (it came in asking for approval) and no one set it yet: the apps mark it "Nova". */
   pending?: boolean;
   off?: boolean;
   /** The readable name's parts (English words; the web says them in the person's language). */
@@ -3742,7 +3742,7 @@ export interface CustomServer {
   instructions?: { text: string; cut: boolean; maxChars: number } | null;
   /** Agents granted its tools get `instructions` after their own. Older servers leave it out (on). */
   useInstructions?: boolean;
-  /** Last time an admin saved the classification; null = never (nothing exposed). */
+  /** Last time someone saved the tools' levels; null = never (the tools still work as they came in). */
   reviewedAt: string | null;
   createdAt: string;
   /**

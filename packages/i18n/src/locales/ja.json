@@ -14730,12 +14730,8 @@
     "toolsCount_other": "{{count}}個のツール",
     "active": "有効",
     "noToolsNow": "今はツールなし",
-    "notReviewed": "確認待ち",
-    "toReview_other": "確認が必要な新しいツールが{{count}}個",
     "usedBy_other": "{{total}}体中{{count}}体のエージェント",
     "usedByNone": "エージェントはまだいません",
-    "review": "確認",
-    "reviewName": "{{name}}を確認",
     "who": "使う人",
     "whoName": "{{name}}を使う人",
     "tools": "ツール",
@@ -15754,7 +15750,7 @@
   },
   "toolReview": {
     "title": "エージェントが自分でできることを確認",
-    "lead_other": "{{name}}の{{count}}個のツールを分類しました。あなたの判断が必要なものだけ確認してください。",
+    "lead_other": "{{name}}の{{count}}個のツールを分類しました。判断できなかったものは、あなたの承認を求めます。",
     "catalogLead": "エージェントが使える{{name}}のツール。重要なものは必ず承認を求めます。",
     "all_other": "{{count}}個のツールすべて（分野別）",
     "search": "ツールを検索",
@@ -15763,14 +15759,8 @@
     "noTools": "サーバーからツールが提供されませんでした。",
     "unreadable": "コネクタのツールを読み込めませんでした: {{reason}}",
     "refresh": "新しいツールを探す",
-    "decideTitle": "あなたの判断が必要 · {{count}}",
-    "decideHelp": "名前だけでは何をするかわかりません。提案を確認するか、別のものを選んでください。",
-    "acceptAll": "提案を承認",
-    "accepted_other": "{{count}}件の提案を承認しました",
-    "suggestion": "提案: <b>{{level}}</b>（{{reason}}）",
-    "ok": "OK",
-    "confirm": "{{name}}を確認",
-    "moved": "「{{name}}」を{{subject}}に移動しました",
+    "new": "新規",
+    "newCount_other": "新規{{count}}個",
     "levelOf": "{{name}}のレベル",
     "otherSubject": "その他",
     "short": {
@@ -15791,12 +15781,6 @@
       "approval": "あなたの承認を求める: 先にチャットで確認します",
       "off": "オフ: エージェントは使えません"
     },
-    "one": {
-      "read": "閲覧のみ",
-      "write": "変更する",
-      "approval": "承認を求める",
-      "off": "オフ"
-    },
     "many": {
       "read_other": "{{count}}個が閲覧のみ",
       "write_other": "{{count}}個が変更する",
@@ -15811,10 +15795,8 @@
     },
     "subjectCount_other": "{{count}}個のツール",
     "subjectHits": "{{count}}個中{{hits}}個のツール",
-    "doneTitle": "完了しました。すべて確認済みです。",
+    "doneTitle": "完了しました。もう使えます。",
     "doneSub": "エージェントは{{name}}で自分ができることを把握しました。",
-    "review_other": "{{count}}件の提案を確認",
-    "missing_other": "残りの判断は{{count}}件です。続けると提案が適用されます。",
     "later": "これらはすべてあとから変更できます。",
     "sensitive": "重要な操作: 承認を求めるか、オフにするかのどちらかです。",
     "reason": {
@@ -15965,7 +15947,6 @@
     "done": {
       "title": "{{name}}を接続しました",
       "everyone": "すべてのエージェントが使えます。",
-      "waiting": "続けると、提案したレベルでエージェントがツールを使えるようになります。それまでは使えません。",
       "asks_other": "{{count}}件の操作は、チャットで承認を求めます。",
       "adjust": "調整",
       "ok": "完了"
@@ -22056,6 +22037,8 @@
     },
     "failure": {
       "resolve": "解決",
+      "said": "更新できませんでした",
+      "saidNoAi": "更新するにはAIが必要です",
       "agent_reported": "{{detail}}",
       "no_update": "前回の更新はデータなしで終わりました。",
       "error": "前回の更新に失敗しました。",

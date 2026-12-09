@@ -14724,12 +14724,8 @@
     "toolsCount_other": "도구 {{count}}개",
     "active": "활성",
     "noToolsNow": "지금은 도구 없음",
-    "notReviewed": "검토 대기 중",
-    "toReview_other": "검토할 새 도구 {{count}}개",
     "usedBy_other": "에이전트 {{total}}명 중 {{count}}명",
     "usedByNone": "아직 에이전트 없음",
-    "review": "검토",
-    "reviewName": "{{name}} 검토",
     "who": "사용 대상",
     "whoName": "{{name}} 사용 대상",
     "tools": "도구",
@@ -15748,7 +15744,7 @@
   },
   "toolReview": {
     "title": "에이전트가 스스로 할 수 있는 일 검토",
-    "lead_other": "{{name}}의 도구 {{count}}개를 분류했어요. 확인이 필요한 것만 살펴보세요.",
+    "lead_other": "{{name}}의 도구 {{count}}개를 분류했어요. 판단하지 못한 것은 승인을 요청해요.",
     "catalogLead": "에이전트가 받을 수 있는 {{name}} 도구예요. 민감한 작업은 항상 승인을 요청해요.",
     "all_other": "도구 {{count}}개 전체, 주제별",
     "search": "도구 검색",
@@ -15757,14 +15753,8 @@
     "noTools": "서버가 제공한 도구가 없어요.",
     "unreadable": "커넥터의 도구를 읽을 수 없습니다: {{reason}}",
     "refresh": "새 도구 찾기",
-    "decideTitle": "결정 필요 · {{count}}",
-    "decideHelp": "이름만으로는 무엇을 하는지 알 수 없어요. 제안을 확인하거나 다른 것을 고르세요.",
-    "acceptAll": "제안 수락",
-    "accepted_other": "제안 {{count}}개를 수락했어요",
-    "suggestion": "제안: <b>{{level}}</b>({{reason}})",
-    "ok": "확인",
-    "confirm": "{{name}} 확인",
-    "moved": "“{{name}}”을(를) {{subject}}(으)로 옮겼어요",
+    "new": "신규",
+    "newCount_other": "신규 {{count}}개",
     "levelOf": "{{name}}의 수준",
     "otherSubject": "기타",
     "short": {
@@ -15785,12 +15775,6 @@
       "approval": "내 승인 요청: 먼저 채팅에서 물어봐요",
       "off": "꺼짐: 에이전트가 받지 않아요"
     },
-    "one": {
-      "read": "조회만",
-      "write": "변경 가능",
-      "approval": "승인 요청",
-      "off": "꺼짐"
-    },
     "many": {
       "read_other": "{{count}}개 조회만",
       "write_other": "{{count}}개 변경 가능",
@@ -15805,10 +15789,8 @@
     },
     "subjectCount_other": "도구 {{count}}개",
     "subjectHits": "도구 {{count}}개 중 {{hits}}개",
-    "doneTitle": "완료. 모두 검토했어요.",
+    "doneTitle": "완료. 이미 작동하고 있어요.",
     "doneSub": "에이전트가 {{name}}에서 스스로 할 수 있는 일을 알게 됐어요.",
-    "review_other": "제안 {{count}}개 검토",
-    "missing_other": "결정할 항목이 {{count}}개 남았어요. 계속하면 제안이 적용돼요.",
     "later": "이 모든 설정은 나중에 바꿀 수 있어요.",
     "sensitive": "민감한 작업: 승인을 요청하거나 끄는 것만 가능해요.",
     "reason": {
@@ -15959,7 +15941,6 @@
     "done": {
       "title": "{{name}} 연결됨",
       "everyone": "모든 에이전트가 사용할 수 있어요.",
-      "waiting": "계속해야 에이전트가 도구를 받아요. 저희가 제안한 수준이 적용돼요.",
       "asks_other": "작업 {{count}}개는 채팅에서 승인을 요청해요.",
       "adjust": "조정",
       "ok": "완료"
@@ -22048,6 +22029,8 @@
     },
     "failure": {
       "resolve": "해결",
+      "said": "업데이트하지 못했어요",
+      "saidNoAi": "업데이트하려면 AI가 필요해요",
       "agent_reported": "{{detail}}",
       "no_update": "마지막 업데이트가 데이터 없이 끝났어요.",
       "error": "마지막 업데이트에 실패했어요.",

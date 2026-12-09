@@ -1237,8 +1237,10 @@ export interface PendingConnector {
 }
 
 /**
- * Connectors the org has that this agent can't use yet, and why: tools not
- * classified yet (custom MCP), or no permission. The prompt lists them so the
+ * Connectors the org has that this agent can't use yet, and why: no permission,
+ * or (custom MCP) a server with no tool on (tools come in working, ADR 0016
+ * addendum of 2026-12-09, so only when a person turned them all off or a row
+ * from before that wasn't listed since). The prompt lists them so the
  * agent says what's missing and who can fix it, instead of "I don't have it".
  */
 export async function pendingConnectors(
@@ -1262,10 +1264,8 @@ export async function pendingConnectors(
   for (const c of await orgToolCatalog(db, orgId)) {
     const tools = c.scopes.flatMap((s) => s.tools);
     if (tools.length === 0) {
-      out.push({
-        label: c.label,
-        reason: c.custom ? "connected, waiting for an admin to classify the tools" : "connected, no tools available",
-      });
+      // A server's tools come in working (ADR 0016, 2026-12-09): none here means it lists none, or all are off.
+      out.push({ label: c.label, reason: "connected, no tools available" });
     } else if (!tools.some((t) => offeredToolNames.has(t.name))) {
       out.push({
         label: c.label,

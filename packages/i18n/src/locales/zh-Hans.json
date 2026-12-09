@@ -14799,12 +14799,8 @@
     "toolsCount_other": "{{count}} 个工具",
     "active": "已启用",
     "noToolsNow": "暂时没有工具",
-    "notReviewed": "等待审核",
-    "toReview_other": "{{count}} 个新工具待审核",
     "usedBy_other": "{{total}} 个智能体中的 {{count}} 个",
     "usedByNone": "还没有智能体",
-    "review": "审核",
-    "reviewName": "审核 {{name}}",
     "who": "谁在使用",
     "whoName": "谁在使用 {{name}}",
     "tools": "工具",
@@ -15823,7 +15819,7 @@
   },
   "toolReview": {
     "title": "检查智能体可以自行做什么",
-    "lead_other": "我们已为 {{name}} 的 {{count}} 个工具分好类。只需检查需要你决定的部分。",
+    "lead_other": "我们已为 {{name}} 的 {{count}} 个工具分好类。无法判断的会先请你审批。",
     "catalogLead": "智能体可以获得的 {{name}} 工具。任何敏感操作都始终需要审批。",
     "all_other": "全部 {{count}} 个工具，按主题分类",
     "search": "搜索工具",
@@ -15832,14 +15828,8 @@
     "noTools": "服务器没有提供任何工具。",
     "unreadable": "无法读取连接器的工具：{{reason}}",
     "refresh": "查找新工具",
-    "decideTitle": "需要你决定 · {{count}}",
-    "decideHelp": "从名称看不出它们做什么。请确认建议或选择其他级别。",
-    "acceptAll": "接受建议",
-    "accepted_other": "已接受 {{count}} 条建议",
-    "suggestion": "建议：<b>{{level}}</b>（{{reason}}）",
-    "ok": "确定",
-    "confirm": "确认 {{name}}",
-    "moved": "“{{name}}”已移到{{subject}}",
+    "new": "新",
+    "newCount_other": "新增 {{count}} 个",
     "levelOf": "{{name}} 的级别",
     "otherSubject": "其他",
     "short": {
@@ -15860,12 +15850,6 @@
       "approval": "需要你审批：先在聊天中询问",
       "off": "关闭：智能体无法使用"
     },
-    "one": {
-      "read": "只查看",
-      "write": "会修改内容",
-      "approval": "需要审批",
-      "off": "关闭"
-    },
     "many": {
       "read_other": "{{count}} 个只查看",
       "write_other": "{{count}} 个会修改",
@@ -15880,10 +15864,8 @@
     },
     "subjectCount_other": "{{count}} 个工具",
     "subjectHits": "{{count}} 个工具中的 {{hits}} 个",
-    "doneTitle": "完成，已全部检查。",
+    "doneTitle": "完成，已经可以用了。",
     "doneSub": "智能体已经知道它在 {{name}} 中可以自行做什么。",
-    "review_other": "检查这 {{count}} 条建议",
-    "missing_other": "还有 {{count}} 项待决定。如果继续，将采用建议。",
     "later": "这些之后都可以修改。",
     "sensitive": "敏感操作：只能设为需要审批或关闭。",
     "reason": {
@@ -16034,7 +16016,6 @@
     "done": {
       "title": "{{name}} 已连接",
       "everyone": "所有智能体都可以使用。",
-      "waiting": "继续后，智能体才会按我们建议的权限级别获得这些工具。",
       "asks_other": "{{count}} 项操作会在聊天中请求审批。",
       "adjust": "调整",
       "ok": "完成"
@@ -22239,6 +22220,8 @@
     },
     "failure": {
       "resolve": "解决",
+      "said": "我没能更新这个",
+      "saidNoAi": "我需要一个 AI 才能更新这个",
       "agent_reported": "{{detail}}",
       "no_update": "上次更新结束时没有数据。",
       "error": "上次更新失败了。",
