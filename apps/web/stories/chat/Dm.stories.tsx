@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 import { LODI_ID, seedDm, withRightHand } from "../../test/fake-api";
 import { ADA_ID, ATLAS_ID, ORG_ID, screen } from "../app";
 import { withoutAi } from "../onboarding/setup";
+import { onPage } from "../plays";
 
 const meta = {
   title: "Web/Chat/Direct messages",
@@ -19,6 +21,25 @@ export const WithAgent: StoryObj = screen(`/org/${ORG_ID}/dm/agent/${ATLAS_ID}`,
   state: (s) => {
     seedDm(s, { type: "agent", id: ATLAS_ID }, { ago: 12, body: "The nightly backup finished without errors." });
     return s;
+  },
+});
+
+/** The agent has no AI yet: the line over the box, Connect under its words on a phone. */
+export const WithAgentNoAi: StoryObj = screen(`/org/${ORG_ID}/dm/agent/${ATLAS_ID}`, {
+  state: (s) => {
+    seedDm(s, { type: "agent", id: ATLAS_ID }, { ago: 12, body: "The nightly backup finished without errors." });
+    s.aiStatus = {
+      any: true,
+      agents: s.agents.map((a) =>
+        a.id === ATLAS_ID
+          ? { agentId: a.id, state: "no_ai" as const, reason: "no_key" as const }
+          : { agentId: a.id, state: "ready" as const },
+      ),
+    };
+    return s;
+  },
+  play: async () => {
+    await expect(await onPage(".noai-banner")).toBeVisible();
   },
 });
 
