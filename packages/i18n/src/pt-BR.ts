@@ -18040,6 +18040,10 @@ export const ptBR = {
       terminalGone: "Este terminal já foi fechado.",
       /** Opening one more conversation in a session that has as many as it may (ADR 0215 §16). */
       tooManyConversations: "Esta sessão já tem o máximo de conversas.",
+      /** Closing the session's main conversation (ADR 0215 §16). */
+      mainConversation: "A conversa principal fecha junto com a sessão.",
+      /** Closing a conversation whose agent is at work there, without stopping it first. */
+      conversationWorking: "O agente ainda está trabalhando nesta conversa. Pare antes de fechá-la.",
     },
     webhook: {
       githubNoAccess:

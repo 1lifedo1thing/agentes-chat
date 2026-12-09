@@ -18231,6 +18231,10 @@ export const en = {
       terminalGone: "This terminal is already closed.",
       /** Opening one more conversation in a session that has as many as it may (ADR 0215 §16). */
       tooManyConversations: "This session already has as many conversations as it takes.",
+      /** Closing the session's main conversation (ADR 0215 §16). */
+      mainConversation: "The main conversation closes with the session.",
+      /** Closing a conversation whose agent is at work there, without stopping it first. */
+      conversationWorking: "The agent is still working in this conversation. Stop it first to close it.",
     },
     webhook: {
       githubNoAccess:

@@ -775,23 +775,9 @@ span.code-tabs__tab {
   padding: 0 var(--space-2) 0 var(--space-3);
   cursor: default;
 }
-.code-tabs__field {
-  min-width: 0;
+/* The kit's name field (`InlineName`), in the tab's own type; as wide as the name, never wider than a tab. */
+.code-tabs__naming > .code-tabs__field {
   max-width: 220px;
-  height: 24px;
-  padding: 0 var(--space-1);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--pane);
-  color: var(--ink);
-  font: inherit;
-  outline: none;
-}
-/* A field being written in shows it however it got the keys, as the kit's fields do. */
-.code-tabs__field:focus {
-  outline: none;
-  border-color: var(--field-line);
-  box-shadow: var(--field-ring);
 }
 .code-tabs__name {
   min-width: 0;

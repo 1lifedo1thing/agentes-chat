@@ -15,6 +15,7 @@ import {
   CloseButton,
   Icon,
   type IconName,
+  InlineName,
   Menu,
   MenuHeading,
   MenuItem,
@@ -244,11 +245,10 @@ export function SessionTabs({
       },
     ]);
   };
-  const rename = (tab: RowTab, title: string, byKey: boolean) => {
-    if (byKey) refocusTab.current = tab.key;
-    setNaming(null);
+  // Empty gives the name back to what the conversation is about: nothing to do where it was that already.
+  const rename = (tab: RowTab, title: string) => {
     const rootId = tab.rootId;
-    if (!rootId || title.trim() === tab.name) return;
+    if (!rootId || (!title && !tab.title)) return;
     talk.rename.mutate({ rootId, title }, { onError: (error) => toast.show(errorText(t, error), "error") });
   };
   const menuOf = (tab: RowTab): MenuEntry[] => [
@@ -334,11 +334,14 @@ export function SessionTabs({
                 data-selected={selected || undefined}
               >
                 <Icon name={tab.icon} size={14} />
-                <NameField
-                  name={tab.title ?? tab.name}
-                  label={t("codeSessions.tabs.nameLabel")}
-                  onDone={(title, byKey) => rename(tab, title, byKey)}
-                  onCancel={() => {
+                <InlineName
+                  fit
+                  allowEmpty
+                  className="code-tabs__field"
+                  value={tab.name}
+                  aria-label={t("codeSessions.tabs.nameLabel")}
+                  onSave={(title) => rename(tab, title)}
+                  onDone={() => {
                     refocusTab.current = tab.key;
                     setNaming(null);
                   }}
@@ -355,7 +358,8 @@ export function SessionTabs({
                 tabRefs.current.set(tab.key, el);
                 if (refocusTab.current === tab.key) {
                   refocusTab.current = null;
-                  el.focus();
+                  // Back from its name field: the keys come back to the tab, unless a click took them elsewhere.
+                  if (!document.activeElement || document.activeElement === document.body) el.focus();
                 }
               }}
               type="button"
@@ -574,54 +578,5 @@ function NewTabMenu({
         </>
       )}
     </Menu>
-  );
-}
-
-/**
- * A conversation's name written in place of its tab's (ADR 0215 §16): Enter or leaving the field keeps it, Escape
- * leaves it as it was. Empty gives the name back to what the conversation is about.
- */
-function NameField({
-  name,
-  label,
-  onDone,
-  onCancel,
-}: {
-  name: string;
-  label: string;
-  /** `byKey`: kept with Enter, so the keys go back to the tab (leaving the field leaves them where they went). */
-  onDone: (title: string, byKey: boolean) => void;
-  onCancel: () => void;
-}) {
-  const [value, setValue] = useState(name);
-  const done = useRef(false);
-  const finish = (keep: boolean, byKey = false) => {
-    if (done.current) return;
-    done.current = true;
-    if (keep) onDone(value, byKey);
-    else onCancel();
-  };
-  return (
-    <input
-      className="code-tabs__field"
-      aria-label={label}
-      value={value}
-      maxLength={80}
-      size={Math.max(8, Math.min(32, value.length + 1))}
-      // biome-ignore lint/a11y/noAutofocus: it opens from the person's own double click or "Rename"
-      autoFocus
-      onFocus={(e) => e.currentTarget.select()}
-      onChange={(e) => setValue(e.target.value)}
-      onBlur={() => finish(true)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-          e.preventDefault();
-          finish(true, true);
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          finish(false);
-        }
-      }}
-    />
   );
 }

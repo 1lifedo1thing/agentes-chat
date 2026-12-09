@@ -7,7 +7,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.45;
   font-variant-ligatures: none;
 }
@@ -19,10 +19,12 @@
   flex-direction: column;
   gap: var(--space-2);
 }
+/* The command keeps room for itself: where the line is too narrow for it and how it went, that goes under it. */
 .code-cmds__line {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2);
+  column-gap: var(--space-2);
   min-width: 0;
 }
 .code-cmds__ps {
@@ -31,7 +33,7 @@
   font-weight: 600;
 }
 .code-cmds__cmd {
-  flex: 1 1 auto;
+  flex: 1 1 20ch;
   min-width: 0;
   color: var(--code-term-ink);
   overflow-wrap: anywhere;
@@ -40,6 +42,7 @@
 /* How it went, at the line's end in the app's own type: quieter than the command, in red when it failed. */
 .code-cmds__state {
   flex: none;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -51,8 +54,12 @@
 .code-cmds__item[data-state="fail"] .code-cmds__state {
   color: var(--code-term-1);
 }
-.code-cmds__where::after {
-  content: " ·";
+/* Which conversation ran it: a conversation's name can be its first message, cut short so the command keeps the line. */
+.code-cmds__where {
+  min-width: 0;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .code-cmds__out {
   margin: var(--space-1) 0 0;
