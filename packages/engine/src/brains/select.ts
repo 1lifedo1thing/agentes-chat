@@ -614,6 +614,14 @@ export async function lentUnavailable(
   };
 }
 
+/**
+ * A stall (`lent_stalled`) holds a turn only while the borrowing computer is awake: only its own connections (its
+ * runner's egress check, its agents') try the lender again and clear the mark. Asleep, the turn wakes it and tries;
+ * its CLI failing then waits as `lent_stalled` all the same (`lentCutOff` in the executor).
+ */
+const lentNow = (lent: BrainUnavailability | null, status: Pick<MachineStatus, "online" | "standby">) =>
+  lent?.code === "lent_stalled" && (!status.online || status.standby) ? null : lent;
+
 /** What the engine runs a turn with. */
 export interface BrainPlan {
   kind: BrainKind;
@@ -979,7 +987,7 @@ export async function resolveBrain(
           (await import("../usage-pause")).paysExtraUsage(agent, person),
         )) ??
     // Its computer's agents use only a person's computer's internet, offline now: its CLI can't reach its AI.
-    (status?.kind === "managed" || status?.kind === "host" ? await lent : null);
+    (status?.kind === "managed" || status?.kind === "host" ? lentNow(await lent, status) : null);
   // The right hand's plan can't think now: another plan or the workspace's key thinks for it (ADR 0137 §7, amended
   // 2026-11-15). Not while its computer is coming back (`computerBackSoon` waits for it, as `agentAiState` says):
   // one in standby, which the run wakes, or one gone less than the outage grace (a server restart, its runner redialing).

@@ -263,10 +263,14 @@ programs with short timeouts of their own (a resolver asking its upstream over T
 1. **Stall.** The relay (`createEgressRelay`) counts a lender's failed dials since the last one it carried. Three in a
    row, to more than one destination (one site down says nothing of the computer), and it is passed over like an
    offline one for a minute: borrowers hear "none lends now" and go their usual way at once. Then one connection
-   tries it again; the first it carries ends the stall. `machines.egress_stalled_at` says since when.
+   tries it again; the first it carries ends the stall. `machines.egress_stalled_at` says since when. The same count
+   is kept per port: a network that drops one port (DNS over TLS on 853) while it carries the web is passed over on
+   that port alone, which the web it carries doesn't clear, and nothing tells people it doesn't carry. Its runner
+   saying hello again clears the mark.
 2. **Lent "only".** A stalled computer lent "only" is no internet, as an offline one: the borrower hears `notFound`
    ("… doesn't pass its connection on"), runs wait for it as `lent_stalled` (before a turn, and when a turn's CLI
-   fails while it is stalled, instead of a provider outage), its being carried again resumes them, and the workspace's
+   fails while it is stalled, instead of a provider outage; before a turn only while the workspace's computer is
+   awake, since only its own connections try the lender again), its being carried again resumes them, and the workspace's
    computer's page says "Agents have no internet: … isn't passing its connection on" (`egressOffline.stalled`).
 3. **Operators.** The operator API's computers carry `egressStalledAt` (a lender) and `lentCutOffSince` (the
    workspace's computer: since when its agents have no internet because of the computer they use only).

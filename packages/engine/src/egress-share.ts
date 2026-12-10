@@ -176,29 +176,41 @@ export function createEgressRelay(deps: {
   const candidates = new Map<string, { at: number; rows: Promise<Awaited<ReturnType<typeof lendingComputers>>> }>();
   const viaWritten = new Map<string, { deviceId: string; at: number }>();
   const lentWritten = new Map<string, number>();
-  /** Lent computers whose last connections failed, since the last one they carried. */
+  /**
+   * Failed connections since the last carried, by lent computer (the stall people see, `egress_stalled_at`) and by
+   * computer and port (`portKey`): a network that drops one port (DNS over TLS) while it carries the web passes over
+   * that port alone, which the web it carries never clears.
+   */
   const failing = new Map<string, { count: number; targets: Set<string>; until: number; probing: boolean }>();
   const clearLooked = new Map<string, number>();
+  const portKey = (id: string, port: number) => `${id}:${port}`;
 
-  const stalled = (id: string) => {
-    const f = failing.get(id);
+  const stalled = (key: string) => {
+    const f = failing.get(key);
     return f !== undefined && f.count >= STALL_AFTER && f.targets.size > 1;
   };
-  const passedOver = (id: string) => {
-    const f = failing.get(id);
-    return f !== undefined && stalled(id) && (f.until > now() || f.probing);
+  const passedOver = (key: string) => {
+    const f = failing.get(key);
+    return f !== undefined && stalled(key) && (f.until > now() || f.probing);
+  };
+
+  /** One more failure under `key`: true when it starts a pass-over. */
+  const count = (key: string, target: { host: string; port: number }) => {
+    const f = failing.get(key) ?? { count: 0, targets: new Set<string>(), until: 0, probing: false };
+    failing.set(key, f);
+    f.count++;
+    if (f.targets.size < STALL_AFTER) f.targets.add(`${target.host}:${target.port}`);
+    f.probing = false;
+    if (!stalled(key) || f.until > now()) return false;
+    f.until = now() + STALL_MS;
+    return true;
   };
 
   /** A connection `deviceId` didn't carry: past the line, it is passed over a while (`egress_stalled_at` says since). */
   async function failed(deviceId: string, target: { host: string; port: number }) {
-    const f = failing.get(deviceId) ?? { count: 0, targets: new Set<string>(), until: 0, probing: false };
-    failing.set(deviceId, f);
-    f.count++;
-    if (f.targets.size < STALL_AFTER) f.targets.add(`${target.host}:${target.port}`);
-    f.probing = false;
-    if (!stalled(deviceId) || f.until > now()) return;
-    f.until = now() + STALL_MS;
-    deps.log?.warn("lent computer doesn't carry", { machineId: deviceId, failed: f.count });
+    count(portKey(deviceId, target.port), target);
+    if (!count(deviceId, target)) return;
+    deps.log?.warn("lent computer doesn't carry", { machineId: deviceId, failed: failing.get(deviceId)?.count });
     await deps.db
       .update(machines)
       .set({
@@ -208,10 +220,11 @@ export function createEgressRelay(deps: {
   }
 
   /**
-   * A connection `deviceId` carried: a stall ends, and runs that waited for its internet go on. Another server process
-   * may have seen the stall: its mark is looked at too, at most once a minute.
+   * A connection `deviceId` carried on `port`: a stall ends, and runs that waited for its internet go on. Another
+   * server process may have seen the stall: its mark is looked at too, at most once a minute.
    */
-  async function carried(deviceId: string) {
+  async function carried(deviceId: string, port: number) {
+    failing.delete(portKey(deviceId, port));
     const was = stalled(deviceId);
     failing.delete(deviceId);
     if (!was && now() - (clearLooked.get(deviceId) ?? Number.NEGATIVE_INFINITY) < VIA_WRITE_MS) return;
@@ -287,7 +300,7 @@ export function createEgressRelay(deps: {
     for (const row of rows) {
       if (row.id === borrowerId || (full.get(row.id) ?? 0) > now()) continue;
       if (!(await deps.hub.status(row.id).catch(() => null))?.online) continue;
-      if (passedOver(row.id)) {
+      if (passedOver(row.id) || (port !== null && passedOver(portKey(row.id, port)))) {
         notCarrying = true;
         continue;
       }
@@ -343,8 +356,12 @@ export function createEgressRelay(deps: {
     if (!device) return end(leg, STREAM_CLOSE.unreachable, "no computer lends its internet now");
     const streamId = randomBytes(32).toString("base64url");
     pending.set(streamId, { deviceId: device.id, leg });
-    const stall = failing.get(device.id);
-    if (stall && stalled(device.id)) stall.probing = true;
+    // A stall's next try: the others still pass it over until this one is back.
+    const probes = [device.id, portKey(device.id, target.port)].flatMap((k) => {
+      const f = failing.get(k);
+      return f && stalled(k) ? [f] : [];
+    });
+    for (const p of probes) p.probing = true;
     const noteFailed = () =>
       failed(device.id, target).catch((error) =>
         deps.log?.warn("egress stall write failed", { machineId: device.id, error: String(error) }),
@@ -354,7 +371,7 @@ export function createEgressRelay(deps: {
     } catch (error) {
       const code = error instanceof MachineRequestError ? error.code : null;
       if (code && PASS_OVER.has(code)) full.set(device.id, now() + FULL_MS);
-      if (stall) stall.probing = false;
+      for (const p of probes) p.probing = false;
       // Full, paused, or a refusal of ours (a private address, a bad request): nothing said of whether it carries.
       if (code !== "no_slot" && code !== "paused" && closeCodeFor(error) !== STREAM_CLOSE.refused) await noteFailed();
       end(leg, only ? STREAM_CLOSE.notFound : closeCodeFor(error), "the lent connection didn't open");
@@ -364,14 +381,16 @@ export function createEgressRelay(deps: {
     }
     // Answered once its data socket was ready: no pair by now means none is coming.
     if (!leg.peer) {
-      await noteFailed();
+      // The borrower gave up first (its own timeout): nothing said of the lent computer.
+      if (leg.closed) for (const p of probes) p.probing = false;
+      else await noteFailed();
       return end(leg, only ? STREAM_CLOSE.notFound : STREAM_CLOSE.unreachable, "the lent connection didn't open");
     }
     await Promise.all([
       noteVia(borrower.machineId, device.id).catch((error) =>
         deps.log?.warn("egress via write failed", { machineId: borrower.machineId, error: String(error) }),
       ),
-      carried(device.id).catch((error) =>
+      carried(device.id, target.port).catch((error) =>
         deps.log?.warn("egress stall clear failed", { machineId: device.id, error: String(error) }),
       ),
     ]);

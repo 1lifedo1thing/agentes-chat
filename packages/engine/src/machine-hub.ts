@@ -888,6 +888,9 @@ export function createMachineHub(deps: MachineHubDeps) {
         // Awake: whatever put it in standby is over (ADR 0161).
         standbyAt: null,
         wakeWantedAt: null,
+        // A lender back (its app restarted, its network changed) is tried afresh: runs waiting on its stall resume as
+        // it reconnects (`online`), and a stale mark would hold them again.
+        egressStalledAt: null,
         // Back from a restart, an update or its server's trouble: it is over, whatever the operator says next (ADR 0257).
         ...(machine.maintenance && ENDS_AT_HELLO.has(machine.maintenance.kind)
           ? { movingAt: null, maintenance: null }

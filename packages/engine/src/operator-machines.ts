@@ -80,7 +80,8 @@ type LendingRow = Pick<
 /**
  * ADR 0237: since when the workspace's agents have no internet because they use only a person's computer's (lent
  * "only") and none such carries: each one offline (since its last sign of life) or passing nothing on (since its
- * stall), and never before "only" was turned on. Null: they have internet.
+ * stall), and never before its sharing was last turned on. When "only" went on isn't kept: a lender already stalled
+ * or away then reads as cut off since that earlier time. Null: they have internet.
  */
 export function lentCutOffSince(rows: LendingRow[], now = new Date()): Date | null {
   const only = rows.filter((r) => r.kind === "connected" && r.egressShare && r.egressOnly);
@@ -154,5 +155,13 @@ export async function operatorMachines(db: Database, orgId: string) {
 }
 
 /** One computer, as `operatorMachines` lists it; a removed one too, since runs outlive it. Null: none with that id. */
-export const operatorMachine = async (db: Database, machineId: string) =>
-  (await machinesWhere(db, eq(machines.id, machineId)))[0] ?? null;
+export async function operatorMachine(db: Database, machineId: string) {
+  const [m] = await machinesWhere(db, eq(machines.id, machineId));
+  if (!m?.managed || m.deletedAt) return m ?? null;
+  // Its cut-off is its workspace's lenders', which a list of one doesn't hold.
+  const lenders = await db
+    .select(machineColumns)
+    .from(machines)
+    .where(and(eq(machines.orgId, m.orgId), eq(machines.kind, "connected"), isNull(machines.deletedAt)));
+  return { ...m, lentCutOffSince: lentCutOffSince(lenders) };
+}
