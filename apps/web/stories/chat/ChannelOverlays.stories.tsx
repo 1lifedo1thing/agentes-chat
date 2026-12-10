@@ -113,10 +113,10 @@ export const DriveFolderDeleted: StoryObj = {
   ...screen(ENG, {
     state: edit((s) => {
       s.messages.push(
-        said("m-act", { type: "agent", id: ADA_ID }, "Done: the Prototypes folder is in the Drive's trash.", 2, {
+        said("m-act", { type: "agent", id: ADA_ID }, "Done: the Old drafts folder is in the Drive's trash.", 2, {
           agentRunId: "r-act",
           actions: Array.from({ length: 40 }, (_, i) =>
-            trashed(`del-${i + 1}`, `prototype-screen-${String(i + 1).padStart(2, "0")}.png`),
+            trashed(`del-${i + 1}`, `draft-${String(i + 1).padStart(2, "0")}.png`),
           ),
         }),
       );

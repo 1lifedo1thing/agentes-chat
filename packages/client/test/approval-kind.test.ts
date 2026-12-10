@@ -309,10 +309,10 @@ describe("an approval's title", () => {
     });
     expect(approvalTitle(pt, trash({ artifact_ids: ids }))).toBe("Mover 2 arquivos para a lixeira do Drive");
     expect(approvalTitle(en, trash({ artifact_ids: ids.slice(0, 1) }))).toBe("Move 1 file to the Drive's trash");
-    expect(approvalTitle(pt, trash({ folders: ["Protótipos"] }))).toBe(
-      "Mover a pasta Protótipos para a lixeira do Drive",
+    expect(approvalTitle(pt, trash({ folders: ["Rascunhos"] }))).toBe(
+      "Mover a pasta Rascunhos para a lixeira do Drive",
     );
-    expect(approvalTitle(pt, trash({ artifact_ids: ids, folders: ["Protótipos"] }))).toBe(
+    expect(approvalTitle(pt, trash({ artifact_ids: ids, folders: ["Rascunhos"] }))).toBe(
       "Mover 3 itens para a lixeira do Drive",
     );
     expect(approvalTitle(pt, trash({ artifact_ids: ids }, { tool: "restore_files" }))).toBe(
@@ -323,9 +323,9 @@ describe("an approval's title", () => {
     expect(approvalTraits(trash({ artifact_ids: ids }))).toEqual(["reversible"]);
     expect(approvalTraits(trash({ artifact_ids: ids }, { tool: "restore_files" }))).toEqual([]);
     // The files by their titles, never their ids; the folders as the call names them.
-    expect(approvalValues(trash({ artifact_ids: ids, folders: ["Protótipos"] }), { long: true })).toEqual([
+    expect(approvalValues(trash({ artifact_ids: ids, folders: ["Rascunhos"] }), { long: true })).toEqual([
       ["Files", "Plano Q1, Logo antigo"],
-      ["Folders", "Protótipos"],
+      ["Folders", "Rascunhos"],
     ]);
     // A connected server's own tool of the same name deletes for good.
     const theirs = trash({ artifact_ids: ids }, { connector: "custom", scope: "custom:abc:write" });

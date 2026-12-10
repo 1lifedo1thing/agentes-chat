@@ -169,14 +169,14 @@ describe("The inbox: the request beside the list", () => {
     Object.assign(merge, {
       tool: "delete_files",
       scope: "drive:write",
-      title: "Move 2 files and the folder Protótipos to the Drive's trash",
+      title: "Move 2 files and the folder Rascunhos antigos to the Drive's trash",
       detail: "Rascunho do 3º trimestre, relatorio_final_consolidado_campanha_black_friday_2026_versao_revisada.png",
       connector: null,
       params: {
         artifact_ids: ["0c7d9f4e-1111-4a5b-9c3d-000000000001", "0c7d9f4e-1111-4a5b-9c3d-000000000002"],
-        folders: ["Protótipos"],
+        folders: ["Rascunhos antigos"],
       },
-      why: "O Walter pediu para limpar os protótipos antigos.",
+      why: "O Walter pediu para limpar os rascunhos antigos.",
     });
     await renderApp(`/org/${ORG_ID}/notifications`, { api: createFakeApi(state) });
     await settle(6);
@@ -188,7 +188,7 @@ describe("The inbox: the request beside the list", () => {
     await click(within(read()).getByRole("button", { name: "Detalhes do pedido" }));
     // Its files by title, never by id (the technical details keep the call as it was sent).
     expect(read().querySelector(".ap-exact__rows")?.textContent).toBe(
-      "FilesRascunho do 3º trimestre, relatorio_final_consolidado_campanha_black_friday_2026_versao_revisada.pngFoldersProtótipos",
+      "FilesRascunho do 3º trimestre, relatorio_final_consolidado_campanha_black_friday_2026_versao_revisada.pngFoldersRascunhos antigos",
     );
     (globalThis as { geometrySnapshot?: () => void }).geometrySnapshot?.();
     const acts = read().querySelector(".rqp__acts") as HTMLElement;

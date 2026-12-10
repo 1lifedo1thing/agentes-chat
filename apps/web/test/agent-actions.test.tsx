@@ -242,15 +242,15 @@ describe("receipts under the agent's reply", () => {
       action({
         id: `del-${n}`,
         kind: "workspace.changed",
-        target: { type: "workspace", id: `file-${n}`, title: `prototipo-tela-${n}.png` },
-        params: { action: "drive_file", title: `prototipo-tela-${n}.png`, variant: "delete" },
+        target: { type: "workspace", id: `file-${n}`, title: `rascunho-${n}.png` },
+        params: { action: "drive_file", title: `rascunho-${n}.png`, variant: "delete" },
       });
     await open(withActions(Array.from({ length: 40 }, (_, i) => trashed(i + 1))));
     const group = receipts();
     expect(group.querySelector(".ag-rcg__hd")?.textContent).toBe("40 mudanças · agora");
     const rows = [...group.querySelectorAll<HTMLElement>(".ag-rcg__it")];
     expect(rows.map((r) => r.textContent)).toEqual([
-      "Apaguei os arquivos prototipo-tela-1.png, prototipo-tela-2.png, prototipo-tela-3.png e mais 37",
+      "Apaguei os arquivos rascunho-1.png, rascunho-2.png, rascunho-3.png e mais 37",
     ]);
     // The tip still says each one, one a line.
     expect(rows[0]?.querySelector(".ag-rc__sentence")?.getAttribute("title")?.split("\n")).toHaveLength(40);

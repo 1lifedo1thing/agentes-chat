@@ -200,7 +200,7 @@ const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string =>
 
 /**
  * A move to the Drive's trash or out of it (`driveTrash`), by what it takes: "Mover 2 arquivos para a lixeira do
- * Drive", "Mover a pasta Protótipos para a lixeira do Drive"; files and folders together are counted as items.
+ * Drive", "Mover a pasta Rascunhos para a lixeira do Drive"; files and folders together are counted as items.
  */
 function trashTitle(t: TFunction, approval: TitledApproval): string {
   const tt = t as unknown as Tt;
