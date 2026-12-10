@@ -5,6 +5,9 @@ import {
   type Approval,
   type CodeSession,
   type DriveFolder,
+  type EndedTask,
+  type MachineOutages,
+  type ManagedTask,
   type VaultItem,
   type VaultItemDetail,
   type VaultOverview,
@@ -56,6 +59,8 @@ export type World = {
   made?: (api: ApiClient) => Promise<Record<string, string | undefined>>;
   /** The forms that open a pushed picker are open (`forms.ts`): each picker's link shows its form's list. */
   forms?: true;
+  /** The computers that went offline (`GET …/machines/outages`, read outside the api: host.tsx answers it). */
+  outages?: MachineOutages;
 };
 
 const plain = (value: unknown): value is Record<string, unknown> =>
@@ -158,10 +163,7 @@ function team(state: FakeState) {
   return state;
 }
 
-/**
- * Two folders with fixed ids, the first holding the first two sample files, and a fixed id for the first file (the fake
- * makes its files' ids up as it seeds them).
- */
+/** Two folders with fixed ids, the first holding the first two sample files. */
 function drive(api: ApiClient) {
   const files = api.artifacts;
   const list = files.list.bind(files);
@@ -191,10 +193,10 @@ function drive(api: ApiClient) {
     await place();
     return list(orgId, filters);
   };
-  const get = files.get.bind(files);
-  files.get = async (orgId, id, version) =>
-    get(orgId, id === FIRST_FILE_ID ? ((await list(orgId))[0]?.id ?? id) : id, version);
 }
+
+/** The first sample file's id (`FIRST_FILE_ID`): the fake makes its files' ids up as it seeds them. */
+const firstFile = async (api: ApiClient) => ({ [FIRST_FILE_ID]: (await api.artifacts.list(ORG_ID))[0]?.id });
 
 /**
  * A page of messages read with `onCards` hands over the approvals its messages' cards ask for, each as its own read
@@ -273,8 +275,8 @@ export const FIXED = {
   event: "event-standup",
   mission: "mission-app",
   wikiPage: "wiki-onboarding",
-  file: "file-first",
   mcp: "mcp-helpdesk",
+  block: "block-budget",
 } as const;
 /** The work world's own: a group of agents, a board and its widget, a computer, an audit line, a join request. */
 export const SECTOR_ID = "sector-eng";
@@ -282,6 +284,7 @@ export const BOARD_ID = "board-team";
 export const EMPTY_BOARD_ID = "board-empty";
 export const WIDGET_ID = "widget-revenue";
 export const MACHINE_ID = "00000000-0000-4000-8000-000000000951";
+export const OFFICE_PC_ID = "00000000-0000-4000-8000-000000000952";
 export const AUDIT_ID = "audit-merge";
 export const EMAIL_APPROVAL_ID = "ap-email";
 export const INVITATION_ID = "invitation-caio";
@@ -299,6 +302,12 @@ export const WIKI_SLUG = "onboarding";
 export const WIKI_FOLDER = "Processos";
 /** An invitation of Walter's to Bento, signed out; any other token is one that no longer works. */
 export const INVITED_BENTO = "invite-acme-bento-0001";
+/** The invitations whose steps past the first screen are open (`forms.ts`): by email, and a link's ask. */
+export const INVITE_FLOWS = {
+  email: INVITED_BENTO,
+  link: "join-acme-link",
+  proven: "join-acme-proven",
+} as const;
 /** The live world's files (`World.made`), by kind. */
 export const LIVE = {
   document: "live-brief",
@@ -423,37 +432,7 @@ function work(state: FakeState) {
         original: null,
       },
     });
-  const draft = (name: string, role: string, line: string) => ({
-    name,
-    handle: name.toLowerCase(),
-    role,
-    line,
-    instructions: line,
-    appearance: null,
-    channel: "support",
-    routines: [],
-    firstTask: null,
-  });
-  state.teamTemplates = [
-    {
-      id: TEMPLATE_ID,
-      name: "Software and apps",
-      sub: "Support, billing and code",
-      description: "For a company that sells software.",
-      team: {
-        lead: "Two agents for Acme, both in #support.",
-        agents: [
-          draft("Bia", "Support", "Answers customers by email and chat."),
-          draft("Caio", "Billing", "Sends invoices and chases late payments."),
-        ],
-        newChannels: ["support"],
-        skills: [],
-        weekly: null,
-        approvals: "Bia's answers wait for your approval.",
-        invite: [],
-      },
-    },
-  ];
+  state.teamTemplates = teamTemplates();
   const dm = `dm-${ADA_ID}-${ATLAS_ID}`;
   const said = (id: string, agentId: string, body: string, minutes: number) => ({
     id,
@@ -492,8 +471,194 @@ function work(state: FakeState) {
       secret: null,
     } as NonNullable<FakeState["audit"]>[number],
   ];
+  state.taskManager = TASKS();
+  state.taskSteps = {
+    [RUNNING_TASK_ID]: {
+      run: { createdAt: ago(6), finishedAt: null },
+      steps: [
+        {
+          seq: 1,
+          kind: "tool_call",
+          data: { name: "github_get_issue", toolUseId: "u1", detail: "#128" },
+          createdAt: ago(5),
+        },
+        {
+          seq: 2,
+          kind: "tool_result",
+          data: { toolUseId: "u1", content: "Login 401 after the token refresh." },
+          createdAt: ago(5),
+        },
+        {
+          seq: 3,
+          kind: "tool_call",
+          data: { name: "run_code", toolUseId: "u2", detail: "bun test auth" },
+          createdAt: ago(2),
+        },
+      ],
+    },
+  };
+  // The installation's owner sees its usage report (a server of the team's own).
+  state.telemetry = {
+    enabled: true,
+    envOff: false,
+    report: {
+      report: 1,
+      instance: "00000000-0000-4000-8000-00000000a001",
+      version: "2026.12.9",
+      edition: "selfhost",
+      install: "docker",
+      os: "linux",
+      arch: "x64",
+      organizations: 1,
+      people: { total: 3, active1d: 2, active7d: 3, active30d: 3 },
+      agents: 2,
+      lastDay: { runs: 42, toolCalls: 318, desktopMinutes: 12, terminalMinutes: 30 },
+    },
+  };
   return state;
 }
+
+export const RUNNING_TASK_ID = "r-login";
+
+/** The task manager: Ada on the login fix, Atlas waiting for an approval, a routine's task done this morning. */
+const TASKS = () => {
+  const task = (over: Partial<ManagedTask> & Pick<ManagedTask, "runId" | "agentId" | "label">): ManagedTask => ({
+    channelId: ENG_ID,
+    channelKind: "channel",
+    channelName: "eng",
+    threadId: "m-1",
+    status: "running",
+    startedAt: ago(6),
+    createdAt: ago(6),
+    background: false,
+    routine: null,
+    plan: null,
+    requester: { userId: "u-walter", name: "Walter" },
+    brain: "model",
+    machine: null,
+    now: null,
+    steps: 3,
+    pendingMessageIds: [],
+    canStop: true,
+    ...over,
+  });
+  const now = (tool: string, detail: string) => ({
+    tool,
+    detail,
+    connector: null,
+    service: null,
+    serviceIcon: null,
+    at: ago(1),
+  });
+  const ended: EndedTask = {
+    runId: "r-report",
+    agentId: ATLAS_ID,
+    channelId: ENG_ID,
+    channelKind: "channel",
+    channelName: "eng",
+    threadId: null,
+    status: "done",
+    label: "Weekly report",
+    background: true,
+    routine: { id: "routine-weekly", name: "Weekly report" },
+    startedAt: ago(300),
+    finishedAt: ago(294),
+    stoppedBy: null,
+  };
+  const line = (peak: number) => Array.from({ length: 60 }, (_, i) => (i % 7 === 0 ? peak : 1));
+  return {
+    tasks: [
+      task({
+        runId: RUNNING_TASK_ID,
+        agentId: ADA_ID,
+        label: "Fix the login 401",
+        now: now("run_code", "bun test auth"),
+      }),
+      task({
+        runId: "r-deploy",
+        agentId: ATLAS_ID,
+        label: "Deploy release 2.15",
+        status: "waiting_approval",
+        requester: { userId: "u-joao", name: "João" },
+        now: now("github_run_workflow", "deploy.yml"),
+        startedAt: ago(18),
+        createdAt: ago(18),
+      }),
+    ],
+    ended: [ended],
+    activity: { [ADA_ID]: line(4), [ATLAS_ID]: line(2) },
+  };
+};
+
+/** A team template: two agents for Acme's support. */
+function teamTemplates(): NonNullable<FakeState["teamTemplates"]> {
+  const draft = (name: string, role: string, line: string) => ({
+    name,
+    handle: name.toLowerCase(),
+    role,
+    line,
+    instructions: line,
+    appearance: null,
+    channel: "support",
+    routines: [],
+    firstTask: null,
+  });
+  return [
+    {
+      id: TEMPLATE_ID,
+      name: "Software and apps",
+      sub: "Support, billing and code",
+      description: "For a company that sells software.",
+      team: {
+        lead: "Two agents for Acme, both in #support.",
+        agents: [
+          draft("Bia", "Support", "Answers customers by email and chat."),
+          draft("Caio", "Billing", "Sends invoices and chases late payments."),
+        ],
+        newChannels: ["support"],
+        skills: [],
+        weekly: null,
+        approvals: "Bia's answers wait for your approval.",
+        invite: [],
+      },
+    },
+  ];
+}
+
+/** Agents only in their own conversations: what a workspace with no agent yet keeps of its channels. */
+function noAgents(state: FakeState) {
+  state.agents = [];
+  for (const id of Object.keys(state.channelMembers))
+    state.channelMembers[id] = (state.channelMembers[id] ?? []).filter((m) => m.type === "person");
+}
+
+/** Walter's Studio Mac, offline for 25 minutes with Ada's and Atlas's work waiting for it; the Office PC can take it. */
+const OUTAGES: MachineOutages = {
+  outages: [
+    {
+      machineId: MACHINE_ID,
+      name: "Studio Mac",
+      platform: "darwin",
+      offlineSince: ago(25),
+      agents: [
+        { agentId: ADA_ID, name: "Ada", brain: "claude_code", waiting: { routines: 1, conversations: 2 } },
+        { agentId: ATLAS_ID, name: "Atlas", brain: "codex", waiting: { routines: 0, conversations: 1 } },
+      ],
+      waitingRuns: 4,
+    },
+  ],
+  targets: [
+    {
+      kind: "machine",
+      machineId: OFFICE_PC_ID,
+      name: "Office PC",
+      platform: "windows",
+      online: true,
+      brains: ["claude_code", "codex"],
+      reasonOff: null,
+    },
+  ],
+};
 
 type AiAccount = AiAccounts["accounts"][number];
 
@@ -517,8 +682,8 @@ const MAC_ACCOUNT = (id: string, over: Partial<AiAccount>): AiAccount => ({
   ...over,
 });
 
-/** The work world's api: the team's, Walter's computer and its AI accounts, and the boards. */
-function workApi(api: ApiClient) {
+/** The work world's api: the team's, Walter's computer (a Pixel plugged in when `phone`) and its AI accounts, and the boards. */
+function workApi(api: ApiClient, phone = true) {
   teamApi(api);
   const machines = fakeMachinesOf.get(api);
   machines?.pair({
@@ -568,44 +733,45 @@ function workApi(api: ApiClient) {
   });
   // A Pixel on the Studio Mac, Ada at work on it.
   const devices = api.devices.list.bind(api.devices);
-  api.devices.list = async (orgId) => {
-    const list = await devices(orgId);
-    return {
-      ...list,
-      devices: list.devices.map((d) =>
-        d.id === MACHINE_ID
-          ? {
-              ...d,
-              phones: [
-                {
-                  id: PHONE_ID,
-                  platform: "android" as const,
-                  phoneKind: "device" as const,
-                  name: "Pixel 9",
-                  model: "Pixel 9",
-                  osVersion: "16",
-                  hostMachineId: MACHINE_ID,
-                  ownerUserId: "u-walter",
-                  audience: { mode: "everyone" as const, userIds: [], roleIds: [] },
-                  status: {
-                    kind: "in_use" as const,
-                    agentId: ADA_ID,
-                    agentName: "Ada",
-                    userId: null,
-                    userName: null,
-                    since: ago(12),
+  if (phone)
+    api.devices.list = async (orgId) => {
+      const list = await devices(orgId);
+      return {
+        ...list,
+        devices: list.devices.map((d) =>
+          d.id === MACHINE_ID
+            ? {
+                ...d,
+                phones: [
+                  {
+                    id: PHONE_ID,
+                    platform: "android" as const,
+                    phoneKind: "device" as const,
+                    name: "Pixel 9",
+                    model: "Pixel 9",
+                    osVersion: "16",
+                    hostMachineId: MACHINE_ID,
+                    ownerUserId: "u-walter",
+                    audience: { mode: "everyone" as const, userIds: [], roleIds: [] },
+                    status: {
+                      kind: "in_use" as const,
+                      agentId: ADA_ID,
+                      agentName: "Ada",
+                      userId: null,
+                      userName: null,
+                      since: ago(12),
+                    },
+                    transport: "usb" as const,
+                    lastSeenAt: ago(1),
+                    mayUse: true,
+                    mayManage: true,
                   },
-                  transport: "usb" as const,
-                  lastSeenAt: ago(1),
-                  mayUse: true,
-                  mayManage: true,
-                },
-              ],
-            }
-          : d,
-      ),
+                ],
+              }
+            : d,
+        ),
+      };
     };
-  };
   code(api);
   api.vault = vault();
   const boards = fakeDashboardsOf.get(api);
@@ -704,6 +870,7 @@ function code(api: ApiClient) {
     rev: "e3b0c442",
   });
   api.code.terminals = async () => codeTerminals();
+  api.code.start = async () => ({ agents: [{ agentId: ADA_ID, repos: ["acme/shop", "acme/app"], any: true }] });
 }
 
 /**
@@ -847,6 +1014,28 @@ async function workMade(api: ApiClient): Promise<Record<string, string | undefin
     channelId: ENG_ID,
     threadId: "m-1",
   });
+  const block = await api.artifacts.create(ORG_ID, {
+    title: "Launch budget",
+    channelId: ENG_ID,
+    content: {
+      kind: "block",
+      subtitle: "Pick where it goes",
+      spec: {
+        parts: [
+          { type: "choice", name: "channel", label: "Channel", options: ["Email", "Search ads", "Social"] },
+          {
+            type: "stats",
+            items: [
+              { type: "stat", label: "Budget", value: 4800, format: "int", unit: "USD" },
+              { type: "stat", label: "Spent", value: 1250, format: "int", unit: "USD" },
+              { type: "stat", label: "Weeks left", value: 3, format: "int" },
+            ],
+          },
+        ],
+        send: { label: "Send the pick", text: "Go with {channel}", needs: ["channel"] },
+      },
+    },
+  });
   return {
     [FIXED.skill]: review?.id,
     [FIXED.skillChange]: review?.changes?.[0]?.id,
@@ -854,28 +1043,13 @@ async function workMade(api: ApiClient): Promise<Record<string, string | undefin
     [FIXED.event]: range.events.find((e) => e.recurrence === "none" && e.participants.length > 2)?.id,
     [FIXED.mission]: mission.id,
     [FIXED.wikiPage]: pages.find((p) => p.slug === WIKI_SLUG)?.id,
-    [FIXED.file]: files[0]?.id,
+    [FIRST_FILE_ID]: files[0]?.id,
     [FIXED.mcp]: helpdesk.status === "connected" ? helpdesk.server.id : undefined,
+    [FIXED.block]: block.id,
   };
 }
 
 const workWorld: World = { signedIn: true, state: work, prepare: workApi, made: workMade };
-
-/**
- * The team's api, and a live document's content as the server sends it: the fake's carries its preview alone, where
- * the server's (and the type) carries its words too, which the Drive's card reads.
- */
-function liveApi(api: ApiClient) {
-  teamApi(api);
-  const get = api.artifacts.get.bind(api.artifacts);
-  api.artifacts.get = async (...args) => {
-    const file = await get(...args);
-    const content = file.content;
-    return content?.kind === "document" && typeof content.markdown !== "string"
-      ? { ...file, content: { ...content, markdown: "" } }
-      : file;
-  };
-}
 
 /** A live file of each kind in the team's Drive (the fake's live server answers their sockets), as Ada wrote them. */
 async function liveMade(api: ApiClient): Promise<Record<string, string | undefined>> {
@@ -957,13 +1131,13 @@ function worst(state: FakeState) {
 }
 
 export const WORLDS: Record<string, World> = {
-  team: { signedIn: true, state: team, prepare: teamApi },
+  team: { signedIn: true, state: team, prepare: teamApi, made: firstFile },
   work: workWorld,
   member: { ...workWorld, state: member },
   worst: { ...workWorld, state: worst },
   forms: { ...workWorld, forms: true },
   "signed-out-steps": { signedIn: false, forms: true },
-  live: { signedIn: true, state: team, prepare: liveApi, made: liveMade },
+  live: { signedIn: true, state: team, prepare: teamApi, made: liveMade },
   /** The team's, its own computer being prepared: installing, about three minutes left. */
   preparing: {
     signedIn: true,
@@ -1006,6 +1180,11 @@ export const WORLDS: Record<string, World> = {
       api.wiki.tree = refused;
       api.skills.list = refused;
       api.calendar.range = refused;
+      api.memory.listAll = refused;
+      api.proposals.list = refused;
+      api.orgs.audit = refused;
+      api.joinRequests.list = refused;
+      api.orgs.planUsage = refused;
     },
   },
   offers: { signedIn: true, state: offers, prepare: teamApi },
@@ -1015,16 +1194,37 @@ export const WORLDS: Record<string, World> = {
     signedIn: true,
     samples: false,
     state: (state) => {
+      noAgents(state);
       state.messages = [];
-      state.agents = [];
       state.approvals = [];
       state.runs = [];
       state.notifications = [];
-      for (const id of Object.keys(state.channelMembers))
-        state.channelMembers[id] = (state.channelMembers[id] ?? []).filter((m) => m.type === "person");
+      state.proposals = [];
+      state.memories = [];
+      state.taskManager = { tasks: [], ended: [], activity: {} };
       return state;
     },
   },
+  /** Walter's workspace still being set up: named, what it does still to say, no agent yet. */
+  "setting-up": {
+    signedIn: true,
+    samples: false,
+    state: (state) => {
+      const org = state.me?.organizations[0];
+      if (org) {
+        org.role = "owner";
+        org.onboarding = { step: "context", generalChannelId: GENERAL_ID };
+      }
+      noAgents(state);
+      state.context = "";
+      state.teamTemplates = teamTemplates();
+      return state;
+    },
+  },
+  /** The work world's, the Studio Mac with no phone plugged in. */
+  "no-phone": { ...workWorld, prepare: (api) => workApi(api, false) },
+  /** The team's, Walter's Studio Mac offline with work waiting for it (`OUTAGES`). */
+  outage: { signedIn: true, state: team, prepare: teamApi, outages: OUTAGES },
   working: {
     signedIn: true,
     state: (state) => {

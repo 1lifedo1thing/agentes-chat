@@ -86,8 +86,9 @@ describe("the list of shots", () => {
 
   test("every world a shot names exists, and each world's shots stay together", () => {
     expect(shots.filter((s) => !WORLDS[s.world]).map((s) => s.id)).toEqual([]);
+    // Each new run of a world starts the app cold.
     const runs = shots.map((s) => s.world).filter((w, i, all) => w !== all[i - 1]);
-    expect(runs.length - new Set(runs).size).toBeLessThanOrEqual(new Set(runs).size);
+    expect(runs.filter((w, i) => runs.indexOf(w) !== i)).toEqual([]);
   });
 
   test("a glob narrows it by id or by title", () => {
@@ -149,6 +150,17 @@ describe("parts of a run", () => {
       ["e", "f", "g"],
     ]);
     expect(shardOf(list, 1, 1)).toEqual(list);
+    // The shot after a sheet starts the app cold too.
+    const sheet = [
+      { id: "a", world: "one" },
+      { id: "s", world: "one", sheet: true as const },
+      { id: "b", world: "one" },
+      { id: "c", world: "one" },
+    ];
+    expect([1, 2].map((k) => shardOf(sheet, k, 2).map((s) => s.id))).toEqual([
+      ["a", "s"],
+      ["b", "c"],
+    ]);
   });
 
   test("k/n", () => {

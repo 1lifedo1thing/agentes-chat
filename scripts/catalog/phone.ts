@@ -42,8 +42,8 @@ const FIRST_SETTLE_MS = 60_000;
 const DEAD_AFTER = 3;
 export const NOT_STARTED = "not pictured: the app did not start";
 /**
- * Past this many changed pictures (in a whole run) a change sweeps, and a second take (about 25 s each) would cost more
- * than it tells.
+ * Past this many changed pictures in one part a change sweeps, and a second take (about 25 s each) would cost more than
+ * it tells. Per part, so that a screen whose few states all fall in one part still gets them.
  */
 const AGAIN_MAX = 16;
 
@@ -94,10 +94,14 @@ export function shotsOf(rows: Row[], only?: string) {
 
 /**
  * The `k`th of `n` parts of the list (from 1), each in the list's order and about as long to picture as the others: a
- * shot that starts the app cold (a sheet, another world) weighs two links into the running app.
+ * shot that starts the app cold (a sheet, one marked cold, the one after a sheet, another world) takes about two and a
+ * half links into the running app.
  */
 export function shardOf<S extends { world: string; sheet?: true; cold?: true }>(list: S[], k: number, n: number) {
-  const weight = list.map((s, i) => (s.sheet || s.cold || list[i - 1]?.world !== s.world ? 2 : 1));
+  const weight = list.map((s, i) => {
+    const before = list[i - 1];
+    return s.sheet || s.cold || before?.sheet || before?.world !== s.world ? 5 : 2;
+  });
   const total = weight.reduce((a, b) => a + b, 0);
   let at = 0;
   return list.filter((_, i) => {
@@ -407,7 +411,7 @@ if (import.meta.main) {
         ended?.kind === "settled"
           ? `${ended.errors} errors: ${firstError ?? "see log.txt"}`
           : ended?.kind === "stuck"
-            ? `stuck: ${ended.text}`
+            ? `stuck: ${ended.text}${firstError ? `: ${firstError}` : ""}`
             : shell(`pidof ${PACKAGE}`)
               ? `did not settle in ${Math.round(limit / 1000)} s`
               : "the app closed";
@@ -471,8 +475,7 @@ if (import.meta.main) {
       const head: Manifest = { version: 1, commit: "", environment: env, modes, stories };
       const changed = compare(head, base, null, false, undefined, seen).changed;
       const again = new Map<string, Record<string, Shot>>();
-      // Each part of a run takes its share of the second takes.
-      if (changed.length > Math.ceil(AGAIN_MAX / shard.n)) {
+      if (changed.length > AGAIN_MAX) {
         later.push(
           `${changed.length} pictures differ from main's: a sweeping change, so they were not taken a second time.`,
         );

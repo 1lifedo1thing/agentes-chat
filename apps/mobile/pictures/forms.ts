@@ -3,11 +3,14 @@
  * as the app starts (host.tsx), before any screen, so each picker's link shows the list its form gives it. Titles are
  * read when a screen draws them, once the app's words are loaded. Picture builds only.
  */
+import { ROLE_DEFAULTS } from "@agenteschat/client/lib/new-agent";
 import i18n from "i18next";
 import { openAgentChoose } from "@/features/agents/agent-choose";
 import { fullLook } from "@/features/agents/edit";
 import { openLookPart } from "@/features/agents/look-part";
+import { editNewAgent, startNewAgent } from "@/features/agents/new-agent-flow";
 import { startConnectAi } from "@/features/ai/connect-flow";
+import { setInviteFlow } from "@/features/auth/invite-flow";
 import { setSignInFlow } from "@/features/auth/sign-in-flow";
 import { openPeoplePick } from "@/features/calendar/people-pick";
 import { codeDraft } from "@/features/coding/draft";
@@ -16,9 +19,10 @@ import { openEditRoles } from "@/features/dashboards/edit-roles";
 import { setPinDraft } from "@/features/dashboards/logic";
 import { openOptionPick } from "@/features/dashboards/option-pick";
 import { openTaskPick } from "@/features/issues/pick";
+import { EMPTY_INVITE, setInviteDraft } from "@/features/members/draft";
 import { openPersonChoose } from "@/features/team/person-choose";
 import { ADA_ID, ADMIN_ROLE_ID, ATLAS_ID } from "../../web/test/fake-api";
-import { BOARD_ID, EMPTY_BOARD_ID, SIGN_IN_FLOWS } from "./worlds";
+import { BOARD_ID, EMPTY_BOARD_ID, INVITE_FLOWS, SIGN_IN_FLOWS } from "./worlds";
 
 const t = (key: string) => i18n.t(key);
 const nothing = () => {};
@@ -130,5 +134,46 @@ export function openForms() {
     start: "in",
     email: "bento@example.com",
     options: { account: false, password: false, providers: [], canSignUp: false },
+  });
+  // Walter's invitation to Bento, past its first screen: Bento new here, his name typed.
+  setInviteFlow(INVITE_FLOWS.email, {
+    kind: "email",
+    preview: { orgName: "Acme", email: "bento@example.com", role: "member", kind: "email", invitedBy: "Walter" },
+    name: "Bento",
+    nameError: null,
+    joinOnSession: false,
+    onSigningIn: nothing,
+  });
+  // Acme's invite link, Bento asking through it: his address typed, its code sent, then proven.
+  setInviteFlow(INVITE_FLOWS.link, {
+    kind: "link",
+    preview: { orgName: "Acme", email: "", role: "member", kind: "link" },
+    email: "bento@example.com",
+    proof: null,
+    sent: { to: "bento@example.com", resendAt: 0 },
+    capped: null,
+    emailError: null,
+    onAsked: nothing,
+  });
+  setInviteFlow(INVITE_FLOWS.proven, {
+    kind: "link",
+    preview: { orgName: "Acme", email: "", role: "member", kind: "link" },
+    email: "bento@example.com",
+    proof: { email: "bento@example.com", code: "246810" },
+    sent: { to: "bento@example.com", resendAt: 0 },
+    capped: null,
+    emailError: null,
+    onAsked: nothing,
+  });
+  // Invite people, as its pickers write to it.
+  setInviteDraft("invite", EMPTY_INVITE);
+  // Create agent, a developer picked from its list: the card it pushes.
+  startNewAgent({ what: "", suggested: "", from: null, channelId: null, accountId: null, levels: {}, mail: {} });
+  editNewAgent({
+    pick: "dev",
+    name: "Davi",
+    what: "I fix the bugs you report in #eng and open a pull request for each.",
+    look: fullLook(ROLE_DEFAULTS.dev.look),
+    instructions: "Fix the bugs people report in #eng, with a test for each. Ask before merging.",
   });
 }

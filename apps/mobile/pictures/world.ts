@@ -1,4 +1,5 @@
 import type { ApiClient } from "@agenteschat/client";
+import type { QueryClient } from "@tanstack/react-query";
 import * as Linking from "expo-linking";
 import { englishAnswers, inEnglish } from "../../web/stories/english";
 import { createFakeApi, fakeLiveOf, seedState } from "../../web/test/fake-api";
@@ -11,8 +12,11 @@ export function shotOf(url: string | null) {
   return found ? { world: decodeURIComponent(found[1] as string), id: decodeURIComponent(found[2] as string) } : null;
 }
 
-/** The api calls in flight, and when the last one ended (`performance.now()`): the settle probe reads them. */
-export const busy = { calls: 0, last: 0 };
+/**
+ * The api calls in flight, when the last one ended (`performance.now()`), and the app's query client (a read waiting to
+ * be tried again is in none of the calls): the settle probe reads them.
+ */
+export const busy = { calls: 0, last: 0, queries: null as QueryClient | null };
 
 /** The shot whose screen is being settled (`<world>/<id>`), so that what it asks for is logged for it. */
 export const showing = { key: "" };

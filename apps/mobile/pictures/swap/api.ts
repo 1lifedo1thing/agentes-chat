@@ -1,4 +1,5 @@
 import type { ApiClient } from "@agenteschat/client";
+import type { QueryClient } from "@tanstack/react-query";
 import { busy, current, showing } from "../world";
 import { swapped } from "../worlds";
 
@@ -66,7 +67,11 @@ export const createApi = (_place: string): ApiClient => {
 
 export const startupRequestCount = (): number => 0;
 
-export const refreshCookieOnRefusal = (): (() => void) => () => {};
+/** Called with the app's query client as it starts: the settle probe keeps it. */
+export const refreshCookieOnRefusal = (queryClient: QueryClient): (() => void) => {
+  busy.queries = queryClient;
+  return () => {};
+};
 
 type Real = typeof import("@/lib/api");
 type Mine = typeof import("./api");

@@ -13,6 +13,7 @@ import {
   FIRST_FILE_ID,
   FIXED,
   INVITATION_ID,
+  INVITE_FLOWS,
   INVITE_LINK_ID,
   INVITED_BENTO,
   ISSUE_NUMBER,
@@ -23,6 +24,7 @@ import {
   PHONE_ID,
   QUESTION_ID,
   REPORTS_FOLDER_ID,
+  RUNNING_TASK_ID,
   SECTOR_ID,
   SESSION_ID,
   SHOP_FOLDER,
@@ -110,7 +112,8 @@ const WORK: Shot[] = [
   W("Agents", "Team template", "Software and apps", main("team-template.tsx"), `/team-template?id=${TEMPLATE_ID}`),
   W("Agents", "Sector", "Engineering", main("sector/[id].tsx"), `/sector/${SECTOR_ID}`),
   W("Agents", "New sector", "Blank", main("sector-new.tsx"), "/sector-new"),
-  W("Agents", "Task manager", "Nobody working", main("task-manager/index.tsx"), "/task-manager"),
+  W("Agents", "Task manager", "Two at work", main("task-manager/index.tsx"), "/task-manager"),
+  W("Agents", "Task", "Running", main("task-manager/[runId].tsx"), `/task-manager/${RUNNING_TASK_ID}`),
   W("Agents", "Task", "Gone", main("task-manager/[runId].tsx"), "/task-manager/run-1"),
   // AI accounts
   W("AI accounts", "Agent AI", "Loaded", main("agent-ai/[id].tsx"), `/agent-ai/${ADA_ID}`),
@@ -178,6 +181,8 @@ const WORK: Shot[] = [
   ),
   W("Chat", "Mission", "Proposed", main("mission/[id].tsx"), `/mission/${FIXED.mission}`),
   W("Chat", "Table", "Opened on its own", main("table.tsx"), "/table"),
+  W("Chat", "Channel section", "#eng", main("channel-sector.tsx"), `/channel-sector?channelId=${ENG_ID}`),
+  W("Chat", "Block", "Launch budget", main("block/[id].tsx"), `/block/${FIXED.block}`),
   W(
     "Chat",
     "Consultation",
@@ -248,7 +253,7 @@ const WORK: Shot[] = [
   W("Files", "Code session diff", "Against main", main("coding/[sessionId]/diff.tsx"), `/coding/${SESSION_ID}/diff`),
   W("Files", "Code session people", "Loaded", main("coding/[sessionId]/people.tsx"), `/coding/${SESSION_ID}/people`),
   W("Files", "New code session", "Blank", main("coding/new.tsx"), "/coding/new"),
-  W("Files", "Share file", "Document", "(app)/file-share.tsx", `/file-share?id=${FIXED.file}`, "sheet"),
+  W("Files", "Share file", "Document", "(app)/file-share.tsx", `/file-share?id=${FIRST_FILE_ID}`, "sheet"),
   // Settings
   W("Settings", "General", "Admin", main("settings/general.tsx"), "/settings/general"),
   W("Settings", "Time zone", "Workspace", main("settings/zone.tsx"), "/settings/zone"),
@@ -323,7 +328,7 @@ const WORK: Shot[] = [
   W(
     "Settings",
     "Connection instructions",
-    "GitHub",
+    "Helpdesk",
     main("connectors/instructions.tsx"),
     `/connectors/instructions?id=${FIXED.mcp}`,
   ),
@@ -440,7 +445,7 @@ const WORK: Shot[] = [
   W(
     "Settings",
     "Android setup",
-    "Start",
+    "Pixel 9 connected",
     main("settings/devices/android-setup.tsx"),
     "/settings/devices/android-setup",
   ),
@@ -452,7 +457,7 @@ const WORK: Shot[] = [
   W("Settings", "Advanced", "Admin", main("settings/advanced.tsx"), "/settings/advanced"),
   W("Settings", "Mode", "Admin", main("settings/mode.tsx"), "/settings/mode"),
   W("Settings", "Right hand", "Admin", main("settings/right-hand.tsx"), "/settings/right-hand"),
-  W("Settings", "Usage reports", "Admin", main("settings/telemetry.tsx"), "/settings/telemetry"),
+  W("Settings", "Usage reports", "Next report", main("settings/telemetry.tsx"), "/settings/telemetry"),
   W("Settings", "Delete workspace", "Asked", main("settings/delete.tsx"), "/settings/delete"),
   W("Settings", "Reset workspace", "Asked", main("settings/reset.tsx"), "/settings/reset"),
   // You
@@ -474,6 +479,7 @@ const WORK: Shot[] = [
   W("Shell", "Workspaces", "One", main("me/workspaces.tsx"), "/me/workspaces"),
   W("Shell", "Team server", "Loaded", main("me/team-server.tsx"), "/me/team-server"),
   W("Shell", "Computer sign-in", "Code", main("me/computer-sign-in.tsx"), "/me/computer-sign-in"),
+  W("Shell", "Scan a code", "Camera not allowed", main("me/scan.tsx"), "/me/scan"),
   W("Shell", "About", "Admin", main("me/about.tsx"), "/me/about"),
   W("Shell", "Delete account", "Asked", main("account-delete.tsx"), "/account-delete"),
   // Sheets
@@ -481,14 +487,6 @@ const WORK: Shot[] = [
   W("Shell", "Add workspace", "Sheet", "(app)/me/add-workspace.tsx", "/me/add-workspace", "sheet"),
   W("Shell", "Notifications ask", "Sheet", "(app)/push-ask.tsx", "/push-ask", "sheet"),
   W("Shell", "Plan turned on", "Sheet", "(app)/paid-moment.tsx", "/paid-moment", "sheet"),
-  inWorld("preparing")(
-    "Shell",
-    "Computer setup",
-    "Being prepared",
-    "(app)/computer-setup.tsx",
-    "/computer-setup",
-    "sheet",
-  ),
   W("Chat", "New channel", "Blank", "(app)/new-channel.tsx", "/new-channel", "sheet"),
   W("Chat", "Share to", "Nothing shared", "(app)/share-to.tsx", "/share-to", "sheet"),
   W("Chat", "Chart", "Opened on its own", "(app)/chart.tsx", "/chart", "sheet"),
@@ -503,18 +501,79 @@ const WORK: Shot[] = [
   W("Shell", "Not found", "A link to nothing", "+not-found.tsx", NOT_FOUND_PATH),
 ];
 
+/** The work world's own computer being prepared: installing, about three minutes left. */
+const PREPARING: Shot[] = [
+  inWorld("preparing")(
+    "Shell",
+    "Computer setup",
+    "Being prepared",
+    "(app)/computer-setup.tsx",
+    "/computer-setup",
+    "sheet",
+  ),
+];
+
 /** As a member, where a screen differs for those who may not administer. */
 const MEMBER: Shot[] = [
   M("Settings", "Settings", "Member", main("settings/index.tsx"), "/settings"),
   M("Shell", "You", "Member", main("me/index.tsx"), "/me"),
+  M("Agents", "Agents", "Member", main("(tabs)/agents/index.tsx"), "/agents"),
   M("Agents", "Agent profile", "Member", main("agent/[id].tsx"), `/agent/${ADA_ID}`),
+  M("Agents", "Agent computer", "Member", main("computer/[agentId].tsx"), `/computer/${ADA_ID}`),
+  M("Agents", "Memory", "Member", main("memory/index.tsx"), "/memory"),
+  M("Agents", "Team", "Member", main("team.tsx"), "/team"),
+  M("Agents", "Sector", "Member", main("sector/[id].tsx"), `/sector/${SECTOR_ID}`),
+  M("AI accounts", "AI accounts", "Member", main("ai-accounts.tsx"), "/ai-accounts"),
+  M("AI accounts", "Agent AI", "Member", main("agent-ai/[id].tsx"), `/agent-ai/${ADA_ID}`),
+  M("AI accounts", "Usage", "Member", main("usage.tsx"), "/usage"),
+  M("Work", "Routine", "Member", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
+  M("Files", "Board", "Member", main("board/[id].tsx"), `/board/${BOARD_ID}`),
+  M("Files", "Wiki", "Member", main("wiki/index.tsx"), "/wiki"),
   M("Settings", "Members", "Member", main("me/members.tsx"), "/me/members"),
+  M("Settings", "Invite people", "Member", main("invite-people.tsx"), "/invite-people"),
   M("Settings", "Roles", "Member", main("settings/roles/index.tsx"), "/settings/roles"),
   M("Settings", "General", "Member", main("settings/general.tsx"), "/settings/general"),
+  M("Settings", "Media", "Member", main("settings/media.tsx"), "/settings/media"),
   M("Settings", "Connectors", "Member", main("connectors/index.tsx"), "/connectors"),
+  M("Settings", "Connection", "Member", main("connectors/[id].tsx"), "/connectors/conn-gh"),
+  M("Settings", "Service", "Member", main("connectors/service/[id].tsx"), "/connectors/service/github"),
   M("Settings", "Skills", "Member", main("settings/skills/index.tsx"), "/settings/skills"),
-  M("AI accounts", "AI accounts", "Member", main("ai-accounts.tsx"), "/ai-accounts"),
-  M("Shell", "About", "Member", main("me/about.tsx"), "/me/about"),
+  M("Settings", "Access", "Member", main("settings/access.tsx"), "/settings/access"),
+  M("Settings", "Devices", "Member", main("settings/devices/index.tsx"), "/settings/devices"),
+  M("Settings", "Computer", "Member", main("settings/computers/[machineId].tsx"), `/settings/computers/${MACHINE_ID}`),
+  M("Settings", "Phone", "Member", main("settings/devices/phone/[phoneId].tsx"), `/settings/devices/phone/${PHONE_ID}`),
+  M("Settings", "Storage", "Member", main("settings/storage.tsx"), "/settings/storage"),
+  M("Settings", "Import", "Member", main("settings/import.tsx"), "/settings/import"),
+  M("Settings", "Audit", "Member", main("settings/audit/index.tsx"), "/settings/audit"),
+  M("Settings", "Mode", "Member", main("settings/mode.tsx"), "/settings/mode"),
+  M("Settings", "Right hand", "Member", main("settings/right-hand.tsx"), "/settings/right-hand"),
+];
+
+/** The Studio Mac with no phone plugged in: setting one up starts from the beginning. */
+const NO_PHONE: Shot[] = [
+  inWorld("no-phone")(
+    "Settings",
+    "Android setup",
+    "Looking for the phone",
+    main("settings/devices/android-setup.tsx"),
+    "/settings/devices/android-setup",
+  ),
+];
+
+const U = inWorld("outage");
+
+/** Walter's Studio Mac offline with Ada's and Atlas's work waiting for it. */
+const OUTAGE: Shot[] = [
+  U("Chat", "Chats", "A computer offline", main("(tabs)/(chats)/index.tsx"), "/"),
+  U("Agents", "Agents", "A computer offline", main("(tabs)/agents/index.tsx"), "/agents"),
+  U(
+    "Chat",
+    "Switch computer",
+    "Two agents waiting",
+    "(app)/switch-computer/[machineId].tsx",
+    `/switch-computer/${MACHINE_ID}`,
+    "sheet",
+  ),
 ];
 
 /** The longest names and an unbreakable email, on the screens that show them most. */
@@ -545,6 +604,7 @@ const EMPTY: Shot[] = [
   E("Settings", "Join requests", "Empty", main("join-requests.tsx"), "/join-requests"),
   E("Chat", "Archived channels", "Empty", main("archived-channels.tsx"), "/archived-channels"),
   E("AI accounts", "AI accounts", "Empty", main("ai-accounts.tsx"), "/ai-accounts"),
+  E("Files", "New code session", "No agent codes", main("coding/new.tsx"), "/coding/new"),
 ];
 
 const L = inWorld("live");
@@ -571,6 +631,11 @@ const FAILING: Shot[] = [
   R("Files", "Boards", "Could not load", main("dashboards.tsx"), "/dashboards"),
   R("Files", "Wiki", "Could not load", main("wiki/index.tsx"), "/wiki"),
   R("Settings", "Skills", "Could not load", main("settings/skills/index.tsx"), "/settings/skills"),
+  R("Agents", "Memory", "Could not load", main("memory/index.tsx"), "/memory"),
+  R("Agents", "Proposals", "Could not load", main("proposals.tsx"), "/proposals"),
+  R("AI accounts", "Usage", "Could not load", main("usage.tsx"), "/usage"),
+  R("Settings", "Audit", "Could not load", main("settings/audit/index.tsx"), "/settings/audit"),
+  R("Settings", "Join requests", "Could not load", main("join-requests.tsx"), "/join-requests"),
 ];
 
 const F = inWorld("forms");
@@ -588,6 +653,11 @@ const FORMS: Shot[] = [
   F("Files", "Pin to a board", "Ada's chart", main("widget-pin.tsx"), "/widget-pin"),
   F("Files", "Where code works", "Ada's repositories", main("coding/where.tsx"), "/coding/where"),
   F("Work", "Task field", "Who does it", main("issues/pick.tsx"), "/issues/pick"),
+  F("Agents", "New agent", "Developer card", main("new-agent/card.tsx"), "/new-agent/card"),
+  F("Settings", "Invite choice", "Role", main("invite-pick.tsx"), "/invite-pick?what=cargo"),
+  F("Settings", "Invite choice", "Channels", main("invite-pick.tsx"), "/invite-pick?what=channels"),
+  F("Settings", "Invite choice", "Agents", main("invite-pick.tsx"), "/invite-pick?what=agents"),
+  F("Settings", "Invite choice", "Expires", main("invite-pick.tsx"), "/invite-pick?what=ttl"),
   F("AI accounts", "Connect an AI", "What you have", main("connect-ai/have.tsx"), flow("have")),
   F("AI accounts", "Connect an AI", "Plans", main("connect-ai/plans.tsx"), flow("plans")),
   F("AI accounts", "Connect an AI", "Claude plan", main("connect-ai/plan.tsx"), flow("plan", "&choice=claude")),
@@ -637,11 +707,30 @@ const STEPS: Shot[] = [
     "(auth)/(pages)/sign-in/expired.tsx",
     step("expired", SIGN_IN_FLOWS.closed),
   ),
+  S(
+    "Onboarding",
+    "Invitation",
+    "New password",
+    "invite/[token]/new-password.tsx",
+    `/invite/${INVITE_FLOWS.email}/new-password`,
+  ),
+  S("Onboarding", "Invitation", "Forgot password", "invite/[token]/forgot.tsx", `/invite/${INVITE_FLOWS.email}/forgot`),
+  S("Onboarding", "Invitation", "Code sent", "invite/[token]/code.tsx", `/invite/${INVITE_FLOWS.link}/code`),
+  S("Onboarding", "Invitation", "About you", "invite/[token]/you.tsx", `/invite/${INVITE_FLOWS.proven}/you`),
 ];
 
-/** Signed in with no workspace yet: the first run's first page, which the app opens by itself. */
+const N = inWorld("no-workspace");
+const SU = inWorld("setting-up");
+
+/**
+ * Signed in with no workspace yet: the first run's first page, which the app opens by itself, and its name's step; then
+ * a workspace still being set up, where the first run resumes at what it does, and its team's step.
+ */
 const FIRST_RUN: Shot[] = [
-  inWorld("no-workspace")("Onboarding", "First run", "No workspace yet", "onboarding/index.tsx", "/onboarding"),
+  N("Onboarding", "First run", "No workspace yet", "onboarding/index.tsx", "/onboarding"),
+  N("Onboarding", "First run", "Workspace name", "onboarding/[step].tsx", "/onboarding/name"),
+  SU("Onboarding", "First run", "What it does", "onboarding/[step].tsx", "/onboarding/business"),
+  SU("Onboarding", "First run", "Its team", "onboarding/[step].tsx", "/onboarding/team"),
 ];
 
 /** Signed out: the ways in that open with no step before them. */
@@ -651,9 +740,14 @@ const SIGNED_OUT: Shot[] = [
   O("Onboarding", "Language", "Signed out", "(auth)/(pages)/language.tsx", "/language"),
   O("Onboarding", "Where is your workspace", "Sheet", "(auth)/where.tsx", "/where", "sheet"),
   O("Onboarding", "Reset password", "New password", "reset-password.tsx", "/reset-password?token=reset-token-0000"),
-  O("Onboarding", "Reset password", "Link expired", "reset-password.tsx", "/reset-password?error=INVALID_TOKEN"),
+  // The screen reads its link once, as it opens.
+  {
+    ...O("Onboarding", "Reset password", "Link expired", "reset-password.tsx", "/reset-password?error=INVALID_TOKEN"),
+    cold: true,
+  },
   O("Onboarding", "Invitation", "Walter invites Bento", "invite/[token]/index.tsx", `/invite/${INVITED_BENTO}`),
   O("Onboarding", "Invitation", "No longer works", "invite/[token]/index.tsx", "/invite/invite-acme-gone-00000001"),
+  O("Onboarding", "Scan a code", "Camera not allowed", "(auth)/(pages)/scan.tsx", "/scan"),
 ];
 
 export const SHOTS: Shot[] = [
@@ -893,6 +987,7 @@ export const SHOTS: Shot[] = [
     route: "(app)/(main,sheet)/(tabs)/drive/index.tsx",
     path: "/drive",
   },
+  ...EMPTY,
   {
     area: "Chat",
     screen: "Chats",
@@ -1005,15 +1100,17 @@ export const SHOTS: Shot[] = [
     route: "(auth)/(pages)/sign-in/index.tsx",
     path: "/sign-in",
   },
+  ...SIGNED_OUT,
   ...WORK,
+  ...PREPARING,
   ...MEMBER,
   ...WORST,
+  ...NO_PHONE,
+  ...OUTAGE,
   ...FORMS,
   ...LIVE_FILES,
   ...FAILING,
-  ...EMPTY,
   ...FIRST_RUN,
-  ...SIGNED_OUT,
   ...STEPS,
 ];
 
@@ -1030,31 +1127,21 @@ export const NOT_PICTURED: Record<string, string> = {
   "signup.tsx": "sends on to Sign up or to the app",
   "connect.tsx": "signs in to the server its link names, over the network",
   "(app)/(main,sheet)/section/[name].tsx": "the iPhone's section sheets: on Android the link lands under the sheets",
-  "(app)/(main,sheet)/me/scan.tsx": "the camera's live picture",
-  "(auth)/(pages)/scan.tsx": "the camera's live picture",
   "(app)/(main,sheet)/me/chat-wallpaper-photo.tsx": "a photo the person just picked from the phone",
   "(app)/(main,sheet)/settings/vault-env-review.tsx":
     "reviews keys pasted on the step before, which the pictures cannot type",
   "(app)/(main,sheet)/me/support-chat.tsx": "the support service's own page, where the server has one",
-  "(app)/(main,sheet)/channel-sector.tsx": "breaks as it opens from a link (the app's Something went wrong): to fix",
   "(app)/(main,sheet)/coding/[sessionId]/terminal.tsx":
     "streams over the computer's socket, which the made-up workspace does not serve",
-  "(app)/switch-computer/[machineId].tsx": "reads the computers' outages outside the api, which the pictures block",
-  "(app)/(main,sheet)/block/[id].tsx": "the made-up workspace has no live block",
-  "(app)/(main,sheet)/images.tsx": "the made-up workspace has no picture file",
-  "(app)/(main,sheet)/browser-profile/[profileId].tsx": "the made-up workspace has no shared browser profile",
-  "(app)/(main,sheet)/connectors/plugin/[id].tsx": "the made-up workspace has no plugin store",
-  "(app)/(main,sheet)/connectors/installed/[id].tsx": "the made-up workspace has no installed plugin",
+  "(app)/(main,sheet)/images.tsx":
+    "a picture file: the web fake makes no file with an image's bytes, and the viewer draws them natively from the server",
+  "(app)/(main,sheet)/browser-profile/[profileId].tsx":
+    "a shared browser profile's live view: the web fake has no browser profiles, and the view streams over a socket it does not serve",
+  "(app)/(main,sheet)/connectors/plugin/[id].tsx": "the web fake has no plugin store (`plugins`) yet",
+  "(app)/(main,sheet)/connectors/installed/[id].tsx": "the web fake has no plugin store (`plugins`) yet",
   "(app)/(main,sheet)/slide-text/[id].tsx": "edits a text box tapped on a slide, which the pictures cannot tap",
   "(app)/(main,sheet)/team-adjust.tsx":
     "adjusts a team the right hand proposed in its card, which the pictures cannot tap",
-  "(app)/(main,sheet)/new-agent/card.tsx": "a step of Create agent, after a choice the pictures cannot tap",
   "(app)/(main,sheet)/new-agent/import.tsx": "a step of Create agent, after a choice the pictures cannot tap",
   "(app)/(main,sheet)/new-agent/import-preview.tsx": "a step of Create agent, after a choice the pictures cannot tap",
-  "(app)/(main,sheet)/invite-pick.tsx": "a step of Invite people, after a choice the pictures cannot tap",
-  "invite/[token]/code.tsx": "a step after the invitation's first screen the pictures cannot tap",
-  "invite/[token]/forgot.tsx": "a step after the invitation's first screen the pictures cannot tap",
-  "invite/[token]/new-password.tsx": "a step after the invitation's first screen the pictures cannot tap",
-  "invite/[token]/you.tsx": "a step after the invitation's first screen the pictures cannot tap",
-  "onboarding/[step].tsx": "a step of the first run, after a choice the pictures cannot tap",
 };

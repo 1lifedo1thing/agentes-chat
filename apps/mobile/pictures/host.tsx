@@ -50,11 +50,16 @@ const g = globalThis as {
 g.structuredClone ??= <T,>(value: T): T => (value === undefined ? value : JSON.parse(JSON.stringify(value)));
 g.crypto ??= {};
 g.crypto.randomUUID ??= randomUUID;
-// No request leaves the phone: one that bypasses the api answers 404 at once, and the log says what it was.
+// No request leaves the phone: one that bypasses the api answers 404 at once, and the log says what it was. The
+// computers' outages, read outside the api, are the world's.
 g.fetch = async (input) => {
-  console.log(
-    `[pictures] fetch-blocked ${typeof input === "string" ? input : String((input as Request).url ?? input)}`,
-  );
+  const url = typeof input === "string" ? input : String((input as Request).url ?? input);
+  if (/\/machines\/outages$/.test(url.split("?")[0] ?? ""))
+    return new Response(JSON.stringify(world.world.outages ?? { outages: [], targets: [] }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  console.log(`[pictures] fetch-blocked ${url}`);
   return new Response(null, { status: 404 });
 };
 
@@ -98,6 +103,12 @@ if (errorUtils) {
 /** Faces wake 1.5 s after the launch (src/agent/live.tsx); the splash leaves quickly with reduced motion. */
 const FIRST_SHOT_MS = 1750;
 const QUIET_MS = 300;
+/**
+ * The longest a still screen waits for reads that are in no api call: one refused waits 1 s to be tried again
+ * (providers/query.ts), and a read that never ends must not hold the picture.
+ */
+const READS_MS = 5000;
+const reading = () => busy.queries?.isFetching() ?? 0;
 const frame = () => new Promise<void>((ok) => requestAnimationFrame(() => ok()));
 
 type Seen = { pathname: string; segments: string[]; launched: boolean };
@@ -117,13 +128,17 @@ async function settle(url: string, seen: { current: Seen }, first: boolean) {
   const path = `/${url.replace(/^agenteschat:\/\/\/?/i, "").split(/[?#]/)[0] ?? ""}`.replace(/\/+$/, "") || "/";
   const until = performance.now() + (first ? 60_000 : 20_000);
   let why = "";
+  let readingSince = 0;
   while (performance.now() < until) {
     const { pathname, segments } = seen.current;
     const now = performance.now();
     if (pathname !== path) why = `path ${pathname}`;
     else if (segments.at(-1) === "+not-found" && path !== NOT_FOUND_PATH) why = "not found";
     else if (busy.calls > 0 || now - busy.last < QUIET_MS) why = `${busy.calls} calls in flight`;
-    else if (first && now - loadedAt < FIRST_SHOT_MS) why = "waking";
+    else if (reading() > 0 && now - (readingSince || now) < READS_MS) {
+      readingSince ||= now;
+      why = `${reading()} reads waiting`;
+    } else if (first && now - loadedAt < FIRST_SHOT_MS) why = "waking";
     // The first launch after an install can keep the splash up past the wait above.
     else if (!seen.current.launched) why = "splash";
     else {
@@ -132,11 +147,13 @@ async function settle(url: string, seen: { current: Seen }, first: boolean) {
       Keyboard.dismiss();
       await frame();
       if (firstError) console.log(`[pictures] error ${key} ${firstError}`);
+      if (reading() > 0) console.log(`[pictures] still-reading ${key} ${reading()}`);
       console.log(`[pictures] settled ${key} errors=${errors}`);
       return;
     }
     await frame();
   }
+  if (firstError) console.log(`[pictures] error ${key} ${firstError}`);
   console.log(`[pictures] stuck ${key} ${why}`);
 }
 

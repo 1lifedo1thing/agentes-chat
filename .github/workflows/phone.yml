@@ -81,39 +81,19 @@ jobs:
         id: matters
         run: echo "matters=$(bun scripts/catalog/intent.ts)" | tee -a "$GITHUB_OUTPUT"
 
-  # The shots in parts, each on an emulator of its own (scripts/catalog/phone.ts --shard): one device pictures about
-  # 15 shots a minute in both looks, and every screen of the app is pictured. A part never fails for a broken shot.
-  pictures:
-    name: Phone pictures (Android, part ${{ matrix.part }})
+  # The app the parts picture, made once: this commit's JavaScript on the made-up workspace in the native app, which is
+  # built only when its fingerprint or its images change (about 25 minutes) and otherwise taken from the cache.
+  app:
+    name: Phone app for the pictures
     needs: edit
     # Every event but an edit, and an edit that matters (or that could not be read).
     if: ${{ !cancelled() && (needs.edit.result != 'success' || needs.edit.outputs.matters == 'true') }}
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      # More parts when one passes about 12 minutes on the device (its notes say how long it took).
-      matrix:
-        part: [1, 2, 3, 4, 5]
-    # A pull request may wait for main's run still picturing (20 minutes at most), and any run for GitHub's limit (10).
-    timeout-minutes: 75
+    timeout-minutes: 60
     permissions:
       contents: read
-      # Main's "phone-picture-manifest" to compare with.
-      actions: read
-    # Main's token lives in an environment only main may use; no pull request's run names it. Its secret only: no
-    # deployment is filed.
-    environment:
-      name: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PICTURES_URL != '' && 'catalog-main' || '' }}
-      deployment: false
     steps:
-      - name: KVM for the emulator
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 2
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
@@ -213,9 +193,71 @@ jobs:
           "$tools/zipalign" -f -p 4 "$RUNNER_TEMP/work.apk" "$RUNNER_TEMP/aligned.apk"
           keytool -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Android Debug,O=Android,C=US"
+          mkdir -p "$RUNNER_TEMP/app"
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/debug.keystore" --ks-pass pass:android --key-pass pass:android \
-            --ks-key-alias androiddebugkey --out "$RUNNER_TEMP/app.apk" "$RUNNER_TEMP/aligned.apk"
-          echo "APK=$RUNNER_TEMP/app.apk" >> "$GITHUB_ENV"
+            --ks-key-alias androiddebugkey --out "$RUNNER_TEMP/app/app.apk" "$RUNNER_TEMP/aligned.apk"
+      # The made-up workspace's app: debug-signed, never a store build.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phone-app
+          path: ${{ runner.temp }}/app/app.apk
+          if-no-files-found: error
+          retention-days: 1
+      # Where in the code a broken shot's error was: log.txt names places in the bundle (pictures.bundle:<line>:<col>),
+      # which this map turns back into files and lines.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phone-bundle-map
+          path: ${{ runner.temp }}/pictures.bundle.map
+          if-no-files-found: error
+          retention-days: 3
+
+  # The shots in parts, each on an emulator of its own (scripts/catalog/phone.ts --shard): one device pictures about
+  # 15 shots a minute in both looks, and every screen of the app is pictured. A part never fails for a broken shot.
+  pictures:
+    name: Phone pictures (Android, part ${{ matrix.part }})
+    needs: app
+    if: ${{ !cancelled() && needs.app.result == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # More parts when one passes about 12 minutes on the device (its notes say how long it took).
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    # A pull request may wait for main's run still picturing (20 minutes at most), and any run for GitHub's limit (10).
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      # Main's "phone-picture-manifest" to compare with.
+      actions: read
+    # Main's token lives in an environment only main may use; no pull request's run names it. Its secret only: no
+    # deployment is filed.
+    environment:
+      name: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PICTURES_URL != '' && 'catalog-main' || '' }}
+      deployment: false
+    steps:
+      - name: KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 17
+      # phone.ts reads the list of shots, which names the made-up workspace's ids.
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: phone-app
+          path: ${{ runner.temp }}/app
+      - run: echo "APK=$RUNNER_TEMP/app/app.apk" >> "$GITHUB_ENV"
       - name: Main's lists from earlier runs
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -300,16 +342,6 @@ jobs:
             phone-out/head/notes.md
             phone-out/head/broken.txt
             phone-out/base/**/manifest.json
-          if-no-files-found: error
-          retention-days: 3
-
-      # Where in the code a broken shot's error was: log.txt names places in the bundle (pictures.bundle:<line>:<col>),
-      # which this map turns back into files and lines. Every part bundles the same code.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: matrix.part == 1
-        with:
-          name: phone-bundle-map
-          path: ${{ runner.temp }}/pictures.bundle.map
           if-no-files-found: error
           retention-days: 3
 
