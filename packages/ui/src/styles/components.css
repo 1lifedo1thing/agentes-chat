@@ -69,6 +69,15 @@ html[data-pointer] :focus-visible {
   outline: 2px solid var(--focus-color);
   outline-offset: 1px;
 }
+/*
+ * How far a control's ring reaches past its box: a field's (`--field-ring`, 4px) is the widest, a button's and this
+ * outline take 3. A box that clips or scrolls what it holds keeps this much room around it (as padding, its margin
+ * giving it back when nothing may move), or the ring is cut flat at its edge (rule 15, the geometry check's
+ * `focusring`). Where no room can exist, the control draws its ring inside (`--focus-ring-inset`).
+ */
+:root {
+  --ring-room: var(--space-1);
+}
 
 /*
  * Scrollbars, ours wherever something scrolls under a mouse or a trackpad. A touch screen keeps the platform's
@@ -3382,7 +3391,7 @@ html:not([data-pointer]) .ac-tab:focus-visible {
  * dialog (the onboarding's sheet) spaces them the same.
  */
 :root {
-  --dialog-ring: var(--space-1);
+  --dialog-ring: var(--ring-room);
   --dialog-part-end: calc(var(--form-gap) - var(--dialog-ring));
 }
 .ac-dialog__head {
@@ -14845,9 +14854,13 @@ html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
   .ac-disclosure:not([open]) > .ac-disclosure__body {
     transition: visibility 0s var(--dur-panel);
   }
+  /* The growing box clips what it holds, so it keeps the rings' room at its sides and foot and its margins give it
+     back: nothing moves. Its top is the line's foot, which the body's own padding clears. */
   .ac-disclosure::details-content {
     block-size: 0;
     overflow: clip;
+    padding: 0 var(--ring-room) var(--ring-room);
+    margin: 0 calc(-1 * var(--ring-room)) calc(-1 * var(--ring-room));
     transition:
       block-size var(--dur-panel) ease,
       content-visibility var(--dur-panel) allow-discrete;
@@ -14963,6 +14976,10 @@ html:not([data-pointer]) .ac-resize:focus-visible {
   outline: none;
   border-radius: var(--radius-sm);
   box-shadow: var(--focus-ring);
+}
+/* An edge stands on a pane's own edge, which clips what runs past it: its ring goes inside. */
+html:not([data-pointer]) .ac-resize--edge:focus-visible {
+  box-shadow: var(--focus-ring-inset);
 }
 html:not([data-pointer]) .ac-resize:focus-visible::after {
   background: var(--ink);

@@ -531,10 +531,9 @@ p {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  /* The workspace header: the org's name, no card (a soft fill on hover). */
-  border-radius: 12px;
+  /* The workspace header: the org's name, no card (a soft fill on hover). It clips nothing: its button fills it, and
+     a clip would cut that button's focus ring (the name ends in its own "…"). */
   position: relative;
-  overflow: hidden;
   min-height: 44px;
   /* The whole header is the menu button: no inset, so every pixel of it opens the menu. */
   padding: 0;
@@ -4799,11 +4798,12 @@ html:not([data-pointer]) .settings__link:focus-visible {
   .settings__head {
     padding: 0;
   }
+  /* The strip clips what it holds: its links' rings keep their room above them, the margin giving it back. */
   .settings__groups {
     flex-direction: row;
     gap: 4px;
-    margin: 0 calc(-1 * var(--page-x));
-    padding: 2px var(--page-x) 6px;
+    margin: calc(2px - var(--ring-room)) calc(-1 * var(--page-x)) 0;
+    padding: var(--ring-room) var(--page-x) 6px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -12946,7 +12946,6 @@ html:not([data-pointer]) .sidebar__grip:focus-visible {
    the workspace's mark), then the bell and the collapse, bare icons on the same sky. No foot under the list. */
 .sidebar__org--person {
   gap: 2px;
-  overflow: visible;
 }
 /* Its two buttons stand 8 apart, as buttons side by side do. */
 .sidebar:not([data-rail="true"]) .sidebar__org--person .sidebar__agora + .sidebar__head-collapse {
@@ -14304,16 +14303,31 @@ html:not([data-pointer]) .rh-set__face-edit:focus-visible {
 .store-search {
   width: 260px;
 }
-/* The categories run past the edge on a narrow page: they scroll sideways and fade out there. */
+/*
+ * The categories run past the edge on a narrow page: they scroll sideways and fade out there. The strip clips what it
+ * holds, so it keeps the rings' room on every side, its margins giving it back, and draws its hairline (and its fade)
+ * where its edges were before that room: nothing moves.
+ */
 .store-cats {
   display: flex;
   gap: 20px;
-  margin-top: -12px;
-  border-bottom: 1px solid var(--line);
+  margin: calc(-12px - var(--ring-room)) calc(-1 * var(--ring-room)) calc(1px - var(--ring-room));
+  padding: var(--ring-room);
+  background:
+    linear-gradient(var(--line), var(--line)) no-repeat left var(--ring-room) bottom calc(var(--ring-room) - 1px) /
+    calc(100% - 2 * var(--ring-room)) 1px;
   overflow-x: auto;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 48px - var(--ring-room)),
+    transparent calc(100% - var(--ring-room))
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 48px - var(--ring-room)),
+    transparent calc(100% - var(--ring-room))
+  );
 }
 .store-cats::-webkit-scrollbar {
   display: none;
