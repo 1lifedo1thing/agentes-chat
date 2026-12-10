@@ -121,7 +121,7 @@ function PinsPopover({
           const name = dir.authorName(author, p.message.meta);
           return (
             <li key={p.messageId} className="pins-pop__item">
-              <button type="button" className="thread-pop__row ac-mediarow" onClick={() => go(p)}>
+              <button type="button" className="thread-pop__row ac-mediarow ac-mediarow--beside" onClick={() => go(p)}>
                 <span className="ac-mediarow__face">
                   {author.type === "app" ? (
                     <AppMark color={appAuthor(p.message.meta)?.color ?? "graphite"} name={name} size={24} />
@@ -131,10 +131,10 @@ function PinsPopover({
                     <span />
                   )}
                 </span>
-                <span className="ac-mediarow__head thread-pop__name">
+                <span className="ac-mediarow__head thread-pop__name ac-captop">
                   <b>{name}</b>
                 </span>
-                <small className="ac-mediarow__end pins-pop__time">{clockAt(i18n.language, p.message.createdAt)}</small>
+                <small className="ac-mediarow__end pins-pop__time ac-captop">{clockAt(i18n.language, p.message.createdAt)}</small>
                 <small className="ac-mediarow__body thread-pop__sub">{pinPreview(t, p)}</small>
               </button>
               {mayUnpin && (

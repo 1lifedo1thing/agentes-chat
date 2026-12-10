@@ -40,7 +40,8 @@
   z-index: 1;
   display: grid;
   flex: none;
-  margin-top: -28px;
+  /* Half its 56 over the sky. */
+  margin-top: calc(-1 * (var(--space-6) + var(--space-1)));
   /* The avatar's own tile (radius 30%) is the face: the ring follows it. */
   border-radius: 30%;
   box-shadow: 0 0 0 4px var(--pane);
@@ -57,7 +58,7 @@
 .dm-side__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: var(--text-h3);
   font-weight: 650;
   line-height: 24px;
   letter-spacing: -0.01em;

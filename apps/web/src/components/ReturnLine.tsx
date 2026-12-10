@@ -151,10 +151,10 @@ function ReturnsPopover({
               <span className="ac-mediarow__face">
                 <ActorAvatar actor={{ type: "agent", id: r.agentId }} name={name} />
               </span>
-              <span className="ac-mediarow__head thread-pop__name">
+              <span className="ac-mediarow__head thread-pop__name ac-captop">
                 <b>{name}</b>
               </span>
-              <small className="ac-mediarow__end pins-pop__time">
+              <small className="ac-mediarow__end pins-pop__time ac-captop">
                 {r.held ? <WaitMark still={!canAnswer} /> : returnClock(t, i18n.language, r.at, now)}
               </small>
               <small className="ac-mediarow__body thread-pop__sub returns-pop__about">{r.about}</small>
@@ -165,7 +165,7 @@ function ReturnsPopover({
               {reply ? (
                 <button
                   type="button"
-                  className="thread-pop__row ac-mediarow"
+                  className="thread-pop__row ac-mediarow ac-mediarow--beside"
                   title={t("followUps.see")}
                   onClick={() => {
                     setOpen(false);
@@ -175,7 +175,7 @@ function ReturnsPopover({
                   {row}
                 </button>
               ) : (
-                <div className="thread-pop__row ac-mediarow returns-pop__still">{row}</div>
+                <div className="thread-pop__row ac-mediarow ac-mediarow--beside returns-pop__still">{row}</div>
               )}
               {r.canCancel && (
                 <CloseButton

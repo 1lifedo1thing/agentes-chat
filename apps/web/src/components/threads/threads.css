@@ -142,27 +142,8 @@ html:not([data-pointer]) .thread-marker__open:focus-visible {
   overflow-y: auto;
   list-style: none;
 }
-/* A MediaRow whose words stand beside the face or kind tile (32): the name with its time or state at its line's end, and
-   under the name what it says, two lines at most, with a row's usual room on each side. The name's capitals start at
-   the face's top, as a member's row: its line rises by the air over its capitals (`.ac-captop`), and what ends that
-   line rises with it, in the name's type. */
-.thread-pop__row.ac-mediarow {
-  row-gap: 0;
-}
-.thread-pop__row.ac-mediarow > .ac-mediarow__face {
-  grid-row: 1 / span 2;
-  margin-block-start: 0;
-}
-.thread-pop__row.ac-mediarow > :is(.ac-mediarow__head, .ac-mediarow__end) {
-  height: auto;
-  padding-block-start: 0;
-  font-size: 14px;
-  line-height: 20px;
-  margin-block-start: calc(var(--cap-top) - 10px);
-}
-.thread-pop__row.ac-mediarow > .ac-mediarow__body {
-  grid-column: 2 / -1;
-}
+/* A MediaRow with its words beside the face or kind tile (32, `ac-mediarow--beside`): the name with its time or state at
+   its line's end, and under the name what it says, two lines at most, with a row's usual room on each side. */
 .thread-pop__row {
   width: 100%;
   padding: 8px 12px;
