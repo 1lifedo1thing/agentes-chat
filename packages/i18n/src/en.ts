@@ -16156,7 +16156,6 @@ export const en = {
       addressesText: "Who agents can talk to through this mailbox.",
       bandTitle_one: "{{count}} service to connect",
       bandTitle_other: "{{count}} services to connect",
-      bandText: "{{names}} and more.",
       appMissing: "Not created yet",
       appEvents: "The app is missing events",
       appLine: "This server's app",

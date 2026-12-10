@@ -32,11 +32,12 @@ import {
   type IconName,
   InfoHint,
   Segmented,
+  useScrollSides,
 } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { AgentAvatar } from "@/components/AgentAvatar";
@@ -363,9 +364,11 @@ export function AccessMatrixSection() {
         title={t("access.matrixTitle")}
         hint={{
           name: t("common.about", { label: t("access.matrixTitle") }),
+          // How a cell reads and changes, behind the ⓘ rather than a legend line under the table.
           text: (
             <>
-              {t("access.matrixHint")}{" "}
+              {t("access.matrixHow")} {levelLabel("none")}, {levelLabel("read")}, {levelLabel("write")}.{" "}
+              <Icon name="lock" size={14} /> {t("access.asksLegend")}. {t("access.matrixHint")}{" "}
               <Link
                 className="ac-link"
                 to="/org/$orgId/settings/$section"
@@ -405,7 +408,7 @@ export function AccessMatrixSection() {
       )}
       {first && columns.length === 0 && <NoConnectors look={look} />}
       {table && (
-        <div className="level-matrix">
+        <LevelMatrix>
           <table>
             <thead>
               <tr>
@@ -478,23 +481,22 @@ export function AccessMatrixSection() {
               })}
             </tbody>
           </table>
-        </div>
-      )}
-      {table && (
-        <div className="level-legend small muted">
-          <span>{t("access.matrixHow")}</span>
-          {(["none", "read", "write"] as const).map((l) => (
-            <span key={l} className="level-pill level-pill--static" data-level={l}>
-              {levelLabel(l)}
-            </span>
-          ))}
-          <span className="level-legend__asks">
-            <Icon name="lock" />
-            {t("access.asksLegend")}
-          </span>
-        </div>
+        </LevelMatrix>
       )}
     </Card>
+  );
+}
+
+/** The matrix's box: the agents' column stays put while the levels scroll sideways, the side with more fading. */
+function LevelMatrix({ children }: { children: ReactNode }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const more = useScrollSides(scroller);
+  return (
+    <div className="level-matrix" data-more={more}>
+      <div ref={scroller} className="md__table-scroll">
+        {children}
+      </div>
+    </div>
   );
 }
 

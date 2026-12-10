@@ -15005,7 +15005,6 @@
       "addressesText": "Mit wem Agenten über dieses Postfach schreiben können.",
       "bandTitle_one": "{{count}} Dienst zum Verbinden",
       "bandTitle_other": "{{count}} Dienste zum Verbinden",
-      "bandText": "{{names}} und mehr.",
       "appMissing": "Noch nicht erstellt",
       "appEvents": "Der App fehlen Ereignisse",
       "appLine": "App dieses Servers",

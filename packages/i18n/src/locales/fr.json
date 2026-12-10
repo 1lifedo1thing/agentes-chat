@@ -15555,7 +15555,6 @@
       "bandTitle_one": "{{count}} service à connecter",
       "bandTitle_many": "{{count}} services à connecter",
       "bandTitle_other": "{{count}} services à connecter",
-      "bandText": "{{names}} et d'autres.",
       "appMissing": "Pas encore créée",
       "appEvents": "Il manque des événements à l'application",
       "appLine": "Application de ce serveur",

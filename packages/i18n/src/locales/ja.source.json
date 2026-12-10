@@ -36716,9 +36716,6 @@
       "other": "{{count}} services to connect"
     }
   },
-  "connectors.store.bandText": {
-    "value": "{{names}} and more."
-  },
   "connectors.store.appMissing": {
     "value": "Not created yet"
   },

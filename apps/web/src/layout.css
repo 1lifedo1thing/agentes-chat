@@ -4201,29 +4201,28 @@ html:not([data-pointer]) .link-preview:focus-visible {
   align-items: center;
   gap: 8px;
 }
-.level-legend__asks {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-}
-.level-legend__asks .ac-icon {
-  flex: none;
-  width: 15px;
-  height: 15px;
-}
+/* The levels scroll sideways inside the box (`LevelMatrix`) when they don't fit; the agents' column stays put, and the
+   side with more levels past it fades. */
 .level-matrix {
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
 }
+.level-matrix:is([data-more="end"], [data-more="both"]) > .md__table-scroll {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent), var(--scroll-strip-x);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent), var(--scroll-strip-x);
+}
 .level-matrix table {
   width: 100%;
-  min-width: 560px;
   border-collapse: collapse;
   font-size: 14px;
+}
+.level-matrix tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: var(--z-raised);
+  background: var(--surface-raised);
 }
 .level-matrix th,
 .level-matrix td {
@@ -4252,26 +4251,12 @@ html:not([data-pointer]) .link-preview:focus-visible {
   white-space: normal;
   overflow-wrap: break-word;
 }
-/* Sideways on a phone: the name column stops short of the screen's edge, so a level shows beside it. There an agent's
-   face goes over its name and role: beside them, in that column, it owned a column of three lines. */
-@media (max-width: 760px) {
-  .level-matrix th:first-child {
-    width: 45%;
-  }
-  .level-matrix__agent {
-    flex-direction: column;
-    gap: 4px;
-  }
-  .level-matrix__agent > :first-child {
-    translate: none;
-  }
-}
 .level-matrix__head .connector-icon {
   width: 24px;
   height: 24px;
   font-size: 11px;
 }
-/* A level you press to change: a compact control of the ruler; the legend's copies stay labels (pills). */
+/* A level you press to change: a compact control of the ruler. */
 .level-pill {
   display: inline-flex;
   align-items: center;
@@ -4300,11 +4285,6 @@ html:not([data-pointer]) .level-pill:focus-visible {
   cursor: progress;
   opacity: 0.6;
 }
-.level-pill--static {
-  height: 24px;
-  border-radius: var(--radius-full);
-  cursor: default;
-}
 .level-pill[data-level="none"] {
   background: transparent;
   color: var(--faint);
@@ -4321,12 +4301,6 @@ html:not([data-pointer]) .level-pill:focus-visible {
 .level-pill[data-level="write"] {
   background: var(--ink);
   color: var(--bg);
-}
-.level-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
 }
 
 /* Skills: pills, picks, diffs, the file viewer, the picker */
@@ -14912,18 +14886,13 @@ html:not([data-pointer]) .store-back:focus-visible {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  flex: 1 1 220px;
+  flex: 1 1 160px;
 }
 .store-band__text b {
   font-size: 15.5px;
   line-height: 21px;
   font-weight: 600;
   color: var(--ink);
-}
-.store-band__text small {
-  font-size: 13.5px;
-  line-height: 19px;
-  color: var(--muted);
 }
 .store-band > .ac-btn {
   flex: none;

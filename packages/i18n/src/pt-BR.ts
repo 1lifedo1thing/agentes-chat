@@ -15982,7 +15982,6 @@ export const ptBR = {
       addressesText: "Com quem os agentes podem falar por esta caixa.",
       bandTitle_one: "{{count}} serviço para conectar",
       bandTitle_other: "{{count}} serviços para conectar",
-      bandText: "{{names}} e outros.",
       appMissing: "Ainda não criado",
       appEvents: "Faltam eventos no app",
       appLine: "App deste servidor",

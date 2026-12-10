@@ -14394,7 +14394,6 @@
       "toolsText": "エージェントがこれでできることと、あなたに確認すること。",
       "addressesText": "エージェントがこのメールボックスでやり取りできる相手。",
       "bandTitle_other": "接続できるサービス {{count}} 件",
-      "bandText": "{{names}} など。",
       "appMissing": "まだ作成されていません",
       "appEvents": "アプリにイベントが足りません",
       "appLine": "このサーバーのアプリ",

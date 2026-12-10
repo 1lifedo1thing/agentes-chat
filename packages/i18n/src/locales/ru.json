@@ -16069,7 +16069,6 @@
       "bandTitle_few": "{{count}} сервиса для подключения",
       "bandTitle_many": "{{count}} сервисов для подключения",
       "bandTitle_other": "{{count}} сервиса для подключения",
-      "bandText": "{{names}} и другие.",
       "appMissing": "Ещё не создано",
       "appEvents": "В приложении не хватает событий",
       "appLine": "Приложение этого сервера",

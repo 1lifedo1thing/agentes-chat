@@ -15070,7 +15070,6 @@
       "addressesText": "Met wie agents via deze mailbox kunnen praten.",
       "bandTitle_one": "{{count}} dienst om te koppelen",
       "bandTitle_other": "{{count}} diensten om te koppelen",
-      "bandText": "{{names}} en meer.",
       "appMissing": "Nog niet gemaakt",
       "appEvents": "De app mist gebeurtenissen",
       "appLine": "App van deze server",
