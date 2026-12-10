@@ -500,7 +500,8 @@ function MePage() {
             {org.org ? (
               <GroupedRow
                 key="workspace"
-                leading={<WorkspaceMark org={org.org} size={36} />}
+                // The size of the other rows' tiles, so the workspace's mark lines up with them.
+                leading={<WorkspaceMark org={org.org} size={ROW_TILE} />}
                 label={org.org.name}
                 sub={workspaceSub}
                 // What's unread in the other workspaces (ADR 0154).

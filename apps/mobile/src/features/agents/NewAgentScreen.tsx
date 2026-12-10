@@ -1263,7 +1263,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   body: { paddingHorizontal: 16, paddingBottom: 32 },
   cardBody: { paddingBottom: 32 },
-  head: { gap: 2, paddingHorizontal: 4, paddingTop: 10, paddingBottom: 16 },
+  // On the cards' edge, as the page's other blocks.
+  head: { gap: 2, paddingTop: 10, paddingBottom: 16 },
   stack: { gap: 8 },
   gap: { height: 24 },
   // Not clipped: on a pull the sky grows up into the gap above the content.

@@ -158,7 +158,9 @@ export function useChatTitle({
             : undefined
     : dmAgentId
       ? rightHand
-        ? `${t("rightHand.label")} · ${t("rightHand.actsAsYou")}`
+        ? // Its presence leads the line on the phone's bar: "acts with your permissions" after it was cut mid-word,
+          // and the greeting atop the DM says it.
+          t("rightHand.label")
         : dir.agentById.get(dmAgentId)?.role || undefined
       : channel && roster.data
         ? // People and agents counted apart: "1 pessoa · 3 agentes", never "4 membros · 3 agentes".

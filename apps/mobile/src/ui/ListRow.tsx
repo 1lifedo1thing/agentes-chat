@@ -20,8 +20,6 @@ export const LIST_AVATAR = 40;
 const SIDE = 16;
 /** The gap between the avatar and the text. */
 const GAP = 12;
-/** The unread dot sits nearer the text than the row's gap. */
-const DOT_GAP = 10;
 /** The gap between the title's line and what is under it (`tx`). */
 const LINE_GAP = 2;
 /** Where the hairline between rows starts: the text column (16 + 40 + 12 = 68). */
@@ -76,7 +74,10 @@ export interface ListRowProps extends Omit<PressableProps, "style" | "children">
   trailing?: ReactNode;
   /** A hairline above, inset to the text column (every row but the first; none on Android, whose lists have none). */
   divider?: boolean;
-  /** A red dot on the right, beside the face (unread), as messaging apps do. */
+  /**
+   * A red dot on the right (unread), as messaging apps do: under the time, where a count badge stands (`trailing`), so
+   * every row's time ends on one edge.
+   */
   dot?: boolean;
   /** Something new in it: the name bold, the time and the preview darker. */
   unread?: boolean;
@@ -144,6 +145,11 @@ export function ListRow({
       }
     : {};
   const band = { maxHeight: listRowBand(os, leadingSize, { title: titleBox, twoLine, lines: pastTwo ? 3 : 2 }) };
+  const end =
+    trailing ??
+    (dot ? (
+      <View style={[styles.dot, ANDROID ? m3.dot : null, { backgroundColor: ANDROID ? c.danger : c.badge }]} />
+    ) : null);
   return (
     <RowPressable
       android_ripple={rippleOf(c.ripple)}
@@ -194,7 +200,7 @@ export function ListRow({
             ) : null}
           </View>
           {over}
-          {sub || trailing ? (
+          {sub || end ? (
             <View style={styles.l2}>
               <View style={styles.grow}>
                 {typeof sub === "string" ? (
@@ -205,16 +211,11 @@ export function ListRow({
                   sub
                 )}
               </View>
-              {trailing ? <View style={[styles.trailing, { height: previewLine }]}>{trailing}</View> : null}
+              {end ? <View style={[styles.trailing, { height: previewLine }]}>{end}</View> : null}
             </View>
           ) : null}
         </View>
-        {/* The dot and the chevron stand beside the face, on the same band of the words' first lines. */}
-        {dot ? (
-          <View style={[styles.end, styles.dotEnd, band]}>
-            <View style={[styles.dot, ANDROID ? m3.dot : null, { backgroundColor: ANDROID ? c.danger : c.badge }]} />
-          </View>
-        ) : null}
+        {/* The chevron stands beside the face, on the same band of the words' first lines. */}
         {chevron && !ANDROID ? (
           <View style={[styles.end, band]}>
             <Disclosure />
@@ -238,7 +239,6 @@ const styles = StyleSheet.create({
   line: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: GAP },
   divider: { position: "absolute", top: 0, left: LIST_INSET, right: 0, height: StyleSheet.hairlineWidth },
   dot: { width: 10, height: 10, borderRadius: 5 },
-  dotEnd: { marginLeft: DOT_GAP - GAP },
   // The face's column, down the words as far as its band (`listRowBand`), the face in the band's middle: the words'
   // first line, never their middle.
   avatar: { width: LIST_AVATAR, alignSelf: "stretch", alignItems: "center", justifyContent: "center" },

@@ -3,7 +3,7 @@ import { folderAndInside, folderOutline } from "@agenteschat/client/lib/drive";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { GroupedList, GroupedRow, SCREEN_X, Text, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { shareFile } from "../files/source";
@@ -291,7 +291,9 @@ export function FolderPath({ trail }: { trail: readonly DriveFolder[] }) {
 const styles = StyleSheet.create({
   crumbTouch: { paddingVertical: 13, marginVertical: -13, paddingHorizontal: 6, marginHorizontal: -6 },
   // 16 under the chips (their own 4 and these 12); under the folders, the next header's own 24.
-  rows: { paddingHorizontal: SCREEN_X, paddingTop: 12 },
+  // Android's list rows lie on the page's white with no card to see, so they reach its edges and their tiles start on
+  // the page's margin, as the search and the files under them do; iOS's inset card shows its edge.
+  rows: { paddingHorizontal: Platform.OS === "android" ? 0 : SCREEN_X, paddingTop: 12 },
   path: { flexDirection: "row", flexWrap: "wrap", paddingHorizontal: SCREEN_X, paddingBottom: 10 },
   step: { flexDirection: "row", alignItems: "center" },
 });

@@ -2,39 +2,18 @@ import { memo } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { Icon, Text } from "@/ui";
 import { AgentFace, Face } from "./Face";
+import { groupCells } from "./group-face";
 import { useColors } from "./hooks";
 
 /** The most faces a group's face shows: four, or three and how many else. */
 const FACES = 4;
 
-/** Where each cell sits in the box (`side` the box, `cell` a face, `gap` between them), by how many it holds. */
-function places(count: number, side: number, cell: number, gap: number): [number, number][] {
-  const far = cell + gap;
-  if (count === 1) return [[0, 0]];
-  if (count === 2)
-    return [
-      [0, 0],
-      [far, far],
-    ];
-  if (count === 3)
-    return [
-      [0, 0],
-      [far, 0],
-      [(side - cell) / 2, far],
-    ];
-  return [
-    [0, 0],
-    [far, 0],
-    [0, far],
-    [far, far],
-  ];
-}
-
 /**
- * A conversation of several as one face, as the web's: a personal workspace's group conversation (ADR 0159, amendment
+ * A conversation of several as one face: a personal workspace's group conversation (ADR 0159, amendment
  * of 2026-11-26) and, on the phone, every channel in place of a # (amendment of 2026-11-29). Its agents' own tiles
- * first, then its people's faces, in the box of one face: two on a diagonal, three as two over one, four as two by two,
- * more as three and "+N". With no one, an empty tile with the people mark. Still frames: it sits in lists and bars.
+ * first, then its people's faces, in the box of one face (`groupCells`): two overlapping, the second ringed in what the
+ * box stands on (`ring`), three as two over one, four as two by two, more as three and "+N". With no one, an empty tile
+ * with the people mark. Still frames: it sits in lists and bars.
  * Each agent at work in it (`working`) wears its own aura, never one sign for the group (ADR 0084 §26).
  */
 export const GroupFace = memo(function GroupFace({
@@ -43,6 +22,7 @@ export const GroupFace = memo(function GroupFace({
   count,
   size,
   tile,
+  ring,
   working,
 }: {
   /** Its agents, in the order they joined (the channel list's `agentIds`). */
@@ -57,6 +37,8 @@ export const GroupFace = memo(function GroupFace({
    * is in that tone (Android's bar, `ChannelPill`) and hands it one of its own.
    */
   tile?: string | undefined;
+  /** What the box stands on, around a pair's second face (default the page's color). */
+  ring?: string | undefined;
   /** Its agents at work now: their faces wear their aura. */
   working?: readonly string[] | undefined;
 }) {
@@ -83,13 +65,25 @@ export const GroupFace = memo(function GroupFace({
       </View>
     );
   const cells = shown.length + (more > 0 ? 1 : 0);
-  const gap = Math.max(2, Math.round(size / 18));
-  const cell = cells === 1 ? size : (size - gap) / 2;
-  const at = places(cells, size, cell, gap);
+  const { cell, at, ring: ringed } = groupCells(cells, size);
   return (
     <View style={box} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {shown.map((m, i) => (
-        <View key={`${m.type}:${m.id}`} style={[styles.cell, { left: at[i]?.[0] ?? 0, top: at[i]?.[1] ?? 0 }]}>
+        <View
+          key={`${m.type}:${m.id}`}
+          style={[
+            styles.cell,
+            i > 0 && ringed > 0
+              ? {
+                  left: (at[i]?.[0] ?? 0) - ringed,
+                  top: (at[i]?.[1] ?? 0) - ringed,
+                  padding: ringed,
+                  borderRadius: cell * 0.3 + ringed,
+                  backgroundColor: ring ?? c.bg,
+                }
+              : { left: at[i]?.[0] ?? 0, top: at[i]?.[1] ?? 0 },
+          ]}
+        >
           {m.type === "agent" ? (
             <AgentFace agentId={m.id} size={cell} live={false} framed aura={working?.includes(m.id) ?? false} />
           ) : (

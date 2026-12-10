@@ -87,12 +87,15 @@ export const DriveCard = memo(function DriveCard({
     >
       <View style={[styles.preview, surface, highlighted && { borderWidth: 2, borderColor: c.ink }]}>
         <Preview artifact={a} />
-        <View style={[styles.kind, { backgroundColor: c.raised }]}>
-          <Icon name={KIND_ICON[kind]} size={11} color={c.ink2} />
-          <RNText maxFontSizeMultiplier={CHROME_MAX_SCALE} style={[styles.kindText, { color: c.ink2 }]}>
-            {t(`mobile.drive.kind.${kind}`)}
-          </RNText>
-        </View>
+        {/* A plain file's preview is its type's tile ("HTML", "PDF"): a chip saying "File" over it said nothing more. */}
+        {kind === "file" ? null : (
+          <View style={[styles.kind, { backgroundColor: c.raised }]}>
+            <Icon name={KIND_ICON[kind]} size={11} color={c.ink2} />
+            <RNText maxFontSizeMultiplier={CHROME_MAX_SCALE} style={[styles.kindText, { color: c.ink2 }]}>
+              {t(`mobile.drive.kind.${kind}`)}
+            </RNText>
+          </View>
+        )}
       </View>
       <Text variant="subhead" numberOfLines={1} style={styles.name}>
         {a.title}

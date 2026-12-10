@@ -469,6 +469,11 @@ interface RowProps {
   /** Drawn just before the value (a picked agent's face, a format's glyph). */
   valueLeading?: ReactNode;
   /**
+   * The value is a figure (how many people, connectors; a share used): at the row's end on Android too, Material's
+   * trailing supporting text, as iOS has it. Under the label as a summary a bare "2" read as a broken line.
+   */
+  figure?: boolean;
+  /**
    * The value changes in its row through the system's choice (an action list), not on a screen: the small up-down
    * mark after the value, where a chevron would be.
    */
@@ -585,6 +590,7 @@ function Row({
   valueTone,
   valueNote,
   valueLeading,
+  figure = false,
   chevron: opensScreen = false,
   selected,
   menu = false,
@@ -657,7 +663,7 @@ function Row({
             : quiet;
   // Android: what the row is set to is its summary under the label (Material's supporting text, as a setting's), its
   // note after it on that line; a value drawn with a picture (`valueLeading`: a face, a count) stays with it at the end.
-  const summary = ANDROID && !valueLeading ? [value, valueNote].filter(Boolean).join(" · ") : "";
+  const summary = ANDROID && !valueLeading && !figure ? [value, valueNote].filter(Boolean).join(" · ") : "";
   // A choice on Android: a radio at the row's start, chosen or not, where iOS checks the chosen one at the end.
   const radio = ANDROID && checked !== undefined;
   // Android: a lone action leads with its icon (the trash for a destructive one), and a row on a sheet with the list's

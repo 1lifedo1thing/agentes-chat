@@ -87,12 +87,12 @@ test("Android's title in a pane stands in the pane's middle, by Material's numbe
 });
 
 test("Android's title in its own bar ends before the bar's buttons, however long its words", () => {
-  // A thread's first words on a 412-point phone with "⋮" alone: from 72 (past the back arrow) to 56 from the end (a
-  // 48-point button 4 from the edge, 4 before it). The native bar laid such a title out under "⋮".
-  expect(materialBarTitleRoom(412, 0, 0)).toBe(284);
+  // A thread's first words on a 412-point phone with "⋮" alone: from 56 (right past the back arrow) to 56 from the
+  // end (a 48-point button 4 from the edge, 4 before it). The native bar laid such a title out under "⋮".
+  expect(materialBarTitleRoom(412, 0, 0)).toBe(300);
   // The computer besides "⋮", then the agent's tasks counted first (a 57-point view).
-  expect(materialBarTitleRoom(412, 1, 0)).toBe(236);
-  expect(materialBarTitleRoom(412, 1, 57)).toBe(179);
+  expect(materialBarTitleRoom(412, 1, 0)).toBe(252);
+  expect(materialBarTitleRoom(412, 1, 57)).toBe(195);
   // A narrow phone with everything on the bar: never under its face and a few letters.
   expect(materialBarTitleRoom(320, 2, 80)).toBe(96);
   // No such thing as fewer than no buttons besides "⋮", nor a view narrower than nothing.

@@ -382,8 +382,9 @@ function AgentsList() {
       actions={actions}
       pull={pull}
       // Android: the FAB over the list's foot creates (a new agent, else the tabs' "Novo"), in the screen's fixed layer
-      // over its foot, and stands aside while agents are being chosen; the list keeps its room at its end.
-      {...(FAB_HERE && !picked
+      // over its foot, and stands aside while agents are being chosen, and while the first agent's own button says
+      // the same; the list keeps its room at its end.
+      {...(FAB_HERE && !picked && !(creates && !dir.loading && dir.agents.length === 0)
         ? {
             bottomInset: FAB_ROOM,
             pastEnd: () =>
@@ -417,7 +418,7 @@ function AgentsList() {
       {picked ? <AgentsBulkStrip picked={agents.filter((a) => picked.has(a.id))} groups={groups.data ?? []} /> : null}
       {showsManager && !picked ? (
         <LandRow land={load.landing}>
-          <ManagerRow working={working.length} waiting={waiting.length} onPress={() => router.push("/task-manager")} />
+          <ManagerRow working={working.length} onPress={() => router.push("/task-manager")} />
         </LandRow>
       ) : null}
       {/* Equipe's org chart and channels (ADR 0148). A personal workspace (ADR 0159) keeps it as the last row of You ›
@@ -513,19 +514,14 @@ function AgentsList() {
 }
 
 /**
- * The task manager's row, fixed under the title: its tile, its name and how the team stands now ("1 trabalhando ·
- * 1 espera você"), a chevron since it opens a screen. The row highlights as the system's lists do.
+ * The task manager's row, fixed under the title: its tile, its name and how much is in progress ("1 trabalhando"), a
+ * chevron since it opens a screen. What waits on you is the "Esperando você" section right under it, counted there.
+ * The row highlights as the system's lists do.
  */
-function ManagerRow({ working, waiting, onPress }: { working: number; waiting: number; onPress: () => void }) {
+function ManagerRow({ working, onPress }: { working: number; onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
-  const line =
-    [
-      working > 0 ? t("taskManager.working", { count: working }) : null,
-      waiting > 0 ? t("taskManager.waiting", { count: waiting }) : null,
-    ]
-      .filter(Boolean)
-      .join(" · ") || t("mobile.agents.managerQuiet");
+  const line = working > 0 ? t("taskManager.working", { count: working }) : t("mobile.agents.managerQuiet");
   return (
     <ListRow
       onPress={onPress}
@@ -534,7 +530,7 @@ function ManagerRow({ working, waiting, onPress }: { working: number; waiting: n
       leading={<Tile icon="list" size={LIST_AVATAR} />}
       title={t("mobile.taskManager.title")}
       sub={
-        <Text variant="small" style={[LIST_PREVIEW, { color: waiting > 0 ? c.amber : c.muted }]} numberOfLines={1}>
+        <Text variant="small" style={[LIST_PREVIEW, { color: c.muted }]} numberOfLines={1}>
           {line}
         </Text>
       }
@@ -788,9 +784,12 @@ const AgentRow = memo(function AgentRow({
             : a.name;
   const sub = (
     <Animated.View key={state} entering={reduced ? undefined : STATE_IN} style={styles.state}>
-      {/* Its status in words, as the web's lists say it, then what follows (its time, what it asks). */}
+      {/* Its status in words, as the web's lists say it, then what follows (its time, what it asks). What it asks
+          alone under "Waiting on you", whose heading already says it waits (every such row is under it). */}
       {state === "asks" ? (
-        <StatusWord text={t("mobile.agents.state.waitsYou")} tone="you" rest={asks} restTone="ink2" />
+        <Text variant="small" tone="ink2" numberOfLines={1} style={[LIST_PREVIEW, styles.shrink]}>
+          {asks}
+        </Text>
       ) : state === "works" ? (
         <StatusWord
           text={t("agentWork.working")}

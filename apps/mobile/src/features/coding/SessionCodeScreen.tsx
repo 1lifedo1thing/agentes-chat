@@ -37,6 +37,7 @@ import {
   sessionFileHref,
   sessionFolderHref,
   sessionTerminalHref,
+  shortBranch,
   splitPath,
 } from "./logic";
 import { useSessionMenu } from "./menu";
@@ -76,7 +77,9 @@ export function SessionCodeScreen({ sessionId }: { sessionId: string }) {
     <>
       <PushedHeader
         title={s?.title ?? t("codeSessions.title")}
-        {...(s?.branch ? { subtitle: s.branch } : {})}
+        // Its branch once its worktree stands, without its agent's prefix, as the conversation's bar says it: a session
+        // whose worktree failed has no branch to show.
+        {...(s?.branch && s.worktree.state === "ready" ? { subtitle: shortBranch(s.branch) } : {})}
         grouped
         {...(actions.length > 0 ? { actions } : {})}
       />
