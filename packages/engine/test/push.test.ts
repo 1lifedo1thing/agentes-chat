@@ -128,13 +128,13 @@ describe("push text", () => {
   test("who a push is from: their name, what the title said besides it, a photo only from outside (ADR 0071)", () => {
     const agent = { type: "agent" as const, id: "agent-1" };
     const person = { type: "user" as const, id: "user-1" };
-    expect(pushFrom("pt-BR", { kind: "approval", actorName: "Dev" }, agent)).toEqual({
+    expect(pushFrom("pt-BR", { waiting: false, kind: "approval", actorName: "Dev" }, agent)).toEqual({
       id: "agent-1",
       kind: "agent",
       name: "Dev",
       line: "Precisa da sua aprovação",
     });
-    expect(pushFrom("en", { kind: "mention", actorName: "Ana", text: "look" }, person, PHOTO)).toEqual({
+    expect(pushFrom("en", { waiting: false, kind: "mention", actorName: "Ana", text: "look" }, person, PHOTO)).toEqual({
       id: "user-1",
       kind: "person",
       name: "Ana",
@@ -142,25 +142,22 @@ describe("push text", () => {
       photo: PHOTO,
     });
     // A message or a reply speaks for itself. A photo kept here needs the session: the phone draws its own.
-    expect(pushFrom("pt-BR", { kind: "dm", actorName: "Ana", text: "oi" }, person, "/api/app/avatars/a.png")).toEqual({
-      id: "user-1",
-      kind: "person",
-      name: "Ana",
-    });
-    expect(pushFrom("pt-BR", { kind: "agent_reply", actorName: "Dev", text: "Pronto" }, agent)).toEqual({
-      id: "agent-1",
-      kind: "agent",
-      name: "Dev",
-    });
+    const dm = pushFrom("pt-BR", { waiting: false, kind: "dm", actorName: "Ana", text: "oi" }, person, "/api/a.png");
+    expect(dm).toEqual({ id: "user-1", kind: "person", name: "Ana" });
+    const reply = pushFrom("pt-BR", { waiting: false, kind: "agent_reply", actorName: "Dev", text: "Pronto" }, agent);
+    expect(reply).toEqual({ id: "agent-1", kind: "agent", name: "Dev" });
     // Where the name's particle binds what follows to it, the whole title.
-    expect(pushFrom("ja", { kind: "approval", actorName: "Dev" }, agent)?.line).toBe("Dev があなたの承認を待っています");
+    expect(pushFrom("ja", { waiting: false, kind: "approval", actorName: "Dev" }, agent)?.line).toBe(
+      "Dev があなたの承認を待っています",
+    );
     // A title naming nobody, the reminder of all that waits, no name, no actor: none, the app's icon.
-    expect(pushFrom("pt-BR", { kind: "routine_failed", actorName: "Dev", title: "Relatório" }, agent)).toBeNull();
-    expect(pushFrom("pt-BR", { kind: "approval", actorName: "Dev", still: 3 }, agent)).toBeNull();
-    expect(pushFrom("pt-BR", { kind: "approval", actorName: " " }, agent)).toBeNull();
-    expect(pushFrom("pt-BR", { kind: "approval", actorName: "Dev" }, undefined)).toBeNull();
+    const routine = { waiting: false, kind: "routine_failed", actorName: "Dev", title: "Relatório" };
+    expect(pushFrom("pt-BR", routine, agent)).toBeNull();
+    expect(pushFrom("pt-BR", { waiting: false, kind: "approval", actorName: "Dev", still: 3 }, agent)).toBeNull();
+    expect(pushFrom("pt-BR", { waiting: false, kind: "approval", actorName: " " }, agent)).toBeNull();
+    expect(pushFrom("pt-BR", { waiting: false, kind: "approval", actorName: "Dev" }, undefined)).toBeNull();
     // A long name is cut where the phones' checks allow.
-    expect(pushFrom("pt-BR", { kind: "dm", actorName: "A".repeat(200), text: "oi" }, agent)?.name).toBe(
+    expect(pushFrom("pt-BR", { waiting: false, kind: "dm", actorName: "A".repeat(200), text: "oi" }, agent)?.name).toBe(
       `${"A".repeat(79)}…`,
     );
   });

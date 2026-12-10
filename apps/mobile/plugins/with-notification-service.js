@@ -1,11 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const {
-  withDangerousMod,
-  withEntitlementsPlist,
-  withInfoPlist,
-  withXcodeProject,
-} = require("expo/config-plugins");
+const { withDangerousMod, withEntitlementsPlist, withInfoPlist, withXcodeProject } = require("expo/config-plugins");
 
 /**
  * The sender's face on an iPhone push (ADR 0071, addendum of 2026-12-10): a notification service extension that turns

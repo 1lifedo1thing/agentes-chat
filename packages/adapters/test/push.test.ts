@@ -22,7 +22,7 @@ const msg = (n: number): PushMessage => ({
 
 describe("who a push is from (ADR 0071, addendum of 2026-12-10)", () => {
   test("only what a phone can draw: an id for a file name, agent or person, a name, a line, an https photo", () => {
-    const from = { id: "agent_1-a", kind: "agent", name: " Dev ", line: "Precisa da sua aprovação" };
+    const from = { id: "agent_1-a", kind: "agent" as const, name: " Dev ", line: "Precisa da sua aprovação" };
     expect(pushFromOf({ ...from, extra: "x" })).toEqual({ ...from, name: "Dev" });
     const photo = "https://photos.example.com/ana.png";
     expect(pushFromOf({ id: "u1", kind: "person", name: "Ana", line: " ", photo })).toEqual({
