@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   createFakePushSender,
   createPhonePushSender,
+  isPushPhotoAddress,
   PUSH_FROM_LIMITS,
   PushError,
   type PushMessage,
@@ -45,8 +46,12 @@ describe("who a push is from (ADR 0071, addendum of 2026-12-10)", () => {
       { ...from, photo: "http://photos.example.com/ana.png" },
       { ...from, photo: "/api/app/avatars/a.png" },
       { ...from, photo: `https://photos.example.com/${"x".repeat(PUSH_FROM_LIMITS.photo)}` },
+      { ...from, photo: "https://photos.example.com/a b.png" },
     ])
       expect(pushFromOf(odd)).toBeNull();
+    expect(isPushPhotoAddress(photo)).toBe(true);
+    expect(isPushPhotoAddress("https://")).toBe(false);
+    expect(isPushPhotoAddress("ftp://photos.example.com/a.png")).toBe(false);
   });
 });
 

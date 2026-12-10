@@ -66,7 +66,20 @@ export interface PushFrom {
 export const PUSH_FROM_LIMITS = { id: 64, name: 80, line: 120, photo: 512 } as const;
 
 const PUSH_FROM_ID = /^[A-Za-z0-9_-]+$/;
-const HTTPS_ADDRESS = /^https:\/\/[^\s/?#]+[^\s]*$/i;
+
+/**
+ * An address a phone fetches a person's photo from with no session: https, a host, no spaces. Parsed rather than
+ * matched, so no pattern can be made to run long on what an installation sends the relay.
+ */
+export function isPushPhotoAddress(value: string): boolean {
+  if (value.length > PUSH_FROM_LIMITS.photo || /\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname !== "";
+  } catch {
+    return false;
+  }
+}
 
 /**
  * `from` as phones take it: every field text within `PUSH_FROM_LIMITS` (trimmed, a blank `line` left out), `id` fit
@@ -83,7 +96,7 @@ export function pushFromOf(input: unknown): PushFrom | null {
   const shown = text(name, PUSH_FROM_LIMITS.name);
   const said = line === undefined ? "" : text(line, PUSH_FROM_LIMITS.line);
   const face = photo === undefined ? "" : text(photo, PUSH_FROM_LIMITS.photo);
-  if (!shown || said === null || face === null || (face && !HTTPS_ADDRESS.test(face))) return null;
+  if (!shown || said === null || face === null || (face && !isPushPhotoAddress(face))) return null;
   return { id, kind, name: shown, ...(said ? { line: said } : {}), ...(face ? { photo: face } : {}) };
 }
 

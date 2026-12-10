@@ -1,4 +1,5 @@
 import {
+  isPushPhotoAddress,
   type Presence,
   PUSH_FROM_LIMITS,
   PushError,
@@ -432,7 +433,7 @@ function lineOf(locale: PushLocale, marked: string, text: PushTextInput): string
 /** A person's photo a phone can fetch with no session: a sign-in provider's https address (an upload is an app path). */
 function outsidePhoto(image: string | null): string | null {
   const value = image?.trim();
-  if (!value || value.length > PUSH_FROM_LIMITS.photo || !/^https:\/\/[^\s/?#]+\S*$/i.test(value)) return null;
+  if (!value || !isPushPhotoAddress(value)) return null;
   return value;
 }
 
