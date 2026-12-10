@@ -5078,9 +5078,6 @@
     "undoneBy": "Annullato da {{name}}",
     "group": "Modifiche di {{name}}",
     "several": {
-      "more_one": "{{count}} altro",
-      "more_many": "altri {{count}}",
-      "more_other": "altri {{count}}",
       "issue": {
         "created": "Ho creato le attività {{refs}}",
         "updated": "Ho cambiato {{fields}} delle attività {{refs}}",
@@ -22033,7 +22030,7 @@
     },
     "delete_files": {
       "label": "Elimina file",
-      "description": "Sposta file e cartelle di Drive nel cestino, da cui si possono ripristinare per 30 giorni."
+      "description": "Sposta file e cartelle di Drive nel cestino."
     },
     "restore_files": {
       "label": "Ripristina file",

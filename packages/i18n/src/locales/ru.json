@@ -5241,10 +5241,6 @@
     "undoneBy": "Отменено: {{name}}",
     "group": "Изменения от {{name}}",
     "several": {
-      "more_one": "ещё {{count}}",
-      "more_few": "ещё {{count}}",
-      "more_many": "ещё {{count}}",
-      "more_other": "ещё {{count}}",
       "issue": {
         "created": "Созданы задачи {{refs}}",
         "updated": "Изменено в задачах ({{fields}}): {{refs}}",
@@ -22615,7 +22611,7 @@
     },
     "delete_files": {
       "label": "Удалить файлы",
-      "description": "Перемещает файлы и папки Drive в корзину, откуда их можно восстановить в течение 30 дней."
+      "description": "Перемещает файлы и папки Drive в корзину."
     },
     "restore_files": {
       "label": "Восстановить файлы",

@@ -5312,8 +5312,6 @@ export const ptBR = {
      * cortada nunca esconder.
      */
     several: {
-      more_one: "mais {{count}}",
-      more_other: "mais {{count}}",
       issue: {
         created: "Criei as tarefas {{refs}}",
         updated: "Mudei {{fields}} das tarefas {{refs}}",
@@ -22435,7 +22433,7 @@ export const ptBR = {
     },
     delete_files: {
       label: "Apagar arquivos",
-      description: "Move arquivos e pastas do Drive para a lixeira, onde podem ser restaurados por 30 dias.",
+      description: "Move arquivos e pastas do Drive para a lixeira.",
     },
     restore_files: {
       label: "Restaurar arquivos",

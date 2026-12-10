@@ -5065,9 +5065,6 @@
     "undoneBy": "Deshecho por {{name}}",
     "group": "Cambios de {{name}}",
     "several": {
-      "more_one": "{{count}} más",
-      "more_many": "{{count}} más",
-      "more_other": "{{count}} más",
       "issue": {
         "created": "Creé las tareas {{refs}}",
         "updated": "Cambié {{fields}} de las tareas {{refs}}",
@@ -21926,7 +21923,7 @@
     },
     "delete_files": {
       "label": "Eliminar archivos",
-      "description": "Mueve archivos y carpetas de Drive a la papelera, donde se pueden restaurar durante 30 días."
+      "description": "Mueve archivos y carpetas de Drive a la papelera."
     },
     "restore_files": {
       "label": "Restaurar archivos",

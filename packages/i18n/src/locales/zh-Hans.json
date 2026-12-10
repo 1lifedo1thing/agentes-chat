@@ -4709,7 +4709,6 @@
     "undoneBy": "已由 {{name}} 撤销",
     "group": "{{name}} 的更改",
     "several": {
-      "more_other": "其他 {{count}} 个",
       "issue": {
         "created": "创建了任务 {{refs}}",
         "updated": "修改了任务的{{fields}}：{{refs}}",
@@ -20722,7 +20721,7 @@
     },
     "delete_files": {
       "label": "删除文件",
-      "description": "把 Drive 文件和文件夹移到回收站，30 天内可以恢复。"
+      "description": "把 Drive 文件和文件夹移到回收站。"
     },
     "restore_files": {
       "label": "恢复文件",

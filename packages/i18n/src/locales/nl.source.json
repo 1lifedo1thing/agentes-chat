@@ -12046,12 +12046,6 @@
   "agentActions.group": {
     "value": "Changes by {{name}}"
   },
-  "agentActions.several.more": {
-    "value": {
-      "one": "{{count}} more",
-      "other": "{{count}} more"
-    }
-  },
   "agentActions.several.issue.created": {
     "value": "Created tasks {{refs}}"
   },
@@ -52621,7 +52615,7 @@
     "value": "Delete files"
   },
   "builtinTools.delete_files.description": {
-    "value": "Moves Drive files and folders to the trash, where they can be restored for 30 days."
+    "value": "Moves Drive files and folders to the trash."
   },
   "builtinTools.restore_files.label": {
     "value": "Restore files"

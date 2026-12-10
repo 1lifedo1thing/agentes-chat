@@ -5241,10 +5241,6 @@
     "undoneBy": "Cofnięte przez: {{name}}",
     "group": "Zmiany: {{name}}",
     "several": {
-      "more_one": "{{count}} więcej",
-      "more_few": "{{count}} więcej",
-      "more_many": "{{count}} więcej",
-      "more_other": "{{count}} więcej",
       "issue": {
         "created": "Utworzono zadania {{refs}}",
         "updated": "Zmieniono {{fields}} w zadaniach {{refs}}",
@@ -22685,7 +22681,7 @@
     },
     "delete_files": {
       "label": "Usuń pliki",
-      "description": "Przenosi pliki i foldery z Drive do kosza, skąd można je przywrócić przez 30 dni."
+      "description": "Przenosi pliki i foldery z Drive do kosza."
     },
     "restore_files": {
       "label": "Przywróć pliki",

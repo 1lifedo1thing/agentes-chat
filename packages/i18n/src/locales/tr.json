@@ -4879,8 +4879,6 @@
     "undoneBy": "{{name}} geri aldı",
     "group": "{{name}} tarafından yapılan değişiklikler",
     "several": {
-      "more_one": "{{count}} tane daha",
-      "more_other": "{{count}} tane daha",
       "issue": {
         "created": "Görevleri oluşturdum: {{refs}}",
         "updated": "Görevlerde {{fields}} değiştirdim: {{refs}}",
@@ -21271,7 +21269,7 @@
     },
     "delete_files": {
       "label": "Dosyaları sil",
-      "description": "Drive dosyalarını ve klasörlerini çöp kutusuna taşır, buradan 30 gün boyunca geri yüklenebilirler."
+      "description": "Drive dosyalarını ve klasörlerini çöp kutusuna taşır."
     },
     "restore_files": {
       "label": "Dosyaları geri yükle",

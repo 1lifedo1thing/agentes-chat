@@ -4707,7 +4707,6 @@
     "undoneBy": "{{name}}님이 실행 취소함",
     "group": "{{name}}의 변경 사항",
     "several": {
-      "more_other": "{{count}}개 더",
       "issue": {
         "created": "작업을 만들었어요: {{refs}}",
         "updated": "작업의 {{fields}}을(를) 변경했어요: {{refs}}",
@@ -20638,7 +20637,7 @@
     },
     "delete_files": {
       "label": "파일 삭제",
-      "description": "Drive 파일과 폴더를 휴지통으로 옮겨요. 30일 동안 복원할 수 있어요."
+      "description": "Drive 파일과 폴더를 휴지통으로 옮겨요."
     },
     "restore_files": {
       "label": "파일 복원",

@@ -5074,9 +5074,6 @@
     "undoneBy": "Annulé par {{name}}",
     "group": "Modifications de {{name}}",
     "several": {
-      "more_one": "{{count}} autre",
-      "more_many": "{{count}} autres",
-      "more_other": "{{count}} autres",
       "issue": {
         "created": "A créé les tâches {{refs}}",
         "updated": "A modifié {{fields}} des tâches {{refs}}",
@@ -22018,7 +22015,7 @@
     },
     "delete_files": {
       "label": "Supprimer des fichiers",
-      "description": "Met des fichiers et dossiers du Drive à la corbeille, d'où ils peuvent être restaurés pendant 30 jours."
+      "description": "Met des fichiers et dossiers du Drive à la corbeille."
     },
     "restore_files": {
       "label": "Restaurer des fichiers",

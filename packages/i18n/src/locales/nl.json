@@ -4906,8 +4906,6 @@
     "undoneBy": "Ongedaan gemaakt door {{name}}",
     "group": "Wijzigingen door {{name}}",
     "several": {
-      "more_one": "nog {{count}}",
-      "more_other": "nog {{count}}",
       "issue": {
         "created": "Taken aangemaakt: {{refs}}",
         "updated": "Bij taken {{fields}} gewijzigd: {{refs}}",
@@ -21429,7 +21427,7 @@
     },
     "delete_files": {
       "label": "Bestanden verwijderen",
-      "description": "Zet Drive-bestanden en -mappen in de prullenbak, waar ze 30 dagen terug te zetten zijn."
+      "description": "Zet Drive-bestanden en -mappen in de prullenbak."
     },
     "restore_files": {
       "label": "Bestanden terugzetten",

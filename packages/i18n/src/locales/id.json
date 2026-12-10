@@ -4727,7 +4727,6 @@
     "undoneBy": "Diurungkan oleh {{name}}",
     "group": "Perubahan oleh {{name}}",
     "several": {
-      "more_other": "{{count}} lainnya",
       "issue": {
         "created": "Membuat tugas {{refs}}",
         "updated": "Mengubah {{fields}} di tugas {{refs}}",
@@ -20706,7 +20705,7 @@
     },
     "delete_files": {
       "label": "Hapus file",
-      "description": "Memindahkan file dan folder Drive ke sampah, tempat semuanya bisa dipulihkan selama 30 hari."
+      "description": "Memindahkan file dan folder Drive ke sampah."
     },
     "restore_files": {
       "label": "Pulihkan file",

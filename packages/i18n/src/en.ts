@@ -5547,9 +5547,6 @@ export const en = {
      * routine names…), each in bold and opening its own. What they share goes before it, so a cut list never hides it.
      */
     several: {
-      /** The last item of `{{refs}}` past its first three names: "#58, #59, #60 and 37 more". */
-      more_one: "{{count}} more",
-      more_other: "{{count}} more",
       issue: {
         created: "Created tasks {{refs}}",
         updated: "Changed {{fields}} of tasks {{refs}}",
@@ -22881,7 +22878,7 @@ export const en = {
     },
     delete_files: {
       label: "Delete files",
-      description: "Moves Drive files and folders to the trash, where they can be restored for 30 days.",
+      description: "Moves Drive files and folders to the trash.",
     },
     restore_files: {
       label: "Restore files",

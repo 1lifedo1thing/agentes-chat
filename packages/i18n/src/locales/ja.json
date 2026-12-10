@@ -4709,7 +4709,6 @@
     "undoneBy": "{{name}}が元に戻しました",
     "group": "{{name}}による変更",
     "several": {
-      "more_other": "ほか{{count}}件",
       "issue": {
         "created": "タスクを作成しました: {{refs}}",
         "updated": "タスクの{{fields}}を変更しました: {{refs}}",
@@ -20646,7 +20645,7 @@
     },
     "delete_files": {
       "label": "ファイルを削除",
-      "description": "Driveのファイルとフォルダーをゴミ箱に移動します。30日間は復元できます。"
+      "description": "Driveのファイルとフォルダーをゴミ箱に移動します。"
     },
     "restore_files": {
       "label": "ファイルを復元",

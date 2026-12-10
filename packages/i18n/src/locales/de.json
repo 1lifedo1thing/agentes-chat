@@ -4909,8 +4909,6 @@
     "undoneBy": "Rückgängig gemacht von {{name}}",
     "group": "Änderungen von {{name}}",
     "several": {
-      "more_one": "{{count}} weitere",
-      "more_other": "{{count}} weitere",
       "issue": {
         "created": "Aufgaben erstellt: {{refs}}",
         "updated": "Bei den Aufgaben {{fields}} geändert: {{refs}}",
@@ -21357,7 +21355,7 @@
     },
     "delete_files": {
       "label": "Dateien löschen",
-      "description": "Verschiebt Drive-Dateien und -Ordner in den Papierkorb, wo sie 30 Tage lang wiederhergestellt werden können."
+      "description": "Verschiebt Drive-Dateien und -Ordner in den Papierkorb."
     },
     "restore_files": {
       "label": "Dateien wiederherstellen",

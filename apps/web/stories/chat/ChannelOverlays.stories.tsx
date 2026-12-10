@@ -121,11 +121,16 @@ export const DriveFolderDeleted: StoryObj = {
         }),
       );
     }),
+    // Its German picture too: the file names are the only words every language shares.
     play: async () => {
-      const group = await page().findByRole("group", { name: "Changes by Ada" }, { timeout: 5000 });
-      await waitFor(() => {
-        if (!group.textContent?.includes("and 37 more")) throw new Error("the row names every file");
-      });
+      await waitFor(
+        () => {
+          const rows = [...document.querySelectorAll(".ag-rcg__it")].map((row) => row.textContent ?? "");
+          if (!rows.some((row) => row.includes("draft-03.png"))) throw new Error("no receipt row yet");
+          if (rows.some((row) => row.includes("draft-04.png"))) throw new Error("the row names every file");
+        },
+        { timeout: 5000 },
+      );
     },
   }),
   tags: ["long-text"],

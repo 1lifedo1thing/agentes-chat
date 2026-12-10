@@ -7,7 +7,7 @@ import {
   WORKSPACE_ACTION_IDS,
 } from "../api/types";
 import { approveAlwaysWords, ownActionName } from "./approval-words";
-import { joinNames } from "./format";
+import { joinNames, namesText } from "./format";
 
 /** A receipt's `params.rule` when it is a rule (`freq`, `timezone`); anything else is none. */
 function ruleOf(value: unknown): ApiRule | null {
@@ -407,14 +407,12 @@ const REFS_SHOWN = 3;
  * A row's references as its sentence lists them: every one up to one more than `REFS_SHOWN`, else the first ones and
  * how many more ("**#58**, **#59**, **#60** e mais 37"), so a folder of 40 files is one line, not a wall of names.
  */
-function refsText(refs: NonNullable<ReceiptRow["refs"]>, t: TFunction) {
-  const slots = refs.map((_, i) => slot(i));
-  if (slots.length <= REFS_SHOWN + 1) return joinNames(slots, t);
-  const more = (t as unknown as (key: string, values: { count: number }) => string)("agentActions.several.more", {
-    count: slots.length - REFS_SHOWN,
-  });
-  return joinNames([...slots.slice(0, REFS_SHOWN), more], t);
-}
+const refsText = (refs: NonNullable<ReceiptRow["refs"]>, t: TFunction) =>
+  namesText(
+    t,
+    refs.map((_, i) => slot(i)),
+    refs.length > REFS_SHOWN + 1 ? REFS_SHOWN : refs.length,
+  );
 
 /**
  * A row's sentence in parts: a change on its own says its sentence with its target in bold ("Criei a tarefa **#58** ·
