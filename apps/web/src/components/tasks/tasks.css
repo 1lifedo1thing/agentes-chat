@@ -407,10 +407,9 @@
 .tm-agentpanel__wells > div {
   display: flex;
   flex-direction: column;
-  gap: var(--space-half);
+  justify-content: space-between;
 }
 .tm-agentpanel__wells dd {
-  margin-top: auto;
   font-size: 17px;
   font-weight: 650;
 }

@@ -1112,8 +1112,9 @@ describe("an agent's tasks beside its DM", () => {
     expect(wells).toEqual(["Agora3", "Esperam você1", "Feitas hoje1"]);
     // A label that wraps on a narrow phone keeps its number on the others' line: each at its well's foot.
     const css = readFileSync(join(import.meta.dir, "../src/components/tasks/tasks.css"), "utf8");
-    expect(css).toMatch(/\.tm-agentpanel__wells > div \{[^}]*flex-direction: column;/);
-    expect(css).toMatch(/\.tm-agentpanel__wells dd \{[^}]*margin-top: auto;/);
+    expect(css).toMatch(
+      /\.tm-agentpanel__wells > div \{[^}]*flex-direction: column;[^}]*justify-content: space-between;/,
+    );
     // People's tasks first, oldest first, then her routine's; this conversation's is marked.
     const cards = [...panel.querySelectorAll(".tm-taskcard")];
     expect(cards.map((c) => c.querySelector(".tm-taskcard__title b")?.textContent)).toEqual([
