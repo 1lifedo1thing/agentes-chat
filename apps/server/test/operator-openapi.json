@@ -1377,9 +1377,12 @@
                     },
                     "paused": {
                       "type": "boolean"
+                    },
+                    "stalled": {
+                      "type": "boolean"
                     }
                   },
-                  "required": ["machineId", "online", "paused"]
+                  "required": ["machineId", "online", "paused", "stalled"]
                 }
               }
             },

@@ -11,6 +11,7 @@ import {
   type MachineStatus,
   postPersonMessage,
   RIGHT_HAND,
+  renderPush,
   setMachineEgressWaiting,
   updateComputerDevice,
 } from "../src";
@@ -79,6 +80,18 @@ const errorReasons = async () =>
 /** Every job queued for later runs now, as their time had come. */
 const timePasses = () => f.db.update(schema.outbox).set({ nextAttemptAt: sql`now() - interval '1 second'` });
 
+test("the push says why, in the device's language, and never names a provider", () => {
+  const push = (reason: string, locale: "en" | "pt-BR" = "en") =>
+    renderPush(locale, { kind: "agents_no_internet", waiting: false, title: "Ana's laptop", reason });
+  expect(push("lent_offline")).toEqual({
+    title: "Agents have no internet",
+    body: "They use only Ana's laptop's internet, and it's offline.",
+  });
+  expect(push("own", "pt-BR").body).toBe("Ana's laptop está sem internet. Confira a conexão dele.");
+  for (const reason of ["lent_offline", "lent_stalled", "own"])
+    expect(push(reason).body).not.toMatch(/Claude|Anthropic|;/);
+});
+
 test("a local network failure is the computer's own, anything else a network failure may be the provider's", () => {
   expect(localNetworkFailure({ message: DNS, provider: { cause: "network" } })).toBe(true);
   expect(
@@ -131,6 +144,17 @@ test("a person's computer with no internet: the run waits for it, one line per o
   lines = await agentLines();
   expect(lines.filter((l) => l.meta.bodyCode === "no_internet")).toHaveLength(1);
   expect(await agentsReach({ db: f.db }, f.org.id, laptop)).toMatchObject({ ok: false, cause: "own" });
+  // Five minutes on, its owner hears it in the inbox, once.
+  const notices = () =>
+    f.db.select().from(schema.notifications).where(eq(schema.notifications.kind, "agents_no_internet"));
+  expect(await notices()).toEqual([
+    expect.objectContaining({
+      userId: f.owner.id,
+      doneAt: null,
+      source: expect.objectContaining({ machineId: laptop, label: "Ana's laptop" }),
+      latest: expect.objectContaining({ reason: "own", title: "Ana's laptop" }),
+    }),
+  ]);
 
   // Back: the next try goes through, the line keeps its words and ends, the reply comes below it.
   failing.message = null;
@@ -142,6 +166,7 @@ test("a person's computer with no internet: the run waits for it, one line per o
   expect(line?.body).toContain("has no internet");
   expect(lines.at(-1)?.body).toBe("done");
   expect(await agentsReach({ db: f.db }, f.org.id, laptop)).toEqual({ ok: true });
+  expect((await notices()).map((n) => n.doneAt)).toEqual([expect.any(Date)]);
 });
 
 test("a connection the provider may have dropped waits as the provider's, in neutral words", async () => {
@@ -186,6 +211,10 @@ test("the workspace's computer reconnecting on our side: the run waits as ours, 
   const [run] = await f.db.select().from(schema.agentRuns);
   expect(run?.status).toBe("waiting_input");
   expect((await agentLines())[0]?.meta).toMatchObject({ bodyCode: "no_internet", noInternet: { cause: "ours" } });
+  // Ours: nobody in the workspace has anything to do, so no inbox item is even queued.
+  expect(await f.db.select().from(schema.outbox).where(eq(schema.outbox.kind, "agents.no_internet_notice"))).toEqual(
+    [],
+  );
 
   await setMachineEgressWaiting({ db: f.db }, f.org.id, id, false);
   await drainOutbox(f.db, handlers);

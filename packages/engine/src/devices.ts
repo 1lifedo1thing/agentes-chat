@@ -154,7 +154,7 @@ export interface ComputerDevice {
    * (`on`), and whether the workspace's computer goes out through it now (`inUse`). `only` (amendment 2026-11-27 c):
    * the workspace's agents use only its internet, AI calls included. Null: nothing to lend to.
    */
-  shareInternet: { on: boolean; inUse: boolean; only: boolean } | null;
+  shareInternet: { on: boolean; inUse: boolean; only: boolean; stalled: boolean } | null;
   /** What we do to the workspace's own computer now (`shownMaintenance`), away or working slower; null: nothing. */
   maintenance: ShownMaintenance | null;
   /** Each agent works as its own OS user there (a server install). */
@@ -597,7 +597,13 @@ export async function listDevices(
       spill: { own: m.spillOwn, first: m.spillFirst },
       shareInternet:
         lendsInternet && m.kind === "connected"
-          ? { on: m.egressShare, inUse: m.egressShare && lentLately(m), only: m.egressShare && m.egressOnly }
+          ? {
+              on: m.egressShare,
+              inUse: m.egressShare && lentLately(m),
+              only: m.egressShare && m.egressOnly,
+              /** Online, its lent connections failing: it carries nothing now (`egress_stalled_at`). */
+              stalled: m.egressShare && m.egressStalledAt !== null,
+            }
           : null,
       systemMode: m.executors?.mode === "system",
       audience: rule.audience,

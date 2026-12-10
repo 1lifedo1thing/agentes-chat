@@ -60,6 +60,7 @@ test('"use only this computer\'s internet": its owner turns it on while it lends
     on: true,
     inUse: false,
     only: true,
+    stalled: false,
   });
   await until(() => told.length > 0, "egress.only");
   expect(told).toEqual([{ machineId: managed.machineId, request: { op: "egress.only", on: true } }]);
@@ -77,6 +78,7 @@ test('"use only this computer\'s internet": its owner turns it on while it lends
     on: false,
     inUse: false,
     only: false,
+    stalled: false,
   });
   await until(() => told.length > 0, "egress.only off");
   expect(told).toEqual([{ machineId: managed.machineId, request: { op: "egress.only", on: false } }]);
@@ -180,6 +182,7 @@ test("the workspace's computer's agents wait for the computer lent only, and its
     on: true,
     inUse: false,
     only: true,
+    stalled: false,
   });
   lenderOnline = true;
   expect((await resolveBrain({ db: f.db, machines }, agent, run, run.channelId)).unavailable).toBeUndefined();

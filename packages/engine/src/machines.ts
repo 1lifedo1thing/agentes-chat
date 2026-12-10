@@ -809,6 +809,9 @@ const onlyLenders = (db: Executor, orgId: string) =>
     )
     .orderBy(desc(sql`coalesce(${machines.egressShareAt}, ${machines.createdAt})`));
 
+const noInternetOf = (cause: string | undefined): "own" | "ours" | null =>
+  cause === "own" || cause === "ours" ? cause : null;
+
 /**
  * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such carries: offline or paused
  * (a paused one lends nothing, the server passes it over, as the apps say in `machineViews`), or online with its lent
@@ -929,6 +932,8 @@ async function machineViews(db: Database, actorId: string, orgId: string, only?:
   const onlyLender = onlyLenders.some(lends)
     ? undefined
     : (onlyLenders.filter((r) => machineOnline(r.machine, now)).at(-1) ?? onlyLenders.at(-1));
+  // Runs waiting on a computer's own internet (`agentsReach`): its page says so.
+  const cutOff = await (await import("./agents-reach")).noInternetWaits(db, orgId);
   return rows.map(({ machine: m, pairedByName }) => {
     const mine = m.pairedByUserId === actorId;
     const pause = machinePause(m, now);
@@ -970,8 +975,11 @@ async function machineViews(db: Database, actorId: string, orgId: string, only?:
               userName: onlyLender.pairedByName,
               /** Online, but its lent connections fail (`egress_stalled_at`). */
               stalled: machineOnline(onlyLender.machine, now) && onlyLender.machine.egressStalledAt !== null,
+              userId: onlyLender.machine.pairedByUserId,
             }
           : null,
+      /** Its agents wait for its own internet (`agentsReach` `own`, or `ours` on the workspace's computer). */
+      noInternet: noInternetOf(cutOff.get(m.id)?.cause),
       lastSeenAt: m.lastSeenAt?.toISOString() ?? null,
       hostname: managed ? "" : m.hostname,
       os: managed ? "other" : m.os,

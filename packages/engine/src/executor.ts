@@ -330,6 +330,7 @@ import {
 } from "./messages";
 import { missionAsksPerson, missionReportSince, scheduleKeepGoing } from "./missions-engine";
 import { type NoAiCardReason, postNoAiCard, postStandInLine } from "./no-ai";
+import { queueNoInternetNotice, resolveAgentsNoInternet } from "./no-internet-notice";
 import {
   notifyCatchUpClosed,
   notifyCatchUpClosedAsker,
@@ -1002,7 +1003,7 @@ export interface Transcript {
    * it), the outage's key (its line in each conversation, ended as "Back online" once a turn goes through) and how far
    * up `OUTAGE_PARK`'s ladder its retries are.
    */
-  noInternet?: { since: number; key: string; n: number };
+  noInternet?: { since: number; key: string; n: number; machineId: string };
   /**
    * The computer dropped in the middle of a computer brain's turn: the turn is sent again to the same
    * computer once it is back (its session resumes), told which tools already ran so none is repeated.
@@ -4792,7 +4793,8 @@ async function executeRunInner(
         await fail("no_internet", { code: "no_internet", detail: u.message });
         return "failed";
       }
-      t.noInternet = { since, key: cut.key, n: (same?.n ?? 0) + 1 };
+      t.noInternet = { since, key: cut.key, n: (same?.n ?? 0) + 1, machineId: cut.machineId };
+      if (!same) await queueNoInternetNotice(db, run.orgId, cut);
     }
     const name = isComputerBrain(from) ? BRAIN_NAMES[from] : "Claude Code";
     // A routine's run waits quietly: it runs when the computer is back (the next slot supersedes it), and
@@ -6849,8 +6851,11 @@ async function executeRunInner(
       if (turnPlan.kind === "model") standIn = null;
       if (transcript.outage?.noteId) await outageOver(transcript.outage.noteId).catch(() => {});
       if (transcript.noInternet) {
-        await noInternetOver(transcript.noInternet.key).catch(() => {});
+        const { key, machineId } = transcript.noInternet;
         delete transcript.noInternet;
+        await noInternetOver(key).catch(() => {});
+        await saveTranscript(db, transcript);
+        await resolveAgentsNoInternet({ db, pubsub: deps.pubsub }, run.orgId, machineId).catch(() => {});
       }
       const passedLine = transcript.outage?.line;
       delete transcript.outage;

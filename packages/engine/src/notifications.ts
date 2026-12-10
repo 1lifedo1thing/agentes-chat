@@ -154,6 +154,14 @@ export const NOTIFICATION_KINDS = [
    */
   "computer_no_chrome",
   /**
+   * A computer's agents have had no internet for `NO_INTERNET_NOTICE_MS` with a run waiting (ADR 0237, amendment
+   * 2026-12-10): a lent cause to who configures the workspace and the lender's owner, the computer's own cause to its
+   * owner. One row per computer and day (`no_internet:<orgId>:<machineId>:<day>`), `source.machineId` the computer cut
+   * off (the lender for a lent cause) with its name in `source.label`, the cause in `latest.reason`, when it began in
+   * `latest.since`. Done once nothing waits on its internet.
+   */
+  "agents_no_internet",
+  /**
    * A computer the workspace's agents work on has been away `DOWN_NOTICE_MS` (ADR 0241): who configures the workspace
    * (and who connected one they brought) hears it once per outage. `source.machineId` and its name in `source.label`,
    * `latest.since` when the outage began, `latest.runs` the runs waiting for it and `latest.calls` the webhook calls
