@@ -6442,6 +6442,14 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 .ac-btn--ghost:disabled {
   background: transparent;
 }
+/* Off, a main action keeps its own face, faded: it still reads as the main one beside the gray plates, its words
+   3:1 on it in both themes. Busy keeps it whole (`.ac-btn--loading`). */
+.ac-btn--primary:disabled:not(.ac-btn--loading, .ac-btn--tint),
+.ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
+  color: var(--bg);
+  background: var(--b1-face) var(--b1-ground);
+  opacity: 0.5;
+}
 /*
  * A ghost button on a dark or agent-colored surface (`.ac-on-dark`: an agent's frame, a graphite bar): its own white
  * ink and a light plate, so hover and press never turn it the page's ink on a dark plate, in either theme.
@@ -6515,11 +6523,13 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 /*
  * A label that carries a name someone set (`wrap`: an agent's, a channel's) wraps inside the button instead of running
  * out of it, never cut: the button grows down from its size's height, its lines centred and balanced, a word broken
- * only when it can't fit a line of its own.
+ * only when it can't fit a line of its own. Above its first line and below its last, the air of a one-line button of
+ * its size.
  */
 .ac-btn--wrap {
+  --wrap-h: var(--control-h-md);
   height: auto;
-  min-height: var(--control-h-md);
+  min-height: var(--wrap-h);
   max-width: 100%;
   padding-block: var(--space-2);
   white-space: normal;
@@ -6528,11 +6538,17 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   overflow-wrap: anywhere;
 }
 .ac-btn--wrap.ac-btn--sm {
-  min-height: var(--control-h-sm);
+  --wrap-h: var(--control-h-sm);
   padding-block: var(--space-1);
 }
 .ac-btn--wrap.ac-btn--lg {
-  min-height: var(--control-h-lg);
+  --wrap-h: var(--control-h-lg);
+}
+@supports (top: 1lh) {
+  .ac-btn--wrap,
+  .ac-btn--wrap.ac-btn--sm {
+    padding-block: calc((var(--wrap-h) - 1lh) / 2);
+  }
 }
 /*
  * A leading icon by its ink. A button that says how much air its icon's drawing leaves before it (`--lead-air`) and
@@ -6619,7 +6635,6 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 .ac-btn__kbd {
   display: inline-flex;
   gap: 3px;
-  margin-left: 2px;
 }
 /*
  * Loading: the label's text keeps its width but never shows under the spinner, whatever color a variant, a surface
@@ -6657,10 +6672,10 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(127, 127, 127, 0.14);
-  color: inherit;
-  opacity: 0.75;
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  /* From the words around it, so it holds on a light plate and on the dark main action alike. */
+  color: color-mix(in srgb, currentColor 80%, transparent);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, currentColor 14%, transparent);
 }
 
 /* Split button */
@@ -8565,6 +8580,7 @@ html:not([data-pointer]) .ac-react:focus-visible {
   background: var(--composer-rest);
   color: var(--composer-rest-ink);
   box-shadow: none;
+  opacity: 1;
 }
 /* The kit's primary hover keeps the key's face (only lighter). */
 .ac-composer__send.ac-btn:hover:not(:disabled) {
