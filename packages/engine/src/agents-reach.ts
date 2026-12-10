@@ -160,12 +160,85 @@ export async function noInternetWaits(db: Executor, orgId: string) {
         sql`${runState}->'waitingForBrain' ? 'noInternet'`,
       ),
     );
-  const out = new Map<string, { cause: ReachCause; since: string; key: string; agentIds: string[] }>();
+  const out = new Map<string, { cause: ReachCause; since: string; key: string; agentIds: string[]; runs: number }>();
   for (const r of rows) {
     if (!r.machineId) continue;
-    const at = out.get(r.machineId) ?? { ...r.cut, agentIds: [] };
+    const at = out.get(r.machineId) ?? { ...r.cut, agentIds: [], runs: 0 };
+    at.runs++;
     if (!at.agentIds.includes(r.agentId)) at.agentIds.push(r.agentId);
     out.set(r.machineId, at);
+  }
+  return out;
+}
+
+/** What operators and support read of a cut (`fix`): a code and fixed English of ours, never a customer's words. */
+export const REACH_FIX: Record<ReachCause | "ok", string> = {
+  ok: "Nothing is cut off: the computer's agents reach the internet.",
+  lent_offline:
+    "The workspace uses only the internet of a person's computer (causeMachineId), and that computer is offline. Fix: it comes back online, or an owner or admin turns off “Use only this computer's internet” on its page (one tap on the agent's line or the inbox item). Restarting the workspace's computer changes nothing.",
+  lent_stalled:
+    "The workspace uses only the internet of a person's computer (causeMachineId), and that computer is online but its lent connections fail. Fix: it shares its internet again, or an owner or admin turns off “Use only this computer's internet” on its page (one tap on the agent's line or the inbox item). Restarting the workspace's computer changes nothing.",
+  ours: "Our side: the computer's way out is down. Control is healing it, and operators are alerted if that fails. Nothing for the customer to do. Their messages are kept and answered when it's back.",
+  own: "The customer's own computer or server has no internet. Fix: its connection, on their side.",
+};
+
+/**
+ * Every computer of `orgId` as operators read its agents' reach (`GET /operator/orgs/{orgId}/agents-reach`): ids,
+ * times, counts and fixed words only, never a name anyone typed. Null: no such workspace.
+ */
+export async function operatorAgentsReach(db: Executor, orgId: string, now = new Date()) {
+  const { machineOnline } = await import("./machines");
+  const rows = await db
+    .select()
+    .from(machines)
+    .where(and(eq(machines.orgId, orgId), isNull(machines.deletedAt)))
+    .orderBy(machines.createdAt);
+  const byId = new Map(rows.map((m) => [m.id, m]));
+  const status = {
+    status: async (id: string) => ({
+      online: machineOnline(byId.get(id) ?? { online: false, lastSeenAt: null, deletedAt: null }, now),
+    }),
+  };
+  const waits = await noInternetWaits(db, orgId);
+  const accounts = await db
+    .select({
+      machineId: machineAccounts.machineId,
+      lastNetworkFailureAt: sql<
+        Date | string | null
+      >`max(${machineAccounts.lastFailureAt}) filter (where ${machineAccounts.lastFailureCause} = 'network')`,
+      lastSuccessAt: sql<Date | string | null>`max(${machineAccounts.lastSuccessAt})`,
+    })
+    .from(machineAccounts)
+    .where(eq(machineAccounts.orgId, orgId))
+    .groupBy(machineAccounts.machineId);
+  const at = (v: Date | string | null | undefined) => (v ? new Date(v).toISOString() : null);
+  const out = [];
+  for (const m of rows) {
+    const reach = await agentsReach({ db, machines: status }, orgId, m.id);
+    const cut = reach.ok ? null : reach;
+    const lender = cut && reachFamily(cut.cause) === "lent" ? byId.get(cut.machineId) : undefined;
+    const facts = accounts.find((a) => a.machineId === m.id);
+    out.push({
+      machineId: m.id,
+      kind: m.kind,
+      ok: reach.ok,
+      cause: cut?.cause ?? null,
+      since: cut?.since ?? null,
+      causeMachineId: cut?.machineId ?? null,
+      lender: lender
+        ? {
+            machineId: lender.id,
+            online: machineOnline(lender, now),
+            stalled: lender.egressStalledAt !== null,
+            only: lender.egressShare && lender.egressOnly,
+            pairedByUserId: lender.pairedByUserId,
+          }
+        : null,
+      waitingRuns: cut ? (waits.get(cut.machineId)?.runs ?? 0) : 0,
+      lastNetworkFailureAt: at(facts?.lastNetworkFailureAt),
+      lastSuccessAt: at(facts?.lastSuccessAt),
+      fix: { code: cut?.cause ?? ("ok" as const), words: REACH_FIX[cut?.cause ?? "ok"] },
+    });
   }
   return out;
 }

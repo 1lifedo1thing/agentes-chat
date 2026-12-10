@@ -1343,6 +1343,92 @@
         },
         "required": ["moving"]
       },
+      "OperatorAgentsReach": {
+        "type": "object",
+        "properties": {
+          "machineId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["connected", "host", "managed"]
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "cause": {
+            "type": ["string", "null"],
+            "enum": ["lent_offline", "lent_stalled", "ours", "own", null],
+            "description": "Why its agents have no internet: `lent_offline` / `lent_stalled` the workspace uses only a person's computer's internet and it is offline or carries nothing, `ours` our side reconnects the workspace's computer, `own` a person's computer or a server with no internet of its own. Null: they reach it."
+          },
+          "since": {
+            "type": ["string", "null"],
+            "description": "When the outage began; it stays put for the whole cut."
+          },
+          "causeMachineId": {
+            "type": ["string", "null"],
+            "description": "The lent computer for a lent cause, else this one."
+          },
+          "lender": {
+            "type": ["object", "null"],
+            "properties": {
+              "machineId": {
+                "type": "string"
+              },
+              "online": {
+                "type": "boolean"
+              },
+              "stalled": {
+                "type": "boolean"
+              },
+              "only": {
+                "type": "boolean"
+              },
+              "pairedByUserId": {
+                "type": ["string", "null"]
+              }
+            },
+            "required": ["machineId", "online", "stalled", "only", "pairedByUserId"]
+          },
+          "waitingRuns": {
+            "type": "integer",
+            "description": "Runs waiting on that outage now."
+          },
+          "lastNetworkFailureAt": {
+            "type": ["string", "null"]
+          },
+          "lastSuccessAt": {
+            "type": ["string", "null"]
+          },
+          "fix": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": ["lent_offline", "lent_stalled", "ours", "own", "ok"]
+              },
+              "words": {
+                "type": "string"
+              }
+            },
+            "required": ["code", "words"],
+            "description": "Fixed English of ours for the cause and its fix: never anything a customer typed."
+          }
+        },
+        "required": [
+          "machineId",
+          "kind",
+          "ok",
+          "cause",
+          "since",
+          "causeMachineId",
+          "lender",
+          "waitingRuns",
+          "lastNetworkFailureAt",
+          "lastSuccessAt",
+          "fix"
+        ]
+      },
       "OperatorMachineNetworkFailure": {
         "type": "object",
         "properties": {
@@ -11688,6 +11774,75 @@
         "responses": {
           "204": {
             "description": "Done"
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orgs/{orgId}/agents-reach": {
+      "get": {
+        "tags": ["Operator"],
+        "summary": "Whether each of the workspace's computers' agents reach the internet, and why not",
+        "description": "Oldest computer first. The same answer the apps read (the agents' line, their receipt, the computer's page, the inbox item): the cause, since when, the computer cut off, the lent computer's facts, how many runs wait on it, its sign-ins' last network failure and success, and the fix in fixed words. Ids, times and counts only: never a name anyone typed.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "orgId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computers": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OperatorAgentsReach"
+                      }
+                    }
+                  },
+                  "required": ["computers"]
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid request",

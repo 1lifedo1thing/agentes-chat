@@ -1,10 +1,11 @@
-import { schema } from "@agenteschat/db";
+import { eq, schema } from "@agenteschat/db";
 import {
   issueManagedMachine,
   listMachineRequests,
   machineNetworkFailures,
   NETWORK_FAILURES_MINUTES_MAX,
   OPERATOR_MACHINE_ACCOUNTS,
+  operatorAgentsReach,
   operatorMachine,
   operatorMachines,
   PROVISIONING_REASONS,
@@ -212,6 +213,39 @@ const NetworkFailure = z
       .nullable(),
   })
   .openapi("OperatorMachineNetworkFailure");
+
+const ReachCauses = ["lent_offline", "lent_stalled", "ours", "own"] as const;
+const AgentsReach = z
+  .object({
+    machineId: z.string(),
+    kind: z.enum(["connected", "host", "managed"]),
+    ok: z.boolean(),
+    cause: z.enum(ReachCauses).nullable().openapi({
+      description:
+        "Why its agents have no internet: `lent_offline` / `lent_stalled` the workspace uses only a person's computer's internet and it is offline or carries nothing, `ours` our side reconnects the workspace's computer, `own` a person's computer or a server with no internet of its own. Null: they reach it.",
+    }),
+    since: z.string().nullable().openapi({ description: "When the outage began; it stays put for the whole cut." }),
+    causeMachineId: z
+      .string()
+      .nullable()
+      .openapi({ description: "The lent computer for a lent cause, else this one." }),
+    lender: z
+      .object({
+        machineId: z.string(),
+        online: z.boolean(),
+        stalled: z.boolean(),
+        only: z.boolean(),
+        pairedByUserId: z.string().nullable(),
+      })
+      .nullable(),
+    waitingRuns: z.number().int().openapi({ description: "Runs waiting on that outage now." }),
+    lastNetworkFailureAt: z.string().nullable(),
+    lastSuccessAt: z.string().nullable(),
+    fix: z
+      .object({ code: z.enum([...ReachCauses, "ok"]), words: z.string() })
+      .openapi({ description: "Fixed English of ours for the cause and its fix: never anything a customer typed." }),
+  })
+  .openapi("OperatorAgentsReach");
 
 const MachineParams = OrgParams.extend({ machineId: z.uuid().openapi({ param: { name: "machineId", in: "path" } }) });
 
@@ -436,6 +470,28 @@ export function registerOperatorMachines(api: OpenAPIHono, { db, config, pubsub,
         return apiError(c, 404, "not_found", "This workspace has no managed computer with this id");
       }
       return c.body(null, 204);
+    },
+  );
+
+  api.openapi(
+    createRoute({
+      method: "get",
+      path: "/orgs/{orgId}/agents-reach",
+      tags,
+      summary: "Whether each of the workspace's computers' agents reach the internet, and why not",
+      description:
+        "Oldest computer first. The same answer the apps read (the agents' line, their receipt, the computer's page, the inbox item): the cause, since when, the computer cut off, the lent computer's facts, how many runs wait on it, its sign-ins' last network failure and success, and the fix in fixed words. Ids, times and counts only: never a name anyone typed.",
+      request: { params: OrgParams },
+      responses: { 200: json(z.object({ computers: z.array(AgentsReach) })), ...errors },
+    }),
+    async (c) => {
+      const { orgId } = c.req.valid("param");
+      const [org] = await db
+        .select({ id: schema.organizations.id })
+        .from(schema.organizations)
+        .where(eq(schema.organizations.id, orgId));
+      if (!org) return apiError(c, 404, "not_found", "No workspace with this id");
+      return c.json({ computers: await operatorAgentsReach(db, orgId) }, 200);
     },
   );
 
