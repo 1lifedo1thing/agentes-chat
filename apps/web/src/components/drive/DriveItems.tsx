@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";
 import { ArtifactMoreMenu, useArtifactEntries } from "@/components/artifacts/ArtifactActions";
 import { itemIcon } from "@/components/artifacts/kind-mark";
-import { useAuthorName } from "@/components/artifacts/viewer-context";
+import { useAuthorName, useWhoSees } from "@/components/artifacts/viewer-context";
 import type { MenuEntry } from "@/lib/context-menu";
 import { entityMenu } from "@/lib/entity-menu";
 import { dragOut } from "./DriveFolders";
@@ -43,8 +43,8 @@ export interface ItemProps {
 /**
  * A grid card: the real preview, the kind (and version, but for a live file, whose versions are checkpoints behind it:
  * ADR 0196 §7) on glass, the title,
- * who made it, where and when. The title's button stretches over the card;
- * the checkbox sits above it.
+ * who made it, where and when; a private file, who sees it under them. The title's button stretches over the card;
+ * the checkbox and who sees it sit above it.
  */
 export function DriveCard({
   artifact: a,
@@ -62,6 +62,7 @@ export function DriveCard({
   const { t, i18n } = useTranslation();
   const authorName = useAuthorName();
   const name = authorName(a.createdBy);
+  const who = useWhoSees()(a);
   const menu = useItemMenu(a, { onOpen, onDelete, onRename, onMove }, selectionMenu);
   return (
     <>
@@ -92,11 +93,13 @@ export function DriveCard({
           <span className="drive-card__meta">
             <ActorAvatar size="xs" actor={a.createdBy} name={name} />
             <span className="drive-card__name">{name}</span>
-            <span className="drive-card__where">{channelName(a)}</span>
+            {!who && <span className="drive-card__where">{channelName(a)}</span>}
             <time className="drive-card__when tabular" dateTime={a.updatedAt}>
               {relativeTime(t, i18n.language, a.updatedAt)}
             </time>
           </span>
+          {/* A private file: who sees it, on a line of its own so it stays whole, in its where's place. */}
+          {who && <WhoSees who={who} title={a.title} className="drive-card__who" onShare={menu.share} />}
         </div>
         <Checkbox
           className="drive-check"
@@ -128,7 +131,34 @@ function useItemMenu(
         ...entries(a, { ...menuOptions(a, handlers), download: true }),
       ],
   );
-  return { props, dialog: entries.dialog };
+  return { props, dialog: entries.dialog, share: () => entries.share(a) };
+}
+
+/** Who sees a private file, after a lock (`whoSees`): a press opens Compartilhar, where that changes. */
+function WhoSees({
+  who,
+  title,
+  className,
+  onShare,
+}: {
+  who: string;
+  title: string;
+  className: string;
+  onShare: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      className={cx("drive-who ac-iconline", className)}
+      aria-haspopup="dialog"
+      title={t("share.title", { name: title })}
+      onClick={onShare}
+    >
+      <Icon name="lock" size={12} />
+      <span>{who}</span>
+    </button>
+  );
 }
 
 /** The item's handlers as the file menu takes them. */
@@ -159,6 +189,7 @@ export function DriveRow({
   const { t, i18n } = useTranslation();
   const authorName = useAuthorName();
   const name = authorName(a.createdBy);
+  const who = useWhoSees()(a);
   const when = relativeTime(t, i18n.language, a.updatedAt);
   const menu = useItemMenu(a, { onOpen, onDelete, onRename, onMove }, selectionMenu);
   return (
@@ -193,7 +224,7 @@ export function DriveRow({
               <span className="drive-row__subtext">
                 {t(`artifacts.kind.${a.kind}`)}
                 {a.version > 1 && !isLiveFileKind(a.kind) && ` · ${t("artifacts.version", { version: a.version })}`}
-                <span className="drive-row__mobile">{` · ${name} · ${when}`}</span>
+                <span className="drive-row__mobile">{` · ${who ?? name} · ${when}`}</span>
               </span>
             </span>
           </span>
@@ -202,7 +233,11 @@ export function DriveRow({
           <ActorAvatar size="xs" actor={a.createdBy} name={name} />
           <span>{name}</span>
         </span>
-        <span className="drive-row__where">{channelName(a)}</span>
+        {who ? (
+          <WhoSees who={who} title={a.title} className="drive-row__where" onShare={menu.share} />
+        ) : (
+          <span className="drive-row__where">{channelName(a)}</span>
+        )}
         <time className="drive-row__when tabular" dateTime={a.updatedAt}>
           {when}
         </time>

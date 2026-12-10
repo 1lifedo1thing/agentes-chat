@@ -15546,18 +15546,26 @@ export const en = {
     dmBetween: "Direct message between {{names}}",
     inDm: "Sent in a direct message",
     inThread: "In a thread of the conversation",
+    /** Who sees a private file, after a lock on its card and in its viewer (a press opens Share). Short: one line. */
     audience: {
-      workspace: "Everyone in the workspace can see it",
-      publicChannel: "Everyone in the workspace can see it: it's in the public channel #{{name}}",
-      privateChannel: "Only members of #{{name}} and administrators can see it",
-      dm: "Only you and {{name}} can see it: it came from a direct message",
-      dmGone: "Only the people in that conversation can see it: it came from a direct message",
-      /** For someone who isn't in the DM and got the file through Compartilhar (ADR 0157). */
-      dmBetween: "Only {{names}} can see it: it came from a direct message",
+      privateChannel: "Members of #{{name}}",
+      dm: "Only you and {{name}}",
+      /** A DM whose other side is gone. */
+      dmGone: "Only the people in that DM",
+      /**
+       * A DM's two sides, for someone it was shared with who isn't in it (ADR 0157); also the maker of a file of the Drive
+       * itself, for an administrator.
+       */
+      dmBetween: "Only {{names}}",
+      /** A file of the Drive itself that I made and shared with nobody. */
+      you: "Only you",
+      /** Shared with people or roles beyond where it lives (ADR 0157): how many. */
+      shared_one: "Shared with {{count}} more",
+      shared_other: "Shared with {{count}} more",
     },
     private: "Private",
-    privateHint:
-      "Only the people in the conversation, or who made the file, see these files. In a channel and in the Drive, administrators do too.",
+    /** Behind the ⓘ beside the Drive's Private section. */
+    privateHint: "Only the people in the conversation a file came from see it, until you share it.",
     downloadAs: "Download as",
     uploading_one: "Uploading {{count}} file",
     uploading_other: "Uploading {{count}} files",

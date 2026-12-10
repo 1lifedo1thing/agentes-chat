@@ -5,6 +5,7 @@ import {
   type LivePresent,
   useArtifact,
 } from "@agenteschat/client";
+import { whoSees } from "@agenteschat/client/lib/drive";
 import { Image } from "expo-image";
 import { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,7 +19,7 @@ import { useTilePicture } from "../files/source";
 import { PresentFaces } from "../live-files/shared/HereFaces";
 import { LiveCover } from "../live-files/shared/LiveCover";
 import { Face } from "../shared/Face";
-import { useOrgId, useWhen } from "../shared/hooks";
+import { useMeId, useOrgId, useWhen } from "../shared/hooks";
 import { MONO, useSurface } from "../shared/parts";
 import { type CardPreview, cardPreview, cardShape, kindKey } from "./logic";
 
@@ -44,8 +45,9 @@ export const driveRef = (a: Pick<Artifact, "id" | "kind" | "title" | "version">)
 /**
  * A Drive card: the real preview at the item's version (a document's first lines under its title, a table's first
  * rows, a diff's first changed lines, the picture itself, a PDF's first page, a file's type tile, a live file's grid,
- * first slide or canvas map) with the kind on a small chip, then the name and who made it, when, and the faces of who
- * is in a live file now (`present`, asked for the whole grid at once). A tap opens it as every file opens
+ * first slide or canvas map) with the kind on a small chip, then the name and who made it (who sees it, after a lock,
+ * for a private one: its maker's face still says who made it), when, and the faces of who is in a live file now
+ * (`present`, asked for the whole grid at once). A tap opens it as every file opens
  * (`openFile`): a picture or a video in the picture viewer, among the grid's (`siblings`, in the grid's order), a
  * live file on its own screen.
  */
@@ -70,6 +72,7 @@ export const DriveCard = memo(function DriveCard({
   const when = useWhen();
   const kind = kindKey(a);
   const author = dir.nameOf(a.createdBy);
+  const who = whoSees(t, a, dir.nameOf, useMeId() ?? "");
   const open = useOpenFile();
   return (
     // Opening it is navigation, as every file's: the card gives under the finger, no tap.
@@ -80,7 +83,7 @@ export const DriveCard = memo(function DriveCard({
       onPress={() => void open(driveRef(a), siblings)}
       {...(onLongPress ? { onLongPress: () => onLongPress(a, () => void open(driveRef(a), siblings)) } : {})}
       accessibilityRole="button"
-      accessibilityLabel={[a.title, t(`mobile.drive.kind.${kind}`), author, when.short(a.updatedAt)]
+      accessibilityLabel={[a.title, t(`mobile.drive.kind.${kind}`), author, who, when.short(a.updatedAt)]
         .filter(Boolean)
         .join(", ")}
       style={styles.card}
@@ -99,8 +102,11 @@ export const DriveCard = memo(function DriveCard({
       </Text>
       <View style={styles.by}>
         <Face who={a.createdBy} size={16} live={false} />
+        {who ? <Icon name="lock" size={12} color={c.faint} /> : null}
         <Text variant="footnote" tone="faint" numberOfLines={1} style={styles.grow}>
-          {author ? t("mobile.drive.by", { name: author, when: when.short(a.updatedAt) }) : when.short(a.updatedAt)}
+          {who || author
+            ? t("mobile.drive.by", { name: who ?? author, when: when.short(a.updatedAt) })
+            : when.short(a.updatedAt)}
         </Text>
         <PresentFaces present={present} ring={c.bg} />
       </View>

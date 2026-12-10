@@ -46,9 +46,21 @@ describe("the phone's Drive folders", () => {
     expect(screen).toContain("onLongPress={fileMenu}");
     const folders = read("src/features/drive/folders.tsx");
     expect(folders).toContain("onLongPress={() => onMenu(f)}");
-    for (const label of ["artifacts.openFile", "mobile.files.sendCopy", "drive.rename", "drive.moveToMenu"]) {
+    for (const label of [
+      "artifacts.openFile",
+      "share.button",
+      "mobile.files.sendCopy",
+      "drive.rename",
+      "drive.moveToMenu",
+    ]) {
       expect(folders).toContain(`label: t("${label}")`);
     }
+    // Compartilhar opens who sees it, as the web's right click does.
+    expect(folders).toContain('onPress: () => router.push({ pathname: "/file-share", params: { id: a.id } })');
+    // A private card says who sees it after a lock, its maker's face still beside it.
+    const card = read("src/features/drive/DriveCard.tsx");
+    expect(card).toContain('const who = whoSees(t, a, dir.nameOf, useMeId() ?? "");');
+    expect(card).toContain('{who ? <Icon name="lock" size={12} color={c.faint} /> : null}');
     expect(folders).toContain('label: t("artifacts.delete")');
     expect(folders).toContain('label: t("drive.openFolder")');
     expect(folders).toContain("folderAndInside(all, movingFolder)");

@@ -126,6 +126,47 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   margin-right: 6px;
   color: var(--faint);
 }
+/* Who sees a private file, after a lock: a button above the item's own (it opens Compartilhar). */
+.drive-who {
+  position: relative;
+  z-index: var(--z-lifted);
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+/* On a card it wraps whole, a long channel's name too; in the list it keeps its column's one line, as every place does. */
+.drive-who > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.drive-who.drive-row__where > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drive-who:hover {
+  color: var(--ink);
+}
+html:not([data-pointer]) .drive-who:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+/* On a card, its own line under who made it, where the meta's line would cut it. */
+.drive-who.drive-card__who {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--space-1);
+  font-size: 12.5px;
+  line-height: 18px;
+}
 .drive-card__when {
   margin-left: auto;
   flex: none;
@@ -286,12 +327,6 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
 .drive-row__more {
   position: relative;
   z-index: var(--z-lifted);
-}
-
-/* The Private group's note beside its title. */
-.drive-group__hint {
-  font-size: 12px;
-  color: var(--muted);
 }
 
 /* Drop anywhere on the page. */

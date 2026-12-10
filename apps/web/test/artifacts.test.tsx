@@ -916,14 +916,20 @@ describe("Drive", () => {
 
   test("a DM's file: in Privado, says only the two of us see it, and opens that DM (never a channel)", async () => {
     const { router } = await withDmFile();
-    // Its own section, last, apart from what the team sees.
-    const heads = Array.from(document.querySelectorAll(".drive-group__head .ac-grouphead__title")).map(
-      (h) => h.firstChild?.nextSibling?.textContent,
-    );
-    expect(heads.at(-1)).toBe("Privado");
+    // Its own section, last, apart from what the team sees, what it means behind its ⓘ.
+    const heads = Array.from(document.querySelectorAll(".drive-group__head .ac-grouphead__title"));
+    const last = heads.at(-1) as HTMLElement;
+    expect(last.querySelector(".ac-hintline > :first-child")?.textContent).toBe("Privado");
+    expect(within(last).getByRole("button", { name: "Sobre Privado" })).toBeTruthy();
     const privateSection = document.querySelectorAll(".drive-group")[heads.length - 1] as HTMLElement;
     expect(within(privateSection).getByRole("button", { name: "Rascunho da proposta" })).toBeTruthy();
     expect(within(privateSection).queryByRole("button", { name: "Manual do time" })).toBeNull();
+    // Who sees it, in its where's place: it opens Compartilhar.
+    await click(within(privateSection).getByRole("button", { name: "Só você e Atlas" }));
+    await settle(4);
+    expect(screen().getByRole("dialog", { name: "Compartilhar Rascunho da proposta" })).toBeTruthy();
+    await keyDown("Escape");
+    await settle(2);
 
     await click(card("Rascunho da proposta"));
     await settle(6);
