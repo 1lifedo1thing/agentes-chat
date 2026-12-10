@@ -697,13 +697,14 @@ html:not([data-pointer]) .wiki-minigraph:focus-visible {
   background: var(--bg);
 }
 /* One line, clipped: its links reach out by their plates (4) and their rings past those, so the clip keeps that much
-   room around them, its margin giving it back. */
+   room above, below and before them, its margin giving it back. Its end stays where it was: the page it ends on is
+   words, not a link, and what runs past is cut there as before. */
 .wiki-top .wiki-crumbs {
   flex: 1;
   min-width: 0;
   flex-wrap: nowrap;
-  margin: calc(-1 * var(--ring-room)) calc(-2 * var(--ring-room));
-  padding: var(--ring-room) calc(2 * var(--ring-room));
+  margin: calc(-1 * var(--ring-room)) 0 calc(-1 * var(--ring-room)) calc(-2 * var(--ring-room));
+  padding: var(--ring-room) 0 var(--ring-room) calc(2 * var(--ring-room));
   overflow: hidden;
   white-space: nowrap;
 }
