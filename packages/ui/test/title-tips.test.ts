@@ -286,6 +286,23 @@ describe("what carries a tip", () => {
     expect(await shows(cut(120))).toBeNull();
   });
 
+  test("a closed select's chosen value cut short is said whole, its name without the face beside it", async () => {
+    const select = (scroll: number, expanded = false) => {
+      const trigger = page(
+        `<button role="combobox" aria-expanded="${expanded}"><span class="ac-select__value"><span>` +
+          '<span class="ac-select__lead"><span class="ac-avatar">A</span></span>' +
+          '<span class="ac-select__text">Ada, a support agent with a very long name</span></span></span></button>',
+      );
+      const text = trigger.querySelector(".ac-select__text") as HTMLElement;
+      Object.defineProperty(text, "scrollWidth", { configurable: true, value: scroll });
+      Object.defineProperty(text, "clientWidth", { configurable: true, value: 120 });
+      return trigger;
+    };
+    expect(await shows(select(240))).toBe("Ada, a support agent with a very long name");
+    expect(await shows(select(120))).toBeNull();
+    expect(await shows(select(240, true))).toBeNull();
+  });
+
   test("a label's tip inside a titled row: the row's title stays closed in the browser meanwhile", async () => {
     const row = page(`<div title="Linha"><button aria-label="Fechar">${ICON}</button></div>`);
     const close = row.querySelector("button") as HTMLElement;

@@ -6725,7 +6725,7 @@ html:not([data-pointer]) .avatar-builder__swatch:focus-visible {
   font-variant-ligatures: none;
   font-size: 13px;
   line-height: 1.7;
-  resize: vertical;
+  resize: none;
   transition:
     box-shadow 0.18s var(--out),
     background-color 0.15s;
@@ -9759,12 +9759,7 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   box-shadow: var(--e2), var(--field-ring);
 }
 .newag__money-field .ac-input-affix__prefix {
-  padding: 0 4px 0 14px;
-  color: var(--muted);
-}
-.newag__money-field .ac-input-affix input {
-  padding-right: 14px;
-  color: var(--ink);
+  padding-inline-end: var(--space-1);
 }
 .newag__money-field .ac-input-affix input::placeholder {
   color: var(--muted);

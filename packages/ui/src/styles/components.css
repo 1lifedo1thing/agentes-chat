@@ -670,11 +670,14 @@ html:not([data-pointer]) .ac-link:focus-visible {
   font-weight: 600;
   color: var(--ink);
 }
+/* What sits beside the label (a link, a "resend") takes the label's size: it never outshouts the label it serves. */
 .ac-field__label-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-2);
+  font-size: 13px;
+  line-height: 18px;
 }
 .ac-field__example {
   font-size: 13px;
@@ -742,6 +745,10 @@ html:not([data-pointer]) .ac-link:focus-visible {
 .ac-input::placeholder {
   color: var(--faint);
 }
+/* A value longer than its one-line field ends in "…" at rest instead of a letter cut in half; focused, it scrolls. */
+:is(.ac-input, .ac-input-affix input, .ac-searchfield__input) {
+  text-overflow: ellipsis;
+}
 .ac-input:hover {
   border-color: var(--line-strong);
 }
@@ -783,11 +790,12 @@ html:not([data-pointer]) .ac-link:focus-visible {
   font-weight: 600;
   letter-spacing: 0.3em;
 }
+/* No grabber in the corner: a box that must hold more grows with its text (`autoGrow`), the rest scroll. */
 textarea.ac-input {
   height: auto;
   padding: 10px var(--control-px-md);
   line-height: 22px;
-  resize: vertical;
+  resize: none;
 }
 /* Grows with its text up to here, then scrolls inside: a long paste never pushes the field's buttons out of view. */
 textarea.ac-input--grow {
@@ -837,14 +845,17 @@ textarea.ac-input:not(:hover, :focus-visible) {
   border-color: var(--field-line);
   box-shadow: var(--e2), var(--field-ring);
 }
+/* The prefix starts where a plain field's words do, and runs into the value with no gap: "agentes.chat/acme" reads as
+   one address. */
 .ac-input-affix__prefix {
-  padding: 0 2px 0 var(--space-3);
+  padding-inline-start: var(--control-px-md);
   color: var(--ink-muted);
 }
 .ac-input-affix input {
   flex: 1;
   min-width: 0;
   height: 100%;
+  padding: 0;
   border: 0;
   outline: none;
   font: inherit;
@@ -853,6 +864,12 @@ textarea.ac-input:not(:hover, :focus-visible) {
 }
 .ac-input-affix input:first-child {
   padding-inline-start: var(--control-px-md);
+}
+.ac-input-affix input:last-child {
+  padding-inline-end: var(--control-px-md);
+}
+.ac-input-affix input:not(:last-child) {
+  padding-inline-end: var(--space-1);
 }
 .ac-input-affix input::placeholder {
   color: var(--faint);
@@ -2625,8 +2642,9 @@ html:not([data-pointer]) .ac-select__trigger:focus-visible,
 .ac-select__trigger:has(.ac-select__lead > .ac-avatar) {
   padding-inline-start: var(--space-2);
 }
+/* A placeholder in every field's one tone (`.ac-input::placeholder`): lighter than a value, never an off field's. */
 .ac-select__trigger[data-placeholder] .ac-select__value {
-  color: var(--ink-muted);
+  color: var(--faint);
 }
 .ac-select__chev {
   width: 16px;
@@ -2916,6 +2934,12 @@ html:not([data-pointer]) .ac-menu__item:focus-visible,
   font-weight: 400;
   color: var(--ink-muted);
   white-space: normal;
+}
+/* Every option of one list is one height: in a list where some say more under their name, one with nothing under it
+   takes their room, its name in the middle. A list of people keeps its one-line rows. */
+:is(.ac-menu--select, .ac-tz__list):has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark)))
+:is(.ac-menu__item, .ac-tz__option) {
+  min-height: calc(var(--menu-item-h) + 18px);
 }
 /*
  * OptionRow: a list with people or agents in it (a select's, a menu's, the mentions', search's, the palette's). The
@@ -5263,7 +5287,7 @@ html:not([data-pointer]) .ac-receipt__check:focus-visible {
   color: var(--ink-muted);
 }
 .ac-date__placeholder {
-  color: var(--ink-muted);
+  color: var(--faint);
 }
 .ac-date__foot {
   display: flex;
@@ -11416,6 +11440,9 @@ html:not([data-pointer]) .ac-grouphead__title > button:focus-visible {
   background: var(--field-bg);
   box-shadow: inset 0 0 0 1px var(--field-line);
   color: var(--ink);
+  /* The × (`.ac-searchfield__clear`): as far from the field's end as from its top and bottom. */
+  --clear-size: 22px;
+  --clear-in: calc((var(--tool-h, var(--control-h-md)) - var(--clear-size)) / 2);
   transition:
     background-color 0.15s var(--out),
     box-shadow 0.15s var(--out);
@@ -11472,6 +11499,10 @@ html:not([data-pointer]) .ac-grouphead__title > button:focus-visible {
   font-size: var(--control-fs-md);
   line-height: normal;
 }
+/* With the ×: the words end a step before its plate. */
+.ac-searchfield:has(> .ac-searchfield__clear) .ac-searchfield__input {
+  padding-inline-end: calc(var(--clear-in) + var(--clear-size) + var(--space-2));
+}
 .ac-searchfield--sm .ac-searchfield__input,
 .ac-toolbar .ac-searchfield__input {
   padding-left: 34px;
@@ -11523,22 +11554,27 @@ html:not([data-pointer]) .ac-grouphead__title > button:focus-visible {
     display: none;
   }
 }
-/* As far from the field's end as from its top and bottom, its corner the field's less that room. */
+/* Its corner the field's less its room. A finger's target past the drawn 22: the field's height, as wide. */
 .ac-searchfield__clear {
-  --in: calc((var(--tool-h, var(--control-h-md)) - 22px) / 2);
   position: absolute;
-  right: var(--in);
+  right: var(--clear-in);
   top: 50%;
   transform: translateY(-50%);
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: var(--clear-size);
+  height: var(--clear-size);
   border: 0;
-  border-radius: calc(var(--tool-r, var(--control-r-md)) - var(--in));
+  border-radius: calc(var(--tool-r, var(--control-r-md)) - var(--clear-in));
   background: var(--sunken);
   color: var(--ink2);
   cursor: pointer;
+}
+.ac-searchfield__clear::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--clear-in));
+  left: calc(-1 * var(--space-1));
 }
 .ac-searchfield__clear:hover {
   background: var(--plate);

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { Button } from "../src/components/Button";
+import { Kbd } from "../src/components/Kbd";
 import { FilterToggle, SearchField, Toolbar } from "../src/components/Toolbar";
 
 const meta = {
@@ -100,7 +101,7 @@ export const SearchFieldStates: Story = {
   render: () => (
     <div style={{ ...FIELD_BOX, display: "grid", gap: 12 }}>
       <SearchField aria-label="Empty" placeholder="Search" value="" onChange={fn()} />
-      <SearchField aria-label="With shortcut" placeholder="Search" value="" onChange={fn()} shortcut="/" />
+      <SearchField aria-label="With shortcut" placeholder="Search" value="" onChange={fn()} shortcut={<Kbd>/</Kbd>} />
       <SearchField
         aria-label="Filled"
         placeholder="Search"
