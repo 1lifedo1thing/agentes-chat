@@ -141,7 +141,7 @@ could not set one at all (nobody reads the agents' DM), so the nudge made it wai
 - **A helper's follow-up** (a run another agent handed work to, in an agents' DM) waits where the person behind the
   hand-off asked (`handedHome`), when the agent takes part there, so people see it and may cancel it; with nobody behind
   the hand-off it is refused and the helper answers now. It wakes the agent there once its run ended. Any other run
-  wakes where it answers now, moved there (`moveRun`) or not. `wakesLater` finds a run's pending returns wherever they
+  wakes where it answers now, moved there (`moveRun`) or not. `runReturns` finds a run's pending returns wherever they
   wait, by the workspace's pending `agent.follow_up` jobs. The DM nudge tells a helper facing a slow wait (a build, a
   deploy) to set one and answer with where things stand.
 - **A row goes to its run's reply only where the return is** (`orgReturns`): a helper's answer in the agents' DM is in no

@@ -39,6 +39,7 @@ import {
   RIGHT_HAND,
   removeChannelMember,
   runAuthority,
+  runReturns,
   STRETCH,
   STRETCH_JOB,
   STRETCH_REFUSAL,
@@ -48,7 +49,6 @@ import {
   taskManager,
   toolPolicy,
   wakeFollowUp,
-  wakesLater,
 } from "../src";
 import { advance, decideTurnEnd, RETURN_PAUSE_NUDGE, type TurnEnd, toolsNamed } from "../src/continuation";
 import { createLlmJudge, JudgeBudgetError, withJudgeFallback } from "../src/judge";
@@ -579,7 +579,7 @@ test("a run moved elsewhere after it set a follow-up still counts on it, and wak
   await moveRun({ db: f.db, pubsub: f.pubsub }, run, to);
   const [moved] = await f.db.select().from(schema.agentRuns).where(eq(schema.agentRuns.id, run.id));
   if (!moved) throw new Error("no run");
-  expect(await wakesLater(f.db, moved)).toBe(true);
+  expect((await runReturns(f.db, moved)).map((r) => r.id)).toEqual([line]);
   await f.db.update(schema.agentRuns).set({ status: "done" }).where(eq(schema.agentRuns.id, run.id));
   expect((await wakeFollowUp({ db: f.db, pubsub: f.pubsub }, f.org.id, line))?.channelId).toBe(dm.id);
 });

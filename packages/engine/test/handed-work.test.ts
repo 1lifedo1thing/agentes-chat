@@ -25,6 +25,7 @@ import {
   postWorkUpdate,
   recoverStaleRuns,
   replyPolicyFor,
+  runReturns,
   steerWork,
   type ToolContext,
   tellChannelLead,
@@ -32,7 +33,6 @@ import {
   WHY_GOING_ON,
   WHY_YOU_WERE_CALLED,
   wakeFollowUp,
-  wakesLater,
   workBrief,
   workEligible,
   workView,
@@ -389,7 +389,7 @@ describe("a helper waiting on something slow comes back where the person asked, 
     expect(line).toMatchObject({ channelId: f.general.id, threadId: null, authorAgentId: atlas.id });
     // People see it where they read, and the helper's promise is kept: no nudge to wait in its turn.
     expect((await pendingReturns(f.db, f.owner.id, f.org.id)).map((r) => r.messageId)).toEqual([line?.id ?? ""]);
-    expect(await wakesLater(f.db, await runOf(run.id))).toBe(true);
+    expect((await runReturns(f.db, await runOf(run.id))).map((r) => r.id)).toEqual([line?.id ?? ""]);
 
     // Its turn answered and ended. The answer is in the agents' DM, where the person can't go: their row leads nowhere
     // rather than there.

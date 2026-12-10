@@ -132,7 +132,7 @@ export const FOLLOW_THROUGH_NUDGE =
  * answer, and nothing wakes it there again.
  */
 export const FOLLOW_THROUGH_NUDGE_DM =
-  "You ended saying you would do more, and nothing brings you back to it: your answer goes back as it is. Do it now with your tools, then answer with what came of it. If it has to wait (a build, a deploy, a job still running), don't wait for it in this turn: set a follow_up to come back to it, then answer with where it stands and when you'll be back. If a part needs another agent, hand it on with tell_agent: what comes of it goes back with your answer.";
+  "You ended saying you would do more, and nothing brings you back to it: your answer goes back as it is. Do it now with your tools, then answer with what came of it. If it has to wait (a build, a deploy, a job still running), don't wait for it in this turn: set a follow_up to come back to it, then answer with where it stands. If a part needs another agent, hand it on with tell_agent: what comes of it goes back with your answer.";
 
 /**
  * What a mission's run reads, once, when it ended waiting on a person without a card: asked in a card, the thread
