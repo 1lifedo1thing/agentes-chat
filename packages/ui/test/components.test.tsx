@@ -55,6 +55,9 @@ describe("Button", () => {
         <Button variant="link" className="ac-link--danger" disabled>
           Remover a chave de um nome bem comprido
         </Button>
+        <Button variant="link" wrap>
+          Membros de #vendas-e-marketing-da-america-latina
+        </Button>
       </>,
     );
     const edit = getByRole("button", { name: "Editar" });
@@ -63,6 +66,8 @@ describe("Button", () => {
     const remove = getByRole("button", { name: /^Remover/ }) as HTMLButtonElement;
     expect(remove.className).toBe("ac-link ac-link--action ac-link--danger");
     expect(remove.disabled).toBe(true);
+    // A name of any length wraps within its line, never past it.
+    expect(getByRole("button", { name: /^Membros/ }).className).toBe("ac-link ac-link--action ac-link--wrap");
   });
 
   test("its words are one label a narrow place can cut, its icon and keys beside it; an element child stays as written", () => {

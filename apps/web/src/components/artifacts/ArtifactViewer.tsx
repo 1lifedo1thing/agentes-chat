@@ -448,6 +448,7 @@ export function ArtifactViewer({
                   {" · "}
                   <Button
                     variant="link"
+                    wrap
                     className="ac-link--muted"
                     aria-haspopup="dialog"
                     onClick={() => fileEntries.share(a)}
@@ -525,7 +526,7 @@ function FileSender({ name, where, onWhere }: { name: string; where: string | nu
       values={{ name: keepWhole(name), where }}
       components={{
         // The kit's link in a sentence, in the line's own ink.
-        where: <Button variant="link" className="ac-link--muted" onClick={onWhere} />,
+        where: <Button variant="link" wrap className="ac-link--muted" onClick={onWhere} />,
       }}
     />
   );

@@ -218,6 +218,21 @@ export const WrapsAnUnbreakableName: Story = {
     children: "Open #customer-escalations-latin-america-and-the-caribbean",
   },
 };
+/** A quiet link in a line of words, a name someone set as its words: it wraps by words within the line's width. */
+export const LinkWrapsAName: Story = {
+  name: "Link wraps a name",
+  render: (args) => (
+    <p style={{ width: 240, margin: 0 }}>
+      Ada · 2 h · <Button {...args} />
+    </p>
+  ),
+  args: {
+    variant: "link",
+    wrap: true,
+    className: "ac-link--muted",
+    children: "Members of #customer-escalations-latin-america-and-the-caribbean",
+  },
+};
 export const SwapLabels: Story = {
   name: "Swap label",
   render: () => (

@@ -121,6 +121,22 @@ export const PrivateFilesList: StoryObj = {
   tags: ["long-text"],
 };
 
+/** A private file in the viewer: where it was sent and who sees it, both a long channel's name, wrap in its head. */
+export const PrivateFileViewer: StoryObj = {
+  ...screen(drive, {
+    ...privateFiles,
+    play: async () => {
+      await privateFiles.play();
+      await press("Quarter budget");
+      const viewer = await dialogOpen();
+      await waitFor(() => expect(viewer.querySelector(".artifact-sheet__byline .ac-link--wrap")).not.toBeNull(), {
+        timeout: 5000,
+      });
+    },
+  }),
+  tags: ["long-text"],
+};
+
 /** A search that finds nothing. */
 export const NoResults: StoryObj = screen(drive, {
   play: async () => {

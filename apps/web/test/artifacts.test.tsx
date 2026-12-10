@@ -954,6 +954,38 @@ describe("Drive", () => {
     expect(team.querySelector(".drive-row__mobile")?.textContent).toContain("Walter");
   });
 
+  test("a private channel's file in the viewer: where it came from and who sees it are links that wrap, who sees it shares", async () => {
+    const state = seedState();
+    // Short: a name long enough to wrap the head at 320 wraps the Drive's 138px cards behind the viewer to 3+ lines
+    // too. The story PrivateFileViewer shows a long one.
+    const name = "diretoria";
+    state.channels.push({
+      id: "c-long",
+      name,
+      topic: "",
+      visibility: "private",
+      isMember: true,
+      createdAt: new Date().toISOString(),
+    });
+    const api = createFakeApi(state);
+    await api.artifacts.create(ORG_ID, {
+      title: "Orçamento do trimestre",
+      channelId: "c-long",
+      content: { kind: "table", columns: ["Item", "Valor"], rows: [["Caixa", "1"]] },
+    });
+    await goDrive({ api });
+    await click(card("Orçamento do trimestre"));
+    await settle(6);
+    const panel = screen().getByRole("dialog", { name: "Orçamento do trimestre" });
+    // A long name wraps within the head, never past the dialog's edge (the kit's `wrap` link).
+    const where = within(panel).getByRole("button", { name: `#${name}` });
+    const who = within(panel).getByRole("button", { name: `Membros de #${name}` });
+    for (const link of [where, who]) expect(link.classList).toContain("ac-link--wrap");
+    await click(who);
+    await settle(4);
+    expect(screen().getByRole("dialog", { name: "Compartilhar Orçamento do trimestre" })).toBeTruthy();
+  });
+
   test("a shared link opens the viewer directly", async () => {
     const first = await goDrive();
     const table = (await first.api.artifacts.list(ORG_ID)).find((a) => a.kind === "table") as Artifact;

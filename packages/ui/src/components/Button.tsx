@@ -47,7 +47,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean;
   /**
    * The label wraps inside the button instead of running out of it: it carries a name someone set, of any length (an
-   * agent's, a channel's), as the phone's `Button` does.
+   * agent's, a channel's), as the phone's `Button` does. A link's wraps by words within its line's width.
    */
   wrap?: boolean;
   children?: ReactNode;
@@ -101,7 +101,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     place && !tint && !onlyIcon && (asked === "default" || asked === "ghost" || asked === "danger") ? "quiet" : asked;
   const classes =
     variant === "link"
-      ? cx("ac-link", "ac-link--action", loading && "ac-link--loading", className)
+      ? cx("ac-link", "ac-link--action", wrap && "ac-link--wrap", loading && "ac-link--loading", className)
       : cx(
           "ac-btn",
           variant !== "default" && `ac-btn--${variant}`,

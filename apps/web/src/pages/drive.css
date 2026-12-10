@@ -127,21 +127,12 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   color: var(--faint);
 }
 /*
- * Who sees a private file, after a lock: the kit's quiet link, above the item's own button (it opens Compartilhar).
- * Meaning wraps whole, as a row's title does: a card gives it a line of its own, the list its Where column. The lock
- * stays on the first line's capitals (`.ac-iconline`, from the top).
+ * Who sees a private file, after a lock: the kit's quiet link that wraps (`wrap`), above the item's own button (it
+ * opens Compartilhar). A card gives it a line of its own, the list its Where column. The lock stays on the first
+ * line's capitals (`.ac-iconline`).
  */
 .drive-who {
   z-index: var(--z-lifted);
-  align-items: flex-start;
-  min-width: 0;
-  max-width: 100%;
-  text-align: left;
-}
-.drive-who > span {
-  min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 /* On a card, a line of its own under who made it, where the meta's line would cut it. */
 .drive-who.drive-card__who {
