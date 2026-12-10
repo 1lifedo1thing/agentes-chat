@@ -12370,7 +12370,6 @@
     "tab": "Cuentas de IA",
     "usageTab": "Uso",
     "accounts": "Cuentas",
-    "accountsHint": "Cada plan y clave de API con que pueden pensar los agentes, sin importar quién lo conectó.",
     "apiKey": "Clave de API",
     "of": "de {{name}}",
     "moreSpeed": "Velocidad y ventana de contexto",

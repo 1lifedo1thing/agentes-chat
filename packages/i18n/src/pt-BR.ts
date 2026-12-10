@@ -12663,7 +12663,6 @@ export const ptBR = {
     tab: "Contas de IA",
     usageTab: "Uso",
     accounts: "Contas",
-    accountsHint: "Todos os planos e chaves de API com que os agentes podem pensar, de quem quer que tenha conectado.",
     apiKey: "Chave de API",
     of: "de {{name}}",
     moreSpeed: "Velocidade e janela de contexto",

@@ -12030,7 +12030,6 @@
     "tab": "AI-accounts",
     "usageTab": "Gebruik",
     "accounts": "Accounts",
-    "accountsHint": "Elk abonnement en elke API-sleutel waarmee de agents kunnen denken, wie het ook heeft gekoppeld.",
     "apiKey": "API-sleutel",
     "of": "van {{name}}",
     "moreSpeed": "Snelheid en contextvenster",

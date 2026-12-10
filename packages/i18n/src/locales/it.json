@@ -12448,7 +12448,6 @@
     "tab": "Account IA",
     "usageTab": "Utilizzo",
     "accounts": "Account",
-    "accountsHint": "Ogni piano e chiave API con cui gli agenti possono pensare, chiunque l'abbia collegato.",
     "apiKey": "Chiave API",
     "of": "di {{name}}",
     "moreSpeed": "Velocità e finestra di contesto",

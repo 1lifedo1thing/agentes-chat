@@ -11491,7 +11491,6 @@
     "tab": "AI 계정",
     "usageTab": "사용량",
     "accounts": "계정",
-    "accountsHint": "누가 연결했든 에이전트가 생각하는 데 쓸 수 있는 모든 플랜과 API 키.",
     "apiKey": "API 키",
     "of": "{{name}} 님의",
     "moreSpeed": "속도와 컨텍스트 창",

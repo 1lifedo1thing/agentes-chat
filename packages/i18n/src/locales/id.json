@@ -11553,7 +11553,6 @@
     "tab": "Akun AI",
     "usageTab": "Penggunaan",
     "accounts": "Akun",
-    "accountsHint": "Setiap paket dan kunci API yang bisa dipakai agen untuk berpikir, siapa pun yang menghubungkannya.",
     "apiKey": "Kunci API",
     "of": "milik {{name}}",
     "moreSpeed": "Kecepatan dan jendela konteks",

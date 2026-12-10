@@ -53,6 +53,7 @@ import {
   DialogBody,
   DialogFooter,
   Field,
+  GroupHeading,
   Icon,
   InfoHint,
   Input,
@@ -289,7 +290,7 @@ function Settings({
         <>
           <UsageTabsSection person={person} />
           {opens("billing") && (
-            <SettingsPart id="billing" here={current === "billing"}>
+            <SettingsPart here={current === "billing"}>
               <BillingSection />
             </SettingsPart>
           )}
@@ -388,13 +389,11 @@ function Settings({
 }
 
 /**
- * A section that stands on another one's page under its own heading: Plan and billing on AI and usage. Opened by its
- * own address (`here`), the page opens at it.
+ * A section that stands on another one's page: Plan and billing on AI and usage, a card with its own title (a second
+ * page title there read as two pages in one). Opened by its own address (`here`), the page opens at it.
  */
-function SettingsPart({ id, here, children }: { id: "billing"; here: boolean; children: ReactNode }) {
-  const { t } = useTranslation();
-  const { org } = useOrg();
-  const part = useRef<HTMLElement>(null);
+function SettingsPart({ here, children }: { here: boolean; children: ReactNode }) {
+  const part = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!here) return;
     // After the router has put the page's scroll where it keeps it.
@@ -402,15 +401,9 @@ function SettingsPart({ id, here, children }: { id: "billing"; here: boolean; ch
     return () => cancelAnimationFrame(frame);
   }, [here]);
   return (
-    <section ref={part} className="settings__section" aria-labelledby={`settings-part-${id}`}>
-      <PageHeader
-        level={2}
-        titleId={`settings-part-${id}`}
-        title={t(settingsSectionNameKey(org, id))}
-        meta={t(settingsSectionTextKey(org, id))}
-      />
+    <div ref={part} className="settings__section">
       {children}
-    </section>
+    </div>
   );
 }
 
@@ -421,8 +414,14 @@ function SettingsPart({ id, here, children }: { id: "billing"; here: boolean; ch
 function BillingSection() {
   const { t } = useTranslation();
   const { org } = useOrg();
+  const title = t(settingsSectionNameKey(org, "billing"));
   return (
-    <Card aria-label={t("settings.section.billing")}>
+    <Card aria-labelledby="settings-part-billing">
+      <CardHeader
+        id="settings-part-billing"
+        title={title}
+        hint={{ name: t("common.about", { label: title }), text: t(settingsSectionTextKey(org, "billing")) }}
+      />
       <BillingMeters />
       <div className="ac-acts">
         <BillingLinkButton orgId={org.id} from="settings" variant="primary" icon="external">
@@ -784,20 +783,23 @@ function KeysGroup() {
   if (live.length === 0) return null;
   const label = t("aiHub.choice.groups.keys");
   return (
-    <section className="aa-keys" aria-label={label}>
-      <div className="aa-group__head">
-        <p className="aa-group__label">
+    <section aria-label={label}>
+      <GroupHeading
+        level={3}
+        title={
           <span className="ac-hintline">
             {label}
             <InfoHint name={t("common.about", { label })}>{t("settings.keysSubtitle")}</InfoHint>
           </span>
-        </p>
-        {!hold && (
-          <Button size="sm" variant="ghost" icon="plus" onClick={() => setDialog({ type: "add" })}>
-            {t("settings.addKey")}
-          </Button>
-        )}
-      </div>
+        }
+        aside={
+          !hold && (
+            <Button variant="link" onClick={() => setDialog({ type: "add" })}>
+              {t("settings.addKey")}
+            </Button>
+          )
+        }
+      />
       {platform.data && <p className="small muted">{t("settings.platformAvailable")}</p>}
       {hold && <SettingNote icon="alert">{t("connectAi.key.closed")}</SettingNote>}
       {live.length > 0 && (

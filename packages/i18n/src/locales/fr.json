@@ -12423,7 +12423,6 @@
     "tab": "Comptes IA",
     "usageTab": "Utilisation",
     "accounts": "Comptes",
-    "accountsHint": "Chaque forfait et clé d'API avec lesquels les agents peuvent penser, quel que soit qui l'a connecté.",
     "apiKey": "Clé d'API",
     "of": "de {{name}}",
     "moreSpeed": "Vitesse et fenêtre de contexte",

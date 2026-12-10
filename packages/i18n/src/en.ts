@@ -12839,7 +12839,6 @@ export const en = {
     tab: "AI accounts",
     usageTab: "Usage",
     accounts: "Accounts",
-    accountsHint: "Every plan and API key the agents can think with, whoever connected it.",
     apiKey: "API key",
     of: "{{name}}'s",
     moreSpeed: "Speed and context window",

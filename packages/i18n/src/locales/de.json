@@ -11989,7 +11989,6 @@
     "tab": "KI-Konten",
     "usageTab": "Nutzung",
     "accounts": "Konten",
-    "accountsHint": "Jedes Abo und jeder API-Schlüssel, mit dem die Agenten denken können, egal wer es verbunden hat.",
     "apiKey": "API-Schlüssel",
     "of": "von {{name}}",
     "moreSpeed": "Geschwindigkeit und Kontextfenster",

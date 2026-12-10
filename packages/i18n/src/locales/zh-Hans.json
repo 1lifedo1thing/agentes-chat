@@ -11540,7 +11540,6 @@
     "tab": "AI 账号",
     "usageTab": "用量",
     "accounts": "账号",
-    "accountsHint": "智能体可以用来思考的所有套餐和 API 密钥，无论是谁连接的。",
     "apiKey": "API 密钥",
     "of": "{{name}} 的",
     "moreSpeed": "速度和上下文窗口",

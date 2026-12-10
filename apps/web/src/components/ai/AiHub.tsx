@@ -63,12 +63,12 @@ import {
   agentGradient,
   Button,
   Card,
-  CardHeader,
   Checkbox,
   Dialog,
   DialogFooter,
   DialogSearchList,
   EmptyState,
+  GroupHeading,
   Icon,
   InfoHint,
   List,
@@ -95,6 +95,7 @@ import { ErrorState, LoadingList } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
 import { PlanModels } from "@/components/PlanModels";
 import { AgentShares, HandoffNudge, KindShares, RemoveGrokLogins } from "@/components/PlanUsage";
+import { SettingsHeadActions } from "@/components/SettingsHead";
 import { colorOf } from "@/components/Sky";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
@@ -263,7 +264,7 @@ export function AiAccountsTab({ keys }: { keys?: ReactNode }) {
   const grokLogins = removableLogins(ai.data?.accounts ?? [], "grok");
   const shown = blocks.find((b) => b.some((l) => l.id === open));
   const connect = connectAi && mayConnect && !hold && (
-    <Button size="sm" icon="plus" onClick={() => addAccount()}>
+    <Button variant="primary" icon="plus" onClick={() => addAccount()}>
       {t("aiHub.choice.add")}
     </Button>
   );
@@ -341,32 +342,26 @@ export function AiAccountsTab({ keys }: { keys?: ReactNode }) {
     { key: "yours", blocks: blocks.filter((b) => lead(b).mine), own: own.filter((u) => u.mine) },
     { key: "others", blocks: blocks.filter((b) => !lead(b).mine), own: own.filter((u) => !u.mine) },
   ] as const;
+  // The accounts' lists stand on the page as People's do, their actions on the page's header: no card around lists
+  // that have a box of their own.
   return (
-    <Card aria-labelledby="sec-ai-accounts">
-      <CardHeader
-        id="sec-ai-accounts"
-        title={t("aiHub.accounts")}
-        hint={{ name: t("common.about", { label: t("aiHub.accounts") }), text: t("aiHub.accountsHint") }}
-        action={
-          !nothing && (
-            <span className="aa-acts">
-              {hub.order.length > 0 && (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  icon="sortAsc"
-                  title={t("aiHub.order.tip")}
-                  aria-haspopup="dialog"
-                  onClick={() => setOrdering(true)}
-                >
-                  {t("aiHub.order.title")}
-                </Button>
-              )}
-              {connect}
-            </span>
-          )
-        }
-      />
+    <section className="ac-groups" aria-label={t("aiHub.accounts")}>
+      {!nothing && (
+        <SettingsHeadActions>
+          {hub.order.length > 0 && (
+            <Button
+              variant="ghost"
+              icon="sortAsc"
+              title={t("aiHub.order.tip")}
+              aria-haspopup="dialog"
+              onClick={() => setOrdering(true)}
+            >
+              {t("aiHub.order.title")}
+            </Button>
+          )}
+          {connect}
+        </SettingsHeadActions>
+      )}
       {hold && <PlanHold hold={hold} />}
       {nothing && !hold && (
         <EmptyState
@@ -388,8 +383,8 @@ export function AiAccountsTab({ keys }: { keys?: ReactNode }) {
       {groups.map(
         (group) =>
           group.blocks.length + group.own.length > 0 && (
-            <section key={group.key} className="aa-group" aria-label={t(`aiHub.choice.groups.${group.key}`)}>
-              <p className="aa-group__label">{t(`aiHub.choice.groups.${group.key}`)}</p>
+            <section key={group.key} aria-label={t(`aiHub.choice.groups.${group.key}`)}>
+              <GroupHeading level={3} title={t(`aiHub.choice.groups.${group.key}`)} />
               <List className="plan-rows aa-list">
                 {group.blocks.map(row)}
                 {group.own.map(ownRow)}
@@ -406,7 +401,7 @@ export function AiAccountsTab({ keys }: { keys?: ReactNode }) {
         <OwnSignInDialog used={ownShown} money={planUsage.data?.money ?? false} onClose={() => setOwnOpen(null)} />
       )}
       {ordering && <OrderDialog hub={hub} onClose={() => setOrdering(false)} />}
-    </Card>
+    </section>
   );
 }
 

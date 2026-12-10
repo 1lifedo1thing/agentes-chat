@@ -11497,7 +11497,6 @@
     "tab": "AIアカウント",
     "usageTab": "使用量",
     "accounts": "アカウント",
-    "accountsHint": "誰が接続したかに関わらず、エージェントが考えるのに使えるすべてのプランとAPIキー。",
     "apiKey": "APIキー",
     "of": "{{name}}さんの",
     "moreSpeed": "速度とコンテキストウィンドウ",

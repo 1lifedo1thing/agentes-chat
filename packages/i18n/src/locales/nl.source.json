@@ -29183,9 +29183,6 @@
   "aiHub.accounts": {
     "value": "Accounts"
   },
-  "aiHub.accountsHint": {
-    "value": "Every plan and API key the agents can think with, whoever connected it."
-  },
   "aiHub.apiKey": {
     "value": "API key"
   },
