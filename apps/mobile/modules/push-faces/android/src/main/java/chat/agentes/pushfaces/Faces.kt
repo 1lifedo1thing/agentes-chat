@@ -44,8 +44,8 @@ internal object Faces {
     return BitmapFactory.decodeFile(file.path)?.let { squared(it) }
   }
 
-  private fun fetched(address: String): Bitmap? =
-    runCatching {
+  private fun fetched(address: String): Bitmap? {
+    return runCatching {
       val connection = URL(address).openConnection() as HttpURLConnection
       try {
         connection.connectTimeout = TIMEOUT_MS
@@ -67,6 +67,7 @@ internal object Faces {
         connection.disconnect()
       }
     }.getOrNull()
+  }
 
   /** The middle square, `PX` a side. */
   private fun squared(source: Bitmap): Bitmap {

@@ -18,7 +18,8 @@ android {
 }
 
 dependencies {
-  implementation project(':expo-notifications')
+  // As Expo's own modules take one another: its project when built from source, its prebuilt library otherwise.
+  implementation expoModule.getExpoDependency("expo-notifications")
   implementation 'androidx.core:core:1.17.0'
   implementation 'com.google.firebase:firebase-messaging:25.0.1'
 }

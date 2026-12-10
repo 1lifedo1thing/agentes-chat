@@ -45,8 +45,8 @@ internal object Conversations {
   }
 
   /** Their conversation's shortcut, published (or refreshed) before the notification that names it. */
-  private fun publish(context: Context, from: Sender, face: Bitmap): Boolean =
-    runCatching {
+  private fun publish(context: Context, from: Sender, face: Bitmap): Boolean {
+    return runCatching {
       val open = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return false
       val icon = IconCompat.createWithBitmap(face)
       val person =
@@ -63,4 +63,5 @@ internal object Conversations {
       ShortcutManagerCompat.pushDynamicShortcut(context, shortcut)
       true
     }.getOrDefault(false)
+  }
 }
