@@ -2712,7 +2712,9 @@
     /**
      * A ghost at an end of a row of actions (`.ac-acts`) reaches out by its plate, so its icon or words sit on the
      * row's padding line: its plate, shown on hover, still stands `EDGE_MIN` from the sides of the row or card around
-     * it. A padding thinner than the plate and those 8 puts the plate on the edge.
+     * it. A padding thinner than the plate and those 8 puts the plate on the edge. Where something hovers (a pointer's
+     * widths): a phone's touch shows no plate. Not a glyph (a close's ×): its box reaches out by its air too, on
+     * purpose, its ink on the padding line (`closebtn`).
      */
     ghostedge(out) {
       // The nearest box whose sides show: a ground, a shadow's hairline or a side border (a named row's own edges are
@@ -2736,7 +2738,8 @@
         }
         return null;
       };
-      for (const el of document.querySelectorAll(".ac-acts > :is(.ac-btn--ghost, .ac-btn--glyph)")) {
+      if (innerWidth < 640) return;
+      for (const el of document.querySelectorAll(".ac-acts > .ac-btn--ghost:not(.ac-btn--glyph)")) {
         if (!seen(el)) continue;
         const row = sidesOf(el);
         if (!row || !seen(row.box)) continue;

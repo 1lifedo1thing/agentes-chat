@@ -228,13 +228,15 @@ describe("geometry check", () => {
     expect(check).toContain(
       "const here = (r: string) => (width >= 640 ? !PHONE_ONLY.includes(r) : !DESKTOP_ONLY.includes(r));",
     );
-    expect(DESKTOP_ONLY).toEqual(["floating", "toolorder"]);
+    expect(DESKTOP_ONLY).toEqual(["floating", "toolorder", "ghostedge"]);
     expect(PHONE_ONLY).toEqual(["loneprimary", "noticeact"]);
     for (const rule of [...DESKTOP_ONLY, ...PHONE_ONLY]) expect(SELF_TESTED).toContain(rule);
     // The rules themselves say nothing at a desktop's width, so a screen never fails them there.
     const rules = readFileSync(join(import.meta.dir, "rules.js"), "utf8");
     for (const rule of PHONE_ONLY)
       expect(rules).toMatch(new RegExp(`${rule}\\(out\\) \\{\\s*if \\(innerWidth >= 640\\) return;`));
+    // A ghost's plate shows only under a pointer: its rule says nothing at a phone's width.
+    expect(rules).toMatch(/ghostedge\(out\) \{[\s\S]*?if \(innerWidth < 640\) return;/);
   });
 
   test("the self-test opens a card, a popover, a dialog and a list over each other: each must be the topmost", () => {
