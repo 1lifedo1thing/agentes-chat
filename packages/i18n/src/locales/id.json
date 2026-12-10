@@ -7608,7 +7608,7 @@
       "role": {
         "name": "Peran",
         "title": "Apa perannya?",
-        "lead": "Pilih titik awal: sisanya kami isi."
+        "lead": "Pilih titik awal. Sisanya kami isi."
       },
       "identity": {
         "name": "Identitas",

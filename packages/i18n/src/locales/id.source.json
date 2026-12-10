@@ -19457,7 +19457,7 @@
     "value": "What role will it have?"
   },
   "newAgent.steps.role.lead": {
-    "value": "Pick a starting point: we fill in the rest."
+    "value": "Pick a starting point. We fill in the rest."
   },
   "newAgent.steps.identity.name": {
     "value": "Identity"

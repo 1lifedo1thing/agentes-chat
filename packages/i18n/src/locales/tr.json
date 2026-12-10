@@ -7850,7 +7850,7 @@
       "role": {
         "name": "Rol",
         "title": "Hangi rolü üstlenecek?",
-        "lead": "Bir başlangıç noktası seçin: gerisini biz doldururuz."
+        "lead": "Bir başlangıç noktası seçin. Gerisini biz doldururuz."
       },
       "identity": {
         "name": "Kimlik",

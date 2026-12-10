@@ -8132,7 +8132,7 @@
       "role": {
         "name": "Rol",
         "title": "¿Qué rol tendrá?",
-        "lead": "Elige un punto de partida: nosotros completamos el resto."
+        "lead": "Elige un punto de partida. Nosotros completamos el resto."
       },
       "identity": {
         "name": "Identidad",

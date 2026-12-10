@@ -8186,7 +8186,7 @@
       "role": {
         "name": "Rôle",
         "title": "Quel rôle aura-t-il ?",
-        "lead": "Choisissez un point de départ : nous remplissons le reste."
+        "lead": "Choisissez un point de départ. Nous remplissons le reste."
       },
       "identity": {
         "name": "Identité",

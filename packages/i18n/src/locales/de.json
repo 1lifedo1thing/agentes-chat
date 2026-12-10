@@ -7895,7 +7895,7 @@
       "role": {
         "name": "Rolle",
         "title": "Welche Rolle bekommt er?",
-        "lead": "Wähle einen Ausgangspunkt: Den Rest füllen wir aus."
+        "lead": "Wähle einen Ausgangspunkt. Den Rest füllen wir aus."
       },
       "identity": {
         "name": "Identität",
