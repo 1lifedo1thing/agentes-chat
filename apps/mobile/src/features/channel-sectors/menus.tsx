@@ -1,6 +1,13 @@
-import { useChannels, useDuplicateChannel, useMuteChannel } from "@agenteschat/client";
+import {
+  useChannels,
+  useDuplicateChannel,
+  useMarkChannelRead,
+  useMarkChannelUnread,
+  useMuteChannel,
+} from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { managesChannel } from "@agenteschat/client/lib/permissions";
+import { othersWroteLast } from "@agenteschat/client/lib/unread";
 import { modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,16 +34,24 @@ const MUTE_IN_MENU = Platform.OS === "android";
 
 /** One of a row's long press actions: the app's sheet shows `icon`, iOS's own menu the SF Symbol `symbol`. */
 export interface RowAction {
-  key: "pin" | "mute" | "move" | "duplicate";
-  icon: "star" | "mute" | "list" | "copy";
-  symbol: "star" | "star.slash" | "speaker.slash" | "folder" | "plus.square.on.square";
+  key: "read" | "pin" | "mute" | "move" | "duplicate";
+  icon: "check" | "circle" | "star" | "mute" | "list" | "copy";
+  symbol:
+    | "checkmark.message"
+    | "message.badge"
+    | "star"
+    | "star.slash"
+    | "speaker.slash"
+    | "folder"
+    | "plus.square.on.square";
   label: string;
   run: () => void;
 }
 
 /**
  * The long press of a conversation on the home (its row, or its face on the strip of Favoritos), as a short sheet:
- * "Adicionar aos favoritos" or "Tirar dos favoritos" (a channel, an agent's or a person's DM), on Android a channel's
+ * "Marcar como lida" while unread, "Marcar como não lida" once read when someone else wrote last, as the web's right
+ * click; "Adicionar aos favoritos" or "Tirar dos favoritos" (a channel, an agent's or a person's DM), on Android a channel's
  * "Mute" or "Unmute" (`MUTE_IN_MENU`), a channel's "Mover para a seção", the person's own sections (ADR 0260), and
  * "Duplicar canal" for who manages it. The same actions fill iOS's own menu under the conversation's preview.
  */
@@ -54,6 +69,8 @@ export function useRowMenus() {
   const toast = useToast();
   const duplicate = useDuplicateChannel(orgId);
   const { mutate: muteChannel } = useMuteChannel(orgId);
+  const { mutate: markRead } = useMarkChannelRead(orgId);
+  const { mutate: markUnread } = useMarkChannelUnread(orgId);
   // What a row pins or takes off (a channel, an agent's or a person's DM); null for one that has no pin, or a channel
   // not in the list.
   const pinOf = (r: ConversationRow) => {
@@ -71,7 +88,31 @@ export function useRowMenus() {
     if (!pin) return [];
     const pinned = pins.isPinned(pin.kind, pin.id);
     const muted = r.kind === "channel" && r.muted === true;
+    const last = r.last && { authorType: r.last.author?.type ?? "", authorId: r.last.author?.id ?? null };
+    const read: RowAction[] =
+      r.unread > 0
+        ? [
+            {
+              key: "read",
+              icon: "check",
+              symbol: "checkmark.message",
+              label: t("contextMenu.markRead"),
+              run: () => markRead(r.channelId),
+            },
+          ]
+        : !muted && othersWroteLast(last, meId)
+          ? [
+              {
+                key: "read",
+                icon: "circle",
+                symbol: "message.badge",
+                label: t("contextMenu.markUnread"),
+                run: () => markUnread(r.channelId),
+              },
+            ]
+          : [];
     return [
+      ...read,
       {
         key: "pin",
         icon: "star",

@@ -3,7 +3,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { keys } from "../src/api/keys";
 import { applyUnreadEvent, readConversationListsNow, UNREAD_REFRESH_MS, UNREAD_SPREAD_MS } from "../src/api/queries";
 import type { ActivityLine, Channel, DirectMessage, ThreadInfo } from "../src/api/types";
-import { looksUnread, titledWithUnread, unreadTotal } from "../src/lib/unread";
+import { looksUnread, othersWroteLast, titledWithUnread, unreadTotal } from "../src/lib/unread";
 
 const channel = (id: string, extra: Partial<Channel> = {}) =>
   ({ id, name: id, isMember: true, unreadCount: 0, mentionCount: 0, muted: false, ...extra }) as Channel;
@@ -13,6 +13,18 @@ const dm = (channelId: string, unread: number) =>
     unread,
     with: { type: "agent", id: `a-${channelId}`, name: "Atlas", handle: "atlas" },
   }) as DirectMessage;
+
+describe("Marcar como não lida", () => {
+  test("has something to mark when the newest message is someone else's, as the server or its author says", () => {
+    expect(othersWroteLast({ authorType: "agent", authorId: "a-1" }, "u-me")).toBe(true);
+    expect(othersWroteLast({ authorType: "person", authorId: "u-ada" }, "u-me")).toBe(true);
+    expect(othersWroteLast({ authorType: "person", authorId: "u-me" }, "u-me")).toBe(false);
+    // A DM's line says whose it is (`mine`), over its author.
+    expect(othersWroteLast({ authorType: "person", mine: true }, "u-me")).toBe(false);
+    expect(othersWroteLast({ authorType: "person", authorId: "u-me", mine: false }, "u-me")).toBe(true);
+    expect(othersWroteLast(null, "u-me")).toBe(false);
+  });
+});
 
 describe("what looks unread", () => {
   test("something new I haven't muted, in a channel I'm in", () => {
