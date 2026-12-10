@@ -897,20 +897,29 @@ function readersSeeSql(channelId: string) {
 }
 
 /**
- * Whether everyone who reads `channelId` sees this file (`readersSeeSql`), now and later: never the Drive (null) or a
- * public channel, which whoever joins the workspace later reads too.
+ * Whether everyone who reads `channelId` sees this file (`readersSeeSql`), now and later: one the whole workspace sees
+ * (shared with everyone, or in a public channel) wherever that is, any other never in the Drive (null) or a public
+ * channel, which whoever joins the workspace later reads too.
  */
 async function readersSee(db: Database, artifactId: string, channelId: string | null) {
-  if (!channelId) return false;
+  const everyone = sql`(${artifactCol("share")} = 'everyone' or exists (select 1 from ${channels} oc
+    where oc.id = ${artifactCol("channel_id")} and oc.kind = 'channel' and oc.visibility = 'public'))`;
   const [row] = await db
     .select({ id: artifacts.id })
     .from(artifacts)
     .where(
       and(
         eq(artifacts.id, artifactId),
-        readersSeeSql(channelId),
-        sql`not exists (select 1 from ${channels} pc where pc.id = ${channelId}::uuid and pc.kind = 'channel'
-          and pc.visibility = 'public')`,
+        channelId
+          ? or(
+              everyone,
+              and(
+                readersSeeSql(channelId),
+                sql`not exists (select 1 from ${channels} pc where pc.id = ${channelId}::uuid and pc.kind = 'channel'
+                  and pc.visibility = 'public')`,
+              ),
+            )
+          : everyone,
       ),
     );
   return row !== undefined;
@@ -1053,6 +1062,20 @@ async function personEdits(
   // Administrators always edit (`sharedByRole` counts them).
   return sharedByRole(db, userId, orgId, a.editorRoleIds);
 }
+
+/** Whether a person changes who sees a file (`setFileSharing`, `setFileAccess`): they read it where it lives and edit it. */
+async function changesSharing(db: Database, userId: string, orgId: string, a: Readable & Pick<ArtifactRow, EditsBy>) {
+  return (await readsItThere(db, userId, orgId, a)) && (await personEdits(db, userId, orgId, a));
+}
+
+/**
+ * The way out an agent offers for a file its person sees that not everyone where it works sees. Sharing it here only
+ * when that person may (`changesSharing`): one who sees it because it was shared with them can't.
+ */
+const wayOut = (name: string, theyShare: boolean) =>
+  theyShare
+    ? `${name} opens it in the Drive's private section and shares it with the people here (Share, "Compartilhar"), or asks you in your DM with them`
+    : `${name} asks you in your DM with them, or asks whoever shared it with them to share it with the people here too`;
 
 /** Of these files, the ones whose sharing shows them to this person (`fileSharedSql`), deleted ones included. */
 async function sharedWith(db: Database, userId: string, ids: string[]) {
@@ -1338,7 +1361,7 @@ async function agentRefusal(
         : `it is shared with ${name}, and not everyone who reads here sees it`;
     const out = closed
       ? `whoever shares it gives you access (Share, "Compartilhar", the Agents row)`
-      : `${name} opens it in the Drive's private section and shares it with the people here (Share, "Compartilhar"), or asks you in your DM with them`;
+      : wayOut(name, await changesSharing(db, person, orgId, a));
     return new ForbiddenError(
       `You can't ${bringing ? "bring this file here" : "open this file here"}: ${why}. The id is right, the file is there. Say so in one sentence, without its name or contents, with the way out: ${out}.`,
     );
@@ -2671,16 +2694,18 @@ export async function nothingListed(
   const place = (await placeFile(db, actor, orgId, { title: "file" })).channelId;
   const seen = await Promise.all(theirs.map((f) => readersSee(db, f.id, place)));
   const open = theirs.filter((_, i) => seen[i]);
-  const hidden = theirs.length - open.length;
+  const hidden = theirs.filter((_, i) => !seen[i]).map((f) => f.id);
   const name = await makerName(db, orgId, "person", person);
   const names = await artifactOrigins(db, orgId, open);
+  const rows = hidden.length > 0 ? await db.select().from(artifacts).where(inArray(artifacts.id, hidden)) : [];
+  const theyShare = (await Promise.all(rows.map((a) => changesSharing(db, person, orgId, a)))).every(Boolean);
   return [
     none,
     open.length > 0
       ? `${name} sees these elsewhere, and so does everyone here: read_artifact and share_artifact take them.\n${open.map((f) => `${f.id} "${f.title}" (${f.kind}) — from: ${names.origin(f)}`).join("\n")}`
       : "",
-    hidden > 0
-      ? `${hidden === 1 ? "A file that matches is" : `${hidden} files that match are`} in ${name}'s private conversations, which not everyone here reads. Say so in one sentence, without names, with the way out: ${name} opens it in the Drive's private section and shares it with the people here (Share, "Compartilhar"), or asks you in your DM with them.`
+    hidden.length > 0
+      ? `${hidden.length === 1 ? "A file that matches is" : `${hidden.length} files that match are`} private: ${name} sees ${hidden.length === 1 ? "it" : "them"}, not everyone here does. Say so in one sentence, without names, with the way out: ${wayOut(name, theyShare)}.`
       : "",
   ]
     .filter(Boolean)
@@ -3156,7 +3181,7 @@ export async function setFileSharing(
     throw new ValidationError("Everyone in the workspace sees this file already", "artifact.sharing_open");
   }
   // Someone who only views it (ADR 0202) may not widen it through this older route either.
-  if (!(await readsItThere(db, userId, orgId, a)) || !(await personEdits(db, userId, orgId, a))) {
+  if (!(await changesSharing(db, userId, orgId, a))) {
     throw new ForbiddenError(
       a.channelId
         ? "Only who is in the conversation the file is in changes who sees it"
@@ -3223,7 +3248,7 @@ export async function setFileAccess(
   const { db } = deps;
   const a = await readable(deps, { type: "person", userId }, orgId, artifactId);
   if (!a.inDrive) throw new ValidationError(`a ${a.kind} lives in its conversation`, "artifact.not_in_drive");
-  if (!(await readsItThere(db, userId, orgId, a)) || !(await personEdits(db, userId, orgId, a))) {
+  if (!(await changesSharing(db, userId, orgId, a))) {
     throw new ForbiddenError(
       a.channelId
         ? "Only who edits the file in its conversation changes who sees and edits it"
