@@ -98,7 +98,7 @@ export async function createAgentRuns(
 export interface StartRunOptions {
   /**
    * A person's new message in the channel (the router picked the agent): it also joins the agent's
-   * run that answers in the channel itself (ADR 0029), so two people calling one agent get one answer.
+   * run that answers in the channel itself (ADR 0029) when that run serves the same person (`mayJoin`).
    * Routines, agents' messages and consultations keep one run per message.
    */
   joinChannelRun?: boolean;

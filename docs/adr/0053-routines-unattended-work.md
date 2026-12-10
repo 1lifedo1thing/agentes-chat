@@ -406,7 +406,7 @@ read, which joined anything.
 2. **Nothing crosses it.** A message, a result or a question joins, steers into or is answered by a running run only
    when both principals are read and the same (`samePrincipal`), on every path: `mayJoin` (so `startOrJoinRun`, the
    agents' DM, `ask_agent` and `tell_agent`, consult replies with `joinChannelRun`, handed-on inboxes, parked wakes,
-   held stretches, Continuar and no-AI retries), the message insert's own steering (`joinableRuns` in `messages.ts`:
+   held stretches and no-AI retries), the message insert's own steering (`joinableRuns` in `messages.ts`:
    a person's or an app's message reaches only runs serving it, so a live delivery, "Parar e mandar" and the triage
    only ever see those), a mission's or an issue's notice into the run at work in its thread (`enqueueRunJob`), and
    `steer_work`. Anything else starts a run of its own: the agent works on both at once, each with its own
