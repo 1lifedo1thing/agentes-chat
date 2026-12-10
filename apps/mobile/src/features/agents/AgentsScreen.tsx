@@ -418,7 +418,7 @@ function AgentsList() {
       {picked ? <AgentsBulkStrip picked={agents.filter((a) => picked.has(a.id))} groups={groups.data ?? []} /> : null}
       {showsManager && !picked ? (
         <LandRow land={load.landing}>
-          <ManagerRow working={working.length} onPress={() => router.push("/task-manager")} />
+          <ManagerRow working={working.length} waiting={waiting.length} onPress={() => router.push("/task-manager")} />
         </LandRow>
       ) : null}
       {/* Equipe's org chart and channels (ADR 0148). A personal workspace (ADR 0159) keeps it as the last row of You ›
@@ -514,14 +514,20 @@ function AgentsList() {
 }
 
 /**
- * The task manager's row, fixed under the title: its tile, its name and how much is in progress ("1 trabalhando"), a
- * chevron since it opens a screen. What waits on you is the "Esperando você" section right under it, counted there.
- * The row highlights as the system's lists do.
+ * The task manager's row, fixed under the title: its tile, its name and how the team stands now ("1 trabalhando ·
+ * 1 espera você"), a chevron since it opens a screen. The row highlights as the system's lists do.
  */
-function ManagerRow({ working, onPress }: { working: number; onPress: () => void }) {
+function ManagerRow({ working, waiting, onPress }: { working: number; waiting: number; onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
-  const line = working > 0 ? t("taskManager.working", { count: working }) : t("mobile.agents.managerQuiet");
+  // Its tasks as a whole, what waits on you among them: "Nothing in progress" beside work that waits on you misread.
+  const line =
+    [
+      working > 0 ? t("taskManager.working", { count: working }) : null,
+      waiting > 0 ? t("taskManager.waiting", { count: waiting }) : null,
+    ]
+      .filter(Boolean)
+      .join(" · ") || t("mobile.agents.managerQuiet");
   return (
     <ListRow
       onPress={onPress}
@@ -530,7 +536,7 @@ function ManagerRow({ working, onPress }: { working: number; onPress: () => void
       leading={<Tile icon="list" size={LIST_AVATAR} />}
       title={t("mobile.taskManager.title")}
       sub={
-        <Text variant="small" style={[LIST_PREVIEW, { color: c.muted }]} numberOfLines={1}>
+        <Text variant="small" style={[LIST_PREVIEW, { color: waiting > 0 ? c.amber : c.muted }]} numberOfLines={1}>
           {line}
         </Text>
       }
