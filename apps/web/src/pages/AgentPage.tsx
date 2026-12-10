@@ -840,7 +840,8 @@ function AgentProfile({
               label={t("agentPage.tabsLabel", g)}
               value={view}
               onValueChange={(next) => goTo(next)}
-              items={RIGHT_HAND_TABS.map((id) => ({ value: id, label: tabLabel(id) }))}
+              items={RIGHT_HAND_TABS.map(tabItem)}
+              more={{ label: t("agentPage.tabs.more"), items: [], badge: moreBadge }}
             >
               {null}
             </Tabs>

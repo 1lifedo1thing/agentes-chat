@@ -90,7 +90,7 @@ export const SettingsBudget: StoryObj = screen(page("?tab=settings&sec=budget"))
 export const SettingsOwner: StoryObj = screen(page("?tab=settings&sec=owner"));
 export const SettingsAudience: StoryObj = screen(page("?tab=settings&sec=audience"));
 export const SettingsEditors: StoryObj = screen(page("?tab=settings&sec=editors"));
-/** A section far along the strip: in its middle, the strip fading on both sides. */
+/** A section far along the strip: the page opens at its card, the tab bar held on top. */
 export const SettingsChannels: StoryObj = {
   ...screen(page("?tab=settings&sec=channels")),
   tags: ["long-text", "narrow"],
@@ -98,7 +98,7 @@ export const SettingsChannels: StoryObj = {
 
 /** The workspace's own right hand has its own, shorter set of tabs. */
 export const RightHand: StoryObj = screen(page("", LODI_ID), { state: (state) => withRightHand(state) });
-/** Its last tab chosen: a strip with no More slides it into view, whole, fading on the side with more. */
+/** Its last tab chosen: on a narrow phone the tabs that don't fit go into More, the chosen one stays whole. */
 export const RightHandMemory: StoryObj = {
   ...screen(page("?tab=memory", LODI_ID), { state: (state) => withRightHand(state) }),
   tags: ["narrow"],

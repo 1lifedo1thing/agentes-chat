@@ -57,10 +57,11 @@ export function Tabs<V extends string>({
   const button = useRef<HTMLButtonElement>(null);
   const extra = more?.items.find((i) => i.value === value);
   const strip = extra ? [...items, extra] : items;
-  useScrollEdges(list, [strip.length], "x");
+  const [over, setOver] = useState<V[]>([]);
+  // A tab going into More leaves the row without resizing anything the fades watch: measured again then.
+  useScrollEdges(list, [strip.length, over], "x");
   // The chosen tab in the middle of a strip that slides, clear of its fades, also when a link chose it.
   useCentreCurrent(list, value, '[aria-selected="true"]');
-  const [over, setOver] = useState<V[]>([]);
   const inMenu = (v: V) => v !== value && over.includes(v);
   const held = [...strip.filter((i) => inMenu(i.value)), ...(more?.items.filter((i) => i.value !== value) ?? [])];
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
@@ -95,8 +96,18 @@ export function Tabs<V extends string>({
       const room = el.clientWidth - (parseFloat(s.paddingLeft) || 0) - (parseFloat(s.paddingRight) || 0);
       // Not laid out (a test's DOM): every tab stays in the strip.
       if (!(room > 0)) return;
+      // The first tab shown after those in the menu gives up its start padding (its label on the content's edge).
+      // Every tab but the first is measured with it, as wide as its end padding: measured without, the tab that room
+      // lets back in would push it out again, without end.
+      const widths = strip.map((_, i) => {
+        const tab = refs.current[i];
+        if (!tab) return 0;
+        const pad = getComputedStyle(tab);
+        const lost = i > 0 ? (parseFloat(pad.paddingInlineEnd) || 0) - (parseFloat(pad.paddingInlineStart) || 0) : 0;
+        return tab.getBoundingClientRect().width + lost;
+      });
       const next = tabsOver(
-        strip.map((_, i) => refs.current[i]?.getBoundingClientRect().width ?? 0),
+        widths,
         room,
         parseFloat(s.columnGap) || 0,
         button.current?.getBoundingClientRect().width ?? 0,

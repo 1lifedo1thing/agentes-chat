@@ -407,6 +407,117 @@ describe("Tabs", () => {
     }
   });
 
+  test("with More, the chosen tab giving up its start padding once those before it went into the menu changes nothing", () => {
+    // As the stylesheet does: the first tab, and the first one shown after it when it is in the menu, have no start
+    // padding (12 otherwise). Tabs are 76 of words and 12 of end padding, More 60, the strip 240: b chosen and More
+    // need 160 with b's padding, so a goes into the menu, and b would then leave room for a (88) to come back.
+    const start = (el: Element) => {
+      const first = el.parentElement?.firstElementChild;
+      const firstShown = first?.hasAttribute("data-over") && !el.hasAttribute("data-over");
+      return el === first || firstShown ? 0 : 12;
+    };
+    const native = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function () {
+      const width =
+        this.getAttribute("role") === "tab" ? 88 + start(this) : this.textContent?.startsWith("Mais") ? 60 : 240;
+      return { left: 0, right: width, width } as DOMRect;
+    };
+    const css = globalThis.getComputedStyle;
+    globalThis.getComputedStyle = ((el: Element, pseudo?: string | null) =>
+      el.getAttribute("role") === "tab"
+        ? ({ paddingInlineStart: `${start(el)}px`, paddingInlineEnd: "12px" } as CSSStyleDeclaration)
+        : css(el, pseudo)) as typeof getComputedStyle;
+    const room = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth");
+    Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 240 });
+    try {
+      render(
+        <Tabs
+          value="b"
+          onValueChange={() => {}}
+          label="Faixa"
+          items={["a", "b", "c", "d"].map((v) => ({ value: v, label: v }))}
+          more={{ label: "Mais", items: [] }}
+        >
+          {null}
+        </Tabs>,
+      );
+      expect(
+        body()
+          .getAllByRole("tab")
+          .filter((t) => !t.hasAttribute("data-over"))
+          .map((t) => t.textContent),
+      ).toEqual(["b"]);
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = native;
+      globalThis.getComputedStyle = css;
+      if (room) Object.defineProperty(HTMLElement.prototype, "clientWidth", room);
+    }
+  });
+
+  test("with More, tabs that widen with no render (the web font arriving) send one into it, and no end fade stays", () => {
+    // A 300px strip whose row is its tabs still in it, More 60 once it holds one, and a ResizeObserver the test calls
+    // as the browser does when the tabs resize.
+    let wide = 70;
+    const native = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function () {
+      const width = this.getAttribute("role") === "tab" ? wide : this.textContent?.startsWith("Mais") ? 60 : 300;
+      return { left: 0, right: width, width } as DOMRect;
+    };
+    const callbacks: (() => void)[] = [];
+    const observer = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(callback: () => void) {
+        callbacks.push(callback);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      render(
+        <Tabs
+          value="d"
+          onValueChange={() => {}}
+          label="Faixa"
+          items={["a", "b", "c", "d"].map((v) => ({ value: v, label: v }))}
+          more={{ label: "Mais", items: [] }}
+        >
+          {null}
+        </Tabs>,
+      );
+      const list = body().getByRole("tablist", { name: "Faixa" });
+      Object.defineProperty(list, "clientWidth", { value: 300, configurable: true });
+      Object.defineProperty(list, "scrollWidth", {
+        configurable: true,
+        get: () =>
+          [...list.children]
+            .filter((c) => !c.hasAttribute("data-over"))
+            .reduce((sum, c) => sum + c.getBoundingClientRect().width, 0),
+      });
+      // At its start: the tests' DOM keeps the centring's scroll to before it, which a browser clamps.
+      Object.defineProperty(list, "scrollLeft", { configurable: true, get: () => 0, set: () => {} });
+      const resize = () =>
+        act(() => {
+          for (const callback of [...callbacks]) callback();
+        });
+      resize();
+      expect(list.dataset.fadeEnd).toBe("false");
+      // 320px of tabs: the strip overflows until c goes into More, and nothing resizes when it does.
+      wide = 80;
+      resize();
+      expect(
+        body()
+          .getAllByRole("tab")
+          .filter((t) => !t.hasAttribute("data-over"))
+          .map((t) => t.textContent),
+      ).toEqual(["a", "b", "d"]);
+      expect(list.dataset.fadeEnd).toBe("false");
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = native;
+      globalThis.ResizeObserver = observer;
+    }
+  });
+
   test("a strip wider than its box marks the side with more to see, as it slides", () => {
     render(
       <Tabs
