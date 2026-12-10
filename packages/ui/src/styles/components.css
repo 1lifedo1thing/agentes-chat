@@ -5471,12 +5471,18 @@ html:not([data-pointer]) .ac-token__remove:focus-visible {
   border-color: var(--danger);
 }
 /* What makes it invalid may be anywhere in it (a typo at an address's end): it shows whole, over more lines if it must,
-   never cut. One line keeps the pill: half its height is its full round. */
+   never cut. One line keeps the pill, 28 tall (its 18 line and ✕, 4 above and below, its border): half its height is
+   its full round. */
 .ac-token[data-state="invalid"]:not(.ac-token--sm) {
   height: auto;
   min-height: 28px;
   padding-block: var(--space-1);
+  line-height: 18px;
   border-radius: 14px;
+}
+.ac-token[data-state="invalid"]:not(.ac-token--sm) .ac-token__remove {
+  width: 18px;
+  height: 18px;
 }
 .ac-token[data-state="invalid"]:not(.ac-token--sm) .ac-token__label {
   white-space: normal;
