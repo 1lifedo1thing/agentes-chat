@@ -3591,10 +3591,11 @@ html:not([data-pointer]) .ac-tab:focus-visible {
 /*
  * A press outside or Esc on a dialog holding unsaved writing: one line in its footer's place asks before anything is
  * lost, the way back first. The footer goes while it asks, so its buttons never peek out over the question, and the
- * body keeps its last lines above it. As tall as a footer, so the dialog keeps its size.
+ * body keeps its last lines above it. Its line stands as far under the body as over its words.
  */
 .ac-discard {
   flex: none;
+  margin-top: calc(var(--dialog-part-end) - var(--dialog-ring));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
