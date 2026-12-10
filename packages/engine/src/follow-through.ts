@@ -273,7 +273,8 @@ export interface RunReturn {
 
 /**
  * The returns this run set that are still to come, wherever they wait: a wait, or a pause the turn's end cancels
- * (`returnIsPause`).
+ * (`returnIsPause`). Found by their queued wakes, as the bar's (`orgReturns`): by the agent alone, the read would be
+ * all it wrote this month.
  */
 export async function runReturns(
   db: Executor,
@@ -288,6 +289,7 @@ export async function runReturns(
     .from(messages)
     .where(
       and(
+        sql`${messages.id} in ${queuedWakes(run.orgId)}`,
         eq(messages.orgId, run.orgId),
         eq(messages.authorAgentId, run.agentId),
         gte(messages.createdAt, run.createdAt),
@@ -751,6 +753,11 @@ export async function pendingReturns(
     .sort((a, b) => a.at.localeCompare(b.at) || a.messageId.localeCompare(b.messageId));
 }
 
+/** The lines whose wake is still queued, by the outbox's index of pending jobs (a few rows): the returns to come. */
+const queuedWakes = (orgId: string) =>
+  sql`(select (o.payload->>'messageId')::uuid from ${outbox} o
+    where o.org_id = ${orgId}::uuid and o.kind = ${FOLLOW_UP_JOB} and o.status = 'pending')`;
+
 /**
  * The workspace's returns still to come, before anything about who asks: one statement, from the outbox's pending
  * wakes to their lines by id (a return is a line still pending whose wake will come), kept a moment for every member
@@ -764,8 +771,7 @@ const orgReturns = (db: Executor, orgId: string) =>
         from ${messages} m
         join ${channels} c on c.id = m.channel_id and c.org_id = m.org_id and c.archived_at is null
         left join ${agentRuns} rr on rr.id = (m.meta->'notice'->'refs'->>'runId')::uuid
-        where m.id in (select (o.payload->>'messageId')::uuid from ${outbox} o
-            where o.org_id = ${orgId}::uuid and o.kind = ${FOLLOW_UP_JOB} and o.status = 'pending')
+        where m.id in ${queuedWakes(orgId)}
           and m.created_at > ${new Date(Date.now() - RETURN_LIVES_MS).toISOString()}::timestamptz
           and m.org_id = ${orgId}::uuid and m.deleted_at is null and m.author_agent_id is not null
           and m.meta->'notice'->>'kind' = 'follow_up' and m.meta->'notice'->'refs'->>'state' = 'pending'
