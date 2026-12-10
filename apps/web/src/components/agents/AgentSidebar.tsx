@@ -24,7 +24,7 @@ import { computerName, WORKSPACE_COMPUTER_KIND } from "@agenteschat/client/lib/c
 import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
 import { formatPercent, formatUsd, relativeTime } from "@agenteschat/client/lib/format";
 import { usageShown } from "@agenteschat/client/lib/plan-usage";
-import { agentFaceWord, isOutOfOffice } from "@agenteschat/client/lib/presence";
+import { agentFaceWord, agentStatusShort, isOutOfOffice } from "@agenteschat/client/lib/presence";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { siteHost } from "@agenteschat/client/lib/secret-requests";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
@@ -39,6 +39,7 @@ import { useAgentComputer } from "@/components/computer/facts";
 import { useOpenComputer } from "@/components/computer/open";
 import { OpensAgent } from "@/components/OpensAgent";
 import { useOrg } from "@/components/org-context";
+import { StatusLine } from "@/components/Presence";
 import { RightHandMineRow, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
 import { RecentFiles, SideSection as Section, SideHead, useRecentFiles } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
@@ -46,7 +47,7 @@ import { AgentCover, ComputerSky, colorOf } from "@/components/Sky";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useEscClose } from "@/hooks/useEscClose";
 import { useNow } from "@/hooks/useNow";
-import { useAgentPresence } from "@/hooks/usePresence";
+import { agentLine, useAgentPresence } from "@/hooks/usePresence";
 import { useWindowActive } from "@/hooks/useWindowActive";
 import { isOneColour } from "@/lib/one-colour";
 import { useToast } from "@/lib/toast";
@@ -113,17 +114,20 @@ export function AgentSidebar({
 
 /**
  * Who the agent is, at the column's top, as its page's head says it in small: its sky, its face on the sky's foot (its
- * aura while it works, else its badge), its name and its role under it. A press on the face opens its page beside the
+ * aura while it works, else its badge), its name and one line under it. A press on the face opens its page beside the
  * conversation.
  */
 function AgentHead({ agent }: { agent: Agent }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const shown = useAgentPresence(agent.id);
   const busy = useStreams((s) => agentStateIn(s, agent.id) !== "idle");
   const working = busy || shown?.presence === "working";
   const face = useRef<HTMLSpanElement>(null);
   // The right hand's one role name, as the sidebar and its DM's header say it.
   const role = isRightHand(agent) ? t("rightHand.labelCapitalized") : agent.role || `@${agent.handle}`;
+  // Under the name, as in the members column: its own line (a status, a wait on its plan) cut to one, whole on hover,
+  // else its role.
+  const line = shown?.line ? agentStatusShort(t, shown.line, i18n.language) : null;
   return (
     <header className="dm-side__head">
       <div className="agp-cover dm-side__sky">
@@ -143,9 +147,12 @@ function AgentHead({ agent }: { agent: Agent }) {
             />
           </OpensAgent>
         </span>
-        <div className="dm-side__ident">
+        <div
+          className="dm-side__ident"
+          title={line ? agentLine(t, shown?.line ?? null, i18n.language)?.text : undefined}
+        >
           <h3 className="dm-side__name">{agent.name}</h3>
-          <p className="dm-side__role">{role}</p>
+          {line ? <StatusLine {...line} className="dm-side__role" /> : <p className="dm-side__role">{role}</p>}
         </div>
       </div>
     </header>

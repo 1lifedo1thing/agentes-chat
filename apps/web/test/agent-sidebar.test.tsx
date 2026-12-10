@@ -264,6 +264,27 @@ describe("what the viewer sees", () => {
     expect(aside.querySelector(".side-sec .side-sec__title")?.textContent).toBe("Computador");
   });
 
+  test("its own line takes the role's place under its name, as in the members column: a wait on its plan, its pause first", async () => {
+    widthIs(DM_SIDE_WIDE_QUERY);
+    const state = seedState();
+    state.agentStatuses = [
+      {
+        agentId: ADA_ID,
+        presence: "online",
+        status: { by: "auto", text: null, kind: "waiting_plan", subject: null, emoji: null, until: null },
+        activeAt: null,
+      },
+    ];
+    await openDm({ state });
+    const head = (side() as HTMLElement).querySelector(".dm-side__head") as HTMLElement;
+    const line = head.querySelector(".dm-side__role") as HTMLElement;
+    expect(line.classList.contains("status-line")).toBe(true);
+    expect(line.querySelector(".status-line__icon")).toBeTruthy();
+    expect(line.textContent).toBe("Esperando o plano");
+    expect(head.textContent).toBe("AdaEsperando o plano");
+    expect(head.querySelector(".dm-side__ident")?.getAttribute("title")).toBe("Esperando o plano");
+  });
+
   test("whoever may watch: the picture, Assistir and Assumir o controle as its frame's edge, nothing said at rest", async () => {
     widthIs(DM_SIDE_WIDE_QUERY);
     const { calls } = await openDm();
