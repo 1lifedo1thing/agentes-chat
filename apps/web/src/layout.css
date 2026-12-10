@@ -4711,6 +4711,10 @@ html:not([data-pointer]) .settings__link:focus-visible {
   border-radius: var(--radius-agent);
   box-shadow: inset 0 0 0 1px var(--line2);
 }
+/* Controls of its own: the kit's room for them, so the chosen swatch's ring stays inside the popover's edge. */
+.settings-accent__pop {
+  --menu-pad: var(--space-2);
+}
 .settings-accent {
   display: flex;
   flex-direction: column;

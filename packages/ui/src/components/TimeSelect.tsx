@@ -89,7 +89,8 @@ export function TimeSelect({ value, onChange, step = 15, id, disabled, className
     el?.querySelector(`[data-index="${i}"]`)?.scrollIntoView?.({ block });
   }, []);
   // The list mounts a render after `open` (its portal): its ref brings the value, or what is typed, to its middle as it
-  // comes in and again as typing moves it. The keys and the pointer move by the nearest edge.
+  // comes in and again as typing moves it. The keys move it by the nearest edge, the pointer never: a row half in view
+  // under it would snap the list away.
   const listRef = useCallback(
     (el: HTMLDivElement | null) => {
       list.current = el;
@@ -97,9 +98,6 @@ export function TimeSelect({ value, onChange, step = 15, id, disabled, className
     },
     [scrollTo, anchorIndex],
   );
-  useEffect(() => {
-    if (open && active >= 0) scrollTo(list.current, active, "nearest");
-  }, [open, active, scrollTo]);
 
   const commit = (next: string | null) => {
     if (next && next !== value) onChange(next);
@@ -112,9 +110,10 @@ export function TimeSelect({ value, onChange, step = 15, id, disabled, className
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const from = active >= 0 ? active : anchorIndex;
-      const next = open ? from + (e.key === "ArrowDown" ? 1 : -1) : from;
+      const next = Math.min(options.length - 1, Math.max(0, open ? from + (e.key === "ArrowDown" ? 1 : -1) : from));
       setOpen(true);
-      setActive(Math.min(options.length - 1, Math.max(0, next)));
+      setActive(next);
+      if (open) scrollTo(list.current, next, "nearest");
     } else if (e.key === "Enter") {
       e.preventDefault();
       commit(open && active >= 0 ? (options[active] ?? null) : normalizeTime(draft));

@@ -12697,14 +12697,11 @@ html:not([data-pointer]) .ac-optrow[data-state="checked"]:focus-visible {
 .ac-optrow__title .ac-icon {
   color: var(--muted);
 }
+/* Set apart by its size and tone alone: a "·" would start its line when it goes under the title. */
 .ac-optrow__tag {
   font-size: 12px;
   font-weight: 600;
   color: var(--faint);
-}
-.ac-optrow__tag::before {
-  content: "·";
-  margin-right: 8px;
 }
 .ac-optrow__desc {
   display: block;

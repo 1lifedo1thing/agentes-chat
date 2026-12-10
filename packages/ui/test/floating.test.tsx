@@ -374,7 +374,7 @@ describe("TimeSelect", () => {
     expect(timeOptions(15)).toHaveLength(96);
   });
 
-  test("opens on its value, marked and in the list's middle; typing moves both to what is typed", async () => {
+  test("opens on its value, marked and in the list's middle; typing moves both, the keys scroll, the pointer never", async () => {
     // A list that scrolls (happy-dom lays nothing out): every scroll asked of a row, by which row and how.
     const proto = HTMLElement.prototype;
     const was = {
@@ -398,6 +398,15 @@ describe("TimeSelect", () => {
       await act(async () => fireEvent.change(box, { target: { value: "14" } }));
       expect([...marked()].map((o) => o.textContent)).toEqual(["14:00"]);
       expect(scrolled.at(-1)).toEqual(["14:00", "center"]);
+      // A row half in view under the pointer takes the plate and leaves the list where it is.
+      const asked = scrolled.length;
+      const row = [...document.querySelectorAll('[role="option"]')].find((o) => o.textContent === "14:15");
+      await act(async () => fireEvent.pointerMove(row as Element));
+      expect([...marked()].map((o) => o.textContent)).toEqual(["14:15"]);
+      expect(scrolled).toHaveLength(asked);
+      await act(async () => fireEvent.keyDown(box, { key: "ArrowDown" }));
+      expect([...marked()].map((o) => o.textContent)).toEqual(["14:30"]);
+      expect(scrolled.at(-1)).toEqual(["14:30", "nearest"]);
     } finally {
       for (const k of ["scrollHeight", "clientHeight"] as const) {
         const d = was[k];
