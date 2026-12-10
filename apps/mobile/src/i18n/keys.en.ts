@@ -64,7 +64,7 @@ export const mobileEn = {
       menuCloud: "Cloud",
       menuTitle: "Where is your workspace?",
       menuCloudRow: "agentes.chat Cloud",
-      menuOwn: "My server…",
+      menuOwn: "My server",
       menuOwnSub: "Type its address",
       menuGet: "Get your own server",
       menuGetSub: "On your computer or on a server",

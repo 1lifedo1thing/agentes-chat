@@ -69,7 +69,7 @@ export const mobilePtBR = {
       menuCloud: "Cloud",
       menuTitle: "Onde fica o seu workspace?",
       menuCloudRow: "agentes.chat Cloud",
-      menuOwn: "Meu servidor…",
+      menuOwn: "Meu servidor",
       menuOwnSub: "Digite o endereço",
       menuGet: "Ter o seu servidor",
       menuGetSub: "No seu computador ou num servidor",

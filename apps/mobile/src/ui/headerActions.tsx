@@ -7,10 +7,10 @@ import { ScrollToTopGuard } from "react-native-screens/experimental";
 import { needsHeaderBlur } from "@/lib/nav";
 import { Icon } from "./Icon";
 import { IconButton } from "./IconButton";
-import { PressScale } from "./PressScale";
 import type { IconName } from "./icons.data";
 import type { SFSymbolName } from "./icons.sf";
 import { HeaderSlot, useHeaderSlot } from "./navigation";
+import { PressScale } from "./PressScale";
 import { Text } from "./Text";
 import { useTheme } from "./theme";
 import { CHROME_MAX_SCALE } from "./type-scale";
@@ -210,7 +210,10 @@ export function useHeaderActionOptions({
   /** Our own view first among the right actions, in their group (see above). */
   lead?: ReactNode;
   left?: ReactNode;
-  /** Native buttons on the left (iOS): unlike a custom `left` view, they keep the large title collapsing. */
+  /**
+   * Buttons on the left: on iOS native ones (unlike a custom `left` view, they keep the large title collapsing), on
+   * Android the bar's own.
+   */
   leftActions?: HeaderAction[] | undefined;
   /**
    * Our own view after the right actions, the bar's last on Android: the tab roots' workspace mark, where Material 3
@@ -339,7 +342,7 @@ export function useHeaderActionOptions({
               type: "button" as const,
               label: a.label,
               accessibilityLabel: a.accessibilityLabel ?? a.label,
-              icon: barIcon(a),
+              ...(a.text ? {} : { icon: barIcon(a) }),
               ...itemExtras(a),
               onPress: pressLeft(i),
             }))
@@ -400,7 +403,34 @@ export function useHeaderActionOptions({
               </HeaderCapsule>
             )
           : undefined;
-      options.headerLeft = hasLeft ? () => <HeaderSlot slot={leftSlot} /> : undefined;
+      // Native buttons on the left: their words (`text`) or their icons, in the bar's leading place.
+      options.headerLeft = lefts.length
+        ? () => (
+            <HeaderCapsule>
+              {lefts.map((a, i) =>
+                a.text ? (
+                  <BarTextButton
+                    key={`${a.icon}:${a.label}`}
+                    label={a.label}
+                    accessibilityLabel={a.accessibilityLabel ?? a.label}
+                    disabled={a.disabled ?? false}
+                    onPress={pressLeft(i)}
+                  />
+                ) : (
+                  <IconButton
+                    key={`${a.icon}:${a.label}`}
+                    icon={a.icon}
+                    label={a.accessibilityLabel ?? a.label}
+                    disabled={a.disabled ?? false}
+                    onPress={pressLeft(i)}
+                  />
+                ),
+              )}
+            </HeaderCapsule>
+          )
+        : hasLeft
+          ? () => <HeaderSlot slot={leftSlot} />
+          : undefined;
     }
     return options;
   }, [signature, hasLeft, leftSlot, hasLead, leadSlot, hasTrail, trailSlot]);
@@ -608,8 +638,8 @@ export function BadgedBarButton({
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center" },
-  // Its 48 target around the 40 pill (`TEXT_BUTTON_H`), as an icon button's.
-  textTarget: { height: 48, justifyContent: "center" },
+  // Its 48 target around the 40 pill (`TEXT_BUTTON_H`), as an icon button's: 4 above and below.
+  textTarget: { paddingVertical: 4 },
   textButton: {
     height: TEXT_BUTTON_H,
     borderRadius: TEXT_BUTTON_H / 2,

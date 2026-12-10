@@ -1,0 +1,44 @@
+import type { ReactNode } from "react";
+import { StyleSheet, View } from "react-native";
+import { SHEET_SKY_OVERLAP, SHEET_X, Sky } from "@/ui";
+import { SHEET_TOP } from "@/ui/Sheet";
+
+/**
+ * A page of a full-height sheet of the welcome (the system's questions, the tour): the sky from the sheet's very top
+ * (under the grabber, into its round corners, so no gray shows at a corner) across its whole width, its picture standing
+ * on the sky's edge, and the words under it on the sheet's margins. `art`: the sky's height under the grabber's room;
+ * on a short phone the sky gives way first (down to `MIN_ART`), never the words.
+ */
+export function SkyPage({ art, height, children }: { art: ReactNode; height: number; children: ReactNode }) {
+  return (
+    <View style={styles.page}>
+      <View
+        style={[styles.sky, { height: SHEET_TOP + height }]}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Sky surface="grouped" style={StyleSheet.absoluteFill} />
+        <View style={styles.art}>{art}</View>
+      </View>
+      <View style={styles.words}>{children}</View>
+    </View>
+  );
+}
+
+/** The least of a page's sky its picture needs. */
+const MIN_ART = 120;
+
+const styles = StyleSheet.create({
+  page: { flex: 1 },
+  sky: { flexShrink: 1, minHeight: SHEET_TOP + MIN_ART },
+  // The picture under the grabber's room, its figures 8 over the sky's edge, on the words' side of the sheet.
+  art: {
+    flex: 1,
+    marginTop: SHEET_TOP,
+    marginBottom: -SHEET_SKY_OVERLAP,
+    alignItems: "center",
+    justifyContent: "flex-end",
+    zIndex: 1,
+  },
+  words: { flexShrink: 0, paddingHorizontal: SHEET_X, gap: 12 },
+});

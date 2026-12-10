@@ -23,8 +23,8 @@ import { rememberConfirmationSent } from "./confirmation";
 import { useHumanCheck } from "./HumanCheck";
 import { CheckCancelled, earlyAccessRequests, refusalOf, refusalText, signUpClosed } from "./human-check";
 import { DidYouMean, ErrorLine, InviteTerms } from "./invite-parts";
-import { type SignInStep, signInStepHref, stepDepth, useSignInStepFlow } from "./sign-in-flow";
 import { SignInTeam } from "./SignInTeam";
+import { type SignInStep, signInStepHref, stepDepth, useSignInStepFlow } from "./sign-in-flow";
 
 /*
  * The steps after the sign-in's e-mail (`AuthFlow`), each a screen of its own pushed over the one before

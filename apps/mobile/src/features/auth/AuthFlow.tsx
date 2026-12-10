@@ -28,8 +28,8 @@ import { useHumanCheck } from "./HumanCheck";
 import { CheckCancelled, earlyAccessRequests, lookUpFailureText, lookUpStep } from "./human-check";
 import { pendingInvite } from "./invite";
 import { signInPurpose } from "./links";
-import { endSignInFlow, newSignInFlowId, type SignInStep, setSignInFlow, signInStepHref } from "./sign-in-flow";
 import { SignInTeam } from "./SignInTeam";
+import { endSignInFlow, newSignInFlowId, type SignInStep, setSignInFlow, signInStepHref } from "./sign-in-flow";
 
 /**
  * Sign in and sign up in one flow (like the web's `AuthPage`): the e-mail first, on this screen, then the one next
