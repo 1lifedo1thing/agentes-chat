@@ -27,13 +27,18 @@ export function Egress({ machine, compact = false }: { machine: Machine | null |
         {offline}
       </span>
     ) : (
-      <span className="setup-line small ac-acts">
-        <span role="status">{offline}</span>
-        <UsualConnectionButton lent={machine.egressOffline} />
-      </span>
+      <>
+        <span role="status" className="setup-line small">
+          {offline}
+        </span>
+        <span className="ac-acts">
+          <UsualConnectionButton lent={machine.egressOffline} />
+        </span>
+      </>
     );
-  // Its agents wait for its own internet: ours reconnecting, or a person's computer or a server with none.
-  const cut = machine ? noInternetText(t, machine) : null;
+  // Its agents wait for its own internet: ours reconnecting, or a person's computer or a server with none (its own
+  // page says that one under its status, `DevicePage`).
+  const cut = machine?.kind === "managed" ? noInternetText(t, machine) : null;
   if (cut)
     return (
       <span role="status" className={compact ? "dsk-egress ac-iconline muted" : "setup-line small"}>
