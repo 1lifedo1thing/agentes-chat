@@ -12103,6 +12103,12 @@
   "agentActions.several.pr.merged": {
     "value": "Merged in <b>{{repo}}</b>: PRs {{refs}}"
   },
+  "agentActions.several.workspace.changed_drive_file_delete": {
+    "value": "Deleted the files {{refs}}"
+  },
+  "agentActions.several.workspace.changed_drive_file_restore": {
+    "value": "Restored the files {{refs}}"
+  },
   "agentActions.errors.changed_since": {
     "value": "Someone changed this since. Undoing now would lose that change."
   },

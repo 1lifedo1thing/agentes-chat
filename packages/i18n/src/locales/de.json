@@ -4941,6 +4941,10 @@
       },
       "pr": {
         "merged": "In <b>{{repo}}</b> gemergt: PRs {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Dateien gelöscht: {{refs}}",
+        "changed_drive_file_restore": "Dateien wiederhergestellt: {{refs}}"
       }
     },
     "errors": {

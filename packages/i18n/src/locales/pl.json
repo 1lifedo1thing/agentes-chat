@@ -5273,6 +5273,10 @@
       },
       "pr": {
         "merged": "Scalono w <b>{{repo}}</b> PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Usunięto pliki {{refs}}",
+        "changed_drive_file_restore": "Przywrócono pliki {{refs}}"
       }
     },
     "errors": {

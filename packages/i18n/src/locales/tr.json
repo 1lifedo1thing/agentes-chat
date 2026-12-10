@@ -4911,6 +4911,10 @@
       },
       "pr": {
         "merged": "<b>{{repo}}</b> içindeki PR'ları birleştirdim: {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Dosyaları sildim: {{refs}}",
+        "changed_drive_file_restore": "Dosyaları geri yükledim: {{refs}}"
       }
     },
     "errors": {

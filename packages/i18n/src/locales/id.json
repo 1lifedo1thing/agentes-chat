@@ -4759,6 +4759,10 @@
       },
       "pr": {
         "merged": "Merge di <b>{{repo}}</b>: PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Menghapus file {{refs}}",
+        "changed_drive_file_restore": "Memulihkan file {{refs}}"
       }
     },
     "errors": {

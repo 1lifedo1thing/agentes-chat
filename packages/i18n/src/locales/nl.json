@@ -4938,6 +4938,10 @@
       },
       "pr": {
         "merged": "Gemerged in <b>{{repo}}</b>: PR's {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Bestanden verwijderd: {{refs}}",
+        "changed_drive_file_restore": "Bestanden teruggezet: {{refs}}"
       }
     },
     "errors": {

@@ -5343,6 +5343,10 @@ export const ptBR = {
       pr: {
         merged: "Fiz o merge em <b>{{repo}}</b> dos PRs {{refs}}",
       },
+      workspace: {
+        changed_drive_file_delete: "Apaguei os arquivos {{refs}}",
+        changed_drive_file_restore: "Restaurei os arquivos {{refs}}",
+      },
     },
     errors: {
       changed_since: "Alguém mudou isso depois. Não dá mais para desfazer sem perder essa mudança.",

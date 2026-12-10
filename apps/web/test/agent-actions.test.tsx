@@ -214,6 +214,29 @@ describe("receipts under the agent's reply", () => {
     expect((row.querySelector(".ag-rc__ic svg") as SVGElement).style.width).toBe("16px");
   });
 
+  test("Drive files moved to the trash together are one line naming each, the longest name whole", async () => {
+    const trashed = (n: number, title: string) =>
+      action({
+        id: `del-${n}`,
+        kind: "workspace.changed",
+        target: { type: "workspace", id: `file-${n}`, title },
+        params: { action: "drive_file", title, variant: "delete" },
+      });
+    const long = "relatorio_final_consolidado_campanha_black_friday_2026_versao_revisada_pela_diretoria.png";
+    await open(withActions([trashed(1, "Rascunho do 3º trimestre"), trashed(2, long), trashed(3, "Notas do kickoff")]));
+    const group = receipts();
+    expect(group.querySelector(".ag-rcg__hd")?.textContent).toBe("3 mudanças · agora");
+    const rows = [...group.querySelectorAll<HTMLElement>(".ag-rcg__it")];
+    expect(rows.map((r) => r.textContent)).toEqual([
+      `Apaguei os arquivos Rascunho do 3º trimestre, ${long} e Notas do kickoff`,
+    ]);
+    expect([...(rows[0] as HTMLElement).querySelectorAll("b")].map((b) => b.textContent)).toEqual([
+      "Rascunho do 3º trimestre",
+      long,
+      "Notas do kickoff",
+    ]);
+  });
+
   test("several: 'N mudanças · agora' and one row each, with no Desfazer anywhere", async () => {
     await open(withActions([action(), priority(), page()]));
     const group = receipts();

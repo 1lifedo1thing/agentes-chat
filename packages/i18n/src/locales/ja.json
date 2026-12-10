@@ -4741,6 +4741,10 @@
       },
       "pr": {
         "merged": "<b>{{repo}}</b>のPRをマージしました: {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "ファイルを削除しました: {{refs}}",
+        "changed_drive_file_restore": "ファイルを復元しました: {{refs}}"
       }
     },
     "errors": {

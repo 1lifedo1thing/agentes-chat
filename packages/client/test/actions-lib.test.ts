@@ -421,6 +421,32 @@ describe("receipts in rows, one line each", () => {
     expect(receiptRows([archived("c1"), archived("c2")], pt).map((r) => r.refs)).toEqual([null, null]);
   });
 
+  test("Drive files deleted together are one row naming each, restored ones another; a rename keeps its own", () => {
+    const file = (id: string, variant: string, title = id) =>
+      action({
+        id: `${variant}-${id}`,
+        kind: "workspace.changed",
+        target: { type: "workspace", id, title },
+        params: { action: "drive_file", title, variant },
+      });
+    const rows = receiptRows(
+      [
+        file("f1", "delete", "Plano.pdf"),
+        file("f2", "delete", "Logo.png"),
+        file("f3", "restore"),
+        file("f4", "restore"),
+      ],
+      pt,
+    );
+    expect(rows.map((r) => words(r))).toEqual([
+      "Apaguei os arquivos [Plano.pdf] e [Logo.png]",
+      "Restaurei os arquivos [f3] e [f4]",
+    ]);
+    expect(words(rows[0], en)).toBe("Deleted the files [Plano.pdf] and [Logo.png]");
+    expect(words(receiptRows([file("f1", "delete", "Plano.pdf")], pt)[0])).toBe("Apaguei o arquivo [Plano.pdf]");
+    expect(receiptRows([file("f1", "rename"), file("f2", "rename")], pt).map((r) => r.refs)).toEqual([null, null]);
+  });
+
   test("the tip says each change whole, with the files that went with it", () => {
     const [row] = receiptRows(
       [task(58, { params: { number: 58, title: "Login lento", files: ["print.png"] } }), task(59)],

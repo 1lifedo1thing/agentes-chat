@@ -4741,6 +4741,10 @@
       },
       "pr": {
         "merged": "已合并 <b>{{repo}}</b> 的 PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "删除了文件 {{refs}}",
+        "changed_drive_file_restore": "恢复了文件 {{refs}}"
       }
     },
     "errors": {

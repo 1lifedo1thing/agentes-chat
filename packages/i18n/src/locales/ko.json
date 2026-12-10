@@ -4739,6 +4739,10 @@
       },
       "pr": {
         "merged": "<b>{{repo}}</b>의 PR을 병합했어요: {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "파일을 삭제했어요: {{refs}}",
+        "changed_drive_file_restore": "파일을 복원했어요: {{refs}}"
       }
     },
     "errors": {

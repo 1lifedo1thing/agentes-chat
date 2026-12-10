@@ -5097,6 +5097,10 @@
       },
       "pr": {
         "merged": "Hice merge en <b>{{repo}}</b> de los PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Eliminé los archivos {{refs}}",
+        "changed_drive_file_restore": "Restauré los archivos {{refs}}"
       }
     },
     "errors": {

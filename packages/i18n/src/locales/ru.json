@@ -5273,6 +5273,10 @@
       },
       "pr": {
         "merged": "В <b>{{repo}}</b> слиты пул-реквесты {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Удалены файлы {{refs}}",
+        "changed_drive_file_restore": "Восстановлены файлы {{refs}}"
       }
     },
     "errors": {

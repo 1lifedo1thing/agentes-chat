@@ -229,6 +229,23 @@ const views = (title: string): World => ({
 
 export const WORLDS: Record<string, World> = {
   team: { signedIn: true, state: team, prepare: teamApi },
+  /** Ada reads and writes the Drive: her What she can use says what that gives, behind each area's ⓘ. */
+  "drive-access": {
+    signedIn: true,
+    state: team,
+    prepare: (api) => {
+      teamApi(api);
+      void api.access.set(ORG_ID, ADA_ID, {
+        all: false,
+        connectors: {},
+        scopes: ["context:read", "memory:write", "skills:read", "drive:write"].map((scope) => ({
+          connectionId: null,
+          scope,
+        })),
+        tools: { allow: [], deny: [] },
+      });
+    },
+  },
   offers: { signedIn: true, state: offers, prepare: teamApi },
   views: views(VIEW_TASK_TITLE.long),
   "views-worst": views(VIEW_TASK_TITLE.worst),

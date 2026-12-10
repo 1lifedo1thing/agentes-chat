@@ -5579,6 +5579,11 @@ export const en = {
       pr: {
         merged: "Merged in <b>{{repo}}</b>: PRs {{refs}}",
       },
+      /** Drive files an agent deleted or restored in one reply (their names). */
+      workspace: {
+        changed_drive_file_delete: "Deleted the files {{refs}}",
+        changed_drive_file_restore: "Restored the files {{refs}}",
+      },
     },
     errors: {
       changed_since: "Someone changed this since. Undoing now would lose that change.",
