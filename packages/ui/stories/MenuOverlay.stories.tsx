@@ -44,7 +44,7 @@ export const Open: Story = {};
 export const Workspaces: Story = {
   name: "Workspaces with a current one",
   args: {
-    meta: undefined,
+    meta: null,
     children: (
       <MenuOverlayGroup heading="Your workspaces">
         <MenuOverlayItem

@@ -13833,29 +13833,21 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   padding: 6px 14px 4px;
 }
 /*
- * The touch row (40) under any pointer: a menu that fills the screen in 15px type. The name and the line under it are
- * cells of the row's own grid: the value at the end stays on the name's line, and the line under the name takes the
- * row's width, under the value too. The lead spans both, in their middle (a mark) or on the name's line (an icon).
+ * The touch row (40) under any pointer: a menu that fills the screen in 15px type. The lead sits in the middle of the
+ * words (a mark) or on the name's line (an icon), and the line under the name takes the row's width, under the value
+ * too.
  */
 .ac-mo__item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0 var(--space-3);
+  gap: var(--space-3);
   padding: 10px 14px;
   border-radius: calc(var(--radius-section) - var(--space-2));
   font-size: 15px;
   line-height: 20px;
   white-space: normal;
 }
-.ac-mo__item > :first-child:not(.ac-menu__label) {
-  grid-row: span 2;
-}
 .ac-mo__item .ac-menu__label {
-  display: contents;
-}
-.ac-mo__item .ac-menu__desc {
-  grid-column: 2 / -1;
+  flex: 1;
 }
 @keyframes ac-mo-in {
   from {
@@ -13873,15 +13865,16 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   margin: 0;
   color: var(--ink-muted);
 }
-/* An item with a line under its name (Adicionar workspace, Convidar pessoas): its icon on the name's line, as a menu
-   option's lead is, not in the middle of both lines. The item keeps its own room, a touch menu's described row (58). */
-.ac-mo__item:has(> .ac-menu__label > .ac-menu__desc) > .ac-icon:first-child {
+/* An icon on the name's first line, as a menu option's lead is, however many lines the name, its value or the line
+   under it (Adicionar workspace, Convidar pessoas) take: never in the middle of them. A described item keeps its own
+   room, a touch menu's described row (58). */
+.ac-mo__item > .ac-icon:first-child {
   align-self: flex-start;
   /* Browsers without the lh unit: the item's 20px line. */
   translate: 0 calc(10px - var(--cap-mid) - 50%);
 }
 @supports (top: 1lh) {
-  .ac-mo__item:has(> .ac-menu__label > .ac-menu__desc) > .ac-icon:first-child {
+  .ac-mo__item > .ac-icon:first-child {
     translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
   }
 }
@@ -13892,28 +13885,35 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__item.ac-menu__item--danger > .ac-icon {
   color: currentColor;
 }
-/* A long name wraps inside the card; its count stays after its last word, on the capitals' middle (the chip's figures
-   on the name's baseline). */
+/* The value ends the name's first line while the name keeps 8em beside it (about sixteen letters); past that it goes
+   under the name, on its edge, and the name takes the whole line. A long name wraps inside the card, its count after its
+   last word, on the capitals' middle (the chip's figures on the name's baseline). */
+.ac-mo__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--space-3);
+}
 .ac-mo__name {
-  grid-column: 2;
+  flex: 1 1 8em;
   overflow-wrap: anywhere;
 }
 .ac-mo__name > .ac-countchip {
   margin-left: var(--space-2);
 }
-/* On the name's first line, however many lines the name wraps to: one line tall, so a count alone in it (an unread
-   workspace's) sits in that line's middle. Browsers without the lh unit: the row's 20px line. */
+/* One line tall, so a count alone in it (an unread workspace's) sits in that line's middle. Browsers without the lh
+   unit: the row's 20px line. */
 .ac-mo__item .ac-menu__hint {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: start;
+  align-self: flex-start;
   min-height: 20px;
-  margin-left: auto;
+  margin-left: 0;
+  padding-left: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font-size: 13px;
   color: var(--ink-muted);
+  text-align: start;
 }
 @supports (top: 1lh) {
   .ac-mo__item .ac-menu__hint {
@@ -13994,6 +13994,17 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   .ac-mo__mark > svg {
     width: 70px;
     height: 70px;
+  }
+  /* A name that can't stand beside the mark on one line goes under it, on the phone's whole width: beside it a long
+     word would break inside itself. Only the name decides: the line under it wraps wherever the name is. */
+  .ac-mo__head {
+    flex-wrap: wrap;
+  }
+  .ac-mo__titles {
+    flex: 1 1 auto;
+  }
+  .ac-mo__meta {
+    contain: inline-size;
   }
 }
 hr.ac-menu__separator {
