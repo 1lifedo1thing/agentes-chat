@@ -146,6 +146,27 @@ describe("agent page: tabs and the URL", () => {
   });
 });
 
+describe("agent page: Configurações", () => {
+  test("the first section is current until one is chosen; Arquivar is a plain button, only Apagar is red", async () => {
+    await go("?tab=settings");
+    const nav = screen().getByRole("navigation", { name: "Seções das configurações" });
+    const current = () =>
+      within(nav)
+        .getAllByRole("button")
+        .filter((b) => b.getAttribute("aria-current") === "true");
+    expect(current().map((b) => b.textContent)).toEqual(["Identidade e jeito"]);
+    await click(within(nav).getByRole("button", { name: "Arquivar ou apagar" }));
+    expect(current().map((b) => b.textContent)).toEqual(["Arquivar ou apagar"]);
+    const danger = document.getElementById("agp-sec-danger") as HTMLElement;
+    expect(within(danger).getByRole("button", { name: "Arquivar" }).className).not.toContain("danger");
+    expect(within(danger).getByRole("button", { name: "Apagar" }).className).toContain("danger");
+    // The face beside its name and @handle only: who it reports to goes under them, the card's width.
+    const id = document.getElementById("agp-sec-identity") as HTMLElement;
+    expect(id.querySelector(".agp-id__fields")?.textContent).not.toContain("Responde a");
+    expect(id.querySelector(".agp-id__more")?.textContent).toContain("Responde a");
+  });
+});
+
 describe("agent page: what it does", () => {
   test("what it does and how it works: the workspace context rule is the title's ⓘ, not a line or a note", async () => {
     await go();
@@ -536,7 +557,7 @@ describe("agent page: who edits what", () => {
 });
 
 describe("agent page: inline editing and the save bar", () => {
-  test("changes add up in one bar: count, names, Ver (old → new, Desfazer), Alterado on the card, Descartar", async () => {
+  test("changes add up in one bar: count, names, Ver (old → new, Desfazer), Desfazer on the card, Descartar", async () => {
     await go("?tab=instructions");
     const box = screen().getByRole("textbox", { name: "Instruções" });
     // Nothing typed or pasted is cut: the limit shows near it, never a native cap.
@@ -544,7 +565,9 @@ describe("agent page: inline editing and the save bar", () => {
     await type(box, "Instruções de Ada.\nAbre PRs pequenos.");
     const card = box.closest("section") as HTMLElement;
     expect(card.getAttribute("data-changed")).toBe("true");
-    expect(card.textContent).toContain("Alterado");
+    // The card offers its Desfazer, with no "Alterado" beside it: the tab's count and the bar say it changed.
+    expect(within(card).getByRole("button", { name: "Desfazer: Instruções" })).toBeTruthy();
+    expect(card.textContent).not.toContain("Alterado");
     const see = within(card).getByRole("button", { name: "Ver o que mudou" });
     // On the count's line right under the box, above where the save bar floats.
     expect(see.closest(".newag__ta-meta")).not.toBeNull();
@@ -582,7 +605,7 @@ describe("agent page: inline editing and the save bar", () => {
     const github = screen().getByRole("radiogroup", { name: "Nível em GitHub" });
     await click(within(github).getByRole("radio", { name: "Ler e escrever" }));
     const row = github.closest("li") as HTMLElement;
-    expect(row.textContent).toContain("Alterado");
+    expect(within(row).getByRole("button", { name: /^Desfazer/ })).toBeTruthy();
     expect(row.textContent).toContain("Antes: Sem acesso");
     // The skills' own level is here with every other area; the Skills tab holds the skills.
     const skills = screen().getByRole("radiogroup", { name: "Nível em Skills" });

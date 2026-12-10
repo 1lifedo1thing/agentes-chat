@@ -7658,7 +7658,6 @@ export const ptBR = {
       with: "Com quem",
       computer: "Computador",
     },
-    changed: "Alterado",
     undo: "Desfazer",
     undoLabel: "Desfazer: {{what}}",
     before: "Antes:",

@@ -10805,11 +10805,6 @@ html:not([data-pointer]) .agp-cell:focus-visible {
 .agp-li__link:hover {
   text-decoration: underline;
 }
-.agp-changed {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
 .agp-tag {
   display: inline-flex;
   align-items: center;
@@ -11512,9 +11507,6 @@ html:not([data-pointer]) .agp-chipbtn:focus-visible {
   color: var(--ink);
   font-weight: 600;
 }
-.agp-subnav__item[data-danger] {
-  color: var(--danger);
-}
 html:not([data-pointer]) .agp-subnav__item:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
@@ -11593,10 +11585,7 @@ html:not([data-pointer]) .agp-subnav__item:focus-visible {
 .agp-secrets h3 {
   margin: 0;
 }
-/* The danger zone is a section like the others (no box on the agent's page): its icon says it. */
-.agp-danger.ac-card .ac-card__key {
-  color: var(--danger);
-}
+/* The danger zone is a section like the others, in the page's ink: only Delete wears red. */
 .agp-dz {
   display: flex;
   flex-wrap: wrap;
@@ -11642,9 +11631,8 @@ html:not([data-pointer]) .agp-subnav__item:focus-visible {
   margin: 24px auto 0;
   padding: 10px 10px 10px 16px;
   border-radius: 18px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
+  /* Opaque, as the tab bar: what scrolls under it never shows through as ghost words. */
+  background: var(--raised);
   box-shadow: var(--e3), var(--top);
   box-sizing: border-box;
 }
@@ -11864,6 +11852,15 @@ html:not([data-pointer]) .agp-changes__jump:focus-visible {
 }
 .agp-id__fields > .newag__err {
   margin-top: 0;
+}
+/* Its group and who it reports to, under the face and its two lines, the card's width theirs. */
+.agp-id__more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.agp-id__more:empty {
+  display: none;
 }
 .agp-id__was {
   display: flex;

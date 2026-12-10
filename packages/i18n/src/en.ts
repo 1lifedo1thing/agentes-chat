@@ -7886,7 +7886,6 @@ export const en = {
       with: "Who it works with",
       computer: "Computer",
     },
-    changed: "Changed",
     undo: "Undo",
     undoLabel: "Undo: {{what}}",
     before: "Before:",

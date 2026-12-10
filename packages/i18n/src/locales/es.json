@@ -7280,7 +7280,6 @@
       "with": "Con quién",
       "computer": "Computadora"
     },
-    "changed": "Cambiado",
     "undo": "Deshacer",
     "undoLabel": "Deshacer: {{what}}",
     "before": "Antes:",
