@@ -173,6 +173,8 @@ one phrase and found nothing, with a note that blamed conversations out of reach
   is closed to agents) and the way out (Compartilhar with the people here, or ask in the DM), never the file's name.
   Any other id keeps one text for wrong and out of reach. With nobody behind the run, the text names the fix: share
   it with the whole workspace.
-- **Apps**: a private file says who sees it ("Só você e Ada", "Membros de #vendas", `whoSees`) after a lock on its
-  Drive card or row, and on the viewer's line under its name, and a press opens Compartilhar. Privado's meaning is
-  behind its ⓘ. The phone's card says it too, and its long press offers Compartilhar.
+- **Apps**: a private file says who sees it ("Só você e Ada", "Membros de #vendas", `whoSees`): after a lock on its
+  Drive card or row and on the viewer's line under its name, where a press opens Compartilhar; on the line under its
+  name where the list folds its Where column away; in an agent's Files. Privado's meaning is behind its ⓘ. The phone's
+  card and its viewers' line say it too, and a long press on a file offers Compartilhar. A live file's page keeps its
+  header's Share as the one way to who sees it.
