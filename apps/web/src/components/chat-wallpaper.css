@@ -156,6 +156,10 @@
   .wallpaper-dialog__side {
     order: -1;
   }
+  /* Over the choices on a phone the preview is a strip: tall, it pushed the backgrounds under the sheet's fold. */
+  .wallpaper-preview {
+    height: 160px;
+  }
 }
 @media (max-width: 520px) {
   .wallpaper-dialog__tiles {
