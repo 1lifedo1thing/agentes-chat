@@ -21,7 +21,7 @@ import type { HeaderAction, HeaderMenuItem } from "@/ui";
 import { router } from "@/ui/navigation";
 import { usePane } from "@/ui/pane";
 import { threadTitle } from "../../chats/logic";
-import { sessionCodeHref, sessionStateKey, shortBranch } from "../../coding/logic";
+import { sessionBranch, sessionCodeHref, sessionStateKey } from "../../coding/logic";
 import { useSessionMenu } from "../../coding/menu";
 import { DmQueueButton, QueueButton, useAgentsQueue, useOpenQueue } from "../../queue/QueueSheet";
 import { type Directory, useOrgId } from "../../shared/hooks";
@@ -47,15 +47,12 @@ const NO_RUNS: LiveRun[] = [];
 const NO_LINE: LiveConsult[] = [];
 
 /**
- * A code session's line under its name (ADR 0215): its state in words and its branch, as the web's header says them
- * (the branch without its agent's prefix: the room is the pill's).
+ * A code session's line under its name (ADR 0215): its state in words and its branch once its worktree stands, as the
+ * web's header says them (the branch without its agent's prefix: the room is the pill's).
  */
 function codeSessionLine(t: ReturnType<typeof useTranslation>["t"], s: CodeSession) {
   const state = sessionStateKey(s);
-  return [
-    state.pr !== null ? t(state.key, { number: state.pr }) : t(state.key),
-    s.branch ? shortBranch(s.branch) : null,
-  ]
+  return [state.pr !== null ? t(state.key, { number: state.pr }) : t(state.key), sessionBranch(s)]
     .filter(Boolean)
     .join(" · ");
 }

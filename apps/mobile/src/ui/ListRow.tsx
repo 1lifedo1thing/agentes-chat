@@ -149,7 +149,8 @@ export function ListRow({
     <View style={[styles.dot, ANDROID ? m3.dot : null, { backgroundColor: ANDROID ? c.danger : c.badge }]} />
   ) : null;
   const end = trailing ?? (sub ? dotMark : null);
-  // A row with no second line has the dot after its time instead: a line of its own for it made the row taller.
+  // A row with no second line has the dot on its title's line instead, before the time (a line of its own for it made
+  // the row taller; after the time it moved that time off the list's right edge).
   const dotOnTitle = end === null ? dotMark : null;
   return (
     <RowPressable
@@ -188,6 +189,7 @@ export function ListRow({
             )}
             {time || pinned || dotOnTitle ? (
               <View style={[styles.time, styles.timeRow, { minHeight: titleLine }]}>
+                {dotOnTitle}
                 {pinned ? <Icon name="pin" size={12} color={c.faint} /> : null}
                 {time ? (
                   <Text
@@ -199,7 +201,6 @@ export function ListRow({
                     {time}
                   </Text>
                 ) : null}
-                {dotOnTitle}
               </View>
             ) : null}
           </View>

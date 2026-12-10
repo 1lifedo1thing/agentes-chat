@@ -33,11 +33,11 @@ import { useOrgId, usePullRefresh } from "../shared/hooks";
 import { PushedHeader } from "../shared/parts";
 import {
   folderEntries,
+  sessionBranch,
   sessionDiffHref,
   sessionFileHref,
   sessionFolderHref,
   sessionTerminalHref,
-  shortBranch,
   splitPath,
 } from "./logic";
 import { useSessionMenu } from "./menu";
@@ -62,6 +62,7 @@ export function SessionCodeScreen({ sessionId }: { sessionId: string }) {
   const s = session.data;
   const more = useSessionMenu(s ?? null);
   const [pane, setPane] = useState<Pane>("git");
+  const branch = s ? sessionBranch(s) : null;
   // The web panel's Terminal switch, as the bar's button beside the "…" (once the session has its worktree).
   const terminal: HeaderAction | null =
     s?.worktree.state === "ready"
@@ -77,9 +78,7 @@ export function SessionCodeScreen({ sessionId }: { sessionId: string }) {
     <>
       <PushedHeader
         title={s?.title ?? t("codeSessions.title")}
-        // Its branch once its worktree stands, without its agent's prefix, as the conversation's bar says it: a session
-        // whose worktree failed has no branch to show.
-        {...(s?.branch && s.worktree.state === "ready" ? { subtitle: shortBranch(s.branch) } : {})}
+        {...(branch ? { subtitle: branch } : {})}
         grouped
         {...(actions.length > 0 ? { actions } : {})}
       />
