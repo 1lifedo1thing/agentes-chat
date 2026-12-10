@@ -1509,6 +1509,17 @@ describe("what holds the waiting work", () => {
     expect(strip()?.querySelector(".tm-cause .ac-brand")).not.toBeNull();
   });
 
+  test("a task's wait opens what holds it: its plan, the usage page", async () => {
+    const r = await openStrip(full());
+    await openAgent("Atlas");
+    const wait = rowOf("Roteiro do vídeo 1").querySelector(".tm-state--lead");
+    expect(wait?.tagName).toBe("BUTTON");
+    expect(wait?.getAttribute("title")).toBe("Ver uso");
+    await act(async () => fireEvent.click(wait as Element));
+    await settle(4);
+    expect(r.router.state.location.pathname).toBe(`/org/${ORG_ID}/settings/usage`);
+  });
+
   test("a plan's return is its wait's, when the work goes on, even where my usage meter reads another time", async () => {
     const later: typeof TEAM_FULL = {
       ...TEAM_FULL,
