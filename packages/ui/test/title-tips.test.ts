@@ -312,6 +312,34 @@ describe("what carries a tip", () => {
     expect(await shows(row("Trabalhando em #vendas", {}))).toBe("Trabalhando em #vendas");
   });
 
+  test("a titled row's cut words are the tip's alone: its title is given back as written, a new one keeps them", async () => {
+    const a = page(
+      '<a href="/x" title="Trabalhando em #vendas"><span data-tip-whole>Ada</span><span data-tip-whole>Bia mandou uma linha longa</span></a>',
+    );
+    const line = a.querySelectorAll<HTMLElement>("[data-tip-whole]")[1] as HTMLElement;
+    const cut = (on: boolean) => {
+      Object.defineProperty(line, "scrollWidth", { configurable: true, value: on ? 240 : 120 });
+      Object.defineProperty(line, "clientWidth", { configurable: true, value: 120 });
+    };
+    cut(true);
+    expect(await shows(a)).toBe("Bia mandou uma linha longa · Trabalhando em #vendas");
+    expect(a.getAttribute("title")).toBe("Trabalhando em #vendas");
+    // A new last line that fits: the title alone, never the old line.
+    line.textContent = "Oi";
+    cut(false);
+    expect(await shows(a)).toBe("Trabalhando em #vendas");
+    // The page writes a new title while it shows (minutes that tick): the cut words stay before it.
+    line.textContent = "Caio mandou outra linha longa";
+    cut(true);
+    await over(a);
+    await tick(TITLE_TIP_OPEN_MS);
+    await step(() => a.setAttribute("title", "Trabalhando em #suporte"));
+    await tick(0);
+    expect(tip()?.textContent).toBe("Caio mandou outra linha longa · Trabalhando em #suporte");
+    await out(a);
+    expect(a.getAttribute("title")).toBe("Trabalhando em #suporte");
+  });
+
   test("a label's tip inside a titled row: the row's title stays closed in the browser meanwhile", async () => {
     const row = page(`<div title="Linha"><button aria-label="Fechar">${ICON}</button></div>`);
     const close = row.querySelector("button") as HTMLElement;

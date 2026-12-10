@@ -99,6 +99,8 @@ export function installTitleTips(doc: Document = document): () => void {
 
   let anchor: HTMLElement | null = null;
   let text = "";
+  /** The anchor's `title` as the page wrote it: the tip's text adds its cut words, which never go back on it. */
+  let own = "";
   let by: "pointer" | "keys" = "pointer";
   /** What holding the anchor changed on it, to undo on release. */
   let held = { title: false, blank: false, name: false, described: false };
@@ -151,13 +153,14 @@ export function installTitleTips(doc: Document = document): () => void {
       held.title = false;
       return leave(false);
     }
+    own = now;
     text = titled(anchor, now);
     anchor.setAttribute("title", "");
     // This write is not the page's: the next call must only see the page's own, an emptied title among them.
     watch.takeRecords();
     if (held.name) anchor.setAttribute("aria-label", now);
     if (shown) {
-      tip.textContent = now;
+      tip.textContent = text;
       place();
     }
   });
@@ -181,6 +184,7 @@ export function installTitleTips(doc: Document = document): () => void {
       return;
     }
     held.title = true;
+    own = el.getAttribute("title") ?? "";
     const named =
       el.hasAttribute("aria-label") ||
       el.hasAttribute("aria-labelledby") ||
@@ -189,7 +193,7 @@ export function installTitleTips(doc: Document = document): () => void {
       el.querySelector('img[alt]:not([alt=""]), [aria-label]') ||
       (el as HTMLInputElement).labels?.length;
     if (!named) {
-      el.setAttribute("aria-label", words);
+      el.setAttribute("aria-label", own);
       held.name = true;
     }
     el.setAttribute("title", "");
@@ -242,7 +246,7 @@ export function installTitleTips(doc: Document = document): () => void {
     hide(grace);
     watch.disconnect();
     if (anchor) {
-      if (held.title && anchor.getAttribute("title") === "") anchor.setAttribute("title", text);
+      if (held.title && anchor.getAttribute("title") === "") anchor.setAttribute("title", own);
       if (held.blank && anchor.getAttribute("title") === "") anchor.removeAttribute("title");
       if (held.name) anchor.removeAttribute("aria-label");
     }
