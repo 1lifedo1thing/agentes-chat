@@ -727,8 +727,10 @@ function Row({
   };
   // Past two lines of text, or with more under them (`below`): the row is tall, its label starting where a one-line
   // row's does, and the tile and what is on the right stay on the label's first line, as the system lists do with three
-  // lines. Android's list puts everything at the top past two lines of text (the lead, the words and the end alike),
-  // and a tree's rows there too, so its lines meet the portraits; up to two it centres them, as Material's list item.
+  // lines. Up to two (a label and its small line, or a label that wraps once) everything is centred on the row, as a
+  // two-line row is on both systems: on the label's first line the tile stood above the words and the small line read
+  // as hanging under it. Android's list puts everything at the top past two lines of text (the lead, the words and the
+  // end alike), and a tree's rows there too, so its lines meet the portraits.
   const wraps = laid.label + (sub ? laid.sub : 0) > 2;
   const tall =
     !flat &&
@@ -736,14 +738,10 @@ function Row({
       ? Boolean(tree) ||
         laid.label + (summary ? 1 : 0) + (sub ? laid.sub : 0) + (below ? belowLines : 0) + (belowText ? 1 : 0) > 2
       : Boolean(below) || Boolean(belowText) || ((labelLines !== 1 || subLines !== 1) && wraps));
-  // iOS, two lines (a label and its small line, or a label that wraps once): the lead and what ends the row stand on
-  // the label's first line too, never on the words' middle, where the tile sat across both lines; the row keeps a
-  // two-line row's room. Only a row of one line centres them.
-  const firstLine = !ANDROID && !flat && !tall && laid.label + (sub ? laid.sub : 0) > 1;
   // A media row's head (its lead, its label and its end) with a label that wraps: on the label's first line on iOS,
   // at the top past two lines on Android (Material's three-line item).
   const headFirst = flat && laid.label > (ANDROID ? 2 : 1);
-  const line = (tall || firstLine || headFirst) && !ANDROID ? textLineOf("body", fontScale) : null;
+  const line = (tall || headFirst) && !ANDROID ? textLineOf("body", fontScale) : null;
   const onLine = (size: number) => (line ? [leadBox(line, size), styles.onLine] : null);
   // Android: Material's heights, by the lines under the label (none, one, two or more).
   const underLines = (summary ? 1 : 0) + (sub ? 1 : 0) + (below ? 1 : 0) + (belowText ? 1 : 0);
@@ -769,7 +767,7 @@ function Row({
   // while the row tops what ends it (iOS past one line; Android past two, as Material's list item), or null.
   const tellLine = useContext(RowFirstLine);
   const lineMiddle =
-    tellLine && (tall || firstLine || headFirst)
+    tellLine && (tall || headFirst)
       ? (tall && !ANDROID ? GROUPED_ROW.tallPadY : GROUPED_ROW.padY) + (line ?? textLineOf("body", fontScale)).middle
       : null;
   useLayoutEffect(() => {
@@ -1072,7 +1070,7 @@ function Row({
       style={[
         styles.row,
         ANDROID ? [m3.row, { minHeight: m3Height }] : null,
-        flat ? styles.media : tall ? (ANDROID ? m3.tall : styles.tall) : firstLine ? styles.firstLine : null,
+        flat ? styles.media : tall ? (ANDROID ? m3.tall : styles.tall) : null,
         tree === "mid" || tree === "end" ? styles.nested : null,
         depth > 0 ? { paddingLeft: GROUPED_ROW.padX + depth * NEST } : null,
         // The open page's row: the ink faint over it on iOS; Material's selected item on Android (the tonal fill, its
@@ -1338,7 +1336,7 @@ const styles = StyleSheet.create({
   },
   // Wrapping text starts where a one-line row's label does, not 8 from the top.
   tall: { alignItems: "flex-start", paddingVertical: GROUPED_ROW.tallPadY },
-  // Two lines keep their room; what leads and ends the row goes to the label's first line (`line`).
+  // A media row's head whose label wraps: what leads and ends it on the label's first line (`line`).
   firstLine: { alignItems: "flex-start" },
   media: { flexDirection: "column", alignItems: "stretch", gap: MEDIA_ROW.under },
   mediaHead: { flexDirection: "row", alignItems: "center", gap: 12 },
