@@ -23389,6 +23389,8 @@ export const en = {
       continue: "Continue",
       doneBy: "Done by {{name}} at {{time}}. {{agent}} read the page again and went on.",
       doneByYou: "Done by you at {{time}}. {{agent}} read the page again and went on.",
+      /** Done by someone the screen can't name (no longer in the workspace, or the agent itself). */
+      doneAt: "Done at {{time}}. {{agent}} read the page again and went on.",
       failed: "Didn't work.",
       expired: "Nobody opened it in time. {{name}} stopped and said so.",
       cancelled: "Request cancelled.",
@@ -24134,6 +24136,8 @@ export const en = {
       where: "On {{name}}'s screen",
       doneBy: "Done by {{name}} at {{time}}. {{agent}} looked at the screen again and went on.",
       doneByYou: "Done by you at {{time}}. {{agent}} looked at the screen again and went on.",
+      /** Done by someone the screen can't name (no longer in the workspace, or the agent itself). */
+      doneAt: "Done at {{time}}. {{agent}} looked at the screen again and went on.",
     },
     /** What the agent did on its desktop, on its message after the run (ADR 0062); the rest is the browser card's. */
     after: {

@@ -22945,6 +22945,8 @@ export const ptBR = {
       doneBy_female: "Feito por {{name}} às {{time}}. A {{agent}} leu a página de novo e seguiu.",
       doneByYou: "Feito por você às {{time}}. O {{agent}} leu a página de novo e seguiu.",
       doneByYou_female: "Feito por você às {{time}}. A {{agent}} leu a página de novo e seguiu.",
+      doneAt: "Feito às {{time}}. O {{agent}} leu a página de novo e seguiu.",
+      doneAt_female: "Feito às {{time}}. A {{agent}} leu a página de novo e seguiu.",
       failed: "Não deu.",
       expired: "Ninguém abriu a tempo. O {{name}} parou e avisou.",
       expired_female: "Ninguém abriu a tempo. A {{name}} parou e avisou.",
@@ -23747,6 +23749,8 @@ export const ptBR = {
       doneBy_female: "Feito por {{name}} às {{time}}. A {{agent}} olhou a tela de novo e seguiu.",
       doneByYou: "Feito por você às {{time}}. O {{agent}} olhou a tela de novo e seguiu.",
       doneByYou_female: "Feito por você às {{time}}. A {{agent}} olhou a tela de novo e seguiu.",
+      doneAt: "Feito às {{time}}. O {{agent}} olhou a tela de novo e seguiu.",
+      doneAt_female: "Feito às {{time}}. A {{agent}} olhou a tela de novo e seguiu.",
     },
     /** What the agent did on its desktop, on its message after the run (ADR 0062); the rest is the browser card's. */
     after: {
