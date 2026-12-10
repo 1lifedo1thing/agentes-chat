@@ -1069,8 +1069,18 @@ html:not([data-pointer]) .thread-line:focus-visible {
 .thread-panel__chat[hidden] {
   display: none;
 }
+/* On its list's edge: its faces and its title start where the messages' faces do, 24 in (12 on a phone, where no back
+   glyph leads them). */
 .thread-head--panel {
-  padding-left: 18px;
+  padding-left: var(--space-6);
+}
+@media (max-width: 760px) {
+  .thread-head--panel {
+    padding-left: var(--space-3);
+  }
+  .thread-head--panel > .thread-title {
+    padding-inline-start: 0;
+  }
 }
 /* Its ⋯ and × stand 8 apart, as every header's glyphs: the header's own gap is wider from the words. */
 @media (min-width: 761px) {
