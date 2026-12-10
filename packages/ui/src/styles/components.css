@@ -4039,20 +4039,30 @@ html:not([data-pointer]) a.ac-list__row:focus-visible {
   text-align: left;
   cursor: pointer;
 }
-.ac-row:hover {
+.ac-row:hover:not(:disabled) {
   background: var(--plate-soft);
+}
+/* Off: its words step back (still 4.5:1) and nothing lifts under the pointer. */
+.ac-row:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
 }
 html:not([data-pointer]) .ac-row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* A 20px column for a glyph; a bigger face widens it rather than spilling past the row's edge. */
 .ac-row__lead {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 20px;
+  min-width: 20px;
   color: var(--muted);
+}
+/* What ends the row (a status chip) keeps its whole word: the title wraps instead. */
+.ac-row__text ~ * {
+  flex: none;
 }
 .ac-row__text {
   display: flex;
