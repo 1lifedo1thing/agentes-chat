@@ -892,12 +892,6 @@
   "chat.missionWith": {
     "value": "Mission with {{name}}"
   },
-  "chat.startedIn": {
-    "value": "Started in #{{channel}}"
-  },
-  "chat.startedWith": {
-    "value": "Started in the conversation with {{name}}"
-  },
   "chat.replies": {
     "value": {
       "one": "{{count}} reply",
@@ -1992,9 +1986,6 @@
   },
   "agents.managerQuiet": {
     "value": "Nothing in progress"
-  },
-  "agents.state.waitsYou": {
-    "value": "waiting for you"
   },
   "agents.state.noAi": {
     "value": "No AI connected"
@@ -5826,7 +5817,7 @@
     "value": "Only you are missing."
   },
   "invite.ask.emailConfirmed": {
-    "value": "E-mail confirmed"
+    "value": "Email confirmed"
   },
   "invite.ask.stepOf": {
     "value": "{{n}} of {{total}} · {{name}}"
@@ -6048,9 +6039,6 @@
   },
   "ai.questionAny": {
     "value": "How will the agents think?"
-  },
-  "ai.questionLead": {
-    "value": "You can change it later, on the profile."
   },
   "ai.planRow": {
     "value": "My AI plan"

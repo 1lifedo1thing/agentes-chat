@@ -426,8 +426,6 @@ export const featureKeysEn = {
     threadWith: "Thread with {{name}}",
     closedThreadWith: "Closed thread with {{name}}",
     missionWith: "Mission with {{name}}",
-    startedIn: "Started in #{{channel}}",
-    startedWith: "Started in the conversation with {{name}}",
     replies_one: "{{count}} reply",
     replies_other: "{{count}} replies",
     repliesWord_one: "reply",
@@ -916,7 +914,6 @@ export const featureKeysEn = {
     managerQuiet: "Nothing in progress",
     /** A row's state, as text in the state's color (amber only for what waits on the person). */
     state: {
-      waitsYou: "waiting for you",
       noAi: "No AI connected",
       connect: "Connect",
       archived: "Archived",
@@ -2611,7 +2608,7 @@ export const featureKeysEn = {
       calledNoName: "This is {{org}}'s invitation.",
       approves: "Someone at {{org}} approves your joining.",
       youTitle: "Only you are missing.",
-      emailConfirmed: "E-mail confirmed",
+      emailConfirmed: "Email confirmed",
       stepOf: "{{n}} of {{total}} · {{name}}",
       step: { email: "Your email", code: "Code", you: "You" },
       haveAccount: "I have an account",
@@ -2716,7 +2713,6 @@ export const featureKeysEn = {
     question: "How will {{name}} think?",
     question_female: "How will {{name}} think?",
     questionAny: "How will the agents think?",
-    questionLead: "You can change it later, on the profile.",
     planRow: "My AI plan",
     planRowSub: "Signs in on the agent's computer, no key",
     keyRow: "A key",
