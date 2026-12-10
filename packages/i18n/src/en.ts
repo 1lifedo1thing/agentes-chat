@@ -15560,20 +15560,20 @@ export const en = {
       dm: "Only you and {{name}}",
       /** A DM whose other side is gone. */
       dmGone: "Only the people in that DM",
-      /**
-       * A DM's two sides, for someone it was shared with who isn't in it (ADR 0157); also the maker of a file of the Drive
-       * itself, for an administrator.
-       */
+      /** A DM's two sides, for someone it was shared with who isn't in it (ADR 0157). */
       dmBetween: "Only {{names}}",
-      /** A file of the Drive itself that I made and shared with nobody. */
-      you: "Only you",
+      /** A file of the Drive itself that I made and shared with nobody: administrators see it too. */
+      you: "Only you and admins",
+      /** A file of the Drive itself someone else made and shared with nobody, as an administrator sees it. */
+      keeper: "Only {{name}} and admins",
       /** Shared with people or roles beyond where it lives (ADR 0157): how many. */
       shared_one: "Shared with {{count}} more",
       shared_other: "Shared with {{count}} more",
     },
     private: "Private",
     /** Behind the ⓘ beside the Drive's Private section. */
-    privateHint: "Only the people in the conversation a file came from see it, until you share it.",
+    privateHint:
+      "Only the people in the conversation a file came from see it, until you share it. In a channel and in the Drive, administrators do too.",
     downloadAs: "Download as",
     uploading_one: "Uploading {{count}} file",
     uploading_other: "Uploading {{count}} files",

@@ -15393,17 +15393,20 @@ export const ptBR = {
       dm: "Só você e {{name}}",
       /** Uma DM cujo outro lado saiu. */
       dmGone: "Só quem está nessa DM",
-      /** Os dois lados de uma DM, para quem recebeu o arquivo por Compartilhar (ADR 0157); ou quem fez um arquivo do Drive. */
+      /** Os dois lados de uma DM, para quem recebeu o arquivo por Compartilhar (ADR 0157). */
       dmBetween: "Só {{names}}",
-      /** Um arquivo do próprio Drive que eu fiz e não compartilhei. */
-      you: "Só você",
+      /** Um arquivo do próprio Drive que eu fiz e não compartilhei: os administradores também o veem. */
+      you: "Só você e administradores",
+      /** Um arquivo do próprio Drive que outra pessoa fez e não compartilhou, como um administrador o vê. */
+      keeper: "Só {{name}} e administradores",
       /** Compartilhado com pessoas ou cargos além de onde está (ADR 0157): quantos. */
       shared_one: "Compartilhado com mais {{count}}",
       shared_other: "Compartilhado com mais {{count}}",
     },
     private: "Privado",
     /** Atrás do ⓘ ao lado da seção Privado do Drive. */
-    privateHint: "Só quem está na conversa de onde o arquivo veio pode vê-lo, até você compartilhar.",
+    privateHint:
+      "Só quem está na conversa de onde o arquivo veio pode vê-lo, até você compartilhar. Num canal e no Drive, os administradores também.",
     downloadAs: "Baixar como",
     uploading_one: "Enviando {{count}} arquivo",
     uploading_other: "Enviando {{count}} arquivos",

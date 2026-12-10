@@ -35,20 +35,21 @@ describe("who sees a private file, in the words its card says it with", () => {
       whoSees(t, file({ audience: { kind: "workspace" }, createdBy: bento }), nameOf, ME),
       whoSees(t, file({ sharing: { mode: "people", userIds: ["u-x", "u-y"], roleIds: [] } }), nameOf, ME),
     ];
+    // A file of the Drive itself: its maker and the administrators, who always see it.
     expect(said(pt)).toEqual([
       "Só você e Ada",
       "Membros de #vendas",
       "Só Ada e Bento",
-      "Só você",
-      "Só Bento",
+      "Só você e administradores",
+      "Só Bento e administradores",
       "Compartilhado com mais 2",
     ]);
     expect(said(en)).toEqual([
       "Only you and Ada",
       "Members of #vendas",
       "Only Ada and Bento",
-      "Only you",
-      "Only Bento",
+      "Only you and admins",
+      "Only Bento and admins",
       "Shared with 2 more",
     ]);
   });

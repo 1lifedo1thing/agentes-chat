@@ -92,7 +92,8 @@ export const onlyItsConversation = (a: Pick<Artifact, "audience" | "sharing">) =
 
 /**
  * Who sees a private file (`isPrivateArtifact`), in the few words its card and its viewer say it with ("Só você e
- * Ada", "Membros de #vendas", "Só você"); null for one the whole workspace sees. `nameOf` names a person or an agent.
+ * Ada", "Membros de #vendas", "Só você e administradores"); null for one the whole workspace sees. `nameOf` names a
+ * person or an agent.
  */
 export function whoSees(
   t: TFunction,
@@ -109,11 +110,11 @@ export function whoSees(
     if (aud.between) return t("drive.audience.dmBetween", { names: joinNames(aud.between.map(nameOf), t) });
     return aud.with ? t("drive.audience.dm", { name: nameOf(aud.with) }) : t("drive.audience.dmGone");
   }
-  // A file of the Drive itself lives with its maker (ADR 0157, amendment 2026-11-17).
+  // A file of the Drive itself lives with its maker and the administrators (ADR 0157, amendment 2026-11-17).
   const maker = a.createdBy;
   return maker.type === "person" && maker.id === meId
     ? t("drive.audience.you")
-    : t("drive.audience.dmBetween", { names: nameOf(maker) });
+    : t("drive.audience.keeper", { name: nameOf(maker) });
 }
 
 /** `groupArtifacts` over the files the team can see, then the private ones in a section of their own, last. */

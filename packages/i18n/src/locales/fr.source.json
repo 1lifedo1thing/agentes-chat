@@ -35387,7 +35387,10 @@
     "value": "Only {{names}}"
   },
   "drive.audience.you": {
-    "value": "Only you"
+    "value": "Only you and admins"
+  },
+  "drive.audience.keeper": {
+    "value": "Only {{name}} and admins"
   },
   "drive.audience.shared": {
     "value": {
@@ -35399,7 +35402,7 @@
     "value": "Private"
   },
   "drive.privateHint": {
-    "value": "Only the people in the conversation a file came from see it, until you share it."
+    "value": "Only the people in the conversation a file came from see it, until you share it. In a channel and in the Drive, administrators do too."
   },
   "drive.downloadAs": {
     "value": "Download as"
