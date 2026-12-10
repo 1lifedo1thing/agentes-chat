@@ -28,6 +28,7 @@ import {
   NOW,
   ORG_ID,
   seedDm,
+  withRightHand,
 } from "../../web/test/fake-api";
 import type { FakeSocket } from "../../web/test/fake-socket";
 import { notification } from "../../web/test/fakes/notifications";
@@ -323,6 +324,7 @@ export const NOT_FOUND_PATH = "/not-a-screen";
  */
 function work(state: FakeState) {
   team(state);
+  withRightHand(state);
   // Atlas is new: its setup checklist waits, the apps step done.
   const atlas = state.agents.find((a) => a.id === ATLAS_ID);
   if (atlas) atlas.setup = { role: null, done: ["apps"], apps: { github: "read" } };
@@ -946,6 +948,24 @@ export const WORLDS: Record<string, World> = {
   forms: { ...workWorld, forms: true },
   "signed-out-steps": { signedIn: false, forms: true },
   live: { signedIn: true, state: team, prepare: teamApi, made: liveMade },
+  /** The team's, its own computer being prepared: installing, about three minutes left. */
+  preparing: {
+    signedIn: true,
+    state: team,
+    prepare: (api) => {
+      teamApi(api);
+      fakeMachinesOf.get(api)?.setSetup({
+        mode: "external",
+        state: "preparing",
+        step: "installing",
+        requestedAt: ago(4),
+        expectedReadyAt: ago(-3),
+        secondsLeft: 180,
+        secondsWaited: 240,
+        specs: { cpus: 4, memoryGb: 8, diskGb: 80 },
+      });
+    },
+  },
   /** Walter signed in with no workspace yet: the app opens its first run. */
   "no-workspace": {
     signedIn: true,
