@@ -3272,8 +3272,10 @@ html:not([data-pointer]) .ac-option[aria-pressed="true"]:focus-visible {
   cursor: not-allowed;
   color: var(--muted);
 }
+/* The pill's font, so its `lh` and `ex` are the pill's line, not a button's own small default. */
 .ac-pill .ac-check {
   margin: 0;
+  font: inherit;
   translate: 0 3px;
 }
 @supports (top: 1lh) {
