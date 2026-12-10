@@ -7469,7 +7469,7 @@ export interface AgentBrain {
   account: string | null;
   /**
    * "Só esta conta" (ADR 0041 §6): at its plan's limit it waits for `account`. Off: the run goes on with the next
-   * account of the order (`accountChain`). Absent: an older server, which never moves.
+   * account of the order (`nextAccounts`). Absent: an older server, which never moves.
    */
   accountPinned?: boolean;
   /** How much it thinks before answering; `auto` = picked per task; null = the brain's default. */

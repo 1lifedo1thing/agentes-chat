@@ -590,9 +590,9 @@ export const accountOnlyBrain = (kind: string) => (ACCOUNT_ONLY_BRAINS as readon
 export const NEXT_ACCOUNT_KINDS: readonly string[] = ["claude_code", "codex"];
 
 /**
- * The computer's own sign-in where a run's accounts go by id (a move's `from`, the accounts it tried, a switch's
- * `from`): it has no account row. Only ever where a run starts, never one it moves to, and never compared with an
- * account's id in SQL.
+ * The computer's own sign-in where a run's accounts and sign-ins go by id (a move's `from`, the accounts it tried, a
+ * switch's `from`, a sign-in's slot and wait keys): it has no account row, so it is never compared with an account's id
+ * in SQL. A run moves onto it only back, where it started (`nextAccountPlan`'s `own`).
  */
 export const OWN_SIGN_IN = "own";
 

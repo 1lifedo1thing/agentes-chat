@@ -182,7 +182,9 @@ const ownerIsMember = and(
  * one of the agent's owner's at its limit that goes on into what they pay (`paid`), never someone else's, and none
  * with `free`. Null plan: no such account, with how many accounts are limited (the
  * tried ones counted) and the earliest reset. A plan with no account is the computer's own sign-in, its agent's own
- * too (`OWN_SIGN_IN` in `tried`): the run goes on with the order's accounts from there, Lodi's never.
+ * too (`OWN_SIGN_IN` in `tried`): the run goes on with the order's accounts from there, Lodi's never. As `own` it takes
+ * the run back as an own account does, before any other, while it still thinks for the agent's owner (`planIsOwners`):
+ * a plan with no account.
  */
 export async function nextAccountPlan(
   deps: SpillDeps,
@@ -204,7 +206,9 @@ export async function nextAccountPlan(
   if (!machineId || !owner || plan.missionId || !NEXT_ACCOUNT_KINDS.includes(plan.kind)) return none;
   if (agent.brainAccountPinned || plan.account?.provider || (!plan.account && isRightHand(agent))) return none;
   const keep = [plan.account?.id, options.own].filter((id): id is string => !!id && id !== OWN_SIGN_IN);
-  const [status, rows] = await Promise.all([
+  const signInTried = tried.includes(OWN_SIGN_IN);
+  const signInOwn = options.own === OWN_SIGN_IN && !signInTried && !isRightHand(agent);
+  const [status, rows, signInUsage, back] = await Promise.all([
     deps.machines ? deps.machines.status(machineId).catch(() => null) : null,
     deps.db
       .select({
@@ -225,23 +229,48 @@ export async function nextAccountPlan(
         ),
       )
       .orderBy(...accountOrderSql(owner)),
+    signInTried || signInOwn ? storedPlanUsage(deps.db, agent.orgId, machineId, plan.kind).catch(() => null) : null,
+    signInOwn ? planIsOwners(deps.db, agent, machineId, undefined).catch(() => false) : false,
   ]);
   const triedRows = rows.filter((r) => tried.includes(r.id));
   const now = Date.now();
   const chain: SeatRow[] = [];
   let earliest: number | null = null;
   const payer = payerOf(agent, options.forPerson);
+  const modelFor = (usage: PlanUsage | null) =>
+    isAutoModel(plan.model) ? autoPlanModel(undefined, plan.model, usage) : plan.model;
+  const fresh = (): BrainSession => ({ ...(plan.session as BrainSession), id: Bun.randomUUIDv7(), resume: false });
+  const signInWhy = (paid = false) =>
+    computerBrainUnavailable(
+      plan.kind,
+      machineId,
+      status,
+      now,
+      undefined,
+      true,
+      signInUsage,
+      modelFor(signInUsage),
+      paid,
+    );
+  // `r` null: the computer's own sign-in the run started on, its owner's plan, first in either look.
   const looks = [
+    ...(back ? [{ r: null, paid: false }] : []),
     ...rows.map((r) => ({ r, paid: false })),
+    ...(back && !options.free ? [{ r: null, paid: true }] : []),
     ...(options.free ? [] : rows.filter((r) => payer !== null && r.createdBy === payer)).map((r) => ({
       r,
       paid: true,
     })),
   ];
   for (const { r, paid } of looks) {
+    if (!r) {
+      if (signInWhy(paid) || (options.room && !options.room(signInUsage, OWN_SIGN_IN, paid))) continue;
+      const { unavailable: _, usage: _usage, account: _account, ...rest } = plan;
+      return { plan: { ...rest, ...(signInUsage ? { usage: signInUsage } : {}), session: fresh() }, lentBy: null };
+    }
     const account: BrainAccount = { id: r.id, label: accountDisplayName(r), status: "active" };
     const usage = (r.usage as PlanUsage | null) ?? null;
-    const model = isAutoModel(plan.model) ? autoPlanModel(undefined, plan.model, usage) : plan.model;
+    const model = modelFor(usage);
     const why = computerBrainUnavailable(plan.kind, machineId, status, now, account, true, usage, model, paid);
     const limited = why?.code === "plan_limit";
     if (limited || tried.includes(r.id)) {
@@ -258,24 +287,24 @@ export async function nextAccountPlan(
         account,
         ...(plan.model ? { model: plan.model } : {}),
         ...(usage ? { usage } : {}),
-        session: { ...(plan.session as BrainSession), id: Bun.randomUUIDv7(), resume: false },
+        session: fresh(),
       },
       lentBy: r.createdBy === owner ? null : r.createdBy,
       ...(r.createdBy !== owner && r.ownerName ? { lenderName: r.ownerName } : {}),
     };
   }
-  // The computer's own sign-in the run started on is one more account of the order at its limit.
-  const ownTried = tried.includes(OWN_SIGN_IN);
-  if (ownTried) {
-    const usage = await storedPlanUsage(deps.db, agent.orgId, machineId, plan.kind).catch(() => null);
-    const model = isAutoModel(plan.model) ? autoPlanModel(undefined, plan.model, usage) : plan.model;
-    const why = computerBrainUnavailable(plan.kind, machineId, status, now, undefined, true, usage, model);
-    const at = Date.parse(why?.code === "plan_limit" ? (why.resetsAt ?? "") : "");
+  // The computer's own sign-in the run started on, tried or at its limit, is one more account of the order.
+  let signInCounted = signInTried;
+  if (signInTried || back) {
+    const why = signInWhy();
+    const limited = why?.code === "plan_limit";
+    signInCounted ||= limited;
+    const at = Date.parse(limited ? (why.resetsAt ?? "") : "");
     if (at > now && (earliest === null || at < earliest)) earliest = at;
   }
   return {
     plan: null,
-    chain: chain.length + (ownTried ? 1 : 0),
+    chain: chain.length + (signInCounted ? 1 : 0),
     ...(earliest !== null ? { resetsAt: new Date(earliest).toISOString() } : {}),
   };
 }

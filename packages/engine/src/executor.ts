@@ -4401,28 +4401,30 @@ async function executeRunInner(
       asker: isRightHand(agent) ? null : await runAsker(db, agent, run),
       own,
     });
-    const to = next.plan?.account;
-    if (!next.plan || !to || !next.plan.session) return next;
+    if (!next.plan?.session) return next;
+    // No account: back on the computer's own sign-in it started on (`nextAccountPlan` offers it only as `own`).
+    const to = next.plan.account;
+    const toId = to?.id ?? OWN_SIGN_IN;
     await db.update(agentRuns).set({ brainSessionId: next.plan.session.id }).where(eq(agentRuns.id, run.id));
     plan = next.plan;
-    triedThisClaim.add(to.id);
+    triedThisClaim.add(toId);
     // Left for a free account, not refused: it takes the run back when that one fills up.
     if (cause === "extra") triedThisClaim.delete(homeId);
     // Back on the agent's own account (it reset while the run waited on another): the run is no longer moved.
-    if (to.id === own) delete t.accountMove;
+    if (toId === own) delete t.accountMove;
     else
       t.accountMove = {
         from: own,
-        to: to.id,
+        to: toId,
         ...(next.lentBy ? { lentBy: next.lentBy } : {}),
-        tried: [...tried, to.id],
+        tried: [...tried, toId],
       };
     t.freshSession = next.plan.session.id;
     await noteMoved();
     later(() => addRunStep(db, run, "context", { accountMove: t.accountMove }));
     await deferred;
     // Someone else's account is named with its owner, either side: two people's accounts often share a label.
-    if (to.id !== own) {
+    if (to && to.id !== own) {
       let from = t.accountSwitch?.from;
       if (!from) {
         if (home) {
