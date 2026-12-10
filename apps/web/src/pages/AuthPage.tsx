@@ -11,6 +11,7 @@ import {
 import {
   ACCOUNT_NOT_LINKED,
   authErrorText,
+  cancelledReturn,
   EARLY_ACCESS_OTHER_EMAIL,
   errorText,
   signInCodeErrorText,
@@ -233,7 +234,7 @@ export function AuthPage({
   const [options, setOptions] = useState<SignInOptions | null>(null);
   const canReset = config.data?.passwordReset === true;
   // Cancelled at the provider (`access_denied`): the person chose it, so the page comes back as it was, with no alert.
-  const refusal = refused && refused !== "access_denied" ? signInRefusalText(t, refused, canReset) : null;
+  const refusal = refused && !cancelledReturn(refused) ? signInRefusalText(t, refused, canReset) : null;
   const [error, setError] = useState<string | null>(refusal);
   const [wrong, setWrong] = useState(false);
   const [pending, setPending] = useState(false);

@@ -6,6 +6,7 @@ import i18next, { type TFunction } from "i18next";
 import { ApiError, createFileRequester, createRequester, invitationQuery, NetworkError } from "../src/index";
 import {
   authErrorText,
+  cancelledReturn,
   deviceFailure,
   errorText,
   hasWordsFor,
@@ -331,6 +332,15 @@ test("a provider's sign-in that didn't finish, by Better Auth's code: what the p
   for (const code of ["UNKNOWN", "constructor", "__proto__", ""]) expect(said(code)).toBe("auth.refused.other");
   // The codes the app says itself never read Object's own names either.
   expect(errorText(pt, new ApiError(403, "toString", ""))).toBe("common.notAllowed");
+});
+
+test("a cancel at the provider is news in the cancel's words, by our callbacks' code or OAuth's own", () => {
+  for (const code of ["cancelled", "access_denied"]) {
+    expect(cancelledReturn(code)).toBe(true);
+    expect(oauthReturnText(pt, code)).toBe("oauthReturn.cancelled");
+  }
+  for (const code of ["failed", "requested", "connector.unfinished", "server_error", "", null, undefined])
+    expect(cancelledReturn(code)).toBe(false);
 });
 
 test("a computer that can't connect Claude this way is said in the person's language, not the server's English", () => {
