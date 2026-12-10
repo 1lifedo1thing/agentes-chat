@@ -145,6 +145,15 @@ export const SHOTS: Shot[] = [
   },
   {
     area: "Work",
+    screen: "Approval",
+    state: "Drive trash",
+    world: "drive-trash",
+    route: "(app)/approval/[id].tsx",
+    path: "/approval/ap-trash",
+    sheet: true,
+  },
+  {
+    area: "Work",
     screen: "Agent question",
     state: "Open",
     world: "team",
