@@ -391,7 +391,9 @@ the same weight.
    the job's own work, as a teammate's answer is), and a person's "Continuar" on a run doing the job (its stopped
    reply, whose `continuedRunId` names the new run). What joined such a run may also be what came back to the run
    itself, or a teammate's own words (`ownTyped`): those choose the job's arguments as the person who set it up would.
-   Another agent's message, words relayed from outside and another routine's report still take the job's actions away.
+   Another agent's message, words relayed from outside and another routine's report still take the job's actions away,
+   and so does a run up the chain a person took over by writing into it (where no webhook feeds the routine, item 4):
+   what it asked is theirs, not the routine's.
 4. **A teammate writing in doesn't take over a webhook's run.** As for an app's message (ADR 0251), a person writing
    into a run a plain webhook's calls feed (`fedByWebhook`) no longer puts them behind it (`runAuthority`): what
    anyone holding the address wrote never runs with that person's authority (their mail, code on the computer, every

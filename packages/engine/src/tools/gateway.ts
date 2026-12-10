@@ -23,7 +23,16 @@ import {
   sqlReadsTarget,
 } from "../approval-rules";
 import { type AgentOwnerFields, NO_OWNER, OWNER_COLUMNS } from "../audience";
-import { fedByRoutine, MAX_AUTHORITY_CHAIN, type RunAuthority, runAuthorityById, UUID } from "../authority";
+import {
+  fedByRoutine,
+  fedByWebhook,
+  MAX_AUTHORITY_CHAIN,
+  type RunAuthority,
+  runAuthorityById,
+  steeredByOf,
+  transcriptKeys,
+  UUID,
+} from "../authority";
 import { type CostKind, costlyGate, costlyKind, LONG_STEPS, unrequested } from "../brakes";
 import { SEND_DM_TOOL } from "../chat-tools";
 import { CODE_SESSION_HIDDEN_TOOLS } from "../code-session-tools";
@@ -1106,9 +1115,10 @@ export function createToolGateway(deps: {
    * 2026-12-10): that routine's report woke it (`routine_handoff`), or the job's own work came back to it from a run
    * doing that job (`cameBackTo`: a teammate's answer or what came of a note, its own follow-up, its task's end, a
    * person's "Continuar"), and what joined it since is only more of what came back to that run or to itself, or a
-   * teammate's own words (`teammateTyped`). Walked through the server's links, never text.
+   * teammate's own words (`teammateTyped`). Walked through the server's links, never text. `webhook`: a plain webhook
+   * feeds the chain (`fedByWebhook`), so a person who wrote into one of its runs never took it over.
    */
-  async function onOwnJob(ctx: ToolContext, routineId: string) {
+  async function onOwnJob(ctx: ToolContext, routineId: string, webhook: boolean) {
     let runId = ctx.runId;
     let mustBeRoutine = false;
     for (let depth = 0; depth <= MAX_AUTHORITY_CHAIN; depth++) {
@@ -1117,6 +1127,7 @@ export function createToolGateway(deps: {
           agentId: agentRuns.agentId,
           background: agentRuns.background,
           triggerMessageId: agentRuns.triggerMessageId,
+          transcript: transcriptKeys("steeredBy"),
         })
         .from(agentRuns)
         .where(and(eq(agentRuns.orgId, ctx.orgId), eq(agentRuns.id, runId)));
@@ -1128,7 +1139,9 @@ export function createToolGateway(deps: {
           .where(and(eq(messages.orgId, ctx.orgId), eq(messages.id, run.triggerMessageId)));
         return routineBriefOf(trigger?.meta)?.routineId === routineId;
       }
-      if (mustBeRoutine) return false;
+      // A person who wrote into a run no webhook feeds is behind it from then on (`runAuthority`): what it asked is
+      // theirs, not the routine's.
+      if (mustBeRoutine || (!webhook && steeredByOf(run.transcript))) return false;
       const report = (await serverLine(ctx, run.triggerMessageId))?.notice;
       let from: string | null;
       if (report?.kind === "routine_handoff") {
@@ -1726,7 +1739,7 @@ export function createToolGateway(deps: {
       // The routine's own job: an action its creator allowed when they set it up runs like an allowed one, every run,
       // unless its agent always asks. The run its report woke does that job too, and so does a run the job's own work
       // came back to (`onOwnJob`, ADR 0053, addenda 2026-11-13 and 2026-12-10): anything else that woke or joined it
-      // (another routine's report, another agent's or a person's message) is not the job the person set up, and would
+      // (another routine's report, another agent's message, words relayed from outside) is not the job the person set up, and would
       // choose an allowed action's arguments.
       const ownJobBrief =
         !approves || level === "always"
@@ -1736,7 +1749,7 @@ export function createToolGateway(deps: {
             : authority?.kind === "unattended" &&
                 fedByRoutine(authority) &&
                 authority.brief &&
-                (await onOwnJob(ctx, authority.brief.routineId))
+                (await onOwnJob(ctx, authority.brief.routineId, fedByWebhook(authority)))
               ? authority.brief
               : null;
       const ownJob = ownJobBrief ? await ownJobCovers(ctx, ownJobBrief, tool, call.input) : false;

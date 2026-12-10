@@ -531,6 +531,24 @@ describe("a teammate writing into a run a customer's words feed", () => {
       .where(eq(schema.agentRuns.id, run.runId));
     expect(await runAuthorityById(f.db, f.org.id, run.runId)).toEqual({ kind: "person", personId: f.owner.id });
   });
+
+  test("risky: in a chain no customer feeds, what a teammate's run asked comes back as theirs, not the routine's job", async () => {
+    const routineId = await world("risky");
+    const tech = await teammate();
+    const steered = await cameBack((await routineRun(routineId, false)).runId, tech, "question");
+    await f.db
+      .update(schema.agentRuns)
+      .set({ transcript: { messages: [], steeredBy: f.owner.id } })
+      .where(eq(schema.agentRuns.id, steered.runId));
+    expect(await outcome(await cameBack(steered.runId, tech, "note"), REPLY)).toBe("asked");
+    // The same chain a customer's words feed: the teammate never took it over, so the job goes on.
+    const fed = await cameBack((await routineRun(routineId, true)).runId, tech, "question");
+    await f.db
+      .update(schema.agentRuns)
+      .set({ transcript: { messages: [], steeredBy: f.owner.id } })
+      .where(eq(schema.agentRuns.id, fed.runId));
+    expect(await outcome(await cameBack(fed.runId, tech, "note"), REPLY)).toBe("ran");
+  });
 });
 
 describe("a card a customer's words raised, when the agent is set to never ask", () => {
