@@ -247,3 +247,4 @@ export async function machineNetworkFailures(db: Database, since: Date, now = ne
       lentOnly: own.length > 0 ? { lending: own.some((l) => l.online && !l.paused && !l.stalled), lenders: own } : null,
     };
   });
+}

@@ -47,6 +47,7 @@ import {
 } from "./machines";
 import { resolveNotifications } from "./notifications";
 import { can, getMembership, type Membership, requirePermission } from "./organizations";
+import { resumeRunsWaitingForMachine } from "./run-resume";
 import { closedRefusal, OrgDeletingError, orgStanding } from "./standing";
 import type { Stream, StreamInput, StreamTarget } from "./streams";
 
@@ -911,6 +912,9 @@ export async function updateComputerDevice(
     void tellBorrowersOnly({ db: deps.db, hub: deps.hub }, orgId).catch(() => undefined);
   if (input.shareInternet === false)
     await resolveNotifications(deps, orgId, { groupKey: internetSharedGroup(machine.id) });
+  // Runs waiting on this computer's internet (`lent_*`) go the usual way now: they go on at once, not when it is back.
+  if (machine.egressOnly && set.egressOnly === false)
+    await resumeRunsWaitingForMachine(deps.db, machine.id, { pubsub: deps.pubsub }).catch(() => []);
   return deviceOf(deps.db, actorId, orgId, machine.id);
 }
 

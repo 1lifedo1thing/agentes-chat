@@ -84,7 +84,7 @@ export type ReceiptsState = Record<string, MessageReceipt>;
 const phaseOf = (
   status: RunStatus | "done" | "failed" | "waiting_approval" | "waiting_input" | "canceled",
   outage?: boolean,
-  computer?: "queued" | "away" | "line",
+  computer?: "queued" | "away" | "line" | "offline" | "reconnecting",
   passed?: boolean,
   usage?: "plan" | "budget",
 ): ReceiptPhase =>

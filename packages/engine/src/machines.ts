@@ -793,6 +793,8 @@ const onlyLenders = (db: Executor, orgId: string) =>
       stalledAt: machines.egressStalledAt,
       paused: machines.paused,
       pausedUntil: machines.pausedUntil,
+      lastSeenAt: machines.lastSeenAt,
+      pairedByUserId: machines.pairedByUserId,
     })
     .from(machines)
     .where(
@@ -810,12 +812,19 @@ const onlyLenders = (db: Executor, orgId: string) =>
 /**
  * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such carries: offline or paused
  * (a paused one lends nothing, the server passes it over, as the apps say in `machineViews`), or online with its lent
- * connections failing (`stalled`, `egress_stalled_at`). They have no internet now. Null otherwise.
+ * connections failing (`stalled`, `egress_stalled_at`). They have no internet now. Null otherwise. `since`: when it
+ * stopped carrying (its stall, else when it was last seen), `pairedByUserId`: whose it is.
  */
 export async function lentOnlyOffline(
   deps: { db: Executor; machines?: { status(machineId: string): Promise<{ online: boolean } | null> } },
   orgId: string,
-): Promise<{ machineId: string; name: string; stalled: boolean } | null> {
+): Promise<{
+  machineId: string;
+  name: string;
+  stalled: boolean;
+  since: Date | null;
+  pairedByUserId: string | null;
+} | null> {
   const rows = await onlyLenders(deps.db, orgId);
   const [first] = rows;
   if (!first || !deps.machines) return null;
@@ -824,7 +833,13 @@ export async function lentOnlyOffline(
   if (rows.some((r, i) => up[i] && !r.stalledAt)) return null;
   const stalled = rows.find((_r, i) => up[i]);
   const shown = stalled ?? first;
-  return { machineId: shown.id, name: shown.name, stalled: stalled !== undefined };
+  return {
+    machineId: shown.id,
+    name: shown.name,
+    stalled: stalled !== undefined,
+    since: (stalled ? shown.stalledAt : shown.lastSeenAt) ?? null,
+    pairedByUserId: shown.pairedByUserId,
+  };
 }
 
 /**
@@ -1128,6 +1143,11 @@ export async function setMachineEgressWaiting(
     .returning({ id: machines.id });
   if (!row) return null;
   await publishMachineUpdated(deps.pubsub, orgId, machineId, { egressWaiting: waiting });
+  // Its way out is back: runs waiting on it as ours (`agentsReach`) go on now, not at their next retry.
+  if (!waiting) {
+    const { resumeRunsWaitingForMachine } = await import("./run-resume");
+    await resumeRunsWaitingForMachine(deps.db, machineId, { pubsub: deps.pubsub }).catch(() => []);
+  }
   return { waiting };
 }
 

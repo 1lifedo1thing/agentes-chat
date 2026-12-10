@@ -1,0 +1,252 @@
+import { afterEach, expect, test } from "bun:test";
+import { EGRESS_ONLY_PROTOCOL } from "@agenteschat/adapters";
+import { eq, schema, sql } from "@agenteschat/db";
+import {
+  agentsReach,
+  type Brain,
+  type BrainEvent,
+  createJobHandlers,
+  drainOutbox,
+  localNetworkFailure,
+  type MachineStatus,
+  postPersonMessage,
+  RIGHT_HAND,
+  setMachineEgressWaiting,
+  updateComputerDevice,
+} from "../src";
+import { type Fixture, setup } from "./fixtures";
+import { pairMachine, RUNNER } from "./machine-fixtures";
+
+let f: Fixture;
+afterEach(async () => {
+  await f?.close();
+});
+
+const DNS = "API Error: Can't reach the API server (EAI_AGAIN)";
+
+/** A brain whose CLI fails each turn with `failing.message` while it is set, else answers "done". */
+function cli(failing: { message: string | null }): Brain {
+  return {
+    kind: "claude_code",
+    async *run(): AsyncIterable<BrainEvent> {
+      if (failing.message)
+        yield { type: "error", code: "claude_failed", message: failing.message, retryable: true, cause: "network" };
+      else yield { type: "done", text: "done" };
+    },
+  };
+}
+
+const status =
+  (kinds: Record<string, MachineStatus["kind"]>) =>
+  async (id: string): Promise<MachineStatus> => ({
+    id,
+    orgId: f.org.id,
+    name: "Box",
+    kind: kinds[id] ?? "connected",
+    online: true,
+    execAllowed: true,
+    os: "linux",
+    protocol: EGRESS_ONLY_PROTOCOL,
+    executors: { claude: { version: "2.1.300", loggedIn: true }, detectedAt: new Date().toISOString() },
+  });
+
+const pair = async (name: string) =>
+  (
+    await pairMachine({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, {
+      name,
+      ...RUNNER,
+      protocol: EGRESS_ONLY_PROTOCOL,
+    })
+  ).machineId;
+
+/** The workspace's own computer, standing in with its owner's sign-in (its agents think with the owner's plan). */
+const workspaceComputer = async () => {
+  const id = await pair("Workspace");
+  await f.db.update(schema.machines).set({ kind: "managed", egressShare: false }).where(eq(schema.machines.id, id));
+  return id;
+};
+
+const agentLines = () =>
+  f.db
+    .select()
+    .from(schema.messages)
+    .where(eq(schema.messages.authorAgentId, f.agent.id))
+    .orderBy(schema.messages.createdAt);
+const errorReasons = async () =>
+  (await f.db.select().from(schema.agentRunSteps).where(eq(schema.agentRunSteps.kind, "error"))).map(
+    (s) => (s.data as { reason?: string; code?: string }).code ?? (s.data as { reason?: string }).reason,
+  );
+/** Every job queued for later runs now, as their time had come. */
+const timePasses = () => f.db.update(schema.outbox).set({ nextAttemptAt: sql`now() - interval '1 second'` });
+
+test("a local network failure is the computer's own, anything else a network failure may be the provider's", () => {
+  expect(localNetworkFailure({ message: DNS, provider: { cause: "network" } })).toBe(true);
+  expect(
+    localNetworkFailure({ message: "getaddrinfo ENOTFOUND api.example.com", provider: { cause: "network" } }),
+  ).toBe(true);
+  for (const message of ["read ECONNRESET", "connect ETIMEDOUT 10.0.0.1:443", "socket hang up", "fetch failed"])
+    expect(localNetworkFailure({ message, provider: { cause: "network" } })).toBe(false);
+  expect(localNetworkFailure({ message: DNS, provider: {} })).toBe(false);
+});
+
+test("a person's computer with no internet: the run waits for it, one line per outage, and it ends as a card", async () => {
+  f = await setup();
+  const laptop = await pair("Ana's laptop");
+  await f.db
+    .update(schema.agents)
+    .set({ machineId: laptop, brain: "claude_code" })
+    .where(eq(schema.agents.id, f.agent.id));
+  const failing = { message: DNS as string | null };
+  const handlers = createJobHandlers({
+    ...f.jobDeps,
+    brains: { claude_code: () => cli(failing) },
+    machines: { status: status({}) },
+  });
+
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
+  await drainOutbox(f.db, handlers);
+  const [run] = await f.db.select().from(schema.agentRuns);
+  expect(run).toMatchObject({ status: "waiting_input", waitingMachineId: laptop });
+  const wait = (
+    run?.transcript as { waitingForBrain?: { code: string; noInternet?: { cause: string; key: string } } } | undefined
+  )?.waitingForBrain;
+  expect(wait).toMatchObject({ code: "no_internet", noInternet: { cause: "own" } });
+  expect(await errorReasons()).not.toContain("provider_outage");
+
+  // Said once, in words of the computer's, never the raw error nor the provider's.
+  let lines = await agentLines();
+  expect(lines).toHaveLength(1);
+  expect(lines[0]?.meta).toMatchObject({
+    bodyCode: "no_internet",
+    bodyParams: { computer: "Ana's laptop" },
+    noInternet: { cause: "own", computerId: laptop, key: wait?.noInternet?.key },
+  });
+  expect(lines[0]?.body).not.toContain("EAI_AGAIN");
+
+  // The ladder retries and a second message, still cut off: the same outage, no second line.
+  await timePasses();
+  await drainOutbox(f.db, handlers);
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev e aí" });
+  await drainOutbox(f.db, handlers);
+  lines = await agentLines();
+  expect(lines.filter((l) => l.meta.bodyCode === "no_internet")).toHaveLength(1);
+  expect(await agentsReach({ db: f.db }, f.org.id, laptop)).toMatchObject({ ok: false, cause: "own" });
+
+  // Back: the next try goes through, the line keeps its words and ends, the reply comes below it.
+  failing.message = null;
+  await timePasses();
+  await drainOutbox(f.db, handlers);
+  lines = await agentLines();
+  const line = lines.find((l) => l.meta.bodyCode === "no_internet");
+  expect((line?.meta.noInternet as { backAt?: string } | undefined)?.backAt).toBeString();
+  expect(line?.body).toContain("has no internet");
+  expect(lines.at(-1)?.body).toBe("done");
+  expect(await agentsReach({ db: f.db }, f.org.id, laptop)).toEqual({ ok: true });
+});
+
+test("a connection the provider may have dropped waits as the provider's, in neutral words", async () => {
+  f = await setup();
+  const laptop = await pair("Ana's laptop");
+  await f.db
+    .update(schema.agents)
+    .set({ machineId: laptop, brain: "claude_code" })
+    .where(eq(schema.agents.id, f.agent.id));
+  const handlers = createJobHandlers({
+    ...f.jobDeps,
+    brains: { claude_code: () => cli({ message: "API Error: read ECONNRESET" }) },
+    machines: { status: status({}) },
+  });
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
+  for (let i = 0; i < 5; i++) {
+    await drainOutbox(f.db, handlers);
+    await f.db
+      .update(schema.outbox)
+      .set({ nextAttemptAt: sql`now() - interval '1 second'` })
+      .where(eq(schema.outbox.status, "pending"));
+  }
+  const lines = await agentLines();
+  expect(lines.map((l) => l.meta.bodyCode)).not.toContain("no_internet");
+  expect(lines.map((l) => l.meta.bodyCode)).not.toContain("provider_wait_said");
+  expect(lines.map((l) => l.meta.bodyCode)).toContain("provider_unavailable");
+});
+
+test("the workspace's computer reconnecting on our side: the run waits as ours, and its clearing resumes it", async () => {
+  f = await setup();
+  const id = await workspaceComputer();
+  await f.db.update(schema.agents).set({ machineId: id, brain: "claude_code" }).where(eq(schema.agents.id, f.agent.id));
+  await setMachineEgressWaiting({ db: f.db }, f.org.id, id, true);
+  const failing = { message: null as string | null };
+  const handlers = createJobHandlers({
+    ...f.jobDeps,
+    brains: { claude_code: () => cli(failing) },
+    machines: { status: status({ [id]: "managed" }) },
+  });
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
+  await drainOutbox(f.db, handlers);
+  const [run] = await f.db.select().from(schema.agentRuns);
+  expect(run?.status).toBe("waiting_input");
+  expect((await agentLines())[0]?.meta).toMatchObject({ bodyCode: "no_internet", noInternet: { cause: "ours" } });
+
+  await setMachineEgressWaiting({ db: f.db }, f.org.id, id, false);
+  await drainOutbox(f.db, handlers);
+  expect((await f.db.select().from(schema.agentRuns))[0]?.status).toBe("done");
+  expect((await agentLines()).at(-1)?.body).toBe("done");
+});
+
+test("the right hand waits for the internet too: never the no-AI line, the message is kept", async () => {
+  f = await setup();
+  const laptop = await pair("Ana's laptop");
+  await f.db
+    .update(schema.agents)
+    .set({ machineId: laptop, brain: "claude_code", builtin: RIGHT_HAND })
+    .where(eq(schema.agents.id, f.agent.id));
+  const handlers = createJobHandlers({
+    ...f.jobDeps,
+    brains: { claude_code: () => cli({ message: DNS }) },
+    machines: { status: status({}) },
+  });
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
+  await drainOutbox(f.db, handlers);
+  const runs = await f.db.select().from(schema.agentRuns);
+  expect(runs.map((r) => r.error)).not.toContain("no_ai");
+  // Its workspace key may stand in (through our server, which has internet); else it waits.
+  const run = runs[0];
+  if (run?.status !== "done") {
+    expect(run?.status).toBe("waiting_input");
+    expect((await agentLines()).map((l) => l.meta.bodyCode)).toContain("no_internet");
+  }
+});
+
+test('turning "use only" off goes on at once with the runs waiting on that computer\'s internet', async () => {
+  f = await setup();
+  const laptop = await pair("Ana's laptop");
+  const id = await workspaceComputer();
+  await f.db
+    .update(schema.machines)
+    .set({ egressShare: true, egressOnly: true, online: false })
+    .where(eq(schema.machines.id, laptop));
+  await f.db.update(schema.agents).set({ machineId: id, brain: "claude_code" }).where(eq(schema.agents.id, f.agent.id));
+  const handlers = createJobHandlers({
+    ...f.jobDeps,
+    brains: { claude_code: () => cli({ message: null }) },
+    machines: {
+      status: async (mid: string) => ({ ...(await status({ [id]: "managed" })(mid)), online: mid !== laptop }),
+    },
+  });
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
+  await drainOutbox(f.db, handlers);
+  expect((await f.db.select().from(schema.agentRuns))[0]).toMatchObject({
+    status: "waiting_input",
+    waitingMachineId: laptop,
+  });
+  expect((await agentLines())[0]?.meta).toMatchObject({
+    bodyCode: "no_internet",
+    noInternet: { cause: "lent_offline" },
+  });
+
+  await updateComputerDevice({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, laptop, { internetOnly: false });
+  await drainOutbox(f.db, handlers);
+  expect((await f.db.select().from(schema.agentRuns))[0]?.status).toBe("done");
+  const line = (await agentLines()).find((l) => l.meta.bodyCode === "no_internet");
+  expect((line?.meta.noInternet as { backAt?: string } | undefined)?.backAt).toBeString();
+});
