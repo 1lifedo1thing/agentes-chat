@@ -365,8 +365,6 @@
     "threadWith": "Utas dengan {{name}}",
     "closedThreadWith": "Utas tertutup dengan {{name}}",
     "missionWith": "Misi dengan {{name}}",
-    "startedIn": "Dimulai di #{{channel}}",
-    "startedWith": "Dimulai di percakapan dengan {{name}}",
     "replies_other": "{{count}} balasan",
     "repliesWord_other": "balasan",
     "dayAt": "{{day}} {{time}}",
@@ -811,7 +809,6 @@
     "teamSectionPersonal": "Agenmu",
     "managerQuiet": "Tidak ada yang berjalan",
     "state": {
-      "waitsYou": "menunggumu",
       "noAi": "Belum ada AI terhubung",
       "connect": "Hubungkan",
       "archived": "Diarsipkan",
@@ -1079,10 +1076,10 @@
   "me": {
     "title": "Kamu",
     "role": {
-      "owner": "pemilik",
-      "member": "anggota",
-      "ownerPersonal": "ruang kerja pribadimu",
-      "memberPersonal": "ruang kerja pribadi yang dibagikan denganmu"
+      "owner": "Pemilik",
+      "member": "Anggota",
+      "ownerPersonal": "Ruang kerja pribadimu",
+      "memberPersonal": "Ruang kerja pribadi yang dibagikan denganmu"
     },
     "appearance": "Tampilan",
     "notifications": "Notifikasi",
@@ -2338,12 +2335,17 @@
     "another": "AI lain",
     "question": "Dengan apa {{name}} akan berpikir?",
     "questionAny": "Dengan apa agen akan berpikir?",
-    "questionLead": "Kamu bisa menggantinya nanti, di profil.",
     "planRow": "Paket AI-ku",
     "planRowSub": "Masuk di komputer agen, tanpa kunci",
     "keyRow": "Kunci API",
     "keyRowSub": "Kamu bayar per pemakaian, langsung ke penyedia",
-    "stepOf": "{{step}} dari {{total}}"
+    "stepOf": "{{step}} dari {{total}}",
+    "forAgent": "{{name}} akan berpikir dengannya. Akunnya tetap di {{computer}}.",
+    "forAgent_female": "{{name}} akan berpikir dengannya. Akunnya tetap di {{computer}}.",
+    "forAgentKey": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
+    "forAgentKey_female": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
+    "useOn": "Pakai di {{name}}",
+    "useOn_female": "Pakai di {{name}}"
   },
   "crash": {
     "text": "Coba lagi untuk melanjutkan.",

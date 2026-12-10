@@ -365,8 +365,6 @@
     "threadWith": "{{name}}とのスレッド",
     "closedThreadWith": "{{name}}との終了したスレッド",
     "missionWith": "{{name}}とのミッション",
-    "startedIn": "#{{channel}}で開始",
-    "startedWith": "{{name}}との会話で開始",
     "replies_other": "{{count}}件の返信",
     "repliesWord_other": "返信",
     "dayAt": "{{day}} {{time}}",
@@ -811,7 +809,6 @@
     "teamSectionPersonal": "あなたのエージェント",
     "managerQuiet": "進行中のものはありません",
     "state": {
-      "waitsYou": "あなたの対応待ち",
       "noAi": "AI未接続",
       "connect": "接続",
       "archived": "アーカイブ済み",
@@ -2338,12 +2335,17 @@
     "another": "別のAI",
     "question": "{{name}}は何を使って考えますか？",
     "questionAny": "エージェントは何を使って考えますか？",
-    "questionLead": "あとでプロフィールから変更できます。",
     "planRow": "自分のAIプラン",
     "planRowSub": "エージェントのコンピューターでログイン、キー不要",
     "keyRow": "キー",
     "keyRowSub": "使った分だけ、提供元に直接支払います",
-    "stepOf": "{{step}}/{{total}}"
+    "stepOf": "{{step}}/{{total}}",
+    "forAgent": "{{name}}はこのアカウントで考えます。アカウントは{{computer}}に残ります。",
+    "forAgent_female": "{{name}}はこのアカウントで考えます。アカウントは{{computer}}に残ります。",
+    "forAgentKey": "{{name}}はこのキーで考えます。使った分だけ、提供元に直接支払います。",
+    "forAgentKey_female": "{{name}}はこのキーで考えます。使った分だけ、提供元に直接支払います。",
+    "useOn": "{{name}}で使う",
+    "useOn_female": "{{name}}で使う"
   },
   "crash": {
     "text": "もう一度お試しください。",

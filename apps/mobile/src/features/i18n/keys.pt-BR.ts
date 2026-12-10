@@ -406,8 +406,6 @@ export const featureKeysPtBR = {
     threadWith: "Thread com {{name}}",
     closedThreadWith: "Thread fechada com {{name}}",
     missionWith: "Missão com {{name}}",
-    startedIn: "Começou em #{{channel}}",
-    startedWith: "Começou na conversa com {{name}}",
     replies_one: "{{count}} resposta",
     replies_other: "{{count}} respostas",
     repliesWord_one: "resposta",
@@ -880,7 +878,6 @@ export const featureKeysPtBR = {
     managerQuiet: "Nada em andamento",
     /** A row's state, as text in the state's color (amber only for what waits on the person). */
     state: {
-      waitsYou: "esperando você",
       routine: "Na rotina · {{time}}",
       routineShort: "na rotina",
       noAi: "Sem IA ligada",
@@ -1224,10 +1221,10 @@ export const featureKeysPtBR = {
   me: {
     title: "Você",
     role: {
-      owner: "dono",
-      member: "membro",
-      ownerPersonal: "seu workspace pessoal",
-      memberPersonal: "um workspace pessoal compartilhado com você",
+      owner: "Dono",
+      member: "Membro",
+      ownerPersonal: "Seu workspace pessoal",
+      memberPersonal: "Um workspace pessoal compartilhado com você",
     },
     appearance: "Aparência",
     notifications: "Notificações",
@@ -2560,12 +2557,20 @@ export const featureKeysPtBR = {
     question: "Como o {{name}} vai pensar?",
     question_female: "Como a {{name}} vai pensar?",
     questionAny: "Como os agentes vão pensar?",
-    questionLead: "Dá para trocar depois, no perfil.",
     planRow: "Meu plano de IA",
     planRowSub: "Entra pelo computador do agente, sem chave",
     keyRow: "Uma chave",
     keyRowSub: "Você paga pelo uso, direto ao provedor",
     stepOf: "{{step}} de {{total}}",
+    /** Under an agent's own sign-in's title: for whom, and where the account stays. */
+    forAgent: "O {{name}} vai pensar com ela. A conta fica no {{computer}}.",
+    forAgent_female: "A {{name}} vai pensar com ela. A conta fica no {{computer}}.",
+    /** Under an agent's API key's title. */
+    forAgentKey: "O {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
+    forAgentKey_female: "A {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
+    /** The key screen's one button: saves the key and puts the agent on it. */
+    useOn: "Usar no {{name}}",
+    useOn_female: "Usar na {{name}}",
   },
   crash: {
     text: "Tente de novo para continuar.",

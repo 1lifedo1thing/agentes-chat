@@ -376,8 +376,6 @@
     "threadWith": "Thread mit {{name}}",
     "closedThreadWith": "Geschlossener Thread mit {{name}}",
     "missionWith": "Mission mit {{name}}",
-    "startedIn": "Gestartet in #{{channel}}",
-    "startedWith": "Gestartet in der Unterhaltung mit {{name}}",
     "replies_one": "{{count}} Antwort",
     "replies_other": "{{count}} Antworten",
     "repliesWord_one": "Antwort",
@@ -836,7 +834,6 @@
     "teamSectionPersonal": "Deine Agenten",
     "managerQuiet": "Nichts in Arbeit",
     "state": {
-      "waitsYou": "wartet auf dich",
       "noAi": "Keine KI verbunden",
       "connect": "Verbinden",
       "archived": "Archiviert",
@@ -1160,8 +1157,8 @@
     "role": {
       "owner": "Inhaber",
       "member": "Mitglied",
-      "ownerPersonal": "dein persönlicher Workspace",
-      "memberPersonal": "ein persönlicher Workspace, der mit dir geteilt wird"
+      "ownerPersonal": "Dein persönlicher Workspace",
+      "memberPersonal": "Ein persönlicher Workspace, der mit dir geteilt wird"
     },
     "appearance": "Darstellung",
     "notifications": "Benachrichtigungen",
@@ -2449,12 +2446,17 @@
     "another": "Andere KI",
     "question": "Wie soll {{name}} denken?",
     "questionAny": "Wie sollen die Agenten denken?",
-    "questionLead": "Du kannst es später im Profil ändern.",
     "planRow": "Mein KI-Abo",
     "planRowSub": "Meldet sich auf dem Computer des Agenten an, ohne Schlüssel",
     "keyRow": "Ein Schlüssel",
     "keyRowSub": "Du zahlst nach Nutzung, direkt an den Anbieter",
-    "stepOf": "{{step}} von {{total}}"
+    "stepOf": "{{step}} von {{total}}",
+    "forAgent": "{{name}} denkt damit. Das Konto bleibt auf {{computer}}.",
+    "forAgent_female": "{{name}} denkt damit. Das Konto bleibt auf {{computer}}.",
+    "forAgentKey": "{{name}} denkt damit. Du zahlst nach Nutzung, direkt an den Anbieter.",
+    "forAgentKey_female": "{{name}} denkt damit. Du zahlst nach Nutzung, direkt an den Anbieter.",
+    "useOn": "Für {{name}} verwenden",
+    "useOn_female": "Für {{name}} verwenden"
   },
   "crash": {
     "text": "Versuche es erneut, um weiterzumachen.",

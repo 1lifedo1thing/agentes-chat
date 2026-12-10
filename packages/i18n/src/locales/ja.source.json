@@ -8212,6 +8212,18 @@
       "other": "{{names}} are waiting for the computer"
     }
   },
+  "receipts.offline": {
+    "value": {
+      "one": "{{names}} has no internet · answers when it's back",
+      "other": "{{names}} have no internet · answer when it's back"
+    }
+  },
+  "receipts.reconnecting": {
+    "value": {
+      "one": "{{names}} is reconnecting · answers when it's back",
+      "other": "{{names}} are reconnecting · answer when it's back"
+    }
+  },
   "receipts.plan": {
     "value": {
       "one": "{{names}} is waiting on the plan",
@@ -8262,6 +8274,12 @@
   },
   "receipts.status.away": {
     "value": "Waiting for the computer"
+  },
+  "receipts.status.offline": {
+    "value": "No internet · answers when it's back"
+  },
+  "receipts.status.reconnecting": {
+    "value": "Reconnecting · answers when it's back"
   },
   "receipts.status.plan": {
     "value": "Waiting on the plan"
@@ -10796,7 +10814,7 @@
     "value": "Never ask"
   },
   "approvalsLevel.never.text": {
-    "value": "Never asks, merge, deploy, payments and routines included."
+    "value": "Never asks, merge, deploy and payments included. One exception: in a run started by a routine's webhook or an integration app, it doesn't run commands on the computer or change connected apps beyond the routine's own actions, unless the webhook comes from one of your own systems."
   },
   "approvalsLevel.never.when": {
     "value": "Never"
@@ -19451,7 +19469,7 @@
     "value": "What role will it have?"
   },
   "newAgent.steps.role.lead": {
-    "value": "Pick a starting point: we fill in the rest."
+    "value": "Pick a starting point. We fill in the rest."
   },
   "newAgent.steps.identity.name": {
     "value": "Identity"
@@ -31212,7 +31230,7 @@
     "value": "Try again"
   },
   "codeSessions.view.githubAccess": {
-    "value": "This workspace has no access to this repository. Connect where it lives (GitHub, GitLab or Bitbucket) in Settings › Connectors, or start a session on a project on the computer (just a name)."
+    "value": "This workspace has no access to this repository. Connect it in Settings › Connectors."
   },
   "codeSessions.leave.title": {
     "value": "Leave without saving?"
@@ -44172,7 +44190,22 @@
     "value": "Agents have no internet: {{name}} is offline"
   },
   "machines.egress.stalled": {
-    "value": "Agents have no internet: {{name}} isn't passing its connection on"
+    "value": "Agents have no internet: {{name}} isn't sharing its internet right now"
+  },
+  "machines.egress.lenderStalled": {
+    "value": "Not sharing its internet right now. Agents have no internet."
+  },
+  "machines.egress.own": {
+    "value": "No internet on this computer. Agents wait until it's back."
+  },
+  "machines.noInternetNotice.lent_offline": {
+    "value": "Agents have no internet. They use only {{name}}'s internet, and it's offline."
+  },
+  "machines.noInternetNotice.lent_stalled": {
+    "value": "Agents have no internet. They use only {{name}}'s internet, and it isn't sharing it right now."
+  },
+  "machines.noInternetNotice.own": {
+    "value": "Agents have no internet. {{name}} has no internet. Check its connection."
   },
   "machines.maintenance.short.moving": {
     "value": "Moving servers"
@@ -46845,6 +46878,12 @@
   },
   "outage.sidebar.tip": {
     "value": "Waiting for {{name}}"
+  },
+  "outage.sidebar.noInternet": {
+    "value": "No internet right now"
+  },
+  "outage.sidebar.reconnecting": {
+    "value": "Reconnecting"
   },
   "outage.titleCloud": {
     "value": "{{name}} stopped answering {{ago}}"
@@ -50374,6 +50413,27 @@
   "chat.standIn.change": {
     "value": "Change"
   },
+  "chat.noInternet.back": {
+    "value": "Back online · {{time}}"
+  },
+  "chat.noInternet.useUsual": {
+    "value": "Use the usual connection"
+  },
+  "chat.noInternet.usedUsual": {
+    "value": "Agents use the usual connection again."
+  },
+  "chat.noInternet.ownerTurnsOn": {
+    "value": "{{owner}} can turn it back on from {{computer}}'s page."
+  },
+  "chat.noInternet.undo": {
+    "value": "Undo"
+  },
+  "chat.automatic": {
+    "value": "Automatic"
+  },
+  "chat.automaticTip": {
+    "value": "Written by agentes.chat, not by the agent's AI"
+  },
   "chat.spilled.full": {
     "value": "Thought on {{to}}: {{from}} was full."
   },
@@ -50996,6 +51056,9 @@
   },
   "chat.work.refusal.policy": {
     "value": "Not allowed in this kind of work"
+  },
+  "chat.work.refusal.outsideFed": {
+    "value": "Started by a webhook or an app's message, so it can't do this"
   },
   "chat.work.refusal.credential": {
     "value": "It sends what looks like a key"
@@ -52034,6 +52097,18 @@
   },
   "chat.body.brain_unavailable_lent_stalled": {
     "value": "I have no internet right now: {{computer}} is online but isn't passing its connection on, and this workspace's agents use only its internet. I'll answer once it does again, or once “Use only this computer's internet” is off on its page."
+  },
+  "chat.body.no_internet_lent": {
+    "value": "I have no internet. I use only {{computer}}'s internet, and it isn't sharing it right now. I'll answer when it's back, or right away if I go back to the usual connection."
+  },
+  "chat.body.no_internet_ours": {
+    "value": "My connection dropped and is reconnecting by itself. I'll answer as soon as it's back."
+  },
+  "chat.body.no_internet_own": {
+    "value": "{{computer}} has no internet, so I can't reach my AI. Check its connection. I'll answer as soon as it's back."
+  },
+  "chat.body.no_internet_gave_up": {
+    "value": "I had no internet for 24 hours and didn't answer. Ask again once it's back."
   },
   "chat.body.provider_unavailable": {
     "value": "My AI provider isn't answering right now. I'll answer as soon as it's back."
