@@ -17,6 +17,59 @@
   min-height: 0;
   height: auto;
 }
+/* Who the agent is, at the column's top (`AgentHead`): its page's head in small. Its sky edge to edge under the column's
+   header, the face on the sky's foot cut out by a ring of the column, its name and role beside the face from the column's
+   margin of 16, their last line on the face's foot. */
+.dm-side__head {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-2);
+}
+.dm-side__sky.agp-cover {
+  height: 72px;
+}
+.dm-side__who {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+}
+.dm-side__portrait {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  margin-top: -28px;
+  /* The avatar's own tile (radius 30%) is the face: the ring follows it. */
+  border-radius: 30%;
+  box-shadow: 0 0 0 4px var(--pane);
+}
+.dm-side__portrait .opens-agent {
+  display: grid;
+  border-radius: inherit;
+}
+.dm-side__ident {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dm-side__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.dm-side__role {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
 /* The sections (`Sections`), one block, so the scrollbar's room comes back out of its end (threads.css): laid out but
    unseen until each has its data, then shown together. */
 .dm-side__secs[data-pending] > * {

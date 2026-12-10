@@ -1,5 +1,6 @@
 import type { Agent, Routine } from "@agenteschat/client";
 import {
+  agentStateIn,
   browserSiteUrl,
   useAgentDetail,
   useBrowserHandoffMutations,
@@ -23,6 +24,7 @@ import { computerName, WORKSPACE_COMPUTER_KIND } from "@agenteschat/client/lib/c
 import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
 import { formatPercent, formatUsd, relativeTime } from "@agenteschat/client/lib/format";
 import { usageShown } from "@agenteschat/client/lib/plan-usage";
+import { agentFaceWord, isOutOfOffice } from "@agenteschat/client/lib/presence";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { siteHost } from "@agenteschat/client/lib/secret-requests";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
@@ -35,18 +37,21 @@ import { usd } from "@/components/AgentFields";
 import { stepText } from "@/components/browser/BrowserCard";
 import { useAgentComputer } from "@/components/computer/facts";
 import { useOpenComputer } from "@/components/computer/open";
+import { OpensAgent } from "@/components/OpensAgent";
 import { useOrg } from "@/components/org-context";
 import { RightHandMineRow, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
 import { RecentFiles, SideSection as Section, SideHead, useRecentFiles } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
-import { ComputerSky, colorOf } from "@/components/Sky";
+import { AgentCover, ComputerSky, colorOf } from "@/components/Sky";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useEscClose } from "@/hooks/useEscClose";
 import { useNow } from "@/hooks/useNow";
+import { useAgentPresence } from "@/hooks/usePresence";
 import { useWindowActive } from "@/hooks/useWindowActive";
 import { isOneColour } from "@/lib/one-colour";
 import { useToast } from "@/lib/toast";
 import { hasFired, isDoneOnce, routineTitle, useRoutineControls, useWhen } from "@/pages/RoutinesPage";
+import { useStreams } from "@/realtime/context";
 import "./agent-sidebar.css";
 
 /** While the sidebar shows, whether its screen started or stopped is asked again this often. */
@@ -54,11 +59,12 @@ const STATUS_POLL_MS = 30_000;
 const ROWS = 3;
 
 /**
- * The right side of a DM with an agent, where a channel's members sit: its computer, its routines, the conversation's
- * recent files and its month's usage, in one scroll. Who it is, whose it is and how it thinks are in the header above,
- * so they aren't said again here (the right hand's AI is each person's own, so its Como pensa stays). What the viewer
- * may not see isn't drawn: without the details (`seesDetails`), only the files. `floating`: it floats over the chat, as
- * the app's panels do. `onClose`: its header's ×. `channelId`: the DM's conversation, whose files it lists.
+ * The right side of a DM with an agent, where a channel's members sit: who it is (its face and name on its sky, as its
+ * page opens), then its computer, its routines, the conversation's recent files and its month's usage, in one scroll.
+ * Whose it is and how it thinks are in the header above, so they aren't said again here (the right hand's AI is each
+ * person's own, so its Como pensa stays). What the viewer may not see isn't drawn: without the details
+ * (`seesDetails`), only who it is and the files. `floating`: it floats over the chat, as the app's panels do.
+ * `onClose`: its header's ×. `channelId`: the DM's conversation, whose files it lists.
  */
 export function AgentSidebar({
   agent,
@@ -75,6 +81,7 @@ export function AgentSidebar({
   const files = useRecentFiles(channelId);
   const body = (
     <ErrorBoundary resetKey={agent} fallback={() => null}>
+      <AgentHead agent={agent} />
       <Sections agent={agent} filesPending={files.pending}>
         {details && (
           <>
@@ -102,6 +109,46 @@ export function AgentSidebar({
     );
   }
   return <FloatingSide onClose={onClose}>{body}</FloatingSide>;
+}
+
+/**
+ * Who the agent is, at the column's top, as its page's head says it in small: its sky, its face on the sky's foot (its
+ * aura while it works, else its badge), its name and its role. A press on the face opens its page beside the
+ * conversation.
+ */
+function AgentHead({ agent }: { agent: Agent }) {
+  const { t } = useTranslation();
+  const shown = useAgentPresence(agent.id);
+  const busy = useStreams((s) => agentStateIn(s, agent.id) !== "idle");
+  const working = busy || shown?.presence === "working";
+  // The right hand's one role name, as the sidebar and its DM's header say it.
+  const role = isRightHand(agent) ? t("rightHand.labelCapitalized") : agent.role || `@${agent.handle}`;
+  return (
+    <header className="dm-side__head">
+      <div className="agp-cover dm-side__sky">
+        <AgentCover color={colorOf(agent)} busy={busy} />
+      </div>
+      <div className="dm-side__who">
+        <span className="dm-side__portrait">
+          <OpensAgent agentId={agent.id}>
+            <AgentAvatar
+              agentId={agent.id}
+              name={agent.name}
+              size="lg"
+              running={working}
+              presence={working ? null : (shown?.presence ?? null)}
+              presenceLabel={shown ? agentFaceWord(t, shown.presence) : undefined}
+              asleep={isOutOfOffice(shown?.line)}
+            />
+          </OpensAgent>
+        </span>
+        <div className="dm-side__ident">
+          <h3 className="dm-side__name">{agent.name}</h3>
+          <p className="dm-side__role">{role}</p>
+        </div>
+      </div>
+    </header>
+  );
 }
 
 /**

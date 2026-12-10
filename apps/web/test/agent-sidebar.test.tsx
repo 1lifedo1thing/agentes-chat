@@ -226,7 +226,7 @@ describe("the toggle", () => {
 });
 
 describe("what the viewer sees", () => {
-  test("no head: who it is, how it is and what it thinks with are the header's, said once", async () => {
+  test("its head says who it is (its sky, its face in its aura while it works, its name and role); how it thinks is the header's", async () => {
     widthIs(DM_SIDE_WIDE_QUERY);
     const state = seedState();
     state.agentStatuses = [{ agentId: ADA_ID, presence: "online", status: null, activeAt: null }];
@@ -249,10 +249,18 @@ describe("what the viewer sees", () => {
     };
     await openDm({ state });
     const aside = side() as HTMLElement;
-    expect(within(aside).queryByRole("heading", { name: "Ada" })).toBeNull();
-    expect(aside.querySelector(".ac-avatar, .agp-cover")).toBeNull();
+    const head = aside.querySelector(".dm-side__head") as HTMLElement;
+    expect(within(head).getByRole("heading", { name: "Ada" })).toBeTruthy();
+    expect(head.querySelector(".dm-side__role")?.textContent).toBe("Dev");
+    expect(head.querySelector(".agp-cover .agp-cover__sky")).toBeTruthy();
+    // At work, its face wears its aura (the one sign of it): no badge on it, and nothing said in words.
+    expect(head.querySelector(".ac-avatar--agent > .ac-aura")).toBeTruthy();
+    expect(head.querySelector(".ac-presence")).toBeNull();
+    expect(head.textContent).toBe("AdaDev");
+    // The face opens its page beside the conversation.
+    expect(within(head).getByRole("button", { name: "Perfil de Ada" })).toBeTruthy();
     expect(section("Como pensa")).toBeNull();
-    // It starts with its computer.
+    // Under it, its computer first.
     expect(aside.querySelector(".side-sec .side-sec__title")?.textContent).toBe("Computador");
   });
 

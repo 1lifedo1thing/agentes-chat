@@ -139,8 +139,27 @@ html:not([data-pointer]) .thread-marker__open:focus-visible {
   min-height: 0;
   overflow-y: auto;
 }
-/* A MediaRow: a face or a kind tile (32), the name with its time or state at the line's end, what it says under them,
-   two lines at most, with a row's usual room on each side. */
+/* A MediaRow whose words stand beside the face or kind tile (32): the name with its time or state at its line's end, and
+   under the name what it says, two lines at most, with a row's usual room on each side. The name's capitals start at
+   the face's top, as a member's row: its line rises by the air over its capitals (`.ac-captop`), and what ends that
+   line rises with it, in the name's type. */
+.thread-pop__row.ac-mediarow {
+  row-gap: 0;
+}
+.thread-pop__row.ac-mediarow > .ac-mediarow__face {
+  grid-row: 1 / span 2;
+  margin-block-start: 0;
+}
+.thread-pop__row.ac-mediarow > :is(.ac-mediarow__head, .ac-mediarow__end) {
+  height: auto;
+  padding-block-start: 0;
+  font-size: 14px;
+  line-height: 20px;
+  margin-block-start: calc(var(--cap-top) - 10px);
+}
+.thread-pop__row.ac-mediarow > .ac-mediarow__body {
+  grid-column: 2 / -1;
+}
 .thread-pop__row {
   width: 100%;
   padding: 8px 12px;
@@ -169,18 +188,24 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 12px;
+  line-height: 18px;
   color: var(--faint);
   overflow-wrap: anywhere;
 }
 /*
  * "Fixadas": a row goes to the message, its Desafixar a button of its own (never inside the row's button), both in
- * one card that lights as a whole, the × inside its edge.
+ * one card that lights as a whole, the × inside its edge, 16 after the time (its plate shows on hover). A row with no ×
+ * in a list where others have one keeps the ×'s room, so every time ends on one edge.
  */
 .pins-pop__item {
   display: flex;
   align-items: center;
-  padding-right: 8px;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
   border-radius: var(--radius-item);
+}
+.thread-pop__list:has(> .pins-pop__item > .ac-close) > .pins-pop__item:not(:has(> .ac-close)) {
+  padding-right: calc(2 * var(--space-2) + var(--control-h-sm));
 }
 .pins-pop__item:hover,
 html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {

@@ -140,7 +140,7 @@ function ReturnsPopover({
         <b>{t("followUps.title")}</b>
         <small>{returns.length}</small>
       </div>
-      <div className="thread-pop__list">
+      <div className="thread-pop__list" role="list">
         {returns.map((r) => {
           const name = dir.anyAgent(r.agentId)?.name ?? t("channel.unknownAgent");
           const g = agentGrammar(name);
@@ -161,7 +161,7 @@ function ReturnsPopover({
             </>
           );
           return (
-            <div key={r.messageId} className="pins-pop__item">
+            <div key={r.messageId} className="pins-pop__item" role="listitem">
               {reply ? (
                 <button
                   type="button"

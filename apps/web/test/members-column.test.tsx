@@ -315,6 +315,27 @@ describe("the members column", () => {
     expect(screen().getByRole("dialog", { name: "Perfil" }).textContent).toContain("4 conversas esperando");
   });
 
+  test("an agent waiting for its plan: the pause mark leads its line, centred on the words (CI's geometry measures it)", async () => {
+    widthIs(DESKTOP_QUERY);
+    const state = seedState({
+      agentStatuses: [
+        {
+          agentId: ADA_ID,
+          presence: "online",
+          status: { by: "auto", text: null, kind: "waiting_plan", subject: null, emoji: null, until: null },
+          activeAt: new Date().toISOString(),
+        },
+      ],
+    });
+    await open(state);
+    await settle(4);
+    const ada = row(column() as HTMLElement, "Ada") as HTMLElement;
+    const line = ada.querySelector(".members-side__line") as HTMLElement;
+    expect(line.classList.contains("ac-iconline")).toBe(true);
+    expect(line.firstElementChild?.matches(".status-line__icon")).toBe(true);
+    expect(line.textContent).toBe("Esperando o plano");
+  });
+
   test("agents out of office or paused sit under Offline, faded as the people there, saying why; a run brings one back", async () => {
     widthIs(DESKTOP_QUERY);
     const until = new Date(Date.now() + 60_000).toISOString();
