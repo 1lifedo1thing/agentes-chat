@@ -382,9 +382,9 @@ export const RETURN_PAUSE_QUESTION = {
   instructions:
     "An AI agent in a team chat was asked `request`, ended its turn with `reply` and set itself `returns`: when it will be woken here, each with its note to itself. `tried`: its latest tool calls. Did it set them only to pause work it could go on with now?",
   criteria: {
-    true: "A pause: nothing outside it holds the work. It comes back to go on with its own steps (the rest of a review, the next part, 'continue now'), which it could do now.",
+    true: "A pause: nothing outside it holds the work. It comes back to go on with its own steps (the rest of a review, the next part, 'continue now'), which it could do now, even when its reply names the time it comes back.",
     false:
-      "A wait: it comes back once something outside it is ready or due (a build, a deploy, a job, a test or a download still running, a reply or an approval from someone, a time the person asked for, a set hour), or to check again something that changes on its own.",
+      "A wait: it comes back once something outside it is ready or due (a build, a deploy, a job, a test or a download still running, a reply or an approval from someone, an hour the work depends on: one the person gave, an opening time), or to check again something that changes on its own.",
   },
 } satisfies JudgeQuestion;
 
