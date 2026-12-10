@@ -40,6 +40,7 @@ import {
   DRIVE_TYPES,
   type DriveDaySection,
   type DriveType,
+  driveBare,
   driveListFilters,
   driveSections,
   driveView,
@@ -196,8 +197,7 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
       }
     : null;
   const toolbarSearch = useContext(SearchSlot) !== null;
-  // Nothing in it at all: no search and no filters to sift nothing, the empty state right under the title.
-  const bare = view === "empty" && subfolders.length === 0;
+  const bare = driveBare(view, subfolders.length);
   const content = (
     <>
       {here ? <FolderPath trail={trail} /> : null}

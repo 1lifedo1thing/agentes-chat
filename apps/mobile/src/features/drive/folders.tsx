@@ -11,6 +11,7 @@ import { useOrgId } from "../shared/hooks";
 import { pickOne, showActionSheet } from "../shared/PickerSheet";
 import { PromptForm } from "../shared/PromptForm";
 import { useSheet } from "../shared/SheetHost";
+import { folderSteps } from "./logic";
 
 /** The top level, as a pick (a key can't be null). */
 const TOP = "top";
@@ -252,17 +253,11 @@ export function FolderRows({
   );
 }
 
-/**
- * "Drive / Reports" under a folder's title ("2026"): the folders above it, each going back there. Never the folder
- * itself, which the title names, and none right under the Drive, where the back button is the one step up.
- */
+/** "Drive / Reports" under a folder's title ("2026"): the folders above it, each going back there (`folderSteps`). */
 export function FolderPath({ trail }: { trail: readonly DriveFolder[] }) {
   const { t } = useTranslation();
-  const steps = [
-    { id: null as string | null, name: t("drive.title") },
-    ...trail.slice(0, -1).map((f) => ({ id: f.id, name: f.name })),
-  ];
-  if (steps.length < 2) return null;
+  const steps = folderSteps(trail, t("drive.title"));
+  if (steps.length === 0) return null;
   return (
     <View style={styles.path} accessibilityRole="toolbar" accessibilityLabel={t("drive.path")}>
       {steps.map((s, i) => (
