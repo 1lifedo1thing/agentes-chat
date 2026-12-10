@@ -66,7 +66,7 @@ export const ManyFilters: Story = {
   },
   decorators: [
     (Story) => (
-      <div style={{ width: 520 }}>
+      <div style={{ width: 520, maxWidth: "100%" }}>
         <Story />
       </div>
     ),
@@ -86,7 +86,7 @@ export const LongSearchAndLabels: Story = {
   },
   decorators: [
     (Story) => (
-      <div style={{ width: 420 }}>
+      <div style={{ width: 420, maxWidth: "100%" }}>
         <Story />
       </div>
     ),

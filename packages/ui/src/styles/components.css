@@ -532,10 +532,11 @@ html:not([data-pointer]) .ac-btn:focus-visible {
 }
 
 /* Any link, with or without a class of its own, reads as ours: never the browser's blue. Zero specificity, so
-   every class that styles a link still wins. */
+   every class that styles a link still wins. Its underline is a third of its words' color: there under small or
+   muted words too, so a link never passes for a caption. */
 :where(a) {
   color: inherit;
-  text-decoration-color: var(--line2);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 3px;
 }
 :where(a:hover) {
@@ -560,7 +561,7 @@ html:not([data-pointer]) .ac-btn:focus-visible {
   color: var(--ink);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--line2);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 3px;
   cursor: pointer;
 }
@@ -2306,7 +2307,7 @@ html:not([data-pointer]) .ac-eventpill__action:focus-visible {
   font-weight: 600;
   white-space: nowrap;
   border-radius: var(--radius-full);
-  background: var(--surface-sunken);
+  background: var(--chip-fill);
   color: var(--ink);
 }
 .ac-chip--waiting {
@@ -3465,6 +3466,10 @@ html:not([data-pointer]) .ac-tab:focus-visible {
 :is(.ac-dialog:has(> .ac-dialog__cover) .ac-dialog__close > .ac-btn--glyph, .ac-btn--glyph.ac-close--glass):hover {
   color: #fff;
   background: rgb(0 0 0 / 0.48);
+}
+/* Off, the glass and its × fade together: its white would otherwise hide that it can't be pressed. */
+:is(.ac-dialog:has(> .ac-dialog__cover) .ac-dialog__close > .ac-btn--glyph, .ac-btn--glyph.ac-close--glass):disabled {
+  opacity: 0.45;
 }
 /* After the head's own actions the close is one more of them: a whole plate, 8 from the plate before it, as two icon
    buttons stand in a row. */
@@ -5427,6 +5432,15 @@ html:not([data-pointer]) .ac-date__day:focus-visible {
   color: var(--ink);
   background: var(--surface-raised);
 }
+/* A finger's target past the drawn 20: the token's whole height, short of the words. */
+.ac-token__remove {
+  position: relative;
+}
+.ac-token__remove::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
 html:not([data-pointer]) .ac-token__remove:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
@@ -5456,6 +5470,18 @@ html:not([data-pointer]) .ac-token__remove:focus-visible {
 }
 .ac-token[data-state="invalid"] {
   border-color: var(--danger);
+}
+/* What makes it invalid may be anywhere in it (a typo at an address's end): it shows whole, over more lines if it must,
+   never cut. One line keeps the pill: half its height is its full round. */
+.ac-token[data-state="invalid"]:not(.ac-token--sm) {
+  height: auto;
+  min-height: 28px;
+  padding-block: 3px;
+  border-radius: 14px;
+}
+.ac-token[data-state="invalid"]:not(.ac-token--sm) .ac-token__label {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .ac-token[data-state="invalid"] .ac-token__note {
   color: var(--danger);
@@ -6236,6 +6262,9 @@ html:not([data-pointer]) .ac-switch:focus-visible {
  * ========================================================================== */
 :root,
 [data-theme="light"] {
+  /* A neutral chip's or count's fill (`.ac-chip`, `.ac-countchip`): the sunken tone on a plain surface, and a step
+     darker than a row's hover or chosen plate it sits on, so it never melts into it. */
+  --chip-fill: color-mix(in srgb, var(--ink) 6%, transparent);
   --agent-eye: #ffffff;
   --person-a: #e9e9e5;
   --person-b: #d9d9d4;
@@ -6291,6 +6320,7 @@ html:not([data-pointer]) .ac-switch:focus-visible {
   --msg-well: var(--plate-soft);
 }
 [data-theme="dark"] {
+  --chip-fill: rgba(0, 0, 0, 0.6);
   --person-a: #3a3a37;
   --person-b: #2a2a28;
   --person-ink: #efefec;
@@ -6774,7 +6804,6 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
    start edge of every row, scrolling or not. With reduced motion the row keeps its plain edge, as such a browser's. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    .ac-toolbar__filters,
     .ac-toolbar__filters > .ac-filterbar,
     .level-matrix {
       --ac-fade: linear-gradient(
@@ -6790,11 +6819,11 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   }
 }
 /*
- * Tabs, segmented choices and a dialog's pages on a phone fade the same way from flags their component keeps as the row
- * scrolls (`useScrollEdges`), with no animation, so the fade is there with reduced motion too: without it a cut label
- * was the only sign that the row slides.
+ * Tabs, segmented choices, a toolbar's filters and a dialog's pages on a phone fade the same way from flags their
+ * component keeps as the row scrolls (`useScrollEdges`), with no animation, so the fade is there with reduced motion
+ * too: without it a cut label was the only sign that the row slides.
  */
-:is(.ac-seg, .ac-tabs, .ac-dialog__nav):is([data-fade-start="true"], [data-fade-end="true"]) {
+:is(.ac-seg, .ac-tabs, .ac-dialog__nav, .ac-toolbar__filters):is([data-fade-start="true"], [data-fade-end="true"]) {
   --ac-row-fade: linear-gradient(
     to right,
     transparent,
@@ -6805,10 +6834,10 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   -webkit-mask-image: var(--ac-row-fade);
   mask-image: var(--ac-row-fade);
 }
-:is(.ac-seg, .ac-tabs, .ac-dialog__nav)[data-fade-start="true"] {
+:is(.ac-seg, .ac-tabs, .ac-dialog__nav, .ac-toolbar__filters)[data-fade-start="true"] {
   --ac-row-fade-start: 40px;
 }
-:is(.ac-seg, .ac-tabs, .ac-dialog__nav)[data-fade-end="true"] {
+:is(.ac-seg, .ac-tabs, .ac-dialog__nav, .ac-toolbar__filters)[data-fade-end="true"] {
   --ac-row-fade-end: 40px;
 }
 .ac-seg::-webkit-scrollbar {
@@ -6920,7 +6949,7 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   min-width: var(--count-h);
   padding: 0 5px;
   border-radius: var(--radius-full);
-  background: var(--sunken);
+  background: var(--chip-fill);
   color: var(--muted);
   font-size: 11.5px;
 }
@@ -8202,7 +8231,7 @@ html:not([data-pointer]) .ac-work__head:focus-visible {
   font-weight: 600;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--line2);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 3px;
   cursor: pointer;
 }
@@ -11555,7 +11584,12 @@ html:not([data-pointer]) .ac-filtertoggle:focus-visible {
 .ac-filtertoggle[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
+}
+/* Off: its look, faded, so it can't pass for an unpressed one. */
+.ac-filtertoggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .ac-filtertoggle[aria-pressed="true"] .ac-icon {
   color: inherit;
@@ -11591,7 +11625,7 @@ html:not([data-pointer]) .ac-filtertoggle:focus-visible {
 .ac-filter--active {
   background: var(--ink);
   color: var(--bg);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 .ac-filter--active:hover {
   background: color-mix(in srgb, var(--ink) 88%, var(--bg));
@@ -11624,6 +11658,14 @@ html:not([data-pointer]) .ac-filtertoggle:focus-visible {
 .ac-filter--active .ac-filter__trigger {
   padding-right: 4px;
 }
+/* A value's own face (a person, an agent) in place of the icon: 20, as far from the chip's start as from its top. */
+.ac-filter__trigger:has(> .ac-avatar:first-child) {
+  padding-left: calc((var(--tool-h, var(--control-h-sm)) - 20px) / 2);
+}
+.ac-filter__trigger > .ac-avatar:first-child {
+  width: 20px;
+  height: 20px;
+}
 html:not([data-pointer]) .ac-filter__trigger:focus-visible,
 html:not([data-pointer]) .ac-filter__clear:focus-visible {
   outline: none;
@@ -11635,6 +11677,7 @@ html:not([data-pointer]) .ac-filter__clear:focus-visible {
   white-space: nowrap;
 }
 .ac-filter__chev {
+  flex: none;
   width: 14px;
   height: 14px;
   fill: none;
@@ -11664,7 +11707,8 @@ html:not([data-pointer]) .ac-filter__clear:focus-visible {
   background: var(--plate);
 }
 .ac-filter__menu.ac-menu {
-  --menu-pad: 6px;
+  /* 8, so the search's focus halo (4) stays whole inside the menu's edge. */
+  --menu-pad: var(--space-2);
   min-width: 240px;
   max-width: min(340px, 92vw);
   max-height: var(--radix-popover-content-available-height);
