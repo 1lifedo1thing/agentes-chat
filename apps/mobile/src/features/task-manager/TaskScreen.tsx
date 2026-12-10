@@ -2,7 +2,7 @@ import { type Approval, type EndedTask, type ManagedTask, useTaskSteps } from "@
 import { approvalDetail } from "@agenteschat/client/lib/approval-review";
 import { opensDetails } from "@agenteschat/client/lib/audience";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { endedState, endedText, linePlace, taskTitle, waitLeadOf } from "@agenteschat/client/lib/task-manager";
+import { endedState, endedText, linePlace, taskTitle } from "@agenteschat/client/lib/task-manager";
 import { formatDuration, toolPhrase } from "@agenteschat/client/lib/work";
 import type { AgentColorName } from "@agenteschat/ui/agent/engine";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -50,7 +50,7 @@ import { PushedHeader } from "../shared/parts";
 import { useWaitingApprovals } from "../shared/queries";
 import { SheetHostProvider } from "../shared/SheetHost";
 import { askToStop, useStopper, useTasksToday } from "./hooks";
-import { requestWords, rowState, taskHref, taskNowWords, taskSection, taskStepLines } from "./logic";
+import { heldRow, requestWords, rowState, taskHref, taskNowWords, taskSection, taskStepLines } from "./logic";
 import { StateLine, useAgentColor } from "./parts";
 
 const ANDROID = Platform.OS === "android";
@@ -126,15 +126,6 @@ function Live({ task }: { task: ManagedTask }) {
       : null;
   // Where the question or the request shows: the conversation it was asked in, at its card.
   const inChat = task.background || task.betweenAgents ? null : chatHref(task.channelId, task.threadId, card);
-  // Held by its plan, its budget or its computer while it's off: a row to what holds it (`waitLeadOf`). A computer's
-  // line has its own row (`line`).
-  const lead = state === "stopping" ? null : waitLeadOf(task);
-  const held =
-    lead?.to === "usage"
-      ? { icon: "chart" as const, label: t("taskManager.capacity.usage"), href: "/usage" }
-      : lead?.to === "computer" && !inLine
-        ? { icon: "laptop" as const, label: t("queue.openComputer"), href: `/computer/${task.agentId}` }
-        : null;
   return (
     <Page
       task={task}
@@ -153,7 +144,7 @@ function Live({ task }: { task: ManagedTask }) {
       request={requestWords(t, task, meId, nameOf)}
       steps={{ calls: task.steps, live: working, waiting: waitsOnYou }}
       line={inLine?.machineId ?? null}
-      held={held}
+      held={heldRow(t, task, state)}
       stop={task.canStop && state !== "stopping" ? ask : null}
       stopNote={
         task.delegation
@@ -245,7 +236,7 @@ function Page({
   /** It waits for room on this computer: its row opens its line (`QueueSheet`). */
   line?: string | null;
   /** What holds it when no person does (its plan, its budget, its computer away): its row opens that. */
-  held?: { icon: "chart" | "laptop"; label: string; href: string } | null;
+  held?: ReturnType<typeof heldRow>;
   /** Asks and stops it; null when this person can't, or it is already stopping. */
   stop: (() => void) | null;
   /** Under the red row: what stopping does (a delegated task's tells the agent that asked). */
@@ -309,7 +300,7 @@ function Page({
         {held ? (
           <View style={styles.apart}>
             <GroupedList>
-              <GroupedRow icon={held.icon} label={held.label} chevron onPress={() => router.push(held.href as never)} />
+              <GroupedRow icon={held.icon} label={held.label} chevron onPress={() => router.push(held.href)} />
             </GroupedList>
           </View>
         ) : null}
