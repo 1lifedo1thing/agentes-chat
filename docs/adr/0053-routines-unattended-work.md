@@ -1,6 +1,6 @@
 # 0053. Routines and unattended work: safe and dependable on every brain
 
-- Status: Accepted. Amended 2026-12-02: §4 (a routine that posts again in the same place the same day adds to its first post, see the addendum). Amended 2026-11-27: §11 (routines stay off the calendar, see the addendum). Amended 2026-11-24: §3 (Codex on a Windows computer without MXC runs in Codex's own `unelevated` sandbox instead of failing, and the apps say so before it is picked, see the addendum). Amended 2026-11-19: §3 (outside a mission, a run's command is refused only for obvious harm, `badActorReason`, see the addendum). Amended 2026-11-16 by ADR 0144 §2: §3 (a run a routine's work or report woke uses the Vault keys listed for that routine). Amended 2026-11-12 by ADR 0144 §2: §3 (a routine's own run may use the Vault keys its creator allowed for it in a command; a run what a routine read woke still gets none). Amended 2026-10-30: §3 (one command policy on every path that runs a command on a computer; where a push goes is read with git there). Amended 2026-10-31: §3 (through our git proxy, what it refuses never runs from the computer), §2 (a routine set to act reaches other agents and posts where its creator can; an action approved ahead for a routine's run, ADR 0015), §11 (where it runs only where the workspace has more than one computer, by its name; "Quando posta" with its ⓘ); by ADR 0089 §9 (a chain stays a person's for 1000 links, each message's root remembered). Addendum 2026-10-31: a routine whose event has no webhook here says it can't run yet (`needs_webhook`); by ADR 0095 §2 (§10: what came of a note resumes the work for the person behind it, and must be answered). Amended 2026-11-01: §4, §5, §7 (a routine's message is the message: `hand_off` posts it as the agent's own message; a notice that wakes the agent only with `wake_me`, see the addendum). Amended 2026-11-03: §3 (read-only gh is a plain read, like read-only git: `gh pr view/diff/checks/list/status`, `gh run view/list/watch`, `gh issue view/list/status`, the views and lists of workflows, repositories, releases, Projects, labels and gists, `gh search` and `gh status`, never with `--web`; writes, `gh api`, `gh auth` and the deny list are unchanged; a command card may keep a command's kind for the agent, ADR 0015). By ADR 0097's default-allow addendum: the message of a routine set to act wakes the agents it mentions, for its creator (the addendum's 1 and 4 now apply to a routine set to only look and tell). Amended by ADR 0109: every routine acts (the `read` access, "Só olhar e contar", is gone; an old stored `read` reads as `act`) and no run gets the `plan` profile for who woke it: only a mission's planning keeps it, with the web allowed. Where this ADR describes a routine set to only look and tell, that no longer happens. Amended 2026-11-13: item 3 of the 2026-11-03 addendum (the run a routine's report woke, and the run a teammate's answer to that routine's question woke, do the routine's own actions while that job is all they read, see the addendum).
+- Status: Accepted. Amended 2026-12-02: §4 (a routine that posts again in the same place the same day adds to its first post, see the addendum). Amended 2026-11-27: §11 (routines stay off the calendar, see the addendum). Amended 2026-11-24: §3 (Codex on a Windows computer without MXC runs in Codex's own `unelevated` sandbox instead of failing, and the apps say so before it is picked, see the addendum). Amended 2026-11-19: §3 (outside a mission, a run's command is refused only for obvious harm, `badActorReason`, see the addendum). Amended 2026-11-16 by ADR 0144 §2: §3 (a run a routine's work or report woke uses the Vault keys listed for that routine). Amended 2026-11-12 by ADR 0144 §2: §3 (a routine's own run may use the Vault keys its creator allowed for it in a command; a run what a routine read woke still gets none). Amended 2026-10-30: §3 (one command policy on every path that runs a command on a computer; where a push goes is read with git there). Amended 2026-10-31: §3 (through our git proxy, what it refuses never runs from the computer), §2 (a routine set to act reaches other agents and posts where its creator can; an action approved ahead for a routine's run, ADR 0015), §11 (where it runs only where the workspace has more than one computer, by its name; "Quando posta" with its ⓘ); by ADR 0089 §9 (a chain stays a person's for 1000 links, each message's root remembered). Addendum 2026-10-31: a routine whose event has no webhook here says it can't run yet (`needs_webhook`); by ADR 0095 §2 (§10: what came of a note resumes the work for the person behind it, and must be answered). Amended 2026-11-01: §4, §5, §7 (a routine's message is the message: `hand_off` posts it as the agent's own message; a notice that wakes the agent only with `wake_me`, see the addendum). Amended 2026-11-03: §3 (read-only gh is a plain read, like read-only git: `gh pr view/diff/checks/list/status`, `gh run view/list/watch`, `gh issue view/list/status`, the views and lists of workflows, repositories, releases, Projects, labels and gists, `gh search` and `gh status`, never with `--web`; writes, `gh api`, `gh auth` and the deny list are unchanged; a command card may keep a command's kind for the agent, ADR 0015). By ADR 0097's default-allow addendum: the message of a routine set to act wakes the agents it mentions, for its creator (the addendum's 1 and 4 now apply to a routine set to only look and tell). Amended by ADR 0109: every routine acts (the `read` access, "Só olhar e contar", is gone; an old stored `read` reads as `act`) and no run gets the `plan` profile for who woke it: only a mission's planning keeps it, with the web allowed. Where this ADR describes a routine set to only look and tell, that no longer happens. Amended 2026-12-10: item 1 of the 2026-11-13 addendum (what comes of work handed to a teammate, `tell_agent`, counts as an answer, whatever its end; the routine's own follow-up, the end of a task its job started and a person's "Continuar" carry the job too; a teammate's own words joining keep it) and §4 (a person writing into a run a plain webhook feeds no longer takes it over; see the addendum). Amended 2026-11-13: item 3 of the 2026-11-03 addendum (the run a routine's report woke, and the run a teammate's answer to that routine's question woke, do the routine's own actions while that job is all they read, see the addendum).
 - Date: 2026-10-23
 - Builds on: ADR 0032 (one engine, swappable brains), ADR 0034 (agents consult each other), ADR 0037 (agents investigate first, act with undo), the chat-delivery work (background runs, `hand_off`, run inbox)
 - Evaluates: ADRs 0045–0052 and the `feat/agent-runtime` branch (taken where they fit, see the end)
@@ -354,3 +354,52 @@ agents wrote is never a comment event. The run gets the server's facts (who open
 they are one of our agents or a member here (the agents' mark in a body counts only from an account with write access
 to the repository: anyone can type it), a fork or not, who commented) in its own words, and what people wrote
 (title, comment, branch and file names) as outside data.
+
+## Addendum (2026-12-09): a routine started from a conversation shows there while it works (§4)
+
+`run_routine_now` from a conversation used to leave nothing there: the routine works in its own room and reaches the
+conversation only when it reports, so the person who asked saw the agent's "started it" and then no sign of work. Now
+the tool returns the run it queued (`startRoutineNow`, `data.routineRun`), and the agent's reply carries it
+(`meta.routineRuns`, gathered like a reply's other cards in `takeMemoryUpdates`). Under that reply the apps draw the
+same card as the agent's own long work (ADR 0121): its face in its aura while the run works, the routine's name, its
+state and time, Stop for who manages the routine (`POST …/routines/{id}/stop`), then how it ended and the way to the
+report. The card reads the run from the routines this person sees (`useRoutineRun`: a routine's last runs come with
+the list, an older run reads its history), live through `routine.runs`; nothing shows for a routine they don't see.
+Nothing new is stored or sent: the run's state is the routine's own ledger.
+
+## Addendum 2026-12-10: work handed to a teammate comes back to the routine's job too
+
+Item 1 of the 2026-11-13 addendum counted only a teammate's answer to a question (`ask_agent`). A support routine's run
+that asks a teammate, then hands it a check from the run the answer woke (`tell_agent`), got the result back in a run
+that had lost the routine's own actions: it could neither answer the customer nor hand them to a person, even with a
+person's yes, at "Nunca perguntar". What a note brings back is another agent's words, as an answer is, so it carries
+the same weight.
+
+1. **A note counts as a question does.** `onOwnJob` follows a `consult_reply` notice of a question or a note
+   (`tell_agent`) back to the run that sent it, whatever its end: answered, failed or expired (the last two hold the
+   server's words or the teammate's, never more). Everything else in the 2026-11-13 addendum is unchanged: the run
+   must be the routine's agent's, nobody wrote into it, what joined it is only more of what came back to the same run,
+   and the routine's exact actions, level and creator are read fresh. Outside text still feeds that run
+   (`fedByWebhook`): beyond the routine's own actions, every write asks, or is refused at "Nunca perguntar".
+2. **A card a customer's words raised stays.** Setting the agent to "Nunca perguntar" no longer cancels a waiting
+   request that text from outside the team asked for (`outsideWrite`, ADR 0182 §5): at that level the call is refused,
+   so a person's yes on the card is the only way it runs.
+3. **The job's other ways back.** `onOwnJob` (`cameBackTo`, `gateway.ts`) follows three more of the server's links
+   back to a run doing the job: the routine's own `follow_up` coming due (the notice with `wake`, its `refs.runId`:
+   the agent's note to itself), the end of a task a run doing the job started on its computer
+   (`meta.machineTask.runId`; this reverses "the end of a task" in item 1 of the 2026-11-13 addendum: its result is
+   the job's own work, as a teammate's answer is), and a person's "Continuar" on a run doing the job (its stopped
+   reply, whose `continuedRunId` names the new run). What joined such a run may also be what came back to the run
+   itself, or a teammate's own words (`ownTyped`): those choose the job's arguments as the person who set it up would.
+   Another agent's message, words relayed from outside and another routine's report still take the job's actions away,
+   and so does a run up the chain a person took over by writing into it (where no webhook feeds the routine, item 4):
+   what it asked is theirs, not the routine's.
+4. **A teammate writing in doesn't take over a webhook's run.** As for an app's message (ADR 0251), a person writing
+   into a run a plain webhook's calls feed (`fedByWebhook`) no longer puts them behind it (`runAuthority`): what
+   anyone holding the address wrote never runs with that person's authority (their mail, code on the computer, every
+   write their level allows). The run keeps outside text's bounds and the routine's own actions (item 3); anything
+   else asks a person, or is refused at "Nunca perguntar". A person's own new message starts a run of theirs, as
+   before. §4's "A person writing into it lifts all of it" now holds only for routines no webhook feeds.
+5. **A refusal points where it works.** `REFUSALS.outsideWrite` and `outsideCode` told the agent to hand the case to a
+   person, which in a support desk is another write to the same app, refused too. They now say to put what it would
+   do and why where it reports (its reply, or `hand_off`): a person on the team does it, or asks it to.

@@ -49,6 +49,8 @@ const WAIT_CAUSES: Record<string, string> = {
   shared_login_off: "shared_login",
   // ADR 0237: its agents use only a person's computer's internet, offline now.
   lent_offline: "lent_offline",
+  // Online, but it passes nothing on.
+  lent_stalled: "lent_stalled",
 };
 const waitCauseOf = (code: unknown) =>
   typeof code === "string" && Object.hasOwn(WAIT_CAUSES, code) ? WAIT_CAUSES[code] : null;

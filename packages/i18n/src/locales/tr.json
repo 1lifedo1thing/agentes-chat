@@ -683,6 +683,15 @@
       "ownerWaitsLead": "Bu sunucunun sahip bağlantısını (/owner#claim=… ile biter) bu bilgisayarda veya telefonunuzda açın.",
       "noPassword": "Bu hesap agentes.chat uygulamasından giriş yapar.",
       "noPasswordLead": "Bu sunucuyu çalıştıran bilgisayarda uygulamayı açın ve Ayarlar › Hesabınız bölümünde Şifre ekle'yi seçin.",
+      "noPasswordEmail": "Bu hesabın henüz şifresi yok.",
+      "noPasswordEmailLead": "Giriş yapman için e-postana bir kod gönderiyorum.",
+      "sendCode": "Kod gönder",
+      "codeInstead": "Bunun yerine e-postayla kod al",
+      "emailCode": "E-postana gönderdiğim kodu yaz.",
+      "emailCodeLead": "6 haneli ve 10 dakika geçerli. 1 dakikada gelmedi mi? Spam klasörüne bak.",
+      "emailCodeLabel": "E-postadaki kod",
+      "resendCode": "Başka bir kod gönder",
+      "codeResent": "Yenisini gönderdim. E-postana tekrar bak.",
       "backToSignIn": "Girişe dön",
       "backToAccount": "{{name}} hesabına dön",
       "toAuthorizeApp": "agentes.chat'e bir uygulama bağlamak için."
@@ -2712,8 +2721,8 @@
       "gone": {
         "title": "Bu bağlantının süresi doldu"
       },
-      "opened": {
-        "title": "Bu bağlantı zaten açıldı"
+      "done": {
+        "title": "Bu zaten burada yapıldı"
       },
       "closed": {
         "title": "Bu sayfa kapandı"
@@ -2766,17 +2775,7 @@
       },
       "connectAi": {
         "lead": "Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle.",
-        "forAgents": "{{agents}} bununla düşünecek. Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle.",
-        "way": "Nasıl bağlanır",
-        "plan": "Yapay zekâ planım",
-        "claudeOpen": "Claude girişini aç",
-        "codeEmpty": "Önce kodu yapıştır.",
-        "chatgptOpen": "ChatGPT sayfasını aç",
-        "waiting": "Girişin bitmesi bekleniyor",
-        "failed": "Giriş tamamlanmadı. Yeniden dene.",
-        "provider": "Anahtar kimin",
-        "keyEmpty": "Önce anahtarı yapıştır.",
-        "keyNote": "Sağlayıcısında denenir, sonra kilitli tutulur. Asla sohbetten geçmez."
+        "forAgents": "{{agents}} bununla düşünecek. Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle."
       },
       "connect": {
         "lead": {
@@ -9596,6 +9595,10 @@
       "newShort": "Rutinin kendine ait bir adresi olur.",
       "hidden": "Adresini yalnızca rutini değiştirebilenler görür.",
       "nobody": "Bir çağrıyla başlayan çalıştırmalar, rutini oluşturan kişinin e-postası, Vault'u ve hafızası olmadan çalışır.",
+      "trusted": "Çağrılar çalışma alanının kendi sistemlerinden gelir: başlattıkları çalıştırmalar, rutini oluşturan kişinin e-postası, Vault'u ve hafızasıyla çalışır.",
+      "trustedSwitch": "Kendi sistemimizden geliyor",
+      "trustedSwitchHelp": "Yalnızca bu adresi ekibin bir sistemi, örneğin bir uyarı ya da bir dağıtım çağırıyorsa açın. Böylece rutin, diğer çalıştırmalarında olduğu gibi bilgisayarda komut çalıştırır. Metin müşterilerden ya da dışarıdan gelebiliyorsa kapalı bırakın.",
+      "trustedCreatorOnly": "Bunu yalnızca rutini oluşturan kişi açabilir.",
       "methods": "Kabul edilen yöntemler",
       "methodsHelp": "Adres yalnızca işaretli yöntemlere yanıt verir. GET ile URL'nin sorgu parametreleri çağrının verisi olur.",
       "methodsLine": "{{methods}} kabul eder.",
@@ -17651,6 +17654,7 @@
       "tooMany": "Bu ajanın zaten 20 etkin rutini var. Önce birini duraklatın veya silin.",
       "creatorCannotPost": "Rutini oluşturan kişi konuşmada olmalı ve oraya yazabilmeli.",
       "actTakeOver": "Talimatlarını veya ajanını değiştirmeden önce rutini devralın.",
+      "trustCreatorOnly": "\"Kendi sistemlerimizden geliyor\" seçeneğini yalnızca rutini oluşturan kişi açabilir. O kişiden isteyin ya da önce rutini devralın.",
       "takeOverNoAccess": "Rutini devralmadan önce onun konuşmasına katılın.",
       "agentNotInChannel": "Önce ajanı konuşmaya ekleyin.",
       "githubRepoInvalid": "Her depoyu sahip/ad biçiminde yazın ({{repo}} öyle değil).",
@@ -17924,7 +17928,8 @@
       "waiting": "Ajanların internet bağlantısı yeniden kuruluyor. Bağlantıları geri gelene kadar bekler.",
       "via": "Ajanlar {{name}} bilgisayarının internetini kullanıyor",
       "viaHint": "Siteler o bilgisayarın konumunu görür. Onu bağlayan kişi bunu sayfasından kapatabilir.",
-      "offline": "Ajanların interneti yok: {{name}} çevrimdışı"
+      "offline": "Ajanların interneti yok: {{name}} çevrimdışı",
+      "stalled": "Ajanların interneti yok: {{name}} bağlantısını aktarmıyor"
     },
     "maintenance": {
       "short": {
@@ -21011,6 +21016,7 @@
       "brain_unavailable_plan_owner": "{{brain}}, sahibime ait olmayan bir planla düşünecekti, bu yüzden kullanmıyorum. Sayfamda sahibimin hesabını bağlayın.",
       "brain_unavailable_shared_login": "Bilgisayarım tüm ajanlar için Claude oturumunu şu anda kullanamıyor. Kullanabildiğimde yanıtlayacağım. Başarısız olmaya devam ederse Yapay zekâ hesapları bölümünde Claude'u yeniden bağlayın.",
       "brain_unavailable_lent_offline": "Şu an internetim yok: {{computer}} çevrimdışı ve bu çalışma alanının ajanları yalnızca onun internetini kullanıyor. Geri geldiğinde ya da sayfasında “Yalnızca bu bilgisayarın internetini kullan” kapatıldığında yanıtlayacağım.",
+      "brain_unavailable_lent_stalled": "Şu an internetim yok: {{computer}} çevrimiçi ama bağlantısını aktarmıyor ve bu çalışma alanının ajanları yalnızca onun internetini kullanıyor. Yeniden aktarmaya başladığında ya da sayfasında “Yalnızca bu bilgisayarın internetini kullan” kapatıldığında yanıtlayacağım.",
       "provider_unavailable": "Yapay zeka sağlayıcım şu anda yanıt vermiyor. Geri gelir gelmez yanıt vereceğim.",
       "provider_wait_rate_limit": "{{provider}} şu anda bu anahtarın isteklerini sınırlıyor. İzin verir vermez yanıt vereceğim.",
       "provider_wait_down": "{{provider}} şu anda çalışmıyor veya aşırı yüklü. Geri gelir gelmez yanıt vereceğim.",
