@@ -1,5 +1,5 @@
 import { and, desc, type Executor, eq, isNotNull, isNull, schema, sql } from "@agenteschat/db";
-import { lentOnlyOffline } from "./machines";
+import { lentOnlyOffline, machineOnline } from "./machines";
 import { runState } from "./run-state";
 
 const { agentRuns, machineAccounts, machines } = schema;
@@ -136,7 +136,9 @@ export async function agentsReach(
   if (kind === "managed" && m.egressWaitingAt) return cut("ours", m.egressWaitingAt, m.id, m.name, null);
   if (failure && localNetworkFailure(failure))
     return cut(own, (await lastSuccess(db, orgId, m.id)) ?? m.createdAt, m.id, m.name, m.pairedByUserId);
-  if (options.preflight) return OK;
+  // A turn's failure that is no local error is the provider's (`provider_unavailable`), even while other runs wait on
+  // this computer: only the operators' read (no failure, no preflight) reports a cut from the runs waiting on it.
+  if (options.preflight || failure) return OK;
   const waiting = await waitingCut(db, orgId, m.id);
   if (waiting && reachFamily(waiting.cause) !== "lent")
     return { ok: false, ...waiting, machineId: m.id, computer: m.name, ownerId: m.pairedByUserId };
@@ -187,7 +189,6 @@ export const REACH_FIX: Record<ReachCause | "ok", string> = {
  * times, counts and fixed words only, never a name anyone typed. Null: no such workspace.
  */
 export async function operatorAgentsReach(db: Executor, orgId: string, now = new Date()) {
-  const { machineOnline } = await import("./machines");
   const rows = await db
     .select()
     .from(machines)

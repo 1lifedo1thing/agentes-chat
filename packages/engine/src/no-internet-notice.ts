@@ -1,9 +1,11 @@
-import type { Executor } from "@agenteschat/db";
+import { and, type Executor, eq, gt, like, schema } from "@agenteschat/db";
 import { noInternetWaits, type ReachCause } from "./agents-reach";
 import { getMachine } from "./machines";
 import { adminsOf } from "./notification-producers";
 import { type NotificationDeps, notify, resolveNotifications } from "./notifications";
 import { enqueue } from "./outbox";
+
+const { notifications } = schema;
 
 /*
  * "Agents have no internet" in the inbox (ADR 0237, amendment 2026-12-10): who can fix it hears it once a run has
@@ -17,13 +19,12 @@ export const NO_INTERNET_NOTICE_MS = 5 * 60_000;
 
 export const NO_INTERNET_NOTICE_JOB = "agents.no_internet_notice";
 
-/**
- * One row per computer and day: a new outage the same day reopens it, and a lender that drops every night pushes at
- * most once a day.
- */
+/** One row per outage, so each one shows; its push at most once a day (`PUSH_GAP_MS`) per person and computer. */
 const groupPrefix = (orgId: string, machineId: string) => `no_internet:${orgId}:${machineId}:`;
-const groupOf = (orgId: string, machineId: string, at: Date) =>
-  `${groupPrefix(orgId, machineId)}${at.toISOString().slice(0, 10)}`;
+const groupOf = (orgId: string, machineId: string, since: string) => `${groupPrefix(orgId, machineId)}${since}`;
+
+/** A lender that drops every night pushes once a day, not every morning and every evening. */
+const PUSH_GAP_MS = 24 * 60 * 60_000;
 
 /** Queued when a run first waits on an outage (`key`): its check comes due once the grace is over. */
 export async function queueNoInternetNotice(
@@ -55,11 +56,23 @@ export async function noticeAgentsNoInternet(deps: NotificationDeps, orgId: stri
       ? [owner]
       : await adminsOf(deps, orgId, "configure");
   const now = deps.now?.() ?? new Date();
+  const pushed = await deps.db
+    .selectDistinct({ userId: notifications.userId })
+    .from(notifications)
+    .where(
+      and(
+        eq(notifications.orgId, orgId),
+        eq(notifications.kind, "agents_no_internet"),
+        like(notifications.groupKey, `${groupPrefix(orgId, machineId)}%`),
+        gt(notifications.createdAt, new Date(now.getTime() - PUSH_GAP_MS)),
+      ),
+    );
   await notify(deps, {
     orgId,
     userIds,
+    noPush: pushed.map((r) => r.userId),
     kind: "agents_no_internet",
-    groupKey: groupOf(orgId, machineId, now),
+    groupKey: groupOf(orgId, machineId, waiting.since),
     source: { machineId, label: machine.name },
     latest: { title: machine.name, reason: waiting.cause, since: waiting.since },
   });

@@ -52,6 +52,7 @@ import { announceAgentStatus, askRunStatus, soleStatusPick, startRunStatus, stat
 import { TECHNICAL_STYLE_LINE } from "./agent-style";
 import { type Agent, getAgentCached } from "./agents";
 import { agentsDmReads, readerOfRun } from "./agents-dm-reads";
+import { reachFamily } from "./agents-reach";
 import { planKeyFallbackOn } from "./ai-accounts/fallback";
 import { runAsker } from "./ai-accounts/reply";
 import { type AgentAi, agentAiState, noAiReasonOf, ownNotSignedIn } from "./ai-status";
@@ -1003,7 +1004,7 @@ export interface Transcript {
    * it), the outage's key (its line in each conversation, ended as "Back online" once a turn goes through) and how far
    * up `OUTAGE_PARK`'s ladder its retries are.
    */
-  noInternet?: { since: number; key: string; n: number; machineId: string };
+  noInternet?: { since: number; key: string; n: number; machineId: string; cutSince?: string };
   /**
    * The computer dropped in the middle of a computer brain's turn: the turn is sent again to the same
    * computer once it is back (its session resumes), told which tools already ran so none is repeated.
@@ -4778,7 +4779,17 @@ async function executeRunInner(
     }
     await deferred;
     // No internet (`agentsReach`): one outage, however many times this run is refused, until a turn goes through.
-    const cut = NO_INTERNET_CODES.has(u.code) ? (u.reach ?? null) : null;
+    const reach = NO_INTERNET_CODES.has(u.code) ? (u.reach ?? null) : null;
+    // The cut this run already waits on keeps its key, though its start reads otherwise now (a paused lender's last
+    // seen moves, an offline lender came back stalled): one line, one notice, one 24-hour clock.
+    const kept =
+      reach &&
+      t.noInternet?.cutSince &&
+      t.noInternet.machineId === reach.machineId &&
+      reachFamily(reach.cause) === t.noInternet.key.split(":")[0]
+        ? t.noInternet
+        : undefined;
+    const cut = reach && kept?.cutSince ? { ...reach, key: kept.key, since: kept.cutSince } : reach;
     if (cut) {
       const same = t.noInternet?.key === cut.key ? t.noInternet : undefined;
       const since = same?.since ?? Date.now();
@@ -4791,9 +4802,10 @@ async function executeRunInner(
           if (view) await publishMessageCreated(deps.pubsub, view);
         }
         await fail("no_internet", { code: "no_internet", detail: u.message });
+        await resolveAgentsNoInternet({ db, pubsub: deps.pubsub }, run.orgId, cut.machineId).catch(() => {});
         return "failed";
       }
-      t.noInternet = { since, key: cut.key, n: (same?.n ?? 0) + 1, machineId: cut.machineId };
+      t.noInternet = { since, key: cut.key, n: (same?.n ?? 0) + 1, machineId: cut.machineId, cutSince: cut.since };
       if (!same) await queueNoInternetNotice(db, run.orgId, cut);
     }
     const name = isComputerBrain(from) ? BRAIN_NAMES[from] : "Claude Code";
@@ -6677,6 +6689,9 @@ async function executeRunInner(
         if (turnPlan.kind !== "model" && error instanceof BrainFailure && !UNAVAILABLE_CODES.has(error.code)) {
           const cut = await reachCutOff(turnPlan.session?.machineId ?? agent.machineId ?? null, error);
           if (cut) {
+            // Held or suspended meanwhile: that is why its way out is cut, never "no internet".
+            const paused = await standingRefusal(db, run.orgId, run.agentId);
+            if (paused) return fail(paused.message);
             const handled = await brainUnavailable(cut);
             if (handled === "fallback" || handled === "moved") continue;
             if (handled === "waited" || handled === "failed") return;
@@ -8857,7 +8872,8 @@ async function waitNoteSaid(
 
 /**
  * Whether this agent already said the no-internet line of outage `key` in this conversation (one per agent,
- * conversation and outage, `agentsReach`). Under a lock on that key, so runs waiting together post at most one.
+ * conversation and outage, `agentsReach`), and it hasn't ended: a line ended "Back online" means that outage is over,
+ * whatever key the next one reads. Under a lock on that key, so runs waiting together post at most one.
  */
 async function noInternetSaid(
   tx: Executor,
@@ -8874,7 +8890,8 @@ async function noInternetSaid(
     .where(
       sql`${messages.orgId} = ${run.orgId} and ${messages.channelId} = ${run.channelId}
         and ${messages.threadId} is not distinct from ${threadId}::uuid and ${messages.deletedAt} is null
-        and ${messages.authorAgentId} = ${run.agentId} and ${messages.meta}->'noInternet'->>'key' = ${key}`,
+        and ${messages.authorAgentId} = ${run.agentId} and ${messages.meta}->'noInternet'->>'key' = ${key}
+        and not (${messages.meta}->'noInternet' ? 'backAt')`,
     )
     .limit(1);
   return said !== undefined;

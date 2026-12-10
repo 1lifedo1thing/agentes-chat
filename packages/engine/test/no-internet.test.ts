@@ -109,6 +109,10 @@ test("a person's computer with no internet: the run waits for it, one line per o
     .update(schema.agents)
     .set({ machineId: laptop, brain: "claude_code" })
     .where(eq(schema.agents.id, f.agent.id));
+  // The owner has a phone, so a notice that pushes queues `push.send`.
+  await f.db
+    .insert(schema.pushDevices)
+    .values({ userId: f.owner.id, token: "ExponentPushToken[fake-owner]", platform: "ios", locale: "en" });
   const failing = { message: DNS as string | null };
   const handlers = createJobHandlers({
     ...f.jobDeps,
@@ -118,6 +122,10 @@ test("a person's computer with no internet: the run waits for it, one line per o
 
   await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
   await drainOutbox(f.db, handlers);
+  // Another turn failing on what may be the provider's edge is the provider's, though runs wait on this computer.
+  expect(
+    await agentsReach({ db: f.db }, f.org.id, laptop, { message: "read ECONNRESET", provider: { cause: "network" } }),
+  ).toEqual({ ok: true });
   const [run] = await f.db.select().from(schema.agentRuns);
   expect(run).toMatchObject({ status: "waiting_input", waitingMachineId: laptop });
   const wait = (
@@ -167,6 +175,32 @@ test("a person's computer with no internet: the run waits for it, one line per o
   expect(lines.at(-1)?.body).toBe("done");
   expect(await agentsReach({ db: f.db }, f.org.id, laptop)).toEqual({ ok: true });
   expect((await notices()).map((n) => n.doneAt)).toEqual([expect.any(Date)]);
+
+  // A second outage the same day is a new item (the first one is done), but no second push that day.
+  const pushes = () => f.db.select().from(schema.outbox).where(eq(schema.outbox.kind, "push.send"));
+  const pushedBefore = (await pushes()).length;
+  expect(pushedBefore).toBeGreaterThan(0);
+  // Its sign-in answered that turn (`touchMachineAccount`): the next cut starts after it.
+  await f.db.insert(schema.machineAccounts).values({
+    id: crypto.randomUUID(),
+    orgId: f.org.id,
+    machineId: laptop,
+    kind: "claude_code",
+    label: "Work",
+    status: "active",
+    createdBy: f.owner.id,
+    lastSuccessAt: new Date(),
+  });
+  failing.message = DNS;
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev de novo" });
+  await drainOutbox(f.db, handlers);
+  await timePasses();
+  await drainOutbox(f.db, handlers);
+  const again = await notices();
+  expect(again).toHaveLength(2);
+  expect(again.filter((n) => n.doneAt === null)).toHaveLength(1);
+  expect((await agentLines()).filter((l) => l.meta.bodyCode === "no_internet")).toHaveLength(2);
+  expect(await pushes()).toHaveLength(pushedBefore);
 });
 
 test("a connection the provider may have dropped waits as the provider's, in neutral words", async () => {
@@ -278,4 +312,44 @@ test('turning "use only" off goes on at once with the runs waiting on that compu
   expect((await f.db.select().from(schema.agentRuns))[0]?.status).toBe("done");
   const line = (await agentLines()).find((l) => l.meta.bodyCode === "no_internet");
   expect((line?.meta.noInternet as { backAt?: string } | undefined)?.backAt).toBeString();
+});
+
+test("a lender that goes from offline to online but sharing nothing is one outage: one line", async () => {
+  f = await setup();
+  const laptop = await pair("Ana's laptop");
+  const id = await workspaceComputer();
+  await f.db
+    .update(schema.machines)
+    .set({ egressShare: true, egressOnly: true, online: false, lastSeenAt: new Date(Date.now() - 60_000) })
+    .where(eq(schema.machines.id, laptop));
+  await f.db.update(schema.agents).set({ machineId: id, brain: "claude_code" }).where(eq(schema.agents.id, f.agent.id));
+  const up = { laptop: false };
+  const handlers = createJobHandlers({
+    ...f.jobDeps,
+    brains: { claude_code: () => cli({ message: null }) },
+    machines: {
+      status: async (mid: string) => ({
+        ...(await status({ [id]: "managed" })(mid)),
+        online: mid !== laptop || up.laptop,
+      }),
+    },
+  });
+  await postPersonMessage({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, f.general.id, { body: "@dev oi" });
+  await drainOutbox(f.db, handlers);
+  expect((await agentLines())[0]?.meta).toMatchObject({ noInternet: { cause: "lent_offline" } });
+
+  // Back online, its lent connections failing: the ladder's next try reads it stalled, the same outage.
+  up.laptop = true;
+  await f.db
+    .update(schema.machines)
+    .set({ online: true, lastSeenAt: new Date(), egressStalledAt: new Date() })
+    .where(eq(schema.machines.id, laptop));
+  await timePasses();
+  await drainOutbox(f.db, handlers);
+  const [run] = await f.db.select().from(schema.agentRuns);
+  expect(run?.status).toBe("waiting_input");
+  expect((run?.transcript as { waitingForBrain?: { code?: string } } | undefined)?.waitingForBrain?.code).toBe(
+    "lent_stalled",
+  );
+  expect((await agentLines()).filter((l) => l.meta.bodyCode === "no_internet")).toHaveLength(1);
 });

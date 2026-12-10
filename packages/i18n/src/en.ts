@@ -21806,10 +21806,6 @@ export const en = {
       cant: "Answered with {{via}}: {{plan}} can't think right now.",
       change: "Change",
     },
-    /**
-     * Under a reply that thought on another computer because the agent's own was full or away (`meta.spilled`, ADR
-     * 0233): `to` and `from` are computers' names, `itsComputer` stands in for an unknown `from`.
-     */
     /** An agent's no-internet line (`bodyCode` `no_internet`) and its way out. */
     noInternet: {
       /** The line once a turn went through: it keeps its words and ends as a card. */
@@ -21824,6 +21820,10 @@ export const en = {
     /** Beside the time of a line the server wrote for an agent (`bodyCode`), not its AI, and its tip. */
     automatic: "Automatic",
     automaticTip: "Written by agentes.chat, not by the agent's AI",
+    /**
+     * Under a reply that thought on another computer because the agent's own was full or away (`meta.spilled`, ADR
+     * 0233): `to` and `from` are computers' names, `itsComputer` stands in for an unknown `from`.
+     */
     spilled: {
       full: "Thought on {{to}}: {{from}} was full.",
       away: "Thought on {{to}}: {{from}} was away.",

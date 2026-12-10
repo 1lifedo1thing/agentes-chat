@@ -914,13 +914,18 @@ export async function updateComputerDevice(
   }
   // The workspace's borrowing computers hear at once whether nothing of theirs goes the usual way now, without the
   // answer waiting for them (one that misses it hears it in its next `welcome`).
-  if ((set.egressOnly ?? machine.egressOnly) !== machine.egressOnly && deps.hub)
-    void tellBorrowersOnly({ db: deps.db, hub: deps.hub }, orgId).catch(() => undefined);
+  const told =
+    (set.egressOnly ?? machine.egressOnly) !== machine.egressOnly && deps.hub
+      ? tellBorrowersOnly({ db: deps.db, hub: deps.hub }, orgId).catch(() => undefined)
+      : undefined;
   if (input.shareInternet === false)
     await resolveNotifications(deps, orgId, { groupKey: internetSharedGroup(machine.id) });
   // Runs waiting on this computer's internet (`lent_*`) go the usual way now: they go on at once, not when it is back.
-  if (machine.egressOnly && set.egressOnly === false)
+  // Only once the borrowers heard it, or the resumed turn would still find nothing of theirs going the usual way.
+  if (machine.egressOnly && set.egressOnly === false) {
+    await told;
     await resumeRunsWaitingForMachine(deps.db, machine.id, { pubsub: deps.pubsub }).catch(() => []);
+  }
   return deviceOf(deps.db, actorId, orgId, machine.id);
 }
 
