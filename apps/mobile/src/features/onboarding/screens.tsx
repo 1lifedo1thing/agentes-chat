@@ -7,6 +7,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { AgentLookInput } from "@/agent/looks";
 import type { AgentMode } from "@/agent/poses";
+import { FocusLive } from "@/features/shared/parts";
 import type { PhotoSource } from "@/lib/photo";
 import { AuthScaffold } from "@/ui/auth/AuthScaffold";
 import {
@@ -31,6 +32,18 @@ import {
  * measuring builds' preview screens (`app/preview/onboarding`) the same screens with stand-in data, so a picture of
  * one is a picture of the step. `children` go under the answer: an error, a note, the bar's options.
  */
+
+/**
+ * A step of the first run: its sky and agents hold still while a later step covers it (`FocusLive`). The steps stack
+ * up to five deep, and every sky under the one in view kept moving.
+ */
+function StepScaffold(props: ComponentProps<typeof AuthScaffold>) {
+  return (
+    <FocusLive>
+      <AuthScaffold {...props} />
+    </FocusLive>
+  );
+}
 
 /** What every step's scaffold takes from the flow. */
 interface Frame {
@@ -68,7 +81,7 @@ export function PurposeScreen({
 }) {
   const { t } = useTranslation();
   return (
-    <AuthScaffold
+    <StepScaffold
       sky="low"
       title={title}
       subtitle={subtitle}
@@ -86,7 +99,7 @@ export function PurposeScreen({
         onPress={onContinue}
       />
       {children}
-    </AuthScaffold>
+    </StepScaffold>
   );
 }
 
@@ -111,7 +124,7 @@ export function NameScreen({
   }) {
   const { t } = useTranslation();
   return (
-    <AuthScaffold
+    <StepScaffold
       sky="low"
       progress={progress}
       title={title}
@@ -130,7 +143,7 @@ export function NameScreen({
         onPress={onContinue}
       />
       {children}
-    </AuthScaffold>
+    </StepScaffold>
   );
 }
 
@@ -144,7 +157,7 @@ export function AreaScreen({
 }: Frame & ComponentProps<typeof AreaView> & { working: FirstArea | null }) {
   const { t } = useTranslation();
   return (
-    <AuthScaffold
+    <StepScaffold
       sky="low"
       progress={progress}
       title={t("onboarding.areas.title")}
@@ -155,7 +168,7 @@ export function AreaScreen({
     >
       <AreaView {...area} />
       {children}
-    </AuthScaffold>
+    </StepScaffold>
   );
 }
 
@@ -218,7 +231,7 @@ export function AgentScreen({
   }) {
   const { t } = useTranslation();
   return (
-    <AuthScaffold
+    <StepScaffold
       sky="tall"
       scene={<MeetScene color={agent.look.color} />}
       hero={<MeetHero agent={agent} mode={mode} />}
@@ -238,7 +251,7 @@ export function AgentScreen({
     >
       <AgentView {...view} agentColor={agent.look.color} busy={pending} />
       {children}
-    </AuthScaffold>
+    </StepScaffold>
   );
 }
 
@@ -286,7 +299,7 @@ export function PlanScreen({
 }) {
   const { t } = useTranslation();
   return (
-    <AuthScaffold
+    <StepScaffold
       sky="tall"
       scene={<NightScene />}
       hero={<NightCrew agent={agent} places={places} />}
@@ -303,7 +316,7 @@ export function PlanScreen({
     >
       <PlanView agent={agent} agentTitle={words.agentTitle} appsLine={appsLine} sleepLine={words.sleepLine} />
       {children}
-    </AuthScaffold>
+    </StepScaffold>
   );
 }
 
