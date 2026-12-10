@@ -20586,6 +20586,8 @@ export const en = {
       can: "Can",
       canSee: "See the agents, channels and wiki pages you see.",
       canSend: "Send messages as you, marked via {{app}}.",
+      /** A program on this computer that gave no name: its messages carry none either. */
+      canSendNameless: "Send messages as you.",
       canRead: "Read the replies and what agents are doing.",
       canManage:
         "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name.",
@@ -20594,12 +20596,15 @@ export const en = {
       neverSettings: "Change anything your own permissions don't allow.",
       neverHidden: "See what you can't see.",
       startedNow: "Continue only if you started this connection just now.",
+      /** A program on this computer, by the name it gave ({{app}}: "Claude Code"), in place of `startedNow`. */
+      startedIn: "Continue only if you just started this in {{app}}.",
       returnsTo: "Returns to {{place}}",
       allow: "Allow",
       cancel: "Cancel",
       loading: "Loading the request",
       doneTitle: "Done",
       done: "You can go back to {{app}}.",
+      doneNameless: "You can go back to the program.",
       cancelledTitle: "Connection cancelled",
       cancelled: "Nothing was shared.",
       goHome: "Go to agentes.chat",
@@ -20607,7 +20612,10 @@ export const en = {
       error: {
         app_desconhecido: "We don't recognize this app",
         app_desconhecidoText:
-          "The app kept a registration that's no longer valid. Clear its saved connection and connect again. In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings\u00a0›\u00a0MCP.",
+          "The app kept a registration that's no longer valid. Clear its saved connection and connect again.",
+        /** Behind the ⓘ after `app_desconhecidoText`: how, in the two apps people connect most. */
+        app_desconhecidoHow:
+          "In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings\u00a0›\u00a0MCP.",
         endereco_de_retorno: "Return address not registered",
         endereco_de_retornoText:
           "This app asked to return to an address it didn't register. For safety, we stopped here.",

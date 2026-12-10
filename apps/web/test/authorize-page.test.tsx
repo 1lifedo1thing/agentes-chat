@@ -173,10 +173,13 @@ describe("/autorizar: an AI app asks to act as this person (ADR 0119)", () => {
     // The computer's own mark, never a brand from a name nothing confirmed.
     expect(page().querySelector(".consent__app .ac-brand svg")).not.toBeNull();
     expect(page().querySelector(".consent__app .ac-brand")?.getAttribute("data-mark")).toBeNull();
-    // One quiet note, no alarm: no alert and no notice box.
+    // One quiet note, no alarm: no alert and no notice box. It names the program: any program on this computer could
+    // start this under that name, so the person checks they just did it there.
     expect(within(page()).queryByRole("alert")).toBeNull();
     expect(page().querySelector(".ac-alert")).toBeNull();
-    expect(page().textContent).toContain("Continue só se você começou esta conexão agora.");
+    expect(page().querySelector(".consent__note")?.firstElementChild?.textContent).toBe(
+      "Continue só se você acabou de pedir isto no Claude Code.",
+    );
     expect(page().textContent).toContain("Volta para localhost:33418\\u{200b}");
     expect(page().textContent).not.toContain("Apps de IA");
   });
@@ -187,6 +190,14 @@ describe("/autorizar: an AI app asks to act as this person (ADR 0119)", () => {
     );
     expect(title().textContent).toBe("Um programa neste computador quer acessar sua conta");
     expect(page().querySelector(".consent__app .small")).toBeNull();
+    // Nothing names it, so no line names it: its messages carry no name, and it is "the program" once done.
+    const can = page().querySelector(".consent__list--can") as HTMLElement;
+    expect([...can.querySelectorAll("li")].map((li) => li.textContent)).toContain("Mandar mensagens como você.");
+    expect(can.textContent).not.toContain("via");
+    expect(page().textContent).toContain("Continue só se você começou esta conexão agora.");
+    await click(within(page()).getByRole("button", { name: "Permitir" }));
+    expect(page().textContent).toContain("Pode voltar ao programa.");
+    expect(page().textContent).not.toContain("neste computador.");
   });
 
   test("Cursor's own scheme: Cursor, its mark, and back to the app on this computer", async () => {
@@ -394,6 +405,13 @@ describe("/autorizar: an AI app asks to act as this person (ADR 0119)", () => {
       expect(router.state.location.pathname).toBe("/autorizar");
       expect(page().textContent).toContain(says);
       expect(page().textContent).not.toContain("<script>");
+      if (code === "app_desconhecido") {
+        // What happened and the way out on the card; how in each app waits behind the ⓘ at the line's end.
+        expect(page().querySelector(".ac-empty__text .ac-hintline > :first-child")?.textContent).toBe(
+          "O app guardou um registro que não vale mais. Apague a conexão salva nele e conecte de novo.",
+        );
+        expect(within(page()).getByRole("button", { name: "Sobre Não reconhecemos este app" })).toBeTruthy();
+      }
       cleanup();
     }
   });

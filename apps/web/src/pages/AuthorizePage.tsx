@@ -11,7 +11,19 @@ import { workspaceLabel, workspaceNotes } from "@agenteschat/client/lib/deletion
 import { signInPath } from "@agenteschat/client/lib/guards";
 import { visibleText } from "@agenteschat/client/lib/text";
 import { isAppLocale } from "@agenteschat/i18n/locale";
-import { Alert, Button, Card, EmptyState, Field, Icon, Locked, OptionList, Select } from "@agenteschat/ui";
+import {
+  Alert,
+  Button,
+  Card,
+  EmptyState,
+  Field,
+  HintLine,
+  Icon,
+  type IconName,
+  Locked,
+  OptionList,
+  Select,
+} from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
@@ -32,7 +44,7 @@ export const LEAVE_MS = 1_100;
 type PageError = Exclude<ConsentError, "workspace_paused" | "not_member">;
 const isPageError = (e: ConsentError): e is PageError => e !== "workspace_paused" && e !== "not_member";
 
-type Outcome = { kind: "allowed"; app: string; to: string } | { kind: "denied"; to: string } | null;
+type Outcome = { kind: "allowed"; app: string | null; to: string } | { kind: "denied"; to: string } | null;
 
 /**
  * `/autorizar?req=` (ADR 0119): an AI app asks to act as this person. The page says who asks (a site by its address,
@@ -70,12 +82,20 @@ export function AuthorizePage({ requestId, error }: { requestId: string; error: 
 /** The page's end states: the card's own content, never a dashed box inside it. */
 const STATE = "consent__state";
 
+/** A refusal's mark: a stop for what won't go, time for what waits, and a retry for a server out of reach for now. */
+const ERROR_ICONS: Partial<Record<PageError, IconName>> = {
+  expirado: "waiting",
+  muitas_tentativas: "clock",
+  indisponivel: "refresh",
+};
+
 function ConsentErrorCard({ t, error, onRetry }: { t: TFunction; error: PageError; onRetry?: () => void }) {
+  const text = t(`apps.consent.error.${error}Text`);
   return (
     <Card padded as="div" className="consent">
       <EmptyState
         className={STATE}
-        icon={error === "expirado" ? "waiting" : error === "muitas_tentativas" ? "clock" : "block"}
+        icon={ERROR_ICONS[error] ?? "block"}
         title={t(`apps.consent.error.${error}`)}
         actions={
           error === "indisponivel" && onRetry ? (
@@ -88,7 +108,17 @@ function ConsentErrorCard({ t, error, onRetry }: { t: TFunction; error: PageErro
           )
         }
       >
-        {t(`apps.consent.error.${error}Text`)}
+        {error === "app_desconhecido" ? (
+          // How to clear it differs in each app: the steps wait behind the ⓘ.
+          <HintLine
+            name={t("common.about", { label: t("apps.consent.error.app_desconhecido") })}
+            hint={t("apps.consent.error.app_desconhecidoHow")}
+          >
+            {text}
+          </HintLine>
+        ) : (
+          text
+        )}
       </EmptyState>
     </Card>
   );
@@ -117,7 +147,9 @@ function Consent({ t, requestId }: { t: TFunction; requestId: string }) {
     return (
       <Card padded as="div" className="consent">
         <EmptyState className={`${STATE} ${STATE}--ok`} icon="check" title={t("apps.consent.doneTitle")}>
-          <span role="status">{t("apps.consent.done", { app: outcome.app })}</span>
+          <span role="status">
+            {outcome.app ? t("apps.consent.done", { app: outcome.app }) : t("apps.consent.doneNameless")}
+          </span>
         </EmptyState>
       </Card>
     );
@@ -196,9 +228,12 @@ function Consent({ t, requestId }: { t: TFunction; requestId: string }) {
   );
 }
 
-/** What the app calls itself, for "Pode voltar ao {app}" and "via {app}": Cursor and a program are named so. */
-const shownName = (t: TFunction, c: AppConsent["request"]["client"]) =>
-  c.displayKind === "app_scheme" ? "Cursor" : c.name || c.host || t("apps.consent.thisComputer");
+/**
+ * What the app calls itself, for "Pode voltar ao {app}" and "via {app}": Cursor and a program are named so. Null: a
+ * program on this computer that gave no name, which those lines then leave out.
+ */
+const shownName = (c: AppConsent["request"]["client"]) =>
+  c.displayKind === "app_scheme" ? "Cursor" : c.name || c.host || null;
 
 function ConsentForm({
   t,
@@ -212,7 +247,7 @@ function ConsentForm({
   consent: AppConsent;
   busy: boolean;
   inlineError: "workspace_paused" | "not_member" | null;
-  onDecide: (input: { decision: "allow" | "deny"; orgId?: string; access?: AppAccess }, app: string) => void;
+  onDecide: (input: { decision: "allow" | "deny"; orgId?: string; access?: AppAccess }, app: string | null) => void;
   onPick: () => void;
 }) {
   const auth = useAuth();
@@ -222,7 +257,7 @@ function ConsentForm({
   const [orgId, setOrgId] = useState(() => defaultWorkspace(consent));
   const [access, setAccess] = useState<AppAccess>(() => requestedAccess(consent));
   const name = appName(client.name);
-  const app = shownName(t, client);
+  const app = shownName(client);
   // A site is named by its address. A program on this computer goes by the name it gives, with where it runs under it:
   // nothing could confirm that name, and only a program already on this computer can receive the code.
   const title =
@@ -256,7 +291,7 @@ function ConsentForm({
       >
         <Locked when={busy}>
           <div className="consent__app">
-            <AppMark app={{ ...client, name: app }} size="tile" />
+            <AppMark app={{ ...client, name: app ?? "" }} size="tile" />
             <div className="consent__names">
               <h1 className="consent__title" title={title === "named" ? (name.full ?? undefined) : undefined}>
                 <Trans
@@ -355,7 +390,7 @@ function ConsentForm({
                 {access !== "read" && (
                   <li className="ac-iconline">
                     <Icon name="check" size={16} />
-                    <span>{t("apps.consent.canSend", { app })}</span>
+                    <span>{app ? t("apps.consent.canSend", { app }) : t("apps.consent.canSendNameless")}</span>
                   </li>
                 )}
                 {access === "manage" && (
@@ -383,7 +418,13 @@ function ConsentForm({
             </div>
           </div>
           <div className="consent__note small muted">
-            <span>{t("apps.consent.startedNow")}</span>
+            {/* A program on this computer by its name: any program here could start this with that name (the MCP
+                spec's localhost redirect risk), so the line names the one the person should have just used. */}
+            <span>
+              {client.displayKind === "loopback" && name.short
+                ? t("apps.consent.startedIn", { app: name.short })
+                : t("apps.consent.startedNow")}
+            </span>
             {/* Said once: Cursor's line under the title says where in words, and an address shown above isn't repeated. */}
             {client.displayKind !== "app_scheme" && client.returnsTo !== client.host && (
               <span className="consent__returns">
