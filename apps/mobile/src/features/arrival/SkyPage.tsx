@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { SHEET_SKY_OVERLAP, SHEET_X, Sky } from "@/ui";
+import { SHEET_GAP, SHEET_SKY_OVERLAP, SHEET_X, Sky } from "@/ui";
 import { SHEET_TOP } from "@/ui/Sheet";
 
 /**
  * A page of a full-height sheet of the welcome (the system's questions, the tour): the sky from the sheet's very top
  * (under the grabber, into its round corners, so no gray shows at a corner) across its whole width, its picture standing
- * on the sky's edge, and the words under it on the sheet's margins. `art`: the sky's height under the grabber's room;
- * on a short phone the sky gives way first (down to `MIN_ART`), never the words.
+ * on the sky's edge, and the words under it on the sheet's margins, `SHEET_GAP` under the sky as in a sheet's body (the
+ * AI's and the photo's sheets): the figures' feet never touch the first line. `art`: the sky's height under the
+ * grabber's room; on a short phone the sky gives way first (down to `MIN_ART`), never the words.
  */
 export function SkyPage({ art, height, children }: { art: ReactNode; height: number; children: ReactNode }) {
   return (
@@ -40,5 +41,5 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     zIndex: 1,
   },
-  words: { flexShrink: 0, paddingHorizontal: SHEET_X, gap: 12 },
+  words: { flexShrink: 0, paddingTop: SHEET_GAP, paddingHorizontal: SHEET_X, gap: 12 },
 });

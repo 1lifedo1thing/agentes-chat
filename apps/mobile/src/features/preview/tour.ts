@@ -1,5 +1,6 @@
 import { File, Paths } from "expo-file-system";
 import { useEffect, useState } from "react";
+import { useLaunched } from "@/features/launch/launched";
 import { logPerf } from "@/lib/perf-bench";
 
 /** One moment of a scripted walk: what is done, and how long it rests before the next. */
@@ -43,29 +44,31 @@ export function noteError(error: unknown) {
 }
 
 /**
- * Measuring builds only: walks `steps` once the screen is up, saying each in the device log once done
- * (`[perf] previewStep "<name>"`): the script that takes the pictures waits for it, lets the screen settle and takes
- * one. Returns the step in view, for the note on the screen.
+ * Measuring builds only: walks `steps` once the launch splash has left (`useLaunched`), saying each in the device log
+ * once done (`[perf] previewStep "<name>"`): the script that takes the pictures waits for it, lets the screen settle and
+ * takes one. `from` is the wait before the first step, and each next one waits its `ms` from the one before as it
+ * actually ran: on a cold emulator the JS thread stalled for seconds, and steps timed from the screen's mount came all
+ * at once, each picture a step behind. Returns the step in view, for the note on the screen.
  */
 export function useTour(steps: readonly TourStep[], from = 1800): string {
   const [step, setStep] = useState("start");
-  // biome-ignore lint/correctness/useExhaustiveDependencies: one walk per screen, as it first shows
+  const launched = useLaunched();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: one walk per screen, once it is in view
   useEffect(() => {
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    let at = from;
-    for (const next of steps) {
-      timers.push(
-        setTimeout(() => {
-          next.run?.();
-          setStep(next.name);
-          if (!next.quiet) noteStep(next.name);
-        }, at),
-      );
-      at += next.ms;
-    }
-    return () => {
-      for (const timer of timers) clearTimeout(timer);
+    if (!launched) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const walk = (at: number, wait: number) => {
+      const next = steps[at];
+      if (!next) return;
+      timer = setTimeout(() => {
+        next.run?.();
+        setStep(next.name);
+        if (!next.quiet) noteStep(next.name);
+        walk(at + 1, next.ms);
+      }, wait);
     };
-  }, []);
+    walk(0, from);
+    return () => clearTimeout(timer);
+  }, [launched]);
   return step;
 }

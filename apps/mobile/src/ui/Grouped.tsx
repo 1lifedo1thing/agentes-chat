@@ -137,6 +137,11 @@ const ROW_IN = FadeIn.duration(motion.fast);
 const SheetInset = createContext<number | null>(null);
 /** On iOS, a sheet whose lists lie plain on it (`SheetLists`' `flat`). */
 const PlainSheet = createContext(false);
+/**
+ * On Android, a list where a row leads with a face or a mark (`leading`, in the 40 column): a plain icon of another row
+ * stands in that column too, so every row's text starts at one place (the AIs and "More options", "Another AI").
+ */
+const WideLead = createContext(false);
 
 /**
  * Lists inside a sheet. On Android they lie flat on it, as Material 3's lists in a bottom sheet do: no container and no
@@ -184,6 +189,9 @@ function leads(props: unknown, depth = 0): boolean {
   const inner = isValidElement(p.children) ? p.children.props : null;
   return inner ? leads(inner, depth + 1) : false;
 }
+
+/** Whether a row leads with a view of its own (a face, a mark): the 40 column on Android. */
+const leadsWide = (props: unknown) => Boolean((props as { leading?: unknown } | null)?.leading);
 
 /** A nested row's hairline starts at its own text, moved in with it. */
 const nests = (props: unknown) => {
@@ -272,39 +280,42 @@ function PlainList({ items, bleed }: { items: ReactElement[]; bleed: { marginHor
 function MaterialList({ items, bleed }: { items: ReactElement[]; bleed: { marginHorizontal: number } | null }) {
   const { colors: c, reducedMotion } = useTheme();
   const last = items.length - 1;
+  const wide = items.some((child) => leadsWide(child.props));
   return (
     // As on iOS: the rows it opens with come with the screen, and a group that goes takes its rows with it.
     <LayoutAnimationConfig skipEntering skipExiting>
-      <View style={bleed}>
-        {items.map((child, i) => {
-          const joined = i > 0 && joins(child.props);
-          const top = joined ? 0 : i === 0 ? SEGMENT.outer : SEGMENT.inner;
-          const bottom = i < last && joins(items[i + 1]?.props) ? 0 : i === last ? SEGMENT.outer : SEGMENT.inner;
-          return (
-            <Animated.View
-              key={child.key ?? i}
-              entering={reducedMotion ? undefined : ROW_IN}
-              style={
-                bleed
-                  ? null
-                  : [
-                      m3.segment,
-                      {
-                        backgroundColor: c.raised,
-                        marginTop: i > 0 && !joined ? SEGMENT.gap : 0,
-                        borderTopLeftRadius: top,
-                        borderTopRightRadius: top,
-                        borderBottomLeftRadius: bottom,
-                        borderBottomRightRadius: bottom,
-                      },
-                    ]
-              }
-            >
-              {child}
-            </Animated.View>
-          );
-        })}
-      </View>
+      <WideLead.Provider value={wide}>
+        <View style={bleed}>
+          {items.map((child, i) => {
+            const joined = i > 0 && joins(child.props);
+            const top = joined ? 0 : i === 0 ? SEGMENT.outer : SEGMENT.inner;
+            const bottom = i < last && joins(items[i + 1]?.props) ? 0 : i === last ? SEGMENT.outer : SEGMENT.inner;
+            return (
+              <Animated.View
+                key={child.key ?? i}
+                entering={reducedMotion ? undefined : ROW_IN}
+                style={
+                  bleed
+                    ? null
+                    : [
+                        m3.segment,
+                        {
+                          backgroundColor: c.raised,
+                          marginTop: i > 0 && !joined ? SEGMENT.gap : 0,
+                          borderTopLeftRadius: top,
+                          borderTopRightRadius: top,
+                          borderBottomLeftRadius: bottom,
+                          borderBottomRightRadius: bottom,
+                        },
+                      ]
+                }
+              >
+                {child}
+              </Animated.View>
+            );
+          })}
+        </View>
+      </WideLead.Provider>
     </LayoutAnimationConfig>
   );
 }
@@ -627,6 +638,7 @@ function Row({
   };
   // On a sheet (Android): the list lies flat there, and a row's icon is the list's plain one, not a tile.
   const onSheet = useContext(SheetInset) !== null;
+  const wideLead = useContext(WideLead);
   const small = useSmallText();
   // A split's row opens its page beside the list: no chevron, it isn't a screen over this one (ADR 0212).
   const chevron = opensScreen && selected === undefined;
@@ -758,7 +770,7 @@ function Row({
           start at 64 in every row, so a list mixing tiles and faces reads as one column (Android: the 40 column, the
           text at 68). */}
       {plainIcon ? (
-        <View style={m3.icon}>
+        <View style={wideLead ? styles.lead : m3.icon}>
           {mark ? (
             <MarkIcon uri={mark} fallback={plainIcon} size={M3_ROW.icon} color={plainColor} />
           ) : (
