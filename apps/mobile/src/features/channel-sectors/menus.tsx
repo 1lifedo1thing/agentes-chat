@@ -100,7 +100,7 @@ export function useRowMenus() {
               run: () => markRead(r.channelId),
             },
           ]
-        : !muted && othersWroteLast(last, meId)
+        : !muted && meId && othersWroteLast(last, meId)
           ? [
               {
                 key: "read",
