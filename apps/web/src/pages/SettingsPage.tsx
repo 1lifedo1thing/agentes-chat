@@ -290,7 +290,7 @@ function Settings({
         <>
           <UsageTabsSection person={person} />
           {opens("billing") && (
-            <SettingsPart here={current === "billing"}>
+            <SettingsPart id="billing" here={current === "billing"}>
               <BillingSection />
             </SettingsPart>
           )}
@@ -392,18 +392,19 @@ function Settings({
  * A section that stands on another one's page: Plan and billing on AI and usage, a card with its own title (a second
  * page title there read as two pages in one). Opened by its own address (`here`), the page opens at it.
  */
-function SettingsPart({ here, children }: { here: boolean; children: ReactNode }) {
-  const part = useRef<HTMLDivElement>(null);
+function SettingsPart({ id, here, children }: { id: "billing"; here: boolean; children: ReactNode }) {
+  const part = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!here) return;
     // After the router has put the page's scroll where it keeps it.
     const frame = requestAnimationFrame(() => part.current?.scrollIntoView?.({ block: "start" }));
     return () => cancelAnimationFrame(frame);
   }, [here]);
+  // Named by its card's title (`settings-part-<id>`).
   return (
-    <div ref={part} className="settings__section">
+    <section ref={part} className="settings__section" aria-labelledby={`settings-part-${id}`}>
       {children}
-    </div>
+    </section>
   );
 }
 
@@ -416,7 +417,7 @@ function BillingSection() {
   const { org } = useOrg();
   const title = t(settingsSectionNameKey(org, "billing"));
   return (
-    <Card aria-labelledby="settings-part-billing">
+    <Card>
       <CardHeader
         id="settings-part-billing"
         title={title}
