@@ -2,7 +2,7 @@ import type { Artifact } from "@agenteschat/client";
 import { isLiveFileKind } from "@agenteschat/client";
 import type { DriveDrag } from "@agenteschat/client/lib/drive";
 import { relativeTime } from "@agenteschat/client/lib/format";
-import { Checkbox, cx, Icon } from "@agenteschat/ui";
+import { Button, Checkbox, cx, Icon } from "@agenteschat/ui";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";
@@ -138,16 +138,16 @@ function useItemMenu(
 function WhoSees({ who, className, onShare }: { who: string; className: string; onShare: () => void }) {
   const { t } = useTranslation();
   return (
-    <button
-      type="button"
-      className={cx("drive-who ac-iconline", className)}
+    <Button
+      variant="link"
+      icon="lock"
+      className={cx("ac-link--muted drive-who", className)}
       aria-haspopup="dialog"
       title={t("share.button")}
       onClick={onShare}
     >
-      <Icon name="lock" size={14} />
-      <span>{who}</span>
-    </button>
+      {who}
+    </Button>
   );
 }
 

@@ -126,41 +126,30 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   margin-right: 6px;
   color: var(--faint);
 }
-/* Who sees a private file, after a lock: a button above the item's own (it opens Compartilhar). */
+/*
+ * Who sees a private file, after a lock: the kit's quiet link, above the item's own button (it opens Compartilhar).
+ * Meaning wraps whole, as a row's title does: a card gives it a line of its own, the list its Where column. The lock
+ * stays on the first line's capitals.
+ */
 .drive-who {
-  position: relative;
   z-index: var(--z-lifted);
-  gap: var(--space-1);
+  align-items: flex-start;
   min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--muted);
+  max-width: 100%;
   text-align: left;
-  cursor: pointer;
 }
-/* On a card it wraps whole, a long channel's name too; in the list it keeps its column's one line, as every place does. */
-/* Meaning wraps whole, as a row's title does: a card gives it a line of its own, the list its Where column. */
+.drive-who > svg {
+  translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+}
 .drive-who > span {
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.drive-who:hover {
-  color: var(--ink);
-}
-html:not([data-pointer]) .drive-who:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
-}
 /* On a card, a line of its own under who made it, where the meta's line would cut it. */
 .drive-who.drive-card__who {
-  width: fit-content;
-  max-width: 100%;
   margin-top: var(--space-1);
-  font-size: 12.5px;
+  font-size: var(--text-xs);
   line-height: 18px;
 }
 .drive-card__when {
