@@ -192,7 +192,13 @@ export async function deliverNoticeToRun(
     | "background"
   >,
   notice: Notice,
-  options: { wake?: boolean; joinRun?: boolean; home?: { channelId: string; threadId: string | null } } = {},
+  options: {
+    wake?: boolean;
+    joinRun?: boolean;
+    home?: { channelId: string; threadId: string | null };
+    /** It relays outside content (`meta.readOutside`, ADR 0117). */
+    readOutside?: boolean;
+  } = {},
 ): Promise<{ message: Message; runs: AgentRun[] }> {
   const wake = options.wake !== false;
   let active = false;
@@ -222,6 +228,7 @@ export async function deliverNoticeToRun(
     body: forPeople(notice),
     trigger: run.trigger === "dm" ? ("dm" as const) : ("mention" as const),
     forRunId: run.id,
+    ...(options.readOutside ? { readOutside: true } : {}),
     // Where the run answered, the agent goes on where it did (ADR 0214); elsewhere, as a request made there.
     ...(report ? {} : { after: run }),
   };
