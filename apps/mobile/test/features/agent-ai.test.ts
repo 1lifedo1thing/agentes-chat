@@ -1445,7 +1445,14 @@ describe("Outro provedor on the phone", () => {
 
 describe("the order of use at a limit (ADR 0041 §6)", () => {
   const limited = usage(100);
-  const view = (over: Partial<Pick<AgentBrain, "accounts" | "account" | "accountPinned" | "scope">> = {}) => ({
+  const view = (
+    over: Partial<
+      Pick<AgentBrain, "accounts" | "account" | "accountPinned" | "scope" | "brain" | "ownSignIn" | "ownUsage">
+    > = {},
+  ) => ({
+    brain: "claude_code" as const,
+    ownSignIn: false,
+    ownUsage: {},
     accounts: [
       account("own", { usage: limited, shared: true, useOrder: 0 }),
       account("next", { usage: usage(20), shared: true, useOrder: 1 }),
@@ -1453,15 +1460,30 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     account: "own" as string | null,
     ...over,
   });
+  /** What the screen reads of it: whether it moves on, whether it waits, and with which account meanwhile. */
+  const at = (v: ReturnType<typeof view>, owner = "u1") => {
+    const chain = agentChain(v, owner);
+    return { moves: chain.moves, waits: chain.waits, with: chain.goesOnWith?.id ?? null };
+  };
 
   test("it moves on while another account of its order has room, and waits only when none has or it is pinned", () => {
-    expect(agentChain(view(), "ag_ada", "u1")).toEqual({ moves: true, waits: false });
+    expect(at(view())).toEqual({ moves: true, waits: false, with: "next" });
     const full = view({
       accounts: [account("own", { usage: limited, shared: true }), account("next", { usage: limited, shared: true })],
     });
-    expect(agentChain(full, "ag_ada", "u1")).toEqual({ moves: true, waits: true });
-    expect(agentChain(view({ accountPinned: true }), "ag_ada", "u1")).toEqual({ moves: false, waits: true });
-    expect(agentChain(view({ account: null }), "ag_ada", "u1")).toEqual({ moves: false, waits: false });
+    expect(at(full)).toEqual({ moves: true, waits: true, with: null });
+    expect(at(view({ accountPinned: true }))).toEqual({ moves: false, waits: true, with: null });
+  });
+
+  test("on its computer's own sign-in, the accounts of its order take its runs at its limit too", () => {
+    const own = view({ account: null, ownSignIn: true, ownUsage: { claude_code: limited } });
+    expect(at(own)).toEqual({ moves: true, waits: false, with: "next" });
+    expect(agentChain(own, "u1").next?.map((a) => a.id)).toEqual(["own", "next"]);
+    expect(at(view({ account: null, ownSignIn: true, ownUsage: { claude_code: usage(10) } }))).toEqual({
+      moves: true,
+      waits: false,
+      with: null,
+    });
   });
 
   test("the right hand: its person's own AI goes on with that person's accounts only, the workspace's waits", () => {
@@ -1472,9 +1494,9 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
         account("next", { usage: usage(20), shared: true, mine: false, ownerId: "u2" }),
       ],
     });
-    expect(agentChain(theirs, "lodi", "u1")).toEqual({ moves: false, waits: true });
-    expect(agentChain(view({ scope: "mine" }), "lodi", "u1")).toEqual({ moves: true, waits: false });
-    expect(agentChain(view({ scope: "workspace" }), "lodi", "u1")).toEqual({ moves: false, waits: true });
+    expect(at(theirs)).toEqual({ moves: false, waits: true, with: null });
+    expect(at(view({ scope: "mine" }))).toEqual({ moves: true, waits: false, with: "next" });
+    expect(at(view({ scope: "workspace" }))).toEqual({ moves: false, waits: true, with: null });
   });
 
   test("Move up and Move down: none up for the first, none down for the last, nothing for who may not move it", () => {
@@ -1583,7 +1605,8 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     expect(accounts).toContain("const usage = newestUsage(block);");
     expect(accounts).toContain("disabled={g !== undefined && moving}");
     expect(ai).toContain("const offers = waits && kind && view ?");
-    expect(ai).toContain('chain.moves && !waits ? t("agentPage.work.brain.movesOn") : null');
+    expect(ai).toContain('t("agentPage.work.brain.limit.now", { account: accountInLine(t, chain.goesOnWith) })');
+    expect(ai).toContain("{[accountNote, limitLine, model?.needs ?");
     expect(advanced).toContain("toggle={shown.accountPinned}");
     expect(advanced).toContain("accountPinned: pending.accountPinned ?? now.accountPinned");
   });

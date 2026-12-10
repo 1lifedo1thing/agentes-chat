@@ -5,6 +5,7 @@ import {
   accountChoices,
   accountInLine,
   accountTitle,
+  limitOrderText,
   offersSignInAgain,
   ownSignInListed,
   ownSignInName,
@@ -401,7 +402,9 @@ export function AgentAiScreen({
   const usage = view && kind ? thinkingUsage(view, kind) : undefined;
   const limited = usage ? planState(usage, Date.now(), view?.extraUsage !== false).state === "limited" : false;
   const modelLimit = modelLimitText(t, i18n.language, usage, current?.provider, model?.value);
-  const chain = view ? agentChain(view, agentId, agent?.ownerUserId) : { moves: false, waits: false };
+  const chain = view
+    ? agentChain(view, agent?.ownerUserId)
+    : { next: null, moves: false, goesOnWith: undefined, waits: false };
   // At its limit with another account of its order that has room, its runs go on there: no way out by hand.
   const waits = limited && (chain.waits || !chain.moves);
   const offers = waits && kind && view ? limitOffers(accounts, kind, view.account).slice(0, 2) : [];
@@ -422,9 +425,21 @@ export function AgentAiScreen({
           : view && !view.canUsePlans && ownerFirst
             ? t("agentPage.work.brain.accountWho", { ...g, owner: ownerFirst })
             : null;
+  // What its runs do at its plan's limit (the web's line under the account in use): the accounts they go on with, or
+  // that it waits. At its limit with none to go on with, the note above says it.
+  const limitLine =
+    chain.next === null || signedOut || waits
+      ? null
+      : chain.goesOnWith
+        ? t("agentPage.work.brain.limit.now", { account: accountInLine(t, chain.goesOnWith) })
+        : limitOrderText(t, chain.next);
   const ownRow = view !== undefined && kind !== null && ownSignInListed(view, row, kind);
   const choices = view ? accountChoices(accounts, [view.account]) : [];
   const adds = allowed && view?.canManageAccounts === true;
+  // One more account of its AI: at its limit for this agent now, where nothing else takes its runs; before it, next in
+  // its order, its own first.
+  const addsOne =
+    adds && (waits ? offers.length === 0 : !limited && chain.next?.length === 0 && view?.accountPinned !== true);
   // "Add account" and "Manage accounts" at the list's foot, as on the web: for whoever may change its AI, a plan
   // (signing in on another computer when this one is someone else's) or, for who adds the workspace's keys, a key.
   const mayAdd = view !== undefined && allowed && !hold;
@@ -582,16 +597,24 @@ export function AgentAiScreen({
                 {t("connectAi.accountsLocked", { name: pairer?.name.split(" ")[0] ?? "", computer })}
               </Note>
             ) : null}
-            {accountNote || chain.moves || model?.needs ? (
+            {accountNote || limitLine || model?.needs ? (
               <GroupedFooter>
-                {[
-                  accountNote,
-                  chain.moves && !waits ? t("agentPage.work.brain.movesOn") : null,
-                  model?.needs ? t(`brain.modelHow.${model.needs}`) : null,
-                ]
+                {[accountNote, limitLine, model?.needs ? t(`brain.modelHow.${model.needs}`) : null]
                   .filter(Boolean)
                   .join("\n")}
               </GroupedFooter>
+            ) : null}
+            {kind && addsOne ? (
+              <>
+                <Gap />
+                <GroupedList>
+                  <GroupedRow
+                    icon="plus"
+                    label={t("usageCard.addAccount")}
+                    onPress={() => (waits ? connect(current) : openConnectAi({ plan: planOfKind(kind), more: "1" }))}
+                  />
+                </GroupedList>
+              </>
             ) : null}
             {usage ? (
               <>
@@ -614,13 +637,6 @@ export function AgentAiScreen({
                       onPress={() => void choose(a)}
                     />
                   ))}
-                  {waits && adds ? (
-                    <GroupedRow
-                      icon="plus"
-                      label={t("aiAccounts.usage.offer.connect")}
-                      onPress={() => connect(current)}
-                    />
-                  ) : null}
                 </GroupedList>
                 {modelLimit ? <GroupedFooter>{modelLimit}</GroupedFooter> : null}
               </>

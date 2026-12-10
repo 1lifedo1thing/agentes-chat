@@ -10963,6 +10963,9 @@
   "usageCard.changeAccount": {
     "value": "Choose another account"
   },
+  "usageCard.addAccount": {
+    "value": "Add another account"
+  },
   "usageCard.chooseBrain": {
     "value": "Choose who thinks"
   },
@@ -16608,8 +16611,26 @@
   "agentPage.work.brain.accountOthers": {
     "value": "Plans that serve the whole workspace show whose they are."
   },
-  "agentPage.work.brain.movesOn": {
-    "value": "Goes on with the next account at a limit"
+  "agentPage.work.brain.limit.next": {
+    "value": "At its limit, goes on with {{first}}."
+  },
+  "agentPage.work.brain.limit.two": {
+    "value": "At its limit, goes on with {{first}}, then {{second}}."
+  },
+  "agentPage.work.brain.limit.more": {
+    "value": {
+      "one": "At its limit, goes on with {{first}}, then {{second}} and {{count}} more.",
+      "other": "At its limit, goes on with {{first}}, then {{second}} and {{count}} more."
+    }
+  },
+  "agentPage.work.brain.limit.waits": {
+    "value": "At its limit, waits for it to reset."
+  },
+  "agentPage.work.brain.limit.now": {
+    "value": "Goes on with {{account}} meanwhile."
+  },
+  "agentPage.work.brain.limit.waitsNow": {
+    "value": "Waits for it to reset."
   },
   "agentPage.work.brain.pinned": {
     "value": "This account only"
@@ -17159,12 +17180,6 @@
   },
   "agentPage.work.brain.v2.more": {
     "value": "More options"
-  },
-  "agentPage.work.brain.v2.limitBack": {
-    "value": "{{account}} is back {{when}}"
-  },
-  "agentPage.work.brain.v2.limitSoon": {
-    "value": "{{account}} is back when the plan renews"
   },
   "agentPage.work.brain.v2.limitHelp": {
     "value": "Meanwhile {{name}} can think with another account that's already connected."
@@ -29904,9 +29919,6 @@
   },
   "aiAccounts.usage.offer.useUnknown": {
     "value": "Use {{label}}"
-  },
-  "aiAccounts.usage.offer.connect": {
-    "value": "Connect another account"
   },
   "audience.section": {
     "value": "Who can talk"
