@@ -11,6 +11,7 @@ import { AfterLaunch } from "@/features/launch/after-launch";
 import { Lightbox } from "@/features/lightbox/Lightbox";
 import { noteWorkspaceOnScreen } from "@/features/links/on-screen";
 import { LiveActivityWork } from "@/features/live-activity/LiveActivityWork";
+import { PushFacesWork } from "@/features/push-faces/PushFacesWork";
 import { ShareInbox } from "@/features/share/ShareInbox";
 import { useConnection, useRememberAgentLooks } from "@/features/shared/hooks";
 import { useAppIconBadge } from "@/features/shared/queries";
@@ -61,6 +62,8 @@ export default function AppLayout() {
       </AfterLaunch>
       {/* The agents at work in the iPhone's Dynamic Island and on its Lock Screen (ADR 0210). */}
       <LiveActivityWork />
+      {/* The agents' and people's faces, which the phone's pushes show in place of the app's icon. */}
+      <PushFacesWork />
       {/* What reaches me while the app is open, out of the camera's island (ADR 0071 §9). */}
       <NoticeIsland />
       {/* The live connection down for two minutes: why, and one way out. */}
