@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { type ReactNode, useEffect } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { type ReactNode, useLayoutEffect } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Avatar } from "../src/components/Avatar";
-import { installTitleTips } from "../src/title-tips";
+import { installTitleTips, TITLE_TIP_ID } from "../src/title-tips";
 
-/** The page's tip layer for every DOM `title` (`installTitleTips`), mounted with the story and gone with it. */
+/**
+ * The page's tip layer for every DOM `title` (`installTitleTips`), mounted with the story and gone with it: before the
+ * story's play hovers its row.
+ */
 function Tips({ children }: { children: ReactNode }) {
-  useEffect(() => installTitleTips(), []);
+  useLayoutEffect(() => installTitleTips(), []);
   return <>{children}</>;
 }
 
@@ -53,12 +56,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Hovers the row and waits for its tip (none comes for a row that says nothing). */
+/**
+ * Hovers the row and waits for its tip (none comes for a row that says nothing). By its id: one that only says the
+ * row's own words whole is hidden from screen readers, which read the words already.
+ */
 const hover =
   (tip: boolean): Story["play"] =>
   async ({ canvasElement }) => {
     await userEvent.hover(within(canvasElement).getByRole("link"));
-    if (tip) await expect(await within(document.body).findByRole("tooltip", {}, { timeout: 3000 })).toBeVisible();
+    if (tip) await waitFor(() => expect(document.getElementById(TITLE_TIP_ID)).toBeVisible(), { timeout: 3000 });
   };
 
 /** Its line cut short: the tip says that line whole, once, and nothing the row already shows. */

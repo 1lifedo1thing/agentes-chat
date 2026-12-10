@@ -1,6 +1,6 @@
 import type { ManagedTask } from "@agenteschat/client";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import { LODI_ID, seedDm, withRightHand } from "../../test/fake-api";
 import { ADA_ID, ATLAS_ID, ENG_ID, NOW, ORG_ID, screen } from "../app";
 import { withoutAi } from "../onboarding/setup";
@@ -129,10 +129,18 @@ export const AgentTasksOpen: StoryObj = {
       };
       return s;
     },
+    // By the pill's and the panel's own classes: the story is pictured in German too.
     play: async () => {
-      const [pill] = await within(document.body).findAllByRole("button", { name: /^2 tasks/ }, { timeout: 5000 });
-      await userEvent.click(pill as HTMLElement);
-      await expect(await within(document.body).findByText("Tasks of Atlas", {}, { timeout: 5000 })).toBeVisible();
+      const pill = await waitFor(
+        () => {
+          const found = document.querySelector<HTMLElement>(".channel__header .tm-pill");
+          if (!found) throw new Error("No tasks pill yet");
+          return found;
+        },
+        { timeout: 5000 },
+      );
+      await userEvent.click(pill);
+      await waitFor(() => expect(document.querySelector(".tm-agentpanel")).toBeVisible(), { timeout: 5000 });
     },
   }),
   parameters: {
