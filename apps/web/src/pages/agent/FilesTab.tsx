@@ -159,9 +159,12 @@ export function FilesTab() {
                   </button>
                   <span className="small muted">{sub(a)}</span>
                 </span>
-                <Button size="sm" variant="ghost" onClick={() => viewer.open(a.id)}>
-                  {t("artifacts.openFile")}
-                </Button>
+                {/* A row of actions (the kit's): its ghost's words on the row's edge, where it is placed. */}
+                <span className="ac-acts agp-file__open">
+                  <Button size="sm" variant="ghost" onClick={() => viewer.open(a.id)}>
+                    {t("artifacts.openFile")}
+                  </Button>
+                </span>
               </li>
             ))}
           </ul>

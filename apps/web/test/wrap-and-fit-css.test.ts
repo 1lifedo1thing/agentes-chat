@@ -148,7 +148,7 @@ test("titles and names in lists, panels and the inbox wrap whole; only a preview
   // among them) under both at the row's full width, whole, never cut.
   const narrow = atRule(css, "@container (max-width: 479px)");
   expect(last(narrow, ".agp-file__text", "display")).toBe("contents");
-  for (const under of [".agp-file__text>.small", ".agp-file>.ac-btn"])
+  for (const under of [".agp-file__text>.small", ".agp-file__open"])
     expect([under, last(narrow, under, "grid-column")]).toEqual([under, "1/-1"]);
   expect(last(narrow, ".agp-file__text>.small", "white-space")).toBe("normal");
   expect(last(narrow, ".agp-file__title", "white-space")).toBe("normal");
