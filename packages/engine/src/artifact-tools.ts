@@ -19,6 +19,7 @@ import {
   liveFileHint,
   moveArtifacts,
   moveToSharedDrive,
+  readableTitles,
   renameArtifact,
   restoreArtifact,
   shareArtifact,
@@ -145,10 +146,9 @@ const actorOf = (ctx: ToolContext): ArtifactActor => ({
   runId: ctx.runId,
 });
 
-const failed = (error: unknown): ToolOutput => ({
-  content: `Failed: ${error instanceof Error ? error.message : String(error)}`,
-  isError: true,
-});
+const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+const failed = (error: unknown): ToolOutput => ({ content: `Failed: ${reason(error)}`, isError: true });
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
@@ -163,8 +163,6 @@ const FILE_IDS_INPUT = {
 } as const;
 
 const listOf = (v: unknown) => [...new Set((Array.isArray(v) ? v : []).map(str).filter(Boolean))];
-
-const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 /** The run's change to a file with its receipt ("Deleted the file …", Undo), as the right hand's `drive_file` writes it. */
 const withReceipt = <T extends { id: string; title: string }>(
@@ -223,6 +221,9 @@ async function landed(deps: ArtifactDeps, ctx: ToolContext, artifactId: string, 
  * Undo, as the right hand's own (`drive_file`).
  */
 export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
+  /** The files a call names, by the titles the run reads, for its approval card ("Plan, Logo"). */
+  const fileTitles = async (ctx: ToolContext, ids: unknown) =>
+    (await readableTitles(deps.db, actorOf(ctx), ctx.orgId, listOf(ids))).join(", ");
   const tools: ToolDefinition[] = [
     {
       name: "create_artifact",
@@ -357,7 +358,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
     },
     {
       name: "delete_files",
-      description: `Move Drive files, or whole folders, to the Drive's trash, all in one call (cleaning up, or when someone asks). The trash keeps them ${ARTIFACT_TRASH_DAYS} days: restore_files brings a file back, and people can restore them there too. A folder goes with everything inside it; files in it you may not delete move up out of it. You may delete a file you may change when you made it or the person who asked may delete it. Say in words what went.`,
+      description: `Move Drive files, or whole folders, to the Drive's trash, all in one call (cleaning up, or when someone asks). The trash keeps them ${ARTIFACT_TRASH_DAYS} days: restore_files brings a file back, and people can restore them there too. A folder goes with everything inside it: its files go to the trash (restored, they come back at the Drive's top level) and the folder itself is gone, while files in it you may not delete move up out of it. You delete a file you may change only when the person who asked you may delete it in the Drive themselves; with nobody behind the run, only files you made. Say in words what went.`,
       scope: "drive:write",
       inputSchema: {
         type: "object",
@@ -380,6 +381,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
         const what = [files ? plural(files, "file") : "", folders.length ? named : ""];
         return { title: `Move ${andList(what.filter(Boolean)) || "files"} to the Drive's trash` };
       },
+      cardDetail: (input, ctx) => fileTitles(ctx, input.artifact_ids),
       async execute(input, ctx) {
         const ids = listOf(input.artifact_ids);
         const folders = listOf(input.folders);
@@ -448,6 +450,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
       describe: (input) => ({
         title: `Restore ${plural(listOf(input.artifact_ids).length, "file")} from the Drive's trash`,
       }),
+      cardDetail: (input, ctx) => fileTitles(ctx, input.artifact_ids),
       async execute(input, ctx) {
         const actor = actorOf(ctx);
         const events = holdEvents(deps.pubsub);

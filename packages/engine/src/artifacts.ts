@@ -2793,8 +2793,9 @@ export const actorFrom = (by: string | ArtifactActor): ArtifactActor =>
 
 /**
  * Who may delete a file, and bring it back from the trash: a person as `deletableIds` says; an agent where it changes
- * the file (`agentLevel`), when it made it or the person behind its run may delete it, so an agent never deletes what
- * neither it nor that person could. An agent hears why not. Returns the person an agent acts for (null: nobody).
+ * the file (`agentLevel`), and then for the person behind its run only what that person may delete in the Drive
+ * themselves (their Undo of it runs with their own right), with nobody behind it only what it made. An agent hears why
+ * not. Returns the person an agent acts for (null: nobody).
  */
 async function requireDeleter(
   db: Database,
@@ -2818,12 +2819,16 @@ async function requireDeleter(
     throw new ForbiddenError(`You can read this file but not ${verb} it: ${why}. Say so: who made it can.`, code);
   }
   const person = await runPerson(db, orgId, actor.runId ?? undefined);
-  if (a.createdByType === "agent" && a.createdById === actor.agentId) return person;
-  if (person && (await canDeleteArtifact(db, person, orgId, a))) return person;
+  if (person === null) {
+    if (a.createdByType === "agent" && a.createdById === actor.agentId) return null;
+    throw new ForbiddenError(
+      `You can't ${verb} this file: nobody is behind this run, so you ${verb} only files you made.`,
+      code,
+    );
+  }
+  if ((await personCanRead(db, person, orgId, a)) && (await canDeleteArtifact(db, person, orgId, a))) return person;
   throw new ForbiddenError(
-    person
-      ? `You can't ${verb} this file: only who made it, who asked an agent for it, that agent's owner or an admin may, and the person who asked you is none of them. Say so: one of them can ${verb} it in the Drive.`
-      : `You can't ${verb} this file: nobody is behind this run, so you ${verb} only files you made.`,
+    `You can't ${verb} this file: only who made it, who asked an agent for it, that agent's owner or an admin may, and the person who asked you is none of them. Say so: one of them can ${verb} it in the Drive.`,
     code,
   );
 }
@@ -2831,6 +2836,10 @@ async function requireDeleter(
 /** An agent's audit row says its run, its conversation and the person it acted for (`agent-audit.ts`). */
 export const auditRun = (actor: ArtifactActor, person: string | null = null) =>
   actor.type === "agent" ? { runId: actor.runId ?? null, channelId: actor.channelId, onBehalfOfUserId: person } : {};
+
+/** `auditRun` with the person behind an agent's run read from the run. */
+export const auditRunOf = async (db: Database, actor: ArtifactActor, orgId: string) =>
+  actor.type === "agent" ? auditRun(actor, await runPerson(db, orgId, actor.runId ?? undefined)) : {};
 
 /**
  * Who can see a file, as the person looking at it reads it (ADR 0111). A
@@ -3316,6 +3325,7 @@ export async function renameArtifact(
   const title = rawTitle.trim().slice(0, ARTIFACT_LIMITS.titleChars);
   if (!title) throw new ValidationError("title is required");
   if (title === a.title) return view(a, editableKind(a.kind));
+  const run = await auditRunOf(deps.db, actor, orgId);
   const row = await deps.db.transaction(async (tx) => {
     const [saved] = await tx
       .update(artifacts)
@@ -3330,6 +3340,7 @@ export async function renameArtifact(
       action: "artifact.renamed",
       target: { type: "artifact", id: a.id },
       details: { from: a.title, title },
+      ...run,
     });
     return saved;
   });
@@ -3398,6 +3409,23 @@ async function deletedRow(db: Database, actor: ArtifactActor, orgId: string, id:
     .from(artifacts)
     .where(and(eq(artifacts.id, id), eq(artifacts.orgId, orgId), sql`${artifacts.deletedAt} is not null`));
   return a && (await canRead(db, actor, orgId, a)) ? a : null;
+}
+
+/** The titles of the files of `ids` that this person or agent reads, in the trash or not, in the order given. */
+export async function readableTitles(db: Database, actor: ArtifactActor, orgId: string, ids: readonly string[]) {
+  const valid = ids.filter((id) => UUID.test(id));
+  if (valid.length === 0) return [];
+  const rows = await db
+    .select()
+    .from(artifacts)
+    .where(and(eq(artifacts.orgId, orgId), inArray(artifacts.id, valid)));
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const titles: string[] = [];
+  for (const id of valid) {
+    const a = byId.get(id);
+    if (a && (await canRead(db, actor, orgId, a))) titles.push(a.title);
+  }
+  return titles;
 }
 
 /** Still in the trash: deleted, and not longer ago than the trash keeps files. */

@@ -116,7 +116,7 @@ describe("agents and the Drive's trash", () => {
     expect(restored.map((a) => a.actorType).sort()).toEqual(["agent", "person"]);
   });
 
-  test("an agent deletes what it may change when it made it or the person who asked may; never what it only reads", async () => {
+  test("an agent deletes only what the person who asked may delete themselves, and never what it only reads", async () => {
     await drive();
     const [bia, caio] = [await member("bia"), await member("caio")];
     const doc = (title: string) =>
@@ -127,11 +127,27 @@ describe("agents and the Drive's trash", () => {
       });
     const plan = await doc("Plan");
     // Caio may not delete Bia's file, so the agent he asks may not either.
-    const refused = await (await runFor(caio.id)).call("delete_files", { artifact_ids: [plan.id] });
+    const forCaio = await runFor(caio.id);
+    const refused = await forCaio.call("delete_files", { artifact_ids: [plan.id] });
     expect(refused.isError).toBe(true);
     expect(refused.content).toContain("the person who asked you is none of them");
     const forBia = await runFor(bia.id);
     expect((await forBia.call("delete_files", { artifact_ids: [plan.id] })).content).toContain('the trash: "Plan"');
+
+    // A file the agent made for Bia is hers to delete, not Caio's: the agent having made it changes nothing, so no
+    // Undo is ever left that the person who asked can't use.
+    const made = idOf(
+      (await forBia.call("create_artifact", { title: "Bia's notes", kind: "document", markdown: "x" })).content,
+    );
+    const notCaio = await forCaio.call("delete_files", { artifact_ids: [made] });
+    expect(notCaio.isError).toBe(true);
+    expect(notCaio.content).toContain("the person who asked you is none of them");
+    expect((await getArtifact(f.artifactDeps, owner(), f.org.id, made)).title).toBe("Bia's notes");
+    await forBia.call("delete_files", { artifact_ids: [made] });
+    expect((await forCaio.call("restore_files", { artifact_ids: [made] })).isError).toBe(true);
+    const [receipt] = (await forBia.receipts()).filter((a) => a.targetId === made);
+    await undoAgentAction({ db: f.db, pubsub: f.pubsub, services: services() }, bia.id, f.org.id, receipt?.id ?? "");
+    expect((await getArtifact(f.artifactDeps, owner(), f.org.id, made)).title).toBe("Bia's notes");
 
     // Its access lets agents only read it.
     const read = await doc("Read only");
@@ -187,6 +203,15 @@ describe("agents and the Drive's trash", () => {
     expect((await getArtifact(f.artifactDeps, owner(), f.org.id, contract.id)).folderId).toBeNull();
     expect((await r.receipts()).map((a) => a.params.title)).toEqual(["Notes"]);
     expect((await r.call("delete_files", { folders: ["Nowhere"] })).isError).toBe(true);
+    // Each folder change is on record as the agent's, in its run, for the person who asked.
+    const rows = await f.db.select().from(schema.auditLog);
+    const folderRows = rows.filter((a) => a.action.startsWith("drive.folder_"));
+    expect(new Set(folderRows.map((a) => a.action))).toEqual(
+      new Set(["drive.folder_created", "drive.folder_changed", "drive.folder_deleted"]),
+    );
+    for (const a of folderRows) {
+      expect(a).toMatchObject({ actorType: "agent", runId: r.ctx.runId, onBehalfOfUserId: bia.id });
+    }
   });
 
   test("update_artifact with only a title renames the file, no new version, and Undo names it back", async () => {
@@ -201,6 +226,13 @@ describe("agents and the Drive's trash", () => {
     expect(await getArtifact(f.artifactDeps, owner(), f.org.id, id)).toMatchObject({ title: "Q1 2026", version: 1 });
     const [receipt] = await r.receipts();
     expect(receipt?.params).toMatchObject({ action: "drive_file", title: "Q1", variant: "rename" });
+    const [renamed] = await f.db.select().from(schema.auditLog).where(eq(schema.auditLog.action, "artifact.renamed"));
+    expect(renamed).toMatchObject({
+      actorType: "agent",
+      runId: r.ctx.runId,
+      channelId: f.general.id,
+      onBehalfOfUserId: bia.id,
+    });
     await undoAgentAction({ db: f.db, pubsub: f.pubsub, services: services() }, bia.id, f.org.id, receipt?.id ?? "");
     expect((await getArtifact(f.artifactDeps, owner(), f.org.id, id)).title).toBe("Q1");
   });
@@ -216,7 +248,8 @@ describe("agents and the Drive's trash", () => {
       why: "Bia asked to clear out the drafts she no longer needs in the Drive.",
     });
     if (asked?.type !== "approval") throw new Error(`expected an approval, got ${asked?.type}`);
-    expect(asked.approval.title).toBe("Move 1 file to the Drive's trash");
+    // The card names the file, and a move to the trash comes back: not high risk.
+    expect(asked.approval).toMatchObject({ title: "Move 1 file to the Drive's trash", detail: "Old", highRisk: false });
     expect((await getArtifact(f.artifactDeps, owner(), f.org.id, id)).title).toBe("Old");
     await f.db.update(schema.agents).set({ approvalsLevel: "never" }).where(eq(schema.agents.id, f.agent.id));
     expect((await r.invoke("delete_files", { artifact_ids: [id] }))?.type).toBe("result");

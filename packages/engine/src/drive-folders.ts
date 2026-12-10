@@ -4,7 +4,7 @@ import {
   type ArtifactAuthor,
   type ArtifactDeps,
   actorFrom,
-  auditRun,
+  auditRunOf,
   deleteArtifact,
 } from "./artifacts";
 import { recordAudit } from "./audit";
@@ -94,6 +94,7 @@ export async function createFolder(
     throw new ValidationError(`The Drive holds at most ${FOLDER_LIMITS.perOrg} folders`);
   }
   const author = authorOf(actor);
+  const run = await auditRunOf(db, actor, orgId);
   const row = await db.transaction(async (tx) => {
     const [f] = await tx
       .insert(driveFolders)
@@ -106,7 +107,7 @@ export async function createFolder(
       action: "drive.folder_created",
       target: { type: "drive_folder", id: f.id },
       details: { name, parentId },
-      ...auditRun(actor),
+      ...run,
     });
     return f;
   });
@@ -146,6 +147,7 @@ export async function updateFolder(
     }
     patch.parentId = parentId;
   }
+  const run = await auditRunOf(db, actor, orgId);
   const row = await db.transaction(async (tx) => {
     const [f] = await tx.update(driveFolders).set(patch).where(eq(driveFolders.id, current.id)).returning();
     if (!f) throw new NotFoundError("Folder not found");
@@ -155,7 +157,7 @@ export async function updateFolder(
       action: "drive.folder_changed",
       target: { type: "drive_folder", id },
       details: { from: { name: current.name, parentId: current.parentId }, name: f.name, parentId: f.parentId },
-      ...auditRun(actor),
+      ...run,
     });
     return f;
   });
@@ -188,6 +190,7 @@ export async function deleteFolder(deps: ArtifactDeps, by: string | ArtifactActo
       kept.push(file.id);
     }
   }
+  const run = await auditRunOf(db, actor, orgId);
   await db.transaction(async (tx) => {
     if (kept.length > 0) {
       await tx.update(artifacts).set({ folderId: folder.parentId }).where(inArray(artifacts.id, kept));
@@ -199,7 +202,7 @@ export async function deleteFolder(deps: ArtifactDeps, by: string | ArtifactActo
       action: "drive.folder_deleted",
       target: { type: "drive_folder", id },
       details: { name: folder.name, folders: ids.length, trashed: files.length, keptOut: kept.length },
-      ...auditRun(actor),
+      ...run,
     });
   });
   await publishListChanged(deps.pubsub, orgId, "artifacts");
