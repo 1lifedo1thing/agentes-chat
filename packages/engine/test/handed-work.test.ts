@@ -5,6 +5,7 @@ import {
   type AgentRun,
   buildRunContext,
   CHANNEL_LEAD_JOB,
+  consultationConversation,
   createAgent,
   endWork,
   getIssue,
@@ -302,6 +303,21 @@ describe("work handed to another agent reports where the person asked (F1)", () 
     expect(issue.backgroundWork?.result).toEqual({ text: "Report saved in Drive.", messageId: copy?.id ?? "" });
     // Nothing woke the agent that handed it to relay it.
     expect((await f.db.select().from(schema.agentRuns)).filter((r) => r.agentId === f.agent.id)).toHaveLength(1);
+  });
+
+  test("the two agents' talk shows the report once, not its copy home beside it", async () => {
+    f = await setup({ askAgent: true });
+    await addAgent("Atlas");
+    const dev = await devRun("@dev get the report ready");
+    await tell(dev, "@atlas", "Build the October sales report.");
+    const [c] = await consultations();
+    const run = await runOf(c?.targetRunId);
+    await f.db.update(schema.agentRuns).set({ status: "running" }).where(eq(schema.agentRuns.id, run.id));
+    const said = await reports(await runOf(run.id), "Report saved in Drive.");
+    for (const whole of [false, true]) {
+      const talk = await consultationConversation(f.db, f.org.id, f.general.id, c?.id ?? "", { whole });
+      expect(talk?.messages.filter((m) => m.body === said.body).map((m) => m.id)).toEqual([said.id]);
+    }
   });
 
   test("a turn that ends with a criterion still open leaves the card in review, not Done", async () => {

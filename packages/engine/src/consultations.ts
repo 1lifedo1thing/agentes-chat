@@ -2622,9 +2622,14 @@ async function exchangeMessages(
         .orderBy(desc(messages.createdAt), desc(messages.id))
         .limit(CONVERSATION_LIMIT - 1)
     : [];
-  const list = [...questions, ...said].sort(
-    (a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1),
-  );
+  // A handed report's copy home carries its run too: beside the report itself it would show twice.
+  const got = new Set(said.map((m) => m.id));
+  const list = [...questions, ...said]
+    .filter((m) => {
+      const from = (m.meta.handedReport as { fromMessageId?: unknown } | undefined)?.fromMessageId;
+      return typeof from !== "string" || !got.has(from);
+    })
+    .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1));
   return { list, hidden };
 }
 
