@@ -423,10 +423,10 @@ export function useBrainState(view: AgentBrain, opts: { added: readonly MachineA
   // ── the account in use ──
   const usage: PlanUsage | null = currentRow?.usage ?? null;
   const limitedNow = usage ? planState(usage, Date.now(), view.extraUsage !== false).state === "limited" : false;
-  // The accounts its runs go on with at its limit, in order (ADR 0041 §6): null where none ever does, none where it
-  // waits for its own.
+  // The accounts its runs go on with at its limit, in order (ADR 0041 §6): null where none ever does (the computer's
+  // own sign-in only while it can think for it), none where it waits for its own.
   const next =
-    kind === "model"
+    kind === "model" || (view.account === null && !view.ownSignIn)
       ? null
       : nextAccounts(allAccounts, {
           ownerId: agent.ownerUserId ?? null,

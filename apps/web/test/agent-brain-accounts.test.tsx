@@ -469,7 +469,8 @@ describe("Quem pensa: the account on the computer and the effort (ADR 0041)", ()
       ],
     });
     d = await brainDialog();
-    expect(notes(d)).toContain("No limite, segue com Pessoal, depois com Equipe e mais 1.");
+    // The count never ends alone on a line: bound to its word.
+    expect(notes(d)).toContain("No limite, segue com Pessoal, depois com Equipe e mais\u00a01.");
   });
 
   test("at its limit with an account of its order that has room: it goes on with that one meanwhile", async () => {

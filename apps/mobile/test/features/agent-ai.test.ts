@@ -1479,6 +1479,8 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     const own = view({ account: null, ownSignIn: true, ownUsage: { claude_code: limited } });
     expect(at(own)).toEqual({ moves: true, waits: false, with: "next" });
     expect(agentChain(own, "u1").next?.map((a) => a.id)).toEqual(["own", "next"]);
+    // A computer's own sign-in that can't think for it (someone else connected the computer): nothing to say.
+    expect(agentChain(view({ account: null, ownSignIn: false }), "u1").next).toBeNull();
     expect(at(view({ account: null, ownSignIn: true, ownUsage: { claude_code: usage(10) } }))).toEqual({
       moves: true,
       waits: false,

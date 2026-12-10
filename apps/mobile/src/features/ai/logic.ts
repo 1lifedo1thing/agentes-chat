@@ -137,13 +137,17 @@ export function agentChain(
   ownerUserId: string | null | undefined,
 ) {
   const kind = accountKindOf(view.brain);
-  const next = nextAccounts(view.accounts, {
-    ownerId: ownerUserId ?? null,
-    account: view.account,
-    kind,
-    pinned: view.accountPinned === true,
-    ...(view.scope ? { scope: view.scope } : {}),
-  });
+  // The computer's own sign-in only while it can think for it.
+  const next =
+    view.account === null && !view.ownSignIn
+      ? null
+      : nextAccounts(view.accounts, {
+          ownerId: ownerUserId ?? null,
+          account: view.account,
+          kind,
+          pinned: view.accountPinned === true,
+          ...(view.scope ? { scope: view.scope } : {}),
+        });
   const full = (usage: PlanUsage | null | undefined, ownerId: string | null | undefined) =>
     usage ? planState(usage, Date.now(), ownerId === ownerUserId).state === "limited" : false;
   const own = kind ? thinkingUsage(view, kind) : undefined;
