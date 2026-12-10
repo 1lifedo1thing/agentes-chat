@@ -61,12 +61,12 @@ import { wakeForRuns } from "./machine-wake";
 import { isMediaAfterReply, isStickerMood, type MessageMedia, mediaOf, mediaSettings, type StickerMood } from "./media";
 import { type MessageMemory, memoriesFor } from "./message-memories";
 import { readableBody, voiceOf } from "./message-preview";
-import { routineBriefOf } from "./routine-brief";
 import { agentOnlyNoticeSql, quietNoticeSql, repliesCountSql } from "./notices";
 import { can } from "./organizations";
 import { maySql } from "./permissions";
 import { afterReplyAnswered } from "./questions";
 import { rightHandReaches } from "./right-hand";
+import { routineBriefOf } from "./routine-brief";
 import {
   type Arrival,
   askedBy,

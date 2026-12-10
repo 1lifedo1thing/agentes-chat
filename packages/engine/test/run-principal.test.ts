@@ -80,12 +80,13 @@ let fired = 0;
 /** The routine's background run for the calls of one group (`line`), and its tool context. */
 async function webhookRun(routineId: string, line: string, brief: "ok" | "gone" = "ok") {
   const routineRunId = crypto.randomUUID();
+  fired += 1000;
   await f.db.insert(schema.routineRuns).values({
     id: routineRunId,
     orgId: f.org.id,
     routineId,
     // One firing per group, each at its own instant.
-    at: new Date(NOW.getTime() + (fired += 1000)),
+    at: new Date(NOW.getTime() + fired),
     trigger: "event",
     event: { type: "webhook.received", calls: [], line },
   });
@@ -306,7 +307,10 @@ describe("a run serves one principal", () => {
     await addChannelMember(f.db, f.owner.id, f.org.id, f.general.id, { userId: bia.id });
     const asked = await postPersonMessage(deps, f.owner.id, f.org.id, f.general.id, { body: "@dev roda o deploy" });
     const [first] = await f.db.select().from(schema.agentRuns);
-    await f.db.update(schema.agentRuns).set({ status: "running" }).where(eq(schema.agentRuns.id, first?.id ?? ""));
+    await f.db
+      .update(schema.agentRuns)
+      .set({ status: "running" })
+      .where(eq(schema.agentRuns.id, first?.id ?? ""));
     const hers = await postPersonMessage(deps, bia.id, f.org.id, f.general.id, {
       body: "@dev me manda a planilha",
       threadId: asked.id,
