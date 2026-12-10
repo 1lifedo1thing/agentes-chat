@@ -7,6 +7,7 @@ import { ScrollToTopGuard } from "react-native-screens/experimental";
 import { needsHeaderBlur } from "@/lib/nav";
 import { Icon } from "./Icon";
 import { IconButton } from "./IconButton";
+import { PressScale } from "./PressScale";
 import type { IconName } from "./icons.data";
 import type { SFSymbolName } from "./icons.sf";
 import { HeaderSlot, useHeaderSlot } from "./navigation";
@@ -70,6 +71,12 @@ export interface HeaderAction {
   id?: string | undefined;
   /** What a screen reader says, when it is more than the label (the counts on it); the label otherwise. */
   accessibilityLabel?: string | undefined;
+  /**
+   * The label as the button's words instead of its icon: a choice that names where the screen stands ("Cloud" over the
+   * sign-in, its menu the other places). iOS: the system's bar button with a title; Android: Material 3's text
+   * button in the bar, its menu's chevron after the words.
+   */
+  text?: boolean | undefined;
 }
 
 const IOS = Platform.OS === "ios";
@@ -230,10 +237,11 @@ export function useHeaderActionOptions({
   const trailSlot = useHeaderSlot(trail ?? null);
   const hasTrail = trail != null;
   const describe = (list: HeaderAction[] | undefined): Described[] =>
-    (list ?? []).map(({ icon, sf, label, disabled, menu, menuTitle, badge, id, accessibilityLabel }) => ({
+    (list ?? []).map(({ icon, sf, label, disabled, menu, menuTitle, badge, id, accessibilityLabel, text }) => ({
       icon,
       sf,
       label,
+      text,
       disabled,
       menuTitle,
       id,
@@ -289,7 +297,7 @@ export function useHeaderActionOptions({
                       type: "menu" as const,
                       label: a.label,
                       accessibilityLabel: a.accessibilityLabel ?? a.label,
-                      icon: barIcon(a),
+                      ...(a.text ? {} : { icon: barIcon(a) }),
                       ...itemExtras(a),
                       menu: {
                         ...(a.menuTitle ? { title: a.menuTitle } : {}),
@@ -317,7 +325,7 @@ export function useHeaderActionOptions({
                       type: "button" as const,
                       label: a.label,
                       accessibilityLabel: a.accessibilityLabel ?? a.label,
-                      icon: barIcon(a),
+                      ...(a.text ? {} : { icon: barIcon(a) }),
                       ...itemExtras(a),
                       disabled: a.disabled,
                       onPress: press(i),
@@ -357,6 +365,14 @@ export function useHeaderActionOptions({
                 {actions.map((a, i) => {
                   const button = a.menu ? (
                     <BarMenu key={`${a.icon}:${a.label}`} action={a} onPick={(j) => pick(i, j)()} />
+                  ) : a.text ? (
+                    <BarTextButton
+                      key={`${a.icon}:${a.label}`}
+                      label={a.label}
+                      accessibilityLabel={a.accessibilityLabel ?? a.label}
+                      disabled={a.disabled ?? false}
+                      onPress={press(i)}
+                    />
                   ) : (
                     <IconButton
                       key={`${a.icon}:${a.label}`}
@@ -464,15 +480,66 @@ export function BarMenu({ action, onPick }: { action: Described; onPick: (index:
           </DropdownMenu>
         </Host>
       </View>
-      <IconButton
-        icon={action.icon}
-        label={action.label}
-        disabled={action.disabled ?? false}
-        onPress={() => setOpen(true)}
-      />
+      {action.text ? (
+        <BarTextButton
+          label={action.label}
+          accessibilityLabel={action.accessibilityLabel ?? action.label}
+          disabled={action.disabled ?? false}
+          menu
+          onPress={() => setOpen(true)}
+        />
+      ) : (
+        <IconButton
+          icon={action.icon}
+          label={action.label}
+          disabled={action.disabled ?? false}
+          onPress={() => setOpen(true)}
+        />
+      )}
     </View>
   );
 }
+
+/**
+ * A bar's text button on Android (`HeaderAction.text`): Material 3's text button (ButtonTokens: 40 tall in its 48
+ * target, 12 on each side, Label Large in the primary's place, the page's ink here) with, for a menu, its chevron after
+ * the words; the press a ripple across the pill.
+ */
+function BarTextButton({
+  label,
+  accessibilityLabel,
+  disabled,
+  menu = false,
+  onPress,
+}: {
+  label: string;
+  accessibilityLabel: string;
+  disabled: boolean;
+  menu?: boolean;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <PressScale
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={menu ? { expanded: false } : undefined}
+      ripple={{ borderless: false, radius: TEXT_BUTTON_H / 2 }}
+      style={styles.textTarget}
+      contentStyle={[styles.textButton, disabled ? styles.off : null]}
+    >
+      <Text variant="label" maxFontSizeMultiplier={CHROME_MAX_SCALE} numberOfLines={1} style={{ color: colors.ink }}>
+        {label}
+      </Text>
+      {menu ? <Icon name="chev" size={18} color={colors.muted} /> : null}
+    </PressScale>
+  );
+}
+
+/** Material 3's text button: 40 tall (ButtonTokens.ContainerHeight) in the 48 target. */
+const TEXT_BUTTON_H = 40;
 
 /**
  * Our own pressable views in a native bar (its buttons, the conversation's pill, Início's avatar). On iPadOS 26 and
@@ -541,6 +608,17 @@ export function BadgedBarButton({
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center" },
+  // Its 48 target around the 40 pill (`TEXT_BUTTON_H`), as an icon button's.
+  textTarget: { height: 48, justifyContent: "center" },
+  textButton: {
+    height: TEXT_BUTTON_H,
+    borderRadius: TEXT_BUTTON_H / 2,
+    paddingHorizontal: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  off: { opacity: 0.38 },
   badge: {
     position: "absolute",
     left: "50%",

@@ -24,6 +24,7 @@ import { useHumanCheck } from "./HumanCheck";
 import { CheckCancelled, earlyAccessRequests, refusalOf, refusalText, signUpClosed } from "./human-check";
 import { DidYouMean, ErrorLine, InviteTerms } from "./invite-parts";
 import { type SignInStep, signInStepHref, stepDepth, useSignInStepFlow } from "./sign-in-flow";
+import { SignInTeam } from "./SignInTeam";
 
 /*
  * The steps after the sign-in's e-mail (`AuthFlow`), each a screen of its own pushed over the one before
@@ -154,8 +155,8 @@ export function PasswordStep() {
       title={wrong ? t("auth.flow.wrong") : t("auth.flow.password")}
       subtitle={lead}
       subtitleStrong={lead === email && email !== ""}
-      agentMode={pending ? "run" : "idle"}
-      expression={wrong ? "cross" : face}
+      // The team shuts its eyes over the password; the middle one winks while it is shown, frowns at a wrong one.
+      hero={<SignInTeam expression={wrong ? "cross" : face} mode={pending ? "run" : "idle"} />}
       overlay={step.human.view}
     >
       <Locked when={pending} keepKeyboard>
@@ -175,12 +176,13 @@ export function PasswordStep() {
         </Shake>
       </Locked>
       <ErrorLine error={error} />
-      <Button variant="primary" wide label={t("auth.signIn")} loading={pending} disabled={!ready} onPress={submit} />
+      {/* The way out of a forgotten password under the field it's about, the action last, nearest the keyboard. */}
       {canReset ? (
         <Locked when={pending} keepKeyboard>
           <Quiet label={t("auth.forgotPassword")} onPress={() => step.push("forgot", "password")} />
         </Locked>
       ) : null}
+      <Button variant="primary" wide label={t("auth.signIn")} loading={pending} disabled={!ready} onPress={submit} />
     </AuthScaffold>
   );
 }
