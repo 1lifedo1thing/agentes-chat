@@ -263,12 +263,12 @@ const BRAND_HOSTS: Record<string, string> = {
 };
 
 /** Names an unverified app may not take without a warning, and the hosts that own each. */
-const RESERVED: [word: string, hosts: string[]][] = [
-  ["claude", ["claude.ai", "claude.com"]],
-  ["chatgpt", ["chatgpt.com", "openai.com"]],
-  ["openai", ["chatgpt.com", "openai.com"]],
-  ["cursor", ["cursor.com", "www.cursor.com"]],
-  ["agentes", []],
+const RESERVED: [word: string, hosts: ReadonlySet<string>][] = [
+  ["claude", new Set(["claude.ai", "claude.com"])],
+  ["chatgpt", new Set(["chatgpt.com", "openai.com"])],
+  ["openai", new Set(["chatgpt.com", "openai.com"])],
+  ["cursor", new Set(["cursor.com", "www.cursor.com"])],
+  ["agentes", new Set()],
 ];
 
 const brandOf = (host: string | null) => (host ? (BRAND_HOSTS[host.toLowerCase()] ?? null) : null);
@@ -335,7 +335,7 @@ export function appIdentity(
     RESERVED.some(
       ([word, hosts]) =>
         folded.includes(word) &&
-        !(host && (hosts.includes(host) || (word === "agentes" && ownHost && host === ownHost.toLowerCase()))),
+        !(host && (hosts.has(host) || (word === "agentes" && ownHost && host === ownHost.toLowerCase()))),
     );
   return { ...identity, returnsTo, reservedNameWarning, cursor };
 }
