@@ -2734,19 +2734,25 @@ function stuckOn(
     const resumes = target.resetsAt
       ? Math.max(Date.parse(target.resetsAt), Date.parse(target.until ?? "") || 0)
       : Number.NaN;
-    // A hard limit lifted later than a hung wait would last, or at no known time, ends it now: the asker hears when
-    // it could be answered and moves on, instead of a question nobody needs anymore being answered hours later. A
-    // pause near the limit (`usage_pause`) is one click from going on: it holds as a wait that ends by itself.
-    if (target.code !== "usage_pause" && !(resumes - started <= CONSULTATION_HUNG_MS)) {
-      const lifts = Number.isFinite(resumes)
-        ? ` until ${new Date(resumes).toISOString()}`
-        : " with no known time it lifts";
-      return { why: `it is at its plan's or budget's limit${lifts}`, reason: "waited_plan", at: started, now: true };
-    }
+    // A hard limit known to lift later than a hung wait would last ends it now: the asker hears when it could be
+    // answered and moves on, instead of a question nobody needs anymore being answered hours later. A pause near the
+    // limit (`usage_pause`) is one click from going on: it holds as a wait that ends by itself.
+    const pause = target.code === "usage_pause";
+    if (!pause && resumes - started > CONSULTATION_HUNG_MS)
+      return {
+        why: `it is at its plan's or budget's limit until ${new Date(resumes).toISOString()}`,
+        reason: "waited_plan",
+        at: started,
+        now: true,
+      };
+    // With no known reset (a plan that didn't say, a budget only other runs' reservations fill for a moment) it gets
+    // a hung wait's time; a pause, a day.
     const reset = resumes - started + RESET_MARGIN_MS;
     const after = Number.isFinite(reset)
       ? Math.min(Math.max(reset, CONSULTATION_HUNG_MS), CONSULTATION_KNOWN_WAIT_MS)
-      : CONSULTATION_KNOWN_WAIT_MS;
+      : pause
+        ? CONSULTATION_KNOWN_WAIT_MS
+        : CONSULTATION_HUNG_MS;
     return hung("it stayed at its plan's or budget's limit", "waited_plan", after);
   }
   return hung("its computer stayed away", "waited_computer");

@@ -1268,14 +1268,17 @@ describe("ask_agent", () => {
     );
   });
 
-  test("a budget with no known reset ends it at once too, and the list said budget until then", async () => {
+  test("a plan or budget with no known reset holds a moment, and ends after a hung wait's time, not a day", async () => {
     f = await setup({ askAgent: true, reply: consultReply(() => answer("never sent")) });
     const { target } = await asked();
     const now = Date.now();
+    // A budget only other runs' reservations fill: it lifts in a moment.
     await park(target.id, { waitingForBrain: { kind: "model", machineId: "", code: "budget", since: now } });
     expect((await consultationsIn(f.db, f.org.id, f.general.id))[0]?.waiting).toBe("budget");
-    expect(await expireConsultations({ db: f.db }, new Date(now + 60_000))).toBe(1);
-    expect((await consultations())[0]?.answer).toContain("limit with no known time it lifts");
+    expect(await expireConsultations({ db: f.db }, new Date(now + 60_000))).toBe(0);
+    await park(target.id, { waitingForBrain: { kind: "claude_code", machineId: "", code: "plan_limit", since: now } });
+    expect(await expireConsultations({ db: f.db }, new Date(now + CONSULTATION_HUNG_MS + CONSULTATION_TTL_MS))).toBe(1);
+    expect((await consultations())[0]?.answer).toContain("plan's or budget's limit for over 2 hours");
   });
 
   test("a pause near the plan's limit is one click from going on: it holds as before", async () => {
