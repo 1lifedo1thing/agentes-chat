@@ -3613,6 +3613,7 @@ export interface Run {
 
 /** An account a run thought with: its id, and the name it went by then (with its owner's when not the agent owner's). */
 export interface RunAccount {
+  /** `OWN_SIGN_IN` (`@agenteschat/providers/plans`) for the computer's own sign-in, which goes by its computer's name. */
   id: string;
   name: string;
 }

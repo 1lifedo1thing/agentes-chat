@@ -1,7 +1,7 @@
 import type { PlanUsage } from "@agenteschat/adapters";
 import { and, type Executor, eq, isNull, ne, notInArray, schema, sql } from "@agenteschat/db";
 import { isAutoModel } from "@agenteschat/providers";
-import { autoPlanModel, claudeCodeModel, NEXT_ACCOUNT_KINDS, planOf } from "@agenteschat/providers/plans";
+import { autoPlanModel, claudeCodeModel, NEXT_ACCOUNT_KINDS, OWN_SIGN_IN, planOf } from "@agenteschat/providers/plans";
 import type { Agent } from "./agents";
 import { accountOrderSql, chainWhereSql } from "./ai-accounts/chain";
 import { accountDisplayName, accountNameColumns } from "./ai-accounts/name";
@@ -105,7 +105,7 @@ export async function spillPlan(
  * account never changes: the next run starts on it again.
  */
 export interface AccountMove {
-  /** The account the run started on: its agent's own. */
+  /** The account the run started on: its agent's own, `OWN_SIGN_IN` for its computer's own sign-in. */
   from: string;
   to: string;
   /** Whose plan `to` is when that isn't the agent's owner: lent to the run, so it never spends paid extra usage. */
@@ -114,7 +114,10 @@ export interface AccountMove {
   tried: string[];
 }
 
-/** `Transcript.accountSwitch`: each account by id and the name the run's details show it by. */
+/**
+ * `Transcript.accountSwitch`: each account by id and the name the run's details show it by. The computer's own sign-in
+ * is `OWN_SIGN_IN`, named by its computer.
+ */
 export interface AccountSwitch {
   from: { id: string; name: string };
   to: { id: string; name: string };
@@ -178,7 +181,8 @@ const ownerIsMember = and(
  * what long work also needs of an account's stored usage. An account with room in its windows comes first; with none,
  * one of the agent's owner's at its limit that goes on into what they pay (`paid`), never someone else's, and none
  * with `free`. Null plan: no such account, with how many accounts are limited (the
- * tried ones counted) and the earliest reset.
+ * tried ones counted) and the earliest reset. A plan with no account is the computer's own sign-in, its agent's own
+ * too (`OWN_SIGN_IN` in `tried`): the run goes on with the order's accounts from there, Lodi's never.
  */
 export async function nextAccountPlan(
   deps: SpillDeps,
@@ -197,9 +201,9 @@ export async function nextAccountPlan(
   const machineId = plan.session?.machineId;
   const owner = agent.ownerUserId;
   const none = { plan: null, chain: 0 } as const;
-  if (!machineId || !owner || !plan.account || plan.missionId || !NEXT_ACCOUNT_KINDS.includes(plan.kind)) return none;
-  if (agent.brainAccountPinned || plan.account.provider) return none;
-  const keep = [plan.account.id, ...(options.own ? [options.own] : [])];
+  if (!machineId || !owner || plan.missionId || !NEXT_ACCOUNT_KINDS.includes(plan.kind)) return none;
+  if (agent.brainAccountPinned || plan.account?.provider || (!plan.account && isRightHand(agent))) return none;
+  const keep = [plan.account?.id, options.own].filter((id): id is string => !!id && id !== OWN_SIGN_IN);
   const [status, rows] = await Promise.all([
     deps.machines ? deps.machines.status(machineId).catch(() => null) : null,
     deps.db
@@ -260,9 +264,18 @@ export async function nextAccountPlan(
       ...(r.createdBy !== owner && r.ownerName ? { lenderName: r.ownerName } : {}),
     };
   }
+  // The computer's own sign-in the run started on is one more account of the order at its limit.
+  const ownTried = tried.includes(OWN_SIGN_IN);
+  if (ownTried) {
+    const usage = await storedPlanUsage(deps.db, agent.orgId, machineId, plan.kind).catch(() => null);
+    const model = isAutoModel(plan.model) ? autoPlanModel(undefined, plan.model, usage) : plan.model;
+    const why = computerBrainUnavailable(plan.kind, machineId, status, now, undefined, true, usage, model);
+    const at = Date.parse(why?.code === "plan_limit" ? (why.resetsAt ?? "") : "");
+    if (at > now && (earliest === null || at < earliest)) earliest = at;
+  }
   return {
     plan: null,
-    chain: chain.length,
+    chain: chain.length + (ownTried ? 1 : 0),
     ...(earliest !== null ? { resetsAt: new Date(earliest).toISOString() } : {}),
   };
 }

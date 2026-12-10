@@ -520,6 +520,68 @@ test("an agent pinned to its account waits for it, as before", async () => {
   expect(await movedLines(fx)).toHaveLength(0);
 });
 
+/** The computer's own Claude Code sign-in's reading, as its runner reports it (`executors.ownUsage`). */
+async function ownReading(fx: Fixture, machineId: string, used: number, resetsAt?: string) {
+  const [m] = await fx.db.select().from(schema.machines).where(eq(schema.machines.id, machineId));
+  await fx.db
+    .update(schema.machines)
+    .set({ executors: { ...m?.executors, ownUsage: { claude_code: reading(used, resetsAt) as never } } })
+    .where(eq(schema.machines.id, machineId));
+}
+
+test("on its computer's own sign-in at its limit, the run goes on with the order's accounts; the sign-in goes by its computer", async () => {
+  const { fx, machineId } = await world({ brainAccountId: null });
+  await ownReading(fx, machineId, 100);
+  const { brain, seen } = scripted(() => answers);
+  await ask(fx);
+  await drainOutbox(fx.db, handlersWith(fx, brain));
+
+  expect(seen.map((t) => t.account?.id)).toEqual([OWN1]);
+  expect(seen[0]?.session?.resume).toBe(false);
+  const [run] = await runs(fx);
+  expect(run?.status).toBe("done");
+  expect(moveOf(run)).toEqual({ from: "own", to: OWN1, tried: ["own", OWN1] });
+  expect(switchOf(run)).toEqual({
+    from: { id: "own", name: "MacBook" },
+    to: { id: OWN1, name: "Conta a001" },
+    cause: "limit",
+  });
+  const [listed] = await listRuns(fx.db, fx.owner.id, fx.org.id, { runId: run?.id ?? "" });
+  expect(listed?.accountSwitch).toEqual(switchOf(run) ?? null);
+  // The move is the run's: the agent still thinks with its computer's own sign-in.
+  expect((await agentRow(fx))?.brainAccountId).toBeNull();
+});
+
+test("on its computer's own sign-in, pinned: the run waits for that sign-in, as on an account", async () => {
+  const { fx, machineId } = await world({ brainAccountId: null, brainAccountPinned: true });
+  await ownReading(fx, machineId, 100);
+  const { brain, seen } = scripted(() => answers);
+  await ask(fx);
+  await drainOutbox(fx.db, handlersWith(fx, brain));
+  expect(seen).toHaveLength(0);
+  expect((await runs(fx))[0]?.status).toBe("waiting_input");
+  expect(await notes(fx, "plan_limit_wait")).toHaveLength(1);
+});
+
+test("its computer's own sign-in and every account at their limit: the run waits for the first reset, the sign-in counted", async () => {
+  const { fx, machineId, usage } = await world({ brainAccountId: null });
+  const first = iso(3600_000);
+  await ownReading(fx, machineId, 100, first);
+  await usage(OWN1, 100, iso(2 * 3600_000));
+  const { brain, seen } = scripted(() => answers);
+  await ask(fx);
+  await drainOutbox(fx.db, handlersWith(fx, brain));
+  expect(seen).toHaveLength(0);
+  const [run] = await runs(fx);
+  expect(run?.status).toBe("waiting_input");
+  expect((run?.transcript as { waitingForBrain?: unknown } | undefined)?.waitingForBrain).toMatchObject({
+    code: "plan_limit",
+    resetsAt: first,
+  });
+  const [all] = await notes(fx, "plan_limit_all_wait");
+  expect(all?.meta.bodyParams).toMatchObject({ accounts: "2", plan: "Claude" });
+});
+
 test("signed out: the next account answers and the agent's state says with which; pinned, it fails with its card", async () => {
   const { fx, account } = await world();
   await account(OWN2, fx.owner.id);
