@@ -289,7 +289,7 @@ describe("what carries a tip", () => {
   test("a list row says only the words it cuts, whole, once; a titled one says them before what its title adds", async () => {
     const row = (title: string | null, cut: { name?: boolean; line?: boolean }) => {
       const a = page(
-        `<a href="/x"${title === null ? "" : ` title="${title}"`}><span data-tip-whole="Ada · Lojas de apps"><span data-tip-whole>Ada</span><span>Lojas de apps</span></span><span data-tip-whole>Sem limite no plano · volta às 10:00</span></a>`,
+        `<a href="/x"${title === null ? "" : ` title="${title}"`}><span data-tip-whole="Ada · Suporte"><span data-tip-whole>Ada</span><span>Suporte</span></span><span data-tip-whole>Sem limite no plano · volta às 10:00</span></a>`,
       );
       const [who, name, line] = a.querySelectorAll<HTMLElement>("[data-tip-whole]");
       const size = (el: HTMLElement | undefined, over: boolean) => {
@@ -306,11 +306,9 @@ describe("what carries a tip", () => {
     };
     expect(await shows(row(null, {}))).toBeNull();
     expect(await shows(row(null, { line: true }))).toBe("Sem limite no plano · volta às 10:00");
-    expect(await shows(row(null, { name: true }))).toBe("Ada · Lojas de apps");
+    expect(await shows(row(null, { name: true }))).toBe("Ada · Suporte");
     // The rail: its name clipped for screen readers, then where it works.
-    expect(await shows(row("Trabalhando em #vendas", { name: true }))).toBe(
-      "Ada · Lojas de apps · Trabalhando em #vendas",
-    );
+    expect(await shows(row("Trabalhando em #vendas", { name: true }))).toBe("Ada · Suporte · Trabalhando em #vendas");
     expect(await shows(row("Trabalhando em #vendas", {}))).toBe("Trabalhando em #vendas");
   });
 

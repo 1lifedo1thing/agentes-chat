@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
-import { type FakeState, meWithRole } from "../../test/fake-api";
-import { ORG_ID, screen } from "../app";
+import { type FakeState, fakeMachinesOf, meWithRole } from "../../test/fake-api";
+import { account, MAC } from "../ai-accounts/shared";
+import { ATLAS_ID, ENG_ID, ORG_ID, screen } from "../app";
+import { rightClick } from "../plays";
 import { edited, openNav } from "./shell";
 
 const meta = {
@@ -74,8 +76,29 @@ const openAccountMenu = async () => {
   await expect(await page().findByRole("menuitem", { name: "Edit profile" }, { timeout: 5000 })).toBeVisible();
 };
 
-/** The account menu at the foot of the sidebar. */
-export const AccountMenuOpen: StoryObj = screen(path, { play: openAccountMenu });
+/**
+ * The account menu at the foot of the sidebar, one line a row. An AI account at its limit is Settings › Usage's, never
+ * a row here.
+ */
+export const AccountMenuOpen: StoryObj = screen(path, {
+  prepare: (api) =>
+    fakeMachinesOf.get(api)?.setAiAccounts({
+      accounts: [
+        account("team", {
+          label: "Team plan",
+          usedBy: ["Ada", "Atlas"],
+          usage: {
+            windows: [{ kind: "five_hour", usedPercent: 100, resetsAt: "2026-10-14T15:40:00.000Z" }],
+            limited: true,
+            source: "turn",
+            at: "2026-10-14T13:40:00.000Z",
+          },
+        }),
+      ],
+      computers: [MAC],
+    }),
+  play: openAccountMenu,
+});
 AccountMenuOpen.name = "Account menu open";
 
 /** The account menu of a personal workspace, opened from the person on top. */
@@ -118,3 +141,31 @@ export const CustomizeSidebarOpen: StoryObj = screen(path, {
   },
 });
 CustomizeSidebarOpen.name = "Customize sidebar open";
+
+/**
+ * A channel's right click, read, its newest message someone else's: Mark as unread, and the whole menu, with no
+ * scrollbar where the window holds it.
+ */
+export const ChannelMenu: StoryObj = screen(path, {
+  state: edited((s) => {
+    const eng = s.channels.find((c) => c.id === ENG_ID);
+    if (!eng) return;
+    eng.unreadCount = 0;
+    eng.lastMessage = {
+      id: "m-last-eng",
+      authorType: "agent",
+      authorId: ATLAS_ID,
+      authorName: "Atlas",
+      preview: "The deploy finished.",
+      createdAt: "2026-10-14T13:30:00.000Z",
+    };
+  }),
+  play: async () => {
+    await openNav();
+    const name = await page().findAllByText("eng", { selector: "#app-nav .sidebar__item-label" }, { timeout: 5000 });
+    const row = name.map((n) => n.closest("a")).find((a) => a?.checkVisibility());
+    if (row) await rightClick(row);
+    await expect(await page().findByRole("menuitem", { name: "Mark as unread" }, { timeout: 5000 })).toBeVisible();
+  },
+});
+ChannelMenu.name = "Channel menu (right click)";

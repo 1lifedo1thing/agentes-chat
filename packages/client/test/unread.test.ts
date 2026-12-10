@@ -294,6 +294,8 @@ describe("a message's line patches its row instead of reading the list again", (
     applyUnreadEvent(qc, ORG, heard("c1", line("m1", at(5))));
     applyUnreadEvent(qc, ORG, { type: "channel.read", channelId: "c1", userId: "me", lastReadAt: at(4) } as never);
     expect(stale(qc, keys.channels(ORG))).toBe(true);
+    // A read moved back (Marcar como não lida) leaves the row unread until the list says how much: no blink to 0.
+    expect(row(qc)).toMatchObject({ unreadCount: 1, lastReadAt: at(4) });
   });
 
   // A UUIDv7 as the server makes it: its first 48 bits are when it was posted.

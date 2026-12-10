@@ -9206,23 +9206,32 @@ export function addDm(qc: QueryClient, orgId: string, dm: DirectMessage) {
 /**
  * A conversation shows nothing unread in the cached lists (read here or on another device), read up to `lastReadAt`
  * when the server said (`channel.read`). True when its last line came after that read: something there may be unread
- * still, and the list reads again.
+ * still (a read moved back, "Marcar como não lida"), so its row keeps its count until the list reads again.
  */
 function clearUnread(qc: QueryClient, orgId: string, channelId: string, lastReadAt?: string): boolean {
   let after = false;
   const read = lastReadAt ? { lastReadAt } : {};
+  const past = (line: { id: string; createdAt: string } | null | undefined) =>
+    Boolean(lastReadAt && line && landedAfter(line, Date.parse(lastReadAt)));
   patchList<Channel[]>(qc, keys.channels(orgId), (list) =>
     list?.map((c) => {
       if (c.id !== channelId) return c;
-      if (lastReadAt && c.lastMessage && landedAfter(c.lastMessage, Date.parse(lastReadAt))) after = true;
+      if (past(c.lastMessage)) {
+        after = true;
+        return { ...c, ...read };
+      }
       return { ...c, unreadCount: 0, mentionCount: 0, ...read };
     }),
   );
   patchList<DirectMessage[]>(qc, keys.dms(orgId), (list) =>
     list?.map((d) => {
       if (d.channelId !== channelId) return d;
-      if (lastReadAt && d.lastMessage && landedAfter(d.lastMessage, Date.parse(lastReadAt))) after = true;
-      return { ...d, unread: 0, ...(lastReadAt ? { lastReadAt, everRead: true } : {}) };
+      const marked = lastReadAt ? { lastReadAt, everRead: true } : {};
+      if (past(d.lastMessage)) {
+        after = true;
+        return { ...d, ...marked };
+      }
+      return { ...d, unread: 0, ...marked };
     }),
   );
   return after;
