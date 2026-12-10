@@ -1,5 +1,5 @@
 import { Popover as RPopover } from "radix-ui";
-import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "../cx";
 import { EDGE_ROOM } from "../floating";
 import { useFieldControl } from "./Field";
@@ -82,14 +82,24 @@ export function TimeSelect({ value, onChange, step = 15, id, disabled, className
     }
     return Math.max(0, options.indexOf(value));
   })();
-  useEffect(() => {
-    if (!open) return;
-    const i = active >= 0 ? active : anchorIndex;
-    const box = list.current?.parentElement;
-    // Only scroll a list that actually scrolls (never in layout-less test DOMs).
+  // Only a list that really scrolls is scrolled (never a layout-less test DOM).
+  const scrollTo = useCallback((el: HTMLElement | null, i: number, block: ScrollLogicalPosition) => {
+    const box = el?.parentElement;
     if (!box || box.scrollHeight <= box.clientHeight) return;
-    list.current?.querySelector(`[data-index="${i}"]`)?.scrollIntoView?.({ block: "nearest" });
-  }, [open, active, anchorIndex]);
+    el?.querySelector(`[data-index="${i}"]`)?.scrollIntoView?.({ block });
+  }, []);
+  // The list mounts a render after `open` (its portal): its ref brings the value, or what is typed, to its middle as it
+  // comes in and again as typing moves it. The keys and the pointer move by the nearest edge.
+  const listRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      list.current = el;
+      scrollTo(el, anchorIndex, "center");
+    },
+    [scrollTo, anchorIndex],
+  );
+  useEffect(() => {
+    if (open && active >= 0) scrollTo(list.current, active, "nearest");
+  }, [open, active, scrollTo]);
 
   const commit = (next: string | null) => {
     if (next && next !== value) onChange(next);
@@ -170,7 +180,7 @@ export function TimeSelect({ value, onChange, step = 15, id, disabled, className
             if (e.target instanceof Node && input?.contains(e.target)) e.preventDefault();
           }}
         >
-          <div ref={list} role="listbox" id={listId} aria-label={rest["aria-label"]}>
+          <div ref={listRef} role="listbox" id={listId} aria-label={rest["aria-label"]}>
             {options.map((o, i) => (
               <div
                 key={o}
@@ -179,8 +189,12 @@ export function TimeSelect({ value, onChange, step = 15, id, disabled, className
                 tabIndex={-1}
                 data-index={i}
                 aria-selected={o === value}
-                data-active={i === (active >= 0 ? active : -1) || undefined}
+                // Until the keys or the pointer move, the plate is on the value (or what is typed), as a select's.
+                data-active={i === (active >= 0 ? active : anchorIndex) || undefined}
                 className="ac-menu__item ac-time__option"
+                onPointerMove={() => {
+                  if (active !== i) setActive(i);
+                }}
                 // Keep focus in the text box: pick on pointer down.
                 onPointerDown={(e) => {
                   e.preventDefault();

@@ -2719,6 +2719,7 @@ html:not([data-pointer]) .ac-select__trigger:focus-visible,
 /* A group of options or items under its heading keeps the list's rhythm (a select's, a dropdown's radio group, the
    composer's suggestions' listbox and its groups, the palette's list). */
 :is(.ac-menu--select, .ac-menu--dropdown) [role="group"]:not(.ac-menu__reactions),
+.ac-time__list > [role="listbox"],
 .ac-suggest > [role="listbox"],
 .ac-suggest > [role="listbox"] > [role="presentation"],
 .ac-palette__list,
@@ -5382,12 +5383,12 @@ html:not([data-pointer]) .ac-date__day:focus-visible {
 .ac-time {
   font-variant-numeric: tabular-nums;
 }
+/* Seven whole rows (and its borders): opened with the value in its middle, no row shows cut in half. */
 .ac-time__list {
   min-width: var(--radix-popover-trigger-width, 120px);
-  max-height: 240px;
+  max-height: calc(7 * var(--menu-item-h) + 6 * 2px + 2 * var(--menu-pad) + 2px);
 }
-.ac-time__option[data-active],
-.ac-time__option:hover {
+.ac-time__option[data-active] {
   background: var(--surface-sunken);
 }
 
@@ -10737,7 +10738,11 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
 
 /* Time zone selector: a search over every zone, suggestions first, offsets live */
 .ac-tz__offset {
+  flex: none;
   color: var(--muted);
+}
+.ac-tz .ac-select__value > span {
+  gap: var(--space-1);
 }
 /* Its search row and list hold the menu's room themselves (`--menu-pad`), so the corner stays concentric with theirs. */
 .ac-tz__menu.ac-menu {
