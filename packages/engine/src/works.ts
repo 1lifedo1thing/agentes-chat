@@ -16,7 +16,7 @@ import {
 import { serverText } from "@agenteschat/i18n";
 import type { AppLocale } from "@agenteschat/i18n/locale";
 import { plainLines } from "@agenteschat/ui/markdown";
-import { runAuthority } from "./authority";
+import { type AuthorityRun, runAuthority } from "./authority";
 import { confidentialThreadSql, threadIsConfidential } from "./confidential";
 import { answersHandOffs, consultationOrigin, settleHandedWorkTrace } from "./consultations";
 import { getChannelCached } from "./context";
@@ -1670,8 +1670,20 @@ async function workPlace(db: Executor, w: WorkRow) {
  * answer a person about one at once (its title, plan, updates and latest steps) and to pass a change on; also the
  * ones the person behind it asked for in other conversations they read, with where each is.
  */
-export async function workBrief(db: Executor, run: AgentRun) {
-  const personId = (await runAuthority(db, run)).personId;
+export async function workBrief(
+  db: Executor,
+  run: Pick<AgentRun, "orgId" | "agentId" | "channelId" | "id"> & Partial<AuthorityRun>,
+) {
+  // Who is behind it: a run named without its trigger has nobody, and reads its own conversation's works alone.
+  const personId = run.triggerMessageId
+    ? ((
+        await runAuthority(db, {
+          ...run,
+          triggerMessageId: run.triggerMessageId,
+          background: run.background ?? false,
+        }).catch(() => null)
+      )?.personId ?? null)
+    : null;
   const list = await liveWorksHere(db, run, personId);
   if (list.length === 0) return null;
   const now = new Date();

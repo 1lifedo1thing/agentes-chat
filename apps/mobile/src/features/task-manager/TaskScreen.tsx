@@ -309,12 +309,7 @@ function Page({
         {held ? (
           <View style={styles.apart}>
             <GroupedList>
-              <GroupedRow
-                icon={held.icon}
-                label={held.label}
-                chevron
-                onPress={() => router.push(held.href as never)}
-              />
+              <GroupedRow icon={held.icon} label={held.label} chevron onPress={() => router.push(held.href as never)} />
             </GroupedList>
           </View>
         ) : null}

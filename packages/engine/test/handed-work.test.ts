@@ -388,7 +388,7 @@ describe("a helper waiting on something slow comes back where the person asked, 
     );
     expect(line).toMatchObject({ channelId: f.general.id, threadId: null, authorAgentId: atlas.id });
     // People see it where they read, and the helper's promise is kept: no nudge to wait in its turn.
-    expect((await pendingReturns(f.db, f.owner.id, f.org.id)).map((r) => r.messageId)).toEqual([line?.id]);
+    expect((await pendingReturns(f.db, f.owner.id, f.org.id)).map((r) => r.messageId)).toEqual([line?.id ?? ""]);
     expect(await wakesLater(f.db, await runOf(run.id))).toBe(true);
 
     // Its turn answered and ended; at its time it wakes in the person's conversation, not in the agents' DM.

@@ -488,7 +488,7 @@ describe("what happens on GitHub wakes the agent it concerns (ADR 0156)", () => 
       .select()
       .from(schema.agentRuns)
       .where(eq(schema.agentRuns.id, working?.id ?? ""));
-    expect(after?.pendingMessageIds).toEqual([notice?.id]);
+    expect(after?.pendingMessageIds).toEqual([notice?.id ?? ""]);
     expect(await f.db.select().from(schema.agentRuns)).toHaveLength(1);
   });
 
