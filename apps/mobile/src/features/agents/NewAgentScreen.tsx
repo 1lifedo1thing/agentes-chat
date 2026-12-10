@@ -361,6 +361,7 @@ function StartList() {
           leading={<Tile icon="plus" size={36} />}
           label={t("newAgentCard.zero")}
           sub={t("newAgentCard.zeroSub")}
+          media
           chevron
           onPress={() => open("zero")}
         />
@@ -377,6 +378,7 @@ function StartList() {
                 label={t(`teamTemplates.agents.${s.id}.role`)}
                 sub={t(`teamTemplates.agents.${s.id}.line`)}
                 subLines={2}
+                media
                 chevron
                 onPress={() => open(s.id)}
               />
@@ -395,6 +397,9 @@ function StartList() {
                 label={t(`newAgent.roles.${id}.name`)}
                 sub={t(`newAgent.roles.${id}.desc`)}
                 subLines={2}
+                // The face beside the name, the description under both at the row's whole width: never a face
+                // beside three lines, so the rows stay one height.
+                media
                 chevron
                 onPress={() => open(id)}
               />
