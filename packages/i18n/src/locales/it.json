@@ -700,6 +700,15 @@
       "ownerWaitsLead": "Apri il link del proprietario di questo server (finisce con /owner#claim=…), su questo computer o sul telefono.",
       "noPassword": "Questo account accede dall'app agentes.chat.",
       "noPasswordLead": "Sul computer che fa girare questo server, apri l'app e scegli Aggiungi una password in Impostazioni › Il tuo account.",
+      "noPasswordEmail": "Questo account non ha ancora una password.",
+      "noPasswordEmailLead": "Ti mando un codice via email per accedere.",
+      "sendCode": "Invia un codice",
+      "codeInstead": "Preferisco ricevere un codice via email",
+      "emailCode": "Inserisci il codice che ti ho mandato via email.",
+      "emailCodeLead": "Ha 6 cifre e vale 10 minuti. Non arriva entro 1 minuto? Controlla lo spam.",
+      "emailCodeLabel": "Codice dell'email",
+      "resendCode": "Invia un altro codice",
+      "codeResent": "Te ne ho mandato un altro. Controlla di nuovo l'email.",
       "backToSignIn": "Torna all'accesso",
       "backToAccount": "Torna a {{name}}",
       "toAuthorizeApp": "Per collegare un'app ad agentes.chat."
@@ -2805,8 +2814,8 @@
       "gone": {
         "title": "Questo link è scaduto"
       },
-      "opened": {
-        "title": "Questo link è già stato aperto"
+      "done": {
+        "title": "È già stato fatto qui"
       },
       "closed": {
         "title": "Questa pagina si è chiusa"
@@ -2859,17 +2868,7 @@
       },
       "connectAi": {
         "lead": "Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "forAgents": "{{agents}} ci penserà. Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "way": "Come collegare",
-        "plan": "Il mio piano IA",
-        "claudeOpen": "Apri l'accesso di Claude",
-        "codeEmpty": "Prima incolla il codice.",
-        "chatgptOpen": "Apri la pagina di ChatGPT",
-        "waiting": "In attesa che l'accesso finisca",
-        "failed": "L'accesso non è andato a buon fine. Riprova.",
-        "provider": "Di chi è la chiave",
-        "keyEmpty": "Prima incolla la chiave.",
-        "keyNote": "Viene verificata con il suo fornitore e poi custodita sotto chiave. Non passa mai dalla chat."
+        "forAgents": "{{agents}} ci penserà. Accedi con il tuo piano IA o aggiungi una chiave API."
       },
       "connect": {
         "lead": {
@@ -10003,6 +10002,10 @@
       "newShort": "La routine riceve un indirizzo tutto suo.",
       "hidden": "Solo chi può modificare la routine vede il suo indirizzo.",
       "nobody": "Le esecuzioni avviate da una chiamata funzionano senza la posta, il Vault e la memoria di chi ha creato la routine.",
+      "trusted": "Le chiamate arrivano dai sistemi del tuo workspace: le esecuzioni che avviano funzionano con la posta, il Vault e la memoria di chi ha creato la routine.",
+      "trustedSwitch": "Arriva da un nostro sistema",
+      "trustedSwitchHelp": "Attivalo solo se chi chiama questo indirizzo è un sistema del team, come un avviso o un deploy. Così la routine esegue comandi sul computer come nelle altre esecuzioni. Lascialo spento se il testo può arrivare da clienti o dall'esterno.",
+      "trustedCreatorOnly": "Solo chi ha creato la routine può attivarlo.",
       "methods": "Metodi accettati",
       "methodsHelp": "L’indirizzo risponde solo ai metodi selezionati. Con GET, i parametri della query dell’URL sono i dati della chiamata.",
       "methodsLine": "Accetta {{methods}}.",
@@ -18341,6 +18344,7 @@
       "tooMany": "Questo agente ha già 20 routine attive. Prima mettine in pausa o eliminane una.",
       "creatorCannotPost": "Chi crea la routine deve essere nella conversazione e poterci scrivere.",
       "actTakeOver": "Prendi in carico la routine prima di cambiarne istruzioni o agente.",
+      "trustCreatorOnly": "Solo chi ha creato la routine può attivare «Arriva da un nostro sistema». Chiedilo a quella persona, oppure prendi prima in carico la routine.",
       "takeOverNoAccess": "Entra nella conversazione della routine prima di prenderla in carico.",
       "agentNotInChannel": "Prima aggiungi l'agente alla conversazione.",
       "githubRepoInvalid": "Scrivi ogni repository come proprietario/nome ({{repo}} non lo è).",
@@ -18615,7 +18619,8 @@
       "waiting": "Gli agenti si stanno ricollegando a internet. Le loro connessioni aspettano che torni.",
       "via": "Gli agenti usano la connessione internet di {{name}}",
       "viaHint": "I siti vedono la posizione di quel computer. Chi l’ha collegato può disattivarlo nella sua pagina.",
-      "offline": "Gli agenti non hanno internet: {{name}} è offline"
+      "offline": "Gli agenti non hanno internet: {{name}} è offline",
+      "stalled": "Gli agenti non hanno internet: {{name}} non sta condividendo la sua connessione"
     },
     "maintenance": {
       "short": {
@@ -21776,6 +21781,7 @@
       "brain_unavailable_plan_owner": "{{brain}} penserebbe con un piano che non è del mio proprietario, quindi non lo uso. Collega l'account del mio proprietario nella mia pagina.",
       "brain_unavailable_shared_login": "Il mio computer non riesce a usare l'accesso di Claude per tutti gli agenti in questo momento. Risponderò appena possibile. Se continua a non funzionare, ricollega Claude in Account IA.",
       "brain_unavailable_lent_offline": "Ora non ho internet: {{computer}} è offline e gli agenti di questo workspace usano solo il suo internet. Risponderò quando torna, oppure quando “Usa solo l’internet di questo computer” sarà disattivato nella sua pagina.",
+      "brain_unavailable_lent_stalled": "Ora non ho internet: {{computer}} è online ma non sta condividendo la sua connessione, e gli agenti di questo workspace usano solo il suo internet. Risponderò quando tornerà a condividerla, oppure quando “Usa solo l’internet di questo computer” sarà disattivato nella sua pagina.",
       "provider_unavailable": "Il mio provider di IA non risponde in questo momento. Risponderò appena tornerà disponibile.",
       "provider_wait_rate_limit": "{{provider}} sta limitando le richieste di questa chiave. Risponderò appena lo consentirà.",
       "provider_wait_down": "{{provider}} è fuori servizio o sovraccarico in questo momento. Risponderò appena tornerà disponibile.",

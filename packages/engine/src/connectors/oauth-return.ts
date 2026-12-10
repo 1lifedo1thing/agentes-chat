@@ -59,7 +59,7 @@ export function viewOAuthRedirect(base: string, input: { state?: string; code?: 
   if (input.error) params.set("oauth_error", input.error);
   if (input.state) params.set("oauth_state", input.state);
   if (input.code) params.set("oauth_code", input.code);
-  return `${base.replace(/\/$/, "")}/v#${params}`;
+  return `${base.replace(/\/$/, "")}/v/connect#${params}`;
 }
 
 /** The authorization was started by the desktop app's window. */

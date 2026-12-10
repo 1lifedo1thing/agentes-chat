@@ -91,6 +91,7 @@ import {
   brainSpeedFor,
   forgetModelLimit,
   forgetPlanLimit,
+  lentUnavailable,
   type ModelScope,
   NO_AI_CODES,
   noteAnswered,
@@ -4523,6 +4524,13 @@ async function executeRunInner(
    * room for the turn (`busy`) is asked again every `COMPUTER_BUSY_RETRY_MS` (`PERSON_ROOM_RETRY_MS` when a person waits)
    * until it runs.
    */
+  /** `lentUnavailable` where `machineId` borrows (the workspace's computer, or this server's own); else null. */
+  const lentCutOff = async (machineId: string | null) => {
+    const status = machineId && deps.machines ? await deps.machines.status(machineId).catch(() => null) : null;
+    return deps.machines && (status?.kind === "managed" || status?.kind === "host")
+      ? lentUnavailable({ db, machines: deps.machines }, run.orgId)
+      : null;
+  };
   const brainUnavailable = async (
     u: BrainUnavailability & { queued?: boolean; retryAt?: number; room?: RoomWaitCause },
     look?: "first" | "again",
@@ -6606,6 +6614,17 @@ async function executeRunInner(
         // Held or suspended meanwhile: that is why, whatever the brain made of the refusal.
         const paused = await standingRefusal(db, run.orgId, run.agentId);
         if (paused) return fail(paused.message);
+        // Its computer borrows the internet of a computer lent "only" that carries nothing now (ADR 0237): the turn
+        // failed on the workspace's own network choice, not on its provider or its CLI, and waits for that computer.
+        // Only a failure of its CLI's own: its computer away or busy says nothing of its internet.
+        if (turnPlan.kind !== "model" && error instanceof BrainFailure && !UNAVAILABLE_CODES.has(error.code)) {
+          const lent = await lentCutOff(turnPlan.session?.machineId ?? agent.machineId ?? null);
+          if (lent) {
+            const handled = await brainUnavailable(lent);
+            if (handled === "fallback" || handled === "moved") continue;
+            if (handled === "waited" || handled === "failed") return;
+          }
+        }
         // The key standing in for the right hand's plan was refused before it answered: back to that plan.
         if (turnPlan.kind === "model" && error instanceof ProviderError && keyRefused(error)) {
           const back = await backToOwnBrain(error);

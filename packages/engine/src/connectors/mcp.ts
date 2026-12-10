@@ -571,8 +571,9 @@ export function createConnectorToolSource(
    * What a tool call to a listed host carries in `params._meta` (ADR 0181): a JWT signed with that host's secret that
    * says which workspace, agent, run and connection is calling, the person the run acts for, what thinks for the run
    * and the conversation it answers in, and `fed` (`webhook` or `app`) when text from outside the team feeds the run,
-   * with `group`, the routine's "Group calls by" value its webhook calls share, when they have one. Nothing for any other
-   * host, nor over http, where anyone on the way could read it and send it again within its life.
+   * with `routine`, the id of the routine whose calls feed it, and `group`, the "Group calls by" value those calls
+   * share, when they have one. Nothing for any other host, nor over http, where anyone on the way could read it and
+   * send it again within its life.
    */
   async function callerStatement(connection: ConnectorConnection, ctx: ToolContext) {
     const secret = listedSecret(connection);
@@ -605,6 +606,7 @@ export function createConnectorToolSource(
       conn: connection.id,
       ...(user ? { user } : {}),
       ...(fed ? { fed } : {}),
+      ...(brief?.routineId ? { routine: brief.routineId } : {}),
       ...(grouped?.line ? { group: grouped.line } : {}),
       ...(brain ? { brain } : {}),
       ...(provider ? { provider } : {}),
