@@ -7,7 +7,7 @@ import {
   type PubSub,
 } from "@agenteschat/adapters";
 import { startInFlight } from "@agenteschat/adapters/in-flight";
-import { and, desc, eq, inArray, isNotNull, isNull, or, schema, sql } from "@agenteschat/db";
+import { and, desc, eq, inArray, isNotNull, isNull, ne, or, schema, sql } from "@agenteschat/db";
 import { auditsCall, callSubject, callTitle, recordToolCall, type ToolCallSubject } from "../agent-audit";
 import { getAgentCached } from "../agents";
 import {
@@ -1060,7 +1060,11 @@ export function createToolGateway(deps: {
     return (m.meta.notice ?? null) as { kind?: unknown; refs?: Record<string, unknown> } | null;
   }
 
-  /** The run that asked the question a `consult_reply` notice answers, when a teammate of this agent answered it. */
+  /**
+   * The run that asked a teammate (`ask_agent`) or handed it work (`tell_agent`) whose end a `consult_reply` notice
+   * reports. Any end counts: an expired or failed one's notice holds the server's words or the teammate's, never more
+   * than an answer does.
+   */
   async function answeredAsker(ctx: ToolContext, notice: { kind?: unknown; refs?: Record<string, unknown> } | null) {
     const id = notice?.kind === "consult_reply" ? notice.refs?.consultationId : null;
     if (typeof id !== "string" || !UUID.test(id)) return null;
@@ -1072,18 +1076,18 @@ export function createToolGateway(deps: {
           eq(agentConsultations.orgId, ctx.orgId),
           eq(agentConsultations.id, id),
           eq(agentConsultations.askerAgentId, ctx.agentId),
-          eq(agentConsultations.kind, "question"),
-          eq(agentConsultations.status, "answered"),
+          ne(agentConsultations.status, "open"),
         ),
       );
     return c && c.targetAgentId !== ctx.agentId ? c.askerRunId : null;
   }
 
   /**
-   * Whether a run nobody is behind still does routine `routineId`'s own job (ADR 0053, addendum 2026-11-13): that
-   * routine's report woke it (`routine_handoff`) and nothing joined it since, or a teammate's answer to a question a
-   * run doing that job asked woke it (that routine's own run included) and what joined it since is only more answers
-   * to that run's questions. Walked through the server's links (a notice's run, a consultation's asker), never text.
+   * Whether a run nobody is behind still does routine `routineId`'s own job (ADR 0053, addenda 2026-11-13 and
+   * 2026-12-10): that routine's report woke it (`routine_handoff`) and nothing joined it since, or what came of a
+   * question or a note a run doing that job sent a teammate woke it (that routine's own run included) and what joined
+   * it since is only more of what came back to that run. Walked through the server's links (a notice's run, a
+   * consultation's asker), never text.
    */
   async function onOwnJob(ctx: ToolContext, routineId: string) {
     let runId = ctx.runId;

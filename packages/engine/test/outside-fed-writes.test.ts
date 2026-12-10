@@ -2,6 +2,9 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { eq, schema } from "@agenteschat/db";
 import {
   type ApprovalsLevel,
+  addChannelMember,
+  createAgent,
+  decideApproval,
   grantScopes,
   insertMessage,
   type RoutineBrief,
@@ -283,6 +286,131 @@ describe("a run a customer's words feed", () => {
     expect(await outcome(await routineRun(routineId, true), SUSPEND, { id: "1" })).toBe(REFUSALS.outsideWrite);
     expect(ran).toEqual([READ_CONVERSATION.name, REVEAL.name, REPLY.name, HAND_OVER.name]);
     expect(await f.db.select().from(schema.approvals)).toEqual([]);
+  });
+});
+
+/** A teammate agent in #general, for the desk's agent to ask or hand work to. */
+async function teammate() {
+  const agent = await createAgent(
+    f.db,
+    f.owner.id,
+    f.org.id,
+    { name: "Tech", handle: "tech", credentialId: f.credential.id },
+    { model: "claude-sonnet-5-5" },
+  );
+  await addChannelMember(f.db, f.owner.id, f.org.id, f.general.id, { agentId: agent.id });
+  return agent.id;
+}
+
+/**
+ * The run the desk's agent starts when what run `askerRunId` sent `targetAgentId` comes back: a question
+ * (`ask_agent`) or work handed off (`note`, `tell_agent`), closed with `status`, as the `consult_reply` notice
+ * the server posts in the asker's conversation.
+ */
+async function cameBack(
+  askerRunId: string,
+  targetAgentId: string,
+  kind: "question" | "note",
+  status: "answered" | "failed" | "expired" = "answered",
+): Promise<ToolContext> {
+  const answer = "Nothing is stuck in that workspace; its last two runs failed on the network.";
+  const [consultation] = await f.db
+    .insert(schema.agentConsultations)
+    .values({
+      orgId: f.org.id,
+      askerRunId,
+      askerAgentId: f.agent.id,
+      targetAgentId,
+      channelId: f.general.id,
+      messageId: crypto.randomUUID(),
+      waitId: crypto.randomUUID(),
+      question: "Can you look at that workspace's recent runs?",
+      chain: [f.agent.id],
+      kind,
+      status,
+      answer,
+      answeredAt: new Date(),
+      expiresAt: new Date(Date.now() + 600_000),
+    })
+    .returning();
+  if (!consultation) throw new Error("no consultation");
+  const notice = await insertMessage(f.db, {
+    orgId: f.org.id,
+    channelId: f.general.id,
+    author: { type: "agent", agentId: f.agent.id, runId: null, hop: 0, stretchId: null },
+    body: answer,
+    meta: {
+      notice: {
+        kind: "consult_reply",
+        text: answer,
+        from: "@tech",
+        refs: { consultationId: consultation.id, runId: askerRunId, ...(kind === "note" ? { kind: "note" } : {}) },
+      },
+    },
+  });
+  return runOf(notice, false);
+}
+
+describe("what comes back to the desk's run from a teammate", () => {
+  test("never: a question's answer, then the work handed on from there, keep the desk's own actions and nothing more", async () => {
+    const routineId = await world("never");
+    const tech = await teammate();
+    // The desk's run asks @tech and ends; the answer wakes a run, which hands @tech more work; what comes of it
+    // wakes another run, in the routine's conversation, that still answers the same customer.
+    const answered = await cameBack((await routineRun(routineId, true)).runId, tech, "question");
+    const handedBack = await cameBack(answered.runId, tech, "note");
+    for (const run of [answered, handedBack]) {
+      expect(await everyCall(run)).toEqual({
+        read: "ran",
+        reveal: "ran",
+        reply: "ran",
+        handOver: "ran",
+        suspend: REFUSALS.outsideWrite,
+        refund: REFUSALS.outsideWrite,
+      });
+    }
+    // Work that failed or never got done still leaves the desk able to answer the customer or hand them over.
+    for (const status of ["failed", "expired"] as const) {
+      const run = await cameBack(handedBack.runId, tech, "note", status);
+      expect(await outcome(run, REPLY)).toBe("ran");
+      expect(await outcome(run, SUSPEND)).toBe(REFUSALS.outsideWrite);
+    }
+    expect(await f.db.select().from(schema.approvals)).toEqual([]);
+  });
+
+  test("risky: the run what came back woke answers the customer with no card; anything else asks", async () => {
+    const routineId = await world("risky");
+    const tech = await teammate();
+    const run = await cameBack((await routineRun(routineId, true)).runId, tech, "note");
+    expect(await outcome(run, REPLY)).toBe("ran");
+    expect(await outcome(run, HAND_OVER)).toBe("ran");
+    expect(await outcome(run, SUSPEND)).toBe("asked");
+  });
+});
+
+describe("a card a customer's words raised, when the agent is set to never ask", () => {
+  test("it stays for a person to decide, and once approved it runs", async () => {
+    const routineId = await world("risky");
+    const run = await routineRun(routineId, true);
+    expect(await outcome(run, SUSPEND)).toBe("asked");
+    const [card] = await f.db.select().from(schema.approvals);
+    if (!card) throw new Error("no card");
+    await updateAgent(f.db, f.owner.id, f.org.id, f.agent.id, { approvalsLevel: "never" }, { pubsub: f.pubsub });
+    // At "never" the call would be refused, not run: canceling the card would leave the person no way to say yes.
+    const [kept] = await f.db.select().from(schema.approvals).where(eq(schema.approvals.id, card.id));
+    expect(kept?.status).toBe("pending");
+    await decideApproval({ db: f.db, pubsub: f.pubsub }, f.owner.id, f.org.id, card.id, { decision: "approve" });
+    const [approved] = await f.db.select().from(schema.approvals).where(eq(schema.approvals.id, card.id));
+    if (!approved || !f.tools) throw new Error("no approval");
+    expect((await f.tools.executeApproved(run, approved)).isError).toBeFalsy();
+    expect(ran).toEqual([SUSPEND.name]);
+  });
+
+  test("a card the owner's own run raised is let go as before", async () => {
+    await world("risky");
+    expect(await outcome(await ownerRun(), REFUND)).toBe("asked");
+    await updateAgent(f.db, f.owner.id, f.org.id, f.agent.id, { approvalsLevel: "never" }, { pubsub: f.pubsub });
+    expect((await f.db.select().from(schema.approvals)).map((a) => a.status)).toEqual(["canceled"]);
   });
 });
 
