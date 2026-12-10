@@ -3,11 +3,13 @@ import { asc, eq, schema } from "@agenteschat/db";
 import { systemText } from "@agenteschat/providers";
 import {
   type AgentRun,
+  addChannelMember,
   buildRunContext,
   CHANNEL_LEAD_JOB,
   consultationConversation,
   createAgent,
   endWork,
+  FOLLOW_UP_TOOL,
   getIssue,
   handOffsFrom,
   insertMessage,
@@ -18,6 +20,7 @@ import {
   moveToBackground,
   onConsultedRunFinished,
   openDm,
+  pendingReturns,
   planStepOf,
   postWorkUpdate,
   recoverStaleRuns,
@@ -27,6 +30,8 @@ import {
   updateIssue,
   WHY_GOING_ON,
   WHY_YOU_WERE_CALLED,
+  wakeFollowUp,
+  wakesLater,
   workEligible,
   workView,
 } from "../src";
@@ -355,6 +360,59 @@ describe("work handed to another agent reports where the person asked (F1)", () 
       .where(eq(schema.messages.id, w?.resultMessageId ?? ""));
     expect(end).toMatchObject({ channelId: f.general.id, threadId: null });
     expect(end?.meta.workEnd).toMatchObject({ status: "canceled" });
+  });
+});
+
+describe("a helper waiting on something slow comes back where the person asked, instead of waiting in its turn", () => {
+  test("its follow-up waits in the person's conversation, keeps the promise, and wakes it there once its run ended", async () => {
+    f = await setup({ askAgent: true, followUps: true });
+    const atlas = await addAgent("Atlas");
+    await addChannelMember(f.db, f.owner.id, f.org.id, f.general.id, { agentId: atlas.id });
+    const dev = await devRun("@dev publish the screenshots and tell me when they are live");
+    await tell(dev, "@atlas", "Publish the screenshots, get the pull request merged and tell me when they are live.");
+    const [c] = await consultations();
+    const run = await runOf(c?.targetRunId);
+    await f.db.update(schema.agentRuns).set({ status: "running" }).where(eq(schema.agentRuns.id, run.id));
+    const out = await f.tools?.invoke(ctxOf(await runOf(run.id)), {
+      toolUseId: `tu_${crypto.randomUUID()}`,
+      name: FOLLOW_UP_TOOL,
+      input: { minutes: 20, note: "Check the deploy, then tell them.", about: "check the deploy" },
+    });
+    const said = out?.type === "result" ? out.output : null;
+    expect(said?.isError).toBeFalsy();
+    expect(said?.content).toContain("where the person behind this asked");
+    const [line] = (await f.db.select().from(schema.messages)).filter(
+      (m) => (m.meta.notice as { kind?: string } | undefined)?.kind === "follow_up",
+    );
+    expect(line).toMatchObject({ channelId: f.general.id, threadId: null, authorAgentId: atlas.id });
+    // People see it where they read, and the helper's promise is kept: no nudge to wait in its turn.
+    expect((await pendingReturns(f.db, f.owner.id, f.org.id)).map((r) => r.messageId)).toEqual([line?.id]);
+    expect(await wakesLater(f.db, await runOf(run.id))).toBe(true);
+
+    // Its turn answered and ended; at its time it wakes in the person's conversation, not in the agents' DM.
+    await f.db.update(schema.agentRuns).set({ status: "done" }).where(eq(schema.agentRuns.id, run.id));
+    const woke = await wakeFollowUp({ db: f.db, pubsub: f.pubsub }, f.org.id, line?.id ?? "");
+    expect(woke).toMatchObject({ channelId: f.general.id, authorAgentId: atlas.id });
+    const fresh = (await f.db.select().from(schema.agentRuns)).filter((r) => r.agentId === atlas.id && r.id !== run.id);
+    expect(fresh.map((r) => r.channelId)).toEqual([f.general.id]);
+  });
+
+  test("with no person behind the hand-off it still answers now: nobody would read where it comes back", async () => {
+    f = await setup({ askAgent: true, followUps: true });
+    const atlas = await addAgent("Atlas");
+    const dev = await devRun("@dev publish the screenshots");
+    await tell(dev, "@atlas", "Publish the screenshots.");
+    const [c] = await consultations();
+    // Atlas isn't in the conversation the person asked in: nowhere to come back to.
+    const out = await f.tools?.invoke(ctxOf(await runOf(c?.targetRunId)), {
+      toolUseId: `tu_${crypto.randomUUID()}`,
+      name: FOLLOW_UP_TOOL,
+      input: { minutes: 20, note: "Check the deploy.", about: "check the deploy" },
+    });
+    const said = out?.type === "result" ? out.output : null;
+    expect(said?.isError).toBe(true);
+    expect(said?.content).toContain("Answer the agent that asked now");
+    expect(atlas.id).toBeTruthy();
   });
 });
 

@@ -40,6 +40,7 @@ import { type AgentRun, replyThreadOf } from "./runs";
 import { refusedAtLimit, runStretchOf } from "./stretch";
 import { channelReaderSql } from "./task-access";
 import type { ToolContext, ToolDefinition, ToolOutput, ToolSource } from "./tools/types";
+import { handedHome } from "./works";
 
 /**
  * Agents follow through (ADR 0037, round 3): a run that ends right after a decision without a word gets
@@ -128,7 +129,7 @@ export const FOLLOW_THROUGH_NUDGE =
  * answer, and nothing wakes it there again.
  */
 export const FOLLOW_THROUGH_NUDGE_DM =
-  "You ended saying you would do more, and nothing brings you back here: your answer goes back as it is. Do it now with your tools, then answer with what came of it. If a part needs another agent, hand it on with tell_agent: what comes of it goes back with your answer.";
+  "You ended saying you would do more, and nothing brings you back to it: your answer goes back as it is. Do it now with your tools, then answer with what came of it. If it has to wait (a build, a deploy, a job still running), don't wait for it in this turn: set a follow_up to come back to it, then answer with where it stands and when you'll be back. If a part needs another agent, hand it on with tell_agent: what comes of it goes back with your answer.";
 
 /**
  * What a mission's run reads, once, when it ended waiting on a person without a card: asked in a card, the thread
@@ -146,26 +147,28 @@ const refsOf = (m: Pick<Message, "meta">) =>
 const isFollowUpLine = (m: Pick<Message, "meta">) =>
   (m.meta.notice as { kind?: unknown } | undefined)?.kind === "follow_up" && !refsOf(m).wake;
 
+/** Where a run's follow-ups wait: a conversation and its thread (null: its main timeline). */
+type ReturnPlace = { channelId: string; threadId: string | null };
+
 /**
- * The follow-ups still waiting in a run's conversation (all set in the last day: none goes further ahead). In a
- * thread that is the thread's; in the main timeline (a channel's, a DM's) it is the person's: `personId`, who is
- * behind the run (null: nobody), keeps other people's follow-ups there out.
+ * The follow-ups still waiting in a place (all set in the last day: none goes further ahead). In a thread that is
+ * the thread's; in the main timeline (a channel's, a DM's) it is the person's: `personId`, who is behind the run
+ * (null: nobody), keeps other people's follow-ups there out.
  */
 async function pendingFollowUps(
   db: Executor,
-  run: Pick<AgentRun, "orgId" | "agentId" | "channelId" | "threadRootId" | "triggerMessageId" | "replyInThread"> & {
-    confidential?: boolean;
-  },
+  run: Pick<AgentRun, "orgId" | "agentId">,
+  place: ReturnPlace,
   personId: string | null,
 ) {
-  const threadId = replyThreadOf(run);
+  const threadId = place.threadId;
   return db
     .select({ id: messages.id, runId: sql<string>`${messages.meta}->'notice'->'refs'->>'runId'` })
     .from(messages)
     .where(
       and(
         eq(messages.orgId, run.orgId),
-        eq(messages.channelId, run.channelId),
+        eq(messages.channelId, place.channelId),
         threadId
           ? eq(messages.threadId, threadId)
           : and(
@@ -212,7 +215,7 @@ export async function comesBackHere(db: Executor, run: AgentRun) {
   const { personId } = await runAuthority(db, run);
   const threadId = replyThreadOf(run);
   const [followUps, reminders, works] = await Promise.all([
-    pendingFollowUps(db, run, personId),
+    pendingFollowUps(db, run, { channelId: run.channelId, threadId }, personId),
     wakingReminders(db, run),
     run.workId
       ? []
@@ -250,13 +253,13 @@ export async function wakesLater(
 ) {
   const channel = await getChannelCached(db, run.orgId, run.channelId);
   const [followUp, handedOff, reminder] = await Promise.all([
+    // Wherever it waits: a run in an agents' DM sets its follow-ups where the person behind the hand-off reads.
     db
       .select({ id: messages.id })
       .from(messages)
       .where(
         and(
           eq(messages.orgId, run.orgId),
-          eq(messages.channelId, run.channelId),
           eq(messages.authorAgentId, run.agentId),
           gte(messages.createdAt, run.createdAt),
           isNull(messages.deletedAt),
@@ -328,6 +331,27 @@ async function conversationRun(ctx: ToolContext) {
 }
 
 /**
+ * Where a run's follow-ups wait and whom they are for: its own conversation, for the person behind it. A run another
+ * agent handed work to, in an agents' DM no person reads, comes back where the person behind the hand-off asked
+ * (`handedHome`), its agent taking part there. Null: no such place (nobody behind it, or its agent isn't there).
+ */
+async function returnPlaceOf(
+  db: Database,
+  run: NonNullable<Awaited<ReturnType<typeof conversationRun>>>,
+): Promise<(ReturnPlace & { personId: string | null }) | null> {
+  const channel = await getChannelCached(db, run.orgId, run.channelId);
+  // A routine's room is no agents' DM: its resume wakes it where it reports.
+  if (!channel || !isAgentOnlyDm(channel) || run.background)
+    return { channelId: run.channelId, threadId: replyThreadOf(run), personId: (await runAuthority(db, run)).personId };
+  const home = await handedHome(db, run);
+  if (!home) return null;
+  const there = await eligibleChannelAgents(db, run.orgId, home.channelId, [run.agentId], {
+    requesterUserId: home.personId,
+  });
+  return there.length > 0 ? { channelId: home.channelId, threadId: home.threadId, personId: home.personId } : null;
+}
+
+/**
  * `follow_up` and `cancel_follow_up`, for every agent (no scope; a routine's background run may set one to come
  * back to work it is blocked on, besides firing again on its own schedule). Setting one posts its line in the run's
  * conversation (a `follow_up` notice that wakes nobody, `refs.state` `pending`) and queues the job that
@@ -338,7 +362,7 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
     {
       name: FOLLOW_UP_TOOL,
       description:
-        'Come back to this conversation by yourself later: at that time you are woken here with your note and the conversation, to do the work and tell the people (check a CI run or a deploy again, send the numbers once a job ends). Use it instead of promising to come back. `minutes` from now, or `at` (ISO 8601 with its offset), at most 24 hours ahead. `note`: what to do then, for yourself. `about`: a few words in the people\'s language for the line they see ("ver o CI", "check the deploy"). Then tell them in a line when you\'ll be back.',
+        'Come back to this conversation by yourself later: at that time you are woken here with your note and the conversation, to do the work and tell the people (check a CI run or a deploy again, send the numbers once a job ends). Use it instead of promising to come back, or of waiting in your turn. Working for another agent that asked on a person\'s behalf, you come back where that person asked. `minutes` from now, or `at` (ISO 8601 with its offset), at most 24 hours ahead. `note`: what to do then, for yourself. `about`: a few words in the people\'s language for the line they see ("ver o CI", "check the deploy"). Then tell them in a line when you\'ll be back.',
       scope: "",
       inputSchema: {
         type: "object",
@@ -355,9 +379,8 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
       async execute(input, ctx) {
         const run = await conversationRun(ctx);
         if (!run) return refused("Only a conversation's run can come back to it.");
-        const channel = await getChannelCached(ctx.db, run.orgId, run.channelId);
-        // A routine's room is no agents' DM: its resume wakes it where it reports.
-        if (channel && isAgentOnlyDm(channel) && !run.background)
+        const place = await returnPlaceOf(ctx.db, run);
+        if (!place)
           return refused("Answer the agent that asked now: no person reads this conversation to come back to.");
         // Its wake is one more run this agent starts on its own (ADR 0089): past the stretch's limits it would be held.
         const atLimit = await refusedAtLimit(ctx.db, run, run.agentId);
@@ -380,15 +403,15 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
         const note = str(input.note).trim();
         const about = str(input.about).trim();
         const at = new Date(due).toISOString();
-        const personId = (await runAuthority(ctx.db, run)).personId;
+        const { personId } = place;
         const line = await ctx.db.transaction(async (tx) => {
-          const pending = await pendingFollowUps(tx, run, personId);
+          const pending = await pendingFollowUps(tx, run, place, personId);
           if (pending.filter((p) => p.runId === run.id).length >= FOLLOW_UP_LIMITS.perRun) return "run" as const;
           if (pending.length >= FOLLOW_UP_LIMITS.perConversation) return "conversation" as const;
           const message = await insertMessage(tx, {
             orgId: run.orgId,
-            channelId: run.channelId,
-            threadId: replyThreadOf(run),
+            channelId: place.channelId,
+            threadId: place.threadId,
             author: {
               type: "agent",
               agentId: run.agentId,
@@ -424,8 +447,12 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
         await publishLine(deps.pubsub, line);
         // The lists say "retorno às …" for it now (`pendingReturns`).
         await announceAgentStatus(deps.pubsub, run.orgId, run.agentId);
+        const where =
+          place.channelId === run.channelId
+            ? "here"
+            : "where the person behind this asked, which they read: answer the agent that asked now, with where it stands,";
         return {
-          content: `Follow-up ${line.id} set for ${at}: you'll be woken here then with your note. Tell them in a line when you'll be back.`,
+          content: `Follow-up ${line.id} set for ${at}: you'll be woken ${where} then with your note. Tell them in a line when you'll be back.`,
           data: { followUp: { id: line.id, at } },
         };
       },
@@ -445,8 +472,9 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
         const run = await conversationRun(ctx);
         if (!run) return refused("Only a conversation's run has follow-ups.");
         const id = str(input.id);
-        const personId = (await runAuthority(ctx.db, run)).personId;
-        const pending: { id: string }[] = (await pendingFollowUps(ctx.db, run, personId)).filter(
+        const place = await returnPlaceOf(ctx.db, run);
+        const personId = place ? place.personId : (await runAuthority(ctx.db, run)).personId;
+        const pending: { id: string }[] = (place ? await pendingFollowUps(ctx.db, run, place, personId) : []).filter(
           (p) => !id || p.id === id,
         );
         // One of its returns in another conversation, for the same person: done or moot here, it ends there too.
@@ -487,7 +515,7 @@ export async function wakeFollowUp(deps: { db: Database; pubsub?: PubSub }, orgI
       .select()
       .from(agentRuns)
       .where(and(eq(agentRuns.orgId, orgId), eq(agentRuns.id, refs.runId ?? "")));
-    let here = run ? await stillHere(tx, run) : false;
+    let here = run ? await stillHere(tx, run, line.channelId) : false;
     // Work nobody asked for that asked the person something they haven't answered waits for their answer, not the
     // clock (ADR 0131 §1): the line stays pending and looks again later; a day past its time it is canceled. What a
     // person asked for comes back at its time.
@@ -510,11 +538,18 @@ export async function wakeFollowUp(deps: { db: Database; pubsub?: PubSub }, orgI
     }
     const settled = await settle(tx, line, here ? "done" : "canceled");
     if (!settled || !run || !here) return settled ? { line: settled, delivered: null } : null;
-    const delivered = await deliverNoticeToRun(tx, run, {
-      kind: "follow_up",
-      text: str((line.meta.notice as { text?: unknown }).text) || line.body,
-      refs: { runId: run.id, followUpId: line.id, at: refs.at ?? "", about: refs.about ?? "", wake: "1" },
-    });
+    // Set where the person reads, away from its run's own conversation (a hand-off's): an ended run wakes there.
+    const home = line.channelId === run.channelId ? undefined : { channelId: line.channelId, threadId: line.threadId };
+    const delivered = await deliverNoticeToRun(
+      tx,
+      run,
+      {
+        kind: "follow_up",
+        text: str((line.meta.notice as { text?: unknown }).text) || line.body,
+        refs: { runId: run.id, followUpId: line.id, at: refs.at ?? "", about: refs.about ?? "", wake: "1" },
+      },
+      home ? { home } : {},
+    );
     return { line: settled, delivered };
   });
   if (!woke) return null;
@@ -525,19 +560,20 @@ export async function wakeFollowUp(deps: { db: Database; pubsub?: PubSub }, orgI
 }
 
 /**
- * At a follow-up's time the agent is still in its conversation and may answer the person behind the run that
- * set it, who can still post there: neither changed since (a removal doesn't cancel the line, its time does).
+ * At a follow-up's time the agent is still in the conversation its line waits in and may answer the person behind
+ * the run that set it, who can still post there: neither changed since (a removal doesn't cancel the line, its time
+ * does).
  */
-async function stillHere(tx: Executor, run: AgentRun) {
+async function stillHere(tx: Executor, run: AgentRun, channelId: string) {
   const personId = (await runAuthority(tx, run)).personId;
   const agents = await eligibleChannelAgents(
     tx,
     run.orgId,
-    run.channelId,
+    channelId,
     [run.agentId],
     personId ? { requesterUserId: personId } : {},
   );
-  return agents.length > 0 && (!personId || (await personCanPost(tx, run.orgId, personId, run.channelId)));
+  return agents.length > 0 && (!personId || (await personCanPost(tx, run.orgId, personId, channelId)));
 }
 
 /**
