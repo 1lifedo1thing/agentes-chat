@@ -29,8 +29,8 @@
  * with no scroll anchoring (Safari, the desktop app on macOS): no row may change height as it comes into view.
  * Then the list rests at its very top, and a little below it, while each older page lands (`REST`): what is on screen
  * must stay. The scroll leaves that case to chance, a page landing at the top only when the runner is slow.
- * Last, a long message is typed in its composer (`typing`): the list pinned to its end keeps its end in view, and off its
- * end keeps what is on screen, while the box grows and loses text.
+ * Last, a long message is typed in its composer, then in a DM's and a thread's (`typing`): the list pinned to its end
+ * keeps its end in view, and off its end keeps what is on screen, while the box grows and loses text.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -769,20 +769,14 @@ function restFaults(score: RestScore) {
 }
 
 /**
- * A long message written in the long channel's composer. Pinned to its end, the end stays in view while the box grows a
- * line at a time and while keys take text away (measured again from "auto"). Wheeled up off the end, the first row on
- * screen keeps its place while the box grows and loses text again. Returns what went wrong; the draft is cleared after.
+ * A long message written in a composer of each kind of conversation: the long channel, a DM, and a thread in its panel
+ * over its channel (the page itself where the screen has no room for a panel). Pinned to its end, the end stays in view
+ * while the box grows a line at a time and while keys take text away (measured again from "auto"). In the long channel,
+ * wheeled up off the end, the first row on screen keeps its place while the box grows and loses text again. Returns
+ * what went wrong; each draft is cleared after.
  */
 async function typing(tab: Tab, app: string, ids: Awaited<ReturnType<typeof seed>>) {
-  await tab.navigate(`${app}/org/${ids.orgId}/c/${ids.longChannelId}`);
-  await tab.settle();
-  const list = "document.querySelector('.channel__messages')";
-  const box = "document.querySelector('.ac-composer textarea')";
   const frames = () => tab.run("new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))");
-  const clear = () =>
-    tab.run(
-      `(() => { const b = ${box}; Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(b, ''); b.dispatchEvent(new Event('input', { bubbles: true })); })()`,
-    );
   /** Each key in turn, two frames after it: the largest of what `read` says. */
   const worstOf = async (keys: (() => Promise<unknown>)[], read: () => Promise<number>) => {
     let worst = 0;
@@ -799,33 +793,64 @@ async function typing(tab: Tab, app: string, ids: Awaited<ReturnType<typeof seed
       () => tab.press("Enter", true),
     ]).flat();
   const backspaces = (n: number) => Array.from({ length: n }, () => () => tab.press("Backspace"));
-  if (
-    !(await tab.run<boolean>(
-      `(() => { const b = ${box}; b?.focus(); return Boolean(b) && document.activeElement === b; })()`,
-    ))
-  )
-    throw new Error("typing: no composer to type in");
+  const kinds = [
+    { name: "the channel", open: () => tab.navigate(`${app}/org/${ids.orgId}/c/${ids.longChannelId}`) },
+    { name: "the DM", open: () => tab.navigate(`${app}/org/${ids.orgId}/dm/agent/${ids.ninaId}`) },
+    {
+      name: "the thread",
+      open: async () => {
+        await tab.navigate(`${app}/org/${ids.orgId}/c/${ids.channelId}`);
+        await tab.settle();
+        if (!(await tab.run<boolean>("window.__shift.click('.thread-line')")))
+          throw new Error("typing: no thread line to click");
+      },
+    },
+  ];
   const faults: string[] = [];
-  const offEnd = await worstOf([...lines(14), ...backspaces(4)], () =>
-    tab.run<number>(`(() => { const l = ${list}; return l.scrollHeight - l.scrollTop - l.clientHeight; })()`),
-  );
-  if (offEnd > 1)
-    faults.push(`pinned to its end, the end went ${Math.round(offEnd)} px out of view while the box grew or lost text`);
-  await clear();
-  await frames();
-  // Off the end, as a person's wheel takes it there.
-  await tab.run(
-    `(() => { const l = ${list}; l.dispatchEvent(new WheelEvent('wheel', { deltaY: -150, bubbles: true })); l.scrollTop -= 150; })()`,
-  );
-  await frames();
-  const top = `(() => { const l = ${list}; const edge = l.getBoundingClientRect().top; window.__typed ??= [...l.children].find((r) => r.getBoundingClientRect().bottom > edge + 1); return window.__typed.getBoundingClientRect().top; })()`;
-  const before = await tab.run<number>(top);
-  const moved = await worstOf([...lines(3), ...backspaces(3)], async () =>
-    Math.abs((await tab.run<number>(top)) - before),
-  );
-  if (moved > 1)
-    faults.push(`off its end, rows on screen moved ${Math.round(moved)} px while the box grew or lost text`);
-  await clear();
+  for (const kind of kinds) {
+    await kind.open();
+    await tab.settle();
+    const scope = (await tab.run<boolean>("Boolean(document.querySelector('.thread-panel .ac-composer textarea'))"))
+      ? ".thread-panel "
+      : "";
+    const list = `document.querySelector('${scope}.channel__messages')`;
+    const box = `document.querySelector('${scope}.ac-composer textarea')`;
+    const clear = () =>
+      tab.run(
+        `(() => { const b = ${box}; Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(b, ''); b.dispatchEvent(new Event('input', { bubbles: true })); })()`,
+      );
+    if (
+      !(await tab.run<boolean>(
+        `(() => { const b = ${box}; b?.focus(); return Boolean(b) && document.activeElement === b; })()`,
+      ))
+    )
+      throw new Error(`typing: no composer to type in, in ${kind.name}`);
+    const offEnd = await worstOf([...lines(14), ...backspaces(4)], () =>
+      tab.run<number>(`(() => { const l = ${list}; return l.scrollHeight - l.scrollTop - l.clientHeight; })()`),
+    );
+    if (offEnd > 1)
+      faults.push(
+        `in ${kind.name}, pinned to its end, the end went ${Math.round(offEnd)} px out of view while the box grew or lost text`,
+      );
+    await clear();
+    await frames();
+    if (kind !== kinds[0]) continue;
+    // Off the end, as a person's wheel takes it there.
+    await tab.run(
+      `(() => { const l = ${list}; l.dispatchEvent(new WheelEvent('wheel', { deltaY: -150, bubbles: true })); l.scrollTop -= 150; })()`,
+    );
+    await frames();
+    const top = `(() => { const l = ${list}; const edge = l.getBoundingClientRect().top; window.__typed ??= [...l.children].find((r) => r.getBoundingClientRect().bottom > edge + 1); return window.__typed.getBoundingClientRect().top; })()`;
+    const before = await tab.run<number>(top);
+    const moved = await worstOf([...lines(3), ...backspaces(3)], async () =>
+      Math.abs((await tab.run<number>(top)) - before),
+    );
+    if (moved > 1)
+      faults.push(
+        `in ${kind.name}, off its end, rows on screen moved ${Math.round(moved)} px while the box grew or lost text`,
+      );
+    await clear();
+  }
   await tab.take();
   return faults;
 }
