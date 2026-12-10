@@ -71,6 +71,8 @@ export function PreviewOnboardingStart() {
     { name: "ask-more", ms: 3500, run: () => sheet.push(<MoreAisView onAi={() => {}} />) },
     { name: "ask-closed", ms: 1500, quiet: true, run: () => sheet.close() },
     { name: "agent", ms: 3500, run: () => router.push(`${base}/agent` as never) },
+    // Back on the work, then "Other": the form is the agent step of its own pick, never the same screen's.
+    { name: "agent-back", ms: 1500, quiet: true, run: () => router.back() },
     { name: "agent-custom", ms: 3500, run: () => router.push(`${base}/agent?custom=1` as never) },
     { name: "plan", ms: 3500, run: () => router.push(`${base}/plan` as never) },
     { name: "done", ms: 0 },

@@ -1,11 +1,14 @@
 import type { ConnectorDef, WorkspaceMode } from "@agenteschat/client";
 import { FIRST_AREAS, type FirstArea } from "@agenteschat/client/lib/first-areas";
-import type { ReactNode } from "react";
+import { Canvas, ClipOp, createPicture, PaintStyle, Picture, Skia } from "@shopify/react-native-skia";
+import { type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Image, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Image, PixelRatio, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { agentFrame } from "@/agent/AgentAvatar";
 import type { AgentLookInput } from "@/agent/looks";
 import { PixelOrbit } from "@/agent/PixelOrbit";
-import type { AgentMode } from "@/agent/poses";
+import { type AgentMode, STILL_T, seedOf } from "@/agent/poses";
+import { replay } from "@/agent/skia-ctx";
 import type { PhotoSource } from "@/lib/photo";
 import { NIGHT_GROUND, NightSky, Sky } from "@/sky/Sky";
 import {
@@ -344,6 +347,8 @@ const APP_AGENT: AgentLookInput = { color: "sky", eyes: "round", id: "agentes" }
 const WALL_FACE = 36;
 const WALL_GAP = 12;
 const WALL_ROWS = 4;
+/** The wall's first row, under the band's top. */
+const WALL_TOP = 8;
 const WALL_LOOKS: readonly AgentLookInput[] = [
   { color: "sky", eyes: "round", accessory: "cap" },
   { color: "rose", eyes: "happy", accessory: "flower" },
@@ -358,7 +363,6 @@ const WALL_LOOKS: readonly AgentLookInput[] = [
 function wallRows(width: number) {
   const columns = Math.ceil(width / (WALL_FACE + WALL_GAP)) + 1;
   return Array.from({ length: WALL_ROWS }, (_, row) => ({
-    id: `wall-${row}`,
     shifted: row % 2 === 1,
     faces: Array.from({ length: columns }, (_, col) => ({
       id: `wall-${row}-${col}`,
@@ -369,22 +373,70 @@ function wallRows(width: number) {
 const FALLBACK_LOOK: AgentLookInput = { color: "sky", eyes: "round" };
 
 /**
+ * The whole wall as one picture: each face's still frame in its tile (its sky, the tile's corner, the hairline around
+ * it, as a framed `AgentAvatar` draws one), where its row puts it. One canvas for every face: a canvas each was forty
+ * GPU surfaces on Android, and a push onto this step stalled behind them.
+ */
+function wallPicture(width: number, height: number, dark: boolean, line: string) {
+  const step = WALL_FACE + WALL_GAP;
+  const corner = WALL_FACE * 0.3;
+  const px = PixelRatio.get();
+  const edge = Skia.Paint();
+  edge.setStyle(PaintStyle.Stroke);
+  edge.setStrokeWidth(StyleSheet.hairlineWidth);
+  edge.setColor(Skia.Color(line));
+  edge.setAntiAlias(true);
+  return createPicture(
+    (canvas) => {
+      wallRows(width).forEach((row, r) => {
+        row.faces.forEach((face, c) => {
+          const x = c * step - (row.shifted ? step / 2 : 0);
+          const y = WALL_TOP + r * step;
+          const tile = Skia.RRectXY(Skia.XYWHRect(x, y, WALL_FACE, WALL_FACE), corner, corner);
+          canvas.save();
+          canvas.clipRRect(tile, ClipOp.Intersect, true);
+          canvas.translate(x, y);
+          const frame = agentFrame(
+            face.look,
+            WALL_FACE,
+            "idle",
+            STILL_T,
+            seedOf(face.id),
+            true,
+            { dark },
+            undefined,
+            dark,
+            {
+              px,
+            },
+          );
+          replay(canvas, frame);
+          canvas.restore();
+          canvas.drawRRect(tile, edge);
+        });
+      });
+    },
+    { width, height },
+  );
+}
+
+/**
  * The band of the agent's step: the agent's own sky with a wall of faint faces behind it, as the web's `Meet` (its
  * portrait), still frames (nothing moves behind the one agent that lives).
  */
 export function MeetScene({ color }: { color: AgentLookInput["color"] }) {
   const { width } = useWindowDimensions();
+  const { scheme, colors } = useTheme();
+  const dark = scheme === "dark";
+  const height = WALL_TOP + WALL_ROWS * (WALL_FACE + WALL_GAP);
+  const wall = useMemo(() => wallPicture(width, height, dark, colors.line), [width, height, dark, colors.line]);
   return (
     <View style={StyleSheet.absoluteFill}>
       <Sky color={color} depth={0.9} fade={0.7} style={StyleSheet.absoluteFill} />
       <View style={styles.wall}>
-        {wallRows(width).map((row) => (
-          <View key={row.id} style={[styles.wallRow, row.shifted && styles.wallShift]}>
-            {row.faces.map((f) => (
-              <AgentAvatar key={f.id} agent={{ ...f.look, id: f.id }} size={WALL_FACE} framed live={false} />
-            ))}
-          </View>
-        ))}
+        <Canvas style={{ width, height }}>
+          <Picture picture={wall} />
+        </Canvas>
       </View>
     </View>
   );
@@ -603,12 +655,8 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     opacity: 0.22,
-    gap: WALL_GAP,
-    paddingTop: 8,
     overflow: "hidden",
   },
-  wallRow: { flexDirection: "row", gap: WALL_GAP },
-  wallShift: { marginLeft: -(WALL_FACE + WALL_GAP) / 2 },
   night: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12 },
   bandMark: {
     width: BAND_MARK,

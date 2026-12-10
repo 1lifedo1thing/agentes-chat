@@ -43,28 +43,34 @@ export function noteError(error: unknown) {
   }
 }
 
-/** Frames in a row, each this soon after the one before, that count as a JS thread with nothing left to draw. */
-const QUIET = { frames: 8, gapMs: 50 } as const;
+/**
+ * A JS thread with nothing left to draw: `windowMs` with no frame later than `stallMs` after the one before. Idle on
+ * the CI's emulator it still draws a frame every 30 to 70 ms; a screen being built stalls it for a second or more.
+ */
+const QUIET = { windowMs: 700, stallMs: 200 } as const;
+/** Then a moment for what draws off the JS thread (Skia's first frames on a cold emulator) before the step is said. */
+const SETTLE_MS = 800;
 /** Past this a step is said anyway: a screen that never goes quiet still gets its picture. */
 const QUIET_MAX_MS = 8000;
 
-/**
- * Calls `done` once the JS thread runs `QUIET.frames` frames in a row, each within `QUIET.gapMs` of the one before:
- * what a step changed is drawn, not still waiting behind other work. Returns a stop.
- */
+/** Calls `done` once the JS thread has gone quiet (`QUIET`) and what draws off it has had `SETTLE_MS`. Returns a stop. */
 function whenQuiet(done: () => void): () => void {
   const start = Date.now();
+  let since = 0;
   let last = 0;
-  let calm = 0;
   let frame = 0;
+  let settle: ReturnType<typeof setTimeout> | undefined;
   const tick = (now: number) => {
-    calm = last && now - last < QUIET.gapMs ? calm + 1 : 0;
+    if (!since || now - last > QUIET.stallMs) since = now;
     last = now;
-    if (calm >= QUIET.frames || Date.now() - start > QUIET_MAX_MS) done();
+    if (now - since >= QUIET.windowMs || Date.now() - start > QUIET_MAX_MS) settle = setTimeout(done, SETTLE_MS);
     else frame = requestAnimationFrame(tick);
   };
   frame = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(frame);
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(settle);
+  };
 }
 
 /**
