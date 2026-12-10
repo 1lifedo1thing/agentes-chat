@@ -208,7 +208,7 @@ export const Sections: Story = {
   args: {
     size: "lg",
     title: "Settings",
-    description: undefined,
+    description: null,
     children: (
       <DialogSections
         label="Settings"
