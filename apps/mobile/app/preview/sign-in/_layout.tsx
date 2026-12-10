@@ -1,38 +1,26 @@
-import { type NativeStackNavigationOptions, Stack } from "expo-router";
-import { useMemo } from "react";
+import { Sheet } from "@lodev09/react-native-true-sheet/navigation/expo-router";
 import { PERF_BENCH } from "@/lib/perf-bench";
-import { coverBarOptions, LandOn, usePushedOptions, useSideInsets } from "@/ui/navigation";
-import { useTheme } from "@/ui/theme";
+import { LandOn } from "@/ui/navigation";
+import { useRouteSheetOptions } from "@/ui/Sheet";
+
+/** A link straight to the sheet still has the first screen under it, as in `(auth)`. */
+export const unstable_settings = { anchor: "(pages)" };
 
 /**
- * Measuring builds only: the sign-in's first screen and its e-mail step, the app's own screens with the sign-in pages'
- * options (clear over the sky, the system's back), walked by a script (`agenteschat://preview/sign-in`: android.yml's
- * `screens`). A store build has none of this.
+ * Measuring builds only: the sign-in as `(auth)` lays it out, its pages (`(pages)`) and "Where is your workspace?" as
+ * a route sheet over them, walked by a script (`agenteschat://preview/sign-in`: android.yml's `screens`). A store build
+ * has none of this: the route leaves for the app's start.
  */
-export default function PreviewSignInStack() {
-  return PERF_BENCH ? <Pages /> : <LandOn href="/" />;
+export default function PreviewSignIn() {
+  return PERF_BENCH ? <Sheets /> : <LandOn href="/" />;
 }
 
-function Pages() {
-  const { colors } = useTheme();
-  const pushed = usePushedOptions();
-  const side = useSideInsets();
-  const page = useMemo(
-    (): NativeStackNavigationOptions => ({
-      ...pushed,
-      ...coverBarOptions,
-      contentStyle: { backgroundColor: colors.bg, ...side },
-    }),
-    [pushed, colors.bg, side],
-  );
-  // The first screen is the app's start signed out: no back.
-  const first = useMemo(
-    (): NativeStackNavigationOptions => ({ ...page, gestureEnabled: false, headerBackVisible: false }),
-    [page],
-  );
+function Sheets() {
+  const sheet = useRouteSheetOptions();
   return (
-    <Stack screenOptions={page}>
-      <Stack.Screen name="index" options={first} />
-    </Stack>
+    <Sheet>
+      <Sheet.Screen name="(pages)" />
+      <Sheet.Screen name="where" options={sheet(["auto"])} />
+    </Sheet>
   );
 }

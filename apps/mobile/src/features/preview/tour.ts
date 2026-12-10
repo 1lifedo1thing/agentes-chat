@@ -43,12 +43,36 @@ export function noteError(error: unknown) {
   }
 }
 
+/** Frames in a row, each this soon after the one before, that count as a JS thread with nothing left to draw. */
+const QUIET = { frames: 8, gapMs: 50 } as const;
+/** Past this a step is said anyway: a screen that never goes quiet still gets its picture. */
+const QUIET_MAX_MS = 8000;
+
+/**
+ * Calls `done` once the JS thread runs `QUIET.frames` frames in a row, each within `QUIET.gapMs` of the one before:
+ * what a step changed is drawn, not still waiting behind other work. Returns a stop.
+ */
+function whenQuiet(done: () => void): () => void {
+  const start = Date.now();
+  let last = 0;
+  let calm = 0;
+  let frame = 0;
+  const tick = (now: number) => {
+    calm = last && now - last < QUIET.gapMs ? calm + 1 : 0;
+    last = now;
+    if (calm >= QUIET.frames || Date.now() - start > QUIET_MAX_MS) done();
+    else frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(frame);
+}
+
 /**
  * Measuring builds only: walks `steps` once the launch splash has left (`useLaunched`), saying each in the device log
- * once done (`[perf] previewStep "<name>"`): the script that takes the pictures waits for it, lets the screen settle and
- * takes one. `from` is the wait before the first step, and each next one waits its `ms` from the one before as it
- * actually ran: on a cold emulator the JS thread stalled for seconds, and steps timed from the screen's mount came all
- * at once, each picture a step behind. Returns the step in view, for the note on the screen.
+ * once done and drawn (`[perf] previewStep "<name>"`, after `whenQuiet`): the script that takes the pictures waits for
+ * it, lets the screen settle and takes one. `from` is the wait before the first step, and each next one waits its `ms`
+ * from the one before as it was said: on a cold emulator the JS thread stalled for seconds, and steps timed from the
+ * screen's mount came all at once, each picture a step behind. Returns the step in view, for the note on the screen.
  */
 export function useTour(steps: readonly TourStep[], from = 1800): string {
   const [step, setStep] = useState("start");
@@ -57,18 +81,24 @@ export function useTour(steps: readonly TourStep[], from = 1800): string {
   useEffect(() => {
     if (!launched) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopQuiet: (() => void) | undefined;
     const walk = (at: number, wait: number) => {
       const next = steps[at];
       if (!next) return;
       timer = setTimeout(() => {
         next.run?.();
         setStep(next.name);
-        if (!next.quiet) noteStep(next.name);
-        walk(at + 1, next.ms);
+        stopQuiet = whenQuiet(() => {
+          if (!next.quiet) noteStep(next.name);
+          walk(at + 1, next.ms);
+        });
       }, wait);
     };
     walk(0, from);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      stopQuiet?.();
+    };
   }, [launched]);
   return step;
 }

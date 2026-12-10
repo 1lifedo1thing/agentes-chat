@@ -59,6 +59,11 @@ const BUTTON_GLYPH = ANDROID ? 24 : 18;
 /** The ⋮ at a row's end: 20 on iOS, a Material list's 24dp trailing icon on Android. */
 const MORE_GLYPH = ANDROID ? 24 : 20;
 /**
+ * Android: a row's `below` taller than two lines of its small text counts as two lines, so the row is tall and its lead
+ * stands on the label's line (a numbered step with its guide under it), never on the middle of the whole block.
+ */
+const BELOW_ONE_LINE_MAX = 40;
+/**
  * A list's corner, the current iOS grouped lists' (26, continuous): rounder than before (14), so a list reads as the
  * system's own.
  */
@@ -697,6 +702,7 @@ function Row({
   const hasUnder = Boolean(summary || sub || below || belowText);
   // How many lines the label and the small line took as laid out: one each until their text says otherwise.
   const [laid, setLaid] = useState({ label: 1, sub: 1 });
+  const [belowLines, setBelowLines] = useState(1);
   const linesOf = (part: "label" | "sub") => (e: TextLayoutEvent) => {
     const n = Math.max(1, e.nativeEvent.lines.length);
     setLaid((was) => (was[part] === n ? was : { ...was, [part]: n }));
@@ -710,7 +716,7 @@ function Row({
     !flat &&
     (ANDROID
       ? Boolean(tree) ||
-        laid.label + (summary ? 1 : 0) + (sub ? laid.sub : 0) + (below ? 1 : 0) + (belowText ? 1 : 0) > 2
+        laid.label + (summary ? 1 : 0) + (sub ? laid.sub : 0) + (below ? belowLines : 0) + (belowText ? 1 : 0) > 2
       : Boolean(below) || Boolean(belowText) || ((labelLines !== 1 || subLines !== 1) && wraps));
   // iOS, two lines (a label and its small line, or a label that wraps once): the lead and what ends the row stand on
   // the label's first line too, never on the words' middle, where the tile sat across both lines; the row keeps a
@@ -854,7 +860,18 @@ function Row({
           {sub}
         </Text>
       ) : null}
-      {below}
+      {below && ANDROID ? (
+        <View
+          onLayout={(e) => {
+            const n = e.nativeEvent.layout.height > BELOW_ONE_LINE_MAX ? 2 : 1;
+            setBelowLines((was) => (was === n ? was : n));
+          }}
+        >
+          {below}
+        </View>
+      ) : (
+        below
+      )}
       {belowText ? (
         <Text variant={small.variant} tone={small.tone} numberOfLines={2}>
           {belowText}
