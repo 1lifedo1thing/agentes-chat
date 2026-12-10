@@ -18008,7 +18008,8 @@
       "waiting": "Die Internetverbindung der Agenten wird wiederhergestellt. Ihre Verbindungen warten, bis sie zurück ist.",
       "via": "Agenten nutzen die Internetverbindung von {{name}}",
       "viaHint": "Websites sehen den Standort dieses Computers. Wer ihn verbunden hat, kann das auf seiner Seite ausschalten.",
-      "offline": "Agenten haben kein Internet: {{name}} ist offline"
+      "offline": "Agenten haben kein Internet: {{name}} ist offline",
+      "stalled": "Agenten haben kein Internet: {{name}} gibt seine Verbindung nicht weiter"
     },
     "maintenance": {
       "short": {
@@ -21101,6 +21102,7 @@
       "brain_unavailable_plan_owner": "{{brain}} würde mit einem Abo denken, das nicht meinem Besitzer gehört, deshalb nutze ich es nicht. Verbinde das Konto meines Besitzers auf meiner Seite.",
       "brain_unavailable_shared_login": "Mein Computer kann Claudes Anmeldung für alle Agenten gerade nicht nutzen. Ich antworte, sobald es geht. Wenn es weiter fehlschlägt, verbinde Claude in KI-Konten neu.",
       "brain_unavailable_lent_offline": "Ich habe gerade kein Internet: {{computer}} ist offline, und die Agenten dieses Workspace nutzen nur sein Internet. Ich antworte, sobald er zurück ist oder sobald „Nur das Internet dieses Computers nutzen“ auf seiner Seite aus ist.",
+      "brain_unavailable_lent_stalled": "Ich habe gerade kein Internet: {{computer}} ist online, gibt seine Verbindung aber nicht weiter, und die Agenten dieses Workspace nutzen nur sein Internet. Ich antworte, sobald er sie wieder weitergibt oder sobald „Nur das Internet dieses Computers nutzen“ auf seiner Seite aus ist.",
       "provider_unavailable": "Mein KI-Anbieter antwortet gerade nicht. Ich antworte, sobald er wieder da ist.",
       "provider_wait_rate_limit": "{{provider}} begrenzt gerade die Anfragen dieses Schlüssels. Ich antworte, sobald es wieder geht.",
       "provider_wait_down": "{{provider}} ist gerade ausgefallen oder überlastet. Ich antworte, sobald es wieder da ist.",

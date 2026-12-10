@@ -18519,7 +18519,8 @@
       "waiting": "Reconectando la conexión a internet de los agentes. Sus conexiones esperan hasta que vuelva.",
       "via": "Los agentes usan el internet de {{name}}",
       "viaHint": "Los sitios ven la ubicación de esa computadora. Quien la conectó puede desactivarlo en su página.",
-      "offline": "Los agentes no tienen internet: {{name}} está sin conexión"
+      "offline": "Los agentes no tienen internet: {{name}} está sin conexión",
+      "stalled": "Los agentes no tienen internet: {{name}} no está compartiendo su conexión"
     },
     "maintenance": {
       "short": {
@@ -21663,6 +21664,7 @@
       "brain_unavailable_plan_owner": "{{brain}} pensaría con un plan que no es de mi dueño, así que no lo uso. Conecta la cuenta de mi dueño en mi página.",
       "brain_unavailable_shared_login": "Mi computadora no puede usar el inicio de sesión de Claude para todos los agentes ahora. Responderé en cuanto pueda. Si sigue fallando, vuelve a conectar Claude en Cuentas de IA.",
       "brain_unavailable_lent_offline": "Ahora no tengo internet: {{computer}} está sin conexión y los agentes de este workspace usan solo su internet. Responderé cuando vuelva, o cuando “Usar solo el internet de esta computadora” esté desactivado en su página.",
+      "brain_unavailable_lent_stalled": "Ahora no tengo internet: {{computer}} está conectada, pero no está compartiendo su conexión, y los agentes de este workspace usan solo su internet. Responderé cuando vuelva a compartirla, o cuando “Usar solo el internet de esta computadora” esté desactivado en su página.",
       "provider_unavailable": "Mi proveedor de IA no responde ahora. Responderé en cuanto vuelva.",
       "provider_wait_rate_limit": "{{provider}} está limitando las solicitudes de esta clave ahora. Responderé en cuanto lo permita.",
       "provider_wait_down": "{{provider}} está caído o sobrecargado ahora. Responderé en cuanto vuelva.",

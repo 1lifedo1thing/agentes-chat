@@ -27,7 +27,8 @@ const { agentRuns, agentWorks, messages, routineRuns } = schema;
  *   routine's report or work woke keeps within that routine's `brief`: see `run-policy.ts`); what
  *   needs a person's request (their channels, their reminders) is refused, and its approvals and pauses
  *   go to the agent's owner (or whoever holds its owner role, ADR 0085, addendum of 2026-11-21). A person writing
- *   into such a run (`steeredBy`) puts that person behind it from then on.
+ *   into such a run (`steeredBy`) puts that person behind it from then on, unless outside text started it (an app's
+ *   message, a plain webhook's calls).
  *
  * Message metadata alone never proves a person: only authorship and server-set links (a message's run, a
  * notice's run, the run on a task's or a folder request's line) are followed, within the workspace.
@@ -400,12 +401,17 @@ export async function runAuthority(db: Executor, run: AuthorityRun): Promise<Run
   }
   const root = await messageRoot(db, run.orgId, run.triggerMessageId);
   if (root.kind === "person") return root;
-  // A person writing into it never puts them behind what an app's outside text started (`steeredBy`).
   if (root.kind === "app") return { kind: "unattended", personId: null, reason: "app", appId: root.appId };
+  const unsteered: RunAuthority =
+    root.kind === "agent"
+      ? { kind: "unattended", personId: null, reason: "agent" }
+      : { kind: "unattended", personId: null, reason: root.kind, brief: await feedingBrief(db, run.orgId, root) };
+  // A person writing into it never puts them behind what outside text started (`steeredBy`): an app's message, or a
+  // plain webhook's calls (`fedByWebhook`), which anyone holding the address writes. A support conversation can't
+  // borrow the authority of a teammate who wrote a line into it.
+  if (fedByWebhook(unsteered)) return unsteered;
   const steeredBy = steeredByOf(run.transcript ?? run.state);
-  if (steeredBy) return steeredAuthority(db, run, steeredBy, run.transcript ?? run.state);
-  if (root.kind === "agent") return { kind: "unattended", personId: null, reason: "agent" };
-  return { kind: "unattended", personId: null, reason: root.kind, brief: await feedingBrief(db, run.orgId, root) };
+  return steeredBy ? steeredAuthority(db, run, steeredBy, run.transcript ?? run.state) : unsteered;
 }
 
 /** The brief of the routine a chain roots in (its own, or the one whose run handed off the report); null when gone. */
@@ -435,7 +441,7 @@ export async function feedingBrief(
  * Whether what a routine read feeds this run: a routine's own run, or a run nobody is behind that its report or its
  * work woke. Such text may come from outside (inbound mail, a webhook, the web) through the routine, so the run
  * never sends a credential, its writes to connected apps and its mail sends always ask a person (ADR 0038, 0053 §3),
- * except the routine's own actions on its own run and on the runs its report or what came back from a teammate woke
+ * except the routine's own actions on its own run and on the runs its report or the job's own work coming back woke
  * (`onOwnJob`).
  * A run an integration app's message woke (reason `app`, ADR 0251) is fed the same way: by someone outside.
  */
@@ -471,7 +477,7 @@ export async function runAuthorityById(db: Executor, orgId: string, runId: strin
     .where(and(eq(agentRuns.orgId, orgId), eq(agentRuns.id, runId)));
   if (!run) return { kind: "unattended", personId: null, reason: "agent" };
   const authority = await runAuthority(db, run);
-  if (authority.kind !== "unattended" || authority.reason === "app") return authority;
+  if (authority.kind !== "unattended" || authority.reason === "app" || fedByWebhook(authority)) return authority;
   // `steeredBy` (read off the run's state copy) only for a run no person is behind yet.
   const [steered] = await db
     .select({ transcript: transcriptKeys("steeredBy") })

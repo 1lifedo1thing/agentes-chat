@@ -44174,6 +44174,9 @@
   "machines.egress.offline": {
     "value": "Agents have no internet: {{name}} is offline"
   },
+  "machines.egress.stalled": {
+    "value": "Agents have no internet: {{name}} isn't passing its connection on"
+  },
   "machines.maintenance.short.moving": {
     "value": "Moving servers"
   },
@@ -52031,6 +52034,9 @@
   },
   "chat.body.brain_unavailable_lent_offline": {
     "value": "I have no internet right now: {{computer}} is offline, and this workspace's agents use only its internet. I'll answer when it's back, or once “Use only this computer's internet” is off on its page."
+  },
+  "chat.body.brain_unavailable_lent_stalled": {
+    "value": "I have no internet right now: {{computer}} is online but isn't passing its connection on, and this workspace's agents use only its internet. I'll answer once it does again, or once “Use only this computer's internet” is off on its page."
   },
   "chat.body.provider_unavailable": {
     "value": "My AI provider isn't answering right now. I'll answer as soon as it's back."

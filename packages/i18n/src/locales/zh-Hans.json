@@ -17426,7 +17426,8 @@
       "waiting": "正在重新连接智能体的网络。网络恢复前，它们的连接会等待。",
       "via": "智能体正在使用 {{name}} 的网络",
       "viaHint": "网站会看到那台电脑的位置。连接它的人可以在它的页面上关闭。",
-      "offline": "智能体无法上网：{{name}} 已离线"
+      "offline": "智能体无法上网：{{name}} 已离线",
+      "stalled": "智能体无法上网：{{name}} 没有转发它的网络连接"
     },
     "maintenance": {
       "short": {
@@ -20473,6 +20474,7 @@
       "brain_unavailable_plan_owner": "{{brain}} 会使用不属于我主人的套餐来思考，所以我不使用它。请在我的页面上连接我主人的账号。",
       "brain_unavailable_shared_login": "我的电脑现在无法使用面向所有智能体的 Claude 登录。能用时我会回复。如果一直失败，请在 AI 账号中重新连接 Claude。",
       "brain_unavailable_lent_offline": "我现在无法上网：{{computer}} 已离线，而这个工作区的智能体只用它的网络。它恢复后，或在它的页面上关闭“只用这台电脑的网络”后，我会回复。",
+      "brain_unavailable_lent_stalled": "我现在无法上网：{{computer}} 在线，但没有转发它的网络连接，而这个工作区的智能体只用它的网络。它恢复转发后，或在它的页面上关闭“只用这台电脑的网络”后，我会回复。",
       "provider_unavailable": "我的 AI 服务商暂时没有响应。恢复后我会尽快回复。",
       "provider_wait_rate_limit": "{{provider}} 正在限制这个密钥的请求。一旦放开我会尽快回复。",
       "provider_wait_down": "{{provider}} 目前已中断或过载。恢复后我会尽快回复。",
