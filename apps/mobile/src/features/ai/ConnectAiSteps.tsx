@@ -630,8 +630,11 @@ function Home({
         <GroupedRow
           icon="sparkle"
           label={t("mobile.ai.planRow")}
-          sub={t("mobile.ai.planRowSub")}
-          faint={noPlan}
+          // Off here: why, in its own row, in place of what it does (a footer under the list said it apart), at the
+          // row's full width under the tile and the name, the two rows alike.
+          sub={noPlan ? dimmedWhy("claude") : t("mobile.ai.planRowSub")}
+          subLines={noPlan ? 0 : 1}
+          media={noPlan}
           chevron
           onPress={() => onView({ page: "plans" })}
         />
@@ -639,11 +642,11 @@ function Home({
           icon="key"
           label={t("mobile.ai.keyRow")}
           sub={t("mobile.ai.keyRowSub")}
+          media={noPlan}
           chevron
           onPress={() => onView({ page: "key" })}
         />
       </GroupedList>
-      {noPlan ? <GroupedFooter>{dimmedWhy("claude")}</GroupedFooter> : null}
       {noPlan ? dimmedOut("claude") : null}
     </View>
   );
