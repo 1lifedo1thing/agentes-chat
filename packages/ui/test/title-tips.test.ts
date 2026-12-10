@@ -275,15 +275,20 @@ describe("what carries a tip", () => {
   });
 
   test("a button's words cut short by its place are said whole; whole ones say nothing", async () => {
-    const cut = (scroll: number) => {
-      const button = page('<button><span class="ac-btn__label">Usar Conta compartilhada do time · Max</span></button>');
-      const label = button.firstElementChild as HTMLElement;
+    const cut = (scroll: number, words = "ac-btn__label") => {
+      const button = page(
+        `<button>${ICON}<span class="${words}">Usar Conta compartilhada do time · Max</span></button>`,
+      );
+      const label = button.lastElementChild as HTMLElement;
       Object.defineProperty(label, "scrollWidth", { configurable: true, value: scroll });
       Object.defineProperty(label, "clientWidth", { configurable: true, value: 120 });
       return button;
     };
     expect(await shows(cut(240))).toBe("Usar Conta compartilhada do time · Max");
     expect(await shows(cut(120))).toBeNull();
+    // A filter's chip ("Responsável: …") too.
+    expect(await shows(cut(240, "ac-filter__text"))).toBe("Usar Conta compartilhada do time · Max");
+    expect(await shows(cut(120, "ac-filter__text"))).toBeNull();
   });
 
   test("a label's tip inside a titled row: the row's title stays closed in the browser meanwhile", async () => {

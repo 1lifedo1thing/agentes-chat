@@ -29,8 +29,8 @@ function said(el: Element): string | null {
   const title = el.getAttribute("title");
   // A field's `title` is also its validation bubble's hint (`pattern`): it stays where the browser reads it.
   if (title !== null) return el.hasAttribute("pattern") ? "" : title.trim() && title;
-  // A button's words cut short by its place (`.ac-btn__label` in a dialog's foot) are said whole.
-  const label = el.querySelector(":scope > .ac-btn__label");
+  // A button's words cut short by its place (`.ac-btn__label` in a dialog's foot, a filter's chip) are said whole.
+  const label = el.querySelector(":scope > :is(.ac-btn__label, .ac-filter__text)");
   if (label instanceof HTMLElement && label.scrollWidth > label.clientWidth) return label.textContent ?? "";
   if (
     !el.matches(ICON_ONLY) ||
