@@ -471,6 +471,40 @@ test("on the phone's sheet the pins and the threads open as sheets of their own,
   expect(document.querySelector(".thread-pop.ac-popover")).toBeNull();
 });
 
+test("the threads' sheet: each row's title and state on the kind tile's top line, what it holds under the title", async () => {
+  widthIs(COMPACT_QUERY);
+  const state = withRightHand(seedState());
+  const api = createFakeApi(state);
+  for (const [id, title] of [
+    ["th-short", "Deploy das 9h"],
+    ["th-long", "Revisar o contrato de fornecimento do escritório de Lisboa antes de sexta-feira"],
+  ])
+    await api.threads.create(ORG_ID, {
+      id,
+      channelId: ENG_ID,
+      firstMessageId: "m-1",
+      lastMessageId: "m-1",
+      title,
+    } as Parameters<typeof api.threads.create>[1]);
+  await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api });
+  await settle(6);
+  await act(async () => fireEvent.click(toggle()));
+  await settle(2);
+  await act(async () => fireEvent.click(within(sheet() as HTMLElement).getByRole("button", { name: /^Threads/ })));
+  await settle(3);
+  const rows = [
+    ...screen().getByRole("dialog", { name: "Threads em #eng" }).querySelectorAll<HTMLElement>(".thread-pop__row"),
+  ];
+  expect(rows).toHaveLength(2);
+  for (const r of rows) {
+    expect(r.classList.contains("ac-mediarow--beside")).toBe(true);
+    // The variant's first line: the title and its state chip, which keeps the line from rising (the chip's rule).
+    expect(r.querySelector(":scope > .ac-mediarow__head.ac-captop")).toBeTruthy();
+    expect(r.querySelector(":scope > .ac-mediarow__end.ac-captop > .ac-chip")).toBeTruthy();
+    expect(r.querySelector(":scope > .ac-mediarow__body")?.textContent).toMatch(/mensage/);
+  }
+});
+
 describe("Adicionar pessoa ou agente at the bottom", () => {
   test("the column's last row opens the channel details' add flow, alone", async () => {
     widthIs(DESKTOP_QUERY);

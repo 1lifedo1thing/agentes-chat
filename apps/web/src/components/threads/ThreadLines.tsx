@@ -460,10 +460,10 @@ export function ChannelThreadsButton({
                 <Icon name="thread" size={14} />
               </span>
             </span>
-            <span className="ac-mediarow__head thread-pop__name">
+            <span className="ac-mediarow__head thread-pop__name ac-captop">
               <b>{threadTitle(thread, dir.mentionName)}</b>
             </span>
-            <span className="ac-mediarow__end">
+            <span className="ac-mediarow__end ac-captop">
               <ThreadStatusChip thread={thread} face />
             </span>
             <small className="ac-mediarow__body thread-pop__sub">
