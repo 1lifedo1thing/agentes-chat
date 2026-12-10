@@ -861,6 +861,22 @@ async function workMade(api: ApiClient): Promise<Record<string, string | undefin
 
 const workWorld: World = { signedIn: true, state: work, prepare: workApi, made: workMade };
 
+/**
+ * The team's api, and a live document's content as the server sends it: the fake's carries its preview alone, where
+ * the server's (and the type) carries its words too, which the Drive's card reads.
+ */
+function liveApi(api: ApiClient) {
+  teamApi(api);
+  const get = api.artifacts.get.bind(api.artifacts);
+  api.artifacts.get = async (...args) => {
+    const file = await get(...args);
+    const content = file.content;
+    return content?.kind === "document" && typeof content.markdown !== "string"
+      ? { ...file, content: { ...content, markdown: "" } }
+      : file;
+  };
+}
+
 /** A live file of each kind in the team's Drive (the fake's live server answers their sockets), as Ada wrote them. */
 async function liveMade(api: ApiClient): Promise<Record<string, string | undefined>> {
   const live = fakeLiveOf.get(api);
@@ -947,7 +963,7 @@ export const WORLDS: Record<string, World> = {
   worst: { ...workWorld, state: worst },
   forms: { ...workWorld, forms: true },
   "signed-out-steps": { signedIn: false, forms: true },
-  live: { signedIn: true, state: team, prepare: teamApi, made: liveMade },
+  live: { signedIn: true, state: team, prepare: liveApi, made: liveMade },
   /** The team's, its own computer being prepared: installing, about three minutes left. */
   preparing: {
     signedIn: true,

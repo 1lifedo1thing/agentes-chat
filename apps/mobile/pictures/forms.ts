@@ -119,7 +119,7 @@ export function openForms() {
   setSignInFlow(SIGN_IN_FLOWS.social, {
     start: "in",
     email,
-    options: { account: true, password: false, providers: ["google"], canSignUp: false },
+    options: { account: true, password: false, providers: ["github"], canSignUp: false },
   });
   setSignInFlow(SIGN_IN_FLOWS.new, {
     start: "up",

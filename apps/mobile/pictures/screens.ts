@@ -613,13 +613,7 @@ const STEPS: Shot[] = [
     "(auth)/(pages)/sign-in/forgot.tsx",
     step("forgot", SIGN_IN_FLOWS.account),
   ),
-  S(
-    "Onboarding",
-    "Sign in",
-    "Google or GitHub",
-    "(auth)/(pages)/sign-in/social.tsx",
-    step("social", SIGN_IN_FLOWS.social),
-  ),
+  S("Onboarding", "Sign in", "GitHub only", "(auth)/(pages)/sign-in/social.tsx", step("social", SIGN_IN_FLOWS.social)),
   S(
     "Onboarding",
     "Sign in",
