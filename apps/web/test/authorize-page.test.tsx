@@ -200,6 +200,28 @@ describe("/autorizar: an AI app asks to act as this person (ADR 0119)", () => {
     expect(page().textContent).not.toContain("neste computador.");
   });
 
+  test("a program with a long name and no space in it, in German: the title cuts it, every line wraps it", async () => {
+    const long = "northwind_industries_holdings_internal_mcp_bridge_client_v2";
+    await open((apps) =>
+      apps.addConsent(REQ, {
+        displayKind: "loopback",
+        name: long,
+        host: null,
+        brand: null,
+        returnsTo: "127.0.0.1:53682",
+        reservedNameWarning: false,
+      }),
+    );
+    await pick(within(page()).getByRole("combobox", { name: "Idioma" }), "Deutsch");
+    await settle(6);
+    expect(title().textContent).toBe(`${long.slice(0, 40)}… möchte auf dein Konto zugreifen`);
+    expect(page().querySelector(".consent__note")?.firstElementChild?.textContent).toBe(
+      `Mach nur weiter, wenn du das gerade eben in ${long.slice(0, 40)}… gestartet hast.`,
+    );
+    const can = page().querySelector(".consent__list--can") as HTMLElement;
+    expect(can.textContent).toContain(`markiert mit „via ${long}“`);
+  });
+
   test("Cursor's own scheme: Cursor, its mark, and back to the app on this computer", async () => {
     await open((apps) =>
       apps.addConsent(REQ, {

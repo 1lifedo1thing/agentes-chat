@@ -223,6 +223,11 @@ html:not([data-pointer]) .apps-client:focus-visible {
   padding: 0;
   list-style: none;
 }
+/* A program's name with no break in it ("via northwind_mcp_bridge…") wraps inside the column. */
+.consent__list > li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .consent__list--can > li > .ac-icon {
   color: var(--ok);
 }
@@ -235,10 +240,8 @@ html:not([data-pointer]) .apps-client:focus-visible {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  text-wrap: pretty;
-}
-.consent__returns {
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 .consent__actions {
   display: flex;

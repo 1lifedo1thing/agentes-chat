@@ -427,9 +427,7 @@ function ConsentForm({
             </span>
             {/* Said once: Cursor's line under the title says where in words, and an address shown above isn't repeated. */}
             {client.displayKind !== "app_scheme" && client.returnsTo !== client.host && (
-              <span className="consent__returns">
-                {t("apps.consent.returnsTo", { place: visibleText(client.returnsTo) })}
-              </span>
+              <span>{t("apps.consent.returnsTo", { place: visibleText(client.returnsTo) })}</span>
             )}
           </div>
           <div className="consent__actions">
