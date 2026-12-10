@@ -95,7 +95,7 @@
   z-index: 1;
   max-width: 100%;
 }
-.tm-lead:hover :is(b, .ac-chip__text) {
+.tm-lead:hover :is(b, .tm-lead__words) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }

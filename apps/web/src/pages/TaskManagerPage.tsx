@@ -950,7 +950,7 @@ function AgentRow({
   const held = group.tasks.find((task) => taskState(task) === "waiting");
   const chip = (
     <Chip tone="waiting" lead={<WaitMark />}>
-      {t("taskManager.waiting", { count: group.waiting })}
+      <span className="tm-lead__words">{t("taskManager.waiting", { count: group.waiting })}</span>
     </Chip>
   );
   // One task waits on you: the count opens it, as its own wait does. Several: the row opens, with each one's.

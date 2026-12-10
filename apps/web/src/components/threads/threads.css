@@ -165,7 +165,7 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
 }
 /* What a row says hangs under its name, not under its face, in every list of the family (Threads, Fixadas, Retornos),
    a popover or a phone's sheet, as on the phone app. */
-.thread-pop__row > .ac-mediarow__body {
+.thread-pop__row > .thread-pop__sub {
   grid-column: 2 / -1;
 }
 .thread-pop__sub {
