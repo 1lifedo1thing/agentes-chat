@@ -6531,12 +6531,18 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 .ac-btn--ghost:disabled {
   background: transparent;
 }
-/* Off, a main action keeps its own face, faded: it still reads as the main one beside the gray plates, its words
-   3:1 on it in both themes. Busy keeps it whole (`.ac-btn--loading`). */
+/* Off, a main or a danger action keeps its own face, faded: it still reads as what it is beside the gray plates.
+   Busy keeps it whole (`.ac-btn--loading`). */
 .ac-btn--primary:disabled:not(.ac-btn--loading, .ac-btn--tint),
 .ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
   color: var(--bg);
   background: var(--b1-face) var(--b1-ground);
+  opacity: 0.5;
+}
+.ac-btn--danger:disabled:not(.ac-btn--ghost, .ac-btn--loading),
+.ac-btn--danger[aria-disabled="true"]:not(.ac-btn--ghost) {
+  color: var(--danger);
+  background: var(--danger-face) var(--danger-ground);
   opacity: 0.5;
 }
 /*
