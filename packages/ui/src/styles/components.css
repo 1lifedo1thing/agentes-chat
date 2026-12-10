@@ -9787,11 +9787,12 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
 .ac-media__chips {
   flex: none;
 }
-/* It clips its cells: their rings keep their room around them, its margin giving it back. */
+/* It clips its cells: their rings keep their room around them, its margin giving it back but at its foot, so a row it
+   cuts there stays cut where it was (the room at the foot is under the last row). */
 .ac-media__scroll {
   flex: 1 1 auto;
   min-height: 0;
-  margin: calc(-1 * var(--ring-room));
+  margin: calc(-1 * var(--ring-room)) calc(-1 * var(--ring-room)) 0;
   padding: var(--ring-room);
   overflow-y: auto;
   overscroll-behavior: contain;
