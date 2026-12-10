@@ -39,8 +39,8 @@ import { SheetHostProvider, useSheet } from "../shared/SheetHost";
 import { TextArea } from "../shared/TextArea";
 import { AgentFaces, DisconnectSheet, useConnectionItem, useConnectionUsers } from "./Access";
 import { BrandArt } from "./BrandArt";
-import { openWho, useConnectNow } from "./connect";
 import { ConnectorIcon } from "./ConnectorIcon";
+import { openWho, useConnectNow } from "./connect";
 import { GitHubAppGroup } from "./GitHubApp";
 import { GithubOrgs } from "./GithubOrgs";
 import { accountActions, headerNamesText, MCP_MARK, whoUsesValue } from "./logic";
@@ -305,7 +305,11 @@ function Connection({ id }: { id: string }) {
                 <GroupedRow
                   label={t("connectors.who")}
                   valueLeading={<AgentFaces agents={using} ground={c.raised} />}
-                  value={whoUsesValue(t, using.map((a) => a.name), total)}
+                  value={whoUsesValue(
+                    t,
+                    using.map((a) => a.name),
+                    total,
+                  )}
                   {...(acts.giveToAgents ? { chevron: true, onPress: () => openWho(item.id) } : {})}
                 />
                 <GroupedRow

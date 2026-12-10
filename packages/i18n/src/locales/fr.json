@@ -17215,7 +17215,7 @@
     "adjust": "Ajuster",
     "opening": "Ouverture de la page de {{name}}…",
     "routineStarted": "{{agent}} a déjà lancé la routine {{name}}.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_one": "{{names}} perd l’accès tout de suite. En reconnectant, il le retrouve.",
     "loses_many": "{{names}} perdent l’accès tout de suite. En reconnectant, tous le retrouvent.",
     "loses_other": "{{names}} perdent l’accès tout de suite. En reconnectant, tous le retrouvent.",

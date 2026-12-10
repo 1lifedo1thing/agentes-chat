@@ -5147,15 +5147,6 @@ html:not([data-pointer]) .settings__link:focus-visible {
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
-.cflow__lead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
-}
-.cflow__lead > .cflow__text {
-  flex: 1 1 260px;
-}
 /* A server by address's own instructions under its tools: the setting, then the text as agents read it, as written, in
    a well, folded as a long text on a page is (FoldedBody), "Ver mais" inside the well. Muted while agents don't get
    it. */

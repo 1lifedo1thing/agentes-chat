@@ -17426,7 +17426,7 @@ export const ptBR = {
     /** The connected toast's detail, when the app's routine started with it. */
     routineStarted: "{{agent}} já começou a rotina {{name}}.",
     /** The routine row's line: who runs it, and when. */
-    routineWhen: "{{agent}}, {{when}}",
+    routineWhen: "{{agent}} · {{when}}",
     loses_one: "{{names}} perde o acesso na hora. Conectando de novo, volta a usar.",
     loses_other: "{{names}} perdem o acesso na hora. Conectando de novo, todos voltam a usar.",
     /** More agents than the sentence names: `count` is how many more (always 2 or more). */

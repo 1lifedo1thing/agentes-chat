@@ -16020,7 +16020,7 @@
     "adjust": "調整",
     "opening": "{{name}}のページを開いています…",
     "routineStarted": "{{agent}}がルーティン「{{name}}」をもう始めました。",
-    "routineWhen": "{{agent}}、{{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_other": "{{names}}はすぐにアクセスできなくなります。もう一度接続すれば、また使えます。",
     "losesMore": "{{names}}とほか{{count}}件はすぐにアクセスできなくなります。もう一度接続すれば、また使えます。",
     "advanced": "詳細設定",

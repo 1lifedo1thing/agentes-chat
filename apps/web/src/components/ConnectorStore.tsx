@@ -12,10 +12,10 @@ import {
   usePlugins,
 } from "@agenteschat/client";
 import { connectedIds, connectedItems, personalAllowed } from "@agenteschat/client/lib/connected";
+import { connectChoices } from "@agenteschat/client/lib/connector-use";
 import { choiceOf } from "@agenteschat/client/lib/mail";
 import { ownerScopeOf } from "@agenteschat/client/lib/owner-split";
 import { can } from "@agenteschat/client/lib/permissions";
-import { connectChoices } from "@agenteschat/client/lib/connector-use";
 import { Icon, SearchField } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";

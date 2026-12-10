@@ -16014,7 +16014,7 @@
     "adjust": "조정",
     "opening": "{{name}} 페이지를 여는 중…",
     "routineStarted": "{{agent}}이(가) {{name}} 루틴을 이미 시작했어요.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_other": "{{names}}은(는) 바로 접근할 수 없게 돼요. 다시 연결하면 다시 사용할 수 있어요.",
     "losesMore": "{{names}} 외 {{count}}명은 바로 접근할 수 없게 돼요. 다시 연결하면 다시 사용할 수 있어요.",
     "advanced": "고급 설정",

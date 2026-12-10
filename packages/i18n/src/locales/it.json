@@ -17236,7 +17236,7 @@
     "adjust": "Regola",
     "opening": "Apertura della pagina di {{name}}…",
     "routineStarted": "{{agent}} ha già avviato la routine {{name}}.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_one": "{{names}} perde subito l’accesso. Ricollegando, torna a usarlo.",
     "loses_many": "{{names}} perdono subito l’accesso. Ricollegando, tornano tutti a usarlo.",
     "loses_other": "{{names}} perdono subito l’accesso. Ricollegando, tornano tutti a usarlo.",

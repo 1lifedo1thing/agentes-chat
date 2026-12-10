@@ -694,7 +694,7 @@ function RoutineRow({ app }: { app: string | null }) {
     ? when
       ? t("connectorUse.routineWhen", {
           agent: agentName(made.agentId),
-          when: when.charAt(0).toLocaleLowerCase(i18n.language) + when.slice(1),
+          when,
         })
       : agentName(made.agentId)
     : offer.agent

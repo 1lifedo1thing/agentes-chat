@@ -67,7 +67,7 @@ describe("the routine an app brings, started as it connects (ADR 0242)", () => {
     // Its dialog has it on, with who runs it and when.
     await toastAction("Ajustar");
     expect(routineSwitch().getAttribute("aria-checked")).toBe("true");
-    expect(routineSwitch().closest(".ac-setrow")?.textContent).toContain("Ada, de segunda a sexta");
+    expect(routineSwitch().closest(".ac-setrow")?.textContent).toContain("Ada · De segunda a sexta");
   });
 
   test("while the routines come, nothing is said yet; then the routine and its notice", async () => {

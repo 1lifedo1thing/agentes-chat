@@ -16568,7 +16568,7 @@
     "adjust": "Ayarla",
     "opening": "{{name}} sayfası açılıyor…",
     "routineStarted": "{{agent}}, {{name}} rutinini başlattı bile.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_one": "{{names}} erişimini hemen kaybeder. Yeniden bağlarsanız tekrar kullanır.",
     "loses_other": "{{names}} erişimlerini hemen kaybeder. Yeniden bağlarsanız hepsi tekrar kullanır.",
     "losesMore": "{{names}} ve {{count}} tane daha erişimini hemen kaybeder. Yeniden bağlarsanız hepsi tekrar kullanır.",

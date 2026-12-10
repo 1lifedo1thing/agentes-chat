@@ -16080,7 +16080,7 @@
     "adjust": "Sesuaikan",
     "opening": "Membuka halaman {{name}}…",
     "routineStarted": "{{agent}} sudah memulai rutinitas {{name}}.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_other": "{{names}} langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
     "losesMore": "{{names}} dan {{count}} lainnya langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
     "advanced": "Pengaturan lanjutan",

@@ -16648,7 +16648,7 @@
     "adjust": "Anpassen",
     "opening": "Seite von {{name}} wird geöffnet…",
     "routineStarted": "{{agent}} hat die Routine {{name}} schon gestartet.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_one": "{{names}} verliert sofort den Zugriff. Verbinde neu, dann ist er wieder da.",
     "loses_other": "{{names}} verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
     "losesMore": "{{names}} und {{count}} weitere verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",

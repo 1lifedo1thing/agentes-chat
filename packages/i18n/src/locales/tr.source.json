@@ -40905,7 +40905,7 @@
     "value": "{{agent}} already started the {{name}} routine."
   },
   "connectorUse.routineWhen": {
-    "value": "{{agent}}, {{when}}"
+    "value": "{{agent}} · {{when}}"
   },
   "connectorUse.loses": {
     "value": {

@@ -17136,7 +17136,7 @@
     "adjust": "Ajustar",
     "opening": "Abriendo la página de {{name}}…",
     "routineStarted": "{{agent}} ya empezó la rutina {{name}}.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_one": "{{names}} pierde el acceso al instante. Si vuelves a conectar, vuelve a usarlo.",
     "loses_many": "{{names}} pierden el acceso al instante. Si vuelves a conectar, todos vuelven a usarlo.",
     "loses_other": "{{names}} pierden el acceso al instante. Si vuelves a conectar, todos vuelven a usarlo.",

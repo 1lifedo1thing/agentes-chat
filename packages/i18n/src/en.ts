@@ -17637,7 +17637,7 @@ export const en = {
     /** The connected toast's detail, when the app's routine started with it. */
     routineStarted: "{{agent}} already started the {{name}} routine.",
     /** The routine row's line: who runs it, and when. */
-    routineWhen: "{{agent}}, {{when}}",
+    routineWhen: "{{agent}} · {{when}}",
     loses_one: "{{names}} loses access right away. Connect again and it's back.",
     loses_other: "{{names}} lose access right away. Connect again and they're all back.",
     /** More agents than the sentence names: `count` is how many more (always 2 or more). */

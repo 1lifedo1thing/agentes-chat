@@ -16089,7 +16089,7 @@
     "adjust": "调整",
     "opening": "正在打开{{name}}的页面…",
     "routineStarted": "{{agent}}已经开始了{{name}}例程。",
-    "routineWhen": "{{agent}}，{{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_other": "{{names}}会立即失去访问权限。重新连接后即可恢复使用。",
     "losesMore": "{{names}}和另外{{count}}个会立即失去访问权限。重新连接后即可恢复使用。",
     "advanced": "高级设置",

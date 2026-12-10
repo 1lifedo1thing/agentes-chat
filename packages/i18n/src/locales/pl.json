@@ -17801,7 +17801,7 @@
     "adjust": "Dostosuj",
     "opening": "Otwieranie strony {{name}}…",
     "routineStarted": "{{agent}} już zaczął rutynę {{name}}.",
-    "routineWhen": "{{agent}}, {{when}}",
+    "routineWhen": "{{agent}} · {{when}}",
     "loses_one": "{{names}} od razu traci dostęp. Po ponownym połączeniu znów go używa.",
     "loses_few": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
     "loses_many": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",

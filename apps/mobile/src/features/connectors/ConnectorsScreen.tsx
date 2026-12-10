@@ -67,8 +67,8 @@ import { useColors, useDirectory, useErrorToast, useMeId, useOrgId, usePullRefre
 import { PushedLargeTitle } from "../shared/PushedLargeTitle";
 import { useSurface } from "../shared/parts";
 import { SheetHostProvider, useSheet } from "../shared/SheetHost";
-import { openAddress as openAddressScreen, openConnection, useConnectNow } from "./connect";
 import { ConnectorIcon } from "./ConnectorIcon";
+import { openAddress as openAddressScreen, openConnection, useConnectNow } from "./connect";
 import { FeaturedCards } from "./FeaturedCards";
 import { ServerAppStep } from "./GitHubApp";
 import { KindTag, type StoreKind, useKindWord } from "./KindTag";

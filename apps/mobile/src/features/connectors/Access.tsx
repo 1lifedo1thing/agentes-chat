@@ -172,7 +172,12 @@ function WhoList({ item }: { item: ConnectedItem }) {
           label={t("connectorUse.everyone")}
           checked={onCount === list.length}
           disabled={busy}
-          onPress={() => void set(list.map((a) => a.id), onCount < list.length)}
+          onPress={() =>
+            void set(
+              list.map((a) => a.id),
+              onCount < list.length,
+            )
+          }
         />
       ) : null}
       {list.map((a) => {
@@ -247,7 +252,12 @@ export function DisconnectSheet({
     <View style={styles.sheet}>
       <SheetTitle title={t("connectors.disconnectTitle", { name })} />
       {using.length > 0 ? <AgentFaces agents={using} size={36} ground={c.grouped} max={5} /> : null}
-      <Text variant="body">{losesText(t, using.map((a) => a.name))}</Text>
+      <Text variant="body">
+        {losesText(
+          t,
+          using.map((a) => a.name),
+        )}
+      </Text>
       {item.viaComposio ? (
         <Text variant="small" tone="muted">
           {t("connectors.composio.disconnectNote", { name: item.def ? connectorBrand(item.def) : name })}

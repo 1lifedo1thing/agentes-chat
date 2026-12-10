@@ -31,9 +31,9 @@ import { useDirectory } from "../shared/hooks";
 import { PushedHeader } from "../shared/parts";
 import { SheetHostProvider } from "../shared/SheetHost";
 import { BrandArt } from "./BrandArt";
-import { openConnectForm, openConnection, useConnectNow } from "./connect";
 import { ConnectorIcon } from "./ConnectorIcon";
 import { openCategory, openService, ShelfRow, useGallery } from "./ConnectorsScreen";
+import { openConnectForm, openConnection, useConnectNow } from "./connect";
 import {
   capabilityLines,
   categoryIcon,

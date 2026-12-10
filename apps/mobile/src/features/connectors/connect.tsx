@@ -203,8 +203,7 @@ export function useAnnounceConnected() {
           .catch(() => null)
       : null;
     toast({
-      title:
-        before && orgsNow ? t("common.joinSentences", { a: said, b: orgAccessChange(t, before, orgsNow) }) : said,
+      title: before && orgsNow ? t("common.joinSentences", { a: said, b: orgAccessChange(t, before, orgsNow) }) : said,
     });
     // A catalog connector's new sign-in is a new connection: the screen that showed the old one follows it.
     if (landing.item && id !== landing.item.id) {
