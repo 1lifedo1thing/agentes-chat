@@ -5,7 +5,8 @@ setupDom();
 
 import type { AgentStatus, AgentWork, Message, ThreadInfo } from "@agenteschat/client";
 import { formatTime } from "@agenteschat/client/lib/format";
-import { act, cleanup } from "@testing-library/react";
+import { installTitleTips, TITLE_TIP_ID, TITLE_TIP_OPEN_MS } from "@agenteschat/ui";
+import { act, cleanup, fireEvent } from "@testing-library/react";
 import { DESKTOP_QUERY } from "@/components/NavDrawer";
 import {
   ADA_ID,
@@ -230,6 +231,53 @@ describe("the members column", () => {
     expect(atlas?.querySelector(".work-line")?.textContent).toBe("trabalhando 5 min");
     expect(atlas?.querySelector(".ac-avatar--agent > .ac-aura")).toBeTruthy();
     expect(atlas?.querySelector(".members-side__inner")?.getAttribute("title")).toContain("trabalhando · aqui · 5 min");
+  });
+
+  test("a line cut short adds nothing to its tip: the row's title already says it whole", async () => {
+    desktop();
+    const state = seedState();
+    state.agentStatuses = [
+      status(ATLAS_ID, { working: true, work: work({ channelId: ENG_ID, channelName: "eng", since: ago(5) }) }),
+      status(ADA_ID, {
+        presence: "out",
+        status: {
+          by: "auto",
+          text: null,
+          kind: "out_of_plan",
+          subject: null,
+          emoji: null,
+          until: new Date(Date.now() + 3 * 3600_000).toISOString(),
+          count: 2,
+        },
+      }),
+    ];
+    await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });
+    await settle(8);
+    const side = screen().getByRole("complementary", { name: "Membros de #eng" });
+    const row = (name: string) =>
+      [...side.querySelectorAll<HTMLElement>(".members-side__inner")].find(
+        (r) => r.querySelector(".members-side__label")?.textContent === name,
+      ) as HTMLElement;
+    const off = installTitleTips();
+    try {
+      for (const [name, line] of [
+        ["Atlas", ".work-line"],
+        ["Ada", ".status-line__text"],
+      ] as const) {
+        const inner = row(name);
+        const title = inner.getAttribute("title");
+        // The happy-dom lays nothing out: the line as a narrow column cuts it.
+        const cut = inner.querySelector(line) as HTMLElement;
+        Object.defineProperty(cut, "scrollWidth", { configurable: true, value: 240 });
+        Object.defineProperty(cut, "clientWidth", { configurable: true, value: 120 });
+        await act(async () => fireEvent.pointerOver(inner, { pointerType: "mouse" }));
+        await act(() => new Promise((r) => setTimeout(r, TITLE_TIP_OPEN_MS + 20)));
+        expect(document.getElementById(TITLE_TIP_ID)?.textContent).toBe(title ?? "");
+        await act(async () => fireEvent.pointerOut(inner, { pointerType: "mouse", relatedTarget: null }));
+      }
+    } finally {
+      off();
+    }
   });
 });
 
