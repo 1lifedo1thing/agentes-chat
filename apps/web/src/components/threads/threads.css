@@ -185,7 +185,7 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
 }
 .pins-pop__item > .ac-close {
   flex: none;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 .pins-pop__item:hover,
 html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
