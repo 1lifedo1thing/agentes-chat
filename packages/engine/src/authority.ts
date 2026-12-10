@@ -1,11 +1,12 @@
 import { and, type Executor, eq, gte, inArray, schema, sql } from "@agenteschat/db";
 import { caches, cachesEnabled } from "./cache";
 import { ownTyped } from "./message-origin";
+import { OPEN_MISSION_STATUSES } from "./mission-limits";
 import { getMembership } from "./organizations";
 import { type RoutineBrief, routineBriefOf } from "./routine-brief";
 import { RUN_STATE_KEYS, runState } from "./run-state";
 
-const { agentRuns, agentWorks, messages, routineRuns } = schema;
+const { agentRuns, agentWorks, messages, missionParticipants, missions, routineRuns } = schema;
 
 /**
  * Who is behind a run (ADR 0053, addendum of 2026-10-31): the one gate every "who asked?" check goes
@@ -50,10 +51,16 @@ export type RunAuthority =
  */
 export type UnattendedReason = "routine_report" | "routine" | "agent" | "app";
 
-/** What a message's chain roots in. */
+/** Where a chain's root message is: its channel, its thread (null when it is top-level) and itself. */
+export type RootAt = { channelId: string; threadId: string | null; messageId: string };
+
+/** The conversation a root message is part of: its channel and thread (the message itself when it starts one). */
+const conversationOf = (at: RootAt) => `${at.channelId}:${at.threadId ?? at.messageId}`;
+
+/** What a message's chain roots in. `at`: the message the walk stopped at (none when the chain couldn't be read). */
 export type MessageRoot =
   /** `relayed`: that person's message wasn't typed in our apps (`ownTyped`, ADR 0250). */
-  | { kind: "person"; personId: string; relayed?: true }
+  | { kind: "person"; personId: string; relayed?: true; at?: RootAt }
   /** `briefMessageId`: the routine's brief the chain started from, when known. */
   | { kind: "routine"; briefMessageId: string | null }
   /** `backgroundRunId`: the routine's run that handed it off (the notice's `refs.runId`). */
@@ -63,7 +70,7 @@ export type MessageRoot =
    * its channel and thread (the message itself when it starts one), the one outside conversation it relays.
    */
   | { kind: "app"; appId: string; conversation: string }
-  | { kind: "agent" };
+  | { kind: "agent"; at?: RootAt };
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -154,19 +161,20 @@ async function walkRoot(db: Executor, orgId: string, messageId: string, walked: 
       .from(messages)
       .where(and(eq(messages.orgId, orgId), eq(messages.id, id)))) as MessageLink[];
     if (!m) return null;
+    const at: RootAt = { channelId: m.channelId, threadId: m.threadId, messageId: id };
     if (m.authorType === "app") {
       const appId = (m.meta.app as { id?: unknown } | undefined)?.id;
       return typeof appId === "string"
-        ? { kind: "app", appId, conversation: `${m.channelId}:${m.threadId ?? id}` }
-        : { kind: "agent" };
+        ? { kind: "app", appId, conversation: conversationOf(at) }
+        : { kind: "agent", at };
     }
     if (m.authorType === "person") {
       // A routine's brief is written by its creator, but nobody is behind the work it starts.
       if (routineBriefOf(m.meta) || m.meta.background === true) return { kind: "routine", briefMessageId: id };
-      if (!m.authorUserId) return { kind: "agent" };
+      if (!m.authorUserId) return { kind: "agent", at };
       return ownTyped(m)
-        ? { kind: "person", personId: m.authorUserId }
-        : { kind: "person", personId: m.authorUserId, relayed: true };
+        ? { kind: "person", personId: m.authorUserId, at }
+        : { kind: "person", personId: m.authorUserId, relayed: true, at };
     }
     const notice = noticeOf(m.meta);
     if (notice?.kind === "routine_handoff") {
@@ -179,8 +187,10 @@ async function walkRoot(db: Executor, orgId: string, messageId: string, walked: 
     // asked for it as they set the agent up on the onboarding.
     if (notice?.kind === "github_event" || notice?.kind === "work_follow_up" || notice?.kind === "first_delivery") {
       const personId = notice.refs?.personId;
-      if (typeof personId !== "string" || !personId) return { kind: "agent" };
-      return notice.refs?.relayed === "1" ? { kind: "person", personId, relayed: true } : { kind: "person", personId };
+      if (typeof personId !== "string" || !personId) return { kind: "agent", at };
+      return notice.refs?.relayed === "1"
+        ? { kind: "person", personId, relayed: true, at }
+        : { kind: "person", personId, at };
     }
     // Work that comes back to the agent continues the run it came back to, for whoever is behind that run; a
     // routine's own message roots in the routine's run that posted it.
@@ -189,7 +199,7 @@ async function walkRoot(db: Executor, orgId: string, messageId: string, walked: 
       m.agentRunId ??
       (await workRunOf(db, orgId, m.meta)) ??
       (await routinePostRun(db, { orgId, ...m }));
-    if (!runId) return { kind: "agent" };
+    if (!runId) return { kind: "agent", at };
     const [run] = await db
       .select({ triggerMessageId: agentRuns.triggerMessageId, background: agentRuns.background })
       .from(agentRuns)
@@ -502,15 +512,33 @@ export const accountablePerson = (authority: RunAuthority): string | null =>
  * Whom a run serves (ADR 0053 §9, addendum of 2026-12-10): `person:<id>` for a person's request (through any chain of
  * agents); for a routine's work and what it woke, the routine, and with its webhook calls grouped (ADR 0106, "Group
  * calls by") the routine and that group, so each outside conversation is its own; an integration app's message, the
- * app and the conversation it relays (ADR 0251); `agent` for the agent's own work nobody is behind. Nothing joins,
+ * app and the conversation it relays (ADR 0251); `agent:<conversation>` for the agent's own work nobody is behind (a
+ * GitHub event from outside, what the agent started alone), one per conversation it started in; `mission:<id>` for an
+ * open mission's work in its home thread, and for what its owner or a deciding participant writes there. Nothing joins,
  * steers into or is answered by a run of another principal: the agent works on it in a run of its own. Null when it
  * can't be read (a broken chain, a routine's brief gone): such a message joins nothing and nothing joins such a run.
+ *
+ * `origin`: a person's principal also names the conversation their request started in (`person:<id>@<conversation>`),
+ * for the agents' DM, where one consulted run answers every question it read: a private channel's question and a
+ * public one's of the same person each get their own.
  */
-export async function messagePrincipal(db: Executor, orgId: string, messageId: string): Promise<string | null> {
+export async function messagePrincipal(
+  db: Executor,
+  orgId: string,
+  messageId: string,
+  options: PrincipalOptions = {},
+): Promise<string | null> {
   const root = await readRoot(db, orgId, messageId);
   if (!root) return null;
-  if (root.kind === "person") return `person:${root.personId}`;
-  if (root.kind === "agent") return "agent";
+  if (root.kind === "person") {
+    const mission = root.at ? await missionPrincipal(db, orgId, root.at, root.personId) : null;
+    if (mission) return mission;
+    return options.origin && root.at ? `person:${root.personId}@${conversationOf(root.at)}` : `person:${root.personId}`;
+  }
+  if (root.kind === "agent") {
+    if (!root.at) return null;
+    return (await missionPrincipal(db, orgId, root.at, null)) ?? `agent:${conversationOf(root.at)}`;
+  }
   if (root.kind === "app") return `app:${root.appId}:${root.conversation}`;
   const brief = await feedingBrief(db, orgId, root);
   if (!brief || !UUID.test(brief.routineRunId)) return null;
@@ -523,17 +551,62 @@ export async function messagePrincipal(db: Executor, orgId: string, messageId: s
   return fired.line ? `routine:${brief.routineId}:${JSON.stringify(fired.line)}` : `routine:${brief.routineId}`;
 }
 
+export type PrincipalOptions = { origin?: boolean };
+
+/**
+ * `mission:<id>` when `at` is inside an open mission's home thread (not its first message, which started it) and
+ * nobody is behind it (`personId` null: the mission's own notices and turns), or the person is its owner or decides in
+ * it (`missionRole`): their words there steer the mission's turn. Null otherwise.
+ */
+export async function missionPrincipal(
+  db: Executor,
+  orgId: string,
+  at: Pick<RootAt, "channelId" | "threadId">,
+  personId: string | null,
+) {
+  if (!at.threadId) return null;
+  const [mission] = await db
+    .select({ id: missions.id, ownerId: missions.ownerId })
+    .from(missions)
+    .where(
+      and(
+        eq(missions.orgId, orgId),
+        eq(missions.channelId, at.channelId),
+        eq(missions.threadRootId, at.threadId),
+        inArray(missions.status, [...OPEN_MISSION_STATUSES]),
+      ),
+    );
+  if (!mission) return null;
+  return personId === null || (await actsInMission(db, mission, personId)) ? `mission:${mission.id}` : null;
+}
+
+/** Whether the person owns the mission or decides in it (`missionRole` owner or `decide`). */
+async function actsInMission(db: Executor, mission: { id: string; ownerId: string | null }, personId: string) {
+  if (mission.ownerId === personId) return true;
+  const [p] = await db
+    .select({ role: missionParticipants.role })
+    .from(missionParticipants)
+    .where(and(eq(missionParticipants.missionId, mission.id), eq(missionParticipants.userId, personId)));
+  return p?.role === "decide";
+}
+
 /**
  * Whom a run serves (`messagePrincipal` of its trigger). One a person wrote into while nobody was behind it
- * (`steeredBy`) serves two: null, unless its chain roots in that person anyway.
+ * (`steeredBy`) serves two: null, unless its chain roots in that person anyway, or it is a mission's turn and they
+ * own the mission or decide in it.
  */
-export async function runPrincipal(db: Executor, orgId: string, runId: string): Promise<string | null> {
+export async function runPrincipal(
+  db: Executor,
+  orgId: string,
+  runId: string,
+  options: PrincipalOptions = {},
+): Promise<string | null> {
   if (!UUID.test(runId)) return null;
   const [run] = await db
     .select(principalColumns)
     .from(agentRuns)
     .where(and(eq(agentRuns.orgId, orgId), eq(agentRuns.id, runId)));
-  return run ? principalOfRun(db, orgId, run) : null;
+  return run ? principalOfRun(db, orgId, run, options) : null;
 }
 
 /** What `principalOfRun` reads of a run, in its place in a select. */
@@ -544,14 +617,30 @@ export async function principalOfRun(
   db: Executor,
   orgId: string,
   run: { triggerMessageId: string; steered: Record<string, unknown> | null },
+  options: PrincipalOptions = {},
 ): Promise<string | null> {
-  const principal = await messagePrincipal(db, orgId, run.triggerMessageId);
+  const principal = await messagePrincipal(db, orgId, run.triggerMessageId, options);
   const steeredBy = steeredByOf(run.steered);
-  return steeredBy && principal !== `person:${steeredBy}` ? null : principal;
+  if (!steeredBy || principal === null) return principal;
+  if (principal === `person:${steeredBy}` || principal.startsWith(`person:${steeredBy}@`)) return principal;
+  if (principal.startsWith("mission:")) {
+    const [mission] = await db
+      .select({ id: missions.id, ownerId: missions.ownerId })
+      .from(missions)
+      .where(and(eq(missions.orgId, orgId), eq(missions.id, principal.slice("mission:".length))));
+    if (mission && (await actsInMission(db, mission, steeredBy))) return principal;
+  }
+  return null;
 }
 
 /** Whether `messageId` is for the principal run `runId` serves: both read, and the same. */
-export async function samePrincipal(db: Executor, orgId: string, messageId: string, runId: string) {
-  const ofMessage = await messagePrincipal(db, orgId, messageId);
-  return ofMessage !== null && ofMessage === (await runPrincipal(db, orgId, runId));
+export async function samePrincipal(
+  db: Executor,
+  orgId: string,
+  messageId: string,
+  runId: string,
+  options: PrincipalOptions = {},
+) {
+  const ofMessage = await messagePrincipal(db, orgId, messageId, options);
+  return ofMessage !== null && ofMessage === (await runPrincipal(db, orgId, runId, options));
 }

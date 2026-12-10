@@ -18,7 +18,7 @@ import {
 import { audienceSql } from "./audience";
 import { personOfMessage, routinePostRun, runAuthorityById, samePrincipal } from "./authority";
 import { agentLineRank, frontOfLine } from "./computer-queue";
-import { dmAgents } from "./dms";
+import { dmAgents, isAgentOnlyDm } from "./dms";
 import { getMessage, type Message } from "./messages";
 import { enqueue } from "./outbox";
 import { routineCreatorOf } from "./requester";
@@ -534,7 +534,9 @@ const byPerson = async (tx: Executor, message: Pick<Message, "id" | "orgId">) =>
  * that serves the same principal (`samePrincipal`): the same person, the same routine and webhook group, the same
  * app's conversation, or the agent's own work. Anything else (another person, another routine or group, a chain that
  * can't be read) starts a run of its own, so the agent works on both at once and neither reads the other's. Background
- * work also takes only its asker's own words (ADR 0121, `steerWork`), and a routine's own run takes nothing.
+ * work also takes only its asker's own words (ADR 0121, `steerWork`), and a routine's own run takes nothing. In the
+ * agents' DM, where one consulted run answers every question it read, a person's question joins only a run for a
+ * question from the same conversation (`origin`): what a private channel's run asked never answers a public one's.
  */
 export async function mayJoin(
   tx: Executor,
@@ -554,7 +556,11 @@ export async function mayJoin(
       .where(and(eq(messages.orgId, message.orgId), eq(messages.id, message.id)));
     if (author?.type === "person" && author.userId !== run.asker) return false;
   }
-  return samePrincipal(tx, message.orgId, message.id, runId);
+  const [channel] = await tx
+    .select({ kind: channels.kind, dmKey: channels.dmKey })
+    .from(channels)
+    .where(and(eq(channels.orgId, message.orgId), eq(channels.id, message.channelId)));
+  return samePrincipal(tx, message.orgId, message.id, runId, { origin: !!channel && isAgentOnlyDm(channel) });
 }
 
 /** Active agents among `agentIds` that are members of the channel, or the right hand there (re-checked at dispatch time). */

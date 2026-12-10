@@ -1569,10 +1569,10 @@ async function answerApart(db: Database, run: { id: string; orgId: string }, row
     .select({ trigger: agentRuns.triggerMessageId })
     .from(agentRuns)
     .where(and(eq(agentRuns.orgId, run.orgId), eq(agentRuns.id, run.id)));
-  const mine = await runPrincipal(db, run.orgId, run.id);
+  const mine = await runPrincipal(db, run.orgId, run.id, { origin: true });
   for (const row of rows) {
     if (row.messageId === own?.trigger) continue;
-    if (mine !== null && (await messagePrincipal(db, run.orgId, row.messageId)) === mine) continue;
+    if (mine !== null && (await messagePrincipal(db, run.orgId, row.messageId, { origin: true })) === mine) continue;
     const message = await getMessage(db, run.orgId, row.messageId);
     if (!message) continue;
     await db.transaction(async (tx) => {

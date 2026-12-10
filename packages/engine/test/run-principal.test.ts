@@ -3,11 +3,13 @@ import { createHmac } from "node:crypto";
 import { asc, eq, schema } from "@agenteschat/db";
 import {
   addChannelMember,
+  brakeWakes,
   CALLER_META_KEY,
   type ConnectorDeps,
   connectCustomServer,
   createAgent,
   createConnectorToolSource,
+  enqueueRunJob,
   insertMessage,
   mayJoin,
   messagePrincipal,
@@ -338,7 +340,7 @@ describe("a run serves one principal", () => {
       author: { type: "agent", agentId: f.agent.id, runId: null, hop: 0, stretchId: null },
       body: "vou conferir os erros",
     });
-    expect(await messagePrincipal(f.db, f.org.id, own.id)).toBe("agent");
+    expect(await messagePrincipal(f.db, f.org.id, own.id)).toBe(`agent:${f.general.id}:${own.id}`);
     const [steered] = await f.db
       .insert(schema.agentRuns)
       .values({
@@ -376,4 +378,255 @@ describe("a run serves one principal", () => {
     expect(first && "created" in first).toBe(true);
     expect(second && "created" in second).toBe(true);
   });
+
+  test("two missions' runs ask the same agent at once: two runs, each answer its own", async () => {
+    f = await setup({ askAgent: true });
+    await addInfra();
+    const one = await missionTurn("Mission one");
+    const two = await missionTurn("Mission two");
+    await askInfra(one.ctx, "What is the private plan's budget?");
+    await askInfra(two.ctx, "What is the public plan's date?");
+    const [forOne, forTwo] = await consultations();
+    expect(forTwo?.targetRunId).not.toBe(forOne?.targetRunId);
+    expect(await runPrincipal(f.db, f.org.id, forOne?.targetRunId ?? "")).toBe(`mission:${one.missionId}`);
+    expect(await runPrincipal(f.db, f.org.id, forTwo?.targetRunId ?? "")).toBe(`mission:${two.missionId}`);
+    await endsWith(forOne?.targetRunId ?? "", "The private plan's budget is 40k.");
+    const [answered, open] = await consultations();
+    expect(answered).toMatchObject({ status: "answered", answer: expect.stringContaining("40k") });
+    expect(open?.status).toBe("open");
+  });
+
+  test("two GitHub events from different outside authors ask the same agent at once: two runs", async () => {
+    f = await setup({ askAgent: true });
+    const infra = await addInfra();
+    const first = await outsideEventRun("Issue opened by someone outside: the login page is broken");
+    const second = await outsideEventRun("Issue opened by another person outside: the export is slow");
+    await askInfra(first, "Is the login page down?");
+    await askInfra(second, "Is the export slow?");
+    const [forFirst, forSecond] = await consultations();
+    expect(forSecond?.targetRunId).not.toBe(forFirst?.targetRunId);
+    const runs = await f.db.select().from(schema.agentRuns).where(eq(schema.agentRuns.agentId, infra.id));
+    expect(runs).toHaveLength(2);
+    expect(await runPrincipal(f.db, f.org.id, forFirst?.targetRunId ?? "")).toBe(
+      `agent:${f.general.id}:${first.triggerMessageId}`,
+    );
+  });
+
+  test("one person's runs from two conversations ask the same agent: two runs; one run asking twice keeps one", async () => {
+    f = await setup({ askAgent: true });
+    const infra = await addInfra();
+    const here = await personRun(f.owner.id, "@dev what is the salary range for the new role?");
+    const there = await personRun(f.owner.id, "@dev post the release notes");
+    await askInfra(here, "What is the salary range?");
+    await askInfra(there, "What changed in the release?");
+    await askInfra(there, "And who shipped it?");
+    const [forHere, forThere, again] = await consultations();
+    expect(forThere?.targetRunId).not.toBe(forHere?.targetRunId);
+    expect(again?.targetRunId).toBe(forThere?.targetRunId);
+    const runs = await f.db.select().from(schema.agentRuns).where(eq(schema.agentRuns.agentId, infra.id));
+    expect(runs).toHaveLength(2);
+    // Outside the agents' DM a person stays one principal.
+    expect(await runPrincipal(f.db, f.org.id, forHere?.targetRunId ?? "")).toBe(`person:${f.owner.id}`);
+    expect(await runPrincipal(f.db, f.org.id, forHere?.targetRunId ?? "", { origin: true })).toBe(
+      `person:${f.owner.id}@${f.general.id}:${here.triggerMessageId}`,
+    );
+  });
+
+  test("a look-alike item from another webhook conversation never links into the run on the first one", async () => {
+    f = await setup();
+    const infra = await addInfra();
+    const routineId = await groupedRoutine();
+    const a = await webhookRun(routineId, "conv-a");
+    const b = await webhookRun(routineId, "conv-b");
+    const note = (ctx: ToolContext, body: string) =>
+      insertMessage(f.db, {
+        orgId: f.org.id,
+        channelId: f.general.id,
+        author: { type: "agent", agentId: f.agent.id, runId: ctx.runId ?? "", hop: 1 },
+        body,
+      });
+    const deps = { db: f.db, pubsub: f.pubsub };
+    const fromA = await note(a, "Payment failed for order 123");
+    expect((await brakeWakes(deps, fromA, [infra.id])).wake).toEqual([infra.id]);
+    const [onA] = await f.db
+      .insert(schema.agentRuns)
+      .values({
+        orgId: f.org.id,
+        agentId: infra.id,
+        channelId: f.general.id,
+        threadRootId: fromA.id,
+        triggerMessageId: fromA.id,
+        trigger: "mention",
+        hop: 2,
+        status: "running",
+      })
+      .returning();
+    const fromB = await note(b, "Payment failed for order 456");
+    const outB = await brakeWakes(deps, fromB, [infra.id]);
+    expect(outB.wake).toEqual([infra.id]);
+    expect(outB.held.get(infra.id)).toBeUndefined();
+    const againA = await note(a, "Payment failed for order 789");
+    expect((await brakeWakes(deps, againA, [infra.id])).held.get(infra.id)).toBe("linked");
+    const [after] = await f.db
+      .select()
+      .from(schema.agentRuns)
+      .where(eq(schema.agentRuns.id, onA?.id ?? ""));
+    expect(after?.pendingMessageIds).toHaveLength(1);
+  });
+
+  test("the mission's owner writes in its thread while its turn runs: the turn takes it, no second run", async () => {
+    f = await setup();
+    const bia = await addMember(f.db, f.org.id, "member", "bia");
+    await addChannelMember(f.db, f.owner.id, f.org.id, f.general.id, { userId: bia.id });
+    const turn = await missionTurn("Mission one");
+    const deps = { db: f.db, pubsub: f.pubsub };
+    const fix = await postPersonMessage(deps, f.owner.id, f.org.id, f.general.id, {
+      body: "@dev stop, use the dev branch instead",
+      threadId: turn.ctx.threadRootId,
+    });
+    const runs = await f.db.select().from(schema.agentRuns).orderBy(asc(schema.agentRuns.createdAt));
+    expect(runs).toHaveLength(1);
+    expect(runs[0]?.pendingMessageIds).toEqual([fix.id]);
+    // The mission's next notice still joins the turn its owner wrote into.
+    const next = await missionNotice(turn.missionId, turn.ctx.threadRootId, "Item 2 finished");
+    const queued = await f.db.transaction((tx) => enqueueRunJob(tx, { ...next, orgId: f.org.id }, f.agent.id));
+    expect(queued.steered).toBe(turn.ctx.runId ?? "");
+    // Someone with no say in the mission never steers it.
+    const hers = await postPersonMessage(deps, bia.id, f.org.id, f.general.id, {
+      body: "@dev what is this about?",
+      threadId: turn.ctx.threadRootId,
+    });
+    const [still] = await f.db
+      .select()
+      .from(schema.agentRuns)
+      .where(eq(schema.agentRuns.id, turn.ctx.runId ?? ""));
+    expect(still?.pendingMessageIds).not.toContain(hers.id);
+  });
+
+  test("Parar e mandar on a run that serves someone else stops it when the person may, and refuses when not", async () => {
+    f = await setup();
+    const bia = await addMember(f.db, f.org.id, "member", "bia");
+    await addChannelMember(f.db, f.owner.id, f.org.id, f.general.id, { userId: bia.id });
+    const deps = { db: f.db, pubsub: f.pubsub };
+    const theirs = await personRun(f.owner.id, "@dev roda o deploy");
+    await expect(
+      postPersonMessage(deps, bia.id, f.org.id, f.general.id, {
+        body: "@dev para e me manda a planilha",
+        threadId: theirs.threadRootId,
+        steer: "now",
+      }),
+    ).rejects.toMatchObject({ code: "run.cancel_forbidden" });
+    expect(await f.db.select().from(schema.messages).where(eq(schema.messages.authorUserId, bia.id))).toEqual([]);
+
+    // The agent's owner may stop its own work: the send stops it and starts the owner's turn.
+    const own = await insertMessage(f.db, {
+      orgId: f.org.id,
+      channelId: f.general.id,
+      author: { type: "agent", agentId: f.agent.id, runId: null, hop: 0, stretchId: null },
+      body: "checking the error logs",
+    });
+    const [work] = await f.db
+      .insert(schema.agentRuns)
+      .values({
+        orgId: f.org.id,
+        agentId: f.agent.id,
+        channelId: f.general.id,
+        threadRootId: own.id,
+        triggerMessageId: own.id,
+        trigger: "mention",
+        hop: 1,
+        status: "running",
+      })
+      .returning();
+    const sent = await postPersonMessage(deps, f.owner.id, f.org.id, f.general.id, {
+      body: "@dev stop, look at the queue instead",
+      threadId: own.id,
+      steer: "now",
+    });
+    const [stopped] = await f.db
+      .select()
+      .from(schema.agentRuns)
+      .where(eq(schema.agentRuns.id, work?.id ?? ""));
+    expect(stopped?.status).toBe("canceled");
+    const started = await f.db.select().from(schema.agentRuns).where(eq(schema.agentRuns.triggerMessageId, sent.id));
+    expect(started).toHaveLength(1);
+  });
 });
+
+/** A notice of a mission to its main session (`tellMainSession`): the agent's, with no run. */
+const missionNotice = (missionId: string, threadId: string, text: string) =>
+  insertMessage(f.db, {
+    orgId: f.org.id,
+    channelId: f.general.id,
+    threadId,
+    author: { type: "agent", agentId: f.agent.id, runId: null, hop: 0, stretchId: null },
+    body: text,
+    meta: { missionInbox: { missionId, from: "the mission", text, requestedBy: null, kind: "system" } },
+  });
+
+/** An open mission of @dev in its own thread of #general, owned by the fixture's owner, and its main session's turn. */
+async function missionTurn(title: string) {
+  const root = await insertMessage(f.db, {
+    orgId: f.org.id,
+    channelId: f.general.id,
+    author: { type: "person", userId: f.owner.id },
+    body: `@dev ${title}`,
+  });
+  const [mission] = await f.db
+    .insert(schema.missions)
+    .values({
+      orgId: f.org.id,
+      threadRootId: root.id,
+      channelId: f.general.id,
+      agentId: f.agent.id,
+      ownerId: f.owner.id,
+      title,
+      goal: title,
+      status: "active",
+      mainSessionId: crypto.randomUUID(),
+    })
+    .returning();
+  if (!mission) throw new Error("no mission");
+  const notice = await missionNotice(mission.id, root.id, "Item 1 finished");
+  const [run] = await f.db
+    .insert(schema.agentRuns)
+    .values({
+      orgId: f.org.id,
+      agentId: f.agent.id,
+      channelId: f.general.id,
+      threadRootId: root.id,
+      triggerMessageId: notice.id,
+      trigger: "mention",
+      hop: 1,
+      status: "running",
+    })
+    .returning();
+  if (!run) throw new Error("no run");
+  return { missionId: mission.id, ctx: contextOf(run) };
+}
+
+/** A run of @dev on a GitHub event whose author is no member (a `github_event` notice naming nobody). */
+async function outsideEventRun(body: string) {
+  const event = await insertMessage(f.db, {
+    orgId: f.org.id,
+    channelId: f.general.id,
+    author: { type: "agent", agentId: f.agent.id, runId: null, hop: 0, stretchId: null },
+    body,
+    meta: { notice: { kind: "github_event", refs: {} } },
+  });
+  const [run] = await f.db
+    .insert(schema.agentRuns)
+    .values({
+      orgId: f.org.id,
+      agentId: f.agent.id,
+      channelId: f.general.id,
+      threadRootId: event.id,
+      triggerMessageId: event.id,
+      trigger: "mention",
+      hop: 1,
+      status: "running",
+    })
+    .returning();
+  if (!run) throw new Error("no run");
+  return contextOf(run);
+}

@@ -24,7 +24,7 @@ import { type AgentActionView, actionsFor } from "./agent-actions";
 import { currentHandles } from "./agents";
 import { fileFacts, withDeletedArtifacts } from "./artifacts";
 import { audienceSql, notifyBlocked } from "./audience";
-import { principalColumns, principalOfRun } from "./authority";
+import { missionPrincipal, principalColumns, principalOfRun } from "./authority";
 import { postRefusal, requireChannelAccess } from "./channels";
 import { admitCodeMembers, codeAgentSql } from "./code-sessions";
 import { CONFIDENTIAL_STUB, confidentialThreadSql, threadIsConfidential, unsealed } from "./confidential";
@@ -88,7 +88,7 @@ import {
   usageWaitSql,
 } from "./runs";
 import { accountInUse, closedRefusal } from "./standing";
-import { afterSteered } from "./steering";
+import { afterSteered, othersRunsToStop, stopOthersRuns } from "./steering";
 import type { Talker } from "./talker";
 import {
   admitTaskAgents,
@@ -843,17 +843,19 @@ async function insertLongAgentMessage(
  * transaction. No permission checks: callers do them.
  */
 /**
- * The runs at work in a message's conversation that serve its principal (`principalOfRun`): its person, or its app's
- * conversation; none for a routine's brief written in its creator's name. Read before the insert: a run started
+ * The runs at work in a message's conversation that serve its principal (`principalOfRun`): its person (the mission,
+ * for its owner or a deciding participant in its home thread: `missionPrincipal`), or its app's conversation; none for
+ * a routine's brief written in its creator's name. Read before the insert: a run started
  * meanwhile isn't one, and the message starts its own. Postgres array literal of their ids.
  */
 async function joinableRuns(tx: Executor, input: NewMessage, id: string): Promise<string> {
   const threadId = input.threadId ?? null;
+  const at = { channelId: input.channelId, threadId, messageId: id };
   const principal =
     input.author.type === "person"
       ? routineBriefOf(input.meta) || input.meta?.background === true
         ? null
-        : `person:${input.author.userId}`
+        : ((await missionPrincipal(tx, input.orgId, at, input.author.userId)) ?? `person:${input.author.userId}`)
       : input.author.type === "app"
         ? `app:${input.author.appId}:${input.channelId}:${threadId ?? id}`
         : null;
@@ -1609,6 +1611,17 @@ export async function postPersonMessage(
     deps.judge && channel.kind !== "dm" ? classifyEveryone(deps.db, deps.judge, judged) : null,
   ]);
   const referencedIds = [...new Set([...(addressees?.referenced ?? []), ...(everyone?.referenced ?? [])])];
+  const toStop =
+    input.steer === "now"
+      ? await othersRunsToStop(deps.db, {
+          orgId,
+          userId,
+          membership,
+          channel,
+          threadId: input.threadId ?? null,
+          handles: await currentHandles(deps.db, orgId, parseMentionHandles(input.body)),
+        })
+      : [];
   const meta =
     replyTo || quotes?.length || files || media || referencedIds.length > 0 || everyone || liveRef
       ? {
@@ -1703,6 +1716,10 @@ export async function postPersonMessage(
       deniedHere: can(workspace, "talk_to_agents") && !can(membership, "talk_to_agents"),
     });
   }
+  // "Parar e mandar" where the agent works for someone else: that run stops; this message starts its own.
+  const steeredIds = new Set(steered.map((s) => s.id));
+  const stopping = toStop.filter((id) => !steeredIds.has(id));
+  if (stopping.length > 0) await stopOthersRuns(deps, { orgId, userId, messageId: message.id, runIds: stopping });
   // Delivered to the agent's task in progress: it reads it at its next step, now, or wakes from a wait.
   if (steered.length > 0) {
     await afterSteered(deps, {
