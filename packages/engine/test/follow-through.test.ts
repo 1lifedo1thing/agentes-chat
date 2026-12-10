@@ -43,7 +43,7 @@ import {
   toolPolicy,
   wakeFollowUp,
 } from "../src";
-import { advance, decideTurnEnd, type TurnEnd, toolsNamed } from "../src/continuation";
+import { advance, decideTurnEnd, RETURN_PAUSE_NUDGE, type TurnEnd, toolsNamed } from "../src/continuation";
 import { createLlmJudge, JudgeBudgetError, withJudgeFallback } from "../src/judge";
 import { personCanPost } from "../src/routine-state";
 import { addMember, type Fixture, setup } from "./fixtures";
@@ -181,7 +181,11 @@ test("the prompt asks to finish what it starts, and names follow_up only when th
   await drainOutbox(f.db, f.handlers);
   const withTool = systemText(f.provider.calls[0]?.request.system ?? []);
   expect(withTool).toContain("Before you end your turn, reread your reply.");
-  expect(withTool).toContain("set a follow_up and say when");
+  // Only for a wait on something outside it, and no time announced: the bar above the composer shows it.
+  expect(withTool).toContain(
+    "If it really waits on something outside you (a deploy, a reply, a later hour), set a follow_up.",
+  );
+  expect(withTool).not.toContain("say when");
   expect(withTool).toContain("After a person approves or answers what you waited on, go on at once");
   await f.close();
 
@@ -331,11 +335,20 @@ test("follow_up bounds: a day ahead at most, two per run, three per conversation
   );
   expect((await call(run.id, { at: new Date(Date.now() - 60_000).toISOString() })).result.isError).toBe(true);
   expect((await call(run.id, {})).result.isError).toBe(true);
+  // Nearer than 3 minutes is a pause in its own work, not a wait: refused, either way it is given.
+  expect((await call(run.id, { minutes: 2 })).result.isError).toBe(true);
+  expect((await call(run.id, { at: new Date(Date.now() + 2 * 60_000).toISOString() })).result.content).toContain(
+    "Too soon",
+  );
   // A time without its offset would be read in the server's zone, not the person's: refused, a bare date too.
   const local = new Date(Date.now() + 3600_000).toISOString().slice(0, 19);
   expect((await call(run.id, { at: local })).result.content).toContain("offset");
   expect((await call(run.id, { at: local.slice(0, 10) })).result.content).toContain("offset");
-  expect((await call(run.id, { minutes: 10 })).result.isError).toBeUndefined();
+  const set = await call(run.id, { minutes: 10 });
+  expect(set.result.isError).toBeUndefined();
+  // The line people see says when: the agent doesn't write the time.
+  expect(set.result.content).toContain("don't write the time");
+  expect(set.result.content).not.toContain("when you'll be back");
   expect((await call(run.id, { at: new Date(Date.now() + 3600_000).toISOString() })).result.isError).toBeUndefined();
   expect((await call(run.id, { minutes: 20 })).result.content).toContain("already set 2 follow-ups");
 
@@ -1560,6 +1573,61 @@ describe("a turn end's reads and judgment", () => {
     expect((await timed(turn({ wakesLater: () => Promise.reject(new Error("db")) }))).d).toMatchObject({
       outcome: "continue",
       rule: "promise",
+    });
+  });
+
+  test("its own return to work it could do now goes on in this run; one that waits on something outside it waits", async () => {
+    const returns = async () => [
+      { id: "r1", at: new Date(Date.now() + 5 * 60_000).toISOString(), note: "Continue the review." },
+    ];
+    let asked = 0;
+    const pause = (is: boolean) => async () => {
+      asked++;
+      return is;
+    };
+    const notJudged = () => Promise.reject(new Error("the turn's own verdict isn't asked"));
+    const paused = await decideTurnEnd(turn({ returns, isPause: pause(true), verdict: notJudged }));
+    expect(paused).toEqual({ outcome: "continue", rule: "pause", nudge: RETURN_PAUSE_NUDGE });
+    expect(advance({ count: 0 }, paused, 3)).toEqual({ count: 1, executedAtNudge: 3, paused: 1 });
+    // Its reply announced the return: never held for its wording, it isn't posted at all.
+    expect(await decideTurnEnd(turn({ returns, isPause: pause(true), namedTools: ["follow_up"] }))).toMatchObject({
+      rule: "pause",
+    });
+    // A wait on something outside it (a build, a reply, an hour) is what every return was.
+    expect(await decideTurnEnd(turn({ returns, isPause: pause(false), verdict: notJudged }))).toEqual({
+      outcome: "waiting",
+      rule: "wakes_later",
+    });
+    asked = 0;
+    // Unjudged, it waits: something else brings it back, its reply ends asking, two pauses were canceled already, or
+    // nothing judges returns there (a routine's run).
+    for (const over of [
+      { wakesLater: async () => true },
+      { judged: "Revisei três capítulos. Sigo pelo manual novo nos outros?" },
+      { state: { count: 2, executedAtNudge: 1, paused: 2 }, executed: 4 },
+      { kind: "routine" as const, isPause: null },
+    ])
+      expect(await decideTurnEnd(turn({ returns, isPause: pause(true), ...over }))).toEqual({
+        outcome: "waiting",
+        rule: "wakes_later",
+      });
+    expect(asked).toBe(0);
+  });
+
+  test("a promise is nudged on past two continues while the run works between them; one that stopped is told to ask", async () => {
+    const working = { state: { count: 2, executedAtNudge: 3 }, executed: 5 };
+    expect(await decideTurnEnd(turn(working))).toMatchObject({ outcome: "continue", rule: "promise" });
+    expect(await decideTurnEnd(turn({ ...working, kind: "routine" }))).toMatchObject({
+      outcome: "continue",
+      rule: "promise",
+    });
+    const stopped = { state: { count: 2, executedAtNudge: 5 }, executed: 5 };
+    expect(await decideTurnEnd(turn(stopped))).toMatchObject({ outcome: "continue", rule: "ask" });
+    expect(await decideTurnEnd(turn({ ...stopped, kind: "routine" }))).toEqual({ outcome: "done", rule: "cap" });
+    // The other nudges keep their budget: a give-up past it is posted as it is.
+    expect(await decideTurnEnd(turn({ ...working, verdict: () => slowly("untried" as const) }))).toMatchObject({
+      outcome: "done",
+      rule: "untried_cap",
     });
   });
 

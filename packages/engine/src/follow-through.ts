@@ -56,10 +56,13 @@ export const FOLLOW_UP_TOOL = "follow_up";
 export const CANCEL_FOLLOW_UP_TOOL = "cancel_follow_up";
 /** The outbox job that wakes the agent at a follow-up's time. */
 export const FOLLOW_UP_JOB = "agent.follow_up";
-/** How far ahead one goes, how many one run sets, how many wait at once in one conversation. */
 /** How often a follow-up held by an unanswered question looks again. */
 export const ASK_HOLD_MS = 10 * 60_000;
-export const FOLLOW_UP_LIMITS = { maxMinutes: 24 * 60, perRun: 2, perConversation: 3 } as const;
+/**
+ * How near and how far ahead one goes, how many one run sets, how many wait at once in one conversation. Nearer than
+ * `minMinutes` it is a pause in the agent's own work, not a wait on something outside it.
+ */
+export const FOLLOW_UP_LIMITS = { minMinutes: 3, maxMinutes: 24 * 60, perRun: 2, perConversation: 3 } as const;
 
 export type FollowUpState = "pending" | "done" | "canceled";
 
@@ -119,9 +122,9 @@ export async function followThroughVerdict(
   return a?.choice === "waiting" ? "waiting" : "done";
 }
 
-/** What a run reads, once, when it ended with work it said it would do still undone and nothing keeps it. */
+/** What a run reads when it ended with work it said it would do still undone and nothing keeps it. */
 export const FOLLOW_THROUGH_NUDGE =
-  "You ended saying you would do more, and nothing you set up brings you back to it. Do it now with your tools and tell them what came of it. If it has to wait (a build, a deploy, a job still running), set a follow_up to come back to it and say when, in one line.";
+  "You ended saying you would do more, and nothing you set up brings you back to it. Do it now with your tools and tell them what came of it. Only if it waits on something outside you (a build, a deploy, a job still running), set a follow_up to come back to it.";
 
 /**
  * The same, for a run in an agents' DM answering another agent (ADR 0095): its last message goes back as the
@@ -234,8 +237,8 @@ export async function comesBackHere(db: Executor, run: AgentRun) {
 }
 
 /**
- * Whether something brings the agent back here by itself, keeping its promise: a follow-up this run set still to
- * come, a question or work it or an earlier run of it asked or handed off from this conversation that is still out
+ * Whether something other than its own returns (`runReturns`) brings the agent back here by itself, keeping its
+ * promise: a question or work it or an earlier run of it asked or handed off from this conversation that is still out
  * (`ask_agent`, `tell_agent`, the last day: what comes of it wakes the agent here), a wait it stopped waiting on
  * whose result hasn't come, or a reminder it set to do the work then (`schedule_reminder` with `ask_agent`). In an
  * agents' DM only what this run handed on counts: what another run there handed on goes back with that run's answer.
@@ -249,32 +252,66 @@ export async function wakesLater(
   detachedWaits: { waitId: string }[] = [],
 ) {
   const channel = await getChannelCached(db, run.orgId, run.channelId);
-  const [followUp, handedOff, reminder] = await Promise.all([
-    db
-      .select({ id: messages.id })
-      .from(messages)
-      .where(
-        and(
-          eq(messages.orgId, run.orgId),
-          eq(messages.channelId, run.channelId),
-          eq(messages.authorAgentId, run.agentId),
-          gte(messages.createdAt, run.createdAt),
-          isNull(messages.deletedAt),
-          sql`${messages.meta}->'notice'->>'kind' = 'follow_up'`,
-          sql`${messages.meta}->'notice'->'refs'->>'runId' = ${run.id}`,
-          sql`${messages.meta}->'notice'->'refs'->>'state' = 'pending'`,
-        ),
-      )
-      .limit(1),
+  const [handedOff, reminder] = await Promise.all([
     channel && isAgentOnlyDm(channel)
       ? sentOpen(db, run)
       : handOffsFrom(db, run, { openOnly: true }).then((rows) => rows.length > 0),
     wakingReminders(db, run, run.createdAt),
   ]);
-  if (followUp.length > 0 || handedOff || reminder.length > 0) return true;
+  if (handedOff || reminder.length > 0) return true;
   for (const d of detachedWaits)
     if (!(await lateNoticeSent(db, run, d.waitId)) && !(await isWithdrawnHandoff(db, run.orgId, d.waitId))) return true;
   return false;
+}
+
+/** A return a run set (`follow_up`) that is still to come: its line, when, and the note it left itself. */
+export interface RunReturn {
+  id: string;
+  at: string;
+  note: string;
+}
+
+/**
+ * The returns this run set that are still to come, wherever they wait: a wait, or a pause the turn's end cancels
+ * (`returnIsPause`).
+ */
+export async function runReturns(
+  db: Executor,
+  run: Pick<AgentRun, "id" | "orgId" | "agentId" | "createdAt">,
+): Promise<RunReturn[]> {
+  const rows = await db
+    .select({
+      id: messages.id,
+      at: sql<string | null>`${messages.meta}->'notice'->'refs'->>'at'`,
+      note: sql<string | null>`${messages.meta}->'notice'->>'text'`,
+    })
+    .from(messages)
+    .where(
+      and(
+        eq(messages.orgId, run.orgId),
+        eq(messages.authorAgentId, run.agentId),
+        gte(messages.createdAt, run.createdAt),
+        isNull(messages.deletedAt),
+        sql`${messages.meta}->'notice'->>'kind' = 'follow_up'`,
+        sql`${messages.meta}->'notice'->'refs'->>'runId' = ${run.id}`,
+        sql`${messages.meta}->'notice'->'refs'->>'state' = 'pending'`,
+      ),
+    );
+  return rows.map((r) => ({ id: r.id, at: r.at ?? "", note: r.note ?? "" }));
+}
+
+/** Cancels the returns this run set that are still to come, as the agent's own (`agent:<id>`). */
+export async function cancelRunReturns(
+  deps: { db: Database; pubsub?: PubSub },
+  run: Pick<AgentRun, "id" | "orgId" | "agentId" | "createdAt">,
+) {
+  const lines: Message[] = [];
+  for (const r of await runReturns(deps.db, run)) {
+    const row = await settle(deps.db, { id: r.id, orgId: run.orgId }, "canceled", `agent:${run.agentId}`);
+    if (row) lines.push(row);
+  }
+  for (const line of lines) await publishLine(deps.pubsub, line);
+  if (lines.length > 0) await announceAgentStatus(deps.pubsub, run.orgId, run.agentId);
 }
 
 /**
@@ -338,12 +375,12 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
     {
       name: FOLLOW_UP_TOOL,
       description:
-        'Come back to this conversation by yourself later: at that time you are woken here with your note and the conversation, to do the work and tell the people (check a CI run or a deploy again, send the numbers once a job ends). Use it instead of promising to come back. `minutes` from now, or `at` (ISO 8601 with its offset), at most 24 hours ahead. `note`: what to do then, for yourself. `about`: a few words in the people\'s language for the line they see ("ver o CI", "check the deploy"). Then tell them in a line when you\'ll be back.',
+        'Come back here by yourself once something outside you is ready or due (a CI run or a deploy to check again, the numbers once a job ends): you are woken here with your note and the conversation, to do it and tell the people. Use it instead of promising to come back, never to pause work you can do now. `minutes` from now, or `at` (ISO 8601 with its offset), 3 minutes to 24 hours ahead. `note`: what to do then, for yourself. `about`: a few words in the people\'s language for the line they see ("ver o CI", "check the deploy").',
       scope: "",
       inputSchema: {
         type: "object",
         properties: {
-          minutes: { type: "integer", minimum: 1, maximum: FOLLOW_UP_LIMITS.maxMinutes },
+          minutes: { type: "integer", minimum: FOLLOW_UP_LIMITS.minMinutes, maximum: FOLLOW_UP_LIMITS.maxMinutes },
           at: { type: "string", minLength: 10, maxLength: 40 },
           note: { type: "string", minLength: 1, maxLength: 1000 },
           about: { type: "string", minLength: 1, maxLength: 80 },
@@ -372,7 +409,10 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
           : now + Number(input.minutes ?? 0) * 60_000;
         if (!Number.isFinite(due) || (!given && !input.minutes))
           return refused("Say when: `minutes` from now, or `at` as an ISO 8601 time with its offset.");
-        if (due < now + 30_000) return refused("That time has passed: pick one at least a minute ahead.");
+        if (due < now + FOLLOW_UP_LIMITS.minMinutes * 60_000)
+          return refused(
+            `Too soon: a follow-up waits on something outside you, ${FOLLOW_UP_LIMITS.minMinutes} minutes ahead at least. Nothing outside holds the work? Go on with it now.`,
+          );
         if (due > now + FOLLOW_UP_LIMITS.maxMinutes * 60_000)
           return refused(
             "At most 24 hours ahead. For later, schedule_reminder: a plain reminder to the person, or with ask_agent when they asked you to do something then. For recurring checks, a routine.",
@@ -425,7 +465,7 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
         // The lists say "retorno às …" for it now (`pendingReturns`).
         await announceAgentStatus(deps.pubsub, run.orgId, run.agentId);
         return {
-          content: `Follow-up ${line.id} set for ${at}: you'll be woken here then with your note. Tell them in a line when you'll be back.`,
+          content: `Follow-up ${line.id} set for ${at}: you'll be woken here then with your note. People see when on its line: don't write the time.`,
           data: { followUp: { id: line.id, at } },
         };
       },
