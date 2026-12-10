@@ -468,10 +468,7 @@ export function SlideToolbar(props: SlideToolbarProps) {
             <MenuItem onSelect={() => props.onTableOp("deleteRow")}>{t("live.slides.table.deleteRow")}</MenuItem>
             <MenuItem onSelect={() => props.onTableOp("deleteCol")}>{t("live.slides.table.deleteCol")}</MenuItem>
             <MenuSeparator />
-            <MenuItem
-              icon={props.table.header ? "check" : undefined}
-              onSelect={() => props.onTableOp("header")}
-            >
+            <MenuItem icon={props.table.header ? "check" : undefined} onSelect={() => props.onTableOp("header")}>
               {t("live.slides.table.header")}
             </MenuItem>
           </Menu>
