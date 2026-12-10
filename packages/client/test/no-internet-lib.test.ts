@@ -44,7 +44,7 @@ describe("no internet (agentsReach)", () => {
 
   test("its words: no raw error, no provider's company, no support, no semicolon, in both base languages", () => {
     for (const strings of [en, ptBR]) {
-      const body = (strings as { chat: { body: Record<string, string> } }).chat.body;
+      const body = (strings as unknown as { chat: { body: Record<string, string> } }).chat.body;
       for (const key of ["no_internet_lent", "no_internet_ours", "no_internet_own", "no_internet_gave_up"]) {
         expect(body[key]).toBeString();
         expect(body[key]).not.toMatch(/;|Anthropic|Claude|EAI_AGAIN|support|suporte/i);
