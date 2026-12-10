@@ -9574,7 +9574,7 @@
     },
     "drive_write": {
       "label": "Zapisywanie plików",
-      "description": "Tworzenie raportów, arkuszy, prezentacji, tablic i diffów na Drive oraz generowanie obrazów."
+      "description": "Tworzenie, edytowanie, porządkowanie i usuwanie plików na Drive oraz generowanie obrazów."
     },
     "issues_write": {
       "label": "Zadania",
@@ -15250,7 +15250,7 @@
       },
       "drive": {
         "read": "Czyta pliki z Drive.",
-        "write": "Czyta, tworzy i edytuje pliki na Drive."
+        "write": "Czyta, tworzy, edytuje, porządkuje i usuwa pliki na Drive."
       },
       "issues": {
         "read": "Czyta zadania.",
@@ -17532,6 +17532,9 @@
       "create_artifact": "Utwórz plik w Drive",
       "update_artifact": "Zaktualizuj plik w Drive",
       "move_files": "Przenieś pliki w Drive",
+      "organize_folder": "Porządkuj foldery w Drive",
+      "delete_files": "Usuń pliki w Drive",
+      "restore_files": "Przywróć pliki w Drive",
       "read_artifact": "Przeczytaj plik w Drive",
       "list_artifacts": "Wyświetl pliki w Drive",
       "share_artifact": "Udostępnij plik",
@@ -22639,11 +22642,23 @@
     },
     "update_artifact": {
       "label": "Zaktualizuj plik",
-      "description": "Zapisuje nową wersję pliku."
+      "description": "Zapisuje nową wersję pliku albo zmienia jego nazwę."
     },
     "move_files": {
       "label": "Przenieś pliki",
       "description": "Umieszcza pliki z Drive w folderze, bez publikowania ich."
+    },
+    "organize_folder": {
+      "label": "Porządkuj foldery",
+      "description": "Tworzy foldery na Drive, zmienia ich nazwy i je przenosi."
+    },
+    "delete_files": {
+      "label": "Usuń pliki",
+      "description": "Przenosi pliki i foldery z Drive do kosza, skąd można je przywrócić przez 30 dni."
+    },
+    "restore_files": {
+      "label": "Przywróć pliki",
+      "description": "Przywraca pliki Drive z kosza."
     },
     "read_spreadsheet": {
       "label": "Przeczytaj arkusz",

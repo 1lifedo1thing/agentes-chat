@@ -1276,7 +1276,7 @@ async function agentRefusal(db: Database, actor: Extract<ArtifactActor, { type: 
     : [];
   if (gone && (await canRead(db, actor, orgId, gone))) {
     return new NotFoundError(
-      "File not found: it was deleted. Say so: a person can restore it from the Drive's trash (Lixeira).",
+      "File not found: it was deleted and is in the Drive's trash. Say so: restore_files brings it back, or a person restores it from the trash.",
     );
   }
   const nobody = (await runPerson(db, orgId, actor.runId ?? undefined))
@@ -2337,6 +2337,8 @@ export interface ArtifactFilters {
   requesterUserId?: string | null;
   /** In this Drive folder; null = at the Drive's top level; absent = anywhere. */
   folderId?: string | null;
+  /** The trash instead: files deleted in the last `ARTIFACT_TRASH_DAYS`, for an agent to restore. */
+  inTrash?: boolean;
 }
 
 export type ArtifactSort = "recent" | "name" | "kind";
@@ -2394,7 +2396,7 @@ async function artifactScope(db: Database, actor: ArtifactActor, orgId: string, 
   const madeBy = (a: ArtifactAuthor) => and(eq(artifacts.createdByType, a.type), eq(artifacts.createdById, a.id));
   const where = and(
     eq(artifacts.orgId, orgId),
-    isNull(artifacts.deletedAt),
+    filters.inTrash ? inTrash() : isNull(artifacts.deletedAt),
     eq(artifacts.inDrive, true),
     or(
       and(isNull(artifacts.channelId), drive),
@@ -2784,6 +2786,51 @@ async function deletableIds(db: Database, userId: string, orgId: string, list: O
 
 const canDeleteArtifact = async (db: Database, userId: string, orgId: string, a: Ownable) =>
   (await deletableIds(db, userId, orgId, [a])).has(a.id);
+
+/** A person's id stands for that person; an agent comes as itself. */
+export const actorFrom = (by: string | ArtifactActor): ArtifactActor =>
+  typeof by === "string" ? { type: "person", userId: by } : by;
+
+/**
+ * Who may delete a file, and bring it back from the trash: a person as `deletableIds` says; an agent where it changes
+ * the file (`agentLevel`), when it made it or the person behind its run may delete it, so an agent never deletes what
+ * neither it nor that person could. An agent hears why not. Returns the person an agent acts for (null: nobody).
+ */
+async function requireDeleter(
+  db: Database,
+  actor: ArtifactActor,
+  orgId: string,
+  a: ArtifactRow,
+  verb: "delete" | "restore",
+): Promise<string | null> {
+  const code = verb === "delete" ? "artifact.delete_forbidden" : "artifact.restore_forbidden";
+  if (actor.type === "person") {
+    if (await canDeleteArtifact(db, actor.userId, orgId, a)) return null;
+    throw verb === "delete"
+      ? new ForbiddenError(
+          "Only who created it, who asked the agent, the agent's owner or an admin can delete this",
+          code,
+        )
+      : new ForbiddenError("Only who could delete it can restore it", code);
+  }
+  if ((await agentLevel(db, actor, orgId, a)) !== "edit") {
+    const why = a.agentBase === null ? outOfReach(a) : "its access lets you read it, not change it";
+    throw new ForbiddenError(`You can read this file but not ${verb} it: ${why}. Say so: who made it can.`, code);
+  }
+  const person = await runPerson(db, orgId, actor.runId ?? undefined);
+  if (a.createdByType === "agent" && a.createdById === actor.agentId) return person;
+  if (person && (await canDeleteArtifact(db, person, orgId, a))) return person;
+  throw new ForbiddenError(
+    person
+      ? `You can't ${verb} this file: only who made it, who asked an agent for it, that agent's owner or an admin may, and the person who asked you is none of them. Say so: one of them can ${verb} it in the Drive.`
+      : `You can't ${verb} this file: nobody is behind this run, so you ${verb} only files you made.`,
+    code,
+  );
+}
+
+/** An agent's audit row says its run, its conversation and the person it acted for (`agent-audit.ts`). */
+export const auditRun = (actor: ArtifactActor, person: string | null = null) =>
+  actor.type === "agent" ? { runId: actor.runId ?? null, channelId: actor.channelId, onBehalfOfUserId: person } : {};
 
 /**
  * Who can see a file, as the person looking at it reads it (ADR 0111). A
@@ -3295,34 +3342,40 @@ export async function renameArtifact(
 }
 
 /**
- * Deletes a file (people only; agents have no such tool). It leaves the Drive
- * and search; messages that show it say it was removed. It can be restored
- * for 30 days; then its contents are purged. Audited.
+ * Deletes a file, by a person or by an agent's `delete_files` (`requireDeleter` says who may). It leaves the Drive
+ * and search; messages that show it say it was removed. It can be restored for 30 days; then its contents are purged.
+ * Audited.
  */
-export async function deleteArtifact(deps: ArtifactDeps, userId: string, orgId: string, artifactId: string) {
-  const actor: ArtifactActor = { type: "person", userId };
+export async function deleteArtifact(
+  deps: ArtifactDeps,
+  by: string | ArtifactActor,
+  orgId: string,
+  artifactId: string,
+): Promise<{ id: string; title: string }> {
+  const actor = actorFrom(by);
   const a = await readable(deps, actor, orgId, artifactId);
-  if (!(await canDeleteArtifact(deps.db, userId, orgId, a))) {
-    throw new ForbiddenError(
-      "Only who created it, who asked the agent, the agent's owner or an admin can delete this",
-      "artifact.delete_forbidden",
-    );
+  // A poll or a block is part of its conversation's history, never the Drive's to throw away.
+  if (actor.type === "agent" && !a.inDrive) {
+    throw new ValidationError(`a ${a.kind} lives in its conversation, not in the Drive`, "artifact.not_in_drive");
   }
+  const person = await requireDeleter(deps.db, actor, orgId, a, "delete");
   await deps.db.transaction(async (tx) => {
     await tx.update(artifacts).set({ deletedAt: new Date() }).where(eq(artifacts.id, a.id));
     await enqueueIndex(tx, { orgId, kind: "file", sourceId: a.id });
     await recordAudit(tx, {
       orgId,
-      actor: { type: "person", id: userId },
+      actor: authorOf(actor),
       action: "artifact.deleted",
       target: { type: "artifact", id: a.id },
       details: { title: a.title },
+      ...auditRun(actor, person),
     });
   });
   if (a.channelId) {
     await publishChannelEvent(deps.pubsub, { type: "artifact.deleted", channelId: a.channelId, artifactId: a.id });
   }
   await publishListChanged(deps.pubsub, orgId, "artifacts");
+  return { id: a.id, title: a.title };
 }
 
 /** A deleted file as the trash shows it. */
@@ -3337,13 +3390,14 @@ export interface TrashedArtifactView {
   purgeAt: string;
 }
 
-/** A trashed file this person can still read (as `readable` for live files), else null. */
-async function deletedRow(db: Database, userId: string, orgId: string, id: string) {
+/** A trashed file this person or agent can still read (as `readable` for live files), else null. */
+async function deletedRow(db: Database, actor: ArtifactActor, orgId: string, id: string) {
+  if (!UUID.test(id)) return null;
   const [a] = await db
     .select()
     .from(artifacts)
     .where(and(eq(artifacts.id, id), eq(artifacts.orgId, orgId), sql`${artifacts.deletedAt} is not null`));
-  return a && (await personCanRead(db, userId, orgId, a)) ? a : null;
+  return a && (await canRead(db, actor, orgId, a)) ? a : null;
 }
 
 /** Still in the trash: deleted, and not longer ago than the trash keeps files. */
@@ -3395,18 +3449,22 @@ export async function listDeletedArtifacts(
   return out;
 }
 
-/** Brings a deleted file back (within 30 days), for the same people who may delete it. */
-export async function restoreArtifact(deps: ArtifactDeps, userId: string, orgId: string, artifactId: string) {
-  const a = await deletedRow(deps.db, userId, orgId, artifactId);
+/** Brings a deleted file back (within 30 days), for the same people and agents who may delete it. */
+export async function restoreArtifact(
+  deps: ArtifactDeps,
+  by: string | ArtifactActor,
+  orgId: string,
+  artifactId: string,
+) {
+  const actor = actorFrom(by);
+  const a = await deletedRow(deps.db, actor, orgId, artifactId);
   if (!a?.deletedAt) throw new NotFoundError("Artifact not found", "artifact.not_found");
   if (purgeAt(a.deletedAt).getTime() <= Date.now()) {
     throw new ConflictError("This file was deleted more than 30 days ago", "artifact.purged", {
       days: ARTIFACT_TRASH_DAYS,
     });
   }
-  if (!(await canDeleteArtifact(deps.db, userId, orgId, a))) {
-    throw new ForbiddenError("Only who could delete it can restore it", "artifact.restore_forbidden");
-  }
+  const person = await requireDeleter(deps.db, actor, orgId, a, "restore");
   // Out of the trash, what it keeps on this server's storage counts against the limit again.
   const [kept] = await deps.db
     .select({ bytes: sql<string>`coalesce(sum(${artifactVersions.size}), 0)` })
@@ -3425,10 +3483,11 @@ export async function restoreArtifact(deps: ArtifactDeps, userId: string, orgId:
     await enqueueIndex(tx, { orgId, kind: "file", sourceId: a.id });
     await recordAudit(tx, {
       orgId,
-      actor: { type: "person", id: userId },
+      actor: authorOf(actor),
       action: "artifact.restored",
       target: { type: "artifact", id: a.id },
       details: { title: a.title },
+      ...auditRun(actor, person),
     });
     return updated;
   });
@@ -3485,7 +3544,7 @@ export async function purgeDeletedArtifacts(deps: ArtifactDeps, now = new Date()
  * would take them after 30 days. The same people who may restore it.
  */
 export async function purgeArtifactNow(deps: ArtifactDeps, userId: string, orgId: string, artifactId: string) {
-  const a = await deletedRow(deps.db, userId, orgId, artifactId);
+  const a = await deletedRow(deps.db, { type: "person", userId }, orgId, artifactId);
   if (!a?.deletedAt || purgeAt(a.deletedAt).getTime() <= Date.now()) {
     throw new NotFoundError("Artifact not found", "artifact.not_found");
   }

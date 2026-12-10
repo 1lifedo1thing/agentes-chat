@@ -9876,7 +9876,7 @@ export const en = {
     drive_read: { label: "Read files", description: "Read files in the Drive." },
     drive_write: {
       label: "Write files",
-      description: "Create reports, spreadsheets, presentations, canvases and diffs in the Drive, and generate images.",
+      description: "Create, edit, organize and delete Drive files, and generate images.",
     },
     issues_write: { label: "Tasks", description: "Create and update tasks." },
     github_repo_read: { label: "Read code", description: "Read files, commits and search code." },
@@ -15260,7 +15260,7 @@ export const en = {
         write: "Searches the context and keeps his own notes.",
         write_female: "Searches the context and keeps her own notes.",
       },
-      drive: { read: "Reads Drive files.", write: "Reads, creates and edits Drive files." },
+      drive: { read: "Reads Drive files.", write: "Reads, creates, edits, organizes and deletes Drive files." },
       issues: { read: "Reads tasks.", write: "Reads, creates and updates tasks." },
       calendar: {
         read: "Sees the calendar and free time.",
@@ -17398,6 +17398,9 @@ export const en = {
       create_artifact: "Create file in Drive",
       update_artifact: "Change file in Drive",
       move_files: "Move files in Drive",
+      organize_folder: "Organize folders in Drive",
+      delete_files: "Delete files in Drive",
+      restore_files: "Restore files in Drive",
       read_artifact: "Read file in Drive",
       list_artifacts: "List Drive files",
       share_artifact: "Share file",
@@ -22829,11 +22832,23 @@ export const en = {
     },
     update_artifact: {
       label: "Update file",
-      description: "Saves a new version of a file.",
+      description: "Saves a new version of a file, or renames it.",
     },
     move_files: {
       label: "Move files",
       description: "Puts Drive files in a folder, without posting them.",
+    },
+    organize_folder: {
+      label: "Organize folders",
+      description: "Makes, renames and moves Drive folders.",
+    },
+    delete_files: {
+      label: "Delete files",
+      description: "Moves Drive files and folders to the trash, where they can be restored for 30 days.",
+    },
+    restore_files: {
+      label: "Restore files",
+      description: "Brings Drive files back from the trash.",
     },
     read_spreadsheet: {
       label: "Read spreadsheet",

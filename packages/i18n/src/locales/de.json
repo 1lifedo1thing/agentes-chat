@@ -8950,7 +8950,7 @@
     },
     "drive_write": {
       "label": "Dateien schreiben",
-      "description": "Berichte, Tabellen, Präsentationen, Whiteboards und Diffs im Drive erstellen und Bilder generieren."
+      "description": "Drive-Dateien erstellen, bearbeiten, organisieren und löschen und Bilder generieren."
     },
     "issues_write": {
       "label": "Aufgaben",
@@ -14189,7 +14189,7 @@
       },
       "drive": {
         "read": "Liest Dateien in Drive.",
-        "write": "Liest, erstellt und bearbeitet Dateien in Drive."
+        "write": "Liest, erstellt, bearbeitet, organisiert und löscht Dateien in Drive."
       },
       "issues": {
         "read": "Liest Aufgaben.",
@@ -16409,6 +16409,9 @@
       "create_artifact": "Datei in Drive erstellen",
       "update_artifact": "Datei in Drive ändern",
       "move_files": "Dateien in Drive verschieben",
+      "organize_folder": "Ordner in Drive organisieren",
+      "delete_files": "Dateien in Drive löschen",
+      "restore_files": "Dateien in Drive wiederherstellen",
       "read_artifact": "Datei in Drive lesen",
       "list_artifacts": "Dateien in Drive auflisten",
       "share_artifact": "Datei teilen",
@@ -21319,11 +21322,23 @@
     },
     "update_artifact": {
       "label": "Datei aktualisieren",
-      "description": "Speichert eine neue Version einer Datei."
+      "description": "Speichert eine neue Version einer Datei oder benennt sie um."
     },
     "move_files": {
       "label": "Dateien verschieben",
       "description": "Legt Drive-Dateien in einen Ordner, ohne sie zu posten."
+    },
+    "organize_folder": {
+      "label": "Ordner organisieren",
+      "description": "Legt Drive-Ordner an, benennt sie um und verschiebt sie."
+    },
+    "delete_files": {
+      "label": "Dateien löschen",
+      "description": "Verschiebt Drive-Dateien und -Ordner in den Papierkorb, wo sie 30 Tage lang wiederhergestellt werden können."
+    },
+    "restore_files": {
+      "label": "Dateien wiederherstellen",
+      "description": "Holt Drive-Dateien aus dem Papierkorb zurück."
     },
     "read_spreadsheet": {
       "label": "Tabelle lesen",

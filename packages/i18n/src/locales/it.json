@@ -9278,7 +9278,7 @@
     },
     "drive_write": {
       "label": "Scrivere file",
-      "description": "Creare report, fogli di calcolo, presentazioni, lavagne e diff nel Drive, e generare immagini."
+      "description": "Creare, modificare, organizzare ed eliminare i file del Drive, e generare immagini."
     },
     "issues_write": {
       "label": "Attività",
@@ -14735,7 +14735,7 @@
       },
       "drive": {
         "read": "Legge i file di Drive.",
-        "write": "Legge, crea e modifica i file di Drive."
+        "write": "Legge, crea, modifica, organizza ed elimina i file di Drive."
       },
       "issues": {
         "read": "Legge le attività.",
@@ -16984,6 +16984,9 @@
       "create_artifact": "Crea file in Drive",
       "update_artifact": "Modifica file in Drive",
       "move_files": "Sposta file in Drive",
+      "organize_folder": "Organizza cartelle in Drive",
+      "delete_files": "Elimina file in Drive",
+      "restore_files": "Ripristina file in Drive",
       "read_artifact": "Leggi file in Drive",
       "list_artifacts": "Elenca file di Drive",
       "share_artifact": "Condividi file",
@@ -21991,11 +21994,23 @@
     },
     "update_artifact": {
       "label": "Aggiorna file",
-      "description": "Salva una nuova versione di un file."
+      "description": "Salva una nuova versione di un file, o lo rinomina."
     },
     "move_files": {
       "label": "Sposta file",
       "description": "Mette i file del Drive in una cartella, senza pubblicarli."
+    },
+    "organize_folder": {
+      "label": "Organizza cartelle",
+      "description": "Crea, rinomina e sposta le cartelle di Drive."
+    },
+    "delete_files": {
+      "label": "Elimina file",
+      "description": "Sposta file e cartelle di Drive nel cestino, da cui si possono ripristinare per 30 giorni."
+    },
+    "restore_files": {
+      "label": "Ripristina file",
+      "description": "Recupera i file di Drive dal cestino."
     },
     "read_spreadsheet": {
       "label": "Leggi foglio di calcolo",

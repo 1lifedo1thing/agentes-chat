@@ -8985,7 +8985,7 @@
     },
     "drive_write": {
       "label": "Bestanden schrijven",
-      "description": "Rapporten, spreadsheets, presentaties, whiteboards en diffs maken in de Drive, en afbeeldingen genereren."
+      "description": "Bestanden in de Drive maken, bewerken, ordenen en verwijderen, en afbeeldingen genereren."
     },
     "issues_write": {
       "label": "Taken",
@@ -14258,7 +14258,7 @@
       },
       "drive": {
         "read": "Leest bestanden in Drive.",
-        "write": "Leest, maakt en bewerkt bestanden in Drive."
+        "write": "Leest, maakt, bewerkt, ordent en verwijdert bestanden in Drive."
       },
       "issues": {
         "read": "Leest taken.",
@@ -16474,6 +16474,9 @@
       "create_artifact": "Bestand in Drive maken",
       "update_artifact": "Bestand in Drive bijwerken",
       "move_files": "Bestanden in Drive verplaatsen",
+      "organize_folder": "Mappen in Drive ordenen",
+      "delete_files": "Bestanden in Drive verwijderen",
+      "restore_files": "Bestanden in Drive terugzetten",
       "read_artifact": "Bestand in Drive lezen",
       "list_artifacts": "Drive-bestanden weergeven",
       "share_artifact": "Bestand delen",
@@ -21391,11 +21394,23 @@
     },
     "update_artifact": {
       "label": "Bestand bijwerken",
-      "description": "Slaat een nieuwe versie van een bestand op."
+      "description": "Slaat een nieuwe versie van een bestand op, of geeft het een andere naam."
     },
     "move_files": {
       "label": "Bestanden verplaatsen",
       "description": "Zet Drive-bestanden in een map, zonder ze te plaatsen."
+    },
+    "organize_folder": {
+      "label": "Mappen ordenen",
+      "description": "Maakt, hernoemt en verplaatst Drive-mappen."
+    },
+    "delete_files": {
+      "label": "Bestanden verwijderen",
+      "description": "Zet Drive-bestanden en -mappen in de prullenbak, waar ze 30 dagen terug te zetten zijn."
+    },
+    "restore_files": {
+      "label": "Bestanden terugzetten",
+      "description": "Haalt Drive-bestanden terug uit de prullenbak."
     },
     "read_spreadsheet": {
       "label": "Spreadsheet lezen",

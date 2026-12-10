@@ -9262,7 +9262,7 @@
     },
     "drive_write": {
       "label": "Écrire des fichiers",
-      "description": "Créer des rapports, feuilles de calcul, présentations, tableaux blancs et diffs dans le Drive, et générer des images."
+      "description": "Créer, modifier, organiser et supprimer des fichiers du Drive, et générer des images."
     },
     "issues_write": {
       "label": "Tâches",
@@ -14710,7 +14710,7 @@
       },
       "drive": {
         "read": "Lit les fichiers du Drive.",
-        "write": "Lit, crée et modifie les fichiers du Drive."
+        "write": "Lit, crée, modifie, organise et supprime les fichiers du Drive."
       },
       "issues": {
         "read": "Lit les tâches.",
@@ -16963,6 +16963,9 @@
       "create_artifact": "Créer un fichier dans Drive",
       "update_artifact": "Modifier un fichier dans Drive",
       "move_files": "Déplacer des fichiers dans Drive",
+      "organize_folder": "Organiser des dossiers dans Drive",
+      "delete_files": "Supprimer des fichiers dans Drive",
+      "restore_files": "Restaurer des fichiers dans Drive",
       "read_artifact": "Lire un fichier dans Drive",
       "list_artifacts": "Lister les fichiers Drive",
       "share_artifact": "Partager un fichier",
@@ -21976,11 +21979,23 @@
     },
     "update_artifact": {
       "label": "Mettre à jour un fichier",
-      "description": "Enregistre une nouvelle version d'un fichier."
+      "description": "Enregistre une nouvelle version d'un fichier, ou le renomme."
     },
     "move_files": {
       "label": "Déplacer des fichiers",
       "description": "Range des fichiers du Drive dans un dossier, sans les publier."
+    },
+    "organize_folder": {
+      "label": "Organiser les dossiers",
+      "description": "Crée, renomme et déplace des dossiers du Drive."
+    },
+    "delete_files": {
+      "label": "Supprimer des fichiers",
+      "description": "Met des fichiers et dossiers du Drive à la corbeille, d'où ils peuvent être restaurés pendant 30 jours."
+    },
+    "restore_files": {
+      "label": "Restaurer des fichiers",
+      "description": "Ramène des fichiers du Drive depuis la corbeille."
     },
     "read_spreadsheet": {
       "label": "Lire une feuille de calcul",

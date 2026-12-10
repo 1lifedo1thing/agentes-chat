@@ -21920,7 +21920,7 @@
     "value": "Write files"
   },
   "scopes.drive_write.description": {
-    "value": "Create reports, spreadsheets, presentations, canvases and diffs in the Drive, and generate images."
+    "value": "Create, edit, organize and delete Drive files, and generate images."
   },
   "scopes.issues_write.label": {
     "value": "Tasks"
@@ -34620,7 +34620,7 @@
     "value": "Reads Drive files."
   },
   "access.areaText.drive.write": {
-    "value": "Reads, creates and edits Drive files."
+    "value": "Reads, creates, edits, organizes and deletes Drive files."
   },
   "access.areaText.issues.read": {
     "value": "Reads tasks."
@@ -40261,6 +40261,15 @@
   },
   "toolNames.label.move_files": {
     "value": "Move files in Drive"
+  },
+  "toolNames.label.organize_folder": {
+    "value": "Organize folders in Drive"
+  },
+  "toolNames.label.delete_files": {
+    "value": "Delete files in Drive"
+  },
+  "toolNames.label.restore_files": {
+    "value": "Restore files in Drive"
   },
   "toolNames.label.read_artifact": {
     "value": "Read file in Drive"
@@ -52537,13 +52546,31 @@
     "value": "Update file"
   },
   "builtinTools.update_artifact.description": {
-    "value": "Saves a new version of a file."
+    "value": "Saves a new version of a file, or renames it."
   },
   "builtinTools.move_files.label": {
     "value": "Move files"
   },
   "builtinTools.move_files.description": {
     "value": "Puts Drive files in a folder, without posting them."
+  },
+  "builtinTools.organize_folder.label": {
+    "value": "Organize folders"
+  },
+  "builtinTools.organize_folder.description": {
+    "value": "Makes, renames and moves Drive folders."
+  },
+  "builtinTools.delete_files.label": {
+    "value": "Delete files"
+  },
+  "builtinTools.delete_files.description": {
+    "value": "Moves Drive files and folders to the trash, where they can be restored for 30 days."
+  },
+  "builtinTools.restore_files.label": {
+    "value": "Restore files"
+  },
+  "builtinTools.restore_files.description": {
+    "value": "Brings Drive files back from the trash."
   },
   "builtinTools.read_spreadsheet.label": {
     "value": "Read spreadsheet"

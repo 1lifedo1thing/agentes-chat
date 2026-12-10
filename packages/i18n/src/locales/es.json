@@ -9209,7 +9209,7 @@
     },
     "drive_write": {
       "label": "Escribir archivos",
-      "description": "Crear informes, hojas de cálculo, presentaciones, pizarras y diffs en el Drive, y generar imágenes."
+      "description": "Crear, editar, organizar y eliminar archivos del Drive, y generar imágenes."
     },
     "issues_write": {
       "label": "Tareas",
@@ -14631,7 +14631,7 @@
       },
       "drive": {
         "read": "Lee archivos del Drive.",
-        "write": "Lee, crea y edita archivos del Drive."
+        "write": "Lee, crea, edita, organiza y elimina archivos del Drive."
       },
       "issues": {
         "read": "Lee tareas.",
@@ -16884,6 +16884,9 @@
       "create_artifact": "Crear archivo en Drive",
       "update_artifact": "Actualizar archivo en Drive",
       "move_files": "Mover archivos en Drive",
+      "organize_folder": "Organizar carpetas en Drive",
+      "delete_files": "Eliminar archivos en Drive",
+      "restore_files": "Restaurar archivos en Drive",
       "read_artifact": "Leer archivo en Drive",
       "list_artifacts": "Listar archivos de Drive",
       "share_artifact": "Compartir archivo",
@@ -21884,11 +21887,23 @@
     },
     "update_artifact": {
       "label": "Actualizar archivo",
-      "description": "Guarda una nueva versión de un archivo."
+      "description": "Guarda una nueva versión de un archivo, o le cambia el nombre."
     },
     "move_files": {
       "label": "Mover archivos",
       "description": "Pone archivos de Drive en una carpeta, sin publicarlos."
+    },
+    "organize_folder": {
+      "label": "Organizar carpetas",
+      "description": "Crea, renombra y mueve carpetas de Drive."
+    },
+    "delete_files": {
+      "label": "Eliminar archivos",
+      "description": "Mueve archivos y carpetas de Drive a la papelera, donde se pueden restaurar durante 30 días."
+    },
+    "restore_files": {
+      "label": "Restaurar archivos",
+      "description": "Recupera archivos de Drive de la papelera."
     },
     "read_spreadsheet": {
       "label": "Leer hoja de cálculo",

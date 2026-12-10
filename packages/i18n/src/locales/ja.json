@@ -8598,7 +8598,7 @@
     },
     "drive_write": {
       "label": "ファイルを書く",
-      "description": "Driveにレポート、スプレッドシート、プレゼンテーション、キャンバス、差分を作成し、画像を生成します。"
+      "description": "Driveのファイルを作成、編集、整理、削除し、画像を生成します。"
     },
     "issues_write": {
       "label": "タスク",
@@ -13609,7 +13609,7 @@
       },
       "drive": {
         "read": "Driveのファイルを読み取ります。",
-        "write": "Driveのファイルを読み取り、作成、編集します。"
+        "write": "Driveのファイルを読み取り、作成、編集、整理、削除します。"
       },
       "issues": {
         "read": "タスクを読み取ります。",
@@ -15796,6 +15796,9 @@
       "create_artifact": "Driveにファイルを作成",
       "update_artifact": "Driveのファイルを更新",
       "move_files": "Driveのファイルを移動",
+      "organize_folder": "Driveのフォルダーを整理",
+      "delete_files": "Driveのファイルを削除",
+      "restore_files": "Driveのファイルを復元",
       "read_artifact": "Driveのファイルを読み取り",
       "list_artifacts": "Driveのファイルを一覧表示",
       "share_artifact": "ファイルを共有",
@@ -20612,11 +20615,23 @@
     },
     "update_artifact": {
       "label": "ファイルを更新",
-      "description": "ファイルの新しいバージョンを保存します。"
+      "description": "ファイルの新しいバージョンを保存するか、名前を変更します。"
     },
     "move_files": {
       "label": "ファイルを移動",
       "description": "Driveのファイルをフォルダーに入れます。投稿はしません。"
+    },
+    "organize_folder": {
+      "label": "フォルダーを整理",
+      "description": "Driveのフォルダーを作成、名前変更、移動します。"
+    },
+    "delete_files": {
+      "label": "ファイルを削除",
+      "description": "Driveのファイルとフォルダーをゴミ箱に移動します。30日間は復元できます。"
+    },
+    "restore_files": {
+      "label": "ファイルを復元",
+      "description": "Driveのファイルをゴミ箱から戻します。"
     },
     "read_spreadsheet": {
       "label": "スプレッドシートを読む",

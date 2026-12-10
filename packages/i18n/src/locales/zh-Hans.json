@@ -8635,7 +8635,7 @@
     },
     "drive_write": {
       "label": "写入文件",
-      "description": "在 Drive 中创建报告、电子表格、演示文稿、白板和 diff，并生成图片。"
+      "description": "创建、编辑、整理和删除 Drive 文件，并生成图片。"
     },
     "issues_write": {
       "label": "任务",
@@ -13682,7 +13682,7 @@
       },
       "drive": {
         "read": "读取 Drive 文件。",
-        "write": "读取、创建和编辑 Drive 文件。"
+        "write": "读取、创建、编辑、整理和删除 Drive 文件。"
       },
       "issues": {
         "read": "查看任务。",
@@ -15865,6 +15865,9 @@
       "create_artifact": "在 Drive 中创建文件",
       "update_artifact": "更新 Drive 中的文件",
       "move_files": "移动 Drive 中的文件",
+      "organize_folder": "整理 Drive 中的文件夹",
+      "delete_files": "删除 Drive 中的文件",
+      "restore_files": "恢复 Drive 中的文件",
       "read_artifact": "读取 Drive 中的文件",
       "list_artifacts": "列出 Drive 文件",
       "share_artifact": "分享文件",
@@ -20688,11 +20691,23 @@
     },
     "update_artifact": {
       "label": "更新文件",
-      "description": "保存文件的新版本。"
+      "description": "保存文件的新版本，或给文件重命名。"
     },
     "move_files": {
       "label": "移动文件",
       "description": "把 Drive 文件放进文件夹，不发到对话里。"
+    },
+    "organize_folder": {
+      "label": "整理文件夹",
+      "description": "创建、重命名和移动 Drive 文件夹。"
+    },
+    "delete_files": {
+      "label": "删除文件",
+      "description": "把 Drive 文件和文件夹移到回收站，30 天内可以恢复。"
+    },
+    "restore_files": {
+      "label": "恢复文件",
+      "description": "把 Drive 文件从回收站恢复。"
     },
     "read_spreadsheet": {
       "label": "读取电子表格",

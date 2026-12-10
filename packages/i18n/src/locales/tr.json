@@ -8894,7 +8894,7 @@
     },
     "drive_write": {
       "label": "Dosya yazma",
-      "description": "Drive'da rapor, e-tablo, sunum, tuval ve diff oluşturma ve görsel üretme."
+      "description": "Drive dosyalarını oluşturma, düzenleme, organize etme ve silme, ayrıca görsel üretme."
     },
     "issues_write": {
       "label": "Görevler",
@@ -14113,7 +14113,7 @@
       },
       "drive": {
         "read": "Drive dosyalarını okur.",
-        "write": "Drive dosyalarını okur, oluşturur ve düzenler."
+        "write": "Drive dosyalarını okur, oluşturur, düzenler, organize eder ve siler."
       },
       "issues": {
         "read": "Görevleri okur.",
@@ -16329,6 +16329,9 @@
       "create_artifact": "Drive'da dosya oluştur",
       "update_artifact": "Drive'daki dosyayı güncelle",
       "move_files": "Drive'daki dosyaları taşı",
+      "organize_folder": "Drive'daki klasörleri düzenle",
+      "delete_files": "Drive'daki dosyaları sil",
+      "restore_files": "Drive'daki dosyaları geri yükle",
       "read_artifact": "Drive'daki dosyayı oku",
       "list_artifacts": "Drive dosyalarını listele",
       "share_artifact": "Dosyayı paylaş",
@@ -21233,11 +21236,23 @@
     },
     "update_artifact": {
       "label": "Dosyayı güncelle",
-      "description": "Bir dosyanın yeni sürümünü kaydeder."
+      "description": "Bir dosyanın yeni sürümünü kaydeder ya da adını değiştirir."
     },
     "move_files": {
       "label": "Dosyaları taşı",
       "description": "Drive dosyalarını bir klasöre koyar, paylaşmadan."
+    },
+    "organize_folder": {
+      "label": "Klasörleri düzenle",
+      "description": "Drive klasörleri oluşturur, yeniden adlandırır ve taşır."
+    },
+    "delete_files": {
+      "label": "Dosyaları sil",
+      "description": "Drive dosyalarını ve klasörlerini çöp kutusuna taşır, buradan 30 gün boyunca geri yüklenebilirler."
+    },
+    "restore_files": {
+      "label": "Dosyaları geri yükle",
+      "description": "Drive dosyalarını çöp kutusundan geri getirir."
     },
     "read_spreadsheet": {
       "label": "E-tabloyu oku",
