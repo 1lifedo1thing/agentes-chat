@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 import type { FakeState } from "../../test/fake-api";
 import { ORG_ID, screen } from "../app";
+import { dialogOpen, press } from "../plays";
 
 const meta = {
   title: "Web/AI accounts/Connectors",
@@ -109,3 +110,21 @@ export const Connect: StoryObj = screen(`${STORE}?service=sentry`, {
     await page.findAllByRole("dialog", {}, { timeout: 5000 });
   },
 });
+
+/** A server by its address, a fold of the flow opened by its line, and a field in it pressed. */
+const byAddressField = (fold: string, field: string) =>
+  screen(SETTINGS, {
+    play: async () => {
+      await press("Connect by address");
+      const flow = within(await dialogOpen());
+      await userEvent.type(flow.getByLabelText("MCP server address"), "https://mcp.example.com/mcp");
+      await userEvent.click(flow.getByText(fold));
+      await userEvent.click(await flow.findByLabelText(field, {}, { timeout: 5000 }));
+    },
+  });
+
+/** The API key's field, focused: its ring whole inside the fold, which clips what it holds. */
+export const KeyFieldFocused: StoryObj = byAddressField("Connect with an API key", "API key");
+
+/** A request header's name, focused: the first field of the fold's row keeps its ring at the fold's edge. */
+export const HeaderFieldFocused: StoryObj = byAddressField("Request headers", "Name of header 1");
