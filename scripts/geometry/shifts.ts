@@ -29,6 +29,8 @@
  * with no scroll anchoring (Safari, the desktop app on macOS): no row may change height as it comes into view.
  * Then the list rests at its very top, and a little below it, while each older page lands (`REST`): what is on screen
  * must stay. The scroll leaves that case to chance, a page landing at the top only when the runner is slow.
+ * Last, a long message is typed in its composer (`typing`): the list pinned to its end keeps its end in view, and off its
+ * end keeps what is on screen, while the box grows and loses text.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -276,7 +278,11 @@ export const SCROLL = `(() => {
   };
 })();`;
 
-/** A browser with no scroll anchoring, in Chromium: the app holds the list's place itself, as in Safari. */
+/**
+ * A browser with no scroll anchoring, in Chromium: the app holds the list's place itself, as in Safari. WebKit also
+ * clamps a scroller at every layout, a forced one included, where Chromium waits for the frame: a text box's height
+ * read mid-change (a composer measured from "auto") clamps the conversation's list here as WebKit would.
+ */
 const NO_ANCHORING = `(() => {
   const supports = CSS.supports.bind(CSS);
   CSS.supports = (...args) => (String(args[0]).includes('overflow-anchor') ? false : supports(...args));
@@ -286,6 +292,18 @@ const NO_ANCHORING = `(() => {
     document.head.append(s);
   };
   if (document.head) style(); else addEventListener('DOMContentLoaded', style);
+  const height = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollHeight');
+  Object.defineProperty(HTMLTextAreaElement.prototype, 'scrollHeight', {
+    configurable: true,
+    get() {
+      const h = height.get.call(this);
+      for (const list of document.querySelectorAll('.channel__messages')) {
+        const end = list.scrollHeight - list.clientHeight;
+        if (list.scrollTop > end) list.scrollTop = end;
+      }
+      return h;
+    },
+  });
 })();`;
 
 export interface ScrollScore {
@@ -430,6 +448,14 @@ async function openTab(
   };
   const wheel = (x: number, y: number, deltaY: number) =>
     s("Input.dispatchMouseEvent", { type: "mouseWheel", x, y, deltaX: 0, deltaY });
+  /** Words typed where the focus is, as an input method commits them. */
+  const insertText = (text: string) => s("Input.insertText", { text });
+  /** A key pressed and let go: its default action runs (Backspace deletes, Shift+Enter breaks the line). */
+  const press = async (key: "Backspace" | "Enter", shift = false) => {
+    const base = { key, code: key, windowsVirtualKeyCode: key === "Enter" ? 13 : 8, modifiers: shift ? 8 : 0 };
+    await s("Input.dispatchKeyEvent", { type: "keyDown", ...base, ...(key === "Enter" ? { text: "\r" } : {}) });
+    await s("Input.dispatchKeyEvent", { type: "keyUp", ...base });
+  };
   const latency = (ms: number) =>
     s("Network.emulateNetworkConditions", {
       offline: false,
@@ -464,6 +490,8 @@ async function openTab(
     settle,
     shot,
     wheel,
+    insertText,
+    press,
     latency,
     filming,
     take: () => run<Taken>("window.__shift.take()"),
@@ -740,6 +768,68 @@ function restFaults(score: RestScore) {
   ].filter((x): x is string => Boolean(x));
 }
 
+/**
+ * A long message written in the long channel's composer. Pinned to its end, the end stays in view while the box grows a
+ * line at a time and while keys take text away (measured again from "auto"). Wheeled up off the end, the first row on
+ * screen keeps its place while the box grows and loses text again. Returns what went wrong; the draft is cleared after.
+ */
+async function typing(tab: Tab, app: string, ids: Awaited<ReturnType<typeof seed>>) {
+  await tab.navigate(`${app}/org/${ids.orgId}/c/${ids.longChannelId}`);
+  await tab.settle();
+  const list = "document.querySelector('.channel__messages')";
+  const box = "document.querySelector('.ac-composer textarea')";
+  const frames = () => tab.run("new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))");
+  const clear = () =>
+    tab.run(
+      `(() => { const b = ${box}; Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(b, ''); b.dispatchEvent(new Event('input', { bubbles: true })); })()`,
+    );
+  /** Each key in turn, two frames after it: the largest of what `read` says. */
+  const worstOf = async (keys: (() => Promise<unknown>)[], read: () => Promise<number>) => {
+    let worst = 0;
+    for (const key of keys) {
+      await key();
+      await frames();
+      worst = Math.max(worst, await read());
+    }
+    return worst;
+  };
+  const lines = (n: number) =>
+    Array.from({ length: n }, (_, i) => [
+      () => tab.insertText(`linha ${i + 1} de uma resposta`),
+      () => tab.press("Enter", true),
+    ]).flat();
+  const backspaces = (n: number) => Array.from({ length: n }, () => () => tab.press("Backspace"));
+  if (
+    !(await tab.run<boolean>(
+      `(() => { const b = ${box}; b?.focus(); return Boolean(b) && document.activeElement === b; })()`,
+    ))
+  )
+    throw new Error("typing: no composer to type in");
+  const faults: string[] = [];
+  const offEnd = await worstOf([...lines(14), ...backspaces(4)], () =>
+    tab.run<number>(`(() => { const l = ${list}; return l.scrollHeight - l.scrollTop - l.clientHeight; })()`),
+  );
+  if (offEnd > 1)
+    faults.push(`pinned to its end, the end went ${Math.round(offEnd)} px out of view while the box grew or lost text`);
+  await clear();
+  await frames();
+  // Off the end, as a person's wheel takes it there.
+  await tab.run(
+    `(() => { const l = ${list}; l.dispatchEvent(new WheelEvent('wheel', { deltaY: -150, bubbles: true })); l.scrollTop -= 150; })()`,
+  );
+  await frames();
+  const top = `(() => { const l = ${list}; const edge = l.getBoundingClientRect().top; window.__typed ??= [...l.children].find((r) => r.getBoundingClientRect().bottom > edge + 1); return window.__typed.getBoundingClientRect().top; })()`;
+  const before = await tab.run<number>(top);
+  const moved = await worstOf([...lines(3), ...backspaces(3)], async () =>
+    Math.abs((await tab.run<number>(top)) - before),
+  );
+  if (moved > 1)
+    faults.push(`off its end, rows on screen moved ${Math.round(moved)} px while the box grew or lost text`);
+  await clear();
+  await tab.take();
+  return faults;
+}
+
 function flagValue(name: string) {
   const args = process.argv.slice(2);
   return args.includes(name) ? args[args.indexOf(name) + 1] : undefined;
@@ -789,17 +879,25 @@ async function main() {
     try {
       const ids = await seed(t, "http://localhost:3999");
       const results: Result[] = [];
-      const scrolls: { size: string; manualAnchor: boolean; score: ScrollScore; rests: RestScore[] }[] = [];
+      const scrolls: {
+        size: string;
+        manualAnchor: boolean;
+        score: ScrollScore;
+        rests: RestScore[];
+        typed: string[];
+      }[] = [];
       const runs = [...SIZES.map((size) => ({ size, manualAnchor: false })), { size: SIZES[0], manualAnchor: true }];
       for (const { size, manualAnchor } of runs) {
         const options = { cookies: ids.cookie, origin: "http://localhost:3999", manualAnchor };
         const tab = await openTab(browser, size, options);
         let score: ScrollScore;
         let rests: RestScore[];
+        let typed: string[];
         try {
           if (!manualAnchor) results.push(...(await screens(tab, size, "http://localhost:3999", ids)));
           score = await scrolling(tab, "http://localhost:3999", ids);
           rests = await resting(tab, "http://localhost:3999", ids);
+          typed = await typing(tab, "http://localhost:3999", ids);
         } finally {
           await tab.close();
         }
@@ -811,7 +909,7 @@ async function main() {
             await pictures.close();
           }
         }
-        scrolls.push({ size: size.name, manualAnchor, score, rests });
+        scrolls.push({ size: size.name, manualAnchor, score, rests, typed });
       }
       const scrollTable = [
         "| Size | Scroll anchoring | Frames | Moved by itself (px) | Waits at the top (frames) | Rows drawn late | Never skipped | Older pages: asked at (px from the top), answered in (ms), top reached in (ms), drawn after (frames) | Resting as older pages land: moved (px) |",
@@ -828,7 +926,7 @@ async function main() {
       const over = results.filter((r) => r.score.total > LIMIT);
       for (const r of over) console.error(`OVER ${r.size} ${r.screen}: ${r.score.total.toFixed(4)} > ${LIMIT}`);
       const faulty = scrolls.flatMap((r) =>
-        [...scrollFaults(r.score, r.manualAnchor), ...r.rests.flatMap(restFaults)].map(
+        [...scrollFaults(r.score, r.manualAnchor), ...r.rests.flatMap(restFaults), ...r.typed].map(
           (f) => `SCROLL ${r.size}${r.manualAnchor ? " (no anchoring)" : ""}: ${f}`,
         ),
       );
