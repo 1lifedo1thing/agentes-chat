@@ -213,9 +213,22 @@ export function MoreAisView({ onAi }: { onAi: (client: AppClient) => void }) {
   );
 }
 
-/** A guide step's words, plain: the markup the web draws (`<code>`) left out. */
-export const guideWords = (t: TFunction, step: GuideStep) =>
-  t(`apps.dialog.${step.text}`, { access: t("apps.consent.manage"), ...step.vars }).replace(/<\/?[a-z]+>/g, "");
+/** A tag of the markup the web draws (`<code>`, `</b>`). */
+const TAG = /<\/?[a-z]+>/g;
+
+/**
+ * A guide step's words, plain: the markup the web draws left out, again until none is left, so no tag stays half-cut
+ * by one pass (`<co<b>de>`).
+ */
+export const guideWords = (t: TFunction, step: GuideStep) => {
+  let words: string = t(`apps.dialog.${step.text}`, { access: t("apps.consent.manage"), ...step.vars });
+  let before: string;
+  do {
+    before = words;
+    words = words.replace(TAG, "");
+  } while (words !== before);
+  return words;
+};
 
 /** What the AI page shows, read by `AskAi` or given by a preview. */
 export interface AskAiState {

@@ -77,7 +77,8 @@ export function TourView({
     const w = Math.round(e.nativeEvent.layout.width);
     if (w > 0 && w !== width) setWidth(w);
   };
-  const times = useMemo(() => sampleTimes(i18n.language, t("mobile.time.yesterday").toLowerCase()), [i18n.language, t]);
+  // "Yesterday" as the app's own list says it in its time column.
+  const times = useMemo(() => sampleTimes(i18n.language, t("mobile.time.yesterday")), [i18n.language, t]);
   const last = page === TOUR_PAGES.length - 1;
   return (
     <View onLayout={onLayout}>
@@ -174,7 +175,10 @@ function TourPageView({
       title = t("arrival.welcome.ready.title");
       lead =
         left > 0
-          ? `${t("arrival.welcome.ready.left", { count: left })} ${t("arrival.welcome.ready.later", hand)}`
+          ? t("common.joinSentences", {
+              a: t("arrival.welcome.ready.left", { count: left }),
+              b: t("arrival.welcome.ready.later", hand),
+            })
           : personal
             ? t("arrival.welcome.ready.nonePersonal")
             : t("arrival.welcome.ready.none");

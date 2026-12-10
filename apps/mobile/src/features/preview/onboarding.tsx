@@ -3,7 +3,7 @@ import { areasFor, CUSTOM_LOOK, FIRST_AREAS, nextAreas } from "@agenteschat/clie
 import { ASK_CLIENTS, askPrompt } from "@agenteschat/client/lib/first-ask";
 import { MAIL_BRANDS } from "@agenteschat/client/lib/mail";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { AskAiView, AskListView, AskMarks, MoreAisView } from "@/features/onboarding/AskSheet";
 import { appsLine, zoneLabel } from "@/features/onboarding/logic";
@@ -45,6 +45,24 @@ const APP_AGENT = { color: "sky", eyes: "round", id: "agentes" } as const;
 
 const base = "/preview/onboarding";
 
+/**
+ * "Other" on the agent step, turned on by the walk on the screen in view (a link says it with `?custom=1`): neither
+ * going back and pushing the step again nor the router's `setParams` reached the screen on the CI's emulator.
+ */
+let customOn = false;
+const customListeners = new Set<() => void>();
+const setCustom = (on: boolean) => {
+  customOn = on;
+  for (const listener of customListeners) listener();
+};
+const subscribeCustom = (listener: () => void) => {
+  customListeners.add(listener);
+  return () => {
+    customListeners.delete(listener);
+  };
+};
+const useCustom = () => useSyncExternalStore(subscribeCustom, () => customOn);
+
 /** The first page and the walk: each step pushed over the one before, as the first run pushes them. */
 export function PreviewOnboardingStart() {
   usePreviewLocale();
@@ -70,9 +88,8 @@ export function PreviewOnboardingStart() {
     { name: "ask-more", ms: 3500, run: () => sheet.push(<MoreAisView onAi={() => {}} />) },
     { name: "ask-closed", ms: 1500, quiet: true, run: () => sheet.close() },
     { name: "agent", ms: 3500, run: () => router.push(`${base}/agent` as never), moves: true },
-    // "Other": the same step with its own pick, its form in place of the agent. Set on the screen in view, not by
-    // going back and pushing it again: a walk that went back there stopped on the CI's emulator.
-    { name: "agent-custom", ms: 3500, run: () => router.setParams({ custom: "1" }) },
+    // "Other": the same step with its own pick, its form in place of the agent, set on the screen in view.
+    { name: "agent-custom", ms: 3500, run: () => setCustom(true) },
     { name: "plan", ms: 3500, run: () => router.push(`${base}/plan` as never), moves: true },
     { name: "done", ms: 0 },
   ];
@@ -208,7 +225,9 @@ const SUGGESTED: StepApp[] = [
 
 export function PreviewOnboardingAgent() {
   const { t } = useTranslation();
-  const custom = useLocalSearchParams<{ custom?: string }>().custom === "1";
+  const linked = useLocalSearchParams<{ custom?: string }>().custom === "1";
+  const walked = useCustom();
+  const custom = linked || walked;
   const [form, setForm] = useState({ name: "", does: "" });
   // As the first run draws one being made: its name as typed, the look every new one starts with.
   const agent = custom
