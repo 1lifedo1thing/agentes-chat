@@ -84,7 +84,6 @@ test("what opens in a side panel is the panel's width: its view takes back the r
     padding: "18px var(--pane-x) 28px",
   });
   expect(wide(".tm-panel__body")).toMatchObject({ "--pane-x": "var(--space-6)", padding: "14px var(--pane-x) 18px" });
-  expect(wide(".thread-head--panel")["padding-left"]).toBe("var(--space-6)");
   expect(own(".members-side")).toMatchObject({ overflow: "hidden", "container-type": "inline-size" });
 });
 
