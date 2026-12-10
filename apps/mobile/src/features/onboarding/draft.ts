@@ -71,7 +71,7 @@ export interface OnboardingDraft {
    * so the step coming back doesn't send it again.
    */
   logo: { uri: string; imageBase64: string; contentType: string; sent: boolean } | null;
-  /** "Outro" on the work step: the agent's step asks its name and what it does, and makes it (before, no agent). */
+  /** "Other" on the work step: the agent's step asks its name and what it does, and makes it (before, no agent). */
   custom: boolean;
   /** The earlier steps were pushed under the one a visit left off at (once per flow). */
   resumed: boolean;

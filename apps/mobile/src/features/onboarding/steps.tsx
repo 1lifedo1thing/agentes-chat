@@ -270,8 +270,8 @@ export function AreaCrew({ areas, working }: { areas: readonly FirstArea[]; work
 }
 
 /**
- * What the first agent will do (ADR 0264's addendum): first "Pedir à sua IA" (the person's AI suggests it, or agents
- * come from another app), then the areas, each its agent's face, its title and line, and "Outro" for an agent the
+ * What the first agent will do (ADR 0264's addendum): first "Ask your AI" (the person's AI suggests it, or agents
+ * come from another app), then the areas, each its agent's face, its title and line, and "Other" for an agent the
  * person makes. One tap goes on.
  */
 export function AreaView({
@@ -406,7 +406,7 @@ export interface StepApp {
 
 /**
  * Meeting the first agent: what it does (the title and line, the scaffold's), then the apps it works in, each with
- * Conectar or "✓ Conectado" and its account. "Outro" asks the agent's name and what it does first. Continue never waits
+ * Connect or "✓ Connected" and its account. "Other" asks the agent's name and what it does first. Continue never waits
  * for an app: the apps can come later.
  */
 export function AgentView({
@@ -426,7 +426,7 @@ export function AgentView({
   onConnect: (app: StepApp) => void;
   /** The app being connected now. */
   connecting: string | null;
-  /** "Outro", before its agent is made: its name and what it does. */
+  /** "Other", before its agent is made: its name and what it does. */
   custom: {
     name: string;
     does: string;

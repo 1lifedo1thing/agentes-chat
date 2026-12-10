@@ -53,7 +53,7 @@ export function Head({
   );
 }
 
-/** A state said over the title ("✓ Plano Equipe ativo"): the check and the words in the state's green. */
+/** A state said over the title ("✓ Team plan on"): the check and the words in the state's green. */
 export function StatusLine({ text }: { text: string }) {
   const { colors } = useTheme();
   return (

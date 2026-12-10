@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
+import { Platform } from "react-native";
 import type { TourWords } from "./art";
-import type { PermissionKind } from "./logic";
+import { PERMISSION_KINDS, type PermissionKind, photosAsked } from "./logic";
 import type { ArrivalAgent, ArrivalPerson } from "./parts";
 
 /*
@@ -34,7 +35,10 @@ export const PREVIEW_WORDS: TourWords = {
 /** The stand-in plan's name, as the billing service would write it. */
 export const PREVIEW_PLAN = "Equipe";
 
-export const PREVIEW_KINDS: readonly PermissionKind[] = ["mic", "photos", "location"];
+/** The questions this system asks, as `permissionPages` reads them for a phone that never answered one. */
+export const PREVIEW_KINDS: readonly PermissionKind[] = PERMISSION_KINDS.filter(
+  (kind) => kind !== "photos" || photosAsked(Platform.OS),
+);
 
 interface PreviewPage {
   /** The question in view on the permissions sheet. */

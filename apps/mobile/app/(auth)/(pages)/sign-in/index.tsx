@@ -3,8 +3,8 @@ import { AuthFlow } from "@/features/auth/AuthFlow";
 import { SignInCover } from "@/features/auth/SignInCover";
 
 /**
- * Entrar: the first screen (the team, Apple's and Google's ways in and the e-mail's), or, come with an e-mail (an
- * invitation's link, "Já tem conta? Entrar", a request that ended), that e-mail's step at once, straight to the
+ * Sign in: the first screen (the team, Apple's and Google's ways in and the e-mail's), or, come with an e-mail (an
+ * invitation's link, "Already have an account? Sign in", a request that ended), that e-mail's step at once, straight to the
  * password.
  */
 export default function SignIn() {

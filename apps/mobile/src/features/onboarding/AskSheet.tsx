@@ -39,7 +39,7 @@ import { successHaptic } from "../shared/parts";
 import { useSheet } from "../shared/SheetHost";
 
 /*
- * "Pedir à sua IA" on the phone's work step (ADR 0264's addendum; the web's "Start from what you already use"): the
+ * "Ask your AI" on the phone's work step (ADR 0264's addendum; the web's "Start from what you already use"): the
  * person's AI suggests the first agent (ADR 0119), or agents come from another app (the import, in the workspace).
  * Each is a sheet over the one before (the app's sheet stack: a flick down goes back): the list, then the AI picked,
  * with connecting agentes.chat in it, the request to paste in a new conversation with it, the wait for its proposal, and
@@ -99,7 +99,7 @@ function AppLogo({ card, size = 30 }: { card: (typeof NAMED_APPS)[number]["card"
   );
 }
 
-/** The marks on "Pedir à sua IA"'s row: the AIs it asks most. */
+/** The marks on "Ask your AI"'s row: the AIs it asks most. */
 export function AskMarks() {
   return (
     <View style={styles.marks}>

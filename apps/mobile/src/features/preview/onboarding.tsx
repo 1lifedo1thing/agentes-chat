@@ -1,5 +1,5 @@
 import type { WorkspaceMode } from "@agenteschat/client";
-import { areasFor, FIRST_AREAS, nextAreas } from "@agenteschat/client/lib/first-areas";
+import { areasFor, CUSTOM_LOOK, FIRST_AREAS, nextAreas } from "@agenteschat/client/lib/first-areas";
 import { ASK_CLIENTS, askPrompt } from "@agenteschat/client/lib/first-ask";
 import { MAIL_BRANDS } from "@agenteschat/client/lib/mail";
 import { Stack, useLocalSearchParams } from "expo-router";
@@ -20,6 +20,7 @@ import {
 } from "@/features/onboarding/screens";
 import { areaAgent, type StepApp } from "@/features/onboarding/steps";
 import { UsageNote } from "@/features/onboarding/UsageNote";
+import { agentLook } from "@/features/shared/logic";
 import { useSheet } from "@/features/shared/SheetHost";
 import { type HeaderAction, useHeaderActionOptions } from "@/ui/headerActions";
 import { router } from "@/ui/navigation";
@@ -28,7 +29,7 @@ import { type TourStep, useTour } from "./tour";
 /*
  * Measuring builds only: the first run's steps (`OnboardingFlow`) as the same screens (`features/onboarding/screens`)
  * on stand-in data, walked by a script (`agenteschat://preview/onboarding`: android.yml's `screens`): what the
- * workspace is for, picked; its name; the work, with "Pedir à sua IA"'s sheets; the agent met and "Outro"'s form; and
+ * workspace is for, picked; its name; the work, with "Ask your AI"'s sheets; the agent met and "Other"'s form; and
  * the plan. Nothing reaches a server.
  */
 
@@ -73,7 +74,7 @@ export function PreviewOnboardingStart() {
     { name: "done", ms: 0 },
   ];
   useTour(steps);
-  // The app's start: "Sair" on the bar's left.
+  // The app's start: "Sign out" on the bar's left.
   const leave = useMemo<HeaderAction[]>(
     () => [
       {
@@ -106,7 +107,7 @@ export function PreviewOnboardingStart() {
   );
 }
 
-/** An AI picked in "Pedir à sua IA": its connect guide, the request to copy, the wait. */
+/** An AI picked in "Ask your AI": its connect guide, the request to copy, the wait. */
 function PreviewAskAi({ client }: { client: (typeof ASK_CLIENTS)[number] }) {
   const { t } = useTranslation();
   return (
@@ -173,33 +174,42 @@ export function PreviewOnboardingArea() {
   );
 }
 
+/** The catalog's look of an app (`CONNECTOR_BRANDS`), not connected. */
+const app = (id: string, label: string, file: string, brandColor: string | null): StepApp => ({
+  id,
+  label,
+  def: { iconUrl: `/connectors/${file}.svg`, brandColor },
+  connected: null,
+});
+const MAILBOX: StepApp = {
+  id: "gmail",
+  label: "Gmail",
+  def: {
+    iconUrl: MAIL_BRANDS.gmail?.iconUrl ?? "/connectors/gmail.svg",
+    brandColor: MAIL_BRANDS.gmail?.brandColor ?? null,
+  },
+  connected: null,
+};
 /** The support agent's apps: the mailbox connected, the rest to connect. */
 const APPS: StepApp[] = [
-  {
-    id: "gmail",
-    label: "Gmail",
-    def: { iconUrl: MAIL_BRANDS.gmail?.iconUrl ?? "/connectors/gmail.svg", brandColor: "#EA4335" },
-    connected: { account: `ana@${DOMAIN}`, when: null },
-  },
-  {
-    id: "zendesk",
-    label: "Zendesk",
-    def: { iconUrl: "/connectors/zendesk.svg", brandColor: "#03363D" },
-    connected: null,
-  },
-  {
-    id: "intercom",
-    label: "Intercom",
-    def: { iconUrl: "/connectors/intercom.svg", brandColor: "#1F8DED" },
-    connected: null,
-  },
+  { ...MAILBOX, connected: { account: `ana@${DOMAIN}`, when: null } },
+  app("zendesk", "Zendesk", "zendesk", null),
+  app("intercom", "Intercom", "intercom", null),
+];
+/** "Other"'s apps (`useAgentApps` with none of its own): the mailbox, then the most used ones. */
+const SUGGESTED: StepApp[] = [
+  MAILBOX,
+  app("google-calendar", "Google Calendar", "googlecalendar", "#4285F4"),
+  app("google-sheets", "Google Sheets", "googlesheets", "#34A853"),
 ];
 
 export function PreviewOnboardingAgent() {
   const { t } = useTranslation();
   const custom = useLocalSearchParams<{ custom?: string }>().custom === "1";
+  const [form, setForm] = useState({ name: "", does: "" });
+  // As the first run draws one being made: its name as typed, the look every new one starts with.
   const agent = custom
-    ? { id: "new-agent", name: "?", look: { color: "indigo", eyes: "round", accessory: "party" } as const }
+    ? { id: "new-agent", name: form.name.trim() || "?", look: agentLook({ appearance: CUSTOM_LOOK }) }
     : areaAgent(AREA);
   const words = agentWords(t, {
     area: custom ? null : AREA,
@@ -208,7 +218,6 @@ export function PreviewOnboardingAgent() {
     making: custom,
     does: null,
   });
-  const [form, setForm] = useState({ name: "", does: "" });
   return (
     <AgentScreen
       progress={stepProgress(t, STEPS, "agent")}
@@ -221,7 +230,7 @@ export function PreviewOnboardingAgent() {
       pending={false}
       onContinue={() => {}}
       label={words.label}
-      apps={custom ? APPS.map((a) => ({ ...a, connected: null })) : APPS}
+      apps={custom ? SUGGESTED : APPS}
       onConnect={() => {}}
       connecting={null}
       custom={

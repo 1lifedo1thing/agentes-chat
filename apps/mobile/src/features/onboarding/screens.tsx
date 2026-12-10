@@ -134,7 +134,7 @@ export function NameScreen({
   );
 }
 
-/** The work the first agent does: the areas' agents on the sky, "Pedir à sua IA", the areas and "Outro". */
+/** The work the first agent does: the areas' agents on the sky, "Ask your AI", the areas and "Other". */
 export function AreaScreen({
   progress,
   working,
@@ -163,13 +163,13 @@ export function AreaScreen({
 export function agentWords(
   t: TFunction,
   f: {
-    /** The work it was made for; null for "Outro" or one the person's AI proposed. */
+    /** The work it was made for; null for "Other" or one the person's AI proposed. */
     area: FirstArea | null;
     name: string;
     org: string;
-    /** "Outro" before its agent exists. */
+    /** "Other" before its agent exists. */
     making: boolean;
-    /** What it does, for one not made for an area: the AI's first task, its role, or what "Outro" said. */
+    /** What it does, for one not made for an area: the AI's first task, its role, or what "Other" said. */
     does: string | null;
   },
 ): { title: string; lead: string | null; label: string } {
@@ -190,7 +190,7 @@ export function agentWords(
 
 /**
  * Meeting the first agent: its portrait on its own sky (a wall of faint faces behind it), what it does, its apps with
- * Conectar, and Continue at the bottom.
+ * Connect, and Continue at the bottom.
  */
 export function AgentScreen({
   progress,
@@ -211,7 +211,7 @@ export function AgentScreen({
     title: string;
     lead: string | null;
     making: boolean;
-    /** Continue may go: "Outro" named and said. */
+    /** Continue may go: "Other" named and said. */
     ready: boolean;
     pending: boolean;
     onContinue: () => void;

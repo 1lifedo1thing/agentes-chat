@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { setPreviewPage } from "@/features/arrival/preview";
+import { PREVIEW_KINDS, setPreviewPage } from "@/features/arrival/preview";
 import { type TourStep, useTour } from "@/features/preview/tour";
 import { router } from "@/ui/navigation";
 import { useTheme } from "@/ui/theme";
@@ -21,16 +21,15 @@ const STEPS: TourStep[] = [
   { name: "close-ai", ms: CLOSE_MS, run: close, quiet: true },
   { name: "arrival-photo", ms: SHOW_MS, run: open("/preview/arrival/photo") },
   { name: "close-photo", ms: CLOSE_MS, run: close, quiet: true },
-  {
-    name: "arrival-mic",
+  // The system's questions this phone asks (no photos on Android), one after the other in their sheet.
+  ...PREVIEW_KINDS.map((kind, i) => ({
+    name: `arrival-${kind}`,
     ms: SHOW_MS,
     run: () => {
-      setPreviewPage({ kind: "mic" });
-      open("/preview/arrival/permissions")();
+      setPreviewPage({ kind });
+      if (i === 0) open("/preview/arrival/permissions")();
     },
-  },
-  { name: "arrival-photos", ms: SHOW_MS, run: () => setPreviewPage({ kind: "photos" }) },
-  { name: "arrival-location", ms: SHOW_MS, run: () => setPreviewPage({ kind: "location" }) },
+  })),
   { name: "close-permissions", ms: CLOSE_MS, run: close, quiet: true },
   {
     name: "arrival-tour-1",

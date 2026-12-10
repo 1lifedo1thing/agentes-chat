@@ -49,7 +49,7 @@ const OFFLINE_LINE = { flexDirection: "row", alignItems: "flex-start", justifyCo
 
 /**
  * `access`: an early-access link's token, for the sign-up it opens (as the web's `/signup?access=`). `pushed`: over the
- * first screen ("Continuar com e-mail"), which holds the other ways in, the terms and where it goes: here only the
+ * first screen ("Continue with e-mail"), which holds the other ways in, the terms and where it goes: here only the
  * e-mail. Otherwise the first screen itself (an invitation's e-mail, the sign-up), with all of them under it.
  */
 export function AuthFlow({

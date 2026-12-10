@@ -92,13 +92,13 @@ import { UsageNote } from "./UsageNote";
  * addendum), each step a screen of its own pushed over the one before (the system's back, its button and the edge
  * swipe, goes to the step before). First what the workspace is for (ADR 0159): "For me" makes a personal workspace at
  * once, named in the person's language with the phone's time zone; a company or team names it first (its logo beside
- * the name, its time zone in one line). Then the work its first agent does: one of the areas, "Outro" (an agent the
+ * the name, its time zone in one line). Then the work its first agent does: one of the areas, "Other" (an agent the
  * person makes), or the person's own AI suggesting it (or agents brought from another app); meeting that agent, with
  * the apps it works in to connect; and, on agentes.chat Cloud, the plan it waits for, in words only (App Store
  * 3.1.1). Where a visit stands is read from the workspace's data, so one left at any step (here or on the web) resumes
  * there, never a second one, with the steps before it under it. It opens in #general, or in the right hand's DM when
  * the plan was left for the web, and its screens leave with it.
- * Nothing destructive lives here: leaving the account is a quiet "Sair" on the first page's bar, deleting it stays on
+ * Nothing destructive lives here: leaving the account is a quiet "Sign out" on the first page's bar, deleting it stays on
  * the website. The root layout pushes the first page (`/onboarding`) and starts the answers the steps share
  * (`draft.ts`): opened from Add workspace (ADR 0154) the first page's back goes back there, and the workspace the
  * person is still in is named on it; as the app's start it has nothing under it to go back to.
@@ -505,7 +505,7 @@ function FirstRunStep({ pushed, root }: { pushed: PushedStep | undefined; root: 
       }
     });
   };
-  /** "Outro": its agent's step asks its name and what it does, and makes it there. */
+  /** "Other": its agent's step asks its name and what it does, and makes it there. */
   const startCustom = () => {
     if (pending) return;
     analytics.track("onboarding_area_picked", { area: "custom" });
@@ -533,7 +533,7 @@ function FirstRunStep({ pushed, root }: { pushed: PushedStep | undefined; root: 
 
   const lodiLook = { ...agentLook(lodi ?? RIGHT_HAND_DEFAULT), id: lodi?.id ?? "right-hand" };
   // Nothing destroys on screen: until a workspace is set up these are the only screens, so the way out of the account
-  // is one quiet "Sair", which offers Sair and, in red, Apagar conta in the system's list (a person must always reach
+  // is one quiet "Sign out", which offers Sign out and, in red, Delete account in the system's list (a person must always reach
   // deleting their account, App Store 5.1.1(v); the web's first run takes it from there).
   const leave = () =>
     chooseAction(
@@ -550,7 +550,7 @@ function FirstRunStep({ pushed, root }: { pushed: PushedStep | undefined; root: 
       t("mobile.common.cancel"),
     );
   const leaveAccount = <AuthLink label={t("mobile.org.signOut")} onPress={leave} />;
-  // The app's start: "Sair" on the bar's left, where the back would be (set once: it reads the e-mail as it's pressed).
+  // The app's start: "Sign out" on the bar's left, where the back would be (set once: it reads the e-mail as it's pressed).
   const leaving = useRef(leave);
   leaving.current = leave;
   const leaveAction = useMemo<HeaderAction[] | undefined>(
@@ -744,7 +744,7 @@ function FirstRunStep({ pushed, root }: { pushed: PushedStep | undefined; root: 
         <AgentStep
           orgId={orgId}
           org={workspace}
-          // "Outro" makes its agent on this step, unless the first agent is kept already.
+          // "Other" makes its agent on this step, unless the first agent is kept already.
           agent={custom && !armed ? null : (firstAgent ?? null)}
           area={area}
           option={option}
@@ -797,7 +797,7 @@ function FirstRunStep({ pushed, root }: { pushed: PushedStep | undefined; root: 
   );
 }
 
-/** The agent met (or "Outro"'s to make), as the steps draw it. */
+/** The agent met (or "Other"'s to make), as the steps draw it. */
 const stepAgentOf = (a: Pick<Agent, "id" | "name" | "appearance">): StepAgent => ({
   id: a.id,
   name: a.name,
@@ -806,8 +806,8 @@ const stepAgentOf = (a: Pick<Agent, "id" | "name" | "appearance">): StepAgent =>
 
 /**
  * Meeting the first agent (ADR 0264's addendum): its portrait on its own sky, what it does, and the apps it works in,
- * each with Conectar (the app's own connect sheet; Gmail's sign-in in one tap). "Outro" (`agent` null) asks its name
- * and what it does first, and makes it on its first Conectar or on Continue. Continue never waits for an app.
+ * each with Connect (the app's own connect sheet; Gmail's sign-in in one tap). "Other" (`agent` null) asks its name
+ * and what it does first, and makes it on its first Connect or on Continue. Continue never waits for an app.
  */
 function AgentStep({
   orgId,
@@ -831,7 +831,7 @@ function AgentStep({
   agent: Agent | null;
   area: FirstArea | "custom" | null;
   option: FirstAgentOption | null;
-  /** What "Outro" said it does (its first task). */
+  /** What "Other" said it does (its first task). */
   task: string | null;
   zone: string;
   progress: string | undefined;
@@ -867,7 +867,7 @@ function AgentStep({
   });
   const ready = !making || (customName.trim() !== "" && customDoes.trim() !== "");
 
-  /** The agent a Connect brings its routine to: "Outro" makes it first. */
+  /** The agent a Connect brings its routine to: "Other" makes it first. */
   const ensureAgent = async (): Promise<string | null> => {
     if (agent) return agent.id;
     if (!ready) return null;

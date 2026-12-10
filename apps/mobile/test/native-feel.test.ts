@@ -47,7 +47,7 @@ describe("the system's symbols", () => {
     expect(bar).toContain(
       'const barIcon = ({ sf }: { sf: SFSymbolName }) => ({ type: "sfSymbol" as const, name: sf });',
     );
-    // Each bar item with its symbol; a text action (the first run's "Sair") is its words alone.
+    // Each bar item with its symbol; a text action (the first run's "Sign out") is its words alone.
     expect(bar.match(/\.\.\.\(a\.text \? \{\} : \{ icon: barIcon\(a\) \}\),/g)).toHaveLength(3);
     expect(bar).toContain('icon: { type: "sfSymbol" as const, name: m.sf },');
     const tabs = src("src/features/tabs/SystemTabBar.tsx");

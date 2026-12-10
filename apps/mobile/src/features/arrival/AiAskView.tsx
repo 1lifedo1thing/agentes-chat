@@ -28,7 +28,7 @@ export function AiAskView({
   onLater,
 }: {
   agent: ArrivalAgent;
-  /** The plan in force, said over the title ("Plano Equipe ativo"); null when no plan is known to be on. */
+  /** The plan in force, said over the title ("Team plan on"); null when no plan is known to be on. */
   plan: string | null;
   onPick: (choice: AiChoice) => void;
   onMore: () => void;

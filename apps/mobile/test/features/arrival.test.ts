@@ -135,7 +135,7 @@ describe("the arrival's mark", () => {
     expect(
       parseMarks(JSON.stringify({ "u1:o1": { from: "invited", done: ["photo", "nope"], plan: 3 }, bad: "x" })),
     ).toEqual({ "u1:o1": { from: "invited", done: ["photo"] } });
-    // A plan on with no name known stays known: its row says "Plano ativo".
+    // A plan on with no name known stays known: its row says "Plan on".
     expect(parseMarks(JSON.stringify({ k: { plan: "" } }))).toEqual({ k: { from: "created", plan: "", done: [] } });
   });
 });
