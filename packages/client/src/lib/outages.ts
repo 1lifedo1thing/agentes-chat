@@ -92,7 +92,9 @@ export function waitingAgents(data: MachineOutages | undefined): Map<string, str
  * Agents (ids) waiting for their computer's internet (`MachineOutages.noInternet`) → `reconnecting` while our side
  * reconnects, else `offline`. Never an outage: no banner, no "waiting for the computer".
  */
-export function noInternetAgents(data: MachineOutages | undefined): Map<string, "offline" | "reconnecting"> {
+export function noInternetAgents(
+  data: Pick<MachineOutages, "noInternet"> | undefined,
+): Map<string, "offline" | "reconnecting"> {
   const out = new Map<string, "offline" | "reconnecting">();
   for (const n of data?.noInternet ?? [])
     for (const id of n.agentIds) if (!out.has(id)) out.set(id, n.cause === "ours" ? "reconnecting" : "offline");
