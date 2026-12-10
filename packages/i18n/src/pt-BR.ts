@@ -13604,7 +13604,7 @@ export const ptBR = {
       resize: "Largura da lista",
       /** Ao lado do nome de um projeto local na lista. */
       local: "no computador",
-      empty: "As sessões que você abre, ou para as quais é chamado, aparecem aqui.",
+      empty: "As sessões que você abre ou em que entra aparecem aqui.",
     },
     home: {
       /** O título da casa, embaixo do agente em cubos (o nome do modo, igual em toda língua). */
@@ -13624,7 +13624,6 @@ export const ptBR = {
       /** Um nome sem owner: um projeto novo só no computador do agente, sem remote. */
       newLocal: "Novo projeto no computador: {{name}}",
       useRepo: "Usar {{repo}}",
-      repoNote: "Um nome sem owner cria um projeto só no computador do agente, sem repositório remoto.",
       hint: "@ chama alguém para a sessão",
       start: "Começar",
     },
@@ -13635,10 +13634,9 @@ export const ptBR = {
       more: "Mais",
       openPr: "Abrir o PR #{{number}}",
       close: "Fechar a sessão",
-      closeHint: "Sai da lista: a worktree vai embora, a branch fica",
+      closeHint: "Apaga a worktree, mantém a branch",
       /** Under Close the session in the session's ⋯ menu, where the computer keeps uncommitted work (ADR 0215 §17). */
-      closeHintKeeps:
-        "Sai da lista: a worktree vai embora, a branch fica e o que não foi commitado fica guardado no computador",
+      closeHintKeeps: "Apaga a worktree, mantém a branch e o que não foi commitado",
       /** Asked before closing the session while open files have changes not saved. */
       closeDirtyTitle: "Fechar a sessão sem salvar?",
       closeDirty_one: "{{count}} arquivo aberto tem mudanças que você não salvou. Elas se perdem ao fechar.",

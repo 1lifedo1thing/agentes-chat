@@ -13212,7 +13212,6 @@
       "repoSearch": "Busca o escribe owner/name",
       "newLocal": "Proyecto nuevo en la computadora: {{name}}",
       "useRepo": "Usar {{repo}}",
-      "repoNote": "Un nombre sin owner crea un proyecto solo en la computadora del agente, sin repositorio remoto.",
       "hint": "@ llama a alguien a la sesión",
       "start": "Empezar"
     },

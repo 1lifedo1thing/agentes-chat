@@ -31184,9 +31184,6 @@
   "codeSessions.home.useRepo": {
     "value": "Use {{repo}}"
   },
-  "codeSessions.home.repoNote": {
-    "value": "A name with no owner starts a project on the agent's computer only, with no remote repository."
-  },
   "codeSessions.home.hint": {
     "value": "@ calls someone into the session"
   },

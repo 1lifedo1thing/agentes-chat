@@ -13316,7 +13316,6 @@
       "repoSearch": "Cerca o scrivi owner/name",
       "newLocal": "Nuovo progetto sul computer: {{name}}",
       "useRepo": "Usa {{repo}}",
-      "repoNote": "Un nome senza owner crea un progetto solo sul computer dell’agente, senza repository remoto.",
       "hint": "@ chiama qualcuno nella sessione",
       "start": "Avvia"
     },

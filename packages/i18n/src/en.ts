@@ -13762,7 +13762,7 @@ export const en = {
       resize: "List width",
       /** Beside a local project's name in the list. */
       local: "on the computer",
-      empty: "The sessions you open, or are called into, show here.",
+      empty: "Sessions you start or join show up here.",
     },
     home: {
       /** The home's title, under the agent in cubes (the mode's name, the same in every language). */
@@ -13782,7 +13782,6 @@ export const en = {
       /** A name with no owner: a new project only on the agent's computer, no remote. */
       newLocal: "New project on the computer: {{name}}",
       useRepo: "Use {{repo}}",
-      repoNote: "A name with no owner starts a project on the agent's computer only, with no remote repository.",
       hint: "@ calls someone into the session",
       start: "Start",
     },
@@ -13793,10 +13792,9 @@ export const en = {
       more: "More",
       openPr: "Open PR #{{number}}",
       close: "Close the session",
-      closeHint: "It leaves the list: the worktree goes, the branch stays",
+      closeHint: "Removes the worktree, keeps the branch",
       /** Under Close the session in the session's ⋯ menu, where the computer keeps uncommitted work (ADR 0215 §17). */
-      closeHintKeeps:
-        "It leaves the list: the worktree goes, the branch stays, and what isn't committed is kept on the computer",
+      closeHintKeeps: "Removes the worktree, keeps the branch and what isn't committed",
       /** Asked before closing the session while open files have changes not saved. */
       closeDirtyTitle: "Close the session without saving?",
       closeDirty_one: "{{count}} open file has changes you didn't save. They're lost when it closes.",
