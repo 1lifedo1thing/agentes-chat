@@ -1237,10 +1237,10 @@
   "me": {
     "title": "Tu",
     "role": {
-      "owner": "proprietario",
-      "member": "membro",
-      "ownerPersonal": "il tuo workspace personale",
-      "memberPersonal": "un workspace personale condiviso con te"
+      "owner": "Proprietario",
+      "member": "Membro",
+      "ownerPersonal": "Il tuo workspace personale",
+      "memberPersonal": "Un workspace personale condiviso con te"
     },
     "appearance": "Aspetto",
     "notifications": "Notifiche",

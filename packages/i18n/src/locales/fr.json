@@ -13299,7 +13299,7 @@
       "closeDirty_other": "{{count}} fichiers ouverts ont des modifications que vous n'avez pas enregistrées. Elles seront perdues à la fermeture.",
       "failed": "Le worktree n'a pas pu être préparé.",
       "retry": "Réessayer",
-      "githubAccess": "Cet espace de travail n’a pas accès à ce dépôt. Connectez l’endroit où il se trouve (GitHub, GitLab ou Bitbucket) dans Paramètres › Connecteurs, ou démarrez une session sur un projet de l’ordinateur (juste un nom)."
+      "githubAccess": "Cet espace de travail n’a pas accès à ce dépôt. Connectez-le dans Paramètres › Connecteurs."
     },
     "leave": {
       "title": "Partir sans enregistrer ?",

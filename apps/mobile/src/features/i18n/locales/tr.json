@@ -1158,10 +1158,10 @@
   "me": {
     "title": "Siz",
     "role": {
-      "owner": "sahip",
-      "member": "üye",
-      "ownerPersonal": "kişisel çalışma alanınız",
-      "memberPersonal": "sizinle paylaşılan kişisel bir çalışma alanı"
+      "owner": "Sahip",
+      "member": "Üye",
+      "ownerPersonal": "Kişisel çalışma alanınız",
+      "memberPersonal": "Sizinle paylaşılan kişisel bir çalışma alanı"
     },
     "appearance": "Görünüm",
     "notifications": "Bildirimler",

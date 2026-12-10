@@ -1160,8 +1160,8 @@
     "role": {
       "owner": "Inhaber",
       "member": "Mitglied",
-      "ownerPersonal": "dein persönlicher Workspace",
-      "memberPersonal": "ein persönlicher Workspace, der mit dir geteilt wird"
+      "ownerPersonal": "Dein persönlicher Workspace",
+      "memberPersonal": "Ein persönlicher Workspace, der mit dir geteilt wird"
     },
     "appearance": "Darstellung",
     "notifications": "Benachrichtigungen",

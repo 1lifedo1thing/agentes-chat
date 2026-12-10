@@ -1316,10 +1316,10 @@
   "me": {
     "title": "Ty",
     "role": {
-      "owner": "właściciel",
-      "member": "członek",
-      "ownerPersonal": "twój osobisty obszar roboczy",
-      "memberPersonal": "osobisty obszar roboczy udostępniony tobie"
+      "owner": "Właściciel",
+      "member": "Członek",
+      "ownerPersonal": "Twój osobisty obszar roboczy",
+      "memberPersonal": "Osobisty obszar roboczy udostępniony tobie"
     },
     "appearance": "Wygląd",
     "notifications": "Powiadomienia",

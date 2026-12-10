@@ -624,7 +624,9 @@ function Home({
         <GroupedRow
           icon="sparkle"
           label={t("mobile.ai.planRow")}
-          sub={t("mobile.ai.planRowSub")}
+          // Off here: why, in its own row, in place of what it does (a footer under the list said it apart).
+          sub={noPlan ? dimmedWhy("claude") : t("mobile.ai.planRowSub")}
+          subLines={noPlan ? 3 : 1}
           faint={noPlan}
           chevron
           onPress={() => onView({ page: "plans" })}
@@ -637,7 +639,6 @@ function Home({
           onPress={() => onView({ page: "key" })}
         />
       </GroupedList>
-      {noPlan ? <GroupedFooter>{dimmedWhy("claude")}</GroupedFooter> : null}
       {noPlan ? dimmedOut("claude") : null}
     </View>
   );

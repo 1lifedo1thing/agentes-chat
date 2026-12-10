@@ -1158,10 +1158,10 @@
   "me": {
     "title": "Jij",
     "role": {
-      "owner": "eigenaar",
-      "member": "lid",
-      "ownerPersonal": "je persoonlijke werkruimte",
-      "memberPersonal": "een persoonlijke werkruimte die met je is gedeeld"
+      "owner": "Eigenaar",
+      "member": "Lid",
+      "ownerPersonal": "Je persoonlijke werkruimte",
+      "memberPersonal": "Een persoonlijke werkruimte die met je is gedeeld"
     },
     "appearance": "Weergave",
     "notifications": "Meldingen",

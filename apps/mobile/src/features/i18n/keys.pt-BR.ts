@@ -1224,10 +1224,10 @@ export const featureKeysPtBR = {
   me: {
     title: "Você",
     role: {
-      owner: "dono",
-      member: "membro",
-      ownerPersonal: "seu workspace pessoal",
-      memberPersonal: "um workspace pessoal compartilhado com você",
+      owner: "Dono",
+      member: "Membro",
+      ownerPersonal: "Seu workspace pessoal",
+      memberPersonal: "Um workspace pessoal compartilhado com você",
     },
     appearance: "Aparência",
     notifications: "Notificações",

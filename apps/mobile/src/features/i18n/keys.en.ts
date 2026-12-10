@@ -1269,12 +1269,13 @@ export const featureKeysEn = {
   },
   me: {
     title: "You",
+    /** Under the workspace's name, where its line starts. */
     role: {
-      owner: "owner",
-      member: "member",
+      owner: "Owner",
+      member: "Member",
       /** Under a personal workspace's name (ADR 0159): whose it is, never a role. */
-      ownerPersonal: "your personal workspace",
-      memberPersonal: "a personal workspace shared with you",
+      ownerPersonal: "Your personal workspace",
+      memberPersonal: "A personal workspace shared with you",
     },
     appearance: "Appearance",
     notifications: "Notifications",
@@ -1302,7 +1303,7 @@ export const featureKeysEn = {
     soundPixel: "Pixel",
     signOut: "Sign out",
     signOutConfirm: "Sign out of this account?",
-    signOutConfirmText: "To come back, sign in again with your e-mail.",
+    signOutConfirmText: "To come back, sign in again with your email.",
     deleteAccount: "Delete account",
     deleteAccountHint: "For good, with everything that is only yours",
     accountSub: "@{{handle}} · photo, name and account",
@@ -2612,7 +2613,7 @@ export const featureKeysEn = {
       youTitle: "Only you are missing.",
       emailConfirmed: "E-mail confirmed",
       stepOf: "{{n}} of {{total}} · {{name}}",
-      step: { email: "Your e-mail", code: "Code", you: "You" },
+      step: { email: "Your email", code: "Code", you: "You" },
       haveAccount: "I have an account",
       notePlaceholder: "Anything for whoever approves? Optional",
     },
@@ -2621,7 +2622,7 @@ export const featureKeysEn = {
       sharedBy: "{{name}} shared this link",
       waitLead: "You're in as soon as an admin approves. You can close the app: we'll let you know by email.",
       /** Waiting, said as it happens: open, the app lets you in by itself; closed, the e-mail does. */
-      waitLeadOpen: "With the app open, you're in by yourself once they approve. Closed, we'll tell you by e-mail.",
+      waitLeadOpen: "With the app open, you're in by yourself once they approve. Closed, we'll tell you by email.",
       passwordLead: "Your password, and you're in.",
     },
   },
@@ -2678,7 +2679,7 @@ export const featureKeysEn = {
     anotherPurpose: "What's the new workspace for?",
     anotherLead: "On agentes.chat. You stay in {{org}} and can switch any time.",
     /** The first run's name, suggested from a work address's domain. */
-    suggested: "From your {{domain}} e-mail, I suggested {{org}}.",
+    suggested: "From your {{domain}} email, I suggested {{org}}.",
     create: "Create",
     /** The onboarding's plan step on the phone, which can't take the plan: into the workspace, the team asleep. */
     enter: "Go to the workspace",

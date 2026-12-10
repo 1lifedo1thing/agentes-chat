@@ -1079,10 +1079,10 @@
   "me": {
     "title": "Kamu",
     "role": {
-      "owner": "pemilik",
-      "member": "anggota",
-      "ownerPersonal": "ruang kerja pribadimu",
-      "memberPersonal": "ruang kerja pribadi yang dibagikan denganmu"
+      "owner": "Pemilik",
+      "member": "Anggota",
+      "ownerPersonal": "Ruang kerja pribadimu",
+      "memberPersonal": "Ruang kerja pribadi yang dibagikan denganmu"
     },
     "appearance": "Tampilan",
     "notifications": "Notifikasi",

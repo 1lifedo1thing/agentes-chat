@@ -2826,16 +2826,16 @@
     "value": "You"
   },
   "me.role.owner": {
-    "value": "owner"
+    "value": "Owner"
   },
   "me.role.member": {
-    "value": "member"
+    "value": "Member"
   },
   "me.role.ownerPersonal": {
-    "value": "your personal workspace"
+    "value": "Your personal workspace"
   },
   "me.role.memberPersonal": {
-    "value": "a personal workspace shared with you"
+    "value": "A personal workspace shared with you"
   },
   "me.appearance": {
     "value": "Appearance"
@@ -2913,7 +2913,7 @@
     "value": "Sign out of this account?"
   },
   "me.signOutConfirmText": {
-    "value": "To come back, sign in again with your e-mail."
+    "value": "To come back, sign in again with your email."
   },
   "me.deleteAccount": {
     "value": "Delete account"
@@ -5832,7 +5832,7 @@
     "value": "{{n}} of {{total}} · {{name}}"
   },
   "invite.ask.step.email": {
-    "value": "Your e-mail"
+    "value": "Your email"
   },
   "invite.ask.step.code": {
     "value": "Code"
@@ -5856,7 +5856,7 @@
     "value": "You're in as soon as an admin approves. You can close the app: we'll let you know by email."
   },
   "invite.join.waitLeadOpen": {
-    "value": "With the app open, you're in by yourself once they approve. Closed, we'll tell you by e-mail."
+    "value": "With the app open, you're in by yourself once they approve. Closed, we'll tell you by email."
   },
   "invite.join.passwordLead": {
     "value": "Your password, and you're in."
@@ -5958,7 +5958,7 @@
     "value": "On agentes.chat. You stay in {{org}} and can switch any time."
   },
   "onb.suggested": {
-    "value": "From your {{domain}} e-mail, I suggested {{org}}."
+    "value": "From your {{domain}} email, I suggested {{org}}."
   },
   "onb.create": {
     "value": "Create"
