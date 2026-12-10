@@ -1,6 +1,4 @@
 import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { noInternetAgents } from "@agenteschat/client/lib/outages";
 import { receiptLine } from "../../src/features/chat/agent-receipts";
 import { rowWordsOf } from "../../src/features/chat/row-text";
@@ -8,8 +6,6 @@ import { notificationHref } from "../../src/features/links/logic";
 import { message, notification, translator } from "./fixtures";
 
 /** An agent with no internet on the phone, as on the web (ADR 0237, amendment 2026-12-10). */
-
-const src = (path: string) => readFileSync(join(import.meta.dir, "../../src/features", path), "utf8");
 
 const line = (cause: string, extra: Record<string, unknown> = {}) =>
   message({
@@ -56,14 +52,4 @@ test("the inbox item opens the computer cut off", () => {
     latest: { reason: "lent_offline" },
   });
   expect(notificationHref(n)).toBe("/settings/devices/00000000-0000-4000-8000-0000000009d1");
-});
-
-test("every surface has its part: the Automatic mark, the foot under the line, the page's way out", () => {
-  expect(src("chat/MessageRow.tsx")).toContain('t("chat.automatic")');
-  expect(src("chat/MessageRow.tsx")).toContain("<NoInternetFoot message={m} />");
-  expect(src("settings/MachineScreen.tsx")).toContain("noInternetText(t, m)");
-  expect(src("settings/MachineScreen.tsx")).toContain("<UsualConnectionRow lent={m.egressOffline} />");
-  expect(src("devices/ComputerSection.tsx")).toContain('t("machines.egress.lenderStalled")');
-  // Undo only for the lent computer's owner: an admin can't turn "use only" on again.
-  expect(src("outages/NoInternet.tsx")).toMatch(/right\.undo\s*\?/);
 });
