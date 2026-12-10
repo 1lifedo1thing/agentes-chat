@@ -628,6 +628,7 @@ const L = inWorld("live");
 
 /** Live files, one of each kind, opened from the Drive. */
 const LIVE_FILES: Shot[] = [
+  L("Files", "Drive", "Live files", main("(tabs)/drive/index.tsx"), "/drive"),
   L("Files", "Live document", "Brief", main("document/[id].tsx"), `/document/${LIVE.document}`),
   L("Files", "Live spreadsheet", "Budget", main("spreadsheet/[id].tsx"), `/spreadsheet/${LIVE.spreadsheet}`),
   L("Files", "Live slides", "New presentation", main("slides/[id].tsx"), `/slides/${LIVE.slides}`),
