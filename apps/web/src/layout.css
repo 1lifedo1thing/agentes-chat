@@ -4820,31 +4820,20 @@ html:not([data-pointer]) .settings__link:focus-visible {
     white-space: nowrap;
   }
 }
-/* The settings' strip of sections, when wider than the screen, fades out at the side with more past it, so no section
-   shows as a cut word (`data-more` from `useScrollSides`). */
-.settings__groups[data-more="end"] {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+/* The settings' strip of sections, and an agent's settings' on a narrow page, when wider than the screen, fade out at
+   the side with more past them, so no section shows as a cut word (`data-more` from `useScrollSides`). As wide as a
+   short word, as the store's categories fade: a strip whose edge falls between two sections still fades the last one. */
+:is(.settings__groups, .agp-subnav)[data-more="end"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 }
-.settings__groups[data-more="start"] {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--space-8));
-  mask-image: linear-gradient(to right, transparent, #000 var(--space-8));
+:is(.settings__groups, .agp-subnav)[data-more="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px);
+  mask-image: linear-gradient(to right, transparent, #000 48px);
 }
-.settings__groups[data-more="both"] {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--space-8),
-    #000 calc(100% - var(--space-8)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--space-8),
-    #000 calc(100% - var(--space-8)),
-    transparent
-  );
+:is(.settings__groups, .agp-subnav)[data-more="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 /*
@@ -10810,15 +10799,6 @@ html:not([data-pointer]) .agp-cell:focus-visible {
 }
 .agp-li__link:hover {
   text-decoration: underline;
-}
-/* "More": the menu of the tabs that aren't in the bar, a tab itself (the kit keeps it in view at the bar's end). */
-.agp-tabs .agp-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.agp-tabs .agp-more .ac-icon:last-child {
-  color: var(--faint);
 }
 .agp-changed {
   display: inline-flex;

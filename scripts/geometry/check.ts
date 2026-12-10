@@ -388,6 +388,7 @@ export const SELF_TESTED = [
   "dialogshell",
   "pieceout",
   "textclip",
+  "stripcut",
   "band",
 ];
 
