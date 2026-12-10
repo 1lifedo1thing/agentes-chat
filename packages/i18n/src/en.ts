@@ -5597,6 +5597,11 @@ export const en = {
       not_found: "This change no longer exists.",
       target_gone: "What was changed no longer exists.",
       generic: "Could not undo. Try again.",
+      /** The Drive's own refusal (`artifact.*` codes): Undo of a file's delete or restore runs with the clicker's right. */
+      artifact: {
+        delete_forbidden: "Only someone who may delete this file can undo this, like who made it or an admin.",
+        restore_forbidden: "Only someone who may delete this file can undo this, like who made it or an admin.",
+      },
     },
   },
   inlineProposal: {

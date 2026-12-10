@@ -4927,7 +4927,11 @@
       "not_allowed": "Yalnızca isteyen kişi, ajanın sahibi veya bir yönetici geri alabilir.",
       "not_found": "Bu değişiklik artık yok.",
       "target_gone": "Değiştirilen şey artık yok.",
-      "generic": "Geri alınamadı. Tekrar deneyin."
+      "generic": "Geri alınamadı. Tekrar deneyin.",
+      "artifact": {
+        "delete_forbidden": "Bunu yalnızca bu dosyayı silebilen biri geri alabilir, örneğin onu oluşturan kişi ya da bir yönetici.",
+        "restore_forbidden": "Bunu yalnızca bu dosyayı silebilen biri geri alabilir, örneğin onu oluşturan kişi ya da bir yönetici."
+      }
     }
   },
   "inlineProposal": {

@@ -5114,7 +5114,11 @@
       "not_allowed": "Solo quien lo pidió, el responsable del agente o un admin pueden deshacerlo.",
       "not_found": "Este cambio ya no existe.",
       "target_gone": "Lo que se cambió ya no existe.",
-      "generic": "No se pudo deshacer. Inténtalo de nuevo."
+      "generic": "No se pudo deshacer. Inténtalo de nuevo.",
+      "artifact": {
+        "delete_forbidden": "Solo quien puede borrar este archivo puede deshacer esto, como quien lo creó o un admin.",
+        "restore_forbidden": "Solo quien puede borrar este archivo puede deshacer esto, como quien lo creó o un admin."
+      }
     }
   },
   "inlineProposal": {

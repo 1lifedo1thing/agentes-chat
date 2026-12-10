@@ -4954,7 +4954,11 @@
       "not_allowed": "Alleen wie het vroeg, de eigenaar van de agent of een beheerder kan dit ongedaan maken.",
       "not_found": "Deze wijziging bestaat niet meer.",
       "target_gone": "Wat gewijzigd werd, bestaat niet meer.",
-      "generic": "Ongedaan maken lukte niet. Probeer het opnieuw."
+      "generic": "Ongedaan maken lukte niet. Probeer het opnieuw.",
+      "artifact": {
+        "delete_forbidden": "Alleen wie dit bestand mag verwijderen kan dit ongedaan maken, zoals wie het maakte of een beheerder.",
+        "restore_forbidden": "Alleen wie dit bestand mag verwijderen kan dit ongedaan maken, zoals wie het maakte of een beheerder."
+      }
     }
   },
   "inlineProposal": {

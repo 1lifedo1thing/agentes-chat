@@ -4756,7 +4756,11 @@
       "not_allowed": "只有提出请求的人、智能体的所有者或管理员可以撤销。",
       "not_found": "这项更改已不存在。",
       "target_gone": "被修改的内容已不存在。",
-      "generic": "无法撤销，请重试。"
+      "generic": "无法撤销，请重试。",
+      "artifact": {
+        "delete_forbidden": "只有可以删除这个文件的人才能撤销，比如创建它的人或管理员。",
+        "restore_forbidden": "只有可以删除这个文件的人才能撤销，比如创建它的人或管理员。"
+      }
     }
   },
   "inlineProposal": {

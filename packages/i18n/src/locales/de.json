@@ -4957,7 +4957,11 @@
       "not_allowed": "Nur die Person, die gefragt hat, der Inhaber des Agenten oder ein Admin kann es rückgängig machen.",
       "not_found": "Diese Änderung gibt es nicht mehr.",
       "target_gone": "Was geändert wurde, gibt es nicht mehr.",
-      "generic": "Rückgängigmachen hat nicht geklappt. Versuch es noch einmal."
+      "generic": "Rückgängigmachen hat nicht geklappt. Versuch es noch einmal.",
+      "artifact": {
+        "delete_forbidden": "Nur wer diese Datei löschen darf, kann das rückgängig machen, etwa wer sie erstellt hat oder ein Admin.",
+        "restore_forbidden": "Nur wer diese Datei löschen darf, kann das rückgängig machen, etwa wer sie erstellt hat oder ein Admin."
+      }
     }
   },
   "inlineProposal": {

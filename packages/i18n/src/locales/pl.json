@@ -5291,7 +5291,11 @@
       "not_allowed": "Cofnąć może tylko osoba, która prosiła, właściciel agenta lub administrator.",
       "not_found": "Ta zmiana już nie istnieje.",
       "target_gone": "To, co zostało zmienione, już nie istnieje.",
-      "generic": "Nie udało się cofnąć. Spróbuj ponownie."
+      "generic": "Nie udało się cofnąć. Spróbuj ponownie.",
+      "artifact": {
+        "delete_forbidden": "Cofnąć to może tylko ktoś, kto może usunąć ten plik, na przykład jego twórca lub administrator.",
+        "restore_forbidden": "Cofnąć to może tylko ktoś, kto może usunąć ten plik, na przykład jego twórca lub administrator."
+      }
     }
   },
   "inlineProposal": {

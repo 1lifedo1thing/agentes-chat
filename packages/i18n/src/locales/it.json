@@ -5127,7 +5127,11 @@
       "not_allowed": "Solo chi l'ha chiesto, il proprietario dell'agente o un admin può annullare.",
       "not_found": "Questa modifica non esiste più.",
       "target_gone": "Ciò che è stato modificato non esiste più.",
-      "generic": "Impossibile annullare. Riprova."
+      "generic": "Impossibile annullare. Riprova.",
+      "artifact": {
+        "delete_forbidden": "Solo chi può eliminare questo file può annullarlo, come chi l’ha creato o un admin.",
+        "restore_forbidden": "Solo chi può eliminare questo file può annullarlo, come chi l’ha creato o un admin."
+      }
     }
   },
   "inlineProposal": {

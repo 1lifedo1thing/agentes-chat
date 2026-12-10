@@ -12139,6 +12139,12 @@
   "agentActions.errors.generic": {
     "value": "Could not undo. Try again."
   },
+  "agentActions.errors.artifact.delete_forbidden": {
+    "value": "Only someone who may delete this file can undo this, like who made it or an admin."
+  },
+  "agentActions.errors.artifact.restore_forbidden": {
+    "value": "Only someone who may delete this file can undo this, like who made it or an admin."
+  },
   "inlineProposal.group": {
     "value": "Change proposed by {{name}}"
   },

@@ -447,6 +447,13 @@ describe("receipts in rows, one line each", () => {
     expect(receiptRows([file("f1", "rename"), file("f2", "rename")], pt).map((r) => r.refs)).toEqual([null, null]);
   });
 
+  test("an Undo the Drive refuses says who may, never 'try again'", () => {
+    for (const code of ["artifact.restore_forbidden", "artifact.delete_forbidden"]) {
+      expect(pt(actionErrorKey(code), { defaultValue: "?" })).toStartWith("Só quem pode apagar este arquivo");
+      expect(en(actionErrorKey(code), { defaultValue: "?" })).toStartWith("Only someone who may delete this file");
+    }
+  });
+
   test("a folder of 40 files names three, then how many more; the tip keeps every one, and four stay whole", () => {
     const file = (n: number) =>
       action({

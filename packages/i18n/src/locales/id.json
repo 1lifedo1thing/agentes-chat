@@ -4774,7 +4774,11 @@
       "not_allowed": "Hanya orang yang meminta, pemilik agen, atau admin yang bisa mengurungkan.",
       "not_found": "Perubahan ini sudah tidak ada.",
       "target_gone": "Yang diubah sudah tidak ada.",
-      "generic": "Tidak bisa mengurungkan. Coba lagi."
+      "generic": "Tidak bisa mengurungkan. Coba lagi.",
+      "artifact": {
+        "delete_forbidden": "Hanya orang yang boleh menghapus file ini yang bisa membatalkannya, seperti pembuatnya atau admin.",
+        "restore_forbidden": "Hanya orang yang boleh menghapus file ini yang bisa membatalkannya, seperti pembuatnya atau admin."
+      }
     }
   },
   "inlineProposal": {

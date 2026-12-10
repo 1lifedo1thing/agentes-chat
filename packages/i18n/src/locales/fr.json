@@ -5123,7 +5123,11 @@
       "not_allowed": "Seuls la personne qui a demandé, le propriétaire de l'agent ou un admin peuvent annuler.",
       "not_found": "Cette modification n'existe plus.",
       "target_gone": "Ce qui a été modifié n'existe plus.",
-      "generic": "Impossible d'annuler. Réessayez."
+      "generic": "Impossible d'annuler. Réessayez.",
+      "artifact": {
+        "delete_forbidden": "Seule une personne qui peut supprimer ce fichier peut annuler ceci, comme celle qui l’a créé ou un admin.",
+        "restore_forbidden": "Seule une personne qui peut supprimer ce fichier peut annuler ceci, comme celle qui l’a créé ou un admin."
+      }
     }
   },
   "inlineProposal": {
