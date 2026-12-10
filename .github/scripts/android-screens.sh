@@ -32,8 +32,8 @@ for look in light dark; do
     seen=0
     start=$SECONDS
     # A tour's steps each wait for the app's JS thread to go quiet (`useTour`): a long tour on a cold emulator takes
-    # past two minutes.
-    while [ $((SECONDS - start)) -lt 240 ]; do
+    # close to four minutes.
+    while [ $((SECONDS - start)) -lt 360 ]; do
       steps=$(adb logcat -d -s ReactNativeJS:V 2> /dev/null | grep -o 'previewStep "[A-Za-z0-9-]*"' | cut -d'"' -f2 || true)
       count=$(printf '%s' "$steps" | grep -c . || true)
       if [ "$count" -gt "$seen" ]; then
