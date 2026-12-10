@@ -56,6 +56,7 @@ import { modelStandInText } from "@agenteschat/client/lib/plan-usage";
 import { messageProposalCards } from "@agenteschat/client/lib/proposals";
 import { reachHandoffs, reachOf } from "@agenteschat/client/lib/reach";
 import { replyOf } from "@agenteschat/client/lib/reply";
+import { routineRunsOf } from "@agenteschat/client/lib/routine-run-line";
 import {
   isReminderMessage,
   leadingMention,
@@ -214,7 +215,7 @@ import { TeamChecks } from "./TeamChecks";
 import { SavedTools, TurnTools } from "./ToolCalls";
 import { ThreadBubbleVeil, ThreadRootMark, useLandingEntrance } from "./thread-open";
 import { keptTurn, stepLimitOf, stoppedOf, turnOpener } from "./turn";
-import { HandedWorkLines, MessageWorkLine } from "./WorkLine";
+import { HandedWorkLines, MessageWorkLine, RoutineRunLines } from "./WorkLine";
 
 /** A run's message asks whether a take over still holds its browser only this recently (older: events only). */
 const TRAIL_RECENT_MS = 12 * 60 * 60_000;
@@ -1213,6 +1214,7 @@ function RowBody({
                 {m.author.type === "person" && m.mentionedAgentIds.length > 0 ? <TalkAskLines message={m} /> : null}
                 {isAgent && feedbackOfferOf(meta) ? <FeedbackOfferRow message={m} /> : null}
                 {isAgent && m.longWork ? <MessageWorkLine message={m} threaded={Boolean(thread)} /> : null}
+                {isAgent && !m.local && routineRunsOf(meta).length > 0 ? <RoutineRunLines message={m} /> : null}
                 {isAgent && !m.local && works?.length ? <HandedWorkLines message={m} works={works} /> : null}
                 {files.length > 0 ? <MessageFiles files={files} /> : null}
                 {localFiles.length > 0 ? <LocalFiles files={localFiles} sending={m.local === "pending"} /> : null}
