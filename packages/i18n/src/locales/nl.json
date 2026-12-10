@@ -4411,7 +4411,7 @@
     },
     "risky": {
       "title": "Alleen wat riskant is",
-      "text": "Vraagt voor verwijderen, verzenden of betalen.",
+      "text": "Vraagt voor verzenden, betalen of definitief verwijderen.",
       "when": "Alleen wat riskant is"
     },
     "never": {
@@ -4907,6 +4907,8 @@
     "undoneBy": "Ongedaan gemaakt door {{name}}",
     "group": "Wijzigingen door {{name}}",
     "several": {
+      "more_one": "nog {{count}}",
+      "more_other": "nog {{count}}",
       "issue": {
         "created": "Taken aangemaakt: {{refs}}",
         "updated": "Bij taken {{fields}} gewijzigd: {{refs}}",
@@ -6049,6 +6051,13 @@
       "request_permission": "Aanzetten: {{permission}}",
       "delete_branches_one": "{{count}} branch verwijderen in {{repo}}",
       "delete_branches_other": "{{count}} branches verwijderen in {{repo}}",
+      "delete_files_one": "{{count}} bestand naar de prullenbak van Drive verplaatsen",
+      "delete_files_other": "{{count}} bestanden naar de prullenbak van Drive verplaatsen",
+      "delete_folder": "De map {{folder}} naar de prullenbak van Drive verplaatsen",
+      "delete_items_one": "{{count}} item naar de prullenbak van Drive verplaatsen",
+      "delete_items_other": "{{count}} items naar de prullenbak van Drive verplaatsen",
+      "restore_files_one": "{{count}} bestand uit de prullenbak van Drive terugzetten",
+      "restore_files_other": "{{count}} bestanden uit de prullenbak van Drive terugzetten",
       "request_branch_push": "Pushen naar {{branch}} in {{repo}} (24 u, geen force push)",
       "action": {
         "merge": "Mergen",
@@ -9949,7 +9958,7 @@
       "hint": "Elke run doet dit in je gekoppelde apps zonder te vragen, en ook andere gewone wijzigingen. Andere verzendingen, verwijderingen, betalingen en uitnodigingen vragen eerst een persoon om goedkeuring. Vraagt de agent altijd, dan vraagt alles om goedkeuring. Vraagt hij nooit, dan vraagt niets erom.",
       "none": "In gekoppelde apps doet ze gewone wijzigingen zonder te vragen, zoals in een chat. Verwijderen, versturen, betalen, uitnodigen en wat een beheerder op vragen heeft gezet, hebben eerst goedkeuring van een persoon nodig. Wil je dat ze zelf verstuurt, vertel de agent in de chat welke acties ze mag doen. Vraagt de agent altijd, dan vraagt alles om goedkeuring.",
       "hintShort": "Elke run doet dit zonder te vragen.",
-      "noneShort": "Ze vraagt alleen voor verwijderen, versturen of betalen eerst een persoon om goedkeuring.",
+      "noneShort": "Ze vraagt alleen voor versturen, betalen of definitief verwijderen eerst een persoon om goedkeuring.",
       "remove": "Weer vragen vóór: {{action}}"
     },
     "vaultKeys": {

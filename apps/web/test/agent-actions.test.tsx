@@ -237,6 +237,26 @@ describe("receipts under the agent's reply", () => {
     ]);
   });
 
+  test("a folder of 40 files is one line: three names, then how many more, each named one opening its file", async () => {
+    const trashed = (n: number) =>
+      action({
+        id: `del-${n}`,
+        kind: "workspace.changed",
+        target: { type: "workspace", id: `file-${n}`, title: `prototipo-tela-${n}.png` },
+        params: { action: "drive_file", title: `prototipo-tela-${n}.png`, variant: "delete" },
+      });
+    await open(withActions(Array.from({ length: 40 }, (_, i) => trashed(i + 1))));
+    const group = receipts();
+    expect(group.querySelector(".ag-rcg__hd")?.textContent).toBe("40 mudanças · agora");
+    const rows = [...group.querySelectorAll<HTMLElement>(".ag-rcg__it")];
+    expect(rows.map((r) => r.textContent)).toEqual([
+      "Apaguei os arquivos prototipo-tela-1.png, prototipo-tela-2.png, prototipo-tela-3.png e mais 37",
+    ]);
+    // The tip still says each one, one a line.
+    expect(rows[0]?.querySelector(".ag-rc__sentence")?.getAttribute("title")?.split("\n")).toHaveLength(40);
+    (globalThis as { geometrySnapshot?: () => void }).geometrySnapshot?.();
+  });
+
   test("several: 'N mudanças · agora' and one row each, with no Desfazer anywhere", async () => {
     await open(withActions([action(), priority(), page()]));
     const group = receipts();

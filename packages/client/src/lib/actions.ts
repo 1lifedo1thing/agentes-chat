@@ -400,6 +400,22 @@ const say = (t: TFunction, key: string, values: Record<string, string>, context?
     context ? { ...values, context } : values,
   );
 
+/** How many things a row names before "and N more": its tip, and the list a tap opens, say every one. */
+const REFS_SHOWN = 3;
+
+/**
+ * A row's references as its sentence lists them: every one up to one more than `REFS_SHOWN`, else the first ones and
+ * how many more ("**#58**, **#59**, **#60** e mais 37"), so a folder of 40 files is one line, not a wall of names.
+ */
+function refsText(refs: NonNullable<ReceiptRow["refs"]>, t: TFunction) {
+  const slots = refs.map((_, i) => slot(i));
+  if (slots.length <= REFS_SHOWN + 1) return joinNames(slots, t);
+  const more = (t as unknown as (key: string, values: { count: number }) => string)("agentActions.several.more", {
+    count: slots.length - REFS_SHOWN,
+  });
+  return joinNames([...slots.slice(0, REFS_SHOWN), more], t);
+}
+
 /**
  * A row's sentence in parts: a change on its own says its sentence with its target in bold ("Criei a tarefa **#58** ·
  * …"), several say one with each reference in bold, opening that one ("Criei as tarefas **#58**, **#59** e **#60**"),
@@ -417,24 +433,17 @@ export function receiptPieces(
   const refs = row.refs;
   const how = BLENDS[first.kind];
   if (!refs || how?.slot) {
-    // What a memory keeps is words: all of them in the kind's own sentence, each opening its own memory.
-    const all =
-      refs && how?.slot
-        ? {
-            [how.slot]: joinNames(
-              refs.map((_, i) => slot(i)),
-              t,
-            ),
-          }
-        : {};
+    // What a memory keeps is words: in the kind's own sentence (the first ones), each opening its own memory.
+    const all = refs && how?.slot ? { [how.slot]: refsText(refs, t) } : {};
     return parts(say(t, actionTextKey(first), { ...values, ...all }, context), refs, first, false);
   }
   const own = context && how?.contexts?.includes(context) ? context : undefined;
-  const refsText = joinNames(
-    refs.map((_, i) => slot(i)),
-    t,
+  return parts(
+    say(t, `agentActions.several.${first.kind}`, { ...values, refs: refsText(refs, t) }, own),
+    refs,
+    null,
+    true,
   );
-  return parts(say(t, `agentActions.several.${first.kind}`, { ...values, refs: refsText }, own), refs, null, true);
 }
 
 /**

@@ -4729,7 +4729,7 @@
     },
     "risky": {
       "title": "Tylko to, co ryzykowne",
-      "text": "Pyta przed usunięciem, wysłaniem lub płatnością.",
+      "text": "Pyta przed wysłaniem, płatnością lub trwałym usunięciem.",
       "when": "Tylko to, co ryzykowne"
     },
     "never": {
@@ -5242,6 +5242,10 @@
     "undoneBy": "Cofnięte przez: {{name}}",
     "group": "Zmiany: {{name}}",
     "several": {
+      "more_one": "{{count}} więcej",
+      "more_few": "{{count}} więcej",
+      "more_many": "{{count}} więcej",
+      "more_other": "{{count}} więcej",
       "issue": {
         "created": "Utworzono zadania {{refs}}",
         "updated": "Zmieniono {{fields}} w zadaniach {{refs}}",
@@ -6460,6 +6464,19 @@
       "delete_branches_few": "Usuń {{count}} gałęzie w {{repo}}",
       "delete_branches_many": "Usuń {{count}} gałęzi w {{repo}}",
       "delete_branches_other": "Usuń {{count}} gałęzi w {{repo}}",
+      "delete_files_one": "Przenieś {{count}} plik do kosza Drive",
+      "delete_files_few": "Przenieś {{count}} pliki do kosza Drive",
+      "delete_files_many": "Przenieś {{count}} plików do kosza Drive",
+      "delete_files_other": "Przenieś {{count}} pliku do kosza Drive",
+      "delete_folder": "Przenieś folder {{folder}} do kosza Drive",
+      "delete_items_one": "Przenieś {{count}} element do kosza Drive",
+      "delete_items_few": "Przenieś {{count}} elementy do kosza Drive",
+      "delete_items_many": "Przenieś {{count}} elementów do kosza Drive",
+      "delete_items_other": "Przenieś {{count}} elementu do kosza Drive",
+      "restore_files_one": "Przywróć {{count}} plik z kosza Drive",
+      "restore_files_few": "Przywróć {{count}} pliki z kosza Drive",
+      "restore_files_many": "Przywróć {{count}} plików z kosza Drive",
+      "restore_files_other": "Przywróć {{count}} pliku z kosza Drive",
       "request_branch_push": "Push do {{branch}} w {{repo}} (24 h, bez force push)",
       "action": {
         "merge": "Zrobić merge",
@@ -10569,7 +10586,7 @@
       "hint": "Każde uruchomienie robi to w twoich połączonych aplikacjach bez pytania, a także inne zwykłe zmiany. Inne wysyłki, usunięcia, płatności i zaproszenia najpierw proszą osobę o zgodę. Jeśli agent zawsze pyta, wszystko prosi o zgodę. Jeśli nigdy nie pyta, nic nie prosi.",
       "none": "W połączonych aplikacjach wprowadza zwykłe zmiany bez pytania, jak na czacie. Usuwanie, wysyłanie, płacenie, zapraszanie i to, co administrator ustawił na pytanie, najpierw wymaga zgody osoby. Żeby wysyłała sama, powiedz agentowi na czacie, jakie akcje może wykonywać. Jeśli agent zawsze pyta, wszystko prosi o zgodę.",
       "hintShort": "Każde uruchomienie robi to bez pytania.",
-      "noneShort": "Prosi osobę o zgodę tylko przed usuwaniem, wysyłaniem lub płaceniem.",
+      "noneShort": "Prosi osobę o zgodę tylko przed wysyłaniem, płaceniem lub trwałym usuwaniem.",
       "remove": "Znowu pytaj przed: {{action}}"
     },
     "vaultKeys": {

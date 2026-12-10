@@ -4560,7 +4560,7 @@
     },
     "risky": {
       "title": "Solo lo arriesgado",
-      "text": "Pregunta antes de borrar, enviar o pagar.",
+      "text": "Pregunta antes de enviar, pagar o borrar para siempre.",
       "when": "Solo lo arriesgado"
     },
     "never": {
@@ -5066,6 +5066,9 @@
     "undoneBy": "Deshecho por {{name}}",
     "group": "Cambios de {{name}}",
     "several": {
+      "more_one": "{{count}} más",
+      "more_many": "{{count}} más",
+      "more_other": "{{count}} más",
       "issue": {
         "created": "Creé las tareas {{refs}}",
         "updated": "Cambié {{fields}} de las tareas {{refs}}",
@@ -6228,6 +6231,16 @@
       "delete_branches_one": "Eliminar {{count}} rama en {{repo}}",
       "delete_branches_many": "Eliminar {{count}} ramas en {{repo}}",
       "delete_branches_other": "Eliminar {{count}} ramas en {{repo}}",
+      "delete_files_one": "Mover {{count}} archivo a la papelera de Drive",
+      "delete_files_many": "Mover {{count}} archivos a la papelera de Drive",
+      "delete_files_other": "Mover {{count}} archivos a la papelera de Drive",
+      "delete_folder": "Mover la carpeta {{folder}} a la papelera de Drive",
+      "delete_items_one": "Mover {{count}} elemento a la papelera de Drive",
+      "delete_items_many": "Mover {{count}} elementos a la papelera de Drive",
+      "delete_items_other": "Mover {{count}} elementos a la papelera de Drive",
+      "restore_files_one": "Restaurar {{count}} archivo de la papelera de Drive",
+      "restore_files_many": "Restaurar {{count}} archivos de la papelera de Drive",
+      "restore_files_other": "Restaurar {{count}} archivos de la papelera de Drive",
       "request_branch_push": "Push a {{branch}} en {{repo}} (24 h, sin force push)",
       "action": {
         "merge": "Hacer merge",
@@ -10195,7 +10208,7 @@
       "hint": "Cada ejecución hace esto en tus apps conectadas sin preguntar, y también otros cambios comunes. Otros envíos, borrados, pagos e invitaciones piden aprobación antes. Si el agente siempre pregunta, todo pide aprobación. Si nunca pregunta, nada la pide.",
       "none": "En las apps conectadas hace los cambios comunes sin preguntar, como en un chat. Borrar, enviar, pagar, invitar y lo que un admin marcó para preguntar piden aprobación antes. Para que envíe por su cuenta, dile al agente en el chat qué acciones puede hacer. Si el agente siempre pregunta, todo pide aprobación.",
       "hintShort": "Cada ejecución hace esto sin preguntar.",
-      "noneShort": "Solo pide aprobación antes de borrar, enviar o pagar.",
+      "noneShort": "Solo pide aprobación antes de enviar, pagar o borrar para siempre.",
       "remove": "Volver a preguntar antes de: {{action}}"
     },
     "vaultKeys": {

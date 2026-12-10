@@ -108,6 +108,29 @@ export const DriveFilesDeleted: StoryObj = screen(ENG, {
   },
 });
 
+/** A folder of 40 pictures deleted in one reply: three names, then how many more, never a wall of names. */
+export const DriveFolderDeleted: StoryObj = {
+  ...screen(ENG, {
+    state: edit((s) => {
+      s.messages.push(
+        said("m-act", { type: "agent", id: ADA_ID }, "Done: the Prototypes folder is in the Drive's trash.", 2, {
+          agentRunId: "r-act",
+          actions: Array.from({ length: 40 }, (_, i) =>
+            trashed(`del-${i + 1}`, `prototype-screen-${String(i + 1).padStart(2, "0")}.png`),
+          ),
+        }),
+      );
+    }),
+    play: async () => {
+      const group = await page().findByRole("group", { name: "Changes by Ada" }, { timeout: 5000 });
+      await waitFor(() => {
+        if (!group.textContent?.includes("and 37 more")) throw new Error("the row names every file");
+      });
+    },
+  }),
+  tags: ["long-text"],
+};
+
 const PINNED = said("m-pinned", { type: "person", id: "u-joao" }, "Deploys go out after 6 PM, Monday to Thursday.", 90);
 const pins: MessagePin[] = [
   {

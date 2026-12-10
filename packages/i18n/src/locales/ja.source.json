@@ -10793,7 +10793,7 @@
     "value": "Only what is risky"
   },
   "approvalsLevel.risky.text": {
-    "value": "Asks before deleting, sending or paying."
+    "value": "Asks before sending, paying or deleting for good."
   },
   "approvalsLevel.risky.when": {
     "value": "Only what is risky"
@@ -12048,6 +12048,12 @@
   },
   "agentActions.group": {
     "value": "Changes by {{name}}"
+  },
+  "agentActions.several.more": {
+    "value": {
+      "one": "{{count}} more",
+      "other": "{{count}} more"
+    }
   },
   "agentActions.several.issue.created": {
     "value": "Created tasks {{refs}}"
@@ -14857,6 +14863,27 @@
     "value": {
       "one": "Delete {{count}} branch in {{repo}}",
       "other": "Delete {{count}} branches in {{repo}}"
+    }
+  },
+  "approval.titles.delete_files": {
+    "value": {
+      "one": "Move {{count}} file to the Drive's trash",
+      "other": "Move {{count}} files to the Drive's trash"
+    }
+  },
+  "approval.titles.delete_folder": {
+    "value": "Move the folder {{folder}} to the Drive's trash"
+  },
+  "approval.titles.delete_items": {
+    "value": {
+      "one": "Move {{count}} item to the Drive's trash",
+      "other": "Move {{count}} items to the Drive's trash"
+    }
+  },
+  "approval.titles.restore_files": {
+    "value": {
+      "one": "Restore {{count}} file from the Drive's trash",
+      "other": "Restore {{count}} files from the Drive's trash"
     }
   },
   "approval.titles.request_branch_push": {
@@ -24109,7 +24136,7 @@
     "value": "Every run does these without asking."
   },
   "routines.ownActions.noneShort": {
-    "value": "It asks a person only before deleting, sending or paying."
+    "value": "It asks a person only before sending, paying or deleting for good."
   },
   "routines.ownActions.remove": {
     "value": "Ask again before: {{action}}"

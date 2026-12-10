@@ -4385,7 +4385,7 @@
     },
     "risky": {
       "title": "Yalnızca riskli olanlar",
-      "text": "Silmeden, göndermeden veya ödemeden önce sorar.",
+      "text": "Göndermeden, ödemeden veya kalıcı olarak silmeden önce sorar.",
       "when": "Yalnızca riskli olanlar"
     },
     "never": {
@@ -4880,6 +4880,8 @@
     "undoneBy": "{{name}} geri aldı",
     "group": "{{name}} tarafından yapılan değişiklikler",
     "several": {
+      "more_one": "{{count}} tane daha",
+      "more_other": "{{count}} tane daha",
       "issue": {
         "created": "Görevleri oluşturdum: {{refs}}",
         "updated": "Görevlerde {{fields}} değiştirdim: {{refs}}",
@@ -6020,6 +6022,13 @@
       "request_permission": "Aç: {{permission}}",
       "delete_branches_one": "{{repo}} içinde {{count}} dalı sil",
       "delete_branches_other": "{{repo}} içinde {{count}} dalı sil",
+      "delete_files_one": "{{count}} dosyayı Drive çöp kutusuna taşı",
+      "delete_files_other": "{{count}} dosyayı Drive çöp kutusuna taşı",
+      "delete_folder": "{{folder}} klasörünü Drive çöp kutusuna taşı",
+      "delete_items_one": "{{count}} öğeyi Drive çöp kutusuna taşı",
+      "delete_items_other": "{{count}} öğeyi Drive çöp kutusuna taşı",
+      "restore_files_one": "{{count}} dosyayı Drive çöp kutusundan geri yükle",
+      "restore_files_other": "{{count}} dosyayı Drive çöp kutusundan geri yükle",
       "request_branch_push": "{{repo}} içinde {{branch}} dalına gönder (24 sa, zorla gönderme yok)",
       "action": {
         "merge": "Birleştirme",
@@ -9849,7 +9858,7 @@
       "hint": "Her çalıştırma bunları ve diğer olağan değişiklikleri bağlı uygulamalarında sormadan yapar. Diğer gönderimler, silmeler, ödemeler ve davetler önce bir kişinin onayını ister. Ajan her zaman soruyorsa her şey onay ister. Hiç sormuyorsa hiçbir şey istemez.",
       "none": "Bağlı uygulamalarda olağan değişiklikleri sohbetteki gibi sormadan yapar. Silme, gönderme, ödeme, davet etme ve bir yöneticinin sorulacak olarak ayarladığı işlemler önce bir kişinin onayını gerektirir. Kendi başına göndermesi için sohbette ajana hangi işlemleri yapabileceğini söyle. Ajan her zaman soruyorsa her şey onay ister.",
       "hintShort": "Her çalıştırma bunları sormadan yapar.",
-      "noneShort": "Yalnızca silme, gönderme veya ödemeden önce bir kişinin onayını ister.",
+      "noneShort": "Yalnızca gönderme, ödeme veya kalıcı silmeden önce bir kişinin onayını ister.",
       "remove": "Şundan önce yine sor: {{action}}"
     },
     "vaultKeys": {

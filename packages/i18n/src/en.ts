@@ -4989,7 +4989,7 @@ export const en = {
     },
     risky: {
       title: "Only what is risky",
-      text: "Asks before deleting, sending or paying.",
+      text: "Asks before sending, paying or deleting for good.",
       when: "Only what is risky",
     },
     never: {
@@ -5547,6 +5547,9 @@ export const en = {
      * routine names…), each in bold and opening its own. What they share goes before it, so a cut list never hides it.
      */
     several: {
+      /** The last item of `{{refs}}` past its first three names: "#58, #59, #60 and 37 more". */
+      more_one: "{{count}} more",
+      more_other: "{{count}} more",
       issue: {
         created: "Created tasks {{refs}}",
         updated: "Changed {{fields}} of tasks {{refs}}",
@@ -6792,6 +6795,14 @@ export const en = {
       request_permission: "Turn on: {{permission}}",
       delete_branches_one: "Delete {{count}} branch in {{repo}}",
       delete_branches_other: "Delete {{count}} branches in {{repo}}",
+      /** An agent's move of Drive files to its trash (they come back for 30 days); several folders and files: items. */
+      delete_files_one: "Move {{count}} file to the Drive's trash",
+      delete_files_other: "Move {{count}} files to the Drive's trash",
+      delete_folder: "Move the folder {{folder}} to the Drive's trash",
+      delete_items_one: "Move {{count}} item to the Drive's trash",
+      delete_items_other: "Move {{count}} items to the Drive's trash",
+      restore_files_one: "Restore {{count}} file from the Drive's trash",
+      restore_files_other: "Restore {{count}} files from the Drive's trash",
       request_branch_push: "Push to {{branch}} in {{repo}} (24 h, no force push)",
       action: {
         merge: "Merge",
@@ -10805,7 +10816,7 @@ export const en = {
       none: "In connected apps it makes ordinary changes without asking, as in a chat. Deleting, sending, paying, inviting and what an admin set to ask need a person's approval first. To let it send on its own, tell the agent in the chat which actions it may do. If the agent always asks, everything asks.",
       /** The one line a screen shows, with `hint` (or `none`) behind its ⓘ. */
       hintShort: "Every run does these without asking.",
-      noneShort: "It asks a person only before deleting, sending or paying.",
+      noneShort: "It asks a person only before sending, paying or deleting for good.",
       /** Screen reader name of the button that takes one action out of the routine's list. */
       remove: "Ask again before: {{action}}",
     },

@@ -447,6 +447,30 @@ describe("receipts in rows, one line each", () => {
     expect(receiptRows([file("f1", "rename"), file("f2", "rename")], pt).map((r) => r.refs)).toEqual([null, null]);
   });
 
+  test("a folder of 40 files names three, then how many more; the tip keeps every one, and four stay whole", () => {
+    const file = (n: number) =>
+      action({
+        id: `del-${n}`,
+        kind: "workspace.changed",
+        target: { type: "workspace", id: `f${n}`, title: `avatar-${n}.png` },
+        params: { action: "drive_file", title: `avatar-${n}.png`, variant: "delete" },
+      });
+    const many = Array.from({ length: 40 }, (_, i) => file(i + 1));
+    const [row] = receiptRows(many, pt);
+    expect(words(row)).toBe("Apaguei os arquivos [avatar-1.png], [avatar-2.png], [avatar-3.png] e mais 37");
+    expect(words(row, en)).toBe("Deleted the files [avatar-1.png], [avatar-2.png], [avatar-3.png], and 37 more");
+    // Each named one opens its own file; the rest are in the tip.
+    expect(receiptPieces(row as ReceiptRow, pt).filter((p) => p.opens).length).toBe(3);
+    expect(receiptTip(row as ReceiptRow, pt).split("\n")).toHaveLength(40);
+    // One more than three is said whole: "and 1 more" would take its place for nothing.
+    expect(words(receiptRows(many.slice(0, 4), pt)[0])).toBe(
+      "Apaguei os arquivos [avatar-1.png], [avatar-2.png], [avatar-3.png] e [avatar-4.png]",
+    );
+    // A memory's words are capped alike.
+    const notes = Array.from({ length: 6 }, (_, i) => memory(`n${i}`, `regra ${i}`));
+    expect(words(receiptRows(notes, pt)[0])).toContain("e mais 3");
+  });
+
   test("the tip says each change whole, with the files that went with it", () => {
     const [row] = receiptRows(
       [task(58, { params: { number: 58, title: "Login lento", files: ["print.png"] } }), task(59)],
