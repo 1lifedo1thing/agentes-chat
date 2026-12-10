@@ -2505,7 +2505,6 @@
       "moveSection": "Arrastra para mover la sección {{name}} o haz clic para ver opciones",
       "moveTool": "Arrastra para mover {{name}}"
     },
-    "inviteHint": "Por correo o enlace",
     "profileHint": "Nombre, foto y @",
     "email": {
       "label": "Correo",
@@ -2539,9 +2538,7 @@
     "createdOn": "Creado el {{date}}",
     "newWorkspace": "Nuevo espacio de trabajo",
     "addWorkspace": "Añadir espacio de trabajo",
-    "addWorkspaceHint": "Unirte a otro espacio de trabajo, crear uno o entrar en un servidor por su dirección",
     "addAccount": "Añadir otra cuenta",
-    "addAccountHint": "El acceso de otra persona en {{host}}, junto al tuyo",
     "yourServer": "Tu servidor",
     "serverHere": "El agentes.chat de esta {{device}}",
     "serverStopped": "detenido",

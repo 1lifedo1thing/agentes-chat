@@ -2353,7 +2353,6 @@
       "moveSection": "拖动以移动“{{name}}”分区，或点击查看选项",
       "moveTool": "拖动以移动“{{name}}”"
     },
-    "inviteHint": "通过邮件或链接",
     "profileHint": "名称、照片和 @",
     "email": {
       "label": "邮箱",
@@ -2387,9 +2386,7 @@
     "createdOn": "创建于 {{date}}",
     "newWorkspace": "新建工作区",
     "addWorkspace": "添加工作区",
-    "addWorkspaceHint": "加入另一个工作区、新建一个，或通过地址登录服务器",
     "addAccount": "添加另一个账户",
-    "addAccountHint": "另一个人在 {{host}} 上的登录，与你的并存",
     "yourServer": "你的服务器",
     "serverHere": "这台 {{device}} 上的 agentes.chat",
     "serverStopped": "已停止",

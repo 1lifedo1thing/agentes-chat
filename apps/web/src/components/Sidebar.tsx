@@ -17,7 +17,6 @@ import {
   runningAgents,
   useAgentGroups,
   useAgentStatuses,
-  useAiAccounts,
   useAllInvitations,
   useArchivedChannels,
   useAuthConfig,
@@ -105,7 +104,6 @@ import {
   OPEN_LAYER,
   Popover,
   PresenceBadge,
-  ProviderLogo,
   Skeleton,
   SkeletonGroup,
   useScrollEdges,
@@ -157,7 +155,6 @@ import { lazyDialog } from "@/lib/lazy-dialog";
 import { navigateAway } from "@/lib/navigate";
 import { useOpenParam } from "@/lib/open-param";
 import { markOpen } from "@/lib/perf";
-import { ownPlanLines, planNearLimit, planWord } from "@/lib/plan-usage";
 import { STORAGE_KEYS, sessionStore, storage, storedStrings } from "@/lib/storage";
 import { useToast } from "@/lib/toast";
 import { offersNewWorkspace, type WorkspaceGroup } from "@/lib/workspaces";
@@ -2268,19 +2265,6 @@ export function UnreadCount({
   );
 }
 
-/**
- * The account button: your face with your presence badge; under the name, your line (or how you appear). It opens a
- * menu right above it: you on top (face, name, @ and how you appear, your line in a well, a plan near its limit), then
- * your status (how you appear, or what you're up to), your profile, your settings (Configurações › Sua conta) and
- * signing out. The face on top changes your photo, as Editar perfil's Trocar foto does. Deleting the account starts at
- * the bottom of Sua conta, not here beside Sair, where a slip would open it. It and adding a password keep their
- * dialogs here, in the address (`?account=delete`, `?account=password`) on any page: adding a password may ask for a
- * sign-in again, which comes back.
- *
- * In a personal workspace (`personal`, ADR 0159) it is the sidebar's top row (face, name and ▾, no foot) and its menu,
- * opening down, also holds what the workspace menu held for one person: Your account, Settings and the person's
- * workspaces. Mounted once either way: the dialogs live here.
- */
 /** Mints the person's link to the referral service and leaves for it (ADR 0192), as `useOpenBilling` does. */
 function useOpenReferrals() {
   const { t } = useTranslation();
@@ -2295,6 +2279,19 @@ function useOpenReferrals() {
   });
 }
 
+/**
+ * The account button: your face with your presence badge; under the name, your line (or how you appear). It opens a
+ * menu right above it: you on top (face, name, @ and how you appear, your line in a well), then your status (how you
+ * appear, or what you're up to), your profile, your settings (Configurações › Sua conta) and signing out, one line
+ * each. Your AI accounts are in Configurações › Uso, not here. The face on top changes your photo, as Editar perfil's
+ * Trocar foto does. Deleting the account starts at the bottom of Sua conta, not here beside Sair, where a slip would
+ * open it. It and adding a password keep their dialogs here, in the address (`?account=delete`, `?account=password`)
+ * on any page: adding a password may ask for a sign-in again, which comes back.
+ *
+ * In a personal workspace (`personal`, ADR 0159) it is the sidebar's top row (face, name and ▾, no foot) and its menu,
+ * opening down, also holds what the workspace menu held for one person: Your account, Settings and the person's
+ * workspaces. Mounted once either way: the dialogs live here.
+ */
 function AccountMenu({ personal = false, rail = false }: { personal?: boolean; rail?: boolean }) {
   const { t, i18n } = useTranslation();
   const { org, me } = useOrg();
@@ -2450,7 +2447,6 @@ function AccountMenu({ personal = false, rail = false }: { personal?: boolean; r
             </span>
           </div>
         )}
-        <PlanNearLimitItem />
         <MenuSeparator />
         {/* A phone has no room beside the menu for another one: there the choices are in it. */}
         {compact ? (
@@ -2581,11 +2577,7 @@ function MenuWorkspaces() {
     </MenuItem>
   );
   const addAccount = (
-    <MenuItem
-      icon="plus"
-      description={t("shell.addAccountHint", { host: window.location.host })}
-      onSelect={() => void navigate({ to: "/login", search: { add: true } })}
-    >
+    <MenuItem icon="plus" onSelect={() => void navigate({ to: "/login", search: { add: true } })}>
       {t("shell.addAccount")}
     </MenuItem>
   );
@@ -2628,11 +2620,7 @@ function MenuWorkspaces() {
           </Fragment>
         ))}
         {groups.some((g) => g.desktop) && (
-          <MenuItem
-            icon="plus"
-            description={t("shell.addWorkspaceHint")}
-            onSelect={() => void thisMac.addWorkspace().catch(() => {})}
-          >
+          <MenuItem icon="plus" onSelect={() => void thisMac.addWorkspace().catch(() => {})}>
             {t("shell.addWorkspace")}
           </MenuItem>
         )}
@@ -2686,35 +2674,6 @@ const accountAlone = (g: WorkspaceGroup): g is WorkspaceGroup & { account: NonNu
 function openElsewhere(api: ApiClient, g: WorkspaceGroup, orgId: string) {
   if (g.sameServer && g.account) void switchAccount(api, g.account.userId, `/org/${orgId}`).catch(() => {});
   else void thisMac.openWorkspace(g.server, orgId, g.account?.userId).catch(() => {});
-}
-
-/**
- * In the account menu, the one of your plans near or at its limit (from `PLAN_ALMOST`, 80%: "Quase no limite"), at
- * its limit first: its maker's mark, its name and its state, opening Configurações › Uso. Nothing otherwise. Your
- * accounts are read, and their usage looked up again (it comes back as `machine.updated`), when the menu opens.
- */
-function PlanNearLimitItem() {
-  const { t, i18n } = useTranslation();
-  const { org, me } = useOrg();
-  const api = useApi();
-  const dir = useDirectory(org.id);
-  const navigate = useNavigate();
-  const plan = planNearLimit(ownPlanLines(t, useAiAccounts(org.id).data, dir.agents, me.user.id));
-  useEffect(() => {
-    void api.machines.refreshAccountUsage(org.id).catch(() => undefined);
-  }, [api, org.id]);
-  if (!plan) return null;
-  return (
-    <MenuItem
-      leading={<ProviderLogo id={plan.logo} size="xs" />}
-      hint={planWord(t, i18n.language, plan.usage)}
-      onSelect={() =>
-        void navigate({ to: "/org/$orgId/settings/$section", params: { orgId: org.id, section: "usage" } })
-      }
-    >
-      <span className="profile-menu__plan">{plan.name}</span>
-    </MenuItem>
-  );
 }
 
 /**
@@ -2829,7 +2788,6 @@ function WorkspaceMenuOptions({ onDone }: { onDone: () => void }) {
   const addAccount = (
     <MenuOverlayItem
       icon="plus"
-      description={t("shell.addAccountHint", { host: window.location.host })}
       onSelect={() => {
         onDone();
         void navigate({ to: "/login", search: { add: true } });
@@ -2844,7 +2802,7 @@ function WorkspaceMenuOptions({ onDone }: { onDone: () => void }) {
     <>
       <MenuOverlayGroup label={t("shell.workspaceMenuOf", { name: org.name })}>
         {can(org, "invite_people") && (
-          <MenuOverlayItem icon="plus" shortcut={next()} description={t("shell.inviteHint")} onSelect={inviteNow}>
+          <MenuOverlayItem icon="plus" shortcut={next()} onSelect={inviteNow}>
             {t("shell.invite")}
           </MenuOverlayItem>
         )}
@@ -2964,7 +2922,6 @@ function WorkspaceMenuOptions({ onDone }: { onDone: () => void }) {
             {groups.some((g) => g.desktop) && (
               <MenuOverlayItem
                 icon="plus"
-                description={t("shell.addWorkspaceHint")}
                 onSelect={() => {
                   onDone();
                   void thisMac.addWorkspace().catch(() => {});

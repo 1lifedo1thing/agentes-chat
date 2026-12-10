@@ -100,8 +100,8 @@ describe("a personal workspace's sidebar", () => {
       // A personal workspace of mine is me: my face (its initial here) and my name, never the workspace's.
       "WWalterVocê está aqui",
       "Novo workspace",
-      // Another account beside this one (ADR 0183).
-      `Adicionar outra contaO login de outra pessoa em ${window.location.host}, junto com o seu`,
+      // Another account beside this one (ADR 0183): one line, as every row of the menu.
+      "Adicionar outra conta",
       "Sair",
     ]);
     expect(menu.textContent).toContain("Seus workspaces");

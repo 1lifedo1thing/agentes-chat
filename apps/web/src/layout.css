@@ -3770,11 +3770,6 @@ html:not([data-pointer]) .profile-trigger:focus-visible {
 .profile-menu__line {
   margin: 0 4px 6px;
 }
-/* A plan near its limit: a long name gives way to its state. */
-.profile-menu__plan {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* #channel links in messages: the mention's chip, as a link; archived ones muted and struck through */
 .channel-ref {

@@ -2510,7 +2510,6 @@
       "moveSection": "Faites glisser pour déplacer la section {{name}} ou cliquez pour voir les options",
       "moveTool": "Faites glisser pour déplacer {{name}}"
     },
-    "inviteHint": "Par e-mail ou lien",
     "profileHint": "Nom, photo et @",
     "email": {
       "label": "E-mail",
@@ -2544,9 +2543,7 @@
     "createdOn": "Créé le {{date}}",
     "newWorkspace": "Nouvel espace de travail",
     "addWorkspace": "Ajouter un espace de travail",
-    "addWorkspaceHint": "Rejoindre un autre espace de travail, en créer un ou se connecter à un serveur par son adresse",
     "addAccount": "Ajouter un autre compte",
-    "addAccountHint": "La connexion d'une autre personne sur {{host}}, à côté de la vôtre",
     "yourServer": "Votre serveur",
     "serverHere": "L’agentes.chat de ce {{device}}",
     "serverStopped": "arrêté",
