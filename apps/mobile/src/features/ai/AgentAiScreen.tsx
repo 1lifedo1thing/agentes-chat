@@ -613,6 +613,7 @@ export function AgentAiScreen({
                     <GroupedRow
                       icon="laptop"
                       label={t("agentPage.work.brain.limit.ownFirst")}
+                      labelLines={0}
                       disabled={pending.account !== undefined}
                       onPress={() => void choose(null)}
                     />

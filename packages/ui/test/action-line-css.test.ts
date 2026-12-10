@@ -56,3 +56,8 @@ test("a dialog's foot never holds a button wider than the dialog: its words end 
   expect(rule(endGhost)).toContain("max-width: calc(100% + var(--ghost-plate))");
   expect(rule(".ac-dialog__foot-acts")).toContain("flex: none");
 });
+
+test("a way out among a note's words wraps with them, never past the note's edge", () => {
+  expect(rule(".ac-link--action")).toContain("white-space: nowrap");
+  expect(rule(".ac-setnote .ac-link--action")).toContain("white-space: normal");
+});

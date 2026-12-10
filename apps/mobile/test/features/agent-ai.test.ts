@@ -1628,7 +1628,8 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     expect(ai).toContain('label={t("usageCard.addAccount")}');
     expect(ai).toContain("...(view?.computer ? { machine: view.computer.machineId } : {}),");
     expect(ai).toContain("const ownFirst = allowed && alone && ownRow && chain.ownFirst;");
-    expect(ai).toContain('label={t("agentPage.work.brain.limit.ownFirst")}');
+    // Its words wrap: in German, French or Russian they are longer than a phone's row.
+    expect(ai).toMatch(/label=\{t\("agentPage\.work\.brain\.limit\.ownFirst"\)\}\s+labelLines=\{0\}/);
     // The chat's note at a plan's limit: Connect an AI for that agent, on its plan's page.
     expect(note).toContain(
       'if (fix === "addAccount") openConnectAi({ agentId, ...(plan ? { plan: planOfKind(plan) } : {}) });',
