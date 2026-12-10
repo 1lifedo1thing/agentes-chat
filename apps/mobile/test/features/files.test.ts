@@ -798,7 +798,8 @@ describe("a document's head", () => {
     const viewer = src("features/files/DocumentViewer.tsx");
     expect(viewer).toContain("<PushedHeader");
     expect(viewer).toContain('title={info?.name ?? ""}');
-    expect(viewer).toMatch(/subtitle=\{\s*info && detail\s*\? line\(info, \[dir\.nameOf\(detail\.createdBy\)/);
+    // What it is and who sent it, then who sees a private one (as the web viewer's byline).
+    expect(viewer).toContain('line(info, [dir.nameOf(detail.createdBy), whoSees(t, detail, dir.nameOf, meId) ?? ""])');
     expect(viewer).toContain("actions={bar}");
     // The system's share sheet says what it does; the ⋯ is the system's menu on iOS and the app's list on Android.
     expect(viewer).toContain('label: t("mobile.files.sendCopy")');
@@ -916,13 +917,8 @@ describe("a document's head", () => {
     expect(image).toContain(
       '[place, author, savedWhen(savedAt(detail)), who].filter(Boolean).map(keepWhole).join(" · ")',
     );
-  });
-
-  test("a private file's line ends on who sees it, in both viewers (the web viewer's byline)", () => {
-    const image = readFileSync(join(import.meta.dir, "../../src/features/files/ImageViewer.tsx"), "utf8");
+    // A private file's line ends on who sees it, as the web viewer's byline (the document viewer's: its head's test).
     expect(image).toContain('const who = (detail && whoSees(t, detail, dir.nameOf, meId)) ?? "";');
-    const doc = readFileSync(join(import.meta.dir, "../../src/features/files/DocumentViewer.tsx"), "utf8");
-    expect(doc).toContain('line(info, [dir.nameOf(detail.createdBy), whoSees(t, detail, dir.nameOf, meId) ?? ""])');
   });
 
   test("a chart opened whole: × alone on the bar, its title on a row of its own under it, never cut", () => {
