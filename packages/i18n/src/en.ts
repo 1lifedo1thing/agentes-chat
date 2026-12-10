@@ -763,7 +763,7 @@ export const en = {
       confirmYes: "Yes, sign the app in",
       confirmNo: "This wasn't me",
       done: "All set.",
-      doneLead: "You're signed in to the agentes app. You can close this tab.",
+      doneLead: "You're signed in to the agentes.chat app. You can close this tab.",
       /** Under "All set." once the browser hands the person back to the desktop app (and alone after a connector's sign-in). */
       back: "Going back to the app.",
       /** The button that opens the desktop app when the browser didn't, or the person dismissed its question. */
@@ -771,8 +771,8 @@ export const en = {
       expired: "This request expired.",
       expiredLead: "Go back to the app and choose {{provider}} again.",
       handover: "Signing in with your account from the other device…",
-      handoverFailed: "The code expired or was already used.",
-      handoverFailedLead: "Sign in with your email, or show a new code on the other device.",
+      handoverFailed: "This code no longer works.",
+      handoverFailedLead: "Sign in here, or show a new code on the other device.",
       /** The handover page gave up: `service` is GitHub, or `signInService` for a sign-in alone. */
       notFinished: "{{service}} didn't finish",
       signInService: "Sign-in",
