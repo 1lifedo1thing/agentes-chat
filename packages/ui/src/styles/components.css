@@ -2658,7 +2658,8 @@ html:not([data-pointer]) .ac-select__trigger:focus-visible,
   stroke-linejoin: round;
   transition: transform 0.15s ease;
 }
-.ac-select__trigger[aria-expanded="true"] .ac-select__chev {
+/* A date's calendar is no chevron: it stays as it is. */
+.ac-select__trigger[aria-expanded="true"]:not(.ac-date__trigger) .ac-select__chev {
   transform: rotate(180deg);
 }
 .ac-select--sm .ac-select__trigger,
@@ -3155,10 +3156,11 @@ html:not([data-pointer]) .ac-radio:focus-visible {
   background: var(--chosen-bg);
   box-shadow: var(--pressed);
 }
+/* The check sits on the first line's capitals (the card's room, then half its line), as an icon beside words does. */
 .ac-option[aria-pressed="true"]::after {
   content: "";
   position: absolute;
-  top: 10px;
+  top: calc(var(--space-3) + 11px - 9px - var(--cap-mid));
   right: 10px;
   width: 18px;
   height: 18px;
@@ -3167,6 +3169,11 @@ html:not([data-pointer]) .ac-radio:focus-visible {
     var(--ink)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8.5'/%3E%3C/svg%3E")
     center / 12px no-repeat;
+}
+@supports (top: 1lh) {
+  .ac-option[aria-pressed="true"]::after {
+    top: calc(var(--space-3) + 0.5lh - 9px - var(--cap-mid));
+  }
 }
 /* Nothing runs under the check: the title, and whatever sits on the right (a chip like "Em uso"). */
 .ac-option[aria-pressed="true"] .ac-option__title {
@@ -3189,11 +3196,13 @@ html:not([data-pointer]) .ac-option[data-state="checked"]:has(:focus-visible),
 html:not([data-pointer]) .ac-option[aria-pressed="true"]:focus-visible {
   box-shadow: var(--pressed), var(--field-ring);
 }
+/* A word longer than the card (an address, an account's id) breaks inside it instead of running out of the card. */
 .ac-option__text {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* A radio card's chip ("Em uso", "Em breve") rides on its title's first line, at the card's end: the description
    under them takes the card's whole width. Where the title's longest word and the chip can't share a line (a
@@ -3233,15 +3242,17 @@ html:not([data-pointer]) .ac-option[aria-pressed="true"]:focus-visible {
 .ac-option:is([data-disabled], :disabled, :has(> .ac-radio:disabled)) :is(.ac-option__title, .ac-option__desc) {
   opacity: 0.55;
 }
+/* One line sits in its 40's middle; a label that wraps keeps its box on its first line, as every leading mark. */
 .ac-pill {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
   min-height: var(--control-h-md);
   box-sizing: border-box;
-  padding: 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--control-r-md);
   font-size: 14px;
+  line-height: 24px;
   cursor: pointer;
   color: var(--ink);
   border: 0;
@@ -3259,6 +3270,12 @@ html:not([data-pointer]) .ac-option[aria-pressed="true"]:focus-visible {
 }
 .ac-pill .ac-check {
   margin: 0;
+  translate: 0 3px;
+}
+@supports (top: 1lh) {
+  .ac-pill .ac-check {
+    translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+  }
 }
 html:not([data-pointer]) .ac-pill:has(:focus-visible) {
   box-shadow: var(--focus-ring);
@@ -5290,8 +5307,10 @@ html:not([data-pointer]) .ac-receipt__check:focus-visible {
 .ac-date__placeholder {
   color: var(--faint);
 }
+/* Two actions too long for one line take one each, the clear still at the end: never cut at the box's edge. */
 .ac-date__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
@@ -12642,14 +12661,18 @@ html:not([data-pointer]) .ac-optrow[data-state="checked"]:focus-visible {
 .ac-optrow--lead[data-state="unchecked"]:hover .ac-optrow__lead {
   opacity: 0.8;
 }
+/* A word longer than the row (an address, an id) breaks inside it instead of running out of the row. */
 .ac-optrow__text {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
+/* A tag or chip that has no room beside the title goes under it, whole. */
 .ac-optrow__title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1) var(--space-2);
   font-size: 14px;
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -12908,14 +12931,16 @@ html:not([data-pointer]) .ac-effort:focus-visible .ac-effort__ramp {
   line-height: 20px;
   font-weight: 600;
 }
+/* Whole, over more lines if it must: the tiles of a row keep one height by the grid's row. */
 .ac-optlist--tiles .ac-optrow__desc {
   font-size: 12.5px;
   line-height: 18px;
   margin-top: 2px;
-  /* One line each, so the tiles keep one height. */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+/* The chosen tile's settings go under all of them, across the grid, never into a tile's cell. */
+.ac-optlist--tiles > .ac-optrow__more {
+  grid-column: 1 / -1;
+  order: 1;
 }
 @media (max-width: 440px) {
   .ac-optlist--tiles {
@@ -12946,15 +12971,17 @@ html:not([data-pointer]) .ac-effort:focus-visible .ac-effort__ramp {
   margin-top: auto;
   max-width: 100%;
 }
-/* Rows: where the choice runs, quiet, at the row's end. */
+/* Rows: where the choice runs, quiet, at the row's end; long, it wraps in up to 40% of the row, so the description
+   keeps the rest. */
 .ac-optrow__side {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 40%;
   font-size: 13px;
   color: var(--muted);
-  white-space: nowrap;
+  text-align: end;
 }
 @media (max-width: 640px) {
   .ac-optrow__side {
@@ -13004,10 +13031,6 @@ html:not([data-pointer]) .ac-optrow--link:has(.ac-optrow__hit:focus-visible) {
     inset 0 0 0 1px var(--line2),
     var(--field-ring);
 }
-.ac-optrow--link .ac-optrow__title {
-  flex-wrap: wrap;
-  row-gap: 4px;
-}
 .ac-optrow--link .ac-optrow__desc :is(a, button) {
   position: relative;
   z-index: var(--z-raised);
@@ -13040,10 +13063,6 @@ html:not([data-pointer]) .ac-optrow--link:has(.ac-optrow__hit:focus-visible) {
 /* A row's quiet end words stay on a phone too: they are part of the choice ("Um login por agente"). */
 .ac-optrow__side--link {
   display: inline-flex;
-  flex: 0 1 auto;
-  max-width: 40%;
-  white-space: normal;
-  text-align: end;
 }
 @media (prefers-reduced-motion: reduce) {
   .ac-optrow--link:hover .ac-optrow__go {
