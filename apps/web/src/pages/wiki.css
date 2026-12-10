@@ -1371,18 +1371,20 @@ html:not([data-pointer]) .wiki-history__item:focus-visible {
   margin-top: 6px;
   overflow-y: auto;
 }
+/* A menu's row: a long name wraps under its first line, its icon staying on that line. */
 .wiki-folders-pop__row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   min-height: var(--menu-item-h);
-  padding: 0 10px;
+  padding: calc((var(--menu-item-h) - 20px) / 2) 10px;
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
   color: var(--ink2);
   font: inherit;
   font-size: 14px;
+  line-height: 20px;
   text-align: left;
   cursor: pointer;
 }

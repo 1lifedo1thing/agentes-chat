@@ -1345,7 +1345,9 @@ html:not([data-pointer]) .code-repopop__row:focus-visible {
   white-space: nowrap;
 }
 .code-repopop__where {
+  flex: none;
   margin-left: auto;
+  white-space: nowrap;
   color: var(--faint);
   font-size: 12px;
   font-weight: 500;

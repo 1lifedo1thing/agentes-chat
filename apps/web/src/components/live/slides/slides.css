@@ -1059,6 +1059,11 @@ html:not([data-pointer]) .sl-drivepick__item:focus-visible {
 .sl-chartdlg__table td {
   padding: 0;
 }
+/* A column keeps room for a few words: more columns than the window holds scroll sideways, none squeezed out of
+   sight. */
+.sl-chartdlg__cell {
+  min-width: 64px;
+}
 .sl-chartdlg__series {
   display: flex;
   align-items: center;
