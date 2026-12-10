@@ -49,6 +49,7 @@ import { workContinuable, workIsOver } from "@agenteschat/client/lib/long-work";
 import { brainUnavailableOf, messageToolOff } from "@agenteschat/client/lib/machine-outages";
 import { isMediaAfterReply, messageMediaOf } from "@agenteschat/client/lib/media";
 import { memberRoleColor } from "@agenteschat/client/lib/member-groups";
+import { isServerLine } from "@agenteschat/client/lib/message-body";
 import { missionSetupOf } from "@agenteschat/client/lib/missions";
 import { noAiCardOf } from "@agenteschat/client/lib/no-ai";
 import { isTalkerReply, routineReportText, talkerWaited } from "@agenteschat/client/lib/notices";
@@ -130,6 +131,7 @@ import { consultationHref, routineHref } from "../links/logic";
 import { MessageAbout, ResolvedLine } from "../live-files/talk/AboutLine";
 import { surfaceTagText } from "../me/surface";
 import { DecisionCard, MissionCard, PlanCard, ReviewCard, SetupFailedCard } from "../missions/cards";
+import { NoInternetFoot } from "../outages/NoInternet";
 import { AwayPill, BrainWait } from "../outages/WaitCard";
 import { SettingsProposals } from "../right-hand/SettingsCard";
 import { ReplyChips, TeamCard } from "../right-hand/TeamCard";
@@ -919,6 +921,12 @@ function RowBody({
           {agent.role}
         </Text>
       ) : null}
+      {/* Written by us, not the agent's AI (which may be the very thing that can't be reached). */}
+      {isAgent && isServerLine(meta) && !compact ? (
+        <Text variant="footnote" tone="faint" numberOfLines={1} accessibilityHint={t("chat.automaticTip")}>
+          {t("chat.automatic")}
+        </Text>
+      ) : null}
       {inBubble || compact ? null : (
         <Text
           variant="footnote"
@@ -981,6 +989,12 @@ function RowBody({
     <DeviceWait message={m} fallback={messageWords} />
   ) : brainWait ? (
     <BrainWait message={m} fallback={messageWords} />
+  ) : isAgent && meta?.bodyCode === "no_internet" && body ? (
+    // No internet: its words, then the way out or the card it ended as (`NoInternetFoot`).
+    <View>
+      {saying(body)}
+      <NoInternetFoot message={m} />
+    </View>
   ) : choiceReply ? (
     choiceReply
   ) : body ? (
