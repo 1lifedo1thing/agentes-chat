@@ -51,8 +51,8 @@ function picturesAnswered(): boolean {
   }
 }
 
-/** Past this the walk goes on without the picture's answer. */
-const SHOT_MAX_MS = 120000;
+/** Past this the walk goes on without the picture's answer: one took four minutes on a Simulator just booted. */
+const SHOT_MAX_MS = 300000;
 
 /** Calls `done` once the script has written `line` back (`Documents/preview-shot.txt`) or `SHOT_MAX_MS` have passed. */
 function whenShot(line: string, done: () => void): () => void {

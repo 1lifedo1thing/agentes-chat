@@ -391,6 +391,16 @@ jobs:
             xcrun simctl boot "$udid" || true
             xcrun simctl bootstatus "$udid" -b > /dev/null
             xcrun simctl install "$udid" "$APP"
+            # Just booted, a picture took four minutes and the first tour lost its steps: wait (up to ten minutes)
+            # until one comes in a few seconds.
+            warm=$((SECONDS + 600))
+            while [ "$SECONDS" -lt "$warm" ]; do
+              took=$SECONDS
+              xcrun simctl io "$udid" screenshot "$RUNNER_TEMP/warm.png" > /dev/null 2>&1 || true
+              [ $((SECONDS - took)) -le 5 ] && break
+              sleep 10
+            done
+            rm -f "$RUNNER_TEMP/warm.png"
             for look in light dark; do
               xcrun simctl ui "$udid" appearance "$look"
               for tour in $TOURS; do
