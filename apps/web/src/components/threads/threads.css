@@ -1069,8 +1069,8 @@ html:not([data-pointer]) .thread-line:focus-visible {
 .thread-panel__chat[hidden] {
   display: none;
 }
-/* On its list's edge: its faces and its title start where the messages' faces do, 24 in (12 on a phone, where no back
-   glyph leads them). */
+/* A side panel's header (a thread's, a task's, Auditoria's) on its body's edge: what leads it starts where the
+   messages' faces or the page's words do, 24 in (12 on a phone, where no back glyph leads it). */
 .thread-head--panel {
   padding-left: var(--space-6);
 }
