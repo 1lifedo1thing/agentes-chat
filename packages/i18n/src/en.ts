@@ -4994,7 +4994,7 @@ export const en = {
     },
     never: {
       title: "Never ask",
-      text: "Never asks, merge, deploy, payments and routines included.",
+      text: "Never asks, merge, deploy and payments included. One exception: in a run started by a routine's webhook or an integration app, it doesn't run commands on the computer or change connected apps beyond the routine's own actions, unless the webhook comes from one of your own systems.",
       when: "Never",
     },
     /** The quiet link on a waiting approval that opens its agent's three choices in place. */
@@ -8786,7 +8786,7 @@ export const en = {
       role: {
         name: "Role",
         title: "What role will it have?",
-        lead: "Pick a starting point: we fill in the rest.",
+        lead: "Pick a starting point. We fill in the rest.",
       },
       identity: {
         name: "Identity",
@@ -13795,8 +13795,7 @@ export const en = {
       closeDirty_other: "{{count}} open files have changes you didn't save. They're lost when it closes.",
       failed: "The worktree couldn't be prepared.",
       retry: "Try again",
-      githubAccess:
-        "This workspace has no access to this repository. Connect where it lives (GitHub, GitLab or Bitbucket) in Settings\u00a0›\u00a0Connectors, or start a session on a project on the computer (just a name).",
+      githubAccess: "This workspace has no access to this repository. Connect it in Settings\u00a0›\u00a0Connectors.",
     },
     leave: {
       /** Asked before leaving the session's page while open files have changes not saved. */
@@ -22139,6 +22138,8 @@ export const en = {
         /** Calls the Tool Gateway refused (`data.refusal`): the agent lacks access, the kind of work, a key, a repository. */
         noAccess: "The agent doesn't have access to this",
         policy: "Not allowed in this kind of work",
+        /** A write or code in a run a webhook's call or an app's message started, at "Nunca perguntar". */
+        outsideFed: "Started by a webhook or an app's message, so it can't do this",
         credential: "It sends what looks like a key",
         repo: "That repository isn't on the agent's list",
       },

@@ -4778,7 +4778,7 @@ export const ptBR = {
     },
     never: {
       title: "Nunca perguntar",
-      text: "Não pergunta nada, nem em merge, deploy, pagamentos e rotinas.",
+      text: "Não pergunta nada, nem em merge, deploy e pagamentos. Exceção: numa execução iniciada pelo webhook de uma rotina ou por um app integrado, não roda comandos no computador nem muda apps conectados além das ações da rotina, a menos que o webhook venha de um sistema nosso.",
       when: "Nunca",
     },
     /** The quiet link on a waiting approval that opens its agent's three choices in place. */
@@ -8559,7 +8559,7 @@ export const ptBR = {
       role: {
         name: "Função",
         title: "Qual vai ser a função?",
-        lead: "Escolha um ponto de partida: o resto a gente preenche.",
+        lead: "Escolha um ponto de partida. O resto a gente preenche.",
       },
       identity: {
         name: "Identidade",
@@ -13640,7 +13640,7 @@ export const ptBR = {
       failed: "Não deu para preparar a worktree.",
       retry: "Tentar de novo",
       githubAccess:
-        "Este workspace não tem acesso a esse repositório. Conecte onde ele fica (GitHub, GitLab ou Bitbucket) em Configurações\u00a0›\u00a0Conectores, ou comece uma sessão num projeto no computador (só um nome).",
+        "Este workspace não tem acesso a esse repositório. Conecte-o em Configurações\u00a0›\u00a0Conectores.",
     },
     leave: {
       /** Asked before leaving the session's page while open files have changes not saved. */
@@ -21742,6 +21742,8 @@ export const ptBR = {
         rules: "Fora do que agentes podem fazer sozinhos",
         noAccess: "O agente não tem acesso a isso",
         policy: "Não é permitido neste tipo de trabalho",
+        /** A write or code in a run a webhook's call or an app's message started, at "Nunca perguntar". */
+        outsideFed: "Iniciado por um webhook ou pela mensagem de um app, então não pode fazer isso",
         credential: "Envia o que parece uma chave",
         repo: "Esse repositório não está na lista do agente",
       },

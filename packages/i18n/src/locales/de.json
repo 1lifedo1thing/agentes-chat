@@ -4416,7 +4416,7 @@
     },
     "never": {
       "title": "Nie fragen",
-      "text": "Fragt nie, auch nicht bei Merge, Deploy, Zahlungen und Routinen.",
+      "text": "Fragt nie, auch nicht bei Merge, Deploy und Zahlungen. Ausnahme: In einem Lauf, den der Webhook einer Routine oder eine verbundene App gestartet hat, führt er keine Befehle auf dem Computer aus und ändert verbundene Apps nur mit den eigenen Aktionen der Routine, außer der Webhook kommt von einem eurer Systeme.",
       "when": "Nie"
     },
     "change": "Ändern, wann gefragt wird",
@@ -7894,7 +7894,7 @@
       "role": {
         "name": "Rolle",
         "title": "Welche Rolle bekommt er?",
-        "lead": "Wähle einen Ausgangspunkt: Den Rest füllen wir aus."
+        "lead": "Wähle einen Ausgangspunkt. Den Rest füllen wir aus."
       },
       "identity": {
         "name": "Identität",
@@ -12825,7 +12825,7 @@
       "closeDirty_other": "{{count}} geöffnete Dateien haben Änderungen, die du nicht gespeichert hast. Sie gehen beim Schließen verloren.",
       "failed": "Der Worktree konnte nicht vorbereitet werden.",
       "retry": "Erneut versuchen",
-      "githubAccess": "Dieser Workspace hat keinen Zugriff auf dieses Repository. Verbinde den Ort, an dem es liegt (GitHub, GitLab oder Bitbucket), unter Einstellungen › Konnektoren oder starte eine Sitzung in einem Projekt auf dem Computer (nur ein Name)."
+      "githubAccess": "Dieser Workspace hat keinen Zugriff auf dieses Repository. Verbinde es unter Einstellungen › Konnektoren."
     },
     "leave": {
       "title": "Ohne Speichern verlassen?",
@@ -20738,6 +20738,7 @@
         "rules": "Außerhalb dessen, was Agenten selbstständig tun dürfen",
         "noAccess": "Der Agent hat keinen Zugriff darauf",
         "policy": "Bei dieser Art Arbeit nicht erlaubt",
+        "outsideFed": "Von einem Webhook oder der Nachricht einer App gestartet, daher nicht erlaubt",
         "credential": "Es sendet etwas, das wie ein Schlüssel aussieht",
         "repo": "Dieses Repository steht nicht auf der Liste des Agenten"
       },

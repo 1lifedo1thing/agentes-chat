@@ -4733,7 +4733,7 @@
     },
     "never": {
       "title": "Nigdy nie pytaj",
-      "text": "Nigdy nie pyta, także przy merge, deploy, płatnościach i rutynach.",
+      "text": "Nigdy nie pyta, także przy merge, deploy i płatnościach. Wyjątek: w uruchomieniu rozpoczętym przez webhook rutyny lub zintegrowaną aplikację nie uruchamia poleceń na komputerze i nie zmienia podłączonych aplikacji poza działaniami rutyny, chyba że webhook pochodzi z naszego systemu.",
       "when": "Nigdy"
     },
     "change": "Zmień, kiedy pyta",
@@ -8467,7 +8467,7 @@
       "role": {
         "name": "Rola",
         "title": "Jaką będzie mieć rolę?",
-        "lead": "Wybierz punkt wyjścia: resztę uzupełnimy."
+        "lead": "Wybierz punkt wyjścia. Resztę uzupełnimy."
       },
       "identity": {
         "name": "Tożsamość",
@@ -13748,7 +13748,7 @@
       "closeDirty_other": "{{count}} otwartego pliku ma niezapisane zmiany. Po zamknięciu przepadną.",
       "failed": "Nie udało się przygotować worktree.",
       "retry": "Spróbuj ponownie",
-      "githubAccess": "Ten workspace nie ma dostępu do tego repozytorium. Połącz miejsce, w którym się znajduje (GitHub, GitLab lub Bitbucket), w Ustawieniach › Konektory albo zacznij sesję w projekcie na komputerze (sama nazwa)."
+      "githubAccess": "Ten workspace nie ma dostępu do tego repozytorium. Połącz je w Ustawieniach › Konektory."
     },
     "leave": {
       "title": "Wyjść bez zapisywania?",
@@ -22049,6 +22049,7 @@
         "rules": "Poza tym, co agenci mogą robić samodzielnie",
         "noAccess": "Agent nie ma do tego dostępu",
         "policy": "Niedozwolone przy takiej pracy",
+        "outsideFed": "Uruchomione przez webhook lub wiadomość z aplikacji, więc nie może tego zrobić",
         "credential": "Wysyła coś, co wygląda na klucz",
         "repo": "Tego repozytorium nie ma na liście agenta"
       },

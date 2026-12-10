@@ -4415,7 +4415,7 @@
     },
     "never": {
       "title": "Nooit vragen",
-      "text": "Vraagt nooit, ook niet bij merge, deploy, betalingen en routines.",
+      "text": "Vraagt nooit, ook niet bij merge, deploy en betalingen. Uitzondering: in een run die de webhook van een routine of een gekoppelde app startte, voert hij geen opdrachten uit op de computer en verandert hij gekoppelde apps alleen met de eigen acties van de routine, tenzij de webhook van een eigen systeem komt.",
       "when": "Nooit"
     },
     "change": "Wijzigen wanneer hij vraagt",
@@ -7929,7 +7929,7 @@
       "role": {
         "name": "Rol",
         "title": "Welke rol krijgt hij?",
-        "lead": "Kies een startpunt: wij vullen de rest in."
+        "lead": "Kies een startpunt. Wij vullen de rest in."
       },
       "identity": {
         "name": "Identiteit",
@@ -12893,7 +12893,7 @@
       "closeDirty_other": "{{count}} geopende bestanden hebben wijzigingen die je niet hebt opgeslagen. Die gaan verloren bij het sluiten.",
       "failed": "De worktree kon niet worden voorbereid.",
       "retry": "Opnieuw proberen",
-      "githubAccess": "Deze workspace heeft geen toegang tot deze repository. Verbind de plek waar die staat (GitHub, GitLab of Bitbucket) in Instellingen › Connectoren, of start een sessie in een project op de computer (alleen een naam)."
+      "githubAccess": "Deze workspace heeft geen toegang tot deze repository. Verbind hem in Instellingen › Connectoren."
     },
     "leave": {
       "title": "Weggaan zonder op te slaan?",
@@ -20809,6 +20809,7 @@
         "rules": "Buiten wat agents zelf mogen doen",
         "noAccess": "De agent heeft hier geen toegang toe",
         "policy": "Niet toegestaan bij dit soort werk",
+        "outsideFed": "Gestart door een webhook of het bericht van een app, dus dit mag niet",
         "credential": "Het verstuurt iets wat op een sleutel lijkt",
         "repo": "Die repository staat niet op de lijst van de agent"
       },
