@@ -787,7 +787,13 @@ export async function usesOnlyLent(db: Executor, orgId: string): Promise<boolean
 /** The computers `orgId` is lent "only" (`usesOnlyLent`), the newest pick first. */
 const onlyLenders = (db: Executor, orgId: string) =>
   db
-    .select({ id: machines.id, name: machines.name, stalledAt: machines.egressStalledAt })
+    .select({
+      id: machines.id,
+      name: machines.name,
+      stalledAt: machines.egressStalledAt,
+      paused: machines.paused,
+      pausedUntil: machines.pausedUntil,
+    })
     .from(machines)
     .where(
       and(
@@ -802,8 +808,9 @@ const onlyLenders = (db: Executor, orgId: string) =>
     .orderBy(desc(sql`coalesce(${machines.egressShareAt}, ${machines.createdAt})`));
 
 /**
- * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such carries: offline, or
- * online with its lent connections failing (`stalled`, `egress_stalled_at`). They have no internet now. Null otherwise.
+ * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such carries: offline or paused
+ * (a paused one lends nothing, the server passes it over, as the apps say in `machineViews`), or online with its lent
+ * connections failing (`stalled`, `egress_stalled_at`). They have no internet now. Null otherwise.
  */
 export async function lentOnlyOffline(
   deps: { db: Executor; machines?: { status(machineId: string): Promise<{ online: boolean } | null> } },
@@ -813,8 +820,9 @@ export async function lentOnlyOffline(
   const [first] = rows;
   if (!first || !deps.machines) return null;
   const online = await Promise.all(rows.map((r) => deps.machines?.status(r.id).catch(() => null)));
-  if (rows.some((r, i) => online[i]?.online && !r.stalledAt)) return null;
-  const stalled = rows.find((_r, i) => online[i]?.online);
+  const up = rows.map((r, i) => online[i]?.online === true && !machinePause(r));
+  if (rows.some((r, i) => up[i] && !r.stalledAt)) return null;
+  const stalled = rows.find((_r, i) => up[i]);
   const shown = stalled ?? first;
   return { machineId: shown.id, name: shown.name, stalled: stalled !== undefined };
 }
