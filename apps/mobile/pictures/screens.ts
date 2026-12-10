@@ -2,6 +2,7 @@ import { ADA_ID, ADMIN_ROLE_ID, ATLAS_ID, ENG_ID, GENERAL_ID } from "../../web/t
 import {
   AUDIT_ID,
   BOARD_ID,
+  BROWSER_PROFILE_ID,
   CONSULTATION_ID,
   DESIGN_ID,
   DM_ADA_ID,
@@ -22,6 +23,7 @@ import {
   NOT_FOUND_PATH,
   OFFER_THREADS,
   PHONE_ID,
+  PLUGIN_INSTALL_ID,
   QUESTION_ID,
   REPORTS_FOLDER_ID,
   RUNNING_TASK_ID,
@@ -335,6 +337,14 @@ const WORK: Shot[] = [
   W("Settings", "Rename connection", "GitHub", main("connectors/rename.tsx"), "/connectors/rename?id=conn-gh"),
   W("Settings", "Service", "Connected", main("connectors/service/[id].tsx"), "/connectors/service/github"),
   W("Settings", "Service", "Not connected", main("connectors/service/[id].tsx"), "/connectors/service/linear"),
+  W("Settings", "Plugin", "Telegram", main("connectors/plugin/[id].tsx"), "/connectors/plugin/telegram"),
+  W(
+    "Settings",
+    "Installed plugin",
+    "Ada's Telegram",
+    main("connectors/installed/[id].tsx"),
+    `/connectors/installed/${PLUGIN_INSTALL_ID}`,
+  ),
   W("Settings", "Vault", "Three items", main("settings/vault.tsx"), "/settings/vault"),
   W("Settings", "Vault item", "Login", main("settings/vault-item.tsx"), `/settings/vault-item?id=${VAULT_ITEM_ID}`),
   W(
@@ -418,6 +428,13 @@ const WORK: Shot[] = [
     "Studio Mac",
     main("settings/computers/proxy.tsx"),
     `/settings/computers/proxy?machineId=${MACHINE_ID}`,
+  ),
+  W(
+    "Settings",
+    "Browser profile",
+    "Walter logging in",
+    main("browser-profile/[profileId].tsx"),
+    `/browser-profile/${BROWSER_PROFILE_ID}`,
   ),
   W(
     "Settings",
@@ -1135,10 +1152,6 @@ export const NOT_PICTURED: Record<string, string> = {
     "streams over the computer's socket, which the made-up workspace does not serve",
   "(app)/(main,sheet)/images.tsx":
     "a picture file: the web fake makes no file with an image's bytes, and the viewer draws them natively from the server",
-  "(app)/(main,sheet)/browser-profile/[profileId].tsx":
-    "a shared browser profile's live view: the web fake has no browser profiles, and the view streams over a socket it does not serve",
-  "(app)/(main,sheet)/connectors/plugin/[id].tsx": "the web fake has no plugin store (`plugins`) yet",
-  "(app)/(main,sheet)/connectors/installed/[id].tsx": "the web fake has no plugin store (`plugins`) yet",
   "(app)/(main,sheet)/slide-text/[id].tsx": "edits a text box tapped on a slide, which the pictures cannot tap",
   "(app)/(main,sheet)/team-adjust.tsx":
     "adjusts a team the right hand proposed in its card, which the pictures cannot tap",

@@ -3,11 +3,14 @@ import {
   type ApiClient,
   ApiError,
   type Approval,
+  type BrowserProfile,
   type CodeSession,
   type DriveFolder,
   type EndedTask,
   type MachineOutages,
   type ManagedTask,
+  type PluginInstall,
+  type PluginRecipe,
   type VaultItem,
   type VaultItemDetail,
   type VaultOverview,
@@ -296,6 +299,8 @@ export const SESSION_ID = "session-refresh";
 /** A folder of the Studio Mac's that Ada may use. */
 export const SHOP_FOLDER = "/Users/walter/code/shop";
 export const VAULT_ITEM_ID = "vault-login";
+export const PLUGIN_INSTALL_ID = "plugin-telegram-ada";
+export const BROWSER_PROFILE_ID = "profile-shop";
 export const VAULT_CONNECTION_ID = "vault-1password";
 export const ISSUE_NUMBER = 128;
 export const WIKI_SLUG = "onboarding";
@@ -774,6 +779,20 @@ function workApi(api: ApiClient, phone = true) {
     };
   code(api);
   api.vault = vault();
+  plugins(api);
+  api.browserProfiles = {
+    list: async (): Promise<BrowserProfile[]> => [
+      {
+        id: BROWSER_PROFILE_ID,
+        machineId: MACHINE_ID,
+        name: "Shop admin",
+        createdAt: ago(60 * 24 * 3),
+        agentIds: [ADA_ID],
+        holder: { type: "person", userId: "u-walter", since: ago(2) },
+        lastUsedAt: ago(2),
+      },
+    ],
+  } as unknown as NonNullable<ApiClient["browserProfiles"]>;
   const boards = fakeDashboardsOf.get(api);
   boards?.addBoard({
     id: BOARD_ID,
@@ -871,6 +890,43 @@ function code(api: ApiClient) {
   });
   api.code.terminals = async () => codeTerminals();
   api.code.start = async () => ({ agents: [{ agentId: ADA_ID, repos: ["acme/shop", "acme/app"], any: true }] });
+}
+
+/** The connector store's Telegram plugin (the server's recipe, its public fields), on Ada since yesterday. */
+function plugins(api: ApiClient) {
+  const telegram: PluginRecipe = {
+    id: "telegram",
+    category: "messaging",
+    brand: "telegram",
+    brandColor: "#26A5E4",
+    program: null,
+    steps: ["token", "check"],
+    fields: [{ id: "token", kind: "secret" }],
+    notice: null,
+    keyOnServer: false,
+  };
+  const install: PluginInstall = {
+    id: PLUGIN_INSTALL_ID,
+    plugin: "telegram",
+    agentId: ADA_ID,
+    status: "ready",
+    step: null,
+    account: "Acme support",
+    error: null,
+    version: null,
+    machine: { id: MACHINE_ID, name: "Studio Mac" },
+    detail: {},
+    installedByUserId: "u-walter",
+    readyAt: ago(60 * 24),
+    checkedAt: ago(30),
+    createdAt: ago(60 * 25),
+    updatedAt: ago(30),
+  };
+  api.plugins = {
+    catalog: async () => ({ plugins: [telegram], xCallbackUrl: "" }),
+    list: async () => [install],
+    get: async () => install,
+  } as unknown as NonNullable<ApiClient["plugins"]>;
 }
 
 /**
