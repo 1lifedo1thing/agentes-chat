@@ -4542,6 +4542,10 @@ html:not([data-pointer]) .ac-back:focus-visible {
   gap: 4px;
   padding: var(--details-pad) var(--details-pad) 0;
 }
+/* Plated buttons on the bar reach past its 28px line: the title under it keeps clear of their plates. */
+.ac-details__head:has(> .ac-details__bar .ac-details__actions > .ac-btn:not(.ac-btn--ghost)) {
+  gap: var(--space-3);
+}
 /*
  * The bar: the words (the title, or the eyebrow over it) and the head's buttons in an action line (`.ac-details__lead`),
  * then the close and the ⋯ beside it (`.ac-details__close`). Buttons that don't fit beside the words go under them,
