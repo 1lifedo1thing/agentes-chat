@@ -179,6 +179,7 @@ function ReturnsPopover({
               )}
               {r.canCancel && (
                 <CloseButton
+                  className="pins-pop__close"
                   label={t("followUps.cancelOf", {
                     name: g.name,
                     context: g.context,

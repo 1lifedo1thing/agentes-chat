@@ -362,7 +362,7 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
     {
       name: FOLLOW_UP_TOOL,
       description:
-        'Come back to this conversation by yourself later: at that time you are woken here with your note and the conversation, to do the work and tell the people (check a CI run or a deploy again, send the numbers once a job ends). Use it instead of promising to come back, or of waiting in your turn. Working for another agent that asked on a person\'s behalf, you come back where that person asked. `minutes` from now, or `at` (ISO 8601 with its offset), at most 24 hours ahead. `note`: what to do then, for yourself. `about`: a few words in the people\'s language for the line they see ("ver o CI", "check the deploy"). Then tell them in a line when you\'ll be back.',
+        'Come back to this conversation by yourself later: at that time you are woken here with your note and the conversation, to do the work and tell the people (check a CI run or a deploy again, send the numbers once a job ends). Use it instead of promising to come back. `minutes` from now, or `at` (ISO 8601 with its offset), at most 24 hours ahead. `note`: what to do then, for yourself. `about`: a few words in the people\'s language for the line they see ("ver o CI", "check the deploy"). Then tell them in a line when you\'ll be back.',
       scope: "",
       inputSchema: {
         type: "object",
@@ -460,7 +460,7 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
     {
       name: CANCEL_FOLLOW_UP_TOOL,
       description:
-        'Cancel your follow-ups still waiting in this conversation: the one `id` names (from follow_up), or all of them. An `id` from "# Your returns still to come" cancels that one wherever it waits. When the person says there is no need, or it\'s done already.',
+        'Cancel your follow-ups still waiting: the one `id` names (from follow_up or "# Your returns still to come"), or all of them here. When the person says there is no need, or it\'s done already.',
       scope: "",
       inputSchema: {
         type: "object",

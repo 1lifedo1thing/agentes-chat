@@ -139,6 +139,7 @@ function PinsPopover({
               </button>
               {mayUnpin && (
                 <CloseButton
+                  className="pins-pop__close"
                   label={t("channel.pins.unpin", { name })}
                   title={t("contextMenu.unpin")}
                   onClick={() => pin.mutate({ channelId, messageId: p.messageId, pinned: false })}

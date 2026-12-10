@@ -183,12 +183,12 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
   padding-right: 8px;
   border-radius: var(--radius-item);
 }
-.pins-pop__item > .ac-close {
+.pins-pop__close {
   flex: none;
   margin-top: var(--space-2);
 }
 /* A row with no × keeps its room beside one that has it: every time ends on one edge. */
-.thread-pop__list:has(> .pins-pop__item > .ac-close) > .pins-pop__item:not(:has(> .ac-close))::after {
+.thread-pop__list:has(> .pins-pop__item > .pins-pop__close) > .pins-pop__item:not(:has(> .pins-pop__close))::after {
   content: "";
   flex: none;
   width: var(--control-h-sm);

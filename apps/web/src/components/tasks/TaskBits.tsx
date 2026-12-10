@@ -171,8 +171,8 @@ function WaitState({ task, line = false }: { task: ManagedTask; line?: boolean }
       </span>
     );
   return (
-    <button
-      type="button"
+    <Button
+      variant="bare"
       className="tm-state tm-state--lead ac-iconline"
       data-wait={yours || undefined}
       title={
@@ -185,7 +185,7 @@ function WaitState({ task, line = false }: { task: ManagedTask; line?: boolean }
       onClick={() => follow(task, lead)}
     >
       {inner}
-    </button>
+    </Button>
   );
 }
 
