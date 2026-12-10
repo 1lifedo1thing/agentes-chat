@@ -146,7 +146,7 @@ describe("my message's clock from the moment it is sent", () => {
 describe("a conversation with a pinned message", () => {
   test("no header fade over the first messages: the list starts below the pinned bar, whose hairline is the edge", () => {
     const screen = chatScreenSource();
-    const fade = screen.indexOf("styles.topFade, { height: headerHeight + 28 }");
+    const fade = screen.indexOf('<EdgeBlur edge="top"');
     expect(fade).toBeGreaterThan(0);
     // Inside the keyboard's gesture area (`DockGestureArea`), only without a pinned bar or card.
     expect(screen.lastIndexOf("<DockGestureArea", fade)).toBeGreaterThan(0);

@@ -113,8 +113,8 @@ describe("the message field is the system's Liquid Glass on iOS 26 and later", (
       "<Animated.View style={[styles.inputBox, veil.style]}>",
       "style={[styles.media, { backgroundColor: quietFill(colors, glass) }, veil.style]}",
       "shown={veil.shown}",
-      "style={[styles.send, { backgroundColor: colors.ink }, pressStyle, veilStyle]}",
-      "style={[styles.send, { backgroundColor: colors.ink }, veilStyle]}",
+      "style={[styles.send, { backgroundColor: fill }, pressStyle, veilStyle]}",
+      "style={[styles.send, { backgroundColor: fill }, veilStyle]}",
     ])
       expect(composer).toContain(part);
     expect(composer).not.toContain("styles.veiled");

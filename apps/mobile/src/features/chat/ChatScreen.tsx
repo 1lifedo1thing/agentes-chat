@@ -3,7 +3,6 @@ import { workIsOver } from "@agenteschat/client/lib/long-work";
 import { pinsIn } from "@agenteschat/client/lib/pins";
 import { CodeConversation } from "@agenteschat/client/lib/work-context";
 import type { LegendListRef } from "@legendapp/list/react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { HeaderHeightContext } from "expo-router/react-navigation";
 import {
   type ComponentRef,
@@ -25,6 +24,7 @@ import { holdOpenConversation } from "@/lib/push";
 import { usePush } from "@/providers/push";
 import { useToast } from "@/ui";
 import { createComposerFloat } from "@/ui/Composer";
+import { EdgeBlur } from "@/ui/EdgeBlur";
 import { usePane } from "@/ui/pane";
 import { ToastAnchorInView } from "@/ui/Toast";
 import { AgentSetupIntro } from "../agents/setup/SetupCard";
@@ -70,7 +70,6 @@ import { useKeepPlace } from "./screen/useKeepPlace";
 import { HereReturns, type WorkLine } from "./screen/work-line";
 import { createSelecting } from "./selecting";
 import { ThreadLanding, useMarkThreadOpen } from "./thread-open";
-import { withOpacity } from "./turn";
 
 /** How far from its end a list that follows it may rest (rounding) before it is taken there. */
 const END_SLACK = 2;
@@ -104,6 +103,11 @@ const LIST_UP_FRAME_MS = 50;
  * tall as the bar, under its clear header. iOS's bar stays clear, the conversation fading under it.
  */
 const OPAQUE_BAR = Platform.OS === "android";
+/**
+ * How far under the floating header the conversation's soft edge reaches (`EdgeBlur`): past the bar's glass, so a
+ * message comes out of the blur clear before it reaches the first line read under the bar.
+ */
+const TOP_EDGE_REACH = 44;
 const ANDROID = Platform.OS === "android";
 
 /** The window's size: what an iPhone's pushed conversation fills, its bar clear over it. */
@@ -626,9 +630,10 @@ function Chat({
   // header there to measure: read without `useHeaderHeight`, which throws where there is none).
   const barHeight = useContext(HeaderHeightContext) ?? 0;
   const headerHeight = peeking ? 0 : barHeight;
-  // iOS: how far down the fade under the header stays solid: through the status bar and the bar (a message scrolled up
-  // showed through the bar's pill and between its buttons), fading out in the 28 points under it.
-  const topFadeSolid = headerHeight > 0 ? Math.min(1, headerHeight / (headerHeight + 28)) : 0;
+  // iOS: the soft edge under the header (`EdgeBlur`), down to `TOP_EDGE_REACH` under it; its wash stays strong behind
+  // the status bar, so a message passing there never reads between the clock and the indicators.
+  const topBand = headerHeight + TOP_EDGE_REACH;
+  const topHold = headerHeight > 0 ? insets.top / topBand : 0;
   // Android: the bar's own band, exactly its height, the same over a background, a pinned card or the conversation.
   const barBand = OPAQUE_BAR ? (
     <View pointerEvents="none" style={[styles.topFade, { height: headerHeight, backgroundColor: c.chrome }]} />
@@ -956,30 +961,29 @@ function Chat({
               </DockRoom>
             ) : null}
             {!hasPin ? (
-              // The conversation fades under the floating header, as it does under the box. Not under a pinned bar
-              // or card: the list already starts below them, and a header-tall fade there was a dark band over the
-              // first messages (the pinned bar's own hairline is the edge). Solid behind the status bar: a message
-              // passing there showed through the clock and the indicators, its words cut by them. Over a background
-              // it fades into the background itself, never into a band of the page's color. On Android the bar is
-              // opaque instead: its own band, exactly its height, over a background too, and no fade under it.
+              // The conversation dissolves under the floating header, as it does under the box: it passes under the
+              // bar's glass blurred more and more toward the top (`EdgeBlur`), so the glass shows its colors and no
+              // message is cut there by a band of the page's color. Not under a pinned bar or card: the list already
+              // starts below them, and a header-tall edge there was a dark band over the first messages (the pinned
+              // bar's own hairline is the edge). Over a background it fades into the background itself, never into a
+              // band of the page's color. On Android the bar is opaque instead: its own band, exactly its height, over
+              // a background too, and no edge under it.
               OPAQUE_BAR ? (
                 barBand
               ) : walled && wallSize ? (
-                <WallpaperBand
-                  wallpaper={backdrop.wallpaper}
-                  strength={backdrop.strength}
-                  width={wallSize.width}
-                  height={wallSize.height}
-                  band={headerHeight + 28}
-                  solid={topFadeSolid}
-                />
+                <>
+                  <EdgeBlur edge="top" color={c.bg} hold={topHold} wash={false} style={{ top: 0, height: topBand }} />
+                  <WallpaperBand
+                    wallpaper={backdrop.wallpaper}
+                    strength={backdrop.strength}
+                    width={wallSize.width}
+                    height={wallSize.height}
+                    band={topBand}
+                    solid={topHold}
+                  />
+                </>
               ) : (
-                <LinearGradient
-                  pointerEvents="none"
-                  colors={[c.bg, c.bg, withOpacity(c.bg, 0)]}
-                  locations={[0, topFadeSolid, 1]}
-                  style={[styles.topFade, { height: headerHeight + 28 }]}
-                />
+                <EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />
               )
             ) : null}
             {channel && !dm && !isThread && member && showList && settled ? (
