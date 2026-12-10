@@ -15317,7 +15317,8 @@ html:not([data-pointer]) .sidebar__tile:focus-visible {
 }
 /* Shrunk, the column keeps the conversations under the tools (`railList`): the rail's faces and channel initials, the
    counts on them; the list's words go (the names stay for screen readers and in the titles). */
-/* It scrolls, so it clips: its tiles' rings keep their room above and below, its margin giving it back. */
+/* It scrolls, so it clips: its tiles' rings keep their room above and below. Its margin gives the top's back; the foot's
+   comes out of the gap after it, so a tile it cuts there stays cut where it was. */
 .sidebar__col-list {
   display: flex;
   flex: 0 1 auto;
@@ -15326,7 +15327,7 @@ html:not([data-pointer]) .sidebar__tile:focus-visible {
   gap: 2px;
   width: 100%;
   min-height: 0;
-  margin-block: calc(-1 * var(--ring-room));
+  margin-block: calc(-1 * var(--ring-room)) 0;
   padding-block: var(--ring-room);
   overflow-y: auto;
   scrollbar-width: none;
