@@ -237,6 +237,8 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
               // biome-ignore lint/suspicious/noArrayIndexKey: a static preview
               key={i}
               numberOfLines={1}
+              // A preview is a crop of the page, cut at the card's edge: an "…" read as words cut short.
+              ellipsizeMode="clip"
               maxFontSizeMultiplier={1}
               style={[styles.docLine, { color: c.muted }]}
             >
@@ -258,6 +260,7 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
         >
           <RNText
             numberOfLines={1}
+            ellipsizeMode="clip"
             maxFontSizeMultiplier={1}
             style={[styles.cellText, { color: head ? c.ink2 : c.muted }, head && styles.bold]}
           >
@@ -280,6 +283,7 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
               // biome-ignore lint/suspicious/noArrayIndexKey: a static preview
               key={i}
               numberOfLines={1}
+              ellipsizeMode="clip"
               maxFontSizeMultiplier={1}
               style={[
                 styles.code,
