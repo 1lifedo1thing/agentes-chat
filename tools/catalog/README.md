@@ -559,7 +559,9 @@ read) and that the flag is refused in a store build and in any EAS build is chec
   seed lacks goes in a world in `apps/mobile/pictures/worlds.ts` (`state` changes the seed, `prepare` wraps the fake's
   parts, `live` pushes realtime frames, `made` adds through the fake's api and fixes readable ids for what the fake
   names as it seeds, `forms` opens the forms that push a picker, in `forms.ts`, `outages` answers the computers'
-  outages). Never change a screen to reach a state. Every route of the app has a shot, or `NOT_PICTURED` in
+  outages). Never change a screen to reach a state. The joined notes name two states of one route file pictured the
+  same: one of them does not show its state (an owner keeps their rights whatever their role, so a member's view needs
+  something that is not theirs). Every route of the app has a shot, or `NOT_PICTURED` in
   `screens.ts` says why not (a route that only sends on to another screen too). The job `Phone pictures (Android)`
   checks it last (`scripts/catalog/phone-routes.test.ts`); like the rest of the phone workflow it is advisory, so a new
   route with no shot fails no required check.

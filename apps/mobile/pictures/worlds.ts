@@ -1159,6 +1159,32 @@ function member(state: FakeState) {
 }
 
 /**
+ * What the server sends Walter as a member: the team's board is João's and Ada's routine is João's agent's, for him to
+ * read only (an owner keeps their rights whatever their role, so Walter's own board would look the same).
+ */
+function memberApi(api: ApiClient) {
+  workApi(api);
+  const board = fakeDashboardsOf.get(api)?.boards.find((b) => b.id === BOARD_ID);
+  if (board)
+    Object.assign(board, {
+      owner: { kind: "person", id: "u-joao", name: "João" },
+      ownerUserId: "u-joao",
+      mine: false,
+      canEdit: false,
+      canManage: false,
+    });
+  const list = api.routines.list.bind(api.routines);
+  api.routines.list = async (orgId) => (await list(orgId)).map((r) => ({ ...r, canManage: false }));
+}
+
+/** The work world's, the onboarding page locked: only who configures the workspace edits it. */
+async function memberMade(api: ApiClient) {
+  const ids = await workMade(api);
+  await api.wiki.lock(ORG_ID, WIKI_SLUG, true);
+  return ids;
+}
+
+/**
  * The work world at its longest: names, a channel and a topic that a narrow phone must wrap or cut, an email that
  * does not break.
  */
@@ -1189,7 +1215,7 @@ function worst(state: FakeState) {
 export const WORLDS: Record<string, World> = {
   team: { signedIn: true, state: team, prepare: teamApi, made: firstFile },
   work: workWorld,
-  member: { ...workWorld, state: member },
+  member: { ...workWorld, state: member, prepare: memberApi, made: memberMade },
   worst: { ...workWorld, state: worst },
   forms: { ...workWorld, forms: true },
   "signed-out-steps": { signedIn: false, forms: true },
@@ -1279,8 +1305,20 @@ export const WORLDS: Record<string, World> = {
   },
   /** The work world's, the Studio Mac with no phone plugged in. */
   "no-phone": { ...workWorld, prepare: (api) => workApi(api, false) },
-  /** The team's, Walter's Studio Mac offline with work waiting for it (`OUTAGES`). */
-  outage: { signedIn: true, state: team, prepare: teamApi, outages: OUTAGES },
+  /**
+   * The team's, Walter's Studio Mac offline with work waiting for it (`OUTAGES`). Nothing waits on Walter, so the
+   * agents' rows say which computer they wait for (a request to him would take its place).
+   */
+  outage: {
+    signedIn: true,
+    state: (state) => {
+      team(state);
+      state.approvals = [];
+      return state;
+    },
+    prepare: teamApi,
+    outages: OUTAGES,
+  },
   working: {
     signedIn: true,
     state: (state) => {

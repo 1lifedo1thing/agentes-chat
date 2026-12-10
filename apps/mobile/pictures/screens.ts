@@ -108,6 +108,7 @@ const WORK: Shot[] = [
   W("Agents", "Memory item", "Pinned decision", main("memory/[id].tsx"), "/memory/mem-1"),
   W("Agents", "Memory item", "Low trust", main("memory/[id].tsx"), "/memory/mem-6"),
   W("Agents", "New agent", "Dev card", main("new-agent/index.tsx"), "/new-agent?what=dev"),
+  W("Agents", "Import agents", "Where from", main("new-agent/import.tsx"), "/new-agent/import"),
   W("Agents", "Proposals", "Two waiting", main("proposals.tsx"), "/proposals"),
   W("Agents", "Team", "Org chart", main("team.tsx"), "/team"),
   W("Agents", "Team templates", "Loaded", main("team-templates.tsx"), "/team-templates"),
@@ -537,7 +538,7 @@ const MEMBER: Shot[] = [
   M("Agents", "Agents", "Member", main("(tabs)/agents/index.tsx"), "/agents"),
   M("Agents", "Agent profile", "Member", main("agent/[id].tsx"), `/agent/${ADA_ID}`),
   M("Agents", "Agent computer", "Member", main("computer/[agentId].tsx"), `/computer/${ADA_ID}`),
-  M("Agents", "Memory", "Member", main("memory/index.tsx"), "/memory"),
+  M("Agents", "Memory item", "Member", main("memory/[id].tsx"), "/memory/mem-1"),
   M("Agents", "Team", "Member", main("team.tsx"), "/team"),
   M("Agents", "Sector", "Member", main("sector/[id].tsx"), `/sector/${SECTOR_ID}`),
   M("AI accounts", "AI accounts", "Member", main("ai-accounts.tsx"), "/ai-accounts"),
@@ -545,7 +546,7 @@ const MEMBER: Shot[] = [
   M("AI accounts", "Usage", "Member", main("usage.tsx"), "/usage"),
   M("Work", "Routine", "Member", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
   M("Files", "Board", "Member", main("board/[id].tsx"), `/board/${BOARD_ID}`),
-  M("Files", "Wiki", "Member", main("wiki/index.tsx"), "/wiki"),
+  M("Files", "Wiki page", "Locked, as a member", main("wiki/[slug].tsx"), `/wiki/${WIKI_SLUG}`),
   M("Settings", "Members", "Member", main("me/members.tsx"), "/me/members"),
   M("Settings", "Invite people", "Member", main("invite-people.tsx"), "/invite-people"),
   M("Settings", "Roles", "Member", main("settings/roles/index.tsx"), "/settings/roles"),
@@ -558,7 +559,6 @@ const MEMBER: Shot[] = [
   M("Settings", "Access", "Member", main("settings/access.tsx"), "/settings/access"),
   M("Settings", "Devices", "Member", main("settings/devices/index.tsx"), "/settings/devices"),
   M("Settings", "Computer", "Member", main("settings/computers/[machineId].tsx"), `/settings/computers/${MACHINE_ID}`),
-  M("Settings", "Phone", "Member", main("settings/devices/phone/[phoneId].tsx"), `/settings/devices/phone/${PHONE_ID}`),
   M("Settings", "Storage", "Member", main("settings/storage.tsx"), "/settings/storage"),
   M("Settings", "Import", "Member", main("settings/import.tsx"), "/settings/import"),
   M("Settings", "Audit", "Member", main("settings/audit/index.tsx"), "/settings/audit"),
@@ -668,6 +668,7 @@ const FORMS: Shot[] = [
   F("Work", "Event people", "João picked", main("calendar/people.tsx"), "/calendar/people"),
   F("Files", "Board editors", "Admin picked", main("board-edit-roles.tsx"), "/board-edit-roles"),
   F("Files", "Pin to a board", "Ada's chart", main("widget-pin.tsx"), "/widget-pin"),
+  F("Settings", "Vault keys", "Review", main("settings/vault-env-review.tsx"), "/settings/vault-env-review"),
   F("Files", "Where code works", "Ada's repositories", main("coding/where.tsx"), "/coding/where"),
   F("Work", "Task field", "Who does it", main("issues/pick.tsx"), "/issues/pick"),
   F("Agents", "New agent", "Developer card", main("new-agent/card.tsx"), "/new-agent/card"),
@@ -1145,16 +1146,15 @@ export const NOT_PICTURED: Record<string, string> = {
   "connect.tsx": "signs in to the server its link names, over the network",
   "(app)/(main,sheet)/section/[name].tsx": "the iPhone's section sheets: on Android the link lands under the sheets",
   "(app)/(main,sheet)/me/chat-wallpaper-photo.tsx": "a photo the person just picked from the phone",
-  "(app)/(main,sheet)/settings/vault-env-review.tsx":
-    "reviews keys pasted on the step before, which the pictures cannot type",
   "(app)/(main,sheet)/me/support-chat.tsx": "the support service's own page, where the server has one",
   "(app)/(main,sheet)/coding/[sessionId]/terminal.tsx":
     "streams over the computer's socket, which the made-up workspace does not serve",
   "(app)/(main,sheet)/images.tsx":
     "a picture file: the web fake makes no file with an image's bytes, and the viewer draws them natively from the server",
-  "(app)/(main,sheet)/slide-text/[id].tsx": "edits a text box tapped on a slide, which the pictures cannot tap",
+  "(app)/(main,sheet)/slide-text/[id].tsx":
+    "a text box of a live slide or canvas, named by ids the live file makes up anew each time it starts",
   "(app)/(main,sheet)/team-adjust.tsx":
     "adjusts a team the right hand proposed in its card, which the pictures cannot tap",
-  "(app)/(main,sheet)/new-agent/import.tsx": "a step of Create agent, after a choice the pictures cannot tap",
-  "(app)/(main,sheet)/new-agent/import-preview.tsx": "a step of Create agent, after a choice the pictures cannot tap",
+  "(app)/(main,sheet)/new-agent/import-preview.tsx":
+    "what a read of a file, a link or a reply found, which the pictures cannot pick or paste",
 };

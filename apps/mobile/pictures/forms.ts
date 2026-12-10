@@ -4,6 +4,7 @@
  * read when a screen draws them, once the app's words are loaded. Picture builds only.
  */
 import { ROLE_DEFAULTS } from "@agenteschat/client/lib/new-agent";
+import { parseEnvFile } from "@agenteschat/client/lib/vault";
 import i18n from "i18next";
 import { openAgentChoose } from "@/features/agents/agent-choose";
 import { fullLook } from "@/features/agents/edit";
@@ -21,6 +22,7 @@ import { openOptionPick } from "@/features/dashboards/option-pick";
 import { openTaskPick } from "@/features/issues/pick";
 import { EMPTY_INVITE, setInviteDraft } from "@/features/members/draft";
 import { openPersonChoose } from "@/features/team/person-choose";
+import { openEnvDraft } from "@/features/vault/env-draft";
 import { ADA_ID, ADMIN_ROLE_ID, ATLAS_ID } from "../../web/test/fake-api";
 import { BOARD_ID, EMPTY_BOARD_ID, INVITE_FLOWS, SIGN_IN_FLOWS } from "./worlds";
 
@@ -175,5 +177,11 @@ export function openForms() {
     what: "I fix the bugs you report in #eng and open a pull request for each.",
     look: fullLook(ROLE_DEFAULTS.dev.look),
     instructions: "Fix the bugs people report in #eng, with a test for each. Ask before merging.",
+  });
+  // Import .env, three keys pasted for the team: the step that reviews them.
+  openEnvDraft({
+    file: parseEnvFile("SHOP_API_KEY=example-key\nSHOP_REGION=eu-west\nMAIL_FROM=shop@example.com\n"),
+    scope: "team",
+    leave: nothing,
   });
 }

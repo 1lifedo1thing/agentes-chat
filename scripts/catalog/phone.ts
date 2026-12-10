@@ -146,7 +146,31 @@ export function joinShards(dirs: string[], out: string) {
   const other = parts.filter((p) => JSON.stringify(p.head.environment) !== JSON.stringify(first.environment));
   const notes = parts.map((p, i) => `**Part ${i + 1} of ${parts.length}.** ${text(join(p.dir, "notes.md")).trim()}`);
   if (other.length) notes.push(`${other.length} parts were pictured on another device than the first's.`);
+  const same = samePictures(merged(parts.map((p) => p.head)).stories);
+  if (same.length)
+    notes.push(
+      [
+        "Two states of one screen with the same picture (one does not show its state):",
+        ...same.map((s) => `- ${s}`),
+      ].join("\n"),
+    );
   writeFileSync(join(out, "notes.md"), `${notes.join("\n\n")}\n`);
+}
+
+/** Shots of one route file whose pictures are the same in a look, said once a pair with the looks they share. */
+export function samePictures(stories: Manifest["stories"]): string[] {
+  const first = new Map<string, string>();
+  const pairs = new Map<string, string[]>();
+  for (const s of stories)
+    for (const [mode, shot] of Object.entries(s.shots ?? {})) {
+      if (!("hash" in shot)) continue;
+      const key = `${s.file}\n${mode}\n${shot.hash}`;
+      const title = `${s.title}/${s.name}`;
+      const before = first.get(key);
+      if (!before) first.set(key, title);
+      else pairs.set(`${before} and ${title}`, [...(pairs.get(`${before} and ${title}`) ?? []), mode]);
+    }
+  return [...pairs].map(([pair, modes]) => `${pair} (${modes.join(", ")})`);
 }
 
 /**

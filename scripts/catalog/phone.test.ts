@@ -15,6 +15,7 @@ import {
   parseLine,
   parseShard,
   revisionOf,
+  samePictures,
   shardOf,
   shotId,
   shotsOf,
@@ -187,6 +188,28 @@ describe("parts of a run", () => {
     expect(JSON.parse(read("manifest.json")).stories.map((s: { id: string }) => s.id)).toEqual(["phone-a", "phone-b"]);
     expect(read("log.txt")).toBe("one\ntwo\n");
     expect(read("notes.md")).toBe("**Part 1 of 2.** phone-b notes\n\n**Part 2 of 2.** phone-a notes\n");
+  });
+
+  test("two states of one route with the same picture are said, two routes drawing the same page are not", () => {
+    const story = (name: string, file: string, light: string, dark: string) => ({
+      id: name,
+      title: "Phone/Files/Board",
+      name,
+      file,
+      tags: [],
+      shots: { light: { hash: light, width: 1, height: 1 }, dark: { hash: dark, width: 1, height: 1 } },
+    });
+    expect(
+      samePictures([
+        story("Two widgets", "board.tsx", "a", "b"),
+        story("Member", "board.tsx", "a", "b"),
+        story("Empty", "board.tsx", "c", "b"),
+        story("Elsewhere", "boards.tsx", "a", "b"),
+      ]),
+    ).toEqual([
+      "Phone/Files/Board/Two widgets and Phone/Files/Board/Member (light, dark)",
+      "Phone/Files/Board/Two widgets and Phone/Files/Board/Empty (dark)",
+    ]);
   });
 });
 
