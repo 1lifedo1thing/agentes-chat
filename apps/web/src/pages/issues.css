@@ -132,8 +132,8 @@ html:not([data-pointer]) .issues-stalled__title:focus-visible {
 .issues-boardwrap {
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  margin: calc(2px - var(--ring-room)) calc(-1 * var(--page-x)) 0;
-  padding: var(--ring-room) var(--page-x) 10px;
+  margin: 0 calc(-1 * var(--page-x));
+  padding: 2px var(--page-x) 10px;
   scroll-padding-inline: var(--page-x);
 }
 .issues-board {

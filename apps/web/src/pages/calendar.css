@@ -749,7 +749,7 @@ html:not([data-pointer]) .cal-chip:focus-visible {
   min-height: 0;
   overflow-y: auto;
   margin: calc(2px - var(--ring-room)) calc(2px - var(--ring-room)) 0;
-  padding: var(--ring-room) var(--ring-room) 12px;
+  padding: var(--ring-room) var(--ring-room) var(--space-3);
 }
 .cal-side__section {
   display: flex;

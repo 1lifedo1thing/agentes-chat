@@ -78,6 +78,11 @@ html[data-pointer] :focus-visible {
 :root {
   --ring-room: var(--space-1);
 }
+/* A bar that clips its controls and is only as tall as their line (an editor's toolbar that scrolls sideways) has no
+   room to keep: its controls' rings are drawn inside. */
+html:not([data-pointer]) .ac-rings-inside :is(.ac-btn, .ac-select__trigger):focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
 
 /*
  * Scrollbars, ours wherever something scrolls under a mouse or a trackpad. A touch screen keeps the platform's
@@ -14728,7 +14733,7 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
  * the line alone (`.ac-foldrow__head` on its button).
  */
 .ac-list__row.ac-disclosure--row {
-  display: block;
+  display: flow-root;
   padding: 0;
 }
 .ac-foldrow__head.ac-mediarow {
@@ -14880,7 +14885,10 @@ html:not([data-pointer]) .ac-disclosure__summary:not(.ac-foldrow__head):focus-vi
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Its own formatting context: the growing box's negative margins (below) stay inside it, never adding to its height
+     through a margin that collapses past its edge. */
   .ac-disclosure {
+    display: flow-root;
     interpolate-size: allow-keywords;
   }
   /* Hidden only once the collapse has ended, so closing still shows the body folding away. */

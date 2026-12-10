@@ -1146,7 +1146,7 @@ html:not([data-pointer]) .thread-line:focus-visible {
 /* Under the panel the whole window dims like under a dialog (`--scrim`, so both read the same in each theme), the
    sidebar too, and a click there closes the panel. */
 /* A pointer's way out of the panel (Esc is the keys'): never ringed, it covers the window. */
-.thread-panel__scrim:focus-visible {
+html:not([data-pointer]) .thread-panel__scrim:focus-visible {
   outline: none;
 }
 .thread-panel__scrim {
