@@ -77,6 +77,7 @@ import {
   orgAutoModels,
   withAuto,
 } from "./auto-model";
+import { mapInBatches } from "./batches";
 import type { BlockSpecReader } from "./block-state";
 import { ASK_CHOICES_TOOL, SHOW_BLOCK_TOOL, someoneAnswers } from "./blocks";
 import { brainOf } from "./brain-settings";
@@ -250,6 +251,7 @@ import {
   localPathsCited,
   repeatedCalls,
   reportRunFailure,
+  returnIsPause,
   shownNudge,
   type TurnEndDecision,
   toolsNamed,
@@ -285,7 +287,7 @@ import {
 import { type Feedback, queueFeedback } from "./feedback";
 import type { PendingFeedbackOffer } from "./feedback-offers";
 import { deliverySummary } from "./first-delivery";
-import { comesBackHere, FOLLOW_UP_TOOL, wakesLater } from "./follow-through";
+import { cancelRunReturns, comesBackHere, FOLLOW_UP_TOOL, runReturns, wakesLater } from "./follow-through";
 import { cutText, hasQuestionMark } from "./format";
 import type { ModelGateway } from "./gateway";
 import { type CodeSetup, codeStart } from "./git/machine";
@@ -489,6 +491,7 @@ import {
   turnMeans,
 } from "./tools/directory";
 import { type Approval, type InvokeResult, isSensitive, type ToolGateway } from "./tools/gateway";
+import { toolKind } from "./tools/run-policy";
 import { grantedScopeKeys, grantKey } from "./tools/scopes";
 import type { ToolContext, ToolDefinition, ToolOutput } from "./tools/types";
 import { closeDoneTurnThread } from "./turn-thread";
@@ -575,6 +578,8 @@ const {
 const ASKED_GRACE_MS = 250;
 /** How much of each decided call's result a run is reminded of when it ended its turn on the decision. */
 const DECIDED_LINE_MAX = 2000;
+/** How many reads of one turn run at once (`readsOnly`): a connected app's rate limit meets a few, not a burst. */
+const PARALLEL_READS = 4;
 /** How many apps a reply's `meta.work.calls` names: its closed block stacks only a few logos. */
 const WORK_CALLS = 12;
 /**
@@ -809,11 +814,6 @@ export interface Transcript {
   executedCalls?: number;
   /** A computer brain's own tool calls (not ours through the bridge), as the judge reads them (`callLine`): the last 20. */
   harnessTried?: string[];
-  /**
-   * Its prompt holds connected servers' own instructions (`serverInstructionsPrompt`), outside text (ADR 0117): the
-   * run read outside whatever it calls (`runReadOutside`).
-   */
-  readServerNotes?: true;
   /** The last judged turn end: `waiting` holds a mission from going on by itself (`keepGoingBlocker`). */
   followThroughVerdict?: "done" | "unkept" | "waiting";
   /**
@@ -3231,7 +3231,6 @@ async function executeRunInner(
       notesAt: context.messages.length - 1,
       ...(toolChoice ? { toolGroups: toolChoice.groups } : every ? { toolGroups: [EVERY_TOOL] } : {}),
       ...(tools.some((t) => t.name === PASS_TOOL) ? { passListed: true } : {}),
-      ...(serverNotes ? { readServerNotes: true as const } : {}),
       sessionParts: sessionPartsKey(system),
       promptKey: sha256(JSON.stringify(keyParts.flatMap(([, value, spread]) => (spread ? value : [value])))),
       promptParts: Object.fromEntries(
@@ -3241,12 +3240,7 @@ async function executeRunInner(
       postedCount: 0,
     };
     const t0 = transcript;
-    if (serverNotes) {
-      // On the row before any model call, written here so a failed write stops the run: a tool's check by run id
-      // (`runReadOutsideById`) reads it there. What was queued before lands first, so it can't overwrite it.
-      await deferred;
-      await saveTranscript(db, t0);
-    } else later(() => saveTranscript(db, t0));
+    later(() => saveTranscript(db, t0));
   }
 
   prof.mark("context");
@@ -3985,7 +3979,7 @@ async function executeRunInner(
    * computer's own tools on a computer brain) and every call it tried (`triedCalls`). An `untried` nudge names them.
    */
   const evidenceFor = (t: Transcript) => {
-    const evidence = { means: [] as string[], tried: [] as string[] };
+    const evidence = { means: [] as string[], tried: [] as string[], tools: [] as string[] };
     let gathering: Promise<typeof evidence> | null = null;
     const read = async () => {
       const names = new Set([...granted, ...tools].map((x) => x.name));
@@ -4008,6 +4002,7 @@ async function executeRunInner(
             .catch(() => [])
         : [];
       evidence.means = [...turnMeans(names, teammates, await isPersonalWorkspace(db, run.orgId)), ...own];
+      evidence.tools = [...names];
       // No call executed in this run: no tool step to read.
       evidence.tried = t.executedCalls ? await triedCalls(db, run, t.harnessTried) : (t.harnessTried ?? []);
       return evidence;
@@ -7015,47 +7010,75 @@ async function executeRunInner(
         // Its line on the way (`say_now`, ADR 0207) goes out before the work it announces, whatever order it wrote them in.
         const saidBefore = transcript.saidNow?.length ?? 0;
         const callingAt = transcript.messages.length - 1;
-        for (const use of [...toolUses.filter((u) => isSayNow(u.name)), ...toolUses.filter((u) => !isSayNow(u.name))]) {
+        const ordered = [...toolUses.filter((u) => isSayNow(u.name)), ...toolUses.filter((u) => !isSayNow(u.name))];
+        // Calls next to each other that only read and ask nobody run side by side; anything else (a change, a card, a
+        // tool the turn's list doesn't know) runs alone. Their results still go in in the order the model called them.
+        const readsOnly = (use: { name: string }) => {
+          const def = toolScope.turnTools?.find((t) => t.name === use.name);
+          return def !== undefined && !def.sensitive && toolKind(def).kind === "read";
+        };
+        const groups: (typeof toolUses)[] = [];
+        for (const use of ordered) {
+          const last = groups.at(-1);
+          const first = last?.[0];
+          if (last && first && readsOnly(first) && readsOnly(use)) last.push(use);
+          else groups.push([use]);
+        }
+        for (const group of groups) {
           // Canceled during a tool, or the server is shutting down: the rest never run.
           if (signal.aborted) break;
-          const outcome = await invokeWithChip(toolScope, use);
-          followThread();
-          // The shutdown aborted it while it ran: its error may hide work it already did.
-          const cutShort = shuttingDown();
-          await absorbToolOutcome(use, outcome);
-          if (outcome.type === "approval") {
-            calls.push({ toolUseId: use.id, name: use.name, approvalId: outcome.approval.id });
-            waiting.push(outcome.approval);
-          } else if (outcome.type === "secret") {
-            calls.push({ toolUseId: use.id, name: use.name, secretRequestId: outcome.requestId });
-            secretAsks.push(outcome.requestId);
-          } else if (outcome.type === "question") {
-            const questionId = Bun.randomUUIDv7();
-            calls.push({ toolUseId: use.id, name: use.name, questionId });
-            asks.push({
-              id: questionId,
-              toolUseId: use.id,
-              text: outcome.text,
-              choices: outcome.choices,
-              requestedForUserId: outcome.requestedForUserId,
-              why: outcome.why,
-              ...(outcome.kind ? { kind: outcome.kind } : {}),
-            });
-          } else if (!outcome.output.isError && waitOf(outcome.output.data)) {
-            const wait = waitOf(outcome.output.data) as { id: string };
-            calls.push({ toolUseId: use.id, name: use.name, waitId: wait.id });
-            waits.push(wait.id);
-          } else {
-            const { content, isError, images } = outcome.output;
-            calls.push({
-              toolUseId: use.id,
-              name: use.name,
-              result: {
-                content: cutShort && isError ? `${CUT_BY_RESTART}\n${content}` : content,
-                isError: isError === true,
-                ...(images?.length ? { images } : {}),
-              },
-            });
+          const ran = await mapInBatches(group, PARALLEL_READS, async (use) => {
+            if (signal.aborted) return null;
+            try {
+              const outcome = await invokeWithChip(toolScope, use);
+              // The shutdown aborted it while it ran: its error may hide work it already did.
+              return { use, outcome, cutShort: shuttingDown() };
+            } catch (error) {
+              return { use, error };
+            }
+          });
+          // A call that threw fails the run as before, once the reads beside it are done.
+          const thrown = ran.find((r) => r !== null && "error" in r);
+          if (thrown && "error" in thrown) throw thrown.error;
+          for (const r of ran) {
+            if (r === null || "error" in r) continue;
+            const { use, outcome, cutShort } = r;
+            followThread();
+            await absorbToolOutcome(use, outcome);
+            if (outcome.type === "approval") {
+              calls.push({ toolUseId: use.id, name: use.name, approvalId: outcome.approval.id });
+              waiting.push(outcome.approval);
+            } else if (outcome.type === "secret") {
+              calls.push({ toolUseId: use.id, name: use.name, secretRequestId: outcome.requestId });
+              secretAsks.push(outcome.requestId);
+            } else if (outcome.type === "question") {
+              const questionId = Bun.randomUUIDv7();
+              calls.push({ toolUseId: use.id, name: use.name, questionId });
+              asks.push({
+                id: questionId,
+                toolUseId: use.id,
+                text: outcome.text,
+                choices: outcome.choices,
+                requestedForUserId: outcome.requestedForUserId,
+                why: outcome.why,
+                ...(outcome.kind ? { kind: outcome.kind } : {}),
+              });
+            } else if (!outcome.output.isError && waitOf(outcome.output.data)) {
+              const wait = waitOf(outcome.output.data) as { id: string };
+              calls.push({ toolUseId: use.id, name: use.name, waitId: wait.id });
+              waits.push(wait.id);
+            } else {
+              const { content, isError, images } = outcome.output;
+              calls.push({
+                toolUseId: use.id,
+                name: use.name,
+                result: {
+                  content: cutShort && isError ? `${CUT_BY_RESTART}\n${content}` : content,
+                  isError: isError === true,
+                  ...(images?.length ? { images } : {}),
+                },
+              });
+            }
           }
         }
         takeStepWords(run.id);
@@ -7244,6 +7267,7 @@ async function executeRunInner(
           judged: record,
           mission: false,
           wakesLater: () => wakesLater(db, run),
+          returns: () => runReturns(db, run),
           prepare: () => void judging.gather().catch(() => {}),
           verdict: checker
             ? async () => {
@@ -7484,6 +7508,19 @@ async function executeRunInner(
         wakesLater: async () =>
           (plan.missionId ? await missionAsksPerson(db, plan.missionId) : false) ||
           wakesLater(db, run, (t as { detachedWaits?: { waitId: string }[] }).detachedWaits),
+        returns: () => runReturns(db, run),
+        isPause: checker
+          ? async (returns) =>
+              returnIsPause(checker, {
+                orgId: run.orgId,
+                agentId: run.agentId,
+                runId: run.id,
+                request,
+                reply: judged,
+                returns,
+                tried: (await judging.gather()).tried,
+              })
+          : null,
         comesBack: () => comesBackHere(db, run),
         prepare: () => void judging.gather().catch(() => {}),
         verdict: checker
@@ -7549,6 +7586,8 @@ async function executeRunInner(
       if (decision.verdict)
         t.followThroughVerdict = decision.outcome === "waiting" ? "waiting" : verdictRecord(decision.verdict);
       t.continuation = advanceContinuation(state, decision, work);
+      // Its return only paused work it can do now: canceled, so nothing wakes it there later.
+      if (decision.rule === "pause") await cancelRunReturns({ db, pubsub: deps.pubsub }, run).catch(() => {});
       const nudgedAs = {
         decision: "decision",
         answer: sentinelOnly ? "sentinel" : "empty",
@@ -7560,6 +7599,7 @@ async function executeRunInner(
         open_request: "open_request",
         tool_names: "tool_names",
         local_paths: "local_paths",
+        pause: "pause",
       }[decision.rule];
       const { nudge: _, ...recorded } = { ...decision, count: t.continuation.count };
       later(() =>
@@ -7593,6 +7633,7 @@ async function executeRunInner(
         // Nor a secret asked in the chat (ADR 0109 addendum).
         // Nor a result it claims that no call produced (ADR 0167).
         // Nor a reply naming its tools to a person, nor one citing files on its computer, which nobody else can open.
+        // Nor one announcing when it comes back to work it goes on with now (`pause`).
         if (
           decision.rule === "decision" ||
           decision.rule === "answer" ||
@@ -7600,12 +7641,13 @@ async function executeRunInner(
           decision.rule === "secret" ||
           decision.rule === "unbacked" ||
           decision.rule === "tool_names" ||
-          decision.rule === "local_paths"
+          decision.rule === "local_paths" ||
+          decision.rule === "pause"
         ) {
           // Its text is never picked up again as unposted words: as the closing line of a turn that writes nothing, in
           // what a stopped run wrote, or by the restart sweep. A give-up judged untried still goes out if nothing better
           // comes (`held`), and so does a reply held for its wording (`heldWording`).
-          if (["secret", "unbacked", "tool_names", "local_paths"].includes(decision.rule))
+          if (["secret", "unbacked", "tool_names", "local_paths", "pause"].includes(decision.rule))
             t.postedUpTo = t.messages.length;
           // Held for its wording only, it is still an answer: posted wherever the run ends before its next words. Its
           // text already carries a reply held back before it (`heldWords`). A later reply held for what it says

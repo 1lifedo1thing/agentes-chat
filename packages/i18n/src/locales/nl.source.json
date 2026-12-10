@@ -10817,7 +10817,7 @@
     "value": "Never ask"
   },
   "approvalsLevel.never.text": {
-    "value": "Never asks, merge, deploy, payments and routines included."
+    "value": "Never asks, merge, deploy and payments included. One exception: in a run started by a routine's webhook or an integration app, it doesn't run commands on the computer or change connected apps beyond the routine's own actions, unless the webhook comes from one of your own systems."
   },
   "approvalsLevel.never.when": {
     "value": "Never"
@@ -19472,7 +19472,7 @@
     "value": "What role will it have?"
   },
   "newAgent.steps.role.lead": {
-    "value": "Pick a starting point: we fill in the rest."
+    "value": "Pick a starting point. We fill in the rest."
   },
   "newAgent.steps.identity.name": {
     "value": "Identity"
@@ -31233,7 +31233,7 @@
     "value": "Try again"
   },
   "codeSessions.view.githubAccess": {
-    "value": "This workspace has no access to this repository. Connect where it lives (GitHub, GitLab or Bitbucket) in Settings › Connectors, or start a session on a project on the computer (just a name)."
+    "value": "This workspace has no access to this repository. Connect it in Settings › Connectors."
   },
   "codeSessions.leave.title": {
     "value": "Leave without saving?"
@@ -51059,6 +51059,9 @@
   },
   "chat.work.refusal.policy": {
     "value": "Not allowed in this kind of work"
+  },
+  "chat.work.refusal.outsideFed": {
+    "value": "Started by a webhook or an app's message, so it can't do this"
   },
   "chat.work.refusal.credential": {
     "value": "It sends what looks like a key"
