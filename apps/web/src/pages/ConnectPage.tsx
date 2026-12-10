@@ -274,7 +274,6 @@ export function ConnectPage({ code }: { code: string }) {
               />
             </span>
           </div>
-          <Alert tone="neutral">{t("connect.warning")}</Alert>
           {/* One runner connection serves one workspace: confirming it in another takes it from the one it is in. */}
           {request.connected && request.connected.orgId !== (reconnect?.orgId ?? orgId) && (
             <Alert tone="neutral" icon="computer">
@@ -320,6 +319,8 @@ export function ConnectPage({ code }: { code: string }) {
             </Locked>
           )}
           {error && <Alert>{error}</Alert>}
+          {/* Pairing can be phished from afar: one quiet line before the buttons, as the consent page's. */}
+          <p className="small muted">{t("connect.warning")}</p>
           <div className="connect-page__actions">
             <Button
               type="button"
