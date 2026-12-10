@@ -9,6 +9,7 @@ import {
   countUnreadThreads,
   countWaitingThreads,
   createThreadFromRange,
+  dmReads,
   getThread,
   insertMessage,
   listChannels,
@@ -164,6 +165,24 @@ describe("mark as unread", () => {
     expect(await unread()).toBe(0);
     expect(await markChannelUnread(f.db, f.owner.id, f.org.id, dm.id)).toBe(true);
     expect(await unread()).toBe(1);
+  });
+
+  test("a DM between people: the other one's Visto stays where I had read, as a read receipt is never taken back", async () => {
+    f = await setup();
+    const bia = await withBia();
+    const dm = await openDm(f.db, f.owner.id, f.org.id, { userId: bia.id });
+    await post(bia.id, dm.id, "did you see the report?");
+    await nextMillisecond();
+    await markChannelRead(f.db, f.owner.id, f.org.id, dm.id);
+    const seen = async () => (await dmReads(f.db, bia.id, f.org.id, dm.id))[0]?.lastReadAt;
+    const before = await seen();
+    expect(await markChannelUnread(f.db, f.owner.id, f.org.id, dm.id)).toBe(true);
+    expect((await listDms(f.db, f.owner.id, f.org.id)).find((d) => d.channelId === dm.id)?.unread).toBe(1);
+    expect(await seen()).toBe(before);
+    // Read again later: it moves on from there.
+    await nextMillisecond();
+    await markChannelRead(f.db, f.owner.id, f.org.id, dm.id);
+    expect(Date.parse((await seen()) ?? "")).toBeGreaterThan(Date.parse(before ?? ""));
   });
 
   test("nothing someone else wrote: nothing to mark; only members mark", async () => {

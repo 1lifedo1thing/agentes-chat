@@ -544,7 +544,8 @@ export async function markChannelRead(
 /**
  * "Mark as unread": my read of a channel (or DM) moves back to just before its newest message someone else wrote, so
  * that message, and whatever landed after it, counts as unread again. With no such message nothing changes (false).
- * My other devices hear `channel.read` with the new mark; the others in a DM hear nothing, so their "Visto" stays.
+ * My other devices hear `channel.read` with the new mark. The others in a DM hear nothing and keep their "Visto": how
+ * far I had read stays (`seenAt`, which `dmReads` says), as a read receipt is never taken back.
  */
 export async function markChannelUnread(
   db: Database,
@@ -583,7 +584,10 @@ export async function markChannelUnread(
   await db
     .insert(channelReads)
     .values({ orgId, channelId, userId: actorId, lastReadAt: at })
-    .onConflictDoUpdate({ target: [channelReads.channelId, channelReads.userId], set: { lastReadAt: at } });
+    .onConflictDoUpdate({
+      target: [channelReads.channelId, channelReads.userId],
+      set: { lastReadAt: at, seenAt: sql`greatest(${channelReads.seenAt}, ${channelReads.lastReadAt})` },
+    });
   await publishUserEvent(pubsub, orgId, actorId, {
     type: "channel.read",
     channelId,
@@ -642,10 +646,13 @@ export async function dmReads(
   if (!member) throw new NotFoundError("Channel not found");
   if (member.kind !== "dm") return [];
   const rows = await db
-    .select({ userId: channelReads.userId, lastReadAt: channelReads.lastReadAt })
+    .select({ userId: channelReads.userId, lastReadAt: channelReads.lastReadAt, seenAt: channelReads.seenAt })
     .from(channelReads)
     .where(and(eq(channelReads.orgId, orgId), eq(channelReads.channelId, channelId), ne(channelReads.userId, actorId)));
-  return rows.map((r) => ({ userId: r.userId, lastReadAt: r.lastReadAt.toISOString() }));
+  return rows.map((r) => ({
+    userId: r.userId,
+    lastReadAt: (r.seenAt && r.seenAt > r.lastReadAt ? r.seenAt : r.lastReadAt).toISOString(),
+  }));
 }
 
 /** The agents of a DM other than the author (who answers without a mention). */
