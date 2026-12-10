@@ -72,8 +72,7 @@ export function PreviewOnboardingStart() {
     { name: "agent", ms: 3500, run: () => router.push(`${base}/agent` as never), moves: true },
     // "Other": its agent step pushed as a screen of its own, as the app does from the area step. Not turned on in the
     // screen in view: that redrew its sky in place, and the plan's faces pushed next came out blank on the emulator.
-    // The path stays the same, so no `moves`.
-    { name: "agent-custom", ms: 3500, run: () => router.push(`${base}/agent?custom=1` as never) },
+    { name: "agent-custom", ms: 3500, run: () => router.push(`${base}/agent?custom=1` as never), moves: true },
     { name: "plan", ms: 3500, run: () => router.push(`${base}/plan` as never), moves: true },
     { name: "done", ms: 0 },
   ];

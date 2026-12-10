@@ -1,5 +1,5 @@
 import { File, Paths } from "expo-file-system";
-import { usePathname } from "expo-router";
+import { useGlobalSearchParams, usePathname } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useLaunched } from "@/features/launch/launched";
 import { logPerf } from "@/lib/perf-bench";
@@ -15,9 +15,10 @@ export interface TourStep {
    */
   quiet?: boolean;
   /**
-   * It changes the route (a page pushed, a sheet up, back): the walk waits for the new route to be in place before it
-   * waits for the quiet. On the CI's emulator a screen's render is cut into slices that let frames through, so the
-   * thread looked quiet while the next screen wasn't there yet, and its picture was the screen before.
+   * It changes the route (a page pushed, the same one with other params, a sheet up, back): the walk waits for the new
+   * route to be in place before it waits for the quiet. On the CI's emulator a screen's render is cut into slices that
+   * let frames through, so the thread looked quiet while the next screen wasn't there yet, and its picture was the
+   * screen before.
    */
   moves?: boolean;
 }
@@ -143,12 +144,15 @@ function whenQuiet(done: () => void): () => void {
 export function useTour(steps: readonly TourStep[], from = 1800): string {
   const [step, setStep] = useState("start");
   const launched = useLaunched();
-  // The route as committed: an effect runs only once the render that moved it is in place.
+  // The route as committed, its params too (the same step pushed again with `?custom=1`): an effect runs only once
+  // the render that moved it is in place.
   const path = usePathname();
-  const route = useRef(path);
+  const params = useGlobalSearchParams();
+  const here = `${path} ${JSON.stringify(params)}`;
+  const route = useRef(here);
   useEffect(() => {
-    route.current = path;
-  }, [path]);
+    route.current = here;
+  }, [here]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: one walk per screen, once it is in view
   useEffect(() => {
     if (!launched) return;
