@@ -81,9 +81,10 @@ test("on Android the capsule is Material's text field and its buttons Material's
 
 test("on Android each control's own box holds its slop: a touch outside a view's box never reaches inside it there", () => {
   const composer = src("ui/Composer.tsx");
-  // The send button's, the stickers' and the mic's boxes in the field, and the "+".
+  // The send button's, the stickers' and the mic's boxes in the field, and the "+" beside it (iOS's is in the field).
   expect(composer).toContain("const BOX_SLOP = ANDROID ? INSET : undefined;");
-  expect(composer.match(/hitSlop=\{BOX_SLOP\}/g)).toHaveLength(4);
+  expect(composer.match(/hitSlop=\{BOX_SLOP\}/g)).toHaveLength(3);
+  expect(composer).toContain("hitSlop={inside ? INSET : BOX_SLOP}");
   // The formatting bar: 40dp buttons 8 apart in a 48dp bar, each a 48dp target of its own.
   expect(composer).toContain("const FORMAT_GAP = ANDROID ? 8 : 2;");
   expect(composer).toContain("const FORMAT_SLOP = ANDROID ? 4 : { top: 4, bottom: 4 };");
@@ -106,7 +107,7 @@ test("on Android each control's own box holds its slop: a touch outside a view's
 test("the hold's ring on Android is plain vector drawing, never a Skia texture view", () => {
   const composer = src("ui/Composer.tsx");
   expect(composer).toMatch(
-    /\{ANDROID \? \(\s*<HoldRing ring=\{ring\} track=\{colors\.line2\} ink=\{colors\.ink\} \/>\s*\) : \(\s*<Canvas style=\{styles\.ring\}/,
+    /\{ANDROID \? \(\s*<HoldRing ring=\{ring\} track=\{colors\.line2\} ink=\{fill\} \/>\s*\) : \(\s*<Canvas style=\{styles\.ring\}/,
   );
   const ring = composer.slice(composer.indexOf("function HoldRing("), composer.indexOf("const SendButton = memo("));
   expect(ring).toContain("strokeDashoffset: RING_LENGTH * (1 - ring.value),");
