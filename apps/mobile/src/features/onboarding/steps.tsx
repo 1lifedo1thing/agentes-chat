@@ -3,7 +3,7 @@ import { FIRST_AREAS, type FirstArea } from "@agenteschat/client/lib/first-areas
 import { Canvas, ClipOp, createPicture, PaintStyle, Picture, Skia } from "@shopify/react-native-skia";
 import { type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Image, PixelRatio, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Image, PixelRatio, Platform, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { agentFrame } from "@/agent/AgentAvatar";
 import type { AgentLookInput } from "@/agent/looks";
 import { PixelOrbit } from "@/agent/PixelOrbit";
@@ -158,8 +158,12 @@ export function PurposeView({
 
 // ── The workspace's name ────────────────────────────────────────────────────
 
-/** The logo's square beside the name's field, as tall as the field. */
+/**
+ * The logo's square beside the name's field, as tall as the field. On Android in the tonal fill of the buttons (the
+ * sunken gray barely showed on the white page).
+ */
 const LOGO = 52;
+const LOGO_FILL = Platform.OS === "android" ? "tonal" : "sunken";
 
 /**
  * The workspace's name: its logo's square (a photo picked, or the camera's icon), the field (the keyboard's blue key
@@ -202,7 +206,7 @@ export function NameView({
           onPress={onLogo}
           accessibilityRole="button"
           accessibilityLabel={t(logo ? "onboarding.workspace.logoChange" : "onboarding.workspace.logoPick")}
-          style={({ pressed }) => [styles.logo, { backgroundColor: c.sunken }, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.logo, { backgroundColor: c[LOGO_FILL] }, pressed && styles.pressed]}
         >
           {logo ? (
             <Image source={{ uri: logo }} style={styles.logoImage} />

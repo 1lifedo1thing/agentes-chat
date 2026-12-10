@@ -119,7 +119,10 @@ function MapTile() {
 
 /* ---------- the tour ---------- */
 
-/** 1 · The right hand says hello, the first agent beside it. */
+/**
+ * 1 · The right hand says hello, the first agent beside it: its words just over the two, on the speaker's side, so a
+ * taller sky (a pager's pages are as tall as its tallest) never lifts them away from it.
+ */
 export function HelloArt({ words }: { words: TourWords }) {
   const { t } = useTranslation();
   const who = { first: words.first, ...agentGrammar(words.hand.name) };
@@ -389,7 +392,7 @@ const styles = StyleSheet.create({
   leftUp: { left: "8%", top: "18%" },
   rightUp: { position: "absolute", right: "8%", top: "12%" },
   rightLow: { right: "16%", top: "52%" },
-  bubbleLeft: { position: "absolute", left: 24, top: "16%" },
+  bubbleLeft: { alignSelf: "flex-start", marginLeft: 24, marginBottom: 12 },
   voice: { flexDirection: "row", alignItems: "center", gap: 8, padding: 8, paddingRight: 12, borderRadius: 24 },
   play: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   wave: { flexDirection: "row", alignItems: "center", gap: 4 },
