@@ -45,7 +45,7 @@ describe("Android's colors (Material 3's roles where iOS's system colors stood)"
       const sheet = sheetColors(c, scheme);
       for (const behind of [c.bg, c.grouped, sheet.bg, sheet.raised]) {
         const field = contrastRatio(c.outline, behind) >= 3;
-        const card = contrastRatio(c.outlineVariant, behind) >= 1.25;
+        const card = contrastRatio(over(c.separator, behind), behind) >= 1.25;
         expect({ scheme, behind, field, card }).toEqual({ scheme, behind, field: true, card: true });
       }
     }

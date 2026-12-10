@@ -730,6 +730,17 @@ export const en = {
       noPassword: "This account signs in from the agentes.chat app.",
       noPasswordLead:
         "On the computer that runs this server, open the app and choose Add a password in Settings\u00a0›\u00a0Your account.",
+      /** An account with no password (made from an outside chat or by a provider), on a server that sends email. */
+      noPasswordEmail: "This account has no password yet.",
+      noPasswordEmailLead: "I'll email you a code to sign in.",
+      sendCode: "Send a code",
+      /** Under a provider's buttons, on a server that sends email: the code instead. */
+      codeInstead: "Email me a code instead",
+      emailCode: "Type the code I emailed you.",
+      emailCodeLead: "It has 6 digits and works for 10 minutes. Not there in a minute? Check spam.",
+      emailCodeLabel: "Code from the email",
+      resendCode: "Send another code",
+      codeResent: "Sent another. Check your email again.",
       backToSignIn: "Back to sign in",
       /** Under the sign-in opened by "Add account": back to the account still signed in. */
       backToAccount: "Back to {{name}}",
@@ -8775,7 +8786,7 @@ export const en = {
       role: {
         name: "Role",
         title: "What role will it have?",
-        lead: "Pick a starting point: we fill in the rest.",
+        lead: "Pick a starting point. We fill in the rest.",
       },
       identity: {
         name: "Identity",
@@ -10545,6 +10556,12 @@ export const en = {
       /** Instead of `nobody`, when the address is marked as called by the workspace's own systems. */
       trusted:
         "Calls come from your workspace's own systems: runs they start work with the creator's mail, Vault and memory.",
+      /** A switch on the address's settings: the workspace's own systems call it (an alert, a deploy). */
+      trustedSwitch: "Comes from one of our systems",
+      trustedSwitchHelp:
+        "Turn it on only if what calls this address is your team's own system, like an alert or a deploy. Then the routine runs commands on the computer as it does on its other runs. Leave it off if the text may come from customers or from outside.",
+      /** Why the switch is off for everyone but the routine's creator. */
+      trustedCreatorOnly: "Only the routine's creator can turn it on.",
       methods: "Accepted methods",
       methodsHelp:
         "The address answers only the methods checked. With GET, the URL's query parameters are the call's data.",
@@ -13778,8 +13795,7 @@ export const en = {
       closeDirty_other: "{{count}} open files have changes you didn't save. They're lost when it closes.",
       failed: "The worktree couldn't be prepared.",
       retry: "Try again",
-      githubAccess:
-        "This workspace has no access to this repository. Connect where it lives (GitHub, GitLab or Bitbucket) in Settings\u00a0›\u00a0Connectors, or start a session on a project on the computer (just a name).",
+      githubAccess: "This workspace has no access to this repository. Connect it in Settings\u00a0›\u00a0Connectors.",
     },
     leave: {
       /** Asked before leaving the session's page while open files have changes not saved. */
@@ -19061,6 +19077,8 @@ export const en = {
       viaHint: "Websites see that computer’s location. Its owner can turn it off on its page.",
       /** Its agents use only a person's computer's internet, and that computer is offline (ADR 0237). */
       offline: "Agents have no internet: {{name}} is offline",
+      /** The same, while that computer is online but its lent connections fail (it passes nothing on). */
+      stalled: "Agents have no internet: {{name}} isn't passing its connection on",
     },
     /**
      * What we do to the workspace's own computer (ADR 0257), said instead of "offline": a move, a restart, an update,
@@ -22525,6 +22543,9 @@ export const en = {
       /** Its agents use only a person's computer's internet, and that computer is offline (ADR 0237). */
       brain_unavailable_lent_offline:
         "I have no internet right now: {{computer}} is offline, and this workspace's agents use only its internet. I'll answer when it's back, or once “Use only this computer's internet” is off on its page.",
+      /** The same, while that computer is online but its lent connections fail (ADR 0237). */
+      brain_unavailable_lent_stalled:
+        "I have no internet right now: {{computer}} is online but isn't passing its connection on, and this workspace's agents use only its internet. I'll answer once it does again, or once “Use only this computer's internet” is off on its page.",
       provider_unavailable: "My AI provider isn't answering right now. I'll answer as soon as it's back.",
       provider_wait_rate_limit:
         "{{provider}} is limiting requests on this key right now. I'll answer as soon as it lets me.",

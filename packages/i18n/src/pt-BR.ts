@@ -717,6 +717,17 @@ export const ptBR = {
       noPassword: "Esta conta entra pelo app do agentes.chat.",
       noPasswordLead:
         "No computador onde este servidor roda, abra o app e escolha Adicionar uma senha em Configurações\u00a0›\u00a0Sua conta.",
+      /** An account with no password (made from an outside chat or by a provider), on a server that sends email. */
+      noPasswordEmail: "Esta conta ainda não tem senha.",
+      noPasswordEmailLead: "Te mando um código por e-mail para entrar.",
+      sendCode: "Enviar um código",
+      /** Under a provider's buttons, on a server that sends email: the code instead. */
+      codeInstead: "Prefiro receber um código por e-mail",
+      emailCode: "Digite o código que mandei para o seu e-mail.",
+      emailCodeLead: "Tem 6 dígitos e vale por 10 minutos. Não chegou em 1 minuto? Veja o spam.",
+      emailCodeLabel: "Código do e-mail",
+      resendCode: "Mandar outro código",
+      codeResent: "Mandei outro. Confira o e-mail de novo.",
       backToSignIn: "Voltar para entrar",
       /** Under the sign-in opened by "Add account": back to the account still signed in. */
       backToAccount: "Voltar para {{name}}",
@@ -8548,7 +8559,7 @@ export const ptBR = {
       role: {
         name: "Função",
         title: "Qual vai ser a função?",
-        lead: "Escolha um ponto de partida: o resto a gente preenche.",
+        lead: "Escolha um ponto de partida. O resto a gente preenche.",
       },
       identity: {
         name: "Identidade",
@@ -10348,6 +10359,12 @@ export const ptBR = {
       /** Instead of `nobody`, when the address is marked as called by the workspace's own systems. */
       trusted:
         "As chamadas vêm dos sistemas do próprio workspace: as execuções que elas iniciam funcionam com o e-mail, o Cofre e a memória de quem criou a rotina.",
+      /** A switch on the address's settings: the workspace's own systems call it (an alert, a deploy). */
+      trustedSwitch: "Vem de um sistema nosso",
+      trustedSwitchHelp:
+        "Ligue só se quem chama este endereço é um sistema da equipe, como um alerta ou um deploy. Assim a rotina roda comandos no computador como nas outras vezes. Deixe desligado se o texto pode vir de clientes ou de fora.",
+      /** Why the switch is off for everyone but the routine's creator. */
+      trustedCreatorOnly: "Só quem criou a rotina pode ligar.",
       methods: "Métodos aceitos",
       methodsHelp:
         "O endereço só responde aos métodos marcados. Num GET, os parâmetros da URL viram os dados da chamada.",
@@ -13623,7 +13640,7 @@ export const ptBR = {
       failed: "Não deu para preparar a worktree.",
       retry: "Tentar de novo",
       githubAccess:
-        "Este workspace não tem acesso a esse repositório. Conecte onde ele fica (GitHub, GitLab ou Bitbucket) em Configurações\u00a0›\u00a0Conectores, ou comece uma sessão num projeto no computador (só um nome).",
+        "Este workspace não tem acesso a esse repositório. Conecte-o em Configurações\u00a0›\u00a0Conectores.",
     },
     leave: {
       /** Asked before leaving the session's page while open files have changes not saved. */
@@ -18809,6 +18826,7 @@ export const ptBR = {
       via: "Agentes usam a internet de {{name}}",
       viaHint: "Os sites veem a localização desse computador. Quem o conectou pode desligar na página dele.",
       offline: "Agentes sem internet: {{name}} está offline",
+      stalled: "Agentes sem internet: {{name}} não está repassando a conexão",
     },
     maintenance: {
       short: {
@@ -22119,6 +22137,8 @@ export const ptBR = {
         "Meu computador não consegue usar o login do Claude para todos os agentes agora. Respondo assim que conseguir. Se continuar falhando, conecte o Claude de novo em Contas de IA.",
       brain_unavailable_lent_offline:
         "Estou sem internet agora: {{computer}} está offline, e os agentes deste workspace usam só a internet dele. Respondo quando ele voltar, ou assim que “Usar só a internet deste computador” for desligado na página dele.",
+      brain_unavailable_lent_stalled:
+        "Estou sem internet agora: {{computer}} está online, mas não está repassando a conexão, e os agentes deste workspace usam só a internet dele. Respondo quando ele voltar a repassar, ou assim que “Usar só a internet deste computador” for desligado na página dele.",
       provider_unavailable: "Meu provedor de IA não está respondendo agora. Respondo assim que ele voltar.",
       provider_wait_rate_limit: "{{provider}} está limitando os pedidos desta chave agora. Respondo assim que liberar.",
       provider_wait_down: "{{provider}} está fora do ar ou sobrecarregado agora. Respondo assim que voltar.",

@@ -351,7 +351,7 @@ export function AskAiView({
                 style={[
                   styles.prompt,
                   ANDROID
-                    ? { backgroundColor: c.raised, borderWidth: 1, borderColor: c.outlineVariant }
+                    ? { backgroundColor: c.raised, borderWidth: 1, borderColor: c.separator }
                     : { backgroundColor: c.sunken },
                 ]}
               >

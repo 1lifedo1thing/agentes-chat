@@ -683,6 +683,15 @@
       "ownerWaitsLead": "Open de eigenaarslink van deze server (die eindigt op /owner#claim=…), op deze computer of op je telefoon.",
       "noPassword": "Dit account logt in via de agentes.chat-app.",
       "noPasswordLead": "Open op de computer waarop deze server draait de app en kies Wachtwoord toevoegen in Instellingen › Je account.",
+      "noPasswordEmail": "Dit account heeft nog geen wachtwoord.",
+      "noPasswordEmailLead": "Ik mail je een code om in te loggen.",
+      "sendCode": "Code sturen",
+      "codeInstead": "Liever een code per e-mail",
+      "emailCode": "Typ de code die ik je heb gemaild.",
+      "emailCodeLead": "Hij heeft 6 cijfers en werkt 10 minuten. Na 1 minuut nog niets? Kijk in je spam.",
+      "emailCodeLabel": "Code uit de e-mail",
+      "resendCode": "Nog een code sturen",
+      "codeResent": "Er is een nieuwe onderweg. Kijk opnieuw in je mail.",
       "backToSignIn": "Terug naar inloggen",
       "backToAccount": "Terug naar {{name}}",
       "toAuthorizeApp": "Om een app aan agentes.chat te koppelen."
@@ -7920,7 +7929,7 @@
       "role": {
         "name": "Rol",
         "title": "Welke rol krijgt hij?",
-        "lead": "Kies een startpunt: wij vullen de rest in."
+        "lead": "Kies een startpunt. Wij vullen de rest in."
       },
       "identity": {
         "name": "Identiteit",
@@ -9687,6 +9696,9 @@
       "hidden": "Alleen wie de routine kan wijzigen, ziet het adres.",
       "nobody": "Uitvoeringen die door een aanroep starten, werken zonder de mail, de Vault en het geheugen van de maker van de routine.",
       "trusted": "De aanroepen komen van de eigen systemen van je werkruimte: uitvoeringen die ze starten, werken met de mail, de Vault en het geheugen van de maker van de routine.",
+      "trustedSwitch": "Komt van een eigen systeem",
+      "trustedSwitchHelp": "Zet dit alleen aan als een systeem van het team dit adres aanroept, zoals een melding of een deploy. Dan voert de routine opdrachten uit op de computer zoals bij haar andere uitvoeringen. Laat het uit als de tekst van klanten of van buiten kan komen.",
+      "trustedCreatorOnly": "Alleen wie de routine heeft gemaakt, kan dit aanzetten.",
       "methods": "Toegestane methoden",
       "methodsHelp": "Het adres reageert alleen op de aangevinkte methoden. Bij GET zijn de queryparameters van de URL de gegevens van de aanroep.",
       "methodsLine": "Accepteert {{methods}}.",
@@ -12881,7 +12893,7 @@
       "closeDirty_other": "{{count}} geopende bestanden hebben wijzigingen die je niet hebt opgeslagen. Die gaan verloren bij het sluiten.",
       "failed": "De worktree kon niet worden voorbereid.",
       "retry": "Opnieuw proberen",
-      "githubAccess": "Deze workspace heeft geen toegang tot deze repository. Verbind de plek waar die staat (GitHub, GitLab of Bitbucket) in Instellingen › Connectoren, of start een sessie in een project op de computer (alleen een naam)."
+      "githubAccess": "Deze workspace heeft geen toegang tot deze repository. Verbind hem in Instellingen › Connectoren."
     },
     "leave": {
       "title": "Weggaan zonder op te slaan?",
@@ -18061,7 +18073,8 @@
       "waiting": "Het internet van de agents wordt opnieuw verbonden. Hun verbindingen wachten tot het terug is.",
       "via": "Agents gebruiken het internet van {{name}}",
       "viaHint": "Websites zien de locatie van die computer. Wie hem heeft verbonden, kan het op zijn pagina uitzetten.",
-      "offline": "Agents hebben geen internet: {{name}} is offline"
+      "offline": "Agents hebben geen internet: {{name}} is offline",
+      "stalled": "Agents hebben geen internet: {{name}} geeft zijn verbinding niet door"
     },
     "maintenance": {
       "short": {
@@ -21161,6 +21174,7 @@
       "brain_unavailable_plan_owner": "{{brain}} zou denken met een abonnement dat niet van mijn eigenaar is, dus ik gebruik het niet. Koppel het account van mijn eigenaar op mijn pagina.",
       "brain_unavailable_shared_login": "Mijn computer kan Claudes login voor alle agents nu niet gebruiken. Ik antwoord zodra het lukt. Blijft het mislukken, verbind Claude dan opnieuw in AI-accounts.",
       "brain_unavailable_lent_offline": "Ik heb nu geen internet: {{computer}} is offline en de agents van deze workspace gebruiken alleen het internet daarvan. Ik antwoord zodra hij terug is, of zodra ‘Alleen het internet van deze computer gebruiken’ op zijn pagina uit staat.",
+      "brain_unavailable_lent_stalled": "Ik heb nu geen internet: {{computer}} is online maar geeft zijn verbinding niet door, en de agents van deze workspace gebruiken alleen het internet daarvan. Ik antwoord zodra hij die weer doorgeeft, of zodra ‘Alleen het internet van deze computer gebruiken’ op zijn pagina uit staat.",
       "provider_unavailable": "Mijn AI-aanbieder reageert nu niet. Ik antwoord zodra die terug is.",
       "provider_wait_rate_limit": "{{provider}} beperkt nu de verzoeken van deze sleutel. Ik antwoord zodra dat weer kan.",
       "provider_wait_down": "{{provider}} is nu uitgevallen of overbelast. Ik antwoord zodra die terug is.",

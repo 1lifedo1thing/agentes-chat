@@ -683,6 +683,15 @@
       "ownerWaitsLead": "Bu sunucunun sahip bağlantısını (/owner#claim=… ile biter) bu bilgisayarda veya telefonunuzda açın.",
       "noPassword": "Bu hesap agentes.chat uygulamasından giriş yapar.",
       "noPasswordLead": "Bu sunucuyu çalıştıran bilgisayarda uygulamayı açın ve Ayarlar › Hesabınız bölümünde Şifre ekle'yi seçin.",
+      "noPasswordEmail": "Bu hesabın henüz şifresi yok.",
+      "noPasswordEmailLead": "Giriş yapman için e-postana bir kod gönderiyorum.",
+      "sendCode": "Kod gönder",
+      "codeInstead": "Bunun yerine e-postayla kod al",
+      "emailCode": "E-postana gönderdiğim kodu yaz.",
+      "emailCodeLead": "6 haneli ve 10 dakika geçerli. 1 dakikada gelmedi mi? Spam klasörüne bak.",
+      "emailCodeLabel": "E-postadaki kod",
+      "resendCode": "Başka bir kod gönder",
+      "codeResent": "Yenisini gönderdim. E-postana tekrar bak.",
       "backToSignIn": "Girişe dön",
       "backToAccount": "{{name}} hesabına dön",
       "toAuthorizeApp": "agentes.chat'e bir uygulama bağlamak için."
@@ -7840,7 +7849,7 @@
       "role": {
         "name": "Rol",
         "title": "Hangi rolü üstlenecek?",
-        "lead": "Bir başlangıç noktası seçin: gerisini biz doldururuz."
+        "lead": "Bir başlangıç noktası seçin. Gerisini biz doldururuz."
       },
       "identity": {
         "name": "Kimlik",
@@ -9587,6 +9596,9 @@
       "hidden": "Adresini yalnızca rutini değiştirebilenler görür.",
       "nobody": "Bir çağrıyla başlayan çalıştırmalar, rutini oluşturan kişinin e-postası, Vault'u ve hafızası olmadan çalışır.",
       "trusted": "Çağrılar çalışma alanının kendi sistemlerinden gelir: başlattıkları çalıştırmalar, rutini oluşturan kişinin e-postası, Vault'u ve hafızasıyla çalışır.",
+      "trustedSwitch": "Kendi sistemimizden geliyor",
+      "trustedSwitchHelp": "Yalnızca bu adresi ekibin bir sistemi, örneğin bir uyarı ya da bir dağıtım çağırıyorsa açın. Böylece rutin, diğer çalıştırmalarında olduğu gibi bilgisayarda komut çalıştırır. Metin müşterilerden ya da dışarıdan gelebiliyorsa kapalı bırakın.",
+      "trustedCreatorOnly": "Bunu yalnızca rutini oluşturan kişi açabilir.",
       "methods": "Kabul edilen yöntemler",
       "methodsHelp": "Adres yalnızca işaretli yöntemlere yanıt verir. GET ile URL'nin sorgu parametreleri çağrının verisi olur.",
       "methodsLine": "{{methods}} kabul eder.",
@@ -12739,7 +12751,7 @@
       "closeDirty_other": "Açık {{count}} dosyada kaydetmediğiniz değişiklikler var. Kapatınca kaybolur.",
       "failed": "Worktree hazırlanamadı.",
       "retry": "Tekrar dene",
-      "githubAccess": "Bu çalışma alanının bu depoya erişimi yok. Deponun bulunduğu yeri (GitHub, GitLab veya Bitbucket) Ayarlar › Bağlayıcılar’dan bağlayın ya da bilgisayardaki bir projede (yalnızca bir ad) oturum başlatın."
+      "githubAccess": "Bu çalışma alanının bu depoya erişimi yok. Ayarlar › Bağlayıcılar’dan bağlayın."
     },
     "leave": {
       "title": "Kaydetmeden çıkılsın mı?",
@@ -17916,7 +17928,8 @@
       "waiting": "Ajanların internet bağlantısı yeniden kuruluyor. Bağlantıları geri gelene kadar bekler.",
       "via": "Ajanlar {{name}} bilgisayarının internetini kullanıyor",
       "viaHint": "Siteler o bilgisayarın konumunu görür. Onu bağlayan kişi bunu sayfasından kapatabilir.",
-      "offline": "Ajanların interneti yok: {{name}} çevrimdışı"
+      "offline": "Ajanların interneti yok: {{name}} çevrimdışı",
+      "stalled": "Ajanların interneti yok: {{name}} bağlantısını aktarmıyor"
     },
     "maintenance": {
       "short": {
@@ -21003,6 +21016,7 @@
       "brain_unavailable_plan_owner": "{{brain}}, sahibime ait olmayan bir planla düşünecekti, bu yüzden kullanmıyorum. Sayfamda sahibimin hesabını bağlayın.",
       "brain_unavailable_shared_login": "Bilgisayarım tüm ajanlar için Claude oturumunu şu anda kullanamıyor. Kullanabildiğimde yanıtlayacağım. Başarısız olmaya devam ederse Yapay zekâ hesapları bölümünde Claude'u yeniden bağlayın.",
       "brain_unavailable_lent_offline": "Şu an internetim yok: {{computer}} çevrimdışı ve bu çalışma alanının ajanları yalnızca onun internetini kullanıyor. Geri geldiğinde ya da sayfasında “Yalnızca bu bilgisayarın internetini kullan” kapatıldığında yanıtlayacağım.",
+      "brain_unavailable_lent_stalled": "Şu an internetim yok: {{computer}} çevrimiçi ama bağlantısını aktarmıyor ve bu çalışma alanının ajanları yalnızca onun internetini kullanıyor. Yeniden aktarmaya başladığında ya da sayfasında “Yalnızca bu bilgisayarın internetini kullan” kapatıldığında yanıtlayacağım.",
       "provider_unavailable": "Yapay zeka sağlayıcım şu anda yanıt vermiyor. Geri gelir gelmez yanıt vereceğim.",
       "provider_wait_rate_limit": "{{provider}} şu anda bu anahtarın isteklerini sınırlıyor. İzin verir vermez yanıt vereceğim.",
       "provider_wait_down": "{{provider}} şu anda çalışmıyor veya aşırı yüklü. Geri gelir gelmez yanıt vereceğim.",

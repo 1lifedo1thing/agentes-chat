@@ -666,6 +666,15 @@
       "ownerWaitsLead": "Buka tautan pemilik server ini (berakhiran /owner#claim=…), di komputer ini atau di ponselmu.",
       "noPassword": "Akun ini masuk dari aplikasi agentes.chat.",
       "noPasswordLead": "Di komputer yang menjalankan server ini, buka aplikasinya lalu pilih Tambah kata sandi di Pengaturan › Akunmu.",
+      "noPasswordEmail": "Akun ini belum punya kata sandi.",
+      "noPasswordEmailLead": "Aku kirimkan kode lewat email untuk masuk.",
+      "sendCode": "Kirim kode",
+      "codeInstead": "Kirim kode lewat email saja",
+      "emailCode": "Ketik kode yang kukirim ke emailmu.",
+      "emailCodeLead": "Kodenya 6 digit dan berlaku 10 menit. Belum masuk dalam 1 menit? Cek folder spam.",
+      "emailCodeLabel": "Kode dari email",
+      "resendCode": "Kirim kode lain",
+      "codeResent": "Sudah kukirim yang baru. Cek emailmu lagi.",
       "backToSignIn": "Kembali ke halaman masuk",
       "backToAccount": "Kembali ke {{name}}",
       "toAuthorizeApp": "Untuk menghubungkan aplikasi ke agentes.chat."
@@ -7598,7 +7607,7 @@
       "role": {
         "name": "Peran",
         "title": "Apa perannya?",
-        "lead": "Pilih titik awal: sisanya kami isi."
+        "lead": "Pilih titik awal. Sisanya kami isi."
       },
       "identity": {
         "name": "Identitas",
@@ -9321,6 +9330,9 @@
       "hidden": "Hanya yang bisa mengubah rutinitas ini yang melihat alamatnya.",
       "nobody": "Eksekusi yang dimulai oleh panggilan berjalan tanpa email, Vault, dan memori pembuat rutinitas.",
       "trusted": "Panggilan berasal dari sistem workspace-mu sendiri: eksekusi yang dimulainya berjalan dengan email, Vault, dan memori pembuat rutinitas.",
+      "trustedSwitch": "Dari sistem kita sendiri",
+      "trustedSwitchHelp": "Nyalakan hanya jika yang memanggil alamat ini adalah sistem tim, seperti peringatan atau deploy. Dengan begitu rutinitas ini menjalankan perintah di komputer seperti pada eksekusi lainnya. Biarkan mati jika teksnya bisa datang dari pelanggan atau pihak luar.",
+      "trustedCreatorOnly": "Hanya pembuat rutinitas ini yang bisa menyalakannya.",
       "methods": "Metode yang diterima",
       "methodsHelp": "Alamat ini hanya menjawab metode yang dicentang. Dengan GET, parameter kueri URL menjadi data panggilan.",
       "methodsLine": "Menerima {{methods}}.",
@@ -12361,7 +12373,7 @@
       "closeDirty_other": "{{count}} file yang terbuka punya perubahan yang belum kamu simpan. Perubahan itu hilang saat sesi ditutup.",
       "failed": "Worktree tidak bisa disiapkan.",
       "retry": "Coba lagi",
-      "githubAccess": "Workspace ini tidak punya akses ke repositori ini. Hubungkan tempat repositori itu berada (GitHub, GitLab, atau Bitbucket) di Pengaturan › Konektor, atau mulai sesi pada proyek di komputer (cukup sebuah nama)."
+      "githubAccess": "Workspace ini tidak punya akses ke repositori ini. Hubungkan di Pengaturan › Konektor."
     },
     "leave": {
       "title": "Keluar tanpa menyimpan?",
@@ -17405,7 +17417,8 @@
       "waiting": "Menyambungkan ulang internet agen. Koneksi mereka menunggu sampai kembali.",
       "via": "Agen memakai internet {{name}}",
       "viaHint": "Situs melihat lokasi komputer itu. Orang yang menghubungkannya bisa mematikannya di halamannya.",
-      "offline": "Agen tidak punya internet: {{name}} sedang offline"
+      "offline": "Agen tidak punya internet: {{name}} sedang offline",
+      "stalled": "Agen tidak punya internet: {{name}} tidak meneruskan koneksinya"
     },
     "maintenance": {
       "short": {
@@ -20445,6 +20458,7 @@
       "brain_unavailable_plan_owner": "{{brain}} akan berpikir dengan paket yang bukan milik pemilikku, jadi tidak kupakai. Hubungkan akun pemilikku di halamanku.",
       "brain_unavailable_shared_login": "Komputerku belum bisa memakai login Claude untuk semua agen sekarang. Aku akan menjawab begitu bisa. Kalau terus gagal, hubungkan Claude lagi di Akun AI.",
       "brain_unavailable_lent_offline": "Aku tidak punya internet sekarang: {{computer}} sedang offline, dan agen di workspace ini hanya memakai internetnya. Aku akan menjawab saat komputer itu kembali, atau setelah “Pakai hanya internet komputer ini” dimatikan di halamannya.",
+      "brain_unavailable_lent_stalled": "Aku tidak punya internet sekarang: {{computer}} sedang online, tapi tidak meneruskan koneksinya, dan agen di workspace ini hanya memakai internetnya. Aku akan menjawab saat komputer itu meneruskannya lagi, atau setelah “Pakai hanya internet komputer ini” dimatikan di halamannya.",
       "provider_unavailable": "Penyedia AI-ku sedang tidak merespons. Aku akan menjawab begitu ia kembali.",
       "provider_wait_rate_limit": "{{provider}} sedang membatasi permintaan dari kunci ini. Aku akan menjawab begitu diizinkan.",
       "provider_wait_down": "{{provider}} sedang mati atau kelebihan beban. Aku akan menjawab begitu ia kembali.",

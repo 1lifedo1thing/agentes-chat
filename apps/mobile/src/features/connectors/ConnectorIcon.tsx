@@ -15,8 +15,8 @@ const ANDROID = Platform.OS === "android";
  * A service's mark on a tile, as the web draws it: a one-color brand icon tinted in the brand's color (the ink for
  * near-black brands), else a mark in its own colors (the web's `/brands/` files, or the icon a server connected by
  * address gave as `image`, loaded with the session), else a monogram. `check`: a small check on the corner once it
- * is connected (no tags). On Android the tile's edge is 1 dp in `outlineVariant`, Material 3's: a white tile on the
- * light page showed no edge in a hairline of the faintest line.
+ * is connected (no tags). On Android the tile's edge is 1 dp in the separator's tone, an outlined card's: a white tile
+ * on the light page showed no edge in a hairline of the faintest line.
  */
 export function ConnectorIcon({
   def,
@@ -65,7 +65,7 @@ export function ConnectorIcon({
           height: size,
           borderRadius: radius,
           backgroundColor: loose ? "transparent" : tile,
-          borderColor: lettered || loose ? "transparent" : ANDROID ? c.outlineVariant : c.line,
+          borderColor: lettered || loose ? "transparent" : ANDROID ? c.separator : c.line,
         },
       ]}
       accessible={false}

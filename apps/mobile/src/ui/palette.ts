@@ -42,11 +42,6 @@ export interface AppColors extends ThemeColors {
    * state (an open step's ring): 3:1 on the page and on a sheet, as a control's boundary needs.
    */
   outline: string;
-  /**
-   * A surface's edge on a ground of its own tone (Android: Material 3's OutlineVariant, around a card, a logo's tile, a
-   * block inside a row on a sheet), where iOS draws its ring.
-   */
-  outlineVariant: string;
   /** The hairline between a list's rows, the system's own (`separator`): a step darker than `line2`. */
   separator: string;
   /**
@@ -129,7 +124,6 @@ function systemColors(scheme: Scheme): AppColors {
       badge: "#ff453a",
       grabber: "rgba(235, 235, 245, 0.3)",
       outline: "#7c7c80",
-      outlineVariant: "#3a3a3c",
       separator: "rgba(84, 84, 88, 0.65)",
       label2: "rgba(235, 235, 245, 0.6)",
       label3: "rgba(235, 235, 245, 0.3)",
@@ -151,7 +145,6 @@ function systemColors(scheme: Scheme): AppColors {
     badge: "#ff3b30",
     grabber: "rgba(60, 60, 67, 0.3)",
     outline: "#86868b",
-    outlineVariant: "#c7c7cc",
     separator: "rgba(60, 60, 67, 0.29)",
     label2: "rgba(60, 60, 67, 0.6)",
     label3: "rgba(60, 60, 67, 0.3)",
