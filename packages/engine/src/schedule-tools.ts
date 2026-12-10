@@ -41,7 +41,7 @@ import {
   type RoutineTriggerInput,
   type RoutineView,
   routineTimezone,
-  runRoutineNow,
+  startRoutineNow,
   updateRoutine,
 } from "./routines";
 import { timezoneName } from "./rrule";
@@ -1127,10 +1127,11 @@ export function createScheduleToolSource(deps: Omit<RoutineDeps, "db">): ToolSou
           // The right hand deletes or runs any agent's routine the person may manage (checked as them).
           const own = await ownRoutine(ctx, id, isRightHand(await getAgentCached(ctx.db, ctx.orgId, ctx.agentId)));
           if (!own.row) return { content: own.error, isError: true };
-          const routine = await runRoutineNow(routineDeps(ctx), requester, ctx.orgId, id);
+          const { view: routine, runId } = await startRoutineNow(routineDeps(ctx), requester, ctx.orgId, id);
           return {
             content: `Started a run of routine ${id} "${routine.name}": it works in the background and ${reportText(routine)}, in ${await whereOf(ctx, routine)}. Tell the person it's running; don't wait for it.`,
-            data: { routine: { id } },
+            // The run rides on the reply (`meta.routineRuns`): its card under it shows it working, then how it ended.
+            data: { routine: { id }, ...(runId ? { routineRun: { routineId: id, runId } } : {}) },
           };
         } catch (error) {
           return failed(error);
