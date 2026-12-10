@@ -117,7 +117,11 @@ export const AgentTasksOpen: StoryObj = {
       seedDm(s, { type: "agent", id: ATLAS_ID }, { ago: 12, body: "On it: two things running." });
       s.taskManager = {
         tasks: [
-          atlasTask({ runId: "r-api", label: "Look into the slow API" }),
+          // A task's label is at most 80 characters: the longest wraps whole, its Stop on its first line.
+          atlasTask({
+            runId: "r-api",
+            label: "Find why the invoice export times out for workspaces with over 2,000 invoices",
+          }),
           atlasTask({ runId: "r-report", label: "Weekly report", startedAt: ago(4), createdAt: ago(4) }),
         ],
         ended: [],
@@ -135,5 +139,6 @@ export const AgentTasksOpen: StoryObj = {
     layout: "fullscreen",
     covers: { route: "/org/$orgId/dm/agent/$agentId", files: ["components/tasks/AgentTasksPanel.tsx"] },
   },
+  tags: ["long-text"],
 };
 AgentTasksOpen.name = "Agent's tasks open";

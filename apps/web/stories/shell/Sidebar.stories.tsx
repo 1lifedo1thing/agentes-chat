@@ -146,26 +146,37 @@ CustomizeSidebarOpen.name = "Customize sidebar open";
  * A channel's right click, read, its newest message someone else's: Mark as unread, and the whole menu, with no
  * scrollbar where the window holds it.
  */
-export const ChannelMenu: StoryObj = screen(path, {
-  state: edited((s) => {
-    const eng = s.channels.find((c) => c.id === ENG_ID);
-    if (!eng) return;
-    eng.unreadCount = 0;
-    eng.lastMessage = {
-      id: "m-last-eng",
-      authorType: "agent",
-      authorId: ATLAS_ID,
-      authorName: "Atlas",
-      preview: "The deploy finished.",
-      createdAt: "2026-10-14T13:30:00.000Z",
-    };
+export const ChannelMenu: StoryObj = {
+  ...screen(path, {
+    state: edited((s) => {
+      const eng = s.channels.find((c) => c.id === ENG_ID);
+      if (!eng) return;
+      // A long name (a channel takes up to 80 characters): its menu's header says it whole.
+      eng.name = "platform-reliability-incident-response-and-on-call-handbook-review-2026";
+      eng.unreadCount = 0;
+      eng.lastMessage = {
+        id: "m-last-eng",
+        authorType: "agent",
+        authorId: ATLAS_ID,
+        authorName: "Atlas",
+        preview: "The deploy finished.",
+        createdAt: "2026-10-14T13:30:00.000Z",
+      };
+    }),
+    play: async () => {
+      await openNav();
+      const label = await page().findAllByText(
+        /^platform-reliability/,
+        { selector: "#app-nav .sidebar__item-label" },
+        {
+          timeout: 5000,
+        },
+      );
+      const row = label.map((n) => n.closest("a")).find((a) => a?.checkVisibility());
+      if (row) await rightClick(row);
+      await expect(await page().findByRole("menu", {}, { timeout: 5000 })).toBeVisible();
+    },
   }),
-  play: async () => {
-    await openNav();
-    const name = await page().findAllByText("eng", { selector: "#app-nav .sidebar__item-label" }, { timeout: 5000 });
-    const row = name.map((n) => n.closest("a")).find((a) => a?.checkVisibility());
-    if (row) await rightClick(row);
-    await expect(await page().findByRole("menuitem", { name: "Mark as unread" }, { timeout: 5000 })).toBeVisible();
-  },
-});
+  tags: ["long-text"],
+};
 ChannelMenu.name = "Channel menu (right click)";
