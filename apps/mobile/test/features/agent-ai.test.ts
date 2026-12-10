@@ -1585,10 +1585,11 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
 
   test("the screens: the order with Move up and Move down, the pin switch, the limit's way out only when it waits", async () => {
     const read = (file: string) => Bun.file(new URL(`../../src/features/ai/${file}`, import.meta.url).pathname).text();
-    const [accounts, ai, advanced] = await Promise.all([
+    const [accounts, ai, advanced, note] = await Promise.all([
       read("AiAccountsScreen.tsx"),
       read("AgentAiScreen.tsx"),
       read("AgentAdvancedScreen.tsx"),
+      read("UsagePauseCard.tsx"),
     ]);
     // The order numbers the account rows themselves: each account once, never a second list.
     expect(accounts).toContain("rows.filter((a) => !placed.has(a.id)).map((a) => accountRow(a))");
@@ -1607,6 +1608,13 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     expect(ai).toContain("const offers = waits && kind && view ?");
     expect(ai).toContain('t("agentPage.work.brain.limit.now", { account: accountInLine(t, chain.goesOnWith) })');
     expect(ai).toContain("{[accountNote, limitLine, model?.needs ?");
+    // One more account: at the limit for this agent now, before it next in its order (the web's two ways in).
+    expect(ai).toContain('label={t("usageCard.addAccount")}');
+    expect(ai).toContain('(waits ? connect(current) : openConnectAi({ plan: planOfKind(kind), more: "1" }))');
+    // The chat's note at a plan's limit: Connect an AI for that agent, on its plan's page.
+    expect(note).toContain(
+      'if (fix === "addAccount") openConnectAi({ agentId, ...(plan ? { plan: planOfKind(plan) } : {}) });',
+    );
     expect(advanced).toContain("toggle={shown.accountPinned}");
     expect(advanced).toContain("accountPinned: pending.accountPinned ?? now.accountPinned");
   });
