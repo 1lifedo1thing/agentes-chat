@@ -14081,7 +14081,11 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   width: 132px;
   margin-top: calc((var(--access-axis) - var(--control-h-sm)) / 2);
 }
-/* Only to look at: the level in words, at the row's end. */
+/* Only to look at: the level in words, at the row's end on the name's lines, never wrapped away onto a line of its own
+   (the words beside it wrap instead). */
+.ac-access__row:has(> .ac-access__level) {
+  flex-wrap: nowrap;
+}
 .ac-access__level {
   flex: none;
   display: flex;
