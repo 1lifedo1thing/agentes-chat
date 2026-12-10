@@ -653,6 +653,17 @@ const FAILING: Shot[] = [
   R("AI accounts", "Usage", "Could not load", main("usage.tsx"), "/usage"),
   R("Settings", "Audit", "Could not load", main("settings/audit/index.tsx"), "/settings/audit"),
   R("Settings", "Join requests", "Could not load", main("join-requests.tsx"), "/join-requests"),
+  R("Work", "Inbox", "Could not load", main("(tabs)/activity/index.tsx"), "/activity"),
+  R("Files", "Drive", "Could not load", main("(tabs)/drive/index.tsx"), "/drive"),
+  R("Files", "Code", "Could not load", main("coding/index.tsx"), "/coding"),
+  R("Chat", "Archived channels", "Could not load", main("archived-channels.tsx"), "/archived-channels"),
+  R("Agents", "Team", "Could not load", main("team.tsx"), "/team"),
+  R("Agents", "Team templates", "Could not load", main("team-templates.tsx"), "/team-templates"),
+  R("AI accounts", "AI accounts", "Could not load", main("ai-accounts.tsx"), "/ai-accounts"),
+  R("Settings", "Members", "Could not load", main("me/members.tsx"), "/me/members"),
+  R("Settings", "Connectors", "Could not load", main("connectors/index.tsx"), "/connectors"),
+  R("Settings", "Devices", "Could not load", main("settings/devices/index.tsx"), "/settings/devices"),
+  R("Settings", "Storage", "Could not load", main("settings/storage.tsx"), "/settings/storage"),
 ];
 
 const F = inWorld("forms");
@@ -709,6 +720,13 @@ const STEPS: Shot[] = [
     "No password yet",
     "(auth)/(pages)/sign-in/no-password.tsx",
     step("no-password", SIGN_IN_FLOWS.social),
+  ),
+  S(
+    "Onboarding",
+    "Sign in",
+    "Code by email",
+    "(auth)/(pages)/sign-in/email-code.tsx",
+    step("email-code", SIGN_IN_FLOWS.social),
   ),
   S("Onboarding", "Sign in", "Your name", "(auth)/(pages)/sign-in/name.tsx", step("name", SIGN_IN_FLOWS.new)),
   S(

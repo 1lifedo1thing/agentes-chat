@@ -1267,6 +1267,17 @@ export const WORLDS: Record<string, World> = {
       api.orgs.audit = refused;
       api.joinRequests.list = refused;
       api.orgs.planUsage = refused;
+      api.notifications.list = refused;
+      api.artifacts.page = refused;
+      api.code.list = refused;
+      api.chat.archived = refused;
+      api.agents.team = refused;
+      api.agents.teamTemplates = refused;
+      api.machines.aiAccounts = refused;
+      api.orgs.people = refused;
+      api.connectors.catalog = refused;
+      api.devices.list = refused;
+      api.storage.get = refused;
     },
   },
   offers: { signedIn: true, state: offers, prepare: teamApi },
