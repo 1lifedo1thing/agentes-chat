@@ -99,7 +99,8 @@ export const PrivateFiles: StoryObj = {
       await api.artifacts.create(ORG_ID, { title: "Quarter budget", channelId: "c-planning", content });
     },
     play: async () => {
-      await page().findByRole("button", { name: "Only you and Atlas" }, { timeout: 5000 });
+      // Any language: the long-text story takes German pictures too.
+      await waitFor(() => expect(document.querySelector(".drive-who")).not.toBeNull(), { timeout: 5000 });
       [...document.querySelectorAll(".drive-group")].at(-1)?.scrollIntoView({ block: "start" });
     },
   }),
