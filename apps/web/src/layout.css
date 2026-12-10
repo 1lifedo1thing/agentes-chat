@@ -13379,6 +13379,40 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 .agp-file__title:hover {
   text-decoration: underline;
 }
+/* Narrow (a phone, a side panel), as the kit's MediaRow there: the preview never owns a column while the words beside
+   it are squeezed. The title beside it, then what the file is and who sees it at the row's full width, the line breaking
+   between whole facts, then Abrir under them at their start. */
+.agp-files {
+  container-type: inline-size;
+}
+@container (max-width: 479px) {
+  .agp-file {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+  .agp-file__text {
+    display: contents;
+  }
+  .agp-file__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .agp-file__text > .small,
+  .agp-file > .ac-btn {
+    grid-column: 1 / -1;
+  }
+  .agp-file__text > .small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Its words on the facts' edge, its plate reaching out past them, as a ghost's in a row of actions. */
+  .agp-file > .ac-btn {
+    justify-self: start;
+    margin-inline-start: calc(-1 * var(--ghost-plate));
+    padding-inline: var(--ghost-plate);
+  }
+}
 .agp-files__note {
   gap: 6px;
   margin: 12px 0 0;
