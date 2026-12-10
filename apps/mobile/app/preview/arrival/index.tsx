@@ -1,5 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { PREVIEW_KINDS, setPreviewPage } from "@/features/arrival/preview";
+import { usePreviewLocale } from "@/features/preview/locale";
 import { type TourStep, useTour } from "@/features/preview/tour";
 import { router } from "@/ui/navigation";
 import { useTheme } from "@/ui/theme";
@@ -50,6 +51,7 @@ const STEPS: TourStep[] = [
 
 /** Measuring builds only: the screen under the welcome's sheets, and the script that opens them. */
 export default function PreviewArrivalUnder() {
+  usePreviewLocale();
   const { colors } = useTheme();
   useTour(STEPS);
   return <View style={[styles.fill, { backgroundColor: colors.bg }]} />;

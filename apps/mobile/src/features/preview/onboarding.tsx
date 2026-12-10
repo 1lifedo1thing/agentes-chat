@@ -24,6 +24,7 @@ import { agentLook } from "@/features/shared/logic";
 import { useSheet } from "@/features/shared/SheetHost";
 import { type HeaderAction, useHeaderActionOptions } from "@/ui/headerActions";
 import { router } from "@/ui/navigation";
+import { usePreviewLocale } from "./locale";
 import { type TourStep, useTour } from "./tour";
 
 /*
@@ -47,6 +48,7 @@ const base = "/preview/onboarding";
 
 /** The first page and the walk: each step pushed over the one before, as the first run pushes them. */
 export function PreviewOnboardingStart() {
+  usePreviewLocale();
   const { t } = useTranslation();
   const sheet = useSheet();
   const [purpose, setPurpose] = useState<WorkspaceMode | null>(null);
