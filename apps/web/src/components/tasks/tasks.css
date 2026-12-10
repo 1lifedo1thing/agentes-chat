@@ -90,10 +90,11 @@
 }
 /* A wait that opens what it waits on: its words as they are, underlined under the pointer. */
 .tm-state--lead {
+  max-width: 100%;
   padding: 0;
   border: 0;
   background: none;
-  font: inherit;
+  font-family: inherit;
   text-align: start;
   cursor: pointer;
 }
