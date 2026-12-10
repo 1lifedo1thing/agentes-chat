@@ -232,11 +232,33 @@ export const SECRET_FOR_REQUEST: ViewSecret = {
 };
 
 /** A connect_ai page offered for Ada and Atlas, to someone who may also add the workspace's key. */
+/** The workspace's computer a plan signs in on, where every plan runs. */
+export const VIEW_COMPUTER: NonNullable<ViewConnectAi["computer"]> = {
+  machineId: "00000000-0000-4000-8000-0000000000e1",
+  name: "Acme's computer",
+  os: "linux",
+  online: true,
+  keys: true,
+  canAdd: true,
+  brains: {
+    claude_code: true,
+    codex: true,
+    cursor: true,
+    opencode: true,
+    grok: true,
+    antigravity: true,
+    devin: true,
+  },
+  off: {},
+};
+
 export const CONNECT_AI: ViewConnectAi = {
   what: null,
   provider: null,
   canKey: true,
   agents: ["Ada", "Atlas"],
+  computer: VIEW_COMPUTER,
+  have: null,
   ...BACK,
 };
 

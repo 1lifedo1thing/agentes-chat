@@ -787,7 +787,7 @@ export async function usesOnlyLent(db: Executor, orgId: string): Promise<boolean
 /** The computers `orgId` is lent "only" (`usesOnlyLent`), the newest pick first. */
 const onlyLenders = (db: Executor, orgId: string) =>
   db
-    .select({ id: machines.id, name: machines.name })
+    .select({ id: machines.id, name: machines.name, stalledAt: machines.egressStalledAt })
     .from(machines)
     .where(
       and(
@@ -802,23 +802,29 @@ const onlyLenders = (db: Executor, orgId: string) =>
     .orderBy(desc(sql`coalesce(${machines.egressShareAt}, ${machines.createdAt})`));
 
 /**
- * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such is online: they have no
- * internet now. Null otherwise.
+ * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such carries: offline, or
+ * online with its lent connections failing (`stalled`, `egress_stalled_at`). They have no internet now. Null otherwise.
  */
 export async function lentOnlyOffline(
   deps: { db: Executor; machines?: { status(machineId: string): Promise<{ online: boolean } | null> } },
   orgId: string,
-): Promise<{ machineId: string; name: string } | null> {
+): Promise<{ machineId: string; name: string; stalled: boolean } | null> {
   const rows = await onlyLenders(deps.db, orgId);
   const [first] = rows;
   if (!first || !deps.machines) return null;
   const online = await Promise.all(rows.map((r) => deps.machines?.status(r.id).catch(() => null)));
-  return online.some((m) => m?.online) ? null : { machineId: first.id, name: first.name };
+  if (rows.some((r, i) => online[i]?.online && !r.stalledAt)) return null;
+  const stalled = rows.find((_r, i) => online[i]?.online);
+  const shown = stalled ?? first;
+  return { machineId: shown.id, name: shown.name, stalled: stalled !== undefined };
 }
 
-/** What an agent reads when nothing reaches the internet because the computer it is lent "only" is offline. */
-export const lentOfflineText = (name: string) =>
-  `No internet: ${name} is offline, and this workspace's agents use only its internet ("Use only this computer's internet" on its page). Nothing reaches the internet until it is back online.`;
+/**
+ * What an agent reads when nothing reaches the internet because the computer it is lent "only" doesn't carry it:
+ * offline, or online but passing nothing on (`stalled`).
+ */
+export const lentOfflineText = (name: string, stalled = false) =>
+  `No internet: ${name} ${stalled ? "is online but doesn't pass its connection on" : "is offline"}, and this workspace's agents use only its internet ("Use only this computer's internet" on its page). Nothing reaches the internet until it ${stalled ? "carries connections again" : "is back online"}.`;
 
 /**
  * The workspace's computer's observed way out, its country kept only when it was seen on the route its agents take
@@ -891,11 +897,15 @@ async function machineViews(db: Database, actorId: string, orgId: string, only?:
   const lenders = rows.filter(
     ({ machine: r }) => r.kind === "connected" && r.egressShare && r.protocol >= EGRESS_SHARE_PROTOCOL,
   );
-  const lends = ({ machine: r }: (typeof rows)[number]) => machineOnline(r, now) && !machinePause(r, now);
+  const lends = ({ machine: r }: (typeof rows)[number]) =>
+    machineOnline(r, now) && !machinePause(r, now) && r.egressStalledAt === null;
   const lenderOnline = lenders.some(lends);
   // Lent "only" (amendment 2026-11-27 c) and none such lends now: the agents have no internet, and the apps say whose.
   const onlyLenders = lenders.filter((r) => r.machine.egressOnly);
-  const onlyLender = onlyLenders.some(lends) ? undefined : onlyLenders.at(-1);
+  // One online that passes nothing on is the one to name: it is there, and the reason is its own.
+  const onlyLender = onlyLenders.some(lends)
+    ? undefined
+    : (onlyLenders.filter((r) => machineOnline(r.machine, now)).at(-1) ?? onlyLenders.at(-1));
   return rows.map(({ machine: m, pairedByName }) => {
     const mine = m.pairedByUserId === actorId;
     const pause = machinePause(m, now);
@@ -931,7 +941,13 @@ async function machineViews(db: Database, actorId: string, orgId: string, only?:
        */
       egressOffline:
         managed && onlyLender
-          ? { machineId: onlyLender.machine.id, name: onlyLender.machine.name, userName: onlyLender.pairedByName }
+          ? {
+              machineId: onlyLender.machine.id,
+              name: onlyLender.machine.name,
+              userName: onlyLender.pairedByName,
+              /** Online, but its lent connections fail (`egress_stalled_at`). */
+              stalled: machineOnline(onlyLender.machine, now) && onlyLender.machine.egressStalledAt !== null,
+            }
           : null,
       lastSeenAt: m.lastSeenAt?.toISOString() ?? null,
       hostname: managed ? "" : m.hostname,

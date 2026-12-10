@@ -91,6 +91,7 @@ import {
   brainSpeedFor,
   forgetModelLimit,
   forgetPlanLimit,
+  lentUnavailable,
   type ModelScope,
   NO_AI_CODES,
   noteAnswered,
@@ -247,6 +248,7 @@ import {
   localPathsCited,
   repeatedCalls,
   reportRunFailure,
+  returnIsPause,
   shownNudge,
   type TurnEndDecision,
   toolsNamed,
@@ -282,7 +284,7 @@ import {
 import { type Feedback, queueFeedback } from "./feedback";
 import type { PendingFeedbackOffer } from "./feedback-offers";
 import { deliverySummary } from "./first-delivery";
-import { comesBackHere, FOLLOW_UP_TOOL, wakesLater } from "./follow-through";
+import { cancelRunReturns, comesBackHere, FOLLOW_UP_TOOL, runReturns, wakesLater } from "./follow-through";
 import { cutText, hasQuestionMark } from "./format";
 import type { ModelGateway } from "./gateway";
 import { type CodeSetup, codeStart } from "./git/machine";
@@ -403,6 +405,7 @@ import {
   publishPauseCards,
   type RunToolScope,
   runMessageMeta,
+  type StartedRoutineRun,
   storedTranscript,
   takeBridgeResult,
   waitOf,
@@ -766,6 +769,8 @@ export interface Transcript {
   phone?: BrowserTrailStep[];
   /** Tasks the right hand handed on, not yet on a posted message (`meta.tasks`, its chips). */
   tasks?: HandedTask[];
+  /** Routine runs it started, not yet on a posted message (`meta.routineRuns`, their cards). */
+  routineRuns?: StartedRoutineRun[];
   /** A report it offered about the app, not yet on a posted message (`meta.feedbackOffer`, ADR 0160 §12). */
   feedbackOffer?: PendingFeedbackOffer;
   /** A switch a call found off on its computer, not yet on a posted message (`meta.toolOff`, its one-click card). */
@@ -3930,7 +3935,7 @@ async function executeRunInner(
    * computer's own tools on a computer brain) and every call it tried (`triedCalls`). An `untried` nudge names them.
    */
   const evidenceFor = (t: Transcript) => {
-    const evidence = { means: [] as string[], tried: [] as string[] };
+    const evidence = { means: [] as string[], tried: [] as string[], tools: [] as string[] };
     let gathering: Promise<typeof evidence> | null = null;
     const read = async () => {
       const names = new Set([...granted, ...tools].map((x) => x.name));
@@ -3953,6 +3958,7 @@ async function executeRunInner(
             .catch(() => [])
         : [];
       evidence.means = [...turnMeans(names, teammates, await isPersonalWorkspace(db, run.orgId)), ...own];
+      evidence.tools = [...names];
       // No call executed in this run: no tool step to read.
       evidence.tried = t.executedCalls ? await triedCalls(db, run, t.harnessTried) : (t.harnessTried ?? []);
       return evidence;
@@ -4519,6 +4525,13 @@ async function executeRunInner(
    * room for the turn (`busy`) is asked again every `COMPUTER_BUSY_RETRY_MS` (`PERSON_ROOM_RETRY_MS` when a person waits)
    * until it runs.
    */
+  /** `lentUnavailable` where `machineId` borrows (the workspace's computer, or this server's own); else null. */
+  const lentCutOff = async (machineId: string | null) => {
+    const status = machineId && deps.machines ? await deps.machines.status(machineId).catch(() => null) : null;
+    return deps.machines && (status?.kind === "managed" || status?.kind === "host")
+      ? lentUnavailable({ db, machines: deps.machines }, run.orgId)
+      : null;
+  };
   const brainUnavailable = async (
     u: BrainUnavailability & { queued?: boolean; retryAt?: number; room?: RoomWaitCause },
     look?: "first" | "again",
@@ -6602,6 +6615,17 @@ async function executeRunInner(
         // Held or suspended meanwhile: that is why, whatever the brain made of the refusal.
         const paused = await standingRefusal(db, run.orgId, run.agentId);
         if (paused) return fail(paused.message);
+        // Its computer borrows the internet of a computer lent "only" that carries nothing now (ADR 0237): the turn
+        // failed on the workspace's own network choice, not on its provider or its CLI, and waits for that computer.
+        // Only a failure of its CLI's own: its computer away or busy says nothing of its internet.
+        if (turnPlan.kind !== "model" && error instanceof BrainFailure && !UNAVAILABLE_CODES.has(error.code)) {
+          const lent = await lentCutOff(turnPlan.session?.machineId ?? agent.machineId ?? null);
+          if (lent) {
+            const handled = await brainUnavailable(lent);
+            if (handled === "fallback" || handled === "moved") continue;
+            if (handled === "waited" || handled === "failed") return;
+          }
+        }
         // The key standing in for the right hand's plan was refused before it answered: back to that plan.
         if (turnPlan.kind === "model" && error instanceof ProviderError && keyRefused(error)) {
           const back = await backToOwnBrain(error);
@@ -7085,6 +7109,7 @@ async function executeRunInner(
           judged: record,
           mission: false,
           wakesLater: () => wakesLater(db, run),
+          returns: () => runReturns(db, run),
           prepare: () => void judging.gather().catch(() => {}),
           verdict: checker
             ? async () => {
@@ -7325,6 +7350,19 @@ async function executeRunInner(
         wakesLater: async () =>
           (plan.missionId ? await missionAsksPerson(db, plan.missionId) : false) ||
           wakesLater(db, run, (t as { detachedWaits?: { waitId: string }[] }).detachedWaits),
+        returns: () => runReturns(db, run),
+        isPause: checker
+          ? async (returns) =>
+              returnIsPause(checker, {
+                orgId: run.orgId,
+                agentId: run.agentId,
+                runId: run.id,
+                request,
+                reply: judged,
+                returns,
+                tried: (await judging.gather()).tried,
+              })
+          : null,
         comesBack: () => comesBackHere(db, run),
         prepare: () => void judging.gather().catch(() => {}),
         verdict: checker
@@ -7390,6 +7428,8 @@ async function executeRunInner(
       if (decision.verdict)
         t.followThroughVerdict = decision.outcome === "waiting" ? "waiting" : verdictRecord(decision.verdict);
       t.continuation = advanceContinuation(state, decision, work);
+      // Its return only paused work it can do now: canceled, so nothing wakes it there later.
+      if (decision.rule === "pause") await cancelRunReturns({ db, pubsub: deps.pubsub }, run).catch(() => {});
       const nudgedAs = {
         decision: "decision",
         answer: sentinelOnly ? "sentinel" : "empty",
@@ -7401,6 +7441,7 @@ async function executeRunInner(
         open_request: "open_request",
         tool_names: "tool_names",
         local_paths: "local_paths",
+        pause: "pause",
       }[decision.rule];
       const { nudge: _, ...recorded } = { ...decision, count: t.continuation.count };
       later(() =>
@@ -7434,6 +7475,7 @@ async function executeRunInner(
         // Nor a secret asked in the chat (ADR 0109 addendum).
         // Nor a result it claims that no call produced (ADR 0167).
         // Nor a reply naming its tools to a person, nor one citing files on its computer, which nobody else can open.
+        // Nor one announcing when it comes back to work it goes on with now (`pause`).
         if (
           decision.rule === "decision" ||
           decision.rule === "answer" ||
@@ -7441,12 +7483,13 @@ async function executeRunInner(
           decision.rule === "secret" ||
           decision.rule === "unbacked" ||
           decision.rule === "tool_names" ||
-          decision.rule === "local_paths"
+          decision.rule === "local_paths" ||
+          decision.rule === "pause"
         ) {
           // Its text is never picked up again as unposted words: as the closing line of a turn that writes nothing, in
           // what a stopped run wrote, or by the restart sweep. A give-up judged untried still goes out if nothing better
           // comes (`held`), and so does a reply held for its wording (`heldWording`).
-          if (["secret", "unbacked", "tool_names", "local_paths"].includes(decision.rule))
+          if (["secret", "unbacked", "tool_names", "local_paths", "pause"].includes(decision.rule))
             t.postedUpTo = t.messages.length;
           // Held for its wording only, it is still an answer: posted wherever the run ends before its next words. Its
           // text already carries a reply held back before it (`heldWords`). A later reply held for what it says
@@ -8496,8 +8539,8 @@ const FEEDBACK_SEND = "feedbackSend";
  * agents it consulted, where it browsed and what it did on its desktop and on phones onto the
  * message being posted (the "memory updated", file preview, mission link, code session,
  * "message from @agent", browser and desktop cards, the phone lines), a report it offered about the app (its row under
- * the reply), the views it sent a link to on the outside chat (their buttons in the app), and that a file it opened
- * reached it as text only.
+ * the reply), the views it sent a link to on the outside chat (their buttons in the app), the routine runs it started
+ * (their cards) and that a file it opened reached it as text only.
  */
 function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   const updates = t.memoryUpdates ?? [];
@@ -8509,6 +8552,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   const desktop = t.desktop ?? [];
   const phone = t.phone ?? [];
   const tasks = t.tasks ?? [];
+  const routineRuns = t.routineRuns ?? [];
   const offer = t.feedbackOffer;
   const textOnly = t.filesTextOnly === true;
   const toolOff = t.toolOff;
@@ -8526,6 +8570,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
     desktop.length === 0 &&
     phone.length === 0 &&
     tasks.length === 0 &&
+    routineRuns.length === 0 &&
     views.length === 0
   )
     return undefined;
@@ -8538,6 +8583,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   t.desktop = [];
   t.phone = [];
   t.tasks = [];
+  t.routineRuns = [];
   t.feedbackOffer = undefined;
   t.filesTextOnly = undefined;
   t.toolOff = undefined;
@@ -8555,6 +8601,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   if (desktop.length > 0) meta.desktop = { steps: desktop };
   if (phone.length > 0) meta.phone = { steps: phone };
   if (tasks.length > 0) meta.tasks = tasks;
+  if (routineRuns.length > 0) meta.routineRuns = routineRuns;
   // The outside chat sends at most `VIEWS_PER_REPLY` links: the app shows the same ones.
   if (views.length > 0) meta.views = views.slice(0, VIEWS_PER_REPLY);
   if (offer) {

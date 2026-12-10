@@ -781,12 +781,29 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
       declineSecret: (session) => request<void>("/api/app/view/secret/decline", { json: {}, ...viewSession(session) }),
       connectAi: (session) => request<ViewConnectAi>("/api/app/view/connect-ai", viewSession(session)),
       saveKey: (session, input) =>
-        request<{ keyHint: string }>("/api/app/view/connect-ai/key", { json: input, ...viewSession(session) }),
-      beginSignIn: (session, kind) =>
-        request<AccountLoginStart>("/api/app/view/connect-ai/sign-in", { json: { kind }, ...viewSession(session) }),
-      sendSignInCode: (session, box) =>
-        request<void>("/api/app/view/connect-ai/sign-in/code", { json: { box }, ...viewSession(session) }),
-      signInStatus: (session) => request<ViewSignInStatus>("/api/app/view/connect-ai/sign-in", viewSession(session)),
+        request<Credential & { checks?: EndpointCheck[] }>("/api/app/view/connect-ai/key", {
+          json: input,
+          ...viewSession(session),
+        }),
+      endpointModels: (session, input) =>
+        request<{ baseURL: string; models: { id: string; label?: string }[]; error?: string }>(
+          "/api/app/view/connect-ai/endpoint-models",
+          { json: input, ...viewSession(session) },
+        ),
+      pickHave: (session, input) =>
+        request<{ label: string }>("/api/app/view/connect-ai/use", { json: input, ...viewSession(session) }),
+      beginSignIn: (session, input) =>
+        request<AccountLoginStart>("/api/app/view/connect-ai/sign-in", { json: input, ...viewSession(session) }),
+      cancelSignIn: (session, loginId) =>
+        request<void>("/api/app/view/connect-ai/sign-in", {
+          method: "DELETE",
+          query: { loginId },
+          ...viewSession(session),
+        }),
+      sendSignInCode: (session, loginId, box) =>
+        request<void>("/api/app/view/connect-ai/sign-in/code", { json: { box, loginId }, ...viewSession(session) }),
+      signInStatus: (session, loginId) =>
+        request<ViewSignInStatus>("/api/app/view/connect-ai/sign-in", { query: { loginId }, ...viewSession(session) }),
       connect: (session) => request<ViewConnect>("/api/app/view/connect", viewSession(session)),
       startConnect: (session) =>
         request<{ url: string | null; connected: boolean }>("/api/app/view/connect/start", {
