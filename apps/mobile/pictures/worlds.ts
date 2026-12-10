@@ -287,6 +287,8 @@ export const CONSULTATION_ID = "consult-deploy";
 export const TEMPLATE_ID = "template-software";
 export const PHONE_ID = "phone-pixel";
 export const SESSION_ID = "session-refresh";
+/** A folder of the Studio Mac's that Ada may use. */
+export const SHOP_FOLDER = "/Users/walter/code/shop";
 export const VAULT_ITEM_ID = "vault-login";
 export const VAULT_CONNECTION_ID = "vault-1password";
 export const ISSUE_NUMBER = 128;
@@ -491,7 +493,21 @@ const MAC_ACCOUNT = (id: string, over: Partial<AiAccount>): AiAccount => ({
 function workApi(api: ApiClient) {
   teamApi(api);
   const machines = fakeMachinesOf.get(api);
-  machines?.pair({ id: MACHINE_ID, name: "Studio Mac", hostname: "studio", os: "darwin", arch: "arm64", agents: [] });
+  machines?.pair({
+    id: MACHINE_ID,
+    name: "Studio Mac",
+    hostname: "studio",
+    os: "darwin",
+    arch: "arm64",
+    agents: [],
+    access: {
+      folders: [
+        { path: SHOP_FOLDER, agents: [ADA_ID] },
+        { path: "/Users/walter/notes", agents: [] },
+      ],
+      tools: { claude: true, codex: true, commands: true, browser: true, desktop: false, terminal: true },
+    },
+  });
   machines?.setAiAccounts({
     accounts: [
       MAC_ACCOUNT("work", {
