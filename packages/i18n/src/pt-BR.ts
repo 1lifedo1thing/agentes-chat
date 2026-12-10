@@ -7200,6 +7200,8 @@ export const ptBR = {
     budgetDefaultHelpAmount: "Vazio: o padrão do workspace ({{amount}}).",
     budgetInvalid: "Use um valor maior que zero.",
     notFound: "Este agente não existe ou foi arquivado.",
+    /** A única saída: os agentes do workspace. */
+    notFoundTeam: "Ver a equipe",
   },
   agentPage: {
     work: {

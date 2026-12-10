@@ -2,7 +2,8 @@ import type { Channel, Run } from "@agenteschat/client";
 import { useChannels, useDms } from "@agenteschat/client";
 import { keeperKey } from "@agenteschat/client/lib/personal-view";
 import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Chip, Icon } from "@agenteschat/ui";
+import { Button, Chip, EmptyState, Icon } from "@agenteschat/ui";
+import { Link } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { WorkingFace } from "@/components/AgentAvatar";
@@ -105,4 +106,24 @@ export function useVisibleChannels() {
     list: (channels.data ?? []).filter((c) => !dmIds.has(c.id)),
     ready: channels.isSuccess && !dms.isPending,
   };
+}
+
+/** An agent that isn't there (or that this person may not open), on its page and its memory's: what happened, and Team. */
+export function AgentNotFound() {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  return (
+    <EmptyState
+      icon="agent"
+      actions={
+        <Button asChild>
+          <Link to="/org/$orgId/team" params={{ orgId: org.id }}>
+            {t("agent.notFoundTeam")}
+          </Link>
+        </Button>
+      }
+    >
+      {t("agent.notFound")}
+    </EmptyState>
+  );
 }

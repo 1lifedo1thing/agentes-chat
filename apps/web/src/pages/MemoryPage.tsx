@@ -38,6 +38,7 @@ import { useDirectory } from "@/hooks/useDirectory";
 import { useTextLimit } from "@/hooks/useTextLimit";
 import { useLandOn } from "@/lib/land-on";
 import { lookOf } from "@/lib/look";
+import { AgentNotFound } from "./agent/pieces";
 import "./memory.css";
 
 export type MemoryTab = "known" | "lessons" | "archived";
@@ -119,7 +120,6 @@ export function usageLabel(t: TFunction, m: Memory, now = new Date()) {
 
 /** An agent's memory: "O que a Ada sabe". `item`: the memory a link opened it at. */
 export function MemoryPage({ agentId, item }: { agentId: string; item?: string }) {
-  const { t } = useTranslation();
   const { org } = useOrg();
   const dir = useDirectory(org.id);
   const agent = dir.agentById.get(agentId);
@@ -133,7 +133,7 @@ export function MemoryPage({ agentId, item }: { agentId: string; item?: string }
   if (!agent) {
     return (
       <div className="page page--mid">
-        <EmptyState icon="agent">{t("agent.notFound")}</EmptyState>
+        <AgentNotFound />
       </div>
     );
   }

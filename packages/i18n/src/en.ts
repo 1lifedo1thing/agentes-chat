@@ -7456,6 +7456,8 @@ export const en = {
     budgetDefaultHelpAmount: "Empty: the workspace default ({{amount}}).",
     budgetInvalid: "Use a value greater than zero.",
     notFound: "This agent doesn't exist or was archived.",
+    /** Its one way out: the workspace's agents. */
+    notFoundTeam: "See the team",
   },
   agentPage: {
     work: {
