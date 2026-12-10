@@ -14646,9 +14646,10 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 .ac-mediarow__body:empty {
   display: none;
 }
-/* `--beside`: the words stand beside the face, as a list's row with a face (a popover's threads, pins and returns): the
-   name with what ends its line, and under the name what it says. The name's capitals start at the face's top: the
-   head and the end take `.ac-captop`, on the name's line. */
+/* `--beside`: a list's row whose words are a name and a line or two under it (a popover's threads, pins and returns), as
+   the sidebar's and the members column's rows: the words stand beside the face, the name with what ends its line, and
+   under the name what it says. The name's capitals start at the face's top: the head and the end take `.ac-captop`,
+   on the name's line. A card keeps its text under the face, at its full width. */
 .ac-mediarow--beside {
   row-gap: 0;
 }

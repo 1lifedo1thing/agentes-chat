@@ -26,11 +26,17 @@ describe("MediaRow", () => {
     expect(body(".ac-mediarow__body")).toContain("min-width: 0;");
   });
 
-  test("nothing puts the text in a column beside the face", () => {
+  test("nothing puts the text in a column beside the face, but a list's row that is made for it (`--beside`)", () => {
     const beside = rules.filter(
-      ([s, b]) => /\.ac-mediarow__body\b/.test(s) && /grid-(column|area)\s*:\s*(2|auto \/ 2)\b/.test(b),
+      ([s, b]) =>
+        /\.ac-mediarow__body\b/.test(s) &&
+        !/\.ac-mediarow--beside\b/.test(s) &&
+        /grid-(column|area)\s*:\s*(2|auto \/ 2)\b/.test(b),
     );
     expect(beside).toEqual([]);
+    // `--beside`: the face beside the name and the line under it, the name's capitals on the face's top.
+    expect(body(".ac-mediarow--beside > .ac-mediarow__body")).toContain("grid-column: 2 / -1;");
+    expect(body(".ac-mediarow--beside > .ac-mediarow__face")).toContain("grid-row: 1 / span 2;");
   });
 
   test("a face of 32 in a card's head, 24 in a list row, 12 and 8 from the name", () => {
