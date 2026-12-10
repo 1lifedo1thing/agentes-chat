@@ -141,7 +141,7 @@ function WhoSees({ who, className, onShare }: { who: string; className: string; 
     <Button
       variant="link"
       icon="lock"
-      className={cx("ac-link--muted drive-who", className)}
+      className={cx("ac-link--muted ac-iconline drive-who", className)}
       aria-haspopup="dialog"
       title={t("share.button")}
       onClick={onShare}

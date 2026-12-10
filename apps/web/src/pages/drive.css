@@ -129,7 +129,7 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
 /*
  * Who sees a private file, after a lock: the kit's quiet link, above the item's own button (it opens Compartilhar).
  * Meaning wraps whole, as a row's title does: a card gives it a line of its own, the list its Where column. The lock
- * stays on the first line's capitals.
+ * stays on the first line's capitals (`.ac-iconline`, from the top).
  */
 .drive-who {
   z-index: var(--z-lifted);
@@ -137,9 +137,6 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   min-width: 0;
   max-width: 100%;
   text-align: left;
-}
-.drive-who > svg {
-  translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
 }
 .drive-who > span {
   min-width: 0;
