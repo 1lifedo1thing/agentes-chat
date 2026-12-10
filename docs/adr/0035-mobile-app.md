@@ -334,12 +334,14 @@ A conversation on the iPhone read as cut, not as passing under its header and fi
 through the header's height and faded in 28 points, the field was three shapes with send as the darkest spot on the
 screen, and a message carried boxes of its own.
 
-- **The soft edge.** `ui/EdgeBlur` lays a blur that grows toward the screen's edge under a wash of the page's color:
-  layers of the system's blur, each reaching less far and blurring more (`EDGE_LAYERS`), as iOS draws no variable
-  blur a view can ask for and a blur under a gradient mask loses its effect. At the top it runs 44 points past the
-  header, the wash strong only behind the status bar (`edgeWash`), so the header's glass shows what passes behind it;
-  at the foot it starts 32 points above the field's ground. Over a background the blur alone, under the background's
-  own band. The system's soft edge (react-native-screens' `scrollEdgeEffects`) wasn't used: it applies to the scroll
+- **The soft edge.** `ui/EdgeBlur` lays a blur that grows toward the screen's edge under a wash of the page's color.
+  iOS draws no variable blur a view can ask for, and a blur under a gradient mask loses its effect, so the band is
+  cut into twelve thin strips of the system's blur (`EDGE_STRIPS`), each a step stronger toward the edge, the last too
+  faint to show where it stops. Layers stacked from the edge (the first build) left a line where each one ended. At
+  the top it runs 44 points past the header, the wash strong only behind the status bar (`edgeWash`), so the header's
+  glass shows what passes behind it; the list draws it under its floating day, which stays sharp. At the foot it
+  runs from 32 points above the field's ground to where that ground is solid. Over a background the blur alone, under
+  the background's own band. The system's soft edge (react-native-screens' `scrollEdgeEffects`) wasn't used: it applies to the scroll
   view the screen finds, and under the toolbar it found none (addendum of 2026-12-01). Android keeps Material's
   opaque bar and plain fade; with Reduce Transparency only the wash. One switch turns the blur off (`EDGE_BLUR`).
 - **One capsule.** On iOS the "+" is inside the field at its start, a quiet button as the mic is at its end, with no

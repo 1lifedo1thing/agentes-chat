@@ -52,8 +52,8 @@ const BOX_TOP = 6;
 const GROUND_MOVE = { duration: 180, easing: Easing.out(Easing.cubic) };
 /**
  * iOS (`EDGE_BLUR`): the conversation's soft edge over the box (`EdgeBlur`), from `EDGE_LEAD` above where its ground
- * starts down to the screen's foot, so a message blurs on its way under the field instead of going sharp into its
- * glass. Android keeps Material's plain fade.
+ * starts down to where the ground is solid, so a message blurs on its way under the field instead of going sharp into
+ * its glass. Android keeps Material's plain fade.
  */
 const EDGE_LEAD = 32;
 
@@ -461,7 +461,7 @@ export function DockBox({
   );
   const ground = useAnimatedStyle(() => ({ top: from.get() }));
   const fadeBand = useAnimatedStyle(() => ({ height: fade.get() }));
-  const edgeAt = useAnimatedStyle(() => ({ top: from.get() - EDGE_LEAD }));
+  const edgeAt = useAnimatedStyle(() => ({ top: from.get() - EDGE_LEAD, height: EDGE_LEAD + fade.get() }));
   return (
     <View ref={ref} onLayout={onLayout} style={[styles.composer, { paddingBottom: bottomPad }, side]}>
       {/* Under the ground: the blur that grows toward the foot; the ground's own fade is its wash. */}
@@ -497,7 +497,7 @@ export function DockBox({
 
 const styles = StyleSheet.create({
   grow: { flex: 1 },
-  edge: { position: "absolute", left: 0, right: 0, bottom: 0 },
+  edge: { position: "absolute", left: 0, right: 0 },
   composer: { paddingHorizontal: DOCK_SIDE, paddingTop: BOX_TOP },
   readOnly: { textAlign: "center", paddingHorizontal: 16, paddingVertical: 12 },
   composerDock: { position: "absolute", left: 0, right: 0, bottom: 0 },

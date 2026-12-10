@@ -727,6 +727,34 @@ function Chat({
     });
   const openPinsHere = useLatest(openPins);
   const goToPinHere = useLatest(goToPin);
+  // iOS: the conversation dissolves under the floating header, as it does under the box: it passes under the bar's
+  // glass blurred more and more toward the top (`EdgeBlur`), so the glass shows its colors and no message is cut there
+  // by a band of the page's color. Over a background it fades into the background itself, never into a band of the
+  // page's color. Under the list's floating day, which stays sharp over it: drawn by the list while it shows, here
+  // while the list is away or its shape stands in for it (the skeleton draws over the list).
+  const skeleton = loading || (showList && !placed);
+  const edgeInList = !loading && listUp && !skeleton;
+  const topEdge = OPAQUE_BAR ? null : walled && wallSize ? (
+    <>
+      <EdgeBlur edge="top" color={c.bg} hold={topHold} wash={false} style={{ top: 0, height: topBand }} />
+      <WallpaperBand
+        wallpaper={backdrop.wallpaper}
+        strength={backdrop.strength}
+        width={wallSize.width}
+        height={wallSize.height}
+        band={topBand}
+        solid={topHold}
+      />
+    </>
+  ) : (
+    <EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />
+  );
+  // Over the conversation, under the header: the soft edge (`topEdge`) while the list doesn't draw it. Not under a
+  // pinned bar or card: the list already starts below them, and a header-tall edge there was a dark band over the first
+  // messages (the pinned bar's own hairline is the edge). On Android the bar is opaque instead: its own band, exactly
+  // its height, over a background too, and no edge under it.
+  const underBar = hasPin ? null : OPAQUE_BAR ? barBand : edgeInList ? null : topEdge;
+
   if (PERF_BENCH) markChatOpening("hooks");
 
   return (
@@ -892,6 +920,7 @@ function Chat({
                     listEnd={listEnd}
                     listPad={listPad}
                     hasPin={hasPin}
+                    topEdge={edgeInList && !hasPin ? topEdge : null}
                   />
                 ) : null}
                 {showList ? null : (
@@ -955,37 +984,12 @@ function Chat({
               </>
             )}
             {/* The messages on their way, or the list still placing itself at its end: their shape, never a blank screen. */}
-            {loading || (showList && !placed) ? (
+            {skeleton ? (
               <DockRoom dock={dock}>
                 {(dockHeight) => <ChatSkeleton look={rowLook} top={hasPin ? 0 : headerHeight} bottom={dockHeight} />}
               </DockRoom>
             ) : null}
-            {!hasPin ? (
-              // The conversation dissolves under the floating header, as it does under the box: it passes under the
-              // bar's glass blurred more and more toward the top (`EdgeBlur`), so the glass shows its colors and no
-              // message is cut there by a band of the page's color. Not under a pinned bar or card: the list already
-              // starts below them, and a header-tall edge there was a dark band over the first messages (the pinned
-              // bar's own hairline is the edge). Over a background it fades into the background itself, never into a
-              // band of the page's color. On Android the bar is opaque instead: its own band, exactly its height, over
-              // a background too, and no edge under it.
-              OPAQUE_BAR ? (
-                barBand
-              ) : walled && wallSize ? (
-                <>
-                  <EdgeBlur edge="top" color={c.bg} hold={topHold} wash={false} style={{ top: 0, height: topBand }} />
-                  <WallpaperBand
-                    wallpaper={backdrop.wallpaper}
-                    strength={backdrop.strength}
-                    width={wallSize.width}
-                    height={wallSize.height}
-                    band={topBand}
-                    solid={topHold}
-                  />
-                </>
-              ) : (
-                <EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />
-              )
-            ) : null}
+            {underBar}
             {channel && !dm && !isThread && member && showList && settled ? (
               // The channel greets you under the bar, as the web's: a newcomer's #general, or the first channel of a day.
               // It drops in, over the list, after the push.

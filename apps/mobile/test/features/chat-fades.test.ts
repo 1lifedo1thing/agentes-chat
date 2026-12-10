@@ -27,13 +27,20 @@ test("the composer's box fades in in a short band at its top, solid under its fi
 
 test("on iOS the conversation dissolves under the bar: a soft edge past it, its wash strong only behind the status bar", () => {
   const chat = chatScreenSource();
+  // Drawn by the list under its floating day, which stays sharp over it; by the screen while the list is away or its
+  // skeleton stands over it.
+  expect(chat).toMatch(/\{topEdge \?\? null\}\s*<DayPill /);
+  expect(chat).toContain("const edgeInList = !loading && listUp && !skeleton;");
+  expect(chat).toContain("topEdge={edgeInList && !hasPin ? topEdge : null}");
   expect(chat).toContain("const topBand = headerHeight + TOP_EDGE_REACH;");
   expect(chat).toContain("const topHold = headerHeight > 0 ? insets.top / topBand : 0;");
   expect(chat).toContain('<EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />');
   // Over a background the blur alone, under the background's own band.
   expect(chat).toMatch(/<EdgeBlur edge="top" color=\{c\.bg\} hold=\{topHold\} wash=\{false\}[^>]*\/>\s*<WallpaperBand/);
   // Under the field the same blur, under the box's own ground, from a little over where that ground starts.
-  expect(chat).toContain("const edgeAt = useAnimatedStyle(() => ({ top: from.get() - EDGE_LEAD }));");
+  expect(chat).toContain(
+    "const edgeAt = useAnimatedStyle(() => ({ top: from.get() - EDGE_LEAD, height: EDGE_LEAD + fade.get() }));",
+  );
   expect(chat).toContain(
     '<EdgeBlur edge="bottom" color={c.bg} hold={0} wash={false} style={StyleSheet.absoluteFill} />',
   );
@@ -49,9 +56,9 @@ test("on Android the top is Material 3's opaque bar: a solid band in the bars' t
     /const barBand = OPAQUE_BAR \? \(\s*<View pointerEvents="none" style=\{\[styles\.topFade, \{ height: headerHeight, backgroundColor: c\.chrome \}\]\} \/>\s*\) : null;/,
   );
   // In place of both the soft edge and a background's band (over a background too, no edge under it); iOS keeps them.
-  const top = chat.slice(chat.indexOf("{!hasPin ? ("), chat.lastIndexOf('<EdgeBlur edge="top"'));
-  expect(top).toMatch(/OPAQUE_BAR \? \(\s*barBand\s*\) : walled && wallSize \? \(\s*<>\s*<EdgeBlur/);
-  expect(top).toContain("band={topBand}");
+  expect(chat).toContain("const topEdge = OPAQUE_BAR ? null : walled && wallSize ? (");
+  expect(chat).toContain("const underBar = hasPin ? null : OPAQUE_BAR ? barBand : edgeInList ? null : topEdge;");
+  expect(chat).toContain("band={topBand}");
   // A pinned mission's card stands under the same band, the first thing in its box under the bar.
   expect(chat).toMatch(/paddingTop: headerHeight \}\}>\s*\{barBand\}/);
 });

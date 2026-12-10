@@ -1,17 +1,25 @@
 import { describe, expect, test } from "bun:test";
-import { EDGE_LAYERS, edgeWash } from "../../src/ui/edge-blur";
+import { EDGE_STRIPS, edgeWash, STRIP_OVERLAP } from "../../src/ui/edge-blur";
 
 describe("the conversation's soft edge under the bar and the field", () => {
-  test("the blur grows toward the edge: each layer reaches less far and blurs more, the widest across the band", () => {
-    expect(EDGE_LAYERS[0]?.reach).toBe(1);
-    for (let i = 1; i < EDGE_LAYERS.length; i++) {
-      const before = EDGE_LAYERS[i - 1];
-      const layer = EDGE_LAYERS[i];
-      expect(layer?.reach).toBeLessThan(before?.reach ?? 0);
-      expect(layer?.intensity).toBeGreaterThan(before?.intensity ?? 0);
+  test("the strips cover the band from the edge to its far end, each a hair into the next: no gap left sharp", () => {
+    expect(EDGE_STRIPS[0]?.near).toBe(0);
+    expect(EDGE_STRIPS.at(-1)?.far).toBe(1);
+    for (let i = 1; i < EDGE_STRIPS.length; i++) {
+      const before = EDGE_STRIPS[i - 1];
+      const strip = EDGE_STRIPS[i];
+      expect(before?.far).toBeCloseTo((strip?.near ?? 0) + STRIP_OVERLAP);
     }
-    // Light steps: no layer's cut is strong enough to read as a line under the wash.
-    for (const layer of EDGE_LAYERS) expect(layer.intensity).toBeLessThanOrEqual(30);
+  });
+
+  test("the blur grows toward the edge in steps too small to see, the faintest at the far end", () => {
+    const blur = EDGE_STRIPS.map((s) => s.intensity);
+    for (let i = 1; i < blur.length; i++) {
+      expect(blur[i]).toBeLessThan(blur[i - 1] ?? 0);
+      expect((blur[i - 1] ?? 0) / (blur[i] ?? 1)).toBeLessThan(1.6);
+    }
+    expect(blur.at(-1)).toBeLessThan(0.6);
+    expect(blur[0]).toBeLessThanOrEqual(24);
   });
 
   test("the wash is strongest on the edge, still strong where it holds and gone at the band's far end", () => {
