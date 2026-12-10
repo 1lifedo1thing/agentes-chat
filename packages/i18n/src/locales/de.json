@@ -683,6 +683,15 @@
       "ownerWaitsLead": "Öffne den Inhaber-Link dieses Servers (er endet auf /owner#claim=…), auf diesem Computer oder auf deinem Handy.",
       "noPassword": "Dieses Konto meldet sich über die agentes.chat-App an.",
       "noPasswordLead": "Öffne auf dem Computer, auf dem dieser Server läuft, die App und wähle Passwort hinzufügen unter Einstellungen › Dein Konto.",
+      "noPasswordEmail": "Dieses Konto hat noch kein Passwort.",
+      "noPasswordEmailLead": "Ich schicke dir einen Code per E-Mail zum Anmelden.",
+      "sendCode": "Code senden",
+      "codeInstead": "Lieber einen Code per E-Mail",
+      "emailCode": "Gib den Code ein, den ich dir per E-Mail geschickt habe.",
+      "emailCodeLead": "Er hat 6 Ziffern und gilt 10 Minuten lang. Nach 1 Minute nichts da? Schau im Spam nach.",
+      "emailCodeLabel": "Code aus der E-Mail",
+      "resendCode": "Neuen Code senden",
+      "codeResent": "Ein neuer ist unterwegs. Schau noch mal in dein Postfach.",
       "backToSignIn": "Zurück zur Anmeldung",
       "backToAccount": "Zurück zu {{name}}",
       "toAuthorizeApp": "Um eine App mit agentes.chat zu verbinden."
@@ -2720,8 +2729,8 @@
       "gone": {
         "title": "Dieser Link ist abgelaufen"
       },
-      "opened": {
-        "title": "Dieser Link wurde schon geöffnet"
+      "done": {
+        "title": "Das wurde hier schon erledigt"
       },
       "closed": {
         "title": "Diese Seite wurde geschlossen"
@@ -2774,17 +2783,7 @@
       },
       "connectAi": {
         "lead": "Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu.",
-        "forAgents": "{{agents}} denkt damit. Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu.",
-        "way": "So verbinden",
-        "plan": "Mein KI-Abo",
-        "claudeOpen": "Claude-Anmeldung öffnen",
-        "codeEmpty": "Füge zuerst den Code ein.",
-        "chatgptOpen": "ChatGPT-Seite öffnen",
-        "waiting": "Warte, bis die Anmeldung fertig ist",
-        "failed": "Die Anmeldung wurde nicht abgeschlossen. Versuch es noch einmal.",
-        "provider": "Wessen Schlüssel",
-        "keyEmpty": "Füge zuerst den Schlüssel ein.",
-        "keyNote": "Er wird beim Anbieter geprüft und dann verschlossen aufbewahrt. Er geht nie durch den Chat."
+        "forAgents": "{{agents}} denkt damit. Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu."
       },
       "connect": {
         "lead": {
@@ -9652,6 +9651,10 @@
       "newShort": "Die Routine bekommt eine eigene Adresse.",
       "hidden": "Nur wer die Routine ändern darf, sieht ihre Adresse.",
       "nobody": "Durch einen Aufruf gestartete Ausführungen arbeiten ohne die E-Mails, den Vault und das Gedächtnis der Person, die die Routine erstellt hat.",
+      "trusted": "Die Aufrufe kommen von den eigenen Systemen deines Workspace: Die von ihnen gestarteten Ausführungen arbeiten mit den E-Mails, dem Vault und dem Gedächtnis der Person, die die Routine erstellt hat.",
+      "trustedSwitch": "Kommt von einem unserer Systeme",
+      "trustedSwitchHelp": "Schalte das nur ein, wenn ein System deines Teams diese Adresse aufruft, etwa eine Warnung oder ein Deploy. Dann führt die Routine Befehle auf dem Computer aus wie bei ihren anderen Ausführungen. Lass es aus, wenn der Text von Kunden oder von außen kommen kann.",
+      "trustedCreatorOnly": "Nur wer die Routine erstellt hat, kann das einschalten.",
       "methods": "Akzeptierte Methoden",
       "methodsHelp": "Die Adresse antwortet nur auf die markierten Methoden. Bei GET sind die Query-Parameter der URL die Daten des Aufrufs.",
       "methodsLine": "Akzeptiert {{methods}}.",
@@ -17732,6 +17735,7 @@
       "tooMany": "Dieser Agent hat schon 20 aktive Routinen. Pausier oder lösch zuerst eine.",
       "creatorCannotPost": "Wer die Routine erstellt, muss in der Unterhaltung sein und dort posten dürfen.",
       "actTakeOver": "Übernimm die Routine, bevor du ihre Anweisungen oder ihren Agent änderst.",
+      "trustCreatorOnly": "Nur wer die Routine erstellt hat, kann „Kommt aus einem unserer Systeme“ einschalten. Bitte diese Person darum oder übernimm die Routine zuerst.",
       "takeOverNoAccess": "Tritt der Unterhaltung der Routine bei, bevor du sie übernimmst.",
       "agentNotInChannel": "Füg den Agent zuerst zur Unterhaltung hinzu.",
       "githubRepoInvalid": "Schreib jedes Repository als inhaber/name ({{repo}} ist keins).",
@@ -18005,7 +18009,8 @@
       "waiting": "Die Internetverbindung der Agenten wird wiederhergestellt. Ihre Verbindungen warten, bis sie zurück ist.",
       "via": "Agenten nutzen die Internetverbindung von {{name}}",
       "viaHint": "Websites sehen den Standort dieses Computers. Wer ihn verbunden hat, kann das auf seiner Seite ausschalten.",
-      "offline": "Agenten haben kein Internet: {{name}} ist offline"
+      "offline": "Agenten haben kein Internet: {{name}} ist offline",
+      "stalled": "Agenten haben kein Internet: {{name}} gibt seine Verbindung nicht weiter"
     },
     "maintenance": {
       "short": {
@@ -21098,6 +21103,7 @@
       "brain_unavailable_plan_owner": "{{brain}} würde mit einem Abo denken, das nicht meinem Besitzer gehört, deshalb nutze ich es nicht. Verbinde das Konto meines Besitzers auf meiner Seite.",
       "brain_unavailable_shared_login": "Mein Computer kann Claudes Anmeldung für alle Agenten gerade nicht nutzen. Ich antworte, sobald es geht. Wenn es weiter fehlschlägt, verbinde Claude in KI-Konten neu.",
       "brain_unavailable_lent_offline": "Ich habe gerade kein Internet: {{computer}} ist offline, und die Agenten dieses Workspace nutzen nur sein Internet. Ich antworte, sobald er zurück ist oder sobald „Nur das Internet dieses Computers nutzen“ auf seiner Seite aus ist.",
+      "brain_unavailable_lent_stalled": "Ich habe gerade kein Internet: {{computer}} ist online, gibt seine Verbindung aber nicht weiter, und die Agenten dieses Workspace nutzen nur sein Internet. Ich antworte, sobald er sie wieder weitergibt oder sobald „Nur das Internet dieses Computers nutzen“ auf seiner Seite aus ist.",
       "provider_unavailable": "Mein KI-Anbieter antwortet gerade nicht. Ich antworte, sobald er wieder da ist.",
       "provider_wait_rate_limit": "{{provider}} begrenzt gerade die Anfragen dieses Schlüssels. Ich antworte, sobald es wieder geht.",
       "provider_wait_down": "{{provider}} ist gerade ausgefallen oder überlastet. Ich antworte, sobald es wieder da ist.",

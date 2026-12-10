@@ -2227,16 +2227,12 @@ html:not([data-pointer]) .artifact-table__sort:focus-visible {
   border: 0;
   border-top: 1px solid var(--line);
 }
-/* A collapsed block (`<details>` in Markdown, ADR 0147): a quiet box, its summary the line to open it. */
-.md__details {
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
+/* A collapsed block (`<details>` in Markdown, ADR 0147): no box in the message, its summary a quiet line of the words,
+   regular, that opens it. */
 .md__details > summary {
+  width: fit-content;
   cursor: pointer;
   color: var(--ink-muted);
-  font-weight: 550;
 }
 .md__details[open] > summary {
   margin-bottom: 8px;
@@ -3815,11 +3811,11 @@ html:not([data-pointer]) .channel-ref:focus-visible {
 .message-ref__sep {
   color: var(--ink-muted);
 }
+/* One the reader can't open: a quiet line after its lock, no plate, nothing that reads as a link. */
 .message-ref--none {
-  border-radius: var(--radius-cut);
-  background: var(--surface-sunken);
+  padding: 0;
   color: var(--ink-muted);
-  font-weight: 600;
+  font-weight: 400;
 }
 /* A file's pill (FilePill: a file's link or its id) and what else an id names (IdRef: a task, the pill while it loads):
    laid out as a known service's pill (.link-pill below), its words wrapping like the ones around it and its icon in the
@@ -4820,31 +4816,20 @@ html:not([data-pointer]) .settings__link:focus-visible {
     white-space: nowrap;
   }
 }
-/* The settings' strip of sections, when wider than the screen, fades out at the side with more past it, so no section
-   shows as a cut word (`data-more` from `useScrollSides`). */
-.settings__groups[data-more="end"] {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+/* The settings' strip of sections, and an agent's settings' on a narrow page, when wider than the screen, fade out at
+   the side with more past them, so no section shows as a cut word (`data-more` from `useScrollSides`). As wide as a
+   short word, as the store's categories fade: a strip whose edge falls between two sections still fades the last one. */
+:is(.settings__groups, .agp-subnav)[data-more="end"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 }
-.settings__groups[data-more="start"] {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--space-8));
-  mask-image: linear-gradient(to right, transparent, #000 var(--space-8));
+:is(.settings__groups, .agp-subnav)[data-more="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px);
+  mask-image: linear-gradient(to right, transparent, #000 48px);
 }
-.settings__groups[data-more="both"] {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--space-8),
-    #000 calc(100% - var(--space-8)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--space-8),
-    #000 calc(100% - var(--space-8)),
-    transparent
-  );
+:is(.settings__groups, .agp-subnav)[data-more="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 /*
@@ -10814,15 +10799,6 @@ html:not([data-pointer]) .agp-cell:focus-visible {
 .agp-li__link:hover {
   text-decoration: underline;
 }
-/* "More": the menu of the tabs that aren't in the bar, a tab itself (the kit keeps it in view at the bar's end). */
-.agp-tabs .agp-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.agp-tabs .agp-more .ac-icon:last-child {
-  color: var(--faint);
-}
 .agp-changed {
   display: inline-flex;
   align-items: center;
@@ -13640,6 +13616,10 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   }
   .agp-addacct__step.ac-iconline > .ac-btn {
     max-width: calc(100% - 32px);
+  }
+  /* The panel's one main button under its form (the endpoint's "Concluir") as wide as the panel, as a card's is. */
+  .ai-panel .ai-endpoint__foot > :only-child {
+    flex: 1;
   }
   /* Its icon stays on the first line, as an `.ac-iconline` lead does, and one line still makes a 32px button. */
   @supports (top: 1lh) {

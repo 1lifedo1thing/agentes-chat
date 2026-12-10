@@ -700,6 +700,15 @@
       "ownerWaitsLead": "Abre el enlace de propietario de este servidor (termina en /owner#claim=…), en esta computadora o en tu teléfono.",
       "noPassword": "Esta cuenta inicia sesión desde la app de agentes.chat.",
       "noPasswordLead": "En la computadora que ejecuta este servidor, abre la app y elige Agregar una contraseña en Configuración › Tu cuenta.",
+      "noPasswordEmail": "Esta cuenta aún no tiene contraseña.",
+      "noPasswordEmailLead": "Te envío un código por correo para entrar.",
+      "sendCode": "Enviar un código",
+      "codeInstead": "Prefiero recibir un código por correo",
+      "emailCode": "Escribe el código que te envié por correo.",
+      "emailCodeLead": "Tiene 6 dígitos y vale 10 minutos. ¿No llegó en 1 minuto? Mira en spam.",
+      "emailCodeLabel": "Código del correo",
+      "resendCode": "Enviar otro código",
+      "codeResent": "Envié otro. Revisa tu correo de nuevo.",
       "backToSignIn": "Volver a iniciar sesión",
       "backToAccount": "Volver a {{name}}",
       "toAuthorizeApp": "Para conectar una app a agentes.chat."
@@ -2805,8 +2814,8 @@
       "gone": {
         "title": "Este enlace caducó"
       },
-      "opened": {
-        "title": "Este enlace ya se abrió"
+      "done": {
+        "title": "Esto ya se hizo aquí"
       },
       "closed": {
         "title": "Esta página se cerró"
@@ -2859,17 +2868,7 @@
       },
       "connectAi": {
         "lead": "Inicia sesión con tu plan de IA o añade una clave de API.",
-        "forAgents": "{{agents}} pensará con ella. Inicia sesión con tu plan de IA o añade una clave de API.",
-        "way": "Cómo conectar",
-        "plan": "Mi plan de IA",
-        "claudeOpen": "Abrir el inicio de sesión de Claude",
-        "codeEmpty": "Pega el código primero.",
-        "chatgptOpen": "Abrir la página de ChatGPT",
-        "waiting": "Esperando a que termine el inicio de sesión",
-        "failed": "El inicio de sesión no terminó. Inténtalo de nuevo.",
-        "provider": "De quién es la clave",
-        "keyEmpty": "Pega la clave primero.",
-        "keyNote": "Se prueba con su proveedor y se guarda bajo llave. Nunca pasa por el chat."
+        "forAgents": "{{agents}} pensará con ella. Inicia sesión con tu plan de IA o añade una clave de API."
       },
       "connect": {
         "lead": {
@@ -9934,6 +9933,10 @@
       "newShort": "La rutina recibe una dirección propia.",
       "hidden": "Solo quien puede cambiar la rutina ve su dirección.",
       "nobody": "Las ejecuciones iniciadas por una llamada funcionan sin el correo, el Vault ni la memoria de quien creó la rutina.",
+      "trusted": "Las llamadas vienen de los propios sistemas de tu espacio de trabajo: las ejecuciones que inician funcionan con el correo, el Vault y la memoria de quien creó la rutina.",
+      "trustedSwitch": "Viene de un sistema nuestro",
+      "trustedSwitchHelp": "Actívalo solo si quien llama a esta dirección es un sistema del equipo, como una alerta o un deploy. Así la rutina ejecuta comandos en la computadora como en las demás ejecuciones. Déjalo apagado si el texto puede venir de clientes o de fuera.",
+      "trustedCreatorOnly": "Solo quien creó la rutina puede activarlo.",
       "methods": "Métodos aceptados",
       "methodsHelp": "La dirección solo responde a los métodos marcados. Con GET, los parámetros de la URL son los datos de la llamada.",
       "methodsLine": "Acepta {{methods}}.",
@@ -18243,6 +18246,7 @@
       "tooMany": "Este agente ya tiene 20 rutinas activas. Pausa o elimina una primero.",
       "creatorCannotPost": "Quien crea la rutina debe estar en la conversación y poder publicar ahí.",
       "actTakeOver": "Hazte cargo de la rutina antes de cambiar sus instrucciones o su agente.",
+      "trustCreatorOnly": "Solo quien creó la rutina puede activar «Viene de uno de nuestros sistemas». Pídeselo a esa persona o asume la rutina antes.",
       "takeOverNoAccess": "Únete a la conversación de la rutina antes de hacerte cargo de ella.",
       "agentNotInChannel": "Primero agrega el agente a la conversación.",
       "githubRepoInvalid": "Escribe cada repositorio como propietario/nombre ({{repo}} no lo es).",
@@ -18517,7 +18521,8 @@
       "waiting": "Reconectando la conexión a internet de los agentes. Sus conexiones esperan hasta que vuelva.",
       "via": "Los agentes usan el internet de {{name}}",
       "viaHint": "Los sitios ven la ubicación de esa computadora. Quien la conectó puede desactivarlo en su página.",
-      "offline": "Los agentes no tienen internet: {{name}} está sin conexión"
+      "offline": "Los agentes no tienen internet: {{name}} está sin conexión",
+      "stalled": "Los agentes no tienen internet: {{name}} no está compartiendo su conexión"
     },
     "maintenance": {
       "short": {
@@ -21661,6 +21666,7 @@
       "brain_unavailable_plan_owner": "{{brain}} pensaría con un plan que no es de mi dueño, así que no lo uso. Conecta la cuenta de mi dueño en mi página.",
       "brain_unavailable_shared_login": "Mi computadora no puede usar el inicio de sesión de Claude para todos los agentes ahora. Responderé en cuanto pueda. Si sigue fallando, vuelve a conectar Claude en Cuentas de IA.",
       "brain_unavailable_lent_offline": "Ahora no tengo internet: {{computer}} está sin conexión y los agentes de este workspace usan solo su internet. Responderé cuando vuelva, o cuando “Usar solo el internet de esta computadora” esté desactivado en su página.",
+      "brain_unavailable_lent_stalled": "Ahora no tengo internet: {{computer}} está conectada, pero no está compartiendo su conexión, y los agentes de este workspace usan solo su internet. Responderé cuando vuelva a compartirla, o cuando “Usar solo el internet de esta computadora” esté desactivado en su página.",
       "provider_unavailable": "Mi proveedor de IA no responde ahora. Responderé en cuanto vuelva.",
       "provider_wait_rate_limit": "{{provider}} está limitando las solicitudes de esta clave ahora. Responderé en cuanto lo permita.",
       "provider_wait_down": "{{provider}} está caído o sobrecargado ahora. Responderé en cuanto vuelva.",

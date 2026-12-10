@@ -66,6 +66,8 @@ import type {
   JoinRequest,
   LinkPreview,
   LocalSpeech,
+  MachineAccount,
+  MachineAccountKind,
   Me,
   Member,
   MemberPresence,
@@ -242,8 +244,9 @@ export interface FakeState {
   /** Overrides `account.authConfig` (default: GitHub only, sign-up open). */
   authConfig?: Partial<AuthConfig>;
   /**
-   * A page opened from a link in an outside chat (`views.*`, ADR 0187 §12): `token` opens it, once, and its session
-   * (`FAKE_VIEW_SESSION`) reads what it shows. Unset: every link is gone. `ended`: what every read answers from now.
+   * A page opened from a link in an outside chat (`views.*`, ADR 0187 §12): `token` opens it, again while it lasts, and
+   * its session (`FAKE_VIEW_SESSION`) reads what it shows. Unset: every link is gone. `ended`: what every read answers
+   * from now.
    */
   view?: {
     token: string;
@@ -263,8 +266,8 @@ export interface FakeState {
     connect?: ViewConnect;
     /** An approval page's; its decision ends the page. */
     approval?: ViewApproval;
-    /** The link was opened before. */
-    opened?: boolean;
+    /** A page of the link already did what it is for: opening it answers `view.done`. */
+    done?: boolean;
     ended?: boolean;
     /** Thrown by `views.me` in place of the page (no answer from the server…). */
     meFails?: unknown;
@@ -1400,6 +1403,8 @@ let n = 0;
 const id = (prefix: string) => `${prefix}-${++n}`;
 /** A connect_ai page's sign-in: how many times its status was read. */
 let signInReads = 0;
+/** The kind the page's last sign-in began: the account it ends signed in as. */
+let signInKind: MachineAccountKind = "claude_code";
 
 /** Served by the in-memory fakes in `test/fakes` (same shapes as the server). */
 type FakedParts =
@@ -1915,9 +1920,9 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
           log("views.open");
           if (state.view?.openFails) throw state.view.openFails;
           const v = state.view;
-          if (!v || v.ended || v.token !== token) throw gone();
-          if (v.opened) throw new ApiError(409, "view.opened", "This link was already opened.");
-          v.opened = true;
+          if (!v || v.token !== token) throw gone();
+          if (v.done) throw new ApiError(409, "view.done", "This was already done on this link.");
+          if (v.ended) throw gone();
           return { session: FAKE_VIEW_SESSION, view: v.view };
         },
         me: async (session) => {
@@ -1994,19 +1999,19 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
           log("views.saveSecret", { ...input, value: "<typed>" });
           const v = page(session);
           if (!v.secret?.draft) throw new ApiError(403, "view.not_allowed", "This page takes no secret");
-          v.ended = true;
+          Object.assign(v, { ended: true, done: true });
           return { title: v.secret.draft.title, keyHint: null };
         },
         answerSecret: async (session, input) => {
           log("views.answerSecret", { keep: Boolean(input.keep) });
           const v = page(session);
           if (!v.secret?.request) throw new ApiError(403, "view.not_allowed", "This page takes no secret");
-          v.ended = true;
+          Object.assign(v, { ended: true, done: true });
           return { saved: Boolean(input.keep) && !v.vaultFails };
         },
         declineSecret: async (session) => {
           log("views.declineSecret");
-          page(session).ended = true;
+          Object.assign(page(session), { ended: true, done: true });
         },
         connectAi: async (session) => {
           log("views.connectAi");
@@ -2015,14 +2020,50 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
           return connectAi;
         },
         saveKey: async (session, input) => {
-          log("views.saveKey", { provider: input.provider, apiKey: "<typed>" });
-          page(session).ended = true;
-          return { keyHint: input.apiKey.slice(-4) };
+          log("views.saveKey", {
+            provider: input.provider,
+            apiKey: "<typed>",
+            ...(input.label ? { label: input.label } : {}),
+          });
+          // As the server: a model named "broken" fails its test, and an endpoint none of whose models passed leaves
+          // the page open.
+          const checks = input.endpoint?.models.map((m) =>
+            m.id.includes("broken")
+              ? { model: m.id, check: "failed" as const, error: "connection refused" }
+              : { model: m.id, check: "ok" as const },
+          );
+          if (!checks || checks.some((c) => c.check === "ok"))
+            Object.assign(page(session), { ended: true, done: true });
+          return {
+            id: "cred-view",
+            provider: input.provider,
+            label: input.label ?? input.provider,
+            keyHint: input.apiKey.slice(-4),
+            ...(input.endpoint ? { endpoint: input.endpoint } : {}),
+            createdAt: NOW.toISOString(),
+            revokedAt: null,
+            ...(checks ? { checks } : {}),
+          };
         },
-        beginSignIn: async (session, kind) => {
-          log("views.beginSignIn", kind);
+        endpointModels: async (session, input) => {
+          log("views.endpointModels", { ...input, apiKey: "<typed>" });
+          page(session);
+          return {
+            baseURL: input.baseURL,
+            models: [{ id: input.baseURL.includes("down") ? "broken-1" : "llama-3-70b" }],
+          };
+        },
+        pickHave: async (session, input) => {
+          log("views.pickHave", input);
+          Object.assign(page(session), { ended: true, done: true });
+          return { label: "Plan account" };
+        },
+        beginSignIn: async (session, input) => {
+          log("views.beginSignIn", input);
           page(session);
           signInReads = 0;
+          const { kind } = input;
+          signInKind = kind;
           return {
             loginId: "login-view",
             kind,
@@ -2031,17 +2072,36 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
             expiresAt: new Date(NOW.getTime() + 600_000).toISOString(),
           };
         },
-        sendSignInCode: async (session) => {
-          log("views.sendSignInCode");
+        cancelSignIn: async (session, loginId) => {
+          log("views.cancelSignIn", loginId);
           page(session);
         },
-        signInStatus: async (session) => {
-          log("views.signInStatus");
+        sendSignInCode: async (session, loginId) => {
+          log("views.sendSignInCode", loginId);
+          page(session);
+        },
+        signInStatus: async (session, loginId) => {
+          log("views.signInStatus", loginId);
           const v = page(session);
           signInReads += 1;
           if (signInReads < 2) return { state: "waiting" };
-          v.ended = true;
-          return { state: "done", moved: [], notMoved: [] };
+          Object.assign(v, { ended: true, done: true });
+          const account = {
+            id: "acct-view",
+            kind: signInKind,
+            label: "Plan account",
+            email: null,
+            plan: null,
+            status: "active",
+            ownerId: null,
+            ownerName: null,
+            mine: true,
+            usedBy: [],
+            usage: null,
+            provider: null,
+            keyHint: null,
+          } as unknown as MachineAccount;
+          return { state: "done", account, moved: [], notMoved: [] };
         },
         connect: async (session) => {
           log("views.connect");
@@ -2056,12 +2116,12 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         },
         completeConnect: async (session, input) => {
           log("views.completeConnect", "mail" in input ? "mail" : "oauth");
-          page(session).ended = true;
+          Object.assign(page(session), { ended: true, done: true });
           return { connected: true };
         },
         connectDatabase: async (session) => {
           log("views.connectDatabase", "<typed>");
-          page(session).ended = true;
+          Object.assign(page(session), { ended: true, done: true });
           return { label: "Postgres" };
         },
         approval: async (session) => {
@@ -2072,7 +2132,7 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         },
         decide: async (session, input) => {
           log("views.decide", input.decision);
-          page(session).ended = true;
+          Object.assign(page(session), { ended: true, done: true });
           return { status: input.decision === "approve" ? "approved" : "refused" };
         },
       };

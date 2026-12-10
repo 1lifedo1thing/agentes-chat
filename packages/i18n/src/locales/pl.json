@@ -717,6 +717,15 @@
       "ownerWaitsLead": "Otwórz link właściciela tego serwera (kończy się na /owner#claim=…), na tym komputerze lub na telefonie.",
       "noPassword": "To konto loguje się z aplikacji agentes.chat.",
       "noPasswordLead": "Na komputerze, na którym działa ten serwer, otwórz aplikację i wybierz Dodaj hasło w Ustawienia › Twoje konto.",
+      "noPasswordEmail": "To konto nie ma jeszcze hasła.",
+      "noPasswordEmailLead": "Wyślę Ci e-mailem kod do logowania.",
+      "sendCode": "Wyślij kod",
+      "codeInstead": "Wolę dostać kod e-mailem",
+      "emailCode": "Wpisz kod, który przyszedł na Twój e-mail.",
+      "emailCodeLead": "Ma 6 cyfr i działa przez 10 minut. Nie dotarł w ciągu minuty? Sprawdź spam.",
+      "emailCodeLabel": "Kod z e-maila",
+      "resendCode": "Wyślij inny kod",
+      "codeResent": "Nowy kod wysłany. Sprawdź pocztę jeszcze raz.",
       "backToSignIn": "Wróć do logowania",
       "backToAccount": "Wróć do {{name}}",
       "toAuthorizeApp": "Żeby połączyć aplikację z agentes.chat."
@@ -2898,8 +2907,8 @@
       "gone": {
         "title": "Ten link wygasł"
       },
-      "opened": {
-        "title": "Ten link został już otwarty"
+      "done": {
+        "title": "To zostało tu już zrobione"
       },
       "closed": {
         "title": "Ta strona została zamknięta"
@@ -2952,17 +2961,7 @@
       },
       "connectAi": {
         "lead": "Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "forAgents": "{{agents}} będzie z nim myśleć. Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "way": "Jak połączyć",
-        "plan": "Mój plan AI",
-        "claudeOpen": "Otwórz logowanie Claude",
-        "codeEmpty": "Najpierw wklej kod.",
-        "chatgptOpen": "Otwórz stronę ChatGPT",
-        "waiting": "Czekam, aż logowanie się skończy",
-        "failed": "Logowanie się nie skończyło. Spróbuj ponownie.",
-        "provider": "Czyj to klucz",
-        "keyEmpty": "Najpierw wklej klucz.",
-        "keyNote": "Jest sprawdzany u dostawcy, a potem trzymany pod kluczem. Nigdy nie przechodzi przez czat."
+        "forAgents": "{{agents}} będzie z nim myśleć. Zaloguj się swoim planem AI albo dodaj klucz API."
       },
       "connect": {
         "lead": {
@@ -10306,6 +10305,10 @@
       "newShort": "Rutyna dostaje własny adres.",
       "hidden": "Adres widzą tylko osoby, które mogą zmieniać rutynę.",
       "nobody": "Uruchomienia rozpoczęte przez wywołanie działają bez poczty, Vault i pamięci twórcy rutyny.",
+      "trusted": "Wywołania pochodzą z własnych systemów twojego obszaru roboczego: uruchomienia, które rozpoczynają, działają z pocztą, Vault i pamięcią twórcy rutyny.",
+      "trustedSwitch": "Pochodzi z naszego systemu",
+      "trustedSwitchHelp": "Włącz tylko wtedy, gdy ten adres wywołuje system zespołu, na przykład alert albo wdrożenie. Wtedy rutyna uruchamia polecenia na komputerze tak jak przy innych uruchomieniach. Zostaw wyłączone, jeśli tekst może pochodzić od klientów lub z zewnątrz.",
+      "trustedCreatorOnly": "Włączyć może tylko twórca rutyny.",
       "methods": "Akceptowane metody",
       "methodsHelp": "Adres odpowiada tylko na zaznaczone metody. Przy GET parametry zapytania w URL są danymi wywołania.",
       "methodsLine": "Akceptuje {{methods}}.",
@@ -18931,6 +18934,7 @@
       "tooMany": "Ten agent ma już 20 aktywnych rutyn. Najpierw wstrzymaj lub usuń jedną.",
       "creatorCannotPost": "Osoba, która tworzy rutynę, musi być w rozmowie i móc w niej pisać.",
       "actTakeOver": "Przejmij rutynę, zanim zmienisz jej instrukcje lub agenta.",
+      "trustCreatorOnly": "Tylko osoba, która utworzyła rutynę, może włączyć „Pochodzi z naszego systemu”. Poproś ją o to albo najpierw przejmij rutynę.",
       "takeOverNoAccess": "Dołącz do rozmowy rutyny, zanim ją przejmiesz.",
       "agentNotInChannel": "Najpierw dodaj agenta do rozmowy.",
       "githubRepoInvalid": "Wpisz każde repozytorium jako właściciel/nazwa ({{repo}} nim nie jest).",
@@ -19206,7 +19210,8 @@
       "waiting": "Ponownie łączymy agentów z internetem. Ich połączenia czekają, aż wróci.",
       "via": "Agenci korzystają z internetu komputera {{name}}",
       "viaHint": "Strony widzą lokalizację tego komputera. Osoba, która go podłączyła, może to wyłączyć na jego stronie.",
-      "offline": "Agenci nie mają internetu: {{name}} jest offline"
+      "offline": "Agenci nie mają internetu: {{name}} jest offline",
+      "stalled": "Agenci nie mają internetu: {{name}} nie przekazuje swojego połączenia"
     },
     "maintenance": {
       "short": {
@@ -22414,6 +22419,7 @@
       "brain_unavailable_plan_owner": "{{brain}} myślałby z planem, który nie należy do mojego właściciela, więc go nie używam. Podłącz konto mojego właściciela na mojej stronie.",
       "brain_unavailable_shared_login": "Mój komputer nie może teraz użyć logowania Claude dla wszystkich agentów. Odpowiem, gdy tylko się da. Jeśli to dalej nie działa, połącz Claude ponownie w Kontach AI.",
       "brain_unavailable_lent_offline": "Nie mam teraz internetu: {{computer}} jest offline, a agenci tego workspace’u korzystają tylko z jego internetu. Odpowiem, gdy wróci, albo gdy „Używaj tylko internetu tego komputera” zostanie wyłączone na jego stronie.",
+      "brain_unavailable_lent_stalled": "Nie mam teraz internetu: {{computer}} jest online, ale nie przekazuje swojego połączenia, a agenci tego workspace’u korzystają tylko z jego internetu. Odpowiem, gdy znów zacznie je przekazywać, albo gdy „Używaj tylko internetu tego komputera” zostanie wyłączone na jego stronie.",
       "provider_unavailable": "Mój dostawca AI teraz nie odpowiada. Odpowiem, gdy tylko wróci.",
       "provider_wait_rate_limit": "{{provider}} ogranicza teraz żądania z tego klucza. Odpowiem, gdy tylko będzie to możliwe.",
       "provider_wait_down": "{{provider}} teraz nie działa lub jest przeciążony. Odpowiem, gdy tylko wróci.",

@@ -666,6 +666,15 @@
       "ownerWaitsLead": "이 서버의 소유자 링크(/owner#claim=…으로 끝나요)를 이 컴퓨터나 휴대폰에서 여세요.",
       "noPassword": "이 계정은 agentes.chat 앱에서 로그인해요.",
       "noPasswordLead": "이 서버를 실행하는 컴퓨터에서 앱을 열고 설정 › 내 계정에서 비밀번호 추가를 선택하세요.",
+      "noPasswordEmail": "이 계정에는 아직 비밀번호가 없습니다.",
+      "noPasswordEmailLead": "로그인 코드를 이메일로 보내 드릴게요.",
+      "sendCode": "코드 보내기",
+      "codeInstead": "대신 이메일로 코드 받기",
+      "emailCode": "이메일로 보낸 코드를 입력하세요.",
+      "emailCodeLead": "6자리이고 10분 동안 유효합니다. 1분이 지나도 안 오면 스팸함을 확인하세요.",
+      "emailCodeLabel": "이메일 코드",
+      "resendCode": "다른 코드 보내기",
+      "codeResent": "새 코드를 보냈어요. 이메일을 다시 확인하세요.",
       "backToSignIn": "로그인으로 돌아가기",
       "backToAccount": "{{name}}(으)로 돌아가기",
       "toAuthorizeApp": "agentes.chat에 앱을 연결하려면."
@@ -2621,8 +2630,8 @@
       "gone": {
         "title": "이 링크는 만료되었습니다"
       },
-      "opened": {
-        "title": "이 링크는 이미 열렸습니다"
+      "done": {
+        "title": "이미 여기서 완료되었습니다"
       },
       "closed": {
         "title": "이 페이지는 닫혔습니다"
@@ -2675,17 +2684,7 @@
       },
       "connectAi": {
         "lead": "AI 플랜으로 로그인하거나 API 키를 추가하세요.",
-        "forAgents": "{{agents}}이(가) 이걸로 생각해요. AI 플랜으로 로그인하거나 API 키를 추가하세요.",
-        "way": "연결 방법",
-        "plan": "내 AI 플랜",
-        "claudeOpen": "Claude 로그인 열기",
-        "codeEmpty": "먼저 코드를 붙여 넣으세요.",
-        "chatgptOpen": "ChatGPT 페이지 열기",
-        "waiting": "로그인이 끝나기를 기다리는 중",
-        "failed": "로그인이 끝나지 않았어요. 다시 시도하세요.",
-        "provider": "누구의 키인가요",
-        "keyEmpty": "먼저 키를 붙여 넣으세요.",
-        "keyNote": "제공업체에서 확인한 뒤 잠가서 보관해요. 채팅을 거치지 않아요."
+        "forAgents": "{{agents}}이(가) 이걸로 생각해요. AI 플랜으로 로그인하거나 API 키를 추가하세요."
       },
       "connect": {
         "lead": {
@@ -9283,6 +9282,10 @@
       "newShort": "루틴에 전용 주소가 생겨요.",
       "hidden": "루틴을 변경할 수 있는 사람만 주소를 볼 수 있어요.",
       "nobody": "호출로 시작된 실행은 만든 사람의 메일, Vault, 메모리 없이 동작해요.",
+      "trusted": "호출은 워크스페이스의 자체 시스템에서 와요. 호출로 시작된 실행은 만든 사람의 메일, Vault, 메모리를 사용해 동작해요.",
+      "trustedSwitch": "우리 시스템에서 오는 호출",
+      "trustedSwitchHelp": "이 주소를 호출하는 것이 알림이나 배포 같은 팀의 시스템일 때만 켜세요. 그러면 이 루틴은 다른 실행 때처럼 컴퓨터에서 명령을 실행해요. 텍스트가 고객이나 외부에서 올 수 있다면 꺼 두세요.",
+      "trustedCreatorOnly": "루틴을 만든 사람만 켤 수 있어요.",
       "methods": "허용 메서드",
       "methodsHelp": "이 주소는 선택한 메서드에만 응답합니다. GET이면 URL의 쿼리 매개변수가 호출 데이터가 됩니다.",
       "methodsLine": "{{methods}} 허용.",
@@ -17075,6 +17078,7 @@
       "tooMany": "이 에이전트에게는 이미 활성 루틴이 20개 있어요. 먼저 하나를 일시 중지하거나 삭제하세요.",
       "creatorCannotPost": "루틴을 만드는 사람은 대화에 참여하고 있고 그곳에 글을 올릴 수 있어야 해요.",
       "actTakeOver": "지시나 에이전트를 바꾸려면 먼저 루틴을 넘겨받으세요.",
+      "trustCreatorOnly": "\"우리 시스템에서 온 호출\"은 루틴을 만든 사람만 켤 수 있어요. 그 사람에게 요청하거나 먼저 루틴을 넘겨받으세요.",
       "takeOverNoAccess": "루틴을 넘겨받으려면 먼저 루틴의 대화에 참여하세요.",
       "agentNotInChannel": "먼저 에이전트를 대화에 추가하세요.",
       "githubRepoInvalid": "각 저장소를 owner/name 형식으로 쓰세요({{repo}}는 아니에요).",
@@ -17347,7 +17351,8 @@
       "waiting": "에이전트의 인터넷을 다시 연결하고 있어요. 돌아올 때까지 연결이 기다려요.",
       "via": "에이전트가 {{name}}의 인터넷을 써요",
       "viaHint": "사이트에는 그 컴퓨터의 위치가 보여요. 연결한 사람이 그 컴퓨터 페이지에서 끌 수 있어요.",
-      "offline": "에이전트 인터넷 없음: {{name}} 오프라인"
+      "offline": "에이전트 인터넷 없음: {{name}} 오프라인",
+      "stalled": "에이전트 인터넷 없음: {{name}}이(가) 연결을 넘겨주지 않음"
     },
     "maintenance": {
       "short": {
@@ -20385,6 +20390,7 @@
       "brain_unavailable_plan_owner": "{{brain}}은(는) 내 소유자의 것이 아닌 요금제로 생각하게 되므로 쓰지 않아요. 내 페이지에서 소유자의 계정을 연결하세요.",
       "brain_unavailable_shared_login": "제 컴퓨터에서 지금은 모든 에이전트용 Claude 로그인을 쓸 수 없어요. 쓸 수 있게 되면 답할게요. 계속 실패하면 AI 계정에서 Claude를 다시 연결하세요.",
       "brain_unavailable_lent_offline": "지금은 인터넷을 쓸 수 없어요. 이 워크스페이스의 에이전트는 {{computer}}의 인터넷만 쓰는데, 지금 오프라인이에요. 돌아오면, 또는 그 페이지에서 ‘이 컴퓨터의 인터넷만 사용’을 끄면 답할게요.",
+      "brain_unavailable_lent_stalled": "지금은 인터넷을 쓸 수 없어요. 이 워크스페이스의 에이전트는 {{computer}}의 인터넷만 쓰는데, 온라인이지만 연결을 넘겨주지 않고 있어요. 다시 넘겨주면, 또는 그 페이지에서 ‘이 컴퓨터의 인터넷만 사용’을 끄면 답할게요.",
       "provider_unavailable": "지금 AI 제공업체가 응답하지 않아요. 돌아오는 대로 답할게요.",
       "provider_wait_rate_limit": "지금 {{provider}}이(가) 이 키의 요청을 제한하고 있어요. 풀리는 대로 답할게요.",
       "provider_wait_down": "지금 {{provider}}이(가) 중단됐거나 과부하 상태예요. 돌아오는 대로 답할게요.",
