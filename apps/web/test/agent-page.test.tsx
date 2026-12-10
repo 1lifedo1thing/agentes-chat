@@ -248,7 +248,8 @@ describe("agent page: its files", () => {
     eng.visibility = "private";
     await go("?tab=files", state);
     const card = screen().getByRole("region", { name: "Arquivos da Ada" });
-    const line = card.querySelector(".agp-file .small.muted")?.textContent;
+    // Each fact whole (its spaces don't break): the line breaks between facts.
+    const line = card.querySelector(".agp-file .small.muted")?.textContent?.replaceAll("\u00a0", " ");
     expect(line).toContain("Membros de #eng");
     expect(line).not.toContain("· #eng");
   });

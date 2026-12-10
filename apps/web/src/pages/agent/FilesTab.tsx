@@ -1,7 +1,7 @@
 import type { Artifact, ArtifactKind } from "@agenteschat/client";
 import { useArtifacts, useChannels } from "@agenteschat/client";
 import { mayAsk } from "@agenteschat/client/lib/audience";
-import { relativeTime } from "@agenteschat/client/lib/format";
+import { keepWhole, relativeTime } from "@agenteschat/client/lib/format";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { Button, Card, EmptyState, Icon, Refreshing, SearchField, Segmented, Toolbar } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
@@ -61,7 +61,8 @@ export function FilesTab() {
       whoSees(a) ?? channelName(a.channelId),
       relativeTime(t, i18n.language, a.updatedAt),
     ]
-      .filter(Boolean)
+      .filter((fact): fact is string => Boolean(fact))
+      .map(keepWhole)
       .join(" · ");
 
   return (

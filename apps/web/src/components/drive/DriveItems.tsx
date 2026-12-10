@@ -1,7 +1,7 @@
 import type { Artifact } from "@agenteschat/client";
 import { isLiveFileKind } from "@agenteschat/client";
 import type { DriveDrag } from "@agenteschat/client/lib/drive";
-import { relativeTime } from "@agenteschat/client/lib/format";
+import { keepWhole, relativeTime } from "@agenteschat/client/lib/format";
 import { Button, Checkbox, cx, Icon } from "@agenteschat/ui";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -212,11 +212,20 @@ export function DriveRow({
             </button>
             <span className="drive-row__sub">
               <span className="drive-row__subtext">
-                {t(`artifacts.kind.${a.kind}`)}
-                {a.version > 1 && !isLiveFileKind(a.kind) && ` · ${t("artifacts.version", { version: a.version })}`}
+                {keepWhole(t(`artifacts.kind.${a.kind}`))}
+                {a.version > 1 &&
+                  !isLiveFileKind(a.kind) &&
+                  ` · ${keepWhole(t("artifacts.version", { version: a.version }))}`}
                 {/* Where the Where column folds away, who sees a private file stays on this line. */}
-                {who && <span className="drive-row__seen">{` · ${who}`}</span>}
-                <span className="drive-row__mobile">{who ? ` · ${when}` : ` · ${name} · ${when}`}</span>
+                {who && (
+                  <span className="drive-row__seen">
+                    {" · "}
+                    <span>{who}</span>
+                  </span>
+                )}
+                <span className="drive-row__mobile">
+                  {(who ? [when] : [name, when]).map((fact) => ` · ${keepWhole(fact)}`).join("")}
+                </span>
               </span>
             </span>
           </span>

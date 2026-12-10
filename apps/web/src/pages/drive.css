@@ -242,9 +242,11 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
 .drive-row--selected {
   background: color-mix(in srgb, var(--sunken) 85%, transparent);
 }
+/* On the row's first line, as its checkbox: a taller column beside it (who sees it, wrapped) never moves it down. */
 .drive-row__name {
   display: flex;
   align-items: flex-start;
+  align-self: start;
   gap: var(--space-3);
   min-width: 0;
 }
@@ -277,15 +279,20 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   color: var(--faint);
   white-space: nowrap;
 }
-/* The kind (and, on a phone, who and when) in one box: a flex line clips its loose text without the "…". */
+/* The kind (and, where the columns fold away, who sees it, who made it and when): each fact whole, the line breaking
+   between facts, never cutting one. */
 .drive-row__subtext {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .drive-row__mobile,
 .drive-row__seen {
   display: none;
+}
+/* Who sees it stays whole on one line when it fits there, else wraps by words on lines of its own. */
+.drive-row__seen > span {
+  display: inline-block;
 }
 .drive-row__who {
   display: flex;
