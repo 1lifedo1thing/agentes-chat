@@ -18598,7 +18598,8 @@
       "waiting": "Les agents se reconnectent à internet. Leurs connexions attendent son retour.",
       "via": "Les agents utilisent la connexion internet de {{name}}",
       "viaHint": "Les sites voient l’emplacement de cet ordinateur. La personne qui l’a connecté peut couper ça sur sa page.",
-      "offline": "Les agents n’ont pas d’internet : {{name}} est hors ligne"
+      "offline": "Les agents n’ont pas d’internet : {{name}} est hors ligne",
+      "stalled": "Les agents n’ont pas d’internet : {{name}} ne transmet pas sa connexion"
     },
     "maintenance": {
       "short": {
@@ -21755,6 +21756,7 @@
       "brain_unavailable_plan_owner": "{{brain}} réfléchirait avec un abonnement qui n'est pas celui de mon propriétaire, donc je ne l'utilise pas. Connectez le compte de mon propriétaire sur ma page.",
       "brain_unavailable_shared_login": "Mon ordinateur ne peut pas utiliser la connexion de Claude pour tous les agents pour l'instant. Je répondrai dès que possible. Si l'échec continue, reconnectez Claude dans Comptes IA.",
       "brain_unavailable_lent_offline": "Je n’ai pas d’internet pour le moment : {{computer}} est hors ligne, et les agents de ce workspace utilisent uniquement son internet. Je répondrai à son retour, ou dès que « Utiliser uniquement l’internet de cet ordinateur » sera désactivé sur sa page.",
+      "brain_unavailable_lent_stalled": "Je n’ai pas d’internet pour le moment : {{computer}} est en ligne mais ne transmet pas sa connexion, et les agents de ce workspace utilisent uniquement son internet. Je répondrai dès qu’il la transmettra de nouveau, ou dès que « Utiliser uniquement l’internet de cet ordinateur » sera désactivé sur sa page.",
       "provider_unavailable": "Mon fournisseur d'IA ne répond pas pour le moment. Je répondrai dès son retour.",
       "provider_wait_rate_limit": "{{provider}} limite les requêtes de cette clé pour le moment. Je répondrai dès que possible.",
       "provider_wait_down": "{{provider}} est en panne ou surchargé pour le moment. Je répondrai dès son retour.",
