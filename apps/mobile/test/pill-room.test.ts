@@ -102,8 +102,8 @@ test("Android's title in its own bar ends before the bar's buttons, however long
 
 test("a title too long for the bar is cut after its last whole word, never inside one or after a space", () => {
   // The lines its words wrap to an "…" narrower than the room: the first one, and "…" right after it.
-  expect(wordCut(["@ada login has been ", "answering 401 since the deploy"])).toBe("@ada login has been…");
-  expect(wordCut(["@bento where are the ", "screenshots?"])).toBe("@bento where are the…");
+  expect(wordCut(["@ada can you look at the ", "release notes today"])).toBe("@ada can you look at the…");
+  expect(wordCut(["@bento which branch is ", "it on?"])).toBe("@bento which branch is…");
   // No comma, colon or dash left hanging before "…".
   expect(wordCut(["Ada, Bento, ", "Caio"])).toBe("Ada, Bento…");
   expect(wordCut(["Deploy: ", "the release notes"])).toBe("Deploy…");
