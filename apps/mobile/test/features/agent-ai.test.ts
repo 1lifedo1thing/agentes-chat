@@ -593,6 +593,10 @@ describe("the agent's AI", () => {
     // A plan or a key, one row each; whose is one searched list, the plan's page and the key's steps as before.
     expect(home).toContain('onView({ page: "plans" })');
     expect(home).toContain('onView({ page: "key" })');
+    // No plan can think here: why at the rows' full width under the tile and the name, never a tile beside three lines,
+    // and the plan's name in the key's ink (a faint name over a dark reason read as the wrong way round).
+    expect(home.match(/media=\{noPlan\}/g)?.length).toBe(2);
+    expect(home).not.toContain("faint={noPlan}");
     const plans = connect.slice(connect.indexOf("function Plans("), connect.indexOf("function Makers("));
     expect(plans).toContain("<PickList");
     expect(plans).toContain("options={PLAN_CHOICES.map(");

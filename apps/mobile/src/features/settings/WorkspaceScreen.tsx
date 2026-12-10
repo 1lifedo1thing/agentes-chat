@@ -25,6 +25,7 @@ import { usePersonalView } from "./hooks";
 import {
   areaValues,
   groupLabel,
+  loneGroup,
   PERSONAL_ICON,
   personalSections,
   SECTION_SHORT,
@@ -33,7 +34,7 @@ import {
   type SettingsGroup,
   visibleSections,
 } from "./logic";
-import { confirmAction, Gap, SettingsPage } from "./parts";
+import { confirmAction, Gap, HeaderRoom, SettingsPage } from "./parts";
 
 /**
  * The workspace's settings, a screen pushed from Você on the grouped gray, as the phone's own settings: the web's
@@ -147,11 +148,10 @@ export function SectionGroups({
         if (rows.length === 0 && !more) return null;
         const title = group === untitled ? null : groupLabel(group);
         const label = (s: SettingsEntry) => t(SECTION_SHORT[s.id] ?? `settings.section.${s.id}`);
-        // A group of one row named as the group ("AI and usage" over "AI and usage") needs no header to say it twice.
-        const lone = rows.length === 1 && !more && rows[0] && title && label(rows[0]) === t(title);
+        const lone = loneGroup(title && t(title), rows.map(label), Boolean(more));
         return (
           <Fragment key={group}>
-            {title && !lone ? <GroupedHeader>{t(title)}</GroupedHeader> : <Gap />}
+            {lone ? <HeaderRoom /> : title ? <GroupedHeader>{t(title)}</GroupedHeader> : <Gap />}
             <GroupedList>
               {rows.map((s) =>
                 s.id === "general" ? (
@@ -160,8 +160,10 @@ export function SectionGroups({
                     // The size of the other rows' tiles, so the workspace's mark lines up with them.
                     leading={<OrgAvatar logo={org?.logo} size={ROW_TILE} />}
                     label={name}
+                    // What it holds, whole, under the mark and the name: never a mark beside three lines.
                     sub={t("mobile.settings.editSub")}
-                    subLines={2}
+                    subLines={0}
+                    media
                     {...lit(s.href)}
                     chevron
                     onPress={() => open(s.href)}
