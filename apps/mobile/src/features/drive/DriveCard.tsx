@@ -10,6 +10,7 @@ import { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Platform, Text as RNText, StyleSheet, useWindowDimensions, View } from "react-native";
 import { CHROME_MAX_SCALE, Icon, type IconName, PressScale, systemText, Text, useTheme, weights } from "@/ui";
+import { cropLine } from "@/ui/crop";
 import { useRowDirectory } from "../chat/row-data";
 import { type FileRef, makesSmall, pdfPreviewable } from "../files/logic";
 import { useOpenFile } from "../files/open";
@@ -21,6 +22,8 @@ import { Face } from "../shared/Face";
 import { useOrgId, useWhen } from "../shared/hooks";
 import { MONO, useSurface } from "../shared/parts";
 import { type CardPreview, cardPreview, cardShape, kindKey } from "./logic";
+
+const CROP = cropLine();
 
 const KIND_ICON: Record<ReturnType<typeof kindKey>, IconName> = {
   document: "doc",
@@ -237,10 +240,9 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
               // biome-ignore lint/suspicious/noArrayIndexKey: a static preview
               key={i}
               numberOfLines={1}
-              // A preview is a crop of the page, cut at the card's edge: an "…" read as words cut short.
-              ellipsizeMode="clip"
               maxFontSizeMultiplier={1}
-              style={[styles.docLine, { color: c.muted }]}
+              // A crop of the page, cut at the card's edge: an "…" read as words cut short.
+              style={[styles.docLine, { color: c.muted }, CROP]}
             >
               {l}
             </RNText>
@@ -260,9 +262,8 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
         >
           <RNText
             numberOfLines={1}
-            ellipsizeMode="clip"
             maxFontSizeMultiplier={1}
-            style={[styles.cellText, { color: head ? c.ink2 : c.muted }, head && styles.bold]}
+            style={[styles.cellText, { color: head ? c.ink2 : c.muted }, head && styles.bold, CROP]}
           >
             {text}
           </RNText>
@@ -283,11 +284,11 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
               // biome-ignore lint/suspicious/noArrayIndexKey: a static preview
               key={i}
               numberOfLines={1}
-              ellipsizeMode="clip"
               maxFontSizeMultiplier={1}
               style={[
                 styles.code,
                 { fontFamily: MONO, color: l.kind === "add" ? c.ok : l.kind === "del" ? c.danger : c.faint },
+                CROP,
               ]}
             >
               {l.kind === "add" ? "+ " : l.kind === "del" ? "- " : "  "}
@@ -325,6 +326,7 @@ const styles = StyleSheet.create({
   docLine: { fontSize: 10, lineHeight: 13 },
   table: { flexDirection: "row", flexWrap: "wrap" },
   cell: {
+    overflow: "hidden",
     borderRightWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 6,
