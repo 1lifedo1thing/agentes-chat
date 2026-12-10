@@ -435,8 +435,9 @@ read, which joined anything.
    transcript, caller statement, approvals and answers. A notice for one run (`deliverNoticeToRun`) carries that run's
    own work, and names it (`refs.runId`), so it roots in it.
 3. **Answers stay with their asker.** In the agents' DM, where one run answers every question it read, a person's
-   principal also names the conversation their request started in: what their run in a private channel asked never
-   joins, nor is answered by, the run answering what their run in a public channel asked. A run there answers only
+   principal also names who may read where their request started (its channel, or a confidential thread alone): what
+   their run in a private channel or a confidential thread asked never joins, nor is answered by, the run answering
+   what their run elsewhere asked. A run there answers only
    the questions and notes of its own principal: one of another that reached it anyway (a run from before this rule) goes, when it ends, to a run of the
    target agent for that principal (`answerApart`), never closed with its reply.
 4. **Brakes and stops.** Open work on an item (ADR 0131 §4) takes a look-alike report, and a note closes as joined to

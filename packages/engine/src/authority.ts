@@ -1,5 +1,6 @@
 import { and, type Executor, eq, gte, inArray, schema, sql } from "@agenteschat/db";
 import { caches, cachesEnabled } from "./cache";
+import { threadIsConfidential } from "./confidential";
 import { ownTyped } from "./message-origin";
 import { OPEN_MISSION_STATUSES } from "./mission-limits";
 import { getMembership } from "./organizations";
@@ -115,7 +116,12 @@ function returnsTo(meta: Record<string, unknown>): string | null {
  * stops at the first link it already knows, and a long chain costs what its newest link does.
  */
 export async function messageRoot(db: Executor, orgId: string, messageId: string): Promise<MessageRoot> {
-  return (await readRoot(db, orgId, messageId)) ?? { kind: "agent" };
+  const root = await readRoot(db, orgId, messageId);
+  if (!root) return { kind: "agent" };
+  // Where it stopped is for principals alone: a root a person is behind passes on as who is behind a run as is.
+  if (root.kind !== "person" && root.kind !== "agent") return root;
+  const { at: _at, ...rest } = root;
+  return rest;
 }
 
 /** `messageRoot`, null when the chain is broken or too long (nobody, for authority; unknown, for a principal). */
@@ -518,9 +524,9 @@ export const accountablePerson = (authority: RunAuthority): string | null =>
  * steers into or is answered by a run of another principal: the agent works on it in a run of its own. Null when it
  * can't be read (a broken chain, a routine's brief gone): such a message joins nothing and nothing joins such a run.
  *
- * `origin`: a person's principal also names the conversation their request started in (`person:<id>@<conversation>`),
- * for the agents' DM, where one consulted run answers every question it read: a private channel's question and a
- * public one's of the same person each get their own.
+ * `origin`: a person's principal also names who may read where their request started (`person:<id>@<audience>`,
+ * `audienceOf`), for the agents' DM, where one consulted run answers every question it read: a private channel's
+ * question and a public one's of the same person, or a confidential thread's and its channel's, each get their own.
  */
 export async function messagePrincipal(
   db: Executor,
@@ -533,7 +539,9 @@ export async function messagePrincipal(
   if (root.kind === "person") {
     const mission = root.at ? await missionPrincipal(db, orgId, root.at, root.personId) : null;
     if (mission) return mission;
-    return options.origin && root.at ? `person:${root.personId}@${conversationOf(root.at)}` : `person:${root.personId}`;
+    return options.origin && root.at
+      ? `person:${root.personId}@${await audienceOf(db, orgId, root.at)}`
+      : `person:${root.personId}`;
   }
   if (root.kind === "agent") {
     if (!root.at) return null;
@@ -552,6 +560,15 @@ export async function messagePrincipal(
 }
 
 export type PrincipalOptions = { origin?: boolean };
+
+/**
+ * Who may read where a root message is: its channel, or, in a confidential thread (ADR 0190), that thread alone, whose
+ * words stay there.
+ */
+async function audienceOf(db: Executor, orgId: string, at: RootAt) {
+  const thread = at.threadId ?? at.messageId;
+  return (await threadIsConfidential(db, orgId, thread)) ? `${at.channelId}:${thread}` : at.channelId;
+}
 
 /**
  * `mission:<id>` when `at` is inside an open mission's home thread (not its first message, which started it) and

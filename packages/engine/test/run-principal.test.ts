@@ -8,9 +8,11 @@ import {
   type ConnectorDeps,
   connectCustomServer,
   createAgent,
+  createChannel,
   createConnectorToolSource,
   enqueueRunJob,
   insertMessage,
+  markThreadConfidential,
   mayJoin,
   messagePrincipal,
   onConsultedRunFinished,
@@ -129,11 +131,11 @@ async function webhookRun(routineId: string, line: string, brief: "ok" | "gone" 
   return contextOf(run);
 }
 
-/** A run of @dev in #general that `userId`'s message started. */
-async function personRun(userId: string, body: string) {
+/** A run of @dev in #general (or `channelId`) that `userId`'s message started. */
+async function personRun(userId: string, body: string, channelId = f.general.id) {
   const trigger = await insertMessage(f.db, {
     orgId: f.org.id,
-    channelId: f.general.id,
+    channelId,
     author: { type: "person", userId },
     body,
   });
@@ -142,7 +144,7 @@ async function personRun(userId: string, body: string) {
     .values({
       orgId: f.org.id,
       agentId: f.agent.id,
-      channelId: f.general.id,
+      channelId,
       threadRootId: trigger.id,
       triggerMessageId: trigger.id,
       trigger: "mention",
@@ -412,24 +414,42 @@ describe("a run serves one principal", () => {
     );
   });
 
-  test("one person's runs from two conversations ask the same agent: two runs; one run asking twice keeps one", async () => {
+  test("one person's runs from a private channel and a public one ask the same agent: two runs; one channel keeps one", async () => {
     f = await setup({ askAgent: true });
     const infra = await addInfra();
-    const here = await personRun(f.owner.id, "@dev what is the salary range for the new role?");
+    const board = await createChannel(f.db, f.owner.id, f.org.id, { name: "board", visibility: "private" });
+    await addChannelMember(f.db, f.owner.id, f.org.id, board.id, { agentId: f.agent.id });
+    const here = await personRun(f.owner.id, "@dev what is the salary range for the new role?", board.id);
     const there = await personRun(f.owner.id, "@dev post the release notes");
+    const again = await personRun(f.owner.id, "@dev and who shipped it?");
     await askInfra(here, "What is the salary range?");
     await askInfra(there, "What changed in the release?");
-    await askInfra(there, "And who shipped it?");
-    const [forHere, forThere, again] = await consultations();
+    await askInfra(again, "Who shipped the release?");
+    const [forHere, forThere, forAgain] = await consultations();
     expect(forThere?.targetRunId).not.toBe(forHere?.targetRunId);
-    expect(again?.targetRunId).toBe(forThere?.targetRunId);
+    expect(forAgain?.targetRunId).toBe(forThere?.targetRunId);
     const runs = await f.db.select().from(schema.agentRuns).where(eq(schema.agentRuns.agentId, infra.id));
     expect(runs).toHaveLength(2);
     // Outside the agents' DM a person stays one principal.
     expect(await runPrincipal(f.db, f.org.id, forHere?.targetRunId ?? "")).toBe(`person:${f.owner.id}`);
     expect(await runPrincipal(f.db, f.org.id, forHere?.targetRunId ?? "", { origin: true })).toBe(
-      `person:${f.owner.id}@${f.general.id}:${here.triggerMessageId}`,
+      `person:${f.owner.id}@${board.id}`,
     );
+    // The salary answer goes to the private channel's run alone.
+    await endsWith(forHere?.targetRunId ?? "", "The range is 90k to 110k.");
+    const [answered, open] = await consultations();
+    expect(answered).toMatchObject({ status: "answered", answer: expect.stringContaining("90k") });
+    expect(open?.status).toBe("open");
+  });
+
+  test("in the agents' DM a confidential thread's question and its channel's are two origins", async () => {
+    f = await setup();
+    const sealed = await personRun(f.owner.id, "@dev check the contract terms");
+    const open = await personRun(f.owner.id, "@dev check the release");
+    await markThreadConfidential(f.db, { orgId: f.org.id, channelId: f.general.id, rootId: sealed.threadRootId });
+    const of = (ctx: ToolContext) => runPrincipal(f.db, f.org.id, ctx.runId ?? "", { origin: true });
+    expect(await of(sealed)).toBe(`person:${f.owner.id}@${f.general.id}:${sealed.threadRootId}`);
+    expect(await of(open)).toBe(`person:${f.owner.id}@${f.general.id}`);
   });
 
   test("a look-alike item from another webhook conversation never links into the run on the first one", async () => {
