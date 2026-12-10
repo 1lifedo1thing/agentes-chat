@@ -133,7 +133,16 @@ export function MemoryPage({ agentId, item }: { agentId: string; item?: string }
   if (!agent) {
     return (
       <div className="page page--mid">
-        <EmptyState icon="agent">{t("agent.notFound")}</EmptyState>
+        <EmptyState
+          icon="agent"
+          actions={
+            <Button asChild>
+              <Link to="/">{t("empty.goHome")}</Link>
+            </Button>
+          }
+        >
+          {t("agent.notFound")}
+        </EmptyState>
       </div>
     );
   }

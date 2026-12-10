@@ -4071,7 +4071,8 @@ html:not([data-pointer]) .ac-row:focus-visible {
   padding: 40px 24px;
   text-align: center;
   color: var(--ink-muted);
-  border: 1px dashed var(--line);
+  /* Dashes of a hairline's tone leave most of their length blank: the stronger line keeps the box in sight. */
+  border: 1px dashed var(--line2);
   border-radius: var(--radius-md);
 }
 .ac-empty__icon {
@@ -11915,10 +11916,15 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
 .ac-dialog .ac-empty {
   --empty-surface: var(--surface-raised);
 }
+/* The boxed one as a card's content: the card is its frame, no dashed box in it. */
+.ac-card > .ac-empty:not([class*="ac-empty--"]) {
+  border: 0;
+  padding: var(--space-4) var(--space-2);
+}
 .ac-empty__sky {
   width: min(320px, 100%);
   height: 140px;
-  margin: 0 auto var(--space-2);
+  margin: 0 auto var(--space-4);
 }
 /* A pixel picture stands in for the icon: no dashed box either. */
 .ac-empty--art {
@@ -11978,7 +11984,6 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
 }
 .ac-empty--page .ac-empty__text,
 .ac-empty--panel .ac-empty__text {
-  max-width: 68ch;
   font-size: var(--text-md);
 }
 .ac-empty--page .ac-empty__actions {
@@ -12006,6 +12011,10 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   .ac-empty--page {
     min-height: 0;
     padding-block: var(--space-4);
+  }
+  /* Only a lone main action fills the width (rule 23): Clear or Try again under one line stays its own size. */
+  .ac-empty__actions:not(:has(> .ac-btn ~ .ac-btn)) > .ac-btn:not(.ac-btn--primary) {
+    flex: 0 1 auto;
   }
   .ac-empty__agent {
     margin-bottom: var(--space-4);

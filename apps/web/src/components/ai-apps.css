@@ -237,11 +237,6 @@ html:not([data-pointer]) .apps-client:focus-visible {
   justify-content: flex-end;
   gap: 8px;
 }
-/* An end state is the card's content: no dashed box inside the card. */
-.consent__state {
-  border: 0;
-  padding: 16px 8px;
-}
 .consent__state--ok .ac-empty__icon {
   color: var(--ok);
   background: color-mix(in srgb, var(--ok) 14%, transparent);
