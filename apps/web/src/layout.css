@@ -4155,9 +4155,10 @@ html:not([data-pointer]) .link-preview:focus-visible {
   font-size: 13px;
   line-height: 18px;
 }
+/* A rule, not a warning: in the page's quiet ink. */
 .level-row__asks {
   gap: var(--space-1);
-  color: var(--attention);
+  color: var(--muted);
 }
 .level-row__switch {
   display: inline-flex;
@@ -11123,11 +11124,6 @@ html:not([data-pointer]) .agp-asks__see:focus-visible {
 .agp-repos__label {
   color: var(--muted);
   font-weight: 600;
-}
-.agp-repos__start {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 .agp-chipbtn {
   border: 0;
