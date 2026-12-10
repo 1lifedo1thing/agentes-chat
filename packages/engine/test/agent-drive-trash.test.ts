@@ -77,7 +77,9 @@ describe("agents and the Drive's trash", () => {
     await drive();
     const bia = await member("bia");
     const r = await runFor(bia.id);
-    const id = idOf((await r.call("create_artifact", { title: "Draft", kind: "document", markdown: "# Draft" })).content);
+    const id = idOf(
+      (await r.call("create_artifact", { title: "Draft", kind: "document", markdown: "# Draft" })).content,
+    );
 
     const out = await r.call("delete_files", { artifact_ids: [id] });
     expect(out.isError).toBeUndefined();
@@ -86,7 +88,12 @@ describe("agents and the Drive's trash", () => {
     );
     await expect(getArtifact(f.artifactDeps, owner(), f.org.id, id)).rejects.toBeInstanceOf(NotFoundError);
     const [audit] = await f.db.select().from(schema.auditLog).where(eq(schema.auditLog.action, "artifact.deleted"));
-    expect(audit).toMatchObject({ actorType: "agent", actorId: f.agent.id, runId: r.ctx.runId, onBehalfOfUserId: bia.id });
+    expect(audit).toMatchObject({
+      actorType: "agent",
+      actorId: f.agent.id,
+      runId: r.ctx.runId,
+      onBehalfOfUserId: bia.id,
+    });
 
     // The reply's receipt is the right hand's own for a file, so the person who asked undoes it.
     const [receipt] = await r.receipts();
@@ -135,7 +142,9 @@ describe("agents and the Drive's trash", () => {
     // A poll's or a block's place is its conversation, not the Drive.
     const block = await doc("Block");
     await f.db.update(schema.artifacts).set({ inDrive: false }).where(eq(schema.artifacts.id, block.id));
-    expect((await forBia.call("delete_files", { artifact_ids: [block.id] })).content).toContain("lives in its conversation");
+    expect((await forBia.call("delete_files", { artifact_ids: [block.id] })).content).toContain(
+      "lives in its conversation",
+    );
     // Nobody behind the run: only what the agent made itself.
     const agent = { type: "agent" as const, agentId: f.agent.id, channelId: f.general.id };
     await expect(deleteArtifact(f.artifactDeps, agent, f.org.id, read.id)).rejects.toMatchObject({
@@ -184,7 +193,9 @@ describe("agents and the Drive's trash", () => {
     await drive();
     const bia = await member("bia");
     const r = await runFor(bia.id);
-    const id = idOf((await r.call("create_artifact", { title: "Q1", kind: "table", columns: ["a"], rows: [["1"]] })).content);
+    const id = idOf(
+      (await r.call("create_artifact", { title: "Q1", kind: "table", columns: ["a"], rows: [["1"]] })).content,
+    );
     const out = await r.call("update_artifact", { artifact_id: id, note: "rename", title: "Q1 2026" });
     expect(String(out.content)).toStartWith('Renamed "Q1" to "Q1 2026". "Q1 2026":');
     expect(await getArtifact(f.artifactDeps, owner(), f.org.id, id)).toMatchObject({ title: "Q1 2026", version: 1 });
