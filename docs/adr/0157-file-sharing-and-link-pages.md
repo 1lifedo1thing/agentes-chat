@@ -163,18 +163,23 @@ one phrase and found nothing, with a note that blamed conversations out of reach
 - **Listing** (`artifactScope`): an agent also lists its own files in the conversations the person behind its run is
   in. A search matches each word (title, text or channel name). An empty list says the words matched nothing, then
   what that person sees elsewhere that matches (`nothingListed`): by id and place when everyone who reads where the
-  run's files land sees it too, else only how many, with the way out.
+  run's files land sees it too (always so for a file the whole workspace sees: shared with everyone, or in a public
+  channel), else only how many, with the way out.
 - **Bringing** (`shareArtifact`, so `share_artifact`, `post_message`, `send_dm` and a task's attachments): a file
   already where the run's files land (a room's run, `placeFile`) comes as it is. A copy also comes when the agent reads
   the file and everyone who reads where the copy goes sees it already (`readersSee`): it shows nobody anything new.
   Never on that ground into a public channel, which whoever joins later reads.
 - **Refusals** (`agentRefusal`): a file the person behind the run sees is never called missing. The agent hears why
   not here (it lives in a private conversation not everyone here reads, it was shared with that person alone, or it
-  is closed to agents) and the way out (Compartilhar with the people here, or ask in the DM), never the file's name.
+  is closed to agents) and the way out, never the file's name: Compartilhar with the people here when that person
+  may change who sees it (`changesSharing`, the test `setFileSharing` makes), else ask in the DM, or ask whoever shared
+  it with them.
   Any other id keeps one text for wrong and out of reach. With nobody behind the run, the text names the fix: share
   it with the whole workspace.
-- **Apps**: a private file says who sees it ("Só você e Ada", "Membros de #vendas", `whoSees`): after a lock on its
+- **Apps**: a private file says who sees it ("Só você e Ada", "Membros de #vendas", a file of the Drive itself "Só
+  você e administradores", `whoSees`): after a lock on its
   Drive card or row and on the viewer's line under its name, where a press opens Compartilhar; on the line under its
   name where the list folds its Where column away; in an agent's Files. Privado's meaning is behind its ⓘ. The phone's
-  card and its viewers' line say it too, and a long press on a file offers Compartilhar. A live file's page keeps its
+  card says it on lines of its own under who made it, its viewers first on their one-line head, and a long press on a
+  file offers Compartilhar. A live file's page keeps its
   header's Share as the one way to who sees it.
