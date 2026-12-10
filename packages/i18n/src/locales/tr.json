@@ -6716,8 +6716,8 @@
         "limit": {
           "next": "Sınıra gelince {{first}} ile devam eder.",
           "two": "Sınıra gelince {{first}}, sonra {{second}} ile devam eder.",
-          "more_one": "Sınıra gelince {{first}}, sonra {{second}} ve {{count}} hesap daha ile devam eder.",
-          "more_other": "Sınıra gelince {{first}}, sonra {{second}} ve {{count}} hesap daha ile devam eder.",
+          "more_one": "Sınıra gelince {{first}}, sonra {{second}} ve {{count}} hesap daha ile devam eder.",
+          "more_other": "Sınıra gelince {{first}}, sonra {{second}} ve {{count}} hesap daha ile devam eder.",
           "waits": "Sınıra gelince hesabın sıfırlanmasını bekler.",
           "now": "Bu arada {{account}} ile devam eder.",
           "waitsNow": "Hesabın sıfırlanmasını bekler."

@@ -7245,10 +7245,10 @@
         "limit": {
           "next": "Po dojściu do limitu przechodzi na {{first}}.",
           "two": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}}.",
-          "more_one": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
-          "more_few": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
-          "more_many": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
-          "more_other": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
+          "more_one": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
+          "more_few": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
+          "more_many": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
+          "more_other": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
           "waits": "Po dojściu do limitu czeka na odnowienie konta.",
           "now": "W tym czasie przechodzi na {{account}}.",
           "waitsNow": "Czeka na odnowienie konta."

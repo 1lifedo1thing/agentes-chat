@@ -16619,8 +16619,8 @@
   },
   "agentPage.work.brain.limit.more": {
     "value": {
-      "one": "At its limit, goes on with {{first}}, then {{second}} and {{count}} more.",
-      "other": "At its limit, goes on with {{first}}, then {{second}} and {{count}} more."
+      "one": "At its limit, goes on with {{first}}, then {{second}} and {{count}} more.",
+      "other": "At its limit, goes on with {{first}}, then {{second}} and {{count}} more."
     }
   },
   "agentPage.work.brain.limit.waits": {

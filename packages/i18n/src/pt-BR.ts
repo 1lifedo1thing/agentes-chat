@@ -7268,8 +7268,8 @@ export const ptBR = {
         limit: {
           next: "No limite, segue com {{first}}.",
           two: "No limite, segue com {{first}} e depois com {{second}}.",
-          more_one: "No limite, segue com {{first}}, depois com {{second}} e mais {{count}}.",
-          more_other: "No limite, segue com {{first}}, depois com {{second}} e mais {{count}}.",
+          more_one: "No limite, segue com {{first}}, depois com {{second}} e mais\u00a0{{count}}.",
+          more_other: "No limite, segue com {{first}}, depois com {{second}} e mais\u00a0{{count}}.",
           waits: "No limite, espera a conta renovar.",
           now: "Enquanto isso, segue com {{account}}.",
           waitsNow: "Espera a conta renovar.",

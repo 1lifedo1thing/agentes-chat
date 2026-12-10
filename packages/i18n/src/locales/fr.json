@@ -6990,9 +6990,9 @@
         "limit": {
           "next": "À la limite, continue avec {{first}}.",
           "two": "À la limite, continue avec {{first}}, puis avec {{second}}.",
-          "more_one": "À la limite, continue avec {{first}}, puis avec {{second}} et {{count}} autre.",
-          "more_many": "À la limite, continue avec {{first}}, puis avec {{second}} et {{count}} autres.",
-          "more_other": "À la limite, continue avec {{first}}, puis avec {{second}} et {{count}} autres.",
+          "more_one": "À la limite, continue avec {{first}}, puis avec {{second}} et {{count}} autre.",
+          "more_many": "À la limite, continue avec {{first}}, puis avec {{second}} et {{count}} autres.",
+          "more_other": "À la limite, continue avec {{first}}, puis avec {{second}} et {{count}} autres.",
           "waits": "À la limite, attend que le compte se réinitialise.",
           "now": "Continue avec {{account}} en attendant.",
           "waitsNow": "Attend que le compte se réinitialise."

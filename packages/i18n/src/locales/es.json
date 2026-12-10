@@ -6961,9 +6961,9 @@
         "limit": {
           "next": "Al llegar al límite, sigue con {{first}}.",
           "two": "Al llegar al límite, sigue con {{first}} y después con {{second}}.",
-          "more_one": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
-          "more_many": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
-          "more_other": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
+          "more_one": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
+          "more_many": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
+          "more_other": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
           "waits": "Al llegar al límite, espera a que la cuenta se renueve.",
           "now": "Mientras tanto, sigue con {{account}}.",
           "waitsNow": "Espera a que la cuenta se renueve."

@@ -6768,8 +6768,8 @@
         "limit": {
           "next": "Bij de limiet gaat het verder met {{first}}.",
           "two": "Bij de limiet gaat het verder met {{first}}, daarna met {{second}}.",
-          "more_one": "Bij de limiet gaat het verder met {{first}}, daarna met {{second}} en {{count}} ander.",
-          "more_other": "Bij de limiet gaat het verder met {{first}}, daarna met {{second}} en {{count}} andere.",
+          "more_one": "Bij de limiet gaat het verder met {{first}}, daarna met {{second}} en {{count}} ander.",
+          "more_other": "Bij de limiet gaat het verder met {{first}}, daarna met {{second}} en {{count}} andere.",
           "waits": "Bij de limiet wacht het tot het account is gereset.",
           "now": "Gaat intussen verder met {{account}}.",
           "waitsNow": "Wacht tot het account is gereset."

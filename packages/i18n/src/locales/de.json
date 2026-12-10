@@ -6750,10 +6750,10 @@
         "limit": {
           "next": "Am Limit geht es mit {{first}} weiter.",
           "two": "Am Limit geht es mit {{first}} weiter, danach mit {{second}}.",
-          "more_one": "Am Limit geht es mit {{first}} weiter, danach mit {{second}} und {{count}} weiteren.",
-          "more_other": "Am Limit geht es mit {{first}} weiter, danach mit {{second}} und {{count}} weiteren.",
-          "waits": "Am Limit wartet es, bis sich das Konto zurücksetzt.",
-          "now": "Geht so lange mit {{account}} weiter.",
+          "more_one": "Am Limit geht es mit {{first}} weiter, danach mit {{second}} und {{count}} weiteren.",
+          "more_other": "Am Limit geht es mit {{first}} weiter, danach mit {{second}} und {{count}} weiteren.",
+          "waits": "Am Limit wird gewartet, bis sich das Konto zurücksetzt.",
+          "now": "Bis dahin geht es mit {{account}} weiter.",
           "waitsNow": "Wartet, bis sich das Konto zurücksetzt."
         },
         "pinned": "Nur dieses Konto",

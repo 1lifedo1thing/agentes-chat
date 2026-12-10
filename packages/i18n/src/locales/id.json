@@ -6496,7 +6496,7 @@
         "limit": {
           "next": "Saat mencapai batas, lanjut dengan {{first}}.",
           "two": "Saat mencapai batas, lanjut dengan {{first}}, lalu {{second}}.",
-          "more_other": "Saat mencapai batas, lanjut dengan {{first}}, lalu {{second}} dan {{count}} lainnya.",
+          "more_other": "Saat mencapai batas, lanjut dengan {{first}}, lalu {{second}} dan {{count}} lainnya.",
           "waits": "Saat mencapai batas, menunggu akunnya direset.",
           "now": "Sementara itu lanjut dengan {{account}}.",
           "waitsNow": "Menunggu akunnya direset."

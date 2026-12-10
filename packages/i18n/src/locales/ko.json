@@ -6472,7 +6472,7 @@
         "limit": {
           "next": "한도에 도달하면 {{first}}(으)로 이어서 해요.",
           "two": "한도에 도달하면 {{first}}, 그다음 {{second}}(으)로 이어서 해요.",
-          "more_other": "한도에 도달하면 {{first}}, 그다음 {{second}} 외 {{count}}개로 이어서 해요.",
+          "more_other": "한도에 도달하면 {{first}}, 그다음 {{second}} 외 {{count}}개로 이어서 해요.",
           "waits": "한도에 도달하면 초기화될 때까지 기다려요.",
           "now": "그동안 {{account}}(으)로 이어서 해요.",
           "waitsNow": "초기화될 때까지 기다려요."

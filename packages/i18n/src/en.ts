@@ -7522,8 +7522,8 @@ export const en = {
         limit: {
           next: "At its limit, goes on with {{first}}.",
           two: "At its limit, goes on with {{first}}, then {{second}}.",
-          more_one: "At its limit, goes on with {{first}}, then {{second}} and {{count}} more.",
-          more_other: "At its limit, goes on with {{first}}, then {{second}} and {{count}} more.",
+          more_one: "At its limit, goes on with {{first}}, then {{second}} and {{count}}\u00a0more.",
+          more_other: "At its limit, goes on with {{first}}, then {{second}} and {{count}}\u00a0more.",
           waits: "At its limit, waits for it to reset.",
           /** At its limit now: the next account of the order takes its runs until it resets. */
           now: "Goes on with {{account}} meanwhile.",
