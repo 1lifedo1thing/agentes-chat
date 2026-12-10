@@ -137,7 +137,10 @@ html:not([data-pointer]) .thread-marker__open:focus-visible {
 /* The popover takes the window's height (`.ac-popover`): the list gives way under the head and scrolls past it. */
 .thread-pop__list {
   min-height: 0;
+  margin: 0;
+  padding: 0;
   overflow-y: auto;
+  list-style: none;
 }
 /* A MediaRow whose words stand beside the face or kind tile (32): the name with its time or state at its line's end, and
    under the name what it says, two lines at most, with a row's usual room on each side. The name's capitals start at

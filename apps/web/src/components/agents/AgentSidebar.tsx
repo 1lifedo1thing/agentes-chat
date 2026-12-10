@@ -30,7 +30,7 @@ import { siteHost } from "@agenteschat/client/lib/secret-requests";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { Button, type ComputerKind, ComputerPortrait, cx, Meter, Switch } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { usd } from "@/components/AgentFields";
@@ -121,15 +121,16 @@ function AgentHead({ agent }: { agent: Agent }) {
   const shown = useAgentPresence(agent.id);
   const busy = useStreams((s) => agentStateIn(s, agent.id) !== "idle");
   const working = busy || shown?.presence === "working";
+  const face = useRef<HTMLSpanElement>(null);
   // The right hand's one role name, as the sidebar and its DM's header say it.
   const role = isRightHand(agent) ? t("rightHand.labelCapitalized") : agent.role || `@${agent.handle}`;
   return (
     <header className="dm-side__head">
       <div className="agp-cover dm-side__sky">
-        <AgentCover color={colorOf(agent)} busy={busy} />
+        <AgentCover color={colorOf(agent)} busy={busy} clear={() => [face.current]} />
       </div>
       <div className="dm-side__who">
-        <span className="dm-side__portrait">
+        <span className="dm-side__portrait" ref={face}>
           <OpensAgent agentId={agent.id}>
             <AgentAvatar
               agentId={agent.id}

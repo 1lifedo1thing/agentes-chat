@@ -115,12 +115,12 @@ function PinsPopover({
       trigger={children}
     >
       {pins.length === 0 && <p className="thread-pop__empty">{t("channel.pins.empty")}</p>}
-      <div className="thread-pop__list" role="list">
+      <ul className="thread-pop__list">
         {pins.map((p) => {
           const author = p.message.author;
           const name = dir.authorName(author, p.message.meta);
           return (
-            <div key={p.messageId} className="pins-pop__item" role="listitem">
+            <li key={p.messageId} className="pins-pop__item">
               <button type="button" className="thread-pop__row ac-mediarow" onClick={() => go(p)}>
                 <span className="ac-mediarow__face">
                   {author.type === "app" ? (
@@ -144,10 +144,10 @@ function PinsPopover({
                   onClick={() => pin.mutate({ channelId, messageId: p.messageId, pinned: false })}
                 />
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </HeaderList>
   );
 }
