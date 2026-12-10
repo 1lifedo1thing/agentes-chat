@@ -229,11 +229,6 @@
   font-weight: 600;
   text-align: center;
 }
-.sl-tools__blank {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-}
 .sl-tools__color {
   position: relative;
   display: inline-flex;
