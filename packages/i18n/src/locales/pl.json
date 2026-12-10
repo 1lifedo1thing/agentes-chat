@@ -2797,9 +2797,7 @@
     },
     "invite": "Zaproś osoby",
     "invited": "Zaproszenie wysłane",
-    "invitedTip": "{{email}} jeszcze nie przyjął zaproszenia",
     "agentTag": "AI",
-    "agentTip": "Agent AI",
     "noMessages": "Nie ma jeszcze wiadomości"
   },
   "sidebarColumn": {

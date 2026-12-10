@@ -2880,10 +2880,8 @@ export const en = {
     invite: "Invite people",
     /** After an invited address that hasn't joined yet. */
     invited: "Invite sent",
-    invitedTip: "{{email}} hasn't accepted the invitation yet",
     /** The quiet tag after an agent's name: it is an AI, not a person. */
     agentTag: "AI",
-    agentTip: "AI agent",
     /** Under a name in the detailed list, for a conversation with nothing in it yet. */
     noMessages: "No messages yet",
   },

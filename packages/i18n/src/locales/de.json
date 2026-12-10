@@ -2629,9 +2629,7 @@
     },
     "invite": "Personen einladen",
     "invited": "Einladung gesendet",
-    "invitedTip": "{{email}} hat die Einladung noch nicht angenommen",
     "agentTag": "KI",
-    "agentTip": "KI-Agent",
     "noMessages": "Noch keine Nachrichten"
   },
   "sidebarColumn": {

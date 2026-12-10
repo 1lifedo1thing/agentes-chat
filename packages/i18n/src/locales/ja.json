@@ -2535,9 +2535,7 @@
     },
     "invite": "メンバーを招待",
     "invited": "招待済み",
-    "invitedTip": "{{email}} はまだ招待を承認していません",
     "agentTag": "AI",
-    "agentTip": "AIエージェント",
     "noMessages": "まだメッセージはありません"
   },
   "sidebarColumn": {

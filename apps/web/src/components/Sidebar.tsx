@@ -182,7 +182,7 @@ import { StatusLine } from "./Presence";
 import { MyFace, OrgMark } from "./ProfilePhoto";
 import { openPalette } from "./palette";
 import { SidebarGrip } from "./SidebarGrip";
-import { ListLines, RowName } from "./SidebarLines";
+import { ListLines, RowLabel, RowName } from "./SidebarLines";
 import { sectionName, useSectionOrder } from "./SidebarOrder";
 import { SIDEBAR_TOOLS, SidebarSetupDialog, ToolList } from "./SidebarSetup";
 import { MenuHorizon, SidebarHorizon, WorkspaceSky } from "./Sky";
@@ -219,9 +219,9 @@ function SidebarSkeleton({ count, avatar, label }: { count: number; avatar?: boo
 function UnshownRow() {
   const { t } = useTranslation();
   return (
-    <span className="sidebar__item sidebar__item--unshown" title={t("shell.unshown")}>
+    <span className="sidebar__item sidebar__item--unshown">
       <Icon name="alert" />
-      <span className="sidebar__item-label">{t("shell.unshown")}</span>
+      <RowLabel>{t("shell.unshown")}</RowLabel>
     </span>
   );
 }
@@ -310,15 +310,14 @@ export function Sidebar() {
     ) : id === "issues" && taskMentions > 0 ? (
       <UnreadCount count={taskMentions} mentions />
     ) : null;
-  // The name is on the row: only the rail, which hides it, says it on hover.
-  const railTip = (id: SidebarItem | "home") => (rail ? t(`shell.${id}`) : undefined);
+  // The name is on the row (the rail, which hides it, says it in its tip as any cut name): only what it adds.
   const toolRow = (id: SidebarItem) => (
     <Link
       key={id}
       to={SIDEBAR_TOOLS[id].to}
       params={{ orgId }}
       className="sidebar__item"
-      title={id === "threads" && unreadThreads > 0 ? t("shell.unreadThreads", { count: unreadThreads }) : railTip(id)}
+      title={id === "threads" && unreadThreads > 0 ? t("shell.unreadThreads", { count: unreadThreads }) : undefined}
       data-unread={
         (id === "waiting" && unreadNotifications > 0) ||
         (id === "threads" && unreadThreads > 0) ||
@@ -326,7 +325,7 @@ export function Sidebar() {
       }
     >
       <Icon name={SIDEBAR_TOOLS[id].icon} />
-      <span className="sidebar__item-label">{t(`shell.${id}`)}</span>
+      <RowLabel>{t(`shell.${id}`)}</RowLabel>
       {countOf(id)}
     </Link>
   );
@@ -749,7 +748,7 @@ export function Sidebar() {
   const seeAllAgents = listsAllAgents(org) && unshown > 0 && (
     <Link to="/org/$orgId/team" params={{ orgId }} className="sidebar__item sidebar__see-all">
       <Icon name="agent" />
-      <span className="sidebar__item-label">{t("sidebarAgents.more", { count: unshown })}</span>
+      <RowLabel>{t("sidebarAgents.more", { count: unshown })}</RowLabel>
     </Link>
   );
   const newAgentRow = createAgentItem.length > 0 && (
@@ -1043,7 +1042,7 @@ function NewAgentRow({ onOpen }: { onOpen: () => void }) {
       <span className="sidebar__new-agent-face" aria-hidden="true">
         <Icon name="plus" size={16} />
       </span>
-      <span className="sidebar__item-label">{t("sidebarAgents.newAgent")}</span>
+      <RowLabel>{t("sidebarAgents.newAgent")}</RowLabel>
     </button>
   );
 }
@@ -1051,9 +1050,9 @@ function NewAgentRow({ onOpen }: { onOpen: () => void }) {
 function CreateAgentTile({ onOpen }: { onOpen: () => void }) {
   const { t } = useTranslation();
   return (
-    <Button block variant="ghost" className="sidebar__create" title={t("shell.createAgent")} onClick={onOpen}>
+    <Button block variant="ghost" className="sidebar__create" onClick={onOpen}>
       <Icon name="plus" />
-      <span className="sidebar__item-label">{t("shell.createAgent")}</span>
+      <RowLabel>{t("shell.createAgent")}</RowLabel>
     </Button>
   );
 }
@@ -1456,7 +1455,6 @@ function useChannelSections({
         to="/org/$orgId/c/$channelId"
         params={{ orgId, channelId: c.id }}
         className={personal ? "sidebar__item sidebar__group-row" : "sidebar__item"}
-        title={personal ? c.name : `#${c.name}`}
         {...(plain ? outer : {})}
         data-kind="channel"
         data-unread={unread}
@@ -1478,7 +1476,7 @@ function useChannelSections({
             </span>
           </>
         )}
-        <span className="sidebar__item-label">{c.name}</span>
+        <RowLabel whole={personal ? c.name : `#${c.name}`}>{c.name}</RowLabel>
         {mentions > 0 ? <UnreadCount count={mentions} mentions /> : opts.top && !unread && <PinnedMark />}
       </Link>
     );
@@ -1651,7 +1649,7 @@ function SidebarChannels({
         {isPersonal(org) && mayCreate && !loading && all.length === 0 && (
           <button type="button" className="sidebar__item sidebar__new-channel" onClick={onNewChannel}>
             <Icon name="plus" className="sidebar__channel-icon" />
-            <span className="sidebar__item-label">{t("shell.sidebarMenu.newChannelPersonal")}</span>
+            <RowLabel>{t("shell.sidebarMenu.newChannelPersonal")}</RowLabel>
           </button>
         )}
         {others.length > 0 && (
@@ -1660,7 +1658,7 @@ function SidebarChannels({
             trigger={
               <button type="button" className="sidebar__item" data-kind="channel">
                 <Icon name="lock" />
-                <span className="sidebar__item-label">{t(modeKey(org, "shell.otherChannels"))}</span>
+                <RowLabel>{t(modeKey(org, "shell.otherChannels"))}</RowLabel>
                 <CountChip className="sidebar__count">{others.length}</CountChip>
               </button>
             }
@@ -1754,9 +1752,9 @@ function MoreTools({
               <Icon name="more" />
             </button>
           ) : (
-            <button ref={trigger} type="button" className="sidebar__item sidebar__more" title={t("shell.more")}>
+            <button ref={trigger} type="button" className="sidebar__item sidebar__more">
               <Icon name="more" />
-              <span className="sidebar__item-label">{t("shell.more")}</span>
+              <RowLabel>{t("shell.more")}</RowLabel>
               <Icon name="chevronRight" size={16} className="sidebar__more-chevron" />
             </button>
           )
@@ -1916,10 +1914,11 @@ function AgentRow({
     : working
       ? line?.text
       : undefined;
-  // Its role (the agent's fixed label), or whose it is when it doesn't answer me (`agentListTag`).
+  // Its role (the agent's fixed label), or whose it is when it doesn't answer me (`agentListTag`); "IA" with none.
   const role = agentListTag(t, a, { person: (id) => dir.memberById.get(id)?.name, role: dir.roleName });
-  // Its title: who it is over what it does, whole ("Working · helping Ada · #sales · 22 min", "Back at 00:32 · #sales"):
-  // the line under the name only says the status.
+  const tag = role || t("sidebarDms.agentTag");
+  // What it does, whole ("Working · helping Ada · #sales · 22 min", "Back at 00:32 · #sales"): the line under the name
+  // says the status alone, shorter when short of room.
   const place =
     (work?.forAgentId || work?.state === "later") && work.channelId
       ? (work.channelName ?? channelName(work.channelId))
@@ -1927,28 +1926,27 @@ function AgentRow({
   const doingTitle = doing
     ? [upperFirst(doing.text, i18n.language), doing.place, place && `#${place}`, doing.time].filter(Boolean).join(" · ")
     : null;
-  const title = doingTitle
-    ? `${[a.name, role].filter(Boolean).join(" · ")}\n${doingTitle}`
-    : [a.name, role, now ?? word, line?.text].filter(Boolean).join(" · ");
   const waitTip = waitingFor ? t("outage.sidebar.tip", { name: waitingFor }) : null;
-  // Why it is out and what it waits for also go in its title (the compact list has no line for them).
-  const rowTitle = [title, out, waitTip].filter(Boolean).join("\n");
   const list = listStyleOf(org.chatPrefs);
   const lastLine = useLastLine(last);
-  // Its tag in quiet words after its name; "IA" only for one with no role.
-  const tag = (
-    <span className="sidebar__kind" title={role ? undefined : t("sidebarDms.agentTip")}>
-      {role || t("sidebarDms.agentTag")}
-    </span>
-  );
+  // Its tip says one line the row doesn't show: its name, its role and the detailed list's line are on it (said whole
+  // in the tip when cut, `data-tip-whole`), its presence on its face's badge. The compact list has no line: there its
+  // status (what it does, why it is out, what it waits for); the detailed one, while its line is its last message,
+  // where it works now or its own line.
+  const status = doingTitle ?? out ?? waitTip;
+  const tip = list === "detailed" ? (status ? null : (now ?? line?.text)) : (status ?? now ?? line?.text);
   const count = useFaceCount(unread);
+  const presence = working && shown?.presence === "working" ? null : (shown?.presence ?? null);
+  // A count on its face covers its presence badge: then the tip says it.
+  const covered = count.badge && presence ? word : null;
+  const rowTitle = [covered, tip].filter(Boolean).join(" · ") || undefined;
   const face = (
     <AgentAvatar
       agentId={a.id}
       name={a.name}
       size="sm"
       running={working}
-      presence={working && shown?.presence === "working" ? null : (shown?.presence ?? null)}
+      presence={presence}
       presenceLabel={word ?? undefined}
       badge={count.badge}
       asleep={isOutOfOffice(shown?.line)}
@@ -1968,7 +1966,7 @@ function AgentRow({
         to="/org/$orgId/dm/agent/$agentId"
         params={{ orgId: org.id, agentId: a.id }}
         className={cx("sidebar__item", list === "detailed" ? "sidebar__item--lines" : "sidebar__item--line")}
-        title={rowTitle}
+        title={rowTitle && upperFirst(rowTitle, i18n.language)}
         onMouseEnter={onPrefetch}
         onFocus={onPrefetch}
         onClick={onOpen}
@@ -1986,11 +1984,19 @@ function AgentRow({
             time={lastLine?.time}
             line={
               doing ? (
-                <AgentWorkLine line={doing} className="sidebar__preview" />
+                <AgentWorkLine
+                  line={doing}
+                  className="sidebar__preview"
+                  whole={(doing.place || place) && doingTitle ? doingTitle : undefined}
+                />
               ) : out ? (
-                <span className="sidebar__preview">{out}</span>
+                <span className="sidebar__preview" data-tip-whole="">
+                  {out}
+                </span>
               ) : waitTip ? (
-                <span className="sidebar__preview">{waitTip}</span>
+                <span className="sidebar__preview" data-tip-whole="">
+                  {waitTip}
+                </span>
               ) : (
                 <LastLine last={lastLine} />
               )
@@ -2051,13 +2057,15 @@ function RightHandRow({
   const list = listStyleOf(org.chatPrefs);
   const lastLine = useLastLine(last);
   const count = useFaceCount(unread);
-  const tag = <span className="sidebar__kind">{label}</span>;
+  const word = shown ? agentFaceWord(t, shown.presence) : undefined;
+  // Its name and label are on the row (said whole in its tip when cut, `RowName`), its presence on its face's badge,
+  // unless a count covers it: then the tip says it.
   return (
     <Link
       to="/org/$orgId/dm/agent/$agentId"
       params={{ orgId: org.id, agentId: a.id }}
       className={cx("sidebar__item", list === "detailed" ? "sidebar__item--lines" : "sidebar__item--line")}
-      title={[a.name, label, shown ? agentFaceWord(t, shown.presence) : null].filter(Boolean).join(" · ")}
+      title={count.badge && shown?.presence !== "working" ? word : undefined}
       onMouseEnter={onPrefetch}
       onFocus={onPrefetch}
       onClick={onOpen}
@@ -2071,13 +2079,14 @@ function RightHandRow({
         size="sm"
         running={shown?.presence === "working"}
         presence={shown?.presence === "working" ? null : (shown?.presence ?? null)}
+        presenceLabel={word}
         badge={count.badge}
       />
       {list === "detailed" ? (
-        <ListLines name={a.name} tag={tag} time={lastLine?.time} line={<LastLine last={lastLine} />} />
+        <ListLines name={a.name} tag={label} time={lastLine?.time} line={<LastLine last={lastLine} />} />
       ) : (
         <>
-          <RowName name={a.name} tag={tag} />
+          <RowName name={a.name} tag={label} />
           {count.end}
         </>
       )}
@@ -2120,7 +2129,13 @@ function PersonRow({
       to="/org/$orgId/dm/person/$userId"
       params={{ orgId: org.id, userId: m.userId }}
       className={cx("sidebar__item", list === "detailed" ? "sidebar__item--lines" : "sidebar__item--line")}
-      title={[m.name, word, line?.text].filter(Boolean).join(" · ")}
+      // Their own line, the one thing about them the row doesn't show; their presence is their face's badge, unless a
+      // count covers it.
+      title={
+        [count.badge && shown ? word : null, line ? [line.emoji, line.text].filter(Boolean).join(" ") : null]
+          .filter(Boolean)
+          .join(" · ") || undefined
+      }
       data-unread={unread > 0}
       data-presence={shown?.presence}
       onMouseEnter={onPrefetch}
@@ -2141,7 +2156,7 @@ function PersonRow({
         <ListLines name={m.name} time={lastLine?.time} line={<LastLine last={lastLine} />} />
       ) : (
         <>
-          <span className="sidebar__item-label">{m.name}</span>
+          <RowLabel>{m.name}</RowLabel>
           {count.end}
         </>
       )}
@@ -2159,10 +2174,9 @@ function InviteRow({ email }: { email: string }) {
       to="/org/$orgId/settings/$section"
       params={{ orgId: org.id, section: "members" }}
       className="sidebar__item sidebar__invite"
-      title={t("sidebarDms.invitedTip", { email })}
     >
       <Avatar name={email} size="sm" />
-      <span className="sidebar__item-label">{email}</span>
+      <RowLabel>{email}</RowLabel>
       <span className="sidebar__kind ac-tag">{t("sidebarDms.invited")}</span>
     </Link>
   );
@@ -2186,7 +2200,7 @@ function useLastLine(last: DirectMessage["lastMessage"] | undefined) {
 function LastLine({ last }: { last: ReturnType<typeof useLastLine> }) {
   const { t } = useTranslation();
   return (
-    <span className="sidebar__preview">
+    <span className="sidebar__preview" data-tip-whole="">
       {last ? (
         <>
           {last.lead && <span className="sidebar__preview-lead">{`${last.lead}: `}</span>}
@@ -2205,7 +2219,7 @@ function AddRow({ icon, label, onClick }: { icon: IconName; label: string; onCli
       <span className="sidebar__new-agent-face" aria-hidden="true">
         <Icon name={icon} size={16} />
       </span>
-      <span className="sidebar__item-label">{label}</span>
+      <RowLabel>{label}</RowLabel>
     </button>
   );
 }
@@ -2380,11 +2394,14 @@ function AccountMenu({ personal = false, rail = false }: { personal?: boolean; r
               type="button"
               className="sidebar__org-button sidebar__org-button--me"
               aria-label={`${t("shell.account")}: ${who}`}
-              title={who}
+              // Your line, which the row doesn't show: on the rail, whose button it is too.
+              title={rail ? who : line?.text}
             >
               <MyFace size="sm" presence={presence} presenceLabel={presenceWord} />
               <span className="sidebar__org-text">
-                <span className="sidebar__org-name">{me.user.name}</span>
+                <span className="sidebar__org-name" data-tip-whole="">
+                  {me.user.name}
+                </span>
               </span>
               <Icon name="chevronDown" size={16} />
             </button>
@@ -2395,11 +2412,14 @@ function AccountMenu({ personal = false, rail = false }: { personal?: boolean; r
               // alone (while how you appear loads) centres on it.
               className={cx("sidebar__user", under && "ac-faceline")}
               aria-label={`${t("shell.account")}: ${who}`}
-              title={who}
+              // The name and your line are on it (said whole in the tip when cut): only the rail, a face alone, says them.
+              title={rail ? who : undefined}
             >
               <MyFace size="sm" presence={presence} presenceLabel={presenceWord} />
               <span className="sidebar__user-text">
-                <span className={cx("sidebar__user-name", under && "ac-captop")}>{me.user.name}</span>
+                <span className={cx("sidebar__user-name", under && "ac-captop")} data-tip-whole="">
+                  {me.user.name}
+                </span>
                 {line ? (
                   <StatusLine emoji={line.emoji} text={line.text} className="sidebar__user-line" />
                 ) : (
@@ -2722,7 +2742,9 @@ function WorkspaceMenu({ summary }: { summary: string | null }) {
       >
         <OrgMark logo={org.logo} className="sidebar__org-mark" />
         <span className="sidebar__org-text">
-          <span className="sidebar__org-name">{org.name}</span>
+          <span className="sidebar__org-name" data-tip-whole="">
+            {org.name}
+          </span>
           {/* One fact, whole: where it lives (the Cloud, this computer or one's own server), else its counts. */}
           {place ? (
             <span className="sidebar__org-line sidebar__org-where">

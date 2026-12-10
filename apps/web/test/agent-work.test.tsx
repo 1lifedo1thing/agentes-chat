@@ -101,8 +101,9 @@ describe("the sidebar's agents", () => {
     expect(atlas.querySelector(".ac-avatar--agent > .ac-aura")).toBeTruthy();
     expect(atlas.querySelector(".ac-pixspin")).toBeNull();
     expect(atlas.querySelector(".ac-presence")).toBeNull();
-    // Whom it helps and where: the row's title, after its status.
-    expect(atlas.querySelector(".sidebar__item")?.getAttribute("title")).toContain(
+    // Whom it helps and where: the row's tip, which its line says whole (no title saying the line again).
+    expect(atlas.querySelector(".sidebar__item")?.hasAttribute("title")).toBe(false);
+    expect(atlas.querySelector(".work-line")?.getAttribute("data-tip-whole")).toBe(
       "Trabalhando · ajudando a Ada · #general · 22 min",
     );
     const ada = agentRow(ADA_ID);
@@ -151,10 +152,14 @@ describe("a return it set (ADR 0037 addendum)", () => {
     expect(atlas.querySelector(".work-line")?.getAttribute("data-tone")).toBe("neutral");
     expect(atlas.querySelector(".ac-presence")?.getAttribute("data-presence")).toBe("online");
     expect(atlas.querySelector(".sidebar__item-label .ac-pixspin")).toBeNull();
-    expect(atlas.querySelector(".sidebar__item")?.getAttribute("title")).toContain(
+    expect(atlas.querySelector(".work-line")?.getAttribute("data-tip-whole")).toContain(
       `Retorno às ${formatTime("pt-BR", at)} · #general`,
     );
-    expect(agentRow(ADA_ID).querySelector(".work-line")).toBeNull();
+    // Out of its plan: its line says why, and its row's tip nothing more (the line, cut short, says itself whole).
+    const ada = agentRow(ADA_ID);
+    expect(ada.querySelector(".work-line")).toBeNull();
+    expect(ada.querySelector(".sidebar__item")?.hasAttribute("title")).toBe(false);
+    expect(ada.querySelector(".sidebar__preview")?.hasAttribute("data-tip-whole")).toBe(true);
   });
 });
 

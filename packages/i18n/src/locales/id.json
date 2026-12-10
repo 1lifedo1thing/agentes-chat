@@ -2535,9 +2535,7 @@
     },
     "invite": "Undang orang",
     "invited": "Undangan terkirim",
-    "invitedTip": "{{email}} belum menerima undangan",
     "agentTag": "AI",
-    "agentTip": "Agen AI",
     "noMessages": "Belum ada pesan"
   },
   "sidebarColumn": {

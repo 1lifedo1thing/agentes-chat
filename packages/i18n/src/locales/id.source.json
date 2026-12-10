@@ -6505,14 +6505,8 @@
   "sidebarDms.invited": {
     "value": "Invite sent"
   },
-  "sidebarDms.invitedTip": {
-    "value": "{{email}} hasn't accepted the invitation yet"
-  },
   "sidebarDms.agentTag": {
     "value": "AI"
-  },
-  "sidebarDms.agentTip": {
-    "value": "AI agent"
   },
   "sidebarDms.noMessages": {
     "value": "No messages yet"

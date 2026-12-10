@@ -54,7 +54,10 @@ export function StatusLine({
           </span>
         )
       )}
-      <span className="status-line__text">{text}</span>
+      {/* One line: cut short, the row's tip says it whole. */}
+      <span className="status-line__text" data-tip-whole="">
+        {text}
+      </span>
     </span>
   );
 }

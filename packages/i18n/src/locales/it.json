@@ -2709,9 +2709,7 @@
     },
     "invite": "Invita persone",
     "invited": "Invito inviato",
-    "invitedTip": "{{email}} non ha ancora accettato l'invito",
     "agentTag": "IA",
-    "agentTip": "Agente IA",
     "noMessages": "Ancora nessun messaggio"
   },
   "sidebarColumn": {

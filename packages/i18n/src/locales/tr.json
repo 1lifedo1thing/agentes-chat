@@ -2621,9 +2621,7 @@
     },
     "invite": "Kişi davet et",
     "invited": "Davet gönderildi",
-    "invitedTip": "{{email}} daveti henüz kabul etmedi",
     "agentTag": "YZ",
-    "agentTip": "YZ ajanı",
     "noMessages": "Henüz mesaj yok"
   },
   "sidebarColumn": {

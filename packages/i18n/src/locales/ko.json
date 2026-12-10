@@ -2535,9 +2535,7 @@
     },
     "invite": "사람 초대",
     "invited": "초대 보냄",
-    "invitedTip": "{{email}} 님이 아직 초대를 수락하지 않았습니다",
     "agentTag": "AI",
-    "agentTip": "AI 에이전트",
     "noMessages": "아직 메시지가 없어요"
   },
   "sidebarColumn": {

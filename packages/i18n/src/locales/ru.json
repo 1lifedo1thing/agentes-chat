@@ -2798,9 +2798,7 @@
     },
     "invite": "Пригласить людей",
     "invited": "Приглашение отправлено",
-    "invitedTip": "{{email}} ещё не принял(а) приглашение",
     "agentTag": "ИИ",
-    "agentTip": "ИИ-агент",
     "noMessages": "Сообщений пока нет"
   },
   "sidebarColumn": {

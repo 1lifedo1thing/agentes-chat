@@ -2762,9 +2762,7 @@ export const ptBR = {
     },
     invite: "Convidar pessoas",
     invited: "Convite enviado",
-    invitedTip: "{{email}} ainda não aceitou o convite",
     agentTag: "IA",
-    agentTip: "Agente de IA",
     noMessages: "Nenhuma mensagem ainda",
   },
   /** A coluna de ferramentas da barra lateral (ADR 0260): o que a contagem de um botão diz ao leitor de tela. */

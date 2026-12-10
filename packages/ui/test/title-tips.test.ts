@@ -286,6 +286,34 @@ describe("what carries a tip", () => {
     expect(await shows(cut(120))).toBeNull();
   });
 
+  test("a list row says only the words it cuts, whole, once; a titled one says them before what its title adds", async () => {
+    const row = (title: string | null, cut: { name?: boolean; line?: boolean }) => {
+      const a = page(
+        `<a href="/x"${title === null ? "" : ` title="${title}"`}><span data-tip-whole="Ada · Lojas de apps"><span data-tip-whole>Ada</span><span>Lojas de apps</span></span><span data-tip-whole>Sem limite no plano · volta às 10:00</span></a>`,
+      );
+      const [who, name, line] = a.querySelectorAll<HTMLElement>("[data-tip-whole]");
+      const size = (el: HTMLElement | undefined, over: boolean) => {
+        if (!el) return;
+        Object.defineProperty(el, "scrollWidth", { configurable: true, value: over ? 240 : 120 });
+        Object.defineProperty(el, "clientWidth", { configurable: true, value: 120 });
+      };
+      // A name cut short also wraps its role out of sight: the two say it.
+      size(who, false);
+      if (who && cut.name) Object.defineProperty(who, "scrollHeight", { configurable: true, value: 40 });
+      size(name, Boolean(cut.name));
+      size(line, Boolean(cut.line));
+      return a;
+    };
+    expect(await shows(row(null, {}))).toBeNull();
+    expect(await shows(row(null, { line: true }))).toBe("Sem limite no plano · volta às 10:00");
+    expect(await shows(row(null, { name: true }))).toBe("Ada · Lojas de apps");
+    // The rail: its name clipped for screen readers, then where it works.
+    expect(await shows(row("Trabalhando em #vendas", { name: true }))).toBe(
+      "Ada · Lojas de apps · Trabalhando em #vendas",
+    );
+    expect(await shows(row("Trabalhando em #vendas", {}))).toBe("Trabalhando em #vendas");
+  });
+
   test("a label's tip inside a titled row: the row's title stays closed in the browser meanwhile", async () => {
     const row = page(`<div title="Linha"><button aria-label="Fechar">${ICON}</button></div>`);
     const close = row.querySelector("button") as HTMLElement;

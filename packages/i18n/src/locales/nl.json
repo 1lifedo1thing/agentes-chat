@@ -2626,9 +2626,7 @@
     },
     "invite": "Mensen uitnodigen",
     "invited": "Uitnodiging verstuurd",
-    "invitedTip": "{{email}} heeft de uitnodiging nog niet geaccepteerd",
     "agentTag": "AI",
-    "agentTip": "AI-agent",
     "noMessages": "Nog geen berichten"
   },
   "sidebarColumn": {

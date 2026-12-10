@@ -20,6 +20,34 @@ const ICON_ONLY = 'button:not([role]), a[href]:not([role]), [role="button"]';
 const FIELDS = "input, textarea, select, [contenteditable]";
 
 /**
+ * Words a box may cut short (`[data-tip-whole]`: a list row's name, its last line; a whole value to say in the
+ * attribute, else its words; `data-tip-cut` while it shows a shorter form). Only cut ones are said, whole, in the tip:
+ * a row never repeats in its tip what it shows.
+ */
+const WHOLE = "[data-tip-whole]";
+
+/**
+ * The words of `el` that its box cuts (wider or taller than shown, a screen reader's clipped name too), whole and in
+ * order, each once. Not those of a source inside it (a row's button says its own), nor those not laid out at all.
+ */
+function cutWords(el: HTMLElement, selector: string): string[] {
+  const out: string[] = [];
+  for (const part of el.querySelectorAll<HTMLElement>(selector)) {
+    if (part.parentElement?.closest(SOURCES) !== el || part.getClientRects().length === 0) continue;
+    // Taller only by a glyph's overhang is whole; a shorter form of its words in its place (`data-tip-cut`) is cut.
+    const over = part.scrollWidth > part.clientWidth || part.scrollHeight > part.clientHeight + 2;
+    if (!over && !part.hasAttribute("data-tip-cut")) continue;
+    const words = (part.getAttribute("data-tip-whole") || part.textContent || "").trim();
+    if (words && !out.some((w) => w.includes(words))) out.push(words);
+  }
+  return out;
+}
+
+/** A `title` with the words its element cuts before it (a rail's name, then what the title adds). */
+const titled = (el: HTMLElement, title: string) =>
+  [...cutWords(el, WHOLE).filter((w) => !title.includes(w)), title.trim()].filter(Boolean).join(" · ");
+
+/**
  * What `el` says in a tip. Null: nothing of its own, an ancestor may. "": nothing, and no ancestor either (as the
  * browser does for an empty `title`).
  */
@@ -28,10 +56,10 @@ function said(el: Element): string | null {
   if (!(el instanceof HTMLElement) || el.tagName === "IFRAME") return null;
   const title = el.getAttribute("title");
   // A field's `title` is also its validation bubble's hint (`pattern`): it stays where the browser reads it.
-  if (title !== null) return el.hasAttribute("pattern") ? "" : title.trim() && title;
-  // A button's words cut short by its place (`.ac-btn__label` in a dialog's foot) are said whole.
-  const label = el.querySelector(":scope > .ac-btn__label");
-  if (label instanceof HTMLElement && label.scrollWidth > label.clientWidth) return label.textContent ?? "";
+  if (title !== null) return el.hasAttribute("pattern") ? "" : titled(el, title);
+  // Words cut short by their place (`.ac-btn__label` in a dialog's foot, a list row's name) are said whole.
+  const cut = cutWords(el, `:scope > .ac-btn__label, ${WHOLE}`);
+  if (cut.length) return cut.join(" · ");
   if (
     !el.matches(ICON_ONLY) ||
     // One that opens a hover card or an ⓘ already says more on hover, an open menu covers where the tip would go.
@@ -123,7 +151,7 @@ export function installTitleTips(doc: Document = document): () => void {
       held.title = false;
       return leave(false);
     }
-    text = now;
+    text = titled(anchor, now);
     anchor.setAttribute("title", "");
     // This write is not the page's: the next call must only see the page's own, an emptied title among them.
     watch.takeRecords();

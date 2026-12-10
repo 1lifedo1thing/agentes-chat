@@ -2535,9 +2535,7 @@
     },
     "invite": "邀请成员",
     "invited": "已发送邀请",
-    "invitedTip": "{{email}} 尚未接受邀请",
     "agentTag": "AI",
-    "agentTip": "AI 智能体",
     "noMessages": "还没有消息"
   },
   "sidebarColumn": {
