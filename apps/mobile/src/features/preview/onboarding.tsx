@@ -70,9 +70,9 @@ export function PreviewOnboardingStart() {
     { name: "ask-more", ms: 3500, run: () => sheet.push(<MoreAisView onAi={() => {}} />) },
     { name: "ask-closed", ms: 1500, quiet: true, run: () => sheet.close() },
     { name: "agent", ms: 3500, run: () => router.push(`${base}/agent` as never), moves: true },
-    // Back on the work, then "Other": the form is the agent step of its own pick, never the same screen's.
-    { name: "agent-back", ms: 1500, quiet: true, run: () => router.back(), moves: true },
-    { name: "agent-custom", ms: 3500, run: () => router.push(`${base}/agent?custom=1` as never), moves: true },
+    // "Other": the same step with its own pick, its form in place of the agent. Set on the screen in view, not by
+    // going back and pushing it again: a walk that went back there stopped on the CI's emulator.
+    { name: "agent-custom", ms: 3500, run: () => router.setParams({ custom: "1" }) },
     { name: "plan", ms: 3500, run: () => router.push(`${base}/plan` as never), moves: true },
     { name: "done", ms: 0 },
   ];
