@@ -18,8 +18,12 @@ import { Head } from "./parts";
 import { SkyPage } from "./SkyPage";
 import { RowMark, type WelcomeRow } from "./WelcomeView";
 
-/** The sky over a page's words; the last page's is shorter, its list needs the room. */
-const ART = 232;
+/**
+ * The sky over a page's words, under the grabber's room; the last page's is shorter, its list needs the room. Tall
+ * enough for the tallest picture (the lock screen: its date, its clock and two notifications) to stand clear of the
+ * grabber: at 232 it rose under it.
+ */
+const ART = 288;
 const READY_ART = 144;
 
 const ANDROID = Platform.OS === "android";

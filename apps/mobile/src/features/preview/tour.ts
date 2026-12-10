@@ -49,9 +49,9 @@ export function noteError(error: unknown) {
  */
 const QUIET = { windowMs: 700, stallMs: 200 } as const;
 /** Then a moment for what draws off the JS thread (Skia's first frames on a cold emulator) before the step is said. */
-const SETTLE_MS = 800;
+const SETTLE_MS = 1500;
 /** Past this a step is said anyway: a screen that never goes quiet still gets its picture. */
-const QUIET_MAX_MS = 8000;
+const QUIET_MAX_MS = 6000;
 
 /** Calls `done` once the JS thread has gone quiet (`QUIET`) and what draws off it has had `SETTLE_MS`. Returns a stop. */
 function whenQuiet(done: () => void): () => void {
