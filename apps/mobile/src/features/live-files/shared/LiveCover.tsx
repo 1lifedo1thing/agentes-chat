@@ -152,12 +152,7 @@ export const SheetCover = memo(function SheetCover({ preview }: { preview: Sheet
                 <RNText
                   allowFontScaling={false}
                   numberOfLines={1}
-                  style={[
-                    styles.sheetText,
-                    { color: c.ink2 },
-                    preview.bold?.[i]?.[j] && styles.bold,
-                    cropLine(align),
-                  ]}
+                  style={[styles.sheetText, { color: c.ink2 }, preview.bold?.[i]?.[j] && styles.bold, cropLine(align)]}
                 >
                   {text}
                 </RNText>
