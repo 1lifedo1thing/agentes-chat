@@ -531,8 +531,9 @@ p {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  /* The workspace header: the org's name, no card (a soft fill on hover). It clips nothing: its button fills it, and
-     a clip would cut that button's focus ring (the name ends in its own "…"). */
+  /* The workspace header: the org's name, no card (a soft fill on hover, in this corner: its button inherits it). It
+     clips nothing: its button fills it, and a clip would cut that button's focus ring (the name ends in its own "…"). */
+  border-radius: 12px;
   position: relative;
   min-height: 44px;
   /* The whole header is the menu button: no inset, so every pixel of it opens the menu. */
