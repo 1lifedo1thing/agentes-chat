@@ -376,7 +376,8 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
       describe: (input) => {
         const files = listOf(input.artifact_ids).length;
         const folders = listOf(input.folders);
-        const what = [files ? plural(files, "file") : "", folders.length ? `the folders ${andList(folders)}` : ""];
+        const named = folders.length === 1 ? `the folder ${folders[0]}` : `the folders ${andList(folders)}`;
+        const what = [files ? plural(files, "file") : "", folders.length ? named : ""];
         return { title: `Move ${andList(what.filter(Boolean)) || "files"} to the Drive's trash` };
       },
       async execute(input, ctx) {
@@ -494,7 +495,8 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
           into: {
             type: "string",
             maxLength: 500,
-            description: 'Where it goes, by path ("Archive"); "" for the Drive\'s top level. Missing folders are made.',
+            description:
+              'Where it goes, by path ("Archive"), or "" for the Drive\'s top level. Missing folders are made.',
           },
         },
         required: ["folder"],
