@@ -6,7 +6,7 @@ setupDom();
 import type { AgentStatus, AgentWork, Message, ThreadInfo } from "@agenteschat/client";
 import { formatTime } from "@agenteschat/client/lib/format";
 import { installTitleTips, TITLE_TIP_ID, TITLE_TIP_OPEN_MS } from "@agenteschat/ui";
-import { act, cleanup, fireEvent } from "@testing-library/react";
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { DESKTOP_QUERY } from "@/components/NavDrawer";
 import {
   ADA_ID,
@@ -161,6 +161,39 @@ describe("a return it set (ADR 0037 addendum)", () => {
     expect(ada.querySelector(".work-line")).toBeNull();
     expect(ada.querySelector(".sidebar__item")?.hasAttribute("title")).toBe(false);
     expect(ada.querySelector(".sidebar__preview")?.hasAttribute("data-tip-whole")).toBe(true);
+  });
+});
+
+describe("on the icon rail, which hides the lines", () => {
+  test("an agent's tip says what its line said: its work, why it is out", async () => {
+    const state = personal();
+    state.agentStatuses = [
+      status(ATLAS_ID, { presence: "busy", working: true, work: work({ forAgentId: ADA_ID }) }),
+      status(ADA_ID, {
+        presence: "out",
+        status: {
+          by: "auto",
+          kind: "out_of_plan",
+          text: null,
+          subject: null,
+          emoji: null,
+          until: new Date(Date.now() + 3 * 3600_000).toISOString(),
+        },
+      }),
+    ];
+    await renderApp(`/org/${ORG_ID}/c/${GENERAL_ID}`, { api: createFakeApi(state) });
+    await settle(8);
+    const toggle = () => within(nav()).getByRole("button", { name: /barra lateral$/ });
+    await act(async () => fireEvent.click(toggle()));
+    try {
+      expect(nav().getAttribute("data-rail")).toBe("true");
+      const title = (id: string) => agentRow(id).querySelector(".sidebar__item")?.getAttribute("title");
+      expect(title(ATLAS_ID)).toBe("Trabalhando · ajudando a Ada · #general · 22 min");
+      expect(title(ADA_ID)).toStartWith("Sem limite no plano");
+    } finally {
+      // The rail is kept for the whole page: back to the full sidebar for the other tests.
+      await act(async () => fireEvent.click(toggle()));
+    }
   });
 });
 

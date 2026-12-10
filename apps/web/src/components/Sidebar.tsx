@@ -478,6 +478,7 @@ export function Sidebar() {
           onPrefetch={() => dm && prefetch(dm.channelId)}
           onOpen={() => markOpen(dm?.channelId ?? a.id)}
           drag={opts.move}
+          rail={rail}
         />
       </ErrorBoundary>
     );
@@ -1843,7 +1844,7 @@ function PinnedMark() {
  * ADR 0084 addendum of 2026-11-13). The person's list style (`listStyleOf`): `detailed`, the phone's home, its role as a
  * tag and the time over its last message (or what it is on, why it is out, what it waits for); `compact`, one line, its
  * role as a tag at the end. `drag`: its place among the favorites.
- * `live`: it works, waits or wrote to me.
+ * `live`: it works, waits or wrote to me. `rail`: the icon rail, which hides its lines.
  */
 function AgentRow({
   agent: a,
@@ -1855,6 +1856,7 @@ function AgentRow({
   onPrefetch,
   onOpen,
   drag,
+  rail = false,
 }: {
   agent: Agent;
   /** Its marks while it lands in the sidebar (`arrivalProps`). */
@@ -1868,6 +1870,7 @@ function AgentRow({
   onPrefetch: () => void;
   onOpen: () => void;
   drag?: HTMLAttributes<HTMLAnchorElement>;
+  rail?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const { org, me } = useOrg();
@@ -1927,11 +1930,11 @@ function AgentRow({
   const list = listStyleOf(org.chatPrefs);
   const lastLine = useLastLine(last);
   // Its tip says one line the row doesn't show: its name, its role and the detailed list's line are on it (said whole
-  // in the tip when cut, `data-tip-whole`), its presence on its face's badge. The compact list has no line: there its
-  // status (what it does, why it is out, what it waits for); the detailed one, while its line is its last message,
-  // where it works now or its own line.
+  // in the tip when cut, `data-tip-whole`), its presence on its face's badge. The compact list and the rail show no
+  // line: there its status (what it does, why it is out, what it waits for); the detailed one, while its line is its
+  // last message, where it works now or its own line.
   const status = doingTitle ?? out ?? waitTip;
-  const tip = list === "detailed" ? (status ? null : (now ?? line?.text)) : (status ?? now ?? line?.text);
+  const tip = list === "detailed" && !rail ? (status ? null : (now ?? line?.text)) : (status ?? now ?? line?.text);
   const count = useFaceCount(unread);
   const presence = working && shown?.presence === "working" ? null : (shown?.presence ?? null);
   // A count on its face covers its presence badge: then the tip says it.
