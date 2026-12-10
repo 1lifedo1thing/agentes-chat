@@ -280,7 +280,10 @@ export interface AppIdentity {
   brand: string | null;
   /** Where the browser goes back to, as shown: a host (with its port on this computer) or `scheme://host`. */
   returnsTo: string;
-  /** An unverified app named like a known one whose address isn't that one's. */
+  /**
+   * An unverified app on the internet named like a known one whose address isn't that one's. Never a program on this
+   * computer: it has no address to check, so the flag would stand on every local sign-in, the genuine ones too.
+   */
   reservedNameWarning: boolean;
   /** Cursor's access tokens live longer (its refresh is flaky). */
   cursor: boolean;
@@ -327,11 +330,13 @@ export function appIdentity(
   }
   const folded = identity.name.toLowerCase();
   const host = identity.host?.toLowerCase() ?? (identity.displayKind === "app_scheme" ? "cursor.com" : null);
-  const reservedNameWarning = RESERVED.some(
-    ([word, hosts]) =>
-      folded.includes(word) &&
-      !(host && (hosts.includes(host) || (word === "agentes" && ownHost && host === ownHost.toLowerCase()))),
-  );
+  const reservedNameWarning =
+    identity.displayKind !== "loopback" &&
+    RESERVED.some(
+      ([word, hosts]) =>
+        folded.includes(word) &&
+        !(host && (hosts.includes(host) || (word === "agentes" && ownHost && host === ownHost.toLowerCase()))),
+    );
   return { ...identity, returnsTo, reservedNameWarning, cursor };
 }
 

@@ -192,3 +192,20 @@ Vault's reads), C (everything else, and a test that keeps parity).
    (the MCP answers the billing link, payment stays on Stripe's page); delivering a sealed secret (it is sealed in the
    person's browser). C's parity test lists each of these routes with its reason, and fails on any app route that is in
    neither its covered list nor this one.
+
+## Addendum (2026-12-09): a program on this computer, shown calmly
+
+The consent page showed every program on the computer (Claude Code, VS Code, Gemini CLI) with a red alert saying its
+name wasn't confirmed, plus a notice that any program there could take the access: the most common sign-in looked
+like an attack, which no other app's consent screen does for a program on the person's own computer.
+
+1. **Its name in the title, where it runs under it.** A `loopback` request reads "**Claude Code** wants to access your
+   account", "A program on this computer" under it, with the computer's mark (never a brand). One with no name keeps
+   "A program **on this computer**". Nothing can confirm a local program's name, and only a program already on the
+   computer can receive the code, so naming it says nothing a warning could prevent.
+2. **No reserved-name flag for a program on this computer** (`appIdentity`): it has no address to check the name
+   against. The flag, and its red alert, stay for a site whose unverified name borrows a known one.
+3. **One quiet note.** "Continue only if you started this connection just now", with where the browser returns when
+   the page hasn't already said it (a verified app's host is the address it returns to). The access options carry
+   their titles only, since the "can" list under them says what the chosen one gives, and the line about disconnecting
+   in Settings went: the "App connected" email links to the list.

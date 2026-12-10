@@ -18719,20 +18719,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> ingin mengakses akunmu",
+        "named": "<b>{{name}}</b> ingin mengakses akunmu",
         "https": "Aplikasi di <b>{{name}}</b> ingin mengakses akunmu",
-        "loopback": "Program <b>{{name}}</b> ingin mengakses akunmu",
-        "app_scheme": "<b>{{name}}</b> ingin mengakses akunmu"
+        "loopback": "Program <b>{{name}}</b> ingin mengakses akunmu"
       },
       "thisComputer": "di komputer ini",
       "second": {
         "verified": "Identitas dikonfirmasi di {{host}}",
         "https": "Menyebut dirinya {{name}}, belum terverifikasi",
-        "loopback": "Menyebut dirinya {{name}}",
+        "loopback": "Program di komputer ini",
         "app_scheme": "Kembali ke aplikasi Cursor di komputer ini"
       },
       "reservedName": "Nama ini belum dikonfirmasi. Periksa alamat di atas.",
-      "reservedNameLoopback": "Nama ini belum dikonfirmasi. Tidak ada yang membuktikan program ini benar-benar {{name}}.",
       "signedInAs": "Masuk sebagai {{name}} ({{email}})",
       "switchAccount": "Ganti akun",
       "workspace": "Ruang kerja",
@@ -18753,12 +18751,10 @@
       "neverApprove": "Memutuskan persetujuan yang tidak bisa kamu putuskan sendiri.",
       "neverSettings": "Mengubah apa pun yang tidak diizinkan oleh izinmu.",
       "neverHidden": "Melihat yang tidak bisa kamu lihat.",
-      "loopbackWarning": "Program apa pun di komputer ini bisa menerima akses ini. Lanjutkan hanya jika kamu baru saja memulainya di Claude Code atau aplikasi lain di komputer ini.",
       "startedNow": "Lanjutkan hanya jika kamu baru saja memulai koneksi ini.",
       "returnsTo": "Kembali ke {{place}}",
       "allow": "Izinkan",
       "cancel": "Batal",
-      "footer": "Kamu bisa memutuskannya di Pengaturan › Aplikasi AI.",
       "loading": "Memuat permintaan",
       "doneTitle": "Selesai",
       "done": "Kamu bisa kembali ke {{app}}.",

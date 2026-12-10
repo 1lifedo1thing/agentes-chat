@@ -18651,20 +18651,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b>이(가) 내 계정에 접근하려고 해요",
+        "named": "<b>{{name}}</b>이(가) 내 계정에 접근하려고 해요",
         "https": "<b>{{name}}</b>의 앱이 내 계정에 접근하려고 해요",
-        "loopback": "프로그램 <b>{{name}}</b>이(가) 내 계정에 접근하려고 해요",
-        "app_scheme": "<b>{{name}}</b>이(가) 내 계정에 접근하려고 해요"
+        "loopback": "프로그램 <b>{{name}}</b>이(가) 내 계정에 접근하려고 해요"
       },
       "thisComputer": "이 컴퓨터에서",
       "second": {
         "verified": "{{host}}에서 신원이 확인됨",
         "https": "스스로를 {{name}}(이)라고 부르며, 확인되지 않음",
-        "loopback": "스스로를 {{name}}(이)라고 불러요",
+        "loopback": "이 컴퓨터의 프로그램",
         "app_scheme": "이 컴퓨터의 Cursor 앱으로 돌아가요"
       },
       "reservedName": "이 이름은 확인되지 않았어요. 위의 주소를 확인하세요.",
-      "reservedNameLoopback": "이 이름은 확인되지 않았어요. 이 프로그램이 정말 {{name}}인지 증명할 수 없어요.",
       "signedInAs": "{{name}}({{email}})(으)로 로그인됨",
       "switchAccount": "계정 전환",
       "workspace": "워크스페이스",
@@ -18685,12 +18683,10 @@
       "neverApprove": "내가 직접 결정할 수 없는 승인 결정.",
       "neverSettings": "내 권한이 허용하지 않는 것 변경.",
       "neverHidden": "내가 볼 수 없는 것 보기.",
-      "loopbackWarning": "이 컴퓨터의 어떤 프로그램이든 이 접근 권한을 받을 수 있어요. 방금 Claude Code나 이 컴퓨터의 다른 앱에서 시작한 경우에만 계속하세요.",
       "startedNow": "방금 이 연결을 시작한 경우에만 계속하세요.",
       "returnsTo": "{{place}}(으)로 돌아가요",
       "allow": "허용",
       "cancel": "취소",
-      "footer": "설정 › AI 앱에서 연결을 해제할 수 있어요.",
       "loading": "요청을 불러오는 중",
       "doneTitle": "완료",
       "done": "{{app}}(으)로 돌아가도 돼요.",

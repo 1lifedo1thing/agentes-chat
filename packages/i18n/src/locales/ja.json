@@ -18659,20 +18659,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b>があなたのアカウントへのアクセスを求めています",
+        "named": "<b>{{name}}</b>があなたのアカウントへのアクセスを求めています",
         "https": "<b>{{name}}</b>のアプリがあなたのアカウントへのアクセスを求めています",
-        "loopback": "プログラム<b>{{name}}</b>があなたのアカウントへのアクセスを求めています",
-        "app_scheme": "<b>{{name}}</b>があなたのアカウントへのアクセスを求めています"
+        "loopback": "プログラム<b>{{name}}</b>があなたのアカウントへのアクセスを求めています"
       },
       "thisComputer": "このコンピューター上",
       "second": {
         "verified": "{{host}}で本人確認済み",
         "https": "{{name}}と名乗っています（未確認）",
-        "loopback": "{{name}}と名乗っています",
+        "loopback": "このコンピューター上のプログラム",
         "app_scheme": "このコンピューターのCursorアプリに戻ります"
       },
       "reservedName": "この名前は確認されていません。上のアドレスを確認してください。",
-      "reservedNameLoopback": "この名前は確認されていません。このプログラムが本当に{{name}}である保証はありません。",
       "signedInAs": "{{name}}（{{email}}）としてログイン中",
       "switchAccount": "アカウントを切り替え",
       "workspace": "ワークスペース",
@@ -18693,12 +18691,10 @@
       "neverApprove": "あなた自身が決められない承認の判断。",
       "neverSettings": "あなたの権限で許されていない変更。",
       "neverHidden": "あなたが見られないものの閲覧。",
-      "loopbackWarning": "このコンピューター上のどのプログラムでもこのアクセスを受け取れます。Claude Codeなど、このコンピューターのアプリで今まさに開始した場合にのみ続けてください。",
       "startedNow": "この接続を今開始した場合にのみ続けてください。",
       "returnsTo": "{{place}}に戻ります",
       "allow": "許可",
       "cancel": "キャンセル",
-      "footer": "「設定 › AIアプリ」で接続を解除できます。",
       "loading": "リクエストを読み込んでいます",
       "doneTitle": "完了",
       "done": "{{app}}に戻ってください。",

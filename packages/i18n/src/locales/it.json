@@ -19967,20 +19967,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> vuole accedere al tuo account",
+        "named": "<b>{{name}}</b> vuole accedere al tuo account",
         "https": "Un'app su <b>{{name}}</b> vuole accedere al tuo account",
-        "loopback": "Un programma <b>{{name}}</b> vuole accedere al tuo account",
-        "app_scheme": "<b>{{name}}</b> vuole accedere al tuo account"
+        "loopback": "Un programma <b>{{name}}</b> vuole accedere al tuo account"
       },
       "thisComputer": "su questo computer",
       "second": {
         "verified": "Identità confermata su {{host}}",
         "https": "Si chiama {{name}}, non verificato",
-        "loopback": "Si chiama {{name}}",
+        "loopback": "Un programma su questo computer",
         "app_scheme": "Torna all'app Cursor su questo computer"
       },
       "reservedName": "Questo nome non è stato confermato. Controlla l'indirizzo qui sopra.",
-      "reservedNameLoopback": "Questo nome non è stato confermato. Niente prova che questo programma sia davvero {{name}}.",
       "signedInAs": "Accesso effettuato come {{name}} ({{email}})",
       "switchAccount": "Cambia account",
       "workspace": "Spazio di lavoro",
@@ -20001,12 +19999,10 @@
       "neverApprove": "Decidere un'approvazione che non potresti decidere tu.",
       "neverSettings": "Cambiare ciò che i tuoi permessi non consentono.",
       "neverHidden": "Vedere ciò che non puoi vedere tu.",
-      "loopbackWarning": "Qualsiasi programma su questo computer può ricevere questo accesso. Continua solo se l'hai appena avviato in Claude Code o in un'altra app su questo computer.",
       "startedNow": "Continua solo se hai avviato questo collegamento proprio ora.",
       "returnsTo": "Torna a {{place}}",
       "allow": "Consenti",
       "cancel": "Annulla",
-      "footer": "Puoi scollegarla in Impostazioni › App di IA.",
       "loading": "Caricamento della richiesta",
       "doneTitle": "Fatto",
       "done": "Puoi tornare a {{app}}.",

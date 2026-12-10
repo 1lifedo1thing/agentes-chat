@@ -35,9 +35,9 @@ const isPageError = (e: ConsentError): e is PageError => e !== "workspace_paused
 type Outcome = { kind: "allowed"; app: string; to: string } | { kind: "denied"; to: string } | null;
 
 /**
- * `/autorizar?req=` (ADR 0119): an AI app asks to act as this person. The page says who asks (from the address it
- * returns to, never what it says of itself unless verified), where the browser goes back, the workspace and the
- * access, what it can and can never do, and Permitir or Cancelar. Either way the browser goes back to the app once:
+ * `/autorizar?req=` (ADR 0119): an AI app asks to act as this person. The page says who asks (a site by its address,
+ * never by what it says of itself unless verified; a program on this computer by its name, with where it runs), the
+ * workspace and the access, what it can and can never do, and Permitir or Cancelar. Either way the browser goes back to the app once:
  * an app's own scheme (`cursor://`) leaves this page open on its last state. `?erro=` is the server's refusal before
  * there was a request to show. The language switch here is for this page only.
  */
@@ -223,14 +223,18 @@ function ConsentForm({
   const [access, setAccess] = useState<AppAccess>(() => requestedAccess(consent));
   const name = appName(client.name);
   const app = shownName(t, client);
+  // A site is named by its address. A program on this computer goes by the name it gives, with where it runs under it:
+  // nothing could confirm that name, and only a program already on this computer can receive the code.
+  const title =
+    client.displayKind === "https" ? "https" : client.displayKind === "loopback" && !name.short ? "loopback" : "named";
   const bold =
-    client.displayKind === "verified"
-      ? name.short
-      : client.displayKind === "https"
-        ? (client.host ?? "")
-        : client.displayKind === "loopback"
-          ? t("apps.consent.thisComputer")
-          : "Cursor";
+    title === "https"
+      ? (client.host ?? "")
+      : title === "loopback"
+        ? t("apps.consent.thisComputer")
+        : client.displayKind === "app_scheme"
+          ? "Cursor"
+          : name.short;
   const canWrite = consent.request.access.requested.includes("write");
   const canManage = consent.request.access.requested.includes("manage");
   const only = consent.workspaces.length === 1 ? consent.workspaces[0] : null;
@@ -253,37 +257,27 @@ function ConsentForm({
         <Locked when={busy}>
           <div className="consent__app">
             <AppMark app={{ ...client, name: app }} size="tile" />
-            <span className="list-col">
-              <h1
-                className="consent__title"
-                title={client.displayKind === "verified" ? (name.full ?? undefined) : undefined}
-              >
+            <div className="consent__names">
+              <h1 className="consent__title" title={title === "named" ? (name.full ?? undefined) : undefined}>
                 <Trans
                   t={t}
-                  i18nKey={`apps.consent.title.${client.displayKind}`}
+                  i18nKey={`apps.consent.title.${title}`}
                   values={{ name: bold }}
                   components={{ b: <b /> }}
                   {...TYPED_VALUES}
                 />
               </h1>
               {secondLine(t, client, name) && (
-                <span className="small muted" title={name.full ?? undefined}>
+                <span
+                  className="small muted"
+                  title={client.displayKind === "https" ? (name.full ?? undefined) : undefined}
+                >
                   {secondLine(t, client, name)}
                 </span>
               )}
-            </span>
+            </div>
           </div>
-          {client.reservedNameWarning && (
-            // A program on this computer has no address above to check: the title says only "neste computador".
-            <Alert>
-              {t(
-                client.displayKind === "loopback" ? "apps.consent.reservedNameLoopback" : "apps.consent.reservedName",
-                {
-                  name: name.short,
-                },
-              )}
-            </Alert>
-          )}
+          {client.reservedNameWarning && <Alert>{t("apps.consent.reservedName")}</Alert>}
           <p className="consent__account small muted">
             <span>{t("apps.consent.signedInAs", consent.account)}</span>
             <button
@@ -299,8 +293,8 @@ function ConsentForm({
             </button>
           </p>
           {only ? (
-            <div className="apps-field" style={{ gap: 2 }}>
-              <span className="newag__label">{t("apps.consent.workspace")}</span>
+            <div className="ac-field">
+              <span className="ac-field__label">{t("apps.consent.workspace")}</span>
               <span>{named(only)}</span>
             </div>
           ) : (
@@ -334,40 +328,25 @@ function ConsentForm({
               </Link>
             </Alert>
           )}
-          <div className="apps-field" style={{ gap: 6 }}>
-            <span className="newag__label" id="consent-access">
+          <div className="ac-field">
+            <span className="ac-field__label" id="consent-access">
               {t("apps.consent.access")}
             </span>
             <OptionList
               aria-labelledby="consent-access"
               value={access}
               onValueChange={setAccess}
+              // Titles only: the list under them says what the chosen one gives.
               options={[
-                ...(canManage
-                  ? [
-                      {
-                        value: "manage" as const,
-                        title: t("apps.consent.manage"),
-                        description: t("apps.consent.manageHelp"),
-                      },
-                    ]
-                  : []),
-                ...(canWrite
-                  ? [
-                      {
-                        value: "write" as const,
-                        title: t("apps.consent.write"),
-                        description: t("apps.consent.writeHelp"),
-                      },
-                    ]
-                  : []),
-                { value: "read" as const, title: t("apps.consent.read"), description: t("apps.consent.readHelp") },
+                ...(canManage ? [{ value: "manage" as const, title: t("apps.consent.manage") }] : []),
+                ...(canWrite ? [{ value: "write" as const, title: t("apps.consent.write") }] : []),
+                { value: "read" as const, title: t("apps.consent.read") },
               ]}
             />
           </div>
           <div className="consent__lists">
-            <div className="apps-field" style={{ gap: 8 }}>
-              <span className="newag__label">{t("apps.consent.can")}</span>
+            <div className="ac-field">
+              <span className="ac-field__label">{t("apps.consent.can")}</span>
               <ul className="consent__list consent__list--can small">
                 <li className="ac-iconline">
                   <Icon name="check" size={16} />
@@ -391,8 +370,8 @@ function ConsentForm({
                 </li>
               </ul>
             </div>
-            <div className="apps-field" style={{ gap: 8 }}>
-              <span className="newag__label">{t("apps.consent.never")}</span>
+            <div className="ac-field">
+              <span className="ac-field__label">{t("apps.consent.never")}</span>
               <ul className="consent__list consent__list--never small">
                 {(["neverApprove", "neverSettings", "neverHidden"] as const).map((key) => (
                   <li key={key} className="ac-iconline">
@@ -403,12 +382,11 @@ function ConsentForm({
               </ul>
             </div>
           </div>
-          {client.displayKind === "loopback" && <Alert tone="neutral">{t("apps.consent.loopbackWarning")}</Alert>}
-          <div className="apps-field" style={{ gap: 4 }}>
-            <span className="small">{t("apps.consent.startedNow")}</span>
-            {/* Cursor's raw scheme: the line under the title already says where in friendly words. */}
-            {client.displayKind !== "app_scheme" && (
-              <span className="consent__returns small muted">
+          <div className="consent__note small muted">
+            <span>{t("apps.consent.startedNow")}</span>
+            {/* Said once: Cursor's line under the title says where in words, and an address shown above isn't repeated. */}
+            {client.displayKind !== "app_scheme" && client.returnsTo !== client.host && (
+              <span className="consent__returns">
                 {t("apps.consent.returnsTo", { place: visibleText(client.returnsTo) })}
               </span>
             )}
@@ -422,18 +400,18 @@ function ConsentForm({
             </Button>
           </div>
         </Locked>
-        <p className="small muted" style={{ margin: 0, textAlign: "center" }}>
-          {t("apps.consent.footer")}
-        </p>
       </form>
     </Card>
   );
 }
 
-/** The line under the title: where a verified app proved itself, or what an unverified one says it is. */
+/** The line under the title: where a verified app proved itself, where a program runs, or what a site says it is. */
 function secondLine(t: TFunction, client: AppConsent["request"]["client"], name: { short: string }) {
   if (client.displayKind === "verified")
     return client.host ? t("apps.consent.second.verified", { host: client.host }) : null;
   if (client.displayKind === "app_scheme") return t("apps.consent.second.app_scheme");
-  return name.short ? t(`apps.consent.second.${client.displayKind}`, { name: name.short }) : null;
+  if (!name.short) return null;
+  return client.displayKind === "loopback"
+    ? t("apps.consent.second.loopback")
+    : t("apps.consent.second.https", { name: name.short });
 }

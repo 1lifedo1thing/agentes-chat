@@ -19333,20 +19333,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> möchte auf dein Konto zugreifen",
+        "named": "<b>{{name}}</b> möchte auf dein Konto zugreifen",
         "https": "Eine App unter <b>{{name}}</b> möchte auf dein Konto zugreifen",
-        "loopback": "Ein Programm <b>{{name}}</b> möchte auf dein Konto zugreifen",
-        "app_scheme": "<b>{{name}}</b> möchte auf dein Konto zugreifen"
+        "loopback": "Ein Programm <b>{{name}}</b> möchte auf dein Konto zugreifen"
       },
       "thisComputer": "auf diesem Computer",
       "second": {
         "verified": "Identität bestätigt unter {{host}}",
         "https": "Nennt sich {{name}}, nicht bestätigt",
-        "loopback": "Nennt sich {{name}}",
+        "loopback": "Ein Programm auf diesem Computer",
         "app_scheme": "Kehrt zur Cursor-App auf diesem Computer zurück"
       },
       "reservedName": "Dieser Name wurde nicht bestätigt. Prüf die Adresse oben.",
-      "reservedNameLoopback": "Dieser Name wurde nicht bestätigt. Nichts beweist, dass dieses Programm wirklich {{name}} ist.",
       "signedInAs": "Angemeldet als {{name}} ({{email}})",
       "switchAccount": "Konto wechseln",
       "workspace": "Workspace",
@@ -19367,12 +19365,10 @@
       "neverApprove": "Eine Freigabe entscheiden, die du selbst nicht entscheiden könntest.",
       "neverSettings": "Etwas ändern, das deine Berechtigungen nicht erlauben.",
       "neverHidden": "Sehen, was du nicht sehen kannst.",
-      "loopbackWarning": "Jedes Programm auf diesem Computer kann diesen Zugriff erhalten. Mach nur weiter, wenn du das gerade in Claude Code oder einer anderen App auf diesem Computer gestartet hast.",
       "startedNow": "Mach nur weiter, wenn du diese Verbindung gerade eben gestartet hast.",
       "returnsTo": "Kehrt zurück zu {{place}}",
       "allow": "Erlauben",
       "cancel": "Abbrechen",
-      "footer": "Du kannst die Verbindung unter Einstellungen › KI-Apps trennen.",
       "loading": "Anfrage wird geladen",
       "doneTitle": "Fertig",
       "done": "Du kannst zu {{app}} zurückkehren.",

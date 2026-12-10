@@ -20579,20 +20579,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> chce uzyskać dostęp do twojego konta",
+        "named": "<b>{{name}}</b> chce uzyskać dostęp do twojego konta",
         "https": "Aplikacja pod adresem <b>{{name}}</b> chce uzyskać dostęp do twojego konta",
-        "loopback": "Program <b>{{name}}</b> chce uzyskać dostęp do twojego konta",
-        "app_scheme": "<b>{{name}}</b> chce uzyskać dostęp do twojego konta"
+        "loopback": "Program <b>{{name}}</b> chce uzyskać dostęp do twojego konta"
       },
       "thisComputer": "na tym komputerze",
       "second": {
         "verified": "Tożsamość potwierdzona na {{host}}",
         "https": "Przedstawia się jako {{name}}, niezweryfikowane",
-        "loopback": "Przedstawia się jako {{name}}",
+        "loopback": "Program na tym komputerze",
         "app_scheme": "Wraca do aplikacji Cursor na tym komputerze"
       },
       "reservedName": "Ta nazwa nie została potwierdzona. Sprawdź adres powyżej.",
-      "reservedNameLoopback": "Ta nazwa nie została potwierdzona. Nic nie dowodzi, że ten program to naprawdę {{name}}.",
       "signedInAs": "Zalogowano jako {{name}} ({{email}})",
       "switchAccount": "Zmień konto",
       "workspace": "Przestrzeń robocza",
@@ -20613,12 +20611,10 @@
       "neverApprove": "Rozstrzygać zatwierdzeń, których ty sam nie mógłbyś rozstrzygnąć.",
       "neverSettings": "Zmieniać tego, na co nie pozwalają twoje uprawnienia.",
       "neverHidden": "Widzieć tego, czego ty nie widzisz.",
-      "loopbackWarning": "Każdy program na tym komputerze może otrzymać ten dostęp. Kontynuuj tylko, jeśli przed chwilą uruchomiłeś(-aś) to w Claude Code lub innej aplikacji na tym komputerze.",
       "startedNow": "Kontynuuj tylko, jeśli to połączenie zostało uruchomione przez ciebie przed chwilą.",
       "returnsTo": "Wraca do {{place}}",
       "allow": "Zezwól",
       "cancel": "Anuluj",
-      "footer": "Możesz rozłączyć w Ustawienia › Aplikacje AI.",
       "loading": "Wczytywanie prośby",
       "doneTitle": "Gotowe",
       "done": "Możesz wrócić do {{app}}.",

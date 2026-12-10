@@ -19253,20 +19253,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> hesabınıza erişmek istiyor",
+        "named": "<b>{{name}}</b> hesabınıza erişmek istiyor",
         "https": "<b>{{name}}</b> adresindeki bir uygulama hesabınıza erişmek istiyor",
-        "loopback": "<b>{{name}}</b> adlı bir program hesabınıza erişmek istiyor",
-        "app_scheme": "<b>{{name}}</b> hesabınıza erişmek istiyor"
+        "loopback": "<b>{{name}}</b> bir program hesabınıza erişmek istiyor"
       },
       "thisComputer": "bu bilgisayarda",
       "second": {
         "verified": "Kimlik {{host}} üzerinde doğrulandı",
         "https": "Kendini {{name}} olarak tanıtıyor, doğrulanmadı",
-        "loopback": "Kendini {{name}} olarak tanıtıyor",
+        "loopback": "Bu bilgisayardaki bir program",
         "app_scheme": "Bu bilgisayardaki Cursor uygulamasına geri döner"
       },
       "reservedName": "Bu ad doğrulanmadı. Yukarıdaki adresi kontrol edin.",
-      "reservedNameLoopback": "Bu ad doğrulanmadı. Bu programın gerçekten {{name}} olduğunu kanıtlayan bir şey yok.",
       "signedInAs": "{{name}} ({{email}}) olarak giriş yapıldı",
       "switchAccount": "Hesap değiştir",
       "workspace": "Çalışma alanı",
@@ -19287,12 +19285,10 @@
       "neverApprove": "Sizin karar veremeyeceğiniz bir onaya karar vermez.",
       "neverSettings": "İzinlerinizin izin vermediği hiçbir şeyi değiştirmez.",
       "neverHidden": "Sizin göremediğinizi göremez.",
-      "loopbackWarning": "Bu bilgisayardaki herhangi bir program bu erişimi alabilir. Yalnızca bunu az önce bu bilgisayarda Claude Code'da veya başka bir uygulamada başlattıysanız devam edin.",
       "startedNow": "Yalnızca bu bağlantıyı az önce siz başlattıysanız devam edin.",
       "returnsTo": "Dönüş: {{place}}",
       "allow": "İzin ver",
       "cancel": "İptal",
-      "footer": "Ayarlar › Yapay zeka uygulamaları bölümünden bağlantıyı kesebilirsiniz.",
       "loading": "İstek yükleniyor",
       "doneTitle": "Bitti",
       "done": "{{app}} uygulamasına geri dönebilirsiniz.",

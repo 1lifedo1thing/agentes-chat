@@ -19867,20 +19867,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> quiere acceder a tu cuenta",
+        "named": "<b>{{name}}</b> quiere acceder a tu cuenta",
         "https": "Una app en <b>{{name}}</b> quiere acceder a tu cuenta",
-        "loopback": "Un programa <b>{{name}}</b> quiere acceder a tu cuenta",
-        "app_scheme": "<b>{{name}}</b> quiere acceder a tu cuenta"
+        "loopback": "Un programa <b>{{name}}</b> quiere acceder a tu cuenta"
       },
       "thisComputer": "en esta computadora",
       "second": {
         "verified": "Identidad confirmada en {{host}}",
         "https": "Dice llamarse {{name}}, sin verificar",
-        "loopback": "Dice llamarse {{name}}",
+        "loopback": "Un programa en esta computadora",
         "app_scheme": "Vuelve a la app Cursor en esta computadora"
       },
       "reservedName": "Este nombre no se confirmó. Revisa la dirección de arriba.",
-      "reservedNameLoopback": "Este nombre no se confirmó. Nada prueba que este programa sea realmente {{name}}.",
       "signedInAs": "Sesión iniciada como {{name}} ({{email}})",
       "switchAccount": "Cambiar de cuenta",
       "workspace": "Espacio de trabajo",
@@ -19901,12 +19899,10 @@
       "neverApprove": "Decidir una aprobación que tú no podrías decidir.",
       "neverSettings": "Cambiar algo que tus permisos no permiten.",
       "neverHidden": "Ver lo que tú no puedes ver.",
-      "loopbackWarning": "Cualquier programa de esta computadora puede recibir este acceso. Continúa solo si acabas de iniciar esto en Claude Code o en otra app de esta computadora.",
       "startedNow": "Continúa solo si acabas de iniciar esta conexión.",
       "returnsTo": "Vuelve a {{place}}",
       "allow": "Permitir",
       "cancel": "Cancelar",
-      "footer": "Puedes desconectarla en Configuración › Apps de IA.",
       "loading": "Cargando la solicitud",
       "doneTitle": "Listo",
       "done": "Puedes volver a {{app}}.",

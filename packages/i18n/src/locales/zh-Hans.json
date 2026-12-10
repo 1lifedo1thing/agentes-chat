@@ -18728,20 +18728,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> 想要访问你的账号",
+        "named": "<b>{{name}}</b> 想要访问你的账号",
         "https": "位于 <b>{{name}}</b> 的应用想要访问你的账号",
-        "loopback": "程序 <b>{{name}}</b> 想要访问你的账号",
-        "app_scheme": "<b>{{name}}</b> 想要访问你的账号"
+        "loopback": "程序 <b>{{name}}</b> 想要访问你的账号"
       },
       "thisComputer": "在这台电脑上",
       "second": {
         "verified": "身份已在 {{host}} 确认",
         "https": "自称 {{name}}，未经验证",
-        "loopback": "自称 {{name}}",
+        "loopback": "这台电脑上的程序",
         "app_scheme": "将返回这台电脑上的 Cursor 应用"
       },
       "reservedName": "这个名称未经确认。请检查上方的地址。",
-      "reservedNameLoopback": "这个名称未经确认。无法证明这个程序真的是 {{name}}。",
       "signedInAs": "已登录为 {{name}}（{{email}}）",
       "switchAccount": "切换账号",
       "workspace": "工作区",
@@ -18762,12 +18760,10 @@
       "neverApprove": "决定你自己无法决定的审批。",
       "neverSettings": "更改你的权限不允许更改的内容。",
       "neverHidden": "查看你看不到的内容。",
-      "loopbackWarning": "这台电脑上的任何程序都可能获得这项访问权限。只有当你刚刚在 Claude Code 或这台电脑上的其他应用中发起时，才继续。",
       "startedNow": "只有当你刚刚发起这个连接时，才继续。",
       "returnsTo": "将返回 {{place}}",
       "allow": "允许",
       "cancel": "取消",
-      "footer": "你可以在 设置 › AI 应用 中断开连接。",
       "loading": "正在加载请求",
       "doneTitle": "完成",
       "done": "你可以返回 {{app}} 了。",

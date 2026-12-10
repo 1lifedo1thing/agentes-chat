@@ -47521,7 +47521,7 @@
   "apps.dialog.note.continueAgent": {
     "value": "Works in Agent mode only."
   },
-  "apps.consent.title.verified": {
+  "apps.consent.title.named": {
     "value": "<b>{{name}}</b> wants to access your account"
   },
   "apps.consent.title.https": {
@@ -47529,9 +47529,6 @@
   },
   "apps.consent.title.loopback": {
     "value": "A program <b>{{name}}</b> wants to access your account"
-  },
-  "apps.consent.title.app_scheme": {
-    "value": "<b>{{name}}</b> wants to access your account"
   },
   "apps.consent.thisComputer": {
     "value": "on this computer"
@@ -47543,16 +47540,13 @@
     "value": "It calls itself {{name}}, unverified"
   },
   "apps.consent.second.loopback": {
-    "value": "It calls itself {{name}}"
+    "value": "A program on this computer"
   },
   "apps.consent.second.app_scheme": {
     "value": "Returns to the Cursor app on this computer"
   },
   "apps.consent.reservedName": {
     "value": "This name wasn't confirmed. Check the address above."
-  },
-  "apps.consent.reservedNameLoopback": {
-    "value": "This name wasn't confirmed. Nothing proves this program is really {{name}}."
   },
   "apps.consent.signedInAs": {
     "value": "Signed in as {{name}} ({{email}})"
@@ -47614,9 +47608,6 @@
   "apps.consent.neverHidden": {
     "value": "See what you can't see."
   },
-  "apps.consent.loopbackWarning": {
-    "value": "Any program on this computer can receive this access. Continue only if you just started this in Claude Code or another app on this computer."
-  },
   "apps.consent.startedNow": {
     "value": "Continue only if you started this connection just now."
   },
@@ -47628,9 +47619,6 @@
   },
   "apps.consent.cancel": {
     "value": "Cancel"
-  },
-  "apps.consent.footer": {
-    "value": "You can disconnect in Settings › AI apps."
   },
   "apps.consent.loading": {
     "value": "Loading the request"

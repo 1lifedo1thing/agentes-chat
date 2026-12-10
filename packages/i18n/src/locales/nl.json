@@ -19398,20 +19398,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> wil toegang tot je account",
+        "named": "<b>{{name}}</b> wil toegang tot je account",
         "https": "Een app op <b>{{name}}</b> wil toegang tot je account",
-        "loopback": "Een programma <b>{{name}}</b> wil toegang tot je account",
-        "app_scheme": "<b>{{name}}</b> wil toegang tot je account"
+        "loopback": "Een programma <b>{{name}}</b> wil toegang tot je account"
       },
       "thisComputer": "op deze computer",
       "second": {
         "verified": "Identiteit bevestigd op {{host}}",
         "https": "Noemt zich {{name}}, niet geverifieerd",
-        "loopback": "Noemt zich {{name}}",
+        "loopback": "Een programma op deze computer",
         "app_scheme": "Gaat terug naar de Cursor-app op deze computer"
       },
       "reservedName": "Deze naam is niet bevestigd. Controleer het adres hierboven.",
-      "reservedNameLoopback": "Deze naam is niet bevestigd. Niets bewijst dat dit programma echt {{name}} is.",
       "signedInAs": "Ingelogd als {{name}} ({{email}})",
       "switchAccount": "Ander account",
       "workspace": "Werkruimte",
@@ -19432,12 +19430,10 @@
       "neverApprove": "Een goedkeuring beslissen die jij zelf niet zou kunnen beslissen.",
       "neverSettings": "Iets wijzigen wat jouw rechten niet toestaan.",
       "neverHidden": "Zien wat jij niet kunt zien.",
-      "loopbackWarning": "Elk programma op deze computer kan deze toegang krijgen. Ga alleen door als je dit net in Claude Code of een andere app op deze computer hebt gestart.",
       "startedNow": "Ga alleen door als je deze koppeling net zelf hebt gestart.",
       "returnsTo": "Gaat terug naar {{place}}",
       "allow": "Toestaan",
       "cancel": "Annuleren",
-      "footer": "Je kunt ontkoppelen in Instellingen › AI-apps.",
       "loading": "Verzoek laden",
       "doneTitle": "Klaar",
       "done": "Je kunt terug naar {{app}}.",

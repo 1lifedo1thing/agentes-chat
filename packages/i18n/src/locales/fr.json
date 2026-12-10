@@ -19946,20 +19946,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> veut accéder à votre compte",
+        "named": "<b>{{name}}</b> veut accéder à votre compte",
         "https": "Une app sur <b>{{name}}</b> veut accéder à votre compte",
-        "loopback": "Un programme <b>{{name}}</b> veut accéder à votre compte",
-        "app_scheme": "<b>{{name}}</b> veut accéder à votre compte"
+        "loopback": "Un programme <b>{{name}}</b> veut accéder à votre compte"
       },
       "thisComputer": "sur cet ordinateur",
       "second": {
         "verified": "Identité confirmée sur {{host}}",
         "https": "Se présente comme {{name}}, non vérifié",
-        "loopback": "Se présente comme {{name}}",
+        "loopback": "Un programme sur cet ordinateur",
         "app_scheme": "Revient à l'app Cursor sur cet ordinateur"
       },
       "reservedName": "Ce nom n'a pas été confirmé. Vérifiez l'adresse ci-dessus.",
-      "reservedNameLoopback": "Ce nom n'a pas été confirmé. Rien ne prouve que ce programme est vraiment {{name}}.",
       "signedInAs": "Connecté en tant que {{name}} ({{email}})",
       "switchAccount": "Changer de compte",
       "workspace": "Espace de travail",
@@ -19980,12 +19978,10 @@
       "neverApprove": "Décider d'une approbation que vous ne pourriez pas décider vous-même.",
       "neverSettings": "Modifier ce que vos permissions ne permettent pas.",
       "neverHidden": "Voir ce que vous ne pouvez pas voir.",
-      "loopbackWarning": "N'importe quel programme sur cet ordinateur peut recevoir cet accès. Continuez seulement si vous venez de lancer ceci dans Claude Code ou une autre app sur cet ordinateur.",
       "startedNow": "Continuez seulement si vous venez de lancer cette connexion.",
       "returnsTo": "Revient à {{place}}",
       "allow": "Autoriser",
       "cancel": "Annuler",
-      "footer": "Vous pouvez vous déconnecter dans Paramètres › Apps d'IA.",
       "loading": "Chargement de la demande",
       "doneTitle": "Terminé",
       "done": "Vous pouvez retourner sur {{app}}.",
