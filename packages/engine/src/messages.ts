@@ -24,6 +24,7 @@ import { type AgentActionView, actionsFor } from "./agent-actions";
 import { currentHandles } from "./agents";
 import { fileFacts, withDeletedArtifacts } from "./artifacts";
 import { audienceSql, notifyBlocked } from "./audience";
+import { principalColumns, principalOfRun } from "./authority";
 import { postRefusal, requireChannelAccess } from "./channels";
 import { admitCodeMembers, codeAgentSql } from "./code-sessions";
 import { CONFIDENTIAL_STUB, confidentialThreadSql, threadIsConfidential, unsealed } from "./confidential";
@@ -60,6 +61,7 @@ import { wakeForRuns } from "./machine-wake";
 import { isMediaAfterReply, isStickerMood, type MessageMedia, mediaOf, mediaSettings, type StickerMood } from "./media";
 import { type MessageMemory, memoriesFor } from "./message-memories";
 import { readableBody, voiceOf } from "./message-preview";
+import { routineBriefOf } from "./routine-brief";
 import { agentOnlyNoticeSql, quietNoticeSql, repliesCountSql } from "./notices";
 import { can } from "./organizations";
 import { maySql } from "./permissions";
@@ -840,6 +842,41 @@ async function insertLongAgentMessage(
  * or the agent of a DM) with their `agent_run.execute` jobs. Atomic like a
  * transaction. No permission checks: callers do them.
  */
+/**
+ * The runs at work in a message's conversation that serve its principal (`principalOfRun`): its person, or its app's
+ * conversation; none for a routine's brief written in its creator's name. Read before the insert: a run started
+ * meanwhile isn't one, and the message starts its own. Postgres array literal of their ids.
+ */
+async function joinableRuns(tx: Executor, input: NewMessage, id: string): Promise<string> {
+  const threadId = input.threadId ?? null;
+  const principal =
+    input.author.type === "person"
+      ? routineBriefOf(input.meta) || input.meta?.background === true
+        ? null
+        : `person:${input.author.userId}`
+      : input.author.type === "app"
+        ? `app:${input.author.appId}:${input.channelId}:${threadId ?? id}`
+        : null;
+  if (!principal) return "{}";
+  const runs = await tx
+    .select({ id: agentRuns.id, ...principalColumns })
+    .from(agentRuns)
+    .where(
+      and(
+        eq(agentRuns.orgId, input.orgId),
+        eq(agentRuns.channelId, input.channelId),
+        inArray(agentRuns.status, ["queued", "running", "waiting_input"]),
+        eq(agentRuns.background, false),
+        threadId ? eq(agentRuns.threadRootId, threadId) : undefined,
+      ),
+    )
+    .orderBy(desc(agentRuns.createdAt))
+    .limit(50);
+  const ids: string[] = [];
+  for (const run of runs) if ((await principalOfRun(tx, input.orgId, run)) === principal) ids.push(run.id);
+  return `{${ids.join(",")}}`;
+}
+
 export async function insertMessageWithRuns(
   tx: Executor,
   input: NewMessage,
@@ -975,6 +1012,8 @@ export async function insertMessageWithRuns(
   const runThreadSealed = sql`(sr.id = ${ofRunId}::uuid and sr.org_id = ${org}
     and ${confidentialThreadSql(org, sql`sr.thread_root_id`)})`;
   const sealedWords = ofRunId ? inertLinks(body) : body;
+  // The runs at work here it may join: only those serving the same principal (ADR 0053 §9, addendum of 2026-12-10).
+  const joinable = deliver ? await joinableRuns(tx, input, id) : "{}";
   const rows = rowsOf<RawMessage>(
     await tx.execute(sql`with archived as (
         -- An archived thread is read only for people and integration apps (ADR 0029); an agent's run already going
@@ -1161,6 +1200,7 @@ export async function insertMessageWithRuns(
           -- An app's message reaches only a run started by that app's own message (ADR 0251).
           and (${appId}::uuid is null or exists (select 1 from ${messages} am where am.org_id = ${input.orgId}::uuid
             and am.id = r.trigger_message_id and am.author_type = 'app' and am.meta -> 'app' ->> 'id' = ${appId}::text))
+          and r.id = any(${joinable}::uuid[])
           and r.agent_id not in (select agent_id from answered)
           and r.agent_id not in (select agent_id from muted)
           and r.agent_id <> all(${referenced}::uuid[])

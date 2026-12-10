@@ -198,7 +198,11 @@ describe("what an app posts is its own, answered, never obeyed", () => {
     f = await setup();
     const { principal } = await bot();
     const posted = await postAsApp(traffic(), principal, { channelId: f.general.id, text: `@dev ${CUSTOMER}` });
-    expect(await messageRoot(f.db, f.org.id, posted.message.id)).toEqual({ kind: "app", appId: principal.appId });
+    expect(await messageRoot(f.db, f.org.id, posted.message.id)).toEqual({
+      kind: "app",
+      appId: principal.appId,
+      conversation: `${f.general.id}:${posted.message.id}`,
+    });
     const ctx = await contextOf(posted.message.id);
     const authority = await runAuthorityById(f.db, f.org.id, ctx.runId);
     expect(authority).toMatchObject({ kind: "unattended", personId: null, reason: "app", appId: principal.appId });

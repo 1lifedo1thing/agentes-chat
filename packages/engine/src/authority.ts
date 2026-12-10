@@ -57,8 +57,11 @@ export type MessageRoot =
   | { kind: "routine"; briefMessageId: string | null }
   /** `backgroundRunId`: the routine's run that handed it off (the notice's `refs.runId`). */
   | { kind: "routine_report"; backgroundRunId: string | null }
-  /** An integration app's message (ADR 0251): nobody is behind it, whoever writes into the run later. */
-  | { kind: "app"; appId: string }
+  /**
+   * An integration app's message (ADR 0251): nobody is behind it, whoever writes into the run later. `conversation`:
+   * its channel and thread (the message itself when it starts one), the one outside conversation it relays.
+   */
+  | { kind: "app"; appId: string; conversation: string }
   | { kind: "agent" };
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -75,6 +78,8 @@ type MessageLink = {
   agentRunId: string | null;
   meta: Record<string, unknown>;
   origin: schema.MessageOrigin;
+  channelId: string;
+  threadId: string | null;
 };
 
 const noticeOf = (meta: Record<string, unknown>) =>
@@ -102,7 +107,12 @@ function returnsTo(meta: Record<string, unknown>): string | null {
  * stops at the first link it already knows, and a long chain costs what its newest link does.
  */
 export async function messageRoot(db: Executor, orgId: string, messageId: string): Promise<MessageRoot> {
-  if (!cachesEnabled()) return (await walkAndRemember(db, orgId, messageId)) ?? { kind: "agent" };
+  return (await readRoot(db, orgId, messageId)) ?? { kind: "agent" };
+}
+
+/** `messageRoot`, null when the chain is broken or too long (nobody, for authority; unknown, for a principal). */
+async function readRoot(db: Executor, orgId: string, messageId: string): Promise<MessageRoot | null> {
+  if (!cachesEnabled()) return walkAndRemember(db, orgId, messageId);
   // A run's parallel reads ask for the same root at once: one walk answers them all.
   const key = `${orgId}:${messageId}`;
   let walk = walking.get(key);
@@ -110,7 +120,7 @@ export async function messageRoot(db: Executor, orgId: string, messageId: string
     walk = walkAndRemember(db, orgId, messageId).finally(() => walking.delete(key));
     walking.set(key, walk);
   }
-  return (await walk) ?? { kind: "agent" };
+  return walk;
 }
 
 const walking = new Map<string, Promise<MessageRoot | null>>();
@@ -137,13 +147,17 @@ async function walkRoot(db: Executor, orgId: string, messageId: string, walked: 
         agentRunId: messages.agentRunId,
         meta: messages.meta,
         origin: messages.origin,
+        channelId: messages.channelId,
+        threadId: messages.threadId,
       })
       .from(messages)
       .where(and(eq(messages.orgId, orgId), eq(messages.id, id)))) as MessageLink[];
     if (!m) return null;
     if (m.authorType === "app") {
       const appId = (m.meta.app as { id?: unknown } | undefined)?.id;
-      return typeof appId === "string" ? { kind: "app", appId } : { kind: "agent" };
+      return typeof appId === "string"
+        ? { kind: "app", appId, conversation: `${m.channelId}:${m.threadId ?? id}` }
+        : { kind: "agent" };
     }
     if (m.authorType === "person") {
       // A routine's brief is written by its creator, but nobody is behind the work it starts.
@@ -477,3 +491,61 @@ export const accountablePerson = (authority: RunAuthority): string | null =>
     : authority.kind === "routine"
       ? (authority.brief?.creatorUserId ?? null)
       : null;
+
+/**
+ * Whom a run serves (ADR 0053 §9, addendum of 2026-12-10): `person:<id>` for a person's request (through any chain of
+ * agents); for a routine's work and what it woke, the routine, and with its webhook calls grouped (ADR 0106, "Group
+ * calls by") the routine and that group, so each outside conversation is its own; an integration app's message, the
+ * app and the conversation it relays (ADR 0251); `agent` for the agent's own work nobody is behind. Nothing joins,
+ * steers into or is answered by a run of another principal: the agent works on it in a run of its own. Null when it
+ * can't be read (a broken chain, a routine's brief gone): such a message joins nothing and nothing joins such a run.
+ */
+export async function messagePrincipal(db: Executor, orgId: string, messageId: string): Promise<string | null> {
+  const root = await readRoot(db, orgId, messageId);
+  if (!root) return null;
+  if (root.kind === "person") return `person:${root.personId}`;
+  if (root.kind === "agent") return "agent";
+  if (root.kind === "app") return `app:${root.appId}:${root.conversation}`;
+  const brief = await feedingBrief(db, orgId, root);
+  if (!brief || !UUID.test(brief.routineRunId)) return null;
+  const [fired] = await db
+    .select({ line: sql<string | null>`${routineRuns.event}->>'line'` })
+    .from(routineRuns)
+    .where(and(eq(routineRuns.orgId, orgId), eq(routineRuns.id, brief.routineRunId)));
+  if (!fired) return null;
+  // The group is text from outside: JSON keeps one group's value from reading as another's.
+  return fired.line ? `routine:${brief.routineId}:${JSON.stringify(fired.line)}` : `routine:${brief.routineId}`;
+}
+
+/**
+ * Whom a run serves (`messagePrincipal` of its trigger). One a person wrote into while nobody was behind it
+ * (`steeredBy`) serves two: null, unless its chain roots in that person anyway.
+ */
+export async function runPrincipal(db: Executor, orgId: string, runId: string): Promise<string | null> {
+  if (!UUID.test(runId)) return null;
+  const [run] = await db
+    .select(principalColumns)
+    .from(agentRuns)
+    .where(and(eq(agentRuns.orgId, orgId), eq(agentRuns.id, runId)));
+  return run ? principalOfRun(db, orgId, run) : null;
+}
+
+/** What `principalOfRun` reads of a run, in its place in a select. */
+export const principalColumns = { triggerMessageId: agentRuns.triggerMessageId, steered: transcriptKeys("steeredBy") };
+
+/** `runPrincipal` of a run already read (`principalColumns`). */
+export async function principalOfRun(
+  db: Executor,
+  orgId: string,
+  run: { triggerMessageId: string; steered: Record<string, unknown> | null },
+): Promise<string | null> {
+  const principal = await messagePrincipal(db, orgId, run.triggerMessageId);
+  const steeredBy = steeredByOf(run.steered);
+  return steeredBy && principal !== `person:${steeredBy}` ? null : principal;
+}
+
+/** Whether `messageId` is for the principal run `runId` serves: both read, and the same. */
+export async function samePrincipal(db: Executor, orgId: string, messageId: string, runId: string) {
+  const ofMessage = await messagePrincipal(db, orgId, messageId);
+  return ofMessage !== null && ofMessage === (await runPrincipal(db, orgId, runId));
+}
