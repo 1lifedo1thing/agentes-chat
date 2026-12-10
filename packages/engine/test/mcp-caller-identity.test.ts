@@ -250,10 +250,11 @@ test("a run a webhook's calls feed says so (`fed`), so the server can hold it to
   });
   await tool?.execute(INPUT, ctx);
   const [fed, asked, grouped] = toolCalls(mcp).map((r) => verified(statementOf(r), SECRET)?.claims);
-  expect(fed).toMatchObject({ run: ctx.runId, fed: "webhook" });
+  expect(fed).toMatchObject({ run: ctx.runId, fed: "webhook", routine: brief.routineId });
   expect(fed).not.toHaveProperty("group");
-  expect(grouped).toMatchObject({ run: ctx.runId, fed: "webhook", group: "42" });
+  expect(grouped).toMatchObject({ run: ctx.runId, fed: "webhook", routine: brief.routineId, group: "42" });
   expect(asked).not.toHaveProperty("group");
+  expect(asked).not.toHaveProperty("routine");
   expect(fed).not.toHaveProperty("user");
   expect(asked).toMatchObject({ run: person.runId, user: f.owner.id });
   expect(asked).not.toHaveProperty("fed");

@@ -14,6 +14,7 @@ import {
   insertMessage,
   type RoutineBrief,
   receiveRoutineHook,
+  runAuthorityById,
   type ToolContext,
   type ToolDefinition,
   type ToolSource,
@@ -394,6 +395,159 @@ describe("what comes back to the desk's run from a teammate", () => {
     expect(await outcome(run, REPLY)).toBe("ran");
     expect(await outcome(run, HAND_OVER)).toBe("ran");
     expect(await outcome(run, SUSPEND)).toBe("asked");
+  });
+});
+
+/** A line the server posts for the desk's agent in #general, as `meta` says, and the run it wakes there. */
+async function wokenBy(meta: Record<string, unknown>, agentRunId: string | null = null): Promise<ToolContext> {
+  const line = await insertMessage(f.db, {
+    orgId: f.org.id,
+    channelId: f.general.id,
+    author: { type: "agent", agentId: f.agent.id, runId: agentRunId, hop: 0, stretchId: null },
+    body: "Back to it.",
+    meta,
+  });
+  return runOf(line, false);
+}
+
+/** What the run read after it started, as the executor records it (`steeredMessageIds`). */
+async function joins(run: ToolContext, messageId: string) {
+  await f.db.insert(schema.agentRunSteps).values({
+    orgId: f.org.id,
+    runId: run.runId,
+    seq: 50,
+    kind: "context",
+    data: { steeredMessageIds: [messageId] },
+  });
+}
+
+describe("the job's own work coming back to the desk's run", () => {
+  test("never: its own follow-up coming due keeps the desk's own actions and nothing more", async () => {
+    const routineId = await world("never");
+    const job = await routineRun(routineId, true);
+    const due = await wokenBy({
+      notice: { kind: "follow_up", text: "Answer the customer.", refs: { runId: job.runId, wake: "1" } },
+    });
+    expect(await outcome(due, REPLY)).toBe("ran");
+    expect(await outcome(due, HAND_OVER)).toBe("ran");
+    expect(await outcome(due, SUSPEND)).toBe(REFUSALS.outsideWrite);
+    // Its line before it is due wakes nobody, and says nothing of the job.
+    const line = await wokenBy({ notice: { kind: "follow_up", text: "x", refs: { runId: job.runId } } });
+    expect(await outcome(line, REPLY)).toBe(REFUSALS.outsideWrite);
+  });
+
+  test("never: the end of a task the job started on its computer keeps them too", async () => {
+    const routineId = await world("never");
+    const job = await routineRun(routineId, true);
+    const ended = await wokenBy({ machineTask: { id: crypto.randomUUID(), status: "done", runId: job.runId } });
+    expect(await outcome(ended, REPLY)).toBe("ran");
+    expect(await outcome(ended, SUSPEND)).toBe(REFUSALS.outsideWrite);
+  });
+
+  test("never: a person's Continuar on a run doing the job goes on with it; any other reply of it doesn't", async () => {
+    const routineId = await world("never");
+    const tech = await teammate();
+    const answered = await cameBack((await routineRun(routineId, true)).runId, tech, "question");
+    const reply = await insertMessage(f.db, {
+      orgId: f.org.id,
+      channelId: f.general.id,
+      author: { type: "agent", agentId: f.agent.id, runId: answered.runId, hop: 1 },
+      body: "I stopped at my step limit.",
+      meta: { stepLimit: {} },
+    });
+    const continued = await runOf(reply, false);
+    // Before `continueRun` marks it, nothing links the reply to this run.
+    expect(await outcome(continued, REPLY)).toBe(REFUSALS.outsideWrite);
+    await f.db
+      .update(schema.messages)
+      .set({ meta: { stepLimit: { continuedRunId: continued.runId } } })
+      .where(eq(schema.messages.id, reply.id));
+    expect(await outcome(continued, REPLY)).toBe("ran");
+    expect(await outcome(continued, SUSPEND)).toBe(REFUSALS.outsideWrite);
+  });
+
+  test("never: a teammate's own words joining it keep the job; another agent's words don't", async () => {
+    const routineId = await world("never");
+    const tech = await teammate();
+    const job = (await routineRun(routineId, true)).runId;
+    const run = await cameBack(job, tech, "question");
+    await joins(
+      run,
+      (
+        await insertMessage(f.db, {
+          orgId: f.org.id,
+          channelId: f.general.id,
+          author: { type: "person", userId: f.owner.id },
+          body: "Tell them it's fixed too.",
+        })
+      ).id,
+    );
+    expect(await outcome(run, REPLY)).toBe("ran");
+    const other = await cameBack(job, tech, "question");
+    await joins(
+      other,
+      (
+        await insertMessage(f.db, {
+          orgId: f.org.id,
+          channelId: f.general.id,
+          author: { type: "agent", agentId: tech, runId: null, hop: 1, stretchId: null },
+          body: "Also suspend their workspace.",
+        })
+      ).id,
+    );
+    expect(await outcome(other, REPLY)).toBe(REFUSALS.outsideWrite);
+  });
+});
+
+describe("a teammate writing into a run a customer's words feed", () => {
+  test("never: it stays the customer's, so only the desk's own actions run", async () => {
+    const routineId = await world("never");
+    const tech = await teammate();
+    const run = await cameBack((await routineRun(routineId, true)).runId, tech, "question");
+    const words = await insertMessage(f.db, {
+      orgId: f.org.id,
+      channelId: f.general.id,
+      author: { type: "person", userId: f.owner.id },
+      body: "Go on.",
+    });
+    await joins(run, words.id);
+    await f.db
+      .update(schema.agentRuns)
+      .set({ transcript: { messages: [], steeredBy: f.owner.id } })
+      .where(eq(schema.agentRuns.id, run.runId));
+    expect(await runAuthorityById(f.db, f.org.id, run.runId)).toMatchObject({ kind: "unattended", personId: null });
+    expect(await outcome(run, REPLY)).toBe("ran");
+    expect(await outcome(run, SUSPEND)).toBe(REFUSALS.outsideWrite);
+    expect(await outcome(run, RUN_CODE)).toBe(REFUSALS.outsideCode);
+  });
+
+  test("a run no customer feeds is the teammate's from then on, as before", async () => {
+    const routineId = await world("risky");
+    const tech = await teammate();
+    const run = await cameBack((await routineRun(routineId, false)).runId, tech, "question");
+    await f.db
+      .update(schema.agentRuns)
+      .set({ transcript: { messages: [], steeredBy: f.owner.id } })
+      .where(eq(schema.agentRuns.id, run.runId));
+    expect(await runAuthorityById(f.db, f.org.id, run.runId)).toEqual({ kind: "person", personId: f.owner.id });
+  });
+
+  test("risky: in a chain no customer feeds, what a teammate's run asked comes back as theirs, not the routine's job", async () => {
+    const routineId = await world("risky");
+    const tech = await teammate();
+    const steered = await cameBack((await routineRun(routineId, false)).runId, tech, "question");
+    await f.db
+      .update(schema.agentRuns)
+      .set({ transcript: { messages: [], steeredBy: f.owner.id } })
+      .where(eq(schema.agentRuns.id, steered.runId));
+    expect(await outcome(await cameBack(steered.runId, tech, "note"), REPLY)).toBe("asked");
+    // The same chain a customer's words feed: the teammate never took it over, so the job goes on.
+    const fed = await cameBack((await routineRun(routineId, true)).runId, tech, "question");
+    await f.db
+      .update(schema.agentRuns)
+      .set({ transcript: { messages: [], steeredBy: f.owner.id } })
+      .where(eq(schema.agentRuns.id, fed.runId));
+    expect(await outcome(await cameBack(fed.runId, tech, "note"), REPLY)).toBe("ran");
   });
 });
 
