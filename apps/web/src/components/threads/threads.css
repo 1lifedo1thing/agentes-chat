@@ -165,13 +165,17 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
   outline: none;
   background: var(--plate);
 }
-/* A long name breaks at its syllables, never a letter alone on a line. */
 .thread-pop__name b {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink2);
   overflow-wrap: anywhere;
+}
+/* Who a return or a pin is from: a word too long for its line breaks at a syllable, never with a letter alone on the
+   next; a shorter one moves to the next line whole. */
+.pins-pop__item .thread-pop__name b {
   hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
 }
 .thread-pop__sub {
   display: -webkit-box;
