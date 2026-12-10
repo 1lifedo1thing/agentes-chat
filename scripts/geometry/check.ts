@@ -388,6 +388,7 @@ export const SELF_TESTED = [
   "dialogshell",
   "pieceout",
   "textclip",
+  "stripcut",
 ];
 
 /** Rules about a desktop layout only (panes floating beside the conversation, a toolbar's one row): a phone has none. */
