@@ -3509,6 +3509,13 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   line-height: 20px;
   /* A question about several people puts each on its own line. */
   white-space: pre-line;
+  text-wrap: pretty;
+}
+/* With no head (`bare`), the first part starts at the dialog's own inset, as a head would. */
+.ac-dialog
+  > .ac-visually-hidden:first-child
+  + :is(.ac-dialog__desc, .ac-dialog__tools, .ac-dialog__body, .ac-dialog__list) {
+  padding-top: var(--dialog-pad);
 }
 .ac-dialog__tools {
   padding: var(--dialog-ring) var(--dialog-pad) var(--dialog-part-end);
@@ -3582,26 +3589,34 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   padding-bottom: var(--form-gap);
 }
 /*
- * A press outside or Esc on a dialog holding unsaved writing: one line at its foot asks before anything is lost, the
- * way back first. Laid over the footer, on the dialog's own face, so nothing under it moves.
+ * A press outside or Esc on a dialog holding unsaved writing: one line in its footer's place asks before anything is
+ * lost, the way back first. The footer goes while it asks, so its buttons never peek out over the question, and the
+ * body keeps its last lines above it. As tall as a footer, so the dialog keeps its size.
  */
 .ac-discard {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--dialog-part-end) var(--details-pad, var(--dialog-pad)) var(--details-pad, var(--dialog-pad));
+  border-top: 1px solid var(--line);
+  font-size: var(--control-fs-md);
+  font-weight: 600;
+}
+:is(.ac-dialog, .ac-details):has(> .ac-discard) :is(.ac-dialog__foot, .ac-details__foot) {
+  display: none;
+}
+/* Beside a side column the details are a row: the question lies over their foot instead. */
+.ac-details--side > .ac-discard {
   position: absolute;
   z-index: var(--z-raised);
   inset-inline: 0;
   bottom: 0;
   border-end-start-radius: inherit;
   border-end-end-radius: inherit;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) var(--details-pad, var(--dialog-pad));
-  border-top: 1px solid var(--line);
   background: var(--surface-raised);
-  font-size: var(--control-fs-md);
-  font-weight: 600;
 }
 .ac-discard__acts {
   display: flex;
@@ -3627,17 +3642,19 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   padding-block: var(--dialog-ring) var(--dialog-pad);
   overflow-y: auto;
 }
+/* A long name wraps inside its plate, its lines 8 from the plate's edges, as a one-line name stands in its 40. */
 .ac-dialog__navitem {
   display: flex;
   align-items: center;
   gap: var(--icon-gap);
   min-height: var(--control-h-md);
-  padding: 0 var(--plate-px);
+  padding: var(--space-2) var(--plate-px);
   border: 0;
   border-radius: var(--control-r-md);
   background: none;
   font: inherit;
   font-size: var(--control-fs-md);
+  line-height: 20px;
   text-align: start;
   color: var(--muted);
   cursor: pointer;
@@ -11987,18 +12004,34 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
 /*
  * On a phone a lone button takes the width of what holds it, at its own height (rule 23): a card's line of buttons and
  * a MediaRow's end under its row (a plated one), a dialog's foot and an empty state's actions (their one button, on a
- * line of its own under the foot's note).
+ * line of its own under the foot's note). In a dialog every button does: the main one (the last) on top and the others
+ * under it, as the phone app's sheets stack them, with what isn't a button (a hint, a select) over them. The question
+ * asked before writing is lost too.
  */
 @media (max-width: 640px) {
   .ac-card > .ac-acts > .ac-btn:only-child:not(.ac-btn--ghost) {
     flex: 1 1 auto;
   }
-  :is(.ac-dialog__foot, .ac-empty__actions):not(:has(> .ac-btn ~ .ac-btn)) > .ac-btn {
+  :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-empty__actions):not(:has(> .ac-btn ~ .ac-btn))
+    > .ac-btn,
+  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)),
+  :is(.ac-dialog, .ac-details) :is(.ac-dialog__foot-acts, .ac-discard__acts) {
     flex: 1 1 100%;
   }
-  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)),
-  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)) > .ac-btn {
-    flex: 1 1 100%;
+  :is(.ac-dialog, .ac-details)
+    :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-discard__acts):has(> .ac-btn ~ .ac-btn) {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  :is(.ac-dialog, .ac-details)
+    :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-discard__acts):has(> .ac-btn ~ .ac-btn)
+    > * {
+    margin-inline: 0;
+    max-width: none;
+  }
+  :is(.ac-dialog, .ac-details) :is(.ac-dialog__foot, .ac-details__foot):has(> .ac-btn ~ .ac-btn) > :not(.ac-btn) {
+    order: 1;
   }
 }
 /* A phone's page head takes half the screen: the button stays in reach. */
