@@ -542,6 +542,58 @@ export async function markChannelRead(
 }
 
 /**
+ * "Mark as unread": my read of a channel (or DM) moves back to just before its newest message someone else wrote, so
+ * that message, and whatever landed after it, counts as unread again. With no such message nothing changes (false).
+ * My other devices hear `channel.read` with the new mark; the others in a DM hear nothing, so their "Visto" stays.
+ */
+export async function markChannelUnread(
+  db: Database,
+  actorId: string,
+  orgId: string,
+  channelId: string,
+  pubsub?: PubSub,
+): Promise<boolean> {
+  const [member] = await db
+    .select({ id: channelMembers.id })
+    .from(channelMembers)
+    .where(
+      and(eq(channelMembers.orgId, orgId), eq(channelMembers.channelId, channelId), eq(channelMembers.userId, actorId)),
+    );
+  if (!member) throw new NotFoundError("Channel not found");
+  // A message the unread counts count (`listChannels`, `listDms`): on the timeline, not mine, no notice, no media after.
+  const [newest] = await db
+    .select({ createdAt: messages.createdAt })
+    .from(messages)
+    .where(
+      and(
+        eq(messages.orgId, orgId),
+        eq(messages.channelId, channelId),
+        isNull(messages.threadId),
+        isNull(messages.deletedAt),
+        sql`(${messages.authorUserId} is null or ${messages.authorUserId} <> ${actorId})`,
+        sql`not ${quietNoticeSql(sql`${messages.meta}`)}`,
+        sql`${messages.meta}->>'mediaAfter' is null`,
+      ),
+    )
+    .orderBy(desc(messages.createdAt))
+    .limit(1);
+  if (!newest) return false;
+  // Read back cut to milliseconds (Postgres keeps microseconds): a millisecond before it still lies before it.
+  const at = new Date(newest.createdAt.getTime() - 1);
+  await db
+    .insert(channelReads)
+    .values({ orgId, channelId, userId: actorId, lastReadAt: at })
+    .onConflictDoUpdate({ target: [channelReads.channelId, channelReads.userId], set: { lastReadAt: at } });
+  await publishUserEvent(pubsub, orgId, actorId, {
+    type: "channel.read",
+    channelId,
+    userId: actorId,
+    lastReadAt: at.toISOString(),
+  });
+  return true;
+}
+
+/**
  * Mutes (or unmutes) a channel for me: it never looks unread to me, though a mention of me still counts. My other
  * devices hear `channel.muted`. Not a DM: its lists count every unread message, muted or not.
  */
