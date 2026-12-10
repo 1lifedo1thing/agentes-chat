@@ -24,16 +24,52 @@ export interface TourStep {
 
 /**
  * The step just done, also in a file of the app's own (`Documents/preview-step.txt`): the Simulator's log reaches the
- * script that takes the pictures seconds late, the file at once (`xcrun simctl get_app_container`).
+ * script that takes the pictures seconds late, the file at once (`xcrun simctl get_app_container`). Returns the line
+ * written, which that script writes back once the step's picture is taken (`whenShot`).
  */
-export function noteStep(name: string) {
+export function noteStep(name: string): string {
   logPerf("previewStep", name);
+  const line = `${Date.now()} ${name}`;
   try {
-    const file = new File(Paths.document, "preview-step.txt");
-    file.write(`${Date.now()} ${name}\n`);
+    new File(Paths.document, "preview-step.txt").write(`${line}\n`);
   } catch {
     // The log line is still there.
   }
+  return line;
+}
+
+/**
+ * Whether the script that takes the pictures answers each one (`Documents/preview-wait`, written before the launch):
+ * on the CI's Simulator a picture took 20 to 60 s, and a walk that went on without it lost most of its steps.
+ */
+function picturesAnswered(): boolean {
+  try {
+    return new File(Paths.document, "preview-wait").exists;
+  } catch {
+    return false;
+  }
+}
+
+/** Past this the walk goes on without the picture's answer. */
+const SHOT_MAX_MS = 120000;
+
+/** Calls `done` once the script has written `line` back (`Documents/preview-shot.txt`) or `SHOT_MAX_MS` have passed. */
+function whenShot(line: string, done: () => void): () => void {
+  const start = Date.now();
+  const file = new File(Paths.document, "preview-shot.txt");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const check = () => {
+    let answer = "";
+    try {
+      answer = file.exists ? file.textSync().trim() : "";
+    } catch {
+      // Read again on the next check.
+    }
+    if (answer === line || Date.now() - start > SHOT_MAX_MS) done();
+    else timer = setTimeout(check, 200);
+  };
+  check();
+  return () => clearTimeout(timer);
 }
 
 /**
@@ -98,7 +134,8 @@ function whenQuiet(done: () => void): () => void {
 /**
  * Measuring builds only: walks `steps` once the launch splash has left (`useLaunched`), saying each in the device log
  * once done and drawn (`[perf] previewStep "<name>"`, after `whenMoved` for a step that `moves`, then `whenQuiet`): the
- * script that takes the pictures waits for it, lets the screen settle and takes one. `from` is the wait before the
+ * script that takes the pictures waits for it, lets the screen settle and takes one (on the Simulator it answers, and
+ * the walk waits for that: `whenShot`). `from` is the wait before the
  * first step, and each next one waits its `ms` from the one before as it was said: on a cold emulator the JS thread
  * stalled for seconds, and steps timed from the screen's mount came all at once, each picture a step behind. Returns
  * the step in view, for the note on the screen.
@@ -117,6 +154,7 @@ export function useTour(steps: readonly TourStep[], from = 1800): string {
     if (!launched) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let stopQuiet: (() => void) | undefined;
+    const answered = picturesAnswered();
     const walk = (at: number, wait: number) => {
       const next = steps[at];
       if (!next) return;
@@ -126,8 +164,14 @@ export function useTour(steps: readonly TourStep[], from = 1800): string {
         setStep(next.name);
         const quiet = () => {
           stopQuiet = whenQuiet(() => {
-            if (!next.quiet) noteStep(next.name);
-            walk(at + 1, next.ms);
+            const on = () => walk(at + 1, next.ms);
+            if (next.quiet) on();
+            // Timed from the picture's answer where there is one: each step still gets its `ms` on screen before it.
+            else if (answered) stopQuiet = whenShot(noteStep(next.name), on);
+            else {
+              noteStep(next.name);
+              on();
+            }
           });
         };
         if (next.moves) stopQuiet = whenMoved(() => route.current !== from, quiet);
