@@ -419,8 +419,11 @@ read, which joined anything.
    in `authority.ts`): the person behind a person's request (through any chain of agents and work that comes back);
    for a routine's work and what it woke, the routine, and with grouped calls the routine and the group
    (`routine_runs.event.line`); for an integration app's message (ADR 0251), the app and the conversation it relays
-   (its channel and thread, the message itself when it starts one); the agent itself for its own work nobody is
-   behind. A run a person wrote into while nobody was behind it (`steeredBy`) serves two, so none. A chain that is
+   (its channel and thread, the message itself when it starts one); for the agent's own work nobody is behind (a
+   GitHub event from someone outside, what it started alone), that work and the conversation it started in, so two
+   outside events or two threads never share a run; for an open mission's work in its home thread, the mission
+   (`mission:<id>`), which also covers what its owner and a participant who decides write there, so they steer its
+   turn and its notices join the turn they wrote into. A run a person wrote into while nobody was behind it (`steeredBy`) serves two, so none. A chain that is
    broken or too long, or a routine whose brief or firing is gone, has none.
 2. **Nothing crosses it.** A message, a result or a question joins, steers into or is answered by a running run only
    when both principals are read and the same (`samePrincipal`), on every path: `mayJoin` (so `startOrJoinRun`, the
@@ -431,10 +434,17 @@ read, which joined anything.
    `steer_work`. Anything else starts a run of its own: the agent works on both at once, each with its own
    transcript, caller statement, approvals and answers. A notice for one run (`deliverNoticeToRun`) carries that run's
    own work, and names it (`refs.runId`), so it roots in it.
-3. **Answers stay with their asker.** A run in the agents' DM answers only the questions and notes of its own
-   principal: one of another that reached it anyway (a run from before this rule) goes, when it ends, to a run of the
+3. **Answers stay with their asker.** In the agents' DM, where one run answers every question it read, a person's
+   principal also names the conversation their request started in: what their run in a private channel asked never
+   joins, nor is answered by, the run answering what their run in a public channel asked. A run there answers only
+   the questions and notes of its own principal: one of another that reached it anyway (a run from before this rule) goes, when it ends, to a run of the
    target agent for that principal (`answerApart`), never closed with its reply.
-4. **What changes for people.** Two people calling one agent at once in a channel get two turns, not one ("two people
+4. **Brakes and stops.** Open work on an item (ADR 0131 §4) takes a look-alike report, and a note closes as joined to
+   it, only for the same principal: another webhook conversation's or another routine's report is a wake of its own.
+   "Parar e mandar" on an agent at work in the conversation for someone else stops that run when the person may stop
+   it (`mayStopRun`), and their own turn starts clean; when they may not, the send is refused before anything is
+   posted (`run.cancel_forbidden`), so it never looks stopped when it isn't.
+5. **What changes for people.** Two people calling one agent at once in a channel get two turns, not one ("two people
    calling Ada get one Ada" in §4's insert is gone); a person writing into a run nobody is behind (a routine's report,
    the agent's own work) starts their own turn instead of being put behind it; each person waiting on a plan's limit
    waits in their own catch-up, with their own note. One person's follow-ups, corrections, stops and answers reach
