@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { goToTarget } from "@/components/NotificationOpen";
 import { useOrg } from "@/components/org-context";
-import { landedByStart } from "@/lib/start";
+import { landedByStart, landStart } from "@/lib/start";
 import { STORAGE_KEYS, storage } from "@/lib/storage";
 import { useToast } from "@/lib/toast";
 
@@ -32,8 +32,11 @@ export function WereAt() {
   const toast = useToast();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const openedOn = useRef(path);
-  const started = useRef(landedByStart(path));
+  const started = useRef<boolean | null>(null);
+  if (started.current === null) started.current = landedByStart(path);
   const [asked, setAsked] = useState(!started.current);
+  // One landing, one look: a later mount on the same page (a workspace switched back to) is no opening.
+  useEffect(() => landStart(null), []);
   const places = useRecents(org.id, !asked).data;
   useEffect(() => {
     if (asked || !places) return;

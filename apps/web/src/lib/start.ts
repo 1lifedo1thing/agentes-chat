@@ -42,7 +42,7 @@ export const isChatPath = (path: string) => /^\/org\/[^/]+\/(c|dm)\//.test(path)
  * reload, the desktop app reopening it) is where the person meant to go.
  */
 let landed: string | null = null;
-export const landStart = (path: string) => {
+export const landStart = (path: string | null) => {
   landed = path;
 };
 export const landedByStart = (path: string) => landed === path;
