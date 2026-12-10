@@ -6715,8 +6715,9 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   --seg-h: var(--control-h-md);
   --seg-r: var(--control-r-md);
   --seg-in: 4px;
-  /* The chosen plate's edge, 3:1 against the track in both themes: the choice shows without reading the words. */
-  --seg-plate-ring: 0 0 0 1px color-mix(in srgb, var(--ink) 50%, transparent);
+  /* The chosen plate's edge, 3:1 against the track in both themes: the choice shows without reading the words. Drawn
+     on the plate's own edge, so the track's inset stays whole around it and no second border shows. */
+  --seg-plate-ring: inset 0 0 0 1px color-mix(in srgb, var(--ink) 50%, transparent);
   position: relative;
   display: inline-flex;
   box-sizing: border-box;
