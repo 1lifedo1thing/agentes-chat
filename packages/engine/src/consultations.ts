@@ -101,7 +101,8 @@ export const CONSULTATION_TTL_MS = 15 * 60_000;
 export const CONSULTATION_HUNG_MS = 2 * 3600_000;
 /**
  * The most a wait known to end by itself may hold a question or a hand-off (`stuckOn`): a line on a computer that is
- * online, a plan's limit. A plan's known reset ends it sooner: when its run resumes and `RESET_MARGIN_MS` more.
+ * online, a plan's limit. A plan's known reset ends it sooner: when its run resumes and `RESET_MARGIN_MS` more; one
+ * further away than this from the sweep ends it at once.
  */
 export const CONSULTATION_KNOWN_WAIT_MS = 24 * 3600_000;
 /** After a parked run's own resume time (`waitingForBrain.until`), the time its resumed turn takes to start. */
@@ -2697,7 +2698,7 @@ const EXTEND_BEFORE_MS = 2 * 60_000;
 
 /**
  * What holds a colleague that isn't moving, as the asking agent reads it, and when (ms) it counts as hung; null while
- * it works or waits on a person. `started`: when the wait began.
+ * it works or waits on a person. `started`: when the wait began; `now`: the sweep's time.
  */
 function stuckOn(
   target: {
@@ -2710,6 +2711,7 @@ function stuckOn(
     computerOnline: boolean;
   },
   started: number,
+  now: number,
 ): { why: string; reason: ConsultationCloseReason; at: number; now?: true } | null {
   const hung = (why: string, reason: ConsultationCloseReason, after = CONSULTATION_HUNG_MS) => ({
     why,
@@ -2734,26 +2736,32 @@ function stuckOn(
     const resumes = target.resetsAt
       ? Math.max(Date.parse(target.resetsAt), Date.parse(target.until ?? "") || 0)
       : Number.NaN;
-    // A hard limit known to lift later than a hung wait would last ends it now: the asker hears when it could be
-    // answered and moves on, instead of a question nobody needs anymore being answered hours later. A pause near the
-    // limit (`usage_pause`) is one click from going on: it holds as a wait that ends by itself.
+    // A hard limit that won't lift within a day ends it now: the asker hears when it could be answered and moves on,
+    // instead of a question nobody needs anymore being answered a day or more later. A sooner reset is waited for
+    // (ADR 0095): on a plan the asker shares, its own runs are held by the same limit, and the colleague answers at
+    // the reset with what it had. A pause near the limit (`usage_pause`) is one click from going on: it holds too.
     const pause = target.code === "usage_pause";
-    if (!pause && resumes - started > CONSULTATION_HUNG_MS)
+    if (!pause && resumes - now > CONSULTATION_KNOWN_WAIT_MS)
       return {
         why: `it is at its plan's or budget's limit until ${new Date(resumes).toISOString()}`,
         reason: "waited_plan",
-        at: started,
+        at: now,
         now: true,
       };
-    // With no known reset (a plan that didn't say, a budget only other runs' reservations fill for a moment) it gets
-    // a hung wait's time; a pause, a day.
+    // A known reset holds it until its run resumes and a margin (a day from now at most, by the rule above, however
+    // long its run waited before it was asked; a pause a day from the wait's start). With no known reset (a plan that
+    // didn't say, a budget only other runs' reservations fill for a moment) it gets a hung wait's time; a pause, a day.
     const reset = resumes - started + RESET_MARGIN_MS;
     const after = Number.isFinite(reset)
-      ? Math.min(Math.max(reset, CONSULTATION_HUNG_MS), CONSULTATION_KNOWN_WAIT_MS)
+      ? Math.max(reset, CONSULTATION_HUNG_MS)
       : pause
         ? CONSULTATION_KNOWN_WAIT_MS
         : CONSULTATION_HUNG_MS;
-    return hung("it stayed at its plan's or budget's limit", "waited_plan", after);
+    return hung(
+      "it stayed at its plan's or budget's limit",
+      "waited_plan",
+      pause ? Math.min(after, CONSULTATION_KNOWN_WAIT_MS) : after,
+    );
   }
   return hung("its computer stayed away", "waited_computer");
 }
@@ -2801,6 +2809,8 @@ export async function expireConsultations(deps: Deps, now = new Date()) {
         ),
       ),
     )
+    // Due rows first: the parked ones held a while yet are looked at every sweep and skipped.
+    .orderBy(asc(agentConsultations.expiresAt))
     .limit(200);
   let closed = 0;
   const announced = new Set<string>();
@@ -2813,6 +2823,7 @@ export async function expireConsultations(deps: Deps, now = new Date()) {
         ? stuckOn(
             { status: target, code, outage: Boolean(outage), waitingMachineId, resetsAt, until, computerOnline },
             started,
+            now.getTime(),
           )
         : null;
     if (stuck && now.getTime() >= stuck.at) {

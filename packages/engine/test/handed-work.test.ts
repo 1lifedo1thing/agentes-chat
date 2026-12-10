@@ -391,8 +391,20 @@ describe("a helper waiting on something slow comes back where the person asked, 
     expect((await pendingReturns(f.db, f.owner.id, f.org.id)).map((r) => r.messageId)).toEqual([line?.id ?? ""]);
     expect(await wakesLater(f.db, await runOf(run.id))).toBe(true);
 
-    // Its turn answered and ended; at its time it wakes in the person's conversation, not in the agents' DM.
-    await f.db.update(schema.agentRuns).set({ status: "done" }).where(eq(schema.agentRuns.id, run.id));
+    // Its turn answered and ended. The answer is in the agents' DM, where the person can't go: their row leads nowhere
+    // rather than there.
+    const answered = await insertMessage(f.db, {
+      orgId: f.org.id,
+      channelId: run.channelId,
+      author: { type: "agent", agentId: atlas.id, runId: run.id, hop: run.hop },
+      body: "The pull request is open. I'll check the deploy.",
+    });
+    await f.db
+      .update(schema.agentRuns)
+      .set({ status: "done", replyMessageId: answered.id })
+      .where(eq(schema.agentRuns.id, run.id));
+    expect((await pendingReturns(f.db, f.owner.id, f.org.id))[0]?.replyMessageId).toBeNull();
+    // At its time it wakes in the person's conversation, not in the agents' DM.
     const woke = await wakeFollowUp({ db: f.db, pubsub: f.pubsub }, f.org.id, line?.id ?? "");
     expect(woke).toMatchObject({ channelId: f.general.id, authorAgentId: atlas.id });
     const fresh = (await f.db.select().from(schema.agentRuns)).filter((r) => r.agentId === atlas.id && r.id !== run.id);

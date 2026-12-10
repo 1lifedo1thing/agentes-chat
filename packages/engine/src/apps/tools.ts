@@ -313,10 +313,12 @@ async function taskState(deps: AppsToolDeps, p: AppPrincipal, message: Message, 
       return { status: "done" as TaskStatus, run, ...(reply ? { reply: replyOf(deps, p.orgId, reply) } : {}) };
     }
     case "waiting_input": {
-      // Also held, with nobody to answer, while its computer is away, its AI isn't answering or its plan or budget
-      // is at its limit: it carries on by itself, and an "answer" sent now would land in the middle of it.
-      const wait = consultationWait({ ...run, outage: outageParkedOf(run), usage: usageWaitOf(run) });
-      if (wait === "computer" || wait === "outage" || wait === "plan" || wait === "budget")
+      // Also held, with nobody to answer, while its computer is away, its AI isn't answering, its plan or budget
+      // is at its limit or its own long work goes first: it carries on by itself, and an "answer" sent now would land
+      // in the middle of it.
+      const code = (run.transcript as { waitingForBrain?: { code?: string } } | null)?.waitingForBrain?.code;
+      const wait = consultationWait({ ...run, outage: outageParkedOf(run), usage: usageWaitOf(run), code });
+      if (wait && ["computer", "outage", "plan", "budget", "queued"].includes(wait))
         return {
           status: "still_running" as TaskStatus,
           run,
@@ -325,7 +327,9 @@ async function taskState(deps: AppsToolDeps, p: AppPrincipal, message: Message, 
               ? "The agent is waiting for its computer to come back. It carries on by itself."
               : wait === "outage"
                 ? "The agent's AI isn't answering right now. The task resumes by itself once it is back."
-                : `The agent's AI ${wait === "plan" ? "plan" : "budget"} is at its limit. The task resumes by itself once it renews.`,
+                : wait === "queued"
+                  ? "The agent finishes its own long work first. The task resumes by itself after it."
+                  : `The agent's AI ${wait === "plan" ? "plan" : "budget"} is at its limit. The task resumes by itself once it renews.`,
         };
       const question = await agentMessage(deps.db, p.orgId, run);
       return {

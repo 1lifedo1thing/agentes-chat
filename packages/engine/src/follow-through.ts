@@ -253,13 +253,16 @@ export async function wakesLater(
 ) {
   const channel = await getChannelCached(db, run.orgId, run.channelId);
   const [followUp, handedOff, reminder] = await Promise.all([
-    // Wherever it waits: a run in an agents' DM sets its follow-ups where the person behind the hand-off reads.
+    // Wherever it waits (a hand-off's run sets it where the person behind the hand-off reads, a moved run's stays where
+    // it was set): among the workspace's pending wakes, a few, not the agent's messages of the month.
     db
       .select({ id: messages.id })
       .from(messages)
       .where(
         and(
           eq(messages.orgId, run.orgId),
+          sql`${messages.id} in (select (o.payload->>'messageId')::uuid from ${outbox} o
+            where o.org_id = ${run.orgId}::uuid and o.kind = ${FOLLOW_UP_JOB} and o.status = 'pending')`,
           eq(messages.authorAgentId, run.agentId),
           gte(messages.createdAt, run.createdAt),
           isNull(messages.deletedAt),
@@ -515,7 +518,14 @@ export async function wakeFollowUp(deps: { db: Database; pubsub?: PubSub }, orgI
       .select()
       .from(agentRuns)
       .where(and(eq(agentRuns.orgId, orgId), eq(agentRuns.id, refs.runId ?? "")));
-    let here = run ? await stillHere(tx, run, line.channelId) : false;
+    // A hand-off's run set it where the person behind the hand-off reads (`returnPlaceOf`) and wakes there; any other
+    // run wakes where it answers now, moved there (`moveRun`) or not.
+    const dm = run && line.channelId !== run.channelId ? await getChannelCached(tx, orgId, run.channelId) : null;
+    const home =
+      run && dm && isAgentOnlyDm(dm) && !run.background
+        ? { channelId: line.channelId, threadId: line.threadId }
+        : undefined;
+    let here = run ? await stillHere(tx, run, home?.channelId ?? run.channelId) : false;
     // Work nobody asked for that asked the person something they haven't answered waits for their answer, not the
     // clock (ADR 0131 §1): the line stays pending and looks again later; a day past its time it is canceled. What a
     // person asked for comes back at its time.
@@ -538,8 +548,6 @@ export async function wakeFollowUp(deps: { db: Database; pubsub?: PubSub }, orgI
     }
     const settled = await settle(tx, line, here ? "done" : "canceled");
     if (!settled || !run || !here) return settled ? { line: settled, delivered: null } : null;
-    // Set where the person reads, away from its run's own conversation (a hand-off's): an ended run wakes there.
-    const home = line.channelId === run.channelId ? undefined : { channelId: line.channelId, threadId: line.threadId };
     const delivered = await deliverNoticeToRun(
       tx,
       run,
@@ -604,13 +612,13 @@ async function mayCancelLine(
 }
 
 /**
- * A run's `cancel_follow_up` of a return of its agent set in another conversation: the person behind the run reads that
- * conversation and may cancel it there (`mayCancelReturn`), as they could themselves.
+ * A run's `cancel_follow_up` of a return of its agent set in another conversation for the person behind the run, who
+ * reads that conversation and may cancel it there (`mayCancelReturn`), as they could themselves.
  */
 async function cancelsElsewhere(db: Database, run: Pick<AgentRun, "orgId" | "agentId">, personId: string, id: string) {
   const line = await getMessage(db, run.orgId, id).catch(() => null);
   if (!line || line.deletedAt || !isFollowUpLine(line) || refsOf(line).state !== "pending") return false;
-  if (line.authorAgentId !== run.agentId) return false;
+  if (line.authorAgentId !== run.agentId || refsOf(line).personId !== personId) return false;
   const access = await requireChannelAccess(db, personId, run.orgId, line.channelId).catch(() => null);
   return Boolean(access && (await mayCancelLine(db, personId, access.workspace, line)));
 }
@@ -759,10 +767,14 @@ const orgReturns = (db: Executor, orgId: string) =>
   caches.orgReads.getOrLoad(`${orgId}:returns`, async () =>
     rowsOf<ReturnRow>(
       await db.execute(sql`select m.id, m.author_agent_id as agent_id, m.channel_id, c.kind as channel_kind,
-          c.name as channel_name, m.thread_id, m.meta->'notice'->'refs' as refs, rr.reply_message_id, null as canceler_name
+          c.name as channel_name, m.thread_id, m.meta->'notice'->'refs' as refs, rm.id as reply_message_id,
+          null as canceler_name
         from ${messages} m
         join ${channels} c on c.id = m.channel_id and c.org_id = m.org_id and c.archived_at is null
         left join ${agentRuns} rr on rr.id = (m.meta->'notice'->'refs'->>'runId')::uuid
+        -- Its run's reply only where the line is: a hand-off's run answered in the agents' DM, which no person reads.
+        left join ${messages} rm on rm.org_id = m.org_id and rm.id = rr.reply_message_id
+          and rm.channel_id = m.channel_id and rm.deleted_at is null
         where m.id in (select (o.payload->>'messageId')::uuid from ${outbox} o
             where o.org_id = ${orgId}::uuid and o.kind = ${FOLLOW_UP_JOB} and o.status = 'pending')
           and m.created_at > ${new Date(Date.now() - RETURN_LIVES_MS).toISOString()}::timestamptz
