@@ -700,6 +700,15 @@
       "ownerWaitsLead": "Ouvrez le lien propriétaire de ce serveur (il se termine par /owner#claim=…), sur cet ordinateur ou sur votre téléphone.",
       "noPassword": "Ce compte se connecte depuis l'app agentes.chat.",
       "noPasswordLead": "Sur l'ordinateur qui fait tourner ce serveur, ouvrez l'app et choisissez Ajouter un mot de passe dans Paramètres › Votre compte.",
+      "noPasswordEmail": "Ce compte n'a pas encore de mot de passe.",
+      "noPasswordEmailLead": "Je t'envoie un code par e-mail pour te connecter.",
+      "sendCode": "Envoyer un code",
+      "codeInstead": "Je préfère recevoir un code par e-mail",
+      "emailCode": "Saisis le code que je t'ai envoyé par e-mail.",
+      "emailCodeLead": "Il a 6 chiffres et reste valable 10 minutes. Rien reçu après 1 minute ? Regarde dans les spams.",
+      "emailCodeLabel": "Code reçu par e-mail",
+      "resendCode": "Envoyer un autre code",
+      "codeResent": "C'est envoyé. Regarde à nouveau tes e-mails.",
       "backToSignIn": "Retour à la connexion",
       "backToAccount": "Revenir à {{name}}",
       "toAuthorizeApp": "Pour connecter une app à agentes.chat."
@@ -2809,8 +2818,8 @@
       "gone": {
         "title": "Ce lien a expiré"
       },
-      "opened": {
-        "title": "Ce lien a déjà été ouvert"
+      "done": {
+        "title": "C'est déjà fait ici"
       },
       "closed": {
         "title": "Cette page s'est fermée"
@@ -2863,17 +2872,7 @@
       },
       "connectAi": {
         "lead": "Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
-        "forAgents": "{{agents}} pensera avec. Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
-        "way": "Comment connecter",
-        "plan": "Mon forfait IA",
-        "claudeOpen": "Ouvrir la connexion de Claude",
-        "codeEmpty": "Colle d'abord le code.",
-        "chatgptOpen": "Ouvrir la page de ChatGPT",
-        "waiting": "En attente de la fin de la connexion",
-        "failed": "La connexion n'a pas abouti. Réessaie.",
-        "provider": "À qui est la clé",
-        "keyEmpty": "Colle d'abord la clé.",
-        "keyNote": "Elle est testée auprès de son fournisseur, puis gardée sous clé. Elle ne passe jamais par la conversation."
+        "forAgents": "{{agents}} pensera avec. Connecte-toi avec ton forfait IA ou ajoute une clé d'API."
       },
       "connect": {
         "lead": {
@@ -9986,6 +9985,10 @@
       "newShort": "La routine reçoit sa propre adresse.",
       "hidden": "Seules les personnes qui peuvent modifier la routine voient son adresse.",
       "nobody": "Les exécutions lancées par un appel fonctionnent sans les e-mails, le Vault ni la mémoire de la personne qui a créé la routine.",
+      "trusted": "Les appels viennent des propres systèmes de votre espace de travail : les exécutions qu'ils lancent fonctionnent avec les e-mails, le Vault et la mémoire de la personne qui a créé la routine.",
+      "trustedSwitch": "Vient d'un de nos systèmes",
+      "trustedSwitchHelp": "Activez-le seulement si ce qui appelle cette adresse est un système de l'équipe, comme une alerte ou un déploiement. La routine exécute alors des commandes sur l'ordinateur comme lors de ses autres exécutions. Laissez-le désactivé si le texte peut venir de clients ou de l'extérieur.",
+      "trustedCreatorOnly": "Seule la personne qui a créé la routine peut l'activer.",
       "methods": "Méthodes acceptées",
       "methodsHelp": "L’adresse ne répond qu’aux méthodes cochées. Avec GET, les paramètres de l’URL sont les données de l’appel.",
       "methodsLine": "Accepte {{methods}}.",
@@ -18319,6 +18322,7 @@
       "tooMany": "Cet agent a déjà 20 routines actives. Mettez-en une en pause ou supprimez-en une d'abord.",
       "creatorCannotPost": "La personne qui crée la routine doit être dans la conversation et pouvoir y publier.",
       "actTakeOver": "Reprenez la routine avant de modifier ses instructions ou son agent.",
+      "trustCreatorOnly": "Seule la personne qui a créé la routine peut activer « Vient d’un de nos systèmes ». Demandez-le-lui, ou reprenez d’abord la routine.",
       "takeOverNoAccess": "Rejoignez la conversation de la routine avant de la reprendre.",
       "agentNotInChannel": "Ajoutez d'abord l'agent à la conversation.",
       "githubRepoInvalid": "Écrivez chaque dépôt sous la forme propriétaire/nom ({{repo}} n'en est pas un).",
@@ -18593,7 +18597,8 @@
       "waiting": "Les agents se reconnectent à internet. Leurs connexions attendent son retour.",
       "via": "Les agents utilisent la connexion internet de {{name}}",
       "viaHint": "Les sites voient l’emplacement de cet ordinateur. La personne qui l’a connecté peut couper ça sur sa page.",
-      "offline": "Les agents n’ont pas d’internet : {{name}} est hors ligne"
+      "offline": "Les agents n’ont pas d’internet : {{name}} est hors ligne",
+      "stalled": "Les agents n’ont pas d’internet : {{name}} ne transmet pas sa connexion"
     },
     "maintenance": {
       "short": {
@@ -21750,6 +21755,7 @@
       "brain_unavailable_plan_owner": "{{brain}} réfléchirait avec un abonnement qui n'est pas celui de mon propriétaire, donc je ne l'utilise pas. Connectez le compte de mon propriétaire sur ma page.",
       "brain_unavailable_shared_login": "Mon ordinateur ne peut pas utiliser la connexion de Claude pour tous les agents pour l'instant. Je répondrai dès que possible. Si l'échec continue, reconnectez Claude dans Comptes IA.",
       "brain_unavailable_lent_offline": "Je n’ai pas d’internet pour le moment : {{computer}} est hors ligne, et les agents de ce workspace utilisent uniquement son internet. Je répondrai à son retour, ou dès que « Utiliser uniquement l’internet de cet ordinateur » sera désactivé sur sa page.",
+      "brain_unavailable_lent_stalled": "Je n’ai pas d’internet pour le moment : {{computer}} est en ligne mais ne transmet pas sa connexion, et les agents de ce workspace utilisent uniquement son internet. Je répondrai dès qu’il la transmettra de nouveau, ou dès que « Utiliser uniquement l’internet de cet ordinateur » sera désactivé sur sa page.",
       "provider_unavailable": "Mon fournisseur d'IA ne répond pas pour le moment. Je répondrai dès son retour.",
       "provider_wait_rate_limit": "{{provider}} limite les requêtes de cette clé pour le moment. Je répondrai dès que possible.",
       "provider_wait_down": "{{provider}} est en panne ou surchargé pour le moment. Je répondrai dès son retour.",

@@ -168,9 +168,12 @@ const amongAccounts = {
   })
     .openapi("SurfaceSpeaker")
     .optional()
-    .openapi({ description: "Only when the sender is linked to several accounts: the one this is from." }),
+    .openapi({
+      description:
+        "The account this is from, with one account too: name it on the lines that confirm a link or a sign-up, so the person reads which account their chat is linked to. Left out only when the link is gone.",
+    }),
 };
-/** `account` is left out, not null, where there is one account: a service from before it reads the rest as it did. */
+/** `account` is left out, not null, when there is none. */
 const amongOf = <T extends { account: (z.infer<typeof Account> & { current: boolean }) | null }>({
   account,
   ...rest
@@ -429,7 +432,7 @@ const Delivery = z
     // Views (ADR 0187 §12): links to pages of core's own, sent with a reply.
     views: z.array(View).optional().openapi({
       description:
-        "Only on a reply the right hand sent a page with, on a `planHold` card (only with `plans=true`), on an agent's request for a secret (only with `secrets=true`), on an approval with no `approval` buttons and on a `nudge` while something waits on the person (only with `pages=true`; a nudge's request for a secret only with `secrets=true` too). Show each as a link button of your chat app under `text` (`title` as its label), or as a line with `title` and `url` where it has none. A link to a board or a task opens as often as needed for 48 hours from this listing; any other (a screen, a plan, a secret, a page to connect an account or to decide an approval) once, within 10 minutes. Each opens as this person for whoever has it: send it to nobody else, and never keep it. A delivery listed again carries new links. Absent: none.",
+        "Only on a reply the right hand sent a page with, on a `planHold` card (only with `plans=true`), on an agent's request for a secret (only with `secrets=true`), on an approval with no `approval` buttons and on a `nudge` while something waits on the person (only with `pages=true`; a nudge's request for a secret only with `secrets=true` too). Show each as a link button of your chat app under `text` (`title` as its label), or as a line with `title` and `url` where it has none. Each link opens as often as needed (a reload, another phone) for 48 hours from this listing, a screen's for 30 minutes, and a page that saves a secret, connects an account or decides an approval stops once that is done. Its path names its kind (`/v/<kind>`), its token is after the `#`: pass the `url` as it is. Each opens as this person for whoever has it: send it to nobody else, and never keep it. A delivery listed again carries new links. Absent: none.",
     }),
     planHold: z.boolean().openapi({
       description:

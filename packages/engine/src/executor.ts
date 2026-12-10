@@ -91,6 +91,7 @@ import {
   brainSpeedFor,
   forgetModelLimit,
   forgetPlanLimit,
+  lentUnavailable,
   type ModelScope,
   NO_AI_CODES,
   noteAnswered,
@@ -403,6 +404,7 @@ import {
   publishPauseCards,
   type RunToolScope,
   runMessageMeta,
+  type StartedRoutineRun,
   storedTranscript,
   takeBridgeResult,
   waitOf,
@@ -766,6 +768,8 @@ export interface Transcript {
   phone?: BrowserTrailStep[];
   /** Tasks the right hand handed on, not yet on a posted message (`meta.tasks`, its chips). */
   tasks?: HandedTask[];
+  /** Routine runs it started, not yet on a posted message (`meta.routineRuns`, their cards). */
+  routineRuns?: StartedRoutineRun[];
   /** A report it offered about the app, not yet on a posted message (`meta.feedbackOffer`, ADR 0160 §12). */
   feedbackOffer?: PendingFeedbackOffer;
   /** A switch a call found off on its computer, not yet on a posted message (`meta.toolOff`, its one-click card). */
@@ -4519,6 +4523,13 @@ async function executeRunInner(
    * room for the turn (`busy`) is asked again every `COMPUTER_BUSY_RETRY_MS` (`PERSON_ROOM_RETRY_MS` when a person waits)
    * until it runs.
    */
+  /** `lentUnavailable` where `machineId` borrows (the workspace's computer, or this server's own); else null. */
+  const lentCutOff = async (machineId: string | null) => {
+    const status = machineId && deps.machines ? await deps.machines.status(machineId).catch(() => null) : null;
+    return deps.machines && (status?.kind === "managed" || status?.kind === "host")
+      ? lentUnavailable({ db, machines: deps.machines }, run.orgId)
+      : null;
+  };
   const brainUnavailable = async (
     u: BrainUnavailability & { queued?: boolean; retryAt?: number; room?: RoomWaitCause },
     look?: "first" | "again",
@@ -6602,6 +6613,17 @@ async function executeRunInner(
         // Held or suspended meanwhile: that is why, whatever the brain made of the refusal.
         const paused = await standingRefusal(db, run.orgId, run.agentId);
         if (paused) return fail(paused.message);
+        // Its computer borrows the internet of a computer lent "only" that carries nothing now (ADR 0237): the turn
+        // failed on the workspace's own network choice, not on its provider or its CLI, and waits for that computer.
+        // Only a failure of its CLI's own: its computer away or busy says nothing of its internet.
+        if (turnPlan.kind !== "model" && error instanceof BrainFailure && !UNAVAILABLE_CODES.has(error.code)) {
+          const lent = await lentCutOff(turnPlan.session?.machineId ?? agent.machineId ?? null);
+          if (lent) {
+            const handled = await brainUnavailable(lent);
+            if (handled === "fallback" || handled === "moved") continue;
+            if (handled === "waited" || handled === "failed") return;
+          }
+        }
         // The key standing in for the right hand's plan was refused before it answered: back to that plan.
         if (turnPlan.kind === "model" && error instanceof ProviderError && keyRefused(error)) {
           const back = await backToOwnBrain(error);
@@ -8496,8 +8518,8 @@ const FEEDBACK_SEND = "feedbackSend";
  * agents it consulted, where it browsed and what it did on its desktop and on phones onto the
  * message being posted (the "memory updated", file preview, mission link, code session,
  * "message from @agent", browser and desktop cards, the phone lines), a report it offered about the app (its row under
- * the reply), the views it sent a link to on the outside chat (their buttons in the app), and that a file it opened
- * reached it as text only.
+ * the reply), the views it sent a link to on the outside chat (their buttons in the app), the routine runs it started
+ * (their cards) and that a file it opened reached it as text only.
  */
 function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   const updates = t.memoryUpdates ?? [];
@@ -8509,6 +8531,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   const desktop = t.desktop ?? [];
   const phone = t.phone ?? [];
   const tasks = t.tasks ?? [];
+  const routineRuns = t.routineRuns ?? [];
   const offer = t.feedbackOffer;
   const textOnly = t.filesTextOnly === true;
   const toolOff = t.toolOff;
@@ -8526,6 +8549,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
     desktop.length === 0 &&
     phone.length === 0 &&
     tasks.length === 0 &&
+    routineRuns.length === 0 &&
     views.length === 0
   )
     return undefined;
@@ -8538,6 +8562,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   t.desktop = [];
   t.phone = [];
   t.tasks = [];
+  t.routineRuns = [];
   t.feedbackOffer = undefined;
   t.filesTextOnly = undefined;
   t.toolOff = undefined;
@@ -8555,6 +8580,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   if (desktop.length > 0) meta.desktop = { steps: desktop };
   if (phone.length > 0) meta.phone = { steps: phone };
   if (tasks.length > 0) meta.tasks = tasks;
+  if (routineRuns.length > 0) meta.routineRuns = routineRuns;
   // The outside chat sends at most `VIEWS_PER_REPLY` links: the app shows the same ones.
   if (views.length > 0) meta.views = views.slice(0, VIEWS_PER_REPLY);
   if (offer) {
