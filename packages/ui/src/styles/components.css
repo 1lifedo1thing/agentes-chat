@@ -11657,15 +11657,6 @@ html:not([data-pointer]) .ac-filtertoggle:focus-visible {
 .ac-filter--active .ac-filter__trigger {
   padding-right: 4px;
 }
-/* A value's own face (a person, an agent) in place of the icon: 16, as far from the chip's start as from its top in the
-   32 chip, as a chip's face. */
-.ac-filter__trigger:has(> .ac-avatar:first-child) {
-  padding-left: var(--space-2);
-}
-.ac-filter__trigger > .ac-avatar:first-child {
-  width: 16px;
-  height: 16px;
-}
 html:not([data-pointer]) .ac-filter__trigger:focus-visible,
 html:not([data-pointer]) .ac-filter__clear:focus-visible {
   outline: none;
