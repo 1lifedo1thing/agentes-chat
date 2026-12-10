@@ -4,15 +4,15 @@ import { STORAGE_KEYS, storage } from "@/lib/storage";
 import { screen } from "../app";
 import { HAS_PASSWORD, out } from "../onboarding/setup";
 
-// Sign-in in the desktop app's window: no title bar there, the logo clears a Mac's window buttons, and a provider's
-// sign-in goes through the browser.
+// Sign-in in the desktop app's window: no title bar there, the logo and the language clear a Mac's window buttons, and
+// a provider's sign-in goes through the browser.
 const meta = {
   title: "Desktop/Web app/Sign in",
   tags: ["fixed-size"],
   parameters: {
     covers: {
       route: "/login",
-      desktop: ["pages/AuthPage.tsx#AuthPage", "routes/__root.tsx#Root", "css/html[data-desktop] .auth__logo"],
+      desktop: ["pages/AuthPage.tsx#AuthPage", "routes/__root.tsx#Root"],
     },
   },
 } satisfies Meta;
@@ -20,7 +20,7 @@ export default meta;
 
 const BOTH = { socialProviders: { google: true, github: true } };
 
-/** The logo clears the window buttons; Google and GitHub sign in through the browser. */
+/** The logo and the language clear the window buttons; Google and GitHub sign in through the browser. */
 export const SignIn: StoryObj = screen("/login", { state: out(HAS_PASSWORD, BOTH), desktop: {} });
 SignIn.name = "Sign in on a Mac";
 

@@ -74,6 +74,21 @@ test("every overlay that reaches the window's top starts under the buttons", asy
   ]);
 });
 
+test("sign-in: the logo, the language and the column start under a Mac window's buttons, never under its drag strip", async () => {
+  const auth = await web("components/auth.css");
+  const css = topLevel(auth);
+  // One line for the logo and the language: the strip over the window's top would take the select's clicks.
+  expect(value(css, ".auth__logo", "top")).toEqual(["calc(var(--window-top) + 18px)"]);
+  expect(value(css, ".auth__lang", "top")).toEqual(["calc(var(--window-top) + 18px)"]);
+  expect(value(css, ".auth", "padding")).toEqual(["calc(var(--window-top) + 96px) var(--space-4) 30vh"]);
+  expect(value(atRule(auth, "@media (max-width: 560px)"), ".auth", "padding-top")).toEqual([
+    "calc(var(--window-top) + 80px)",
+  ]);
+  expect(value(css, ".auth--host", "padding-top")).toEqual(["calc(var(--window-top) + var(--space-4))"]);
+  // Windows, Linux and a full screen have no strip there: the token is 0 and nothing else moves the logo alone.
+  expect(declarations(topLevel(await web("desktop.css")), "html[data-desktop] .auth__logo")).toEqual([]);
+});
+
 test("in the app, the sidebar's workspace header and the work's sheet start on one line under the title bar", async () => {
   const wide = atRule(await web("desktop.css"), "@media (min-width: 761px)");
   const top = (selector: string) => value(wide, selector, "padding-top");

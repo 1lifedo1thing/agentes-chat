@@ -7,7 +7,8 @@
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  padding: 96px 16px 30vh;
+  /* `--window-top`: the room a Mac app window keeps for its buttons and drag strip (0 in a browser). */
+  padding: calc(var(--window-top) + 96px) var(--space-4) 30vh;
   background: var(--bg);
 }
 .auth__horizon {
@@ -18,10 +19,11 @@
   overflow: hidden;
   pointer-events: none;
 }
-/* The logo and the language share one line: as tall as the select, the mark centred on it, each as far from its side. */
+/* The logo and the language share one line: as tall as the select, the mark centred on it, each as far from its side,
+   both under a Mac window's buttons, whose drag strip would take the select's clicks. */
 .auth__logo {
   position: absolute;
-  top: 18px;
+  top: calc(var(--window-top) + 18px);
   left: 20px;
   display: flex;
   align-items: center;
@@ -29,7 +31,7 @@
 }
 .auth__lang {
   position: absolute;
-  top: 18px;
+  top: calc(var(--window-top) + 18px);
   right: 20px;
 }
 .auth__col {
@@ -380,7 +382,7 @@ html:not([data-pointer]) .auth__quiet:focus-visible {
 }
 @media (max-width: 560px) {
   .auth {
-    padding-top: 80px;
+    padding-top: calc(var(--window-top) + 80px);
   }
   .auth__logo {
     left: 16px;
@@ -399,7 +401,7 @@ html:not([data-pointer]) .auth__quiet:focus-visible {
 .auth--host {
   flex-direction: column;
   align-items: center;
-  padding-top: var(--space-4);
+  padding-top: calc(var(--window-top) + var(--space-4));
 }
 /* 4 more on top: a 28px lockup's first line centred on the language select's. */
 .auth--host .auth__logo {
