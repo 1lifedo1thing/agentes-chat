@@ -1829,12 +1829,17 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
   margin-block-start: var(--space-2);
   margin-inline-start: calc(16px + 6px);
 }
+/* A name too long for its line breaks inside the pill, each line's piece a whole pill, instead of running out of the
+   message. */
 .ac-mention {
   color: var(--ink);
   background: var(--surface-sunken);
   font-weight: 600;
   padding: 0 4px;
   border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 /* A face before a name in a line of text: text-sized by default (`--who-face` sets another size, `--who-gap` the room after it), centred on the
    capitals. `font-size: inherit` keeps `em` on the line's size, not the avatar's own 9px. A word's space plus 0.2em
@@ -5252,6 +5257,20 @@ html:not([data-pointer]) .ac-receipt__check:focus-visible {
 .ac-msg__aside:empty,
 .ac-msg__foot:empty {
   display: none;
+}
+/* The line under the words (a receipt with words, "Edited") is a caption, whatever it holds: never the words' type. */
+.ac-msg__foot {
+  font-size: var(--text-xs);
+  line-height: 16px;
+  color: var(--ink-muted);
+}
+/* A reply's quote above the row is the caption of what it answers, quieter than the answer under it. */
+.ac-msg__reply {
+  font-size: var(--text-sm);
+  line-height: 18px;
+}
+.ac-msg > .ac-msg__reply {
+  color: var(--ink-muted);
 }
 
 /* Date picker (our month grid in a popover; never the native input) */
