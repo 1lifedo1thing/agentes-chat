@@ -65,9 +65,7 @@ test("returns it set itself are judged a pause or a wait: a pause is sent on, a 
     name: "fake",
     ask: async (request) => {
       asked.push(request.state);
-      return request.kind === "return_pause"
-        ? { pause: { noul: p } }
-        : { verdict: { choice: "done", probabilities: { done: 0.9 } } };
+      return { pause: { noul: p }, verdict: { choice: "done", probabilities: { done: 0.9 } } };
     },
   });
   expect(await turnEndOf(pauseAt(0.9), byId("return-pause-named-time"))).toEqual({ got: "nudged", rule: "pause" });
