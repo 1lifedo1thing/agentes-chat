@@ -7,6 +7,7 @@ import { pageCards, swapped, WORLDS } from "../../apps/mobile/pictures/worlds";
 import { englishAnswers, inEnglish } from "../../apps/web/stories/english";
 import { createFakeApi, ENG_ID, ORG_ID, seedState } from "../../apps/web/test/fake-api";
 import {
+  appStarted,
   joinShards,
   linkOf,
   modeOf,
@@ -222,6 +223,20 @@ describe("a walk", () => {
     expect(fresh).toEqual(["a", "s", "c", "d"]);
   });
 
+  test("a shot marked cold starts the app again, and the next one goes on from it", async () => {
+    const fresh: string[] = [];
+    const marked = [list[0], { ...list[1], cold: true as const }, list[2]] as {
+      id: string;
+      world: string;
+      cold?: true;
+    }[];
+    await walkShots(marked, false, { dead: 0 }, async (shot, cold) => {
+      if (cold) fresh.push(shot.id);
+      return picture;
+    });
+    expect(fresh).toEqual(["a", "b"]);
+  });
+
   test("an app that does not start: three cold starts, then the rest is not pictured, in the next walk too", async () => {
     const life = { dead: 0 };
     let tried = 0;
@@ -234,6 +249,15 @@ describe("a walk", () => {
     expect(first.get("d")).toEqual({ error: NOT_STARTED });
     expect((await walkShots(list, true, life, dead)).get("a")).toEqual({ error: NOT_STARTED });
     expect(tried).toBe(3);
+  });
+
+  test("a screen that breaks while drawing, or goes somewhere else, still proves the app starts", async () => {
+    let tried = 0;
+    const errors = ["1 errors: x is undefined", "stuck: path /", "stuck: not found", "stuck: 2 calls in flight"];
+    const results = await walkShots(list, true, { dead: 0 }, async () => ({ error: errors[tried++ % 4] as string }));
+    expect([...results.values()].filter((r) => "error" in r && r.error === NOT_STARTED)).toEqual([]);
+    expect(appStarted("stuck: splash")).toBe(false);
+    expect(appStarted("did not settle in 70 s")).toBe(false);
   });
 
   test("a picture between broken cold starts starts the count again", async () => {

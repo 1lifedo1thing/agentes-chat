@@ -538,13 +538,15 @@ or its images change (about 25 minutes) and is otherwise taken from the cache; t
 `scripts/catalog/phone.ts` then opens each shot as a link, waits for the app's `[pictures] settled` line and takes two
 screencaps a second apart, at 390 x 844 points, 2x, in light and then dark, on a pinned emulator build. The list is
 pictured in parts side by side (`Phone pictures (Android, part <n>)`, `--shard <k>/<n>`, each part about as long: one
-device takes about 15 shots a minute in both looks); each part seals its own pictures, and the job `Phone pictures
-(Android)` joins their manifests (`--join`) before comparing them with main's. Add a part to the matrix in
-`phone.yml` when one passes about 15 minutes of shots (each part's notes say how long it took). A picture that
+device takes a shot in about 3.5 s from a link into the running app and 7 to 10 s from a cold start, in each look);
+each part seals its own pictures, and the job `Phone pictures (Android)` joins their manifests (`--join`) before
+comparing them with main's. Part 1 also keeps the bundle's source map (`phone-bundle-map`), which turns a broken
+shot's `pictures.bundle:<line>:<column>` in `log.txt` back into a file and line. Add a part to the matrix in
+`phone.yml` when one passes about 12 minutes on the device (each part's notes say how long it took). A picture that
 differs from main's is taken a second time from a cold start and counts as changed only when the second take repeats it
 (else it is unstable), as the web's second take does; past 16 such pictures a change sweeps and none is taken again.
-After three cold starts in a row that never settle, the app is taken not to start and the rest is recorded as not
-pictured. The run fails when a shot is broken that main pictures whole; the status counts added and broken shots, and
+After three cold starts in a row where the app never comes up (a screen that breaks while drawing, or that goes
+somewhere else, still shows it came up), the app is taken not to start and the rest is recorded as not pictured. The run fails when a shot is broken that main pictures whole; the status counts added and broken shots, and
 the comment is written for them too. That a store bundle holds no file of the made-up workspace (its source map is
 read) and that the flag is refused in a store build and in any EAS build is checked in CI's
 "Test (new event dialog, phone, desktop)" job, whose result is required.

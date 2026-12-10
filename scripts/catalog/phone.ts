@@ -96,8 +96,8 @@ export function shotsOf(rows: Row[], only?: string) {
  * The `k`th of `n` parts of the list (from 1), each in the list's order and about as long to picture as the others: a
  * shot that starts the app cold (a sheet, another world) weighs two links into the running app.
  */
-export function shardOf<S extends { world: string; sheet?: true }>(list: S[], k: number, n: number) {
-  const weight = list.map((s, i) => (s.sheet || list[i - 1]?.world !== s.world ? 2 : 1));
+export function shardOf<S extends { world: string; sheet?: true; cold?: true }>(list: S[], k: number, n: number) {
+  const weight = list.map((s, i) => (s.sheet || s.cold || list[i - 1]?.world !== s.world ? 2 : 1));
   const total = weight.reduce((a, b) => a + b, 0);
   let at = 0;
   return list.filter((_, i) => {
@@ -146,11 +146,18 @@ export function joinShards(dirs: string[], out: string) {
 }
 
 /**
- * The shots in order, each from a cold start (`fresh`) when `cold`, for a sheet, after a broken shot, or in another
- * world. After `DEAD_AFTER` cold starts in a row with no picture (`life.dead`, kept from one walk to the next), the rest
- * is not pictured: an app that does not start would wait out the limit on every shot.
+ * A broken shot whose app still came up: its screen broke while drawing (`N errors`), or the app went somewhere else
+ * (`stuck: path …`, `stuck: not found`) or kept asking (`stuck: N calls in flight`).
  */
-export async function walkShots<S extends { id: string; world: string; sheet?: true }>(
+export const appStarted = (error: string) => /^(\d+ errors|stuck: (path |not found|\d+ calls))/.test(error);
+
+/**
+ * The shots in order, each from a cold start (`fresh`) when `cold`, for a sheet or a shot marked `cold`, after a
+ * broken shot, or in another world. After `DEAD_AFTER` cold starts in a row where the app never came up (`life.dead`,
+ * kept from one walk to the next), the rest is not pictured: an app that does not start would wait out the limit on
+ * every shot.
+ */
+export async function walkShots<S extends { id: string; world: string; sheet?: true; cold?: true }>(
   list: S[],
   cold: boolean,
   life: { dead: number },
@@ -163,11 +170,11 @@ export async function walkShots<S extends { id: string; world: string; sheet?: t
       results.set(shot.id, { error: NOT_STARTED });
       continue;
     }
-    const fresh = cold || shot.sheet === true || running !== shot.world;
+    const fresh = cold || shot.sheet === true || shot.cold === true || running !== shot.world;
     const result = await shoot(shot, fresh);
     results.set(shot.id, result);
     const ok = !("error" in result);
-    if (ok) life.dead = 0;
+    if (ok || ("error" in result && appStarted(result.error))) life.dead = 0;
     else if (fresh) life.dead++;
     // A sheet opens over the app's first screen, never over the previous shot.
     running = ok && !shot.sheet ? shot.world : null;

@@ -273,6 +273,7 @@ export const FIXED = {
   mission: "mission-app",
   wikiPage: "wiki-onboarding",
   file: "file-first",
+  mcp: "mcp-helpdesk",
 } as const;
 /** The work world's own: a group of agents, a board and its widget, a computer, an audit line, a join request. */
 export const SECTOR_ID = "sector-eng";
@@ -281,6 +282,7 @@ export const EMPTY_BOARD_ID = "board-empty";
 export const WIDGET_ID = "widget-revenue";
 export const MACHINE_ID = "00000000-0000-4000-8000-000000000951";
 export const AUDIT_ID = "audit-merge";
+export const EMAIL_APPROVAL_ID = "ap-email";
 export const INVITATION_ID = "invitation-caio";
 export const INVITE_LINK_ID = "link-1";
 export const CONSULTATION_ID = "consult-deploy";
@@ -395,6 +397,30 @@ function work(state: FakeState) {
     expiresAt: ago(-60 * 24),
   };
   state.consultations = { [ENG_ID]: [consultation] };
+  // Ada asks to send the weekly report by email: what the request's whole text shows.
+  const deploy = state.approvals.find((a) => a.id === "ap-deploy");
+  if (deploy)
+    state.approvals.push({
+      ...deploy,
+      id: EMAIL_APPROVAL_ID,
+      agentId: ADA_ID,
+      tool: "send_email",
+      scope: "mail:send",
+      title: "Send the weekly report to Bento",
+      detail: "mail.send · walter@example.com",
+      email: {
+        verb: "send",
+        mailbox: "walter@example.com",
+        provider: "Gmail",
+        from: "walter@example.com",
+        to: ["bento@example.com"],
+        cc: [],
+        bcc: [],
+        subject: "Weekly report",
+        body: "Hi Bento,\n\nThe login fix shipped on Tuesday and the 500 errors are gone. Two orders are still late; Atlas is on them.\n\nWalter",
+        original: null,
+      },
+    });
   const draft = (name: string, role: string, line: string) => ({
     name,
     handle: name.toLowerCase(),
@@ -804,6 +830,14 @@ async function workMade(api: ApiClient): Promise<Record<string, string | undefin
   ]);
   const listed = skills.find((s) => s.source === "url");
   const review = listed ? await api.skills.get(ORG_ID, listed.id) : null;
+  // Ada works on the Studio Mac; Atlas thinks with Walter's Claude plan there (where the fake lets it).
+  await api.sandbox.setTarget(ORG_ID, ADA_ID, MACHINE_ID);
+  await api.agents.setBrain(ORG_ID, ATLAS_ID, { brain: "claude_code", account: "work" }).catch(() => null);
+  const helpdesk = await api.customConnectors.connect(ORG_ID, {
+    serverUrl: "https://helpdesk.example.com/mcp/oauth/rules",
+    label: "Helpdesk",
+    returnTo: "/connectors",
+  });
   const mission = await api.missions.create(ORG_ID, {
     agentId: ADA_ID,
     goal: "An app for iPhone and Android with sign-in, a home screen and photo upload",
@@ -819,6 +853,7 @@ async function workMade(api: ApiClient): Promise<Record<string, string | undefin
     [FIXED.mission]: mission.id,
     [FIXED.wikiPage]: pages.find((p) => p.slug === WIKI_SLUG)?.id,
     [FIXED.file]: files[0]?.id,
+    [FIXED.mcp]: helpdesk.status === "connected" ? helpdesk.server.id : undefined,
   };
 }
 

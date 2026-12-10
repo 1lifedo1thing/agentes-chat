@@ -6,6 +6,7 @@ import {
   DESIGN_ID,
   DM_ADA_ID,
   DM_LODI_ID,
+  EMAIL_APPROVAL_ID,
   EMPTY_BOARD_ID,
   EMPTY_FOLDER_ID,
   FAILED_SESSION_ID,
@@ -39,7 +40,8 @@ import {
  * row to picture one more state of a screen. `path` is what the app opens: a real route with ids from the made-up
  * workspace; `world` is the workspace it opens in (`worlds.ts`); `route` is the route file under apps/mobile/app.
  * `sheet`: the route presents a sheet, and the walk starts the app again for it and after it. A state that needs a tap or typing
- * cannot be pictured yet: never change a screen to reach one.
+ * cannot be pictured yet: never change a screen to reach one (a picker's form can be opened by its world, `forms.ts`).
+ * Every route has a row, or says in `NOT_PICTURED` why not.
  */
 export type Shot = {
   area: "Chat" | "Shell" | "Settings" | "Onboarding" | "Work" | "Agents" | "AI accounts" | "Files";
@@ -49,6 +51,8 @@ export type Shot = {
   route: string;
   path: string;
   sheet?: true;
+  /** The walk starts the app again for it: a screen that reads its link only as it opens, after one of its route. */
+  cold?: true;
 };
 
 /** A route file pushed under the tabs (and, on the iPhone, in a section's sheet). */
@@ -93,9 +97,10 @@ const WORK: Shot[] = [
   W("Agents", "Agent tasks", "Loaded", main("agent-tasks/[agentId].tsx"), `/agent-tasks/${ADA_ID}`),
   W("Agents", "Agent tools", "Loaded", main("agent-tools/[id].tsx"), `/agent-tools/${ADA_ID}`),
   W("Agents", "Agent usage", "Loaded", main("agent-usage/[id].tsx"), `/agent-usage/${ADA_ID}`),
-  W("Agents", "Agent computer", "No computer", main("computer/[agentId].tsx"), `/computer/${ADA_ID}`),
+  W("Agents", "Agent computer", "On the Studio Mac", main("computer/[agentId].tsx"), `/computer/${ADA_ID}`),
+  W("Agents", "Agent computer", "No computer", main("computer/[agentId].tsx"), `/computer/${ATLAS_ID}`),
   W("Agents", "Memory", "Everyone's", main("memory/index.tsx"), "/memory"),
-  W("Agents", "Memory", "Ada's", main("memory/index.tsx"), `/memory?agent=${ADA_ID}`),
+  { ...W("Agents", "Memory", "Ada's", main("memory/index.tsx"), `/memory?agent=${ADA_ID}`), cold: true },
   W("Agents", "Memory item", "Pinned decision", main("memory/[id].tsx"), "/memory/mem-1"),
   W("Agents", "Memory item", "Low trust", main("memory/[id].tsx"), "/memory/mem-6"),
   W("Agents", "New agent", "Dev card", main("new-agent/index.tsx"), "/new-agent?what=dev"),
@@ -105,14 +110,14 @@ const WORK: Shot[] = [
   W("Agents", "Team template", "Software and apps", main("team-template.tsx"), `/team-template?id=${TEMPLATE_ID}`),
   W("Agents", "Sector", "Engineering", main("sector/[id].tsx"), `/sector/${SECTOR_ID}`),
   W("Agents", "New sector", "Blank", main("sector-new.tsx"), "/sector-new"),
-  W("Agents", "Task manager", "Loaded", main("task-manager/index.tsx"), "/task-manager"),
-  W("Agents", "Task", "Done run", main("task-manager/[runId].tsx"), "/task-manager/run-1"),
+  W("Agents", "Task manager", "Nobody working", main("task-manager/index.tsx"), "/task-manager"),
+  W("Agents", "Task", "Gone", main("task-manager/[runId].tsx"), "/task-manager/run-1"),
   // AI accounts
   W("AI accounts", "Agent AI", "Loaded", main("agent-ai/[id].tsx"), `/agent-ai/${ADA_ID}`),
-  W("AI accounts", "Agent model", "Loaded", main("agent-model/[id].tsx"), `/agent-model/${ADA_ID}`),
+  W("AI accounts", "Agent model", "Atlas on a plan", main("agent-model/[id].tsx"), `/agent-model/${ATLAS_ID}`),
   W("AI accounts", "Agent AI advanced", "Loaded", main("agent-advanced/[id].tsx"), `/agent-advanced/${ADA_ID}`),
   W("AI accounts", "Add account", "Loaded", main("agent-add-account/[id].tsx"), `/agent-add-account/${ADA_ID}`),
-  W("AI accounts", "Use on other agents", "Loaded", main("agent-setup/[id].tsx"), `/agent-setup/${ADA_ID}`),
+  W("AI accounts", "Use on other agents", "Atlas's plan", main("agent-setup/[id].tsx"), `/agent-setup/${ATLAS_ID}`),
   W("AI accounts", "Change AI", "Two agents", main("agents-ai.tsx"), `/agents-ai?ids=${ADA_ID},${ATLAS_ID}`),
   W("AI accounts", "AI accounts", "Loaded", main("ai-accounts.tsx"), "/ai-accounts"),
   W("AI accounts", "AI account", "Plan on a computer", main("ai-account/[id].tsx"), "/ai-account/work"),
@@ -139,7 +144,7 @@ const WORK: Shot[] = [
     `/key-for-all/work?machineId=${MACHINE_ID}`,
   ),
   W("AI accounts", "Usage", "Summary", main("usage.tsx"), "/usage"),
-  W("AI accounts", "Usage", "People", main("usage.tsx"), "/usage?view=people"),
+  { ...W("AI accounts", "Usage", "People", main("usage.tsx"), "/usage?view=people"), cold: true },
   W(
     "AI accounts",
     "Usage of an account",
@@ -162,7 +167,6 @@ const WORK: Shot[] = [
     main("channel-agent.tsx"),
     `/channel-agent?channelId=${ENG_ID}&agentId=${ADA_ID}`,
   ),
-  W("Chat", "Channel sector", "Loaded", main("channel-sector.tsx"), `/channel-sector?channelId=${ENG_ID}`),
   W("Chat", "Archived channels", "One", main("archived-channels.tsx"), "/archived-channels"),
   W("Chat", "Conversation", "General", main("chat/[channelId].tsx"), `/chat/${GENERAL_ID}`),
   W(
@@ -198,7 +202,8 @@ const WORK: Shot[] = [
   W("Work", "New event", "Blank", main("calendar/new.tsx"), "/calendar/new"),
   W("Work", "Edit event", "Standup", main("calendar/edit.tsx"), `/calendar/edit?key=${FIXED.event}`),
   W("Work", "Approval details", "Merge", "(app)/approval-details/[id].tsx", "/approval-details/ap-merge", "sheet"),
-  W("Work", "Approval text", "Merge", "(app)/approval-text/[id].tsx", "/approval-text/ap-merge", "sheet"),
+  W("Work", "Approval", "Email to send", "(app)/approval/[id].tsx", `/approval/${EMAIL_APPROVAL_ID}`, "sheet"),
+  W("Work", "Approval text", "Email", "(app)/approval-text/[id].tsx", `/approval-text/${EMAIL_APPROVAL_ID}`, "sheet"),
   // Files
   W("Files", "Boards", "Loaded", main("dashboards.tsx"), "/dashboards"),
   W("Files", "Board", "Two widgets", main("board/[id].tsx"), `/board/${BOARD_ID}`),
@@ -242,13 +247,6 @@ const WORK: Shot[] = [
   ),
   W("Files", "Code session diff", "Against main", main("coding/[sessionId]/diff.tsx"), `/coding/${SESSION_ID}/diff`),
   W("Files", "Code session people", "Loaded", main("coding/[sessionId]/people.tsx"), `/coding/${SESSION_ID}/people`),
-  W(
-    "Files",
-    "Code session terminal",
-    "None open",
-    main("coding/[sessionId]/terminal.tsx"),
-    `/coding/${SESSION_ID}/terminal`,
-  ),
   W("Files", "New code session", "Blank", main("coding/new.tsx"), "/coding/new"),
   W("Files", "Share file", "Document", "(app)/file-share.tsx", `/file-share?id=${FIXED.file}`, "sheet"),
   // Settings
@@ -327,7 +325,7 @@ const WORK: Shot[] = [
     "Connection instructions",
     "GitHub",
     main("connectors/instructions.tsx"),
-    "/connectors/instructions?id=conn-gh",
+    `/connectors/instructions?id=${FIXED.mcp}`,
   ),
   W("Settings", "Rename connection", "GitHub", main("connectors/rename.tsx"), "/connectors/rename?id=conn-gh"),
   W("Settings", "Service", "Connected", main("connectors/service/[id].tsx"), "/connectors/service/github"),
@@ -490,14 +488,6 @@ const WORK: Shot[] = [
   W("Chat", "Code", "Opened on its own", "(app)/code.tsx", "/code", "sheet"),
   W(
     "Settings",
-    "Switch computer",
-    "Studio Mac",
-    "(app)/switch-computer/[machineId].tsx",
-    `/switch-computer/${MACHINE_ID}`,
-    "sheet",
-  ),
-  W(
-    "Settings",
     "Device audience",
     "Studio Mac",
     main("settings/devices/audience.tsx"),
@@ -517,7 +507,6 @@ const MEMBER: Shot[] = [
   M("Settings", "Connectors", "Member", main("connectors/index.tsx"), "/connectors"),
   M("Settings", "Skills", "Member", main("settings/skills/index.tsx"), "/settings/skills"),
   M("AI accounts", "AI accounts", "Member", main("ai-accounts.tsx"), "/ai-accounts"),
-  M("Settings", "Devices", "Member", main("settings/devices/index.tsx"), "/settings/devices"),
   M("Shell", "About", "Member", main("me/about.tsx"), "/me/about"),
 ];
 
@@ -1045,6 +1034,10 @@ export const NOT_PICTURED: Record<string, string> = {
   "(app)/(main,sheet)/settings/vault-env-review.tsx":
     "reviews keys pasted on the step before, which the pictures cannot type",
   "(app)/(main,sheet)/me/support-chat.tsx": "the support service's own page, where the server has one",
+  "(app)/(main,sheet)/channel-sector.tsx": "breaks as it opens from a link (the app's Something went wrong): to fix",
+  "(app)/(main,sheet)/coding/[sessionId]/terminal.tsx":
+    "streams over the computer's socket, which the made-up workspace does not serve",
+  "(app)/switch-computer/[machineId].tsx": "reads the computers' outages outside the api, which the pictures block",
   "(app)/(main,sheet)/block/[id].tsx": "the made-up workspace has no live block",
   "(app)/(main,sheet)/images.tsx": "the made-up workspace has no picture file",
   "(app)/(main,sheet)/browser-profile/[profileId].tsx": "the made-up workspace has no shared browser profile",

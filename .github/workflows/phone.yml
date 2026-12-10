@@ -91,9 +91,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # More parts when one passes about 15 minutes of shots (its notes say how long it took).
+      # More parts when one passes about 12 minutes on the device (its notes say how long it took).
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5]
     # A pull request may wait for main's run still picturing (20 minutes at most), and any run for GitHub's limit (10).
     timeout-minutes: 75
     permissions:
@@ -136,7 +136,8 @@ jobs:
           entry=$(node -e "require('expo/scripts/resolveAppEntry')" "$PWD" android absolute | tail -n 1)
           echo "ENTRY=$entry" >> "$GITHUB_ENV"
           bunx expo export:embed --platform android --dev false --reset-cache \
-            --entry-file "$entry" --bundle-output "$RUNNER_TEMP/pictures.bundle" --assets-dest "$RUNNER_TEMP/res"
+            --entry-file "$entry" --bundle-output "$RUNNER_TEMP/pictures.bundle" --assets-dest "$RUNNER_TEMP/res" \
+            --sourcemap-output "$RUNNER_TEMP/pictures.bundle.map"
           for marker in '[pictures] settled' 'Not in the made-up workspace'; do
             grep -qF "$marker" "$RUNNER_TEMP/pictures.bundle" || { echo "::error::The picture bundle lacks $marker"; exit 1; }
           done
@@ -299,6 +300,16 @@ jobs:
             phone-out/head/notes.md
             phone-out/head/broken.txt
             phone-out/base/**/manifest.json
+          if-no-files-found: error
+          retention-days: 3
+
+      # Where in the code a broken shot's error was: log.txt names places in the bundle (pictures.bundle:<line>:<col>),
+      # which this map turns back into files and lines. Every part bundles the same code.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.part == 1
+        with:
+          name: phone-bundle-map
+          path: ${{ runner.temp }}/pictures.bundle.map
           if-no-files-found: error
           retention-days: 3
 
