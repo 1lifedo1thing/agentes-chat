@@ -145,11 +145,12 @@ export function ListRow({
       }
     : {};
   const band = { maxHeight: listRowBand(os, leadingSize, { title: titleBox, twoLine, lines: pastTwo ? 3 : 2 }) };
-  const end =
-    trailing ??
-    (dot ? (
-      <View style={[styles.dot, ANDROID ? m3.dot : null, { backgroundColor: ANDROID ? c.danger : c.badge }]} />
-    ) : null);
+  const dotMark = dot ? (
+    <View style={[styles.dot, ANDROID ? m3.dot : null, { backgroundColor: ANDROID ? c.danger : c.badge }]} />
+  ) : null;
+  const end = trailing ?? (sub ? dotMark : null);
+  // A row with no second line has the dot after its time instead: a line of its own for it made the row taller.
+  const dotOnTitle = end === null ? dotMark : null;
   return (
     <RowPressable
       android_ripple={rippleOf(c.ripple)}
@@ -185,17 +186,20 @@ export function ListRow({
             ) : (
               <View style={styles.shrink}>{title}</View>
             )}
-            {time || pinned ? (
+            {time || pinned || dotOnTitle ? (
               <View style={[styles.time, styles.timeRow, { minHeight: titleLine }]}>
                 {pinned ? <Icon name="pin" size={12} color={c.faint} /> : null}
-                <Text
-                  variant={TIME_VARIANT}
-                  // The secondary ink on Android, as Material's trailing text; darker when unread on both.
-                  tone={unread ? "ink2" : ANDROID ? "muted" : "faint"}
-                  style={[LIST_TIME, ANDROID ? ANDROID_TIME : null, unread && styles.unreadTime]}
-                >
-                  {time}
-                </Text>
+                {time ? (
+                  <Text
+                    variant={TIME_VARIANT}
+                    // The secondary ink on Android, as Material's trailing text; darker when unread on both.
+                    tone={unread ? "ink2" : ANDROID ? "muted" : "faint"}
+                    style={[LIST_TIME, ANDROID ? ANDROID_TIME : null, unread && styles.unreadTime]}
+                  >
+                    {time}
+                  </Text>
+                ) : null}
+                {dotOnTitle}
               </View>
             ) : null}
           </View>
