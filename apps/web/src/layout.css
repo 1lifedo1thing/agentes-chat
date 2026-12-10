@@ -2490,6 +2490,13 @@ html:not([data-pointer]) .artifact-table__sort:focus-visible {
   opacity: 1;
 }
 /* "See all N rows" under a long table in a message: the card's whole width, under a hairline. */
+/* The card's foot, inside the card's clip: its ring goes inside, in the card's lower corners. */
+html:not([data-pointer]) .table-card__more:focus-visible {
+  outline: none;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  box-shadow: var(--focus-ring-inset);
+}
 .table-card__more {
   display: flex;
   align-items: center;
@@ -3509,15 +3516,22 @@ html:not([data-pointer]) .artifact-table__sort:focus-visible {
   flex-direction: column;
   gap: var(--space-2);
 }
+/* It scrolls, so it clips: its ticks keep their rings' room at its sides, its margins giving it back, and its hairline
+   is drawn where its edges were. */
 .people-picker__results {
   max-height: 200px;
   overflow-y: auto;
-  border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * var(--ring-room));
+  padding: 0 var(--ring-room) 1px;
+  background:
+    linear-gradient(var(--line), var(--line)) no-repeat left var(--ring-room) bottom / calc(100% - 2 * var(--ring-room))
+    1px;
 }
 /* Last in a dialog's body, the footer's line closes the list: one line there, not two, and the list meets it (the kit's
    room over a footer's line is for a body that ends in words or fields). */
 .ac-dialog__body > .people-picker:last-child .people-picker__results {
-  border-bottom: 0;
+  padding-bottom: 0;
+  background: none;
 }
 
 /*
@@ -6143,7 +6157,10 @@ html:not([data-pointer]) .msg-head__open:focus-visible::after {
   font-weight: 600;
   color: var(--ink);
 }
+/* Its words end in "…", a clip that keeps the report button's ring its room above and below (the margin gives it back). */
 .msg-head__kind {
+  margin-block: calc(-1 * var(--ring-room));
+  padding-block: var(--ring-room);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -8644,6 +8661,23 @@ a.machine-row__name:hover {
 .machine-page__agent-row {
   display: flex;
   align-items: center;
+}
+/* The list clips at its rounded edge, where its rows' sides are: a row's ring goes inside, in the list's corners at its
+   ends (as the kit's list). */
+.machine-page__agent-row:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.machine-page__agent-row:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+.machine-page__agent-row > .machine-page__agent {
+  border-radius: inherit;
+}
+html:not([data-pointer]) .machine-page__agent:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-inset);
 }
 .machine-page__agent-row + .machine-page__agent-row {
   border-top: 1px solid var(--line);
@@ -15269,6 +15303,7 @@ html:not([data-pointer]) .sidebar__tile:focus-visible {
 }
 /* Shrunk, the column keeps the conversations under the tools (`railList`): the rail's faces and channel initials, the
    counts on them; the list's words go (the names stay for screen readers and in the titles). */
+/* It scrolls, so it clips: its tiles' rings keep their room above and below, its margin giving it back. */
 .sidebar__col-list {
   display: flex;
   flex: 0 1 auto;
@@ -15277,6 +15312,8 @@ html:not([data-pointer]) .sidebar__tile:focus-visible {
   gap: 2px;
   width: 100%;
   min-height: 0;
+  margin-block: calc(-1 * var(--ring-room));
+  padding-block: var(--ring-room);
   overflow-y: auto;
   scrollbar-width: none;
 }

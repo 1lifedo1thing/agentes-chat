@@ -39,6 +39,10 @@
 .sheet-tools > * {
   flex: none;
 }
+/* The bar scrolls sideways, so it clips, and is only as tall as its controls' line: their ring goes inside. */
+html:not([data-pointer]) .sheet-tools :is(.ac-btn, .ac-select__trigger):focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
 .sheet-tools[data-sides="end"] {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
@@ -434,12 +438,15 @@
   border-top: 1px solid var(--line);
   background: var(--surface);
 }
+/* It scrolls sideways, so it clips: its tabs' and its rename field's rings keep their room, its margin giving it back. */
 .sheet-tabs__strip {
   flex: 0 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  margin: calc(-1 * var(--ring-room));
+  padding: var(--ring-room);
   overflow-x: auto;
   scrollbar-width: none;
 }

@@ -696,11 +696,14 @@ html:not([data-pointer]) .wiki-minigraph:focus-visible {
   inset: calc(-1 * var(--page-top)) 0 0;
   background: var(--bg);
 }
+/* One line, clipped: its links reach out by their plates (4) and their rings past those, so the clip keeps that much
+   room around them, its margin giving it back. */
 .wiki-top .wiki-crumbs {
   flex: 1;
   min-width: 0;
   flex-wrap: nowrap;
-  margin: 0;
+  margin: calc(-1 * var(--ring-room)) calc(-2 * var(--ring-room));
+  padding: var(--ring-room) calc(2 * var(--ring-room));
   overflow: hidden;
   white-space: nowrap;
 }
@@ -1281,6 +1284,11 @@ html:not([data-pointer]) .wiki-outline__item:focus-visible {
   font-size: 13px;
   text-align: left;
   cursor: pointer;
+}
+/* The list scrolls flush with its rows: their ring is drawn inside. */
+html:not([data-pointer]) .wiki-history__item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-inset);
 }
 .wiki-history__item small {
   display: block;

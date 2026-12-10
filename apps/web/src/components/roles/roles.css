@@ -595,10 +595,13 @@ html:not([data-pointer]) .roles-head__name:focus-visible {
   display: grid;
   gap: var(--space-2);
 }
+/* It scrolls, so it clips: its ticks keep their rings' room around them, its margin giving it back. */
 .roles-ticks__list {
   display: grid;
   gap: 2px;
   max-height: 320px;
+  margin: calc(-1 * var(--ring-room));
+  padding: var(--ring-room);
   overflow: auto;
 }
 .roles-tick[data-off] {

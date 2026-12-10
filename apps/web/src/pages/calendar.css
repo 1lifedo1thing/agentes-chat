@@ -96,9 +96,10 @@
   font: inherit;
   cursor: pointer;
 }
+/* The last day's header stands on the week's edge, which clips: its ring goes inside. */
 html:not([data-pointer]) .cal-week__daybtn:focus-visible {
   outline: none;
-  box-shadow: var(--field-ring);
+  box-shadow: var(--focus-ring-inset);
 }
 .cal-week__dow {
   font-size: 11.5px;
@@ -269,9 +270,10 @@ html:not([data-pointer]) .cal-week__daybtn:focus-visible {
 .cal-chip[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1.5px var(--cal-ink);
 }
+/* An event fills its day's column to the grid's edge, inside its scroll: its ring goes inside. */
 html:not([data-pointer]) .cal-chip:focus-visible {
   outline: none;
-  box-shadow: var(--field-ring);
+  box-shadow: var(--focus-ring-inset);
 }
 .cal-chip__title {
   font-weight: 600;

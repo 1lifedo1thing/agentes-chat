@@ -450,7 +450,7 @@ html:not([data-pointer]) .ac-btn--ghost.ac-btn--glyph:focus-visible {
   background: var(--plate);
 }
 html:not([data-pointer]) .ac-btn--ghost.ac-btn--glyph:focus-visible::before {
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring-inset);
 }
 
 /* Button */
@@ -3292,6 +3292,10 @@ html:not([data-pointer]) .ac-pill:has(:focus-visible) .ac-check {
 .ac-tabpanel[hidden] {
   display: none;
 }
+/* The panel itself takes the focus (Tab from its tabs): its ring is drawn inside, where no box around it can cut it. */
+html:not([data-pointer]) .ac-tabpanel:focus-visible {
+  outline-offset: -2px;
+}
 /* Inside the strip, which clips at its hairline: the tab ends on it (a pixel less under its words keeps the strip's
    height), its underline above it and its focus ring drawn inside. */
 .ac-tab {
@@ -3664,8 +3668,11 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring-inset);
 }
+/* Beside the list the grid's gap is its room, so it starts flush: it scrolls and clips, so it keeps the rings' room at
+   that start, its margin giving it back. */
 .ac-dialog__sections > .ac-dialog__page {
-  padding-inline-start: 0;
+  margin-inline-start: calc(-1 * var(--ring-room));
+  padding-inline-start: var(--ring-room);
   padding-bottom: var(--dialog-pad);
 }
 @media (max-width: 640px) {
@@ -3688,6 +3695,7 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
     flex: none;
   }
   .ac-dialog__sections > .ac-dialog__page {
+    margin-inline-start: 0;
     padding-inline-start: var(--dialog-pad);
   }
 }
@@ -6404,6 +6412,11 @@ html:not([data-pointer]) .ac-switch:focus-visible {
 html:not([data-pointer]) .ac-btn:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+/* A ghost reaches out by its plate to its row's or card's edge (`--ghost-plate`), inside what clips: its ring is drawn
+   inside, on the plate's edge. */
+html:not([data-pointer]) .ac-btn--ghost:focus-visible {
+  box-shadow: var(--focus-ring-inset);
 }
 .ac-btn--primary {
   color: var(--bg);
@@ -9769,9 +9782,12 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
 .ac-media__chips {
   flex: none;
 }
+/* It clips its cells: their rings keep their room around them, its margin giving it back. */
 .ac-media__scroll {
   flex: 1 1 auto;
   min-height: 0;
+  margin: calc(-1 * var(--ring-room));
+  padding: var(--ring-room);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -10294,6 +10310,10 @@ button.ac-tools__row:hover {
 html:not([data-pointer]) button.ac-tools__row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+/* One call: its line is the card, 2 inside the card's clip, so its ring goes inside. */
+html:not([data-pointer]) .ac-tools--one button.ac-tools__row:focus-visible {
+  box-shadow: var(--focus-ring-inset);
 }
 .ac-tools__logo {
   display: inline-grid;
@@ -14837,7 +14857,7 @@ html:not([data-pointer]) .ac-foldrow__head:focus-visible {
 .ac-disclosure__reset {
   display: flex;
 }
-html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
+html:not([data-pointer]) .ac-disclosure__summary:not(.ac-foldrow__head):focus-visible {
   outline: none;
   border-radius: var(--radius-sm);
   box-shadow: var(--focus-ring);
@@ -14880,6 +14900,16 @@ html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
   }
   .ac-disclosure[open]::details-content {
     block-size: auto;
+  }
+  /* A row's body starts at its line's foot, with no room of its own over what it holds: the growing box reaches up over
+     the line for that room, and lets the pointer through to the line there (the body takes it back). */
+  .ac-disclosure--row::details-content {
+    margin-top: calc(-1 * var(--ring-room));
+    padding-top: var(--ring-room);
+    pointer-events: none;
+  }
+  .ac-disclosure--row > .ac-disclosure__body {
+    pointer-events: auto;
   }
   .ac-disclosure__chevron {
     transition: rotate var(--dur-base) ease;
@@ -14985,13 +15015,10 @@ html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
 .ac-resize[data-active]::after {
   background: var(--ink);
 }
+/* A handle stands on a pane's edge or runs the panes' whole height, inside what clips them: its ring goes inside. */
 html:not([data-pointer]) .ac-resize:focus-visible {
   outline: none;
   border-radius: var(--radius-sm);
-  box-shadow: var(--focus-ring);
-}
-/* An edge stands on a pane's own edge, which clips what runs past it: its ring goes inside. */
-html:not([data-pointer]) .ac-resize--edge:focus-visible {
   box-shadow: var(--focus-ring-inset);
 }
 html:not([data-pointer]) .ac-resize:focus-visible::after {

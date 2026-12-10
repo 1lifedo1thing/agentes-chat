@@ -196,6 +196,10 @@
 .sl-tools > * {
   flex: none;
 }
+/* The bar scrolls sideways, so it clips, and is only as tall as its controls' line: their ring goes inside. */
+html:not([data-pointer]) .sl-tools :is(.ac-btn, .ac-select__trigger):focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
 .sl-tools[data-more="end"] {
   mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 }

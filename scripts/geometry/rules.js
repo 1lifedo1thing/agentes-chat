@@ -3029,8 +3029,10 @@
       root.removeAttribute("data-pointer");
       document.activeElement?.blur?.();
       const PSEUDO = ["::before", "::after"];
+      // What a person can't reach is out: a box hidden from assistive tech (a decoration, the page behind a modal).
       const controls = [...document.body.querySelectorAll(FOCUSABLE)].filter(
-        (el) => seen(el) && !el.closest("svg") && el.checkVisibility({ contentVisibilityAuto: true }),
+        (el) =>
+          seen(el) && !el.closest("svg, [aria-hidden='true']") && el.checkVisibility({ contentVisibilityAuto: true }),
       );
       // Each box's rings at rest, with nothing focused: a ring the focus draws is one that differs from it.
       const rest = new Map();
@@ -3067,18 +3069,22 @@
           for (const [n, reach] of rings) {
             if (!Object.values(reach).some((v) => v > 0.5)) continue;
             const a = n.getBoundingClientRect();
+            // A scroller with more to scroll to on a side moves the control off that edge, so no box around it cuts
+            // the ring there for good either (a page's column inside the window's).
+            const scrolls = { top: false, bottom: false, left: false, right: false };
             for (const { box, edges: e, x, y, more } of clipsOf(n)) {
+              for (const side of Object.keys(scrolls)) scrolls[side] ||= more[side];
               const cuts = [
-                ["top", y && e.top > 0.5 && !more.top && a.top >= e.top - 0.5, e.top - a.top + reach.top],
+                ["top", y && e.top > 0.5 && !scrolls.top && a.top >= e.top - 0.5, e.top - a.top + reach.top],
                 [
                   "bottom",
-                  y && e.bottom < innerHeight - 0.5 && !more.bottom && a.bottom <= e.bottom + 0.5,
+                  y && e.bottom < innerHeight - 0.5 && !scrolls.bottom && a.bottom <= e.bottom + 0.5,
                   a.bottom + reach.bottom - e.bottom,
                 ],
-                ["left", x && e.left > 0.5 && !more.left && a.left >= e.left - 0.5, e.left - a.left + reach.left],
+                ["left", x && e.left > 0.5 && !scrolls.left && a.left >= e.left - 0.5, e.left - a.left + reach.left],
                 [
                   "right",
-                  x && e.right < innerWidth - 0.5 && !more.right && a.right <= e.right + 0.5,
+                  x && e.right < innerWidth - 0.5 && !scrolls.right && a.right <= e.right + 0.5,
                   a.right + reach.right - e.right,
                 ],
               ].filter(([, on, px]) => on && px > 0.5);
