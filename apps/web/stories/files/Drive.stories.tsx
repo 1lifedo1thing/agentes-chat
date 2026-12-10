@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import { ENG_ID, ORG_ID } from "../../test/fake-api";
+import { ATLAS_ID, ENG_ID, NOW, ORG_ID } from "../../test/fake-api";
 import { dialogOpen, openMenu, press } from "../plays";
 import { filesScreen as screen } from "./page";
 
@@ -17,6 +17,7 @@ const meta = {
         "components/artifacts/ArtifactActions.tsx",
         "components/artifacts/ArtifactCard.tsx",
         "components/drive/DriveFolders.tsx",
+        "components/drive/DriveItems.tsx",
       ],
     },
   },
@@ -73,6 +74,37 @@ export const NewFolderDialog: StoryObj = screen(drive, {
     await dialogOpen();
   },
 });
+
+/**
+ * Files only some people see, in Private: what it means behind its ⓘ, and who sees each file after a lock, which opens
+ * Share. One from a DM with an agent, one from a private channel with a long name.
+ */
+export const PrivateFiles: StoryObj = {
+  ...screen(drive, {
+    state: (s) => {
+      s.dms.push({ channelId: "dm-atlas", with: { type: "agent", id: ATLAS_ID, name: "Atlas", handle: "atlas" } });
+      s.channels.push({
+        id: "c-planning",
+        name: "quarterly-financial-planning-for-the-leadership-team",
+        topic: "",
+        visibility: "private",
+        isMember: true,
+        createdAt: NOW.toISOString(),
+      });
+      return s;
+    },
+    prepare: async (api) => {
+      const content = { kind: "table" as const, columns: ["Idea", "Colour"], rows: [["Wave", "Blue"]] };
+      await api.artifacts.create(ORG_ID, { title: "Campaign logo ideas", channelId: "dm-atlas", content });
+      await api.artifacts.create(ORG_ID, { title: "Quarter budget", channelId: "c-planning", content });
+    },
+    play: async () => {
+      await page().findByRole("button", { name: "Only you and Atlas" }, { timeout: 5000 });
+      [...document.querySelectorAll(".drive-group")].at(-1)?.scrollIntoView({ block: "start" });
+    },
+  }),
+  tags: ["long-text"],
+};
 
 /** A search that finds nothing. */
 export const NoResults: StoryObj = screen(drive, {

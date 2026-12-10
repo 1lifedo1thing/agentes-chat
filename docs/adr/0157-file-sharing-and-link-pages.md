@@ -152,3 +152,27 @@ and one shared with everyone becomes its conversation's alone.
 for its maker; the Drive lists a file not shared with everyone in its private section (`isPrivateArtifact`), and
 Copiar link of one only its maker sees opens the dialog (`onlyItsConversation`). The operator's access explanation
 says `owner` for a Drive file's maker and `workspace` only for one shared with everyone.
+
+## Amendment (2026-12-10): what an agent finds and brings for its person, and why not when it can't
+
+A consulted agent's files land in the conversation it was consulted from (`peopleSee`), often the person's DM with
+another agent. That agent could neither list them nor bring them anywhere, and every refusal read "not found, the id
+may be wrong", so it told the person it couldn't see a file the person saw. A search of several words matched them as
+one phrase and found nothing, with a note that blamed conversations out of reach.
+
+- **Listing** (`artifactScope`): an agent also lists its own files in the conversations the person behind its run is
+  in. A search matches each word (title, text or channel name). An empty list says the words matched nothing, then
+  what that person sees elsewhere that matches (`nothingListed`): by id and place when everyone who reads where the
+  run's files land sees it too, else only how many, with the way out.
+- **Bringing** (`shareArtifact`, so `share_artifact`, `post_message`, `send_dm` and a task's attachments): a file
+  already where the run's files land (a room's run, `placeFile`) comes as it is. A copy also comes when the agent reads
+  the file and everyone who reads where the copy goes sees it already (`readersSee`): it shows nobody anything new.
+  Never on that ground into a public channel, which whoever joins later reads.
+- **Refusals** (`agentRefusal`): a file the person behind the run sees is never called missing. The agent hears why
+  not here (it lives in a private conversation not everyone here reads, it was shared with that person alone, or it
+  is closed to agents) and the way out (Compartilhar with the people here, or ask in the DM), never the file's name.
+  Any other id keeps one text for wrong and out of reach. With nobody behind the run, the text names the fix: share
+  it with the whole workspace.
+- **Apps**: a private file says who sees it ("Só você e Ada", "Membros de #vendas", `whoSees`) after a lock on its
+  Drive card or row, and on the viewer's line under its name, and a press opens Compartilhar. Privado's meaning is
+  behind its ⓘ. The phone's card says it too, and its long press offers Compartilhar.
