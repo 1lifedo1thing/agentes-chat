@@ -9137,6 +9137,30 @@ export function useMarkChannelRead(orgId: string) {
 }
 
 /**
+ * "Marcar como não lida": the row looks unread at once (at least its newest message counts), then the lists read again
+ * for the server's own count. A failure says why (the app's error toast).
+ */
+export function useMarkChannelUnread(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (channelId: string) => part(api, "reads").markUnread?.(orgId, channelId),
+    onMutate: (channelId) => {
+      patchList<Channel[]>(qc, keys.channels(orgId), (list) =>
+        list?.map((c) => (c.id === channelId ? { ...c, unreadCount: Math.max(1, c.unreadCount ?? 0) } : c)),
+      );
+      patchList<DirectMessage[]>(qc, keys.dms(orgId), (list) =>
+        list?.map((d) => (d.channelId === channelId ? { ...d, unread: Math.max(1, d.unread) } : d)),
+      );
+    },
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: keys.channels(orgId) });
+      void qc.invalidateQueries({ queryKey: keys.dms(orgId) });
+    },
+  });
+}
+
+/**
  * The right hand waves under its greeting on the person's first visit to its DM (ADR 0137 §6): decided once, as the
  * DM opens, and kept for the visit. That visit marks the DM read, even with nothing in it yet, so the next one, on
  * any device, has no wave.

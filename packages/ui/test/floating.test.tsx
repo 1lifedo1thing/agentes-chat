@@ -9,6 +9,8 @@ import {
   Dialog,
   DialogBody,
   Field,
+  MenuAt,
+  MenuItem,
   Message,
   MessageText,
   monthGrid,
@@ -22,6 +24,7 @@ import {
 import { TIP_OPEN_MS } from "../src/components/Tip";
 import { EDGE_ROOM, fitsBeside, placeList, placeTip, pullToFit, TIP_GAP } from "../src/floating";
 import { HOVER_CLOSE_MS } from "../src/hooks/useHoverCard";
+import { usePullToFit } from "../src/hooks/usePullToFit";
 
 const body = () => within(document.body);
 const key = async (el: Element, k: string) => {
@@ -225,6 +228,54 @@ describe("floating layers", () => {
     // A menu at its own 280px cap scrolls where it is.
     expect(pullToFit({ ...card, client: 280, height: 280 })).toBe(0);
     expect(pullToFit({ ...card, room: Number.NaN })).toBe(0);
+  });
+
+  test("a right click's menu watches its size: one the room beside its point cuts moves over by what it lacks", async () => {
+    const callbacks: (() => void)[] = [];
+    const watched: Element[] = [];
+    const Real = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(callback: () => void) {
+        callbacks.push(callback);
+      }
+      observe(el: Element) {
+        watched.push(el);
+      }
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      // Opened low in the window: 420 of room for 473 of rows.
+      const el = document.body.appendChild(document.createElement("div"));
+      el.style.setProperty("--room", "420px");
+      for (const [key, value] of [
+        ["scrollHeight", 473],
+        ["clientHeight", 420],
+        ["offsetHeight", 420],
+      ] as const)
+        Object.defineProperty(el, key, { configurable: true, value });
+      const { result } = renderHook(() => usePullToFit("--room"));
+      act(() => result.current.ref(el));
+      await act(async () => {
+        for (const callback of callbacks) callback();
+      });
+      expect(result.current.pull).toBe(53);
+      act(() => result.current.ref(null));
+      expect(result.current.pull).toBe(0);
+      el.remove();
+
+      watched.length = 0;
+      const { unmount } = render(
+        <MenuAt at={{ x: 30, y: 40 }} onClose={() => {}} label="Ações">
+          <MenuItem>Marcar como não lida</MenuItem>
+        </MenuAt>,
+      );
+      await act(() => new Promise((r) => setTimeout(r, 0)));
+      expect(watched).toContain(body().getByRole("menu", { name: "Ações" }));
+      unmount();
+    } finally {
+      globalThis.ResizeObserver = Real;
+    }
   });
 
   test("a message's time details open on the floating layer: in <body>, over the row's bar, never cut by a pane", async () => {
