@@ -120,7 +120,10 @@ export function WelcomeView({
   );
 }
 
-/** What leads a row: the check of what is done, the kit's working sign, or nothing for what is still to do. */
+/**
+ * What leads a row: the check of what is done, the kit's working sign, or an open ring for what is still to do, in the
+ * outline (3:1: it says the row's state).
+ */
 export function RowMark({ state, color }: { state: WelcomeRow["state"]; color: AgentColorName }) {
   const { colors } = useTheme();
   return (
@@ -130,7 +133,7 @@ export function RowMark({ state, color }: { state: WelcomeRow["state"]; color: A
       ) : state === "working" ? (
         <PixelOrbit size={16} color={color} />
       ) : (
-        <View style={[styles.open, { borderColor: colors.line2 }]} />
+        <View style={[styles.open, { borderColor: colors.outline }]} />
       )}
     </View>
   );

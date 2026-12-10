@@ -181,12 +181,12 @@ function AppSheets() {
       <Sheet.Screen name="approval/[id]" options={auto} />
       <Sheet.Screen name="approval-details/[id]" options={full} />
       <Sheet.Screen name="approval-text/[id]" options={full} />
-      {/* The welcome (ADR 0264's addendum), opened in turn by `useArrival`: the AI and the photo sized to what they
-          hold, the system's questions and the tour as pages of the screen's height. */}
+      {/* The welcome (ADR 0264's addendum), opened in turn by `useArrival`: each sheet sized to what it holds, the
+          tour as tall as its tallest page (a page of the screen's height left an empty band over its foot). */}
       <Sheet.Screen name="arrival-ai" options={auto} />
       <Sheet.Screen name="arrival-photo" options={auto} />
-      <Sheet.Screen name="arrival-permissions" options={full} />
-      <Sheet.Screen name="arrival-tour" options={full} />
+      <Sheet.Screen name="arrival-permissions" options={auto} />
+      <Sheet.Screen name="arrival-tour" options={auto} />
       <Sheet.Screen name="wiki-new" options={o.wikiNew} />
       <Sheet.Screen name="new-channel" options={o.newChannel} />
       <Sheet.Screen name="new-chat" options={full} />

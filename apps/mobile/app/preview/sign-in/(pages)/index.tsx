@@ -11,12 +11,12 @@ const base = "/preview/sign-in";
  */
 const STEPS: TourStep[] = [
   { name: "cover", ms: 3000 },
-  { name: "email", ms: 3500, run: () => router.push(`${base}/email` as never) },
-  { name: "email-back", ms: 1500, quiet: true, run: () => router.back() },
-  { name: "where", ms: 3500, run: () => router.push(`${base}/where` as never) },
-  { name: "where-back", ms: 1500, quiet: true, run: () => router.back() },
-  { name: "where-get", ms: 3500, run: () => router.push(`${base}/where?get=1` as never) },
-  { name: "where-get-back", ms: 1500, quiet: true, run: () => router.back() },
+  { name: "email", ms: 3500, run: () => router.push(`${base}/email` as never), moves: true },
+  { name: "email-back", ms: 1500, quiet: true, run: () => router.back(), moves: true },
+  { name: "where", ms: 3500, run: () => router.push(`${base}/where` as never), moves: true },
+  { name: "where-back", ms: 1500, quiet: true, run: () => router.back(), moves: true },
+  { name: "where-get", ms: 3500, run: () => router.push(`${base}/where?get=1` as never), moves: true },
+  { name: "where-get-back", ms: 1500, quiet: true, run: () => router.back(), moves: true },
   { name: "done", ms: 0 },
 ];
 

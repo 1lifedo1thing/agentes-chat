@@ -32,8 +32,10 @@ const ANDROID = Platform.OS === "android";
  * The tour (ADR 0160, addendum of 2026-11-26, on the phone): seven pages in a pager the finger swipes, each one idea
  * with its picture on the sky (the right hand's hello, an agent's computer and its live line, the channels, the wiki,
  * the memories, the lock screen with a routine and a request, everything ready with what is left), dots that follow the
- * finger, × to leave, Next and, on the last, Start. Only words and taps: the sheet (`ArrivalTourSheet`) and the preview
- * hand it what it shows. `page` is the parent's: it opens there and Next moves it.
+ * finger, × to leave, Next and, on the last, Start. The sheet fits it: the pager is as tall as its tallest page, and
+ * the others, stretched to it, give the rest to their sky (`SkyPage`), so no page leaves an empty band over the dots.
+ * Only words and taps: the sheet (`ArrivalTourSheet`) and the preview hand it what it shows. `page` is the parent's: it
+ * opens there and Next moves it.
  */
 export function TourView({
   words,
@@ -78,7 +80,7 @@ export function TourView({
   const times = useMemo(() => sampleTimes(i18n.language, t("mobile.time.yesterday").toLowerCase()), [i18n.language, t]);
   const last = page === TOUR_PAGES.length - 1;
   return (
-    <View style={styles.fill} onLayout={onLayout}>
+    <View onLayout={onLayout}>
       <Animated.ScrollView
         ref={scroll}
         horizontal
@@ -88,7 +90,6 @@ export function TourView({
         scrollEventThrottle={16}
         contentOffset={{ x: page * width, y: 0 }}
         onMomentumScrollEnd={(e) => settle(e.nativeEvent.contentOffset.x)}
-        style={styles.fill}
       >
         {TOUR_PAGES.map((p) => (
           <View key={p} style={{ width }}>
@@ -255,7 +256,6 @@ function sampleTimes(locale: string, yesterday: string): Times {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
   // Figures stand on the sky's edge; a picture of the app's parts stands clear of it.
   stand: { width: "100%", flex: 1, alignItems: "center", justifyContent: "flex-end" },
   cards: { width: "100%", flex: 1, alignItems: "center", justifyContent: "flex-end", paddingBottom: 24 },

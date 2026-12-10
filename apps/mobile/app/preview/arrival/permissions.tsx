@@ -8,7 +8,7 @@ const nothing = () => undefined;
 export default function PreviewArrivalPermissions() {
   const { kind } = usePreviewPage();
   return (
-    <SheetSurface>
+    <SheetSurface fit>
       <PermissionsView
         kind={kind}
         index={PREVIEW_KINDS.indexOf(kind)}

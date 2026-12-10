@@ -4,11 +4,13 @@ import { SHEET_GAP, SHEET_SKY_OVERLAP, SHEET_X, Sky } from "@/ui";
 import { SHEET_TOP } from "@/ui/Sheet";
 
 /**
- * A page of a full-height sheet of the welcome (the system's questions, the tour): the sky from the sheet's very top
- * (under the grabber, into its round corners, so no gray shows at a corner) across its whole width, its picture standing
- * on the sky's edge, and the words under it on the sheet's margins, `SHEET_GAP` under the sky as in a sheet's body (the
- * AI's and the photo's sheets): the figures' feet never touch the first line. `art`: the sky's height under the
- * grabber's room; on a short phone the sky gives way first (down to `MIN_ART`), never the words.
+ * A page of a welcome's sheet sized to what it holds (the system's questions, the tour): the sky from the sheet's very
+ * top (under the grabber, into its round corners, so no gray shows at a corner) across its whole width, its picture
+ * standing on the sky's edge, and the words under it on the sheet's margins, `SHEET_GAP` under the sky as in a sheet's
+ * body (the AI's and the photo's sheets): the figures' feet never touch the first line. `art`: the sky's height under
+ * the grabber's room. Made taller than it needs (a pager's pages are as tall as its tallest), the sky takes the rest,
+ * so the words stay on the foot and no empty band opens under them; on a short phone the sky gives way first (down to
+ * `MIN_ART`), never the words.
  */
 export function SkyPage({ art, height, children }: { art: ReactNode; height: number; children: ReactNode }) {
   return (
@@ -30,8 +32,9 @@ export function SkyPage({ art, height, children }: { art: ReactNode; height: num
 const MIN_ART = 120;
 
 const styles = StyleSheet.create({
-  page: { flex: 1 },
-  sky: { flexShrink: 1, minHeight: SHEET_TOP + MIN_ART },
+  // Grows, never `flex: 1`: in a sheet sized to its content a zero basis would fold the page.
+  page: { flexGrow: 1 },
+  sky: { flexGrow: 1, flexShrink: 1, minHeight: SHEET_TOP + MIN_ART },
   // The picture under the grabber's room, its figures 8 over the sky's edge, on the words' side of the sheet.
   art: {
     flex: 1,

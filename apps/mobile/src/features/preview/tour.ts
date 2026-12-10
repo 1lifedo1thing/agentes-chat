@@ -1,5 +1,6 @@
 import { File, Paths } from "expo-file-system";
-import { useEffect, useState } from "react";
+import { usePathname } from "expo-router";
+import { useEffect, useRef, useState } from "react";
 import { useLaunched } from "@/features/launch/launched";
 import { logPerf } from "@/lib/perf-bench";
 
@@ -13,6 +14,12 @@ export interface TourStep {
    * and a slow picture of it can't make the script miss the next step.
    */
   quiet?: boolean;
+  /**
+   * It changes the route (a page pushed, a sheet up, back): the walk waits for the new route to be in place before it
+   * waits for the quiet. On the CI's emulator a screen's render is cut into slices that let frames through, so the
+   * thread looked quiet while the next screen wasn't there yet, and its picture was the screen before.
+   */
+  moves?: boolean;
 }
 
 /**
@@ -53,6 +60,21 @@ const SETTLE_MS = 1500;
 /** Past this a step is said anyway: a screen that never goes quiet still gets its picture. */
 const QUIET_MAX_MS = 6000;
 
+/** Past this the walk stops waiting for a route to change: a step that didn't move still goes on. */
+const MOVE_MAX_MS = 10000;
+
+/** Calls `done` once `moved()` holds (checked each frame) or `MOVE_MAX_MS` have passed. Returns a stop. */
+function whenMoved(moved: () => boolean, done: () => void): () => void {
+  const start = Date.now();
+  let frame = 0;
+  const tick = () => {
+    if (moved() || Date.now() - start > MOVE_MAX_MS) done();
+    else frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(frame);
+}
+
 /** Calls `done` once the JS thread has gone quiet (`QUIET`) and what draws off it has had `SETTLE_MS`. Returns a stop. */
 function whenQuiet(done: () => void): () => void {
   const start = Date.now();
@@ -75,14 +97,21 @@ function whenQuiet(done: () => void): () => void {
 
 /**
  * Measuring builds only: walks `steps` once the launch splash has left (`useLaunched`), saying each in the device log
- * once done and drawn (`[perf] previewStep "<name>"`, after `whenQuiet`): the script that takes the pictures waits for
- * it, lets the screen settle and takes one. `from` is the wait before the first step, and each next one waits its `ms`
- * from the one before as it was said: on a cold emulator the JS thread stalled for seconds, and steps timed from the
- * screen's mount came all at once, each picture a step behind. Returns the step in view, for the note on the screen.
+ * once done and drawn (`[perf] previewStep "<name>"`, after `whenMoved` for a step that `moves`, then `whenQuiet`): the
+ * script that takes the pictures waits for it, lets the screen settle and takes one. `from` is the wait before the
+ * first step, and each next one waits its `ms` from the one before as it was said: on a cold emulator the JS thread
+ * stalled for seconds, and steps timed from the screen's mount came all at once, each picture a step behind. Returns
+ * the step in view, for the note on the screen.
  */
 export function useTour(steps: readonly TourStep[], from = 1800): string {
   const [step, setStep] = useState("start");
   const launched = useLaunched();
+  // The route as committed: an effect runs only once the render that moved it is in place.
+  const path = usePathname();
+  const route = useRef(path);
+  useEffect(() => {
+    route.current = path;
+  }, [path]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: one walk per screen, once it is in view
   useEffect(() => {
     if (!launched) return;
@@ -92,12 +121,17 @@ export function useTour(steps: readonly TourStep[], from = 1800): string {
       const next = steps[at];
       if (!next) return;
       timer = setTimeout(() => {
+        const from = route.current;
         next.run?.();
         setStep(next.name);
-        stopQuiet = whenQuiet(() => {
-          if (!next.quiet) noteStep(next.name);
-          walk(at + 1, next.ms);
-        });
+        const quiet = () => {
+          stopQuiet = whenQuiet(() => {
+            if (!next.quiet) noteStep(next.name);
+            walk(at + 1, next.ms);
+          });
+        };
+        if (next.moves) stopQuiet = whenMoved(() => route.current !== from, quiet);
+        else quiet();
       }, wait);
     };
     walk(0, from);

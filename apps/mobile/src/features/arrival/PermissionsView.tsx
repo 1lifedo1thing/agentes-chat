@@ -51,11 +51,11 @@ export function PermissionsView({
   const words = `mobile.arrival.perm.${kind}` as const;
   const text = t(`${words}.text`);
   return (
-    <View style={styles.fill}>
-      <View style={styles.fill}>
+    <View>
+      {/* In the flow, so the sheet is as tall as the page; the one answered fades where it stood as the next comes in. */}
+      <View>
         <Animated.View
           key={kind}
-          style={StyleSheet.absoluteFill}
           {...(reducedMotion ? {} : { entering: index > 0 ? PAGE_IN : undefined, exiting: FADE_OUT })}
         >
           <SkyPage art={<PermissionArt kind={kind} agent={agent} />} height={PERMISSION_ART}>
@@ -83,7 +83,6 @@ export function PermissionsView({
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
   center: { textAlign: "center" },
   foot: { paddingHorizontal: SHEET_X, paddingTop: 16, paddingBottom: 24, gap: 12 },
 });

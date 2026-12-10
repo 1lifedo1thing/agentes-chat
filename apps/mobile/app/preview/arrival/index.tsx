@@ -18,10 +18,10 @@ const close = () => router.back();
  * their sheet and the tour page by page, as Next moves them. Each step is said in the device log (`useTour`).
  */
 const STEPS: TourStep[] = [
-  { name: "arrival-ai", ms: SHOW_MS, run: open("/preview/arrival/ai") },
-  { name: "close-ai", ms: CLOSE_MS, run: close, quiet: true },
-  { name: "arrival-photo", ms: SHOW_MS, run: open("/preview/arrival/photo") },
-  { name: "close-photo", ms: CLOSE_MS, run: close, quiet: true },
+  { name: "arrival-ai", ms: SHOW_MS, run: open("/preview/arrival/ai"), moves: true },
+  { name: "close-ai", ms: CLOSE_MS, run: close, quiet: true, moves: true },
+  { name: "arrival-photo", ms: SHOW_MS, run: open("/preview/arrival/photo"), moves: true },
+  { name: "close-photo", ms: CLOSE_MS, run: close, quiet: true, moves: true },
   // The system's questions this phone asks (no photos on Android), one after the other in their sheet.
   ...PREVIEW_KINDS.map((kind, i) => ({
     name: `arrival-${kind}`,
@@ -30,8 +30,9 @@ const STEPS: TourStep[] = [
       setPreviewPage({ kind });
       if (i === 0) open("/preview/arrival/permissions")();
     },
+    moves: i === 0,
   })),
-  { name: "close-permissions", ms: CLOSE_MS, run: close, quiet: true },
+  { name: "close-permissions", ms: CLOSE_MS, run: close, quiet: true, moves: true },
   {
     name: "arrival-tour-1",
     ms: SHOW_MS,
@@ -39,13 +40,14 @@ const STEPS: TourStep[] = [
       setPreviewPage({ page: 0 });
       open("/preview/arrival/tour")();
     },
+    moves: true,
   },
   ...[2, 3, 4, 5, 6, 7].map((n) => ({
     name: `arrival-tour-${n}`,
     ms: SHOW_MS,
     run: () => setPreviewPage({ page: n - 1 }),
   })),
-  { name: "close-tour", ms: CLOSE_MS, run: close, quiet: true },
+  { name: "close-tour", ms: CLOSE_MS, run: close, quiet: true, moves: true },
   { name: "done", ms: 0 },
 ];
 

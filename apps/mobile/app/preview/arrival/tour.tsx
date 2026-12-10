@@ -10,7 +10,7 @@ export default function PreviewArrivalTour() {
   const { t } = useTranslation();
   const { page } = usePreviewPage();
   return (
-    <SheetSurface>
+    <SheetSurface fit>
       <TourView
         words={PREVIEW_WORDS}
         ready={[

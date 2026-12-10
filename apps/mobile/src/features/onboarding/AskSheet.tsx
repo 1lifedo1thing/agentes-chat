@@ -18,7 +18,7 @@ import { Image } from "expo-image";
 import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Linking, StyleSheet, View } from "react-native";
+import { Linking, Platform, StyleSheet, View } from "react-native";
 import { PixelOrbit } from "@/agent/PixelOrbit";
 import {
   AgentAvatar,
@@ -66,6 +66,8 @@ const AI_OPENS: Record<string, string> = {
   le_chat: "https://chat.mistral.ai/chat",
 };
 export const aiOpens = (client: Pick<AppClient, "id">): string | null => AI_OPENS[client.id] ?? null;
+
+const ANDROID = Platform.OS === "android";
 
 /** The app's own agent, which asks the person's AI. */
 const APP_AGENT = { color: "sky", eyes: "round", id: "agentes" } as const;
@@ -233,7 +235,9 @@ export interface AskAiState {
 /**
  * One AI picked (the second sheet): (1) connecting agentes.chat in it, done once the person has an app connected here,
  * its own guide otherwise; (2) the request to paste in a new conversation, copied in one tap; the AI's own app a tap
- * away; the wait for its proposal; and "Sem conector? Cole a resposta" (its answer, pasted back).
+ * away; the wait for its proposal; and "Sem conector? Cole a resposta" (its answer, pasted back). On Android the rows
+ * lie flat on the sheet's gray, so the steps' numbers take the tonal fill and the request a white face with its
+ * outline: in the sunken gray, the sheet's own, neither showed.
  */
 export function AskAiView({
   state,
@@ -259,7 +263,7 @@ export function AskAiView({
   const app = client.name ?? t("apps.dialog.client.other");
   const guide = url ? client.guide(url).steps.filter((s) => !s.install && !s.token) : [];
   const number = (n: number) => (
-    <View style={[styles.number, { backgroundColor: c.sunken }]}>
+    <View style={[styles.number, { backgroundColor: ANDROID ? c.tonal : c.sunken }]}>
       <Text variant="footnote" tone="ink2" style={styles.bold}>
         {String(n)}
       </Text>
@@ -343,7 +347,14 @@ export function AskAiView({
           labelLines={2}
           below={
             <View style={styles.guide}>
-              <View style={[styles.prompt, { backgroundColor: c.sunken }]}>
+              <View
+                style={[
+                  styles.prompt,
+                  ANDROID
+                    ? { backgroundColor: c.raised, borderWidth: 1, borderColor: c.outlineVariant }
+                    : { backgroundColor: c.sunken },
+                ]}
+              >
                 <Text variant="footnote" tone="muted" numberOfLines={4} selectable>
                   {prompt}
                 </Text>

@@ -13,7 +13,6 @@ import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { StyleSheet, View } from "react-native";
 import { openConnectAi } from "@/features/ai/NoAiCard";
 import { useChangePhoto } from "@/features/me/parts";
 import { useFirstRun } from "@/features/right-hand/FirstRun";
@@ -240,7 +239,7 @@ export function ArrivalPermissionsSheet() {
     if (kind) markPermissionShown(kind);
   }, [kind]);
   const agent = hand ?? lead;
-  if (!kind || !agent || !run) return <SheetSurface>{null}</SheetSurface>;
+  if (!kind || !agent || !run) return <SheetSurface fit>{null}</SheetSurface>;
   const go = async () => {
     if (busy) return;
     setBusy(true);
@@ -250,7 +249,7 @@ export function ArrivalPermissionsSheet() {
     else goBack();
   };
   return (
-    <SheetSurface>
+    <SheetSurface fit>
       <PermissionsView
         kind={kind}
         index={index}
@@ -274,25 +273,23 @@ export function ArrivalTourSheet() {
   const [page, setPage] = useState(0);
   const ready = useReadyRows(hand, run);
   useStepGone("tour");
-  if (!lead || !hand) return <SheetSurface>{null}</SheetSurface>;
+  if (!lead || !hand) return <SheetSurface fit>{null}</SheetSurface>;
   return (
-    <SheetSurface>
-      <View style={styles.fill}>
-        <TourView
-          words={{
-            org: org?.name ?? "",
-            first: firstName(me?.name ?? ""),
-            personal: isPersonal(org),
-            lead: arrivalAgent(lead),
-            hand: arrivalAgent(hand),
-          }}
-          ready={ready(t)}
-          page={page}
-          onPage={setPage}
-          onClose={goBack}
-          onDone={goBack}
-        />
-      </View>
+    <SheetSurface fit>
+      <TourView
+        words={{
+          org: org?.name ?? "",
+          first: firstName(me?.name ?? ""),
+          personal: isPersonal(org),
+          lead: arrivalAgent(lead),
+          hand: arrivalAgent(hand),
+        }}
+        ready={ready(t)}
+        page={page}
+        onPage={setPage}
+        onClose={goBack}
+        onDone={goBack}
+      />
     </SheetSurface>
   );
 }
@@ -393,5 +390,3 @@ export const ARRIVAL_ROUTES: Record<ArrivalStep, string> = {
   permissions: "/arrival-permissions",
   tour: "/arrival-tour",
 };
-
-const styles = StyleSheet.create({ fill: { flex: 1 } });

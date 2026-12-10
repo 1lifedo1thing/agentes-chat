@@ -55,8 +55,8 @@ export function PreviewOnboardingStart() {
   const steps: TourStep[] = [
     { name: "purpose", ms: 2500 },
     { name: "purpose-team", ms: 2500, run: () => setPurpose("team") },
-    { name: "name", ms: 3000, run: () => router.push(`${base}/name` as never) },
-    { name: "area", ms: 3000, run: () => router.push(`${base}/area` as never) },
+    { name: "name", ms: 3000, run: () => router.push(`${base}/name` as never), moves: true },
+    { name: "area", ms: 3000, run: () => router.push(`${base}/area` as never), moves: true },
     {
       name: "ask",
       ms: 3500,
@@ -69,11 +69,11 @@ export function PreviewOnboardingStart() {
     },
     { name: "ask-more", ms: 3500, run: () => sheet.push(<MoreAisView onAi={() => {}} />) },
     { name: "ask-closed", ms: 1500, quiet: true, run: () => sheet.close() },
-    { name: "agent", ms: 3500, run: () => router.push(`${base}/agent` as never) },
+    { name: "agent", ms: 3500, run: () => router.push(`${base}/agent` as never), moves: true },
     // Back on the work, then "Other": the form is the agent step of its own pick, never the same screen's.
-    { name: "agent-back", ms: 1500, quiet: true, run: () => router.back() },
-    { name: "agent-custom", ms: 3500, run: () => router.push(`${base}/agent?custom=1` as never) },
-    { name: "plan", ms: 3500, run: () => router.push(`${base}/plan` as never) },
+    { name: "agent-back", ms: 1500, quiet: true, run: () => router.back(), moves: true },
+    { name: "agent-custom", ms: 3500, run: () => router.push(`${base}/agent?custom=1` as never), moves: true },
+    { name: "plan", ms: 3500, run: () => router.push(`${base}/plan` as never), moves: true },
     { name: "done", ms: 0 },
   ];
   useTour(steps);
