@@ -58,6 +58,7 @@ import {
   type RunStatus,
   replyThreadOf,
   runErrorDetail,
+  usageWaitSql,
 } from "./runs";
 import { AgentHeldError, OrgDeletingError, OrgPausedError } from "./standing";
 import { MAX_HANDOFF_LINKS, refusedAtLimit, runStretchOf, stretchStop } from "./stretch";
@@ -2136,17 +2137,19 @@ export async function openConsultationsIn(
 /**
  * What the consulted agent waits on before it can answer: an approval, a person's answer or secret (`input`), its
  * computer to come back (`computer`: no person can move it), its AI provider to come back (`outage`: parked, it
- * retries by itself), a worker to take its run (`queued`), or, its own run done, what it handed on to other agents
+ * retries by itself), its plan's limit or its budget to renew (`plan`, `budget`: parked, nobody to answer), a worker
+ * to take its run or its own long work to end (`queued`), or, its own run done, what it handed on to other agents
  * (`agents`, ADR 0095).
  */
-export type ConsultationWait = "approval" | "input" | "computer" | "agents" | "outage" | "queued";
+export type ConsultationWait = "approval" | "input" | "computer" | "agents" | "outage" | "plan" | "budget" | "queued";
 
 /**
  * What a consulted run held now waits on, from its row alone (no transcript read). `waiting_machine_id` is set
  * only while a run waits for its computer brain to come back and cleared by any move out of `waiting_input`
- * (`transitionRun`, ADR 0032 §5): that run waits on no person. Any other `waiting_input` of a run in an agents'
- * DM waits on a person: a question, a secret, help in its browser (it never pauses on another agent: `ask_agent`
- * doesn't wait).
+ * (`transitionRun`, ADR 0032 §5): that run waits on no person. A `waiting_input` parked on something no message
+ * moves (an outage, its plan or budget, its own long work) waits on no person either. Any other `waiting_input` of a
+ * run in an agents' DM waits on a person: a question, a secret, help in its browser (it never pauses on another
+ * agent: `ask_agent` doesn't wait).
  */
 export function consultationWait(run: {
   status: string;
@@ -2155,10 +2158,19 @@ export function consultationWait(run: {
   handedOn?: boolean;
   /** Parked on a provider outage (`outageParkedSql`): still on it, nobody to answer. */
   outage?: boolean;
+  /** Parked on its plan's limit or its budget (`usageWaitSql`). */
+  usage?: "plan" | "budget" | null;
+  /** What it is parked on (`waitingForBrain.code`): `work_queue` is behind its own long work. */
+  code?: string | null;
 }): ConsultationWait | null {
   if (run.status === "queued") return "queued";
   if (run.status === "waiting_approval") return "approval";
-  if (run.status === "waiting_input") return run.waitingMachineId ? "computer" : run.outage ? "outage" : "input";
+  if (run.status === "waiting_input") {
+    if (run.waitingMachineId) return "computer";
+    if (run.outage) return "outage";
+    if (run.usage) return run.usage;
+    return run.code === "work_queue" ? "queued" : "input";
+  }
   // Asking its computer from the line it still waits (`computerWaitOf`).
   if (run.status === "running" && run.waitingMachineId) return "computer";
   return run.handedOn && isTerminal(run.status as AgentRun["status"]) ? "agents" : null;
@@ -2170,6 +2182,9 @@ export function consultationWait(run: {
  */
 const handedOnSql = sql<boolean>`exists (select 1 from ${agentConsultations} s
   where s.asker_run_id = ${agentRuns}.id and s.status = 'open')`;
+
+/** What a run over `agent_runs` is parked on (`waitingForBrain.code`), for `consultationWait`. */
+const parkedCodeSql = sql<string | null>`${runState}->'waitingForBrain'->>'code'`;
 
 /**
  * One question an agent asked from a conversation, as the people there see it inside the asking reply ("Perguntou
@@ -2251,6 +2266,8 @@ export async function consultationsIn(db: Executor, orgId: string, channelId: st
           waitingMachineId: agentRuns.waitingMachineId,
           handedOn: handedOnSql,
           outage: outageParkedSql,
+          usage: usageWaitSql,
+          code: parkedCodeSql,
           since: waitSinceSql(),
         })
         .from(agentRuns)
@@ -2457,6 +2474,8 @@ export async function consultationConversation(
           waitingMachineId: agentRuns.waitingMachineId,
           handedOn: handedOnSql,
           outage: outageParkedSql,
+          usage: usageWaitSql,
+          code: parkedCodeSql,
           since: waitSinceSql(),
           error: agentRuns.error,
         })
@@ -2691,7 +2710,7 @@ function stuckOn(
     computerOnline: boolean;
   },
   started: number,
-): { why: string; reason: ConsultationCloseReason; at: number } | null {
+): { why: string; reason: ConsultationCloseReason; at: number; now?: true } | null {
   const hung = (why: string, reason: ConsultationCloseReason, after = CONSULTATION_HUNG_MS) => ({
     why,
     reason,
@@ -2715,6 +2734,15 @@ function stuckOn(
     const resumes = target.resetsAt
       ? Math.max(Date.parse(target.resetsAt), Date.parse(target.until ?? "") || 0)
       : Number.NaN;
+    // A hard limit lifted later than a hung wait would last, or at no known time, ends it now: the asker hears when
+    // it could be answered and moves on, instead of a question nobody needs anymore being answered hours later. A
+    // pause near the limit (`usage_pause`) is one click from going on: it holds as a wait that ends by itself.
+    if (target.code !== "usage_pause" && !(resumes - started <= CONSULTATION_HUNG_MS)) {
+      const lifts = Number.isFinite(resumes)
+        ? ` until ${new Date(resumes).toISOString()}`
+        : " with no known time it lifts";
+      return { why: `it is at its plan's or budget's limit${lifts}`, reason: "waited_plan", at: started, now: true };
+    }
     const reset = resumes - started + RESET_MARGIN_MS;
     const after = Number.isFinite(reset)
       ? Math.min(Math.max(reset, CONSULTATION_HUNG_MS), CONSULTATION_KNOWN_WAIT_MS)
@@ -2760,13 +2788,18 @@ export async function expireConsultations(deps: Deps, now = new Date()) {
     .where(
       and(
         eq(agentConsultations.status, "open"),
-        lt(agentConsultations.expiresAt, new Date(now.getTime() + EXTEND_BEFORE_MS)),
+        or(
+          lt(agentConsultations.expiresAt, new Date(now.getTime() + EXTEND_BEFORE_MS)),
+          // A colleague parked at a hard limit is looked at right away, not at the row's deadline (`stuckOn`).
+          and(eq(agentRuns.status, "waiting_input"), inArray(parkedCodeSql, ["plan_limit", "budget"])),
+        ),
       ),
     )
     .limit(200);
   let closed = 0;
   const announced = new Set<string>();
   for (const { row, target, handedOn, code, resetsAt, until, outage, waitingMachineId, machine, since, wake } of rows) {
+    const due = row.expiresAt < new Date(now.getTime() + EXTEND_BEFORE_MS);
     const started = target ? Number(since) : row.createdAt.getTime();
     const computerOnline = machine ? machineOnline(machine, now) : false;
     const stuck =
@@ -2778,7 +2811,9 @@ export async function expireConsultations(deps: Deps, now = new Date()) {
         : null;
     if (stuck && now.getTime() >= stuck.at) {
       const hours = Math.floor((now.getTime() - started) / 3600_000);
-      const why = `${stuck.why} for over ${hours} hours, so it was stopped and nothing more will come of it. Ask again later, or tell the person what is missing`;
+      const why = stuck.now
+        ? `${stuck.why}, so it was stopped and nothing will come of it before then. Ask again after that, ask someone else, or tell the person what is missing`
+        : `${stuck.why} for over ${hours} hours, so it was stopped and nothing more will come of it. Ask again later, or tell the person what is missing`;
       const c = await closeConsultation(deps, row, "failed", why, { reason: stuck.reason });
       if (!c) continue;
       closed++;
@@ -2786,6 +2821,8 @@ export async function expireConsultations(deps: Deps, now = new Date()) {
       if (row.targetRunId) await stopUnwantedRun(deps, row.orgId, row.targetRunId);
       continue;
     }
+    // Here only for its parked colleague, and held a while yet: its deadline comes in its own time.
+    if (!due) continue;
     if ((target && (ACTIVE_RUN.some((s) => s === target) || handedOn)) || wake) {
       const [kept] = await deps.db
         .update(agentConsultations)
