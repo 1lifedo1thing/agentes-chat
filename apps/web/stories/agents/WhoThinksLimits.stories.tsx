@@ -19,7 +19,8 @@ const meta = {
 } satisfies Meta;
 export default meta;
 
-const agent = `/org/${ORG_ID}/agents/${ADA_ID}`;
+/** Ada's page with "Who thinks" open on its first screen, as a notice's link opens it: no words to find, any language. */
+const agent = `/org/${ORG_ID}/agents/${ADA_ID}?tab=settings&sec=brain&brain=model`;
 
 const used = (usedPercent: number): PlanUsage => ({
   windows: [{ kind: "five_hour", usedPercent, resetsAt: new Date(NOW.getTime() + 2 * 3600_000).toISOString() }],
@@ -80,7 +81,6 @@ const onMac =
   };
 
 const opened = async () => {
-  await press("Change who thinks");
   await dialogOpen();
 };
 
