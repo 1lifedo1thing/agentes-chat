@@ -1,6 +1,13 @@
 import { afterEach, expect } from "bun:test";
 import { schema } from "@agenteschat/db";
-import { addChannelMember, createChannel, decideApproval, postPersonMessage, runAuthority } from "../../src";
+import {
+  addChannelMember,
+  createChannel,
+  decideApproval,
+  postPersonMessage,
+  runAuthority,
+  taskManager,
+} from "../../src";
 import { ALL_GITHUB_SCOPES, fakeGithub } from "../tool-fixtures";
 import { closeWorlds, type World, world } from "./harness";
 import { assertInvariants } from "./invariants";
@@ -377,6 +384,8 @@ scenario(
       (m) => (m.meta.notice as { kind?: string } | undefined)?.kind === "follow_up",
     );
     expect(line?.meta.notice).toMatchObject({ refs: { state: "canceled", canceledBy: `agent:${w.agents.otto?.id}` } });
+    // Nothing the person has to hear of: no "canceled" return in their task manager while the work goes on.
+    expect((await taskManager(w.db, w.owner.id, w.org.id)).canceledFollowUps).toEqual([]);
     // Its time comes and nothing wakes.
     await w.advance(6);
     expect(await w.runs("otto")).toHaveLength(1);

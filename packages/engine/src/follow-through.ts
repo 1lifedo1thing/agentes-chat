@@ -300,29 +300,54 @@ export async function runReturns(
   return rows.map((r) => ({ id: r.id, at: r.at ?? "", note: r.note ?? "" }));
 }
 
-/** Cancels the returns this run set that are still to come, as the agent's own (`agent:<id>`). */
-export async function cancelRunReturns(
+/**
+ * Cancels the returns this run set that are still to come: a pause in work it goes on with (`returnIsPause`), so
+ * nothing the person has to hear of (`refs.pause`: the task manager leaves it out).
+ */
+export const cancelRunReturns = async (
   deps: { db: Database; pubsub?: PubSub },
   run: Pick<AgentRun, "id" | "orgId" | "agentId" | "createdAt">,
+) =>
+  cancelOwn(
+    deps,
+    run,
+    (await runReturns(deps.db, run)).map((r) => r.id),
+    { pause: "1" },
+  );
+
+/** Cancels these lines still pending as the agent's own (`agent:<id>`); how many it canceled. */
+async function cancelOwn(
+  deps: { db: Executor; pubsub?: PubSub },
+  run: Pick<AgentRun, "orgId" | "agentId">,
+  ids: string[],
+  extra: Record<string, string> = {},
 ) {
   const lines: Message[] = [];
-  for (const r of await runReturns(deps.db, run)) {
-    const row = await settle(deps.db, { id: r.id, orgId: run.orgId }, "canceled", `agent:${run.agentId}`);
+  for (const id of ids) {
+    const row = await settle(deps.db, { id, orgId: run.orgId }, "canceled", `agent:${run.agentId}`, extra);
     if (row) lines.push(row);
   }
   for (const line of lines) await publishLine(deps.pubsub, line);
   if (lines.length > 0) await announceAgentStatus(deps.pubsub, run.orgId, run.agentId);
+  return lines.length;
 }
 
 /**
  * Moves a pending follow-up line to `state`; null when it isn't pending anymore. A canceled one keeps when, for the task
  * manager's "Terminadas hoje", and who (`by`: a person's id, `agent:<id>`; none when its time found it can't come).
  */
-const settle = (tx: Executor, line: Pick<Message, "id" | "orgId">, state: FollowUpState, by?: string) =>
+const settle = (
+  tx: Executor,
+  line: Pick<Message, "id" | "orgId">,
+  state: FollowUpState,
+  by?: string,
+  extra: Record<string, string> = {},
+) =>
   patchPending(tx, line, {
     state,
     ...(state === "canceled" ? { canceledAt: new Date().toISOString() } : {}),
     ...(by ? { canceledBy: by } : {}),
+    ...extra,
   });
 
 /** Merges `patch` into a pending follow-up line's refs; null when it isn't pending anymore. */
@@ -488,14 +513,12 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
         const personId = (await runAuthority(ctx.db, run)).personId;
         const pending = (await pendingFollowUps(ctx.db, run, personId)).filter((p) => !id || p.id === id);
         if (pending.length === 0) return refused(id ? "No such follow-up waits here." : "No follow-up waits here.");
-        const lines: Message[] = [];
-        for (const p of pending) {
-          const row = await settle(ctx.db, { id: p.id, orgId: run.orgId }, "canceled", `agent:${run.agentId}`);
-          if (row) lines.push(row);
-        }
-        for (const line of lines) await publishLine(deps.pubsub, line);
-        if (lines.length > 0) await announceAgentStatus(deps.pubsub, run.orgId, run.agentId);
-        return { content: `Canceled ${lines.length} follow-up${lines.length === 1 ? "" : "s"}.` };
+        const n = await cancelOwn(
+          { db: ctx.db, pubsub: deps.pubsub },
+          run,
+          pending.map((p) => p.id),
+        );
+        return { content: `Canceled ${n} follow-up${n === 1 ? "" : "s"}.` };
       },
     },
   ];
@@ -753,7 +776,7 @@ const orgReturns = (db: Executor, orgId: string) =>
 
 /**
  * The returns canceled since `since` that `viewerId` reads, the latest first (at most `limit`): by its conversations'
- * own index, over the day a line lives before its time.
+ * own index, over the day a line lives before its time. A pause its run went on from (`refs.pause`) is none.
  */
 export async function canceledReturns(
   db: Executor,
@@ -774,7 +797,7 @@ export async function canceledReturns(
         and ${channelReaderSql(sql`c.id`, sql`${viewerId}::text`)}
         and m.deleted_at is null and m.author_agent_id is not null
         and m.meta->'notice'->>'kind' = 'follow_up' and m.meta->'notice'->'refs'->>'state' = 'canceled'
-        and m.meta->'notice'->'refs'->>'wake' is null
+        and m.meta->'notice'->'refs'->>'wake' is null and m.meta->'notice'->'refs'->>'pause' is null
         and (m.meta->'notice'->'refs'->>'canceledAt')::timestamptz >= ${since.toISOString()}::timestamptz
       order by (m.meta->'notice'->'refs'->>'canceledAt')::timestamptz desc
       limit ${limit}`),
