@@ -22693,10 +22693,10 @@
   },
   "emailUndo": {
     "title": "Recupera tu correo",
-    "lead": "La dirección que recibió este enlace vuelve a ser el correo de tu cuenta. Se cierran todas las sesiones, se desconectan las apps de IA y las formas de iniciar sesión añadidas desde el cambio dejan de funcionar. La contraseña también se borra, y “Olvidé mi contraseña” crea la siguiente.",
+    "lead": "La dirección que recibió este enlace vuelve a ser el correo de tu cuenta. Esto cierra todas las sesiones, desconecta las apps de IA y borra la contraseña y las formas de iniciar sesión añadidas desde el cambio.",
     "button": "No fui yo",
     "done": "Tu correo volvió",
-    "doneLead": "{{email}} vuelve a ser el correo de tu cuenta. Se cerraron todas las sesiones, las formas de iniciar sesión añadidas desde el cambio ya no funcionan y la contraseña se borró: “Olvidé mi contraseña” crea la siguiente al iniciar sesión.",
+    "doneLead": "{{email}} vuelve a ser el correo de tu cuenta. Para iniciar sesión, crea una contraseña nueva con “Olvidé mi contraseña”.",
     "gone": "Este enlace ya no sirve",
     "goneLead": "Ya se usó o pasaron sus 7 días.",
     "taken": "Otra cuenta usa este correo",

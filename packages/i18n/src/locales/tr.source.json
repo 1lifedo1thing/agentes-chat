@@ -54233,7 +54233,7 @@
     "value": "Bring your email back"
   },
   "emailUndo.lead": {
-    "value": "The address this link went to becomes your account's email again. Every session is signed out, the AI apps are disconnected and ways to sign in added since the change stop working. The password is cleared too, and “Forgot my password” sets the next one."
+    "value": "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change."
   },
   "emailUndo.button": {
     "value": "This wasn't me"
@@ -54242,7 +54242,7 @@
     "value": "Your email is back"
   },
   "emailUndo.doneLead": {
-    "value": "{{email}} is your account's email again. Every session is signed out, ways to sign in added since the change no longer work, and the password was cleared: “Forgot my password” sets the next one when you sign in."
+    "value": "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”."
   },
   "emailUndo.gone": {
     "value": "This link no longer works"
