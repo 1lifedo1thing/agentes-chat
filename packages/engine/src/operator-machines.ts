@@ -2,7 +2,7 @@ import { EGRESS_SHARE_PROTOCOL } from "@agenteschat/adapters";
 import { and, asc, type Database, desc, eq, gte, inArray, isNull, type SQL, schema, sql } from "@agenteschat/db";
 import { provisioningStatus } from "./machine-provisioning";
 import { machineActivity } from "./machine-wake";
-import { inStandby, machineOnline, machinePause } from "./machines";
+import { egressViaNow, inStandby, machineOnline, machinePause } from "./machines";
 import { operatorAccountColumns } from "./operator-lookups";
 import { codeOf } from "./operator-paging";
 
@@ -41,6 +41,7 @@ const machineColumns = {
   egressShareAt: machines.egressShareAt,
   egressOnly: machines.egressOnly,
   egressStalledAt: machines.egressStalledAt,
+  egressVia: machines.egressVia,
   accountCount: counted(sql`${machineAccounts}
     where ${machineAccounts.orgId} = ${MACHINE_ORG} and ${machineAccounts.machineId} = ${MACHINE_ID}`),
   // An interrupted task is open until its end is final: it may still come back or be resumed.
@@ -120,10 +121,11 @@ async function machinesWhere(db: Database, where: SQL | undefined) {
       .limit(OPERATOR_MACHINE_ACCOUNTS),
   ]);
   const cutOff = managed ? lentCutOffSince(rows) : null;
-  return rows.map(({ standbyAt, executors, createdAt, egressShare, egressShareAt, egressOnly, ...m }) => ({
+  return rows.map(({ standbyAt, executors, createdAt, egressShareAt, egressVia, ...m }) => ({
     ...m,
     // Only where it lends: a stall mark outlives the switch turned off.
-    egressStalledAt: m.kind === "connected" && egressShare ? m.egressStalledAt : null,
+    egressStalledAt: m.kind === "connected" && m.egressShare ? m.egressStalledAt : null,
+    egressVia: egressViaNow(egressVia),
     lentCutOffSince: m.id === managed?.id ? cutOff : null,
     managed: m.kind === "managed",
     online: machineOnline(m),

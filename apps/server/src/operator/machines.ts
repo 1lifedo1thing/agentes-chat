@@ -165,6 +165,18 @@ const Machine = z
       description:
         "A person's computer that lends its internet (ADR 0237): since when it is online but its lent connections fail, so the workspace's agents go their usual way, or have none where it is lent \"only\". Cleared by the next connection it carries. Null for every other computer.",
     }),
+    egressShare: z.boolean().openapi({
+      description:
+        "A person's computer: whether it lends its internet to the workspace's agents (ADR 0237). The column's value for every other computer, where it means nothing.",
+    }),
+    egressOnly: z.boolean().openapi({
+      description:
+        "With `egressShare`: the workspace's agents use only this computer's internet (\"Use only this computer's internet\"), and have none while it carries nothing.",
+    }),
+    egressVia: z.uuid().nullable().openapi({
+      description:
+        "The lending computer carrying this computer's agents' connections now (ADR 0237). Null: none does, and they go their own way.",
+    }),
     lentCutOffSince: z.string().nullable().openapi({
       description:
         "The workspace's computer: since when its agents have no internet because they use only a person's computer's (\"Use only this computer's internet\") and none such carries it, offline or passing nothing on. Null: they have internet, and for every other computer.",
