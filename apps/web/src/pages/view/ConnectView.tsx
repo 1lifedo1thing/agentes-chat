@@ -7,14 +7,16 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { takeFragment } from "@/lib/fragment";
 import { navigateAway } from "@/lib/navigate";
-import { ConnectedSaid } from "./ConnectAiView";
-import { Said } from "./Said";
+import { putViewLinkBack } from "@/lib/view-link";
+import { ConnectedSaid, Said } from "./Said";
 
-/** What the provider sent back to `/v`, read once as the page first shows. */
+/** What the provider sent back to `/v/connect`, read once as the page first shows. */
 type Back = { kind: "return"; input: ViewConnectReturn } | { kind: "failed" } | null;
 
-function backFromProvider(): Back {
+/** What the provider sent, taken out of the address, and the link's token put back in its place. */
+function backFromProvider(token: string | null): Back {
   const params = takeFragment();
+  if (token) putViewLinkBack(token);
   if (!params) return null;
   const state = params.get("oauth_state");
   const code = params.get("oauth_code");
@@ -29,9 +31,18 @@ function backFromProvider(): Back {
  * dialog does; the provider sends the person back here, and this tab finishes with its session. A database instead
  * takes its connection string on the page, tested and sealed on our server, never in the chat.
  */
-export function ConnectView({ api, onError }: { api: ViewApi; onError: (error: unknown) => void }) {
+export function ConnectView({
+  api,
+  token,
+  onError,
+}: {
+  api: ViewApi;
+  /** The link's token, back in the address once a return is read. */
+  token: string | null;
+  onError: (error: unknown) => void;
+}) {
   const { t } = useTranslation();
-  const [back] = useState(backFromProvider);
+  const [back] = useState(() => backFromProvider(token));
   const page = useQuery({ queryKey: ["surface-view", "data", "connect"], queryFn: api.connect, retry: false });
   const [done, setDone] = useState(false);
   const { error } = page;
