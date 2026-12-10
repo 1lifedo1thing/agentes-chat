@@ -253,3 +253,20 @@ Consequences: AI calls from the workspace's computer stop crossing the server an
 the choice on, the workspace's agents are offline whenever that computer is; a self-hosted borrower stays
 cooperative (programs that ignore proxy settings still go out their own way, as before); a paused lending computer
 reads online to `lentOnlyOffline` (the run's turn then fails on its own, as any CLI error).
+
+## Amendment 2026-12-10: a lending computer online that carries nothing is passed over
+
+A lending computer can stay online to the server while the connections it is asked to open fail (its network drops
+some destinations or ports, its data socket never comes). Each borrower then waited for every failure in turn, and
+programs with short timeouts of their own (a resolver asking its upstream over TLS) failed before the fallback came.
+
+1. **Stall.** The relay (`createEgressRelay`) counts a lender's failed dials since the last one it carried. Three in a
+   row, to more than one destination (one site down says nothing of the computer), and it is passed over like an
+   offline one for a minute: borrowers hear "none lends now" and go their usual way at once. Then one connection
+   tries it again; the first it carries ends the stall. `machines.egress_stalled_at` says since when.
+2. **Lent "only".** A stalled computer lent "only" is no internet, as an offline one: the borrower hears `notFound`
+   ("… doesn't pass its connection on"), runs wait for it as `lent_stalled` (before a turn, and when a turn's CLI
+   fails while it is stalled, instead of a provider outage), its being carried again resumes them, and the workspace's
+   computer's page says "Agents have no internet: … isn't passing its connection on" (`egressOffline.stalled`).
+3. **Operators.** The operator API's computers carry `egressStalledAt` (a lender) and `lentCutOffSince` (the
+   workspace's computer: since when its agents have no internet because of the computer they use only).

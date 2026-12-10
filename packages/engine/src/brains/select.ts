@@ -395,8 +395,8 @@ export interface BrainUnavailability {
   /** A `plan_limit` that is one model's (`refusalScope`), not the account's. */
   scope?: ModelScope;
   /**
-   * `lent_offline` (ADR 0237, amendment 2026-11-27 c): the computer whose internet its agents use only, offline. The
-   * run waits for that one, not for its own computer.
+   * `lent_offline`, `lent_stalled` (ADR 0237, amendment 2026-11-27 c): the computer whose internet its agents use
+   * only, offline or passing nothing on. The run waits for that one, not for its own computer.
    */
   lent?: { machineId: string; name: string };
 }
@@ -577,6 +577,7 @@ export const UNAVAILABLE_CODES: ReadonlySet<string> = new Set([
   "plan_unattended",
   "tools_not_locked",
   "lent_offline",
+  "lent_stalled",
 ]);
 
 /**
@@ -596,13 +597,21 @@ export const NO_AI_CODES: ReadonlySet<string> = new Set([
   "devin_missing",
 ]);
 
-/** `lent_offline` while the computer `orgId`'s agents use only the internet of is offline (`lentOnlyOffline`). */
-async function lentUnavailable(
+/**
+ * `lent_offline` while the computer `orgId`'s agents use only the internet of is offline, `lent_stalled` while it is
+ * online but passes nothing on (`lentOnlyOffline`).
+ */
+export async function lentUnavailable(
   deps: Parameters<typeof lentOnlyOffline>[0],
   orgId: string,
 ): Promise<BrainUnavailability | null> {
   const lent = await lentOnlyOffline(deps, orgId).catch(() => null);
-  return lent ? { code: "lent_offline", message: lentOfflineText(lent.name), lent } : null;
+  if (!lent) return null;
+  return {
+    code: lent.stalled ? "lent_stalled" : "lent_offline",
+    message: lentOfflineText(lent.name, lent.stalled),
+    lent: { machineId: lent.machineId, name: lent.name },
+  };
 }
 
 /** What the engine runs a turn with. */

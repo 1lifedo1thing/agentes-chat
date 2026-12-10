@@ -756,9 +756,14 @@ export function egressViaText(t: TFunction, m: Pick<Machine, "kind" | "online" |
   return via ? t("machines.egress.via", { name: via.name }) : null;
 }
 
-/** The workspace's own computer's agents have no internet: the computer they use only the internet of is offline. */
+/**
+ * The workspace's own computer's agents have no internet: the computer they use only the internet of is offline, or
+ * online but passing nothing on.
+ */
 export function egressOfflineText(t: TFunction, m: Pick<Machine, "kind" | "egressOffline">): string | null {
-  return m.kind === "managed" && m.egressOffline ? t("machines.egress.offline", { name: m.egressOffline.name }) : null;
+  const lent = m.kind === "managed" ? m.egressOffline : null;
+  if (!lent) return null;
+  return t(lent.stalled ? "machines.egress.stalled" : "machines.egress.offline", { name: lent.name });
 }
 
 /**

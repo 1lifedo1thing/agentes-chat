@@ -18809,6 +18809,7 @@ export const ptBR = {
       via: "Agentes usam a internet de {{name}}",
       viaHint: "Os sites veem a localização desse computador. Quem o conectou pode desligar na página dele.",
       offline: "Agentes sem internet: {{name}} está offline",
+      stalled: "Agentes sem internet: {{name}} não está repassando a conexão",
     },
     maintenance: {
       short: {
@@ -22119,6 +22120,8 @@ export const ptBR = {
         "Meu computador não consegue usar o login do Claude para todos os agentes agora. Respondo assim que conseguir. Se continuar falhando, conecte o Claude de novo em Contas de IA.",
       brain_unavailable_lent_offline:
         "Estou sem internet agora: {{computer}} está offline, e os agentes deste workspace usam só a internet dele. Respondo quando ele voltar, ou assim que “Usar só a internet deste computador” for desligado na página dele.",
+      brain_unavailable_lent_stalled:
+        "Estou sem internet agora: {{computer}} está online, mas não está repassando a conexão, e os agentes deste workspace usam só a internet dele. Respondo quando ele voltar a repassar, ou assim que “Usar só a internet deste computador” for desligado na página dele.",
       provider_unavailable: "Meu provedor de IA não está respondendo agora. Respondo assim que ele voltar.",
       provider_wait_rate_limit: "{{provider}} está limitando os pedidos desta chave agora. Respondo assim que liberar.",
       provider_wait_down: "{{provider}} está fora do ar ou sobrecarregado agora. Respondo assim que voltar.",

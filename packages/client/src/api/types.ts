@@ -6041,9 +6041,10 @@ export interface Machine {
   egressVia?: { machineId: string; name: string; userName: string | null } | null;
   /**
    * ADR 0237 amendment 2026-11-27 c, the workspace's own computer: its agents use only this person's computer's
-   * internet, and it is offline, so they have none now. Null or absent: they have internet.
+   * internet, and it is offline, or online passing nothing on (`stalled`), so they have none now. Null or absent: they
+   * have internet.
    */
-  egressOffline?: { machineId: string; name: string; userName: string | null } | null;
+  egressOffline?: { machineId: string; name: string; userName: string | null; stalled?: boolean } | null;
   /**
    * The workspace's own computer, online, has its agents waiting for their way out: none of the proxies its network
    * requires works now, so their connections are refused for a while. Absent from an older server: they don't wait.

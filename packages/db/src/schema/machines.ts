@@ -428,6 +428,12 @@ export const machines = pgTable(
      * a minute per server process). Its page says "In use now" while that is recent.
      */
     egressLentAt: timestamp({ withTimezone: true }),
+    /**
+     * A lending computer (`connected`) online whose lent connections fail (`createEgressRelay`): since when. Borrowers
+     * pass it over and go their usual way, or have no internet where it is lent "only". Cleared by its next carried
+     * connection.
+     */
+    egressStalledAt: timestamp({ withTimezone: true }),
     /** Last known; trust it only with a recent `last_seen_at` (a replica may have died). */
     online: boolean().notNull().default(false),
     /** The server process holding its socket. */

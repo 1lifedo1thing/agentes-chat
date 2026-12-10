@@ -19195,7 +19195,8 @@
       "waiting": "Ponownie łączymy agentów z internetem. Ich połączenia czekają, aż wróci.",
       "via": "Agenci korzystają z internetu komputera {{name}}",
       "viaHint": "Strony widzą lokalizację tego komputera. Osoba, która go podłączyła, może to wyłączyć na jego stronie.",
-      "offline": "Agenci nie mają internetu: {{name}} jest offline"
+      "offline": "Agenci nie mają internetu: {{name}} jest offline",
+      "stalled": "Agenci nie mają internetu: {{name}} nie przekazuje swojego połączenia"
     },
     "maintenance": {
       "short": {
@@ -22403,6 +22404,7 @@
       "brain_unavailable_plan_owner": "{{brain}} myślałby z planem, który nie należy do mojego właściciela, więc go nie używam. Podłącz konto mojego właściciela na mojej stronie.",
       "brain_unavailable_shared_login": "Mój komputer nie może teraz użyć logowania Claude dla wszystkich agentów. Odpowiem, gdy tylko się da. Jeśli to dalej nie działa, połącz Claude ponownie w Kontach AI.",
       "brain_unavailable_lent_offline": "Nie mam teraz internetu: {{computer}} jest offline, a agenci tego workspace’u korzystają tylko z jego internetu. Odpowiem, gdy wróci, albo gdy „Używaj tylko internetu tego komputera” zostanie wyłączone na jego stronie.",
+      "brain_unavailable_lent_stalled": "Nie mam teraz internetu: {{computer}} jest online, ale nie przekazuje swojego połączenia, a agenci tego workspace’u korzystają tylko z jego internetu. Odpowiem, gdy znów zacznie je przekazywać, albo gdy „Używaj tylko internetu tego komputera” zostanie wyłączone na jego stronie.",
       "provider_unavailable": "Mój dostawca AI teraz nie odpowiada. Odpowiem, gdy tylko wróci.",
       "provider_wait_rate_limit": "{{provider}} ogranicza teraz żądania z tego klucza. Odpowiem, gdy tylko będzie to możliwe.",
       "provider_wait_down": "{{provider}} teraz nie działa lub jest przeciążony. Odpowiem, gdy tylko wróci.",

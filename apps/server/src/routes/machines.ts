@@ -294,12 +294,19 @@ export const Machine = z
           "A computer that borrows (the workspace's own, or on a self-hosted server this server's own or one marked the workspace's that doesn't lend): the person's computer whose internet its agents' web traffic uses now (ADR 0237), and who connected it. Null: its usual way out.",
       }),
     egressOffline: z
-      .object({ machineId: z.string(), name: z.string(), userName: z.string().nullable() })
+      .object({
+        machineId: z.string(),
+        name: z.string(),
+        userName: z.string().nullable(),
+        stalled: z.boolean().optional().openapi({
+          description: "Online, but its lent connections fail: it passes nothing on. Absent from an older server.",
+        }),
+      })
       .nullable()
       .optional()
       .openapi({
         description:
-          "The workspace's own computer: its agents use only this person's computer's internet (ADR 0237, \"Use only this computer's internet\"), and it is offline or paused, so they have none now. Null: they have internet.",
+          "The workspace's own computer: its agents use only this person's computer's internet (ADR 0237, \"Use only this computer's internet\"), and it is offline, paused or passing nothing on (`stalled`), so they have none now. Null: they have internet.",
       }),
     moving: z.boolean().optional().openapi({
       description:

@@ -35,6 +35,11 @@ const machineColumns = {
   standbyAt: machines.standbyAt,
   executors: machines.executors,
   deletedAt: machines.deletedAt,
+  createdAt: machines.createdAt,
+  egressShare: machines.egressShare,
+  egressShareAt: machines.egressShareAt,
+  egressOnly: machines.egressOnly,
+  egressStalledAt: machines.egressStalledAt,
   accountCount: counted(sql`${machineAccounts}
     where ${machineAccounts.orgId} = ${MACHINE_ORG} and ${machineAccounts.machineId} = ${MACHINE_ID}`),
   // An interrupted task is open until its end is final: it may still come back or be resumed.
@@ -59,6 +64,37 @@ const executorsOf = (found: object) =>
     })
     .sort((a, b) => (a.name < b.name ? -1 : 1));
 
+type LendingRow = Pick<
+  typeof machines.$inferSelect,
+  | "kind"
+  | "online"
+  | "lastSeenAt"
+  | "deletedAt"
+  | "createdAt"
+  | "egressShare"
+  | "egressShareAt"
+  | "egressOnly"
+  | "egressStalledAt"
+>;
+
+/**
+ * ADR 0237: since when the workspace's agents have no internet because they use only a person's computer's (lent
+ * "only") and none such carries: each one offline (since its last sign of life) or passing nothing on (since its
+ * stall), and never before "only" was turned on. Null: they have internet.
+ */
+export function lentCutOffSince(rows: LendingRow[], now = new Date()): Date | null {
+  const only = rows.filter((r) => r.kind === "connected" && r.egressShare && r.egressOnly);
+  if (only.length === 0) return null;
+  let since = 0;
+  for (const r of only) {
+    const online = machineOnline(r, now);
+    if (online && !r.egressStalledAt) return null;
+    const stopped = online ? r.egressStalledAt : r.lastSeenAt;
+    since = Math.max(since, stopped?.getTime() ?? 0, (r.egressShareAt ?? r.createdAt).getTime());
+  }
+  return new Date(since);
+}
+
 async function machinesWhere(db: Database, where: SQL | undefined) {
   const rows = await db.select(machineColumns).from(machines).where(where).orderBy(asc(machines.createdAt));
   const [first] = rows;
@@ -81,8 +117,12 @@ async function machinesWhere(db: Database, where: SQL | undefined) {
       .orderBy(sql`${machineAccounts.lastUsedAt} desc nulls last`, desc(machineAccounts.createdAt))
       .limit(OPERATOR_MACHINE_ACCOUNTS),
   ]);
-  return rows.map(({ standbyAt, executors, ...m }) => ({
+  const cutOff = managed ? lentCutOffSince(rows) : null;
+  return rows.map(({ standbyAt, executors, createdAt, egressShare, egressShareAt, egressOnly, ...m }) => ({
     ...m,
+    // Only where it lends: a stall mark outlives the switch turned off.
+    egressStalledAt: m.kind === "connected" && egressShare ? m.egressStalledAt : null,
+    lentCutOffSince: m.id === managed?.id ? cutOff : null,
     managed: m.kind === "managed",
     online: machineOnline(m),
     standby: inStandby({ kind: m.kind, standbyAt }),
