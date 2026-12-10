@@ -9089,12 +9089,15 @@ html:not([data-pointer]) .onb__step:focus-visible {
   .onb__steps li::after {
     display: none;
   }
+  /* A strip that clips: its steps' rings keep their room inside it, its margin giving it back. */
   .onb__steps {
     flex-direction: row;
     gap: 4px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
+    margin: calc(-1 * var(--ring-room));
+    padding: var(--ring-room);
   }
   .onb__steps::-webkit-scrollbar {
     display: none;
@@ -9851,7 +9854,8 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
-    padding: 2px;
+    margin: calc(2px - var(--ring-room));
+    padding: var(--ring-room);
   }
   .newag .onb__steps::-webkit-scrollbar {
     display: none;
@@ -9893,8 +9897,8 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   }
   .newag__tips {
     display: flex;
-    margin: var(--space-3) -16px 0;
-    padding: 2px 16px 4px;
+    margin: calc(var(--space-3) + 2px - var(--ring-room)) -16px 0;
+    padding: var(--ring-room) 16px 4px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;

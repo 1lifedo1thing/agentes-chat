@@ -13910,13 +13910,16 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   min-width: 0;
 }
 /* Its padding is the room its cards' ring and shadow keep inside the scroller, and a card snaps to that room, not to
-   the scroller's edge, where the ring would be cut. */
+   the scroller's edge, where the ring would be cut. The margin gives back what the room takes past the 2 the cards
+   stood in, so nothing moves, and the fades below start that much further in. */
 .ac-carousel__track {
+  --carousel-room: calc(var(--ring-room) - 2px);
   display: flex;
   gap: 6px;
   min-width: 0;
-  padding: 2px;
-  scroll-padding-inline: 2px;
+  margin: calc(-1 * var(--carousel-room));
+  padding: var(--ring-room);
+  scroll-padding-inline: var(--ring-room);
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -13930,13 +13933,23 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   scroll-snap-align: start;
 }
 .ac-carousel[data-more="end"] .ac-carousel__track {
-  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 56px - var(--carousel-room)),
+    transparent calc(100% - var(--carousel-room))
+  );
 }
 .ac-carousel[data-more="start"] .ac-carousel__track {
-  mask-image: linear-gradient(to right, transparent, #000 56px);
+  mask-image: linear-gradient(to right, transparent var(--carousel-room), #000 calc(56px + var(--carousel-room)));
 }
 .ac-carousel[data-more="both"] .ac-carousel__track {
-  mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--carousel-room),
+    #000 calc(56px + var(--carousel-room)),
+    #000 calc(100% - 56px - var(--carousel-room)),
+    transparent calc(100% - var(--carousel-room))
+  );
 }
 .ac-carousel__arrow {
   position: absolute;
