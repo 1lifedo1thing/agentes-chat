@@ -20673,9 +20673,9 @@ export const en = {
     filters: "Show",
     filter: {
       all: "All",
-      problems: "Refused and failed",
+      problems: "Problems",
       waiting: "Waiting",
-      people: "Changes by people",
+      people: "By people",
     },
     agent: "Agent",
     anyAgent: "All agents",
