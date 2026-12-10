@@ -4681,6 +4681,13 @@ html:not([data-pointer]) .ac-details__name:focus-visible {
 .ac-details__body > * {
   flex: none;
 }
+/* Nothing in it (the head says it all): no body, and the head keeps the dialog's inset under it. */
+.ac-details__body:empty {
+  display: none;
+}
+.ac-details__head:has(+ .ac-details__body:empty) {
+  padding-bottom: var(--details-pad);
+}
 .ac-details__section {
   display: flex;
   flex-direction: column;
@@ -4701,11 +4708,13 @@ html:not([data-pointer]) .ac-details__name:focus-visible {
   text-transform: uppercase;
   color: var(--ink-muted);
 }
+/* As tall as the title's line, its buttons centred on it: a section with an action starts and ends as one without. */
 .ac-details__section-actions {
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: 4px;
+  height: 20px;
   text-transform: none;
   letter-spacing: 0;
 }
