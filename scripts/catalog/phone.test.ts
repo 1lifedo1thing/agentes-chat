@@ -75,7 +75,7 @@ describe("the list of shots", () => {
           .replace(/\.tsx$/, "")
           .split("/")
           .filter((part) => !/^\(.*\)$/.test(part) && part !== "index")
-          .map((part) => (/^\[.+\]$/.test(part) ? "[^/]+" : part.replace(/[.+]/g, "\\$&")))
+          .map((part) => (/^\[.+\]$/.test(part) ? "[^/]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
           .join("/")}$`,
       );
     // `+not-found` answers any path that is no other route.

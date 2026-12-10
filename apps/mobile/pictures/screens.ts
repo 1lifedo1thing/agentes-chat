@@ -555,9 +555,10 @@ const LIVE_FILES: Shot[] = [
   L("Files", "Live spreadsheet", "Budget", main("spreadsheet/[id].tsx"), `/spreadsheet/${LIVE.spreadsheet}`),
   L("Files", "Live slides", "New presentation", main("slides/[id].tsx"), `/slides/${LIVE.slides}`),
   L("Files", "Slide layout", "First slide", main("slide-layout/[id].tsx"), `/slide-layout/${LIVE.slides}`),
-  L("Files", "Presenting", "First slide", main("slides-show/[id].tsx"), `/slides-show/${LIVE.slides}`),
   L("Files", "Live canvas", "Blank", main("canvas/[id].tsx"), `/canvas/${LIVE.canvas}`),
   L("Files", "Who is here", "Only you", main("here/[id].tsx"), `/here/${LIVE.document}`),
+  // Presenting turns the phone sideways, and a screen opened after it would stay so: last.
+  L("Files", "Presenting", "First slide", main("slides-show/[id].tsx"), `/slides-show/${LIVE.slides}`),
 ];
 
 const R = inWorld("failing");
