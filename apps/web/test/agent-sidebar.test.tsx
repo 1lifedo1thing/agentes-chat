@@ -293,7 +293,7 @@ describe("what the viewer sees", () => {
       {
         agentId: ADA_ID,
         presence: "online",
-        status: { by: "person", text, kind: null, subject: null, emoji: "🌴", until: null },
+        status: { by: "self", text, kind: null, subject: null, emoji: "🌴", until: null },
         activeAt: null,
       },
     ];
