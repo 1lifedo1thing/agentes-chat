@@ -50,9 +50,11 @@
   display: grid;
   border-radius: inherit;
 }
+/* The column's width, so a long line under the name ends in "…" at its edge. */
 .dm-side__ident {
   display: flex;
   flex-direction: column;
+  align-self: stretch;
   min-width: 0;
 }
 .dm-side__name {

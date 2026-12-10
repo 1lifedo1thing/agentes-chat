@@ -285,6 +285,24 @@ describe("what the viewer sees", () => {
     expect(head.querySelector(".dm-side__ident")?.getAttribute("title")).toBe("Esperando o plano");
   });
 
+  test("a long line of its own stays on its line at the column's edge, whole on hover (CI's geometry measures it)", async () => {
+    widthIs(DM_SIDE_WIDE_QUERY);
+    const text = "De férias até segunda, me chamem só para algo urgente sobre o deploy de produção da semana";
+    const state = seedState();
+    state.agentStatuses = [
+      {
+        agentId: ADA_ID,
+        presence: "online",
+        status: { by: "person", text, kind: null, subject: null, emoji: "🌴", until: null },
+        activeAt: null,
+      },
+    ];
+    await openDm({ state });
+    const head = (side() as HTMLElement).querySelector(".dm-side__head") as HTMLElement;
+    expect(head.querySelector(".dm-side__role .status-line__text")?.textContent).toBe(text);
+    expect(head.querySelector(".dm-side__ident")?.getAttribute("title")).toBe(text);
+  });
+
   test("whoever may watch: the picture, Assistir and Assumir o controle as its frame's edge, nothing said at rest", async () => {
     widthIs(DM_SIDE_WIDE_QUERY);
     const { calls } = await openDm();
