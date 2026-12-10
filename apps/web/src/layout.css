@@ -8850,6 +8850,10 @@ a.machine-row__name:hover {
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
 }
+/* The one caution before the buttons, its last word never alone on a line. */
+.connect-page__note {
+  text-wrap: pretty;
+}
 .connect-page__actions {
   display: flex;
   flex-wrap: wrap;

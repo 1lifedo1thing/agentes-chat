@@ -24,6 +24,13 @@ const BOTH = { socialProviders: { google: true, github: true } };
 export const SignIn: StoryObj = screen("/login", { state: out(HAS_PASSWORD, BOTH), desktop: {} });
 SignIn.name = "Sign in on a Mac";
 
+/** Windows draws its own title bar above the page: the logo and the language sit where they do in a browser. */
+export const SignInWindows: StoryObj = screen("/login", {
+  state: out(HAS_PASSWORD, BOTH),
+  desktop: { platform: "windows" },
+});
+SignInWindows.name = "Sign in on Windows";
+
 /**
  * The server the app runs on this Mac, its owner signed out by hand: Continue on this Mac signs them in with the app,
  * and no provider is offered.

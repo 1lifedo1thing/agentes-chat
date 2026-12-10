@@ -161,6 +161,16 @@ export const ServerUnavailable: StoryObj = screen(path, {
 /** The server refused an app it does not know before there was a request: shown signed out. */
 export const UnknownApp: StoryObj = screen("/autorizar?erro=app_desconhecido", { state: out() });
 
+/** How to clear the old registration in Claude Code and Cursor, behind the line's ⓘ. */
+export const UnknownAppHow: StoryObj = screen("/autorizar?erro=app_desconhecido", {
+  state: out(),
+  play: async () => {
+    await userEvent.click(await page().findByRole("button", { name: "About We don't recognize this app" }));
+    await expect(await page().findByRole("tooltip")).toBeVisible();
+  },
+});
+UnknownAppHow.name = "Unknown app, how to clear it";
+
 /** Too many tries from this browser, shown signed out. */
 export const TooManyTries: StoryObj = screen("/autorizar?erro=muitas_tentativas", { state: out() });
 

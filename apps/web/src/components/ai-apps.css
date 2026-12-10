@@ -229,11 +229,13 @@ html:not([data-pointer]) .apps-client:focus-visible {
 .consent__list--never > li > .ac-icon {
   color: var(--faint);
 }
-/* The one quiet note before the buttons: when to go on, and where the browser goes back. */
+/* The one quiet note before the buttons: when to go on, and where the browser goes back. `pretty`: a program's name
+   never leaves its last word alone on a line ("Claude / Code."). */
 .consent__note {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  text-wrap: pretty;
 }
 .consent__returns {
   overflow-wrap: anywhere;

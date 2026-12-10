@@ -320,7 +320,7 @@ export function ConnectPage({ code }: { code: string }) {
           )}
           {error && <Alert>{error}</Alert>}
           {/* Pairing can be phished from afar: one quiet line before the buttons, as the consent page's. */}
-          <p className="small muted">{t("connect.warning")}</p>
+          <p className="connect-page__note small muted">{t("connect.warning")}</p>
           <div className="connect-page__actions">
             <Button
               type="button"
