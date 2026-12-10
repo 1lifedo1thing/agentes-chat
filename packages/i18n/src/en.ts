@@ -730,6 +730,17 @@ export const en = {
       noPassword: "This account signs in from the agentes.chat app.",
       noPasswordLead:
         "On the computer that runs this server, open the app and choose Add a password in Settings\u00a0›\u00a0Your account.",
+      /** An account with no password (made from an outside chat or by a provider), on a server that sends email. */
+      noPasswordEmail: "This account has no password yet.",
+      noPasswordEmailLead: "I'll email you a code to sign in.",
+      sendCode: "Send a code",
+      /** Under a provider's buttons, on a server that sends email: the code instead. */
+      codeInstead: "Email me a code instead",
+      emailCode: "Type the code I emailed you.",
+      emailCodeLead: "It has 6 digits and works for 10 minutes. Not there in a minute? Check spam.",
+      emailCodeLabel: "Code from the email",
+      resendCode: "Send another code",
+      codeResent: "Sent another. Check your email again.",
       backToSignIn: "Back to sign in",
       /** Under the sign-in opened by "Add account": back to the account still signed in. */
       backToAccount: "Back to {{name}}",
@@ -3002,9 +3013,9 @@ export const en = {
       gone: {
         title: "This link ran out",
       },
-      /** A link of a kind that opens once, opened before. */
-      opened: {
-        title: "This link was already opened",
+      /** A page of this link already did what it is for: a key saved, an account connected, a request decided. */
+      done: {
+        title: "This was already done here",
       },
       /** The page was open and its time ended, or its person lost what it shows. */
       closed: {
@@ -3081,17 +3092,6 @@ export const en = {
         lead: "Sign in with your AI plan, or add an API key.",
         /** {{agents}} names the agents that think with it. */
         forAgents: "{{agents}} will think with it. Sign in with your AI plan, or add an API key.",
-        /** The switch between a plan's sign-in and a key. */
-        way: "How to connect",
-        plan: "My AI plan",
-        claudeOpen: "Open Claude's sign-in",
-        codeEmpty: "Paste the code first.",
-        chatgptOpen: "Open ChatGPT's page",
-        waiting: "Waiting for the sign-in to finish",
-        failed: "The sign-in didn't finish. Try again.",
-        provider: "Whose key",
-        keyEmpty: "Paste the key first.",
-        keyNote: "It is checked with its provider, then kept locked. It never goes through the chat.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
@@ -10569,6 +10569,15 @@ export const en = {
       hidden: "Only who can change the routine sees its address.",
       /** On the routine's page, for everyone: a call's text comes from outside, so its run acts for nobody. */
       nobody: "Runs started by a call work without the creator's mail, Vault and memory.",
+      /** Instead of `nobody`, when the address is marked as called by the workspace's own systems. */
+      trusted:
+        "Calls come from your workspace's own systems: runs they start work with the creator's mail, Vault and memory.",
+      /** A switch on the address's settings: the workspace's own systems call it (an alert, a deploy). */
+      trustedSwitch: "Comes from one of our systems",
+      trustedSwitchHelp:
+        "Turn it on only if what calls this address is your team's own system, like an alert or a deploy. Then the routine runs commands on the computer as it does on its other runs. Leave it off if the text may come from customers or from outside.",
+      /** Why the switch is off for everyone but the routine's creator. */
+      trustedCreatorOnly: "Only the routine's creator can turn it on.",
       methods: "Accepted methods",
       methodsHelp:
         "The address answers only the methods checked. With GET, the URL's query parameters are the call's data.",
@@ -18762,6 +18771,8 @@ export const en = {
       tooMany: "This agent already has 20 active routines. Pause or delete one first.",
       creatorCannotPost: "Whoever creates the routine must be in the conversation and able to post there.",
       actTakeOver: "Take the routine over before changing its instructions or agent.",
+      trustCreatorOnly:
+        'Only the routine\'s creator can turn on "Comes from one of our systems". Ask them, or take the routine over first.',
       takeOverNoAccess: "Join the routine's conversation before taking it over.",
       agentNotInChannel: "Add the agent to the conversation first.",
       githubRepoInvalid: "Write each repository as owner/name ({{repo}} isn't one).",
@@ -19082,6 +19093,8 @@ export const en = {
       viaHint: "Websites see that computer’s location. Its owner can turn it off on its page.",
       /** Its agents use only a person's computer's internet, and that computer is offline (ADR 0237). */
       offline: "Agents have no internet: {{name}} is offline",
+      /** The same, while that computer is online but its lent connections fail (it passes nothing on). */
+      stalled: "Agents have no internet: {{name}} isn't passing its connection on",
     },
     /**
      * What we do to the workspace's own computer (ADR 0257), said instead of "offline": a move, a restart, an update,
@@ -22546,6 +22559,9 @@ export const en = {
       /** Its agents use only a person's computer's internet, and that computer is offline (ADR 0237). */
       brain_unavailable_lent_offline:
         "I have no internet right now: {{computer}} is offline, and this workspace's agents use only its internet. I'll answer when it's back, or once “Use only this computer's internet” is off on its page.",
+      /** The same, while that computer is online but its lent connections fail (ADR 0237). */
+      brain_unavailable_lent_stalled:
+        "I have no internet right now: {{computer}} is online but isn't passing its connection on, and this workspace's agents use only its internet. I'll answer once it does again, or once “Use only this computer's internet” is off on its page.",
       provider_unavailable: "My AI provider isn't answering right now. I'll answer as soon as it's back.",
       provider_wait_rate_limit:
         "{{provider}} is limiting requests on this key right now. I'll answer as soon as it lets me.",

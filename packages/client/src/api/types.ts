@@ -5196,6 +5196,8 @@ export interface RoutineWebhookTrigger {
   methods: RoutineHookMethod[];
   /** "Group calls by": a dot path into each call's data; the same value runs in order, others side by side. */
   groupBy: string | null;
+  /** The workspace's own systems call it: its runs act as any routine's, not for nobody as a webhook's do. */
+  trusted: boolean;
 }
 
 export const ROUTINE_HOOK_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
@@ -5223,6 +5225,7 @@ export interface RoutineHook {
   signed: boolean;
   methods: RoutineHookMethod[];
   groupBy: string | null;
+  trusted: boolean;
   calls: RoutineHookCall[];
 }
 
@@ -5460,7 +5463,7 @@ export interface RoutineInput {
     | { type: "event"; event: RoutineEvent; github?: GitHubRoutineFilter }
     | { type: "once"; at: string; timezone?: string }
     | Omit<RoutineEmailTrigger, "status">
-    | { type: "webhook"; methods?: RoutineHookMethod[]; groupBy?: string | null }
+    | { type: "webhook"; methods?: RoutineHookMethod[]; groupBy?: string | null; trusted?: boolean }
     | Omit<RoutineConnectorTrigger, "status" | "lastError">;
   /** Ignored: every routine acts (ADR 0109). */
   access?: RoutineAccess;
@@ -6039,9 +6042,10 @@ export interface Machine {
   egressVia?: { machineId: string; name: string; userName: string | null } | null;
   /**
    * ADR 0237 amendment 2026-11-27 c, the workspace's own computer: its agents use only this person's computer's
-   * internet, and it is offline, so they have none now. Null or absent: they have internet.
+   * internet, and it is offline, or online passing nothing on (`stalled`), so they have none now. Null or absent: they
+   * have internet.
    */
-  egressOffline?: { machineId: string; name: string; userName: string | null } | null;
+  egressOffline?: { machineId: string; name: string; userName: string | null; stalled?: boolean } | null;
   /**
    * The workspace's own computer, online, has its agents waiting for their way out: none of the proxies its network
    * requires works now, so their connections are refused for a while. Absent from an older server: they don't wait.
