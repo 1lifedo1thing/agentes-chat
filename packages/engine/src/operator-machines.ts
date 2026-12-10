@@ -1,7 +1,8 @@
-import { and, asc, type Database, desc, eq, inArray, isNull, type SQL, schema, sql } from "@agenteschat/db";
+import { EGRESS_SHARE_PROTOCOL } from "@agenteschat/adapters";
+import { and, asc, type Database, desc, eq, gte, inArray, isNull, type SQL, schema, sql } from "@agenteschat/db";
 import { provisioningStatus } from "./machine-provisioning";
 import { machineActivity } from "./machine-wake";
-import { inStandby, machineOnline } from "./machines";
+import { inStandby, machineOnline, machinePause } from "./machines";
 import { operatorAccountColumns } from "./operator-lookups";
 import { codeOf } from "./operator-paging";
 
@@ -116,3 +117,78 @@ export async function operatorMachines(db: Database, orgId: string) {
 /** One computer, as `operatorMachines` lists it; a removed one too, since runs outlive it. Null: none with that id. */
 export const operatorMachine = async (db: Database, machineId: string) =>
   (await machinesWhere(db, eq(machines.id, machineId)))[0] ?? null;
+
+/** How far back `machineNetworkFailures` may look. */
+export const NETWORK_FAILURES_MINUTES_MAX = 24 * 60;
+
+const atOrNull = (v: Date | string | null) => (v === null ? null : new Date(v));
+
+/**
+ * The workspaces' own computers whose agents can't get out now, by their AI sign-ins' turns: one's latest turn failed
+ * for want of a network (`network`: the CLI's DNS or connection errors, which the run reads as the provider's outage)
+ * since `since`, later than any turn on any of the computer's sign-ins succeeded. `lastSuccessAt`: that last success,
+ * null for none. `lentOnly`: the workspace uses only the internet of the people's computers listed (ADR 0237,
+ * amendment 2026-11-27 c), each online or not and paused or not, so its agents' way out is theirs, which no restart of
+ * the workspace's own computer changes; `lending` whether one of them lends now. Null where it doesn't.
+ */
+export async function machineNetworkFailures(db: Database, since: Date, now = new Date()) {
+  const lastNetworkFailure = sql<
+    Date | string | null
+  >`max(${machineAccounts.lastFailureAt}) filter (where ${machineAccounts.lastFailureCause} = 'network')`;
+  const lastSuccess = sql<Date | string | null>`max(${machineAccounts.lastSuccessAt})`;
+  const failing = await db
+    .select({
+      machineId: machineAccounts.machineId,
+      orgId: machineAccounts.orgId,
+      lastNetworkFailureAt: lastNetworkFailure,
+      lastSuccessAt: lastSuccess,
+    })
+    .from(machineAccounts)
+    .innerJoin(
+      machines,
+      and(
+        eq(machines.orgId, machineAccounts.orgId),
+        eq(machines.id, machineAccounts.machineId),
+        eq(machines.kind, "managed"),
+        isNull(machines.deletedAt),
+      ),
+    )
+    .groupBy(machineAccounts.orgId, machineAccounts.machineId)
+    .having(
+      sql`${lastNetworkFailure} >= ${since} and (${lastSuccess} is null or ${lastSuccess} < ${lastNetworkFailure})`,
+    );
+  if (failing.length === 0) return [];
+  const lenders = await db
+    .select({
+      id: machines.id,
+      orgId: machines.orgId,
+      online: machines.online,
+      lastSeenAt: machines.lastSeenAt,
+      deletedAt: machines.deletedAt,
+      paused: machines.paused,
+      pausedUntil: machines.pausedUntil,
+    })
+    .from(machines)
+    .where(
+      and(
+        inArray(machines.orgId, [...new Set(failing.map((m) => m.orgId))]),
+        eq(machines.kind, "connected"),
+        eq(machines.egressShare, true),
+        eq(machines.egressOnly, true),
+        gte(machines.protocol, EGRESS_SHARE_PROTOCOL),
+        isNull(machines.deletedAt),
+      ),
+    );
+  return failing.map((m) => {
+    const own = lenders
+      .filter((l) => l.orgId === m.orgId)
+      .map((l) => ({ machineId: l.id, online: machineOnline(l, now), paused: machinePause(l, now) !== null }));
+    return {
+      machineId: m.machineId,
+      orgId: m.orgId,
+      lastNetworkFailureAt: atOrNull(m.lastNetworkFailureAt) as Date,
+      lastSuccessAt: atOrNull(m.lastSuccessAt),
+      lentOnly: own.length > 0 ? { lending: own.some((l) => l.online && !l.paused), lenders: own } : null,
+    };
+  });
+}

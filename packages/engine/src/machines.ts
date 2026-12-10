@@ -787,7 +787,7 @@ export async function usesOnlyLent(db: Executor, orgId: string): Promise<boolean
 /** The computers `orgId` is lent "only" (`usesOnlyLent`), the newest pick first. */
 const onlyLenders = (db: Executor, orgId: string) =>
   db
-    .select({ id: machines.id, name: machines.name })
+    .select({ id: machines.id, name: machines.name, paused: machines.paused, pausedUntil: machines.pausedUntil })
     .from(machines)
     .where(
       and(
@@ -802,8 +802,9 @@ const onlyLenders = (db: Executor, orgId: string) =>
     .orderBy(desc(sql`coalesce(${machines.egressShareAt}, ${machines.createdAt})`));
 
 /**
- * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such is online: they have no
- * internet now. Null otherwise.
+ * The computer `orgId`'s agents use only the internet of (`usesOnlyLent`), while none such is online and unpaused: they
+ * have no internet now. A paused one lends nothing (the server passes it over), as the apps say (`machineViews`).
+ * Null otherwise.
  */
 export async function lentOnlyOffline(
   deps: { db: Executor; machines?: { status(machineId: string): Promise<{ online: boolean } | null> } },
@@ -813,7 +814,9 @@ export async function lentOnlyOffline(
   const [first] = rows;
   if (!first || !deps.machines) return null;
   const online = await Promise.all(rows.map((r) => deps.machines?.status(r.id).catch(() => null)));
-  return online.some((m) => m?.online) ? null : { machineId: first.id, name: first.name };
+  return online.some((m, i) => m?.online && !machinePause(rows[i] as (typeof rows)[number]))
+    ? null
+    : { machineId: first.id, name: first.name };
 }
 
 /** What an agent reads when nothing reaches the internet because the computer it is lent "only" is offline. */

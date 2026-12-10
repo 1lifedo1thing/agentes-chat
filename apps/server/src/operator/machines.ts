@@ -2,6 +2,8 @@ import { schema } from "@agenteschat/db";
 import {
   issueManagedMachine,
   listMachineRequests,
+  machineNetworkFailures,
+  NETWORK_FAILURES_MINUTES_MAX,
   OPERATOR_MACHINE_ACCOUNTS,
   operatorMachine,
   operatorMachines,
@@ -183,6 +185,21 @@ const machineJson = (m: NonNullable<Awaited<ReturnType<typeof operatorMachine>>>
     lastFailureAt: iso(a.lastFailureAt),
   })),
 });
+
+const NetworkFailure = z
+  .object({
+    machineId: z.string(),
+    orgId: z.string(),
+    lastNetworkFailureAt: z.string(),
+    lastSuccessAt: z.string().nullable(),
+    lentOnly: z
+      .object({
+        lending: z.boolean(),
+        lenders: z.array(z.object({ machineId: z.string(), online: z.boolean(), paused: z.boolean() })),
+      })
+      .nullable(),
+  })
+  .openapi("OperatorMachineNetworkFailure");
 
 const MachineParams = OrgParams.extend({ machineId: z.uuid().openapi({ param: { name: "machineId", in: "path" } }) });
 
@@ -407,6 +424,35 @@ export function registerOperatorMachines(api: OpenAPIHono, { db, config, pubsub,
         return apiError(c, 404, "not_found", "This workspace has no managed computer with this id");
       }
       return c.body(null, 204);
+    },
+  );
+
+  api.openapi(
+    createRoute({
+      method: "get",
+      path: "/machine-network",
+      tags,
+      summary: "Workspaces' own computers whose agents can't get out now",
+      description:
+        "Each workspace's own computer whose newest failed turn on an AI sign-in failed for want of a network (DNS or connection errors: what a run reads as the provider's outage) within `minutes`, later than any turn on its sign-ins succeeded. `lentOnly`: its workspace uses only the internet of the people's computers listed, so a restart of its own computer changes nothing; null where it doesn't.",
+      request: {
+        query: z.object({ minutes: z.coerce.number().int().min(1).max(NETWORK_FAILURES_MINUTES_MAX).default(30) }),
+      },
+      responses: { 200: json(z.object({ machines: z.array(NetworkFailure) })), 400: errors[400], 401: errors[401] },
+    }),
+    async (c) => {
+      const since = new Date(Date.now() - c.req.valid("query").minutes * 60_000);
+      const rows = await machineNetworkFailures(db, since);
+      return c.json(
+        {
+          machines: rows.map((m) => ({
+            ...m,
+            lastNetworkFailureAt: m.lastNetworkFailureAt.toISOString(),
+            lastSuccessAt: iso(m.lastSuccessAt),
+          })),
+        },
+        200,
+      );
     },
   );
 

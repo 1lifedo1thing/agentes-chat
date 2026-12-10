@@ -1333,6 +1333,51 @@
         },
         "required": ["moving"]
       },
+      "OperatorMachineNetworkFailure": {
+        "type": "object",
+        "properties": {
+          "machineId": {
+            "type": "string"
+          },
+          "orgId": {
+            "type": "string"
+          },
+          "lastNetworkFailureAt": {
+            "type": "string"
+          },
+          "lastSuccessAt": {
+            "type": ["string", "null"]
+          },
+          "lentOnly": {
+            "type": ["object", "null"],
+            "properties": {
+              "lending": {
+                "type": "boolean"
+              },
+              "lenders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "machineId": {
+                      "type": "string"
+                    },
+                    "online": {
+                      "type": "boolean"
+                    },
+                    "paused": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["machineId", "online", "paused"]
+                }
+              }
+            },
+            "required": ["lending", "lenders"]
+          }
+        },
+        "required": ["machineId", "orgId", "lastNetworkFailureAt", "lastSuccessAt", "lentOnly"]
+      },
       "OperatorSignup": {
         "type": "object",
         "properties": {
@@ -11653,6 +11698,67 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/machine-network": {
+      "get": {
+        "tags": ["Operator"],
+        "summary": "Workspaces' own computers whose agents can't get out now",
+        "description": "Each workspace's own computer whose newest failed turn on an AI sign-in failed for want of a network (DNS or connection errors: what a run reads as the provider's outage) within `minutes`, later than any turn on its sign-ins succeeded. `lentOnly`: its workspace uses only the internet of the people's computers listed, so a restart of its own computer changes nothing; null where it doesn't.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440,
+              "default": 30
+            },
+            "required": false,
+            "name": "minutes",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "machines": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OperatorMachineNetworkFailure"
+                      }
+                    }
+                  },
+                  "required": ["machines"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong token",
             "content": {
               "application/json": {
                 "schema": {
