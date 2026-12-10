@@ -1,5 +1,6 @@
 import {
   useChannels,
+  useDms,
   useDuplicateChannel,
   useMarkChannelRead,
   useMarkChannelUnread,
@@ -7,7 +8,6 @@ import {
 } from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { managesChannel } from "@agenteschat/client/lib/permissions";
-import { othersWroteLast } from "@agenteschat/client/lib/unread";
 import { modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,9 +22,10 @@ import { useDirectory, useMeId, useOrgId } from "../shared/hooks";
 import { SheetTitle } from "../shared/PromptForm";
 import { ActionList, ChannelTile } from "../shared/parts";
 import { useSheet } from "../shared/SheetHost";
-import { sectorHref } from "./logic";
+import { readAction, sectorHref } from "./logic";
 
 const NO_CHANNELS: never[] = [];
+const NO_DMS: never[] = [];
 
 /**
  * Android's swipe on a row does only its side's first action (the pin), so a channel's "Mute" or "Unmute" is in its long
@@ -62,6 +63,8 @@ export function useRowMenus() {
   const channels = useChannels(orgId).data ?? NO_CHANNELS;
   // Every row asks for its channel: by id, made once per list.
   const channelsById = useMemo(() => new Map(channels.map((c) => [c.id, c])), [channels]);
+  const dms = useDms(orgId).data ?? NO_DMS;
+  const dmsById = useMemo(() => new Map(dms.map((d) => [d.channelId, d])), [dms]);
   const dir = useDirectory();
   const pins = usePins();
   const { org } = useOrg();
@@ -88,9 +91,10 @@ export function useRowMenus() {
     if (!pin) return [];
     const pinned = pins.isPinned(pin.kind, pin.id);
     const muted = r.kind === "channel" && r.muted === true;
-    const last = r.last && { authorType: r.last.author?.type ?? "", authorId: r.last.author?.id ?? null };
+    const last = r.kind === "dm" ? dmsById.get(r.channelId)?.lastMessage : channel?.lastMessage;
+    const marks = readAction(r.unread, last, meId, muted);
     const read: RowAction[] =
-      r.unread > 0
+      marks === "read"
         ? [
             {
               key: "read",
@@ -100,7 +104,7 @@ export function useRowMenus() {
               run: () => markRead(r.channelId),
             },
           ]
-        : !muted && meId && othersWroteLast(last, meId)
+        : marks === "unread"
           ? [
               {
                 key: "read",
