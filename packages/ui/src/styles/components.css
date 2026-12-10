@@ -5749,15 +5749,18 @@ html:not([data-pointer]) .ac-switch:focus-visible {
 .ac-skeleton-conversation {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
   padding: var(--space-4) var(--space-6);
 }
 .ac-skeleton-msg {
   display: flex;
   gap: var(--space-3);
 }
-.ac-skeleton-msg--grouped {
-  margin-top: calc(var(--space-2) * -1);
+/* The messages space themselves, in a conversation or any group: a follow-up sits closer, as in the chat. */
+.ac-skeleton-msg + .ac-skeleton-msg {
+  margin-top: var(--space-4);
+}
+.ac-skeleton-msg + .ac-skeleton-msg--grouped {
+  margin-top: var(--space-2);
 }
 .ac-skeleton-msg__gutter {
   flex: none;
