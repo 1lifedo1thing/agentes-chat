@@ -23,6 +23,7 @@ import { fileSaver } from "@/components/artifacts/fileSaver";
 import { CARD_MARK } from "@/lib/import-marks";
 import { setNavigateAway } from "@/lib/navigate";
 import { teamPhoto } from "@/pages/onboarding/team-photo";
+import { toasts } from "./catalog";
 import {
   ATLAS_ID,
   createFakeApi,
@@ -1055,7 +1056,7 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     expect(continueOff()).toBe(false);
   });
 
-  test("back from an app's sign-in: its confirmation makes the routine for this agent, its first run left for later", async () => {
+  test("back from an app's sign-in: connecting makes the routine for this agent, its first run left for later", async () => {
     const state = settingUp({ area: "finance" });
     state.connections = [connection("stripe", "acme")];
     const api = createFakeApi(state);
@@ -1068,16 +1069,16 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     await renderApp("/onboarding?connected=stripe&outcome=connected", { api });
     await settle(20);
     expect(heading()).toBe("Caio, do financeiro");
-    // The connect flow reopens on its confirmation, with the routine the app brings, for this agent.
-    const flow = screen().getAllByRole("dialog").at(-1) as HTMLElement;
-    expect(within(flow).getByText("Pagamentos com problema")).toBeTruthy();
-    expect(within(flow).getByRole("combobox", { name: "Quem faz" }).textContent).toContain("Caio");
-    await click(within(flow).getByRole("button", { name: "Pronto" }), 16);
+    // Nothing to answer: the routine the app brings is made for this agent, and one notice says it connected.
+    expect(screen().queryAllByRole("dialog")).toEqual([]);
     const made = (await api.routines.list(ORG_ID)).filter((x) => x.name === "Pagamentos com problema");
     expect(made.map((x) => x.agentId)).toEqual([agentIdOf("finance")]);
-    // Its first run is the first delivery: nothing runs now, and no toast says it started.
+    expect(toasts()).toHaveLength(1);
+    expect(toasts()[0]).toStartWith("stripe conectado.");
+    // Its first run is the first delivery: the notice says it was made, not that it started, and nothing runs now.
+    expect(toasts()[0]).toContain("Rotina criada: Pagamentos com problema");
+    expect(toasts()[0]).not.toContain("começou");
     expect(ran).toEqual([]);
-    expect(document.body.textContent).not.toContain("Rotina criada");
     // The row: the account and when its routine runs, and Connected as plain words.
     const [stripe] = appRows();
     expect(stripe?.name).toBe("Stripe");
@@ -1087,7 +1088,7 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     expect(continueOff()).toBe(false);
   });
 
-  test("an app signed in through its own MCP server (a server row, `custom:<id>`): Connected, and back from it its confirmation", async () => {
+  test("an app signed in through its own MCP server (a server row, `custom:<id>`): Connected, and back from it its notice", async () => {
     const state = settingUp({ area: "finance" });
     const api = createFakeApi(state);
     // Stripe's own server by its address: a server row, the catalog's app by that address.
@@ -1101,9 +1102,9 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     await renderApp(`/onboarding?connected=custom:${made.server.id}&outcome=connected`, { api });
     await settle(20);
     expect(heading()).toBe("Caio, do financeiro");
-    // The connect flow reopens on that server's confirmation; its tools came in working, so it ends on Pronto.
-    const done = screen().getByRole("dialog", { name: "Stripe conectado" });
-    await click(within(done).getByRole("button", { name: "Pronto" }));
+    // That server's notice; its tools came in working, so nothing is left to answer.
+    expect(screen().queryAllByRole("dialog")).toEqual([]);
+    expect(toasts().some((t) => t.startsWith("Stripe conectado."))).toBe(true);
     // Its row says Connected, as for a catalog connection.
     expect(appRows()[0]).toMatchObject({ name: "Stripe", end: "Conectado" });
     expect(continueOff()).toBe(false);
@@ -1235,7 +1236,8 @@ describe("Search apps on the agent step: the app's picker over the catalog", () 
     ) as HTMLElement;
 
   test("Connect on an app there: the picker closes, the app lands on the list and its connect flow opens", async () => {
-    await open(settingUp({ area: "support" }));
+    const state = settingUp({ area: "support" });
+    await open(state);
     expect(heading()).toBe("Iara, do atendimento");
     expect(findMarkApps()).toEqual(["notion", "github", "stripe"]);
     await click(findApps(), 6);
@@ -1243,7 +1245,11 @@ describe("Search apps on the agent step: the app's picker over the catalog", () 
     expect(picker.textContent).toContain("Um app conectado entra na lista na hora.");
     await click(within(pickerRow(picker, "Notion")).getByRole("button", { name: "Conectar" }), 10);
     expect(screen().queryByRole("dialog", { name: "Apps da Iara" })).toBeNull();
-    expect(screen().getByRole("dialog", { name: "Conectar Notion" })).toBeTruthy();
+    // Its connect flow goes straight on: this server answers that it wants a key, so its dialog asks for that alone.
+    expect(calls(state, "customConnectors.connect")[0]?.args[1]).toMatchObject({
+      serverUrl: "https://mcp.notion.com/mcp",
+    });
+    expect(screen().getByRole("dialog", { name: "Notion" })).toBeTruthy();
     expect(appRows().map((a) => a.name)).toEqual(["Gmail", "Notion"]);
     // Listed now: no longer among the marks on Search apps, another app's in its place.
     expect(findMarkApps()).toEqual(["github", "stripe", "linear"]);
@@ -1281,7 +1287,10 @@ describe("Search apps on the agent step: the app's picker over the catalog", () 
     expect(calls(state, "firstAgents.start")).toEqual([]);
     await click(within(pickerRow(picker, "Linear")).getByRole("button", { name: "Conectar" }), 24);
     expect(calls(state, "firstAgents.start").map((c) => (c.args[1] as { name: string }).name)).toEqual(["Léo"]);
-    expect(screen().getByRole("dialog", { name: "Conectar Linear" })).toBeTruthy();
+    expect(calls(state, "customConnectors.connect")[0]?.args[1]).toMatchObject({
+      serverUrl: "https://mcp.linear.app/mcp",
+    });
+    expect(screen().getByRole("dialog", { name: "Linear" })).toBeTruthy();
     expect(heading()).toBe("Léo");
     expect(appRows().map((a) => a.name)).toEqual(["Linear"]);
   });

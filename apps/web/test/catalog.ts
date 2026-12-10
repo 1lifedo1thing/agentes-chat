@@ -68,30 +68,39 @@ export const connectionLine = (name: string) => {
 };
 
 /**
- * Opens a connection's page from its line in Settings › Connectors: who uses it, tools, account and the rest, each
- * with its button. Returns the page.
+ * A service connection's dialog (who uses it, what they can do, its routine, its ⋯), on any of its pages: the newest
+ * when one opened over another (Ajustar on a new account, over the dialog it was added from).
+ */
+export const connectorDialog = () => [...document.querySelectorAll<HTMLElement>(".conn-dialog")].at(-1) ?? null;
+
+/**
+ * Opens a connection from its line in Settings › Connectors. A service's opens its dialog over the list (who uses it,
+ * what they can do, its routine, its ⋯), which is returned; a mailbox's, a database's or this server's GitHub app's
+ * opens its page, returned instead.
  */
 export async function openConnection(name: string) {
   const open = connectionLine(name).querySelector(".store-item__open") as HTMLElement;
   await act(async () => fireEvent.click(open));
   await settle(4);
-  return storeRoot().querySelector(".store-page") as HTMLElement;
+  return connectorDialog() ?? (storeRoot().querySelector(".store-page") as HTMLElement);
 }
 
-/** Back to the list: a service's dialog in the store closes (its ×); "Connectors" over a connection's page goes back. */
+/**
+ * Back to the list: a service's dialog (in the store, or a connection's) closes with its ×; "Connectors" over a
+ * connection's page goes back.
+ */
 export async function backToList() {
-  const box = document.querySelector(".store-dialog") as HTMLElement | null;
+  const box = connectorDialog() ?? (document.querySelector(".store-dialog") as HTMLElement | null);
   const back = box
-    ? within(box).getByRole("button", { name: "Fechar" })
+    ? within(box).getAllByRole("button", { name: "Fechar" }).at(-1)
     : within(storeRoot()).getByRole("button", { name: "Conectores" });
-  await act(async () => fireEvent.click(back));
+  await act(async () => fireEvent.click(back as HTMLElement));
   await settle(4);
 }
 
-/** A connection's ⋯ on its page (Radix opens a menu from the keyboard here): its menu (Rename, another account…). */
-export async function rowMenu(name: string) {
-  await openConnection(name);
-  const button = screen().getByRole("button", { name: `Mais ações de ${name}` });
+/** Opens the menu of a ⋯ named `label` from the keyboard, as Radix menus open in a test. */
+export async function openMenu(label: string) {
+  const button = screen().getByRole("button", { name: label });
   button.focus();
   await act(async () => {
     fireEvent.keyDown(button, { key: "Enter" });
@@ -100,3 +109,77 @@ export async function rowMenu(name: string) {
   await settle(2);
   return screen().getByRole("menu");
 }
+
+/** A connection's ⋯ in its dialog: its menu (Reconnect, Rename, another account, Disconnect…). */
+export async function rowMenu(name: string) {
+  await openConnection(name);
+  return openMenu(`Mais ações de ${name}`);
+}
+
+/** The toasts on screen, newest last, by their words (title and detail run together). */
+export const toasts = () => [...document.querySelectorAll(".ac-toast")].map((el) => el.textContent ?? "");
+
+/** Presses an action ("Ajustar", "Desfazer") on the newest toast that has it. */
+export async function toastAction(label: string) {
+  const button = [...document.querySelectorAll<HTMLElement>(".ac-toast .ac-toast__acts button")]
+    .reverse()
+    .find((b) => b.textContent === label);
+  if (!button) throw new Error(`no toast with ${label}`);
+  await act(async () => fireEvent.click(button));
+  await settle(6);
+}
+
+/** Opens a row of a connection's dialog by its title ("Quem usa", "O que podem fazer"): the page it leads to. */
+export async function openRow(title: string) {
+  const dialog = connectorDialog();
+  const row = [...(dialog?.querySelectorAll<HTMLElement>("button.ac-setrow") ?? [])].find(
+    (b) => b.querySelector(".ac-setrow__title")?.textContent === title,
+  );
+  if (!row) throw new Error(`no row ${title} in the connection's dialog`);
+  await act(async () => fireEvent.click(row));
+  await settle(6);
+  return connectorDialog() as HTMLElement;
+}
+
+/** Back from a page of a connection's dialog to its rows. */
+export async function backToRows() {
+  await act(async () =>
+    fireEvent.click(within(connectorDialog() as HTMLElement).getByRole("button", { name: "Voltar" })),
+  );
+  await settle(4);
+}
+
+/** The groups the tools page shows, in order: each level's words, how many, and its tools by name. */
+export const shownToolGroups = () =>
+  [...(connectorDialog()?.querySelectorAll(".conn-tools__group") ?? [])].map((group) => {
+    const head = group.querySelector(".conn-tools__head") as HTMLElement;
+    const count = head.querySelector(".conn-tools__n")?.textContent ?? "";
+    return {
+      level: (head.textContent ?? "").slice(0, -count.length || undefined),
+      count: Number(count),
+      tools: [...group.querySelectorAll(".conn-tool__name")].map((n) => n.textContent),
+    };
+  });
+
+/** A tool's menu on the tools page (its name pressed, as a keyboard opens it): its uses, one checked. */
+export async function toolMenu(tool: string) {
+  const button = connectorDialog()?.querySelector<HTMLElement>(`button[data-tool="${tool}"]`);
+  if (!button) throw new Error(`no menu for ${tool}`);
+  button.focus();
+  await act(async () => {
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+  });
+  await settle(2);
+  return screen().getByRole("menu");
+}
+
+/** Picks a tool's use in its menu ("Usa sozinho", "Pede aprovação", "Desligada"): it saves at once. */
+export async function setUse(tool: string, use: string) {
+  const menu = await toolMenu(tool);
+  await act(async () => fireEvent.click(within(menu).getByRole("menuitemradio", { name: use })));
+  await settle(6);
+}
+
+/** "Quem usa": an agent's check by its id, or "Todos os agentes" with `all`. */
+export const whoCheck = (id: string) => document.getElementById(`conn-who-${id}`) as HTMLElement;

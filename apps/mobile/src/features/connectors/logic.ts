@@ -1,9 +1,21 @@
 import type { ConnectorCategory, ConnectorDef, CustomConnectStart, PluginRecipe } from "@agenteschat/client";
 import { hiddenWithoutComposio } from "@agenteschat/client/lib/composio";
-import { CONNECTOR_MARK, type ConnectedItem, OWN_MARK, SERVER_ICON } from "@agenteschat/client/lib/connected";
+import {
+  CONNECTOR_MARK,
+  type ConnectedItem,
+  connectedSummary,
+  isGitHostConnector,
+  OWN_MARK,
+  personalAllowed,
+  SERVER_ICON,
+} from "@agenteschat/client/lib/connected";
+import { namesAndMore } from "@agenteschat/client/lib/connector-use";
 import { heldWhole, joinNames } from "@agenteschat/client/lib/format";
 import { mixHex } from "@agenteschat/ui/agent/engine";
 import type { TFunction } from "i18next";
+
+/** Shared with the web's connect flow. */
+export { connectChoices, MCP_MARK } from "@agenteschat/client/lib/connector-use";
 
 export { type ConnectionTab, connectionTabs } from "@agenteschat/client/lib/connected";
 
@@ -192,6 +204,99 @@ export function connectHow(def: ConnectorDef): ConnectHow {
   const signIn = def.oauthConfigured && def.auth.includes("oauth");
   const key = def.auth.includes("api_key");
   return signIn && key ? "either" : signIn ? "signIn" : "key";
+}
+
+/**
+ * What a connect starts from: a catalog service (`def`), or an account it signs in again (`mode` "reconnect") or
+ * joins (`mode` "add", a server by address); `account`: GitHub's own sign-in rather than the agentes.chat app;
+ * `personal`: asked from Pessoal, so a new one starts as the person's own.
+ */
+export interface ConnectTarget {
+  def: ConnectorDef | null;
+  item?: ConnectedItem | undefined;
+  mode?: "add" | "reconnect" | undefined;
+  account?: boolean | undefined;
+  personal?: boolean | undefined;
+}
+
+/** A server connected by its address (any, or a vendor's official one), not our catalog connector. */
+export const connectsByAddress = ({ def, item }: Pick<ConnectTarget, "def" | "item">) =>
+  Boolean(item?.server) || def === null || def.kind === "remote_mcp";
+
+/** Through Composio (ADR 0107): its page signs in, never a key of ours. */
+export const connectsViaComposio = ({ def, item }: Pick<ConnectTarget, "def" | "item">) =>
+  item ? item.viaComposio : def?.via === "composio";
+
+/**
+ * Whether the connection is the person's own (ADR 0099 addendum): another account or a new sign-in keeps its owner;
+ * a new one is the team's for who manages connectors unless asked from Pessoal, anyone else's their own. A service
+ * only the team connects (`personalAllowed`) is always the team's.
+ */
+export function connectsAsOwn(target: ConnectTarget, admin: boolean): boolean {
+  if (target.mode && target.item) return Boolean(target.item.ownerUserId);
+  if (!personalAllowed(target.def?.id ?? target.item?.def?.id)) return false;
+  return Boolean(target.personal) || !admin;
+}
+
+/**
+ * How a connect goes, asking nothing it can assume (ADR 0016 addendum of 2026-12-10): `app`, the agentes.chat GitHub
+ * app (ADR 0156) where the team's GitHub can install it; `signIn`, straight to the service's own page; `form`, a
+ * screen first, only for what must be typed or said: an address, a key (a service with no sign-in page here, or an
+ * account that signed in with one), or X's consent.
+ */
+export type ConnectWay = "app" | "signIn" | "form";
+
+export function connectWay(target: ConnectTarget, admin: boolean, appInstallable: boolean): ConnectWay {
+  const { def, item, mode } = target;
+  const composio = connectsViaComposio(target);
+  const app = def?.id === "github" && !composio && !mode && !target.account && !connectsAsOwn(target, admin);
+  if (app && appInstallable) return "app";
+  if (!composio && mode && item?.withKey) return "form";
+  if (def?.id === "x") return "form";
+  if (def === null && !item?.server) return "form";
+  if (!connectsByAddress(target) && def && connectHow(def) === "key") return "form";
+  return "signIn";
+}
+
+/**
+ * Who uses a connection, as its row's value: nobody yet, every agent, one or two by name, or how many of the team.
+ * `names`: the agents that have it; `total`: the team's.
+ */
+export function whoUsesValue(t: TFunction, names: readonly string[], total: number): string {
+  if (names.length === 0) return t("connectors.usedByNone");
+  if (names.length === total) return t("connectorUse.everyone");
+  if (names.length <= 2) return joinNames(names, t);
+  return t("connectors.usedBy", { count: names.length, total });
+}
+
+/**
+ * What disconnecting takes away, in one sentence over the agents' faces: who loses it at once, by name (the first few
+ * and how many more), or that no agent has it now.
+ */
+export function losesText(t: TFunction, names: readonly string[]): string {
+  if (names.length === 0) return t("connectors.disconnectTextNone");
+  const said = namesAndMore(names);
+  return said.more > 0
+    ? t("connectorUse.losesMore", { names: said.names.join(", "), count: said.more })
+    : t("connectorUse.loses", { names: joinNames(said.names, t), count: said.names.length });
+}
+
+/**
+ * The line under "<name> conectado": the routine the app brought starting, when it did (ADR 0242); else that its
+ * tools couldn't be read, that a personal one works when its person asks (a git host's in their own name), or who
+ * can use it and how many actions ask.
+ */
+export function connectedDetail(
+  t: TFunction,
+  item: Pick<ConnectedItem, "def" | "server" | "toolsError" | "ownerUserId">,
+  routine: { agent: string; name: string } | null,
+): string {
+  if (routine) return t("connectorUse.routineStarted", routine);
+  if (item.toolsError) return t("connectors.noToolsNow");
+  if (item.ownerUserId) {
+    return t(isGitHostConnector(item.def?.id) ? "connectors.personal.githubDone" : "connectors.personal.done");
+  }
+  return connectedSummary(t, item);
 }
 
 /** i18n key of an id (`cloudflare-bindings` → `cloudflare_bindings`). */

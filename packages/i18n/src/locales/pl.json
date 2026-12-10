@@ -17769,6 +17769,51 @@
       "none": "Serwer nie wysyła instrukcji."
     }
   },
+  "connectorUse": {
+    "tools": "Co mogą robić",
+    "everyone": "Wszyscy agenci",
+    "use": {
+      "auto": "Używa sam",
+      "ask": "Prosi o zgodę",
+      "off": "Wyłączone"
+    },
+    "useOf": "Użycie {{name}}",
+    "group": {
+      "approval": "Proszą o twoją zgodę",
+      "write": "Zmieniają bez pytania",
+      "read": "Tylko sprawdzają",
+      "off": "Wyłączone"
+    },
+    "partly": {
+      "read": "Tylko sprawdza",
+      "custom": "Niektóre narzędzia"
+    },
+    "adjust": "Dostosuj",
+    "opening": "Otwieranie strony {{name}}…",
+    "routineStarted": "{{agent}} już zaczął rutynę {{name}}.",
+    "routineWhen": "{{agent}}, {{when}}",
+    "loses_one": "{{names}} od razu traci dostęp. Po ponownym połączeniu znów go używa.",
+    "loses_few": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "loses_many": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "loses_other": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "losesMore": "{{names}} i jeszcze {{count}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "advanced": "Ustawienia zaawansowane",
+    "advancedHide": "Ukryj ustawienia zaawansowane",
+    "howIn": "Jak się zalogować",
+    "how": {
+      "auto": "Automatycznie",
+      "key": "Klucz API",
+      "own": "Własna aplikacja OAuth"
+    },
+    "byAddress": {
+      "title": "Połącz przez adres",
+      "text": "Jeśli serwer poprosi o logowanie, logujesz się na jego stronie."
+    },
+    "asksKey": "{{host}} prosi o klucz API.",
+    "nameFromServer": "Pochodzi z serwera, gdy zostawisz puste.",
+    "forMe": "Tylko ja",
+    "addAccountOf": "Dodaj kolejne konto {{name}}"
+  },
   "connectFlow": {
     "steps": "Kroki",
     "step": {

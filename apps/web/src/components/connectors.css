@@ -56,3 +56,117 @@
 .store-item__open > .store-item__text > small {
   grid-column: 1 / -1;
 }
+
+/*
+ * A connection's dialog (ConnectorDialog.tsx): its rows under the service's art; a page opened from a row (who uses
+ * it, what they can do) in the dialog's own body, one block under another.
+ */
+.conn-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-4);
+}
+/* "Quem usa": a check per agent, the face and the name beside it; the first row starts with no line over it. */
+.conn-who > .scope-row:first-child {
+  border-top: 0;
+}
+/* "O que podem fazer": the tools by the level they work at, each group's head with its count, the names in two columns. */
+.conn-tools__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.conn-tools__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+.conn-tools__n {
+  color: var(--muted);
+  font-weight: 400;
+}
+.conn-tools__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 640px) {
+  .conn-tools__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* A tool's name opens its menu: the whole cell is the button, its words wrap, the chevron shows on hover. */
+.conn-tool {
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: var(--control-h-sm);
+  text-align: start;
+  font-weight: 400;
+  color: var(--ink);
+}
+.conn-tool__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.conn-tool__more {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--muted);
+  opacity: 0;
+}
+.conn-tool:hover .conn-tool__more,
+.conn-tool:focus-visible .conn-tool__more,
+.conn-tool[data-state="open"] .conn-tool__more {
+  opacity: 1;
+}
+/* A viewer's: the same cell, nothing to open. */
+.conn-tool--still {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h-sm);
+  padding-inline: var(--space-2);
+}
+@media (hover: none) {
+  .conn-tool__more {
+    opacity: 1;
+  }
+}
+/* "Desconectar Linear?": the faces of who loses it on top, the sentence under them across the dialog's width. */
+.conn-lose {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.conn-lose p {
+  margin: 0;
+}
+/* The connect form's advanced settings: grouped by space under what has to be filled in. */
+.cflow-adv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+/* The name and for whom side by side, one under the other on a phone. */
+.cflow-adv__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .cflow-adv__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

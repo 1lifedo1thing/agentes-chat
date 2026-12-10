@@ -139,14 +139,14 @@ describe("lists read again on a pull, and searches make room for the keyboard", 
       });
   });
 
-  test("Ferramentas is pushed under the clear bar over whose tools they are, with no Save to dock", () => {
+  test("what agents can do is a settings page pushed over the connection, each pick saved: no Save to dock", () => {
     const tools = src("features/connectors/ToolsScreen.tsx");
     const screen = tools.slice(
       tools.indexOf("export function ToolsScreen"),
       tools.indexOf("export function InstructionsScreen"),
     );
-    expect(screen).toContain("<PushedHeader");
-    expect(screen).not.toContain("<SettingsPage");
+    expect(screen).toContain("<SettingsPage");
+    expect(screen).not.toContain("bottom=");
     expect(screen).not.toContain("<BottomBar");
     expect(screen).not.toContain("<Button");
   });
