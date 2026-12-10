@@ -38,7 +38,10 @@ export function UsualConnectionButton({ lent }: { lent: NonNullable<Machine["egr
                 t("chat.noInternet.usedUsual"),
                 "success",
                 undefined,
-                t("chat.noInternet.ownerTurnsOn", { owner: lent.userName ?? "", computer: lent.name }),
+                // Whose it is unknown (they left): nobody to name.
+                lent.userName
+                  ? t("chat.noInternet.ownerTurnsOn", { owner: lent.userName, computer: lent.name })
+                  : undefined,
               ),
         onError: fail,
       },

@@ -589,7 +589,8 @@ export function MachineDetailsScreen({ machineId }: { machineId: string }) {
           m.mode === "system" && !managed && m.kind !== "host" ? t("machines.agentUsers") : null,
           managed && m.online && m.egressWaiting ? t("machines.egress.waiting") : null,
           egressOfflineText(t, m),
-          noInternetText(t, m),
+          // Ours reconnecting says the same as the egress wait above: once.
+          managed && m.online && m.egressWaiting ? null : noInternetText(t, m),
           egressViaText(t, m),
           managed && m.networkTransition
             ? t(m.networkTransition.state === "draining" ? "machines.egress.draining" : "machines.egress.restart", {

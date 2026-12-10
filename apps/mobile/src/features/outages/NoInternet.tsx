@@ -43,7 +43,10 @@ export function useUsualConnection(lent: Lent | null | undefined) {
                 }
               : {
                   title: t("chat.noInternet.usedUsual"),
-                  subtitle: t("chat.noInternet.ownerTurnsOn", { owner: lent.userName ?? "", computer: lent.name }),
+                  // Whose it is unknown (they left): nobody to name.
+                  ...(lent.userName
+                    ? { subtitle: t("chat.noInternet.ownerTurnsOn", { owner: lent.userName, computer: lent.name }) }
+                    : {}),
                 },
           ),
         onError: fail,
