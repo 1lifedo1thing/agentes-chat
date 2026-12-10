@@ -852,7 +852,6 @@ export const ptBR = {
     fullTitle: "A {{org}} está com todas as vagas ocupadas agora.",
     fullLead:
       "Seu convite continua valendo. Peça a quem convidou você para abrir uma vaga, e você entra por este mesmo link.",
-    fullFine: "Nenhuma conta foi criada. Você não precisa fazer nada até abrir uma vaga.",
     usedTitle: "Você já está na {{org}}.",
     usedLead: "Este convite já foi usado, em {{date}}. É só abrir.",
     open: "Abrir a {{org}}",

@@ -806,7 +806,6 @@
     "switch": "Inloggen als {{email}}",
     "fullTitle": "{{org}} heeft nu geen plek meer vrij.",
     "fullLead": "Je uitnodiging werkt nog. Vraag wie je heeft uitgenodigd om een plek vrij te maken, en je doet mee via deze zelfde link.",
-    "fullFine": "Er is geen account aangemaakt. Je hoeft niets te doen tot er een plek vrijkomt.",
     "usedTitle": "Je zit al in {{org}}.",
     "usedLead": "Deze uitnodiging is gebruikt op {{date}}. Open hem gewoon.",
     "open": "{{org}} openen",

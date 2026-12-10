@@ -825,7 +825,6 @@
     "switch": "Iniciar sesión como {{email}}",
     "fullTitle": "{{org}} no tiene lugares libres ahora.",
     "fullLead": "Tu invitación sigue funcionando. Pide a quien te invitó que libere un lugar y entras con este mismo enlace.",
-    "fullFine": "No se creó ninguna cuenta. No hay nada que hacer hasta que se libere un lugar.",
     "usedTitle": "Ya estás en {{org}}.",
     "usedLead": "Esta invitación se usó el {{date}}. Solo ábrelo.",
     "open": "Abrir {{org}}",

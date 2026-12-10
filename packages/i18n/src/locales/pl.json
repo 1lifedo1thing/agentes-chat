@@ -844,7 +844,6 @@
     "switch": "Zaloguj się jako {{email}}",
     "fullTitle": "{{org}} nie ma teraz wolnego miejsca.",
     "fullLead": "Twoje zaproszenie nadal działa. Poproś osobę, która cię zaprosiła, o zwolnienie miejsca, a dołączysz przez ten sam link.",
-    "fullFine": "Nie utworzono konta. Nie musisz nic robić, dopóki nie zwolni się miejsce.",
     "usedTitle": "Już jesteś w {{org}}.",
     "usedLead": "To zaproszenie zostało wykorzystane {{date}}. Po prostu otwórz przestrzeń.",
     "open": "Otwórz {{org}}",

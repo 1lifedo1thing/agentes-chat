@@ -780,9 +780,13 @@ describe("Acesso antecipado (o link do convite)", () => {
     );
     // Nothing is wrong with a field nobody typed in.
     expect(screen().getByLabelText("E-mail").getAttribute("aria-invalid")).toBeNull();
+    // Cancelled at the provider by the person: the page as it was, no alert.
+    cleanup();
+    await renderApp("/login?error=access_denied", { api, auth: createFakeAuth().auth });
+    expect(screen().queryByRole("alert")).toBeNull();
+    expect(screen().getByLabelText("E-mail")).toBeTruthy();
     // Better Auth's own codes, by what the person can do; any other one too.
     for (const [code, says] of [
-      ["access_denied", "O login foi cancelado."],
       ["unable_to_link_account", "Este email já tem uma conta aqui. Entre do jeito que você entrou antes."],
       ["email_not_found", "Essa conta não informou um email confirmado. Tente outro jeito de entrar."],
       ["state_mismatch", "Esse login demorou demais ou já foi usado. Tente de novo."],

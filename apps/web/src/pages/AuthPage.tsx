@@ -229,7 +229,8 @@ export function AuthPage({
   const [code, setCode] = useState("");
   const [options, setOptions] = useState<SignInOptions | null>(null);
   const canReset = config.data?.passwordReset === true;
-  const refusal = refused ? signInRefusalText(t, refused, canReset) : null;
+  // Cancelled at the provider (`access_denied`): the person chose it, so the page comes back as it was, with no alert.
+  const refusal = refused && refused !== "access_denied" ? signInRefusalText(t, refused, canReset) : null;
   const [error, setError] = useState<string | null>(refusal);
   const [wrong, setWrong] = useState(false);
   const [pending, setPending] = useState(false);

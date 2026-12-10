@@ -806,7 +806,6 @@
     "switch": "{{email}} olarak giriş yap",
     "fullTitle": "{{org}} çalışma alanında şu anda boş yer yok.",
     "fullLead": "Davetiniz hâlâ geçerli. Sizi davet eden kişiden bir yer açmasını isteyin, aynı bağlantıyla katılırsınız.",
-    "fullFine": "Hesap oluşturulmadı. Bir yer açılana kadar yapmanız gereken bir şey yok.",
     "usedTitle": "Zaten {{org}} çalışma alanındasınız.",
     "usedLead": "Bu davet {{date}} tarihinde kullanıldı. Açmanız yeterli.",
     "open": "{{org}} aç",

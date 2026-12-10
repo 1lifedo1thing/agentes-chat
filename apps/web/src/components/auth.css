@@ -18,10 +18,14 @@
   overflow: hidden;
   pointer-events: none;
 }
+/* The logo and the language share one line: as tall as the select, the mark centred on it, each as far from its side. */
 .auth__logo {
   position: absolute;
-  top: 24px;
-  left: 28px;
+  top: 18px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  height: var(--control-h-sm);
 }
 .auth__lang {
   position: absolute;
@@ -381,6 +385,9 @@ html:not([data-pointer]) .auth__quiet:focus-visible {
   .auth__logo {
     left: 16px;
   }
+  .auth__lang {
+    right: 16px;
+  }
   .auth__title {
     font-size: 19px;
   }
@@ -392,12 +399,15 @@ html:not([data-pointer]) .auth__quiet:focus-visible {
 .auth--host {
   flex-direction: column;
   align-items: center;
-  padding-top: 24px;
+  /* A 28px lockup's first line centred on the language select's. */
+  padding-top: 20px;
 }
 .auth--host .auth__logo {
   position: static;
   align-self: stretch;
-  padding: 0 192px 44px 12px;
+  display: block;
+  height: auto;
+  padding: 0 192px 48px 4px;
 }
 .auth__host-logo {
   display: block;
@@ -447,7 +457,7 @@ html:not([data-pointer]) .auth__quiet:focus-visible {
 }
 @media (max-width: 560px) {
   .auth--host .auth__logo {
-    padding: 0 184px 28px 0;
+    padding: 0 184px 32px 0;
   }
 }
 

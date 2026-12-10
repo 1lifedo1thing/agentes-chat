@@ -8842,7 +8842,7 @@ a.machine-row__name:hover {
 
 /* /conectar: confirm a computer's code (ADR 0036 §5). Calm; the sky only as a faint horizon. */
 .connect-page__code {
-  margin: 4px 0;
+  margin: 0;
   font-family: var(--font-dot);
   font-variation-settings: "ROND" 100;
   font-weight: 600;
@@ -8853,10 +8853,7 @@ a.machine-row__name:hover {
   text-align: center;
 }
 .connect-page__computer {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
+  padding: var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
 }
@@ -8864,7 +8861,7 @@ a.machine-row__name:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 /* Agent page: which computer. */

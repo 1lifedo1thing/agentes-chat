@@ -870,7 +870,6 @@ export const en = {
     fullTitle: "{{org}} has no seat left right now.",
     fullLead:
       "Your invitation still works. Ask whoever invited you to open a seat, and you join through this same link.",
-    fullFine: "No account was made. There's nothing to do until a seat opens.",
     usedTitle: "You're already in {{org}}.",
     usedLead: "This invitation was used on {{date}}. Just open it.",
     open: "Open {{org}}",

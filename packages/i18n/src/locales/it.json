@@ -825,7 +825,6 @@
     "switch": "Accedi come {{email}}",
     "fullTitle": "{{org}} non ha posti liberi al momento.",
     "fullLead": "Il tuo invito funziona ancora. Chiedi a chi ti ha invitato di liberare un posto, ed entri con questo stesso link.",
-    "fullFine": "Non è stato creato nessun account. Non c'è niente da fare finché non si libera un posto.",
     "usedTitle": "Sei già in {{org}}.",
     "usedLead": "Questo invito è stato usato il {{date}}. Aprilo e basta.",
     "open": "Apri {{org}}",

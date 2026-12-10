@@ -1967,9 +1967,6 @@
   "invite.fullLead": {
     "value": "Your invitation still works. Ask whoever invited you to open a seat, and you join through this same link."
   },
-  "invite.fullFine": {
-    "value": "No account was made. There's nothing to do until a seat opens."
-  },
   "invite.usedTitle": {
     "value": "You're already in {{org}}."
   },

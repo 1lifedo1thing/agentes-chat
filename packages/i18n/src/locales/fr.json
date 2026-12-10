@@ -825,7 +825,6 @@
     "switch": "Se connecter en tant que {{email}}",
     "fullTitle": "{{org}} n'a plus de place pour le moment.",
     "fullLead": "Votre invitation reste valable. Demandez à la personne qui vous a invité de libérer une place, et vous rejoignez via ce même lien.",
-    "fullFine": "Aucun compte n'a été créé. Il n'y a rien à faire tant qu'une place ne se libère pas.",
     "usedTitle": "Vous faites déjà partie de {{org}}.",
     "usedLead": "Cette invitation a été utilisée le {{date}}. Il suffit de l'ouvrir.",
     "open": "Ouvrir {{org}}",
