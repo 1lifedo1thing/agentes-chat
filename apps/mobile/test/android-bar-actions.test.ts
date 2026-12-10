@@ -218,9 +218,10 @@ describe("the conversation's and a computer's title on Android is Material 3's a
       expect({ gone, there: title.includes(gone) }).toEqual({ gone, there: false });
     }
     expect(pill).toContain("const LEAD = 32;");
-    expect(pill).toContain('bar: { flexDirection: "row", alignItems: "center", gap: 16, minHeight: 48 },');
+    expect(pill).toContain("const BAR_GAP = 16;");
+    expect(pill).toContain('bar: { flexDirection: "row", alignItems: "center", gap: BAR_GAP, minHeight: 48 },');
     expect(title).toContain(
-      '<Text variant="title2" numberOfLines={1} maxFontSizeMultiplier={PILL_MAX} style={styles.barName}>',
+      '<WordCutText room={words} variant="title2" maxFontSizeMultiplier={PILL_MAX} style={styles.barName}>',
     );
     expect(pill).toContain('barName: { fontWeight: "400", letterSpacing: 0 },');
     expect(title).toMatch(/variant="caption"\s+tone="muted"\s+numberOfLines=\{1\}/);

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { centredRoom, materialBarTitleRoom, materialPanePill, pillRoom } from "../src/features/chat/pill-room";
+import { wordCut } from "../src/ui/word-cut";
 
 test("iOS 26: the pill stops before the right buttons' glass group, as measured on a 430-point iPhone", () => {
   // An agent's DM with its tasks counted (a 57-point view), its computer and "…": the group measured 179 points (231 to
@@ -97,4 +98,26 @@ test("Android's title in its own bar ends before the bar's buttons, however long
   expect(materialBarTitleRoom(320, 2, 80)).toBe(96);
   // No such thing as fewer than no buttons besides "⋮", nor a view narrower than nothing.
   expect(materialBarTitleRoom(412, -1, -10)).toBe(materialBarTitleRoom(412, 0, 0));
+});
+
+test("a title too long for the bar is cut after its last whole word, never inside one or after a space", () => {
+  // The lines its words wrap to an "…" narrower than the room: the first one, and "…" right after it.
+  expect(wordCut(["@ada login has been ", "answering 401 since the deploy"])).toBe("@ada login has been…");
+  expect(wordCut(["@bento where are the ", "screenshots?"])).toBe("@bento where are the…");
+  // No comma, colon or dash left hanging before "…".
+  expect(wordCut(["Ada, Bento, ", "Caio"])).toBe("Ada, Bento…");
+  expect(wordCut(["Deploy: ", "the release notes"])).toBe("Deploy…");
+  // Words that fit stay whole; a first line with nothing to keep is the system's own cut.
+  expect(wordCut(["Fix the login"])).toBeNull();
+  expect(wordCut([])).toBeNull();
+  expect(wordCut([" ", "words"])).toBeNull();
+  // One word longer than the room (a link) breaks inside itself: what fits of it, then "…".
+  expect(wordCut(["https://example.com/a/very", "/long/path"])).toBe("https://example.com/a/very…");
+  // Both bars draw a conversation's title so: Android's, and iOS's glass pill.
+  const pill = readFileSync(join(import.meta.dir, "../src/features/chat/HeaderPill.tsx"), "utf8");
+  expect(pill).toContain(
+    '<WordCutText room={words} variant="title2" maxFontSizeMultiplier={PILL_MAX} style={styles.barName}>',
+  );
+  expect(pill).toContain("const words = (box ? box.room : (room ?? 0)) - (lead ? LEAD + BAR_GAP : 0);");
+  expect(pill).toContain('<WordCutText room={room - chrome} variant="callout"');
 });
