@@ -141,12 +141,9 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   cursor: pointer;
 }
 /* On a card it wraps whole, a long channel's name too; in the list it keeps its column's one line, as every place does. */
+/* One line, as every place's: all of it on hover and in Compartilhar (a card gives it a line of its own). */
 .drive-who > span {
   min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.drive-who.drive-row__where > span {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

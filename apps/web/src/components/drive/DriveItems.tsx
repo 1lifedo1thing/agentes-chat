@@ -99,7 +99,7 @@ export function DriveCard({
             </time>
           </span>
           {/* A private file: who sees it, on a line of its own so it stays whole, in its where's place. */}
-          {who && <WhoSees who={who} title={a.title} className="drive-card__who" onShare={menu.share} />}
+          {who && <WhoSees who={who} className="drive-card__who" onShare={menu.share} />}
         </div>
         <Checkbox
           className="drive-check"
@@ -134,28 +134,17 @@ function useItemMenu(
   return { props, dialog: entries.dialog, share: () => entries.share(a) };
 }
 
-/** Who sees a private file, after a lock (`whoSees`): a press opens Compartilhar, where that changes. */
-function WhoSees({
-  who,
-  title,
-  className,
-  onShare,
-}: {
-  who: string;
-  title: string;
-  className: string;
-  onShare: () => void;
-}) {
-  const { t } = useTranslation();
+/** Who sees a private file, after a lock (`whoSees`), whole on hover: a press opens Compartilhar, where that changes. */
+function WhoSees({ who, className, onShare }: { who: string; className: string; onShare: () => void }) {
   return (
     <button
       type="button"
       className={cx("drive-who ac-iconline", className)}
       aria-haspopup="dialog"
-      title={t("share.title", { name: title })}
+      title={who}
       onClick={onShare}
     >
-      <Icon name="lock" size={12} />
+      <Icon name="lock" size={14} />
       <span>{who}</span>
     </button>
   );
@@ -234,7 +223,7 @@ export function DriveRow({
           <span>{name}</span>
         </span>
         {who ? (
-          <WhoSees who={who} title={a.title} className="drive-row__where" onShare={menu.share} />
+          <WhoSees who={who} className="drive-row__where" onShare={menu.share} />
         ) : (
           <span className="drive-row__where">{channelName(a)}</span>
         )}
