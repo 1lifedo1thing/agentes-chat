@@ -3,7 +3,9 @@ import type { TFunction } from "i18next";
 import type { Message, Routine } from "../src/index";
 import { daysBetween, nextLabel, upcomingAt } from "../src/lib/format";
 import {
+  canChangeHookTrust,
   connectionReader,
+  hookAccessKey,
   hookCurl,
   isRefusedHookCall,
   isRoutineCall,
@@ -126,13 +128,30 @@ describe("time zones", () => {
 describe("a webhook routine's address", () => {
   const url = "https://app.agentes.test/api/hooks/abc";
   test("only a webhook routine's, as the server gave it (null for who doesn't manage it)", () => {
-    expect(routineHookUrl({ trigger: { type: "webhook", url, signed: false, methods: ["POST"], groupBy: null } })).toBe(
-      url,
-    );
     expect(
-      routineHookUrl({ trigger: { type: "webhook", url: null, signed: true, methods: ["POST"], groupBy: null } }),
+      routineHookUrl({
+        trigger: { type: "webhook", url, signed: false, methods: ["POST"], groupBy: null, trusted: false },
+      }),
+    ).toBe(url);
+    expect(
+      routineHookUrl({
+        trigger: { type: "webhook", url: null, signed: true, methods: ["POST"], groupBy: null, trusted: false },
+      }),
     ).toBeNull();
     expect(routineHookUrl({ trigger: { type: "event", event: "issue.created" } })).toBeNull();
+  });
+  test("its page says a trusted address's runs reach the creator's things, any other's nobody's", () => {
+    const hook = { type: "webhook" as const, url, signed: false, methods: ["POST" as const], groupBy: null };
+    expect(hookAccessKey({ trigger: { ...hook, trusted: true } })).toBe("routines.webhook.trusted");
+    expect(hookAccessKey({ trigger: { ...hook, trusted: false } })).toBe("routines.webhook.nobody");
+  });
+  test("only its creator turns trust on; whoever manages it turns it off", () => {
+    const hook = { type: "webhook" as const, url, signed: false, methods: ["POST" as const], groupBy: null };
+    const off = { trigger: { ...hook, trusted: false }, createdByUserId: "u-creator" };
+    expect(canChangeHookTrust(off, "u-creator")).toBe(true);
+    expect(canChangeHookTrust(off, "u-admin")).toBe(false);
+    expect(canChangeHookTrust({ ...off, createdByUserId: null }, null)).toBe(false);
+    expect(canChangeHookTrust({ ...off, trigger: { ...hook, trusted: true } }, "u-admin")).toBe(true);
   });
 
   test("the example call: plain, or signed the way a sending service signs its body", () => {

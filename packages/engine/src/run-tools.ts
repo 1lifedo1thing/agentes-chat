@@ -142,6 +142,8 @@ export interface ToolSideEffects {
   phone?: BrowserTrailStep[];
   /** Tasks the right hand handed to an agent (`create_issue`), shown as chips on its reply (`meta.tasks`). */
   tasks?: HandedTask[];
+  /** Routine runs it started (`run_routine_now`): each one's card on its reply (`meta.routineRuns`). */
+  routineRuns?: StartedRoutineRun[];
   /** A report it offered about the app (`offer_feedback`, ADR 0160 §12), for its next reply (`meta.feedbackOffer`). */
   feedbackOffer?: PendingFeedbackOffer;
   /** A call refused for a switch off on its computer (`ToolOffError`): its reply's one-click card (`meta.toolOff`). */
@@ -150,6 +152,15 @@ export interface ToolSideEffects {
   saidNow?: SaidNow[];
   /** Views it sent a link to on the outside chat (`send_view_link`): the reply's buttons in the app (`meta.views`). */
   views?: SurfaceViewRef[];
+}
+
+/**
+ * A routine run an agent started from a conversation (`run_routine_now`): the routine works in its own room (ADR 0053
+ * §4), so its card under the reply is all the conversation sees of it until it reports.
+ */
+export interface StartedRoutineRun {
+  routineId: string;
+  runId: string;
 }
 
 /** A task handed on, as a reply's chip reads it: the task, its agent and its conversation's root (the thread). */
@@ -352,6 +363,11 @@ export function absorbToolData(t: ToolSideEffects, data: Record<string, unknown>
   const task = data.handedTask as HandedTask | undefined;
   if (task && typeof task.issueId === "string" && typeof task.rootId === "string")
     t.tasks = [...(t.tasks ?? []).filter((x) => x.issueId !== task.issueId), task];
+  const started = data.routineRun as Partial<StartedRoutineRun> | undefined;
+  if (typeof started?.routineId === "string" && typeof started.runId === "string") {
+    const ref = { routineId: started.routineId, runId: started.runId };
+    t.routineRuns = [...(t.routineRuns ?? []).filter((r) => r.runId !== ref.runId), ref];
+  }
   const offer = pendingFeedbackOfferOf(data.feedbackOffer);
   if (offer) t.feedbackOffer = offer;
   const off = data.toolOff as { machineId?: unknown; tool?: unknown } | undefined;
@@ -388,6 +404,7 @@ export function mergeToolEffects(t: ToolSideEffects, e: ToolSideEffects | null |
   if (e.desktop?.length) t.desktop = withTrail(t.desktop, e.desktop);
   if (e.phone?.length) t.phone = withTrail(t.phone, e.phone);
   if (e.tasks?.length) t.tasks = [...(t.tasks ?? []), ...e.tasks];
+  if (e.routineRuns?.length) t.routineRuns = [...(t.routineRuns ?? []), ...e.routineRuns];
   if (e.feedbackOffer) t.feedbackOffer = e.feedbackOffer;
   if (e.toolOff) t.toolOff = e.toolOff;
   if (e.saidNow?.length) t.saidNow = [...(t.saidNow ?? []), ...e.saidNow];
@@ -410,6 +427,7 @@ const hasEffects = (e: ToolSideEffects) =>
       e.desktop?.length ||
       e.phone?.length ||
       e.tasks?.length ||
+      e.routineRuns?.length ||
       e.feedbackOffer ||
       e.toolOff ||
       e.saidNow?.length ||

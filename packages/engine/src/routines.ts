@@ -260,9 +260,17 @@ export type RoutineTrigger =
     }
   /**
    * A call to its own address (ADR 0106), stored as the event `webhook.received` plus a `routine_hooks` row. `url`
-   * only for who may manage it (null for everyone else and for agents); `signed`: calls must carry a signature.
+   * only for who may manage it (null for everyone else and for agents); `signed`: calls must carry a signature;
+   * `trusted`: the workspace's own systems call it, so its runs act as any routine's (ADR 0106 addendum).
    */
-  | { type: "webhook"; url: string | null; signed: boolean; methods: HookMethod[]; groupBy: string | null }
+  | {
+      type: "webhook";
+      url: string | null;
+      signed: boolean;
+      methods: HookMethod[];
+      groupBy: string | null;
+      trusted: boolean;
+    }
   /**
    * A connector's event (ADR 0130): stored as a webhook routine whose address the provider was given through the
    * connection (`routine_hooks.source`). `status` `error`: the provider refused it (`lastError`).
@@ -435,8 +443,10 @@ export type RoutineTriggerInput =
    * A call to an address of its own (made with it, kept while its trigger changes). `methods`: the HTTP methods it
    * answers (default POST; left out on a change, what it had). `groupBy`: a dot path into a call's data; calls with
    * the same value run in order, different ones side by side (null: one line; left out on a change, what it had).
+   * `trusted`: the workspace's own systems call it (left out on a change, what it had); turned on only by its
+   * creator (`requireTrustSetter`).
    */
-  | { type: "webhook"; methods?: string[]; groupBy?: string | null }
+  | { type: "webhook"; methods?: string[]; groupBy?: string | null; trusted?: boolean }
   /** A connector's event (ADR 0130), from a connection the routine's agent may read. */
   | {
       type: "connector";
@@ -510,6 +520,7 @@ function triggerOf(
     signed: boolean;
     methods: HookMethod[];
     groupBy?: string | null;
+    trusted?: boolean;
     source?: ConnectorTriggerSource | null;
   },
 ): RoutineTrigger {
@@ -532,6 +543,7 @@ function triggerOf(
       signed: hook?.signed ?? false,
       methods: hook?.methods ?? [...DEFAULT_HOOK_METHODS],
       groupBy: hook?.groupBy ?? null,
+      trusted: hook?.trusted ?? false,
     };
   }
   if (r.triggerType === "event" && r.event === "email.received" && watch) {
@@ -1170,6 +1182,7 @@ async function views(
           signed: hookKey.signed,
           methods: hookKey.methods,
           groupBy: hookKey.groupBy,
+          trusted: hookKey.trusted,
           // What its creator typed (filter, inbox) and the provider's refusal go, as its prompt does, to readers only.
           source: hidden
             ? null
@@ -1565,7 +1578,7 @@ export async function createRoutine(
       hooks,
       row,
       input.trigger.type === "webhook"
-        ? { methods: input.trigger.methods, groupBy: input.trigger.groupBy }
+        ? { methods: input.trigger.methods, groupBy: input.trigger.groupBy, trusted: input.trigger.trusted }
         : { methods: DEFAULT_HOOK_METHODS },
     );
   if (input.trigger.type === "connector") await syncConnector(deps, row, connectorSource(input.trigger));
@@ -1760,6 +1773,20 @@ async function requireRoutineEditor(db: Database, actorId: string, orgId: string
 }
 
 /**
+ * Marking a webhook as the workspace's own (`trusted`) hands the creator's authority (their mail, Vault, memory) to
+ * whoever holds the address: only the creator decides that, as for what the routine does with it
+ * (`routine.act_take_over`). Admins manage the routine and can read its address, so they are not enough (ADR 0106
+ * addendum).
+ */
+export function requireTrustSetter(actorId: string, routine: Pick<RoutineRow, "createdByUserId">) {
+  if (routine.createdByUserId === actorId) return;
+  throw new ForbiddenError(
+    "Only who created the routine can mark its webhook as coming from your own systems",
+    "routine.trust_creator_only",
+  );
+}
+
+/**
  * A webhook routine whose address the person manages (ADR 0106): its creator, admins or the agent's owner, as for
  * editing it. One without a webhook is not found.
  */
@@ -1881,6 +1908,10 @@ export async function updateRoutine(
   if (patch.trigger !== undefined) {
     Object.assign(set, await resolveTrigger(deps, actorId, orgId, patch.trigger, current.timezone));
   }
+  if (patch.trigger?.type === "webhook" && patch.trigger.trusted === true) {
+    const hook = (await routineHookKeys(db, [current.id])).get(current.id);
+    if (!hook?.trusted) requireTrustSetter(actorId, current);
+  }
   // A GitHub routine's repositories must be its agent's.
   const eventFilter = patch.trigger !== undefined ? set.eventFilter : current.eventFilter;
   if (eventFilter && (patch.trigger !== undefined || set.agentId)) {
@@ -1971,7 +2002,7 @@ export async function updateRoutine(
       hooks,
       row,
       patch.trigger?.type === "webhook"
-        ? { methods: patch.trigger.methods, groupBy: patch.trigger.groupBy }
+        ? { methods: patch.trigger.methods, groupBy: patch.trigger.groupBy, trusted: patch.trigger.trusted }
         : { methods: DEFAULT_HOOK_METHODS },
     );
   if (connectorTrigger || hadConnector) await syncConnector(deps, row, connectorTrigger);
@@ -2262,6 +2293,19 @@ export async function queueRoutineRun(
 
 /** "Rodar agora". */
 export async function runRoutineNow(deps: RoutineDeps, actorId: string, orgId: string, id: string) {
+  return (await startRoutineNow(deps, actorId, orgId, id)).view;
+}
+
+/**
+ * "Run now", with the run it queued (`runId`, null only if that moment's run was already there): an agent that
+ * starts it from a conversation puts that run on its reply, whose card follows it there (`meta.routineRuns`).
+ */
+export async function startRoutineNow(
+  deps: RoutineDeps,
+  actorId: string,
+  orgId: string,
+  id: string,
+): Promise<{ view: RoutineView; runId: string | null }> {
   const routine = await loadRoutine(deps.db, orgId, id);
   await requireRoutineManager(deps.db, actorId, orgId, routine.agentId);
   // A person is waiting on this one: told now, where a scheduled slot just passes.
@@ -2286,10 +2330,10 @@ export async function runRoutineNow(deps: RoutineDeps, actorId: string, orgId: s
       { orgId, routineId: routine.id, routineRunId: r.id },
       { status: "superseded", code: "superseded" },
     );
-  await queueRoutineRun(deps, routine, new Date(), "manual");
+  const run = await queueRoutineRun(deps, routine, new Date(), "manual");
   await publishRoutineRuns(deps.pubsub, orgId, routine.id);
   const [view] = await views(deps.db, [routine], actorId, deps.hooks);
-  return view as RoutineView;
+  return { view: view as RoutineView, runId: run?.id ?? null };
 }
 
 /** A routine's run history (the last 100), as the person may see it: outcomes only where they don't read it. */
@@ -2616,11 +2660,12 @@ async function fireClaimedRun(deps: RoutineDeps, run: RunRow) {
     await publishRoutineRuns(deps.pubsub, routine.orgId, routine.id);
     return;
   }
-  // A connector's event comes through a hook too (`routine_hooks.source`): only a plain webhook's calls act for nobody.
+  // A connector's event comes through a hook too (`routine_hooks.source`): only a plain webhook's calls act for nobody,
+  // unless the workspace's own systems are marked as what calls it (`trusted`).
   const [hook] =
     run.event?.type === WEBHOOK_EVENT
       ? await db
-          .select({ source: schema.routineHooks.source })
+          .select({ source: schema.routineHooks.source, trusted: schema.routineHooks.trusted })
           .from(schema.routineHooks)
           .where(eq(schema.routineHooks.routineId, routine.id))
       : [];
@@ -2634,7 +2679,7 @@ async function fireClaimedRun(deps: RoutineDeps, run: RunRow) {
     access: routineAccessOf(routine.access),
     report: routineReportOf(routine.report),
     trigger: run.trigger,
-    ...(run.event?.type === WEBHOOK_EVENT && !hook?.source ? { webhook: true as const } : {}),
+    ...(run.event?.type === WEBHOOK_EVENT && !hook?.source && !hook?.trusted ? { webhook: true as const } : {}),
     dueAt: run.at.toISOString(),
     ...(widget ? { widget } : {}),
     ...(aiUserId !== undefined ? { aiUserId } : {}),
@@ -2762,12 +2807,18 @@ export async function takeOverRoutine(
     .where(and(eq(routines.id, current.id), eq(routines.orgId, orgId)))
     .returning();
   if (!row) throw new NotFoundError("Routine not found");
+  // Trust hands the creator's authority to whoever holds the address; the new creator never chose that.
+  const untrusted = await db
+    .update(schema.routineHooks)
+    .set({ trusted: false, updatedAt: new Date() })
+    .where(and(eq(schema.routineHooks.routineId, row.id), eq(schema.routineHooks.trusted, true)))
+    .returning({ routineId: schema.routineHooks.routineId });
   await recordAudit(db, {
     orgId,
     actor: { type: "person", id: actorId },
     action: "routine.taken_over",
     target: { type: "routine", id: row.id },
-    details: { from: current.createdByUserId },
+    details: { from: current.createdByUserId, ...(untrusted.length > 0 ? { trustedTurnedOff: true } : {}) },
   });
   await publishListChanged(deps.pubsub, orgId, "routines");
   await resolveRoutinePaused(deps, orgId, row.id).catch(() => {});
