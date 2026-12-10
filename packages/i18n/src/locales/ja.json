@@ -4709,6 +4709,7 @@
     "undoneBy": "{{name}}が元に戻しました",
     "group": "{{name}}による変更",
     "several": {
+      "more": "ほか{{count}}件",
       "issue": {
         "created": "タスクを作成しました: {{refs}}",
         "updated": "タスクの{{fields}}を変更しました: {{refs}}",

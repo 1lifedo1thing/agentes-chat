@@ -15,6 +15,7 @@ import {
   receiptUnder,
   rowFiles,
 } from "../src/lib/actions";
+import { namesText } from "../src/lib/format";
 
 const action = (over: Partial<AgentAction> = {}): AgentAction => ({
   id: "a1",
@@ -476,6 +477,25 @@ describe("receipts in rows, one line each", () => {
     // A memory's words are capped alike.
     const notes = Array.from({ length: 6 }, (_, i) => memory(`n${i}`, `regra ${i}`));
     expect(words(receiptRows(notes, pt)[0])).toContain("e mais 3");
+  });
+
+  test("'and N more' in each language's list words, counting things, and never 'and' twice", () => {
+    const files = Array.from({ length: 5 }, (_, i) =>
+      action({
+        id: `del-${i}`,
+        kind: "workspace.changed",
+        target: { type: "workspace", id: `f${i}`, title: `f${i}` },
+        params: { action: "drive_file", title: `f${i}`, variant: "delete" },
+      }),
+    );
+    const tail = (lng: string) => words(receiptRows(files, lang(lng))[0], lang(lng))?.split("[f2]")[1];
+    expect(tail("ru")).toBe(" и ещё 2");
+    expect(tail("pl")).toBe(" i jeszcze 2");
+    expect(tail("ja")).toBe("、ほか2件");
+    expect(tail("ko")).toBe(" 및 2개 더");
+    // People's names end the same way: the list puts the "and" in.
+    expect(namesText(lang("ru"), ["Ada", "Atlas", "Theo", "Lia"])).toBe("Ada, Atlas и ещё 2");
+    expect(namesText(lang("pl"), ["Ada", "Atlas", "Theo", "Lia"])).toBe("Ada, Atlas i jeszcze 2");
   });
 
   test("the tip says each change whole, with the files that went with it", () => {

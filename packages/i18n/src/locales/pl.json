@@ -5241,6 +5241,7 @@
     "undoneBy": "Cofnięte przez: {{name}}",
     "group": "Zmiany: {{name}}",
     "several": {
+      "more": "jeszcze {{count}}",
       "issue": {
         "created": "Utworzono zadania {{refs}}",
         "updated": "Zmieniono {{fields}} w zadaniach {{refs}}",
@@ -6678,7 +6679,7 @@
     "dayUnread_many": "{{count}} nieprzeczytanych",
     "dayUnread_other": "{{count}} nieprzeczytanego",
     "unreadItem": "{{name}}, nieprzeczytane",
-    "namesMore": "i {{count}} więcej",
+    "namesMore": "jeszcze {{count}}",
     "lead": "{{text}}.",
     "speaker": "{{name}}:",
     "wait": {

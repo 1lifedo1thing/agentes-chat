@@ -5078,6 +5078,7 @@
     "undoneBy": "Annullato da {{name}}",
     "group": "Modifiche di {{name}}",
     "several": {
+      "more": "altri {{count}}",
       "issue": {
         "created": "Ho creato le attività {{refs}}",
         "updated": "Ho cambiato {{fields}} delle attività {{refs}}",

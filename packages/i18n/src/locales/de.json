@@ -4909,6 +4909,7 @@
     "undoneBy": "Rückgängig gemacht von {{name}}",
     "group": "Änderungen von {{name}}",
     "several": {
+      "more": "{{count}} weitere",
       "issue": {
         "created": "Aufgaben erstellt: {{refs}}",
         "updated": "Bei den Aufgaben {{fields}} geändert: {{refs}}",

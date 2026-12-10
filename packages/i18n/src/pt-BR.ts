@@ -5312,6 +5312,7 @@ export const ptBR = {
      * cortada nunca esconder.
      */
     several: {
+      more: "mais {{count}}",
       issue: {
         created: "Criei as tarefas {{refs}}",
         updated: "Mudei {{fields}} das tarefas {{refs}}",

@@ -5074,6 +5074,7 @@
     "undoneBy": "Annulé par {{name}}",
     "group": "Modifications de {{name}}",
     "several": {
+      "more": "{{count}} autres",
       "issue": {
         "created": "A créé les tâches {{refs}}",
         "updated": "A modifié {{fields}} des tâches {{refs}}",

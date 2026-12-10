@@ -5241,6 +5241,7 @@
     "undoneBy": "Отменено: {{name}}",
     "group": "Изменения от {{name}}",
     "several": {
+      "more": "ещё {{count}}",
       "issue": {
         "created": "Созданы задачи {{refs}}",
         "updated": "Изменено в задачах ({{fields}}): {{refs}}",
@@ -6679,7 +6680,7 @@
     "dayUnread_many": "{{count}} непрочитанных",
     "dayUnread_other": "{{count}} непрочитанного",
     "unreadItem": "{{name}}, не прочитано",
-    "namesMore": "и ещё {{count}}",
+    "namesMore": "ещё {{count}}",
     "lead": "{{text}}.",
     "speaker": "{{name}}:",
     "wait": {

@@ -4906,6 +4906,7 @@
     "undoneBy": "Ongedaan gemaakt door {{name}}",
     "group": "Wijzigingen door {{name}}",
     "several": {
+      "more": "nog {{count}}",
       "issue": {
         "created": "Taken aangemaakt: {{refs}}",
         "updated": "Bij taken {{fields}} gewijzigd: {{refs}}",

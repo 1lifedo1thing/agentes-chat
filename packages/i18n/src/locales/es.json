@@ -5065,6 +5065,7 @@
     "undoneBy": "Deshecho por {{name}}",
     "group": "Cambios de {{name}}",
     "several": {
+      "more": "{{count}} más",
       "issue": {
         "created": "Creé las tareas {{refs}}",
         "updated": "Cambié {{fields}} de las tareas {{refs}}",

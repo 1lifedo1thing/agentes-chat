@@ -4879,6 +4879,7 @@
     "undoneBy": "{{name}} geri aldı",
     "group": "{{name}} tarafından yapılan değişiklikler",
     "several": {
+      "more": "{{count}} tane daha",
       "issue": {
         "created": "Görevleri oluşturdum: {{refs}}",
         "updated": "Görevlerde {{fields}} değiştirdim: {{refs}}",

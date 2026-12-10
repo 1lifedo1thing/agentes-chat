@@ -12046,6 +12046,9 @@
   "agentActions.group": {
     "value": "Changes by {{name}}"
   },
+  "agentActions.several.more": {
+    "value": "{{count}} more"
+  },
   "agentActions.several.issue.created": {
     "value": "Created tasks {{refs}}"
   },
