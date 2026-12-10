@@ -115,7 +115,9 @@ export const DriveCard = memo(function DriveCard({
       </View>
       {who ? (
         <View style={styles.who}>
-          <LineIcon name="lock" size={12} color={c.faint} variant="footnote" />
+          <View style={styles.lock}>
+            <LineIcon name="lock" size={12} color={c.faint} variant="footnote" />
+          </View>
           <Text variant="footnote" tone="faint" style={styles.grow}>
             {who}
           </Text>
@@ -364,8 +366,9 @@ const styles = StyleSheet.create({
   kindText: { fontSize: 11, fontWeight: "700" },
   name: { fontWeight: "600", marginTop: 8 },
   by: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
-  // The lock under the face (16), its words under the maker's: 2 + 12 + 8 = 16 + 6.
-  who: { flexDirection: "row", alignItems: "flex-start", gap: 8, paddingLeft: 2, marginTop: 4 },
+  // The lock in the face's column, its words under the maker's: 14 + 8 = the face's 16 + 6.
+  who: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginTop: 4 },
+  lock: { width: 14, alignItems: "center" },
   grow: { flex: 1, minWidth: 0 },
   waiting: { alignItems: "center", justifyContent: "center" },
   sending: { marginTop: 4 },

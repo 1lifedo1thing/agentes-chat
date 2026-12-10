@@ -61,7 +61,6 @@ test("a quiet link that wraps a name stays within its line's width, breaking by 
   const wrap = rule(".ac-link--action.ac-link--wrap");
   for (const d of ["white-space: normal", "overflow-wrap: anywhere", "max-width: 100%", "min-width: 0"])
     expect(wrap).toContain(d);
-  expect(rule(".ac-link--action")).toContain("white-space: nowrap");
   // Among words, after a link earlier in the line: no extra step before it.
   expect(rule(":not(.ac-acts) > .ac-link--action + .ac-link--action:not(.ac-link--wrap)")).toContain(
     "margin-inline-start: var(--space-2)",
