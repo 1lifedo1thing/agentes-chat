@@ -88,6 +88,19 @@
 .tm-state__text small {
   font-size: 12px;
 }
+/* A wait that opens what it waits on: its words as they are, underlined under the pointer. */
+.tm-state--lead {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.tm-state--lead:hover b {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* Over rows waiting on the same limit: why, once, and Continuar agora for who may press it. */
 .tm-waitline {

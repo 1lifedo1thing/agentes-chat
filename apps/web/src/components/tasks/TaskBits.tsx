@@ -15,6 +15,8 @@ import {
   taskWaitGroups,
   taskWaitGroupText,
   taskWaitWords,
+  type WaitLead,
+  waitLeadOf,
   waitsOnYou,
 } from "@agenteschat/client/lib/task-manager";
 import { callLogo } from "@agenteschat/client/lib/work";
@@ -142,23 +144,68 @@ export function SayWhy({
 /**
  * A wait: what holds the task and what comes next, in as many lines as they take ("Pausada: plano a 99% da semana",
  * "Volta sáb às 18:00"). Amber only for what waits on you; someone else's ok or answer, a computer, a plan or a budget
- * stay grey. `line`: only what holds it, on one line (a table's row, whose tip says what comes next).
+ * stay grey. `line`: only what holds it, on one line (a table's row, whose tip says what comes next). Pressed, it opens
+ * what it waits on (`waitLeadOf`): the card, the usage page, the computer, or the task's own place.
  */
 function WaitState({ task, line = false }: { task: ManagedTask; line?: boolean }) {
   const { t, i18n } = useTranslation();
   const now = useNow(30_000);
+  const follow = useFollowWait();
   const words = taskWaitWords(t, i18n.language, task, now);
   if (!words) return null;
   const yours = waitsOnYou(task);
-  return (
-    <span className="tm-state ac-iconline" data-wait={yours || undefined}>
+  const lead = waitLeadOf(task);
+  const inner = (
+    <>
       {yours ? <WaitMark /> : <Icon name={task.wait?.code === "usage_pause" ? "pause" : "clock"} size={14} />}
       <span className="tm-state__text">
         <b>{words.state}</b>
         {words.next && !line && <small>{words.next}</small>}
       </span>
-    </span>
+    </>
   );
+  if (!lead)
+    return (
+      <span className="tm-state ac-iconline" data-wait={yours || undefined}>
+        {inner}
+      </span>
+    );
+  return (
+    <button
+      type="button"
+      className="tm-state tm-state--lead ac-iconline"
+      data-wait={yours || undefined}
+      title={
+        lead.to === "usage"
+          ? t("taskManager.capacity.usage")
+          : lead.to === "computer"
+            ? (task.machine?.name ?? t("taskManager.capacity.computers"))
+            : t("taskManager.actions.open")
+      }
+      onClick={() => follow(task, lead)}
+    >
+      {inner}
+    </button>
+  );
+}
+
+/** Opens what a wait waits on (`waitLeadOf`). */
+function useFollowWait() {
+  const { org } = useOrg();
+  const navigate = useNavigate();
+  const openTask = useOpenTask();
+  return (task: ManagedTask, lead: WaitLead) => {
+    if (lead.to === "card") return openTask({ ...task, messageId: lead.messageId });
+    if (lead.to === "task") return openTask(task);
+    if (lead.to === "usage")
+      return void navigate({ to: "/org/$orgId/settings/$section", params: { orgId: org.id, section: "usage" } });
+    if (lead.machineId)
+      return void navigate({
+        to: "/org/$orgId/settings/computers/$machineId",
+        params: { orgId: org.id, machineId: lead.machineId },
+      });
+    void navigate({ to: "/org/$orgId/settings/$section", params: { orgId: org.id, section: "computers" } });
+  };
 }
 
 /**
