@@ -72,9 +72,9 @@ const upload = (name: string, contentType: string, size = 1000, text?: string): 
 test("a preview's line is cut at its box's edge, never at a whole word or with an ellipsis", () => {
   // Far wider than a card or a cell, on the side its alignment says: one line with Android's "clip" dropped the words
   // that didn't fit ("if (!" for "if (!cart.items.length)").
-  expect(cropLine()).toEqual({ width: 4000, alignSelf: "flex-start" });
-  expect(cropLine("c").alignSelf).toBe("center");
-  expect(cropLine("r").alignSelf).toBe("flex-end");
+  expect(cropLine()).toEqual({ width: 4000, alignSelf: "flex-start", textAlign: "left" });
+  expect(cropLine("c")).toEqual({ width: 4000, alignSelf: "center", textAlign: "center" });
+  expect(cropLine("r")).toEqual({ width: 4000, alignSelf: "flex-end", textAlign: "right" });
   for (const file of [
     "features/drive/DriveCard.tsx",
     "features/live-files/shared/LiveCover.tsx",

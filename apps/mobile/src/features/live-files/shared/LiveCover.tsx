@@ -154,7 +154,7 @@ export const SheetCover = memo(function SheetCover({ preview }: { preview: Sheet
                   numberOfLines={1}
                   style={[
                     styles.sheetText,
-                    { color: c.ink2, textAlign: align === "r" ? "right" : align === "c" ? "center" : "left" },
+                    { color: c.ink2 },
                     preview.bold?.[i]?.[j] && styles.bold,
                     cropLine(align),
                   ]}
