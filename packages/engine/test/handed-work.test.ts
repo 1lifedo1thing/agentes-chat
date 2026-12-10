@@ -25,6 +25,7 @@ import {
   postWorkUpdate,
   recoverStaleRuns,
   replyPolicyFor,
+  steerWork,
   type ToolContext,
   tellChannelLead,
   updateIssue,
@@ -32,12 +33,13 @@ import {
   WHY_YOU_WERE_CALLED,
   wakeFollowUp,
   wakesLater,
+  workBrief,
   workEligible,
   workView,
 } from "../src";
 import { CHANNEL_WORK_GUIDANCE, HANDED_HOME_AT_WORK, HANDED_HOME_GUIDANCE, noticeText } from "../src/notices";
 import { openRoutineRoom } from "../src/routine-room";
-import { type Fixture, setup } from "./fixtures";
+import { addMember, type Fixture, setup } from "./fixtures";
 
 let f: Fixture;
 afterEach(async () => {
@@ -413,6 +415,54 @@ describe("a helper waiting on something slow comes back where the person asked, 
     expect(said?.isError).toBe(true);
     expect(said?.content).toContain("Answer the agent that asked now");
     expect(atlas.id).toBeTruthy();
+  });
+});
+
+describe("the person who asked for a work reaches it from any conversation they read", () => {
+  test("their run elsewhere is told of it, with where it is, and passes their change of plan on; nobody else's", async () => {
+    f = await setup({ askAgent: true });
+    const atlas = await addAgent("Atlas");
+    const dev = await devRun("@dev publish the screenshots");
+    await tell(dev, "@atlas", "Publish the screenshots on the app.");
+    const [c] = await consultations();
+    const run = await runOf(c?.targetRunId);
+    await f.db.update(schema.agentRuns).set({ status: "running" }).where(eq(schema.agentRuns.id, run.id));
+    const [w] = await works();
+    const dmRun = async (userId: string, body: string) => {
+      const dm = await openDm(f.db, userId, f.org.id, { agentId: atlas.id });
+      const trigger = await insertMessage(f.db, {
+        orgId: f.org.id,
+        channelId: dm.id,
+        author: { type: "person", userId },
+        body,
+      });
+      const [row] = await f.db
+        .insert(schema.agentRuns)
+        .values({
+          orgId: f.org.id,
+          agentId: atlas.id,
+          channelId: dm.id,
+          threadRootId: trigger.id,
+          triggerMessageId: trigger.id,
+          trigger: "dm",
+          hop: 1,
+          stretchId: trigger.id,
+        })
+        .returning();
+      if (!row) throw new Error("no run");
+      return { row, trigger };
+    };
+    const mine = await dmRun(f.owner.id, "Put them on the website instead");
+    const brief = await workBrief(f.db, mine.row);
+    expect(brief).toContain(`work_id ${w?.id}`);
+    expect(brief).toContain("in #general");
+    expect(await steerWork({ db: f.db }, mine.row, w?.id ?? "")).toMatchObject({ ok: true, delivered: 1 });
+    expect((await runOf(run.id)).pendingMessageIds).toEqual([mine.trigger.id]);
+
+    const bia = await addMember(f.db, f.org.id, "member", "bia");
+    const hers = await dmRun(bia.id, "Stop that work");
+    expect(await workBrief(f.db, hers.row)).toBeNull();
+    expect(await steerWork({ db: f.db }, hers.row, w?.id ?? "")).toMatchObject({ ok: false });
   });
 });
 
