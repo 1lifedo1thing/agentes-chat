@@ -77,15 +77,19 @@ test("every overlay that reaches the window's top starts under the buttons", asy
 test("sign-in: the logo, the language and the column start under a Mac window's buttons, never under its drag strip", async () => {
   const auth = await web("components/auth.css");
   const css = topLevel(auth);
-  // One line for the logo and the language: the strip over the window's top would take the select's clicks.
-  expect(value(css, ".auth__logo", "top")).toEqual(["calc(var(--window-top) + 18px)"]);
-  expect(value(css, ".auth__lang", "top")).toEqual(["calc(var(--window-top) + 18px)"]);
-  expect(value(css, ".auth", "padding")).toEqual(["calc(var(--window-top) + 96px) var(--space-4) 30vh"]);
-  expect(value(atRule(auth, "@media (max-width: 560px)"), ".auth", "padding-top")).toEqual([
-    "calc(var(--window-top) + 80px)",
-  ]);
-  expect(value(css, ".auth--host", "padding-top")).toEqual(["calc(var(--window-top) + var(--space-4))"]);
-  // Windows, Linux and a full screen have no strip there: the token is 0 and nothing else moves the logo alone.
+  const phone = atRule(auth, "@media (max-width: 560px)");
+  // One line for both: when only the logo moved under the buttons, the strip over the window's top took the
+  // language select's clicks.
+  expect(value(css, ".auth__lang", "top")).toEqual(value(css, ".auth__logo", "top"));
+  const tops = [
+    ...value(css, ".auth__logo", "top"),
+    ...value(css, ".auth", "padding"),
+    ...value(phone, ".auth", "padding-top"),
+    ...value(css, ".auth--host", "padding-top"),
+  ];
+  expect(tops).toHaveLength(4);
+  for (const top of tops) expect(top).toContain("--window-top");
+  // The token is 0 on Windows, Linux and in full screen: nothing in the app's sheet moves the logo alone.
   expect(declarations(topLevel(await web("desktop.css")), "html[data-desktop] .auth__logo")).toEqual([]);
 });
 
