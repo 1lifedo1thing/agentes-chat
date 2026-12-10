@@ -1,8 +1,9 @@
-import { memo } from "react";
+import { memo, useContext } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { Icon, Text } from "@/ui";
+import { RowGround } from "@/ui/Grouped";
 import { AgentFace, Face } from "./Face";
-import { groupCells } from "./group-face";
+import { cellPlace, groupCells } from "./group-face";
 import { useColors } from "./hooks";
 
 /** The most faces a group's face shows: four, or three and how many else. */
@@ -37,12 +38,13 @@ export const GroupFace = memo(function GroupFace({
    * is in that tone (Android's bar, `ChannelPill`) and hands it one of its own.
    */
   tile?: string | undefined;
-  /** What the box stands on, around a pair's second face (default the page's color). */
+  /** What the box stands on, around a pair's second face (default its list row's ground, else the page's color). */
   ring?: string | undefined;
   /** Its agents at work now: their faces wear their aura. */
   working?: readonly string[] | undefined;
 }) {
   const c = useColors();
+  const ground = useContext(RowGround);
   // On Android the bar, sheets and lists all sit on surfaces as light as the sunken tone: the tonal fill is a step
   // off any of them.
   const fill = tile ?? (Platform.OS === "android" ? c.tonal : c.sunken);
@@ -65,25 +67,16 @@ export const GroupFace = memo(function GroupFace({
       </View>
     );
   const cells = shown.length + (more > 0 ? 1 : 0);
-  const { cell, at, ring: ringed } = groupCells(cells, size);
+  const g = groupCells(cells, size);
+  const { cell } = g;
+  const place = (i: number) => {
+    const at = cellPlace(g, i);
+    return "padding" in at ? [styles.cell, at, { backgroundColor: ring ?? ground ?? c.bg }] : [styles.cell, at];
+  };
   return (
     <View style={box} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {shown.map((m, i) => (
-        <View
-          key={`${m.type}:${m.id}`}
-          style={[
-            styles.cell,
-            i > 0 && ringed > 0
-              ? {
-                  left: (at[i]?.[0] ?? 0) - ringed,
-                  top: (at[i]?.[1] ?? 0) - ringed,
-                  padding: ringed,
-                  borderRadius: cell * 0.3 + ringed,
-                  backgroundColor: ring ?? c.bg,
-                }
-              : { left: at[i]?.[0] ?? 0, top: at[i]?.[1] ?? 0 },
-          ]}
-        >
+        <View key={`${m.type}:${m.id}`} style={place(i)}>
           {m.type === "agent" ? (
             <AgentFace agentId={m.id} size={cell} live={false} framed aura={working?.includes(m.id) ?? false} />
           ) : (
@@ -92,27 +85,21 @@ export const GroupFace = memo(function GroupFace({
         </View>
       ))}
       {more > 0 ? (
-        <View
-          style={[
-            styles.cell,
-            styles.more,
-            {
-              left: at[cells - 1]?.[0] ?? 0,
-              top: at[cells - 1]?.[1] ?? 0,
-              width: cell,
-              height: cell,
-              borderRadius: Math.round(cell * 0.3),
-              backgroundColor: fill,
-            },
-          ]}
-        >
-          <Text
-            variant="caption"
-            tone="muted"
-            style={[styles.count, { fontSize: Math.max(9, Math.round(size * 0.22)) }]}
+        <View style={place(cells - 1)}>
+          <View
+            style={[
+              styles.more,
+              { width: cell, height: cell, borderRadius: Math.round(cell * 0.3), backgroundColor: fill },
+            ]}
           >
-            {`+${more}`}
-          </Text>
+            <Text
+              variant="caption"
+              tone="muted"
+              style={[styles.count, { fontSize: Math.max(9, Math.round(size * 0.22)) }]}
+            >
+              {`+${more}`}
+            </Text>
+          </View>
         </View>
       ) : null}
     </View>

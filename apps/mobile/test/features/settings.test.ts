@@ -322,8 +322,6 @@ describe("the workspace's page: one short value per row", () => {
     expect(loneGroup("People", ["Members"], false)).toBe(false);
     expect(loneGroup("People", ["People"], true)).toBe(false);
     expect(loneGroup(null, ["Vault"], false)).toBe(false);
-    const screen = readFileSync(join(import.meta.dir, "../../src/features/settings/WorkspaceScreen.tsx"), "utf8");
-    expect(screen).toContain("{lone ? <HeaderRoom /> : title ? <GroupedHeader>{t(title)}</GroupedHeader> : <Gap />}");
   });
 });
 

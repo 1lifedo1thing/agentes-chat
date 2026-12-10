@@ -201,6 +201,12 @@ const joins = (props: unknown) => {
 };
 
 /**
+ * What a grouped list's rows stand on: a card's color, or the sheet's own where they lie flat on it. What rings itself in
+ * its ground (a group's pair of faces) reads it; outside a grouped list, the page's color.
+ */
+export const RowGround = createContext<string | null>(null);
+
+/**
  * Settings as on the iPhone: grouped inset lists with the system's corner and the cards' light edge (no shadow), so a
  * list and a card read as one family; the system's hairlines inset to the text, a faint semibold header above in its
  * own case (never capitals) and a faint footer below. With no rows it draws nothing, never an empty card. On Android,
@@ -217,26 +223,28 @@ export function GroupedList({ children }: { children?: ReactNode }) {
   return (
     // The rows it opens with appear with the screen, and when the whole group goes its rows go with it: neither fades.
     <LayoutAnimationConfig skipEntering skipExiting>
-      <View style={[styles.list, { backgroundColor: c.raised }, cardEdge(scheme)]}>
-        {items.map((child, i) => (
-          <Animated.View key={child.key ?? i} entering={reducedMotion ? undefined : ROW_IN}>
-            {i > 0 ? (
-              <View
-                style={[
-                  styles.divider,
-                  {
-                    backgroundColor: c.separator,
-                    // A tile and a face share one leading column, so the text and its hairline start at one place.
-                    marginLeft:
-                      (leads(child.props) ? GROUPED_ROW.padX + LEAD + 12 : GROUPED_ROW.padX) + nests(child.props),
-                  },
-                ]}
-              />
-            ) : null}
-            {child}
-          </Animated.View>
-        ))}
-      </View>
+      <RowGround.Provider value={c.raised}>
+        <View style={[styles.list, { backgroundColor: c.raised }, cardEdge(scheme)]}>
+          {items.map((child, i) => (
+            <Animated.View key={child.key ?? i} entering={reducedMotion ? undefined : ROW_IN}>
+              {i > 0 ? (
+                <View
+                  style={[
+                    styles.divider,
+                    {
+                      backgroundColor: c.separator,
+                      // A tile and a face share one leading column, so the text and its hairline start at one place.
+                      marginLeft:
+                        (leads(child.props) ? GROUPED_ROW.padX + LEAD + 12 : GROUPED_ROW.padX) + nests(child.props),
+                    },
+                  ]}
+                />
+              ) : null}
+              {child}
+            </Animated.View>
+          ))}
+        </View>
+      </RowGround.Provider>
     </LayoutAnimationConfig>
   );
 }
@@ -250,15 +258,17 @@ function PlainList({ items, bleed }: { items: ReactElement[]; bleed: { marginHor
   const line = [styles.divider, styles.plainLine, { backgroundColor: c.separator }];
   return (
     <LayoutAnimationConfig skipEntering skipExiting>
-      <View style={bleed}>
-        {items.map((child, i) => (
-          <Animated.View key={child.key ?? i} entering={reducedMotion ? undefined : ROW_IN}>
-            <View style={line} />
-            {child}
-          </Animated.View>
-        ))}
-        <View style={line} />
-      </View>
+      <RowGround.Provider value={c.grouped}>
+        <View style={bleed}>
+          {items.map((child, i) => (
+            <Animated.View key={child.key ?? i} entering={reducedMotion ? undefined : ROW_IN}>
+              <View style={line} />
+              {child}
+            </Animated.View>
+          ))}
+          <View style={line} />
+        </View>
+      </RowGround.Provider>
     </LayoutAnimationConfig>
   );
 }
@@ -275,36 +285,38 @@ function MaterialList({ items, bleed }: { items: ReactElement[]; bleed: { margin
   return (
     // As on iOS: the rows it opens with come with the screen, and a group that goes takes its rows with it.
     <LayoutAnimationConfig skipEntering skipExiting>
-      <View style={bleed}>
-        {items.map((child, i) => {
-          const joined = i > 0 && joins(child.props);
-          const top = joined ? 0 : i === 0 ? SEGMENT.outer : SEGMENT.inner;
-          const bottom = i < last && joins(items[i + 1]?.props) ? 0 : i === last ? SEGMENT.outer : SEGMENT.inner;
-          return (
-            <Animated.View
-              key={child.key ?? i}
-              entering={reducedMotion ? undefined : ROW_IN}
-              style={
-                bleed
-                  ? null
-                  : [
-                      m3.segment,
-                      {
-                        backgroundColor: c.raised,
-                        marginTop: i > 0 && !joined ? SEGMENT.gap : 0,
-                        borderTopLeftRadius: top,
-                        borderTopRightRadius: top,
-                        borderBottomLeftRadius: bottom,
-                        borderBottomRightRadius: bottom,
-                      },
-                    ]
-              }
-            >
-              {child}
-            </Animated.View>
-          );
-        })}
-      </View>
+      <RowGround.Provider value={bleed ? c.grouped : c.raised}>
+        <View style={bleed}>
+          {items.map((child, i) => {
+            const joined = i > 0 && joins(child.props);
+            const top = joined ? 0 : i === 0 ? SEGMENT.outer : SEGMENT.inner;
+            const bottom = i < last && joins(items[i + 1]?.props) ? 0 : i === last ? SEGMENT.outer : SEGMENT.inner;
+            return (
+              <Animated.View
+                key={child.key ?? i}
+                entering={reducedMotion ? undefined : ROW_IN}
+                style={
+                  bleed
+                    ? null
+                    : [
+                        m3.segment,
+                        {
+                          backgroundColor: c.raised,
+                          marginTop: i > 0 && !joined ? SEGMENT.gap : 0,
+                          borderTopLeftRadius: top,
+                          borderTopRightRadius: top,
+                          borderBottomLeftRadius: bottom,
+                          borderBottomRightRadius: bottom,
+                        },
+                      ]
+                }
+              >
+                {child}
+              </Animated.View>
+            );
+          })}
+        </View>
+      </RowGround.Provider>
     </LayoutAnimationConfig>
   );
 }

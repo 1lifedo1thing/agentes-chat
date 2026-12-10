@@ -53,3 +53,14 @@ export function groupCells(count: number, size: number): GroupCells {
     ring: 0,
   };
 }
+
+/**
+ * Where cell `i` of a group's face stands in its box: a pair's second cell (a face, or the "+N" after one face) with its
+ * ring's room around it, to be filled with what the box stands on; any other cell at its place.
+ */
+export function cellPlace(g: GroupCells, i: number) {
+  const [left, top] = g.at[i] ?? [0, 0];
+  return i > 0 && g.ring > 0
+    ? { left: left - g.ring, top: top - g.ring, padding: g.ring, borderRadius: g.cell * 0.3 + g.ring }
+    : { left, top };
+}

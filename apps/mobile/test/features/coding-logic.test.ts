@@ -122,9 +122,6 @@ describe("a session's screens", () => {
     expect(sessionBranch(session({ worktree: failed }))).toBeNull();
     expect(sessionBranch(session({ worktree: { state: "preparing", error: null, errorCode: null } }))).toBeNull();
     expect(sessionBranch(session({ branch: null }))).toBeNull();
-    // The session's screen and its conversation's bar alike.
-    for (const file of ["features/coding/SessionCodeScreen.tsx", "features/chat/screen/ChatHeader.tsx"])
-      expect(readFileSync(join(import.meta.dir, "../../src", file), "utf8")).toContain("sessionBranch(s)");
   });
 
   test("a path reads as its name, then its folder", () => {

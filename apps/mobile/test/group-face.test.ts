@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { groupCells, PAIR } from "../src/features/shared/group-face";
+import { cellPlace, groupCells, PAIR } from "../src/features/shared/group-face";
 
 test("two faces overlap, each two thirds of the box, the second at its bottom-right corner, ringed", () => {
   // A list's 40: two 26 faces, the second from 14; they share a 12 square, so no corner of the box stands empty.
@@ -46,4 +46,13 @@ test("a small pill's pair keeps a ring of at least a point", () => {
     ],
     ring: 2,
   });
+});
+
+test('a pair\'s second cell, a face or the "+N" after one face, is ringed in what its row stands on', () => {
+  const pair = groupCells(2, 40);
+  expect(cellPlace(pair, 0)).toEqual({ left: 0, top: 0 });
+  // The ring's room around the second cell: 2 out from its place, its corner the face's plus the ring.
+  expect(cellPlace(pair, 1)).toEqual({ left: 12, top: 12, padding: 2, borderRadius: 26 * 0.3 + 2 });
+  // Three and four sit side by side: no ring.
+  expect(cellPlace(groupCells(3, 40), 1)).toEqual({ left: 21, top: 0 });
 });

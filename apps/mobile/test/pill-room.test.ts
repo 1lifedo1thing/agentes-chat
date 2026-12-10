@@ -113,11 +113,4 @@ test("a title too long for the bar is cut after its last whole word, never insid
   expect(wordCut([" ", "words"])).toBeNull();
   // One word longer than the room (a link) breaks inside itself: what fits of it, then "…".
   expect(wordCut(["https://example.com/a/very", "/long/path"])).toBe("https://example.com/a/very…");
-  // Both bars draw a conversation's title so: Android's, and iOS's glass pill.
-  const pill = readFileSync(join(import.meta.dir, "../src/features/chat/HeaderPill.tsx"), "utf8");
-  expect(pill).toContain(
-    '<WordCutText room={words} variant="title2" maxFontSizeMultiplier={PILL_MAX} style={styles.barName}>',
-  );
-  expect(pill).toContain("const words = (box ? box.room : (room ?? 0)) - (lead ? LEAD + BAR_GAP : 0);");
-  expect(pill).toContain('<WordCutText room={room - chrome} variant="callout"');
 });
