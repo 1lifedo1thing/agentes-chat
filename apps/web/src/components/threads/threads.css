@@ -163,6 +163,11 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
   color: var(--ink2);
   overflow-wrap: anywhere;
 }
+/* What a row says hangs under its name, not under its face, in every list of the family (Threads, Fixadas, Retornos),
+   a popover or a phone's sheet, as on the phone app. */
+.thread-pop__row > .ac-mediarow__body {
+  grid-column: 2 / -1;
+}
 .thread-pop__sub {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -209,10 +214,9 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-/* "Retornos" (the bar's ⋯, ADR 0037 addendum): her words whole under her name, a few words (80 characters at most). A
-   return whose run posted nothing goes nowhere: its row doesn't light. */
+/* "Retornos" (the bar's ⋯, ADR 0037 addendum): her words whole, a few words (80 characters at most). A return whose
+   run posted nothing here goes nowhere: its row doesn't light. */
 .returns-pop .returns-pop__about {
-  grid-column: 2 / -1;
   display: block;
   -webkit-line-clamp: none;
   overflow: visible;

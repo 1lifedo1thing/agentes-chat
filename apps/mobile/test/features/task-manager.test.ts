@@ -12,6 +12,7 @@ import {
   shownCauses,
   taskWaitGroups,
   taskWaitGroupText,
+  waitLeadOf,
 } from "@agenteschat/client/lib/task-manager";
 import {
   agentTasksHref,
@@ -437,6 +438,30 @@ describe("a computer's line (ADR 0128)", () => {
       one,
     );
     expect(words(task({ runId: "r2" })).state).toBe("Trabalhando");
+  });
+
+  test("a task's screen has a row to what holds it with nobody to answer: its line, its plan or budget, its computer", () => {
+    const page = readFileSync(join(import.meta.dir, "../../src/features/task-manager/TaskScreen.tsx"), "utf8");
+    // In line: its line's own row (`QueueSheet`), as the web's wait opens it. Its plan or budget: the usage page. Its
+    // computer away: the computer.
+    const mac = { id: "m1", name: "Mac" };
+    expect(
+      waitLeadOf(task({ runId: "q", status: "waiting_input", held: "computer_busy", machine: mac, line: full })),
+    ).toEqual({ to: "queue", machineId: "m1" });
+    expect(page).toContain("onPress={() => openQueue(line)}");
+    expect(waitLeadOf(task({ runId: "p", status: "waiting_input", held: "plan", machine: mac }))).toEqual({
+      to: "usage",
+    });
+    expect(waitLeadOf(task({ runId: "b", status: "waiting_input", held: "budget" }))).toEqual({ to: "usage" });
+    expect(page).toContain('{ icon: "chart" as const, label: t("taskManager.capacity.usage"), href: "/usage" }');
+    expect(waitLeadOf(task({ runId: "o", status: "waiting_input", held: "computer_offline", machine: mac }))).toEqual({
+      to: "computer",
+      machineId: "m1",
+    });
+    expect(page).toContain('lead?.to === "computer" && !inLine');
+    expect(page).toContain(
+      "<GroupedRow icon={held.icon} label={held.label} chevron onPress={() => router.push(held.href as never)} />",
+    );
   });
 
   test("a computer on the task manager: how many wait, or room, and how many run", async () => {

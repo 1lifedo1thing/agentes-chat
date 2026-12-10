@@ -456,12 +456,14 @@ export const opensInChat = (
 
 /**
  * Where a waiting task's state leads when pressed (what it waits on): the card in its conversation (an ok, an answer),
- * the usage page for its plan or its budget, its computer's page, or the task's own place (work another agent handed
- * it, a routine's run, behind its own long work). Null when it isn't waiting or the reader has nowhere to go.
+ * the usage page for its plan or its budget, its computer's line (in line for it) or page (away), or the task's own
+ * place (work another agent handed it, a routine's run, behind its own long work). Null when it isn't waiting or the
+ * reader has nowhere to go.
  */
 export type WaitLead =
   | { to: "card"; messageId: string }
   | { to: "usage" }
+  | { to: "queue"; machineId: string }
   | { to: "computer"; machineId: string | null }
   | { to: "task" };
 
@@ -474,6 +476,7 @@ export function waitLeadOf(
   if (reason === "plan" || reason === "budget") return { to: "usage" };
   const opens = opensInChat(task) || Boolean(task.background && task.routine);
   if (task.wait?.code === "work_queue") return opens ? { to: "task" } : null;
+  if (reason === "computer_busy" && task.machine?.id) return { to: "queue", machineId: task.machine.id };
   if (reason === "computer_busy" || reason === "computer_offline")
     return { to: "computer", machineId: task.machine?.id ?? null };
   if (task.work?.card) return { to: "card", messageId: task.work.card };

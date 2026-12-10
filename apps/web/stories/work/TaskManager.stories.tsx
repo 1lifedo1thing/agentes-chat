@@ -236,5 +236,15 @@ export const WaitLeadsToWhatHoldsIt: StoryObj = {
       },
     },
   }),
-  parameters: { pseudo: { hover: [".tm-state--lead"] } },
+  parameters: { pseudo: { hover: [".tm-lead"] } },
+};
+
+/** Ada's one task waits on you: her row's count opens it, underlined on hover, as the task's own wait does. */
+export const OneWaitOnYouLeadsToIt: StoryObj = {
+  ...screen(path, {
+    state: {
+      taskManager: { ...busy(), tasks: busy().tasks.filter((x) => x.agentId !== ADA_ID || x.runId === "r-pr") },
+    },
+  }),
+  parameters: { pseudo: { hover: [".tm-row--agent .tm-lead"] } },
 };

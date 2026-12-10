@@ -320,7 +320,7 @@ test("a task in another agent's conversation is called by what it was asked, ahe
   expect(taskPlace(t, { ...asked, subject: null, delegation: null })).toBeNull();
 });
 
-test("a wait leads to what it waits on: the card, the usage page, the computer, or the task's own place", () => {
+test("a wait leads to what it waits on: the card, the usage page, the computer's line or page, or the task's own place", () => {
   const work = { state: "you" as const, since: "2026-11-05T09:00:00.000Z", card: "m1" };
   const mine = { background: false, routine: null, machine: { id: "c1", name: "Mac" } };
   expect(waitLeadOf(task(null, null, { status: "waiting_approval", work, ...mine }))).toEqual({
@@ -333,6 +333,8 @@ test("a wait leads to what it waits on: the card, the usage page, the computer, 
     to: "computer",
     machineId: "c1",
   });
+  // In line for its computer: that computer's line, as "Ver fila" opens it.
+  expect(waitLeadOf(task("computer_busy", wait({ code: "busy" }), mine))).toEqual({ to: "queue", machineId: "c1" });
   // Behind its own long work, and a routine's run: the task's own place.
   expect(waitLeadOf(task("computer_offline", wait({ code: "work_queue" }), mine))).toEqual({ to: "task" });
   const routine = { background: true, routine: { id: "rt1", name: "Backups" }, machine: null };
