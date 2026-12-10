@@ -385,7 +385,8 @@
   font-size: 13px;
   color: var(--faint);
 }
-/* On the panel's edge, as its body and header. */
+/* On the panel's edge, as its body and header: a ghost that leads it reaches out by its plate (`.ac-acts`), so its icon
+   stands there. */
 .tm-panel__foot {
   display: flex;
   flex: none;
