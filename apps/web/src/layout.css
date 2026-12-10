@@ -9997,10 +9997,11 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   width: 100%;
   height: 100%;
 }
-/* The face over the cover's bottom edge, who it is beside it: the page's text starts a face-height sooner. */
+/* The face over the cover's bottom edge, who it is beside it: the page's text starts a face-height sooner. The words
+   start 12 under the cover, never on its edge, however many lines they take. */
 .agp-idrow {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 14px;
   padding: 0 var(--agp-gutter);
 }
@@ -10033,7 +10034,7 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   align-items: center;
   gap: 2px var(--space-2);
   min-width: 0;
-  padding-bottom: 2px;
+  padding-top: var(--space-3);
 }
 .agp-name {
   flex-basis: 100%;
@@ -10045,10 +10046,16 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+/* One line: a long role ends in "…" here, whole in its title and in Settings. */
 .agp-handle {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* The right hand's name story, its own line under the handle. */
 .agp-story {
@@ -10522,9 +10529,8 @@ html:not([data-pointer]) .agp-cell:focus-visible {
   z-index: var(--z-sticky);
   margin: 18px 0 0;
   padding: 0 var(--agp-gutter);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* Opaque: a see-through bar showed the cards scrolling under it as ghost words. */
+  background: var(--bg);
 }
 .agp-tabs .ac-tab {
   display: inline-flex;

@@ -7116,7 +7116,6 @@
     "overview": {
       "approvals_one": "{{count}} onay isteği",
       "approvals_other": "{{count}} onay isteği",
-      "approvalsYou": "Onaylar bölümünde veya sohbette onaylayın ya da reddedin",
       "approvalsWait": "Sahibi veya bir yöneticiyi bekliyor",
       "seeApprovals": "İstekleri gör",
       "does": "{{name}} ne yapar",

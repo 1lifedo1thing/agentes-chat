@@ -7177,7 +7177,6 @@
     "overview": {
       "approvals_one": "{{count}} goedkeuringsverzoek",
       "approvals_other": "{{count}} goedkeuringsverzoeken",
-      "approvalsYou": "Keur goed of weiger in Goedkeuringen of in de chat",
       "approvalsWait": "Wacht op de eigenaar of een beheerder",
       "seeApprovals": "Verzoeken bekijken",
       "does": "Wat {{name}} doet",

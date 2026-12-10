@@ -7415,7 +7415,6 @@
       "approvals_one": "{{count}} demande d'approbation",
       "approvals_many": "{{count}} demandes d'approbation",
       "approvals_other": "{{count}} demandes d'approbation",
-      "approvalsYou": "Approuvez ou refusez dans Approbations ou dans le chat",
       "approvalsWait": "En attente du propriétaire ou d'un admin",
       "seeApprovals": "Voir les demandes",
       "does": "Ce que fait {{name}}",

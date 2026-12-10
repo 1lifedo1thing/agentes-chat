@@ -6854,7 +6854,6 @@
     },
     "overview": {
       "approvals_other": "승인 요청 {{count}}개",
-      "approvalsYou": "승인 메뉴나 채팅에서 승인하거나 거절하세요",
       "approvalsWait": "소유자나 관리자를 기다리는 중",
       "seeApprovals": "요청 보기",
       "does": "{{name}}이(가) 하는 일",

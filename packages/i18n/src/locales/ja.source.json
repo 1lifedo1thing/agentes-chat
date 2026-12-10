@@ -17630,9 +17630,6 @@
       "other": "{{count}} approval requests"
     }
   },
-  "agentPage.overview.approvalsYou": {
-    "value": "Approve or decline in Approvals or in the chat"
-  },
   "agentPage.overview.approvalsWait": {
     "value": "Waiting for the owner or an admin"
   },

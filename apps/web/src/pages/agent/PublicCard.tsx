@@ -85,7 +85,7 @@ export function AgentPublicCard({
             </span>
             <div className="agp-ident">
               <h1 className="agp-name">{agent.name}</h1>
-              <span className="agp-handle">
+              <span className="agp-handle" title={agent.role ? `@${agent.handle} · ${agent.role}` : undefined}>
                 @{agent.handle}
                 {agent.role && ` · ${agent.role}`}
                 {facts && (

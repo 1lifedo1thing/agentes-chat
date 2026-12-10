@@ -52,16 +52,17 @@ export function OverviewTab() {
               <span className="ac-mediarow__head">
                 <b>{t("agentPage.overview.approvals", { count: approvals })}</b>
               </span>
-              <span className="ac-mediarow__end ac-mediarow__end--wrap">
+              {/* One line: its button stays beside the count (Ver pedidos says where they are decided). */}
+              <span className="ac-mediarow__end">
                 <Button asChild size="sm">
                   <Link to="/org/$orgId/approvals" params={{ orgId: org.id }}>
                     {t("agentPage.overview.seeApprovals")}
                   </Link>
                 </Button>
               </span>
-              <span className="ac-mediarow__body agp-attn__sub">
-                {decides ? t("agentPage.overview.approvalsYou") : t("agentPage.overview.approvalsWait")}
-              </span>
+              {!decides && (
+                <span className="ac-mediarow__body agp-attn__sub">{t("agentPage.overview.approvalsWait")}</span>
+              )}
             </div>
           </div>
         )}

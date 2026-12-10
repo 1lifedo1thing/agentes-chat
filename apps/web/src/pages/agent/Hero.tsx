@@ -66,6 +66,8 @@ export function AgentHero({
   const live = useLiveRun(agent.id);
   const busy = Boolean(live && live.status !== "waiting_approval");
   const name = draft.name.trim() || agent.name;
+  const role = draft.role.trim() || agent.role;
+  const handleLine = `@${draft.handle || agent.handle}${role ? ` · ${role}` : ""}`;
   const channelNames = (detail.data?.channels ?? []).filter((c) => saved.channels?.includes(c.id) ?? true);
   const home = channelNames[0];
   const g = agentGrammar(agent.name);
@@ -155,9 +157,8 @@ export function AgentHero({
           </span>
           <div className="agp-ident">
             <h1 className="agp-name">{name}</h1>
-            <span className="agp-handle">
-              @{draft.handle || agent.handle}
-              {(draft.role.trim() || agent.role) && ` · ${draft.role.trim() || agent.role}`}
+            <span className="agp-handle" title={handleLine}>
+              {handleLine}
             </span>
             <NoAiChip agentId={agent.id} />
             <UsageQueueChip agentId={agent.id} />
