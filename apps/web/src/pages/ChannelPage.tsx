@@ -6135,7 +6135,9 @@ function ChannelDetails({
             <ActorAvatar actor={{ type: "agent", id: r.id }} size="sm" name={r.name} />
           </OpensAgent>
           <span className="list-col">
-            <span style={{ fontWeight: 600 }}>{r.name}</span>
+            <span className="ac-captop" style={{ fontWeight: 600 }}>
+              {r.name}
+            </span>
             <span className="small muted">{agentLine(r)}</span>
           </span>
           {r.setsReply && (
@@ -6201,7 +6203,7 @@ function ChannelDetails({
         <div key={r.key} className="member-row">
           <ActorAvatar actor={{ type: "person", id: r.id }} size="sm" name={r.name} />
           <span className="list-col">
-            <span style={{ fontWeight: 600 }}>
+            <span className="ac-captop" style={{ fontWeight: 600 }}>
               {r.name}
               {r.id === me.user.id && <span className="member-row__you">{t("common.you")}</span>}
             </span>

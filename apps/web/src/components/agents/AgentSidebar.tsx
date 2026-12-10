@@ -113,7 +113,7 @@ export function AgentSidebar({
 
 /**
  * Who the agent is, at the column's top, as its page's head says it in small: its sky, its face on the sky's foot (its
- * aura while it works, else its badge), its name and its role. A press on the face opens its page beside the
+ * aura while it works, else its badge), its name and its role under it. A press on the face opens its page beside the
  * conversation.
  */
 function AgentHead({ agent }: { agent: Agent }) {

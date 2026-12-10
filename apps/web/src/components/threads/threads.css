@@ -375,8 +375,8 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .thread-head__state--archived {
   color: var(--faint);
 }
-/* The title under the bar, the conversation's size: two lines at most, then "…". The whole of it is the thread's
-   first message, right below. */
+/* The title under the bar, the conversation's size: one line, then "…", as a conversation header's lines are. The
+   whole of it is the thread's first message, right below. */
 .thread-head--rows > .thread-title {
   display: block;
   font-size: var(--text-lg);
@@ -388,7 +388,7 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .thread-head--rows .thread-title__button {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   overflow: hidden;
 }
 /* The title's line while the thread loads (`ChannelSkeleton`), as tall as the title's. */

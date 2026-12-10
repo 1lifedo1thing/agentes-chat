@@ -231,3 +231,21 @@ export const TeamStalled: StoryObj = screen(`/org/${ORG_ID}/c/${GENERAL_ID}`, {
     await expect(await onPage(".noai-banner .ac-btn")).toBeVisible();
   },
 });
+
+/** Ada waits for her plan: in the members column her line leads with the pause mark, on her words' capitals. */
+export const MemberWaitingForPlan: StoryObj = screen(ENG, {
+  state: (s) => {
+    s.agentStatuses = [
+      {
+        agentId: ADA_ID,
+        presence: "online",
+        status: { by: "auto", text: null, kind: "waiting_plan", subject: null, emoji: null, until: null },
+        activeAt: null,
+      },
+    ];
+    return s;
+  },
+  play: async () => {
+    await expect(await onPage(".members-side__line .status-line__icon")).toBeVisible();
+  },
+});

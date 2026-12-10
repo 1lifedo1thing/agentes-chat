@@ -18,8 +18,8 @@
   height: auto;
 }
 /* Who the agent is, at the column's top (`AgentHead`): its page's head in small. Its sky edge to edge under the column's
-   header, the face on the sky's foot cut out by a ring of the column, its name and role beside the face from the column's
-   margin of 16, their last line on the face's foot. */
+   header, the face on the sky's foot cut out by a ring of the column, its name and role under the face, all on the
+   column's margin of 16. */
 .dm-side__head {
   display: flex;
   flex-direction: column;
@@ -30,8 +30,9 @@
 }
 .dm-side__who {
   display: flex;
-  align-items: flex-end;
-  gap: var(--space-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   padding: 0 var(--space-4);
 }
 .dm-side__portrait {

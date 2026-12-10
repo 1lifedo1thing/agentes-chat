@@ -1169,6 +1169,16 @@ span.work-line {
   flex: 1;
   min-width: 0;
 }
+/* A member's row is the members column's: the face as big as a name's, the name's capitals on its top (`.ac-captop`),
+   the line under the name, the row's ⋯ beside the face. */
+.member-row:has(> .list-col) {
+  align-items: flex-start;
+}
+.member-row > .ac-avatar,
+.member-row > .opens-agent > .ac-avatar {
+  width: var(--name-face);
+  height: var(--name-face);
+}
 /* Canais arquivados: the rows alone, each a MediaRow (the kit's `.ac-mediarow`): the channel's mark and name on one line
    with Restaurar at its end, when it was archived under them. */
 .archived-channels {
