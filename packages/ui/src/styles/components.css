@@ -14373,27 +14373,24 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  display: flex;
 }
 .ac-track__step {
-  position: relative;
   min-width: 0;
   height: var(--control-h-md);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
 }
-/* A lone step starts where the line under it does. */
-.ac-track__step:only-child {
-  justify-items: start;
+/* Every step after the first is the line that joins it, then its node: the first node starts where the line under the
+   track does, the last ends at the track's end, at any width. */
+.ac-track__step + .ac-track__step {
+  flex: 1 1 0;
 }
 .ac-track__step + .ac-track__step::before {
   content: "";
-  position: absolute;
-  top: calc(var(--control-h-md) / 2 - 1px);
-  left: calc(-50% + 18px);
-  right: calc(50% + 18px);
+  flex: 1 1 auto;
   height: 2px;
+  margin-inline: var(--space-1);
   border-radius: 2px;
   background: var(--line2);
 }
