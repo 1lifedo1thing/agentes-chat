@@ -175,7 +175,7 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
 /*
  * "Fixadas": a row goes to the message, its Desafixar a button of its own (never inside the row's button), both in
  * one card that lights as a whole, the × inside its edge, on the name's line (the face's middle: the row's padding
- * above it), a row's room apart from the time that ends that line.
+ * above it), 12 apart from the time that ends that line, its plate too.
  */
 .pins-pop__item {
   display: flex;
@@ -187,6 +187,12 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
   flex: none;
   margin-top: var(--space-2);
 }
+/* A row with no × keeps its room beside one that has it: every time ends on one edge. */
+.thread-pop__list:has(> .pins-pop__item > .ac-close) > .pins-pop__item:not(:has(> .ac-close))::after {
+  content: "";
+  flex: none;
+  width: var(--control-h-sm);
+}
 .pins-pop__item:hover,
 html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
   background: var(--plate);
@@ -194,7 +200,7 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .pins-pop__item > .thread-pop__row {
   flex: 1;
   min-width: 0;
-  padding-right: var(--space-4);
+  padding-right: var(--space-3);
   background: transparent;
 }
 .pins-pop__time {
