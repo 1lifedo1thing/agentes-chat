@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, spyOn, test } from "bun:test";
 import { setupDom } from "@agenteschat/ui/testing/dom";
 
 setupDom();
@@ -17,6 +17,7 @@ import { CUSTOM_LOOK, FIRST_AREAS, type FirstArea } from "@agenteschat/client/li
 import { cardName } from "@agenteschat/client/lib/import/flow";
 import type { OnboardingStepId } from "@agenteschat/client/lib/onboarding";
 import { browserTimezone } from "@agenteschat/client/lib/routines";
+import { PHONE_QUERY } from "@agenteschat/ui";
 import { focusManager } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { fileSaver } from "@/components/artifacts/fileSaver";
@@ -563,6 +564,30 @@ describe("the work its first agent does (ADR 0264)", () => {
     expect(footActs()).toEqual([]);
   });
 
+  test("on a phone, each work's apps stay on its title's line: nothing ends the row under its words", async () => {
+    const real = window.matchMedia.bind(window);
+    const media = spyOn(window, "matchMedia").mockImplementation((query: string) =>
+      query === PHONE_QUERY
+        ? ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} } as unknown as MediaQueryList)
+        : real(query),
+    );
+    try {
+      await open(settingUp());
+      const support = document.querySelector(".onb-areas__list > [data-option='support']") as HTMLElement;
+      expect(support.querySelector(".ac-optrow__title .onb-area__apps")).not.toBeNull();
+      expect(support.querySelector(".ac-optrow__side")).toBeNull();
+      // Read out as the work alone: the marks are decoration.
+      expect(within(support).getByRole("button", { name: "Atendimento" })).toBeTruthy();
+      expect(areaRows()[0]).toEqual({
+        title: "Atendimento",
+        line: "Responde e-mails e chamados de clientes",
+        marks: 1,
+      });
+    } finally {
+      media.mockRestore();
+    }
+  });
+
   test("a personal workspace's own works, its footer with the person's name", async () => {
     await open(settingUp({ personal: true }));
     expect(areaRows().map((r) => r.title)).toEqual([
@@ -670,20 +695,19 @@ describe("the work its first agent does (ADR 0264)", () => {
           line: r.querySelector(".ac-optrow__desc")?.textContent,
         }),
       );
-    // The assistants people use most, by their own names; every other one is "Another AI".
-    const ai = "Sugere o primeiro agente pelo que você já faz";
+    // The assistants people use most, by their own names alone (the button that opened the dialog said what they do);
+    // every other one is "Another AI", the names it stands for under it.
     expect(rows("A sua IA")).toEqual([
-      { title: "ChatGPT", line: ai },
-      { title: "Gemini", line: ai },
-      { title: "Claude", line: ai },
+      { title: "ChatGPT", line: undefined },
+      { title: "Gemini", line: undefined },
+      { title: "Claude", line: undefined },
       { title: "Outra IA", line: "Grok, Perplexity, Cursor e mais" },
     ]);
     // The agent apps by the import's own names, each led by its mark; every other one is "Another app".
-    const app = "Traz os agentes com as instruções e as rotinas";
     expect(rows("Agentes de outro app")).toEqual([
       ...(["grok-bot", "openbotrun", "openmausbot"] as const).map((c) => ({
         title: cardName(((k: string) => k) as never, c),
-        line: app,
+        line: undefined,
       })),
       { title: "Outro app", line: "Hermes Agent, OpenClaw, Paperclip e mais" },
     ]);
@@ -1507,7 +1531,8 @@ describe("back from Checkout: the AI the person already pays for", () => {
       "Chave de API",
       "Começar grátis",
     ]);
-    expect(footNote()).toBe("Sem uma IA, os agentes não respondem.");
+    // What waits without an AI is said by Connect later's question, not under the choices too.
+    expect(footNote() ?? "").toBe("");
     expect(footActs()).toEqual(["Conectar depois"]);
   });
 
@@ -1516,9 +1541,7 @@ describe("back from Checkout: the AI the person already pays for", () => {
     expect(heading()).toBe(AI);
     await click(button("Conectar depois"), 6);
     const ask = screen().getByRole("dialog", { name: "Continuar sem uma IA?" });
-    expect(ask.textContent).toContain(
-      "Sem uma IA, a Iara não faz a primeira entrega e não responde. Ela fica esperando até você conectar uma.",
-    );
+    expect(ask.textContent).toContain("Sem uma IA, a Iara não responde nem faz a primeira entrega.");
     await click(within(ask).getByRole("button", { name: "Conectar agora" }), 6);
     expect(screen().queryByRole("dialog")).toBeNull();
     expect(heading()).toBe(AI);

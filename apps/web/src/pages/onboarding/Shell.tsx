@@ -545,7 +545,7 @@ export function AppWall({ faces }: { faces: readonly ShellFace[] }) {
     });
   }, [catalog.data, faces]);
   return (
-    <div className="onb-wall" aria-hidden="true">
+    <div className="onb-wall" aria-hidden="true" style={{ "--rows": rows.length } as CSSProperties}>
       <div className="onb-wall__rows">
         {rows.map((row) => (
           <div key={row.id} className="onb-wall__row">

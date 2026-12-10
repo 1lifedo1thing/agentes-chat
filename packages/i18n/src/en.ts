@@ -1074,9 +1074,7 @@ export const en = {
         later: "Connect later",
         /** "Connect later" asks first: without an AI the first delivery doesn't happen. */
         skipTitle: "Continue without an AI?",
-        skipText: "Without an AI, {{name}} doesn't make the first delivery or answer. He waits until you connect one.",
-        skipText_female:
-          "Without an AI, {{name}} doesn't make the first delivery or answer. She waits until you connect one.",
+        skipText: "Without an AI, {{name}} doesn't answer or make the first delivery.",
         skipGo: "Continue without AI",
         connectNow: "Connect now",
       },
@@ -1950,9 +1948,7 @@ export const en = {
       /** The button's dialog: what the person already uses, in two groups. */
       startTitle: "Start from what you already use",
       startAi: "Your AI",
-      startAiLine: "Suggests the first agent from what you already do",
       startApps: "Agents from another app",
-      startAppsLine: "Brings the agents with their instructions and routines",
       /** The last row of each group: every other AI (the ask flow's own row), every other app (the import's list). */
       startMoreAi: "Another AI",
       startMoreApp: "Another app",
@@ -2227,11 +2223,11 @@ export const en = {
       titlePersonal: "Welcome, {{first}}",
       titleNoNamePersonal: "Welcome",
       /** What people do here, under the team. */
-      intro: "Here, each person brings the agent that solves a problem of theirs.",
+      intro: "Here, everyone brings an agent for a problem of their own.",
       /** Without the permission to create agents: one line, then the way into the workspace. */
-      noPermission: "To create your agent, ask an admin for the permission to create agents.",
-      enter: "Open {{org}}",
-      enterPersonal: "Open the workspace",
+      noPermission: "Ask an admin to let you create agents.",
+      /** The workspace's name is the title's: the button says what it does at any length. */
+      enter: "Open the workspace",
       /** The way into the workspace with no agent of theirs yet, beside the logo. */
       later: "Not now, open {{org}}",
       laterPersonal: "Not now, open the workspace",

@@ -230,11 +230,12 @@ html:not([data-pointer]) .onbw__me:focus-visible {
 .onbx[data-cover] {
   overflow: hidden;
 }
+/* The answer starts a form's gap under the words, as under a dialog's head: the head's part, the body's ring. */
 .onbx__lede {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 28px var(--dialog-pad) 0;
+  padding: 28px var(--dialog-pad) var(--dialog-part-end);
 }
 .onbx[data-cover] .onbx__lede {
   padding-top: 22px;
@@ -349,9 +350,6 @@ html:not([data-pointer]) .onbx__back:focus-visible {
   font-size: 13px;
   line-height: 18px;
 }
-p.onb-usage {
-  padding: 0 var(--space-1);
-}
 .onb-usage .ac-link:where(:not(:disabled)) {
   color: var(--muted);
 }
@@ -362,10 +360,11 @@ p.onb-usage {
   cursor: default;
 }
 /* ---------- a choice: quiet rows, a hairline between them, the round choice at the end ---------- */
+/* The first row's words a form's gap under the lede: its own room above them, less the body's gap. */
 .onb-pick {
   display: flex;
   flex-direction: column;
-  margin-top: -10px;
+  margin-top: calc(-1 * var(--space-3));
 }
 .onb-pick__item + .onb-pick__item {
   border-top: 1px solid var(--line);
@@ -533,10 +532,12 @@ p.onb-usage {
 }
 
 /* ---------- the apps a team works in, as a box's header ---------- */
+/* As tall as the rows it shows (`--rows`, what the catalog fills), 10 over the first and under the last. */
 .onb-wall {
+  --shown: var(--rows, 3);
   position: relative;
   flex: none;
-  height: 178px;
+  height: calc(var(--shown) * 46px + (var(--shown) - 1) * 10px + 20px);
   overflow: hidden;
   background:
     radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, #3f88f5 16%, transparent), transparent 70%),
@@ -671,17 +672,6 @@ p.onb-usage {
     width: 50px;
     height: 50px;
   }
-  .onb-meet {
-    height: 176px;
-  }
-  .onb-meet .onb-meet__agent {
-    width: 96px;
-    height: 96px;
-  }
-  .onb-meet__glow {
-    width: 180px;
-    height: 180px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -697,12 +687,29 @@ p.onb-usage {
     }
   }
 }
-/* A short window keeps the work step's list in view: the apps' header with two rows. */
-@media (max-height: 860px) {
+/* A short window or a phone keeps the step's list in view: the apps' header with one row (on a phone only the tiles
+   its width holds whole), the agent's portrait a band shorter. */
+@media (max-height: 860px), (max-width: 640px) {
   .onb-wall {
-    height: 122px;
+    --shown: 1;
   }
-  .onb-wall__row:nth-child(3) {
+  .onb-meet {
+    height: 152px;
+  }
+  .onb-meet .onb-meet__agent {
+    width: 88px;
+    height: 88px;
+  }
+  .onb-meet__glow {
+    width: 168px;
+    height: 168px;
+  }
+  .onb-wall__row:nth-child(n + 2) {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .onb-wall__tile:nth-child(n + 6) {
     display: none;
   }
 }

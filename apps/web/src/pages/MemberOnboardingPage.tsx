@@ -262,7 +262,7 @@ export function MemberOnboardingPage({ orgId, returned = null }: { orgId: string
               disabled={leaving}
               onClick={toWorkspace}
             >
-              {t(modeKey(org, "onboarding.member.enter"), { org: org.name })}
+              {t("onboarding.member.enter")}
             </Button>
           }
         >
@@ -361,7 +361,6 @@ export function MemberOnboardingPage({ orgId, returned = null }: { orgId: string
         cover={<Pass day={1} awake cast={face ? [face] : []} computer={false} />}
         title={t("onboarding.flow.ai.title")}
         lead={t("onboarding.flow.ai.lead", who)}
-        note={<BoxNote>{t("arrival.connect.without")}</BoxNote>}
         acts={
           thinks ? (
             <Button
