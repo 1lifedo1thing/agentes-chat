@@ -741,10 +741,6 @@ a.dv-row__detail {
     flex-direction: column;
     gap: 0;
   }
-  /* A dialog's lone main button fills a phone's width (rule 23). */
-  .ac-dialog__foot > .ac-btn--primary:only-child {
-    flex: 1;
-  }
 }
 
 /* ---------- QR card --------------------------------------------------------------------
