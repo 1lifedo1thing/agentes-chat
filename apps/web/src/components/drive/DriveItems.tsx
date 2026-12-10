@@ -134,14 +134,15 @@ function useItemMenu(
   return { props, dialog: entries.dialog, share: () => entries.share(a) };
 }
 
-/** Who sees a private file, after a lock (`whoSees`), whole on hover: a press opens Compartilhar, where that changes. */
+/** Who sees a private file, after a lock (`whoSees`): a press opens Compartilhar, where that changes. */
 function WhoSees({ who, className, onShare }: { who: string; className: string; onShare: () => void }) {
+  const { t } = useTranslation();
   return (
     <button
       type="button"
       className={cx("drive-who ac-iconline", className)}
       aria-haspopup="dialog"
-      title={who}
+      title={t("share.button")}
       onClick={onShare}
     >
       <Icon name="lock" size={14} />
