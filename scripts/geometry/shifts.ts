@@ -279,9 +279,11 @@ export const SCROLL = `(() => {
 })();`;
 
 /**
- * A browser with no scroll anchoring, in Chromium: the app holds the list's place itself, as in Safari. WebKit also
- * clamps a scroller at every layout, a forced one included, where Chromium waits for the frame: a text box's height
- * read mid-change (a composer measured from "auto") clamps the conversation's list here as WebKit would.
+ * A browser with no scroll anchoring, in Chromium: the app holds the list's place itself, as in Safari. WebKit clamps a
+ * scroller at every layout, a forced one included, and so does Chromium once its scroll anchoring is off, as here: a
+ * text box's height read mid-change (a composer measured from "auto") clamps the conversation's list. The getter below
+ * clamps on each such read as WebKit would, whatever Chromium's own layout does. Where anchoring is on, it holds the
+ * list's place in Chromium.
  */
 const NO_ANCHORING = `(() => {
   const supports = CSS.supports.bind(CSS);
@@ -825,9 +827,14 @@ async function typing(tab: Tab, app: string, ids: Awaited<ReturnType<typeof seed
       ))
     )
       throw new Error(`typing: no composer to type in, in ${kind.name}`);
-    const offEnd = await worstOf([...lines(14), ...backspaces(4)], () =>
-      tab.run<number>(`(() => { const l = ${list}; return l.scrollHeight - l.scrollTop - l.clientHeight; })()`),
-    );
+    const fromEnd = () =>
+      tab.run<number>(`(() => { const l = ${list}; return l.scrollHeight - l.scrollTop - l.clientHeight; })()`);
+    const grown = await worstOf(lines(14), fromEnd);
+    // A list with nothing to scroll can't jump: its seed would pass here while testing nothing.
+    const range = await tab.run<number>(`(() => { const l = ${list}; return l.scrollHeight - l.clientHeight; })()`);
+    if (range < 100)
+      faults.push(`in ${kind.name}, the list scrolls ${Math.round(range)} px with the box grown: too short to test`);
+    const offEnd = Math.max(grown, await worstOf(backspaces(4), fromEnd));
     if (offEnd > 1)
       faults.push(
         `in ${kind.name}, pinned to its end, the end went ${Math.round(offEnd)} px out of view while the box grew or lost text`,
