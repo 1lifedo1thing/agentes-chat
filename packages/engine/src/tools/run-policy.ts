@@ -17,8 +17,8 @@ import type { ToolDefinition } from "./types";
  * - `unattended` that a routine's report or work woke (`fedByRoutine`): what the routine read (inbound mail, a
  *   webhook) feeds it, so it keeps the routine's bounds (below), plus the reply where it is (`here`), never
  *   `hand_off` nor a mission's tools; every write to a connected app asks a person, except, on the run its report
- *   or a teammate's answer to its question woke while that is all it read, the routine's own actions (`onOwnJob`,
- *   ADR 0053 addendum 2026-11-13).
+ *   or what came back from a teammate it asked or handed work woke while that is all it read, the routine's own
+ *   actions (`onOwnJob`, ADR 0053 addenda 2026-11-13 and 2026-12-10).
  * - `unattended` an integration app's message started (`fromApp`, ADR 0252): as one a routine's reading feeds, and
  *   besides the web (`PUBLIC_READS`) and the help pages every read, internal change and word elsewhere asks a person.
  * - `routine`: nothing that speaks for someone (reactions, GIFs and stickers, questions, reminders,
