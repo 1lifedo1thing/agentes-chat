@@ -510,9 +510,9 @@ describe("Quem pensa: the account on the computer and the effort (ADR 0041)", ()
   });
 
   test("at its limit beside a computer's own sign-in that is at its limit too: one more account, not that sign-in", async () => {
-    const full = {
+    const full: PlanUsage = {
       windows: [{ kind: "five_hour", usedPercent: 100 }],
-      source: "probe" as const,
+      source: "probe",
       at: new Date().toISOString(),
     };
     await onMac(
