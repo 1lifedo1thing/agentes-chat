@@ -22,10 +22,10 @@ test("a bubble's face: a light from the top left on someone else's bubble, on mi
   expect(faces(sheet("over-pages.css"))).toEqual(["msg"]);
   // Never as far as white on the page; less on the dark page and on a solid bubble, whose light words keep their
   // contrast.
-  expect(rule(looks, '.ac-msg[data-look="bubbles"]')).toMatch(/--face-up: 35%;\s*--face-down: 2\.5%;/);
-  expect(rule(looks, '[data-theme="dark"] .ac-msg[data-look="bubbles"]')).toMatch(/--face-up: 5%;\s*--face-down: 8%;/);
-  expect(rule(looks, '.ac-msg--own[data-look="bubbles"][data-tone="strong"]')).toMatch(
-    /--face-up: 8%;\s*--face-down: 6%;/,
+  expect(looks).toMatch(/\n\.ac-msg\[data-look="bubbles"\] \{\s*--face-up: 35%;\s*--face-down: 2\.5%;\s*\}/);
+  expect(looks).toMatch(/\[data-theme="dark"\] \.ac-msg\[data-look="bubbles"\] \{\s*--face-up: 5%;\s*--face-down: 8%;/);
+  expect(looks).toMatch(
+    /\.ac-msg--own\[data-look="bubbles"\]\[data-tone="strong"\] \{\s*--face-up: 8%;\s*--face-down: 6%;/,
   );
 });
 
