@@ -1,5 +1,6 @@
 import { type ArtifactDetail, isLiveFileKind, useApi, useArtifact } from "@agenteschat/client";
 import { formatJson, highlightCode } from "@agenteschat/client/lib/code";
+import { whoSees } from "@agenteschat/client/lib/drive";
 import { isJsonFile, mediaKindOfArtifact } from "@agenteschat/client/lib/files";
 import { isolatedPage } from "@agenteschat/client/lib/isolated-page";
 import { useQuery } from "@tanstack/react-query";
@@ -19,7 +20,7 @@ import { useTalkFocus } from "../live-files/talk/hooks";
 import { FileTalkLine } from "../live-files/talk/TalkLine";
 import { chooseAction } from "../settings/parts";
 import { LoadFailed } from "../shared/FirstUse";
-import { useColors, useDirectory, useOrgId } from "../shared/hooks";
+import { useColors, useDirectory, useMeId, useOrgId } from "../shared/hooks";
 import { copyText, PushedHeader, successHaptic } from "../shared/parts";
 import { useFileActions } from "./actions";
 import { FileVoice } from "./FileVoice";
@@ -60,6 +61,7 @@ export function DocumentViewer({
   const { t } = useTranslation();
   const orgId = useOrgId();
   const dir = useDirectory();
+  const meId = useMeId() ?? "";
   const line = useFileLine();
   const toast = useToast();
   const query = useArtifact(orgId, id, version);
@@ -165,10 +167,14 @@ export function DocumentViewer({
 
   return (
     <>
-      {/* The file's name as the bar's title; what it is and who sent it, the line under it. */}
+      {/* The file's name as the bar's title; what it is, who sent it and who sees a private one, the line under it. */}
       <PushedHeader
         title={info?.name ?? ""}
-        subtitle={info && detail ? line(info, [dir.nameOf(detail.createdBy)]) : undefined}
+        subtitle={
+          info && detail
+            ? line(info, [dir.nameOf(detail.createdBy), whoSees(t, detail, dir.nameOf, meId) ?? ""])
+            : undefined
+        }
         actions={bar}
       />
       {query.isError && !detail ? (

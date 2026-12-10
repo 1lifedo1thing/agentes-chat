@@ -939,6 +939,21 @@ describe("Drive", () => {
     expect(router.state.location.pathname).toBe(`/org/${ORG_ID}/dm/agent/${ATLAS_ID}`);
   });
 
+  test("a DM's file in the list: who sees it in Onde, and on its own line where Onde folds away", async () => {
+    await withDmFile();
+    await click(within(await display()).getByRole("button", { name: "Lista" }));
+    await pressEscape();
+    const row = (title: string) => screen().getByRole("button", { name: title }).closest(".drive-row") as HTMLElement;
+    const mine = row("Rascunho da proposta");
+    expect(within(mine).getByRole("button", { name: "Só você e Atlas" }).classList).toContain("drive-row__where");
+    // A narrower page hides Onde: the line under the name keeps who sees it, said once.
+    expect(mine.querySelector(".drive-row__seen")?.textContent).toBe(" · Só você e Atlas");
+    expect(mine.querySelector(".drive-row__mobile")?.textContent).not.toContain("Walter");
+    const team = row("Manual do time");
+    expect(team.querySelector(".drive-row__seen")).toBeNull();
+    expect(team.querySelector(".drive-row__mobile")?.textContent).toContain("Walter");
+  });
+
   test("a shared link opens the viewer directly", async () => {
     const first = await goDrive();
     const table = (await first.api.artifacts.list(ORG_ID)).find((a) => a.kind === "table") as Artifact;

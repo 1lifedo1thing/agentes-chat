@@ -283,7 +283,8 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.drive-row__mobile {
+.drive-row__mobile,
+.drive-row__seen {
   display: none;
 }
 .drive-row__who {
@@ -547,6 +548,9 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
   .drive-table__head .drive-row__where,
   .drive-row__where {
     display: none;
+  }
+  .drive-row__seen {
+    display: inline;
   }
 }
 @media (max-width: 720px) {

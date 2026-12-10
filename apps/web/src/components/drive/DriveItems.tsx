@@ -214,7 +214,9 @@ export function DriveRow({
               <span className="drive-row__subtext">
                 {t(`artifacts.kind.${a.kind}`)}
                 {a.version > 1 && !isLiveFileKind(a.kind) && ` · ${t("artifacts.version", { version: a.version })}`}
-                <span className="drive-row__mobile">{` · ${who ?? name} · ${when}`}</span>
+                {/* Where the Where column folds away, who sees a private file stays on this line. */}
+                {who && <span className="drive-row__seen">{` · ${who}`}</span>}
+                <span className="drive-row__mobile">{who ? ` · ${when}` : ` · ${name} · ${when}`}</span>
               </span>
             </span>
           </span>

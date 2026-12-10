@@ -8,7 +8,7 @@ import { Link } from "@tanstack/react-router";
 import { useDeferredValue, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AskAgentButton } from "@/components/AskAgentButton";
-import { useArtifactViewer, useAuthorName } from "@/components/artifacts/viewer-context";
+import { useArtifactViewer, useAuthorName, useWhoSees } from "@/components/artifacts/viewer-context";
 import { DrivePreview } from "@/components/drive/DrivePreview";
 import { ErrorState, LoadingLine } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
@@ -18,9 +18,9 @@ import { CardHead, useAgentEdit } from "./context";
 const KINDS: ArtifactKind[] = ["document", "table", "file", "diagram", "html", "diff"];
 
 /**
- * Arquivos: the Drive files this agent made or changed, newest first,
- * each with where it came from and how many versions; opening one opens it as the Drive does. Only
- * files of conversations the viewer sees (the Drive's own visibility).
+ * Arquivos: the Drive files this agent made or changed, newest first, each with where it came from (who sees it, for a
+ * private one) and how many versions; opening one opens it as the Drive does. Only files of conversations the viewer
+ * sees (the Drive's own visibility).
  */
 export function FilesTab() {
   const { t, i18n } = useTranslation();
@@ -40,6 +40,7 @@ export function FilesTab() {
   const channels = useChannels(org.id);
   const viewer = useArtifactViewer();
   const authorName = useAuthorName();
+  const whoSees = useWhoSees();
   const shown = files.artifacts ?? [];
   const count = (k: ArtifactKind) => files.counts?.[k] ?? 0;
   const all = KINDS.reduce((n, k) => n + count(k), 0);
@@ -56,7 +57,8 @@ export function FilesTab() {
       a.createdBy.type === "agent" && a.createdBy.id === agent.id
         ? null
         : t("agentPage.files.changedOther", { ...g, owner: authorName(a.createdBy) }),
-      channelName(a.channelId),
+      // A private file says who sees it, as in the Drive: a DM has no channel to name.
+      whoSees(a) ?? channelName(a.channelId),
       relativeTime(t, i18n.language, a.updatedAt),
     ]
       .filter(Boolean)
