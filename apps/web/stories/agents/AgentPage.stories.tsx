@@ -81,7 +81,9 @@ export const ToolsAndAccessDrive: StoryObj = screen(page("?tab=access"), {
     }),
   play: async () => {
     await click("About Drive");
-    await body().findByText("Reads, creates, edits, organizes and deletes Drive files.", undefined, { timeout: 5000 });
+    await expect(await body().findByRole("tooltip", undefined, { timeout: 5000 })).toHaveTextContent(
+      "Reads, creates, edits, organizes and deletes Drive files.",
+    );
   },
 });
 export const Skills: StoryObj = screen(page("?tab=skills"));
