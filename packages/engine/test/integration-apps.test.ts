@@ -340,12 +340,19 @@ describe("what an app posts is its own, answered, never obeyed", () => {
       .update(schema.agentRuns)
       .set({ status: "running" })
       .where(eq(schema.agentRuns.id, appRun?.id ?? ""));
-    const second = await postAsApp(traffic(), principal, { channelId: f.general.id, text: "@dev and one more thing" });
+    const second = await postAsApp(traffic(), principal, {
+      channelId: f.general.id,
+      threadId: first.message.id,
+      text: "@dev and one more thing",
+    });
+    // Another top-level message may relay someone else outside: it is its own conversation, answered apart.
+    const other = await postAsApp(traffic(), principal, { channelId: f.general.id, text: "@dev a new question" });
     const [taken] = await f.db
       .select()
       .from(schema.agentRuns)
       .where(eq(schema.agentRuns.id, appRun?.id ?? ""));
-    expect(taken?.pendingMessageIds).toContain(second.message.id);
+    expect(taken?.pendingMessageIds).toEqual([second.message.id]);
+    expect(await runsOf(other.message.id)).toHaveLength(1);
   });
 
   test("it posts only where it may, and goes to the router like a person's message", async () => {
