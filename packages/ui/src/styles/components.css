@@ -10123,58 +10123,62 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-react--add,
   max-height: min(420px, 60vh);
   overflow-y: auto;
 }
-/* An option row's height (OptionRow) whatever the query finds, faces or none: the rows keep one height as it's typed. */
+/* Nothing to list and nothing typed: the search alone, no empty strip under a line. */
+.ac-palette__list:empty {
+  display: none;
+}
+.ac-palette__q:has(+ .ac-palette__list:empty) {
+  border-bottom-color: transparent;
+}
+/* An option row (OptionRow) whatever the query finds, faces or none: the rows keep one height, and their names one edge,
+   as it's typed. */
 .ac-palette__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: var(--option-h);
-  padding: 0 10px;
+  padding: 0 var(--menu-item-px);
   border-radius: calc(var(--radius-section) - var(--palette-pad));
   cursor: pointer;
   font-size: 14px;
 }
 .ac-palette__mark {
-  width: 22px;
+  width: var(--option-face);
   display: inline-flex;
   justify-content: center;
   color: var(--faint);
   flex: none;
 }
-.ac-palette__label {
+/* The name, then what or where it is, on one line: the place gives way first ("…"), the name only past the row's width,
+   as an option row's. */
+.ac-palette__text {
+  flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ac-palette__sub {
-  /* A long place gives way ("…") with the label, instead of pushing the row past the palette's edge. */
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-left: var(--space-2);
   color: var(--faint);
   font-size: 12.5px;
-  white-space: nowrap;
 }
 .ac-palette__enter {
   flex: none;
-  margin-left: auto;
 }
-/* When a place was: on the row's right edge, after ↵ on the active row, so every row's time ends on one edge. */
+/* When a place was: on the row's right edge (the words before it take the rest), after ↵ on the active row, so every
+   row's time ends on one edge, with the keys' hints hidden too. */
 .ac-palette__trail {
   flex: none;
-  margin-left: auto;
   color: var(--faint);
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ac-palette__enter + .ac-palette__trail {
-  margin-left: 0;
-}
+/* On the headings' edge. */
 .ac-palette__empty {
   margin: 0;
-  padding: 18px 12px;
+  padding: var(--space-4) var(--menu-item-px);
   color: var(--muted);
   font-size: 14px;
 }
