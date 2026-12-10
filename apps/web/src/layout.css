@@ -531,10 +531,10 @@ p {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  /* The workspace header: the org's name, no card (a soft fill on hover, in this corner: its button inherits it). It
-     clips nothing: its button fills it, and a clip would cut that button's focus ring (the name ends in its own "…"). */
+  /* The workspace header: the org's name, no card (a soft fill on hover). */
   border-radius: 12px;
   position: relative;
+  overflow: hidden;
   min-height: 44px;
   /* The whole header is the menu button: no inset, so every pixel of it opens the menu. */
   padding: 0;
@@ -7783,6 +7783,10 @@ html:not([data-pointer]) .sky-welcome__close:focus-visible {
   padding: 4px 10px 4px 8px;
   border-radius: inherit;
 }
+/* The button fills the header, which clips at its corner: its ring goes inside. */
+html:not([data-pointer]) .sidebar__org:not(.sidebar__org--person) .sidebar__org-button:focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
 .sidebar__org .sidebar__org-meta {
   color: var(--ink-muted);
 }
@@ -12989,6 +12993,7 @@ html:not([data-pointer]) .sidebar__grip:focus-visible {
    the workspace's mark), then the bell and the collapse, bare icons on the same sky. No foot under the list. */
 .sidebar__org--person {
   gap: 2px;
+  overflow: visible;
 }
 /* Its two buttons stand 8 apart, as buttons side by side do. */
 .sidebar:not([data-rail="true"]) .sidebar__org--person .sidebar__agora + .sidebar__head-collapse {
