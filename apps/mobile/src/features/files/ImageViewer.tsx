@@ -787,11 +787,11 @@ export function ViewerBars({
   const info = detail ? fileInfo(detail) : null;
   const author = detail ? dir.nameOf(detail.createdBy) : "";
   const meId = useMeId() ?? "";
-  // A private file's line ends on who sees it, as the web viewer's: Compartilhar below changes it.
+  // Who sees a private file, early on its one line (a narrow bar cuts the line's end): Compartilhar below changes it.
   const who = (detail && whoSees(t, detail, dir.nameOf, meId)) ?? "";
   const place = count > 1 ? t("mobile.files.place", { index: index + 1, count }) : "";
   const sub = detail
-    ? [place, author, savedWhen(savedAt(detail)), who].filter(Boolean).map(keepWhole).join(" · ")
+    ? [place, who, author, savedWhen(savedAt(detail))].filter(Boolean).map(keepWhole).join(" · ")
     : keepWhole(place);
   const prev = pageStep(index, -1, count);
   const next = pageStep(index, 1, count);

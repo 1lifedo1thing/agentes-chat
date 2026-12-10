@@ -2,6 +2,7 @@ import { type ArtifactDetail, isLiveFileKind, useApi, useArtifact } from "@agent
 import { formatJson, highlightCode } from "@agenteschat/client/lib/code";
 import { whoSees } from "@agenteschat/client/lib/drive";
 import { isJsonFile, mediaKindOfArtifact } from "@agenteschat/client/lib/files";
+import { keepWhole } from "@agenteschat/client/lib/format";
 import { isolatedPage } from "@agenteschat/client/lib/isolated-page";
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
@@ -167,12 +168,15 @@ export function DocumentViewer({
 
   return (
     <>
-      {/* The file's name as the bar's title; what it is, who sent it and who sees a private one, the line under it. */}
+      {/* The file's name as the bar's title; the line under it, who sees a private one first (a narrow bar cuts the
+          line's end), then what it is and who sent it. */}
       <PushedHeader
         title={info?.name ?? ""}
         subtitle={
           info && detail
-            ? line(info, [dir.nameOf(detail.createdBy), whoSees(t, detail, dir.nameOf, meId) ?? ""])
+            ? [keepWhole(whoSees(t, detail, dir.nameOf, meId) ?? ""), line(info, [dir.nameOf(detail.createdBy)])]
+                .filter(Boolean)
+                .join(" · ")
             : undefined
         }
         actions={bar}
