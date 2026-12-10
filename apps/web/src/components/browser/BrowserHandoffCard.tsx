@@ -115,7 +115,12 @@ export function BrowserHandoffCard({ handoff }: { handoff: BrowserHandoff }) {
             ? current.controllerUserId === me.user.id
               ? t(onDesktop ? "desktop.card.doneByYou" : "browser.card.doneByYou", { time, ...g, agent: name })
               : helper
-                ? t(onDesktop ? "desktop.card.doneBy" : "browser.card.doneBy", { ...g, time, agent: name, name: helper })
+                ? t(onDesktop ? "desktop.card.doneBy" : "browser.card.doneBy", {
+                    ...g,
+                    time,
+                    agent: name,
+                    name: helper,
+                  })
                 : t(onDesktop ? "desktop.card.doneAt" : "browser.card.doneAt", { ...g, time, agent: name })
             : status === "failed"
               ? t("browser.card.failed")
