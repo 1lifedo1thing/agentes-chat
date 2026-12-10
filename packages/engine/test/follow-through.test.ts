@@ -12,11 +12,14 @@ import {
   cancelRun,
   createAgent,
   createAgentRuns,
+  createFollowUpToolSource,
   createIssue,
   createJobHandlers,
   createPassToolSource,
   createRole,
   drainOutbox,
+  FOLLOW_THROUGH_NUDGE,
+  FOLLOW_THROUGH_NUDGE_DM,
   FOLLOW_UP_JOB,
   FOLLOW_UP_TOOL,
   insertMessage,
@@ -173,6 +176,17 @@ test("every run's end is read once by the judge, in any language: a promise in J
   // A plain answer: asked once too, done, no more turns.
   expect(followThroughCalls(f).length).toBe(3);
   expect(f.provider.calls.length).toBe(3);
+});
+
+test("no nudge or follow-up tool tells the agent to say when it comes back: the line people see says it", async () => {
+  const tools = await createFollowUpToolSource({}).tools({} as never);
+  for (const text of [
+    FOLLOW_THROUGH_NUDGE,
+    FOLLOW_THROUGH_NUDGE_DM,
+    RETURN_PAUSE_NUDGE,
+    ...tools.map((t) => t.description),
+  ])
+    expect(text).not.toMatch(/when you'?ll be back|say when|says when|saying when/i);
 });
 
 test("the prompt asks to finish what it starts, and names follow_up only when the run has it", async () => {
@@ -333,7 +347,10 @@ test("follow_up bounds: a day ahead at most, two per run, three per conversation
   expect((await call(run.id, { at: new Date(Date.now() + 25 * 3600_000).toISOString() })).result.content).toContain(
     "At most 24 hours ahead",
   );
-  expect((await call(run.id, { at: new Date(Date.now() - 60_000).toISOString() })).result.isError).toBe(true);
+  // A past time is a wrong one (often its offset), not work to do now.
+  expect((await call(run.id, { at: new Date(Date.now() - 60_000).toISOString() })).result.content).toContain(
+    "That time has passed",
+  );
   expect((await call(run.id, {})).result.isError).toBe(true);
   // Nearer than 3 minutes is a pause in its own work, not a wait: refused, either way it is given.
   expect((await call(run.id, { minutes: 2 })).result.isError).toBe(true);
@@ -1599,13 +1616,14 @@ describe("a turn end's reads and judgment", () => {
       rule: "wakes_later",
     });
     asked = 0;
-    // Unjudged, it waits: something else brings it back, its reply ends asking, two pauses were canceled already, or
-    // nothing judges returns there (a routine's run).
+    // Unjudged, it waits: something else brings it back, its reply ends asking, two pauses were canceled already,
+    // nothing judges returns there (a routine's run), or the judgment failed.
     for (const over of [
       { wakesLater: async () => true },
       { judged: "Revisei três capítulos. Sigo pelo manual novo nos outros?" },
       { state: { count: 2, executedAtNudge: 1, paused: 2 }, executed: 4 },
       { kind: "routine" as const, isPause: null },
+      { isPause: () => Promise.reject(new Error("judge down")) },
     ])
       expect(await decideTurnEnd(turn({ returns, isPause: pause(true), ...over }))).toEqual({
         outcome: "waiting",

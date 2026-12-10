@@ -436,6 +436,8 @@ export function createFollowUpToolSource(deps: { pubsub?: PubSub }): ToolSource 
           : now + Number(input.minutes ?? 0) * 60_000;
         if (!Number.isFinite(due) || (!given && !input.minutes))
           return refused("Say when: `minutes` from now, or `at` as an ISO 8601 time with its offset.");
+        // A past time is a wrong time (often its offset), not work to do now.
+        if (due <= now) return refused("That time has passed: check it and its offset.");
         if (due < now + FOLLOW_UP_LIMITS.minMinutes * 60_000)
           return refused(
             `Too soon: a follow-up waits on something outside you, ${FOLLOW_UP_LIMITS.minMinutes} minutes ahead at least. Nothing outside holds the work? Go on with it now.`,
