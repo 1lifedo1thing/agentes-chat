@@ -13340,7 +13340,7 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   border-radius: 4px;
 }
 
-/* Arquivos on the agent's page: the Drive's preview, title, its line, Abrir. */
+/* Arquivos on the agent's page: the Drive's preview, title, one line, Abrir. */
 .agp-file {
   display: flex;
   align-items: center;
@@ -13358,9 +13358,10 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   gap: 2px;
   min-width: 0;
 }
-/* Its name and its line wrap whole, never cut: the line (who sees a private file) breaks between facts. */
 .agp-file__text > .small {
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .agp-file__title {
   padding: 0;
@@ -13371,7 +13372,9 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .agp-file__title:hover {
   text-decoration: underline;

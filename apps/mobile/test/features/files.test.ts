@@ -899,7 +899,7 @@ describe("a document's head", () => {
 
   test("a private file's line ends on who sees it, in both viewers (the web viewer's byline)", () => {
     const image = readFileSync(join(import.meta.dir, "../../src/features/files/ImageViewer.tsx"), "utf8");
-    expect(image).toContain("const who = detail ? whoSees(t, detail, dir.nameOf, meId) : null;");
+    expect(image).toContain('const who = (detail && whoSees(t, detail, dir.nameOf, meId)) ?? "";');
     const doc = readFileSync(join(import.meta.dir, "../../src/features/files/DocumentViewer.tsx"), "utf8");
     expect(doc).toContain('line(info, [dir.nameOf(detail.createdBy), whoSees(t, detail, dir.nameOf, meId) ?? ""])');
   });

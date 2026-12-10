@@ -788,7 +788,7 @@ export function ViewerBars({
   const author = detail ? dir.nameOf(detail.createdBy) : "";
   const meId = useMeId() ?? "";
   // A private file's line ends on who sees it, as the web viewer's: Compartilhar below changes it.
-  const who = detail ? whoSees(t, detail, dir.nameOf, meId) : null;
+  const who = (detail && whoSees(t, detail, dir.nameOf, meId)) ?? "";
   const place = count > 1 ? t("mobile.files.place", { index: index + 1, count }) : "";
   const sub = detail
     ? [place, author, savedWhen(savedAt(detail)), who].filter(Boolean).map(keepWhole).join(" · ")

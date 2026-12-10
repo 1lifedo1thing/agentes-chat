@@ -56,15 +56,10 @@ test("what a row says wraps instead of losing its end to an ellipsis", () => {
     ".routine-row__when-text small",
     ".plan-acct__sub",
     ".settings__org>span",
-    // An agent's files: the name, and its line (who sees a private file).
-    ".agp-file__title",
-    ".agp-file__text>.small",
   ]) {
     expect([selector, last(top, selector, "text-overflow")]).toEqual([selector, undefined]);
     expect([selector, last(top, selector, "white-space")]).toEqual([selector, undefined]);
   }
-  for (const selector of [".agp-file__title", ".agp-file__text>.small"])
-    expect([selector, last(top, selector, "overflow-wrap")]).toEqual([selector, "anywhere"]);
   // An agent's and a connector's names wrap by words, never a letter a line; a level stays whole.
   expect(last(top, ".level-matrix th", "white-space")).toBe("normal");
   expect(last(top, ".level-matrix th", "overflow-wrap")).toBe("break-word");
@@ -143,10 +138,12 @@ test("titles and names in lists, panels and the inbox wrap whole; only a preview
     expect([selector, last(lists, selector, "white-space")]).toEqual([selector, undefined]);
     expect([selector, last(lists, selector, "overflow-wrap")]).toEqual([selector, "anywhere"]);
   }
-  // A Drive row's line under its name (who sees a private file, where Where folds away) breaks between whole facts.
+  // A Drive row's line under its name (who sees a private file, where Where folds away) breaks between whole facts,
+  // and its name keeps to the first line with its checkbox whatever a column beside it wraps to.
   expect(last(lists, ".drive-row__subtext", "text-overflow")).toBeUndefined();
   expect(last(lists, ".drive-row__subtext", "white-space")).toBe("normal");
   expect(last(lists, ".drive-row__subtext", "overflow-wrap")).toBe("anywhere");
+  expect(last(lists, ".drive-row__name", "align-self")).toBe("start");
   // The previews stay one line: a thread's last message, a notification's excerpt.
   for (const preview of [".thread-row__last", ".ib-row__sub"])
     expect([preview, last(lists, preview, "text-overflow")]).toEqual([preview, "ellipsis"]);
