@@ -12157,6 +12157,7 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
  */
 @media (max-width: 760px), (pointer: coarse) {
   .ac-input,
+  .ac-input-affix,
   .ac-input-affix input,
   .ac-composer textarea,
   .ac-emoji__search input,
