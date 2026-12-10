@@ -3935,7 +3935,7 @@ async function executeRunInner(
    * computer's own tools on a computer brain) and every call it tried (`triedCalls`). An `untried` nudge names them.
    */
   const evidenceFor = (t: Transcript) => {
-    const evidence = { means: [] as string[], tried: [] as string[] };
+    const evidence = { means: [] as string[], tried: [] as string[], tools: [] as string[] };
     let gathering: Promise<typeof evidence> | null = null;
     const read = async () => {
       const names = new Set([...granted, ...tools].map((x) => x.name));
@@ -3958,6 +3958,7 @@ async function executeRunInner(
             .catch(() => [])
         : [];
       evidence.means = [...turnMeans(names, teammates, await isPersonalWorkspace(db, run.orgId)), ...own];
+      evidence.tools = [...names];
       // No call executed in this run: no tool step to read.
       evidence.tried = t.executedCalls ? await triedCalls(db, run, t.harnessTried) : (t.harnessTried ?? []);
       return evidence;
