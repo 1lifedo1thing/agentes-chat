@@ -2712,8 +2712,8 @@
       "gone": {
         "title": "Bu bağlantının süresi doldu"
       },
-      "opened": {
-        "title": "Bu bağlantı zaten açıldı"
+      "done": {
+        "title": "Bu zaten burada yapıldı"
       },
       "closed": {
         "title": "Bu sayfa kapandı"
@@ -2766,17 +2766,7 @@
       },
       "connectAi": {
         "lead": "Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle.",
-        "forAgents": "{{agents}} bununla düşünecek. Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle.",
-        "way": "Nasıl bağlanır",
-        "plan": "Yapay zekâ planım",
-        "claudeOpen": "Claude girişini aç",
-        "codeEmpty": "Önce kodu yapıştır.",
-        "chatgptOpen": "ChatGPT sayfasını aç",
-        "waiting": "Girişin bitmesi bekleniyor",
-        "failed": "Giriş tamamlanmadı. Yeniden dene.",
-        "provider": "Anahtar kimin",
-        "keyEmpty": "Önce anahtarı yapıştır.",
-        "keyNote": "Sağlayıcısında denenir, sonra kilitli tutulur. Asla sohbetten geçmez."
+        "forAgents": "{{agents}} bununla düşünecek. Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle."
       },
       "connect": {
         "lead": {

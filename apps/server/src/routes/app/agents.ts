@@ -143,7 +143,7 @@ export const endpointNet = (deps: AppDeps): EndpointNet => ({
 });
 
 /** One test call per model of an endpoint, when this server has a model gateway. */
-const endpointChecks = (deps: AppDeps, userId: string, orgId: string, credentialId: string) => {
+export const endpointChecks = (deps: AppDeps, userId: string, orgId: string, credentialId: string) => {
   const gateway = deps.extras?.context?.gateway;
   return gateway ? checkEndpoint(deps.db, gateway, userId, orgId, credentialId) : Promise.resolve([]);
 };

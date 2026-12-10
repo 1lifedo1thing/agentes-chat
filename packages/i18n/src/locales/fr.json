@@ -2810,8 +2810,8 @@
       "gone": {
         "title": "Ce lien a expiré"
       },
-      "opened": {
-        "title": "Ce lien a déjà été ouvert"
+      "done": {
+        "title": "C'est déjà fait ici"
       },
       "closed": {
         "title": "Cette page s'est fermée"
@@ -2864,17 +2864,7 @@
       },
       "connectAi": {
         "lead": "Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
-        "forAgents": "{{agents}} pensera avec. Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
-        "way": "Comment connecter",
-        "plan": "Mon forfait IA",
-        "claudeOpen": "Ouvrir la connexion de Claude",
-        "codeEmpty": "Colle d'abord le code.",
-        "chatgptOpen": "Ouvrir la page de ChatGPT",
-        "waiting": "En attente de la fin de la connexion",
-        "failed": "La connexion n'a pas abouti. Réessaie.",
-        "provider": "À qui est la clé",
-        "keyEmpty": "Colle d'abord la clé.",
-        "keyNote": "Elle est testée auprès de son fournisseur, puis gardée sous clé. Elle ne passe jamais par la conversation."
+        "forAgents": "{{agents}} pensera avec. Connecte-toi avec ton forfait IA ou ajoute une clé d'API."
       },
       "connect": {
         "lead": {

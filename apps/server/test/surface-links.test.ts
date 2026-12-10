@@ -649,7 +649,7 @@ test("a new account whose workspace waits for its plan gets the plan view to pay
     expect(made.status).toBe(201);
     expect(made.body).toMatchObject({ orgName: "Paga", ready: false });
     expect(made.body.views).toEqual([
-      { kind: "plan", title: "Plan for Paga", url: expect.stringMatching(/\/v#t=[\w-]{40,}$/) },
+      { kind: "plan", title: "Plan for Paga", url: expect.stringMatching(/\/v\/plan#t=[\w-]{40,}$/) },
     ]);
   } finally {
     config.BILLING_HOLD_NEW_WORKSPACES = false;

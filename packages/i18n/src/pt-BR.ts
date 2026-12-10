@@ -2860,8 +2860,8 @@ export const ptBR = {
       gone: {
         title: "Este link expirou",
       },
-      opened: {
-        title: "Este link já foi aberto",
+      done: {
+        title: "Isso já foi feito por aqui",
       },
       closed: {
         title: "Esta página fechou",
@@ -2915,16 +2915,6 @@ export const ptBR = {
       connectAi: {
         lead: "Entre com seu plano de IA ou adicione uma chave de API.",
         forAgents: "{{agents}} vai pensar com ela. Entre com seu plano de IA ou adicione uma chave de API.",
-        way: "Como conectar",
-        plan: "Meu plano de IA",
-        claudeOpen: "Abrir o login do Claude",
-        codeEmpty: "Cole o código primeiro.",
-        chatgptOpen: "Abrir a página do ChatGPT",
-        waiting: "Esperando o login terminar",
-        failed: "O login não terminou. Tente de novo.",
-        provider: "De quem é a chave",
-        keyEmpty: "Cole a chave primeiro.",
-        keyNote: "Ela é testada com o provedor e guardada trancada. Nunca passa pela conversa.",
       },
       connect: {
         lead: {

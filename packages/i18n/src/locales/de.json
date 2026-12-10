@@ -2720,8 +2720,8 @@
       "gone": {
         "title": "Dieser Link ist abgelaufen"
       },
-      "opened": {
-        "title": "Dieser Link wurde schon geöffnet"
+      "done": {
+        "title": "Das wurde hier schon erledigt"
       },
       "closed": {
         "title": "Diese Seite wurde geschlossen"
@@ -2774,17 +2774,7 @@
       },
       "connectAi": {
         "lead": "Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu.",
-        "forAgents": "{{agents}} denkt damit. Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu.",
-        "way": "So verbinden",
-        "plan": "Mein KI-Abo",
-        "claudeOpen": "Claude-Anmeldung öffnen",
-        "codeEmpty": "Füge zuerst den Code ein.",
-        "chatgptOpen": "ChatGPT-Seite öffnen",
-        "waiting": "Warte, bis die Anmeldung fertig ist",
-        "failed": "Die Anmeldung wurde nicht abgeschlossen. Versuch es noch einmal.",
-        "provider": "Wessen Schlüssel",
-        "keyEmpty": "Füge zuerst den Schlüssel ein.",
-        "keyNote": "Er wird beim Anbieter geprüft und dann verschlossen aufbewahrt. Er geht nie durch den Chat."
+        "forAgents": "{{agents}} denkt damit. Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu."
       },
       "connect": {
         "lead": {

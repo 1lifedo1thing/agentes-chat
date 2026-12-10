@@ -63,7 +63,7 @@ test("a reply that sent pages on the outside chat shows the same pages here as b
   const one = within(row).getByRole("link", { name: `#${task.number} ${LONG}` });
   expect(one.getAttribute("href")).toBe(`/org/${ORG_ID}/issues/${task.number}`);
   // Never the link the outside chat got: the app's own pages.
-  expect([...row.querySelectorAll("a")].every((a) => !a.getAttribute("href")?.includes("/v#"))).toBe(true);
+  expect([...row.querySelectorAll("a")].every((a) => !a.getAttribute("href")?.includes("#t="))).toBe(true);
 
   // Ada's screen opens her computer over the conversation, which stays where it is.
   const at = r.router.state.location.pathname;

@@ -2898,8 +2898,8 @@
       "gone": {
         "title": "Ten link wygasł"
       },
-      "opened": {
-        "title": "Ten link został już otwarty"
+      "done": {
+        "title": "To zostało tu już zrobione"
       },
       "closed": {
         "title": "Ta strona została zamknięta"
@@ -2952,17 +2952,7 @@
       },
       "connectAi": {
         "lead": "Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "forAgents": "{{agents}} będzie z nim myśleć. Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "way": "Jak połączyć",
-        "plan": "Mój plan AI",
-        "claudeOpen": "Otwórz logowanie Claude",
-        "codeEmpty": "Najpierw wklej kod.",
-        "chatgptOpen": "Otwórz stronę ChatGPT",
-        "waiting": "Czekam, aż logowanie się skończy",
-        "failed": "Logowanie się nie skończyło. Spróbuj ponownie.",
-        "provider": "Czyj to klucz",
-        "keyEmpty": "Najpierw wklej klucz.",
-        "keyNote": "Jest sprawdzany u dostawcy, a potem trzymany pod kluczem. Nigdy nie przechodzi przez czat."
+        "forAgents": "{{agents}} będzie z nim myśleć. Zaloguj się swoim planem AI albo dodaj klucz API."
       },
       "connect": {
         "lead": {

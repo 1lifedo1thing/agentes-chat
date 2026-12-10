@@ -2621,8 +2621,8 @@
       "gone": {
         "title": "Tautan ini sudah kedaluwarsa"
       },
-      "opened": {
-        "title": "Tautan ini sudah pernah dibuka"
+      "done": {
+        "title": "Ini sudah selesai di sini"
       },
       "closed": {
         "title": "Halaman ini sudah ditutup"
@@ -2675,17 +2675,7 @@
       },
       "connectAi": {
         "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API.",
-        "forAgents": "{{agents}} akan berpikir dengannya. Masuk dengan paket AI-mu, atau tambahkan kunci API.",
-        "way": "Cara menghubungkan",
-        "plan": "Paket AI-ku",
-        "claudeOpen": "Buka halaman masuk Claude",
-        "codeEmpty": "Tempel kodenya dulu.",
-        "chatgptOpen": "Buka halaman ChatGPT",
-        "waiting": "Menunggu proses masuk selesai",
-        "failed": "Proses masuk tidak selesai. Coba lagi.",
-        "provider": "Kunci milik siapa",
-        "keyEmpty": "Tempel kuncinya dulu.",
-        "keyNote": "Kunci dicek ke penyedianya, lalu disimpan terkunci. Kunci tidak pernah lewat chat."
+        "forAgents": "{{agents}} akan berpikir dengannya. Masuk dengan paket AI-mu, atau tambahkan kunci API."
       },
       "connect": {
         "lead": {

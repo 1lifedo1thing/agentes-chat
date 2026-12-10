@@ -2805,8 +2805,8 @@
       "gone": {
         "title": "Questo link è scaduto"
       },
-      "opened": {
-        "title": "Questo link è già stato aperto"
+      "done": {
+        "title": "È già stato fatto qui"
       },
       "closed": {
         "title": "Questa pagina si è chiusa"
@@ -2859,17 +2859,7 @@
       },
       "connectAi": {
         "lead": "Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "forAgents": "{{agents}} ci penserà. Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "way": "Come collegare",
-        "plan": "Il mio piano IA",
-        "claudeOpen": "Apri l'accesso di Claude",
-        "codeEmpty": "Prima incolla il codice.",
-        "chatgptOpen": "Apri la pagina di ChatGPT",
-        "waiting": "In attesa che l'accesso finisca",
-        "failed": "L'accesso non è andato a buon fine. Riprova.",
-        "provider": "Di chi è la chiave",
-        "keyEmpty": "Prima incolla la chiave.",
-        "keyNote": "Viene verificata con il suo fornitore e poi custodita sotto chiave. Non passa mai dalla chat."
+        "forAgents": "{{agents}} ci penserà. Accedi con il tuo piano IA o aggiungi una chiave API."
       },
       "connect": {
         "lead": {

@@ -2717,8 +2717,8 @@
       "gone": {
         "title": "Deze link is verlopen"
       },
-      "opened": {
-        "title": "Deze link is al geopend"
+      "done": {
+        "title": "Dit is hier al gedaan"
       },
       "closed": {
         "title": "Deze pagina is gesloten"
@@ -2771,17 +2771,7 @@
       },
       "connectAi": {
         "lead": "Log in met je AI-abonnement of voeg een API-sleutel toe.",
-        "forAgents": "{{agents}} denkt ermee. Log in met je AI-abonnement of voeg een API-sleutel toe.",
-        "way": "Hoe koppelen",
-        "plan": "Mijn AI-abonnement",
-        "claudeOpen": "Claudes inlogpagina openen",
-        "codeEmpty": "Plak eerst de code.",
-        "chatgptOpen": "ChatGPT-pagina openen",
-        "waiting": "Wachten tot het inloggen klaar is",
-        "failed": "Het inloggen is niet afgerond. Probeer het opnieuw.",
-        "provider": "Van wie is de sleutel",
-        "keyEmpty": "Plak eerst de sleutel.",
-        "keyNote": "Hij wordt bij de aanbieder gecontroleerd en daarna achter slot bewaard. Hij gaat nooit via de chat."
+        "forAgents": "{{agents}} denkt ermee. Log in met je AI-abonnement of voeg een API-sleutel toe."
       },
       "connect": {
         "lead": {

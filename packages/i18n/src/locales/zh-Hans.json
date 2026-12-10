@@ -2621,8 +2621,8 @@
       "gone": {
         "title": "此链接已过期"
       },
-      "opened": {
-        "title": "此链接已被打开过"
+      "done": {
+        "title": "这里已经完成了"
       },
       "closed": {
         "title": "此页面已关闭"
@@ -2675,17 +2675,7 @@
       },
       "connectAi": {
         "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。",
-        "forAgents": "{{agents}} 会用它思考。用你的 AI 套餐登录，或添加一个 API 密钥。",
-        "way": "连接方式",
-        "plan": "我的 AI 套餐",
-        "claudeOpen": "打开 Claude 登录页",
-        "codeEmpty": "请先粘贴代码。",
-        "chatgptOpen": "打开 ChatGPT 页面",
-        "waiting": "正在等待登录完成",
-        "failed": "登录没有完成。请再试一次。",
-        "provider": "这是谁的密钥",
-        "keyEmpty": "请先粘贴密钥。",
-        "keyNote": "它会先由提供方验证，再加密保存。它从不经过聊天。"
+        "forAgents": "{{agents}} 会用它思考。用你的 AI 套餐登录，或添加一个 API 密钥。"
       },
       "connect": {
         "lead": {

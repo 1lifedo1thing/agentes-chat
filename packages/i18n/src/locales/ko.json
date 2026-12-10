@@ -2621,8 +2621,8 @@
       "gone": {
         "title": "이 링크는 만료되었습니다"
       },
-      "opened": {
-        "title": "이 링크는 이미 열렸습니다"
+      "done": {
+        "title": "이미 여기서 완료되었습니다"
       },
       "closed": {
         "title": "이 페이지는 닫혔습니다"
@@ -2675,17 +2675,7 @@
       },
       "connectAi": {
         "lead": "AI 플랜으로 로그인하거나 API 키를 추가하세요.",
-        "forAgents": "{{agents}}이(가) 이걸로 생각해요. AI 플랜으로 로그인하거나 API 키를 추가하세요.",
-        "way": "연결 방법",
-        "plan": "내 AI 플랜",
-        "claudeOpen": "Claude 로그인 열기",
-        "codeEmpty": "먼저 코드를 붙여 넣으세요.",
-        "chatgptOpen": "ChatGPT 페이지 열기",
-        "waiting": "로그인이 끝나기를 기다리는 중",
-        "failed": "로그인이 끝나지 않았어요. 다시 시도하세요.",
-        "provider": "누구의 키인가요",
-        "keyEmpty": "먼저 키를 붙여 넣으세요.",
-        "keyNote": "제공업체에서 확인한 뒤 잠가서 보관해요. 채팅을 거치지 않아요."
+        "forAgents": "{{agents}}이(가) 이걸로 생각해요. AI 플랜으로 로그인하거나 API 키를 추가하세요."
       },
       "connect": {
         "lead": {

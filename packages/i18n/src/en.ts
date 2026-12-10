@@ -3002,9 +3002,9 @@ export const en = {
       gone: {
         title: "This link ran out",
       },
-      /** A link of a kind that opens once, opened before. */
-      opened: {
-        title: "This link was already opened",
+      /** A page of this link already did what it is for: a key saved, an account connected, a request decided. */
+      done: {
+        title: "This was already done here",
       },
       /** The page was open and its time ended, or its person lost what it shows. */
       closed: {
@@ -3081,17 +3081,6 @@ export const en = {
         lead: "Sign in with your AI plan, or add an API key.",
         /** {{agents}} names the agents that think with it. */
         forAgents: "{{agents}} will think with it. Sign in with your AI plan, or add an API key.",
-        /** The switch between a plan's sign-in and a key. */
-        way: "How to connect",
-        plan: "My AI plan",
-        claudeOpen: "Open Claude's sign-in",
-        codeEmpty: "Paste the code first.",
-        chatgptOpen: "Open ChatGPT's page",
-        waiting: "Waiting for the sign-in to finish",
-        failed: "The sign-in didn't finish. Try again.",
-        provider: "Whose key",
-        keyEmpty: "Paste the key first.",
-        keyNote: "It is checked with its provider, then kept locked. It never goes through the chat.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {

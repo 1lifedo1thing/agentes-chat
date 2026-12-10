@@ -2805,8 +2805,8 @@
       "gone": {
         "title": "Este enlace caducó"
       },
-      "opened": {
-        "title": "Este enlace ya se abrió"
+      "done": {
+        "title": "Esto ya se hizo aquí"
       },
       "closed": {
         "title": "Esta página se cerró"
@@ -2859,17 +2859,7 @@
       },
       "connectAi": {
         "lead": "Inicia sesión con tu plan de IA o añade una clave de API.",
-        "forAgents": "{{agents}} pensará con ella. Inicia sesión con tu plan de IA o añade una clave de API.",
-        "way": "Cómo conectar",
-        "plan": "Mi plan de IA",
-        "claudeOpen": "Abrir el inicio de sesión de Claude",
-        "codeEmpty": "Pega el código primero.",
-        "chatgptOpen": "Abrir la página de ChatGPT",
-        "waiting": "Esperando a que termine el inicio de sesión",
-        "failed": "El inicio de sesión no terminó. Inténtalo de nuevo.",
-        "provider": "De quién es la clave",
-        "keyEmpty": "Pega la clave primero.",
-        "keyNote": "Se prueba con su proveedor y se guarda bajo llave. Nunca pasa por el chat."
+        "forAgents": "{{agents}} pensará con ella. Inicia sesión con tu plan de IA o añade una clave de API."
       },
       "connect": {
         "lead": {
