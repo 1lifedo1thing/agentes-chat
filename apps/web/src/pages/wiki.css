@@ -688,12 +688,14 @@ html:not([data-pointer]) .wiki-minigraph:focus-visible {
   min-height: 40px;
   padding: 0 0 10px;
 }
-/* Its face, under its controls, from the scroll area's top to its own bottom: no plate of its own on the bar. */
+/* Its face, under its controls, from the scroll area's top to its own bottom: no plate of its own on the bar. It also
+   reaches under the crumbs' room before them: a stuck bar draws its words sharp only over a face that covers all of
+   its boxes. */
 .wiki-top::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--page-top)) 0 0;
+  inset: calc(-1 * var(--page-top)) 0 0 calc(-2 * var(--ring-room));
   background: var(--bg);
 }
 /* One line, clipped: its links reach out by their plates (4) and their rings past those, so the clip keeps that much
