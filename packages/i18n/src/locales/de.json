@@ -20500,9 +20500,11 @@
       "back": "Wieder online · {{time}}",
       "useUsual": "Übliche Verbindung nutzen",
       "usedUsual": "Die Agenten nutzen wieder die übliche Verbindung.",
-      "ownerTurnsOn": "{{owner}} kann es auf der Seite von {{computer}} wieder einschalten."
+      "ownerTurnsOn": "{{owner}} kann es auf der Seite von {{computer}} wieder einschalten.",
+      "undo": "Rückgängig"
     },
     "automatic": "Automatisch",
+    "automaticTip": "Von agentes.chat geschrieben, nicht von der KI des Agenten",
     "spilled": {
       "full": "Hat auf {{to}} gedacht: {{from}} war voll.",
       "away": "Hat auf {{to}} gedacht: {{from}} war weg.",

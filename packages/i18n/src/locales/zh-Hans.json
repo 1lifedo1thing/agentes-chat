@@ -19864,9 +19864,11 @@
       "back": "已恢复联网 · {{time}}",
       "useUsual": "使用常用连接",
       "usedUsual": "智能体已改回常用连接。",
-      "ownerTurnsOn": "{{owner}} 可以在 {{computer}} 的页面重新开启。"
+      "ownerTurnsOn": "{{owner}} 可以在 {{computer}} 的页面重新开启。",
+      "undo": "撤销"
     },
     "automatic": "自动",
+    "automaticTip": "由 agentes.chat 撰写，而不是智能体的 AI",
     "spilled": {
       "full": "在 {{to}} 上思考：{{from}} 已满载。",
       "away": "在 {{to}} 上思考：{{from}} 不在线。",

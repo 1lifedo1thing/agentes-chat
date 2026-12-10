@@ -19793,9 +19793,11 @@
       "back": "다시 연결됨 · {{time}}",
       "useUsual": "평소 연결 사용",
       "usedUsual": "에이전트가 평소 연결로 돌아갔어요.",
-      "ownerTurnsOn": "{{owner}}님이 {{computer}} 페이지에서 다시 켤 수 있어요."
+      "ownerTurnsOn": "{{owner}}님이 {{computer}} 페이지에서 다시 켤 수 있어요.",
+      "undo": "실행 취소"
     },
     "automatic": "자동",
+    "automaticTip": "에이전트의 AI가 아니라 agentes.chat이 쓴 메시지예요",
     "spilled": {
       "full": "{{to}}에서 생각했습니다: {{from}}이(가) 가득 찼습니다.",
       "away": "{{to}}에서 생각했습니다: {{from}}이(가) 없었습니다.",

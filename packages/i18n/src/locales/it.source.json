@@ -50392,8 +50392,14 @@
   "chat.noInternet.ownerTurnsOn": {
     "value": "{{owner}} can turn it back on from {{computer}}'s page."
   },
+  "chat.noInternet.undo": {
+    "value": "Undo"
+  },
   "chat.automatic": {
     "value": "Automatic"
+  },
+  "chat.automaticTip": {
+    "value": "Written by agentes.chat, not by the agent's AI"
   },
   "chat.spilled.full": {
     "value": "Thought on {{to}}: {{from}} was full."

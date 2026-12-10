@@ -21149,9 +21149,11 @@
       "back": "Di nuovo online · {{time}}",
       "useUsual": "Usa la connessione di sempre",
       "usedUsual": "Gli agenti sono tornati alla connessione di sempre.",
-      "ownerTurnsOn": "{{owner}} può riattivarlo dalla pagina di {{computer}}."
+      "ownerTurnsOn": "{{owner}} può riattivarlo dalla pagina di {{computer}}.",
+      "undo": "Annulla"
     },
     "automatic": "Automatico",
+    "automaticTip": "Scritto da agentes.chat, non dall’IA dell’agente",
     "spilled": {
       "full": "Ha pensato su {{to}}: {{from}} era pieno.",
       "away": "Ha pensato su {{to}}: {{from}} era assente.",

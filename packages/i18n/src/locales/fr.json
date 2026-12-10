@@ -21134,9 +21134,11 @@
       "back": "De nouveau en ligne · {{time}}",
       "useUsual": "Utiliser la connexion habituelle",
       "usedUsual": "Les agents utilisent de nouveau la connexion habituelle.",
-      "ownerTurnsOn": "{{owner}} peut le réactiver depuis la page de {{computer}}."
+      "ownerTurnsOn": "{{owner}} peut le réactiver depuis la page de {{computer}}.",
+      "undo": "Annuler"
     },
     "automatic": "Automatique",
+    "automaticTip": "Écrit par agentes.chat, pas par l’IA de l’agent",
     "spilled": {
       "full": "A réfléchi sur {{to}} : {{from}} était plein.",
       "away": "A réfléchi sur {{to}} : {{from}} était absent.",

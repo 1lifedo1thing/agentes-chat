@@ -19801,9 +19801,11 @@
       "back": "接続が戻りました · {{time}}",
       "useUsual": "いつもの接続を使う",
       "usedUsual": "エージェントはいつもの接続に戻りました。",
-      "ownerTurnsOn": "{{owner}} が {{computer}} のページから再びオンにできます。"
+      "ownerTurnsOn": "{{owner}} が {{computer}} のページから再びオンにできます。",
+      "undo": "元に戻す"
     },
     "automatic": "自動",
+    "automaticTip": "エージェントの AI ではなく agentes.chat が書いたメッセージです",
     "spilled": {
       "full": "{{to}}で考えました：{{from}}が満杯でした。",
       "away": "{{to}}で考えました：{{from}}が不在でした。",

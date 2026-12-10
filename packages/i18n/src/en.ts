@@ -21819,9 +21819,11 @@ export const en = {
       usedUsual: "Agents use the usual connection again.",
       /** An admin turned it off: only the computer's owner may turn it on again. */
       ownerTurnsOn: "{{owner}} can turn it back on from {{computer}}'s page.",
+      undo: "Undo",
     },
-    /** Beside the time of a line the server wrote for an agent (`bodyCode`), not its AI. */
+    /** Beside the time of a line the server wrote for an agent (`bodyCode`), not its AI, and its tip. */
     automatic: "Automatic",
+    automaticTip: "Written by agentes.chat, not by the agent's AI",
     spilled: {
       full: "Thought on {{to}}: {{from}} was full.",
       away: "Thought on {{to}}: {{from}} was away.",

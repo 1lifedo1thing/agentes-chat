@@ -645,6 +645,8 @@ function ComputerPage({ machineId }: { machineId: string }) {
               nested
               title={t("devices.shareInternetOnly")}
               hint={t("devices.shareInternetOnlyHint")}
+              // Online and carrying nothing: the agents have no internet, and this switch is the way out.
+              status={internet.only && internet.stalled ? t("machines.egress.lenderStalled") : undefined}
             >
               <Switch
                 id="dv-pc-internet-only-switch"

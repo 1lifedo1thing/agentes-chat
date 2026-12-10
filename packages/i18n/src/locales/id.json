@@ -19861,9 +19861,11 @@
       "back": "Kembali online · {{time}}",
       "useUsual": "Gunakan koneksi biasa",
       "usedUsual": "Agen kembali memakai koneksi biasa.",
-      "ownerTurnsOn": "{{owner}} bisa menyalakannya lagi dari halaman {{computer}}."
+      "ownerTurnsOn": "{{owner}} bisa menyalakannya lagi dari halaman {{computer}}.",
+      "undo": "Urungkan"
     },
     "automatic": "Otomatis",
+    "automaticTip": "Ditulis oleh agentes.chat, bukan oleh AI agen",
     "spilled": {
       "full": "Berpikir di {{to}}: {{from}} sedang penuh.",
       "away": "Berpikir di {{to}}: {{from}} sedang tidak ada.",

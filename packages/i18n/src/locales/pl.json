@@ -21790,9 +21790,11 @@
       "back": "Znów online · {{time}}",
       "useUsual": "Użyj zwykłego połączenia",
       "usedUsual": "Agenci znów korzystają ze zwykłego połączenia.",
-      "ownerTurnsOn": "{{owner}} może to ponownie włączyć na stronie {{computer}}."
+      "ownerTurnsOn": "{{owner}} może to ponownie włączyć na stronie {{computer}}.",
+      "undo": "Cofnij"
     },
     "automatic": "Automatyczna",
+    "automaticTip": "Napisane przez agentes.chat, nie przez AI agenta",
     "spilled": {
       "full": "Myślał na {{to}}: {{from}} był pełny.",
       "away": "Myślał na {{to}}: {{from}} był niedostępny.",

@@ -21393,8 +21393,10 @@ export const ptBR = {
       useUsual: "Usar a conexão de sempre",
       usedUsual: "Os agentes voltaram à conexão de sempre.",
       ownerTurnsOn: "{{owner}} pode ligar de novo na página de {{computer}}.",
+      undo: "Desfazer",
     },
     automatic: "Automática",
+    automaticTip: "Escrita pelo agentes.chat, não pela IA do agente",
     spilled: {
       full: "Pensou em {{to}}: {{from}} estava cheio.",
       away: "Pensou em {{to}}: {{from}} estava fora.",

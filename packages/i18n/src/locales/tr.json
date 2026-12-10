@@ -20414,9 +20414,11 @@
       "back": "Yeniden çevrimiçi · {{time}}",
       "useUsual": "Her zamanki bağlantıyı kullan",
       "usedUsual": "Ajanlar yeniden her zamanki bağlantıyı kullanıyor.",
-      "ownerTurnsOn": "{{owner}} bunu {{computer}} sayfasından yeniden açabilir."
+      "ownerTurnsOn": "{{owner}} bunu {{computer}} sayfasından yeniden açabilir.",
+      "undo": "Geri al"
     },
     "automatic": "Otomatik",
+    "automaticTip": "Ajanın yapay zekası değil, agentes.chat yazdı",
     "spilled": {
       "full": "{{to}} üzerinde düşündü: {{from}} doluydu.",
       "away": "{{to}} üzerinde düşündü: {{from}} uzaktaydı.",

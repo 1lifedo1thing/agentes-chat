@@ -21055,9 +21055,11 @@
       "back": "Internet de vuelta · {{time}}",
       "useUsual": "Usar la conexión de siempre",
       "usedUsual": "Los agentes volvieron a la conexión de siempre.",
-      "ownerTurnsOn": "{{owner}} puede volver a activarlo en la página de {{computer}}."
+      "ownerTurnsOn": "{{owner}} puede volver a activarlo en la página de {{computer}}.",
+      "undo": "Deshacer"
     },
     "automatic": "Automático",
+    "automaticTip": "Escrito por agentes.chat, no por la IA del agente",
     "spilled": {
       "full": "Pensó en {{to}}: {{from}} estaba llena.",
       "away": "Pensó en {{to}}: {{from}} estaba fuera.",

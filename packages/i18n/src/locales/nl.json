@@ -20559,9 +20559,11 @@
       "back": "Weer online · {{time}}",
       "useUsual": "Gewone verbinding gebruiken",
       "usedUsual": "Agents gebruiken weer de gewone verbinding.",
-      "ownerTurnsOn": "{{owner}} kan het weer aanzetten op de pagina van {{computer}}."
+      "ownerTurnsOn": "{{owner}} kan het weer aanzetten op de pagina van {{computer}}.",
+      "undo": "Ongedaan maken"
     },
     "automatic": "Automatisch",
+    "automaticTip": "Geschreven door agentes.chat, niet door de AI van de agent",
     "spilled": {
       "full": "Dacht op {{to}}: {{from}} was vol.",
       "away": "Dacht op {{to}}: {{from}} was weg.",
