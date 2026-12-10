@@ -9450,13 +9450,15 @@ html:not([data-pointer]) .ac-formatbar__btn:focus-visible {
   border-radius: var(--composer-file-icon-r, var(--radius-sm));
   background: var(--sunken);
 }
-/* Beside its tile, from the tile's top: the name's capitals on it (`.ac-captop`), the size under the name. */
+/* Beside its tile, as tall as it: the name's capitals on the tile's top (`.ac-captop`), the size under the name, its
+   last letters on the tile's foot. */
 .ac-composer__file-text {
   flex: 1;
   align-self: flex-start;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: var(--space-1);
   margin-block-start: calc((52px - 40px) / 2);
 }
 .ac-composer__file-detail {
