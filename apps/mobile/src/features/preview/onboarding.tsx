@@ -6,12 +6,11 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AskAiView, AskListView, AskMarks, MoreAisView } from "@/features/onboarding/AskSheet";
-import { zoneLabel } from "@/features/onboarding/logic";
+import { appsLine, zoneLabel } from "@/features/onboarding/logic";
 import {
   AgentScreen,
   AreaScreen,
   agentWords,
-  appsLine,
   NameScreen,
   PlanScreen,
   PurposeScreen,

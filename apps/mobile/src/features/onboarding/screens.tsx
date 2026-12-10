@@ -307,15 +307,6 @@ export function PlanScreen({
   );
 }
 
-/** "Gmail e Zendesk conectados", or that the apps come later. */
-export const appsLine = (t: TFunction, locale: string, connected: readonly string[]) =>
-  connected.length > 0
-    ? t("mobile.onb.appsOn", {
-        count: connected.length,
-        apps: new Intl.ListFormat(locale, { type: "conjunction" }).format(connected),
-      })
-    : t("mobile.onb.appsLater");
-
 /** "Passo 3 de 5", what the workspace is for first; the agent's and the plan's step name themselves too. */
 export function stepProgress(t: TFunction, steps: readonly PhoneStep[], step: PhoneStep) {
   const counted: ("purpose" | PhoneStep)[] = ["purpose", ...steps];

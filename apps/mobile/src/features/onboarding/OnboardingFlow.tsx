@@ -72,12 +72,11 @@ import {
   updateOnboarding,
   useOnboardingDraft,
 } from "./draft";
-import { orgNameFromEmail, phoneTimezone, stepFailedText, workspaceAnswer, zoneLabel } from "./logic";
+import { appsLine, orgNameFromEmail, phoneTimezone, stepFailedText, workspaceAnswer, zoneLabel } from "./logic";
 import {
   AgentScreen,
   AreaScreen,
   agentWords,
-  appsLine,
   NameScreen,
   PlanScreen,
   PurposeScreen,
