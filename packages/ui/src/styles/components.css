@@ -13768,7 +13768,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 }
 .ac-mo__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 /* As tall as the name and the line under it (52 + 6 + 24). */
@@ -13788,12 +13788,15 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__mark > .ac-avatar {
   font-size: 30px;
 }
+/* In the mark's middle while shorter than it; a name that wraps runs down from the mark's top. */
 .ac-mo__titles {
+  align-self: center;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+/* A long name wraps whole, never cut: it is what the menu is about. */
 .ac-mo__title {
   margin: 0;
   font-family: var(--font-display, var(--font-sans));
@@ -13801,9 +13804,8 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   font-size: 48px;
   line-height: 52px;
   letter-spacing: -0.03em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .ac-mo__meta {
   display: flex;
@@ -13812,6 +13814,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   font-size: 14px;
   line-height: 24px;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
 }
 .ac-mo__group {
   --menu-pad: var(--space-2);
@@ -13825,14 +13828,30 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__group > .ac-menu__heading {
   padding: 6px 14px 4px;
 }
-/* The touch row (40) under any pointer: a menu that fills the screen in 15px type. */
+/*
+ * The touch row (40) under any pointer: a menu that fills the screen in 15px type. The name and the line under it are
+ * cells of the row's own grid: the value at the end stays on the name's line, and the line under the name takes the
+ * row's width, under the value too. The lead spans both, in their middle (a mark) or on the name's line (an icon).
+ */
 .ac-mo__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-3);
+  gap: 0 var(--space-3);
   padding: 10px 14px;
   border-radius: calc(var(--radius-section) - var(--space-2));
   font-size: 15px;
   line-height: 20px;
+  white-space: normal;
+}
+.ac-mo__item > :first-child:not(.ac-menu__label) {
+  grid-row: span 2;
+}
+.ac-mo__item .ac-menu__label {
+  display: contents;
+}
+.ac-mo__item .ac-menu__desc {
+  grid-column: 2 / -1;
 }
 @keyframes ac-mo-in {
   from {
@@ -13869,15 +13888,21 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__item.ac-menu__item--danger > .ac-icon {
   color: currentColor;
 }
-.ac-mo__item .ac-menu__label {
-  flex: 1;
-}
+/* A long name wraps inside the card; its count stays after its last word, on the capitals' middle (the chip's figures
+   on the name's baseline). */
 .ac-mo__name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  grid-column: 2;
+  overflow-wrap: anywhere;
 }
+.ac-mo__name > .ac-countchip {
+  margin-left: var(--space-2);
+}
+/* On the name's first line, however many lines the name wraps to. */
 .ac-mo__item .ac-menu__hint {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  min-height: 1lh;
   margin-left: auto;
   display: flex;
   align-items: center;
@@ -13961,7 +13986,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
     height: 70px;
   }
 }
-.ac-mo__group > hr.ac-menu__separator {
+hr.ac-menu__separator {
   border: 0;
 }
 
