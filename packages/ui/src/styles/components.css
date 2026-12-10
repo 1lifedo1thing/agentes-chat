@@ -12513,8 +12513,9 @@ html:not([data-pointer]) .ac-run-bars__bar:focus-visible {
 .ac-optrow--lead {
   padding-left: 12px;
 }
-/* A list of titles alone: each row as tall as a main control, not as a row of two lines. */
-.ac-optlist:not(:has(.ac-optrow__desc, .ac-optrow__lead)) > .ac-optrow {
+/* A list of titles alone: each row as tall as a main control, not as a row of two lines, the chosen one inside its
+   attached card too. Only the plain rows' height: `:where` leaves the tiles', the list's and the flat links' own. */
+:where(.ac-optlist:not(:has(.ac-optrow__desc, .ac-optrow__lead))) .ac-optrow {
   min-height: var(--control-h-lg);
 }
 .ac-optrow:hover {
