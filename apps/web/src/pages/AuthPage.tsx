@@ -107,13 +107,16 @@ export const isBrowserStartProvider = (v: unknown): v is BrowserStartProvider =>
 const ownerRefusal = (e: unknown) =>
   e === "owner_gone" ? "auth.desktopOwner.gone" : e === "owner_none" ? "auth.desktopOwner.none" : undefined;
 
-/** Help under a new password, live: what's missing, or "Senha ok." */
+/**
+ * Help under a new password, live: what's missing, or "Senha ok." Too short is a step on the way, never an error (the
+ * button waits for it): only too long is.
+ */
 export function passwordHelp(t: TFunction, password: string) {
   const state = passwordState(password);
   if (state === "empty") return { text: t("auth.passwordHelp"), invalid: false };
   if (state === "ok") return { text: t("auth.passwordOk"), invalid: false };
   if (state === "long") return { text: t("auth.passwordTooLong"), invalid: true };
-  return { text: t("auth.passwordMissing", { count: 8 - password.length }), invalid: true };
+  return { text: t("auth.passwordMissing", { count: 8 - password.length }), invalid: false };
 }
 
 /** A new password's help: one pixel per character up to the 8 needed, then "Senha ok." */

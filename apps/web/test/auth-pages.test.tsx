@@ -561,11 +561,18 @@ describe("Criar conta (e-mail novo)", () => {
     expect(screen().getByText("Pelo menos 8 caracteres.")).toBeTruthy();
     await type("Crie uma senha", "curta");
     expect(screen().getByText("Faltam 3 caracteres (mínimo de 8).")).toBeTruthy();
+    // Short is a step on the way, said quietly: neither the field nor the count is red.
+    expect(screen().getByLabelText("Crie uma senha").getAttribute("aria-invalid")).toBeNull();
+    expect(document.querySelector(".auth__help--bad")).toBeNull();
     expect(
       screen()
         .getByRole("button", { name: /Criar conta/ })
         .hasAttribute("disabled"),
     ).toBe(true);
+    // Past the most a password takes is the one fault: then the field and its line say so.
+    await type("Crie uma senha", "x".repeat(129));
+    expect(screen().getByLabelText("Crie uma senha").getAttribute("aria-invalid")).toBe("true");
+    expect(document.querySelector(".auth__help--bad")?.textContent).toContain("Use no máximo 128 caracteres.");
     await type("Crie uma senha", "senha-longa");
     expect(screen().getByText("Senha ok.")).toBeTruthy();
     await press(/Criar conta/);
