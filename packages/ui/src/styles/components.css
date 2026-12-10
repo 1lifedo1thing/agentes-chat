@@ -10157,10 +10157,17 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-react--add,
 .ac-tools__head:hover {
   background: var(--plate-soft);
 }
-/* Inside the card's clip: the ring goes inward. */
+/* Inside the card's clip: the ring goes inward, along the card's corners (its foot square while the lines show). */
 html:not([data-pointer]) .ac-tools__head:focus-visible {
   outline: 2px solid var(--focus-color);
   outline-offset: -2px;
+}
+.ac-tools__head {
+  border-radius: inherit;
+}
+.ac-tools__head[aria-expanded="true"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 .ac-tools__logos {
   display: inline-flex;
@@ -10286,12 +10293,23 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* One column for the logo on every line, with a logo or without: the words, the why and the open view start on one
+   edge (`.ac-tools__why`, `.ac-tools__detail` and `.ac-tools__note` sit 38 in: the row's 8, this 20 and the gap). */
 .ac-tools__logo {
   display: inline-grid;
   place-items: center;
   flex: none;
+  min-width: 20px;
   min-height: 20px;
   line-height: 0;
+}
+/* What a call came to and its time, together at the end of the words' last line, or on a line of their own under the
+   words, at its end, when they don't fit there: every time ends on the edge before the mark. */
+.ac-tools__meta {
+  display: inline-flex;
+  flex: none;
+  gap: 10px;
+  margin-left: auto;
 }
 .ac-tools__label {
   display: flex;

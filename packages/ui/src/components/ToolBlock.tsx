@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../cx";
 import { useMorph } from "../motion";
 import type { AgentColor } from "./AgentLook";
@@ -187,11 +187,27 @@ function Line({
             {line.target}
           </code>
         )}
-        {line.hint && <small>{line.hint}</small>}
+        {line.hint && (
+          <small>
+            {/* A tool's snake_case name breaks after its underscores, never inside a word. */}
+            {[...line.hint.matchAll(/[^_]+_*|_+/g)].map((part) => (
+              <Fragment key={part.index}>
+                {Boolean(part.index) && <wbr />}
+                {part[0]}
+              </Fragment>
+            ))}
+          </small>
+        )}
+        {(line.meta || line.count || line.time) && (
+          // The words' last line ends with them where they fit, else they take a line of their own under the words, at
+          // its end: the words keep the line's width instead of a column beside them.
+          <span className="ac-tools__meta">
+            {line.meta && <span className="ac-tools__time">{line.meta}</span>}
+            {line.count && <span className="ac-tools__time">{line.count}</span>}
+            {line.time && <span className="ac-tools__time">{line.time}</span>}
+          </span>
+        )}
       </span>
-      {line.meta && <span className="ac-tools__time">{line.meta}</span>}
-      {line.count && <span className="ac-tools__time">{line.count}</span>}
-      {line.time && <span className="ac-tools__time">{line.time}</span>}
       <Mark state={line.state} color={color} />
       {opens ? <Chevron className="ac-tools__linechev" /> : <span className="ac-tools__linechev" />}
     </>
@@ -259,8 +275,10 @@ export function ToolLink({
                   {target}
                 </code>
               )}
+              <span className="ac-tools__meta">
+                <span className="ac-tools__time">{action}</span>
+              </span>
             </span>
-            <span className="ac-tools__time">{action}</span>
             <Chevron className="ac-tools__linechev" />
           </button>
         </li>
