@@ -2193,7 +2193,8 @@
     /**
      * On a phone, a lone main button fills what holds it (rule 23): the only button in a card, a request's foot, a
      * notice, a dialog's foot, an empty state or a MediaRow's end that went under the row, and a primary, at 90% or
-     * more of that box's width inside its padding. One beside a ghost (Cancelar, Ver) is a pair, not lone. Phone
+     * more of that box's width inside its padding. One beside a ghost (Cancelar, Ver) is a pair, not lone, except in a
+     * dialog's foot, whose buttons the kit stacks at the sheet's width: its main one fills it beside others too. Phone
      * widths only (`PHONE_ONLY` in check.ts).
      */
     loneprimary(out) {
@@ -2204,8 +2205,12 @@
         const buttons = [...box.querySelectorAll(".ac-btn")].filter(
           (b) => seen(b) && b.parentElement.closest(HOLDS) === box,
         );
-        const [only] = buttons;
-        if (buttons.length !== 1 || !only.matches(".ac-btn--primary")) continue;
+        const only = box.matches(".ac-dialog .ac-dialog__foot")
+          ? buttons.find((b) => b.matches(".ac-btn--primary"))
+          : buttons.length === 1
+            ? buttons[0]
+            : undefined;
+        if (!only?.matches(".ac-btn--primary")) continue;
         // An agent's request keeps its capsule in the agent's tone at its words' width on every screen, as the phone app
         // does (ADR 0277).
         if (only.matches(".ac-btn--tint")) continue;

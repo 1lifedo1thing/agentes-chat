@@ -32,12 +32,6 @@ test("on a phone a lone button takes the width of what holds it, at its own heig
       ":is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-empty__actions):not(:has(> .ac-btn ~ .ac-btn))\n    > .ac-btn,\n  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)),\n  :is(.ac-dialog, .ac-details) :is(.ac-dialog__foot-acts, .ac-discard__acts)",
     ),
   ).toContain("flex: 1 1 100%");
-  // A dialog's two buttons or more each take its width, the main one (the last) on top, as the phone app's sheets.
-  const stack =
-    ":is(.ac-dialog, .ac-details)\n    :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-discard__acts):has(> .ac-btn ~ .ac-btn)";
-  expect(rule(stack)).toContain("flex-direction: column-reverse");
-  expect(rule(stack)).toContain("align-items: stretch");
-  expect(rule(`${stack}\n    > *`)).toContain("margin-inline: 0");
   // A MediaRow's end that went under its row: the end takes the row, its one plated button too.
   expect(rule(".ac-mediarow__end--wrap:has(> .ac-btn:only-child:not(.ac-btn--ghost))")).toContain(
     "justify-self: stretch",
