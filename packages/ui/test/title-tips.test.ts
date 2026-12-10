@@ -286,6 +286,22 @@ describe("what carries a tip", () => {
     expect(await shows(cut(120))).toBeNull();
   });
 
+  test("a filter's and a token's words cut short are said whole, unless the token has a tip of its own", async () => {
+    const cut = (html: string) => {
+      const el = page(html);
+      const label = el.firstElementChild as HTMLElement;
+      Object.defineProperty(label, "scrollWidth", { configurable: true, value: 240 });
+      Object.defineProperty(label, "clientWidth", { configurable: true, value: 120 });
+      return el;
+    };
+    const filter =
+      '<button aria-pressed="true"><span class="ac-filtertoggle__text">Precisa de uma decisão</span></button>';
+    expect(await shows(cut(filter))).toBe("Precisa de uma decisão");
+    const token = '<span class="ac-token"><span class="ac-token__label">bento@example.com</span></span>';
+    expect(await shows(cut(token))).toBe("bento@example.com");
+    expect(await shows(cut(token.replace('"ac-token"', '"ac-token" data-no-tip=""')))).toBeNull();
+  });
+
   test("a closed select's chosen value cut short is said whole, its name without the face beside it", async () => {
     const select = (scroll: number, expanded = false) => {
       const trigger = page(

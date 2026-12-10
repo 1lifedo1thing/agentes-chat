@@ -11621,8 +11621,10 @@ html:not([data-pointer]) .ac-searchfield__clear:focus-visible {
   box-shadow: var(--field-ring);
 }
 
+/* Never wider than its row: a longer label ends in "…" (`.ac-filter__text`), said whole by the title tip. */
 .ac-filtertoggle {
   flex: none;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -11741,7 +11743,8 @@ html:not([data-pointer]) .ac-filter__clear:focus-visible {
   outline: none;
   box-shadow: var(--field-ring);
 }
-.ac-filter__text {
+.ac-filter__text,
+.ac-filtertoggle__text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
