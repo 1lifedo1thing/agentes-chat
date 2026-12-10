@@ -1008,6 +1008,18 @@
     },
     stack(out) {
       const q = ".ac-dialog__body,.ac-form,.ac-tabpanel,form";
+      // A box with no surface that keeps its controls' rings room (padding its margin gives back, `--ring-room`)
+      // stands where its content does.
+      const edges = (box) => {
+        const r = box.getBoundingClientRect();
+        const s = style(box);
+        const room = (margin, padding) =>
+          hasSurface(s) ? 0 : Math.max(0, Math.min(-parseFloat(margin), parseFloat(padding)));
+        return {
+          top: r.top + room(s.marginTop, s.paddingTop),
+          bottom: r.bottom - room(s.marginBottom, s.paddingBottom),
+        };
+      };
       for (const el of document.querySelectorAll(q)) {
         if (!seen(el)) continue;
         const s = style(el);
@@ -1016,7 +1028,7 @@
         if (!(want > 0)) continue;
         const kids = flow(el);
         for (let i = 1; i < kids.length; i++) {
-          const gap = kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom;
+          const gap = edges(kids[i]).top - edges(kids[i - 1]).bottom;
           // Sections stand 24 apart wherever they are (the kit's `Section`), more than the parts of a form.
           const sections =
             kids[i].matches(".ac-section:not(.ac-section--divider)") && kids[i - 1].matches(".ac-section");

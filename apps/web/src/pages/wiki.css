@@ -1366,7 +1366,7 @@ html:not([data-pointer]) .wiki-history__item:focus-visible {
 .wiki-folders-pop__list {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   min-height: 0;
   margin-top: 6px;
   overflow-y: auto;
@@ -1375,10 +1375,10 @@ html:not([data-pointer]) .wiki-history__item:focus-visible {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 36px;
+  min-height: var(--menu-item-h);
   padding: 0 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--ink2);
   font: inherit;
@@ -1400,6 +1400,11 @@ html:not([data-pointer]) .wiki-history__item:focus-visible {
   box-shadow: var(--chosen-shadow);
   color: var(--ink);
   font-weight: 600;
+}
+/* The list scrolls with its rows at its edges: the ring goes inside, where the list can't clip it. */
+html:not([data-pointer]) .wiki-folders-pop__row:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-inset);
 }
 .wiki-folders-pop__row .ac-icon {
   flex: none;
