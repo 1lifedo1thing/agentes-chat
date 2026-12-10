@@ -2862,6 +2862,70 @@
         }
       }
     },
+    /**
+     * A strip of tabs or sections (a tab list, a nav) wider than its box shows that it goes on where it cuts a word: it
+     * fades on that side. A word cut at its edge with no fade, or under something pinned to its end (which the strip's
+     * fade never reaches), reads as broken. A captured screen ran no script, so a strip whose script keeps its fade from
+     * its scroll (`useScrollEdges`' `data-fade-*`, `useScrollSides`' `data-more`) is measured with the flags that script
+     * would set there.
+     */
+    stripcut(out) {
+      for (const strip of document.body.querySelectorAll('[role="tablist"],nav')) {
+        const ss = style(strip);
+        const row = ss.display.includes("flex") && ss.flexDirection.startsWith("row") && ss.flexWrap === "nowrap";
+        if (!row || ss.overflowX === "visible" || !seen(strip) || inFloat(strip)) continue;
+        const more = {
+          start: strip.scrollLeft > 1,
+          end: strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1,
+        };
+        if (!more.start && !more.end) continue;
+        const r = strip.getBoundingClientRect();
+        const edge = { start: r.left + strip.clientLeft, end: r.left + strip.clientLeft + strip.clientWidth };
+        const pinned = { start: false, end: false };
+        // Pinned to an end (sticky, inside the strip's padding): what slides under it ends at its edge.
+        const pins = [...strip.children].filter((kid) => seen(kid) && style(kid).position === "sticky");
+        for (const pin of pins) {
+          const p = pin.getBoundingClientRect();
+          if (style(pin).right !== "auto" && p.left < edge.end) {
+            edge.end = Math.min(edge.end, p.left);
+            pinned.end = true;
+          } else if (style(pin).left !== "auto" && p.right > edge.start) {
+            edge.start = Math.max(edge.start, p.right);
+            pinned.start = true;
+          }
+        }
+        // Words a box of their own cuts first (a label with its "…") are that box's, not the strip's.
+        const clipper = (el) => {
+          for (let p = el; p !== strip; p = p.parentElement) if (style(p).overflowX !== "visible") return p;
+          return strip;
+        };
+        const cut = { start: null, end: null };
+        for (const el of strip.querySelectorAll("*")) {
+          if (!ownText(el) || !seen(el) || pins.some((pin) => pin.contains(el)) || clipper(el) !== strip) continue;
+          for (const n of el.childNodes) {
+            if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+            for (const t of textRange(n).getClientRects()) {
+              if (t.width <= 0) continue;
+              if (!cut.start && t.left < edge.start - 1 && t.right > edge.start + 1) cut.start = el;
+              if (!cut.end && t.left < edge.end - 1 && t.right > edge.end + 1) cut.end = el;
+            }
+          }
+        }
+        if (!cut.start && !cut.end) continue;
+        // The flags as the strip's script would set them, then put back.
+        const flags = ["data-fade-start", "data-fade-end", "data-more"].map((a) => [a, strip.getAttribute(a)]);
+        strip.setAttribute("data-fade-start", String(more.start));
+        strip.setAttribute("data-fade-end", String(more.end));
+        strip.setAttribute("data-more", more.start && more.end ? "both" : more.start ? "start" : "end");
+        const faded = (ss.maskImage || ss.webkitMaskImage || "none") !== "none";
+        for (const [a, v] of flags) v === null ? strip.removeAttribute(a) : strip.setAttribute(a, v);
+        for (const side of ["start", "end"]) {
+          const el = cut[side];
+          if (el && (pinned[side] || !faded))
+            out.push({ rule: "stripcut", node: el, el: sig(el), box: sig(strip), side, text: words(el) });
+        }
+      }
+    },
   };
 
   /**

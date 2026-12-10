@@ -3243,8 +3243,9 @@ html:not([data-pointer]) .ac-pill:has(:focus-visible) .ac-check {
 }
 
 /* Tabs: a strip that never cuts a label. When its tabs don't fit it scrolls sideways by swipe, with no scrollbar,
-   fading at the side with more to see (with `.ac-seg`, below). It keeps its height in a column that scrolls: a box
-   that clips may shrink to nothing there. */
+   fading at the side with more to see (with `.ac-seg`, below), or, with a "More" menu, takes in only the tabs that fit
+   and the menu holds the rest. It keeps its height in a column that scrolls: a box that clips may shrink to nothing
+   there. */
 .ac-tabs {
   display: flex;
   flex: none;
@@ -3257,14 +3258,22 @@ html:not([data-pointer]) .ac-pill:has(:focus-visible) .ac-check {
 .ac-tabs::-webkit-scrollbar {
   display: none;
 }
-/* What follows the tabs ("More") stays at the strip's end on the page's face, so it never goes past the edge: the
-   tab cut under it says the strip slides. */
-.ac-tabs__end {
-  position: sticky;
-  right: 0;
-  display: flex;
-  flex: none;
-  background: var(--bg);
+/* A tab the "More" menu holds stays in the strip, out of the row and unseen, so its width is known when it may come
+   back. Unseen, it takes no click and no focus. */
+.ac-tab[data-over] {
+  position: absolute;
+  visibility: hidden;
+}
+/* "More": a tab itself, its words, then what it holds (a count), then its quiet chevron. Centred on the line, the
+   chevron rises to the capitals' middle, --cap-mid above the line's. */
+.ac-tabs > .ac-tab.ac-tabs__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.ac-tabs__more > .ac-icon:last-child {
+  color: var(--faint);
+  translate: 0 calc(-1 * var(--cap-mid));
 }
 .ac-tabpanel {
   display: flex;
@@ -6765,11 +6774,11 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   }
 }
 /*
- * Tabs and segmented choices fade the same way from flags their component keeps as the row scrolls (`useScrollEdges`),
- * with no animation, so the fade is there with reduced motion too: without it a cut label was the only sign that the
- * row slides. What is pinned at the tabs' end (`.ac-tabs__end`) is never faded.
+ * Tabs, segmented choices and a dialog's pages on a phone fade the same way from flags their component keeps as the row
+ * scrolls (`useScrollEdges`), with no animation, so the fade is there with reduced motion too: without it a cut label
+ * was the only sign that the row slides.
  */
-:is(.ac-seg, .ac-tabs):is([data-fade-start="true"], [data-fade-end="true"]) {
+:is(.ac-seg, .ac-tabs, .ac-dialog__nav):is([data-fade-start="true"], [data-fade-end="true"]) {
   --ac-row-fade: linear-gradient(
     to right,
     transparent,
@@ -6780,10 +6789,10 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   -webkit-mask-image: var(--ac-row-fade);
   mask-image: var(--ac-row-fade);
 }
-:is(.ac-seg, .ac-tabs)[data-fade-start="true"] {
+:is(.ac-seg, .ac-tabs, .ac-dialog__nav)[data-fade-start="true"] {
   --ac-row-fade-start: 40px;
 }
-:is(.ac-seg, .ac-tabs)[data-fade-end="true"]:not(:has(> .ac-tabs__end)) {
+:is(.ac-seg, .ac-tabs, .ac-dialog__nav)[data-fade-end="true"] {
   --ac-row-fade-end: 40px;
 }
 .ac-seg::-webkit-scrollbar {
@@ -7495,11 +7504,14 @@ html:not([data-pointer]) .ac-hint:focus-visible {
   border-radius: 2px;
   background: var(--ink);
 }
-/* The first label on the content's edge, as the title and the words above and under the strip are, not 12 in. */
-.ac-tabs > .ac-tab:first-child {
+/* The first label on the content's edge, as the title and the words above and under the strip are, not 12 in: also the
+   chosen tab when every tab before it went into More. */
+.ac-tabs > .ac-tab:first-child,
+.ac-tabs > .ac-tab[data-over]:first-child ~ .ac-tab[role="tab"]:not([data-over]) {
   padding-inline-start: 0;
 }
-.ac-tabs > .ac-tab:first-child[data-state="active"]::after {
+.ac-tabs > .ac-tab:first-child[data-state="active"]::after,
+.ac-tabs > .ac-tab[data-over]:first-child ~ .ac-tab[role="tab"][data-state="active"]:not([data-over])::after {
   left: 0;
 }
 /* The strip's line already parts the first section from the tabs: no hairline of its own under it. */
