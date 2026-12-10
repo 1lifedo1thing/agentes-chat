@@ -22,7 +22,7 @@ import {
   useSideWithRoom,
 } from "../src";
 import { TIP_OPEN_MS } from "../src/components/Tip";
-import { EDGE_ROOM, fitsBeside, placeList, placeTip, pullToFit, TIP_GAP } from "../src/floating";
+import { EDGE_ROOM, fitsBeside, flipToFit, placeList, placeTip, pullToFit, TIP_GAP } from "../src/floating";
 import { HOVER_CLOSE_MS } from "../src/hooks/useHoverCard";
 import { usePullToFit } from "../src/hooks/usePullToFit";
 
@@ -148,14 +148,30 @@ describe("floating layers", () => {
         </Dialog>
       );
     }
+    const watched: Element[] = [];
+    const Real = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      observe(el: Element) {
+        watched.push(el);
+      }
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
     render(<Harness />);
     const dialog = body().getByRole("dialog", { name: "Novo evento" });
     const trigger = within(dialog).getByRole("combobox", { name: "Repetir" });
     trigger.focus();
-    await key(trigger, "Enter");
+    try {
+      await key(trigger, "Enter");
+    } finally {
+      globalThis.ResizeObserver = Real;
+    }
     const listbox = body().getByRole("listbox");
     // The list portals out of the dialog, onto the floating layer.
     expect(dialog.contains(listbox)).toBe(false);
+    // Whole where the window holds it, as a menu: its size watched, its trigger found to open on the other side.
+    expect(watched).toContain(listbox);
+    expect(trigger.getAttribute("aria-controls")).toBe(listbox.id);
     await click(within(listbox).getByRole("option", { name: "Toda semana" }));
     await act(() => new Promise((r) => setTimeout(r, 0)));
     expect(within(dialog).getByRole("combobox", { name: "Repetir" }).textContent).toContain("Toda semana");
@@ -228,6 +244,78 @@ describe("floating layers", () => {
     // A menu at its own 280px cap scrolls where it is.
     expect(pullToFit({ ...card, client: 280, height: 280 })).toBe(0);
     expect(pullToFit({ ...card, room: Number.NaN })).toBe(0);
+  });
+
+  test("a menu the room under its trigger cuts opens over it when that holds it whole, never covering its trigger", () => {
+    // A ⋯ low in a 900px window: 148 under it, 680 over it, for 312 of rows.
+    const trigger = { top: 700, bottom: 732 };
+    const menu = { scroll: 312, client: 148, height: 148, room: 148 };
+    expect(flipToFit(menu, "bottom", trigger, 900)).toBe("top");
+    // Too tall for either side: it stays, and moves over its trigger (`pullToFit`).
+    expect(flipToFit({ ...menu, scroll: 860 }, "bottom", trigger, 900)).toBeNull();
+    // High in the window, the room over it cut: under it.
+    expect(flipToFit({ ...menu, room: 60, client: 60, height: 60 }, "top", { top: 92, bottom: 124 }, 900)).toBe(
+      "bottom",
+    );
+    // Whole where it is, or at its own cap (a search list's): it stays.
+    expect(flipToFit({ ...menu, client: 312, height: 312 }, "bottom", trigger, 900)).toBeNull();
+    expect(flipToFit({ ...menu, height: 100 }, "bottom", trigger, 900)).toBeNull();
+    // Beside its trigger: never across it.
+    expect(flipToFit(menu, "right", trigger, 900)).toBeNull();
+  });
+
+  test("the layer flips first and moves over its trigger only when neither side holds it", async () => {
+    const callbacks: (() => void)[] = [];
+    const Real = globalThis.ResizeObserver;
+    const height = Object.getOwnPropertyDescriptor(window, "innerHeight");
+    globalThis.ResizeObserver = class {
+      constructor(callback: () => void) {
+        callbacks.push(callback);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 900 });
+    try {
+      const trigger = document.body.appendChild(document.createElement("button"));
+      trigger.setAttribute("aria-controls", "menu-1");
+      trigger.getBoundingClientRect = () => ({ top: 700, bottom: 732, left: 0, right: 32 }) as DOMRect;
+      const open = (scroll: number) => {
+        const el = document.body.appendChild(document.createElement("div"));
+        el.id = "menu-1";
+        el.setAttribute("data-side", "bottom");
+        el.style.setProperty("--room", "148px");
+        for (const [key, value] of [
+          ["scrollHeight", scroll],
+          ["clientHeight", 148],
+          ["offsetHeight", 148],
+        ] as const)
+          Object.defineProperty(el, key, { configurable: true, value });
+        return el;
+      };
+      const { result } = renderHook(() => usePullToFit("--room"));
+      const placed = async (el: HTMLElement) => {
+        callbacks.length = 0;
+        act(() => result.current.ref(el));
+        await act(async () => {
+          for (const callback of callbacks) callback();
+        });
+        return { side: result.current.side, pull: result.current.pull };
+      };
+      const fits = open(312);
+      expect(await placed(fits)).toEqual({ side: "top", pull: 0 });
+      act(() => result.current.ref(null));
+      fits.remove();
+      const tall = open(860);
+      expect(await placed(tall)).toEqual({ side: undefined, pull: 860 - 148 });
+      act(() => result.current.ref(null));
+      tall.remove();
+      trigger.remove();
+    } finally {
+      globalThis.ResizeObserver = Real;
+      if (height) Object.defineProperty(window, "innerHeight", height);
+    }
   });
 
   test("a right click's menu watches its size: one the room beside its point cuts moves over by what it lacks", async () => {

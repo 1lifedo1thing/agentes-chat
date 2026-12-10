@@ -65,8 +65,12 @@ export function Popover({
 }) {
   const placed = useSideWithRoom(side);
   const anchorBox = useRef<HTMLSpanElement>(null);
-  // How far it moves over its trigger to fit the window: only ever for a card the room on its side cuts.
-  const { ref: pullRef, pull } = usePullToFit("--radix-popover-content-available-height");
+  // A card the room on its side cuts: on the other side if that holds it, else over its trigger by what it lacks.
+  const {
+    ref: pullRef,
+    pull,
+    side: flipped,
+  } = usePullToFit("--radix-popover-content-available-height", { flip: !placeBy });
   // The hover card's ref rides on this stable one: a ref that changed each render would rerun `fit` and reset the pull.
   const hoverRef = useRef(hover?.content.ref);
   hoverRef.current = hover?.content.ref;
@@ -117,7 +121,7 @@ export function Popover({
       <RPopover.Portal>
         <RPopover.Content
           className={cx("ac-menu ac-popover", className)}
-          side={under ? "bottom" : placed}
+          side={flipped ?? (under ? "bottom" : placed)}
           align={align}
           sideOffset={sideOffset - pull}
           collisionPadding={EDGE_ROOM}

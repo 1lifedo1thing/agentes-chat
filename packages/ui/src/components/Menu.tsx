@@ -32,7 +32,8 @@ export function Menu({
   onClosed?: () => void;
 }) {
   const placed = useSideWithRoom(side);
-  // Taller than the room on its side: over its trigger, whole, as far as the window holds it (it scrolls only past that).
+  // Taller than the room on its side: on the other side if that holds it, else over its trigger, whole, as far as the
+  // window holds it (it scrolls only past that).
   const fit = usePullToFit(ROOM);
   return (
     <DropdownMenu.Root>
@@ -42,7 +43,7 @@ export function Menu({
           ref={fit.ref}
           className={cx("ac-menu ac-menu--dropdown", className)}
           align={align}
-          side={placed}
+          side={fit.side ?? placed}
           sideOffset={4 - fit.pull}
           collisionPadding={EDGE_ROOM}
           aria-label={label}
@@ -407,7 +408,7 @@ export function MenuAt({
 }) {
   // Read before the menu takes focus (the first render), put back when it goes.
   const [kept] = useState(selectedRanges);
-  // Taller than the room beside the point: over it, whole, as the system's menus open.
+  // Taller than the room beside the point: above it if that holds it, else over it, whole, as the system's menus open.
   const fit = usePullToFit(ROOM);
   useEffect(() => (kept ? keepSelection(kept) : undefined), [kept]);
   useEffect(() => {
@@ -448,7 +449,7 @@ export function MenuAt({
           ref={fit.ref}
           className="ac-menu ac-menu--dropdown ac-menu--at"
           align={align}
-          side="bottom"
+          side={fit.side ?? "bottom"}
           sideOffset={2 - fit.pull}
           collisionPadding={EDGE_ROOM}
           // Following, placed again each frame: Radix can't see a point (0 by 0) move.
