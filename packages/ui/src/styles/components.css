@@ -888,6 +888,10 @@ textarea.ac-input:not(:hover, :focus-visible) {
   gap: var(--space-2);
   min-width: 0;
 }
+/* Focused, its character is chosen so a key replaces it: the box's ring marks it, not the browser's blue. */
+.ac-code__box.ac-input::selection {
+  background: transparent;
+}
 .ac-code__box.ac-input {
   flex: 1 1 0;
   min-width: 0;
@@ -4988,10 +4992,14 @@ html:not([data-pointer]) .ac-receipt__action:focus-visible {
   cursor: crosshair;
   touch-action: none;
 }
+/* Its middle travels from a half thumb in at one edge to a half thumb in at the other: whole inside the area. */
 .ac-color__thumb {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  left: calc(var(--thumb) / 2 + var(--x) * (100% - var(--thumb)));
+  top: calc(var(--thumb) / 2 + var(--y) * (100% - var(--thumb)));
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
   border-radius: 50%;
   border: 2px solid #fff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
@@ -10630,12 +10638,13 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
   height: 112px;
   font-size: 36px;
 }
-/* Recurrence picker: the sentence, the frequency tabs, then days, times, period and zone */
+/* Recurrence picker: the sentence, the frequency tabs, then days, times, period and zone, a form's rhythm: its parts a
+   form's gap apart, each label a field's, as near its control. */
 .ac-recur {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--form-gap);
+  padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--raised);
   box-shadow: var(--e1), var(--top);
@@ -10672,6 +10681,11 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
 .ac-recur__n {
   width: 56px;
   text-align: center;
+}
+/* In a row of small controls (the day chips, a small select or tab strip), the number is as tall as they are. */
+.ac-recur__row .ac-recur__n.ac-input {
+  height: var(--control-h-sm);
+  border-radius: var(--control-r-sm);
 }
 .ac-recur__days {
   display: inline-flex;
@@ -10713,12 +10727,7 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
 .ac-recur__group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-.ac-recur__label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
+  gap: var(--field-gap);
 }
 .ac-recur__times {
   display: flex;
@@ -10740,7 +10749,7 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
   color: var(--ink2);
 }
 .ac-recur__upcoming ol {
-  margin: 4px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -10895,18 +10904,14 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 10px 12px;
+  gap: var(--form-gap) var(--space-3);
 }
 .ac-recur__cell {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
+  gap: var(--field-gap);
   min-width: 0;
-}
-.ac-recur__sublabel {
-  font-size: 12px;
-  color: var(--ink2);
 }
 /* Every control in the period row is one default step of the ruler. */
 .ac-recur__period .ac-select__trigger,
