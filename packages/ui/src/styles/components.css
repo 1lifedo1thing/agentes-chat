@@ -13901,18 +13901,24 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__name > .ac-countchip {
   margin-left: var(--space-2);
 }
-/* On the name's first line, however many lines the name wraps to. */
+/* On the name's first line, however many lines the name wraps to: one line tall, so a count alone in it (an unread
+   workspace's) sits in that line's middle. Browsers without the lh unit: the row's 20px line. */
 .ac-mo__item .ac-menu__hint {
   grid-column: 3;
   grid-row: 1;
   align-self: start;
-  min-height: 1lh;
+  min-height: 20px;
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font-size: 13px;
   color: var(--ink-muted);
+}
+@supports (top: 1lh) {
+  .ac-mo__item .ac-menu__hint {
+    min-height: 1lh;
+  }
 }
 .ac-mo__kbd {
   visibility: hidden;
