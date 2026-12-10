@@ -740,7 +740,7 @@ html:not([data-pointer]) .sk-line__open:focus-visible {
 .sk-arow__name {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-1);
   min-width: 0;
   max-width: 100%;
 }
@@ -758,8 +758,24 @@ html:not([data-pointer]) .sk-line__open:focus-visible {
 .sk-arow:has(.sk-row__link):hover {
   background: color-mix(in srgb, var(--ink) 3%, transparent);
 }
+/* Narrow: how often it used a skill goes under what the skill is for, its "…" stays at the name's end, so the row
+   keeps one left edge (it went under the face, a loose third line). A lone Teach stays beside the name too. */
+@container (max-width: 479px) {
+  .sk-arow > .ac-mediarow__end:has(> .sk-state) {
+    display: contents;
+  }
+  .sk-arow > .ac-mediarow__end > .sk-state {
+    grid-area: 2 / 2;
+  }
+  .sk-arow > .ac-mediarow__end > :not(.sk-state) {
+    grid-area: 1 / 3;
+    align-self: center;
+  }
+}
+/* A list heading 8 above its list: the card's 12 between its parts, less 4. */
 .sk-agent__group {
   margin-top: 6px;
+  margin-bottom: calc(-1 * var(--space-1));
 }
 .sk-agent__self {
   display: grid;
