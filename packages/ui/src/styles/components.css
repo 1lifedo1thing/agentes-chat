@@ -14733,7 +14733,7 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
  * the line alone (`.ac-foldrow__head` on its button).
  */
 .ac-list__row.ac-disclosure--row {
-  display: flow-root;
+  display: block;
   padding: 0;
 }
 .ac-foldrow__head.ac-mediarow {
@@ -14885,39 +14885,30 @@ html:not([data-pointer]) .ac-disclosure__summary:not(.ac-foldrow__head):focus-vi
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Its own formatting context: the growing box's negative margins (below) stay inside it, never adding to its height
-     through a margin that collapses past its edge. */
   .ac-disclosure {
-    display: flow-root;
     interpolate-size: allow-keywords;
   }
   /* Hidden only once the collapse has ended, so closing still shows the body folding away. */
   .ac-disclosure:not([open]) > .ac-disclosure__body {
     transition: visibility 0s var(--dur-panel);
   }
-  /* The growing box clips what it holds, so it keeps the rings' room at its sides and foot and its margins give it
-     back: nothing moves. Its top is the line's foot, which the body's own padding clears. */
+  /* The growing box clips what it holds only while it moves: open, it clips nothing once it has grown, so a field's
+     ring at its edge shows whole (the fold flush with what it holds has no room for one); closing, it clips at once. */
   .ac-disclosure::details-content {
     block-size: 0;
     overflow: clip;
-    padding: 0 var(--ring-room) var(--ring-room);
-    margin: 0 calc(-1 * var(--ring-room)) calc(-1 * var(--ring-room));
     transition:
       block-size var(--dur-panel) ease,
-      content-visibility var(--dur-panel) allow-discrete;
+      content-visibility var(--dur-panel) allow-discrete,
+      overflow 0s allow-discrete;
   }
   .ac-disclosure[open]::details-content {
     block-size: auto;
-  }
-  /* A row's body starts at its line's foot, with no room of its own over what it holds: the growing box reaches up over
-     the line for that room, and lets the pointer through to the line there (the body takes it back). */
-  .ac-disclosure--row::details-content {
-    margin-top: calc(-1 * var(--ring-room));
-    padding-top: var(--ring-room);
-    pointer-events: none;
-  }
-  .ac-disclosure--row > .ac-disclosure__body {
-    pointer-events: auto;
+    overflow: visible;
+    transition:
+      block-size var(--dur-panel) ease,
+      content-visibility var(--dur-panel) allow-discrete,
+      overflow 0s var(--dur-panel) allow-discrete;
   }
   .ac-disclosure__chevron {
     transition: rotate var(--dur-base) ease;
