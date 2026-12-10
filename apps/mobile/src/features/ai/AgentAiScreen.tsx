@@ -404,7 +404,7 @@ export function AgentAiScreen({
   const modelLimit = modelLimitText(t, i18n.language, usage, current?.provider, model?.value);
   const chain = view
     ? agentChain(view, agent?.ownerUserId)
-    : { next: null, moves: false, goesOnWith: undefined, waits: false };
+    : { next: null, moves: false, goesOnWith: undefined, waits: false, ownFirst: false };
   // At its limit with another account of its order that has room, its runs go on there: no way out by hand.
   const waits = limited && (chain.waits || !chain.moves);
   const offers = waits && kind && view ? limitOffers(accounts, kind, view.account).slice(0, 2) : [];
@@ -436,10 +436,11 @@ export function AgentAiScreen({
   const ownRow = view !== undefined && kind !== null && ownSignInListed(view, row, kind);
   const choices = view ? accountChoices(accounts, [view.account]) : [];
   const adds = allowed && view?.canManageAccounts === true;
-  // One more account of its AI: at its limit for this agent now, where nothing else takes its runs; before it, next in
-  // its order, its own first.
-  const addsOne =
-    adds && (waits ? offers.length === 0 : !limited && chain.next?.length === 0 && view?.accountPinned !== true);
+  // The way out where nothing else takes its runs: its computer's own sign-in first, where that thinks for it, else one
+  // more account of its AI (at its limit for this agent now; before it, next in its order, its own first).
+  const alone = waits ? offers.length === 0 : !limited && chain.next?.length === 0 && view?.accountPinned !== true;
+  const ownFirst = allowed && alone && ownRow && chain.ownFirst;
+  const addsOne = adds && alone && !ownFirst;
   // "Add account" and "Manage accounts" at the list's foot, as on the web: for whoever may change its AI, a plan
   // (signing in on another computer when this one is someone else's) or, for who adds the workspace's keys, a key.
   const mayAdd = view !== undefined && allowed && !hold;
@@ -604,15 +605,32 @@ export function AgentAiScreen({
                   .join("\n")}
               </GroupedFooter>
             ) : null}
-            {kind && addsOne ? (
+            {kind && (ownFirst || addsOne) ? (
               <>
                 <Gap />
                 <GroupedList>
-                  <GroupedRow
-                    icon="plus"
-                    label={t("usageCard.addAccount")}
-                    onPress={() => (waits ? connect(current) : openConnectAi({ plan: planOfKind(kind), more: "1" }))}
-                  />
+                  {ownFirst ? (
+                    <GroupedRow
+                      icon="laptop"
+                      label={t("agentPage.work.brain.limit.ownFirst")}
+                      disabled={pending.account !== undefined}
+                      onPress={() => void choose(null)}
+                    />
+                  ) : (
+                    <GroupedRow
+                      icon="plus"
+                      label={t("usageCard.addAccount")}
+                      onPress={() =>
+                        waits
+                          ? connect(current)
+                          : openConnectAi({
+                              plan: planOfKind(kind),
+                              more: "1",
+                              ...(view?.computer ? { machine: view.computer.machineId } : {}),
+                            })
+                      }
+                    />
+                  )}
                 </GroupedList>
               </>
             ) : null}

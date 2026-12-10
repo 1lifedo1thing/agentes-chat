@@ -6754,7 +6754,8 @@
           "more_other": "Am Limit geht es mit {{first}} weiter, danach mit {{second}} und {{count}} weiteren.",
           "waits": "Am Limit wird gewartet, bis sich das Konto zurücksetzt.",
           "now": "Bis dahin geht es mit {{account}} weiter.",
-          "waitsNow": "Wartet, bis sich das Konto zurücksetzt."
+          "waitsNow": "Wartet, bis sich das Konto zurücksetzt.",
+          "ownFirst": "Zuerst das Konto dieses Computers nutzen"
         },
         "pinned": "Nur dieses Konto",
         "pinnedHint": "Wartet am Limit, bis sich dieses Konto zurücksetzt, statt zum nächsten zu wechseln.",

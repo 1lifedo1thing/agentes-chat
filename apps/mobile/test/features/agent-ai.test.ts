@@ -1488,6 +1488,19 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     });
   });
 
+  test("alone on an added account, its computer's own sign-in first is the way out where it thinks for it with room", () => {
+    const alone = view({ accounts: [account("own", { usage: usage(30), shared: true })], ownSignIn: true });
+    expect(agentChain(alone, "u1").ownFirst).toBe(true);
+    // Something follows it already, the sign-in can't think for it, or it is pinned: never offered.
+    expect(agentChain(view({ ownSignIn: true }), "u1").ownFirst).toBe(false);
+    expect(agentChain({ ...alone, ownSignIn: false }, "u1").ownFirst).toBe(false);
+    expect(agentChain({ ...alone, accountPinned: true }, "u1").ownFirst).toBe(false);
+    // At its limit, only while the sign-in has room.
+    const atLimit = { ...alone, accounts: [account("own", { usage: limited, shared: true })] };
+    expect(agentChain({ ...atLimit, ownUsage: { claude_code: usage(10) } }, "u1").ownFirst).toBe(true);
+    expect(agentChain({ ...atLimit, ownUsage: { claude_code: limited } }, "u1").ownFirst).toBe(false);
+  });
+
   test("the right hand: its person's own AI goes on with that person's accounts only, the workspace's waits", () => {
     const theirs = view({
       scope: "mine",
@@ -1610,9 +1623,12 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     expect(ai).toContain("const offers = waits && kind && view ?");
     expect(ai).toContain('t("agentPage.work.brain.limit.now", { account: accountInLine(t, chain.goesOnWith) })');
     expect(ai).toContain("{[accountNote, limitLine, model?.needs ?");
-    // One more account: at the limit for this agent now, before it next in its order (the web's two ways in).
+    // One more account: at the limit for this agent now, before it next in its order on the agent's computer (the
+    // web's two ways in). Its computer's own sign-in first comes before it where that thinks for it.
     expect(ai).toContain('label={t("usageCard.addAccount")}');
-    expect(ai).toContain('(waits ? connect(current) : openConnectAi({ plan: planOfKind(kind), more: "1" }))');
+    expect(ai).toContain("...(view?.computer ? { machine: view.computer.machineId } : {}),");
+    expect(ai).toContain("const ownFirst = allowed && alone && ownRow && chain.ownFirst;");
+    expect(ai).toContain('label={t("agentPage.work.brain.limit.ownFirst")}');
     // The chat's note at a plan's limit: Connect an AI for that agent, on its plan's page.
     expect(note).toContain(
       'if (fix === "addAccount") openConnectAi({ agentId, ...(plan ? { plan: planOfKind(plan) } : {}) });',

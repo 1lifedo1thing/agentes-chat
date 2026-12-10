@@ -6966,7 +6966,8 @@
           "more_other": "Al llegar al límite, sigue con {{first}}, después con {{second}} y {{count}} más.",
           "waits": "Al llegar al límite, espera a que la cuenta se renueve.",
           "now": "Mientras tanto, sigue con {{account}}.",
-          "waitsNow": "Espera a que la cuenta se renueve."
+          "waitsNow": "Espera a que la cuenta se renueve.",
+          "ownFirst": "Usar primero la cuenta de este ordenador"
         },
         "pinned": "Solo esta cuenta",
         "pinnedHint": "Al llegar a un límite, espera a que esta cuenta se renueve en vez de pasar a la siguiente.",

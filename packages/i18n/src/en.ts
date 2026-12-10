@@ -7529,6 +7529,11 @@ export const en = {
           now: "Goes on with {{account}} meanwhile.",
           /** At its limit now, no account of the order with room. */
           waitsNow: "Waits for it to reset.",
+          /**
+           * The way out on an added account nothing follows: the agent thinks with the computer's own sign-in instead,
+           * this account next after it.
+           */
+          ownFirst: "Use this computer's account first",
         },
         pinned: "This account only",
         pinnedHint: "At a limit, waits for this account to reset instead of moving to the next.",

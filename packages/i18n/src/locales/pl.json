@@ -7251,7 +7251,8 @@
           "more_other": "Po dojściu do limitu przechodzi na {{first}}, potem na {{second}} i jeszcze {{count}}.",
           "waits": "Po dojściu do limitu czeka na odnowienie konta.",
           "now": "W tym czasie przechodzi na {{account}}.",
-          "waitsNow": "Czeka na odnowienie konta."
+          "waitsNow": "Czeka na odnowienie konta.",
+          "ownFirst": "Najpierw użyj konta tego komputera"
         },
         "pinned": "Tylko to konto",
         "pinnedHint": "Po dojściu do limitu czeka na odnowienie tego konta zamiast przejść na następne.",

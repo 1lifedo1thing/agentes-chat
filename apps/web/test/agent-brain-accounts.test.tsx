@@ -493,6 +493,43 @@ describe("Quem pensa: the account on the computer and the effort (ADR 0041)", ()
     expect(notes(d)).toContain("No limite, segue com Pessoal.");
   });
 
+  test("alone on an added account beside the computer's own sign-in: that sign-in first is the way out, this one after it", async () => {
+    const usage = { windows: [], source: "probe" as const, at: new Date().toISOString() };
+    const { state } = await onMac(
+      { account: "acct_work", ownSignIn: true, accounts: [forAll("acct_work", "Trabalho", 40)] },
+      { claude_code: { plan: "max", usage } },
+    );
+    const d = await brainDialog();
+    expect(notes(d)).toContain("No limite, espera a conta renovar.");
+    // The person has two accounts already: never a third to add here.
+    expect(within(d).queryByRole("button", { name: "Adicionar outra conta" })).toBeNull();
+    await click(within(d).getByRole("button", { name: "Usar primeiro a conta deste computador" }));
+    await settle(6);
+    expect(brainCalls(state).at(-1)).toMatchObject({ account: null });
+    expect(within(d).getByRole("button", { name: "Desfazer" })).toBeTruthy();
+  });
+
+  test("at its limit beside a computer's own sign-in that is at its limit too: one more account, not that sign-in", async () => {
+    const full = {
+      windows: [{ kind: "five_hour", usedPercent: 100 }],
+      source: "probe" as const,
+      at: new Date().toISOString(),
+    };
+    await onMac(
+      {
+        account: "acct_work",
+        ownSignIn: true,
+        ownUsage: { claude_code: full },
+        accounts: [forAll("acct_work", "Trabalho", 100)],
+      },
+      { claude_code: { plan: "max", usage: full } },
+    );
+    const d = await brainDialog();
+    expect(notes(d)).toContain("Espera a conta renovar.");
+    expect(within(d).queryByRole("button", { name: "Usar primeiro a conta deste computador" })).toBeNull();
+    expect(within(d).getByRole("button", { name: "Adicionar outra conta" })).toBeTruthy();
+  });
+
   test("alone on its plan: it waits at its limit, and Add another account signs in one that comes after its own", async () => {
     const chatgpt = (id: string, label: string) => forAll(id, label, 20, { kind: "codex", plan: "Plus" });
     const { state, api } = await onMac({

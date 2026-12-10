@@ -6772,7 +6772,8 @@
           "more_other": "Bij de limiet gaat het verder met {{first}}, daarna met {{second}} en {{count}} andere.",
           "waits": "Bij de limiet wacht het tot het account is gereset.",
           "now": "Gaat intussen verder met {{account}}.",
-          "waitsNow": "Wacht tot het account is gereset."
+          "waitsNow": "Wacht tot het account is gereset.",
+          "ownFirst": "Eerst het account van deze computer gebruiken"
         },
         "pinned": "Alleen dit account",
         "pinnedHint": "Wacht bij een limiet tot dit account is gereset, in plaats van naar het volgende te gaan.",

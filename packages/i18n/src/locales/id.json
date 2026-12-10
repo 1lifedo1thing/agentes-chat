@@ -6499,7 +6499,8 @@
           "more_other": "Saat mencapai batas, lanjut dengan {{first}}, lalu {{second}} dan {{count}} lainnya.",
           "waits": "Saat mencapai batas, menunggu akunnya direset.",
           "now": "Sementara itu lanjut dengan {{account}}.",
-          "waitsNow": "Menunggu akunnya direset."
+          "waitsNow": "Menunggu akunnya direset.",
+          "ownFirst": "Pakai akun komputer ini dulu"
         },
         "pinned": "Hanya akun ini",
         "pinnedHint": "Saat mencapai batas, menunggu akun ini direset alih-alih pindah ke akun berikutnya.",

@@ -6498,7 +6498,8 @@
           "more_other": "达到限额时，改用 {{first}}，然后是 {{second}}，另有 {{count}} 个。",
           "waits": "达到限额时，等账号重置。",
           "now": "在此期间改用 {{account}} 继续。",
-          "waitsNow": "等账号重置。"
+          "waitsNow": "等账号重置。",
+          "ownFirst": "先用此电脑的账号"
         },
         "pinned": "仅此账号",
         "pinnedHint": "达到限额时，等这个账号重置，而不是改用下一个。",

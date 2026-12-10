@@ -22,6 +22,7 @@ import {
   lendable,
   nextAccounts,
   offersSignInAgain,
+  ownSignInGoesFirst,
   ownSignInListed,
   ownSignInName,
   ownSignInTitle,
@@ -425,16 +426,14 @@ export function useBrainState(view: AgentBrain, opts: { added: readonly MachineA
   const limitedNow = usage ? planState(usage, Date.now(), view.extraUsage !== false).state === "limited" : false;
   // The accounts its runs go on with at its limit, in order (ADR 0041 §6): null where none ever does (the computer's
   // own sign-in only while it can think for it), none where it waits for its own.
-  const next =
-    kind === "model" || (view.account === null && !view.ownSignIn)
-      ? null
-      : nextAccounts(allAccounts, {
-          ownerId: agent.ownerUserId ?? null,
-          account: view.account,
-          kind,
-          pinned: view.accountPinned === true,
-          ...(view.scope ? { scope: view.scope } : {}),
-        });
+  const order = {
+    ownerId: agent.ownerUserId ?? null,
+    account: view.account,
+    kind,
+    pinned: view.accountPinned === true,
+    ...(view.scope ? { scope: view.scope } : {}),
+  };
+  const next = kind === "model" || (view.account === null && !view.ownSignIn) ? null : nextAccounts(allAccounts, order);
   const moves = (next?.length ?? 0) > 0;
   const full = (a: MachineAccount) =>
     a.usage ? planState(a.usage, Date.now(), a.ownerId === agent.ownerUserId).state === "limited" : false;
@@ -442,6 +441,18 @@ export function useBrainState(view: AgentBrain, opts: { added: readonly MachineA
   // waits: then the way out is by hand.
   const goesOnWith = limitedNow ? next?.find((a) => !full(a)) : undefined;
   const waitsAtLimit = limitedNow && !goesOnWith;
+  // Alone on an added account: its computer's own sign-in, where it can think for it (and has room while this one is
+  // at its limit), goes first instead with this one after it.
+  const ownFirst =
+    kind !== "model" && ownSignInGoesFirst(allAccounts, order)
+      ? ownRows.find(
+          (r) =>
+            r.brain === kind &&
+            r.act === "use" &&
+            !r.off &&
+            !(limitedNow && r.usage && planState(r.usage, Date.now(), view.extraUsage !== false).state === "limited"),
+        )
+      : undefined;
   // At its limit, its owner's free accounts of the same plan with room, never another agent's (`limitOffers`).
   const offers =
     waitsAtLimit && kind !== "model"
@@ -532,6 +543,7 @@ export function useBrainState(view: AgentBrain, opts: { added: readonly MachineA
     next,
     moves,
     goesOnWith,
+    ownFirst,
     offers,
     signedOut,
     unknown,

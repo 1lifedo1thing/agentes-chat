@@ -16632,6 +16632,9 @@
   "agentPage.work.brain.limit.waitsNow": {
     "value": "Waits for it to reset."
   },
+  "agentPage.work.brain.limit.ownFirst": {
+    "value": "Use this computer's account first"
+  },
   "agentPage.work.brain.pinned": {
     "value": "This account only"
   },

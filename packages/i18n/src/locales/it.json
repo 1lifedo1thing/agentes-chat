@@ -7000,7 +7000,8 @@
           "more_other": "Al limite, continua con {{first}}, poi con {{second}} e altri {{count}}.",
           "waits": "Al limite, aspetta che l'account si azzeri.",
           "now": "Nel frattempo continua con {{account}}.",
-          "waitsNow": "Aspetta che l'account si azzeri."
+          "waitsNow": "Aspetta che l'account si azzeri.",
+          "ownFirst": "Usa prima l'account di questo computer"
         },
         "pinned": "Solo questo account",
         "pinnedHint": "Al limite, aspetta che questo account si azzeri invece di passare al successivo.",

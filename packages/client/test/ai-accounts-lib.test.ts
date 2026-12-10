@@ -30,6 +30,7 @@ import {
   orderMover,
   orderPlaces,
   orderStep,
+  ownSignInGoesFirst,
   ownSignInListed,
   ownSignInLower,
   ownSignInName,
@@ -770,6 +771,20 @@ describe("nextAccounts: the accounts a run goes on with at its plan's limit, aft
     expect(nextOf([claude("own1", { provider: "zai" }), claude("own2", { provider: "zai" })])).toBeNull();
     expect(nextOf([claude("own1", { kind: "antigravity" }), claude("own2", { kind: "antigravity" })])).toBeNull();
     expect(nextOf(accounts, { account: "gone" })).toBeNull();
+  });
+
+  test("alone on an added account: its computer's own sign-in, chosen instead, would go first with it after", () => {
+    const first = (accounts: MachineAccount[], over: Partial<typeof agent & { pinned: boolean; scope: "mine" }> = {}) =>
+      ownSignInGoesFirst(accounts, { ...agent, ...over });
+    expect(first([claude("own1")])).toBe(true);
+    // Something follows it already, it is pinned, or on that sign-in already: nothing to offer.
+    expect(first([claude("own1"), claude("own2")])).toBe(false);
+    expect(first([claude("own1")], { pinned: true })).toBe(false);
+    expect(first([claude("own1")], { account: null })).toBe(false);
+    // A login made for one agent never follows that sign-in, nor does a key; the right hand's never moves.
+    expect(first([claude("own1", { shared: false, usedByIds: ["ag_ada"] })])).toBe(false);
+    expect(first([claude("own1", { provider: "zai" })])).toBe(false);
+    expect(first([claude("own1", { mine: true })], { scope: "mine" })).toBe(false);
   });
 
   test("what it says under the account in use: the next ones by name in order, else that it waits", () => {

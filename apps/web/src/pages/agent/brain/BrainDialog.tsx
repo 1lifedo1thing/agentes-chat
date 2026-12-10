@@ -854,18 +854,19 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
 
   /**
    * What its runs do at its plan's limit (ADR 0041 §6), while that plan can think for it: the accounts they go on with,
-   * or that it waits, with one more account of its AI as the way out where nothing else would take its runs. A plan
-   * whose runs never move on says only that it waits, once at its limit.
+   * or that it waits, with a way out where nothing else would take its runs: its computer's own sign-in first, where
+   * that can think for it, else one more account of its AI. A plan whose runs never move on says only that it waits,
+   * once at its limit.
    */
   const limitNote = (): ReactNode => {
     if (empty || signedOut || s.savedCard === "key" || (s.next === null && !s.limitedNow)) return null;
     const next = s.next ?? [];
+    const alone = s.limitedNow
+      ? !s.goesOnWith && s.offers.length === 0
+      : s.next !== null && next.length === 0 && view.accountPinned !== true;
+    const ownFirst = alone && can("brain") ? s.ownFirst : undefined;
     // At its limit the new account takes its runs now; before it, one more comes next in its order, its own first.
-    const add =
-      signs &&
-      (s.limitedNow
-        ? !s.goesOnWith && s.offers.length === 0
-        : s.next !== null && next.length === 0 && view.accountPinned !== true);
+    const add = alone && signs && !ownFirst;
     const text = s.goesOnWith
       ? t("agentPage.work.brain.limit.now", { account: accountInLine(t, s.goesOnWith) })
       : s.limitedNow
@@ -880,6 +881,14 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
     return (
       <SettingNote icon={s.goesOnWith || (!s.limitedNow && next.length > 0) ? "layers" : "clock"} live>
         {text}
+        {ownFirst && (
+          <>
+            {" "}
+            <Button variant="link" disabled={busy} onClick={() => confirm(ownFirst)}>
+              {t("agentPage.work.brain.limit.ownFirst")}
+            </Button>
+          </>
+        )}
         {add && (
           <>
             {" "}

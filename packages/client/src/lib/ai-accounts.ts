@@ -688,6 +688,17 @@ export function nextAccounts<A extends MachineAccount>(
 }
 
 /**
+ * On an added account that nothing follows at its limit (`nextAccounts` empty, not pinned): whether its computer's own
+ * sign-in, chosen instead, would go first with accounts after it, this one among them. A run never moves onto that
+ * sign-in from an account (ADR 0041 §6), so the apps offer it as the way out where it can think for the agent.
+ */
+export function ownSignInGoesFirst(accounts: readonly MachineAccount[], agent: Parameters<typeof nextAccounts>[1]) {
+  if (agent.account === null || agent.pinned || nextAccounts(accounts, agent)?.length !== 0) return false;
+  const kind = accounts.find((a) => a.id === agent.account)?.kind ?? agent.kind;
+  return (nextAccounts(accounts, { ...agent, account: null, kind })?.length ?? 0) > 0;
+}
+
+/**
  * What an agent's runs do at their plan's limit, under the account in use (web and phone): the accounts of `next`
  * (`nextAccounts`) they go on with, in order, else that it waits for its own.
  */
