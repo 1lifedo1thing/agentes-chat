@@ -252,38 +252,35 @@ export function FolderRows({
   );
 }
 
-/** "Drive / Reports / 2026" under a folder's title: each step goes back there. */
+/**
+ * "Drive / Reports" under a folder's title ("2026"): the folders above it, each going back there. Never the folder
+ * itself, which the title names, and none right under the Drive, where the back button is the one step up.
+ */
 export function FolderPath({ trail }: { trail: readonly DriveFolder[] }) {
   const { t } = useTranslation();
   const steps = [
     { id: null as string | null, name: t("drive.title") },
-    ...trail.map((f) => ({ id: f.id, name: f.name })),
+    ...trail.slice(0, -1).map((f) => ({ id: f.id, name: f.name })),
   ];
+  if (steps.length < 2) return null;
   return (
     <View style={styles.path} accessibilityRole="toolbar" accessibilityLabel={t("drive.path")}>
-      {steps.map((s, i) => {
-        const last = i === steps.length - 1;
-        return (
-          <View key={s.id ?? TOP} style={styles.step}>
-            {i > 0 ? (
-              <Text variant="footnote" tone="faint">
-                {" / "}
-              </Text>
-            ) : null}
-            {last ? (
-              <Text variant="footnote">{s.name}</Text>
-            ) : (
-              // An 18-point line: 13 above and under reach the 44 a finger needs, as the crumb's own room (a hitSlop
-              // past a parent as tall as the line is cut at the parent's edge on Android).
-              <Pressable accessibilityRole="link" style={styles.crumbTouch} onPress={() => goTo(s.id)}>
-                <Text variant="footnote" tone="muted">
-                  {s.name}
-                </Text>
-              </Pressable>
-            )}
-          </View>
-        );
-      })}
+      {steps.map((s, i) => (
+        <View key={s.id ?? TOP} style={styles.step}>
+          {i > 0 ? (
+            <Text variant="footnote" tone="faint">
+              {" / "}
+            </Text>
+          ) : null}
+          {/* An 18-point line: 13 above and under reach the 44 a finger needs, as the crumb's own room (a hitSlop
+              past a parent as tall as the line is cut at the parent's edge on Android). */}
+          <Pressable accessibilityRole="link" style={styles.crumbTouch} onPress={() => goTo(s.id)}>
+            <Text variant="footnote" tone="muted">
+              {s.name}
+            </Text>
+          </Pressable>
+        </View>
+      ))}
     </View>
   );
 }
