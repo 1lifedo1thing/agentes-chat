@@ -78,8 +78,9 @@ describe("the message field is the system's Liquid Glass on iOS 26 and later", (
     );
     expect(composer).toContain("style={[styles.media, { backgroundColor: quietFill(colors, glass) }, veil.style]}");
     expect(voice).toContain('{ backgroundColor: phase === "hold" ? c.ink : quietFill(c, glass) }');
-    // Send and stop: in ink on every system.
-    expect(composer.match(/style=\{\[styles\.send, \{ backgroundColor: colors\.ink \}/g)).toHaveLength(2);
+    // Send and stop: in ink on every system, or in a conversation with an agent its action tone (`accent`).
+    expect(composer).toContain("const fill = accent ?? colors.ink;");
+    expect(composer.match(/style=\{\[styles\.send, \{ backgroundColor: fill \}/g)).toHaveLength(2);
     // Each keeps its finger's target and its label.
     const media = composer.slice(composer.indexOf("{mediaButton ? ("), composer.indexOf("{button ? ("));
     expect(media).toContain("hitSlop={INSET}");
@@ -113,8 +114,8 @@ describe("the message field is the system's Liquid Glass on iOS 26 and later", (
       "<Animated.View style={[styles.inputBox, veil.style]}>",
       "style={[styles.media, { backgroundColor: quietFill(colors, glass) }, veil.style]}",
       "shown={veil.shown}",
-      "style={[styles.send, { backgroundColor: colors.ink }, pressStyle, veilStyle]}",
-      "style={[styles.send, { backgroundColor: colors.ink }, veilStyle]}",
+      "style={[styles.send, { backgroundColor: fill }, pressStyle, veilStyle]}",
+      "style={[styles.send, { backgroundColor: fill }, veilStyle]}",
     ])
       expect(composer).toContain(part);
     expect(composer).not.toContain("styles.veiled");
