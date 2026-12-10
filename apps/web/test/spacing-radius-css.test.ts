@@ -67,11 +67,11 @@ test("a rounded thing near a rounded box's edge has the box's radius less the ro
   expect(last(top, ".ac-seg__item", "border-radius")).toBe("calc(var(--seg-r) - var(--seg-in))");
   expect(last(top, ".ac-palette__list", "padding")).toBe("var(--palette-pad)");
   expect(last(top, ".ac-palette__item", "border-radius")).toBe("calc(var(--radius-section) - var(--palette-pad))");
-  // Menus whose search row and list hold the room themselves: the corner follows that room, not the default.
-  for (const menu of [".ac-tz__menu.ac-menu", ".ac-filter__menu.ac-menu"]) {
-    expect(last(top, menu, "--menu-pad")).toBe("6px");
-    expect(last(top, menu, "padding")).toBe("0");
-  }
+  // Menus whose search row and list hold the room themselves: the corner follows that room, not the default. A filter's
+  // is 8, so its search's focus halo stays whole inside the menu's edge.
+  expect(last(top, ".ac-tz__menu.ac-menu", "--menu-pad")).toBe("6px");
+  expect(last(top, ".ac-filter__menu.ac-menu", "--menu-pad")).toBe("var(--space-2)");
+  for (const menu of [".ac-tz__menu.ac-menu", ".ac-filter__menu.ac-menu"]) expect(last(top, menu, "padding")).toBe("0");
   for (const inner of [".ac-tz__searchrow", ".ac-tz__list", ".ac-filter__list"])
     expect(last(top, inner, "padding")).toBe("var(--menu-pad)");
   // The phone-style menu overlay: 8px of room inside a section's corner, said as its menu's room.

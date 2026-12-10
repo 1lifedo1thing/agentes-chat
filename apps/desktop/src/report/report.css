@@ -52,30 +52,11 @@
   background: #fff;
   resize: vertical;
 }
-/* The kit's fold (`Disclosure`) drawn without the kit: the words, then a chevron that turns down when open. */
 .dk-report__all summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin-top: 8px;
-  list-style: none;
   font-weight: 600;
   color: #5c5c58;
   cursor: pointer;
-}
-.dk-report__all summary::-webkit-details-marker {
-  display: none;
-}
-.dk-report__all summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.6px solid currentColor;
-  border-bottom: 1.6px solid currentColor;
-  rotate: -45deg;
-}
-.dk-report__all[open] summary::after {
-  rotate: 45deg;
 }
 .dk-report__text {
   max-height: 240px;
