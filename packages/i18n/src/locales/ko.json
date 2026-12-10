@@ -14081,8 +14081,6 @@
       "regionPick": "리전 선택",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "Cloudflare에서의 이름: Access Key ID",
-        "r2Secret": "Cloudflare에서의 이름: Secret Access Key",
         "r2Endpoint": "Cloudflare에서는 r2.cloudflarestorage.com으로 끝나는 엔드포인트예요.",
         "s3Key": "AWS에서의 이름: Access key",
         "s3Secret": "AWS에서의 이름: Secret access key",

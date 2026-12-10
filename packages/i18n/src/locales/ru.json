@@ -15742,8 +15742,6 @@
       "regionPick": "Выберите регион",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "В Cloudflare: Access Key ID",
-        "r2Secret": "В Cloudflare: Secret Access Key",
         "r2Endpoint": "В Cloudflare: эндпоинт, который заканчивается на r2.cloudflarestorage.com.",
         "s3Key": "В AWS: Access key",
         "s3Secret": "В AWS: Secret access key",

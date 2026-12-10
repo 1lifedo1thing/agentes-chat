@@ -14690,8 +14690,6 @@
       "regionPick": "Wähle die Region",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "In Cloudflare: Access Key ID",
-        "r2Secret": "In Cloudflare: Secret Access Key",
         "r2Endpoint": "In Cloudflare: der Endpoint, der auf r2.cloudflarestorage.com endet.",
         "s3Key": "In AWS: Access key",
         "s3Secret": "In AWS: Secret access key",

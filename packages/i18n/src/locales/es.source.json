@@ -35920,12 +35920,6 @@
   "storage.connect.regionOption": {
     "value": "{{name}} · {{code}}"
   },
-  "storage.connect.theirName.r2Key": {
-    "value": "In Cloudflare: Access Key ID"
-  },
-  "storage.connect.theirName.r2Secret": {
-    "value": "In Cloudflare: Secret Access Key"
-  },
   "storage.connect.theirName.r2Endpoint": {
     "value": "In Cloudflare: the endpoint, ending in r2.cloudflarestorage.com."
   },

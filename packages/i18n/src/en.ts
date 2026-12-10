@@ -15777,8 +15777,6 @@ export const en = {
       regionOption: "{{name}} · {{code}}",
       /** Under each field, what the service itself calls it, so people know what to paste where. */
       theirName: {
-        r2Key: "In Cloudflare: Access Key ID",
-        r2Secret: "In Cloudflare: Secret Access Key",
         r2Endpoint: "In Cloudflare: the endpoint, ending in r2.cloudflarestorage.com.",
         s3Key: "In AWS: Access key",
         s3Secret: "In AWS: Secret access key",

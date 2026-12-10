@@ -14147,8 +14147,6 @@
       "regionPick": "Pilih wilayah",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "Di Cloudflare: Access Key ID",
-        "r2Secret": "Di Cloudflare: Secret Access Key",
         "r2Endpoint": "Di Cloudflare: endpoint yang berakhiran r2.cloudflarestorage.com.",
         "s3Key": "Di AWS: Access key",
         "s3Secret": "Di AWS: Secret access key",

@@ -15607,8 +15607,6 @@ export const ptBR = {
       regionOption: "{{name}} · {{code}}",
       /** Under each field, what the service itself calls it, so people know what to paste where. */
       theirName: {
-        r2Key: "No Cloudflare: Access Key ID",
-        r2Secret: "No Cloudflare: Secret Access Key",
         r2Endpoint: "No Cloudflare: o endpoint, que termina em r2.cloudflarestorage.com.",
         s3Key: "Na AWS: Access key",
         s3Secret: "Na AWS: Secret access key",

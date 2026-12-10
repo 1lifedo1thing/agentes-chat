@@ -14614,8 +14614,6 @@
       "regionPick": "Bölgeyi seçin",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "Cloudflare'de: Access Key ID",
-        "r2Secret": "Cloudflare'de: Secret Access Key",
         "r2Endpoint": "Cloudflare'de: sonu r2.cloudflarestorage.com ile biten uç nokta.",
         "s3Key": "AWS'de: Access key",
         "s3Secret": "AWS'de: Secret access key",

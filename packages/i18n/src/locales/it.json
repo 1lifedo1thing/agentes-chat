@@ -15257,8 +15257,6 @@
       "regionPick": "Scegli la regione",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "Su Cloudflare: Access Key ID",
-        "r2Secret": "Su Cloudflare: Secret Access Key",
         "r2Endpoint": "Su Cloudflare: l'endpoint, che termina con r2.cloudflarestorage.com.",
         "s3Key": "Su AWS: Access key",
         "s3Secret": "Su AWS: Secret access key",

@@ -14087,8 +14087,6 @@
       "regionPick": "リージョンを選択",
       "regionOption": "{{name}} · {{code}}",
       "theirName": {
-        "r2Key": "Cloudflareでの名称：Access Key ID",
-        "r2Secret": "Cloudflareでの名称：Secret Access Key",
         "r2Endpoint": "Cloudflareでは、r2.cloudflarestorage.comで終わるエンドポイントです。",
         "s3Key": "AWSでの名称：Access key",
         "s3Secret": "AWSでの名称：Secret access key",
