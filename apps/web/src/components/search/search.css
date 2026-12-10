@@ -136,18 +136,6 @@
   align-items: center;
   gap: 12px;
 }
-.search-menu__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  color: var(--muted);
-}
-.search-menu__at {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1;
-}
 .search-menu__filter .ac-menu__label {
   display: flex;
   flex-direction: column;
@@ -167,9 +155,6 @@
 }
 .search-menu__recent {
   gap: 12px;
-}
-.search-menu__recent > .ac-icon {
-  color: var(--faint);
 }
 .search-menu__chips {
   display: flex;
