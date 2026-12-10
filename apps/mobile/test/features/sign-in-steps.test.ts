@@ -90,7 +90,7 @@ describe("signing in with Apple, Google or GitHub", () => {
     for (const [way, success] of [
       [
         "browser",
-        'else { // "Last used" names a way that worked, never one that was only tried. rememberSignIn(provider);',
+        'else if (signedIn) { // "Last used" names a way that worked, never one that was only tried. rememberSignIn(provider);',
       ],
       ["apple", 'else { rememberSignIn("apple"); onSignedIn?.(); }'],
     ] as const)
