@@ -23,15 +23,7 @@ import {
   sqlReadsTarget,
 } from "../approval-rules";
 import { type AgentOwnerFields, NO_OWNER, OWNER_COLUMNS } from "../audience";
-import {
-  fedByRoutine,
-  MAX_AUTHORITY_CHAIN,
-  type RunAuthority,
-  runAuthorityById,
-  steeredByOf,
-  transcriptKeys,
-  UUID,
-} from "../authority";
+import { fedByRoutine, MAX_AUTHORITY_CHAIN, type RunAuthority, runAuthorityById, UUID } from "../authority";
 import { type CostKind, costlyGate, costlyKind, LONG_STEPS, unrequested } from "../brakes";
 import { SEND_DM_TOOL } from "../chat-tools";
 import { CODE_SESSION_HIDDEN_TOOLS } from "../code-session-tools";
@@ -54,6 +46,7 @@ import { errorNumber, isUnexpectedError, ToolOffError } from "../errors";
 import { cutMarked, cutText, inertJson, inertLinks, pgSafeJson, pgSafeText } from "../format";
 import { gitVerbOf } from "../git/hosts/refs";
 import { mergeReposOfCall, recordMergeDone, reposOfGithubCall } from "../git/repos";
+import { ownTyped } from "../message-origin";
 import { recordRead } from "../outbound";
 import { ownerOnlyPerson, personalLostNote } from "../personal-use";
 import { localizePlaces, namesPlace, place } from "../places";
@@ -1050,44 +1043,70 @@ export function createToolGateway(deps: {
     return [...new Set(ids)].filter((id): id is string => typeof id === "string" && UUID.test(id));
   }
 
-  /** The notice a message is, as the server wrote it; never a person's message. */
-  async function noticeOfMessage(ctx: ToolContext, messageId: string) {
+  /** A message as the server wrote it, for the links it carries; never a person's message. */
+  async function serverLine(ctx: ToolContext, messageId: string) {
     const [m] = await ctx.db
-      .select({ authorType: messages.authorType, meta: messages.meta })
+      .select({ authorType: messages.authorType, agentRunId: messages.agentRunId, meta: messages.meta })
       .from(messages)
       .where(and(eq(messages.orgId, ctx.orgId), eq(messages.id, messageId)));
     if (!m || m.authorType === "person") return null;
-    return (m.meta.notice ?? null) as { kind?: unknown; refs?: Record<string, unknown> } | null;
+    return { ...m, notice: (m.meta.notice ?? null) as { kind?: unknown; refs?: Record<string, unknown> } | null };
+  }
+
+  /** A person of the workspace typed it in our apps (`ownTyped`): not a routine's brief, nothing relayed from outside. */
+  async function teammateTyped(ctx: ToolContext, messageId: string) {
+    const [m] = await ctx.db
+      .select({ authorType: messages.authorType, origin: messages.origin, meta: messages.meta })
+      .from(messages)
+      .where(and(eq(messages.orgId, ctx.orgId), eq(messages.id, messageId)));
+    return !!m && ownTyped(m) && !routineBriefOf(m.meta) && m.meta.background !== true;
   }
 
   /**
-   * The run that asked a teammate (`ask_agent`) or handed it work (`tell_agent`) whose end a `consult_reply` notice
-   * reports. Any end counts: an expired or failed one's notice holds the server's words or the teammate's, never more
-   * than an answer does.
+   * The run of this agent whose own work a message brings back, by the server's links alone (never its text), or null:
+   * - what came of a question (`ask_agent`) or a note (`tell_agent`) it sent a teammate, whatever its end (a
+   *   `consult_reply`: an expired or failed one holds the server's words or the teammate's, never more than an answer);
+   * - its own follow-up coming due (`follow_up` with `wake`: its note to itself);
+   * - the end of a task it started on its computer (`meta.machineTask.runId`);
+   * - its reply that "Continuar" goes on from, when `forRunId` is the run a person started with it (`continuedRunId`).
    */
-  async function answeredAsker(ctx: ToolContext, notice: { kind?: unknown; refs?: Record<string, unknown> } | null) {
-    const id = notice?.kind === "consult_reply" ? notice.refs?.consultationId : null;
-    if (typeof id !== "string" || !UUID.test(id)) return null;
-    const [c] = await ctx.db
-      .select({ askerRunId: agentConsultations.askerRunId, targetAgentId: agentConsultations.targetAgentId })
-      .from(agentConsultations)
-      .where(
-        and(
-          eq(agentConsultations.orgId, ctx.orgId),
-          eq(agentConsultations.id, id),
-          eq(agentConsultations.askerAgentId, ctx.agentId),
-          ne(agentConsultations.status, "open"),
-        ),
-      );
-    return c && c.targetAgentId !== ctx.agentId ? c.askerRunId : null;
+  async function cameBackTo(ctx: ToolContext, messageId: string, forRunId: string): Promise<string | null> {
+    const m = await serverLine(ctx, messageId);
+    if (!m) return null;
+    const refs = m.notice?.refs;
+    if (m.notice?.kind === "consult_reply") {
+      const id = refs?.consultationId;
+      if (typeof id !== "string" || !UUID.test(id)) return null;
+      const [c] = await ctx.db
+        .select({ askerRunId: agentConsultations.askerRunId, targetAgentId: agentConsultations.targetAgentId })
+        .from(agentConsultations)
+        .where(
+          and(
+            eq(agentConsultations.orgId, ctx.orgId),
+            eq(agentConsultations.id, id),
+            eq(agentConsultations.askerAgentId, ctx.agentId),
+            ne(agentConsultations.status, "open"),
+          ),
+        );
+      return c && c.targetAgentId !== ctx.agentId ? c.askerRunId : null;
+    }
+    const uuid = (v: unknown) => (typeof v === "string" && UUID.test(v) ? v : null);
+    if (m.notice?.kind === "follow_up") return refs?.wake === "1" ? uuid(refs.runId) : null;
+    if (m.notice) return null;
+    const task = uuid((m.meta.machineTask as { runId?: unknown } | undefined)?.runId);
+    if (task) return task;
+    const continued = ["canceled", "stepLimit", "workEnd"].some(
+      (k) => (m.meta[k] as { continuedRunId?: unknown } | undefined)?.continuedRunId === forRunId,
+    );
+    return continued ? m.agentRunId : null;
   }
 
   /**
    * Whether a run nobody is behind still does routine `routineId`'s own job (ADR 0053, addenda 2026-11-13 and
-   * 2026-12-10): that routine's report woke it (`routine_handoff`) and nothing joined it since, or what came of a
-   * question or a note a run doing that job sent a teammate woke it (that routine's own run included) and what joined
-   * it since is only more of what came back to that run. Walked through the server's links (a notice's run, a
-   * consultation's asker), never text.
+   * 2026-12-10): that routine's report woke it (`routine_handoff`), or the job's own work came back to it from a run
+   * doing that job (`cameBackTo`: a teammate's answer or what came of a note, its own follow-up, its task's end, a
+   * person's "Continuar"), and what joined it since is only more of what came back to that run or to itself, or a
+   * teammate's own words (`teammateTyped`). Walked through the server's links, never text.
    */
   async function onOwnJob(ctx: ToolContext, routineId: string) {
     let runId = ctx.runId;
@@ -1098,7 +1117,6 @@ export function createToolGateway(deps: {
           agentId: agentRuns.agentId,
           background: agentRuns.background,
           triggerMessageId: agentRuns.triggerMessageId,
-          transcript: transcriptKeys("steeredBy"),
         })
         .from(agentRuns)
         .where(and(eq(agentRuns.orgId, ctx.orgId), eq(agentRuns.id, runId)));
@@ -1110,21 +1128,20 @@ export function createToolGateway(deps: {
           .where(and(eq(messages.orgId, ctx.orgId), eq(messages.id, run.triggerMessageId)));
         return routineBriefOf(trigger?.meta)?.routineId === routineId;
       }
-      // A person who wrote into a run is behind it from then on: what it asked is theirs, not the routine's.
-      if (mustBeRoutine || steeredByOf(run.transcript)) return false;
-      const notice = await noticeOfMessage(ctx, run.triggerMessageId);
-      const joined = await joinedReads(ctx, runId);
-      if (notice?.kind === "routine_handoff") {
-        const reporter = notice.refs?.runId;
-        if (joined.length > 0 || typeof reporter !== "string" || !UUID.test(reporter)) return false;
-        runId = reporter;
+      if (mustBeRoutine) return false;
+      const report = (await serverLine(ctx, run.triggerMessageId))?.notice;
+      let from: string | null;
+      if (report?.kind === "routine_handoff") {
+        from = typeof report.refs?.runId === "string" && UUID.test(report.refs.runId) ? report.refs.runId : null;
         mustBeRoutine = true;
-        continue;
+      } else from = await cameBackTo(ctx, run.triggerMessageId, runId);
+      if (!from) return false;
+      // A teammate's own words that joined it may choose the job's arguments; anyone else's may not.
+      for (const id of await joinedReads(ctx, runId)) {
+        const to = await cameBackTo(ctx, id, runId);
+        if (to !== from && to !== runId && !(await teammateTyped(ctx, id))) return false;
       }
-      const asker = await answeredAsker(ctx, notice);
-      if (!asker) return false;
-      for (const id of joined) if ((await answeredAsker(ctx, await noticeOfMessage(ctx, id))) !== asker) return false;
-      runId = asker;
+      runId = from;
     }
     return false;
   }
@@ -1707,10 +1724,10 @@ export function createToolGateway(deps: {
       const remember = kinds[0] ?? null;
       if (await coveredBy(kinds)) approves = false;
       // The routine's own job: an action its creator allowed when they set it up runs like an allowed one, every run,
-      // unless its agent always asks. The run its report woke does that job too, and so does the run a teammate's
-      // answer to that job's question woke (`onOwnJob`, ADR 0053, addendum 2026-11-13): anything else that woke or
-      // joined it (the end of a task, another routine's report, another agent's message) is not the job the person
-      // set up, and would choose an allowed action's arguments.
+      // unless its agent always asks. The run its report woke does that job too, and so does a run the job's own work
+      // came back to (`onOwnJob`, ADR 0053, addenda 2026-11-13 and 2026-12-10): anything else that woke or joined it
+      // (another routine's report, another agent's or a person's message) is not the job the person set up, and would
+      // choose an allowed action's arguments.
       const ownJobBrief =
         !approves || level === "always"
           ? null
