@@ -9066,7 +9066,7 @@
     "auto": "自动",
     "autoHint": "根据智能体的工作自动换了列。",
     "now": {
-      "stalledCount_other": "{{count}} 个任务已停止",
+      "stalledCount_other": "{{count}} 个已停止",
       "continue": "继续",
       "continueAllCount": "全部继续（{{count}}）",
       "rowSent": "已请求：会从停下的地方继续。",
@@ -9178,6 +9178,7 @@
       "createHint": "{{keys}} 创建任务"
     },
     "back": "任务",
+    "notFoundTitle": "找不到任务",
     "notFound": "这个任务不存在，或你无权访问。",
     "createdBy": "#{{number}} · 由 {{name}} 创建",
     "createdByShort": "由 {{name}} 创建",
@@ -9209,8 +9210,8 @@
       "waits": "#{{number}} 完成后，{{name}} 会开始",
       "startNow": "现在开始"
     },
-    "askText": "{{name}} 会阅读所需内容，在这里评论计划并完成它。任何敏感操作（比如发布）都会先请你审批。",
-    "askText_female": "{{name}} 会阅读所需内容，在这里评论计划并完成它。任何敏感操作（比如发布）都会先请你审批。",
+    "askText": "{{name}} 会阅读所需内容，在这里评论计划并完成它。",
+    "askText_female": "{{name}} 会阅读所需内容，在这里评论计划并完成它。",
     "askFirst": "帮我创建团队的第一批任务。",
     "askButton": "请 {{name}} 处理",
     "askButton_female": "请 {{name}} 处理",
@@ -9521,7 +9522,7 @@
       "label": "接下来几小时",
       "title": "接下来 {{count}} 小时",
       "lanes_other": "{{count}} 个定时例行工作",
-      "later_other": "{{count}} 个稍后运行",
+      "later_other": "之后 {{count}} 个",
       "now": "现在",
       "lane": "{{name}}：下次 {{when}}",
       "laneNone": "{{name}}：接下来几小时没有安排",
