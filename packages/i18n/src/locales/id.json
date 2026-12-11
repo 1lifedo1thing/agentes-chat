@@ -8462,8 +8462,7 @@
       "earlierNoName": "Tautan sebelumnya, dibuat {{when}}. Berlaku sampai {{date}}.",
       "until": "Berlaku sampai {{date}}",
       "renew": "Perpanjang",
-      "renewed": "Tautan berlaku sampai {{date}}. Tautannya masih sama.",
-      "none": "Tidak ada tautan aktif."
+      "renewed": "Tautan berlaku sampai {{date}}. Tautannya masih sama."
     },
     "ownerLine": "Pemilik: {{name}}",
     "noOwner": "Pemilik: admin",

@@ -9698,7 +9698,6 @@ export const en = {
       until: "Works until {{date}}",
       renew: "Renew",
       renewed: "The link works until {{date}}. It's still the same.",
-      none: "No active link.",
     },
     ownerLine: "Owner: {{name}}",
     noOwner: "Owner: admins",

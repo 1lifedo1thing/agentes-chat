@@ -8424,8 +8424,7 @@
       "earlierNoName": "{{when}} 만든 이전 링크예요. {{date}}까지 유효해요.",
       "until": "{{date}}까지 유효",
       "renew": "갱신",
-      "renewed": "링크는 {{date}}까지 유효해요. 링크는 그대로예요.",
-      "none": "활성 링크가 없어요."
+      "renewed": "링크는 {{date}}까지 유효해요. 링크는 그대로예요."
     },
     "ownerLine": "소유자: {{name}}",
     "noOwner": "소유자: 관리자",

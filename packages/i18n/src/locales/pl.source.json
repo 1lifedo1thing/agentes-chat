@@ -21483,9 +21483,6 @@
   "members.link.renewed": {
     "value": "The link works until {{date}}. It's still the same."
   },
-  "members.link.none": {
-    "value": "No active link."
-  },
   "members.ownerLine": {
     "value": "Owner: {{name}}"
   },

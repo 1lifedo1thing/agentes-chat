@@ -9024,8 +9024,7 @@
       "earlierNoName": "Enlace anterior, creado {{when}}. Vale hasta el {{date}}.",
       "until": "Vale hasta el {{date}}",
       "renew": "Renovar",
-      "renewed": "El enlace vale hasta el {{date}}. Sigue siendo el mismo.",
-      "none": "No hay enlace activo."
+      "renewed": "El enlace vale hasta el {{date}}. Sigue siendo el mismo."
     },
     "ownerLine": "Responsable: {{name}}",
     "noOwner": "Responsable: administradores",

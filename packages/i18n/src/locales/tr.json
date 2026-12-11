@@ -8717,8 +8717,7 @@
       "earlierNoName": "Önceki bağlantı, oluşturulma: {{when}}. {{date}} tarihine kadar geçerli.",
       "until": "{{date}} tarihine kadar geçerli",
       "renew": "Yenile",
-      "renewed": "Bağlantı {{date}} tarihine kadar geçerli. Hâlâ aynı bağlantı.",
-      "none": "Etkin bağlantı yok."
+      "renewed": "Bağlantı {{date}} tarihine kadar geçerli. Hâlâ aynı bağlantı."
     },
     "ownerLine": "Sahip: {{name}}",
     "noOwner": "Sahip: yöneticiler",

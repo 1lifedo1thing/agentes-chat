@@ -8464,8 +8464,7 @@
       "earlierNoName": "之前的链接，生成于{{when}}。有效期至 {{date}}。",
       "until": "有效期至 {{date}}",
       "renew": "续期",
-      "renewed": "链接有效期已延长至 {{date}}。链接本身不变。",
-      "none": "没有有效的链接。"
+      "renewed": "链接有效期已延长至 {{date}}。链接本身不变。"
     },
     "ownerLine": "所有者：{{name}}",
     "noOwner": "所有者：管理员",

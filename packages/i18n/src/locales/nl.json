@@ -8808,8 +8808,7 @@
       "earlierNoName": "Eerdere link, gemaakt {{when}}. Werkt tot {{date}}.",
       "until": "Werkt tot {{date}}",
       "renew": "Vernieuwen",
-      "renewed": "De link werkt tot {{date}}. Het is nog steeds dezelfde.",
-      "none": "Geen actieve link."
+      "renewed": "De link werkt tot {{date}}. Het is nog steeds dezelfde."
     },
     "ownerLine": "Eigenaar: {{name}}",
     "noOwner": "Eigenaar: beheerders",

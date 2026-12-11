@@ -8773,8 +8773,7 @@
       "earlierNoName": "Früherer Link, erstellt {{when}}. Gilt bis {{date}}.",
       "until": "Gilt bis {{date}}",
       "renew": "Verlängern",
-      "renewed": "Der Link gilt bis {{date}}. Es ist noch derselbe.",
-      "none": "Kein aktiver Link."
+      "renewed": "Der Link gilt bis {{date}}. Es ist noch derselbe."
     },
     "ownerLine": "Inhaber: {{name}}",
     "noOwner": "Inhaber: Administratoren",

@@ -9077,8 +9077,7 @@
       "earlierNoName": "Lien précédent, créé {{when}}. Valable jusqu'au {{date}}.",
       "until": "Valable jusqu'au {{date}}",
       "renew": "Renouveler",
-      "renewed": "Le lien est valable jusqu'au {{date}}. C'est toujours le même.",
-      "none": "Aucun lien actif."
+      "renewed": "Le lien est valable jusqu'au {{date}}. C'est toujours le même."
     },
     "ownerLine": "Responsable : {{name}}",
     "noOwner": "Responsable : administrateurs",
