@@ -52,8 +52,7 @@ export function OverviewTab() {
               <span className="ac-mediarow__head">
                 <b>{t("agentPage.overview.approvals", { count: approvals })}</b>
               </span>
-              {/* One line: its button stays beside the count (Ver pedidos says where they are decided). */}
-              <span className="ac-mediarow__end">
+              <span className="ac-mediarow__end ac-mediarow__end--wrap">
                 <Button asChild size="sm">
                   <Link to="/org/$orgId/approvals" params={{ orgId: org.id }}>
                     {t("agentPage.overview.seeApprovals")}

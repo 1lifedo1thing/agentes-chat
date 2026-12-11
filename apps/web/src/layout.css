@@ -10566,7 +10566,10 @@ html:not([data-pointer]) .agp-cell:focus-visible {
  * put the label over the value there). The last row takes what the Ficha needs past the left column, so the
  * left cards never spread apart. Narrow (the panel, below 1100px): one column in the markup's order.
  */
+/* The overview's width (not its left column's) decides when a tile's button leaves the tile's line (`__end--wrap`):
+   compact at the line's end on a desktop, the tile's width under its words on a phone. */
 .agp-overview {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
   grid-template-rows: auto auto 1fr;
@@ -10907,17 +10910,13 @@ html:not([data-pointer]) .agp-asks__see:focus-visible {
 .agp-ib[data-tone="bad"] {
   color: var(--danger);
 }
-/* What ends a tile's line drops under its words by the column's width. */
 .agp-attns {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  container-type: inline-size;
 }
-/* A MediaRow: the tile, the title and its button on one line, what it is about under them. Its own width decides when
-   the button goes under the title (`__end--wrap`), wherever the row sits (the overview's list, the instructions tab). */
+/* A MediaRow: the tile, the title and its button on one line, what it is about under them. */
 .agp-attn {
-  container-type: inline-size;
   padding: 12px 14px;
   border-radius: 16px;
   background: var(--raised);
