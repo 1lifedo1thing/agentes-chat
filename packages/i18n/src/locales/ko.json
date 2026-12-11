@@ -16010,6 +16010,15 @@
       "read": "조회만",
       "custom": "일부 도구"
     },
+    "who": {
+      "allText_other": "에이전트 {{count}}명 모두 사용할 수 있어요.",
+      "some": "특정 에이전트",
+      "someText": "고른 에이전트만 사용해요.",
+      "none": "아직 사용하는 에이전트가 없어요.",
+      "pick": "에이전트 고르기",
+      "picked_other": "에이전트 {{count}}명 선택됨",
+      "done": "완료"
+    },
     "adjust": "조정",
     "opening": "{{name}} 페이지를 여는 중…",
     "routineStarted": "{{agent}}이(가) {{name}} 루틴을 이미 시작했어요.",

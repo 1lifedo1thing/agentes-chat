@@ -16644,6 +16644,17 @@
       "read": "Schlägt nur nach",
       "custom": "Einige Tools"
     },
+    "who": {
+      "allText_one": "Der {{count}} Agent kann es nutzen.",
+      "allText_other": "Alle {{count}} Agenten können es nutzen.",
+      "some": "Bestimmte Agenten",
+      "someText": "Nur die, die du auswählst.",
+      "none": "Noch nutzt es kein Agent.",
+      "pick": "Agenten auswählen",
+      "picked_one": "{{count}} Agent ausgewählt",
+      "picked_other": "{{count}} Agenten ausgewählt",
+      "done": "Fertig"
+    },
     "adjust": "Anpassen",
     "opening": "Seite von {{name}} wird geöffnet…",
     "routineStarted": "{{agent}} hat die Routine {{name}} schon gestartet.",

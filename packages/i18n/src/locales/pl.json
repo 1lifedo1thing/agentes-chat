@@ -17797,6 +17797,21 @@
       "read": "Tylko sprawdza",
       "custom": "Niektóre narzędzia"
     },
+    "who": {
+      "allText_one": "{{count}} agent może z niego korzystać.",
+      "allText_few": "Wszyscy {{count}} agenci mogą z niego korzystać.",
+      "allText_many": "Wszystkich {{count}} agentów może z niego korzystać.",
+      "allText_other": "Wszystkich {{count}} agenta może z niego korzystać.",
+      "some": "Wybrani agenci",
+      "someText": "Tylko ci, których wybierzesz.",
+      "none": "Żaden agent jeszcze z niego nie korzysta.",
+      "pick": "Wybierz agentów",
+      "picked_one": "Wybrano {{count}} agenta",
+      "picked_few": "Wybrano {{count}} agentów",
+      "picked_many": "Wybrano {{count}} agentów",
+      "picked_other": "Wybrano {{count}} agenta",
+      "done": "Gotowe"
+    },
     "adjust": "Dostosuj",
     "opening": "Otwieranie strony {{name}}…",
     "routineStarted": "{{agent}} już zaczął rutynę {{name}}.",

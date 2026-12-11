@@ -17211,6 +17211,19 @@
       "read": "Consulte seulement",
       "custom": "Certains outils"
     },
+    "who": {
+      "allText_one": "{{count}} agent peut l’utiliser.",
+      "allText_many": "Les {{count}} agents peuvent l’utiliser.",
+      "allText_other": "Les {{count}} agents peuvent l’utiliser.",
+      "some": "Agents précis",
+      "someText": "Seulement ceux que vous choisissez.",
+      "none": "Aucun agent ne l’utilise encore.",
+      "pick": "Choisir des agents",
+      "picked_one": "{{count}} agent choisi",
+      "picked_many": "{{count}} agents choisis",
+      "picked_other": "{{count}} agents choisis",
+      "done": "Terminé"
+    },
     "adjust": "Ajuster",
     "opening": "Ouverture de la page de {{name}}…",
     "routineStarted": "{{agent}} a déjà lancé la routine {{name}}.",

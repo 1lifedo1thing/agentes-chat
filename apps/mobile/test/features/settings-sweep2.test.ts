@@ -89,10 +89,11 @@ describe("requests to join", () => {
 
 describe("a connection's screen", () => {
   test("its name is said once: the bar's title comes in as the name under the mark scrolls away", () => {
-    const screen = src("features/connectors/ConnectionScreen.tsx");
+    // Its head is the connection's cover, which "Who uses it" shares: the title under the mark, the bar's coming in.
+    const screen = src("features/connectors/ConnectionCover.tsx");
     expect(screen).toMatch(/<PushedHeader\s+title=\{\s*<FadingHeaderTitle/);
-    expect(screen).toContain("from={nameBox.top - headerHeight}");
-    expect(screen).not.toContain("<PushedHeader title={name}");
+    expect(screen).toContain("from={titleBox.top - headerHeight}");
+    expect(screen).not.toContain("<PushedHeader title={title}");
   });
 
   test("renaming is a pushed screen with Save in the bar, and its field waits for a tap", () => {

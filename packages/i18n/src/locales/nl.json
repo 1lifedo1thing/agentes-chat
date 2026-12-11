@@ -16709,6 +16709,17 @@
       "read": "Zoekt alleen op",
       "custom": "Sommige tools"
     },
+    "who": {
+      "allText_one": "De {{count}} agent kan het gebruiken.",
+      "allText_other": "Alle {{count}} agents kunnen het gebruiken.",
+      "some": "Bepaalde agents",
+      "someText": "Alleen de agents die je kiest.",
+      "none": "Nog geen agent gebruikt het.",
+      "pick": "Agents kiezen",
+      "picked_one": "{{count}} agent gekozen",
+      "picked_other": "{{count}} agents gekozen",
+      "done": "Klaar"
+    },
     "adjust": "Aanpassen",
     "opening": "Pagina van {{name}} wordt geopend…",
     "routineStarted": "{{agent}} is al met de routine {{name}} begonnen.",

@@ -16085,6 +16085,15 @@
       "read": "只查询",
       "custom": "部分工具"
     },
+    "who": {
+      "allText_other": "全部 {{count}} 个智能体都能用。",
+      "some": "指定智能体",
+      "someText": "只给你选的智能体。",
+      "none": "还没有智能体在用。",
+      "pick": "选择智能体",
+      "picked_other": "已选 {{count}} 个智能体",
+      "done": "完成"
+    },
     "adjust": "调整",
     "opening": "正在打开{{name}}的页面…",
     "routineStarted": "{{agent}}已经开始了{{name}}例程。",

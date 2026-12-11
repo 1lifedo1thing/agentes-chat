@@ -40892,6 +40892,33 @@
   "connectorUse.partly.custom": {
     "value": "Some tools"
   },
+  "connectorUse.who.allText": {
+    "value": {
+      "one": "The {{count}} agent can use it.",
+      "other": "All {{count}} agents can use it."
+    }
+  },
+  "connectorUse.who.some": {
+    "value": "Specific agents"
+  },
+  "connectorUse.who.someText": {
+    "value": "Only the ones you pick."
+  },
+  "connectorUse.who.none": {
+    "value": "No agent uses it yet."
+  },
+  "connectorUse.who.pick": {
+    "value": "Pick agents"
+  },
+  "connectorUse.who.picked": {
+    "value": {
+      "one": "{{count}} agent picked",
+      "other": "{{count}} agents picked"
+    }
+  },
+  "connectorUse.who.done": {
+    "value": "Done"
+  },
   "connectorUse.adjust": {
     "value": "Adjust"
   },

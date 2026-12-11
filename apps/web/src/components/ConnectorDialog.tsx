@@ -64,6 +64,7 @@ import {
   Dialog,
   DialogBody,
   DialogFooter,
+  DialogSearchList,
   Field,
   Icon,
   Input,
@@ -72,6 +73,7 @@ import {
   MenuItem,
   MenuRadioGroup,
   MoreMenu,
+  OptionList,
   SettingRow,
   SettingRows,
   Switch,
@@ -79,7 +81,7 @@ import {
 } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Fragment, type ReactNode, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { FoldedBody } from "@/chat/FoldedBody";
@@ -237,15 +239,14 @@ export function ConnectorDialog({
     <Dialog
       open
       onOpenChange={(o) => !o && onClose()}
+      // Every page keeps the service's art and mark: a page names what it shows, the connection's name under it.
       title={
-        pageTitle ?? (
-          <FlowTitle tile={<ConnectorIcon def={item.def} image={item.image} label={name} size="lg" />}>
-            <span className="store-namerow">
-              <span>{name}</span>
-              <KindTag kind="mcp" />
-            </span>
-          </FlowTitle>
-        )
+        <FlowTitle tile={<ConnectorIcon def={item.def} image={item.image} label={name} size="lg" />}>
+          <span className="store-namerow">
+            <span>{pageTitle ?? name}</span>
+            {main && <KindTag kind="mcp" />}
+          </span>
+        </FlowTitle>
       }
       subtitle={
         page === "tools" ? `${name} · ${t("connectors.toolsCount", { count: item.tools })}` : main ? undefined : name
@@ -296,8 +297,8 @@ export function ConnectorDialog({
         ) : undefined
       }
       closeLabel={t("common.close")}
-      className={main ? "store-dialog conn-dialog" : "conn-dialog conn-dialog--page"}
-      cover={main ? <BrandArt look={connectionLook(item)} template="pattern" surface="--surface-raised" /> : undefined}
+      className={main ? "store-dialog conn-dialog" : "store-dialog conn-dialog conn-dialog--page"}
+      cover={<BrandArt look={connectionLook(item)} template="pattern" surface="--surface-raised" />}
     >
       {page === "who" ? (
         <WhoPage item={item} />
@@ -372,9 +373,16 @@ function RefreshTools({ server }: { server: CustomServer }) {
   );
 }
 
+type WhoMode = "all" | "some";
+
+/** Past this many agents the pick list gets a search field, as the agent picker's does. */
+const PICK_SEARCH_FROM = 7;
+
 /**
- * "Quem usa": "Todos os agentes", then a check per agent; each check saves at once. A check gives the connection's
- * whole level; an agent that has only part of it (reading, a few tools) keeps that while checked, and says so.
+ * "Quem usa": every agent (what connecting gave) or the ones picked. "Todos os agentes" gives it to each at once;
+ * "Agentes específicos" opens a list with a check per agent (a search once it is long), each check saved at once,
+ * and lists the ones picked under it. Which is chosen comes from who has it now. A check gives the connection's whole
+ * level; an agent that has only part of it (reading, a few tools) keeps that while checked, and says so.
  * A personal connection goes on for the agents its person may change, a team one for the agents the person manages
  * (ADR 0085 addendum of 2026-11-17): the server refuses the rest.
  */
@@ -394,6 +402,9 @@ function WhoPage({ item }: { item: ConnectedItem }) {
   // What was picked while it saves, so the check moves at once.
   const [picked, setPicked] = useState<Record<string, LevelState>>({});
   const [busy, setBusy] = useState(false);
+  // "Agentes específicos" chosen while every agent still has it: the list opens, and nothing changes until a check does.
+  const [choosing, setChoosing] = useState(false);
+  const [pickOpen, setPickOpen] = useState(false);
   const level = (agentId: string) => picked[agentId] ?? levelIn(access.byAgent.get(agentId), resourceId);
   const tree = list.map((a) => access.byAgent.get(a.id)).find((x) => x !== undefined);
   const levels = (tree && resourcesOf(tree).find((r) => r.id === resourceId)?.levels) ?? ["none", "read", "write"];
@@ -431,55 +442,223 @@ function WhoPage({ item }: { item: ConnectedItem }) {
         <p className="muted">{t("connectors.usedByNone")}</p>
       </DialogBody>
     );
-  const onCount = list.filter((a) => level(a.id) !== "none").length;
-  const row = (
-    id: string,
-    checked: boolean | "indeterminate",
-    lead: ReactNode,
-    words: ReactNode,
-    line: string | null,
-    onChange: (on: boolean) => void,
-  ) => (
-    <label key={id} htmlFor={`conn-who-${id}`} className="scope-row">
-      <Checkbox id={`conn-who-${id}`} checked={checked} disabled={busy} onCheckedChange={onChange} />
-      {lead}
+  const line = (a: Agent) => {
+    const l = level(a.id);
+    return l === "read" || l === "custom" ? t(`connectorUse.partly.${l}`) : a.role || null;
+  };
+  // One agent to change: its check alone, with nothing to choose between.
+  if (list.length === 1)
+    return (
+      <Locked when={busy}>
+        <DialogBody className="conn-page">
+          <div className="conn-who">
+            {list.map((a) => (
+              <AgentCheck
+                key={a.id}
+                agent={a}
+                line={line(a)}
+                checked={level(a.id) !== "none"}
+                busy={busy}
+                onChange={(on) => void set([a.id], on)}
+              />
+            ))}
+          </div>
+        </DialogBody>
+      </Locked>
+    );
+  const chosen = list.filter((a) => level(a.id) !== "none");
+  const mode: WhoMode = chosen.length === list.length && !choosing ? "all" : "some";
+  // Who has it, in the words of the connection's own row; before anyone is picked, what the choice does.
+  const someText =
+    mode === "some" && chosen.length > 0
+      ? whoUsesText(t, i18n.language, chosen, list.length)
+      : t("connectorUse.who.someText");
+  return (
+    <Locked when={busy}>
+      <DialogBody className="conn-page">
+        <OptionList<WhoMode>
+          aria-label={t("connectors.who")}
+          attached
+          value={mode}
+          onValueChange={(next) => {
+            if (next === "all") {
+              setChoosing(false);
+              void set(
+                list.map((a) => a.id),
+                true,
+              );
+              return;
+            }
+            setChoosing(true);
+            setPickOpen(true);
+          }}
+          options={[
+            {
+              value: "all",
+              leading: (
+                <span className="audience-card__icon">
+                  <Icon name="audienceEveryone" size={20} />
+                </span>
+              ),
+              title: t("connectorUse.everyone"),
+              description: t("connectorUse.who.allText", { count: list.length }),
+            },
+            {
+              value: "some",
+              leading: (
+                <span className="audience-card__icon">
+                  <Icon name="audiencePeople" size={20} />
+                </span>
+              ),
+              title: t("connectorUse.who.some"),
+              description: someText,
+              children: (
+                <div className="conn-who__chosen">
+                  {chosen.length === 0 ? (
+                    <p className="small muted">{t("connectorUse.who.none")}</p>
+                  ) : (
+                    <ul className="conn-who__list" aria-label={t("connectorUse.who.picked", { count: chosen.length })}>
+                      {chosen.map((a) => (
+                        // A face beside a name and its line: the name's capitals start at the face's top.
+                        <li key={a.id} className="ac-faceline conn-who__agent">
+                          <AgentAvatar agentId={a.id} name={a.name} />
+                          <span className="scope-row__text">
+                            <span className="ac-captop">{a.name}</span>
+                            {line(a) && <span className="small muted">{line(a)}</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <Button size="sm" icon="members" onClick={() => setPickOpen(true)}>
+                    {t("connectorUse.who.pick")}
+                  </Button>
+                </div>
+              ),
+            },
+          ]}
+        />
+      </DialogBody>
+      <AgentsPickDialog
+        open={pickOpen}
+        subtitle={itemName(t, item)}
+        agents={list}
+        checked={(id) => level(id) !== "none"}
+        line={line}
+        busy={busy}
+        onToggle={(id, on) => void set([id], on)}
+        onClose={() => {
+          setPickOpen(false);
+          // Nobody taken off: every agent still has it, so it is "Todos os agentes" again.
+          setChoosing(false);
+        }}
+      />
+    </Locked>
+  );
+}
+
+/** One agent's check on "Quem usa": its face, its name and its line (a partial level, or its role). */
+function AgentCheck({
+  agent,
+  line,
+  checked,
+  busy,
+  onChange,
+}: {
+  agent: Agent;
+  line: string | null;
+  checked: boolean;
+  busy: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <label htmlFor={`conn-who-${agent.id}`} className="scope-row">
+      <Checkbox id={`conn-who-${agent.id}`} checked={checked} disabled={busy} onCheckedChange={onChange} />
+      <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
       <span className="scope-row__text">
-        <span>{words}</span>
+        <span>{agent.name}</span>
         {line && <span className="small muted">{line}</span>}
       </span>
     </label>
   );
+}
+
+/**
+ * "Escolher agentes": a check per agent over the connection's dialog, a search once the list is long, each check saved
+ * at once; "Pronto" closes it.
+ */
+function AgentsPickDialog({
+  open,
+  subtitle,
+  agents,
+  checked,
+  line,
+  busy,
+  onToggle,
+  onClose,
+}: {
+  open: boolean;
+  subtitle: string;
+  agents: Agent[];
+  checked: (agentId: string) => boolean;
+  line: (agent: Agent) => string | null;
+  busy: boolean;
+  onToggle: (agentId: string, on: boolean) => void;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLocaleLowerCase();
+  const shown = q ? agents.filter((a) => `${a.name} ${a.role}`.toLocaleLowerCase().includes(q)) : agents;
+  const count = agents.filter((a) => checked(a.id)).length;
   return (
-    <Locked when={busy}>
-      <DialogBody className="conn-page">
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (o) return;
+        setQuery("");
+        onClose();
+      }}
+      title={t("connectorUse.who.pick")}
+      subtitle={subtitle}
+      closeLabel={t("common.close")}
+      className="conn-pick"
+    >
+      <DialogSearchList
+        search={agents.length >= PICK_SEARCH_FROM}
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel={t("agentPicker.search")}
+        searchPlaceholder={t("agentPicker.search")}
+        listLabel={t("agentPicker.list")}
+        isEmpty={shown.length === 0}
+        emptyText={t("agentPicker.empty", { q: query.trim() })}
+      >
         <div className="conn-who">
-          {list.length > 1 &&
-            row(
-              "all",
-              onCount === list.length ? true : onCount === 0 ? false : "indeterminate",
-              <AgentFaces list={list} />,
-              t("connectorUse.everyone"),
-              null,
-              (on) =>
-                void set(
-                  list.map((a) => a.id),
-                  on,
-                ),
-            )}
-          {list.map((a) => {
-            const l = level(a.id);
-            return row(
-              a.id,
-              l !== "none",
-              <AgentAvatar agentId={a.id} name={a.name} size="sm" />,
-              a.name,
-              l === "read" || l === "custom" ? t(`connectorUse.partly.${l}`) : a.role || null,
-              (on) => void set([a.id], on),
-            );
-          })}
+          {shown.map((a) => (
+            <AgentCheck
+              key={a.id}
+              agent={a}
+              line={line(a)}
+              checked={checked(a.id)}
+              busy={busy}
+              onChange={(on) => onToggle(a.id, on)}
+            />
+          ))}
         </div>
-      </DialogBody>
-    </Locked>
+      </DialogSearchList>
+      <DialogFooter bar note={t("connectorUse.who.picked", { count })}>
+        <Button
+          variant="primary"
+          onClick={() => {
+            setQuery("");
+            onClose();
+          }}
+        >
+          {t("connectorUse.who.done")}
+        </Button>
+      </DialogFooter>
+    </Dialog>
   );
 }
 

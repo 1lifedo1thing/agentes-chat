@@ -181,5 +181,38 @@ export async function setUse(tool: string, use: string) {
   await settle(6);
 }
 
-/** "Quem usa": an agent's check by its id, or "Todos os agentes" with `all`. */
+/** An agent's check by its id: in "Escolher agentes", or on "Quem usa" when one agent is all there is. */
 export const whoCheck = (id: string) => document.getElementById(`conn-who-${id}`) as HTMLElement;
+
+/** The choices on "Quem usa" ("Todos os agentes", "Agentes específicos"), each with whether it is on. */
+const whoGroup = () =>
+  within([...document.querySelectorAll<HTMLElement>(".conn-dialog")].at(-1) as HTMLElement).getByRole("radiogroup", {
+    name: "Quem usa",
+  });
+export const whoChoices = () =>
+  within(whoGroup())
+    .getAllByRole("radio")
+    .map((r) => [r.querySelector(".ac-optrow__title")?.textContent, r.getAttribute("aria-checked")]);
+/** One choice on "Quem usa", by its title. */
+export const whoChoice = (title: string) =>
+  within(whoGroup())
+    .getAllByRole("radio")
+    .find((r) => r.querySelector(".ac-optrow__title")?.textContent === title) as HTMLElement;
+/** The agents listed under "Agentes específicos": name and line. */
+export const whoChosen = () =>
+  [...document.querySelectorAll(".conn-dialog .conn-who__agent")].map((li) => li.textContent);
+/** "Escolher agentes", over the connection's dialog, when it is open. */
+export const pickDialog = () => document.querySelector<HTMLElement>(".conn-pick");
+/** Opens "Escolher agentes": its button under "Agentes específicos", or that choice when every agent has it. */
+export async function openPick() {
+  const dialog = [...document.querySelectorAll<HTMLElement>(".conn-dialog")].at(-1) as HTMLElement;
+  const button = within(dialog).queryByRole("button", { name: "Escolher agentes" });
+  await act(async () => fireEvent.click(button ?? whoChoice("Agentes específicos")));
+  await settle(4);
+  return pickDialog() as HTMLElement;
+}
+/** "Pronto" in "Escolher agentes". */
+export async function pickDone() {
+  await act(async () => fireEvent.click(within(pickDialog() as HTMLElement).getByRole("button", { name: "Pronto" })));
+  await settle(4);
+}

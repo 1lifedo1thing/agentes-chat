@@ -19,10 +19,13 @@ import {
   connectorDialog,
   openConnection,
   openMenu,
+  openPick,
   openRow,
   openService,
   openStore,
   pick,
+  pickDialog,
+  pickDone,
   rowMenu,
   searchStore,
   service,
@@ -32,6 +35,9 @@ import {
   toasts,
   toolMenu,
   whoCheck,
+  whoChoice,
+  whoChoices,
+  whoChosen,
 } from "./catalog";
 import { ADA_ID, ATLAS_ID, CATALOG, createFakeApi, type FakeState, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
@@ -119,7 +125,7 @@ const howIn = async (way: string) => {
   );
   await settle(2);
 };
-/** Whether a check on "Quem usa" is on (`mixed` for "Todos os agentes" when only some are). */
+/** Whether an agent's check in "Escolher agentes" is on. */
 const checked = (id: string) => whoCheck(id).getAttribute("aria-checked");
 /** What `access.set` saved for an agent, the last time. */
 const putOf = (state: FakeState, agentId: string) =>
@@ -767,7 +773,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     expect(within(flow()).queryByLabelText("Chave de API")).toBeNull();
   });
 
-  test("Quem usa: a check per agent, 'Todos os agentes' on top; each check saves at once", async () => {
+  test("Quem usa: every agent or the ones picked; 'Todos os agentes' gives it to each, a pick saves at once", async () => {
     const state = seedState();
     await renderApp(`/org/${ORG_ID}/settings/connectors`, { api: createFakeApi(state) });
     await settle(8);
@@ -775,31 +781,90 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     // Connected before, and nobody uses it yet.
     expect(within(conn()).getByRole("button", { name: /^Quem usa/ }).textContent).toContain("Nenhum agente ainda");
     await openRow("Quem usa");
+    // The page names itself under the service's art and mark, the connection's name under it.
+    expect(conn().querySelector(".ac-dialog__cover")).not.toBeNull();
     expect(conn().querySelector(".ac-dialog__title")?.textContent).toBe("Quem usa");
     expect(conn().querySelector(".ac-dialog__sub")?.textContent).toBe("GitHub");
-    expect([checked("all"), checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["false", "false", "false"]);
-    const all = whoCheck("all").closest("label") as HTMLElement;
-    expect(all.textContent).toBe("Todos os agentes");
-    expect(all.compareDocumentPosition(whoCheck(ADA_ID)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // Under each agent, its role.
-    expect(whoCheck(ADA_ID).closest("label")?.textContent).toBe("AdaDev");
+    expect(whoChoices()).toEqual([
+      ["Todos os agentes", "false"],
+      ["Agentes específicos", "true"],
+    ]);
+    expect(conn().querySelector(".conn-who__chosen")?.textContent).toBe("Nenhum agente usa ainda.Escolher agentes");
 
-    await click(whoCheck("all"));
+    await click(whoChoice("Todos os agentes"));
     await settle(8);
-    expect([checked("all"), checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true", "true"]);
+    expect(whoChoices()).toEqual([
+      ["Todos os agentes", "true"],
+      ["Agentes específicos", "false"],
+    ]);
+    expect(whoChoice("Todos os agentes").textContent).toBe("Todos os agentesOs 2 agentes podem usar.");
     // The whole connection, at once (sensitive tools still ask).
     expect(putOf(state, ADA_ID)?.connectors["conn-gh"]).toBe(true);
     expect(putOf(state, ATLAS_ID)?.connectors["conn-gh"]).toBe(true);
 
+    // "Agentes específicos" opens the list with every agent checked: nothing changes until a check does.
+    const list = await openPick();
+    expect(list.querySelector(".ac-dialog__title")?.textContent).toBe("Escolher agentes");
+    expect(list.querySelector(".ac-dialog__sub")?.textContent).toBe("GitHub");
+    expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
+    // Under each agent, its role; two agents need no search.
+    expect(whoCheck(ADA_ID).closest("label")?.textContent).toBe("AdaDev");
+    expect(within(list).queryByRole("searchbox")).toBeNull();
+    expect(list.textContent).toContain("2 agentes escolhidos");
     await click(whoCheck(ATLAS_ID));
     await settle(8);
-    expect([checked("all"), checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["mixed", "true", "false"]);
+    expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "false"]);
     expect(putOf(state, ATLAS_ID)?.connectors["conn-gh"]).toBeUndefined();
     expect(putOf(state, ATLAS_ID)?.scopes.some((s) => s.connectionId === "conn-gh")).toBe(false);
     expect(state.calls.filter((c) => c.method === "access.set")).toHaveLength(3);
+    expect(list.textContent).toContain("1 agente escolhido");
+    await pickDone();
+    expect(pickDialog()).toBeNull();
+    // Under the choice, who has it.
+    expect(whoChoices()).toEqual([
+      ["Todos os agentes", "false"],
+      ["Agentes específicos", "true"],
+    ]);
+    expect(whoChosen()).toEqual(["AdaDev"]);
     // Back on its rows, the row says it.
     await backToRows();
     expect(within(conn()).getByRole("button", { name: /^Quem usa/ }).textContent).toContain("Ada");
+  });
+
+  test("Escolher agentes: closed with nobody taken off, it is every agent again; a long list gets a search", async () => {
+    const state = seedState();
+    const more = ["Bia", "Caio", "Duda", "Enzo", "Fê"].map((name, i) => ({
+      ...structuredClone(state.agents[0] as (typeof state.agents)[number]),
+      id: `00000000-0000-4000-8000-0000000000b${i}`,
+      name,
+      handle: name.toLowerCase(),
+      role: "Suporte",
+    }));
+    state.agents.push(...more);
+    const api = createFakeApi(state);
+    (api.access as typeof api.access & { connected: (id: string, agents: string[]) => void }).connected("conn-gh", [
+      ADA_ID,
+      ATLAS_ID,
+      ...more.map((a) => a.id),
+    ]);
+    await renderApp(`/org/${ORG_ID}/settings/connectors`, { api });
+    await settle(8);
+    await openConnection("GitHub");
+    await openRow("Quem usa");
+    expect(whoChoice("Todos os agentes").textContent).toBe("Todos os agentesOs 7 agentes podem usar.");
+    const list = await openPick();
+    // Seven agents: a search, as the agent picker has.
+    const search = within(list).getByRole("searchbox", { name: "Buscar agente" });
+    await type(search, "cai");
+    expect([...list.querySelectorAll(".scope-row")].map((r) => r.textContent)).toEqual(["CaioSuporte"]);
+    await type(search, "zzz");
+    expect(list.textContent).toContain("zzz");
+    await pickDone();
+    expect(state.calls.filter((c) => c.method === "access.set")).toEqual([]);
+    expect(whoChoices()).toEqual([
+      ["Todos os agentes", "true"],
+      ["Agentes específicos", "false"],
+    ]);
   });
 
   test("an agent with only part of a connection keeps it while checked, and says so", async () => {
@@ -818,14 +883,20 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     await settle(8);
     await openConnection("GitHub");
     await openRow("Quem usa");
+    // Some of it is still having it: every agent.
+    expect(whoChoice("Todos os agentes").getAttribute("aria-checked")).toBe("true");
+    await openPick();
     expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
     expect(whoCheck(ATLAS_ID).closest("label")?.textContent).toBe("AtlasSó consulta");
-    // Checking every agent leaves Atlas as it is: only who had none gets it.
     await click(whoCheck(ADA_ID));
     await settle(8);
-    await click(whoCheck("all"));
+    await pickDone();
+    expect(whoChosen()).toEqual(["AtlasSó consulta"]);
+    // "Todos os agentes" leaves Atlas as it is: only who had none gets it.
+    await click(whoChoice("Todos os agentes"));
     await settle(8);
     expect(state.calls.filter((c) => c.method === "access.set").map((c) => c.args[1])).toEqual([ADA_ID, ADA_ID]);
+    await openPick();
     expect(whoCheck(ATLAS_ID).closest("label")?.textContent).toBe("AtlasSó consulta");
   });
 
@@ -845,7 +916,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     await toastAction("Ajustar");
     expect(within(conn()).getByRole("button", { name: /^Quem usa/ }).textContent).toContain("Todos os 2 agentes usam.");
     await openRow("Quem usa");
-    expect([checked("all"), checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true", "true"]);
+    expect(whoChoice("Todos os agentes").getAttribute("aria-checked")).toBe("true");
     expect(state.calls.filter((c) => c.method === "access.set")).toEqual([]);
   });
 
@@ -924,6 +995,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     await backToRows();
     // Every agent, as the server left it; a check off saves for that agent alone.
     await openRow("Quem usa");
+    await openPick();
     expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
     await click(whoCheck(ATLAS_ID));
     await settle(8);
@@ -977,7 +1049,9 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     expect(toasts()).toEqual(["GitHub conectado.Ada já começou a rotina PRs esperando revisão.Ajustar"]);
     await toastAction("Ajustar");
     await openRow("Quem usa");
-    expect([checked("all"), checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true", "true"]);
+    expect(whoChoice("Todos os agentes").getAttribute("aria-checked")).toBe("true");
+    await openPick();
+    expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
     await click(whoCheck(ADA_ID));
     await settle(8);
     const puts = state.calls.filter((c) => c.method === "access.set");
@@ -1021,6 +1095,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     await toastAction("Ajustar");
     expect(conn().textContent).toContain("Conectado como acme");
     await openRow("Quem usa");
+    await openPick();
     expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
     await click(whoCheck(ATLAS_ID));
     await settle(8);
@@ -1064,7 +1139,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     expect(toasts().at(-1)).toStartWith("himetrica conectado.");
     await toastAction("Ajustar");
     await openRow("Quem usa");
-    expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
+    expect(whoChoice("Todos os agentes").getAttribute("aria-checked")).toBe("true");
   });
 
   test("new tools on a server come in working: its line asks nothing; disconnecting always asks first, naming who loses it", async () => {
@@ -1346,12 +1421,16 @@ describe("several accounts of one service", () => {
     const who = async (name: string) => {
       await openConnection(name);
       await openRow("Quem usa");
-      const shown = [checked(ADA_ID), checked(ATLAS_ID)];
+      const shown = whoChoices();
       await backToList();
       return shown;
     };
-    expect(await who("Zapier")).toEqual(["true", "true"]);
-    expect(await who("Zapier 2")).toEqual(["true", "true"]);
+    const everyOne = [
+      ["Todos os agentes", "true"],
+      ["Agentes específicos", "false"],
+    ];
+    expect(await who("Zapier")).toEqual(everyOne);
+    expect(await who("Zapier 2")).toEqual(everyOne);
   });
 
   test("Renomear: the new name everywhere, a name another connector has is refused in place", async () => {

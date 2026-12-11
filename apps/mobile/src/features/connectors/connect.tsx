@@ -77,6 +77,9 @@ export const openConnection = (id: string) => router.push(connectorsHref(`/${enc
 /** "Quem usa" of a connection, pushed over its screen. */
 export const openWho = (id: string) => router.push(connectorsHref("/who", { id }) as never);
 
+/** "Pick agents" of a connection, pushed over its "Who uses it". */
+export const openWhoPick = (id: string) => router.push(connectorsHref("/who-pick", { id }) as never);
+
 /** "Conectar pelo endereço": `url`, an address already typed (the search's, a card's). */
 export const openAddress = (opts: { url?: string | undefined; personal?: boolean } = {}) =>
   router.push(

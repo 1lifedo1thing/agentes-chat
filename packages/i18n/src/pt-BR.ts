@@ -17420,6 +17420,18 @@ export const ptBR = {
     },
     /** Under an agent on "Quem usa", when it has the connection at less than all of it. */
     partly: { read: "Só consulta", custom: "Algumas ferramentas" },
+    /** "Quem usa": every agent, or the ones picked in a list ("Todos os agentes" is `everyone`). */
+    who: {
+      allText_one: "O {{count}} agente pode usar.",
+      allText_other: "Os {{count}} agentes podem usar.",
+      some: "Agentes específicos",
+      someText: "Só os que você escolher.",
+      none: "Nenhum agente usa ainda.",
+      pick: "Escolher agentes",
+      picked_one: "{{count}} agente escolhido",
+      picked_other: "{{count}} agentes escolhidos",
+      done: "Pronto",
+    },
     adjust: "Ajustar",
     opening: "Abrindo a página do {{name}}…",
     /** The connected toast's detail, when the app's routine started with it. */

@@ -1,17 +1,13 @@
 import { useMoveConnectionToTeam, useRenameConnection } from "@agenteschat/client";
-import { brandLook } from "@agenteschat/client/lib/brand-look";
 import { connectRoutineOf } from "@agenteschat/client/lib/connect-routines";
 import { accountUnchecked, connectionActs, itemName, reconnectAddsText } from "@agenteschat/client/lib/connected";
 import { knownErrorText } from "@agenteschat/client/lib/errors";
 import { appAccountsText } from "@agenteschat/client/lib/github-app";
 import { can } from "@agenteschat/client/lib/permissions";
 import { connectorBrand } from "@agenteschat/client/lib/scopes";
-import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, StyleSheet, View } from "react-native";
-import Animated from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
 import {
   Button,
@@ -27,34 +23,26 @@ import {
   useTheme,
   useToast,
 } from "@/ui";
-import { CoverBarBackdrop, CoverParallax, FadingHeaderTitle, useCoverScroll } from "@/ui/cover";
-import { NavBarScrim, router } from "@/ui/navigation";
+import { router } from "@/ui/navigation";
 import { Note } from "../ai/parts";
 import { RowBones } from "../roles/parts";
 import { chooseAction, confirmAction, SettingsPage, useUnsavedGuard } from "../settings/parts";
 import { LoadFailed } from "../shared/FirstUse";
 import { useErrorToast, useMeId, useOrgId } from "../shared/hooks";
-import { errorHaptic, goBack, PushedHeader, successHaptic } from "../shared/parts";
+import { errorHaptic, goBack, successHaptic } from "../shared/parts";
 import { SheetHostProvider, useSheet } from "../shared/SheetHost";
 import { TextArea } from "../shared/TextArea";
 import { AgentFaces, DisconnectSheet, useConnectionItem, useConnectionUsers } from "./Access";
-import { BrandArt } from "./BrandArt";
-import { ConnectorIcon } from "./ConnectorIcon";
+import { ConnectionCover } from "./ConnectionCover";
 import { openWho, useConnectNow } from "./connect";
 import { GitHubAppGroup } from "./GitHubApp";
 import { GithubOrgs } from "./GithubOrgs";
-import { accountActions, headerNamesText, MCP_MARK, whoUsesValue } from "./logic";
+import { accountActions, headerNamesText, whoUsesValue } from "./logic";
 import { connectorsHref } from "./nav";
 import { Problem } from "./Problem";
 import { RoutineRow } from "./RoutineRow";
-import { MARK_SHADOW } from "./ServicePage";
 import { RefreshToolsRow } from "./ToolReview";
 import { openTools } from "./ToolsScreen";
-
-/** The connection's art behind the bar and its mark, going into the page under it. */
-const SKY = 300;
-/** The connection's mark over its art, as a service's on its page. */
-const MARK = 100;
 
 /** Renomear, pushed over a connection's screen. */
 const openRename = (id: string) => router.push(connectorsHref("/rename", { id }) as never);
@@ -62,11 +50,11 @@ const openRename = (id: string) => router.push(connectorsHref("/rename", { id })
 /**
  * A connection, a screen pushed over Conectores (ADR 0016 addendum of 2026-12-10): connecting asked nothing, so this is
  * where its defaults change. Its service's art under a clear bar (a plug's for a server by address), its mark, its
- * name, the account it signed in as (or that it needs signing in again, with the one button that does it), then a row
- * each: who uses it (their faces, a screen of checks), what they can do (a screen of its tools by how they work) and
- * the routine the app brought (ADR 0242), with its switch. Everything else is in the bar's "…": sign in again,
- * rename, another account of a server by address, to the team, disconnect (the app's sheet, with the faces of who
- * loses it).
+ * name (`ConnectionCover`), the account it signed in as (or that it needs signing in again, with the one button that
+ * does it), then a row each: who uses it (their faces, a screen with every agent or only the ones picked), what they
+ * can do (a screen of its tools by how they work) and the routine the app brought (ADR 0242), with its switch.
+ * Everything else is in the bar's "…": sign in again, rename, another account of a server by address, to the team,
+ * disconnect (the app's sheet, with the faces of who loses it).
  * Each change saves at once. Who can't change it reads the rows. GitHub also lists the agentes.chat app's accounts and
  * the organizations its account reaches.
  */
@@ -80,9 +68,7 @@ export function ConnectionScreen({ id }: { id: string }) {
 
 function Connection({ id }: { id: string }) {
   const { t } = useTranslation();
-  const { colors: c, scheme } = useTheme();
-  const insets = useSafeAreaInsets();
-  const headerHeight = useHeaderHeight();
+  const { colors: c } = useTheme();
   const { org } = useOrg();
   const orgId = useOrgId();
   const me = useMeId() ?? "";
@@ -91,10 +77,6 @@ function Connection({ id }: { id: string }) {
   const toast = useToast();
   const sheet = useSheet();
   const connect = useConnectNow();
-  const { y, onScroll } = useCoverScroll();
-  // Where the name sits under the clear bar: the bar's own title comes in only as it scrolls away under it, never
-  // the same words twice on screen.
-  const [nameBox, setNameBox] = useState({ top: 0, bottom: 0 });
   const { item, loading, failed: notLoaded, retry } = useConnectionItem(id);
   const { using, total } = useConnectionUsers(item);
   // The team's: who manages connectors changes it. One's own: its person, who may also hand it to the team.
@@ -206,151 +188,108 @@ function Connection({ id }: { id: string }) {
   const github = item?.def?.id === "github" && !item.viaComposio;
 
   return (
-    <View style={[styles.screen, { backgroundColor: c.grouped }]}>
-      <PushedHeader
-        title={
-          <FadingHeaderTitle y={y} from={nameBox.top - headerHeight} to={nameBox.bottom - headerHeight} text={name} />
-        }
-        plate
-        solid={false}
-        grouped
-        {...(more ? { actions: [more] } : {})}
-      />
-      <Animated.ScrollView
-        onScroll={onScroll}
-        scrollEventThrottle={16}
-        contentInsetAdjustmentBehavior="never"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
-      >
-        <View>
-          <CoverParallax y={y} style={styles.sky}>
-            <BrandArt
-              look={brandLook(item?.def?.iconUrl ?? MCP_MARK, item?.def?.brandColor ?? null)}
-              template="pattern"
-              surface={c.grouped}
-              dark={scheme === "dark"}
-              words="down"
-            />
-          </CoverParallax>
-          {/* Under the clear bar: on Android as tall as the navigator says it is (Material 3's 64 under the clock). */}
-          <View style={[styles.hero, { paddingTop: Platform.OS === "android" ? headerHeight : insets.top + 56 }]}>
-            <View style={[styles.mark, { boxShadow: MARK_SHADOW }]}>
-              <ConnectorIcon def={item?.def ?? null} image={item?.image} label={name || "·"} size={MARK} />
-            </View>
-            <Text
-              variant="display2"
-              numberOfLines={2}
-              style={styles.center}
-              onLayout={(e) => {
-                const { y: top, height } = e.nativeEvent.layout;
-                setNameBox({ top, bottom: top + height });
-              }}
-            >
-              {name}
+    <ConnectionCover
+      item={item}
+      title={name}
+      {...(more ? { actions: [more] } : {})}
+      head={
+        <>
+          {/* Its state in its own color, as words: no tag. */}
+          {need ? (
+            <Text variant="small" style={[styles.center, { color: c.amberInk }]}>
+              {need}
             </Text>
-            {/* Its state in its own color, as words: no tag. */}
-            {need ? (
-              <Text variant="small" style={[styles.center, { color: c.amberInk }]}>
-                {need}
-              </Text>
-            ) : null}
-            {account ? (
-              <Text variant="small" tone="muted" numberOfLines={2} style={styles.center}>
-                {account}
-              </Text>
-            ) : null}
-            {sent.length > 0 ? (
-              <Text variant="footnote" tone="faint" style={styles.center}>
-                {headerNamesText(t, "connectors.sendsToo", sent)}
-              </Text>
-            ) : null}
-            {need && mayReconnect ? (
-              <View style={styles.button}>
-                <Button
-                  variant="primary"
-                  size="md"
-                  wide
-                  label={t("connectors.detail.reconnect")}
-                  hint={t("connectors.reconnectName", { name })}
-                  loading={connect.busy}
-                  onPress={reconnect}
-                />
-              </View>
-            ) : null}
-          </View>
-        </View>
-
-        <View style={styles.body}>
-          {loading ? (
-            // The rows' shape while they load: nothing jumps when they come.
-            <GroupedList>
-              <RowBones />
-              <RowBones name={56} />
-            </GroupedList>
-          ) : notLoaded ? (
-            // Not loaded is not gone: what happened, and the way to ask again.
-            <LoadFailed onRetry={retry} />
-          ) : !item ? (
-            // Disconnected meanwhile (here, on the web, by someone else): said, never a blank page.
-            <EmptyState size="inline" title={t("common.gone")} />
-          ) : (
-            <>
-              {item.ownerUserId ? (
-                <Note icon="lock" inset>
-                  {t("connectors.personal.noteOne")}
-                </Note>
+          ) : null}
+          {account ? (
+            <Text variant="small" tone="muted" numberOfLines={2} style={styles.center}>
+              {account}
+            </Text>
+          ) : null}
+          {sent.length > 0 ? (
+            <Text variant="footnote" tone="faint" style={styles.center}>
+              {headerNamesText(t, "connectors.sendsToo", sent)}
+            </Text>
+          ) : null}
+          {need && mayReconnect ? (
+            <View style={styles.button}>
+              <Button
+                variant="primary"
+                size="md"
+                wide
+                label={t("connectors.detail.reconnect")}
+                hint={t("connectors.reconnectName", { name })}
+                loading={connect.busy}
+                onPress={reconnect}
+              />
+            </View>
+          ) : null}
+        </>
+      }
+    >
+      {loading ? (
+        // The rows' shape while they load: nothing jumps when they come.
+        <GroupedList>
+          <RowBones />
+          <RowBones name={56} />
+        </GroupedList>
+      ) : notLoaded ? (
+        // Not loaded is not gone: what happened, and the way to ask again.
+        <LoadFailed onRetry={retry} />
+      ) : !item ? (
+        // Disconnected meanwhile (here, on the web, by someone else): said, never a blank page.
+        <EmptyState size="inline" title={t("common.gone")} />
+      ) : (
+        <>
+          {item.ownerUserId ? (
+            <Note icon="lock" inset>
+              {t("connectors.personal.noteOne")}
+            </Note>
+          ) : null}
+          <GroupedList>
+            <GroupedRow
+              label={t("connectors.who")}
+              valueLeading={<AgentFaces agents={using} ground={c.raised} />}
+              value={whoUsesValue(
+                t,
+                using.map((a) => a.name),
+                total,
+              )}
+              {...(acts.giveToAgents ? { chevron: true, onPress: () => openWho(item.id) } : {})}
+            />
+            <GroupedRow
+              label={t("connectorUse.tools")}
+              value={t("connectors.toolsCount", { count: item.tools })}
+              chevron
+              onPress={() => openTools(item.id)}
+            />
+            {routine ? <RoutineRow item={item} /> : null}
+          </GroupedList>
+          {item.custom && accountUnchecked([item.server]) ? (
+            <GroupedFooter>{t("connectFlow.replaceUnchecked")}</GroupedFooter>
+          ) : null}
+          {item.toolsError ? (
+            <View style={styles.block}>
+              <Problem text={t("mobile.connectors.noTools", { name })} />
+              {acts.change && item.server ? (
+                <GroupedList>
+                  <RefreshToolsRow server={item.server} />
+                </GroupedList>
               ) : null}
-              <GroupedList>
-                <GroupedRow
-                  label={t("connectors.who")}
-                  valueLeading={<AgentFaces agents={using} ground={c.raised} />}
-                  value={whoUsesValue(
-                    t,
-                    using.map((a) => a.name),
-                    total,
-                  )}
-                  {...(acts.giveToAgents ? { chevron: true, onPress: () => openWho(item.id) } : {})}
-                />
-                <GroupedRow
-                  label={t("connectorUse.tools")}
-                  value={t("connectors.toolsCount", { count: item.tools })}
-                  chevron
-                  onPress={() => openTools(item.id)}
-                />
-                {routine ? <RoutineRow item={item} /> : null}
-              </GroupedList>
-              {item.custom && accountUnchecked([item.server]) ? (
-                <GroupedFooter>{t("connectFlow.replaceUnchecked")}</GroupedFooter>
-              ) : null}
-              {item.toolsError ? (
-                <View style={styles.block}>
-                  <Problem text={t("mobile.connectors.noTools", { name })} />
-                  {acts.change && item.server ? (
-                    <GroupedList>
-                      <RefreshToolsRow server={item.server} />
-                    </GroupedList>
-                  ) : null}
-                </View>
-              ) : null}
-              {/* Everyone sees the accounts the app is installed on; only admins get its actions. */}
-              {github ? (
-                <GitHubAppGroup onConnectAccount={() => void connect.run({ def: item.def, account: true })} />
-              ) : null}
-              {/* GitHub's sign-in asks about organizations only the first time: more are granted on its own page. */}
-              {github && !item.viaGithubApp && acts.change ? (
-                <View style={styles.orgs}>
-                  <GithubOrgs />
-                </View>
-              ) : null}
-            </>
-          )}
-        </View>
-      </Animated.ScrollView>
-      {/* What the clear bar becomes once the page scrolls under it, as on a service's page. */}
-      <CoverBarBackdrop y={y} from={SKY - headerHeight - 24} to={SKY - headerHeight} height={headerHeight} />
-      <NavBarScrim color={c.grouped} />
-    </View>
+            </View>
+          ) : null}
+          {/* Everyone sees the accounts the app is installed on; only admins get its actions. */}
+          {github ? (
+            <GitHubAppGroup onConnectAccount={() => void connect.run({ def: item.def, account: true })} />
+          ) : null}
+          {/* GitHub's sign-in asks about organizations only the first time: more are granted on its own page. */}
+          {github && !item.viaGithubApp && acts.change ? (
+            <View style={styles.orgs}>
+              <GithubOrgs />
+            </View>
+          ) : null}
+        </>
+      )}
+    </ConnectionCover>
   );
 }
 
@@ -429,14 +368,8 @@ export function RenameConnectionScreen({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  sky: { position: "absolute", top: 0, left: 0, right: 0, height: SKY },
-  hero: { alignItems: "center", gap: 4, paddingHorizontal: 16, paddingBottom: 16 },
-  mark: { marginBottom: 8, borderRadius: Math.round(MARK * 0.3) },
   center: { textAlign: "center" },
   button: { alignSelf: "stretch", marginTop: 12 },
-  // The pushed screens' 16-point margin (the connectors list and the settings screens use it too).
-  body: { paddingHorizontal: 16 },
   // What isn't a grouped list (what went wrong, GitHub's organizations) keeps the lists' rhythm.
   block: { gap: 12, paddingTop: 16 },
   orgs: { paddingTop: 16, paddingHorizontal: 16 },

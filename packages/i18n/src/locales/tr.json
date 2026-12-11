@@ -16564,6 +16564,17 @@
       "read": "Yalnızca bakar",
       "custom": "Bazı araçlar"
     },
+    "who": {
+      "allText_one": "{{count}} ajan kullanabilir.",
+      "allText_other": "{{count}} ajanın hepsi kullanabilir.",
+      "some": "Belirli ajanlar",
+      "someText": "Yalnızca seçtiklerin.",
+      "none": "Henüz kullanan ajan yok.",
+      "pick": "Ajan seç",
+      "picked_one": "{{count}} ajan seçildi",
+      "picked_other": "{{count}} ajan seçildi",
+      "done": "Tamam"
+    },
     "adjust": "Ayarla",
     "opening": "{{name}} sayfası açılıyor…",
     "routineStarted": "{{agent}}, {{name}} rutinini başlattı bile.",

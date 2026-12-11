@@ -16016,6 +16016,15 @@
       "read": "参照のみ",
       "custom": "一部のツール"
     },
+    "who": {
+      "allText_other": "{{count}} 体のエージェントすべてが使えます。",
+      "some": "特定のエージェント",
+      "someText": "選んだエージェントだけ。",
+      "none": "まだ使っているエージェントはいません。",
+      "pick": "エージェントを選ぶ",
+      "picked_other": "{{count}} 体を選択中",
+      "done": "完了"
+    },
     "adjust": "調整",
     "opening": "{{name}}のページを開いています…",
     "routineStarted": "{{agent}}がルーティン「{{name}}」をもう始めました。",

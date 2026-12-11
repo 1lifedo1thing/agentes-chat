@@ -17631,6 +17631,18 @@ export const en = {
     },
     /** Under an agent on "Who uses it", when it has the connection at less than all of it. */
     partly: { read: "Only looks things up", custom: "Some tools" },
+    /** "Who uses it": every agent, or the ones picked in a list ("All agents" is `everyone`). */
+    who: {
+      allText_one: "The {{count}} agent can use it.",
+      allText_other: "All {{count}} agents can use it.",
+      some: "Specific agents",
+      someText: "Only the ones you pick.",
+      none: "No agent uses it yet.",
+      pick: "Pick agents",
+      picked_one: "{{count}} agent picked",
+      picked_other: "{{count}} agents picked",
+      done: "Done",
+    },
     adjust: "Adjust",
     opening: "Opening {{name}}'s page…",
     /** The connected toast's detail, when the app's routine started with it. */

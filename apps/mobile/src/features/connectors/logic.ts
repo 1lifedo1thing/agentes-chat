@@ -1,4 +1,5 @@
 import type { ConnectorCategory, ConnectorDef, CustomConnectStart, PluginRecipe } from "@agenteschat/client";
+import type { Level, LevelState } from "@agenteschat/client/lib/access-levels";
 import { hiddenWithoutComposio } from "@agenteschat/client/lib/composio";
 import {
   CONNECTOR_MARK,
@@ -9,9 +10,10 @@ import {
   personalAllowed,
   SERVER_ICON,
 } from "@agenteschat/client/lib/connected";
-import { namesAndMore } from "@agenteschat/client/lib/connector-use";
+import { checkedLevel, namesAndMore } from "@agenteschat/client/lib/connector-use";
 import { heldWhole, joinNames } from "@agenteschat/client/lib/format";
 import { mixHex } from "@agenteschat/ui/agent/engine";
+import { matchesWords } from "@agenteschat/ui/search";
 import type { TFunction } from "i18next";
 
 export { type ConnectionTab, connectionTabs } from "@agenteschat/client/lib/connected";
@@ -278,6 +280,64 @@ export function losesText(t: TFunction, names: readonly string[]): string {
   return said.more > 0
     ? t("connectorUse.losesMore", { names: said.names.join(", "), count: said.more })
     : t("connectorUse.loses", { names: joinNames(said.names, t), count: said.names.length });
+}
+
+/** "Who uses it" with two agents or more: every one of them uses the connection, or only the ones picked. */
+export type WhoChoice = "all" | "some";
+
+/** The choice "Who uses it" checks, read off the agents' levels: all while every one of them has it at any level. */
+export function whoChoice(levels: readonly LevelState[]): WhoChoice {
+  return levels.length > 0 && levels.every((l) => l !== "none") ? "all" : "some";
+}
+
+/**
+ * The line under "Specific agents": the picked agents by name while a sentence can say them all, else how many are
+ * picked; with none picked (or every agent chosen), what the choice is.
+ */
+export function pickedText(t: TFunction, names: readonly string[]): string {
+  if (names.length === 0) return t("connectorUse.who.someText");
+  const said = namesAndMore(names);
+  return said.more > 0 ? t("connectorUse.who.picked", { count: names.length }) : joinNames(said.names, t);
+}
+
+/** The line under an agent on "Who uses it": the part of the connection it has when it has only part, else its role. */
+export function agentUseLine(t: TFunction, level: LevelState, role: string | null | undefined): string | undefined {
+  return level === "read" || level === "custom" ? t(`connectorUse.partly.${level}`) : role || undefined;
+}
+
+/** From this many agents the agents' pick screen has a search over them, as the other pickers do. */
+export const WHO_SEARCH_FROM = 8;
+
+/** Whether the agents' pick screen has a search: from `WHO_SEARCH_FROM` agents. */
+export const searchesAgents = (count: number) => count >= WHO_SEARCH_FROM;
+
+/** The agents a search keeps: every word of it in the agent's name or role, in their order. */
+export function agentsMatching<A extends { name: string; role?: string | null }>(
+  agents: readonly A[],
+  query: string,
+): A[] {
+  const q = query.trim();
+  return q ? agents.filter((a) => matchesWords(`${a.name} ${a.role ?? ""}`, q)) : [...agents];
+}
+
+/**
+ * What a tap on "Who uses it" saves for each agent it touches: on, the connection's top level for an agent without it
+ * (one that has part of it keeps that part, `checkedLevel`); off, none. Only real changes, and never a level set tool
+ * by tool, which only the tools' screen writes.
+ */
+export function levelChanges(
+  ids: readonly string[],
+  on: boolean,
+  levelOf: (id: string) => LevelState,
+  levels: readonly Level[],
+): { id: string; from: LevelState; to: Level }[] {
+  const out: { id: string; from: LevelState; to: Level }[] = [];
+  for (const id of ids) {
+    const from = levelOf(id);
+    const to = on ? checkedLevel(levels, from) : "none";
+    if (to !== from && to !== "custom") out.push({ id, from, to });
+  }
+  return out;
 }
 
 /**
