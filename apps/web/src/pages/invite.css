@@ -53,9 +53,9 @@
   gap: 4px;
 }
 
-/* A link's steps: the bars start where the bubble does (the host's 56px and the 14px beside it). */
+/* A link's steps: the bars on the column's edge, as the host and its bubble under it are. */
 .invite__steps {
-  margin: 0 0 18px 70px;
+  margin: 0 0 var(--space-4);
 }
 
 /* The address a step is about: its mark muted on the first line however many the address wraps to (`ac-iconline`),
@@ -128,7 +128,7 @@
 /* The admin's note to someone turned down, in their words. */
 .invite__reason {
   margin: 0;
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-cut);
   background: var(--card-well, var(--sunken));
   box-shadow: var(--card-well-shadow, none);
@@ -136,11 +136,4 @@
   font-size: 14px;
   line-height: 20px;
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 560px) {
-  /* The column is narrow: the bars take its whole width. */
-  .invite__steps {
-    margin-left: 0;
-  }
 }
