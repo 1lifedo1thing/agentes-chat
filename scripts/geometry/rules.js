@@ -1871,15 +1871,18 @@
     /**
      * Menu rows are their kind's height, within 0.5px: a line 32, a name over its description 50, a list with faces 36
      * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. In a select's list where some options
-     * say more under their name, every option takes the described one's height (components.css: one height a list), a
-     * list of people or roles excepted. They stand 2 apart, the first `--menu-pad` under the menu's top. Headings,
-     * separators, the reactions' row and a face that changes the photo on top (`MenuFace`, no row) keep their own.
+     * have a description, one without takes theirs. They stand 2 apart, the first
+     * `--menu-pad` under the menu's top. Headings, separators, the reactions' row and a face that changes the photo on
+     * top (`MenuFace`, no row) keep their own.
      */
     menuitem(out) {
       const touch = matchMedia("(pointer: coarse)").matches;
       const MENU = ".ac-menu,[role=menu],[role=listbox]";
       const ITEM = "[role^=menuitem],[role=option],.ac-menu__item";
       const OWN = `.ac-menu__reactions,.ac-menu__heading,.ac-menu__separator,[role=separator],${FACE_ITEM}`;
+      // Mirrors components.css: every option of one list is one height.
+      const EVEN =
+        ":is(.ac-menu--select, .ac-tz__list):has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark))) :is(.ac-menu__item, .ac-tz__option)";
       const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
       for (const menu of document.querySelectorAll(MENU)) {
         if (!seen(menu) || menu.parentElement?.closest(MENU)) continue;
@@ -1901,15 +1904,8 @@
           const lh = parseFloat(style(box).lineHeight);
           return lh > 0 ? Math.max(0, Math.round(box.getBoundingClientRect().height / lh) - 1) * lh : 0;
         };
-        const evenOf = (el) => {
-          const list = el.closest(".ac-menu--select, .ac-tz__list");
-          return (
-            Boolean(list?.querySelector(".ac-menu__desc")) &&
-            !list.querySelector(".ac-menu__leading > :is(.ac-avatar, .ac-rolemark)")
-          );
-        };
         for (const [i, el] of items.entries()) {
-          const desc = [...el.querySelectorAll(".ac-menu__desc")].some(seen) || evenOf(el);
+          const desc = [...el.querySelectorAll(".ac-menu__desc")].some(seen);
           // A value at the end of a one-line row wraps beside the name (`.ac-menu__hint`): the taller sets the row. The
           // workspace menu's name and value share a line that puts the value under the name: it counts both.
           const extra = desc
@@ -1922,7 +1918,11 @@
           // A glyph-led action among faces lays its description under its name, as a menu without faces does.
           const label = desc && el.querySelector(".ac-menu__label");
           const option = faces && !(label && style(label).flexDirection === "column");
-          const want = (option ? (roomy ? 44 : 36) : desc ? (roomy ? 58 : 50) : roomy ? 40 : 32) + extra;
+          const described = roomy ? 58 : 50;
+          const natural = (option ? (roomy ? 44 : 36) : desc ? described : roomy ? 40 : 32) + extra;
+          // A select's list where some options say more under their name: one with nothing under it takes their room
+          // (the kit's min-height, so its own wrapped lines still count).
+          const want = !option && !desc && el.matches(EVEN) ? Math.max(described, natural) : natural;
           const r = el.getBoundingClientRect();
           const base = { rule: "menuitem", node: el, el: sig(el), box: sig(menu) };
           if (Math.abs(r.height - want) > 0.5) out.push({ ...base, side: "height", px: +r.height.toFixed(1), want });
