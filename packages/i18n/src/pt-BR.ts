@@ -11583,15 +11583,11 @@ export const ptBR = {
     menu: {
       label: "Ações da missão",
       pause: "Pausar",
-      pauseHint: "Nada novo começa. O que está rodando termina.",
       resume: "Retomar",
-      resumeHint: "As tarefas da fila voltam a andar.",
       stop: "Parar agora",
       stopHint: "Interrompe as tarefas rodando e pausa a missão.",
       share: "Compartilhar",
-      shareHint: "Chamar alguém para ver ou decidir.",
       close: "Fechar missão",
-      closeHint: "Termina a missão. Nada mais roda.",
       settings: "Configurações da missão",
     },
     settings: {

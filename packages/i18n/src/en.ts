@@ -11797,15 +11797,11 @@ export const en = {
     menu: {
       label: "Mission actions",
       pause: "Pause",
-      pauseHint: "Nothing new starts. What's running finishes.",
       resume: "Resume",
-      resumeHint: "The queued tasks move again.",
       stop: "Stop now",
       stopHint: "Interrupts the running tasks and pauses the mission.",
       share: "Share",
-      shareHint: "Bring someone in to see or decide.",
       close: "Close mission",
-      closeHint: "Ends the mission. Nothing else runs.",
       settings: "Mission settings",
     },
     settings: {

@@ -10873,15 +10873,11 @@
     "menu": {
       "label": "Aktionen der Mission",
       "pause": "Pausieren",
-      "pauseHint": "Nichts Neues startet. Was läuft, wird fertig.",
       "resume": "Fortsetzen",
-      "resumeHint": "Die Aufgaben in der Warteschlange laufen wieder.",
       "stop": "Jetzt stoppen",
       "stopHint": "Unterbricht die laufenden Aufgaben und pausiert die Mission.",
       "share": "Teilen",
-      "shareHint": "Hol jemanden dazu, der zusieht oder entscheidet.",
       "close": "Mission abschließen",
-      "closeHint": "Beendet die Mission. Nichts läuft mehr.",
       "settings": "Einstellungen der Mission"
     },
     "settings": {

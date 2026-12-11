@@ -10485,15 +10485,11 @@
     "menu": {
       "label": "专项任务操作",
       "pause": "暂停",
-      "pauseHint": "不会开始新的工作。正在运行的会完成。",
       "resume": "继续",
-      "resumeHint": "排队中的任务会重新开始。",
       "stop": "立即停止",
       "stopHint": "中断正在运行的任务并暂停专项任务。",
       "share": "分享",
-      "shareHint": "请别人来查看或做决定。",
       "close": "结束专项任务",
-      "closeHint": "结束专项任务。不再运行任何内容。",
       "settings": "专项任务设置"
     },
     "settings": {

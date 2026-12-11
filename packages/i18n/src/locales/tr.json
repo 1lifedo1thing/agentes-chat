@@ -10809,15 +10809,11 @@
     "menu": {
       "label": "Misyon işlemleri",
       "pause": "Duraklat",
-      "pauseHint": "Yeni bir şey başlamaz. Çalışanlar tamamlanır.",
       "resume": "Devam ettir",
-      "resumeHint": "Sıradaki görevler yeniden ilerler.",
       "stop": "Şimdi durdur",
       "stopHint": "Çalışan görevleri keser ve misyonu duraklatır.",
       "share": "Paylaş",
-      "shareHint": "Görmesi veya karar vermesi için birini ekleyin.",
       "close": "Misyonu kapat",
-      "closeHint": "Misyonu bitirir. Başka hiçbir şey çalışmaz.",
       "settings": "Misyon ayarları"
     },
     "settings": {

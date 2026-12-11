@@ -10914,15 +10914,11 @@
     "menu": {
       "label": "Acties voor de missie",
       "pause": "Pauzeren",
-      "pauseHint": "Er start niets nieuws. Wat loopt, maakt het af.",
       "resume": "Hervatten",
-      "resumeHint": "De taken in de wachtrij gaan weer verder.",
       "stop": "Nu stoppen",
       "stopHint": "Onderbreekt de lopende taken en pauzeert de missie.",
       "share": "Delen",
-      "shareHint": "Haal iemand erbij om mee te kijken of te beslissen.",
       "close": "Missie sluiten",
-      "closeHint": "Beëindigt de missie. Er draait niets meer.",
       "settings": "Instellingen van de missie"
     },
     "settings": {

@@ -10493,15 +10493,11 @@
     "menu": {
       "label": "Tindakan misi",
       "pause": "Jeda",
-      "pauseHint": "Tidak ada yang baru dimulai. Yang berjalan akan diselesaikan.",
       "resume": "Lanjutkan",
-      "resumeHint": "Tugas dalam antrean bergerak lagi.",
       "stop": "Hentikan sekarang",
       "stopHint": "Menghentikan tugas yang berjalan dan menjeda misi.",
       "share": "Bagikan",
-      "shareHint": "Ajak seseorang untuk melihat atau memutuskan.",
       "close": "Tutup misi",
-      "closeHint": "Mengakhiri misi. Tidak ada lagi yang berjalan.",
       "settings": "Pengaturan misi"
     },
     "settings": {

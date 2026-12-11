@@ -11259,15 +11259,11 @@
     "menu": {
       "label": "Actions de la mission",
       "pause": "Mettre en pause",
-      "pauseHint": "Rien de nouveau ne démarre. Ce qui tourne se termine.",
       "resume": "Reprendre",
-      "resumeHint": "Les tâches en file d'attente repartent.",
       "stop": "Arrêter maintenant",
       "stopHint": "Interrompt les tâches en cours et met la mission en pause.",
       "share": "Partager",
-      "shareHint": "Faire venir quelqu'un pour voir ou décider.",
       "close": "Clore la mission",
-      "closeHint": "Termine la mission. Plus rien ne tourne.",
       "settings": "Paramètres de la mission"
     },
     "settings": {

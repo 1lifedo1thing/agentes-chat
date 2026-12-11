@@ -201,14 +201,15 @@ export function MissionThreadHeader({ thread, mission: m }: { thread: ThreadInfo
               </Button>
             )}
             <MoreMenu label={t("missions.pinned.more")}>
-              {/* Actions only, each saying what it does; the settings are in their own dialog. */}
+              {/* Actions only, their names enough but Stop now's, which says what it cuts; the settings are in their own
+                  dialog. */}
               {menu && m.canAct && (m.status === "active" || m.status === "awaiting_close") && (
-                <MenuItem icon="pause" description={t("missions.menu.pauseHint")} onSelect={() => act("pause")}>
+                <MenuItem icon="pause" onSelect={() => act("pause")}>
                   {t("missions.menu.pause")}
                 </MenuItem>
               )}
               {menu && m.canAct && m.status === "paused" && (
-                <MenuItem icon="play" description={t("missions.menu.resumeHint")} onSelect={() => act("resume")}>
+                <MenuItem icon="play" onSelect={() => act("resume")}>
                   {t("missions.menu.resume")}
                 </MenuItem>
               )}
@@ -217,11 +218,11 @@ export function MissionThreadHeader({ thread, mission: m }: { thread: ThreadInfo
                   {t("missions.menu.stop")}
                 </MenuItem>
               )}
-              <MenuItem icon="members" description={t("missions.menu.shareHint")} onSelect={() => setDialog("share")}>
+              <MenuItem icon="members" onSelect={() => setDialog("share")}>
                 {t("missions.menu.share")}
               </MenuItem>
               {open && m.canManage && (
-                <MenuItem icon="check" description={t("missions.menu.closeHint")} onSelect={() => setDialog("close")}>
+                <MenuItem icon="check" onSelect={() => setDialog("close")}>
                   {t("missions.menu.close")}
                 </MenuItem>
               )}

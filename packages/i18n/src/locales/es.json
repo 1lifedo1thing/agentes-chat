@@ -11208,15 +11208,11 @@
     "menu": {
       "label": "Acciones de la misión",
       "pause": "Pausar",
-      "pauseHint": "No empieza nada nuevo. Lo que está en curso termina.",
       "resume": "Reanudar",
-      "resumeHint": "Las tareas en cola vuelven a avanzar.",
       "stop": "Detener ahora",
       "stopHint": "Interrumpe las tareas en curso y pausa la misión.",
       "share": "Compartir",
-      "shareHint": "Suma a alguien para ver o decidir.",
       "close": "Cerrar misión",
-      "closeHint": "Termina la misión. No corre nada más.",
       "settings": "Configuración de la misión"
     },
     "settings": {

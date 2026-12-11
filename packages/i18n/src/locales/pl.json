@@ -11639,15 +11639,11 @@
     "menu": {
       "label": "Akcje misji",
       "pause": "Wstrzymaj",
-      "pauseHint": "Nic nowego nie ruszy. To, co działa, dokończy się.",
       "resume": "Wznów",
-      "resumeHint": "Zadania w kolejce znów ruszą.",
       "stop": "Zatrzymaj teraz",
       "stopHint": "Przerywa uruchomione zadania i wstrzymuje misję.",
       "share": "Udostępnij",
-      "shareHint": "Dodaj kogoś, kto będzie oglądać lub decydować.",
       "close": "Zakończ misję",
-      "closeHint": "Kończy misję. Nic więcej nie zostanie uruchomione.",
       "settings": "Ustawienia misji"
     },
     "settings": {
