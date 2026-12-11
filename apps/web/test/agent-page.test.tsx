@@ -164,6 +164,10 @@ describe("agent page: Configurações", () => {
     const id = document.getElementById("agp-sec-identity") as HTMLElement;
     expect(id.querySelector(".agp-id__fields")?.textContent).not.toContain("Responde a");
     expect(id.querySelector(".agp-id__more")?.textContent).toContain("Responde a");
+    // What editing covers is the card's ⓘ, not a paragraph under its choices.
+    const editors = document.getElementById("agp-sec-editors") as HTMLElement;
+    expect(hintText(editors, "Quem pode editar a Ada")).toContain("Editar é mudar as instruções");
+    expect(editors.querySelector(".stack-4 > .small.muted")).toBeNull();
   });
 });
 

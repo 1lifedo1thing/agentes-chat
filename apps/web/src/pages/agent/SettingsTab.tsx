@@ -396,7 +396,12 @@ export function SettingsTab({
           )}
 
           {has("editors") && (
-            <Section id="editors" title={t("editors.title", g)} fields={["editors"]}>
+            <Section
+              id="editors"
+              title={t("editors.title", g)}
+              fields={["editors"]}
+              hint={{ name: t("common.about", { label: t("editors.title", g) }), text: t("editors.note", g) }}
+            >
               <EditorsEditor />
             </Section>
           )}
@@ -693,7 +698,7 @@ export function EditorsEditor({ layout = "cards" }: { layout?: "cards" | "rows" 
       <span className="agp-chips">
         <Chip icon="edit">{editorsSummary(t, agent, (id) => dir.memberById.get(id)?.name, dir.roleName)}</Chip>
       </span>
-      <span className="small muted">{t("editors.note", g)}</span>
+      {layout === "rows" && <span className="small muted">{t("editors.note", g)}</span>}
     </>
   );
 }
