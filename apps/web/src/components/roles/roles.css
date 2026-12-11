@@ -250,20 +250,26 @@ html:not([data-pointer]) .roles-row__open:focus-visible {
 }
 
 /* What a cargo adds ("+3 permissões · +2 canais · +1 agente"), each item with its names under a tip. */
+/* Each item's dot leads it, centred in a 16px slot: the line is drawn that far past its start and the dot's part of the
+   strip is clipped (a focus ring keeps its 4px), so a line that wraps never ends on a dot, nor starts with one (a dot
+   after the item ended German's first line). */
 .roles-reach,
 .roles-glance {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 6px;
   min-width: 0;
+  margin-inline-start: -16px;
+  clip-path: inset(-4px -4px -4px 12px);
   font-size: 13px;
   line-height: 18px;
   color: var(--muted);
 }
-.roles-reach__item:not(:last-child)::after {
+.roles-reach__item::before {
   content: "·";
-  margin-left: 6px;
+  display: inline-block;
+  width: 16px;
+  text-align: center;
   color: var(--faint);
 }
 .roles-glance {
