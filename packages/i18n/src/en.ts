@@ -832,7 +832,7 @@ export const en = {
       lead: "Create its owner account. You'll invite your team after.",
       create: "Create the owner account",
       noLink: "Open this server's owner link",
-      noLinkLead: "This page needs this server's owner link (it ends in #claim=…).",
+      noLinkLead: "It was shown when this server was set up.",
       wrongLink: "This link isn't this server's.",
       wrongLinkLead: "Open the newest owner link made for this server.",
       taken: "This server already has its owner.",
@@ -3204,7 +3204,7 @@ export const en = {
       done: "{{surface}} unlinked",
       doneLead: "{{display}} can't reach your account anymore.",
       ended: "Already unlinked",
-      endedLead: "{{display}} on {{surface}} was unlinked before. Nothing else to do.",
+      endedLead: "{{display}} on {{surface}} can't reach your account.",
       gone: "This undo link no longer works",
       /** In place of the sender's name when the server has none. */
       sender: "That sender",
@@ -16051,14 +16051,12 @@ export const en = {
     /** The page the "linked" email's "This wasn't me" opens (`/email-undo?kind=github`). Signed out: the login comes with the answer. */
     undo: {
       title: "Unlink the GitHub account?",
-      lead: "A GitHub account was just linked to your account. If that wasn't you, unlink it here. Every session of your account is signed out too.",
+      lead: "A GitHub account was just linked to yours. If that wasn't you, unlink it. Every session is signed out too.",
       button: "Unlink it",
       done: "@{{login}} unlinked",
-      doneLead:
-        "Its comments on GitHub no longer wake agents as you. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      doneLead: "It can no longer act as you on GitHub. Every session was signed out.",
       ended: "Already unlinked",
-      endedLead:
-        "@{{login}} was unlinked before. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      endedLead: "@{{login}} can't act as you on GitHub. Every session was signed out.",
       gone: "This link no longer works",
       goneLead: "It was already used or ran out. Unlink GitHub from your account's sign-in methods instead.",
     },

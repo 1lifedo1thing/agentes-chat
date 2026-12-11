@@ -556,6 +556,10 @@ html:not([data-pointer]) .ac-btn:focus-visible {
 :where(a:hover) {
   text-decoration-color: currentColor;
 }
+/* The logo as a page's way home: a mark, never an underlined word. */
+:where(a:has(> .ac-logo)) {
+  text-decoration: none;
+}
 /* A link that opens something here is a button: no box of its own, and the sentence's type. Every font setting
    inherits, since the browser's own button font drops the page's size adjustment and figures. Before `.ac-link`, so
    the link's weight and any class that sets a size still win. */
