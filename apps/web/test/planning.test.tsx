@@ -848,7 +848,10 @@ describe("Issue detail", () => {
     };
     await go("issues/129", api);
     const lines = [...document.querySelectorAll(".issue-work__steps li")];
-    expect(lines.map((li) => li.children[1]?.textContent)).toEqual(["Atualizou uma tarefa · #7", "Atualizou uma tarefa"]);
+    expect(lines.map((li) => li.children[1]?.textContent)).toEqual([
+      "Atualizou uma tarefa · #7",
+      "Atualizou uma tarefa",
+    ]);
   });
 });
 
