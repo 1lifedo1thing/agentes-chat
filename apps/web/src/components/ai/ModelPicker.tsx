@@ -1,7 +1,8 @@
 import type { Agent, Message } from "@agenteschat/client";
-import { useAiAccounts } from "@agenteschat/client";
+import { useAiAccounts, useAiStatus } from "@agenteschat/client";
 import { managesAgent } from "@agenteschat/client/lib/audience";
 import { mayPickModel } from "@agenteschat/client/lib/brain-picker";
+import { aiStateOf } from "@agenteschat/client/lib/no-ai";
 
 import { modelStandInKey } from "@agenteschat/client/lib/plan-usage";
 import { planOf } from "@agenteschat/client/lib/plans";
@@ -12,6 +13,7 @@ import { BrainIcon, cx, EventPill, EventPillAction, Icon, ProviderLogo } from "@
 import { cloneElement, type ReactElement, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOpenAgentPanel } from "@/components/agent-panel-context";
+import { usePlanHold } from "@/components/ai/plan-hold";
 
 import { useOrg } from "@/components/org-context";
 import { useAgentThinks } from "@/hooks/useAgentThinks";
@@ -31,18 +33,34 @@ export function ModelPickerButton({
   size = "sm",
   className,
   after,
+  saysNoAi = false,
 }: {
   agent: Agent;
   size?: "sm" | "row" | "status";
   className?: string;
   /** In it after the model, on a `status` line. */
   after?: ReactNode;
+  /**
+   * "No AI" in place of the model while the agent has none (a DM's header, over the line that says so): a model it
+   * can't think with would contradict that line. Off where a "No AI" chip already stands by the agent's name.
+   */
+  saysNoAi?: boolean;
 }) {
   const { t } = useTranslation();
-  const { me } = useOrg();
+  const { org, me } = useOrg();
   const thinks = useAgentThinks(agent);
+  const status = useAiStatus(org.id).data;
+  const held = usePlanHold() !== null;
   if (!thinks?.text) return null;
-  const mark = thinks.mark ? <ProviderLogo id={thinks.mark} size="xs" /> : <BrainIcon kind={thinks.kind} size={14} />;
+  const none = saysNoAi && !held && aiStateOf(status, agent.id) === "no_ai";
+  const mark = none ? (
+    <Icon name="plug" size={14} className="mp-trigger__none" />
+  ) : thinks.mark ? (
+    <ProviderLogo id={thinks.mark} size="xs" />
+  ) : (
+    <BrainIcon kind={thinks.kind} size={14} />
+  );
+  const text = none ? t("noAi.chip") : thinks.text;
   // The team's right hand thinks with each person's own AI ("Sua IA"), set where that is: never picked here.
   if (!mayPickModel(agent, me.user.id, managesAgent(agent)))
     return (
@@ -52,7 +70,7 @@ export function ModelPickerButton({
         title={isRightHand(agent) ? undefined : t("brain.picker.readOnly")}
       >
         {mark}
-        <span className="mp-label__text">{thinks.text}</span>
+        <span className="mp-label__text">{text}</span>
         {size === "status" && after}
       </span>
     );
@@ -68,7 +86,7 @@ export function ModelPickerButton({
           aria-expanded={open}
         >
           {mark}
-          <span className="mp-label__text">{thinks.text}</span>
+          <span className="mp-label__text">{text}</span>
           {size === "status" && after}
           <Icon name="chevronDown" size={14} className="mp-trigger__chevron" />
         </button>
