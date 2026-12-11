@@ -90,12 +90,13 @@
   padding-top: 16px;
   font-size: 13px;
   color: var(--ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* A department's heading (an `.ac-iconline`): a long name wraps, its count after its last word, its mark on the first
    line. */
 .team-table__group {
   min-width: 0;
-  overflow-wrap: anywhere;
 }
 .team-table__role {
   max-width: 220px;

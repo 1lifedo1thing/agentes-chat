@@ -343,8 +343,23 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
     }
     return rows.map(row);
   };
+  // A filter that would show nobody says nothing: it shows while it has someone, or while it is on.
+  const shownFilters = FILTERS.filter((f) => counts[f] > 0 || filter === f);
+  const grouping = (
+    <Select
+      size="sm"
+      aria-label={t("team.list.groupBy")}
+      value={groupBy}
+      onValueChange={setGroupBy}
+      options={(["sector", "owner", "none"] as const)
+        .filter((g) => g !== "sector" || groups.length > 0)
+        .map((g) => ({ value: g, label: t(`team.list.by.${g}`) }))}
+    />
+  );
   return (
     <>
+      {/* Group by ends the filters' row, so on a phone it scrolls with them instead of sitting alone on a row; with
+          no filter it is the toolbar's action, which takes that row whole. */}
       <Toolbar
         label={t("team.list.filterLabel")}
         search={
@@ -357,29 +372,23 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
             aria-label={t("team.list.search")}
           />
         }
-        actions={
-          <Select
-            size="sm"
-            aria-label={t("team.list.groupBy")}
-            value={groupBy}
-            onValueChange={setGroupBy}
-            options={(["sector", "owner", "none"] as const)
-              .filter((g) => g !== "sector" || groups.length > 0)
-              .map((g) => ({ value: g, label: t(`team.list.by.${g}`) }))}
-          />
-        }
+        actions={shownFilters.length === 0 ? grouping : undefined}
       >
-        {/* A filter that would show nobody says nothing: it shows while it has someone, or while it is on. */}
-        {FILTERS.filter((f) => counts[f] > 0 || filter === f).map((f) => (
-          <FilterToggle
-            key={f}
-            pressed={filter === f}
-            onPressedChange={(on) => setFilter(on ? f : "all")}
-            count={counts[f]}
-          >
-            {t(`team.list.filter.${f}`)}
-          </FilterToggle>
-        ))}
+        {shownFilters.length > 0 && (
+          <>
+            {shownFilters.map((f) => (
+              <FilterToggle
+                key={f}
+                pressed={filter === f}
+                onPressedChange={(on) => setFilter(on ? f : "all")}
+                count={counts[f]}
+              >
+                {t(`team.list.filter.${f}`)}
+              </FilterToggle>
+            ))}
+            {grouping}
+          </>
+        )}
       </Toolbar>
       <Card className="pu-table-card team-table-card">
         <table className="pu-table team-table team-table--agents">
