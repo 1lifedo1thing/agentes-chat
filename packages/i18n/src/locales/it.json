@@ -17227,6 +17227,64 @@
       "none": "Il server non invia istruzioni."
     }
   },
+  "connectorUse": {
+    "tools": "Cosa possono fare",
+    "everyone": "Tutti gli agenti",
+    "use": {
+      "auto": "Lo usa da solo",
+      "ask": "Chiede approvazione",
+      "off": "Disattivato"
+    },
+    "useOf": "Uso di {{name}}",
+    "group": {
+      "approval": "Chiedono la tua approvazione",
+      "write": "Cambiano cose senza chiedere",
+      "read": "Consultano soltanto",
+      "off": "Disattivati"
+    },
+    "partly": {
+      "read": "Consulta soltanto",
+      "custom": "Alcuni strumenti"
+    },
+    "who": {
+      "allText_one": "L’{{count}} agente può usarlo.",
+      "allText_many": "Tutti i {{count}} agenti possono usarlo.",
+      "allText_other": "Tutti i {{count}} agenti possono usarlo.",
+      "some": "Agenti specifici",
+      "someText": "Solo quelli che scegli.",
+      "none": "Nessun agente lo usa ancora.",
+      "pick": "Scegli gli agenti",
+      "picked_one": "{{count}} agente scelto",
+      "picked_many": "{{count}} agenti scelti",
+      "picked_other": "{{count}} agenti scelti",
+      "done": "Fatto",
+      "levelOf": "Accesso di {{name}}"
+    },
+    "adjust": "Regola",
+    "opening": "Apertura della pagina di {{name}}…",
+    "routineStarted": "{{agent}} ha già avviato la routine {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} perde subito l’accesso. Ricollegando, torna a usarlo.",
+    "loses_many": "{{names}} perdono subito l’accesso. Ricollegando, tornano tutti a usarlo.",
+    "loses_other": "{{names}} perdono subito l’accesso. Ricollegando, tornano tutti a usarlo.",
+    "losesMore": "{{names}} e altri {{count}} perdono subito l’accesso. Ricollegando, tornano tutti a usarlo.",
+    "advanced": "Impostazioni avanzate",
+    "advancedHide": "Nascondi impostazioni avanzate",
+    "howIn": "Come accedere",
+    "how": {
+      "auto": "Automatico",
+      "key": "Chiave API",
+      "own": "App OAuth propria"
+    },
+    "byAddress": {
+      "title": "Collega tramite indirizzo",
+      "text": "Se il server chiede di accedere, lo fai sulla sua pagina."
+    },
+    "asksKey": "{{host}} chiede una chiave API.",
+    "nameFromServer": "Arriva dal server se lo lasci vuoto.",
+    "forMe": "Solo io",
+    "addAccountOf": "Aggiungi un altro account {{name}}"
+  },
   "connectFlow": {
     "steps": "Passaggi",
     "step": {
