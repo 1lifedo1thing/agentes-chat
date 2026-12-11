@@ -524,10 +524,30 @@ test("a place's time ends the row, after ↵ on the active one, so every row's t
   );
   const rows = within(body().getByRole("listbox", { name: "Lugares" })).getAllByRole("option");
   expect(rows.map((r) => [...r.children].map((c) => c.className.split(" ").at(-1)))).toEqual([
-    ["ac-palette__mark", "ac-palette__label", "ac-palette__sub", "ac-palette__enter", "ac-palette__trail"],
-    ["ac-palette__mark", "ac-palette__label", "ac-palette__sub", "ac-palette__trail"],
+    ["ac-palette__mark", "ac-palette__text", "ac-palette__enter", "ac-palette__trail"],
+    ["ac-palette__mark", "ac-palette__text", "ac-palette__trail"],
+  ]);
+  // The name, then the place after it in one run of words: the place gives way first.
+  expect([...(rows[0]?.querySelector(".ac-palette__text")?.children ?? [])].map((c) => c.className)).toEqual([
+    "ac-palette__label",
+    "ac-palette__sub",
   ]);
   expect(rows[1]?.textContent).toContain("Ontem");
+});
+
+test("the palette says nothing matches only for a typed query", () => {
+  render(
+    <CommandPalette
+      open
+      onOpenChange={() => {}}
+      items={[]}
+      label="Ir para"
+      placeholder="…"
+      listLabel="Lugares"
+      emptyText={(q) => `Nada com “${q}”.`}
+    />,
+  );
+  expect(body().getByRole("listbox", { name: "Lugares" }).textContent).toBe("");
 });
 
 describe("composer", () => {
