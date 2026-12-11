@@ -34,8 +34,12 @@ test("on iOS the conversation dissolves under the bar: a soft edge past it, its 
   expect(chat).toContain('<EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />');
   // Over a background the blur alone, under the background's own band.
   expect(chat).toMatch(/<EdgeBlur edge="top" color=\{c\.bg\} hold=\{topHold\} wash=\{false\}[^>]*\/>\s*<WallpaperBand/);
-  // Under the field the same blur, under the box's own ground, from a little over its top; from its top while the
-  // working line stands right over it.
+  // Under the field over a background the same blur, under the box's own ground, from a little over its top; from its
+  // top while the working line stands right over it. On the page's color the ground's fade alone, from as high: the
+  // solid field needs no blur under it.
+  expect(chat).toContain("{EDGE_BLUR && wall ? (");
+  expect(chat).toContain("groundLead: { top: -EDGE_LEAD },");
+  expect(chat).toContain("fadeLead: { height: EDGE_LEAD + DOCK_FADE },");
   expect(chat).toContain("edgeAt: { top: -EDGE_LEAD, height: EDGE_LEAD + DOCK_FADE },");
   expect(chat).toContain("edgeTop: { top: 0, height: DOCK_FADE },");
   expect(chat).toContain('<View pointerEvents="none" style={[styles.edge, lead ? styles.edgeAt : styles.edgeTop]}>');

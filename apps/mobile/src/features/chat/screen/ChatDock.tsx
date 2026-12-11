@@ -41,9 +41,10 @@ const COMPOSER_INPUT_ID = "chat-composer";
 /** The box's room over the field (its top padding). */
 const BOX_TOP = 6;
 /**
- * iOS (`EDGE_BLUR`): the conversation's soft edge over the box (`EdgeBlur`), from `EDGE_LEAD` above where its ground
- * starts down to where the ground is solid, so a message blurs on its way under the box instead of going sharp into
- * it. Android keeps Material's plain fade.
+ * How far over the box's top the conversation starts fading into the page's color, so a message goes softly under the
+ * field instead of being cut at the box. Over a background on iOS (`EDGE_BLUR`) it blurs there too (`EdgeBlur`); on
+ * the page's own color the fade alone: the field is a solid capsule, and a blur under it only smeared the words over
+ * it and met the ground in a seam.
  */
 const EDGE_LEAD = 32;
 
@@ -408,8 +409,8 @@ export function DockBox({
   /** Under the field: the home indicator's room (part of it hides behind the open keyboard, `lift`). */
   bottomPad: number;
   /**
-   * The soft edge reaches `EDGE_LEAD` over the box's top (iOS); off, it starts at the top (the working line stands
-   * right over it).
+   * The soft edge reaches `EDGE_LEAD` over the box's top; off, it starts at the top (the working line stands right
+   * over it).
    */
   lead?: boolean;
   /** The box's sides past the fold (ADR 0212), when the conversation spans it. */
@@ -425,8 +426,8 @@ export function DockBox({
   const c = useColors();
   return (
     <View ref={ref} onLayout={onLayout} style={[styles.composer, { paddingBottom: bottomPad }, side]}>
-      {/* Under the ground: the blur that grows toward the foot; the ground's own fade is its wash. */}
-      {EDGE_BLUR ? (
+      {/* Over a background: the blur under its ground, growing toward the foot (the ground's fade is its wash). */}
+      {EDGE_BLUR && wall ? (
         <View pointerEvents="none" style={[styles.edge, lead ? styles.edgeAt : styles.edgeTop]}>
           <EdgeBlur edge="bottom" color={c.bg} hold={0} wash={false} style={StyleSheet.absoluteFill} />
         </View>
@@ -442,8 +443,8 @@ export function DockBox({
           lift={lift}
         />
       ) : (
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <View style={styles.fadeBand}>
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, lead && styles.groundLead]}>
+          <View style={lead ? styles.fadeLead : styles.fadeBand}>
             <LinearGradient colors={[withOpacity(c.bg, 0), c.bg]} style={styles.grow} />
           </View>
           <View style={[styles.grow, { backgroundColor: c.bg }]} />
@@ -461,6 +462,9 @@ const styles = StyleSheet.create({
   edgeAt: { top: -EDGE_LEAD, height: EDGE_LEAD + DOCK_FADE },
   edgeTop: { top: 0, height: DOCK_FADE },
   fadeBand: { height: DOCK_FADE },
+  // The ground's fade from `EDGE_LEAD` over the box's top: solid where it was (`DOCK_FADE` under the top).
+  groundLead: { top: -EDGE_LEAD },
+  fadeLead: { height: EDGE_LEAD + DOCK_FADE },
   composer: { paddingHorizontal: DOCK_SIDE, paddingTop: BOX_TOP },
   readOnly: { textAlign: "center", paddingHorizontal: 16, paddingVertical: 12 },
   composerDock: { position: "absolute", left: 0, right: 0, bottom: 0 },
