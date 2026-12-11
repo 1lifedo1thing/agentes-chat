@@ -50,10 +50,14 @@
   color: var(--muted);
   text-decoration: none;
 }
-/* The number in a column of its own, the words hanging beside it. */
+/* The number in a column of its own, as wide as "18." and ending on one edge, the words hanging beside it. */
 .legal__toc a {
   display: grid;
-  grid-template-columns: 3ch minmax(0, 1fr);
+  grid-template-columns: 2.5ch minmax(0, 1fr);
+  column-gap: var(--space-2);
+}
+.legal__toc-n {
+  text-align: end;
 }
 .legal__toc a:hover,
 .legal__foot a:hover {

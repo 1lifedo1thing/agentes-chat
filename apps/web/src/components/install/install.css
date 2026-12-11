@@ -1330,10 +1330,17 @@
   box-shadow: 0 10px 24px -10px #0007;
 }
 .dlp__hero h1 {
-  margin: 0 0 6px;
+  margin-block-end: var(--space-1h);
   font-size: 30px;
   line-height: 36px;
   letter-spacing: -0.015em;
+}
+/* Beside the app's icon, the title's capitals start at the icon's top (as `.ac-captop`), on a computer only: on a
+   phone the icon has a line of its own. */
+@media (min-width: 761px) {
+  .dlp__title {
+    margin-block-start: calc(var(--cap-top) - 0.5lh);
+  }
 }
 .dlp__beta {
   display: inline-flex;
@@ -1374,25 +1381,14 @@
   line-height: 20px;
   text-align: right;
 }
+/* A question and its answer between two rules, at the column's width: no tile beside words that run three lines. */
 .dlp__why {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 16px;
   padding: 20px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.dlp__why > .ac-icon {
-  box-sizing: border-box;
-  width: 40px;
-  height: 40px;
-  padding: 10px;
-  border-radius: 12px 12px 12px 4px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink2);
-}
 .dlp__why h2 {
-  margin: 2px 0 6px;
+  margin: 0 0 var(--space-1h);
   font-size: 16px;
   line-height: 22px;
 }
@@ -1424,21 +1420,17 @@
   color: var(--ink2);
   font-size: 14px;
 }
-.dlp__marks li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
 .dlp__marks .ac-icon {
   color: var(--faint);
 }
+/* A list's heading, 8 over its list. */
 .dlp__guide-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-2);
 }
 .dlp__guide-head h2 {
   margin: 0;
@@ -1464,23 +1456,6 @@
   .dlp__hero h1 {
     font-size: var(--text-h1);
     line-height: 34px;
-  }
-  /* The icon beside the heading only, the text and marks under both at the full width. */
-  .dlp__why > div {
-    display: contents;
-  }
-  .dlp__why {
-    row-gap: var(--space-2);
-    align-items: center;
-  }
-  .dlp__why > div > :not(h2) {
-    grid-column: 1 / -1;
-  }
-  .dlp__why h2 {
-    margin: 0;
-  }
-  .dlp__why :is(.dlp__marks, .dlp__stores) {
-    margin-top: var(--space-1);
   }
   /* The lone download button takes the width (rule 23), its version and the other build's link under it. */
   .dlp__get {
