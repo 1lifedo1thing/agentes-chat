@@ -457,11 +457,12 @@ export function DrivePage({
           title={
             <>
               <Icon name="lock" size={16} />
-              {sectionTitle(s)}
+              <HintLine name={t("common.about", { label: t("drive.private") })} hint={t("drive.privateHint")}>
+                {sectionTitle(s)}
+              </HintLine>
             </>
           }
           count={s.items.length}
-          aside={<span className="drive-group__hint">{t("drive.privateHint")}</span>}
         />
       );
     }

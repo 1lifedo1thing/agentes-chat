@@ -13965,15 +13965,16 @@
     "inDm": "Dikirim lewat pesan langsung",
     "inThread": "Di utas percakapan",
     "audience": {
-      "workspace": "Semua orang di ruang kerja bisa melihatnya",
-      "publicChannel": "Semua orang di ruang kerja bisa melihatnya: file ini ada di kanal publik #{{name}}",
-      "privateChannel": "Hanya anggota #{{name}} dan admin yang bisa melihatnya",
-      "dm": "Hanya kamu dan {{name}} yang bisa melihatnya: file ini berasal dari pesan langsung",
-      "dmGone": "Hanya orang di percakapan itu yang bisa melihatnya: file ini berasal dari pesan langsung",
-      "dmBetween": "Hanya {{names}} yang bisa melihatnya: file ini berasal dari pesan langsung"
+      "privateChannel": "Anggota #{{name}}",
+      "dm": "Hanya kamu dan {{name}}",
+      "dmGone": "Hanya orang di percakapan itu",
+      "dmBetween": "Hanya {{names}}",
+      "you": "Hanya kamu dan admin",
+      "keeper": "Hanya {{name}} dan admin",
+      "shared_other": "Dibagikan ke {{count}} lainnya"
     },
     "private": "Privat",
-    "privateHint": "Hanya orang di percakapan, atau pembuat file, yang bisa melihat file ini. Di kanal dan di Drive, admin juga bisa.",
+    "privateHint": "Hanya orang di percakapan asal file yang bisa melihatnya, sampai kamu membagikannya. Di kanal dan di Drive, admin juga bisa.",
     "downloadAs": "Unduh sebagai",
     "uploading_other": "Mengunggah {{count}} file",
     "uploadWaiting": "dalam antrean",

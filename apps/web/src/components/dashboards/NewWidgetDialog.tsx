@@ -990,7 +990,7 @@ function NewWidgetBody({
               <Icon name="grid" size={16} />
               <label htmlFor={`${id}-dest`}>{t("dashboards.newWidget.destination")}</label>
               <Locked when={busy}>
-                <Select id={`${id}-dest`} size="sm" value={dest} onValueChange={setDest} options={destOptions} />
+                <Select id={`${id}-dest`} value={dest} onValueChange={setDest} options={destOptions} />
               </Locked>
             </span>
           ) : undefined

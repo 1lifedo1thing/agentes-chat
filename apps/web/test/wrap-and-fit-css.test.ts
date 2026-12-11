@@ -138,6 +138,20 @@ test("titles and names in lists, panels and the inbox wrap whole; only a preview
     expect([selector, last(lists, selector, "white-space")]).toEqual([selector, undefined]);
     expect([selector, last(lists, selector, "overflow-wrap")]).toEqual([selector, "anywhere"]);
   }
+  // A Drive row's line under its name (who sees a private file, where Where folds away) breaks between whole facts,
+  // and its name keeps to the first line with its checkbox whatever a column beside it wraps to.
+  expect(last(lists, ".drive-row__subtext", "text-overflow")).toBeUndefined();
+  expect(last(lists, ".drive-row__subtext", "white-space")).toBe("normal");
+  expect(last(lists, ".drive-row__subtext", "overflow-wrap")).toBe("anywhere");
+  expect(last(lists, ".drive-row__name", "align-self")).toBe("start");
+  // An agent's files where the list is narrow: the preview beside the title alone, the facts (who sees a private file
+  // among them) under both at the row's full width, whole, never cut.
+  const narrow = atRule(css, "@container (max-width: 479px)");
+  expect(last(narrow, ".agp-file__text", "display")).toBe("contents");
+  for (const under of [".agp-file__text>.small", ".agp-file__open"])
+    expect([under, last(narrow, under, "grid-column")]).toEqual([under, "1/-1"]);
+  expect(last(narrow, ".agp-file__text>.small", "white-space")).toBe("normal");
+  expect(last(narrow, ".agp-file__title", "white-space")).toBe("normal");
   // The previews stay one line: a thread's last message, a notification's excerpt.
   for (const preview of [".thread-row__last", ".ib-row__sub"])
     expect([preview, last(lists, preview, "text-overflow")]).toEqual([preview, "ellipsis"]);
