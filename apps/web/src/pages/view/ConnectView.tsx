@@ -121,7 +121,8 @@ function ConnectForm({
     finish(returned);
   }, [returned, finish]);
 
-  if (complete.isPending) return <Said title={t("connectAi.popup.title", { name })} busy />;
+  if (complete.isPending)
+    return <Said title={t("connectAi.popup.title", { name })} busy mark={<AppMark data={data} />} />;
   const lead = data.personal ? t("surface.view.connect.lead.personal") : t("surface.view.connect.lead.team");
   if (data.way === "database") return <DatabaseForm api={api} data={data} onDone={onDone} onError={onError} />;
   return (

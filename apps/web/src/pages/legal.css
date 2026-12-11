@@ -12,9 +12,11 @@
   gap: 16px;
   padding: 18px 20px 0;
 }
+/* The logo is the way home: a mark, never an underlined word. */
 .legal__bar a {
   display: inline-flex;
   border-radius: 6px;
+  text-decoration: none;
 }
 .legal__head {
   display: flex;
