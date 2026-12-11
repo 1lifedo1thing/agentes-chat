@@ -10149,10 +10149,10 @@ export const en = {
     delete: {
       action: "Delete task",
       title: "Delete task #{{number}}?",
-      body: "It goes for everyone, with its conversation and the conversation's files.",
+      body: "Deletes it for everyone, with its conversation and its files.",
       steps_one: "Its step goes too.",
       steps_other: "Its {{count}} steps go too.",
-      working: "{{name}} stops what it's doing on it.",
+      working: "{{name}} stops working on it.",
       confirm: "Delete",
       done: "Task #{{number}} deleted.",
     },
@@ -11573,8 +11573,7 @@ export const en = {
       see: "See",
       blockedTitle_one: "{{count}} command blocked",
       blockedTitle_other: "{{count}} commands blocked",
-      blockedText:
-        "The session couldn't run these commands because nobody was there to approve them. Allow the ones that make sense and it goes on.",
+      blockedText: "Nobody was there to approve these commands. Allow the ones you trust and the session continues.",
       release: "Allow selected and continue",
       releasing: "Allowing…",
       releasedResuming_one: "{{count}} command allowed · resuming the session",
