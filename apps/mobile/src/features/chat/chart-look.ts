@@ -1,4 +1,5 @@
 import { type ChartSpec, formatChartValue } from "@agenteschat/client/lib/chart";
+import { shortNumber } from "../dashboards/logic";
 
 /**
  * What a tapped label says in a message's chart, in its subtitle's place: the label (drawn in semibold) and its
@@ -47,3 +48,46 @@ export function barRowValues(spec: ChartSpec, i: number, locale: string): string
  * side by side, both a step thicker in full screen.
  */
 export const barThickness = (lanes: number, big: boolean) => (lanes > 1 ? (big ? 8 : 6) : big ? 10 : 8);
+
+/** Columns up to this many say their value over each one; past it they crowd, and a tap says it. */
+export const COLUMN_VALUES_MAX = 6;
+
+/** Whether a chart's columns say their values over them: one series going up, not stacked (a stack says its total). */
+export const columnValues = (spec: ChartSpec) =>
+  spec.type === "bar" &&
+  spec.vertical === true &&
+  !spec.stacked &&
+  spec.series.length === 1 &&
+  spec.labels.length <= COLUMN_VALUES_MAX;
+
+/**
+ * The value over a column `slot` points wide: whole with its unit when it fits (about 7 points a character at the
+ * caption's size), else the short number alone ("18,4 mil"), as a widget's columns say theirs.
+ */
+export function columnValue(value: number, unit: string | undefined, locale: string, slot: number): string {
+  const full = formatChartValue(value, unit, locale);
+  return full.length * 7 <= slot ? full : shortNumber(value, locale);
+}
+
+/**
+ * What a ring says in its hole: its total, short past a thousand ("9,7 mil"), and under it the unit, or the series'
+ * name when it has none.
+ */
+export function ringCenter(spec: ChartSpec, locale: string): { value: string; under: string | null } {
+  const total = (spec.series[0]?.values ?? []).reduce((a, b) => a + b, 0);
+  const value = Math.abs(total) >= 1000 ? shortNumber(total, locale) : formatChartValue(total, undefined, locale);
+  return { value, under: spec.unit || spec.series[0]?.name || null };
+}
+
+/**
+ * A big number's change, by the sign it opens with: up or down with its arrow ("↑ 4,2% no mês"), or as written when it
+ * has none. Only the direction: whether it is good news is the words' to say.
+ */
+export function deltaParts(delta: string): { text: string; way: "up" | "down" | null } {
+  const text = delta.trim();
+  const sign = text[0];
+  const rest = text.slice(1).trim();
+  if (sign === "+" || sign === "↑") return { text: `↑ ${rest}`, way: "up" };
+  if (sign === "-" || sign === "−" || sign === "↓") return { text: `↓ ${rest}`, way: "down" };
+  return { text, way: null };
+}

@@ -34,7 +34,17 @@ import { os } from "@/ui/Text";
 import { weightOn, weights } from "@/ui/type-scale";
 import { CellImage } from "../dashboards/cell-image";
 import { useColors } from "../shared/hooks";
-import { barRowValues, barThickness, chartGap, chartLegend, chartPick } from "./chart-look";
+import {
+  barRowValues,
+  barThickness,
+  chartGap,
+  chartLegend,
+  chartPick,
+  columnValue,
+  columnValues,
+  deltaParts,
+  ringCenter,
+} from "./chart-look";
 import { FullScreenButton } from "./CodeCard";
 import type { Inline } from "./logic";
 import { useWordsSurface } from "./look";
@@ -429,20 +439,34 @@ function SeriesBars({
   const total = (i: number) => spec.series.reduce((a, s) => a + (s.values[i] ?? 0), 0);
   // Stacked, parts meet square and only each stack's free end is rounded.
   const corners = (end: boolean) =>
-    !stacked ? null : !end ? styles.square : vertical ? styles.roundTop : styles.roundEnd;
+    !stacked ? (vertical ? styles.roundTop : null) : !end ? styles.square : vertical ? styles.roundTop : styles.roundEnd;
   const lanes = stacked ? 1 : spec.series.length;
+  // Few columns of one series say each value over its column, the last one (the latest) in semibold.
+  const valued = columnValues(spec);
+  const [row, onRow] = useWidth();
+  const slot = spec.labels.length ? (row - COLUMN_GAP * (spec.labels.length - 1)) / spec.labels.length : 0;
+  const top = (i: number) => `${Math.max(0, ...(bars[i] ?? []).map((b) => b.to)) * 100}%` as const;
   // A column: its parts side by side, or stacked on one another.
   const track = (i: number) => (
-    <View style={[styles.seriesTrack, styles.flex, stacked && styles.stackRoom]}>
-      {vertical && stacked ? (
+    <View style={[styles.seriesTrack, styles.flex, (stacked || valued) && styles.stackRoom]}>
+      {stacked ? (
         // On its own stack, however short, so it reads as that column's total.
         <Text
           variant="caption"
           tone="ink2"
           numberOfLines={1}
-          style={[styles.columnTotal, { bottom: `${Math.max(0, ...(bars[i] ?? []).map((b) => b.to)) * 100}%` }]}
+          style={[styles.columnTotal, styles.strong, { bottom: top(i) }]}
         >
           {formatChartValue(total(i), spec.unit, i18n.language)}
+        </Text>
+      ) : valued ? (
+        <Text
+          variant="caption"
+          tone={i === spec.labels.length - 1 ? "ink" : "muted"}
+          numberOfLines={1}
+          style={[styles.columnTotal, i === spec.labels.length - 1 && styles.strong, { bottom: top(i) }]}
+        >
+          {columnValue(spec.series[0]?.values[i] ?? 0, spec.unit, i18n.language, slot)}
         </Text>
       ) : null}
       {(bars[i] ?? []).map((b) => {
@@ -502,7 +526,10 @@ function SeriesBars({
       {chartLegend(spec) ? <SeriesLegend spec={spec} tone={tone} /> : null}
       {vertical ? (
         <>
-          <View style={[styles.columns, { height: big ? 240 : 150, borderBottomColor: c.line }]}>
+          <View
+            onLayout={onRow}
+            style={[styles.columns, { height: big ? 240 : 150, borderBottomColor: c.line2 }]}
+          >
             {spec.labels.map((_, i) => (
               <Pressable
                 // biome-ignore lint/suspicious/noArrayIndexKey: the labels of one chart, in order
@@ -737,11 +764,12 @@ function Pie({
 }) {
   const { i18n } = useTranslation();
   const { scheme } = useTheme();
-  const size = big ? 200 : 128;
+  const size = big ? 200 : 120;
   const shares = useMemo(() => chartShares(spec), [spec]);
   const slices = useMemo(() => chartSlices(accent, scheme === "dark"), [accent, scheme]);
   const values = spec.series[0]?.values ?? [];
-  const total = values.reduce((a, b) => a + b, 0);
+  // Its total in the hole, short, its unit under it.
+  const center = ringCenter(spec, i18n.language);
   const [picked, toggle] = usePicked(onPick);
   const side = Math.round(size / CHART_CELL);
   const cells = useMemo(() => ringCells(side, shares), [side, shares]);
@@ -770,12 +798,14 @@ function Pie({
             )}
           </Canvas>
           <View style={[StyleSheet.absoluteFill, styles.pieCenter]} pointerEvents="none">
-            <Text variant="title" tone="ink" style={styles.num}>
-              {formatChartValue(total, spec.unit, i18n.language)}
+            <Text variant={big ? "title" : "subhead"} tone="ink" numberOfLines={1} style={[styles.num, styles.strong]}>
+              {center.value}
             </Text>
-            <Text variant="caption" tone="faint">
-              {spec.series[0]?.name}
-            </Text>
+            {center.under ? (
+              <Text variant="caption" tone="faint" numberOfLines={1}>
+                {center.under}
+              </Text>
+            ) : null}
           </View>
         </View>
         <View style={styles.legend}>
@@ -793,10 +823,10 @@ function Pie({
               ]}
             >
               <View style={[styles.swatch, { backgroundColor: slices[i % slices.length] }]} />
-              <Text variant="footnote" tone="ink2" numberOfLines={1} style={styles.flex}>
+              <Text variant="subhead" tone="ink2" numberOfLines={1} style={styles.flex}>
                 {label}
               </Text>
-              <Text variant="footnote" tone="ink" style={styles.num}>
+              <Text variant="subhead" tone="ink" style={[styles.num, styles.strong]}>
                 {formatChartValue(Math.round((shares[i] ?? 0) * 100), "%", i18n.language)}
               </Text>
             </Pressable>
@@ -832,15 +862,17 @@ function BigNumber({
   const { i18n } = useTranslation();
   const c = useColors();
   const hasLine = spec.labels.length > 1 && (spec.series[0]?.values.length ?? 0) > 1;
+  const delta = spec.delta ? deltaParts(spec.delta) : null;
   return (
     <View style={styles.number}>
       <View>
         <Text style={[styles.numValue, { color: c.ink, fontSize: big ? 64 : 40, lineHeight: big ? 68 : 44 }]}>
           {formatChartValue(spec.value ?? 0, spec.unit, i18n.language)}
         </Text>
-        {spec.delta ? (
-          <Text variant="label" style={{ color: c.ok }}>
-            {spec.delta}
+        {delta ? (
+          // Green going up; going down or with no sign in the words' own tone (a fall can be good news).
+          <Text variant="subhead" style={[styles.strong, { color: delta.way === "up" ? c.ok : c.ink2 }]}>
+            {delta.text}
           </Text>
         ) : null}
       </View>
@@ -855,6 +887,8 @@ function BigNumber({
 
 /** A bar's rounded ends, its track's and its fill's: half a one-series bar's height, so its ends are round. */
 const BAR_RADIUS = 4;
+/** Between two columns, and between their labels under them. */
+const COLUMN_GAP = 8;
 
 const styles = StyleSheet.create({
   // The title's first line and full screen beside it, the button's middle on that line's.
@@ -881,7 +915,7 @@ const styles = StyleSheet.create({
   square: { borderRadius: 0 },
   roundTop: { borderRadius: 0, borderTopLeftRadius: BAR_RADIUS, borderTopRightRadius: BAR_RADIUS },
   roundEnd: { borderRadius: 0, borderTopRightRadius: BAR_RADIUS, borderBottomRightRadius: BAR_RADIUS },
-  columns: { flexDirection: "row", alignItems: "stretch", gap: 6, borderBottomWidth: StyleSheet.hairlineWidth },
+  columns: { flexDirection: "row", alignItems: "stretch", gap: COLUMN_GAP, borderBottomWidth: StyleSheet.hairlineWidth },
   column: { flex: 1, minWidth: 0 },
   columnTotal: {
     position: "absolute",
@@ -890,24 +924,24 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textAlign: "center",
     paddingBottom: 4,
-    fontWeight: "600",
     fontVariant: ["tabular-nums"],
   },
-  columnLabels: { flexDirection: "row", gap: 6, paddingTop: 6 },
+  columnLabels: { flexDirection: "row", gap: COLUMN_GAP, paddingTop: 8 },
   columnLabel: { flex: 1, minWidth: 0, textAlign: "center" },
   seriesLegend: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4, paddingBottom: 16 },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 8 },
   key: { width: 12, height: 6, borderRadius: 3 },
   keyStroke: { height: 2.5 },
   picked: { paddingTop: 8, fontVariant: ["tabular-nums"] },
-  pie: { flexDirection: "row", alignItems: "center", gap: 16 },
-  pieCenter: { alignItems: "center", justifyContent: "center" },
-  legend: { flex: 1, gap: 6 },
+  pie: { flexDirection: "row", alignItems: "center", gap: 24 },
+  // The hole's words, inside the ring's inner edge.
+  pieCenter: { alignItems: "center", justifyContent: "center", paddingHorizontal: 24 },
+  legend: { flex: 1, gap: 8 },
   legendRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  swatch: { width: 9, height: 9, borderRadius: 2 },
+  swatch: { width: 10, height: 10, borderRadius: 3 },
   num: { fontVariant: ["tabular-nums"] },
   flex: { flex: 1 },
-  number: { flexDirection: "row", alignItems: "flex-end", gap: 14 },
+  number: { flexDirection: "row", alignItems: "flex-end", gap: 16 },
   numValue: { fontWeight: "700", letterSpacing: -0.5, fontVariant: ["tabular-nums"] },
   sheet: { flex: 1 },
   gone: { flex: 1, justifyContent: "center", padding: 24 },

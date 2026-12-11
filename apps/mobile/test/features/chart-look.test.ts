@@ -1,6 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import type { ChartSpec } from "@agenteschat/client/lib/chart";
-import { barRowValues, barThickness, chartGap, chartLegend, chartPick } from "../../src/features/chat/chart-look";
+import {
+  barRowValues,
+  barThickness,
+  COLUMN_VALUES_MAX,
+  chartGap,
+  chartLegend,
+  chartPick,
+  columnValue,
+  columnValues,
+  deltaParts,
+  ringCenter,
+} from "../../src/features/chat/chart-look";
 
 const spec = (over: Partial<ChartSpec>): ChartSpec => ({
   type: "bar",
@@ -59,5 +70,33 @@ describe("a message's chart", () => {
     expect(barThickness(3, false)).toBe(6);
     expect(barThickness(1, true)).toBeGreaterThan(barThickness(1, false));
     expect(barThickness(2, true)).toBeGreaterThan(barThickness(2, false));
+  });
+
+  test("columns say their values over them only when few, of one series and not stacked", () => {
+    const columns = spec({ vertical: true, labels: ["S1", "S2", "S3"], series: [{ name: "", values: [1, 2, 3] }] });
+    expect(columnValues(columns)).toBe(true);
+    const many = Array.from({ length: COLUMN_VALUES_MAX + 1 }, (_, i) => `S${i}`);
+    expect(columnValues({ ...columns, labels: many })).toBe(false);
+    expect(columnValues({ ...columns, vertical: false })).toBe(false);
+    expect(columnValues({ ...columns, series: [...columns.series, { name: "B", values: [1, 1, 1] }] })).toBe(false);
+    // Whole with its unit when it fits, else the short number alone.
+    expect(columnValue(240, "%", "pt-BR", 44)).toBe("240%");
+    expect(columnValue(18420, "R$", "pt-BR", 44)).toBe("18,4 mil");
+  });
+
+  test("a ring's hole says its total short past a thousand, its unit or its series under it", () => {
+    const ring = spec({ type: "pie", unit: "US$", series: [{ name: "Receita", values: [6200, 3498] }] });
+    expect(ringCenter(ring, "pt-BR")).toEqual({ value: "9,7 mil", under: "US$" });
+    expect(ringCenter({ ...ring, unit: undefined, series: [{ name: "Pedidos", values: [40, 60] }] }, "pt-BR")).toEqual({
+      value: "100",
+      under: "Pedidos",
+    });
+  });
+
+  test("a big number's change says its way with an arrow, never guessing if it is good", () => {
+    expect(deltaParts("+4,2% no mês")).toEqual({ text: "↑ 4,2% no mês", way: "up" });
+    expect(deltaParts("−3 pp")).toEqual({ text: "↓ 3 pp", way: "down" });
+    expect(deltaParts("-12")).toEqual({ text: "↓ 12", way: "down" });
+    expect(deltaParts("igual à semana passada")).toEqual({ text: "igual à semana passada", way: null });
   });
 });
