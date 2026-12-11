@@ -12852,10 +12852,10 @@ html:not([data-pointer]) .ac-optcard > .ac-optrow:focus-visible {
   font-weight: 600;
   color: var(--faint);
 }
+/* Beside the name it ends the line (space-between); under it, it starts on the name's edge. */
 .ac-effort__hint {
   font-weight: 400;
   color: var(--muted);
-  text-align: right;
 }
 .ac-effort__ramp {
   display: block;
