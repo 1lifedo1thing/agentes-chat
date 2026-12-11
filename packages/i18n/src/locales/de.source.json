@@ -13517,7 +13517,7 @@
     "value": "It replaces the saved one when you save."
   },
   "vault.item.sealedHelp": {
-    "value": "For safety, what's saved here never shows again. To change it, type it again."
+    "value": "For safety, what's saved here never shows again."
   },
   "vault.item.keepValue": {
     "value": "Keep the current one"
@@ -13703,7 +13703,7 @@
     "value": "New item"
   },
   "vault.new.text": {
-    "value": "Save it once. Your agents use it without seeing a password or a key."
+    "value": "Agents use it without seeing passwords or keys."
   },
   "vault.new.what": {
     "value": "What do you want to save?"
@@ -13841,7 +13841,7 @@
     "value": "Import keys"
   },
   "vault.env.text": {
-    "value": "Takes a .env file, with one NAME=value line per key, or a JSON object of names and values."
+    "value": "A .env file with one NAME=value per line, or a JSON object of names and values."
   },
   "vault.env.paste": {
     "value": "Or paste its contents here"
@@ -16991,7 +16991,7 @@
     "value": "Sign in to {{brand}} again"
   },
   "agentPage.work.brain.add.haveNote": {
-    "value": "You already have {{accounts}} here. To sign in with another account, sign out of {{brand}} in your browser first, or copy the link and open it in a private window."
+    "value": "You already have {{accounts}} here. For another account, copy the link and open it in a private window."
   },
   "agentPage.work.brain.add.againNote": {
     "value": "Sign in again as {{account}}. {{name}} thinks with it again as soon as you're done."
@@ -29152,13 +29152,13 @@
     "value": "TypeSafe"
   },
   "jev.via.typesafeText": {
-    "value": "An account at TypeSafe itself, with prepaid credit."
+    "value": "Prepaid credit at TypeSafe."
   },
   "jev.via.openrouter": {
     "value": "OpenRouter"
   },
   "jev.via.openrouterText": {
-    "value": "With an OpenRouter key, at the same price."
+    "value": "Same price, through OpenRouter."
   },
   "jev.via.connected": {
     "value": "Key already connected"
@@ -29275,7 +29275,7 @@
     "value": "Your accounts"
   },
   "aiHub.choice.groups.others": {
-    "value": "The team's"
+    "value": "The team's accounts"
   },
   "aiHub.choice.groups.keys": {
     "value": "API keys"
@@ -29745,7 +29745,7 @@
     "value": "Remove all {{n}} Grok logins?"
   },
   "aiAccounts.page.removeAllText": {
-    "value": "They stop thinking for their agents on {{computers}}. Nobody else's logins are touched."
+    "value": "Their agents on {{computers}} stop using Grok. Other people's logins stay."
   },
   "aiAccounts.page.removeAllDone": {
     "value": "{{n}} Grok logins removed."
@@ -29763,21 +29763,21 @@
     "value": "Disconnect {{label}}?"
   },
   "aiAccounts.page.disconnectAgent": {
-    "value": "{{agent}} stops thinking with it. {{computer}} signs out and deletes what it kept."
+    "value": "{{agent}} stops thinking with it. {{computer}} signs out of it and deletes its sign-in."
   },
   "aiAccounts.page.disconnectAgents": {
     "value": {
-      "one": "{{agents}} stops thinking with it. {{computer}} signs out and deletes what it kept.",
-      "other": "{{agents}} stop thinking with it. {{computer}} signs out and deletes what it kept."
+      "one": "{{agents}} stops thinking with it. {{computer}} signs out of it and deletes its sign-in.",
+      "other": "{{agents}} stop thinking with it. {{computer}} signs out of it and deletes its sign-in."
     }
   },
   "aiAccounts.page.disconnectNone": {
-    "value": "{{computer}} signs out and deletes what it kept of it."
+    "value": "{{computer}} signs out of it and deletes its sign-in."
   },
   "aiAccounts.page.disconnectMoves": {
     "value": {
-      "one": "{{agents}} moves to {{next}}. {{computer}} signs out and deletes what it kept.",
-      "other": "{{agents}} move to {{next}}. {{computer}} signs out and deletes what it kept."
+      "one": "{{agents}} moves to {{next}}. {{computer}} signs out of it and deletes its sign-in.",
+      "other": "{{agents}} move to {{next}}. {{computer}} signs out of it and deletes its sign-in."
     }
   },
   "aiAccounts.page.disconnected": {
@@ -41227,7 +41227,7 @@
     "value": "The server didn't accept these headers. Check their values, or connect with an API key."
   },
   "connectFlow.nothingYet": {
-    "value": "Nothing is available to agents until step 3."
+    "value": "Agents get nothing until you choose who uses it."
   },
   "connectFlow.allCanUse": {
     "value": "Every agent will be able to use it."
@@ -41428,7 +41428,7 @@
     "value": "Address and password"
   },
   "database.connectText": {
-    "value": "Agents read your Postgres database to answer questions about your data. They only read: nothing is changed."
+    "value": "Agents read your Postgres database to answer questions about your data. They never change it."
   },
   "database.providerLabel": {
     "value": "Where the database is"
@@ -41461,7 +41461,7 @@
     "value": "Database address"
   },
   "database.urlHelp": {
-    "value": "Starts with postgres://. The database name at the end is optional. Stored encrypted on the server. Nobody sees it again, not even the agents."
+    "value": "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents."
   },
   "database.urlPlaceholder": {
     "value": "postgres://user:password@host/db"
@@ -41476,7 +41476,7 @@
     "value": "Just this database"
   },
   "database.scopeAll": {
-    "value": "Every database on this server"
+    "value": "All on the server"
   },
   "database.scopeAllHelp": {
     "value": "For one database per customer. Agents see the list and pick the database in each query."
@@ -41485,7 +41485,7 @@
     "value": "Only names starting with"
   },
   "database.prefixPlaceholder": {
-    "value": "E.g. customer_"
+    "value": "E.g.: customer_"
   },
   "database.prefixHelp": {
     "value": "Leave empty for all. New databases starting this way show up on their own."
