@@ -12,10 +12,10 @@ import { groupFaceOf } from "@agenteschat/client/lib/group-conversations";
 import { issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
 import { textOrMedia } from "@agenteschat/client/lib/media";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { HeaderHeightContext } from "expo-router/react-navigation";
-import { type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { markChatOpening, PERF_BENCH } from "@/lib/perf-bench";
 import { useOrg } from "@/providers/org";
 import type { HeaderAction, HeaderMenuItem } from "@/ui";
@@ -41,7 +41,7 @@ import type { ChatData } from "./useChatData";
 import type { ChatRows } from "./useChatRows";
 import type { ConversationActions, ConversationOptionsOf } from "./useConversationActions";
 import type { FollowEnd } from "./useFollowEnd";
-import { MEMBER_TILE, membersRow, membersWidth, NAME_PILL } from "./who-logic";
+import { MEMBER_TILE, membersRow, membersWidth, nameTopOf } from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -241,11 +241,12 @@ export function ChatHeader({
   // Outside a pane, "…" alone holds what had a button (`MenuBar`), on both platforms; iOS's own bar also stands the
   // pill in the middle: back · pill · "…".
   const pane = usePane();
+  const insets = useSafeAreaInsets();
   const menuBar = pane === null;
   const centred = IOS && menuBar;
   // iOS's own bar, a DM's and a channel's: who it is with on the bar (`DmWho`, `ChannelWho`), its name and line in a
   // pill under it (`DmName`, `ChannelName`). A thread, a code session and a pane's bar keep the pill. The conversation
-  // keeps the room under the bar for the name by the same rule (`HEADER_NAME_DROP`, `ChatScreen`).
+  // keeps the room under the bar for the name by the same rule (`nameDropOf`, `ChatScreen`).
   const whoBar = centred && !isThread;
   // A code session's conversation (ADR 0215): the session's name and its state and branch in the pill, which opens its
   // code (its mark the code's); in the bar its agent's computer (where it shows what it builds) and the session's "…"
@@ -491,10 +492,8 @@ export function ChatHeader({
     router.push(agentTasksHref(dmAgentId, { channelId, threadId }));
   };
   const hasBar = Boolean((isThread && info) || dm || channel);
-  // The name under iOS's bar, `NAME_PILL.gap` below it, over the conversation (which keeps that room,
-  // `HEADER_NAME_DROP`).
-  const barHeight = useContext(HeaderHeightContext) ?? 0;
-  const nameTop = barHeight + NAME_PILL.gap;
+  // The name under iOS's bar's row, at the body's feet, over the conversation (which keeps that room, `nameDropOf`).
+  const nameTop = nameTopOf(insets.top);
   const namePill =
     !whoBar || peeking || !hasBar ? null : pillKind === "dm" && dm ? (
       <DmName
@@ -507,8 +506,6 @@ export function ChatHeader({
         runs={pillRuns}
         consults={pillConsults}
         consultData={consultData}
-        far={far}
-        quietBelow={quietBelow}
         top={nameTop}
         onPress={dmAgentId ? pressAgent : pressOptions}
         onHold={onHoldPill}

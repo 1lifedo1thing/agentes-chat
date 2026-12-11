@@ -11,15 +11,25 @@ import { rippleOf } from "@/ui/ripple";
 import { AgentFace, Face } from "../../shared/Face";
 import { agentLook } from "../../shared/logic";
 import { useRowDirectory } from "../row-data";
-import { MEMBER_GAP, membersRow, moreLabel, NAME_PILL, TAP_HOLD_MS, tapFace } from "./who-logic";
+import {
+  BAR_ROW,
+  BODY_BELOW_ROW,
+  MEMBER_GAP,
+  membersRow,
+  moreLabel,
+  NAME_PILL,
+  TAP_HOLD_MS,
+  tapFace,
+} from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
 /**
- * The DM's agent on iOS's bar: its box, whose body (`agentLayout`, 86% of it) stands 40 points tall in the bar's
- * 44-point row, clear of the name under the bar.
+ * The DM's agent on iOS's bar: its box, whose body (`agentLayout`: 86% of it, 74% with an accessory over it) stands
+ * about as tall as the bar's row and a little more, its feet `BODY_BELOW_ROW` under the row on the name's pill. A
+ * smaller one read lost between the bar's buttons, apart from its name.
  */
-const BODY_BOX = 46;
+const BODY_BOX = 52;
 /** A touch tilted, as a sticker set down by hand. */
 const TILT = "-6deg";
 /** The body's corner (the engine's `BODY_RADIUS`), for the shadow under it. */
@@ -88,11 +98,12 @@ export const DmBody = memo(function DmBody({
         squash.value = reduced ? 0 : withSpring(0, motion.pop);
       }}
       onPress={play}
+      style={styles.bodyRow}
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Animated.View style={[styles.body, squashed]}>
+      <Animated.View style={[styles.body, { marginBottom: -BODY_BELOW_ROW }, squashed]}>
         <View
           pointerEvents="none"
           style={[
@@ -267,7 +278,6 @@ export function NamePill({
   name,
   line,
   top,
-  hidden = false,
   label,
   onPress,
   onHold,
@@ -277,25 +287,18 @@ export function NamePill({
   mark?: ReactNode;
   name: string;
   line: string | undefined;
-  /** Where it stands: `NAME_PILL.gap` under the bar. */
+  /** Where it stands: at the body's feet, under the bar's row (`nameTopOf`). */
   top: number;
-  hidden?: boolean;
   label: string;
   onPress: () => void;
   onHold?: (() => void) | undefined;
   holdHint?: string | undefined;
 }) {
   const { colors } = useTheme();
-  const reduced = useReducedMotion();
   const { width } = useWindowDimensions();
-  const shown = useSharedValue(hidden ? 0 : 1);
-  useEffect(() => {
-    const to = hidden ? 0 : 1;
-    shown.value = reduced ? to : withTiming(to, { duration: hidden ? 120 : 200, easing: motion.easeOut });
-  }, [hidden, reduced, shown]);
-  const fade = useAnimatedStyle(() => ({ opacity: shown.value }));
+  // It stays while the conversation scrolls: the name is the screen's title.
   return (
-    <Animated.View pointerEvents={hidden ? "none" : "box-none"} style={[styles.nameSlot, { top }, fade]}>
+    <View pointerEvents="box-none" style={[styles.nameSlot, { top }]}>
       <PressScale
         to={0.97}
         onPress={onPress}
@@ -317,12 +320,14 @@ export function NamePill({
           </Text>
         </Glass>
       </PressScale>
-    </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   // The squash and the tilt turn round its feet.
+  // The bar lays its title out in its row: the body's box rises over the row's top and its feet stand under it.
+  bodyRow: { width: BODY_BOX, height: BAR_ROW, justifyContent: "flex-end" },
   body: { width: BODY_BOX, height: BODY_BOX, transformOrigin: "50% 100%" },
   caster: { position: "absolute", shadowOpacity: 0.28, shadowRadius: 8, shadowOffset: { width: 0, height: 6 } },
   layer: { position: "absolute" },

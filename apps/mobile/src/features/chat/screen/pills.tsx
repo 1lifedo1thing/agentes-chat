@@ -357,13 +357,10 @@ export const DmWho = memo(function DmWho({
 
 /**
  * An iOS DM's name and line under the bar (`NamePill`): the line says what the agent does while it works, how the
- * other side is, or the agent's role (`useDmWords`). Reading far up with nothing new below, it fades out and the body
- * stays on the bar.
+ * other side is, or the agent's role (`useDmWords`). It stays while the conversation scrolls: it is the screen's title.
  */
 export const DmName = memo(function DmName({
   name,
-  far,
-  quietBelow,
   top,
   onPress,
   onHold,
@@ -371,8 +368,6 @@ export const DmName = memo(function DmName({
   ...words
 }: DmWordsOf & {
   name: string;
-  far: ValueStore<boolean>;
-  quietBelow: boolean;
   top: number;
   onPress: () => void;
   onHold: () => void;
@@ -380,13 +375,11 @@ export const DmName = memo(function DmName({
 }) {
   const { t } = useTranslation();
   const { line, said } = useDmWords(words);
-  const isFar = useValueOf(far);
   return (
     <NamePill
       name={name}
       line={said}
       top={top}
-      hidden={isFar && quietBelow}
       label={
         words.agentId
           ? t("mobile.chat.headerAgent", { who: who(name, said ?? "") })

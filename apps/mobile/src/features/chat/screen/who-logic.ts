@@ -41,9 +41,27 @@ export function tapFace(tap: number): Expression {
 /** How long a tapped agent holds its face, looking at you, before it rests again. */
 export const TAP_HOLD_MS = 1300;
 
+/** iOS's bar row under the status bar: its buttons and its title (who the conversation is with) stand in it. */
+export const BAR_ROW = 44;
+
 /**
- * The pill with the name under iOS's bar: as tall as a bar's small control, 4 under the bar. The conversation keeps
- * this much more room under the bar (`HEADER_NAME_DROP`), so its first message and the floating day start below it.
+ * The DM's agent stands this far below the bar's row (its box overflows the row), so its feet meet the name's pill.
  */
-export const NAME_PILL = { height: 32, gap: 4 } as const;
-export const HEADER_NAME_DROP = NAME_PILL.gap + NAME_PILL.height;
+export const BODY_BELOW_ROW = 4;
+
+/**
+ * The pill with the name under who it is with: as tall as a bar's small control, and `below` from the conversation's
+ * first line.
+ */
+export const NAME_PILL = { height: 32, below: 8 } as const;
+
+/**
+ * Where the name's pill stands, from the screen's top: under the bar's row, at the body's feet (a channel's members,
+ * shorter, stand 8 or so above it). Measured from the status bar, not from the bar's height: iOS's bar is taller than
+ * its row, and a pill under all of it stood apart from the body.
+ */
+export const nameTopOf = (statusBar: number) => statusBar + BAR_ROW + BODY_BELOW_ROW;
+
+/** How much more room than the bar's the conversation keeps on top, so it starts under the name's pill. */
+export const nameDropOf = (statusBar: number, barHeight: number) =>
+  Math.max(0, nameTopOf(statusBar) + NAME_PILL.height + NAME_PILL.below - barHeight);

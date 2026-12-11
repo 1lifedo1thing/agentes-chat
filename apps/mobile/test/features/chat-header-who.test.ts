@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
-  HEADER_NAME_DROP,
+  BAR_ROW,
+  BODY_BELOW_ROW,
   MEMBER_GAP,
   MEMBER_TILE,
   MEMBERS_SHOWN,
@@ -8,6 +9,8 @@ import {
   membersWidth,
   moreLabel,
   NAME_PILL,
+  nameDropOf,
+  nameTopOf,
   TAP_FACES,
   TAP_HOLD_MS,
   tapFace,
@@ -49,7 +52,18 @@ describe("a DM's agent when its body is tapped", () => {
   });
 });
 
-test("the name under iOS's bar: the conversation keeps its height and the gap above it", () => {
-  expect(NAME_PILL).toEqual({ height: 32, gap: 4 });
-  expect(HEADER_NAME_DROP).toBe(36);
+describe("the name under iOS's bar", () => {
+  test("it stands at the body's feet, under the bar's row, whatever the bar's own height", () => {
+    // A phone with a 59 status bar: the row is 59 to 103, the body's feet at 107, the pill from there.
+    expect(nameTopOf(59)).toBe(59 + BAR_ROW + BODY_BELOW_ROW);
+    expect(nameTopOf(59)).toBe(107);
+    expect(nameTopOf(0)).toBe(48);
+  });
+
+  test("the conversation starts under it, and never above the bar", () => {
+    // iOS's bar is 54 under a 59 status bar: the pill ends at 139, the first line 8 under it.
+    expect(nameDropOf(59, 113)).toBe(107 + 32 + 8 - 113);
+    expect(nameTopOf(59) + NAME_PILL.height + NAME_PILL.below).toBe(113 + nameDropOf(59, 113));
+    expect(nameDropOf(59, 400)).toBe(0);
+  });
 });

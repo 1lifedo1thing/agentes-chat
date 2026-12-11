@@ -67,7 +67,7 @@ import { useChatSend } from "./screen/useChatSend";
 import { useConversationActions } from "./screen/useConversationActions";
 import { useFollowEnd } from "./screen/useFollowEnd";
 import { useKeepPlace } from "./screen/useKeepPlace";
-import { HEADER_NAME_DROP } from "./screen/who-logic";
+import { nameDropOf } from "./screen/who-logic";
 import { HereReturns, type WorkLine } from "./screen/work-line";
 import { createSelecting } from "./selecting";
 import { ThreadLanding, useMarkThreadOpen } from "./thread-open";
@@ -633,7 +633,8 @@ function Chat({
   // header there to measure: read without `useHeaderHeight`, which throws where there is none).
   const barHeight = useContext(HeaderHeightContext) ?? 0;
   // On iOS's own bar a DM's and a channel's name hangs under the bar (`NamePill`): the conversation starts below it.
-  const nameDrop = Platform.OS === "ios" && !pane && !isThread && (dm || channel) ? HEADER_NAME_DROP : 0;
+  const nameDrop =
+    Platform.OS === "ios" && !pane && !isThread && (dm || channel) ? nameDropOf(insets.top, barHeight) : 0;
   const headerHeight = peeking ? 0 : barHeight + nameDrop;
   // iOS: the soft edge under the header (`EdgeBlur`), down to `TOP_EDGE_REACH` under it; its wash stays strong behind
   // the status bar, so a message passing there never reads between the clock and the indicators.
