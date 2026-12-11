@@ -3505,10 +3505,10 @@ html:not([data-pointer]) .artifact-table__sort:focus-visible {
   flex-direction: column;
   gap: var(--space-2);
 }
-/* The list scrolls under its search past a few rows, as tall as the roles' checklist: at 200px a dialog with room to
-   spare cut its third role in half. */
+/* The list scrolls under its search past a few rows: a quarter of the window, up to 320px, so in a dialog of an 800px
+   window the choices under it still show, and on a taller one more of it does. */
 .people-picker__results {
-  max-height: 320px;
+  max-height: min(320px, 25dvh);
   overflow-y: auto;
   border-bottom: 1px solid var(--line);
 }

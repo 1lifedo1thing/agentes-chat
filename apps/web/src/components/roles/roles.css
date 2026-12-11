@@ -639,7 +639,9 @@ html:not([data-pointer]) .roles-head__name:focus-visible {
   font-weight: 650;
   color: var(--ink);
 }
+/* "1 more" stays whole: wrapped between its number and its word it read as two loose pieces. */
 .roles-names__more {
+  white-space: nowrap;
   border-radius: var(--radius-xs);
   text-decoration: underline dotted;
   text-underline-offset: 3px;
