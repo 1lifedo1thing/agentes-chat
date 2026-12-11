@@ -72,7 +72,7 @@
 }
 @media (max-width: 560px) {
   .wiz__art {
-    height: 212px;
+    height: 240px;
   }
   .wiz__body {
     padding: 18px var(--dialog-pad) 4px;
@@ -83,6 +83,19 @@
   }
   .wiz__foot {
     padding: 16px var(--dialog-pad) 20px;
+  }
+}
+
+/* A phone: the tour is a card of its own on its sky, centred as on a computer, never a sheet under an empty sky. */
+@media (max-width: 640px) {
+  .ac-dialog.wiz {
+    inset: 0;
+    width: auto;
+    height: fit-content;
+    max-height: calc(100dvh - 2 * var(--space-4));
+    margin: auto var(--space-4);
+    border-radius: var(--radius-section);
+    padding-bottom: 0;
   }
 }
 

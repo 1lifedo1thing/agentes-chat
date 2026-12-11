@@ -25247,9 +25247,9 @@ export const ptBR = {
       wiki: {
         title: "A wiki é a documentação da {{org}}",
         titlePersonal: "A wiki guarda o que importa",
-        text: "A documentação compartilhada da empresa: processos, preços, o jeito de falar com cliente. Os agentes leem antes de responder e escrevem quando aprendem algo novo.",
+        text: "Os agentes leem antes de responder e anotam o que aprendem.",
         textPersonal:
-          "As suas anotações num lugar só: contas, documentos, o jeito como você gosta das coisas. Os seus agentes leem antes de responder e escrevem quando aprendem algo novo.",
+          "As suas anotações num lugar só. Os seus agentes leem antes de responder e anotam o que aprendem.",
         pages: { left: "Preços", right: "O que a {{org}} faz", front: "Atendimento ao cliente" },
         pagesPersonal: { left: "Documentos", right: "Sobre mim", front: "Contas da casa" },
       },
@@ -25288,10 +25288,8 @@ export const ptBR = {
         word: "BETA",
         left_one: "Falta só uma coisa.",
         left_other: "Faltam {{count}} coisas.",
-        later:
-          "Se deixar para depois, esta lista continua na sua conversa com o {{name}}, para você terminar quando quiser.",
-        later_female:
-          "Se deixar para depois, esta lista continua na sua conversa com a {{name}}, para você terminar quando quiser.",
+        later: "Esta lista continua na sua conversa com o {{name}}.",
+        later_female: "Esta lista continua na sua conversa com a {{name}}.",
         none: "Está tudo no lugar. Agora é só conversar com o time.",
         nonePersonal: "Está tudo no lugar. Agora é só conversar com os seus agentes.",
         noAi: "O {{name}} ainda não tem uma IA para pensar. Conecte uma para a primeira entrega começar.",

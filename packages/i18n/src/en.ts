@@ -25697,9 +25697,8 @@ export const en = {
       wiki: {
         title: "The wiki is {{org}}'s documentation",
         titlePersonal: "The wiki keeps what matters",
-        text: "The company's shared documentation: processes, prices, how to talk to customers. The agents read it before they answer and write to it when they learn something new.",
-        textPersonal:
-          "Your notes in one place: bills, documents, how you like things done. Your agents read them before they answer and write when they learn something new.",
+        text: "The agents read it before they answer, and add what they learn.",
+        textPersonal: "Your notes in one place. Your agents read them before they answer, and add what they learn.",
         /** The picture's pages: one being written in front, two behind it. Sample titles. */
         pages: { left: "Prices", right: "What {{org}} does", front: "Customer service" },
         pagesPersonal: { left: "Documents", right: "About me", front: "Household bills" },
@@ -25746,8 +25745,7 @@ export const en = {
         left_one: "Just one thing left.",
         left_other: "{{count}} things left.",
         /** The same list stays on the right hand's card, in the person's conversation with it. `{{name}}`: its name. */
-        later:
-          "If you leave it for later, this list stays in your conversation with {{name}}, for you to finish whenever you like.",
+        later: "This list stays in your conversation with {{name}}.",
         none: "Everything is in place. Now just talk to the team.",
         nonePersonal: "Everything is in place. Now just talk to your agents.",
         /** Someone who doesn't own the workspace, their own first agent with no AI yet. `{{name}}`: the agent's name. */

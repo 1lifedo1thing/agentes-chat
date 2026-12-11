@@ -564,17 +564,24 @@
   .wiz-pc__screen {
     height: 150px;
   }
+  /* A narrow screen's table: each task and how it stands, whole. */
+  .wiz-win__rows li {
+    grid-template-columns: minmax(0, 1fr) 58px;
+  }
+  .wiz-win__rows li > span:nth-child(2) {
+    display: none;
+  }
+  /* No room beside the screen for its line: the face alone, clear of the edge with what it wears. */
   .wiz-pc__who {
-    right: 14px;
-    bottom: 10px;
+    right: var(--space-6);
+    bottom: var(--space-3);
   }
   .wiz-pc__who > .ac-avatar {
     width: 48px;
     height: 48px;
   }
   .wiz-say.wiz-pc__say {
-    right: 0;
-    width: 160px;
+    display: none;
   }
   .wiz-chan {
     grid-template-columns: minmax(0, 1fr);
@@ -583,14 +590,21 @@
   .wiz-chan__list {
     display: none;
   }
+  /* The pages behind keep their edges in the picture and no title the front page would cut. */
   .wiz-sheet {
-    top: 24px;
+    top: var(--space-6);
+    left: calc(50% - 100px);
+    width: 200px;
+    height: 164px;
   }
   .wiz-sheet--left {
-    --x: -96px;
+    --x: -68px;
   }
   .wiz-sheet--right {
-    --x: 96px;
+    --x: 68px;
+  }
+  .wiz-sheet--back b {
+    visibility: hidden;
   }
   .wiz-note {
     --k: 0.42;
@@ -605,8 +619,22 @@
   .wiz-note[data-n="c"] {
     display: none;
   }
-  .wiz-card__acts > .ac-btn:first-child {
-    display: none;
+  /* Both answers stay: under the question, at the card's end. */
+  .wiz-clock {
+    top: var(--space-3);
+    height: 40px;
+  }
+  .wiz-card--routine {
+    top: 64px;
+  }
+  .wiz-card--ask {
+    top: 128px;
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+  .wiz-card--ask .wiz-card__acts {
+    flex-basis: 100%;
+    justify-content: flex-end;
   }
   .wiz-beta {
     font-size: 58px;
