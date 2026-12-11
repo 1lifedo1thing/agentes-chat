@@ -787,7 +787,7 @@
       "lead": "Crea l'account del proprietario. Inviterai il tuo team dopo.",
       "create": "Crea l'account del proprietario",
       "noLink": "Apri il link del proprietario di questo server",
-      "noLinkLead": "Questa pagina richiede il link del proprietario di questo server (finisce con #claim=…).",
+      "noLinkLead": "È stato mostrato durante la configurazione di questo server.",
       "wrongLink": "Questo link non è di questo server.",
       "wrongLinkLead": "Apri il link del proprietario più recente creato per questo server.",
       "taken": "Questo server ha già il suo proprietario.",
@@ -2224,7 +2224,8 @@
       "installOn": "Installa su {{system}}",
       "system": "Sistema",
       "whyTitle": "Perché il mio computer chiede di confermare?",
-      "whyText": "agentes.chat è in beta: la versione per Mac non è ancora autenticata da Apple, e il programma di installazione per Windows non ha ancora un certificato Microsoft. Senza di essi, il computer chiede una volta prima di aprire un'app scaricata da internet. Dopo, si apre subito e si aggiorna da sola. Prima della fine della beta, questo passaggio sparirà.",
+      "whyMac": "La versione per Mac non è ancora autenticata da Apple, quindi macOS chiede una volta prima di aprirla. Dopo, si apre subito e si aggiorna da sola.",
+      "whyWindows": "Il programma di installazione per Windows non ha ancora un certificato Microsoft, quindi Windows chiede una volta prima di avviarlo. Dopo, l'app si apre subito e si aggiorna da sola.",
       "openSource": "Codice aperto",
       "onlyHere": "Pubblicata solo qui e nelle release del progetto",
       "signedUpdates": "Aggiornamenti firmati"
@@ -2803,7 +2804,8 @@
       "closes": "Funziona fino a {{when}}",
       "opening": "Apertura della pagina",
       "gone": {
-        "title": "Questo link è scaduto"
+        "title": "Questo link è scaduto",
+        "lead": "Chiedi un nuovo link nella chat."
       },
       "done": {
         "title": "È già stato fatto qui"
@@ -2821,7 +2823,7 @@
         "all": "Tutte le attività"
       },
       "plan": {
-        "lead": "Scegli un piano per {{org}}. Paghi sulla nostra pagina di fatturazione e torni qui.",
+        "lead": "Paghi sulla nostra pagina di fatturazione, poi torni qui.",
         "choose": "Scegli un piano",
         "paid": {
           "title": "Pagamento ricevuto",
@@ -2859,7 +2861,9 @@
       },
       "connectAi": {
         "lead": "Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "forAgents": "{{agents}} ci penserà. Accedi con il tuo piano IA o aggiungi una chiave API."
+        "forAgents_one": "{{agents}} ci penserà.",
+        "forAgents_many": "{{agents}} ci penseranno.",
+        "forAgents_other": "{{agents}} ci penseranno."
       },
       "connect": {
         "lead": {
@@ -2943,7 +2947,7 @@
       "done": "{{surface}} scollegato",
       "doneLead": "{{display}} non può più raggiungere il tuo account.",
       "ended": "Già scollegato",
-      "endedLead": "{{display}} su {{surface}} era già stato scollegato. Non c'è altro da fare.",
+      "endedLead": "{{display}} su {{surface}} non può più raggiungere il tuo account.",
       "gone": "Questo link per annullare non funziona più",
       "sender": "Quel mittente"
     },
@@ -15454,12 +15458,12 @@
     },
     "undo": {
       "title": "Scollegare l’account GitHub?",
-      "lead": "Un account GitHub è appena stato collegato al tuo account. Se non sei stato tu, scollegalo qui. Vengono chiuse anche tutte le sessioni del tuo account.",
+      "lead": "Un account GitHub è appena stato collegato al tuo. Se non sei stato tu, scollegalo. Vengono chiuse anche tutte le sessioni.",
       "button": "Scollega",
       "done": "@{{login}} scollegato",
-      "doneLead": "I suoi commenti su GitHub non svegliano più gli agenti a tuo nome. Tutte le sessioni del tuo account sono state chiuse, nel caso qualcun altro ne avesse una. Accedi di nuovo.",
+      "doneLead": "Non può più agire a tuo nome su GitHub. Tutte le sessioni sono state chiuse.",
       "ended": "Già scollegato",
-      "endedLead": "@{{login}} era già stato scollegato. Tutte le sessioni del tuo account sono state chiuse, nel caso qualcun altro ne avesse una. Accedi di nuovo.",
+      "endedLead": "@{{login}} non può agire a tuo nome su GitHub. Tutte le sessioni sono state chiuse.",
       "gone": "Questo link non funziona più",
       "goneLead": "È già stato usato o è scaduto. Scollega GitHub dai metodi di accesso del tuo account."
     },
@@ -19809,25 +19813,25 @@
     "near": "Vicino a {{place}}",
     "org": "Spazio di lavoro",
     "orgHelp": "I suoi agenti potranno usare questo computer, appena qualcuno lo sceglie.",
-    "noOrgs": "Non puoi collegare computer in nessuno spazio di lavoro. Chiedi a un admin.",
+    "noOrgsTitle": "Non puoi collegare computer",
+    "noOrgsAsk": "Chiedi a un admin dello spazio di lavoro di collegarlo, o di permetterti di farlo.",
     "confirm": "Collega",
     "deny": "Non sono stato io",
     "loading": "Ricerca del computer…",
     "expiredTitle": "Codice scaduto",
     "expired": "Questo codice è scaduto. Ricomincia dal computer.",
-    "missing": "Manca il codice. Apri il link mostrato sul computer.",
+    "missingTitle": "Manca il codice",
+    "missingText": "Apri il link mostrato sul computer.",
     "doneTitle": "Computer collegato",
-    "done": "Fatto. Puoi tornare al computer.",
-    "doneText": "{{name}} è entrato in {{org}}. Nessun agente lo usa ancora: sceglilo nella pagina di un agente.",
+    "doneLine": "{{name}} è entrato in {{org}}. Per usarlo, sceglilo nella pagina di un agente.",
     "openComputer": "Vedi il computer",
     "reconnectTitle": "Ricollegare {{name}}?",
-    "reconnectLead": "Gli agenti che usavano questo computer lo useranno di nuovo.",
-    "reconnectIn": "In {{org}}, con lo stesso nome e gli stessi permessi.",
+    "reconnectLead": "Torna in {{org}} con lo stesso nome e gli stessi permessi, e i suoi agenti lo usano di nuovo.",
     "reconnectConfirm": "Ricollega",
     "reconnectDoneTitle": "Computer ricollegato",
     "reconnectDoneText": "{{name}} è di nuovo in {{org}}.",
     "deniedTitle": "Non collegato",
-    "denied": "Il computer non è stato collegato. Se non l'hai aperto tu, nessuno ha avuto accesso.",
+    "denied": "Se non l'hai aperto tu, nessuno ha avuto accesso.",
     "home": "Vai ad agentes"
   },
   "integrations": {

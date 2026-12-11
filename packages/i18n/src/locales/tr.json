@@ -770,7 +770,7 @@
       "lead": "Sahip hesabını oluşturun. Ekibinizi sonra davet edersiniz.",
       "create": "Sahip hesabını oluştur",
       "noLink": "Bu sunucunun sahip bağlantısını açın",
-      "noLinkLead": "Bu sayfa için bu sunucunun sahip bağlantısı gerekiyor (#claim=… ile biter).",
+      "noLinkLead": "Bu sunucu kurulurken gösterilmişti.",
       "wrongLink": "Bu bağlantı bu sunucuya ait değil.",
       "wrongLinkLead": "Bu sunucu için oluşturulan en yeni sahip bağlantısını açın.",
       "taken": "Bu sunucunun zaten bir sahibi var.",
@@ -2147,7 +2147,8 @@
       "installOn": "{{system}} için kur",
       "system": "Sistem",
       "whyTitle": "Bilgisayarım neden onay istiyor?",
-      "whyText": "agentes.chat beta aşamasında: Mac sürümü henüz Apple tarafından onaylanmadı (notarize edilmedi) ve Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor. Bunlar olmadan bilgisayarınız, internetten indirilen bir uygulamayı açmadan önce bir kez sorar. Sonrasında doğrudan açılır ve kendini günceller. Beta bitmeden bu adım kalkacak.",
+      "whyMac": "Mac sürümü henüz Apple tarafından onaylanmadı (notarize edilmedi), bu yüzden macOS açmadan önce bir kez sorar. Sonrasında doğrudan açılır ve kendini günceller.",
+      "whyWindows": "Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor, bu yüzden Windows çalıştırmadan önce bir kez sorar. Sonrasında uygulama doğrudan açılır ve kendini günceller.",
       "openSource": "Açık kaynak",
       "onlyHere": "Yalnızca burada ve projenin sürümlerinde yayımlanır",
       "signedUpdates": "İmzalı güncellemeler"
@@ -2710,7 +2711,8 @@
       "closes": "{{when}} saatine kadar çalışır",
       "opening": "Sayfa açılıyor",
       "gone": {
-        "title": "Bu bağlantının süresi doldu"
+        "title": "Bu bağlantının süresi doldu",
+        "lead": "Sohbette yeni bir bağlantı isteyin."
       },
       "done": {
         "title": "Bu zaten burada yapıldı"
@@ -2728,7 +2730,7 @@
         "all": "Tüm görevler"
       },
       "plan": {
-        "lead": "{{org}} için bir plan seçin. Ödemeyi faturalama sayfamızda yapıp buraya dönersiniz.",
+        "lead": "Ödemeyi faturalama sayfamızda yapıp buraya dönersiniz.",
         "choose": "Plan seç",
         "paid": {
           "title": "Ödeme alındı",
@@ -2766,7 +2768,8 @@
       },
       "connectAi": {
         "lead": "Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle.",
-        "forAgents": "{{agents}} bununla düşünecek. Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle."
+        "forAgents_one": "{{agents}} bununla düşünecek.",
+        "forAgents_other": "{{agents}} bununla düşünecek."
       },
       "connect": {
         "lead": {
@@ -2850,7 +2853,7 @@
       "done": "{{surface}} bağlantısı kaldırıldı",
       "doneLead": "{{display}} artık hesabınıza ulaşamaz.",
       "ended": "Bağlantı zaten kaldırılmış",
-      "endedLead": "{{surface}} üzerindeki {{display}} bağlantısı daha önce kaldırılmış. Yapılacak başka bir şey yok.",
+      "endedLead": "{{surface}} üzerindeki {{display}} artık hesabınıza ulaşamaz.",
       "gone": "Bu geri alma bağlantısı artık çalışmıyor",
       "sender": "O gönderen"
     },
@@ -14806,12 +14809,12 @@
     },
     "undo": {
       "title": "GitHub hesabının bağlantısı kaldırılsın mı?",
-      "lead": "Az önce hesabınıza bir GitHub hesabı bağlandı. Siz değilseniz bağlantıyı buradan kaldırın. Hesabınızın tüm oturumları da kapatılır.",
+      "lead": "Az önce hesabınıza bir GitHub hesabı bağlandı. Siz değilseniz bağlantıyı kaldırın. Tüm oturumlar da kapatılır.",
       "button": "Bağlantıyı kaldır",
       "done": "@{{login}} bağlantısı kaldırıldı",
-      "doneLead": "Bu hesabın GitHub'daki yorumları artık sizin adınıza ajanları uyandırmıyor. Başka biri oturum açmış olabilir diye hesabınızın tüm oturumları kapatıldı. Yeniden giriş yapın.",
+      "doneLead": "Artık GitHub'da sizin adınıza hareket edemez. Tüm oturumlar kapatıldı.",
       "ended": "Bağlantı zaten kaldırılmış",
-      "endedLead": "@{{login}} bağlantısı daha önce kaldırılmıştı. Başka biri oturum açmış olabilir diye hesabınızın tüm oturumları kapatıldı. Yeniden giriş yapın.",
+      "endedLead": "@{{login}} GitHub'da sizin adınıza hareket edemez. Tüm oturumlar kapatıldı.",
       "gone": "Bu bağlantı artık çalışmıyor",
       "goneLead": "Zaten kullanılmış ya da süresi dolmuş. GitHub bağlantısını hesabınızın giriş yöntemlerinden kaldırın."
     },
@@ -19093,25 +19096,25 @@
     "near": "Konum: {{place}} yakınları",
     "org": "Çalışma alanı",
     "orgHelp": "Biri seçtiğinde, ajanları bu bilgisayarı kullanabilecek.",
-    "noOrgs": "Hiçbir çalışma alanında bilgisayar bağlayamıyorsunuz. Bir yöneticiye sorun.",
+    "noOrgsTitle": "Bilgisayar bağlayamazsınız",
+    "noOrgsAsk": "Bir çalışma alanı yöneticisinden bilgisayarı bağlamasını ya da size izin vermesini isteyin.",
     "confirm": "Bağla",
     "deny": "Ben değildim",
     "loading": "Bilgisayar aranıyor…",
     "expiredTitle": "Kodun süresi doldu",
     "expired": "Bu kodun süresi doldu. Bilgisayarda yeniden başlayın.",
-    "missing": "Kod eksik. Bilgisayarda gösterilen bağlantıyı açın.",
+    "missingTitle": "Kod eksik",
+    "missingText": "Bilgisayarda gösterilen bağlantıyı açın.",
     "doneTitle": "Bilgisayar bağlandı",
-    "done": "Tamam. Bilgisayara geri dönebilirsiniz.",
-    "doneText": "{{name}}, {{org}} çalışma alanına katıldı. Henüz hiçbir ajan kullanmıyor: bir ajanın sayfasından seçin.",
+    "doneLine": "{{name}}, {{org}} çalışma alanına katıldı. Kullanmak için bir ajanın sayfasından seçin.",
     "openComputer": "Bilgisayarı gör",
     "reconnectTitle": "{{name}} yeniden bağlansın mı?",
-    "reconnectLead": "Bu bilgisayarı kullanan ajanlar onu yeniden kullanacak.",
-    "reconnectIn": "{{org}} içinde, aynı ad ve izinlerle.",
+    "reconnectLead": "Aynı ad ve izinlerle {{org}} içine geri döner ve ajanları onu yeniden kullanır.",
     "reconnectConfirm": "Yeniden bağla",
     "reconnectDoneTitle": "Bilgisayar yeniden bağlandı",
     "reconnectDoneText": "{{name}}, {{org}} çalışma alanına geri döndü.",
     "deniedTitle": "Bağlanmadı",
-    "denied": "Bilgisayar bağlanmadı. Onu açan siz değilseniz kimse erişim almadı.",
+    "denied": "Onu açan siz değilseniz kimse erişim almadı.",
     "home": "agentes'e git"
   },
   "integrations": {

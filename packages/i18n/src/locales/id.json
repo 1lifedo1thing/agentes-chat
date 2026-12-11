@@ -753,7 +753,7 @@
       "lead": "Buat akun pemiliknya. Kamu bisa mengundang timmu setelahnya.",
       "create": "Buat akun pemilik",
       "noLink": "Buka tautan pemilik server ini",
-      "noLinkLead": "Halaman ini butuh tautan pemilik server ini (berakhiran #claim=…).",
+      "noLinkLead": "Tautan itu ditampilkan saat server ini disiapkan.",
       "wrongLink": "Tautan ini bukan milik server ini.",
       "wrongLinkLead": "Buka tautan pemilik terbaru yang dibuat untuk server ini.",
       "taken": "Server ini sudah punya pemilik.",
@@ -2072,7 +2072,8 @@
       "installOn": "Pasang di {{system}}",
       "system": "Sistem",
       "whyTitle": "Kenapa komputerku meminta konfirmasi?",
-      "whyText": "agentes.chat masih beta: versi Mac belum dinotarisasi oleh Apple, dan penginstal Windows belum membawa sertifikat Microsoft. Tanpa keduanya, komputermu bertanya sekali sebelum membuka aplikasi yang diunduh dari internet. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri. Sebelum beta berakhir, langkah ini akan hilang.",
+      "whyMac": "Versi Mac belum dinotarisasi oleh Apple, jadi macOS bertanya sekali sebelum membukanya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
+      "whyWindows": "Penginstal Windows belum membawa sertifikat Microsoft, jadi Windows bertanya sekali sebelum menjalankannya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
       "openSource": "Sumber terbuka",
       "onlyHere": "Hanya diterbitkan di sini dan di rilis proyek",
       "signedUpdates": "Pembaruan bertanda tangan"
@@ -2619,7 +2620,8 @@
       "closes": "Berlaku sampai {{when}}",
       "opening": "Membuka halaman",
       "gone": {
-        "title": "Tautan ini sudah kedaluwarsa"
+        "title": "Tautan ini sudah kedaluwarsa",
+        "lead": "Minta tautan baru di chat."
       },
       "done": {
         "title": "Ini sudah selesai di sini"
@@ -2637,7 +2639,7 @@
         "all": "Semua tugas"
       },
       "plan": {
-        "lead": "Pilih paket untuk {{org}}. Kamu bayar di halaman tagihan kami lalu kembali ke sini.",
+        "lead": "Kamu bayar di halaman tagihan kami, lalu kembali ke sini.",
         "choose": "Pilih paket",
         "paid": {
           "title": "Pembayaran diterima",
@@ -2675,7 +2677,7 @@
       },
       "connectAi": {
         "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API.",
-        "forAgents": "{{agents}} akan berpikir dengannya. Masuk dengan paket AI-mu, atau tambahkan kunci API."
+        "forAgents_other": "{{agents}} akan berpikir dengannya."
       },
       "connect": {
         "lead": {
@@ -2759,7 +2761,7 @@
       "done": "Tautan {{surface}} dilepas",
       "doneLead": "{{display}} tidak bisa lagi menjangkau akunmu.",
       "ended": "Tautan sudah dilepas",
-      "endedLead": "{{display}} di {{surface}} sudah dilepas sebelumnya. Tidak ada lagi yang perlu dilakukan.",
+      "endedLead": "{{display}} di {{surface}} tidak bisa lagi menjangkau akunmu.",
       "gone": "Tautan pembatalan ini sudah tidak berfungsi",
       "sender": "Pengirim itu"
     },
@@ -14334,12 +14336,12 @@
     },
     "undo": {
       "title": "Lepas tautan akun GitHub?",
-      "lead": "Sebuah akun GitHub baru saja ditautkan ke akunmu. Kalau bukan kamu, lepas tautannya di sini. Semua sesi akunmu juga dikeluarkan.",
+      "lead": "Sebuah akun GitHub baru saja ditautkan ke akunmu. Kalau bukan kamu, lepas tautannya. Semua sesi juga dikeluarkan.",
       "button": "Lepas tautan",
       "done": "Tautan @{{login}} dilepas",
-      "doneLead": "Komentarnya di GitHub tidak lagi membangunkan agen atas namamu. Semua sesi akunmu sudah dikeluarkan, kalau-kalau ada orang lain yang punya sesi. Masuk lagi.",
+      "doneLead": "Akun itu tidak bisa lagi bertindak atas namamu di GitHub. Semua sesi sudah dikeluarkan.",
       "ended": "Tautan sudah dilepas",
-      "endedLead": "Tautan @{{login}} sudah dilepas sebelumnya. Semua sesi akunmu sudah dikeluarkan, kalau-kalau ada orang lain yang punya sesi. Masuk lagi.",
+      "endedLead": "@{{login}} tidak bisa bertindak atas namamu di GitHub. Semua sesi sudah dikeluarkan.",
       "gone": "Tautan ini sudah tidak berlaku",
       "goneLead": "Tautan ini sudah dipakai atau kedaluwarsa. Lepas tautan GitHub dari cara masuk di akunmu."
     },
@@ -18555,25 +18557,25 @@
     "near": "Dekat {{place}}",
     "org": "Ruang kerja",
     "orgHelp": "Agen-agennya bisa memakai komputer ini setelah seseorang memilihnya.",
-    "noOrgs": "Kamu tidak bisa menghubungkan komputer di ruang kerja mana pun. Minta bantuan Admin.",
+    "noOrgsTitle": "Kamu tidak bisa menghubungkan komputer",
+    "noOrgsAsk": "Minta Admin ruang kerja untuk menghubungkannya, atau untuk mengizinkanmu.",
     "confirm": "Hubungkan",
     "deny": "Bukan saya",
     "loading": "Mencari komputer…",
     "expiredTitle": "Kode kedaluwarsa",
     "expired": "Kode ini sudah kedaluwarsa. Mulai lagi dari komputer.",
-    "missing": "Kodenya tidak ada. Buka tautan yang tampil di komputer.",
+    "missingTitle": "Kodenya tidak ada",
+    "missingText": "Buka tautan yang tampil di komputer.",
     "doneTitle": "Komputer terhubung",
-    "done": "Selesai. Kamu bisa kembali ke komputer.",
-    "doneText": "{{name}} bergabung ke {{org}}. Belum ada agen yang memakainya: pilih di halaman agen.",
+    "doneLine": "{{name}} bergabung ke {{org}}. Untuk memakainya, pilih di halaman agen.",
     "openComputer": "Lihat komputer",
     "reconnectTitle": "Hubungkan ulang {{name}}?",
-    "reconnectLead": "Agen yang dulu memakai komputer ini akan memakainya lagi.",
-    "reconnectIn": "Di {{org}}, dengan nama dan izin yang sama.",
+    "reconnectLead": "Komputer ini kembali ke {{org}} dengan nama dan izin yang sama, dan agennya memakainya lagi.",
     "reconnectConfirm": "Hubungkan ulang",
     "reconnectDoneTitle": "Komputer terhubung kembali",
     "reconnectDoneText": "{{name}} kembali ke {{org}}.",
     "deniedTitle": "Tidak terhubung",
-    "denied": "Komputer tidak dihubungkan. Kalau bukan kamu yang membukanya, tidak ada yang mendapat akses.",
+    "denied": "Kalau bukan kamu yang membukanya, tidak ada yang mendapat akses.",
     "home": "Ke agentes"
   },
   "integrations": {

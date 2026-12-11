@@ -787,7 +787,7 @@
       "lead": "Crea su cuenta de propietario. Después invitas a tu equipo.",
       "create": "Crear la cuenta de propietario",
       "noLink": "Abre el enlace de propietario de este servidor",
-      "noLinkLead": "Esta página necesita el enlace de propietario de este servidor (termina en #claim=…).",
+      "noLinkLead": "Se mostró al configurar este servidor.",
       "wrongLink": "Este enlace no es de este servidor.",
       "wrongLinkLead": "Abre el enlace de propietario más reciente creado para este servidor.",
       "taken": "Este servidor ya tiene propietario.",
@@ -2224,7 +2224,8 @@
       "installOn": "Instalar en {{system}}",
       "system": "Sistema",
       "whyTitle": "¿Por qué mi computadora pide confirmación?",
-      "whyText": "agentes.chat está en beta: la versión para Mac todavía no está notarizada por Apple, y el instalador de Windows todavía no lleva un certificado de Microsoft. Sin ellos, tu computadora pregunta una vez antes de abrir una app descargada de internet. Después, se abre directamente y se actualiza sola. Antes de que termine la beta, este paso desaparece.",
+      "whyMac": "La versión para Mac todavía no está notarizada por Apple, así que macOS pregunta una vez antes de abrirla. Después, se abre directamente y se actualiza sola.",
+      "whyWindows": "El instalador de Windows todavía no lleva un certificado de Microsoft, así que Windows pregunta una vez antes de ejecutarlo. Después, la app se abre directamente y se actualiza sola.",
       "openSource": "Código abierto",
       "onlyHere": "Publicada solo aquí y en los lanzamientos del proyecto",
       "signedUpdates": "Actualizaciones firmadas"
@@ -2803,7 +2804,8 @@
       "closes": "Funciona hasta {{when}}",
       "opening": "Abriendo la página",
       "gone": {
-        "title": "Este enlace caducó"
+        "title": "Este enlace caducó",
+        "lead": "Pide un enlace nuevo en el chat."
       },
       "done": {
         "title": "Esto ya se hizo aquí"
@@ -2821,7 +2823,7 @@
         "all": "Todas las tareas"
       },
       "plan": {
-        "lead": "Elige un plan para {{org}}. Pagas en nuestra página de facturación y vuelves aquí.",
+        "lead": "Pagas en nuestra página de facturación y vuelves aquí.",
         "choose": "Elegir un plan",
         "paid": {
           "title": "Pago recibido",
@@ -2859,7 +2861,9 @@
       },
       "connectAi": {
         "lead": "Inicia sesión con tu plan de IA o añade una clave de API.",
-        "forAgents": "{{agents}} pensará con ella. Inicia sesión con tu plan de IA o añade una clave de API."
+        "forAgents_one": "{{agents}} pensará con ella.",
+        "forAgents_many": "{{agents}} pensarán con ella.",
+        "forAgents_other": "{{agents}} pensarán con ella."
       },
       "connect": {
         "lead": {
@@ -2943,7 +2947,7 @@
       "done": "{{surface}} desvinculado",
       "doneLead": "{{display}} ya no puede llegar a tu cuenta.",
       "ended": "Ya estaba desvinculado",
-      "endedLead": "{{display}} en {{surface}} ya estaba desvinculado. No hay nada más que hacer.",
+      "endedLead": "{{display}} en {{surface}} ya no puede llegar a tu cuenta.",
       "gone": "Este enlace para deshacer ya no funciona",
       "sender": "Ese remitente"
     },
@@ -15350,12 +15354,12 @@
     },
     "undo": {
       "title": "¿Desvincular la cuenta de GitHub?",
-      "lead": "Se acaba de vincular una cuenta de GitHub a tu cuenta. Si no fuiste tú, desvincúlala aquí. También se cierran todas las sesiones de tu cuenta.",
+      "lead": "Se acaba de vincular una cuenta de GitHub a la tuya. Si no fuiste tú, desvincúlala. También se cierran todas las sesiones.",
       "button": "Desvincular",
       "done": "@{{login}} desvinculada",
-      "doneLead": "Sus comentarios en GitHub ya no despiertan agentes en tu nombre. Se cerraron todas las sesiones de tu cuenta, por si otra persona tenía una. Vuelve a entrar.",
+      "doneLead": "Ya no puede actuar en tu nombre en GitHub. Se cerraron todas las sesiones.",
       "ended": "Ya estaba desvinculada",
-      "endedLead": "@{{login}} ya se había desvinculado. Se cerraron todas las sesiones de tu cuenta, por si otra persona tenía una. Vuelve a entrar.",
+      "endedLead": "@{{login}} no puede actuar en tu nombre en GitHub. Se cerraron todas las sesiones.",
       "gone": "Este enlace ya no funciona",
       "goneLead": "Ya se usó o caducó. Desvincula GitHub desde las formas de entrar de tu cuenta."
     },
@@ -19709,25 +19713,25 @@
     "near": "Cerca de {{place}}",
     "org": "Espacio de trabajo",
     "orgHelp": "Sus agentes podrán usar esta computadora cuando alguien la elija.",
-    "noOrgs": "No puedes conectar computadoras en ningún espacio de trabajo. Pídeselo a un admin.",
+    "noOrgsTitle": "No puedes conectar computadoras",
+    "noOrgsAsk": "Pide a un admin del espacio de trabajo que la conecte o que te deje hacerlo.",
     "confirm": "Conectar",
     "deny": "No fui yo",
     "loading": "Buscando la computadora…",
     "expiredTitle": "El código venció",
     "expired": "Este código venció. Empieza de nuevo en la computadora.",
-    "missing": "Falta el código. Abre el enlace que aparece en la computadora.",
+    "missingTitle": "Falta el código",
+    "missingText": "Abre el enlace que aparece en la computadora.",
     "doneTitle": "Computadora conectada",
-    "done": "Listo. Puedes volver a la computadora.",
-    "doneText": "{{name}} se unió a {{org}}. Ningún agente la usa todavía: elígela en la página de un agente.",
+    "doneLine": "{{name}} se unió a {{org}}. Para usarla, elígela en la página de un agente.",
     "openComputer": "Ver la computadora",
     "reconnectTitle": "¿Volver a conectar {{name}}?",
-    "reconnectLead": "Los agentes que usaban esta computadora la volverán a usar.",
-    "reconnectIn": "En {{org}}, con el mismo nombre y los mismos permisos.",
+    "reconnectLead": "Vuelve a {{org}} con el mismo nombre y los mismos permisos, y sus agentes la vuelven a usar.",
     "reconnectConfirm": "Volver a conectar",
     "reconnectDoneTitle": "Computadora conectada de nuevo",
     "reconnectDoneText": "{{name}} volvió a {{org}}.",
     "deniedTitle": "No se conectó",
-    "denied": "La computadora no se conectó. Si no fuiste tú quien la abrió, nadie obtuvo acceso.",
+    "denied": "Si no fuiste tú quien la abrió, nadie obtuvo acceso.",
     "home": "Ir a agentes"
   },
   "integrations": {
