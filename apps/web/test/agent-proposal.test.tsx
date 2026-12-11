@@ -350,8 +350,9 @@ describe("one request, one card: what it gets, created in one click", () => {
     );
     await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });
     await settle(6);
-    const [card] = cardOf("@nina");
+    const [card] = cardOf("Nina");
     if (!card) throw new Error("no card");
+    await openLines(card);
     expect(lines(card).slice(-2)).toEqual(["Quem conversa: Walter, João", "Aprovações: Sempre"]);
   });
 
