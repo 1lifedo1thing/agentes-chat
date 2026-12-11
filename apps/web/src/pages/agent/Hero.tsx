@@ -161,9 +161,7 @@ export function AgentHero({
           </span>
           <div className="agp-ident">
             <h1 className="agp-name">{name}</h1>
-            <span className="agp-handle" title={handleLine}>
-              {handleLine}
-            </span>
+            <span className="agp-handle">{handleLine}</span>
             <NoAiChip agentId={agent.id} />
             <UsageQueueChip agentId={agent.id} />
           </div>

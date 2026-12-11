@@ -9998,16 +9998,12 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
-/* One line: a long role ends in "…" here, whole in its title and in Settings. */
+/* A long role wraps, never cut: with the face above the name on a phone it takes the page's width. */
 .agp-handle {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 /* The right hand's name story, its own line under the handle. */
 .agp-story {

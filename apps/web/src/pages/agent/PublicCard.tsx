@@ -85,19 +85,16 @@ export function AgentPublicCard({
             </span>
             <div className="agp-ident">
               <h1 className="agp-name">{agent.name}</h1>
-              <span className="agp-handle" title={agent.role ? `@${agent.handle} · ${agent.role}` : undefined}>
+              <span className="agp-handle">
                 @{agent.handle}
                 {agent.role && ` · ${agent.role}`}
-                {facts && (
-                  <>
-                    {" · "}
-                    <span className="agp-private ac-iconline">
-                      <Icon name="lock" size={14} />
-                      {t("agentPage.facts.private")}
-                    </span>
-                  </>
-                )}
               </span>
+              {facts && (
+                <span className="agp-handle agp-private ac-iconline">
+                  <Icon name="lock" size={14} />
+                  {t("agentPage.facts.private")}
+                </span>
+              )}
               {tellsNameStory(agent) && (
                 <span className="small muted agp-story">{t("rightHand.profile.nameStory")}</span>
               )}
