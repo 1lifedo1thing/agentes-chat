@@ -13731,6 +13731,14 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 .key-row__tail {
   gap: var(--space-3);
 }
+/* Under the words in a narrow list, the key's state starts the line and its ⋯ ends it, on the row's right edge as on a
+   wide row. */
+@container (max-width: 479px) {
+  .key-row > .key-row__tail {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+}
 .ai-accounts__name {
   font-weight: 600;
 }

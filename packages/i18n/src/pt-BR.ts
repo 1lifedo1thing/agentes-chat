@@ -12953,21 +12953,21 @@ export const ptBR = {
       removeAllGrok: "Remover todos os logins do Grok",
       removeAllTitle: "Remover todos os {{n}} logins do Grok?",
       removeAllText:
-        "Eles deixam de pensar nos agentes deles em {{computers}}. Os logins de outras pessoas não são tocados.",
+        "Os agentes deles em {{computers}} param de usar o Grok. Os logins de outras pessoas ficam.",
       removeAllDone: "{{n}} logins do Grok removidos.",
       disconnect: "Desconectar",
       renameTitle: "Renomear {{label}}",
       nameLabel: "Nome",
       disconnectTitle: "Desconectar {{label}}?",
-      disconnectAgent: "{{agent}} deixa de pensar com ela. O {{computer}} sai da conta e apaga o que guardava.",
-      disconnectAgents_one: "{{agents}} deixa de pensar com ela. O {{computer}} sai da conta e apaga o que guardava.",
+      disconnectAgent: "{{agent}} deixa de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
+      disconnectAgents_one: "{{agents}} deixa de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
       disconnectAgents_other:
-        "{{agents}} deixam de pensar com ela. O {{computer}} sai da conta e apaga o que guardava.",
-      disconnectNone: "O {{computer}} sai da conta e apaga o que guardava dela.",
+        "{{agents}} deixam de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
+      disconnectNone: "O {{computer}} sai da conta e apaga o login salvo.",
       disconnectMoves_one:
-        "{{agents}} passa a pensar com {{next}}. O {{computer}} sai da conta e apaga o que guardava.",
+        "{{agents}} passa a pensar com {{next}}. O {{computer}} sai da conta e apaga o login salvo.",
       disconnectMoves_other:
-        "{{agents}} passam a pensar com {{next}}. O {{computer}} sai da conta e apaga o que guardava.",
+        "{{agents}} passam a pensar com {{next}}. O {{computer}} sai da conta e apaga o login salvo.",
       disconnected: "{{label}} desconectada.",
       useFor: "Usar também para o {{name}}",
       useFor_female: "Usar também para a {{name}}",
