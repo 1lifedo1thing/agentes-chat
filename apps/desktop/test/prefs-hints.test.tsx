@@ -1314,7 +1314,7 @@ describe("App settings: Compatibility mode (Linux)", () => {
         await until(() => document.querySelector('[role="dialog"]:not(.dk-sx)'));
         const dialog = document.querySelector('[role="dialog"]:not(.dk-sx)')?.textContent;
         expect(dialog).toContain("Reopen agentes.chat?");
-        expect(dialog).toContain("agentes.chat stops on this computer: nobody can use it");
+        expect(dialog).toContain("agentes.chat stops on this computer for everyone");
         expect(reopened).toBe(0);
       },
       {

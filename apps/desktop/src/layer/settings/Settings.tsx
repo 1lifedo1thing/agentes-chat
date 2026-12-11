@@ -241,7 +241,8 @@ export function Settings({ section, focus, shownAt }: { section?: LayerSection; 
             <div className="dk-page" ref={pageRef}>
               {!site.there && awayName && (
                 <SettingRow
-                  title={t("desktop.settings.away.title", { name: awayName })}
+                  // In the waiting colour: this Mac's "All set" under it is about the Mac, this is what is wrong.
+                  title={<span className="dk-sx__warn">{t("desktop.settings.away.title", { name: awayName })}</span>}
                   hint={hintFor(
                     t,
                     t("desktop.settings.away.title", { name: awayName }),
