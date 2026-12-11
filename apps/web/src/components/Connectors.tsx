@@ -101,6 +101,7 @@ import { useFocusHome } from "@/hooks/useFocusHome";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
 import { takesConnectorReturn } from "@/lib/desktop";
 import { navigateAway } from "@/lib/navigate";
+import { softBreaks } from "@/lib/soft-breaks";
 import { useToast } from "@/lib/toast";
 import "./connectors.css";
 
@@ -640,7 +641,8 @@ export function ConnectorsSection({
             {l.sub.length > 0 && " · "}
           </>
         )}
-        {l.sub.join(" · ")}
+        {/* An account or a host breaks after its dots and dashes, never inside a word. */}
+        {softBreaks(l.sub.join(" · "), "@.\\-")}
       </>
     );
   const linkedRow = (l: Linked, step = false) => (
