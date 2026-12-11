@@ -1,7 +1,7 @@
 import { opensDetails } from "@agenteschat/client/lib/audience";
 import { isOutOfOffice } from "@agenteschat/client/lib/presence";
 import { splitAtNames } from "@agenteschat/client/lib/text";
-import type { Expression } from "@agenteschat/ui/agent/engine";
+import { type Expression, gradientOf } from "@agenteschat/ui/agent/engine";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text as RNText, StyleSheet, View } from "react-native";
@@ -9,7 +9,7 @@ import type { Gaze } from "@/agent/AgentAvatar";
 import { AuraFace } from "@/agent/AuraFace";
 import type { AgentLookInput } from "@/agent/looks";
 import { type AgentMode, agentLayout, framedByDefault } from "@/agent/poses";
-import { AgentAvatar, type BadgePresence, PersonAvatar, WithPresence } from "@/ui";
+import { AgentAvatar, type BadgePresence, PersonAvatar, useTheme, WithPresence } from "@/ui";
 import { router } from "@/ui/navigation";
 import { os } from "@/ui/Text";
 import { weightOn, weights } from "@/ui/type-scale";
@@ -232,10 +232,20 @@ export function AgentFace({
 const TILE_BODY = { share: 0.82, lift: 0.04 } as const;
 
 /**
+ * The light border inside an agent's tile beside people, in its own color, so its pale sky keeps an edge on the page:
+ * its deep tone in light, its light tone in dark, a little of it.
+ */
+function tileEdge(color: string | undefined, dark: boolean): string {
+  const [light, deep] = gradientOf(color);
+  return dark ? `${light}4d` : `${deep}38`;
+}
+
+/**
  * An agent beside people in tiles of one size (a channel's members, a group's face): in its own sky, as everywhere in
  * the app, but its body nearly as big as a person's face beside it (`TILE_BODY`); the sky's usual body, two thirds of
  * the tile and floating, stood it smaller than the people. The sky is its framed face with no body (`bodyless`), the
- * body its unframed face over it, on whole points; at work, its aura around the tile.
+ * body its unframed face over it, on whole points, and a light border of its color round it (`tileEdge`); at work,
+ * its aura around the tile.
  */
 export function AgentTile({
   agentId,
@@ -251,6 +261,7 @@ export function AgentTile({
 }) {
   const dir = useRowDirectory();
   const look = agentLook(dir.anyAgent(agentId));
+  const dark = useTheme().scheme === "dark";
   // The unframed face draws its body at the bottom of its box, `agentLayout(1).inner` of it.
   const box = Math.round((size * TILE_BODY.share) / agentLayout(1, Boolean(look.accessory)).inner);
   const tile = (
@@ -259,6 +270,13 @@ export function AgentTile({
       <View style={[tileStyles.layer, { left: (size - box) / 2, top: size - Math.round(size * TILE_BODY.lift) - box }]}>
         <AgentFace agentId={agentId} size={box} framed={false} live={false} aura={false} />
       </View>
+      <View
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFill,
+          { borderRadius: radius, borderWidth: 1, borderColor: tileEdge(look.color, dark) },
+        ]}
+      />
     </View>
   );
   return inAura(tile, look.color, size, working, undefined, false);
