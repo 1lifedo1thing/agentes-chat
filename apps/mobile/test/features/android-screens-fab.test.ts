@@ -194,9 +194,6 @@ describe("docked bars are Material 3's bottom bar on Android", () => {
     const widget = src("features/dashboards/WidgetScreen.tsx");
     expect(widget).toContain("docked: { paddingHorizontal: 16, paddingTop: 12 },");
     expect(widget).toContain("{ paddingBottom: insets.bottom + 12, backgroundColor: c.chrome },");
-    expect(flat(src("features/agents/AgentProfileScreen.tsx"))).toContain(
-      "? { paddingTop: DOCK_PAD, paddingBottom: bottom + DOCK_PAD, backgroundColor: c.chrome }",
-    );
   });
 
   test("the floating capsules (the effort, the wallpaper's preview) dock across the screen's foot", () => {

@@ -13,10 +13,10 @@ test("the composer's box fades in in a short band at its top, solid under its fi
   expect(wall).toContain("const UNDER_TO = vec(0, DOCK_FADE);");
   expect(wall).toContain("<LinearGradient start={UNDER_FROM} end={UNDER_TO} colors={UNDER_ALPHA} />");
   expect(wall).not.toContain("positions={[0, 0.3, 1]}");
-  // On the page's own color: the band (`DOCK_FADE`), then the page.
+  // On the page's own color: the band (`DOCK_FADE`, or from `EDGE_LEAD` over the box's top), then the page.
   const chat = chatScreenSource();
   expect(chat).toMatch(
-    /<View style=\{styles\.fadeBand\}>\s*<LinearGradient colors=\{\[withOpacity\(c\.bg, 0\), c\.bg\]\} style=\{styles\.grow\} \/>\s*<\/View>/,
+    /<View style=\{lead \? styles\.fadeLead : styles\.fadeBand\}>\s*<LinearGradient colors=\{\[withOpacity\(c\.bg, 0\), c\.bg\]\} style=\{styles\.grow\} \/>\s*<\/View>/,
   );
   expect(chat).toContain("fadeBand: { height: DOCK_FADE },");
   expect(chat).not.toContain("locations={[0, 0.3, 1]}");
