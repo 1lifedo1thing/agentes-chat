@@ -47,6 +47,7 @@ import { useMyZone } from "../routines/hooks";
 import { useDirectory, useOrgId } from "../shared/hooks";
 import { errorHaptic, successHaptic } from "../shared/parts";
 import { useInstallGitHubAppHere } from "./GitHubApp";
+import { useConnectHere } from "./connect-here";
 import {
   APP_RETURN_URL,
   authAnswerOf,
@@ -90,11 +91,15 @@ export type NeedsKey = Extract<CustomConnectStart, { status: "needs_key" }>;
  * OAuth app. `needs`: a server that answered it needs a key; `problem`: what went wrong on the way, said on top;
  * `advanced`: opened on what is otherwise assumed (for whom, how to sign in), from the service's page.
  */
-export function openConnectForm(
-  target: ConnectTarget,
-  extra: { needs?: NeedsKey | undefined; problem?: string | undefined; advanced?: boolean } = {},
-) {
-  const params: Record<string, string | undefined> = {
+export function openConnectForm(target: ConnectTarget, extra: FormExtra = {}) {
+  router.push(connectorsHref("/connect", connectFormParams(target, extra)) as never);
+}
+
+type FormExtra = { needs?: NeedsKey | undefined; problem?: string | undefined; advanced?: boolean };
+
+/** What the connect form's screen reads from its address (`ConnectFormParams`). */
+export function connectFormParams(target: ConnectTarget, extra: FormExtra = {}): Record<string, string | undefined> {
+  return {
     def: target.def?.id,
     id: target.item?.id,
     mode: target.mode,
@@ -105,7 +110,6 @@ export function openConnectForm(
     problem: extra.problem,
     advanced: extra.advanced ? "1" : undefined,
   };
-  router.push(connectorsHref("/connect", params) as never);
 }
 
 /** How a connect a screen asked for ended, so that screen says what went wrong, or what it still needs, in place. */
@@ -137,16 +141,22 @@ export function useStartConnectRoutine() {
   const orgId = useOrgId();
   const timezone = useMyZone();
   const dir = useDirectory();
+  // In the first run (ADR 0264): made for its agent, its first run left for the first delivery.
+  const here = useConnectHere();
   // Read when the sign-in comes back, seconds after the press: the agents as they are by then.
   const agents = useRef(dir.agents);
   agents.current = dir.agents;
-  return async (item: ConnectedItem): Promise<{ agent: string; agentId: string; name: string } | null> => {
+  return async (
+    item: ConnectedItem,
+  ): Promise<{ agent: string; agentId: string; name: string; later: boolean } | null> => {
     const routine = connectRoutineOf(item.def?.id);
     if (!routine) return null;
     try {
       const mine = await qc.fetchQuery(routinesQuery(api, orgId));
       if (connectRoutineMade(t, routine, mine)) return null;
-      const agent = suggestedAgent(connectRoutineAgents(agents.current));
+      const mine = connectRoutineAgents(agents.current);
+      const agent = mine.find((a) => a.id === here.agentId) ?? suggestedAgent(mine);
+      const later = here.firstRunLater === true;
       const rule = connectRoutineRules(routine)[0];
       if (!agent || !rule) return null;
       const made = await api.routines.create(
@@ -154,9 +164,9 @@ export function useStartConnectRoutine() {
         connectRoutineInput(t, routine, { agentId: agent.id, rule, timezone, today: todayYmd() }),
       );
       // Its first run now: the person sees the agent work on what they just connected.
-      await api.routines.runNow(orgId, made.id).catch(() => undefined);
+      if (!later) await api.routines.runNow(orgId, made.id).catch(() => undefined);
       void qc.invalidateQueries({ queryKey: keys.routines(orgId) });
-      return { agent: agent.name, agentId: agent.id, name: made.name };
+      return { agent: agent.name, agentId: agent.id, name: made.name, later };
     } catch {
       return null;
     }
@@ -176,6 +186,8 @@ export function useAnnounceConnected() {
   const orgId = useOrgId();
   const catalog = useCatalog();
   const startRoutine = useStartConnectRoutine();
+  // The first run stays where it is: no "Ajustar" away from it.
+  const stays = useConnectHere().firstRunLater === true;
   return async (id: string, outcome: ConnectOutcome, landing: Landing = {}) => {
     successHaptic();
     // The lists were read again on the way back: the account's own name, its tools.
@@ -190,7 +202,7 @@ export function useAnnounceConnected() {
         title: t("mobile.connectors.connectedTitle", { name: now ? itemName(t, now) : "" }),
         ...(now ? { subtitle: connectedDetail(t, now, routine) } : {}),
         ...(routine ? { agentId: routine.agentId } : {}),
-        action: { label: t("connectorUse.adjust"), onPress: () => openConnection(id) },
+        ...(stays ? {} : { action: { label: t("connectorUse.adjust"), onPress: () => openConnection(id) } }),
       });
       return;
     }
@@ -350,6 +362,9 @@ export function useConnectNow() {
   const orgId = useOrgId();
   const actions = useConnectActions();
   const admin = can(org, "manage_connectors");
+  const here = useConnectHere();
+  const openForm = (target: ConnectTarget, extra: FormExtra = {}) =>
+    here.openForm ? here.openForm(connectFormParams(target, extra)) : openConnectForm(target, extra);
   const say = (text: string) => {
     errorHaptic();
     toast({ title: text, icon: "x" });
@@ -365,7 +380,7 @@ export function useConnectNow() {
             .catch(() => false)
         : false;
     const way = connectWay(target, admin, appInstallable);
-    if (way === "form") return openConnectForm(target);
+    if (way === "form") return openForm(target);
     const own = connectsAsOwn(target, admin);
     // A new sign-in for GitHub's account: the organizations it reaches now, to say what changed once it is back.
     const githubOrgs = mode === "reconnect" && def?.id === "github" && !item?.viaComposio && !item?.viaGithubApp;
@@ -396,10 +411,10 @@ export function useConnectNow() {
       );
     } else if (def) end = await actions.signIn(def, own, landing);
     else return;
-    if (end.kind === "needsKey") return openConnectForm(target, { needs: end.needs });
+    if (end.kind === "needsKey") return openForm(target, { needs: end.needs });
     if (end.kind !== "failed") return;
     // The headers it sends were refused: the screen where they are, saying why.
-    if (headerRefusal(end.error)) return openConnectForm(target, { problem: end.text });
+    if (headerRefusal(end.error)) return openForm(target, { problem: end.text });
     say(end.text);
   };
   return { run, busy: actions.busy };

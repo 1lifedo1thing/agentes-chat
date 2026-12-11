@@ -288,8 +288,10 @@ export function losesText(t: TFunction, names: readonly string[]): string {
 export function connectedDetail(
   t: TFunction,
   item: Pick<ConnectedItem, "def" | "server" | "toolsError" | "ownerUserId">,
-  routine: { agent: string; name: string } | null,
+  routine: { agent: string; name: string; later?: boolean } | null,
 ): string {
+  // In the first run its first delivery is its first run: it was made, nothing started.
+  if (routine?.later) return t("connectFlow.routine.created", { name: routine.name });
   if (routine) return t("connectorUse.routineStarted", routine);
   if (item.toolsError) return t("connectors.noToolsNow");
   if (item.ownerUserId) {
