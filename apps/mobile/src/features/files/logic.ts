@@ -586,3 +586,21 @@ export function localPdfPath(uri: string): string {
     return path;
   }
 }
+
+/** What holding a file offers, in order. */
+export type FileHoldKey = "open" | "copy" | "photos" | "share" | "drive";
+
+/**
+ * What holding a file in a message offers, the file screen's own actions: open it, send a copy (the system's share
+ * sheet, which saves it to Files too), save a picture or a video to Photos, share it (who sees it) and find it in the
+ * Drive. Nothing but Open until its details are here (`view` null), and a block or a vote has no Drive (ADR 0113).
+ */
+export function fileHoldKeys(view: string | null, inDrive: boolean): FileHoldKey[] {
+  if (view === null) return ["open"];
+  return [
+    "open",
+    "copy",
+    ...(view === "image" || view === "video" ? (["photos"] as const) : []),
+    ...(inDrive ? (["share", "drive"] as const) : []),
+  ];
+}

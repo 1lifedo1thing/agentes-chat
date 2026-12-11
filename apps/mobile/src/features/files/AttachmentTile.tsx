@@ -65,6 +65,7 @@ export function AttachmentTile({
   width,
   single = false,
   siblings,
+  onHold,
 }: {
   file: TileFile;
   detail: ArtifactDetail | undefined;
@@ -76,6 +77,8 @@ export function AttachmentTile({
   single?: boolean;
   /** The message's pictures and videos in the order they show: a picture's tap pages through them in the viewer. */
   siblings?: readonly FileRef[];
+  /** Holding it: the file's own actions where the system has no menu on it (`FileHold`). */
+  onHold?: (() => void) | undefined;
 }) {
   const { t, i18n } = useTranslation();
   const c = useColors();
@@ -105,6 +108,7 @@ export function AttachmentTile({
     <PressScale
       haptic={false}
       onPress={open}
+      onLongPress={onHold}
       disabled={!detail}
       accessibilityRole={picture ? "imagebutton" : "button"}
       accessibilityLabel={`${name}, ${meta}`}

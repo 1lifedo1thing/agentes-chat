@@ -20,6 +20,7 @@ import { opensLive } from "../live-files/routes";
 import { BUBBLE_RADIUS } from "../shared/bubble-part";
 import { useColors, useOrgId } from "../shared/hooks";
 import { AttachmentTile } from "./AttachmentTile";
+import { FileHold } from "./FileHold";
 import { FileVoice } from "./FileVoice";
 import { ImageStack, type StackImage } from "./ImageStack";
 import { isLocalMedia, type LocalFile, localRatio } from "./local-files";
@@ -172,13 +173,27 @@ export function MessageFiles({ files: all, align = "start" }: { files: MessageFi
       {pictures.length > 1 ? <ImageStack images={pictures} width={blockWidth} siblings={media} /> : null}
       {only && onlyBox && pictures.length === 1 ? (
         <View style={{ width: onlyBox.width }}>
-          <InlineImage
-            file={only.file}
-            box={onlyBox}
-            label={only.detail?.title || only.file.title}
-            opens={{ id: only.file.id, version: only.file.version, title: only.file.title, detail: only.detail }}
-            siblings={media}
-          />
+          <FileHold
+            detail={only.detail}
+            title={only.detail?.title || only.file.title}
+            onOpen={() =>
+              openMedia(
+                { id: only.file.id, version: only.file.version, title: only.file.title, detail: only.detail },
+                media,
+              )
+            }
+          >
+            {(onHold) => (
+              <InlineImage
+                file={only.file}
+                box={onlyBox}
+                label={only.detail?.title || only.file.title}
+                opens={{ id: only.file.id, version: only.file.version, title: only.file.title, detail: only.detail }}
+                siblings={media}
+                onHold={onHold}
+              />
+            )}
+          </FileHold>
         </View>
       ) : null}
       {videos.map(({ file, detail }) => (
@@ -201,17 +216,29 @@ export function MessageFiles({ files: all, align = "start" }: { files: MessageFi
       ))}
       {tiles.length > 0 ? (
         <View style={[styles.grid, { width: blockWidth }, align === "end" && styles.gridEnd]}>
+          {/* Holding a file offers the file's actions (open, send a copy, Photos, share, Drive), not the message's. */}
           {tiles.map(({ file, detail, failed, picture }) => (
-            <AttachmentTile
+            <FileHold
               key={file.id}
-              file={file}
               detail={detail}
-              failed={failed}
-              picture={picture}
-              width={picture ? halfWidth : blockWidth}
-              single={tiles.length === 1}
-              siblings={media}
-            />
+              title={detail?.title || file.title}
+              onOpen={() => {
+                if (detail) openFile({ id: file.id, version: file.version, title: file.title, detail }, media);
+              }}
+            >
+              {(onHold) => (
+                <AttachmentTile
+                  file={file}
+                  detail={detail}
+                  failed={failed}
+                  picture={picture}
+                  width={picture ? halfWidth : blockWidth}
+                  single={tiles.length === 1}
+                  siblings={media}
+                  onHold={onHold}
+                />
+              )}
+            </FileHold>
           ))}
         </View>
       ) : null}
@@ -298,6 +325,7 @@ function InlineImage({
   label,
   opens,
   siblings,
+  onHold,
 }: {
   file: MessageFile;
   box: { width: number; height: number };
@@ -305,6 +333,8 @@ function InlineImage({
   /** What it opens in the viewer, among the message's pictures and videos. */
   opens: FileRef;
   siblings: readonly FileRef[];
+  /** Holding it: the file's own actions where the system has no menu on it (`FileHold`). */
+  onHold?: (() => void) | undefined;
 }) {
   const cardCorners = useMessageCardCorners();
   const { t } = useTranslation();
@@ -331,6 +361,7 @@ function InlineImage({
     <PressScale
       haptic={false}
       onPress={() => openMedia(opens, siblings)}
+      onLongPress={onHold}
       accessibilityRole="imagebutton"
       accessibilityLabel={label || t("mobile.files.openImage")}
       accessibilityHint={t("mobile.files.openImage")}
