@@ -23,8 +23,18 @@ import { canonicalJson } from "./tools/json-schema";
  *   7th step. A new call with the same answer ("Sent." to someone else, the next page of numbers) is new.
  * - `window`: the steps remembered (and the ones the judge reads), enough to see a three-step cycle come round twice.
  * - `verdict`: stuck when the judge gives it this much, as the other judgments that act (a stop, a promise).
+ * - `progress`: the latest steps a run at its limit of steps is judged on (`progressing`): a two-step cycle shows
+ *   nothing new in three.
  */
-export const STUCK = { sameCall: 3, sameError: 3, failing: 4, nothingNew: 5, window: 8, verdict: 0.6 } as const;
+export const STUCK = {
+  sameCall: 3,
+  sameError: 3,
+  failing: 4,
+  nothingNew: 5,
+  window: 8,
+  verdict: 0.6,
+  progress: 3,
+} as const;
 
 export type StuckSign = "same_call" | "same_error" | "failing" | "nothing_new";
 
@@ -107,6 +117,17 @@ export function noteStep(
           ? "nothing_new"
           : null;
   return { state: next, sign };
+}
+
+/**
+ * Whether a run at its limit of steps still gets somewhere: a full window of steps since it started or a person last
+ * spoke, and one of its latest (`STUCK.progress`) got back what no remembered step had, from a call that worked.
+ */
+export function progressing(state: StuckState | undefined): boolean {
+  const steps = state?.steps ?? [];
+  return (
+    steps.length >= STUCK.window && steps.slice(-STUCK.progress).some((s) => !s.stale && s.said.some((c) => !c.failed))
+  );
 }
 
 const REPEATED: Record<StuckSign, string> = {
