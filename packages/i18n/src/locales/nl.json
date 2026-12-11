@@ -3550,10 +3550,10 @@
     "powers": {
       "title": "Bevoegdheden in de workspace",
       "help": "Alleen je rechterhand doet dit.",
-      "team": "Zet het hele team op en past het aan met kaarten die een persoon toepast: agents, mensen en workspace-instellingen",
-      "routines": "Start en verwijdert routines van elke agent die jij mag beheren",
-      "asYou": "Leest in je eigen gesprek de Drive, de wiki en de taken die jij kunt zien",
-      "mentions": "Antwoordt op een @vermelding in elk kanaal zonder lid te zijn, en op berichten waar het het best bij past"
+      "team": "Zet het team en de workspace op met kaarten die een persoon toepast",
+      "routines": "Voert de routines uit die je mag beheren, en verwijdert ze",
+      "asYou": "Leest in jouw gesprek de Drive, de wiki en de taken die je ziet",
+      "mentions": "Antwoordt op @vermeldingen in elk kanaal, en op berichten waar het het best bij past"
     },
     "card": {
       "settings": "{{name}} · Instellingen",

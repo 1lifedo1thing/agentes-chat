@@ -3797,10 +3797,10 @@ export const ptBR = {
     powers: {
       title: "Poderes do workspace",
       help: "Só o seu braço direito faz isto.",
-      team: "Monta e muda o time inteiro por cards que uma pessoa aplica: agentes, pessoas e ajustes do workspace",
-      routines: "Roda e apaga rotinas de qualquer agente que você pode gerenciar",
-      asYou: "Na sua conversa, lê o Drive, a wiki e as tarefas que você pode ver",
-      mentions: "Responde a um @ em qualquer canal sem ser membro, e a mensagens em que é a melhor escolha",
+      team: "Monta o time e o workspace por cards que uma pessoa aplica",
+      routines: "Roda e apaga as rotinas que você pode gerenciar",
+      asYou: "Na sua conversa, lê o Drive, a wiki e as tarefas que você vê",
+      mentions: "Responde a @ em qualquer canal, e às mensagens em que é a melhor escolha",
     },
     card: {
       settings: "{{name}} · Configurações",

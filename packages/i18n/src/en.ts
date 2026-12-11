@@ -3998,10 +3998,10 @@ export const en = {
     powers: {
       title: "Workspace powers",
       help: "Only your right hand does these.",
-      team: "Sets up and changes the whole team with cards a person applies: agents, people and workspace settings",
-      routines: "Runs and deletes any agent's routine you may manage",
-      asYou: "In your own conversation, reads the Drive, the wiki and the tasks you can see",
-      mentions: "Answers an @mention in any channel without being a member, and messages it fits best",
+      team: "Sets up the team and the workspace through cards a person applies",
+      routines: "Runs and deletes the routines you may manage",
+      asYou: "In your conversation, reads the Drive, wiki and tasks you can see",
+      mentions: "Answers @mentions in any channel, and messages it is the best fit for",
     },
     card: {
       settings: "{{name}} · Settings",

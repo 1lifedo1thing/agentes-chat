@@ -3829,10 +3829,10 @@
     "powers": {
       "title": "Uprawnienia w przestrzeni roboczej",
       "help": "To robi tylko Twoja prawa ręka.",
-      "team": "Buduje i zmienia cały zespół kartami, które zatwierdza człowiek: agenci, osoby i ustawienia przestrzeni roboczej",
-      "routines": "Uruchamia i usuwa rutyny dowolnego agenta, którymi możesz zarządzać",
-      "asYou": "W Twojej własnej rozmowie czyta Drive, wiki i zadania, które możesz zobaczyć",
-      "mentions": "Odpowiada na @wzmiankę w dowolnym kanale, nie będąc jego członkiem, i na wiadomości, do których pasuje najlepiej"
+      "team": "Buduje zespół i przestrzeń roboczą kartami, które zatwierdza człowiek",
+      "routines": "Uruchamia i usuwa rutyny, którymi możesz zarządzać",
+      "asYou": "W twojej rozmowie czyta Drive, wiki i zadania, które widzisz",
+      "mentions": "Odpowiada na @wzmianki w dowolnym kanale i na wiadomości, do których pasuje najlepiej"
     },
     "card": {
       "settings": "{{name}} · Ustawienia",

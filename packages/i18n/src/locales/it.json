@@ -3683,10 +3683,10 @@
     "powers": {
       "title": "Poteri nel workspace",
       "help": "Solo il tuo braccio destro fa queste cose.",
-      "team": "Organizza e cambia tutto il team con schede che una persona applica: agenti, persone e impostazioni del workspace",
-      "routines": "Avvia ed elimina le routine di qualsiasi agente che puoi gestire",
-      "asYou": "Nella tua conversazione, legge il Drive, la wiki e le attività che puoi vedere",
-      "mentions": "Risponde a una @menzione in qualsiasi canale senza esserne membro, e ai messaggi per cui è la scelta migliore"
+      "team": "Organizza il team e il workspace con schede che una persona applica",
+      "routines": "Esegue ed elimina le routine che puoi gestire",
+      "asYou": "Nella tua conversazione, legge il Drive, la wiki e le attività che vedi",
+      "mentions": "Risponde alle @menzioni in qualsiasi canale, e ai messaggi per cui è la scelta migliore"
     },
     "card": {
       "settings": "{{name}} · Impostazioni",
