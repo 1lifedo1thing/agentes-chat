@@ -791,8 +791,8 @@ html:not([data-pointer]) .sk-line__open:focus-visible {
   color: var(--ink-muted);
 }
 
-/* A phone: a smaller tile beside the title alone, which centres on it; when to use it goes under both, at the page's
-   width (a tile never owns a column of three lines). */
+/* A phone: a smaller tile beside the title alone (its capitals at the tile's top); when to use it goes under both, at
+   the page's width (a tile never owns a column of three lines). */
 @media (max-width: 640px) {
   .sk-one__head > .sk-mark--xl {
     width: 40px;
@@ -801,10 +801,6 @@ html:not([data-pointer]) .sk-line__open:focus-visible {
   }
   .sk-one__titles {
     display: contents;
-  }
-  .sk-one__head .sk-one__titles > h1 {
-    align-self: center;
-    margin-block-start: 0;
   }
   .sk-one__lines {
     grid-column: 1 / -1;

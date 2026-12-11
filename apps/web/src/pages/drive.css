@@ -674,12 +674,10 @@ html:not([data-pointer]) .drive-folder:has(.drive-hit:focus-visible) {
   overflow-wrap: anywhere;
 }
 
-/* The way into the trash: a ghost the header doesn't stretch across a phone's row, its icon on the page's edge. */
+/* The way into the trash: a ghost the header doesn't stretch across a phone's row. */
 @media (max-width: 760px) {
   .drive .ac-pagehead__actions > .drive-trashbtn {
     flex: none;
-    margin-inline-start: calc(-1 * var(--ghost-plate));
-    padding-inline: var(--ghost-plate);
   }
 }
 

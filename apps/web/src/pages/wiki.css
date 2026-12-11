@@ -1697,12 +1697,8 @@ html:not([data-pointer]) .wiki-graph__node:focus-visible {
     border: 0;
     background: var(--scrim);
   }
-  /* A ghost: its icon on the page's edge, like the title under it, never stretched across the header's row. */
   .wiki__navbtn {
     display: inline-flex;
-    flex: none;
-    margin-inline-start: calc(-1 * var(--ghost-plate));
-    padding-inline: var(--ghost-plate);
   }
   .wiki__center > .wiki__navbtn {
     margin-bottom: 10px;

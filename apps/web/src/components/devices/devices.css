@@ -209,13 +209,6 @@ a.dv-row__detail {
   .dv-row__name {
     min-height: 0;
   }
-  /* A computer's name is the one line beside its portrait here: it centres on it, as its ⋯ does. */
-  .dv-row:not(.dv-row--phone, .dv-row--ask) > .dv-row__main {
-    align-self: center;
-  }
-  .dv-row:not(.dv-row--phone, .dv-row--ask) .dv-row__name {
-    margin-block-start: 0;
-  }
   .dv-row__status {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -1058,13 +1051,8 @@ a.dv-chiplink:hover {
   }
 }
 @media (width <= 640px) {
-  /* Its title is all that stands beside the portrait here: it centres on it. */
   .dv-row--ask .dv-row__name {
     grid-column: 2 / -1;
-    align-self: center;
-  }
-  .dv-row.dv-row--ask .dv-row__name {
-    margin-block-start: 0;
   }
   /* What a computer asking to join says about itself stays: it's what Let it join is decided on. */
   .dv-row--ask .dv-row__kind {
