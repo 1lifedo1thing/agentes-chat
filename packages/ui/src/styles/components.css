@@ -3783,7 +3783,7 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
 /* A mark is a tick in the track, under the fill: a bar past its mark goes on whole instead of looking cut. */
 .ac-meter__mark {
   position: absolute;
-  z-index: -1;
+  z-index: var(--z-under);
   top: 0;
   bottom: 0;
   width: 2px;
