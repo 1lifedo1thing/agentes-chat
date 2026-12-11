@@ -78,7 +78,8 @@ describe("Tarefas: how I left it", () => {
     const dialog = screen().getByRole("dialog", { name: "Exibição" });
     expect(within(dialog).getByRole("button", { name: "Quadro" }).getAttribute("aria-pressed")).toBe("true");
     expect(within(dialog).queryByRole("button", { name: "Voltar ao padrão" })).toBeNull();
-    expect(dialog.textContent).toContain("Salvo para você neste workspace");
+    // Kept at once, as a person expects: no line says it.
+    expect(dialog.textContent).not.toContain("Salvo para você");
     await click(within(dialog).getByRole("button", { name: "Lista" }));
     const groupBy = within(dialog).getByRole("radiogroup", { name: "Agrupar por" });
     await click(within(groupBy).getByRole("radio", { name: "Prioridade" }));

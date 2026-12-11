@@ -22469,9 +22469,6 @@
   "issues.display.fields": {
     "value": "On the cards"
   },
-  "issues.display.saved": {
-    "value": "Saved for you in this workspace"
-  },
   "issues.display.reset": {
     "value": "Back to default"
   },

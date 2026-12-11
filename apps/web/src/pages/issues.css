@@ -624,9 +624,9 @@ html:not([data-pointer]) .issue-list__row:focus-visible {
     isolation: isolate;
     display: grid;
     grid-template-columns:
-      [num] minmax(52px, auto) [title] var(--col-title) [project] var(--col-project) [label] var(--col-label)
-      [priority] var(--col-priority) [due] var(--col-due) [criteria] var(--col-criteria)
-      [pullRequest] var(--col-pullRequest) [assignee] var(--col-assignee) [fill] var(--col-fill) [end];
+      [num] minmax(52px, auto) [title] var(--col-title) [assignee] var(--col-assignee) [project] var(--col-project)
+      [label] var(--col-label) [priority] var(--col-priority) [due] var(--col-due) [criteria] var(--col-criteria)
+      [pullRequest] var(--col-pullRequest) [fill] var(--col-fill) [end];
     gap: 0;
     /* As wide as its columns, the title at its least, or as the page when that is wider. */
     width: max-content;

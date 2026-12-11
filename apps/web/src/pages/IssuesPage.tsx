@@ -1083,15 +1083,18 @@ function CardResult({ issue: i }: { issue: Issue }) {
   );
 }
 
-/** The list's columns after the number and the title, in the row's order (issues.css names a grid line for each). */
+/**
+ * The list's columns after the number and the title, in the row's order (issues.css names a grid line for each): who
+ * has it and its one state first, so a table wider than the window keeps them in sight; the facts after.
+ */
 const LIST_COLUMNS: readonly IssueCardField[] = [
+  "assignee",
   "project",
   "label",
   "priority",
   "due",
   "criteria",
   "pullRequest",
-  "assignee",
 ];
 
 /**

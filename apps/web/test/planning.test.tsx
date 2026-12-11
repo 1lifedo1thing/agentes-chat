@@ -255,13 +255,13 @@ describe("Issues (board and list)", () => {
     const list = rows[0]?.closest(".issue-table") as HTMLElement;
     expect([...list.querySelectorAll(".issue-table__head > [data-column]")].map((c) => c.textContent)).toEqual([
       "Tarefa",
+      "Responsável",
       "Projeto",
       "Rótulo",
       "Prioridade",
       "Prazo",
       "Critérios",
       "GitHub",
-      "Responsável",
     ]);
     expect(state.issuesView?.layout).toBe("list");
   });
@@ -801,9 +801,12 @@ describe("Issue detail", () => {
     expect(screen().getByText("Olhem isto")).toBeTruthy();
   });
 
-  test("a missing issue says so", async () => {
+  test("a missing issue says so on a quiet page, the way back above it", async () => {
     await go("issues/999");
+    expect(screen().getByText("Tarefa não encontrada")).toBeTruthy();
     expect(screen().getByText("Esta tarefa não existe ou você não tem acesso.")).toBeTruthy();
+    // Not an error's red strip: nothing broke.
+    expect(document.querySelector(".ac-alert")).toBeNull();
   });
 
   test("the agent's work: the same step in a row once with how many; a refused command says so", async () => {
