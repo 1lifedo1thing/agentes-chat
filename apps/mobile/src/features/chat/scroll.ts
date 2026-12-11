@@ -1,3 +1,8 @@
+import type { Message } from "@agenteschat/client";
+import { mentionsReader } from "@agenteschat/client/lib/everyone";
+import { isMediaAfterReply } from "@agenteschat/client/lib/media";
+import type { Row } from "./screen/rows";
+
 /**
  * The conversation list's scroll rules, kept pure so they can be tested: when the list follows new
  * content, which rows just arrived at the bottom (they animate in), what sits below the person while
@@ -40,17 +45,15 @@ export const unreadOnOpening = (o: { thread: boolean; focus: boolean; end: boole
  * An older page prepended above, the first load (no previous rows) and a replaced list give none.
  */
 export function appendedKeys(prev: readonly string[], next: readonly string[]): string[] {
-  if (prev.length === 0) return [];
-  const before = new Set(prev);
-  let last = -1;
+  if (!prev.length || !next.length || prev.at(-1) === next.at(-1)) return [];
+  // Usually a single arrival. Scan backwards for the last common key and only build a set for a larger batch.
+  let before: Set<string> | undefined;
   for (let i = next.length - 1; i >= 0; i--) {
-    if (before.has(next[i] as string)) {
-      last = i;
-      break;
-    }
+    const key = next[i] as string;
+    if (i === next.length - 3) before = new Set(prev);
+    if (before ? before.has(key) : prev.lastIndexOf(key) >= 0) return next.slice(i + 1);
   }
-  if (last < 0) return [];
-  return next.slice(last + 1).filter((k) => !before.has(k));
+  return [];
 }
 
 export interface ScrollRow {
@@ -69,6 +72,34 @@ export interface ScrollRow {
   mentionsMe?: boolean;
   /** A message row's time (its `createdAt`): one written before the screen opened was there when it opened. */
   at?: string;
+}
+
+type MessageScrollRow = ScrollRow & { kind: "message"; id: string; mine: boolean };
+
+/**
+ * Which messages count as new, and which mention this reader. Messages are immutable even when their grouping or
+ * the surrounding rows change. Keep the result with each message so an arrival doesn't scan every body again.
+ */
+export function scrollRowReader(meId: string | null, myHandle: string | null) {
+  const kept = new WeakMap<Message, MessageScrollRow>();
+  return (row: Row): MessageScrollRow | (ScrollRow & { kind: "other" }) => {
+    if (row.kind !== "message") return { key: row.key, kind: "other" };
+    const m = row.message;
+    const hit = kept.get(m);
+    if (hit?.key === row.key) return hit;
+    const value: MessageScrollRow = {
+      key: row.key,
+      kind: "message",
+      id: m.id,
+      mine: m.author.type === "person" && m.author.id === meId,
+      silent: isMediaAfterReply(m.meta),
+      mentionsMe: m.author.id !== meId && mentionsReader(m, myHandle),
+      who: m.author.id ? `${m.author.type}:${m.author.id}` : undefined,
+      at: m.createdAt,
+    };
+    kept.set(m, value);
+    return value;
+  };
 }
 
 /**

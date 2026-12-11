@@ -500,21 +500,17 @@ export function useListPlacement({
     const appended = appendedKeys(readPrevRef.current, rowKeys);
     readPrevRef.current = rowKeys;
     if (appended.length === 0) return;
-    const byKey = new Map(scrollRows.map((r) => [r.key, r]));
     // Your own message goes to the end as always; what was waiting to be read before it no longer jumps.
-    const next = readFromTop(
-      appended.flatMap((key) => byKey.get(key) ?? []),
-      landedRef.current,
-      openedAt.current,
-    );
+    const next = readFromTop(scrollRows.slice(-appended.length), landedRef.current, openedAt.current);
     if (next !== undefined) toReadRef.current = next;
   }, [rowKeys, scrollRows, toReadRef, openedAt]);
   // Taller than the room it shows in (under the bar, over the dock and the keyboard). The list says the new size before
   // it measures the row (an estimate): a row not measured yet waits for its own size, never taken for a tall one.
   const checkReading = useCallback(() => {
     const key = toReadRef.current;
+    if (!key) return;
     const room = roomNow();
-    if (!key || !room) return;
+    if (!room) return;
     const index = room.state.indexByKey(key);
     if (index === undefined) return;
     // Typed as always known; it is the measured size, and a row not measured yet has none.

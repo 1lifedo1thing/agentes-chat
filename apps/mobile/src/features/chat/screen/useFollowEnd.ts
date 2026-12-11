@@ -1,6 +1,4 @@
 import { useWaitingOnMe } from "@agenteschat/client";
-import { mentionsReader } from "@agenteschat/client/lib/everyone";
-import { isMediaAfterReply } from "@agenteschat/client/lib/media";
 import { answerIds, shownWhole } from "@agenteschat/client/lib/message-length";
 import { lastPostedId } from "@agenteschat/client/lib/timeline";
 import { waitingAway, waitingNotification } from "@agenteschat/client/lib/waiting";
@@ -15,7 +13,7 @@ import type { useAwayAsk } from "../asks";
 import type { OpenedMessages } from "../ClippedMessage";
 import { composerLift, createDockHeight } from "../dock-height";
 import { timesOnPull } from "../look";
-import { appendedKeys, arrivesNow, bandAim, lastSeenKey, type ScrollRow, type Unseen, unseenBelow } from "../scroll";
+import { appendedKeys, arrivesNow, bandAim, lastSeenKey, scrollRowReader, type Unseen, unseenBelow } from "../scroll";
 import { useSwipeTimePan } from "../swipe-time";
 import { FRESH_MS } from "./constants";
 import { createValueStore, useLatest } from "./hooks";
@@ -88,23 +86,8 @@ export function useFollowEnd({
     },
     [roomNow],
   );
-  const scrollRows = useMemo<ScrollRow[]>(
-    () =>
-      rows.map((r) => ({
-        key: r.key,
-        kind: r.kind === "message" ? "message" : "other",
-        ...(r.kind === "message" ? { id: r.message.id } : {}),
-        mine: r.kind === "message" && r.message.author.type === "person" && r.message.author.id === meId,
-        // An agent's sticker or GIF after its reply (ADR 0091) is never news of its own.
-        silent: r.kind === "message" && isMediaAfterReply(r.message.meta),
-        mentionsMe: r.kind === "message" && r.message.author.id !== meId && mentionsReader(r.message, myHandle),
-        ...(r.kind === "message" && r.message.author.id
-          ? { who: `${r.message.author.type}:${r.message.author.id}` }
-          : {}),
-        ...(r.kind === "message" ? { at: r.message.createdAt } : {}),
-      })),
-    [rows, meId, myHandle],
-  );
+  const readRow = useMemo(() => scrollRowReader(meId, myHandle), [meId, myHandle]);
+  const scrollRows = useMemo(() => rows.map(readRow), [rows, readRow]);
   const [atEnd, setAtEnd] = useState(true);
   const atEndRef = useRef(atEnd);
   atEndRef.current = atEnd;
@@ -126,9 +109,7 @@ export function useFollowEnd({
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(shownWhole));
   // The newest message and the reader's answer (`answerIds`), or one that mentions them: shown whole however long.
   const answers = useMemo(() => {
-    const messages = scrollRows.flatMap((r) =>
-      r.kind === "message" && r.id ? [{ id: r.id, mine: r.mine === true }] : [],
-    );
+    const messages = scrollRows.filter((r) => r.kind === "message");
     const ids = answerIds(messages);
     for (const r of scrollRows) if (r.mentionsMe && r.id) ids.add(r.id);
     return ids;
@@ -242,11 +223,10 @@ export function useFollowEnd({
   useMemo(() => {
     const now = Date.now();
     const appended = appendedKeys(prevKeysRef.current, rowKeys);
-    const byKey = appended.length > 0 ? new Map(rows.map((r) => [rowKey(r), r])) : null;
-    for (const key of appended) {
-      const row = byKey?.get(key);
-      if (row?.kind === "message" && !arrivesNow(row.message.createdAt, openedAt.current)) continue;
-      freshRef.current.set(key, now);
+    for (let i = rows.length - appended.length; i < rows.length; i++) {
+      const row = rows[i];
+      if (!row || (row.kind === "message" && !arrivesNow(row.message.createdAt, openedAt.current))) continue;
+      freshRef.current.set(row.key, now);
     }
     for (const [key, t0] of freshRef.current) if (now - t0 > FRESH_MS) freshRef.current.delete(key);
   }, [rowKeys, rows]);
