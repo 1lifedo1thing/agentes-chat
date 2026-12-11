@@ -11274,11 +11274,16 @@ html:not([data-pointer]) .agp-chipbtn:focus-visible {
   color: var(--ink);
 }
 .agp-month__axis {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(var(--days, 31), minmax(0, 1fr));
   font-size: 12px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
+}
+.agp-month__axis > span {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
 }
 .agp-month__legend {
   display: grid;

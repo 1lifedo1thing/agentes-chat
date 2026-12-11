@@ -31,7 +31,7 @@ import {
   Toolbar,
 } from "@agenteschat/ui";
 import type { TFunction } from "i18next";
-import { useMemo, useState } from "react";
+import { type CSSProperties, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AccountSwitchLine } from "@/chat/AccountRef";
 import { usd } from "@/components/AgentFields";
@@ -114,9 +114,11 @@ function MonthStrip({
         >
           <MonthRuns days={days} today={today} perDay={perDay} color={color} />
         </div>
-        <div className="agp-month__axis" aria-hidden="true">
-          {ticks.map((d) => (
-            <span key={d}>{d}</span>
+        {/* A column per day, as the chart draws them: each number under its own day's bar. */}
+        <div className="agp-month__axis" style={{ "--days": days } as CSSProperties} aria-hidden="true">
+          {Array.from({ length: days }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a day of the month is its place
+            <span key={i}>{ticks.includes(i + 1) ? i + 1 : ""}</span>
           ))}
         </div>
       </div>
