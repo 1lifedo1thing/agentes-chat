@@ -492,7 +492,8 @@ function Suggestions() {
   const [n, setN] = useState(0);
   const inviters = invitersOf(people, orgRoles);
   const waiting = mine.data ?? [];
-  // Where Invite people stands for someone who invites: the page's header. Its dialog says who approves.
+  // Where Invite people stands for someone who invites: the page's header. Its dialog says whoever invites approves;
+  // their names come in the toast once it is sent.
   return (
     <>
       <SettingsHeadActions>
