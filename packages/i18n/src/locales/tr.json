@@ -3007,7 +3007,6 @@
       "reportsTo": "{{name}} adlı ajana rapor verir"
     },
     "sectors": {
-      "lead": "Her departmanın bir sorumlusu, bir yedeği, ajanları ve onların kanalları ile rutinleri vardır.",
       "ask": "{{name}} ile konuşun",
       "askText": "Ekibi departmanlara ayırmama yardım et.",
       "leadLabel": "Sorumlu",
@@ -3538,10 +3537,10 @@
     "powers": {
       "title": "Çalışma alanı yetkileri",
       "help": "Bunları yalnızca sağ kolun yapar.",
-      "team": "Bir kişinin uyguladığı kartlarla tüm ekibi kurar ve değiştirir: ajanlar, kişiler ve çalışma alanı ayarları",
-      "routines": "Yönetebildiğin her ajanın rutinini çalıştırır ve siler",
-      "asYou": "Kendi sohbetinde, görebildiğin Drive'ı, wikiyi ve görevleri okur",
-      "mentions": "Üyesi olmadan her kanaldaki bir @bahsetmeye ve en iyi uyduğu mesajlara yanıt verir"
+      "team": "Bir kişinin uyguladığı kartlarla ekibi ve çalışma alanını kurar",
+      "routines": "Yönetebildiğin rutinleri çalıştırır ve siler",
+      "asYou": "Senin sohbetinde, görebildiğin Drive'ı, wiki'yi ve görevleri okur",
+      "mentions": "Her kanaldaki @bahsetmelere ve en iyi uyduğu mesajlara yanıt verir"
     },
     "card": {
       "settings": "{{name}} · Ayarlar",
@@ -6683,7 +6682,8 @@
     "budgetDefaultHelp": "Boş: çalışma alanı varsayılanı.",
     "budgetDefaultHelpAmount": "Boş: çalışma alanı varsayılanı ({{amount}}).",
     "budgetInvalid": "Sıfırdan büyük bir değer girin.",
-    "notFound": "Bu ajan yok ya da arşivlendi."
+    "notFound": "Bu ajan yok ya da arşivlendi.",
+    "notFoundTeam": "Ekibi gör"
   },
   "agentPage": {
     "work": {
@@ -7051,7 +7051,6 @@
       "with": "Kimlerle",
       "computer": "Bilgisayar"
     },
-    "changed": "Değiştirildi",
     "undo": "Geri al",
     "undoLabel": "Geri al: {{what}}",
     "before": "Önce:",
@@ -7141,7 +7140,6 @@
     "overview": {
       "approvals_one": "{{count}} onay isteği",
       "approvals_other": "{{count}} onay isteği",
-      "approvalsYou": "Onaylar bölümünde veya sohbette onaylayın ya da reddedin",
       "approvalsWait": "Sahibi veya bir yöneticiyi bekliyor",
       "seeApprovals": "İstekleri gör",
       "does": "{{name}} ne yapar",
@@ -7172,8 +7170,7 @@
     "instructions": {
       "showDiff": "Neyin değiştiğini gör",
       "hideDiff": "Neyin değiştiğini gizle",
-      "diff": "Talimatlarda neler değişti",
-      "add": "Ekle"
+      "diff": "Talimatlarda neler değişti"
     },
     "access": {
       "search": "Bağlayıcı veya alan ara",
@@ -7258,7 +7255,6 @@
     "performance": {
       "title": "Performans",
       "hint": "Son 7 günü, olağan haftasıyla (önceki 4 haftanın ortalaması) karşılaştırır. Bir sayı olağandan çok saparsa, ajandan sorumlu kişi bunu bir kez öğrenir.",
-      "week": "Son 7 gün",
       "runs_one": "Son 7 günde {{count}} çalıştırma bitti",
       "runs_other": "Son 7 günde {{count}} çalıştırma bitti",
       "redo": "Yeniden yapma istekleri",
@@ -8099,17 +8095,14 @@
     "tips": {
       "do": {
         "title": "Ne yapmalı",
-        "desc": "Günlük işler",
         "text": "Günlük işler: "
       },
       "avoid": {
         "title": "Nelerden kaçınmalı",
-        "desc": "Net sınırlar",
         "text": "Kaçın: "
       },
       "help": {
         "title": "Kimden yardım istemeli",
-        "desc": "Takıldığında",
         "text": "Takıldığında kanalda {{name}} kişisine sor."
       }
     },
@@ -8227,7 +8220,7 @@
     "goTo": "#{{channel}} kanalına git",
     "openProfile": "Profili aç",
     "createAnother": "Başka bir ajan oluştur",
-    "adminsOnly": "Ajanları yalnızca yöneticiler ve sahipler oluşturur. {{org}} yöneticilerinden birine sorun.",
+    "adminsOnly": "Ajanları yalnızca yöneticiler ve sahipler oluşturur.",
     "adminsOnlyKeeper": "Ajan oluşturmanıza {{keeper}} izin verebilir.",
     "adminsOnlyPersonal": "Ajan oluşturmanıza izin vermesini burayı yöneten birinden isteyin.",
     "proposalClosed": "Bu öneri hakkında zaten karar verildi ya da süresi doldu.",
@@ -8353,7 +8346,7 @@
     "shuffle": "Rastgele",
     "handle": "Sohbette: @{{handle}}",
     "handleRole": "Sohbette: @{{handle}} · {{role}}",
-    "handleTaken": "Sohbette: @{{handle}} · burada zaten bir {{name}} var",
+    "handleTaken": "Sohbette: @{{handle}}, çünkü burada zaten bir {{name}} var",
     "handleBlank": "Sohbetteki @ addan gelir",
     "similar": "{{name}} gibi, o hazır geliyor.",
     "similarAction": "{{name}} ile başla",
@@ -20157,11 +20150,6 @@
       "near": "Limite yakın",
       "at": "Limitte",
       "idle": "Kullanım yok"
-    },
-    "summary": {
-      "near": "Limite yakın: {{n}}",
-      "at": "Limitte: {{n}}",
-      "idle": "Dönemde kullanım yok: {{n}}"
     },
     "export": "CSV dışa aktar",
     "limitsHint": "Limitler bölümünde kişi başına limit belirle",
