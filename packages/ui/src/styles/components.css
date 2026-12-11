@@ -4229,10 +4229,18 @@ html:not([data-pointer]) .ac-row:focus-visible {
   .ac-notice.ac-actline:has(> .ac-iconline) > :not(:first-child) {
     margin-inline-start: 0;
   }
+  /* Two plated ways out share the line, or take one each once they wrap: never two widths under each other. Grown,
+     they stand 8 apart by the gap alone (the row's pull of 8 into its 16 would push the first past the edge). */
   .ac-notice.ac-actline > .ac-btn:not(.ac-btn--ghost),
-  .ac-notice.ac-actline > .ac-acts:has(> .ac-btn:only-child:not(.ac-btn--ghost)),
-  .ac-notice.ac-actline > .ac-acts > .ac-btn:only-child:not(.ac-btn--ghost) {
+  .ac-notice.ac-actline > .ac-acts:has(> .ac-btn:not(.ac-btn--ghost)),
+  .ac-notice.ac-actline > .ac-acts > .ac-btn:not(.ac-btn--ghost) {
     flex-grow: 1;
+  }
+  .ac-notice.ac-actline > .ac-acts:has(> .ac-btn:not(.ac-btn--ghost) ~ .ac-btn:not(.ac-btn--ghost)) {
+    column-gap: var(--space-2);
+  }
+  .ac-notice.ac-actline > .ac-acts > .ac-btn:not(.ac-btn--ghost) {
+    margin-inline-end: 0;
   }
 }
 
