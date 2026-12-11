@@ -23,7 +23,7 @@ import {
   smoothPath,
 } from "@agenteschat/ui/sky/chart";
 import { Canvas, Circle, DashPathEffect, Group, Path, Skia } from "@shopify/react-native-skia";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type LayoutChangeEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
@@ -34,7 +34,7 @@ import { os } from "@/ui/Text";
 import { weightOn, weights } from "@/ui/type-scale";
 import { CellImage } from "../dashboards/cell-image";
 import { useColors } from "../shared/hooks";
-import { chartGap, chartLegend, chartPick } from "./chart-look";
+import { barRowValues, barThickness, chartGap, chartLegend, chartPick } from "./chart-look";
 import { FullScreenButton } from "./CodeCard";
 import type { Inline } from "./logic";
 import { useWordsSurface } from "./look";
@@ -280,7 +280,7 @@ function Bars({
   const max = Math.max(0, ...values) || 1;
   const [rail, onRail] = useWidth();
   const [picked, toggle] = usePicked(onPick);
-  const height = big ? 20 : 14;
+  const height = barThickness(1, big);
   return (
     <View style={styles.bars}>
       {spec.labels.map((label, i) => {
@@ -298,10 +298,8 @@ function Bars({
               pressed && styles.pressed,
             ]}
           >
-            <Text variant="footnote" tone="ink2" numberOfLines={1} style={styles.barLabel}>
-              {label}
-            </Text>
-            <View style={[styles.rail, { height }]} onLayout={i === 0 ? onRail : undefined}>
+            <BarLine label={label} values={barRowValues(spec, i, i18n.language)} />
+            <View style={{ height }} onLayout={i === 0 ? onRail : undefined}>
               <Bar
                 width={rail * (Math.max(0, value) / max)}
                 height={height}
@@ -310,9 +308,6 @@ function Bars({
                 still={still}
               />
             </View>
-            <Text variant="footnote" tone="ink" style={styles.barValue}>
-              {formatChartValue(value, spec.unit, i18n.language)}
-            </Text>
           </Pressable>
         );
       })}
@@ -325,6 +320,38 @@ function Bars({
           }
         />
       )}
+    </View>
+  );
+}
+
+/**
+ * A bar's first line: its label, and at the end its value (in semibold), or each series' after the first in the quiet
+ * tone, a faint dot between them. The bar runs the whole width under it.
+ */
+function BarLine({ label, values }: { label: string; values: string[] }) {
+  return (
+    <View style={styles.barLine}>
+      <Text variant="subhead" tone="ink2" numberOfLines={1} style={styles.flex}>
+        {label}
+      </Text>
+      <Text variant="subhead" tone="muted" style={styles.num}>
+        {values.map((v, k) =>
+          k === 0 ? (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the series' values, in order
+            <Text key={k} variant="subhead" tone="ink" style={styles.strong}>
+              {v}
+            </Text>
+          ) : (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the series' values, in order
+            <Fragment key={k}>
+              <Text variant="subhead" tone="faint">
+                {" · "}
+              </Text>
+              {v}
+            </Fragment>
+          ),
+        )}
+      </Text>
     </View>
   );
 }
@@ -399,20 +426,14 @@ function SeriesBars({
   const tone = (k: number) => (one ? chartInk(accent, dark) : seriesTone(slices, k, spec.series.length));
   const vertical = spec.vertical === true;
   const stacked = spec.stacked === true;
-  const lanes = stacked ? 1 : spec.series.length;
   const total = (i: number) => spec.series.reduce((a, s) => a + (s.values[i] ?? 0), 0);
   // Stacked, parts meet square and only each stack's free end is rounded.
   const corners = (end: boolean) =>
     !stacked ? null : !end ? styles.square : vertical ? styles.roundTop : styles.roundEnd;
+  const lanes = stacked ? 1 : spec.series.length;
+  // A column: its parts side by side, or stacked on one another.
   const track = (i: number) => (
-    <View
-      style={[
-        styles.seriesTrack,
-        vertical
-          ? [styles.flex, stacked && styles.stackRoom]
-          : [styles.clip, { height: 14 + 6 * (lanes - 1), backgroundColor: c.plate }],
-      ]}
-    >
+    <View style={[styles.seriesTrack, styles.flex, stacked && styles.stackRoom]}>
       {vertical && stacked ? (
         // On its own stack, however short, so it reads as that column's total.
         <Text
@@ -427,8 +448,6 @@ function SeriesBars({
       {(bars[i] ?? []).map((b) => {
         const lane = `${((stacked ? 0 : b.series) / lanes) * 100}%` as const;
         const size = `${100 / lanes}%` as const;
-        const length = `${(b.to - b.from) * 100}%` as const;
-        const from = `${b.from * 100}%` as const;
         return (
           <Animated.View
             key={b.series}
@@ -437,15 +456,42 @@ function SeriesBars({
               styles.seriesBar,
               corners(b.end),
               { backgroundColor: tone(b.series) },
-              vertical
-                ? { left: lane, width: size, height: length, bottom: from }
-                : { top: lane, height: size, width: length, left: from },
+              { left: lane, width: size, height: `${(b.to - b.from) * 100}%`, bottom: `${b.from * 100}%` },
             ]}
           />
         );
       })}
     </View>
   );
+  // A row's bars under its line: stacked, one bar of the parts; side by side, a thin lane of its own per series. Each
+  // as round at its ends as it is thick.
+  const thick = barThickness(lanes, big);
+  const round = { height: thick, borderRadius: thick / 2 };
+  const part = (b: { series: number; from: number; to: number; end: boolean }) => (
+    <Animated.View
+      key={b.series}
+      entering={reduced ? undefined : FadeIn.duration(400)}
+      style={[
+        styles.seriesBar,
+        styles.across,
+        { borderRadius: thick / 2 },
+        corners(b.end),
+        { backgroundColor: tone(b.series), left: `${b.from * 100}%`, width: `${(b.to - b.from) * 100}%` },
+      ]}
+    />
+  );
+  const rowBars = (i: number) =>
+    stacked ? (
+      <View style={[styles.lane, round, { backgroundColor: c.plate }]}>{(bars[i] ?? []).map(part)}</View>
+    ) : (
+      <View style={styles.lanes}>
+        {(bars[i] ?? []).map((b) => (
+          <View key={b.series} style={[styles.lane, round, { backgroundColor: c.plate }]}>
+            {part(b)}
+          </View>
+        ))}
+      </View>
+    );
   const press = (i: number) => ({
     onPress: () => toggle(i),
     accessibilityRole: "button" as const,
@@ -494,15 +540,8 @@ function SeriesBars({
                 pressed && styles.pressed,
               ]}
             >
-              <Text variant="footnote" tone="ink2" numberOfLines={1} style={styles.barLabel}>
-                {label}
-              </Text>
-              <View style={styles.rail}>{track(i)}</View>
-              <Text variant="footnote" tone="ink" style={styles.barValue}>
-                {stacked
-                  ? formatChartValue(total(i), spec.unit, i18n.language)
-                  : spec.series.map((s) => formatChartValue(s.values[i] ?? 0, spec.unit, i18n.language)).join(" · ")}
-              </Text>
+              <BarLine label={label} values={barRowValues(spec, i, i18n.language)} />
+              {rowBars(i)}
             </Pressable>
           ))}
         </View>
@@ -814,8 +853,8 @@ function BigNumber({
   );
 }
 
-/** A bar's rounded ends, its track's and its fill's. */
-const BAR_RADIUS = 6;
+/** A bar's rounded ends, its track's and its fill's: half a one-series bar's height, so its ends are round. */
+const BAR_RADIUS = 4;
 
 const styles = StyleSheet.create({
   // The title's first line and full screen beside it, the button's middle on that line's.
@@ -824,22 +863,24 @@ const styles = StyleSheet.create({
   headTool: { marginTop: -4, marginRight: -4 },
   // Semibold on iOS, Material's medium on Android (which has no semibold).
   strong: { fontWeight: weightOn(os, weights.semibold) },
-  bars: { gap: 8 },
-  barRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  // Each row its line over its bar, a step apart from the next row.
+  bars: { gap: 12 },
+  barRow: { gap: 4 },
+  barLine: { flexDirection: "row", alignItems: "baseline", gap: 8 },
   dim: { opacity: 0.5 },
   pressed: { opacity: 0.6 },
-  barLabel: { width: "34%" },
-  rail: { flex: 1 },
   railTrack: { borderRadius: BAR_RADIUS, overflow: "hidden" },
-  barValue: { minWidth: 44, textAlign: "right", fontWeight: "600", fontVariant: ["tabular-nums"] },
   xLabels: { flexDirection: "row", justifyContent: "space-between", paddingTop: 6, paddingHorizontal: 2 },
   seriesTrack: { position: "relative", borderRadius: BAR_RADIUS },
-  clip: { overflow: "hidden" },
+  // A series' thin lane with its bar inside, the lanes of one row a hair apart.
+  lanes: { gap: 4 },
+  lane: { overflow: "hidden" },
+  across: { top: 0, bottom: 0 },
   stackRoom: { marginTop: 20 },
-  seriesBar: { position: "absolute", borderRadius: 3 },
+  seriesBar: { position: "absolute", borderRadius: BAR_RADIUS },
   square: { borderRadius: 0 },
-  roundTop: { borderRadius: 0, borderTopLeftRadius: 3, borderTopRightRadius: 3 },
-  roundEnd: { borderRadius: 0, borderTopRightRadius: 3, borderBottomRightRadius: 3 },
+  roundTop: { borderRadius: 0, borderTopLeftRadius: BAR_RADIUS, borderTopRightRadius: BAR_RADIUS },
+  roundEnd: { borderRadius: 0, borderTopRightRadius: BAR_RADIUS, borderBottomRightRadius: BAR_RADIUS },
   columns: { flexDirection: "row", alignItems: "stretch", gap: 6, borderBottomWidth: StyleSheet.hairlineWidth },
   column: { flex: 1, minWidth: 0 },
   columnTotal: {

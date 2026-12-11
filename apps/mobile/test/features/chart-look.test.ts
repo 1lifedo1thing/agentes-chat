@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { ChartSpec } from "@agenteschat/client/lib/chart";
-import { chartGap, chartLegend, chartPick } from "../../src/features/chat/chart-look";
+import { barRowValues, barThickness, chartGap, chartLegend, chartPick } from "../../src/features/chat/chart-look";
 
 const spec = (over: Partial<ChartSpec>): ChartSpec => ({
   type: "bar",
@@ -40,5 +40,24 @@ describe("a message's chart", () => {
     expect(chartGap(two)).toBe(8);
     expect(chartGap(spec({}))).toBe(16);
     expect(chartGap(spec({ type: "number", value: 42 }))).toBe(12);
+  });
+
+  test("a bar's line ends with its value, each series' when several, a stack's total", () => {
+    expect(barRowValues(spec({ unit: "%" }), 1, "pt-BR")).toEqual(["240%"]);
+    const two = spec({
+      series: [
+        { name: "Online", values: [3, 5] },
+        { name: "Loja", values: [1, 2] },
+      ],
+    });
+    expect(barRowValues(two, 1, "pt-BR")).toEqual(["5", "2"]);
+    expect(barRowValues({ ...two, stacked: true }, 1, "pt-BR")).toEqual(["7"]);
+  });
+
+  test("one bar is thicker than each lane of several, both thicker in full screen", () => {
+    expect(barThickness(1, false)).toBe(8);
+    expect(barThickness(3, false)).toBe(6);
+    expect(barThickness(1, true)).toBeGreaterThan(barThickness(1, false));
+    expect(barThickness(2, true)).toBeGreaterThan(barThickness(2, false));
   });
 });
