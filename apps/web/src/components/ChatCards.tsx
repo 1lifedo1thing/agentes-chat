@@ -349,14 +349,14 @@ function WordsQuestionCard({ question, asker }: { question: AgentQuestion; asker
           <Trans
             i18nKey="question.answered"
             values={{ name: who, answer: answerText }}
-            components={{ b: <b /> }}
+            components={{ b: <b className="rq__answer" /> }}
             {...TYPED_VALUES}
           />
         ) : (
           <Trans
             i18nKey="question.answeredByYou"
             values={{ answer: answerText }}
-            components={{ b: <b /> }}
+            components={{ b: <b className="rq__answer" /> }}
             {...TYPED_VALUES}
           />
         ),

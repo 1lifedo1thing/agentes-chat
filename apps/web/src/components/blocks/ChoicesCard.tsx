@@ -76,14 +76,14 @@ export function ChoicesCard({ id, version }: { id: string; version?: number }) {
           <Trans
             i18nKey="question.answered"
             values={{ name: by, answer: only.label }}
-            components={{ b: <b /> }}
+            components={{ b: <b className="rq__answer" /> }}
             {...TYPED_VALUES}
           />
         ) : (
           <Trans
             i18nKey="question.answeredByYou"
             values={{ answer: only.label }}
-            components={{ b: <b /> }}
+            components={{ b: <b className="rq__answer" /> }}
             {...TYPED_VALUES}
           />
         )

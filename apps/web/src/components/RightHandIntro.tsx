@@ -196,7 +196,7 @@ function StyleCard({
                 <Trans
                   i18nKey="question.answeredByYou"
                   values={{ answer: t(`rightHand.intro.style.${picked}`) }}
-                  components={{ b: <b /> }}
+                  components={{ b: <b className="rq__answer" /> }}
                 />
               ),
             }
