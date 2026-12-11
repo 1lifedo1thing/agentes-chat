@@ -318,13 +318,10 @@ label.imp-row__text {
   font-size: 14px;
   font-weight: 600;
 }
+/* No line clamp: why a row stays behind runs to three lines on a phone, and cut short it loses its point. */
 .imp-row__line {
   color: var(--muted);
   font-size: 13px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .imp-row__note {
   color: var(--ink2);
