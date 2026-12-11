@@ -82,13 +82,3 @@
   color: var(--muted);
   font-size: 13px;
 }
-/* A phone: the card's buttons go under its name, each its own width. */
-@media (max-width: 640px) {
-  .unreads__head {
-    flex-wrap: wrap;
-  }
-  .unreads__acts {
-    flex-basis: 100%;
-    margin-inline-start: 0;
-  }
-}
