@@ -4807,6 +4807,10 @@ html:not([data-pointer]) .settings__link:focus-visible {
     flex: none;
     gap: 10px;
   }
+  /* In the column the row's 560px basis is a height: a short section left an empty band under it. */
+  .settings__body {
+    flex: none;
+  }
   /* The desktop nav's inset lines the header up with its links; over the strip it keeps the page's gutter. */
   .settings__head {
     padding: 0;
@@ -8843,7 +8847,7 @@ a.machine-row__name:hover {
 
 /* /conectar: confirm a computer's code (ADR 0036 §5). Calm; the sky only as a faint horizon. */
 .connect-page__code {
-  margin: 4px 0;
+  margin: 0;
   font-family: var(--font-dot);
   font-variation-settings: "ROND" 100;
   font-weight: 600;
@@ -8854,18 +8858,19 @@ a.machine-row__name:hover {
   text-align: center;
 }
 .connect-page__computer {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
+  padding: var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
+}
+/* The one caution before the buttons, its last word never alone on a line. */
+.connect-page__note {
+  text-wrap: pretty;
 }
 .connect-page__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 /* Agent page: which computer. */
