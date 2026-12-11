@@ -1444,8 +1444,9 @@ html:not([data-pointer]) .member-row--add:focus-visible {
 .channel__spacer {
   flex: 1 0 auto;
 }
-/* Nothing said yet: the empty state stands in the conversation's middle (its own auto margins), not pushed down. */
-.channel__messages:has(> .channel__empty) > .channel__spacer {
+/* Nothing said yet: the empty state stands in the conversation's middle (its own auto margins), not pushed down. One
+   with first-message suggestions stays by the composer: they are quick replies, within the thumb's reach. */
+.channel__messages:has(> .channel__empty:not(:has(.channel__suggestions))) > .channel__spacer {
   flex-grow: 0;
 }
 .channel__pill {
