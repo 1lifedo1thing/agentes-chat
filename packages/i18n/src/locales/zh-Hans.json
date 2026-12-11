@@ -20060,7 +20060,6 @@
       "again": "{{why}} 要再试一次，请和 {{name}} 对话。"
     },
     "consultGroup": {
-      "progress": "{{done}} / {{total}}",
       "working": "{{name}} 正在工作",
       "waitingApproval": "{{name}} 正在等待审批",
       "waitingApproval_female": "{{name}} 正在等待审批",

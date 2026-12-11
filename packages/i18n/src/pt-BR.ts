@@ -21658,7 +21658,6 @@ export const ptBR = {
     },
     /** The words of each question an agent asked other agents (or work it handed them), by where it is. */
     consultGroup: {
-      progress: "{{done}} de {{total}}",
       working: "{{name}} está trabalhando",
       waitingApproval: "O {{name}} espera uma aprovação",
       waitingApproval_female: "A {{name}} espera uma aprovação",

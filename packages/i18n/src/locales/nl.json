@@ -20762,7 +20762,6 @@
       "again": "{{why}} Om het opnieuw te proberen, praat met {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} van {{total}}",
       "working": "{{name}} is aan het werk",
       "waitingApproval": "{{name}} wacht op een goedkeuring",
       "waitingApproval_female": "{{name}} wacht op een goedkeuring",

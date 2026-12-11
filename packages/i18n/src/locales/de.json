@@ -20698,7 +20698,6 @@
       "again": "{{why}} Um es noch einmal zu versuchen, sprich mit {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} von {{total}}",
       "working": "{{name}} arbeitet",
       "waitingApproval": "{{name}} wartet auf eine Freigabe",
       "waitingInput": "{{name}} wartet auf eine Antwort",

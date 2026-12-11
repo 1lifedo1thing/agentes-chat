@@ -22014,7 +22014,6 @@
       "again": "{{why}} Aby spróbować ponownie, porozmawiaj z {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} z {{total}}",
       "working": "{{name}} pracuje",
       "waitingApproval": "{{name}} czeka na zatwierdzenie",
       "waitingApproval_female": "{{name}} czeka na zatwierdzenie",

@@ -20052,7 +20052,6 @@
       "again": "{{why}} Untuk mencoba lagi, bicaralah dengan {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} dari {{total}}",
       "working": "{{name}} sedang bekerja",
       "waitingApproval": "{{name}} sedang menunggu persetujuan",
       "waitingInput": "{{name}} sedang menunggu jawaban",

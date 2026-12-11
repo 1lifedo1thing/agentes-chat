@@ -50855,9 +50855,6 @@
   "chat.consultReason.again": {
     "value": "{{why}} To try again, talk to {{name}}."
   },
-  "chat.consultGroup.progress": {
-    "value": "{{done}} of {{total}}"
-  },
   "chat.consultGroup.working": {
     "value": "{{name}} is working"
   },

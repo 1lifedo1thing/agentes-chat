@@ -19992,7 +19992,6 @@
       "again": "{{why}}もう一度試すには、{{name}}と話してください。"
     },
     "consultGroup": {
-      "progress": "{{done}} / {{total}}",
       "working": "{{name}}が作業中",
       "waitingApproval": "{{name}}は承認を待っています",
       "waitingInput": "{{name}}は回答を待っています",

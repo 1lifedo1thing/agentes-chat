@@ -19984,7 +19984,6 @@
       "again": "{{why}} 다시 시도하려면 {{name}}과(와) 대화하세요."
     },
     "consultGroup": {
-      "progress": "{{total}}개 중 {{done}}개",
       "working": "{{name}}이(가) 작업 중",
       "waitingApproval": "{{name}}이(가) 승인을 기다리는 중",
       "waitingInput": "{{name}}이(가) 답을 기다리는 중",

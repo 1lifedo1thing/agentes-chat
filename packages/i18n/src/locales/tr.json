@@ -20614,7 +20614,6 @@
       "again": "{{why}} Yeniden denemek için {{name}} ile konuş."
     },
     "consultGroup": {
-      "progress": "{{total}} içinden {{done}}",
       "working": "{{name}} çalışıyor",
       "waitingApproval": "{{name}} bir onay bekliyor",
       "waitingInput": "{{name}} bir yanıt bekliyor",

@@ -21264,7 +21264,6 @@
       "again": "{{why}} Para intentarlo de nuevo, habla con {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} de {{total}}",
       "working": "{{name}} está trabajando",
       "waitingApproval": "{{name}} está esperando una aprobación",
       "waitingInput": "{{name}} está esperando una respuesta",

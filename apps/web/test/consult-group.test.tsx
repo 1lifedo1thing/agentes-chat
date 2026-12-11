@@ -230,11 +230,11 @@ describe("the talk line before the reply that asked (ConsultPairRow)", () => {
     const r = row() as HTMLElement;
     expect(r.querySelectorAll(".ac-who .ac-avatar")).toHaveLength(3);
     expect(words(r)).toBe("Ada ⇄ Atlas e Iris");
-    expect(talkState(r)?.words).toBe("0 de 2");
+    expect(talkState(r)?.words).toBe("0 de 2 responderam");
     // No preview anywhere: not in a title, not read out.
     expect(rowButton().getAttribute("title")).toBeNull();
     expect(rowButton().getAttribute("aria-description")).toBeNull();
-    expect(rowButton().getAttribute("aria-label")).toBe("Ada conversando com Atlas e Iris, 0 de 2");
+    expect(rowButton().getAttribute("aria-label")).toBe("Ada conversando com Atlas e Iris, 0 de 2 responderam");
   });
 
   test("two asks to one agent are two lines, each opening its own exchange; the whole conversation is one click away", async () => {

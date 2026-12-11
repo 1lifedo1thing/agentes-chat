@@ -21950,7 +21950,6 @@
       "again": "{{why}} Чтобы попробовать снова, напишите {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} из {{total}}",
       "working": "{{name}} работает",
       "waitingApproval": "{{name}} ждёт одобрения",
       "waitingInput": "{{name}} ждёт ответа",
