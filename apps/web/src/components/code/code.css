@@ -499,12 +499,15 @@
   justify-content: center;
 }
 /* The conversation card's top row: as tall as the panel's tabs, on a hairline like theirs. */
+/* A long title wraps beside who is in it; under about 12rem of room (a phone) who is in it goes under the title, which
+   then has the row's whole width instead of a column a few words wide. */
 .code-head {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-1) 12px;
   /* Two lines of a long title still fit the 56 of the overview's top row beside it. */
   min-height: 56px;
   /* On the conversation's column: its messages and its composer start and end 24 in. */
@@ -512,6 +515,7 @@
   border-bottom: 1px solid var(--line);
 }
 .code-head__t {
+  flex: 1 1 12rem;
   min-width: 0;
   margin: 0;
   font-size: 17px;
@@ -521,6 +525,7 @@
 }
 .code-head__r {
   flex: none;
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: 6px;
