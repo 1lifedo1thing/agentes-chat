@@ -180,9 +180,9 @@ function BurnChart({ outlook, label }: { outlook: UsageOutlook; label: string })
             <path d={`M${now[0]},${now[1]} L${ahead[0]},${ahead[1]}`} className="uso-burn__ahead" />
             <path d={smoothPath(points)} fill="none" stroke={ink} strokeWidth={1.75} strokeLinecap="round" />
             {on && <line x1={on[0]} x2={on[0]} y1={0} y2={CHART_H} className="chart-line__cursor" />}
-            <rect x={now[0] - 4} y={now[1] - 4} width={8} height={8} fill={ink} className="ac-dline__on" />
+            <rect x={now[0] - 4} y={now[1] - 4} width={8} height={8} fill={ink} className="uso-burn__on" />
             <rect x={ahead[0] - 4} y={ahead[1] - 4} width={8} height={8} className="uso-burn__end" data-full={near} />
-            {on && <rect x={on[0] - 4} y={on[1] - 4} width={8} height={8} fill={ink} className="ac-dline__on" />}
+            {on && <rect x={on[0] - 4} y={on[1] - 4} width={8} height={8} fill={ink} className="uso-burn__on" />}
           </svg>
         )}
         <span className="uso-burn__tag" style={{ top: y(100) }} data-near={near}>
