@@ -2076,52 +2076,55 @@ function CreatedMoment({
     t,
   );
   return (
-    <section className="newag__born" aria-labelledby="ag-born">
-      <AgentBornSky
-        color={created.look.color}
-        at={phone ? [0.5, 0.26] : [0.8, 0.45]}
-        calm={() => [text.current]}
-        clear={() => [born.current]}
-      />
-      <span className="newag__born-agent" ref={born}>
-        <AgentAvatar
-          name={agent.name}
-          appearance={created.look}
-          size="xl"
-          ground={agentLightGround(created.look.color)}
-          expression={face}
+    <>
+      <section className="newag__born" aria-labelledby="ag-born">
+        <AgentBornSky
+          color={created.look.color}
+          at={phone ? [0.5, 0.26] : [0.8, 0.45]}
+          calm={() => [text.current]}
+          clear={() => [born.current]}
         />
-      </span>
-      <div className="newag__born-text" ref={text}>
-        <p className="onb__eyebrow onb__eyebrow--sky">{t(modeKey(org, "newAgent.newOnTeam"))}</p>
-        <h1 id="ag-born" className="newag__born-title" ref={heading} tabIndex={-1}>
-          {t(modeKey(org, "newAgent.createdTitle"), { name: agent.name })}
-        </h1>
-        <p className="newag__born-lead">
-          {channels.length > 0
-            ? t("newAgent.createdText", { channels: names, handle: agent.handle })
-            : t(modeKey(org, "newAgent.createdTextNoChannels"), { name: agent.name, handle: agent.handle })}
-        </p>
-        <div className="newag__born-actions">
-          {first && (
-            <Button asChild variant="primary" className="newag__on-sky">
-              <Link to="/org/$orgId/c/$channelId" params={{ orgId: org.id, channelId: first.id }}>
-                {t("newAgent.goTo", { channel: first.name })}
-                <Icon name="arrowRight" size={16} />
+        <span className="newag__born-agent" ref={born}>
+          <AgentAvatar
+            name={agent.name}
+            appearance={created.look}
+            size="xl"
+            ground={agentLightGround(created.look.color)}
+            expression={face}
+          />
+        </span>
+        <div className="newag__born-text" ref={text}>
+          <p className="onb__eyebrow onb__eyebrow--sky">{t(modeKey(org, "newAgent.newOnTeam"))}</p>
+          <h1 id="ag-born" className="newag__born-title" ref={heading} tabIndex={-1}>
+            {t(modeKey(org, "newAgent.createdTitle"), { name: agent.name })}
+          </h1>
+          <p className="newag__born-lead">
+            {channels.length > 0
+              ? t("newAgent.createdText", { channels: names, handle: agent.handle })
+              : t(modeKey(org, "newAgent.createdTextNoChannels"), { name: agent.name, handle: agent.handle })}
+          </p>
+          <div className="newag__born-actions">
+            {first && (
+              <Button asChild variant="primary" className="newag__on-sky">
+                <Link to="/org/$orgId/c/$channelId" params={{ orgId: org.id, channelId: first.id }}>
+                  {t("newAgent.goTo", { channel: first.name })}
+                  <Icon name="arrowRight" size={16} />
+                </Link>
+              </Button>
+            )}
+            <Button asChild variant={first ? "default" : "primary"} className="newag__on-sky">
+              <Link to="/org/$orgId/agents/$agentId" params={{ orgId: org.id, agentId: agent.id }}>
+                {t("newAgent.openProfile")}
               </Link>
             </Button>
-          )}
-          <Button asChild variant={first ? "default" : "primary"} className="newag__on-sky">
-            <Link to="/org/$orgId/agents/$agentId" params={{ orgId: org.id, agentId: agent.id }}>
-              {t("newAgent.openProfile")}
-            </Link>
-          </Button>
+          </div>
         </div>
-        {/* The way back to making one more is a link under the two ways on, not a third button beside them. */}
-        <Button variant="link" className="newag__born-again" onClick={onAgain}>
-          {t("newAgent.createAnother")}
-        </Button>
-      </div>
-    </section>
+      </section>
+      {/* Making one more is a link under the sky, not a third button on it: on the page its contrast holds, whatever
+          the agent's colour. */}
+      <Button variant="link" className="newag__born-again" onClick={onAgain}>
+        {t("newAgent.createAnother")}
+      </Button>
+    </>
   );
 }

@@ -296,6 +296,7 @@
 }
 .newag__born-again {
   align-self: flex-start;
+  margin-top: var(--space-4);
 }
 .newag__on-sky.ac-btn {
   background: var(--sky-glass);

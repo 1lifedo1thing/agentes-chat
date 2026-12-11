@@ -1519,8 +1519,10 @@ describe("Criar agente: what gets created", () => {
     expect(screen().getByRole("link", { name: "Abrir perfil" }).getAttribute("href")).toBe(
       `/org/${ORG_ID}/agents/${agentId}`,
     );
-    // Title, lead and the buttons: no cards after them.
-    expect(document.querySelector(".newag__born")?.nextElementSibling).toBeNull();
+    // Title, lead and the buttons on the sky, and under it only the link to make another: no cards after them.
+    const after = document.querySelector(".newag__born")?.nextElementSibling;
+    expect(after?.textContent).toBe("Criar outro agente");
+    expect(after?.nextElementSibling).toBeNull();
     // Every step is done; none can be reopened.
     expect(railStep("Função").disabled).toBe(true);
     await click(screen().getByRole("button", { name: "Criar outro agente" }));
