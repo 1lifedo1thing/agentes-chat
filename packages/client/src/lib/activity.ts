@@ -846,6 +846,8 @@ const WAIT_PHRASE = {
   input: "chat.consultGroup.waitingInput",
   computer: "chat.consultGroup.waitingComputer",
   outage: "chat.consultGroup.waitingProvider",
+  plan: "chat.consultGroup.waitingPlan",
+  budget: "chat.consultGroup.waitingBudget",
   agents: "chat.consultGroup.waitingAgents",
   queued: "chat.consultGroup.queued",
 } as const satisfies Record<ConsultationWait, string>;
@@ -909,6 +911,8 @@ const LINE_WAIT = {
   input: "chat.consultLine.waitingInput",
   computer: "chat.consultLine.waitingComputer",
   outage: "chat.consultLine.waitingProvider",
+  plan: "chat.consultLine.waitingPlan",
+  budget: "chat.consultLine.waitingBudget",
   agents: "chat.consultLine.waitingAgents",
   queued: "chat.consultLine.queued",
 } as const satisfies Record<ConsultationWait, string>;

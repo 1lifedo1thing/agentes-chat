@@ -21578,6 +21578,9 @@ export const ptBR = {
       waitingInput: "Espera uma resposta",
       waitingComputer: "Espera o computador voltar",
       waitingProvider: "A IA não está respondendo · tenta de novo sozinho",
+      /** O plano de IA chegou ao limite: segue quando o plano renovar. */
+      waitingPlan: "Espera o plano renovar",
+      waitingBudget: "Espera o orçamento renovar",
       waitingAgents: "Passou uma parte adiante e espera o retorno",
       queued: "Na fila",
       /** Whoever asked writes now, under its own name: what the other agent did. */
@@ -21602,6 +21605,8 @@ export const ptBR = {
         waitingInput: "Esperando uma resposta",
         waitingComputer: "Esperando o computador",
         waitingProvider: "IA não responde",
+        waitingPlan: "Esperando o plano",
+        waitingBudget: "Esperando o orçamento",
         waitingYourApproval: "Esperando sua aprovação",
         waitingYourAnswer: "Esperando sua resposta",
         queued: "Na fila",
@@ -21653,7 +21658,7 @@ export const ptBR = {
       neverStarted: "Nenhum trabalho nisso chegou a começar.",
       /** Its turn waited for room on its computer for hours. */
       waitedComputer: "O computador não conseguiu pegar isso por horas.",
-      waitedPlan: "O plano ou o orçamento de IA ficou no limite por horas.",
+      waitedPlan: "O plano ou o orçamento de IA chegou ao limite.",
       waitedAi: "A IA ficou indisponível por horas.",
       waitedWork: "Ficou atrás de uma tarefa longa que já fazia.",
       /** `why`: one of the reasons above, or why its work failed; `name`: the agent that asked. */
@@ -21672,6 +21677,11 @@ export const ptBR = {
       waitingComputer_female: "A {{name}} espera o computador voltar",
       /** The consulted agent's AI provider is down: its run is parked and retries by itself. */
       waitingProvider: "{{name}}: a IA não está respondendo · tenta de novo sozinho",
+      /** O plano de IA do agente consultado chegou ao limite: ele responde quando o plano renovar. */
+      waitingPlan: "O {{name}} espera o plano renovar",
+      waitingPlan_female: "A {{name}} espera o plano renovar",
+      waitingBudget: "O {{name}} espera o orçamento renovar",
+      waitingBudget_female: "A {{name}} espera o orçamento renovar",
       /** Its part done, the agent waits on what it handed to other agents. */
       waitingAgents: "O {{name}} passou uma parte adiante e espera o retorno",
       waitingAgents_female: "A {{name}} passou uma parte adiante e espera o retorno",
@@ -21691,6 +21701,8 @@ export const ptBR = {
       waitingInput: "esperando uma resposta",
       waitingComputer: "esperando o computador",
       waitingProvider: "IA não responde",
+      waitingPlan: "esperando o plano",
+      waitingBudget: "esperando o orçamento",
       /** What it waits on is yours to give: the row turns amber. */
       waitingYourApproval: "esperando sua aprovação",
       waitingYourAnswer: "esperando sua resposta",

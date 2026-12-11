@@ -22007,6 +22007,9 @@ export const en = {
       waitingInput: "Waiting for an answer",
       waitingComputer: "Waiting for the computer",
       waitingProvider: "The AI isn't answering · retries by itself",
+      /** Its AI plan is at its limit: it goes on once the plan renews. */
+      waitingPlan: "Waiting for its plan to renew",
+      waitingBudget: "Waiting for its budget to renew",
       waitingAgents: "Handed part of it on, waiting to hear back",
       queued: "In line",
       /** Whoever asked writes now, under its own name: what the other agent did. */
@@ -22028,6 +22031,8 @@ export const en = {
         waitingInput: "Waiting for an answer",
         waitingComputer: "Waiting for its computer",
         waitingProvider: "AI not answering",
+        waitingPlan: "Waiting for its plan",
+        waitingBudget: "Waiting for its budget",
         waitingYourApproval: "Waiting for your approval",
         waitingYourAnswer: "Waiting for your answer",
         queued: "In line",
@@ -22071,7 +22076,7 @@ export const en = {
       neverStarted: "No work on it ever started.",
       /** Its turn waited for room on its computer for hours. */
       waitedComputer: "Its computer couldn't take it for hours.",
-      waitedPlan: "Its AI plan or budget stayed at its limit for hours.",
+      waitedPlan: "Its AI plan or budget hit its limit.",
       waitedAi: "Its AI stayed unavailable for hours.",
       waitedWork: "It stayed behind a long task it was already doing.",
       /** `why`: one of the reasons above, or why its work failed; `name`: the agent that asked. */
@@ -22087,6 +22092,9 @@ export const en = {
       waitingComputer: "{{name}} is waiting for the computer",
       /** The consulted agent's AI isn't answering (its provider down, or its computer refusing while online): its run is parked and retries by itself. */
       waitingProvider: "{{name}}: the AI isn't answering · retries by itself",
+      /** The consulted agent's AI plan is at its limit: it answers once the plan renews, nobody can answer for it. */
+      waitingPlan: "{{name}} is waiting for its plan to renew",
+      waitingBudget: "{{name}} is waiting for its budget to renew",
       /** Its part done, the agent waits on what it handed to other agents. */
       waitingAgents: "{{name}} handed part of it on and is waiting to hear back",
       queued: "{{name}} is in line",
@@ -22105,6 +22113,8 @@ export const en = {
       waitingInput: "waiting for an answer",
       waitingComputer: "waiting for its computer",
       waitingProvider: "AI not answering",
+      waitingPlan: "waiting for its plan",
+      waitingBudget: "waiting for its budget",
       /** What it waits on is yours to give: the row turns amber. */
       waitingYourApproval: "waiting for your approval",
       waitingYourAnswer: "waiting for your answer",

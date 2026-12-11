@@ -50752,6 +50752,12 @@
   "chat.consultLine.waitingProvider": {
     "value": "The AI isn't answering · retries by itself"
   },
+  "chat.consultLine.waitingPlan": {
+    "value": "Waiting for its plan to renew"
+  },
+  "chat.consultLine.waitingBudget": {
+    "value": "Waiting for its budget to renew"
+  },
   "chat.consultLine.waitingAgents": {
     "value": "Handed part of it on, waiting to hear back"
   },
@@ -50787,6 +50793,12 @@
   },
   "chat.talkCard.state.waitingProvider": {
     "value": "AI not answering"
+  },
+  "chat.talkCard.state.waitingPlan": {
+    "value": "Waiting for its plan"
+  },
+  "chat.talkCard.state.waitingBudget": {
+    "value": "Waiting for its budget"
   },
   "chat.talkCard.state.waitingYourApproval": {
     "value": "Waiting for your approval"
@@ -50870,7 +50882,7 @@
     "value": "Its computer couldn't take it for hours."
   },
   "chat.consultReason.waitedPlan": {
-    "value": "Its AI plan or budget stayed at its limit for hours."
+    "value": "Its AI plan or budget hit its limit."
   },
   "chat.consultReason.waitedAi": {
     "value": "Its AI stayed unavailable for hours."
@@ -50899,6 +50911,12 @@
   "chat.consultGroup.waitingProvider": {
     "value": "{{name}}: the AI isn't answering · retries by itself"
   },
+  "chat.consultGroup.waitingPlan": {
+    "value": "{{name}} is waiting for its plan to renew"
+  },
+  "chat.consultGroup.waitingBudget": {
+    "value": "{{name}} is waiting for its budget to renew"
+  },
   "chat.consultGroup.waitingAgents": {
     "value": "{{name}} handed part of it on and is waiting to hear back"
   },
@@ -50925,6 +50943,12 @@
   },
   "chat.consultPair.waitingProvider": {
     "value": "AI not answering"
+  },
+  "chat.consultPair.waitingPlan": {
+    "value": "waiting for its plan"
+  },
+  "chat.consultPair.waitingBudget": {
+    "value": "waiting for its budget"
   },
   "chat.consultPair.waitingYourApproval": {
     "value": "waiting for your approval"
