@@ -8632,7 +8632,6 @@
       "roleSaved": "{{email}} şu rolle katılacak: {{roles}}."
     },
     "suggest": {
-      "title": "{{org}} çalışma alanına birini getirmek mi istiyorsunuz?",
       "lead_one": "Buraya kişileri {{names}} davet ediyor. Birini önerin: öneriyi alır ve tek tıkla onaylar.",
       "lead_other": "Buraya kişileri {{names}} davet ediyor. Birini önerin: öneriyi alırlar ve tek tıkla onaylarlar.",
       "leadNoNames": "Birini önerin: burada davet eden kişi öneriyi alır ve tek tıkla onaylar.",

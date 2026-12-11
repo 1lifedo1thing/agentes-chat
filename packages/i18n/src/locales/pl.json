@@ -9294,7 +9294,6 @@
       "roleSaved": "{{email}} dołączy jako: {{roles}}."
     },
     "suggest": {
-      "title": "Chcesz kogoś przyprowadzić do {{org}}?",
       "lead_one": "{{names}} zaprasza tu osoby. Zaproponuj kogoś: dostanie propozycję i zatwierdzi ją jednym kliknięciem.",
       "lead_few": "{{names}} zapraszają tu osoby. Zaproponuj kogoś: dostaną propozycję i zatwierdzą ją jednym kliknięciem.",
       "lead_many": "{{names}} zapraszają tu osoby. Zaproponuj kogoś: dostaną propozycję i zatwierdzą ją jednym kliknięciem.",

@@ -20,8 +20,6 @@ import {
   Alert,
   Avatar,
   Button,
-  Card,
-  CardHeader,
   Chip,
   Dialog,
   DialogBody,
@@ -497,34 +495,22 @@ function Suggestions() {
   const [open, setOpen] = useState(false);
   const [n, setN] = useState(0);
   const inviters = invitersOf(people, orgRoles);
-  const names = namesText(t, inviters, 2);
   const waiting = mine.data ?? [];
+  // Where Invite people stands for someone who invites: the page's header. Its dialog says who approves.
   return (
     <>
-      <Card aria-labelledby="suggest-title">
-        <CardHeader
-          id="suggest-title"
-          icon="person"
-          title={t("members.suggest.title", { org: org.name })}
-          subtitle={
-            inviters.length
-              ? t("members.suggest.lead", { count: inviters.length, names })
-              : t("members.suggest.leadNoNames")
-          }
-        />
-        <div className="ac-acts">
-          <Button
-            variant="primary"
-            icon="plus"
-            onClick={() => {
-              setN((x) => x + 1);
-              setOpen(true);
-            }}
-          >
-            {t("members.suggest.button")}
-          </Button>
-        </div>
-      </Card>
+      <SettingsHeadActions>
+        <Button
+          variant="primary"
+          icon="plus"
+          onClick={() => {
+            setN((x) => x + 1);
+            setOpen(true);
+          }}
+        >
+          {t("members.suggest.button")}
+        </Button>
+      </SettingsHeadActions>
       {waiting.length > 0 && (
         <section aria-labelledby="sec-mine" className="section section--tight">
           <GroupHeading id="sec-mine" title={t("members.suggest.mine")} />

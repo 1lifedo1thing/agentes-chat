@@ -21254,9 +21254,6 @@
   "members.invitations.roleSaved": {
     "value": "{{email}} joins as {{roles}}."
   },
-  "members.suggest.title": {
-    "value": "Want to bring someone to {{org}}?"
-  },
   "members.suggest.lead": {
     "value": {
       "one": "{{names}} invites people here. Suggest someone: they get it and approve with one click.",

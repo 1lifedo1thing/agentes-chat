@@ -9005,7 +9005,6 @@
       "roleSaved": "{{email}} entra come {{roles}}."
     },
     "suggest": {
-      "title": "Vuoi portare qualcuno in {{org}}?",
       "lead_one": "{{names}} invita le persone qui. Suggerisci qualcuno: riceve il suggerimento e lo approva con un clic.",
       "lead_many": "{{names}} invitano le persone qui. Suggerisci qualcuno: lo ricevono e approvano con un clic.",
       "lead_other": "{{names}} invitano le persone qui. Suggerisci qualcuno: lo ricevono e approvano con un clic.",

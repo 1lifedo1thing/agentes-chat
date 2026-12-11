@@ -8382,7 +8382,6 @@
       "roleSaved": "{{email}} 将以 {{roles}} 身份加入。"
     },
     "suggest": {
-      "title": "想邀请谁加入 {{org}}？",
       "lead_other": "这里由 {{names}} 负责邀请。推荐一个人：他们会收到推荐，一键即可批准。",
       "leadNoNames": "推荐一个人：负责邀请的人会收到推荐，一键即可批准。",
       "button": "推荐成员",
