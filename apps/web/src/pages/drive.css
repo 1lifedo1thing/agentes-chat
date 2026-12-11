@@ -433,16 +433,6 @@ html:not([data-pointer]) .drive-row:has(.drive-hit:focus-visible) {
 }
 
 /* Trash. */
-.drive-note {
-  margin: 0;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: var(--raised);
-  box-shadow: var(--e1), var(--top);
-  font-size: 13.5px;
-  color: var(--muted);
-}
 .drive-trash {
   overflow: hidden;
   border-radius: var(--radius-section);
@@ -682,4 +672,27 @@ html:not([data-pointer]) .drive-folder:has(.drive-hit:focus-visible) {
 .drive-crumbs__here {
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+
+/* The way into the trash: a ghost the header doesn't stretch across a phone's row, its icon on the page's edge. */
+@media (max-width: 760px) {
+  .drive .ac-pagehead__actions > .drive-trashbtn {
+    flex: none;
+    margin-inline-start: calc(-1 * var(--ghost-plate));
+    padding-inline: var(--ghost-plate);
+  }
+}
+
+/* A touch screen shows a card's checkbox at rest: it and the kind tag stand in a band of their own over the picture,
+   never on what the picture shows. */
+@media (hover: none) {
+  .drive-card {
+    padding-top: var(--space-8);
+  }
+  .drive-card .drive-check {
+    top: 7px;
+  }
+  .drive-card > .drive-card__kind {
+    top: 4px;
+  }
 }

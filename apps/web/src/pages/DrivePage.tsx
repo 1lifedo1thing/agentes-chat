@@ -24,6 +24,7 @@ import {
   cx,
   EmptyState,
   GroupHeading,
+  HintLine,
   Icon,
   Kbd,
   PageHeader,
@@ -505,7 +506,19 @@ export function DrivePage({
       <div className="drive__main">
         <PageHeader
           title={trashOpen ? t("artifacts.trashTitle") : (here?.name ?? t("drive.title"))}
-          meta={trashOpen ? t("artifacts.trashHint") : here ? undefined : t("drive.subtitle")}
+          meta={
+            trashOpen ? (
+              // Who may restore a file, and its storage, behind the ⓘ: the 30 days are the line's own.
+              <HintLine
+                name={t("common.about", { label: t("artifacts.trashTitle") })}
+                hint={t("common.joinSentences", { a: t("drive.trashNote"), b: t("drive.trashStorage") })}
+              >
+                {t("artifacts.trashHint")}
+              </HintLine>
+            ) : here ? undefined : (
+              t("drive.subtitle")
+            )
+          }
           lead={
             trashOpen ? (
               <Button
@@ -535,6 +548,7 @@ export function DrivePage({
                 <Button
                   variant="ghost"
                   icon="trash"
+                  className="drive-trashbtn"
                   onClick={() => {
                     setTrashOpen(true);
                     clearSelection();

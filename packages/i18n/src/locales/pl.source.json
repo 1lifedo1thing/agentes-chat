@@ -59868,9 +59868,6 @@
   "live.kinds.canvasHint": {
     "value": "Images, notes and loose ideas"
   },
-  "live.kinds.documentHint": {
-    "value": "Text written together"
-  },
   "live.kinds.untitled.spreadsheet": {
     "value": "Untitled spreadsheet"
   },

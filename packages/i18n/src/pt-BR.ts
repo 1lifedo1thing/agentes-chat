@@ -15440,7 +15440,7 @@ export const ptBR = {
     path: "Caminho da pasta",
     up: "Subir um nível",
     folderEmptyTitle: "Esta pasta está vazia",
-    folderEmptyText: "Solte arquivos aqui ou envie. Arrastar um arquivo para uma pasta move ele para lá.",
+    folderEmptyText: "Solte arquivos aqui ou envie.",
     folderEmptyViewer: "Os arquivos colocados nesta pasta aparecem aqui.",
     move: "Mover",
     moveToMenu: "Mover para",
@@ -25875,7 +25875,6 @@ export const ptBR = {
       spreadsheetHint: "Números e fórmulas, em equipe",
       slidesHint: "Slides para mostrar",
       canvasHint: "Imagens, notas e ideias soltas",
-      documentHint: "Texto escrito em conjunto",
       untitled: {
         spreadsheet: "Planilha sem título",
         slides: "Apresentação sem título",

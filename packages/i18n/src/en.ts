@@ -15609,7 +15609,7 @@ export const en = {
     path: "Folder path",
     up: "Up one level",
     folderEmptyTitle: "This folder is empty",
-    folderEmptyText: "Drop files here, or upload them. Dragging a file onto a folder moves it.",
+    folderEmptyText: "Drop files here, or upload them.",
     folderEmptyViewer: "Files put in this folder show up here.",
     move: "Move",
     moveToMenu: "Move to",
@@ -26371,7 +26371,6 @@ export const en = {
       spreadsheetHint: "Numbers and formulas, as a team",
       slidesHint: "Slides to show",
       canvasHint: "Images, notes and loose ideas",
-      documentHint: "Text written together",
       /** The name a new file starts with, selected so the person types its own. */
       untitled: {
         spreadsheet: "Untitled spreadsheet",
