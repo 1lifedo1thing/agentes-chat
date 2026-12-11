@@ -14509,11 +14509,18 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   /* The keys' ring sits outside the told node's own. */
   outline-offset: 3px;
 }
-/* A finger gets the cell's height, not only the dot. */
+/* A finger gets the cell's height, not only the dot. At the track's two ends it stops at the track's edge: the end
+   nodes sit on it, and a hit area past it ran past the box the track is in. */
 .ac-track__node::after {
   content: "";
   position: absolute;
   inset: -6px -2px;
+}
+.ac-track__step:first-child .ac-track__node::after {
+  left: 0;
+}
+.ac-track__step:last-child .ac-track__node::after {
+  right: 0;
 }
 .ac-track__node svg {
   width: 14px;
