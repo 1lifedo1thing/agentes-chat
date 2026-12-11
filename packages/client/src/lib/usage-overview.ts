@@ -261,7 +261,8 @@ export function outlookWords(
       why: [t("usageOverview.why.planOk", { name, percent: formatPercent(locale, Math.round(o.ends)), renew })],
     };
   }
-  const month = formatMonth(locale, new Date(o.start));
+  // The API's budget months are UTC's (`budgetPeriodOf`): behind UTC, 1 Dec 00:00 is still 30 Nov on the clock.
+  const month = dateFormat(locale, { month: "long", timeZone: "UTC" }).format(new Date(o.start));
   const money = o.budgetUsd !== undefined && o.spentUsd !== undefined;
   if (o.short && o.full)
     return {
@@ -294,10 +295,14 @@ export interface BurnTick {
   center: boolean;
 }
 
-/** The chart's marks along its time: each day's name over a week, else every seventh day ("1 dez.", "8", "15"). */
-export function burnTicks(locale: string, o: Pick<UsageOutlook, "start" | "end">): BurnTick[] {
+/**
+ * The chart's marks along its time: each day's name over a week, else every seventh day ("1 dez.", "8", "15"). The
+ * API's month in UTC's days, as its budget counts them; a plan's window on the reader's clock.
+ */
+export function burnTicks(locale: string, o: Pick<UsageOutlook, "start" | "end"> & { kind?: string }): BurnTick[] {
   const start = Date.parse(o.start);
   const end = Date.parse(o.end);
+  const zone = o.kind === "api" ? "UTC" : undefined;
   if (end - start <= 8 * DAY) {
     const weekday = dateFormat(locale, { weekday: "short" });
     const ticks: BurnTick[] = [];
@@ -305,13 +310,13 @@ export function burnTicks(locale: string, o: Pick<UsageOutlook, "start" | "end">
       ticks.push({ at, label: weekday.format(new Date(at)).replace(/\.$/, ""), center: true });
     return ticks;
   }
-  const day = dateFormat(locale, { day: "numeric" });
+  const day = dateFormat(locale, { day: "numeric", ...(zone ? { timeZone: zone } : {}) });
   return [0, 7, 14, 21, 28]
     .map((n) => start + n * DAY)
     .filter((at) => at < end - DAY)
     .map((at, i) => ({
       at,
-      label: i === 0 ? formatShortDate(locale, new Date(at).toISOString()) : day.format(new Date(at)),
+      label: i === 0 ? formatShortDate(locale, new Date(at).toISOString(), false, zone) : day.format(new Date(at)),
       center: false,
     }));
 }

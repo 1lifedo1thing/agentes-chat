@@ -35,8 +35,12 @@ budgets. The answer is whichever reaches its limit first; if none does, the plan
 - Its chart: the window so far, from 0 at its start to its percent now, shaped by the account's use hour by hour
   priced at the API's list price (as each agent's part of a window, ADR 0063); then a dashed line at this pace to the
   limit or to when it renews, the limit's line, "now" and where it ends. The chat charts' dithered area and line.
-- The other accounts in use, one line each with the kit's compact meter, and the API key's spend against its
-  budgets.
+- The workspace's other accounts, one line each with the kit's compact meter (its week's and month's percent): the
+  ones agents think with now first, then those none does (their limits still matter to whoever moves an agent onto
+  one), as Uso's list by account has them; and the API key's spend against its budgets. With several accounts the
+  answer above is the one that runs out first, so the screen still answers in one sentence.
+- The API's month is UTC's, as its budgets count it (`budgetPeriodOf`): its name and its chart's days are written in
+  UTC, so behind UTC its month never reads as the one before, nor its chart starts on that one's last day.
 
 **Then how much was used, over one period** (this month, the last 7 or 30 days, last month: the people view's
 periods), the screen's one choice, in a menu:

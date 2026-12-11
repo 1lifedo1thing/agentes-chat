@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
 import type { PlanUsage } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { eq, inArray, schema } from "@agenteschat/db";
 import { budgetPeriodOf, createAgent, forecastOf, orgUsageOverview, overviewSpan, recordPlanUsage } from "../src";
 import { addMember, type Fixture, setup } from "./fixtures";
 import { pairMachine } from "./machine-fixtures";
@@ -249,6 +249,23 @@ test("on the API alone the answer is the month's spend against the agents' budge
   expect(seen.outlook).toMatchObject({ kind: "api" });
   expect(seen.outlook?.spentUsd).toBeUndefined();
   expect(seen.outlook?.budgetUsd).toBeUndefined();
+});
+
+test("an account no agent thinks with now still shows its limits under the other accounts", async () => {
+  const { atlas, spend } = await scene(30);
+  await spend(f.agent.id, PESSOAL, "claude-opus-5-5", 20_000);
+  // Both agents moved to the API key: the answer is its month, the Pessoal account one of the others, idle.
+  await f.db
+    .update(schema.agents)
+    .set({ brain: "model", machineId: null, brainAccountId: null, monthlyBudgetNanoUsd: 10_000_000_000 })
+    .where(inArray(schema.agents.id, [f.agent.id, atlas.id]));
+  await apiCall(f.agent.id, 5_000, 1);
+
+  const view = await orgUsageOverview(f.db, f.owner.id, f.org.id);
+  expect(view.outlook).toMatchObject({ kind: "api" });
+  expect(
+    view.accounts.map((a) => [a.account.label, a.usage?.windows.map((w) => w.usedPercent), a.agents.length]),
+  ).toEqual([["Pessoal", [60, 30], 0]]);
 });
 
 test("another period: its own days and the span before it; nothing used reads as no comparison", async () => {

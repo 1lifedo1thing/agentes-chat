@@ -13,6 +13,7 @@ import {
   planWindowRows,
   planWindowStart,
   readUsageRows,
+  sourceKeyOf,
   tokensOf,
   type UsageContext,
   type UsageRow,
@@ -153,7 +154,7 @@ export interface UsageOverview {
   models: UsageOverviewModel[];
   agents: UsageOverviewAgent[];
   outlook: UsageOutlook | null;
-  /** The other plan accounts the agents think with now. */
+  /** The workspace's other plan accounts: the ones agents think with now first, then the rest. */
   accounts: UsageOverviewAccount[];
   /** The API's month, when agents use it and the outlook is a plan's. */
   api: { percent: number; spentUsd?: number; budgetUsd?: number; agents: { agentId: string; name: string }[] } | null;
@@ -456,10 +457,26 @@ export async function orgUsageOverview(
     api,
   );
   const fullest = (u: PlanUsage | null) => Math.max(0, ...(u?.windows.map((w) => w.usedPercent) ?? []));
-  const accounts = plans
-    .filter((p) => !(outlook?.kind === "plan" && outlook.account?.key === p.key))
-    .map((p) => ({ account: p.found.info, usage: p.found.usage, agents: p.agents }))
-    .sort((a, b) => fullest(b.usage) - fullest(a.usage) || a.account.key.localeCompare(b.account.key));
+  // Every account the workspace has, as Uso's list by account has them: the ones no agent thinks with now too (their
+  // limits still count for whoever moves an agent onto them), and those that thought in this period.
+  const idle = new Set<string>();
+  for (const { row } of ctx.accounts.values()) idle.add(sourceKeyOf(row.machineId, row.kind, row.id));
+  for (const r of rows) if (r.machineId && r.plan) idle.add(r.key);
+  for (const key of inUse.keys()) idle.delete(key);
+  const accounts = [
+    ...plans.map((p) => ({ account: p.found.info, usage: p.found.usage, agents: p.agents })),
+    ...[...idle].flatMap((key) => {
+      const found = usageAccountOf(ctx, key, userId);
+      return found ? [{ account: found.info, usage: found.usage, agents: [] }] : [];
+    }),
+  ]
+    .filter((a) => !(outlook?.kind === "plan" && outlook.account?.key === a.account.key))
+    .sort(
+      (a, b) =>
+        Number(b.agents.length > 0) - Number(a.agents.length > 0) ||
+        fullest(b.usage) - fullest(a.usage) ||
+        a.account.key.localeCompare(b.account.key),
+    );
 
   const beforeTokens = Number(earlier?.n ?? 0);
   return {

@@ -224,5 +224,8 @@ describe("the answer in words", () => {
     const month = burnTicks("pt-BR", { start: "2026-12-01T00:00:00.000Z", end: "2027-01-01T00:00:00.000Z" });
     expect(month).toHaveLength(5);
     expect(month.every((t) => !t.center)).toBe(true);
+    // The API's month is UTC's: on any clock it starts on the 1st, never the evening before.
+    const api = burnTicks("pt-BR", { kind: "api", start: "2026-12-01T00:00:00.000Z", end: "2027-01-01T00:00:00.000Z" });
+    expect(api.map((t) => t.label.split(" ")[0])).toEqual(["1", "8", "15", "22", "29"]);
   });
 });
