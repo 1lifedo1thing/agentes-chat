@@ -8299,7 +8299,8 @@ html:not([data-pointer]) .izoom__stage:focus-visible {
   width: 100%;
   height: 100%;
 }
-.phone-code .machine-pair__steps {
+/* The steps and the line under them start on the dialog's edge, as its tabs do; the code and its timer stay centred. */
+.phone-code :is(.machine-pair__steps, .phone-code__note) {
   align-self: stretch;
 }
 /* Another computer's sign-in code, read off this screen and typed there. */
