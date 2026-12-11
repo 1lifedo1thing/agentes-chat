@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
+import { Avatar } from "../src/components/Avatar";
 import { Button } from "../src/components/Button";
 import { Switch } from "../src/components/Checkbox";
-import { Chip } from "../src/components/Chip";
 import { Section, SettingNote, SettingRow, SettingRows } from "../src/components/Settings";
 
 const meta = {
@@ -58,7 +58,7 @@ export const WithValue: Story = {
 export const WithLead: Story = {
   name: "With lead",
   render: () => (
-    <SettingRow title="Ada" lead={<Chip>Ada</Chip>} sub="Support agent">
+    <SettingRow title="Ada" lead={<Avatar kind="agent" name="Ada" size="xs" />} sub="Support agent">
       <Button size="sm">Open</Button>
     </SettingRow>
   ),
@@ -118,7 +118,7 @@ export const InACard: Story = {
 };
 export const Notes: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: 12 }}>
+    <div>
       <SettingNote icon="info">A rule that always holds.</SettingNote>
       <SettingNote icon="info" quiet>
         3 of 10 seats used

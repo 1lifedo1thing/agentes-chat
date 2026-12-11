@@ -13485,6 +13485,7 @@ label.ac-setrow__title {
 /* A row that opens something is a button: no button look of its own. */
 button.ac-setrow--open {
   width: 100%;
+  padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -13513,17 +13514,15 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
 .ac-setrow--toggle:has(.ac-switch:disabled) .ac-setrow__hit {
   cursor: default;
 }
+/* A row whose own switch or box is off-limits: its title steps back with it (its status line says why). */
+.ac-setrow:has(> :is(.ac-setrow__text, .ac-setrow__end) :is(.ac-switch, .ac-check):disabled)
+  > .ac-setrow__text
+  .ac-setrow__title {
+  color: var(--ink-muted);
+}
 /* A setting that only applies while the row above is on: in from that row's words. */
 .ac-setrow--nested {
   padding-inline-start: var(--space-6);
-}
-@media (max-width: 760px) {
-  .ac-setrow {
-    align-items: flex-start;
-  }
-  .ac-setrow:is(.ac-setrow--toggle, .ac-setrow--open) {
-    align-items: center;
-  }
 }
 /*
  * `SettingRows`: rows in a card, grouped by space (no hairlines), each the card's width so its hover reaches the card's

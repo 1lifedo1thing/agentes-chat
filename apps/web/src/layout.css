@@ -13915,11 +13915,6 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   font-size: 14px;
 }
 
-/* Configurações › Aprovações (ADR 0139): a row whose box is the choice, on its label's line (the kit row's lead); greyed
-   when the person can't decide it. */
-.rh-check:has(.ac-check:disabled) .ac-setrow__title {
-  color: var(--muted);
-}
 .rh-money .ac-input-affix {
   width: 120px;
 }
