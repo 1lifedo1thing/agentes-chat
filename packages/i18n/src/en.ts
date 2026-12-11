@@ -13533,8 +13533,7 @@ export const en = {
       off: "Nobody here can send audio.",
       /** The switch can't turn on: nothing on this server records yet. For the server's owner, who chooses below. */
       unavailable: "Nothing turns voice into text on this server yet. Choose it below.",
-      unavailableAsk:
-        "Nothing turns voice into text on this server yet. Whoever runs it chooses what does, on this same page.",
+      unavailableAsk: "This server can't turn voice into text yet. Whoever runs it can set that up here.",
     },
     /** The speech model downloaded to this server's own computer (`speech-local.ts`). `size`: "738 MB". */
     here: {
