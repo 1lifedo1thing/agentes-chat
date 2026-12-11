@@ -10234,10 +10234,8 @@ export const ptBR = {
       startNow: "Começar agora",
     },
     askTitle_female: "Pedir à {{name}} para fazer esta tarefa",
-    askText:
-      "O {{name}} lê o que precisa, comenta o plano aqui e faz. O que for sensível, como publicar, pede sua aprovação.",
-    askText_female:
-      "A {{name}} lê o que precisa, comenta o plano aqui e faz. O que for sensível, como publicar, pede sua aprovação.",
+    askText: "O {{name}} lê o que precisa, comenta o plano aqui e faz.",
+    askText_female: "A {{name}} lê o que precisa, comenta o plano aqui e faz.",
     askFirst: "Me ajuda a criar as primeiras tarefas do time.",
     askButton: "Pedir ao {{name}}",
     askButton_female: "Pedir à {{name}}",

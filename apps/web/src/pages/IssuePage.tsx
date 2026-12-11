@@ -855,7 +855,7 @@ function AskAgent({ issue }: { issue: Issue }) {
           {others.slice(0, 3).map((a) => (
             <button key={a.id} type="button" className="issue-ask__other" onClick={() => ask(a)}>
               {avatar({ type: "agent", id: a.id }, "xs")}
-              {a.name}
+              {t("issues.askButton", { context: agentGrammar(a.name).context, name: a.name })}
             </button>
           ))}
         </Locked>
