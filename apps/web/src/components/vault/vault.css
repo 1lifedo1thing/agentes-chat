@@ -542,8 +542,10 @@ html:not([data-pointer]) .vlt-drop__area:focus-visible {
     margin-bottom: 0;
   }
   /* The title's capitals start at the icon's top, as `.ac-captop`'s do. */
-  .vlt-drop__area > b {
-    margin-block-start: calc(var(--cap-top) - 0.5lh);
+  @supports (top: 1lh) {
+    .vlt-drop__area > b {
+      margin-block-start: calc(var(--cap-top) - 0.5lh);
+    }
   }
 }
 .vlt-import__file,
