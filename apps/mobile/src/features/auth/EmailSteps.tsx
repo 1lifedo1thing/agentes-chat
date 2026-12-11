@@ -192,7 +192,7 @@ export function EmailSteps({
       by ? t(modeKey(preview, "invite.hello"), { name: by, org }) : t(modeKey(preview, "invite.helloNoName"), { org }),
       t(modeKey(preview, "invite.nameLead")),
     ],
-    password: wrong ? [t("auth.flow.wrong")] : [calledYou, t("mobile.invite.join.passwordLead")],
+    password: wrong ? [t("auth.flow.wrong")] : [calledYou, t("invite.passwordLead")],
     social:
       linked.length > 0
         ? [calledYou, t("invite.socialLead", { providers: providerNames })]
