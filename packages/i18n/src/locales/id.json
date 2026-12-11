@@ -745,6 +745,7 @@
       "done": "Kata sandi baru tersimpan.",
       "doneLead": "Sesi lainnya sudah dikeluarkan.",
       "expired": "Tautan ini sudah kedaluwarsa.",
+      "expiredLead": "Setiap tautan hanya berlaku sekali, selama satu jam.",
       "askAgain": "Minta tautan lain"
     },
     "owner": {
@@ -8097,8 +8098,6 @@
     "picker": {
       "title": "Aplikasi {{name}}",
       "titleBlank": "Aplikasi agen",
-      "lead": "Aplikasi yang terhubung langsung masuk ke kartu. Yang lain bisa kamu hubungkan di sini.",
-      "leadList": "Aplikasi yang terhubung langsung masuk ke daftar. Yang lain bisa kamu hubungkan di sini.",
       "suggested": "Disarankan untuk {{name}}",
       "suggestedBlank": "Disarankan",
       "use": "Pakai",
@@ -23283,8 +23282,8 @@
       "wiki": {
         "title": "Wiki adalah dokumentasi {{org}}",
         "titlePersonal": "Wiki menyimpan yang penting",
-        "text": "Dokumentasi bersama perusahaan: proses, harga, cara bicara dengan pelanggan. Para agen membacanya sebelum menjawab dan menulis di sana saat belajar hal baru.",
-        "textPersonal": "Catatanmu di satu tempat: tagihan, dokumen, cara kamu suka sesuatu dikerjakan. Agen-agenmu membacanya sebelum menjawab dan menulis saat belajar hal baru.",
+        "text": "Para agen membacanya sebelum menjawab dan menambahkan apa yang mereka pelajari.",
+        "textPersonal": "Catatanmu di satu tempat. Agen-agenmu membacanya sebelum menjawab dan menambahkan apa yang mereka pelajari.",
         "pages": {
           "left": "Harga",
           "right": "Apa yang dikerjakan {{org}}",
@@ -23330,7 +23329,7 @@
         "title": "Semua siap untuk mulai",
         "word": "BETA",
         "left_other": "Tinggal {{count}} hal lagi.",
-        "later": "Kalau kamu tunda, daftar ini tetap ada di percakapanmu dengan {{name}}, supaya bisa kamu selesaikan kapan pun.",
+        "later": "Daftar ini tetap ada di percakapanmu dengan {{name}}.",
         "none": "Semuanya sudah siap. Sekarang tinggal ngobrol dengan tim.",
         "nonePersonal": "Semuanya sudah siap. Sekarang tinggal ngobrol dengan agen-agenmu.",
         "noAi": "{{name}} belum punya AI untuk berpikir. Hubungkan satu agar hasil kerja pertama bisa dimulai.",

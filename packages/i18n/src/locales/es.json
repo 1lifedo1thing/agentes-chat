@@ -779,6 +779,7 @@
       "done": "Nueva contraseña guardada.",
       "doneLead": "Se cerraron tus otras sesiones.",
       "expired": "Este enlace venció.",
+      "expiredLead": "Cada enlace sirve una vez, durante una hora.",
       "askAgain": "Pedir otro enlace"
     },
     "owner": {
@@ -8623,8 +8624,6 @@
     "picker": {
       "title": "Apps de {{name}}",
       "titleBlank": "Apps del agente",
-      "lead": "Una app conectada entra en la tarjeta al momento. Las demás las conectas aquí mismo.",
-      "leadList": "Una app conectada entra en la lista al momento. Las demás las conectas aquí mismo.",
       "suggested": "Sugeridas para {{name}}",
       "suggestedBlank": "Sugeridas",
       "use": "Usar",
@@ -24584,8 +24583,8 @@
       "wiki": {
         "title": "La wiki es la documentación de {{org}}",
         "titlePersonal": "La wiki guarda lo que importa",
-        "text": "La documentación compartida de la empresa: procesos, precios, cómo hablar con los clientes. Los agentes la leen antes de responder y escriben en ella cuando aprenden algo nuevo.",
-        "textPersonal": "Tus notas en un solo lugar: cuentas, documentos, cómo te gusta que se hagan las cosas. Tus agentes las leen antes de responder y escriben cuando aprenden algo nuevo.",
+        "text": "Los agentes la leen antes de responder y suman lo que aprenden.",
+        "textPersonal": "Tus notas en un solo lugar. Tus agentes las leen antes de responder y suman lo que aprenden.",
         "pages": {
           "left": "Precios",
           "right": "Qué hace {{org}}",
@@ -24632,7 +24631,7 @@
         "word": "BETA",
         "left_one": "Falta solo una cosa.",
         "left_other": "Faltan {{count}} cosas.",
-        "later": "Si lo dejas para después, esta lista se queda en tu conversación con {{name}}, para que la termines cuando quieras.",
+        "later": "Esta lista se queda en tu conversación con {{name}}.",
         "none": "Todo está en su lugar. Ahora solo habla con el equipo.",
         "nonePersonal": "Todo está en su lugar. Ahora solo habla con tus agentes.",
         "noAi": "{{name}} todavía no tiene una IA para pensar. Conecta una para que empiece la primera entrega.",

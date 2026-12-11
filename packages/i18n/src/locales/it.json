@@ -779,6 +779,7 @@
       "done": "Nuova password salvata.",
       "doneLead": "Le tue altre sessioni sono state chiuse.",
       "expired": "Questo link è scaduto.",
+      "expiredLead": "Ogni link funziona una volta, per un'ora.",
       "askAgain": "Chiedi un altro link"
     },
     "owner": {
@@ -8691,8 +8692,6 @@
     "picker": {
       "title": "App di {{name}}",
       "titleBlank": "App dell'agente",
-      "lead": "Un'app collegata entra subito nella scheda. Le altre le colleghi qui.",
-      "leadList": "Un'app collegata entra subito nell'elenco. Le altre le colleghi qui.",
       "suggested": "Suggerite per {{name}}",
       "suggestedBlank": "Suggerite",
       "use": "Usa",
@@ -24751,8 +24750,8 @@
       "wiki": {
         "title": "Il wiki è la documentazione di {{org}}",
         "titlePersonal": "Il wiki custodisce ciò che conta",
-        "text": "La documentazione condivisa dell'azienda: processi, prezzi, come parlare con i clienti. Gli agenti la leggono prima di rispondere e ci scrivono quando imparano qualcosa di nuovo.",
-        "textPersonal": "Le tue note in un solo posto: bollette, documenti, come ti piace che si facciano le cose. I tuoi agenti le leggono prima di rispondere e scrivono quando imparano qualcosa di nuovo.",
+        "text": "Gli agenti la leggono prima di rispondere e aggiungono ciò che imparano.",
+        "textPersonal": "Le tue note in un solo posto. I tuoi agenti le leggono prima di rispondere e aggiungono ciò che imparano.",
         "pages": {
           "left": "Prezzi",
           "right": "Cosa fa {{org}}",
@@ -24799,7 +24798,7 @@
         "word": "BETA",
         "left_one": "Manca solo una cosa.",
         "left_other": "Mancano {{count}} cose.",
-        "later": "Se lo lasci per dopo, questa lista resta nella tua conversazione con {{name}}, per finirla quando vuoi.",
+        "later": "Questa lista resta nella tua conversazione con {{name}}.",
         "none": "È tutto a posto. Ora basta parlare con il team.",
         "nonePersonal": "È tutto a posto. Ora basta parlare con i tuoi agenti.",
         "noAi": "{{name}} non ha ancora un'IA per pensare. Collegane una perché la prima consegna cominci.",

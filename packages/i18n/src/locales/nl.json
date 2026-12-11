@@ -762,6 +762,7 @@
       "done": "Nieuw wachtwoord opgeslagen.",
       "doneLead": "Je andere sessies zijn uitgelogd.",
       "expired": "Deze link is verlopen.",
+      "expiredLead": "Elke link werkt één keer, een uur lang.",
       "askAgain": "Nieuwe link aanvragen"
     },
     "owner": {
@@ -8424,8 +8425,6 @@
     "picker": {
       "title": "Apps van {{name}}",
       "titleBlank": "Apps van de agent",
-      "lead": "Een gekoppelde app komt meteen op de kaart. Andere koppel je hier.",
-      "leadList": "Een gekoppelde app komt meteen op de lijst. Andere koppel je hier.",
       "suggested": "Voorgesteld voor {{name}}",
       "suggestedBlank": "Voorgesteld",
       "use": "Gebruiken",
@@ -24109,8 +24108,8 @@
       "wiki": {
         "title": "De wiki is de documentatie van {{org}}",
         "titlePersonal": "De wiki bewaart wat ertoe doet",
-        "text": "De gedeelde documentatie van het bedrijf: processen, prijzen, hoe je met klanten praat. De agents lezen hem voordat ze antwoorden en schrijven erin als ze iets nieuws leren.",
-        "textPersonal": "Je notities op één plek: rekeningen, documenten, hoe je dingen graag gedaan ziet. Je agents lezen ze voordat ze antwoorden en schrijven als ze iets nieuws leren.",
+        "text": "De agents lezen hem voordat ze antwoorden en vullen aan wat ze leren.",
+        "textPersonal": "Je notities op één plek. Je agents lezen ze voordat ze antwoorden en vullen aan wat ze leren.",
         "pages": {
           "left": "Prijzen",
           "right": "Wat {{org}} doet",
@@ -24157,7 +24156,7 @@
         "word": "BETA",
         "left_one": "Nog maar één ding.",
         "left_other": "Nog {{count}} dingen.",
-        "later": "Als je het voor later bewaart, blijft deze lijst in je gesprek met {{name}}, zodat je hem afmaakt wanneer je wilt.",
+        "later": "Deze lijst blijft in je gesprek met {{name}}.",
         "none": "Alles staat klaar. Nu gewoon met het team praten.",
         "nonePersonal": "Alles staat klaar. Nu gewoon met je agents praten.",
         "noAi": "{{name}} heeft nog geen AI om mee te denken. Koppel er een, dan begint de eerste levering.",

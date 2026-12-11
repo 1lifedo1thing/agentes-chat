@@ -779,6 +779,7 @@
       "done": "Nouveau mot de passe enregistré.",
       "doneLead": "Vos autres sessions ont été déconnectées.",
       "expired": "Ce lien a expiré.",
+      "expiredLead": "Chaque lien fonctionne une fois, pendant une heure.",
       "askAgain": "Demander un autre lien"
     },
     "owner": {
@@ -8676,8 +8677,6 @@
     "picker": {
       "title": "Apps de {{name}}",
       "titleBlank": "Apps de l'agent",
-      "lead": "Une app connectée arrive tout de suite sur la carte. Les autres, tu les connectes ici même.",
-      "leadList": "Une app connectée arrive tout de suite dans la liste. Les autres, tu les connectes ici même.",
       "suggested": "Suggérées pour {{name}}",
       "suggestedBlank": "Suggérées",
       "use": "Utiliser",
@@ -24735,8 +24734,8 @@
       "wiki": {
         "title": "Le wiki est la documentation de {{org}}",
         "titlePersonal": "Le wiki garde ce qui compte",
-        "text": "La documentation partagée de l'entreprise : processus, prix, façon de parler aux clients. Les agents la lisent avant de répondre et y écrivent quand ils apprennent quelque chose.",
-        "textPersonal": "Vos notes au même endroit : factures, documents, la façon dont vous aimez que les choses soient faites. Vos agents les lisent avant de répondre et écrivent quand ils apprennent quelque chose.",
+        "text": "Les agents la lisent avant de répondre et y ajoutent ce qu'ils apprennent.",
+        "textPersonal": "Vos notes au même endroit. Vos agents les lisent avant de répondre et y ajoutent ce qu'ils apprennent.",
         "pages": {
           "left": "Tarifs",
           "right": "Ce que fait {{org}}",
@@ -24783,7 +24782,7 @@
         "word": "BETA",
         "left_one": "Plus qu'une chose.",
         "left_other": "Encore {{count}} choses.",
-        "later": "Si vous remettez à plus tard, cette liste reste dans votre conversation avec {{name}}, pour la finir quand vous voulez.",
+        "later": "Cette liste reste dans votre conversation avec {{name}}.",
         "none": "Tout est en place. Il ne reste qu'à parler à l'équipe.",
         "nonePersonal": "Tout est en place. Il ne reste qu'à parler à vos agents.",
         "noAi": "{{name}} n'a pas encore d'IA pour réfléchir. Connectez-en une pour que le premier livrable commence.",

@@ -762,6 +762,7 @@
       "done": "Yeni şifre kaydedildi.",
       "doneLead": "Diğer oturumlarınız kapatıldı.",
       "expired": "Bu bağlantının süresi doldu.",
+      "expiredLead": "Her bağlantı bir kez ve bir saat boyunca çalışır.",
       "askAgain": "Başka bir bağlantı iste"
     },
     "owner": {
@@ -8335,8 +8336,6 @@
     "picker": {
       "title": "{{name}} uygulamaları",
       "titleBlank": "Ajanın uygulamaları",
-      "lead": "Bağlı bir uygulama hemen karta eklenir. Diğerlerini burada bağlarsın.",
-      "leadList": "Bağlı bir uygulama hemen listeye eklenir. Diğerlerini burada bağlarsın.",
       "suggested": "{{name}} için önerilenler",
       "suggestedBlank": "Önerilenler",
       "use": "Kullan",
@@ -23846,8 +23845,8 @@
       "wiki": {
         "title": "Wiki, {{org}} belgeleridir",
         "titlePersonal": "Wiki önemli olanı saklar",
-        "text": "Şirketin ortak belgeleri: süreçler, fiyatlar, müşteriyle nasıl konuşulacağı. Ajanlar yanıt vermeden önce okur, yeni bir şey öğrendiklerinde yazar.",
-        "textPersonal": "Notlarınız tek bir yerde: faturalar, belgeler, işlerin nasıl yapılmasını sevdiğiniz. Ajanlarınız yanıt vermeden önce okur, yeni bir şey öğrendiklerinde yazar.",
+        "text": "Ajanlar yanıt vermeden önce okur ve öğrendiklerini ekler.",
+        "textPersonal": "Notlarınız tek bir yerde. Ajanlarınız yanıt vermeden önce okur ve öğrendiklerini ekler.",
         "pages": {
           "left": "Fiyatlar",
           "right": "{{org}} ne yapar",
@@ -23894,7 +23893,7 @@
         "word": "BETA",
         "left_one": "Yalnızca bir şey kaldı.",
         "left_other": "{{count}} şey kaldı.",
-        "later": "Sonraya bırakırsanız bu liste {{name}} ile olan sohbetinizde kalır, istediğiniz zaman bitirirsiniz.",
+        "later": "Bu liste {{name}} ile olan sohbetinizde kalır.",
         "none": "Her şey yerinde. Artık ekiple konuşmanız yeterli.",
         "nonePersonal": "Her şey yerinde. Artık ajanlarınızla konuşmanız yeterli.",
         "noAi": "{{name}} ajanının henüz düşünmek için bir yapay zekası yok. İlk teslimatın başlaması için bir tane bağlayın.",

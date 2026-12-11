@@ -1850,6 +1850,9 @@
   "auth.reset.expired": {
     "value": "This link expired."
   },
+  "auth.reset.expiredLead": {
+    "value": "Each link works once, for an hour."
+  },
   "auth.reset.askAgain": {
     "value": "Ask for another link"
   },
@@ -20505,12 +20508,6 @@
   },
   "newAgentCard.picker.titleBlank": {
     "value": "The agent's apps"
-  },
-  "newAgentCard.picker.lead": {
-    "value": "A connected app goes on the card at once. Connect any other right here."
-  },
-  "newAgentCard.picker.leadList": {
-    "value": "A connected app goes on the list at once. Connect any other right here."
   },
   "newAgentCard.picker.suggested": {
     "value": "Suggested for {{name}}"
@@ -58385,10 +58382,10 @@
     "value": "The wiki keeps what matters"
   },
   "arrival.welcome.wiki.text": {
-    "value": "The company's shared documentation: processes, prices, how to talk to customers. The agents read it before they answer and write to it when they learn something new."
+    "value": "The agents read it before they answer, and add what they learn."
   },
   "arrival.welcome.wiki.textPersonal": {
-    "value": "Your notes in one place: bills, documents, how you like things done. Your agents read them before they answer and write when they learn something new."
+    "value": "Your notes in one place. Your agents read them before they answer, and add what they learn."
   },
   "arrival.welcome.wiki.pages.left": {
     "value": "Prices"
@@ -58487,7 +58484,7 @@
     }
   },
   "arrival.welcome.ready.later": {
-    "value": "If you leave it for later, this list stays in your conversation with {{name}}, for you to finish whenever you like."
+    "value": "This list stays in your conversation with {{name}}."
   },
   "arrival.welcome.ready.none": {
     "value": "Everything is in place. Now just talk to the team."

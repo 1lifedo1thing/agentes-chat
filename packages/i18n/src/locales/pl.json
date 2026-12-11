@@ -796,6 +796,7 @@
       "done": "Zapisano nowe hasło.",
       "doneLead": "Twoje pozostałe sesje zostały wylogowane.",
       "expired": "Ten link wygasł.",
+      "expiredLead": "Każdy link działa raz, przez godzinę.",
       "askAgain": "Poproś o nowy link"
     },
     "owner": {
@@ -8966,8 +8967,6 @@
     "picker": {
       "title": "Aplikacje: {{name}}",
       "titleBlank": "Aplikacje agenta",
-      "lead": "Połączona aplikacja od razu trafia na kartę. Inne połączysz tutaj.",
-      "leadList": "Połączona aplikacja od razu trafia na listę. Inne połączysz tutaj.",
       "suggested": "Sugerowane dla: {{name}}",
       "suggestedBlank": "Sugerowane",
       "use": "Użyj",
@@ -25414,8 +25413,8 @@
       "wiki": {
         "title": "Wiki to dokumentacja {{org}}",
         "titlePersonal": "Wiki przechowuje to, co ważne",
-        "text": "Wspólna dokumentacja firmy: procesy, ceny, sposób rozmowy z klientami. Agenci czytają ją przed odpowiedzią i dopisują, gdy uczą się czegoś nowego.",
-        "textPersonal": "Twoje notatki w jednym miejscu: rachunki, dokumenty, to, jak lubisz, żeby wszystko było robione. Twoi agenci czytają je przed odpowiedzią i dopisują, gdy uczą się czegoś nowego.",
+        "text": "Agenci czytają ją przed odpowiedzią i dopisują to, czego się uczą.",
+        "textPersonal": "Twoje notatki w jednym miejscu. Twoi agenci czytają je przed odpowiedzią i dopisują to, czego się uczą.",
         "pages": {
           "left": "Cennik",
           "right": "Czym zajmuje się {{org}}",
@@ -25464,7 +25463,7 @@
         "left_few": "Zostały {{count}} rzeczy.",
         "left_many": "Zostało {{count}} rzeczy.",
         "left_other": "Zostało {{count}} rzeczy.",
-        "later": "Jeśli odłożysz to na później, ta lista zostanie w twojej rozmowie z agentem {{name}}, żeby dokończyć ją, kiedy zechcesz.",
+        "later": "Ta lista zostaje w twojej rozmowie z agentem {{name}}.",
         "none": "Wszystko jest na swoim miejscu. Teraz po prostu rozmawiaj z zespołem.",
         "nonePersonal": "Wszystko jest na swoim miejscu. Teraz po prostu rozmawiaj ze swoimi agentami.",
         "noAi": "Agent {{name}} nie ma jeszcze AI do myślenia. Podłącz ją, a ruszy pierwsza realizacja.",
