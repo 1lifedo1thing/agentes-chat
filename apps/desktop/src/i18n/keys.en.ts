@@ -808,9 +808,8 @@ export const desktopEn = {
       screenDesc: "So agents can see what they do on the screen.",
       diskDesc: "To open the folders you allow without macOS asking again.",
       /** Under the row the person is turning on in System Settings, while the app waits for it. */
-      waitList: "In the System Settings that opened, turn on agentes.chat in the list. We'll notice by ourselves.",
-      waitNotifications:
-        "In the System Settings that opened, allow notifications for agentes.chat. We'll notice by ourselves.",
+      waitList: "In the System Settings that opened, turn on agentes.chat in the list.",
+      waitNotifications: "In the System Settings that opened, allow notifications for agentes.chat.",
       help: "If an update turns one off, we'll tell you right away.",
       later: "Do it later",
     },

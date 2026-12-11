@@ -318,7 +318,7 @@ describe("pairing from the app", () => {
       await act(async () => button(rowOf(el, "Screen Recording"), "Allow")?.click());
       await until(() => waits("Screen Recording") !== null);
       expect(waits("Screen Recording")).toBe(
-        "In the System Settings that opened, turn on agentes.chat in the list. We'll notice by ourselves." +
+        "In the System Settings that opened, turn on agentes.chat in the list." +
           "When macOS asks to Quit & Reopen, choose it. agentes.chat opens again right here.",
       );
       expect(host.mac.panes).toEqual([]);
@@ -363,7 +363,7 @@ describe("pairing from the app", () => {
         expect(host.mac.notifyAsks).toBe(0);
         await until(() => rowOf(el, "Notifications")?.querySelector(".dk-sh__wait"));
         expect(rowOf(el, "Notifications")?.querySelector(".dk-sh__wait")?.textContent).toBe(
-          "In the System Settings that opened, allow notifications for agentes.chat. We'll notice by ourselves.",
+          "In the System Settings that opened, allow notifications for agentes.chat.",
         );
         // Turned on there: read back live.
         host.mac.notifications = "granted";

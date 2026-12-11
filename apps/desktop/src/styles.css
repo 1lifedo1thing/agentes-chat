@@ -1163,11 +1163,12 @@ body[data-window="popover"] {
 .dk-fr__steps li[data-state="warn"] .dk-fr__stepmark {
   color: var(--warn);
 }
+/* A step still to come: a square ring in its row's faint ink, so it reads as a mark and not a speck. */
 .dk-fr__stepdot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 3px;
-  box-shadow: inset 0 0 0 1.5px var(--line2);
+  box-shadow: inset 0 0 0 1.5px currentColor;
 }
 .dk-fr__steptext {
   flex: 1;
@@ -1346,11 +1347,12 @@ body[data-window="popover"] {
 }
 
 /* A progress bar (setting it up, an update's download), placed by its context. */
+/* Its track edged in the stronger hairline: what is still to come reads on a white sheet too. */
 .dk-bar {
   height: 6px;
   border-radius: 3px;
   background: var(--sunken);
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line2);
   overflow: hidden;
 }
 .dk-bar span {
