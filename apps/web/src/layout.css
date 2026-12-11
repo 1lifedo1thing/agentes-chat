@@ -1444,6 +1444,10 @@ html:not([data-pointer]) .member-row--add:focus-visible {
 .channel__spacer {
   flex: 1 0 auto;
 }
+/* Nothing said yet: the empty state stands in the conversation's middle (its own auto margins), not pushed down. */
+.channel__messages:has(> .channel__empty) > .channel__spacer {
+  flex-grow: 0;
+}
 .channel__pill {
   position: relative;
   height: 0;
