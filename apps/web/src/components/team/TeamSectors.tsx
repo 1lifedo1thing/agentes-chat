@@ -236,9 +236,9 @@ function SectorCard({
       <dl className="team-sector-card__rows">
         {/* Each in the label column: beside the lead, "Substitute" lost its select to the next line on a phone. */}
         <dt>{t("team.sectors.leadLabel")}</dt>
-        <dd>{person("leadUserId")}</dd>
+        <dd className="team-sector-card__people">{person("leadUserId")}</dd>
         <dt>{t("team.sectors.backupLabel")}</dt>
-        <dd>{person("backupUserId")}</dd>
+        <dd className="team-sector-card__people">{person("backupUserId")}</dd>
         <dt>{t("team.sectors.supervisor")}</dt>
         <dd>
           <SectorSupervisor group={group} team={team} groups={groups} arranges={arranges} />

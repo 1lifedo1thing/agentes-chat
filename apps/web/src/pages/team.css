@@ -731,6 +731,11 @@
   min-width: 0;
   margin: 0;
 }
+/* A person's row (lead, substitute): its select as wide as its value, as the supervisor's. */
+.team-sector-card__people {
+  display: flex;
+  align-items: center;
+}
 /* What the department lacks (a lead, a substitute): one quiet line with its dot, not a band across the card. An
    `.ac-iconline`, the dot on its first line. */
 .team-sector-card__gap {
