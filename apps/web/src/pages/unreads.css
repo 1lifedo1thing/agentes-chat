@@ -82,3 +82,14 @@
   color: var(--muted);
   font-size: 13px;
 }
+/* A phone keeps the buttons on the name's row: Mark as read is its mark alone (its name stays in its label). */
+@media (max-width: 640px) {
+  .unreads__read.ac-btn {
+    width: var(--control-h-sm);
+    padding: 0;
+    justify-content: center;
+  }
+  .unreads__read > .ac-btn__label {
+    display: none;
+  }
+}
