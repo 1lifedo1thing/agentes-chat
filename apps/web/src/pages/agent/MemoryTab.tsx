@@ -434,7 +434,8 @@ function RightHandLearningCard() {
           title={t("agentPage.memory.learning.forgetAll")}
           hint={t("agentPage.memory.learning.forgetAllHint")}
         >
-          <Button size="sm" variant="danger" onClick={() => setAsking(true)}>
+          {/* A plain button: the red is its confirmation's, where forgetting happens. */}
+          <Button size="sm" onClick={() => setAsking(true)}>
             {t("agentPage.memory.forget")}
           </Button>
         </SettingRow>
