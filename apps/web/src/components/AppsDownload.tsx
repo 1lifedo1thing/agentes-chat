@@ -35,7 +35,7 @@ export function AppsDownloadSection() {
           <p className="gapps__text">{t(inApp ? "appsDownload.inApp" : "appsDownload.computerText")}</p>
         </div>
         {!inApp && (
-          <div className="gapps__acts">
+          <div className="ac-acts">
             <DownloadButtons primary />
             {release && (
               <span className="gapps__meta">
@@ -67,7 +67,7 @@ export function AppsDownloadSection() {
             </div>
             <p className="gapps__text">{t("appsDownload.phoneText")}</p>
           </div>
-          <div className="gapps__acts">
+          <div className="ac-acts">
             {stores.map((s) => (
               <Button key={s.id} asChild size="sm">
                 <a href={s.href} target="_blank" rel="noopener noreferrer">
