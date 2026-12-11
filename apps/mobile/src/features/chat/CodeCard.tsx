@@ -24,6 +24,8 @@ import {
   useToast,
 } from "@/ui";
 import { router } from "@/ui/navigation";
+import { os } from "@/ui/Text";
+import { weightOn, weights } from "@/ui/type-scale";
 import { useColors } from "../shared/hooks";
 import { copyText, MONO } from "../shared/parts";
 import { CHAT_TEXT_MAX_SCALE, chatCodeOf } from "./logic";
@@ -167,19 +169,24 @@ export function FullScreenButton({ onPress, plate = false }: { onPress: () => vo
   );
 }
 
-/** A card's last row ("See all N lines", "See all N rows"): what it leaves out, opened in full screen. */
-export function CardMore({ label, onPress }: { label: string; onPress: () => void }) {
+/**
+ * A card's last row ("See all N lines", "See all N rows"): what it leaves out, opened in full screen. `flat`: the foot
+ * of a block lying flat on a message's words (a table), a little apart from its last row, said as an action (semibold,
+ * in ink, with a chevron).
+ */
+export function CardMore({ label, onPress, flat = false }: { label: string; onPress: () => void; flat?: boolean }) {
   const c = useColors();
   return (
     <PressScale
       onPress={onPress}
       accessibilityRole="button"
-      style={[styles.more, { borderTopColor: c.line }]}
-      contentStyle={[styles.center, styles.moreIn]}
+      style={[styles.more, flat && styles.moreFlat, { borderTopColor: flat ? c.line2 : c.line }]}
+      contentStyle={[styles.center, styles.moreIn, flat && styles.moreAction]}
     >
-      <Text variant="footnote" tone="muted">
+      <Text variant={flat ? "subhead" : "footnote"} tone={flat ? "ink" : "muted"} style={flat && styles.strong}>
         {label}
       </Text>
+      {flat ? <Icon name="right" size={14} color={c.faint} /> : null}
     </PressScale>
   );
 }
@@ -395,6 +402,10 @@ const styles = StyleSheet.create({
   // "Ver as N linhas": the card's last row, as tall as a finger's target.
   more: { borderTopWidth: StyleSheet.hairlineWidth },
   moreIn: { minHeight: TOUCH },
+  moreFlat: { marginTop: 4 },
+  moreAction: { flexDirection: "row", gap: 4 },
+  // Semibold on iOS, Material's medium on Android (which has no semibold).
+  strong: { fontWeight: weightOn(os, weights.semibold) },
   mono: { fontFamily: MONO, fontSize: 13, lineHeight: 20 },
   wrap: { flexShrink: 1 },
   italic: { fontStyle: "italic" },

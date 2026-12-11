@@ -2,6 +2,7 @@ import { everyoneWord, isEveryoneWord } from "@agenteschat/client/lib/everyone";
 import { linkPill, sitePill } from "@agenteschat/client/lib/link-pills";
 import { parseFileLink, parseMessageLink } from "@agenteschat/client/lib/message-links";
 import { linkSite, type TableCellRead, tableColumnKinds } from "@agenteschat/client/lib/table";
+import { mixHex } from "@agenteschat/ui/agent/engine";
 import { LinearGradient } from "expo-linear-gradient";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import {
@@ -246,8 +247,9 @@ function siteCellOf(cell: Inline[]): { href: string; label: string; host: string
  * still (the one after a count too), with a hairline at its edge once the rest has moved under it; a scroll comes to
  * rest at the start of a column, and the side that hides columns fades out. All of it follows the scroll on the UI
  * thread. `surface`: the color under the table (the standing column's and the fade's), the chat's background unless
- * said. `bare`: no box of its own (a `TableCard`'s frame holds it). `full`: the whole screen's (`/table`), the header
- * staying on top as the rows scroll up under it, `bottom` points of room under the last row.
+ * said. `bare`: lying flat on a message's words with no box of its own (`TableCard`): the header on a faint band with
+ * round ends, the first column in semibold, the cells 8 from their edges. `full`: the whole screen's (`/table`), the
+ * header staying on top as the rows scroll up under it, `bottom` points of room under the last row.
  */
 export function Table({
   header,
@@ -330,6 +332,8 @@ export function Table({
   }, [scrolls, total, frame, fitted.widths, standing]);
   const fill = surface ?? c.bg;
   const edge = c.line2 ?? c.line;
+  // Lying flat, the header's band: solid (the standing column's cell covers what passes under it) over the surface.
+  const band = /^#[0-9a-f]{6}$/i.test(fill) ? mixHex(fill, c.ink, 0.06) : c.sunken;
   const x = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler({
     onScroll: (e) => {
@@ -352,6 +356,8 @@ export function Table({
     sized ? chatCellOf(variantStyle(head ? "label" : "subhead"), sized) : null,
     { textAlign: align[col] ?? "left" },
   ];
+  // Lying flat, the first column names its row: in semibold.
+  const names = (col: number, head: boolean) => bare && !head && col === 0 && kinds[0] !== "index";
   const words = (inline: Inline[], col: number, head: boolean) => {
     const site = head || kinds[col] !== "link" ? null : siteCellOf(inline);
     if (site) return <SiteCell site={site} style={textStyle(col, false)} />;
@@ -359,34 +365,53 @@ export function Table({
       <Text
         variant={head ? "label" : "subhead"}
         tone={head || kinds[col] === "index" ? "faint" : "ink"}
-        style={textStyle(col, head)}
+        style={[textStyle(col, head), names(col, head) && styles.bold]}
         maxFontSizeMultiplier={sized ? CHAT_TEXT_MAX_SCALE : undefined}
       >
         <Spans inline={inline} />
       </Text>
     );
   };
-  const cellStyle = (col: number) => [styles.cell, kinds[col] === "index" && styles.count];
+  const cellStyle = (col: number, head = false) => [
+    styles.cell,
+    bare && (head ? styles.flatHead : styles.flatCell),
+    kinds[col] === "index" && styles.count,
+  ];
+  // Lying flat, each header cell is the band, its ends round.
+  const banded = (col: number, head: boolean) =>
+    bare && head
+      ? [
+          { backgroundColor: band },
+          col === 0 && styles.bandStart,
+          col === header.length - 1 && styles.bandEnd,
+        ]
+      : null;
   const cell = (inline: Inline[], col: number, head: boolean) =>
     col < standing ? (
       <Animated.View
         key={col}
-        style={[cellStyle(col), styles.standing, { width: fitted.widths[col], backgroundColor: fill }, stand]}
+        style={[
+          cellStyle(col, head),
+          styles.standing,
+          { width: fitted.widths[col], backgroundColor: fill },
+          banded(col, head),
+          stand,
+        ]}
       >
         {words(inline, col, head)}
       </Animated.View>
     ) : (
-      <View key={col} style={[cellStyle(col), { width: fitted.widths[col] }]}>
+      <View key={col} style={[cellStyle(col, head), { width: fitted.widths[col] }, banded(col, head)]}>
         {words(inline, col, head)}
       </View>
     );
   const headRow = (
-    <View style={[styles.tr, styles.head, { borderBottomColor: edge }]}>
+    <View style={[styles.tr, !bare && styles.head, { borderBottomColor: edge }]}>
       {header.map((h, col) => cell(h, col, true))}
     </View>
   );
   const row = (r: Inline[][], j: number) => (
-    <View key={j} style={[styles.tr, j > 0 && styles.trLine, { borderTopColor: c.line }]}>
+    <View key={j} style={[styles.tr, j > 0 && styles.trLine, { borderTopColor: bare ? edge : c.line }]}>
       {header.map((_, col) => cell(r[col] ?? [], col, false))}
     </View>
   );
@@ -444,7 +469,7 @@ export function Table({
               >
                 {[h, ...rows.map((r) => r[col] ?? [])].map((inline, j) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: the cells of one column, in order
-                  <View key={j} style={cellStyle(col)}>
+                  <View key={j} style={cellStyle(col, j === 0)}>
                     {words(inline, col, j === 0)}
                   </View>
                 ))}
@@ -543,6 +568,11 @@ const styles = StyleSheet.create({
   head: { borderBottomWidth: StyleSheet.hairlineWidth },
   trLine: { borderTopWidth: StyleSheet.hairlineWidth },
   cell: { paddingHorizontal: 12, paddingVertical: 9 },
+  // Lying flat: the cells closer to their edges, the header's band a little lower than a row.
+  flatCell: { paddingHorizontal: 8 },
+  flatHead: { paddingHorizontal: 8, paddingVertical: 8 },
+  bandStart: { borderTopLeftRadius: 8, borderBottomLeftRadius: 8 },
+  bandEnd: { borderTopRightRadius: 8, borderBottomRightRadius: 8 },
   // A count ("#") hugs its numbers: its words start where the row's do, the next column right after.
   count: { paddingRight: 4 },
   // Over the columns passing under it, its edge drawn once they do.

@@ -10,7 +10,7 @@ import { ChartCard } from "./ChartCard";
 import { CodeCard } from "./CodeCard";
 import { keepOpen, keptOpen } from "./kept-sizes";
 import { blockGap, blocksOf, CHAT_TEXT_MAX_SCALE, type ChatText, type Inline } from "./logic";
-import { useRowLook } from "./look";
+import { useRowLook, WordsSurfaceContext } from "./look";
 import { Spans } from "./MessageSpans";
 import { TableCard } from "./TableCard";
 
@@ -90,8 +90,15 @@ export const MessageText = memo(function MessageText({
           case "table":
             return (
               // biome-ignore lint/suspicious/noArrayIndexKey: the blocks of one text, in order
-              <View key={i} style={[above, ink ? [styles.cut, { backgroundColor: c.bg }] : null]}>
-                <TableCard header={b.header} rows={b.rows} align={b.align} />
+              <View key={i} style={[above, ink ? [styles.cut, styles.cutRoom, { backgroundColor: c.bg }] : null]}>
+                {ink ? (
+                  // On the page's color here, not the bubble's: the table paints that under what passes it.
+                  <WordsSurfaceContext.Provider value={c.bg}>
+                    <TableCard header={b.header} rows={b.rows} align={b.align} />
+                  </WordsSurfaceContext.Provider>
+                ) : (
+                  <TableCard header={b.header} rows={b.rows} align={b.align} />
+                )}
               </View>
             );
           case "heading":
@@ -272,6 +279,8 @@ const styles = StyleSheet.create({
   quote: { paddingHorizontal: 12, paddingVertical: 10, borderRadius: RADIUS.md },
   /** On a solid bubble: a table or a collapsed block stays on the page's color, in the page's ink. */
   cut: { borderRadius: 10, overflow: "hidden" },
+  // A table lying flat on that page's color, room around it.
+  cutRoom: { padding: 12 },
   // On my solid bubble, the page's plate keeps the block's quiet words readable: room inside it.
   cutRoom: { paddingHorizontal: 12, paddingVertical: 8 },
   details: { gap: 8 },
