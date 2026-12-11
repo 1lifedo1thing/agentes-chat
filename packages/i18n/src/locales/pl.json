@@ -19877,7 +19877,6 @@
       "step1": "Zainstaluj na nim aplikację agentes.chat:",
       "step2": "Otwórz ją i zaloguj się na swoje konto.",
       "step3": "Kliknij Zezwól, gdy zapyta, czy agenci {{org}} mogą go używać.",
-      "shows": "Pojawi się tu sam, widoczny tylko dla ciebie, dopóki go nie udostępnisz.",
       "waiting": "Czekam na twój komputer…",
       "connected": "Połączono: {{name}}",
       "orLine": "Albo wklej jedno polecenie w jego terminalu",

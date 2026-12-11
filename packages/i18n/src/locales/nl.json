@@ -18723,7 +18723,6 @@
       "step1": "Zet de agentes.chat-app erop:",
       "step2": "Open hem en log in met je eigen account.",
       "step3": "Klik op Toestaan als hij vraagt of de agents van {{org}} hem mogen gebruiken.",
-      "shows": "Hij verschijnt hier vanzelf, alleen voor jou tot je hem deelt.",
       "waiting": "Wachten op een computer van jou…",
       "connected": "Gekoppeld: {{name}}",
       "orLine": "Of plak één regel in de terminal",

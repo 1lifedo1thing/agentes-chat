@@ -19488,7 +19488,6 @@ export const ptBR = {
       step1: "Instale o app do agentes.chat nele:",
       step2: "Abra e entre com a sua conta.",
       step3: "Clique em Permitir quando ele perguntar se os agentes de {{org}} podem usá-lo.",
-      shows: "Ele aparece aqui sozinho, só para você até você compartilhar.",
       waiting: "Esperando um computador seu…",
       connected: "Conectado: {{name}}",
       orLine: "Ou cole uma linha no terminal dele",

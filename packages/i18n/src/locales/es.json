@@ -19177,7 +19177,6 @@
       "step1": "Instala la app de agentes.chat en ella:",
       "step2": "Ábrela e inicia sesión con tu cuenta.",
       "step3": "Haz clic en Permitir cuando pregunte si los agentes de {{org}} pueden usarla.",
-      "shows": "Aparece aquí sola, solo para ti hasta que la compartas.",
       "waiting": "Esperando una computadora tuya…",
       "connected": "Conectada: {{name}}",
       "orLine": "O pega una línea en su terminal",

@@ -45847,9 +45847,6 @@
   "devices.computer.step3": {
     "value": "Click Allow when it asks to let {{org}}'s agents use it."
   },
-  "devices.computer.shows": {
-    "value": "It shows up here by itself, only for you until you share it."
-  },
   "devices.computer.waiting": {
     "value": "Waiting for a computer of yours…"
   },

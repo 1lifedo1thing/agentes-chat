@@ -19795,7 +19795,6 @@ export const en = {
       step1: "Get the agentes.chat app on it:",
       step2: "Open it and sign in as yourself.",
       step3: "Click Allow when it asks to let {{org}}'s agents use it.",
-      shows: "It shows up here by itself, only for you until you share it.",
       waiting: "Waiting for a computer of yours…",
       connected: "Connected: {{name}}",
       orLine: "Or paste one line in its terminal",

@@ -209,6 +209,13 @@ a.dv-row__detail {
   .dv-row__name {
     min-height: 0;
   }
+  /* A computer's name is the one line beside its portrait here: it centres on it, as its ⋯ does. */
+  .dv-row:not(.dv-row--phone, .dv-row--ask) > .dv-row__main {
+    align-self: center;
+  }
+  .dv-row:not(.dv-row--phone, .dv-row--ask) .dv-row__name.ac-captop {
+    margin-block-start: 0;
+  }
   .dv-row__status {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -480,6 +487,17 @@ a.dv-row__detail {
 .dv-step[data-state="done"] .dv-step__title {
   color: var(--ink2);
   font-weight: 500;
+}
+/* Wide, a done step is one line: its title, and what it found at the line's end (a phone keeps it under the title). */
+@media (width > 640px) {
+  .dv-step[data-state="done"] {
+    grid-template-columns: 24px auto minmax(0, 1fr);
+    grid-template-areas: "mark title text" "more more more";
+  }
+  .dv-step[data-state="done"] .dv-step__text {
+    margin-top: 0;
+    text-align: end;
+  }
 }
 .dv-step[data-state="current"] .dv-step__mark {
   color: var(--ink);
@@ -1007,8 +1025,9 @@ a.dv-chiplink:hover {
   padding: 0 var(--space-4) var(--space-4);
 }
 
-/* A computer asking to join, on top of the list: its portrait and title (capitals at the portrait's top), Deny and Let
-   it join centred on the portrait, and what it says about itself under them at the row's full width. */
+/* A computer asking to join, on top of the list: its portrait and title (capitals at the portrait's top), what it says
+   about itself under the title, Deny and Let it join centred on both; a phone puts what it says and the buttons under
+   them at the row's full width. */
 .ac-list__row.dv-row--ask {
   grid-template-columns: 48px minmax(0, 1fr) auto;
   row-gap: var(--space-2);
@@ -1030,9 +1049,22 @@ a.dv-chiplink:hover {
   grid-row: 1;
   align-self: center;
 }
+@media (width > 640px) {
+  .dv-row--ask .dv-row__kind {
+    grid-column: 2;
+  }
+  .dv-row--ask > .dv-row__acts {
+    grid-row: 1 / span 2;
+  }
+}
 @media (width <= 640px) {
+  /* Its title is all that stands beside the portrait here: it centres on it. */
   .dv-row--ask .dv-row__name {
     grid-column: 2 / -1;
+    align-self: center;
+  }
+  .dv-row--ask .dv-row__name.ac-captop {
+    margin-block-start: 0;
   }
   /* What a computer asking to join says about itself stays: it's what Let it join is decided on. */
   .dv-row--ask .dv-row__kind {

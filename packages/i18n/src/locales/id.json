@@ -18057,7 +18057,6 @@
       "step1": "Pasang aplikasi agentes.chat di komputer itu:",
       "step2": "Buka, lalu masuk dengan akun Anda sendiri.",
       "step3": "Klik Izinkan saat aplikasinya bertanya apakah agen {{org}} boleh memakainya.",
-      "shows": "Komputer itu muncul di sini dengan sendirinya, hanya untuk Anda sampai Anda membagikannya.",
       "waiting": "Menunggu komputer Anda…",
       "connected": "Terhubung: {{name}}",
       "orLine": "Atau tempel satu baris di terminalnya",

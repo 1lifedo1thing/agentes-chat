@@ -37,7 +37,6 @@ import {
   terminalInstall,
 } from "@agenteschat/client/lib/devices";
 import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt } from "@agenteschat/client/lib/format";
 import {
   isPaused,
   PAUSE_CHOICES,
@@ -415,12 +414,8 @@ function ComputerPage({ machineId }: { machineId: string }) {
   // This server's own computer stops being used here (and can be again), it isn't removed.
   const host = d.machineKind === "host";
   const removeWords = host ? t("machines.host.stop") : t("devices.remove");
-  // At a glance when it was last seen while offline; its system, size, toolchains, way out and folder are behind
-  // "Detalhes".
-  const facts =
-    d.status.kind === "offline" && d.lastSeenAt
-      ? [{ label: t("devices.facts.lastSeen"), value: clockAt(i18n.language, d.lastSeenAt) }]
-      : [];
+  // When it was last seen while offline is its state line's; its system, size, toolchains, way out and folder are
+  // behind "Detalhes".
   const processor = processorText(t, d);
   const more = [
     { label: t("devices.facts.system"), value: systemText(t, d) },
@@ -506,7 +501,6 @@ function ComputerPage({ machineId }: { machineId: string }) {
             <CommandBlock command={RUNNER_DOCTOR_COMMAND} />
           </Disclosure>
         )}
-        {facts.length > 0 && <Facts facts={facts} />}
         {status.kind === "paused" && !pausedFromApps && <span className="small muted">{t("machines.pausedHint")}</span>}
         {/* Its agents wait for its own internet: never a detail. */}
         {machine?.noInternet === "own" && (

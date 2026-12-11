@@ -18658,7 +18658,6 @@
       "step1": "Hol dir die agentes.chat-App darauf:",
       "step2": "Öffne sie und melde dich mit deinem eigenen Konto an.",
       "step3": "Klicke auf Erlauben, wenn sie fragt, ob die Agenten von {{org}} ihn nutzen dürfen.",
-      "shows": "Er erscheint hier von selbst, nur für dich, bis du ihn teilst.",
       "waiting": "Warte auf einen deiner Computer…",
       "connected": "Verbunden: {{name}}",
       "orLine": "Oder füge eine Zeile in sein Terminal ein",

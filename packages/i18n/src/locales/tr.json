@@ -18578,7 +18578,6 @@
       "step1": "agentes.chat uygulamasını ona yükleyin:",
       "step2": "Açın ve kendi hesabınızla oturum açın.",
       "step3": "{{org}} ajanlarının onu kullanıp kullanamayacağını sorduğunda İzin ver'e tıklayın.",
-      "shows": "Burada kendiliğinden görünür, paylaşana kadar yalnızca sizin içindir.",
       "waiting": "Bilgisayarlarınızdan biri bekleniyor…",
       "connected": "Bağlandı: {{name}}",
       "orLine": "Ya da terminaline tek bir satır yapıştırın",

@@ -19256,7 +19256,6 @@
       "step1": "Installez l'app agentes.chat dessus :",
       "step2": "Ouvrez-la et connectez-vous avec votre compte.",
       "step3": "Cliquez sur Autoriser quand elle demande de laisser les agents de {{org}} l'utiliser.",
-      "shows": "Il apparaît ici tout seul, pour vous seul jusqu'à ce que vous le partagiez.",
       "waiting": "En attente d'un de vos ordinateurs…",
       "connected": "Connecté : {{name}}",
       "orLine": "Ou collez une ligne dans son terminal",
