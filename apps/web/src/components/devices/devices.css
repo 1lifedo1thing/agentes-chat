@@ -1042,12 +1042,14 @@ a.dv-chiplink:hover {
   grid-row: 1;
   align-self: center;
 }
+/* Wide, the title and what it says stack beside the portrait as a list row's two lines, never a portrait's height
+   apart. */
 @media (width > 640px) {
-  .dv-row--ask .dv-row__kind {
+  .dv-row--ask > .dv-row__main {
+    display: flex;
     grid-column: 2;
-  }
-  .dv-row--ask > .dv-row__acts {
-    grid-row: 1 / span 2;
+    min-height: 0;
+    margin-block-start: 0;
   }
 }
 @media (width <= 640px) {
