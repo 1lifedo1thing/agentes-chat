@@ -14211,6 +14211,8 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   --fact-frame: var(--line2);
   position: relative;
   grid-row: 1 / span 2;
+  /* At the label's top: a value that wraps grows down from it, the frame stays beside label and first line. */
+  align-self: start;
   display: grid;
   place-items: center;
   width: 32px;
@@ -14304,7 +14306,6 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   font-weight: 700;
 }
 .ac-factline__fact[data-tone="label"] {
-  display: inline-block;
   max-width: 100%;
   padding: 0 7px;
   border-radius: 10px;
