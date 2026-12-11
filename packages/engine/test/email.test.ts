@@ -299,10 +299,14 @@ describe("the look", () => {
       }
       // A label of a few words never wraps, so a long value can't squeeze it mid-word; a longer one (a report's
       // measure, a workspace beside its count) wraps beside a value of a word or two.
-      for (const [, style = "", label = ""] of html.matchAll(
-        /<td class="mu(?: wh)?" valign="top" style="([^"]*)">([^<]*)/g,
+      // With a line under it (a report's 7-day average) the cell wraps, as that line may be the longer one.
+      for (const [, style = "", label = "", under] of html.matchAll(
+        /<td class="mu(?: wh)?" valign="top" style="([^"]*)">([^<]*)(<br>)?/g,
       ))
-        expect({ label, kept: style.includes("white-space:nowrap") }).toEqual({ label, kept: label.length <= 18 });
+        expect({ label, kept: style.includes("white-space:nowrap") }).toEqual({
+          label,
+          kept: label.length <= 18 && !under,
+        });
     }
     // Paragraphs, facts' values and a workspace's name as a label (first row and the rest), people's names and
     // details, a note (a denial's reason), the footer, and steps (a first agent's first day, ADR 0264).
