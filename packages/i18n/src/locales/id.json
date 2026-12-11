@@ -6435,7 +6435,8 @@
     "budgetDefaultHelp": "Kosong: default ruang kerja.",
     "budgetDefaultHelpAmount": "Kosong: default ruang kerja ({{amount}}).",
     "budgetInvalid": "Gunakan nilai lebih dari nol.",
-    "notFound": "Agen ini tidak ada atau sudah diarsipkan."
+    "notFound": "Agen ini tidak ada atau sudah diarsipkan.",
+    "notFoundTeam": "Lihat tim"
   },
   "agentPage": {
     "work": {
@@ -7961,7 +7962,7 @@
     "goTo": "Ke #{{channel}}",
     "openProfile": "Buka profil",
     "createAnother": "Buat agen lain",
-    "adminsOnly": "Hanya admin dan pemilik yang bisa membuat agen. Minta pada admin {{org}}.",
+    "adminsOnly": "Hanya admin dan pemilik yang bisa membuat agen.",
     "adminsOnlyKeeper": "Minta {{keeper}} untuk mengizinkanmu membuat agen.",
     "adminsOnlyPersonal": "Minta orang yang mengelola ruang ini untuk mengizinkanmu membuat agen.",
     "proposalClosed": "Usulan ini sudah diputuskan atau kedaluwarsa.",

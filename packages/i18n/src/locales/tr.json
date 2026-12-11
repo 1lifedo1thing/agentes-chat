@@ -6657,7 +6657,8 @@
     "budgetDefaultHelp": "Boş: çalışma alanı varsayılanı.",
     "budgetDefaultHelpAmount": "Boş: çalışma alanı varsayılanı ({{amount}}).",
     "budgetInvalid": "Sıfırdan büyük bir değer girin.",
-    "notFound": "Bu ajan yok ya da arşivlendi."
+    "notFound": "Bu ajan yok ya da arşivlendi.",
+    "notFoundTeam": "Ekibi gör"
   },
   "agentPage": {
     "work": {
@@ -8199,7 +8200,7 @@
     "goTo": "#{{channel}} kanalına git",
     "openProfile": "Profili aç",
     "createAnother": "Başka bir ajan oluştur",
-    "adminsOnly": "Ajanları yalnızca yöneticiler ve sahipler oluşturur. {{org}} yöneticilerinden birine sorun.",
+    "adminsOnly": "Ajanları yalnızca yöneticiler ve sahipler oluşturur.",
     "adminsOnlyKeeper": "Ajan oluşturmanıza {{keeper}} izin verebilir.",
     "adminsOnlyPersonal": "Ajan oluşturmanıza izin vermesini burayı yöneten birinden isteyin.",
     "proposalClosed": "Bu öneri hakkında zaten karar verildi ya da süresi doldu.",

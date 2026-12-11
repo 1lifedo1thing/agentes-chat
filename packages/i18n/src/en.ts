@@ -9135,7 +9135,7 @@ export const en = {
     goTo: "Go to #{{channel}}",
     openProfile: "Open profile",
     createAnother: "Create another agent",
-    adminsOnly: "Only admins and owners create agents. Ask a {{org}} admin.",
+    adminsOnly: "Only admins and owners create agents.",
     adminsOnlyKeeper: "Ask {{keeper}} to let you create agents.",
     adminsOnlyPersonal: "Ask whoever runs this space to let you create agents.",
     proposalClosed: "This proposal was already decided or expired.",

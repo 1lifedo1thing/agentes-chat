@@ -7199,7 +7199,6 @@ export const ptBR = {
     budgetDefaultHelpAmount: "Vazio: o padrão do workspace ({{amount}}).",
     budgetInvalid: "Use um valor maior que zero.",
     notFound: "Este agente não existe ou foi arquivado.",
-    /** A única saída: os agentes do workspace. */
     notFoundTeam: "Ver a equipe",
   },
   agentPage: {
@@ -8927,7 +8926,7 @@ export const ptBR = {
     goTo: "Ir para o #{{channel}}",
     openProfile: "Abrir perfil",
     createAnother: "Criar outro agente",
-    adminsOnly: "Só admins e donos criam agentes. Peça a um admin da {{org}}.",
+    adminsOnly: "Só admins e donos criam agentes.",
     adminsOnlyKeeper: "Peça a {{keeper}} para deixar você criar agentes.",
     adminsOnlyPersonal: "Peça a quem cuida daqui para deixar você criar agentes.",
     proposalClosed: "Esta proposta já foi decidida ou expirou.",

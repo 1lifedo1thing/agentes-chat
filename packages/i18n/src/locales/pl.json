@@ -7179,7 +7179,8 @@
     "budgetDefaultHelp": "Puste: domyślny dla przestrzeni roboczej.",
     "budgetDefaultHelpAmount": "Puste: domyślny dla przestrzeni roboczej ({{amount}}).",
     "budgetInvalid": "Podaj wartość większą od zera.",
-    "notFound": "Ten agent nie istnieje albo został zarchiwizowany."
+    "notFound": "Ten agent nie istnieje albo został zarchiwizowany.",
+    "notFoundTeam": "Zobacz zespół"
   },
   "agentPage": {
     "work": {
@@ -8829,7 +8830,7 @@
     "goTo": "Przejdź do #{{channel}}",
     "openProfile": "Otwórz profil",
     "createAnother": "Utwórz kolejnego agenta",
-    "adminsOnly": "Agentów tworzą tylko administratorzy i właściciele. Poproś administratora {{org}}.",
+    "adminsOnly": "Agentów tworzą tylko administratorzy i właściciele.",
     "adminsOnlyKeeper": "Na tworzenie agentów może ci pozwolić {{keeper}}.",
     "adminsOnlyPersonal": "Poproś osobę, która zarządza tą przestrzenią, żeby pozwoliła ci tworzyć agentów.",
     "proposalClosed": "O tej propozycji już zdecydowano albo wygasła.",

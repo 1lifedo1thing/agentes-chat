@@ -6691,7 +6691,8 @@
     "budgetDefaultHelp": "Leer: der Standard des Workspace.",
     "budgetDefaultHelpAmount": "Leer: der Standard des Workspace ({{amount}}).",
     "budgetInvalid": "Gib einen Wert über null ein.",
-    "notFound": "Diesen Agenten gibt es nicht oder er wurde archiviert."
+    "notFound": "Diesen Agenten gibt es nicht oder er wurde archiviert.",
+    "notFoundTeam": "Team ansehen"
   },
   "agentPage": {
     "work": {
@@ -8254,7 +8255,7 @@
     "goTo": "Zu #{{channel}}",
     "openProfile": "Profil öffnen",
     "createAnother": "Weiteren Agenten erstellen",
-    "adminsOnly": "Nur Admins und Inhaber erstellen Agenten. Frag einen Admin von {{org}}.",
+    "adminsOnly": "Nur Admins und Inhaber erstellen Agenten.",
     "adminsOnlyKeeper": "Bitte {{keeper}}, dich Agenten erstellen zu lassen.",
     "adminsOnlyPersonal": "Bitte jemanden, der hier alles verwaltet, dich Agenten erstellen zu lassen.",
     "proposalClosed": "Über diesen Vorschlag wurde schon entschieden, oder er ist abgelaufen.",

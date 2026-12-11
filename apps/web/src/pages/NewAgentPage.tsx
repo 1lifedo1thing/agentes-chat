@@ -240,7 +240,7 @@ export function NewAgentPage({
   if (!allowed) {
     return (
       <main className="shell__main">
-        <div className="page page--narrow">
+        <div className="page page--full">
           <header className="page__header">
             <h1 className="page-title">{t("newAgent.title")}</h1>
           </header>

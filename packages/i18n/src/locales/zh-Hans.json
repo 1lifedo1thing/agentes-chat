@@ -6423,7 +6423,8 @@
     "budgetDefaultHelp": "留空：使用工作区默认值。",
     "budgetDefaultHelpAmount": "留空：使用工作区默认值（{{amount}}）。",
     "budgetInvalid": "请输入大于零的值。",
-    "notFound": "该智能体不存在或已归档。"
+    "notFound": "该智能体不存在或已归档。",
+    "notFoundTeam": "查看团队"
   },
   "agentPage": {
     "work": {
@@ -7963,7 +7964,7 @@
     "goTo": "前往 #{{channel}}",
     "openProfile": "打开个人资料",
     "createAnother": "再创建一个智能体",
-    "adminsOnly": "只有管理员和所有者可以创建智能体。请联系 {{org}} 的管理员。",
+    "adminsOnly": "只有管理员和所有者可以创建智能体。",
     "adminsOnlyKeeper": "请 {{keeper}} 允许你创建智能体。",
     "adminsOnlyPersonal": "请管理这里的人允许你创建智能体。",
     "proposalClosed": "这个提议已经有了决定或已过期。",

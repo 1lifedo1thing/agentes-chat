@@ -6411,7 +6411,8 @@
     "budgetDefaultHelp": "비워 두면 워크스페이스 기본값이 적용돼요.",
     "budgetDefaultHelpAmount": "비워 두면 워크스페이스 기본값({{amount}})이 적용돼요.",
     "budgetInvalid": "0보다 큰 값을 입력하세요.",
-    "notFound": "이 에이전트는 존재하지 않거나 보관되었어요."
+    "notFound": "이 에이전트는 존재하지 않거나 보관되었어요.",
+    "notFoundTeam": "팀 보기"
   },
   "agentPage": {
     "work": {
@@ -7923,7 +7924,7 @@
     "goTo": "#{{channel}}(으)로 이동",
     "openProfile": "프로필 열기",
     "createAnother": "에이전트 하나 더 만들기",
-    "adminsOnly": "관리자와 소유자만 에이전트를 만들 수 있어요. {{org}} 관리자에게 요청하세요.",
+    "adminsOnly": "관리자와 소유자만 에이전트를 만들 수 있어요.",
     "adminsOnlyKeeper": "에이전트를 만들 수 있게 해 달라고 {{keeper}}님에게 요청하세요.",
     "adminsOnlyPersonal": "에이전트를 만들 수 있게 해 달라고 여기를 관리하는 사람에게 요청하세요.",
     "proposalClosed": "이 제안은 이미 결정됐거나 만료됐어요.",

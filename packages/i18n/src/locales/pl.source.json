@@ -16486,6 +16486,9 @@
   "agent.notFound": {
     "value": "This agent doesn't exist or was archived."
   },
+  "agent.notFoundTeam": {
+    "value": "See the team"
+  },
   "agentPage.work.cell.label": {
     "value": "How he works",
     "female": "How she works"
@@ -20229,7 +20232,7 @@
     "value": "Create another agent"
   },
   "newAgent.adminsOnly": {
-    "value": "Only admins and owners create agents. Ask a {{org}} admin."
+    "value": "Only admins and owners create agents."
   },
   "newAgent.adminsOnlyKeeper": {
     "value": "Ask {{keeper}} to let you create agents."

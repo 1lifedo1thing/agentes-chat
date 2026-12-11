@@ -6902,7 +6902,8 @@
     "budgetDefaultHelp": "Vacío: el predeterminado del espacio de trabajo.",
     "budgetDefaultHelpAmount": "Vacío: el predeterminado del espacio de trabajo ({{amount}}).",
     "budgetInvalid": "Usa un valor mayor que cero.",
-    "notFound": "Este agente no existe o fue archivado."
+    "notFound": "Este agente no existe o fue archivado.",
+    "notFoundTeam": "Ver el equipo"
   },
   "agentPage": {
     "work": {
@@ -8485,7 +8486,7 @@
     "goTo": "Ir a #{{channel}}",
     "openProfile": "Abrir perfil",
     "createAnother": "Crear otro agente",
-    "adminsOnly": "Solo los admins y propietarios crean agentes. Pídeselo a un admin de {{org}}.",
+    "adminsOnly": "Solo los admins y propietarios crean agentes.",
     "adminsOnlyKeeper": "Pide a {{keeper}} que te deje crear agentes.",
     "adminsOnlyPersonal": "Pide a quien administra este espacio que te deje crear agentes.",
     "proposalClosed": "Esta propuesta ya se decidió o venció.",

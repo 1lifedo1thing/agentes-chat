@@ -6413,7 +6413,8 @@
     "budgetDefaultHelp": "空欄: ワークスペースのデフォルト。",
     "budgetDefaultHelpAmount": "空欄: ワークスペースのデフォルト（{{amount}}）。",
     "budgetInvalid": "0より大きい値を入力してください。",
-    "notFound": "このエージェントは存在しないか、アーカイブされています。"
+    "notFound": "このエージェントは存在しないか、アーカイブされています。",
+    "notFoundTeam": "チームを見る"
   },
   "agentPage": {
     "work": {
@@ -7926,7 +7927,7 @@
     "goTo": "#{{channel}}へ",
     "openProfile": "プロフィールを開く",
     "createAnother": "別のエージェントを作成",
-    "adminsOnly": "エージェントを作成できるのは管理者とオーナーだけです。{{org}}の管理者に頼んでください。",
+    "adminsOnly": "エージェントを作成できるのは管理者とオーナーだけです。",
     "adminsOnlyKeeper": "エージェントを作成できるよう{{keeper}}に頼んでください。",
     "adminsOnlyPersonal": "エージェントを作成できるよう、ここを管理している人に頼んでください。",
     "proposalClosed": "この提案はすでに決定済みか、期限が切れています。",
