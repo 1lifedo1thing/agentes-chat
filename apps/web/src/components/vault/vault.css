@@ -532,7 +532,7 @@ html:not([data-pointer]) .vlt-drop__area:focus-visible {
     display: grid;
     grid-template-columns: auto auto;
     justify-content: center;
-    align-items: center;
+    align-items: start;
     column-gap: var(--space-3);
     row-gap: 0;
     text-align: start;
@@ -540,6 +540,10 @@ html:not([data-pointer]) .vlt-drop__area:focus-visible {
   .vlt-drop__icon {
     grid-row: 1 / span 2;
     margin-bottom: 0;
+  }
+  /* The title's capitals start at the icon's top, as `.ac-captop`'s do. */
+  .vlt-drop__area > b {
+    margin-block-start: calc(var(--cap-top) - 0.5lh);
   }
 }
 .vlt-import__file,

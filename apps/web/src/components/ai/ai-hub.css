@@ -144,18 +144,27 @@
 }
 
 @media (max-width: 560px) {
-  /* A line on a phone: the mark, the name with its plan and owner after it (wrapping in the row's width) and the
-     chevron; under them, from the mark's edge, the agents that think with it and, at that line's end, the tightest
-     window's use (its words, no bar). */
+  /* A line on a phone: the mark, the name (wrapping whole) and the chevron. Under them, from the mark's edge, one line
+     of its plan and owner with the tightest window's use (its words, no bar) at its end, then the agents that think
+     with it. Beside the mark only the name, never a column of lines. */
   .plan-rows.aa-list .plan-row__head {
     grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .plan-rows.aa-list .plan-row__head > .plan-acct__name {
+    display: contents;
   }
   .plan-rows.aa-list .plan-row__head > .plan-row__chevron {
     grid-area: 1 / 3;
     justify-self: end;
   }
-  .plan-rows.aa-list .plan-row__head > .aa-agents {
+  .plan-rows.aa-list .plan-row__facts {
     grid-area: 2 / 1 / 3 / 3;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .plan-rows.aa-list .plan-row__owner {
+    font-size: inherit;
+    white-space: normal;
   }
   .plan-rows.aa-list .plan-row__head > :is(.plan-row__meter, .aa-state) {
     grid-area: 2 / 3;
@@ -163,6 +172,15 @@
     min-height: 0;
     font-size: 13px;
     line-height: 20px;
+  }
+  /* No plan or owner to say: the use starts the line. */
+  .plan-rows.aa-list .plan-row__head:not(:has(.plan-row__facts)) > :is(.plan-row__meter, .aa-state) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  /* The next free line: under the plan's, or under the name when there is neither a plan nor a use to say. */
+  .plan-rows.aa-list .plan-row__head > .aa-agents {
+    grid-row: auto;
   }
   .plan-rows.aa-list .plan-row__head > .plan-row__meter {
     display: block;
