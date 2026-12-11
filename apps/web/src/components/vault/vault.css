@@ -71,7 +71,7 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto auto;
-  column-gap: 16px;
+  column-gap: var(--space-4);
 }
 .vlt-list .vlt-row {
   all: unset;
@@ -533,8 +533,8 @@ html:not([data-pointer]) .vlt-drop__area:focus-visible {
     grid-template-columns: auto auto;
     justify-content: center;
     align-items: center;
-    column-gap: 12px;
-    row-gap: 2px;
+    column-gap: var(--space-3);
+    row-gap: 0;
     text-align: start;
   }
   .vlt-drop__icon {

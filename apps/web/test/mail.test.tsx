@@ -118,7 +118,7 @@ describe("Connectors → Email", () => {
     const back = document.querySelector(".store") as HTMLElement;
     await click(within(tabs(back)).getByRole("button", { name: "Email" }));
     const apple = (await openLine(back, "iCloud")).textContent;
-    expect(apple).toContain("Precisa de uma senha de app");
+    expect(apple).toContain("Como conectaSenha de app");
     // No internal names in the copy.
     expect(`${list} ${google} ${apple}`).not.toMatch(/Composio|IMAP/);
   });

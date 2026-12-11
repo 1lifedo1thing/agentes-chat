@@ -55,7 +55,7 @@ describe("Connectors → Database", () => {
     await click(line.querySelector(".store-item__open") as HTMLElement);
     await settle(4);
     const detail = service("Banco de dados");
-    expect(detail.textContent).toContain("Precisa do endereço do banco e de uma senha");
+    expect(detail.textContent).toContain("Como conectaEndereço e senha");
     expect(detail.textContent).toContain("Nunca altera nada");
     expect(`${listed} ${detail.textContent}`).not.toMatch(/MCP server|scope/i);
   });
