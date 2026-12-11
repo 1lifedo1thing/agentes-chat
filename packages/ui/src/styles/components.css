@@ -3770,19 +3770,25 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
 /* Meter */
 .ac-meter {
   position: relative;
+  isolation: isolate;
   height: 8px;
   border-radius: var(--radius-full);
   /* A tint of ink, not a surface: the track shows on raised and on sunken cards alike. */
   background: color-mix(in srgb, var(--ink) 10%, transparent);
   overflow: hidden;
 }
+.ac-meter[data-over] {
+  --meter-fill: var(--danger);
+}
+/* A mark is a tick in the track, under the fill: a bar past its mark goes on whole instead of looking cut. */
 .ac-meter__mark {
   position: absolute;
+  z-index: -1;
   top: 0;
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: var(--surface-raised);
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
 }
 .ac-meter__bar {
   height: 100%;
