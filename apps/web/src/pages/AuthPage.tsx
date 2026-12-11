@@ -11,6 +11,7 @@ import {
 import {
   ACCOUNT_NOT_LINKED,
   authErrorText,
+  cancelledReturn,
   EARLY_ACCESS_OTHER_EMAIL,
   emailCodeRefusalText,
   errorText,
@@ -116,13 +117,16 @@ export const isBrowserStartProvider = (v: unknown): v is BrowserStartProvider =>
 const ownerRefusal = (e: unknown) =>
   e === "owner_gone" ? "auth.desktopOwner.gone" : e === "owner_none" ? "auth.desktopOwner.none" : undefined;
 
-/** Help under a new password, live: what's missing, or "Senha ok." */
+/**
+ * Help under a new password, live: what's missing, or "Senha ok." Too short is a step on the way, never an error (the
+ * button waits for it): only too long is.
+ */
 export function passwordHelp(t: TFunction, password: string) {
   const state = passwordState(password);
   if (state === "empty") return { text: t("auth.passwordHelp"), invalid: false };
   if (state === "ok") return { text: t("auth.passwordOk"), invalid: false };
   if (state === "long") return { text: t("auth.passwordTooLong"), invalid: true };
-  return { text: t("auth.passwordMissing", { count: 8 - password.length }), invalid: true };
+  return { text: t("auth.passwordMissing", { count: 8 - password.length }), invalid: false };
 }
 
 /** A new password's help: one pixel per character up to the 8 needed, then "Senha ok." */
@@ -240,7 +244,8 @@ export function AuthPage({
   const [resent, setResent] = useState(false);
   const [options, setOptions] = useState<SignInOptions | null>(null);
   const canReset = config.data?.passwordReset === true;
-  const refusal = refused ? signInRefusalText(t, refused, canReset) : null;
+  // Cancelled at the provider (`access_denied`): the person chose it, so the page comes back as it was, with no alert.
+  const refusal = refused && !cancelledReturn(refused) ? signInRefusalText(t, refused, canReset) : null;
   const [error, setError] = useState<string | null>(refusal);
   const [wrong, setWrong] = useState(false);
   const [pending, setPending] = useState(false);
