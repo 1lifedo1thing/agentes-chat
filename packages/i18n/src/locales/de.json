@@ -11406,7 +11406,12 @@
     },
     "onDay": "Am Tag",
     "onThe": "Am",
-    "nth": "{{n}}.",
+    "nth": {
+      "one": "{{n}}.",
+      "two": "{{n}}.",
+      "few": "{{n}}.",
+      "other": "{{n}}."
+    },
     "last": "letzten",
     "lastBusinessDay": "Am letzten Werktag",
     "yearlyOn": "Jedes Jahr am {{date}}",

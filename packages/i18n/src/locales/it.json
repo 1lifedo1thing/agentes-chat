@@ -11845,7 +11845,12 @@
     },
     "onDay": "Il giorno",
     "onThe": "Il",
-    "nth": "{{n}}º",
+    "nth": {
+      "one": "{{n}}º",
+      "two": "{{n}}º",
+      "few": "{{n}}º",
+      "other": "{{n}}º"
+    },
     "last": "ultimo",
     "lastBusinessDay": "L'ultimo giorno feriale",
     "yearlyOn": "Ogni anno il {{date}}",

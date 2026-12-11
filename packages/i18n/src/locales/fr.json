@@ -11820,7 +11820,12 @@
     },
     "onDay": "Le jour",
     "onThe": "Le",
-    "nth": "{{n}}e",
+    "nth": {
+      "one": "{{n}}er",
+      "two": "{{n}}e",
+      "few": "{{n}}e",
+      "other": "{{n}}e"
+    },
     "last": "dernier",
     "lastBusinessDay": "Le dernier jour ouvré",
     "yearlyOn": "Chaque année le {{date}}",

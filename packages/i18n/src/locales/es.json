@@ -11767,7 +11767,12 @@
     },
     "onDay": "El día",
     "onThe": "El",
-    "nth": "{{n}}.º",
+    "nth": {
+      "one": "{{n}}.º",
+      "two": "{{n}}.º",
+      "few": "{{n}}.º",
+      "other": "{{n}}.º"
+    },
     "last": "último",
     "lastBusinessDay": "El último día hábil",
     "yearlyOn": "Cada año el {{date}}",
