@@ -6,6 +6,34 @@
 /** How far the conversation follows a pull to the left freely: the times' column; past it the pull resists. */
 export const TIME_REVEAL = 64;
 
+/** Keep the system back swipe free. On Android it can start from either edge. */
+export function chatPanInsets(android: boolean) {
+  return android ? { left: -32, right: -32 } : { left: -24 };
+}
+
+/** A release can carry the row home, but never fling it farther away from the finger. */
+export function returnVelocity(velocity: number) {
+  "worklet";
+  return Math.max(-1200, Math.min(0, velocity));
+}
+
+export const REPLY_AT = 52;
+const DISARM_AT = 40;
+const FLICK_SECONDS = 0.08;
+
+/** Hysteresis keeps one threshold crossing to one tick, even with an unsteady hand. */
+export function replyArmed(distance: number, armed: boolean) {
+  "worklet";
+  return distance >= (armed ? DISARM_AT : REPLY_AT);
+}
+
+/** Use the final sample too. A reversed or cancelled swipe can end before its last update arrives. */
+export function replyOnRelease(distance: number, velocity: number, armed: boolean, canceled: boolean) {
+  "worklet";
+  if (canceled || distance <= 0) return false;
+  return replyArmed(distance, armed) || distance + Math.max(0, velocity) * FLICK_SECONDS >= REPLY_AT;
+}
+
 /** The further past the edge, the less the row follows (Apple's rubber band). */
 export function rubberband(over: number, dimension: number, constant = 0.55) {
   "worklet";

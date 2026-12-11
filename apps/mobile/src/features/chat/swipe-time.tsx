@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useCallback, useContext, useMemo } from "react";
-import { type LayoutChangeEvent, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
+import { type LayoutChangeEvent, Platform, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import { GestureDetector, type PanGestureConfig, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
   Easing,
@@ -10,7 +10,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
-import { giveWay, pullOf, timeShown } from "./pull";
+import { chatPanInsets, giveWay, pullOf, returnVelocity, timeShown } from "./pull";
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 
@@ -34,6 +34,8 @@ export function useSwipeTimePan(pull: SharedValue<number>, enabled: boolean, red
       activeOffsetX: [-20, 1e6],
       failOffsetX: [-1e6, 8],
       failOffsetY: [-8, 8],
+      maxPointers: 1,
+      hitSlop: chatPanInsets(Platform.OS === "android"),
       onUpdate: (e) => {
         "worklet";
         pull.value = pullOf(-e.translationX);
@@ -42,7 +44,12 @@ export function useSwipeTimePan(pull: SharedValue<number>, enabled: boolean, red
         "worklet";
         pull.value = reduced
           ? withTiming(0, { duration: 150, easing: EASE_OUT })
-          : withSpring(0, { duration: 400, dampingRatio: 0.9, velocity: -e.velocityX });
+          : withSpring(0, {
+              duration: 360,
+              dampingRatio: 0.9,
+              overshootClamping: true,
+              velocity: returnVelocity(-e.velocityX),
+            });
       },
     }),
     [enabled, reduced, pull],

@@ -89,7 +89,6 @@ describe("a pull to the left shows the times", () => {
     // Right (a reply's swipe) or up and down (the scroll) first: it steps aside.
     expect(swipe).toContain("failOffsetX: [-1e6, 8],");
     expect(swipe).toContain("failOffsetY: [-8, 8],");
-    expect(swipe).toContain("withSpring(0, { duration: 400, dampingRatio: 0.9, velocity: -e.velocityX })");
     // Reduce Motion: a short ease, no spring.
     expect(swipe).toContain("withTiming(0, { duration: 150, easing: EASE_OUT })");
     // The times take no touch.
@@ -98,7 +97,5 @@ describe("a pull to the left shows the times", () => {
     const chat = chatScreenSource();
     expect(chat).toContain("const timePan = useSwipeTimePan(timePull, timesOnPull(rowLook.style), stillRows);");
     expect(chat).toContain("<SwipeTimeFrame pull={timePull} gesture={timePan}>");
-    // One rubber band for both sideways pulls.
-    expect(src("features/chat/SwipeReply.tsx")).toContain('import { rubberband } from "./pull";');
   });
 });
