@@ -48,7 +48,7 @@ type Writes = Pick<MessageActionHands, "toggle" | "pin" | "resolve">;
  * conversation wraps every row in it, a message still on its way included (its menu holds only what works before the
  * server has it, copying its words), so the row stays mounted when it turns sent.
  *
- * Built only once a finger lands on the row (`onArm`): the list mounts a row each time it scrolls into view, and each
+ * Built only once a finger rests on the row (`onArm`): the list mounts a row each time it scrolls into view, and each
  * built its actions (their queries, its text's charts), what they read (the words, the directory, the toast, the query
  * client) and the system's menu views that only a hold reads. Until then the row has the menu's frame and nothing in
  * it. A hold starts with the finger landing, and its menu shows half a second later, long after the actions are
@@ -79,7 +79,7 @@ export function MessageMenuFor({ context, children }: { context: MessageActionsC
     };
   }, [context, closed]);
   // A message taller than a third of the screen isn't lifted whole: the menu shows its start (`MessagePreview`). Lifted
-  // whole, a long one filled the screen and the menu sat over half of it. Measured as the finger lands, each time (its
+  // whole, a long one filled the screen and the menu sat over half of it. Measured as the finger rests, each time (its
   // words may have grown since).
   const screen = useWindowDimensions();
   const [tall, setTall] = useState(false);
