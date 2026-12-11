@@ -721,7 +721,7 @@
     },
     "desktopOwner": {
       "continue": "在这台{{device}}上继续",
-      "text": "你是在这台{{device}}上安装的 agentes.chat：无需密码。",
+      "text": "你是在这台{{device}}上安装的 agentes.chat，所以无需密码。",
       "gone": "这个服务器的所有者删除了自己的账号，所以“在这台{{device}}上继续”无法让任何人登录。请改用你自己的邮箱登录。",
       "none": "这台{{device}}上的 agentes.chat 已经没有任何账号了。请在打开的窗口里创建新的所有者。"
     },
@@ -17659,7 +17659,7 @@
       "seeRequest": "在应用中查看",
       "offline": "这台{{device}}目前离线。",
       "outageTitle": "这台{{device}}在{{ago}}断开了连接",
-      "toolsOff": "在这台 {{device}} 上已关闭。请在这台 {{device}} 的设置中的“文件夹和工具”里开启。",
+      "toolsOff": "已在这台 {{device}} 上关闭。",
       "noReport": "这台{{device}}还没有报告它允许的内容。请更新应用。",
       "update": "更新应用"
     },
