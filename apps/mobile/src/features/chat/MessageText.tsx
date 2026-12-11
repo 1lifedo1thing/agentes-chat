@@ -279,8 +279,6 @@ const styles = StyleSheet.create({
   quote: { paddingHorizontal: 12, paddingVertical: 10, borderRadius: RADIUS.md },
   /** On a solid bubble: a table or a collapsed block stays on the page's color, in the page's ink. */
   cut: { borderRadius: 10, overflow: "hidden" },
-  // A table lying flat on that page's color, room around it.
-  cutRoom: { padding: 12 },
   // On my solid bubble, the page's plate keeps the block's quiet words readable: room inside it.
   cutRoom: { paddingHorizontal: 12, paddingVertical: 8 },
   details: { gap: 8 },
