@@ -2008,13 +2008,15 @@
     /**
      * A picture taller than 1.25 lines leading two lines or more (an `.ac-faceline`, a face, a tile, a logo): the first
      * line's capitals start at its top within 1px. A pill on that line (or ending the row on it, `.ac-captail`) doesn't
-     * rise: it never starts above the picture's top, and the name centres on it instead.
+     * rise: it never starts above the picture's top, and the name centres on it instead (measured in a MediaRow
+     * `--beside`, whose face box holds the picture).
      */
     captop(out) {
       for (const row of document.body.querySelectorAll("*")) {
         if (!seen(row) || row.closest("svg") || !isRow(style(row))) continue;
         const nodes = flowNodes(row);
-        const pic = nodes[0];
+        const wordsBeside = row.matches(".ac-mediarow--beside");
+        const pic = wordsBeside && nodes[0]?.nodeType === 1 ? nodes[0].firstElementChild : nodes[0];
         // A check's or a radio's look, in a row that is itself the button, leads as that control does: no picture.
         if (pic?.nodeType !== 1 || pic.matches(`${CONTROL},a,.ac-check,.ac-radio`)) continue;
         const tile =
@@ -2054,6 +2056,12 @@
             const px = x.getBoundingClientRect().top - p.top;
             if (px < -0.5) out.push({ ...base, node: x, el: sig(x), part: "pill", px: +px.toFixed(1) });
           }
+          // ponytail: the name's centring on its pill is measured in `--beside` rows only; every pill row once their
+          // offenders are counted.
+          const pill = pills[0].getBoundingClientRect();
+          const name = wordsBeside ? capsAt(text) : null;
+          const off = name ? pill.top + pill.height / 2 - name.mid : 0;
+          if (Math.abs(off) > 1) out.push({ ...base, part: "pillmid", px: +off.toFixed(1) });
           continue;
         }
         const caps = capsAt(text);

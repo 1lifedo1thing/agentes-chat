@@ -17206,6 +17206,64 @@
       "none": "Le serveur n'envoie pas d'instructions."
     }
   },
+  "connectorUse": {
+    "tools": "Ce qu’ils peuvent faire",
+    "everyone": "Tous les agents",
+    "use": {
+      "auto": "L’utilise seul",
+      "ask": "Demande une approbation",
+      "off": "Désactivé"
+    },
+    "useOf": "Utilisation de {{name}}",
+    "group": {
+      "approval": "Demandent votre approbation",
+      "write": "Modifient sans demander",
+      "read": "Consultent seulement",
+      "off": "Désactivés"
+    },
+    "partly": {
+      "read": "Consulte seulement",
+      "custom": "Certains outils"
+    },
+    "who": {
+      "allText_one": "{{count}} agent peut l’utiliser.",
+      "allText_many": "Les {{count}} agents peuvent l’utiliser.",
+      "allText_other": "Les {{count}} agents peuvent l’utiliser.",
+      "some": "Agents précis",
+      "someText": "Seulement ceux que vous choisissez.",
+      "none": "Aucun agent ne l’utilise encore.",
+      "pick": "Choisir des agents",
+      "picked_one": "{{count}} agent choisi",
+      "picked_many": "{{count}} agents choisis",
+      "picked_other": "{{count}} agents choisis",
+      "done": "Terminé",
+      "levelOf": "Accès de {{name}}"
+    },
+    "adjust": "Ajuster",
+    "opening": "Ouverture de la page de {{name}}…",
+    "routineStarted": "{{agent}} a déjà lancé la routine {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} perd l’accès tout de suite. En reconnectant, il le retrouve.",
+    "loses_many": "{{names}} perdent l’accès tout de suite. En reconnectant, tous le retrouvent.",
+    "loses_other": "{{names}} perdent l’accès tout de suite. En reconnectant, tous le retrouvent.",
+    "losesMore": "{{names}} et {{count}} autres perdent l’accès tout de suite. En reconnectant, tous le retrouvent.",
+    "advanced": "Paramètres avancés",
+    "advancedHide": "Masquer les paramètres avancés",
+    "howIn": "Comment se connecter",
+    "how": {
+      "auto": "Automatique",
+      "key": "Clé API",
+      "own": "Application OAuth propre"
+    },
+    "byAddress": {
+      "title": "Connecter par adresse",
+      "text": "Si le serveur demande une connexion, vous la faites sur sa page."
+    },
+    "asksKey": "{{host}} demande une clé API.",
+    "nameFromServer": "Fourni par le serveur si vous le laissez vide.",
+    "forMe": "Moi seul",
+    "addAccountOf": "Ajouter un autre compte {{name}}"
+  },
   "connectFlow": {
     "steps": "Étapes",
     "step": {

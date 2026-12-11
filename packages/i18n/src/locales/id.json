@@ -16071,6 +16071,58 @@
       "none": "Server tidak mengirim instruksi."
     }
   },
+  "connectorUse": {
+    "tools": "Yang bisa mereka lakukan",
+    "everyone": "Semua agen",
+    "use": {
+      "auto": "Memakainya sendiri",
+      "ask": "Minta persetujuan",
+      "off": "Mati"
+    },
+    "useOf": "Penggunaan {{name}}",
+    "group": {
+      "approval": "Minta persetujuanmu",
+      "write": "Mengubah tanpa bertanya",
+      "read": "Hanya mencari",
+      "off": "Mati"
+    },
+    "partly": {
+      "read": "Hanya mencari",
+      "custom": "Beberapa alat"
+    },
+    "who": {
+      "allText_other": "Semua {{count}} agen bisa memakainya.",
+      "some": "Agen tertentu",
+      "someText": "Hanya yang kamu pilih.",
+      "none": "Belum ada agen yang memakainya.",
+      "pick": "Pilih agen",
+      "picked_other": "{{count}} agen dipilih",
+      "done": "Selesai",
+      "levelOf": "Akses {{name}}"
+    },
+    "adjust": "Sesuaikan",
+    "opening": "Membuka halaman {{name}}…",
+    "routineStarted": "{{agent}} sudah memulai rutinitas {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}} langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
+    "losesMore": "{{names}} dan {{count}} lainnya langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
+    "advanced": "Pengaturan lanjutan",
+    "advancedHide": "Sembunyikan pengaturan lanjutan",
+    "howIn": "Cara masuk",
+    "how": {
+      "auto": "Otomatis",
+      "key": "Kunci API",
+      "own": "Aplikasi OAuth sendiri"
+    },
+    "byAddress": {
+      "title": "Hubungkan lewat alamat",
+      "text": "Kalau server meminta masuk, kamu masuk di halamannya."
+    },
+    "asksKey": "{{host}} meminta kunci API.",
+    "nameFromServer": "Diambil dari server kalau dibiarkan kosong.",
+    "forMe": "Hanya saya",
+    "addAccountOf": "Tambah akun {{name}} lain"
+  },
   "connectFlow": {
     "steps": "Langkah",
     "step": {
