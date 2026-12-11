@@ -14646,6 +14646,11 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 .ac-mediarow:has(> .ac-mediarow__end .ac-btn:not(.ac-btn--sm, .ac-btn--ghost)) {
   --mediarow-axis: max(var(--mediarow-face), var(--control-h-md));
 }
+/* `--control`: a small ghost button with words (a level's menu) ending the line: its axis too, so that button keeps the
+   row's room above and below as a plated one does. */
+.ac-mediarow--control {
+  --mediarow-axis: max(var(--mediarow-face), var(--control-h-sm));
+}
 /* As wide and tall as a face at least, so a glyph in a face's place (a check, an icon) keeps the names in line. */
 .ac-mediarow__face {
   grid-area: 1 / 1;

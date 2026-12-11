@@ -809,8 +809,8 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     expect(list.querySelector(".ac-dialog__title")?.textContent).toBe("Escolher agentes");
     expect(list.querySelector(".ac-dialog__sub")?.textContent).toBe("GitHub");
     expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
-    // Under each agent, its role; two agents need no search.
-    expect(whoCheck(ADA_ID).closest("label")?.textContent).toBe("AdaDev");
+    // Beside each agent's name, its role; two agents need no search.
+    expect(whoCheck(ADA_ID).closest(".conn-who__row")?.querySelector(".conn-who__pick")?.textContent).toBe("AdaDev");
     expect(within(list).queryByRole("searchbox")).toBeNull();
     expect(list.textContent).toContain("2 agentes escolhidos");
     await click(whoCheck(ATLAS_ID));
@@ -868,7 +868,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     // Seven agents: a search, as the agent picker has.
     const search = within(list).getByRole("searchbox", { name: "Buscar agente" });
     await type(search, "cai");
-    expect([...list.querySelectorAll(".scope-row")].map((r) => r.textContent)).toEqual(["CaioSuporte"]);
+    expect([...list.querySelectorAll(".conn-who__pick")].map((r) => r.textContent)).toEqual(["CaioSuporte"]);
     await type(search, "zzz");
     expect(list.textContent).toContain("zzz");
     await pickDone();

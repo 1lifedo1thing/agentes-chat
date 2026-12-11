@@ -542,14 +542,8 @@ function WhoPage({ item }: { item: ConnectedItem }) {
                   ) : (
                     <ul className="conn-who__list" aria-label={t("connectorUse.who.picked", { count: chosen.length })}>
                       {chosen.map((a) => (
-                        <li key={a.id} className="conn-who__row">
-                          <span className="conn-who__agent">
-                            <AgentAvatar agentId={a.id} name={a.name} size="sm" />
-                            <span className="scope-row__text">
-                              <span>{a.name}</span>
-                              {line(a) && <span className="small muted">{line(a)}</span>}
-                            </span>
-                          </span>
+                        <li key={a.id} className="conn-who__row ac-mediarow ac-mediarow--row ac-mediarow--control">
+                          <AgentLine agent={a} line={line(a)} />
                           {tail(a)}
                         </li>
                       ))}
@@ -607,7 +601,7 @@ function LevelMenu({
   ];
   const named = t("connectorUse.who.levelOf", { name });
   return (
-    <span className="ac-captail conn-who__tail">
+    <span className="ac-mediarow__end">
       <Menu
         label={named}
         align="end"
@@ -635,7 +629,32 @@ function LevelMenu({
   );
 }
 
-/** One agent's check: its face, its name and its line (its role, or the part it has); its level after them. */
+/**
+ * An agent on "Quem usa" and "Escolher agentes": its face, then its name and its line (its role, or the part it has) on
+ * one line, the kit's list row (`ac-mediarow`). As a label it toggles the check before it.
+ */
+function AgentLine({ agent, line, htmlFor }: { agent: Agent; line: string | null; htmlFor?: string }) {
+  const parts = (
+    <>
+      <span className="ac-mediarow__face">
+        <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
+      </span>
+      <span className="ac-mediarow__head conn-who__agent">
+        <b>{agent.name}</b>
+        {line && <span className="ac-mediarow__meta">{line}</span>}
+      </span>
+    </>
+  );
+  return htmlFor ? (
+    <label htmlFor={htmlFor} className="conn-who__pick ac-mediarow ac-mediarow--row ac-mediarow--control">
+      {parts}
+    </label>
+  ) : (
+    parts
+  );
+}
+
+/** One agent's check, then its face, name and line (a label for the check), and its level at the end. */
 function AgentCheck({
   agent,
   line,
@@ -651,16 +670,13 @@ function AgentCheck({
   onChange: (on: boolean) => void;
   tail?: ReactNode;
 }) {
+  const id = `conn-who-${agent.id}`;
   return (
-    <div className="conn-who__row">
-      <label htmlFor={`conn-who-${agent.id}`} className="scope-row">
-        <Checkbox id={`conn-who-${agent.id}`} checked={checked} disabled={busy} onCheckedChange={onChange} />
-        <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
-        <span className="scope-row__text">
-          <span>{agent.name}</span>
-          {line && <span className="small muted">{line}</span>}
-        </span>
-      </label>
+    <div className="conn-who__row conn-who__row--check">
+      <span className="conn-who__check">
+        <Checkbox id={id} checked={checked} disabled={busy} onCheckedChange={onChange} />
+      </span>
+      <AgentLine agent={agent} line={line} htmlFor={id} />
       {tail}
     </div>
   );

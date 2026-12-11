@@ -67,24 +67,30 @@
   gap: var(--space-6);
   padding-bottom: var(--space-4);
 }
-/* "Quem usa": a check per agent, the face and the name beside it, its level at the row's end on the name's line; a line
-   between rows, none over the first. */
-.conn-who__row {
+/* "Quem usa": each agent is the kit's list row (`ac-mediarow--control`: its face, its name and line, its level at the
+   end, on an axis as tall as the level's button). "Escolher agentes": the check, the agent (a label for the check), its
+   level, each on that axis; a line between rows, none over the first. */
+.conn-who__row--check {
+  --mediarow-axis: var(--control-h-sm);
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
+  padding: var(--row-py) 0;
   border-top: 1px solid var(--line);
 }
-.conn-who > .conn-who__row:first-child {
+.conn-who > .conn-who__row--check:first-child {
   border-top: 0;
 }
-.conn-who__row > .scope-row {
+.conn-who__check {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--mediarow-axis);
+}
+.conn-who__pick {
   flex: 1;
   min-width: 0;
-  border-top: 0;
-}
-.conn-who > .conn-who__row > .conn-who__tail {
-  margin-top: var(--row-py);
+  cursor: pointer;
 }
 /* The level: its words and the mark that opens its menu, a small ghost button that reaches out by its padding, so its
    chevron ends on the row's edge as a row's chevron does. */
@@ -105,20 +111,10 @@
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.conn-who__list > .conn-who__row {
-  border-top: 0;
-}
-.conn-who__agent {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
 }
 /* "O que podem fazer": the tools by the level they work at, each group's head with its count, the names in two columns. */
 .conn-tools__group {
@@ -139,19 +135,30 @@
   color: var(--muted);
   font-weight: 400;
 }
-/* Each cell is a button with its plate's padding: the grid reaches out by it, so the names start under the group's head
-   and the second column's chevrons end on the dialog's edge. */
 .conn-tools__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 var(--space-2);
-  margin: 0 calc(-1 * var(--space-2));
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+/* A cell's button reaches out by its padding on the grid's outer sides only: the names start under the group's head and
+   the last column's chevrons end on the dialog's edge, while between the columns the plates keep the grid's gap. */
+.conn-tools__grid > li > * {
+  width: calc(100% + var(--space-2));
+}
+.conn-tools__grid > li:nth-child(odd) > * {
+  margin-inline-start: calc(-1 * var(--space-2));
 }
 @media (max-width: 640px) {
   .conn-tools__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* One column: each reaches out on both sides. */
+  .conn-tools__grid > li:nth-child(n) > * {
+    width: calc(100% + 2 * var(--space-2));
+    margin-inline-start: calc(-1 * var(--space-2));
   }
 }
 /* A tool's name opens its menu: the whole cell is the button, its words wrap, the chevron shows on hover. */
@@ -160,6 +167,7 @@
   width: 100%;
   height: auto;
   min-height: var(--control-h-sm);
+  padding-inline: var(--space-2);
   text-align: start;
   font-weight: 400;
   color: var(--ink);
