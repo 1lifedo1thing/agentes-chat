@@ -100,7 +100,9 @@ function VaultRow({ item, onOpen, picked }: { item: VaultItem; onOpen: () => voi
       <VaultTile kind={item.kind} website={item.website} />
       <span className="vlt-row__text">
         <span className="vlt-row__name">
-          <span className="vlt-row__title">{item.title}</span>
+          <span className="vlt-row__title" title={item.title}>
+            {item.title}
+          </span>
           <ItemChips item={item} />
         </span>
         <Subtitle item={item} />

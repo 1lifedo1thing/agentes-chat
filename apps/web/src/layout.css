@@ -13744,12 +13744,6 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 .key-row__tail {
   gap: var(--space-3);
 }
-/* In a wide list the key's facts start under its name, as an account's do in the list above it. */
-@container (min-width: 480px) {
-  .key-row > .key-row__facts {
-    grid-column: 2 / -1;
-  }
-}
 /* Under the words in a narrow list, the key's state starts the line and its ⋯ ends it, on the row's right edge as on a
    wide row. */
 @container (max-width: 479px) {

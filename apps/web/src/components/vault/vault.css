@@ -112,10 +112,13 @@ html:not([data-pointer]) .vlt-list .vlt-row:focus-visible {
   gap: 8px;
   min-width: 0;
 }
-/* A long name wraps whole: its end is what tells two items apart. */
+/* Wide, a name is one line of the list's widest column (the whole in its tooltip); narrow, it wraps whole, its end is
+   what tells two items apart. */
 .vlt-row__title {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 14.5px;
   font-weight: 650;
 }
@@ -156,6 +159,10 @@ html:not([data-pointer]) .vlt-list .vlt-row:focus-visible {
 @container (max-width: 640px) {
   .vlt-list .vlt-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .vlt-row__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .vlt-row__meta {
     grid-column: 1 / -1;
