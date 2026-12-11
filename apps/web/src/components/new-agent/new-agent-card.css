@@ -531,11 +531,10 @@
 .nac-pick__text b {
   font-weight: 600;
 }
+/* What the app reaches, whole: it wraps under the name, never cut. */
 .nac-pick__text small {
-  overflow: hidden;
   color: var(--ink-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: pretty;
 }
 .nac-pick__on {
   gap: 6px;

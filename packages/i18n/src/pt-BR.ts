@@ -9072,8 +9072,6 @@ export const ptBR = {
       title: "Apps do {{name}}",
       title_female: "Apps da {{name}}",
       titleBlank: "Apps do agente",
-      lead: "Um app conectado entra no cartão na hora. Os outros você conecta aqui mesmo.",
-      leadList: "Um app conectado entra na lista na hora. Os outros você conecta aqui mesmo.",
       suggested: "Sugeridos para o {{name}}",
       suggested_female: "Sugeridos para a {{name}}",
       suggestedBlank: "Sugeridos",

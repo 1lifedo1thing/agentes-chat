@@ -104,7 +104,6 @@ export function AppsPickerDialog({
       open
       onOpenChange={(o) => !o && onClose()}
       title={agentName ? t("newAgentCard.picker.title", g) : t("newAgentCard.picker.titleBlank")}
-      description={t(inList ? "newAgentCard.picker.leadList" : "newAgentCard.picker.lead")}
       closeLabel={t("common.close")}
       className="nac-pick"
     >

@@ -1264,7 +1264,8 @@ describe("Search apps on the agent step: the app's picker over the catalog", () 
     expect(findMarkApps()).toEqual(["notion", "github", "stripe"]);
     await click(findApps(), 6);
     const picker = screen().getByRole("dialog", { name: "Apps da Iara" });
-    expect(picker.textContent).toContain("Um app conectado entra na lista na hora.");
+    // No line explaining the buttons: each row's own says what it does.
+    expect(picker.querySelector(".ac-dialog__desc")).toBeNull();
     await click(within(pickerRow(picker, "Notion")).getByRole("button", { name: "Conectar" }), 10);
     expect(screen().queryByRole("dialog", { name: "Apps da Iara" })).toBeNull();
     expect(screen().getByRole("dialog", { name: "Conectar Notion" })).toBeTruthy();

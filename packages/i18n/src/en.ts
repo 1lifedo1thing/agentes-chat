@@ -9272,8 +9272,6 @@ export const en = {
     picker: {
       title: "{{name}}'s apps",
       titleBlank: "The agent's apps",
-      lead: "A connected app goes on the card at once. Connect any other right here.",
-      leadList: "A connected app goes on the list at once. Connect any other right here.",
       suggested: "Suggested for {{name}}",
       suggestedBlank: "Suggested",
       use: "Use",

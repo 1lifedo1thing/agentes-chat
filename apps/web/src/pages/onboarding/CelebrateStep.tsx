@@ -185,7 +185,7 @@ export function TeamWelcome({
           </span>
         </li>
       </ol>
-      <p className="onb-face">
+      <p className="onb-face ac-acts">
         <Button variant="ghost" size="sm" icon="smile" onClick={() => setBuilding(true)}>
           {t("onboarding.celebrate.yourPhoto")}
         </Button>
