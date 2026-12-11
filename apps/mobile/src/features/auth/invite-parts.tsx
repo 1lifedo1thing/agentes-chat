@@ -9,8 +9,8 @@ import { useSession } from "@/providers/session";
 import { AgentAvatar, type AgentMode, Button, Icon, LineIcon, Text, useTheme } from "@/ui";
 import { CENTER } from "@/ui/auth/AuthScaffold";
 import { router } from "@/ui/navigation";
-import { Quiet, Terms } from "./AuthFlow";
 import { boldParts } from "./links";
+import { Quiet, Terms } from "./sign-in-parts";
 
 /** What an invitation's screens show of who works there. */
 export type InvitedAgents = NonNullable<InvitationPreview["agents"]>;
