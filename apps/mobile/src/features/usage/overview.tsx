@@ -21,6 +21,7 @@ import {
   totalUnit,
   usdText,
 } from "@agenteschat/client/lib/usage-overview";
+import { gradientOf } from "@agenteschat/ui/agent/engine";
 import {
   areaCells,
   areaClip,
@@ -31,7 +32,7 @@ import {
   smoothPath,
 } from "@agenteschat/ui/sky/chart";
 import { Canvas, DashPathEffect, Group, Path, Rect, Skia } from "@shopify/react-native-skia";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
@@ -39,7 +40,8 @@ import { Button, LineIcon, ProviderLogo, Text, useTheme } from "@/ui";
 import { openConnectAi } from "../ai/NoAiCard";
 import { CellImage } from "../dashboards/cell-image";
 import { AgentFace } from "../shared/Face";
-import { useColors } from "../shared/hooks";
+import { useColors, useDirectory } from "../shared/hooks";
+import { agentLook } from "../shared/logic";
 import { pickOne } from "../shared/PickerSheet";
 import { Meter, PlanMeter, Swatch, UsageCard, UsageDays } from "./parts";
 
@@ -326,6 +328,48 @@ function OtherAccounts({ view }: { view: UsageOverview }) {
   );
 }
 
+/**
+ * A model's or an agent's row in Uso's lists, as the web draws it (ADR 0296): the lead, the name and the tokens on one
+ * line, then its share's bar in its colour and the share in words; rows apart by space.
+ */
+function PartRow({
+  lead,
+  name,
+  tokens,
+  share,
+  line,
+  color,
+}: {
+  lead: ReactNode;
+  name: string;
+  tokens: string;
+  share: number;
+  line: string;
+  color: string;
+}) {
+  return (
+    <View style={styles.part}>
+      <View style={styles.partHead}>
+        {lead}
+        <Text variant="subhead" tone="ink" style={styles.grow}>
+          {name}
+        </Text>
+        <Text variant="subhead" tone="ink" style={[styles.bold, styles.tabular]}>
+          {tokens}
+        </Text>
+      </View>
+      <View style={styles.partFoot}>
+        <View style={styles.grow}>
+          <Meter value={share} label={`${name}: ${line}`} color={color} />
+        </View>
+        <Text variant="footnote" tone="muted" style={styles.tabular}>
+          {line}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
 function UsedCard({
   view,
   period,
@@ -338,8 +382,10 @@ function UsedCard({
   const { t, i18n } = useTranslation();
   const { scheme } = useTheme();
   const c = useColors();
+  const dir = useDirectory();
   const locale = i18n.language;
   const tokens = (n: number) => formatTokensShort(t, locale, n);
+  const share = (n: number) => (view.tokens > 0 ? (n / view.tokens) * 100 : 0);
   const models = useMemo(() => overviewModels(t, view.models), [t, view.models]);
   const tones = useMemo(() => {
     const slices = chartSlices("sky", scheme === "dark");
@@ -450,23 +496,20 @@ function UsedCard({
               {t("usageOverview.byModel")}
             </Text>
             {models.map((m) => (
-              <View key={m.key} style={styles.part}>
-                <View style={styles.lead}>
-                  <Swatch color={tones.get(m.key) ?? c.ink} />
-                  {m.provider ? <ProviderLogo id={m.provider} size="xs" /> : null}
-                </View>
-                <View style={styles.grow}>
-                  <Text variant="subhead" tone="ink">
-                    {m.name}
-                  </Text>
-                  <Text variant="footnote" tone="muted" style={styles.tabular}>
-                    {partLine(locale, m, view.tokens)}
-                  </Text>
-                </View>
-                <Text variant="subhead" tone="ink" style={[styles.bold, styles.tabular]}>
-                  {tokens(m.tokens)}
-                </Text>
-              </View>
+              <PartRow
+                key={m.key}
+                lead={
+                  <View style={styles.lead}>
+                    <Swatch color={tones.get(m.key) ?? c.ink} />
+                    {m.provider ? <ProviderLogo id={m.provider} size="xs" /> : null}
+                  </View>
+                }
+                name={m.name}
+                tokens={tokens(m.tokens)}
+                share={share(m.tokens)}
+                line={partLine(locale, m, view.tokens)}
+                color={tones.get(m.key) ?? c.ink}
+              />
             ))}
           </View>
           {view.agents.length > 0 ? (
@@ -474,22 +517,20 @@ function UsedCard({
               <Text variant="footnote" tone="muted" style={styles.bold} accessibilityRole="header">
                 {t("usageOverview.byAgent")}
               </Text>
-              {view.agents.map((a) => (
-                <View key={a.agentId} style={styles.part}>
-                  <AgentFace agentId={a.agentId} size={24} live={false} />
-                  <View style={styles.grow}>
-                    <Text variant="subhead" tone="ink">
-                      {a.name}
-                    </Text>
-                    <Text variant="footnote" tone="muted" style={styles.tabular}>
-                      {partLine(locale, a, view.tokens)}
-                    </Text>
-                  </View>
-                  <Text variant="subhead" tone="ink" style={[styles.bold, styles.tabular]}>
-                    {tokens(a.tokens)}
-                  </Text>
-                </View>
-              ))}
+              {view.agents.map((a) => {
+                const [light, deep] = gradientOf(agentLook(dir.agentById.get(a.agentId)).color);
+                return (
+                  <PartRow
+                    key={a.agentId}
+                    lead={<AgentFace agentId={a.agentId} size={24} live={false} />}
+                    name={a.name}
+                    tokens={tokens(a.tokens)}
+                    share={share(a.tokens)}
+                    line={partLine(locale, a, view.tokens)}
+                    color={scheme === "dark" ? light : deep}
+                  />
+                );
+              })}
             </View>
           ) : null}
           <View style={styles.kinds} accessibilityLabel={t("usageOverview.kinds.label")}>
@@ -536,8 +577,10 @@ const styles = StyleSheet.create({
   total: { flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", columnGap: 8 },
   chart: { gap: 8 },
   note: { alignSelf: "flex-end" },
-  list: { gap: 12 },
-  part: { flexDirection: "row", alignItems: "center", gap: 12 },
+  list: { gap: 16 },
+  part: { gap: 4 },
+  partHead: { flexDirection: "row", alignItems: "center", gap: 12 },
+  partFoot: { flexDirection: "row", alignItems: "center", gap: 12 },
   lead: { flexDirection: "row", alignItems: "center", gap: 8 },
   kinds: { flexDirection: "row", flexWrap: "wrap", rowGap: 16 },
   kind: { width: "50%", gap: 0 },

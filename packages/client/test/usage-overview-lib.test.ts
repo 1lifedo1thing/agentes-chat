@@ -72,6 +72,8 @@ test("a model by its catalog name without its maker's, else as the program wrote
   expect(modelName({ key: "claude-opus-5-5", label: "Claude Opus 5.5" })).toBe("Opus 5.5");
   expect(modelName({ key: "gpt-5.5", label: "GPT-5.5" })).toBe("GPT-5.5");
   expect(modelName({ key: "some-model", label: null })).toBe("some-model");
+  // A computer brain that named no model: its program.
+  expect(modelName({ key: "opencode", label: null })).toBe("OpenCode");
 });
 
 test("past four models the rest are one, priced together", () => {

@@ -172,6 +172,19 @@ test("the month by model, agent, day and kind; what the API charged and the plan
   expect(JSON.stringify(seen)).not.toMatch(/usd|cost|ana@example/i);
 });
 
+test("a model only a plan lists has that plan's name and maker; one a brain didn't name keeps its brain's", async () => {
+  const { spend } = await scene();
+  // MiniMax M3 on a plan through Claude Code: the row's provider is the account's kind, never the maker.
+  await spend(f.agent.id, PESSOAL, "minimax-m3", 3_000);
+  await spend(f.agent.id, PESSOAL, "opencode", 1_000);
+
+  const view = await orgUsageOverview(f.db, f.owner.id, f.org.id);
+  expect(view.models.map((m) => [m.key, m.label, m.provider])).toEqual([
+    ["minimax-m3", "MiniMax M3", "minimax"],
+    ["opencode", null, "claude_code"],
+  ]);
+});
+
 test("the answer: the plan the agents think with, lasting until it renews or not, and the other accounts in use", async () => {
   const { spend } = await scene(30);
   await spend(f.agent.id, PESSOAL, "claude-opus-5-5", 20_000);

@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import type { UsageOutlook, UsageOverview, UsageOverviewPeriod } from "../api/types";
+import { CLI_OF_BRAIN, CLI_PROGRAMS } from "./activity";
 import {
   dateFormat,
   daysBetween,
@@ -22,8 +23,12 @@ import { accountName } from "./plan-usage";
 const DAY = 86_400_000;
 const HOUR = 3_600_000;
 
-/** A model as Uso names it: the catalog's name without its maker's (the logo beside it says it), else as written. */
-export const modelName = (m: { key: string; label: string | null }) => m.label?.replace(/^Claude\s+/i, "") ?? m.key;
+/**
+ * A model as Uso names it: the catalog's or a plan's name without its maker's (the logo beside it says it), a computer
+ * brain that reported none by its program's name ("OpenCode"), else as written.
+ */
+export const modelName = (m: { key: string; label: string | null }) =>
+  m.label?.replace(/^Claude\s+/i, "") ?? CLI_PROGRAMS[CLI_OF_BRAIN[m.key] ?? m.key] ?? m.key;
 
 /** The chart's series key for the models past the biggest ones. */
 export const OTHER_MODELS = "other";

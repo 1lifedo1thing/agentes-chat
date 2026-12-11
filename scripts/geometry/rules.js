@@ -1870,7 +1870,8 @@
     },
     /**
      * Menu rows are their kind's height, within 0.5px: a line 32, a name over its description 50, a list with faces 36
-     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. They stand 2 apart, the first
+     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. In a select's list where some rows
+     * have a description, one without takes their height (`components.css`: every option of one list is one height). They stand 2 apart, the first
      * `--menu-pad` under the menu's top. Headings, separators, the reactions' row and a face that changes the photo on
      * top (`MenuFace`, no row) keep their own.
      */
@@ -1879,6 +1880,9 @@
       const MENU = ".ac-menu,[role=menu],[role=listbox]";
       const ITEM = "[role^=menuitem],[role=option],.ac-menu__item";
       const OWN = `.ac-menu__reactions,.ac-menu__heading,.ac-menu__separator,[role=separator],${FACE_ITEM}`;
+      // The kit's selector for a list whose options are one height, word for word.
+      const EVEN =
+        ":is(.ac-menu--select, .ac-tz__list):has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark)))";
       const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
       for (const menu of document.querySelectorAll(MENU)) {
         if (!seen(menu) || menu.parentElement?.closest(MENU)) continue;
@@ -1914,7 +1918,8 @@
           // A glyph-led action among faces lays its description under its name, as a menu without faces does.
           const label = desc && el.querySelector(".ac-menu__label");
           const option = faces && !(label && style(label).flexDirection === "column");
-          const want = (option ? (roomy ? 44 : 36) : desc ? (roomy ? 58 : 50) : roomy ? 40 : 32) + extra;
+          const even = !desc && el.matches(".ac-menu__item, .ac-tz__option") && Boolean(el.closest(EVEN));
+          const want = (option ? (roomy ? 44 : 36) : desc || even ? (roomy ? 58 : 50) : roomy ? 40 : 32) + extra;
           const r = el.getBoundingClientRect();
           const base = { rule: "menuitem", node: el, el: sig(el), box: sig(menu) };
           if (Math.abs(r.height - want) > 0.5) out.push({ ...base, side: "height", px: +r.height.toFixed(1), want });

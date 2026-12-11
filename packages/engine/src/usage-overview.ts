@@ -1,6 +1,7 @@
 import type { PlanUsage, PlanWindow, PlanWindowKind } from "@agenteschat/adapters";
 import { and, type Database, eq, gte, lt, or, schema, sql } from "@agenteschat/db";
 import { catalogModelOf, modelInfo, nanoUsdToUsd } from "@agenteschat/providers";
+import { planModelById, planModelMaker } from "@agenteschat/providers/plans";
 import { agentIdsWithDetails } from "./audience";
 import { requirePermission } from "./organizations";
 import {
@@ -341,6 +342,12 @@ function answerOf(plans: (UsageOutlook | null)[], api: UsageOutlook | null): Usa
   return known.sort((a, b) => b.ends - a.ends)[0] ?? api;
 }
 
+/**
+ * Who makes a model, for its logo: the catalog's provider, else the maker a plan's list names (a plan row's provider
+ * is the account's kind: MiniMax M3 on OpenCode Go through Claude Code says `claude`), else that kind.
+ */
+const makerOf = (model: string, kind: string) => modelInfo(model)?.provider ?? planModelMaker(model) ?? kind;
+
 export async function orgUsageOverview(
   db: Database,
   userId: string,
@@ -390,7 +397,7 @@ export async function orgUsageOverview(
     kinds.cacheWrite += r.cacheWrite;
     if (!r.plan) billed += r.costNano;
     const key = catalogModelOf(r.model) ?? r.model ?? r.kind;
-    const model = models.get(key) ?? { ...sumOf(), provider: modelInfo(key)?.provider ?? r.kind };
+    const model = models.get(key) ?? { ...sumOf(), provider: makerOf(key, r.kind) };
     add(model, r);
     models.set(key, model);
     const agent = agentSums.get(r.agentId) ?? sumOf();
@@ -418,7 +425,7 @@ export async function orgUsageOverview(
   const modelList = [...models]
     .map(([key, s]) => ({
       key,
-      label: modelInfo(key)?.label ?? null,
+      label: modelInfo(key)?.label ?? planModelById(key)?.label ?? null,
       provider: s.provider,
       tokens: s.tokens,
       ...moneyOf(s, money),

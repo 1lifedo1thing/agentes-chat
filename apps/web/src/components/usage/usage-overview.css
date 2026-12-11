@@ -424,42 +424,41 @@
 .uso-lists {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-8);
-  margin-top: var(--space-4);
+  /* Each card as long as its list: two lists of different lengths, no empty room at one's end. */
+  align-items: start;
+  gap: var(--form-gap);
+  margin-top: var(--space-6);
 }
-.uso-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-}
-.uso-list__title {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: 20px;
-  font-weight: 600;
-  color: var(--muted);
-}
+/* One grid for the whole list (rows on its columns): every bar starts and ends where the others do. */
 .uso-parts {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-/* The lead and the tokens on the name's line (the lead is a glyph or a face no taller than it). */
-.uso-parts li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-4);
+}
+/*
+ * A row: the lead, the name and the tokens on the first line, then the share's bar and its words; rows apart by space.
+ * The lead sits on the name's line (a glyph or a face no taller than it).
+ */
+.uso-parts li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-areas:
+    "lead name tokens"
+    ". meter share";
   align-items: start;
-  gap: var(--space-3);
+  row-gap: var(--space-1);
   transition: opacity 0.15s;
 }
 .uso-parts li[data-dim] {
   opacity: 0.4;
 }
 .uso-parts__lead {
+  grid-area: lead;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -470,26 +469,32 @@
   height: 10px;
   border-radius: 2px;
 }
-.uso-parts__main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
 .uso-parts__name {
+  grid-area: name;
+  min-width: 0;
   font-size: var(--text-md);
   line-height: 20px;
   overflow-wrap: anywhere;
 }
-.uso-parts__main small {
-  font-size: var(--text-sm);
-  line-height: 18px;
-  color: var(--muted);
-}
 .uso-parts b {
+  grid-area: tokens;
   font-size: var(--text-base);
   line-height: 20px;
   font-weight: 600;
   text-align: right;
+}
+.uso-parts__meter {
+  grid-area: meter;
+  align-self: center;
+  min-width: 0;
+}
+.uso-parts small {
+  grid-area: share;
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* the period's tokens by kind */
@@ -525,7 +530,6 @@
 @media (max-width: 760px) {
   .uso-lists {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
   }
   .uso-kinds {
     grid-template-columns: repeat(2, minmax(0, 1fr));

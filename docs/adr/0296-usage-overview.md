@@ -47,8 +47,11 @@ periods), the screen's one choice, in a menu:
   charged;
 - the tokens by day, stacked by model (the four biggest, the rest as one), in the usage chart's stripes; this month's
   days still to come dotted up to the usual of a weekday or a weekend day so far, and a weekday's average as a line;
-- by model (its maker's mark and its catalog name without the maker's) and by agent, side by side, each with its
-  share and cost, the model list being the chart's legend;
+- by model and by agent, a card each, side by side (one under the other on a phone, inside its card there): a row
+  per model or agent with its tokens, then its share's bar in its colour and its share and cost, the model list being
+  the chart's legend. A model's mark and name come from the catalog, else from the coding plan's list that sells it
+  (MiniMax M3 through Claude Code is MiniMax's, though the row's provider is the account's kind); a computer brain
+  that named no model shows as its program ("OpenCode");
 - the tokens by kind: input, read from the cache (with its part of everything the models read), written to the cache,
   output.
 

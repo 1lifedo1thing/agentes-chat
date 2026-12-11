@@ -24,7 +24,10 @@ import {
   usdText,
 } from "@agenteschat/client/lib/usage-overview";
 import {
+  agentGradient,
   Button,
+  Card,
+  CardHeader,
   ChartTip,
   type ChartTipAt,
   Icon,
@@ -53,6 +56,9 @@ import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useConnectAi, useMayConnectAi } from "@/components/connect-ai-context";
 import { ErrorState, LoadingPage } from "@/components/Loading";
+import { useOrg } from "@/components/org-context";
+import { colorOf } from "@/components/Sky";
+import { useDirectory } from "@/hooks/useDirectory";
 import { useDarkTheme } from "@/lib/grow";
 import "./usage-overview.css";
 
@@ -299,6 +305,8 @@ interface Series {
 function Used({ view }: { view: Overview }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
+  const { org } = useOrg();
+  const dir = useDirectory(org.id);
   const dark = useDarkTheme();
   const [focus, setFocus] = useState<string | null>(null);
   const models = useMemo(() => overviewModels(t, view.models), [t, view.models]);
@@ -341,46 +349,66 @@ function Used({ view }: { view: Overview }) {
       </div>
 
       <div className="uso-lists">
-        <div className="uso-list">
-          <h3 className="uso-list__title">{t("usageOverview.byModel")}</h3>
+        <Card className="uso-list" aria-labelledby="uso-by-model">
+          <CardHeader id="uso-by-model" title={t("usageOverview.byModel")} />
           <ul className="uso-parts" onPointerLeave={() => setFocus(null)}>
-            {models.map((m) => (
-              <li
-                key={m.key}
-                data-dim={(focus !== null && focus !== m.key) || undefined}
-                onPointerEnter={() => setFocus(m.key)}
-              >
-                <span className="uso-parts__lead">
-                  <i style={{ background: toneOf.get(m.key) }} />
-                  {m.provider && <ProviderLogo id={m.provider} size="xs" />}
-                </span>
-                <span className="uso-parts__main">
-                  <span className="uso-parts__name">{m.name}</span>
-                  <small className="tabular">{partLine(locale, m, view.tokens)}</small>
-                </span>
-                <b className="tabular">{tokens(m.tokens)}</b>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {view.agents.length > 0 && (
-          <div className="uso-list">
-            <h3 className="uso-list__title">{t("usageOverview.byAgent")}</h3>
-            <ul className="uso-parts">
-              {view.agents.map((a) => (
-                <li key={a.agentId}>
+            {models.map((m) => {
+              const tone = toneOf.get(m.key) ?? "";
+              const line = partLine(locale, m, view.tokens);
+              return (
+                <li
+                  key={m.key}
+                  data-dim={(focus !== null && focus !== m.key) || undefined}
+                  onPointerEnter={() => setFocus(m.key)}
+                >
                   <span className="uso-parts__lead">
-                    <AgentAvatar agentId={a.agentId} size="xs" name={a.name} />
+                    <i style={{ background: tone }} />
+                    {m.provider && <ProviderLogo id={m.provider} size="xs" />}
                   </span>
-                  <span className="uso-parts__main">
-                    <span className="uso-parts__name">{a.name}</span>
-                    <small className="tabular">{partLine(locale, a, view.tokens)}</small>
+                  <span className="uso-parts__name">{m.name}</span>
+                  <b className="tabular">{tokens(m.tokens)}</b>
+                  <span className="uso-parts__meter">
+                    <Meter
+                      value={m.tokens}
+                      max={view.tokens}
+                      label={`${m.name}: ${line}`}
+                      segments={[{ key: m.key, value: m.tokens, light: tone, deep: tone }]}
+                    />
                   </span>
-                  <b className="tabular">{tokens(a.tokens)}</b>
+                  <small className="tabular">{line}</small>
                 </li>
-              ))}
+              );
+            })}
+          </ul>
+        </Card>
+        {view.agents.length > 0 && (
+          <Card className="uso-list" aria-labelledby="uso-by-agent">
+            <CardHeader id="uso-by-agent" title={t("usageOverview.byAgent")} />
+            <ul className="uso-parts">
+              {view.agents.map((a) => {
+                const [light, deep] = agentGradient(colorOf(dir.agentById.get(a.agentId)));
+                const line = partLine(locale, a, view.tokens);
+                return (
+                  <li key={a.agentId}>
+                    <span className="uso-parts__lead">
+                      <AgentAvatar agentId={a.agentId} size="xs" name={a.name} />
+                    </span>
+                    <span className="uso-parts__name">{a.name}</span>
+                    <b className="tabular">{tokens(a.tokens)}</b>
+                    <span className="uso-parts__meter">
+                      <Meter
+                        value={a.tokens}
+                        max={view.tokens}
+                        label={`${a.name}: ${line}`}
+                        segments={[{ key: a.agentId, value: a.tokens, light, deep }]}
+                      />
+                    </span>
+                    <small className="tabular">{line}</small>
+                  </li>
+                );
+              })}
             </ul>
-          </div>
+          </Card>
         )}
       </div>
 
