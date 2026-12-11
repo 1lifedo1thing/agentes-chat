@@ -823,6 +823,8 @@ export const en = {
       done: "New password saved.",
       doneLead: "Your other sessions were signed out.",
       expired: "This link expired.",
+      /** Why, under it: a reset link works once and for an hour (the server's `resetPasswordTokenExpiresIn`). */
+      expiredLead: "Each link works once, for an hour.",
       askAgain: "Ask for another link",
     },
     owner: {

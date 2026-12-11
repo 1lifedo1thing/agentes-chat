@@ -805,6 +805,7 @@ export const ptBR = {
       done: "Senha nova salva.",
       doneLead: "Saímos das suas outras sessões.",
       expired: "Esse link expirou.",
+      expiredLead: "Cada link vale uma vez, por uma hora.",
       askAgain: "Pedir outro link",
     },
     owner: {
