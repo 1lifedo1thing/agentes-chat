@@ -12594,7 +12594,7 @@ export const en = {
     /** The Skills page (its own page, the sidebar's "Skills"). */
     page: {
       meta: "What {{org}}'s team knows how to do.",
-      metaFor: "What {{name}} knows, and what the team can teach them.",
+      metaFor: "What {{name}} knows.",
       for: "For",
       forEveryone: "All agents",
       teachNew: "Teach something new",

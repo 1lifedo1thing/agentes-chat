@@ -12399,8 +12399,8 @@ export const ptBR = {
     /** The Skills page (its own page, the sidebar's "Skills"). */
     page: {
       meta: "O que o time da {{org}} sabe fazer.",
-      metaFor: "O que o {{name}} sabe, e o que o time pode ensinar a ele.",
-      metaFor_female: "O que a {{name}} sabe, e o que o time pode ensinar a ela.",
+      metaFor: "O que o {{name}} sabe.",
+      metaFor_female: "O que a {{name}} sabe.",
       for: "Para",
       forEveryone: "Todos os agentes",
       teachNew: "Ensinar algo novo",
