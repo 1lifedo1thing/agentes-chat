@@ -710,7 +710,8 @@ function StalledCount({ issues, onOpen }: { issues: Issue[]; onOpen: (n: number)
             title={t("issues.now.stalledText")}
             onClick={() => setOpen(true)}
           >
-            <Icon name="pause" size={14} inline tone="warn" /> {t("issues.now.stalledCount", { count: left.length })}
+            <Icon name="pause" size={14} inline tone="warn" />{" "}
+            <span>{t("issues.now.stalledCount", { count: left.length })}</span>
           </Button>
         </span>
       )}

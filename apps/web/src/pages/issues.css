@@ -21,15 +21,19 @@
 }
 
 /* ── Stalled tasks: a count among the page's counts ──────────────────────── */
-/* In the count line's own muted words, underlined as a link, which it is (it opens the stalled ones). */
+/* In the count line's own muted words, its words underlined as a link's, which it is (it opens the stalled ones). */
 .issues-stalledcount {
   white-space: nowrap;
+}
+.issues-stalledcount > span {
   text-decoration: underline;
   text-decoration-color: var(--line2);
   text-underline-offset: 3px;
 }
 .issues-stalledcount:hover {
   color: var(--ink);
+}
+.issues-stalledcount:hover > span {
   text-decoration-color: currentColor;
 }
 /* A finger's target past the line's own height, as the kit's link actions have. */
