@@ -550,14 +550,15 @@ html:not([data-pointer]) .onbx__back:focus-visible {
     linear-gradient(180deg, color-mix(in srgb, #3f88f5 7%, var(--surface-raised)), var(--surface-raised));
 }
 .onb-wall__rows {
+  --fade: 16%;
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 10px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 .onb-wall__row {
   display: flex;
@@ -715,7 +716,11 @@ html:not([data-pointer]) .onbx__back:focus-visible {
     display: none;
   }
 }
+/* A phone: only the tiles that fit whole, so the fade narrows to the room beside them. */
 @media (max-width: 640px) {
+  .onb-wall__rows {
+    --fade: var(--space-2);
+  }
   .onb-wall__tile:nth-child(n + 6) {
     display: none;
   }
