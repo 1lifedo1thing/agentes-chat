@@ -200,8 +200,9 @@ describe("Settings › This computer: its sections", () => {
       async (el, host) => {
         expect(navItems(el)).toEqual(["Overview", "Folders and tools", "Activity", "App settings"]);
         expect(el.querySelector(".dk-sx .ac-dialog__title")?.textContent).toBe("This Mac");
-        // Nothing would be under it: no ×.
+        // Nothing would be under it: no ×, and nothing kept in its place.
         expect(el.querySelector(".dk-sx--stay")).not.toBeNull();
+        expect(el.querySelector(".dk-sx .ac-dialog__close")).toBeNull();
         // A row like the others: what is missing, Try again at its end, what still works behind its ⓘ.
         expect(row(el, "No connection with Acme.")).toEqual({
           title: "No connection with Acme.",

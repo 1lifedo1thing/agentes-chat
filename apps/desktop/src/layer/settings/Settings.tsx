@@ -221,6 +221,7 @@ export function Settings({ section, focus, shownAt }: { section?: LayerSection; 
         onOpenChange={(next) => !next && site.there && void host.hideLayer().catch(() => {})}
         title={t("desktop.settings.nav.thisDevice")}
         size="lg"
+        closable={site.there}
         className={site.there ? "dk-sx" : "dk-sx dk-sx--stay"}
         onEscapeKeyDown={(e) => {
           if (e.target instanceof Element && e.target.closest("[data-own-escape]")) e.preventDefault();

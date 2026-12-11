@@ -8,11 +8,6 @@
   /* Proportional figures in words; times and counts ask for tabular ones themselves. */
   font-feature-settings: normal;
 }
-/* Nothing under it (no site): it stays, so it shows no ×, and the head's actions take its place on the edge. The kit's
-   Dialog has no "can't be closed" option yet. */
-.dk-sx--stay .ac-dialog__close {
-  display: none;
-}
 /* A section's actions land in the head's line as its own. */
 .dk-sx__acts {
   display: contents;
