@@ -44,7 +44,6 @@ import {
   cx,
   Dialog,
   DialogFooter,
-  EmptyState,
   Icon,
   type IconName,
   normalizeAppearance,
@@ -54,7 +53,7 @@ import {
   Tabs,
 } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link, useBlocker, useNavigate } from "@tanstack/react-router";
+import { useBlocker, useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
@@ -104,7 +103,7 @@ import { InstructionsTab } from "./agent/InstructionsTab";
 import { MemoryTab } from "./agent/MemoryTab";
 import { OverviewTab } from "./agent/OverviewTab";
 import { AgentPublicCard } from "./agent/PublicCard";
-import { useVisibleChannels } from "./agent/pieces";
+import { AgentNotFound, useVisibleChannels } from "./agent/pieces";
 import { RepoDialog } from "./agent/Repos";
 import { SaveBar } from "./agent/SaveBar";
 import { SettingsTab } from "./agent/SettingsTab";
@@ -175,16 +174,7 @@ export function AgentPage(props: AgentPageProps) {
   if (!agent || hidesAgentPage(agent)) {
     return (
       <div className="page page--full">
-        <EmptyState
-          icon="agent"
-          actions={
-            <Button asChild>
-              <Link to="/">{t("empty.goHome")}</Link>
-            </Button>
-          }
-        >
-          {t("agent.notFound")}
-        </EmptyState>
+        <AgentNotFound />
       </div>
     );
   }
