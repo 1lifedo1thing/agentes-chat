@@ -196,9 +196,11 @@ while `share_artifact` refused to post that same file there.
 - **Its tools say the file is there** (`agentRefusal`, `privateMarks`): its name and where it is private, never what it
   holds, and what to offer in one short sentence: share it here, or continue in the DM with that person (for a file
   only shared with them: their DM, or whoever shared it). `list_artifacts` marks such a file private.
-- **Bringing it on the person's word** (`shareArtifact`): a file the person behind the run reads where it lives (a DM,
-  a private channel, a file of the Drive itself they keep) comes here as a copy when they say to share it here or
-  attached it here, never one only shared with them nor one closed to agents. `share_artifact`'s copy comes with a
-  receipt whose Undo puts it in the trash (`drive_file`, variant `share`). The agent then reads the copy.
+- **Bringing it on the person's word** (`shareArtifact` with `onWord`, which only `share_artifact` sets): a file of a
+  conversation the person behind the run is in (a DM, a private channel), or one they made in the Drive itself, comes
+  here as a copy when they say to share it here or attached it here. Not as an administrator who isn't there, never one
+  only shared with them nor one closed to agents. A message's or a task's files keep the rule from before (the person
+  and the agent both in the file's conversation): the agent picks those on its own. The copy comes with a receipt
+  whose Undo puts it in the trash (`drive_file`, variant `share`). The agent then reads the copy.
 
 This replaces the 2026-12-10 amendment's refusals that never named the file and sent people to Compartilhar.
