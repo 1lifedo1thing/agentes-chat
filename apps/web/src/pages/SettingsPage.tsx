@@ -100,6 +100,7 @@ import { IntegrationAppsSection } from "@/components/IntegrationApps";
 import { BillingMeters } from "@/components/Limits";
 import { ErrorState, LoadingLine, LoadingList } from "@/components/Loading";
 import { MediaSettingsSection } from "@/components/MediaSettings";
+import { useNavDrawer } from "@/components/NavDrawer";
 import { NoticePrefsSection } from "@/components/NoticePrefs";
 import { useOrg } from "@/components/org-context";
 import { UsageTabs } from "@/components/PeopleUsage";
@@ -221,6 +222,7 @@ function Settings({
     if (inAdvanced) setOpened(true);
   }, [inAdvanced]);
   const strip = useRef<HTMLDivElement>(null);
+  const compact = useNavDrawer()?.compact ?? false;
   const [headActs, setHeadActs] = useState<HTMLElement | null>(null);
   useCentreCurrent(strip, marked);
   const stripMore = useScrollSides(strip);
@@ -313,12 +315,13 @@ function Settings({
     <div className="settings page-split">
       <nav className="settings__nav" data-scroll-restoration-id="settings-nav" aria-label={t("settings.nav")}>
         {/* The pages' own header, as the inbox's list has. Whose settings: the workspace's, by its mark and name; a
-            personal workspace's are the person's own and name no workspace (ADR 0159). */}
+            personal workspace's are the person's own and name no workspace (ADR 0159). On a phone the top bar over
+            it already names the workspace. */}
         <PageHeader
           className="settings__head"
           title={t("settings.title")}
           meta={
-            personal ? undefined : (
+            personal || compact ? undefined : (
               <span className="settings__org ac-iconline">
                 <OrgMark logo={org.logo} size={18} />
                 <span>{org.name}</span>
