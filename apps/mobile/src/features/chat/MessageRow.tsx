@@ -49,6 +49,7 @@ import { workContinuable, workIsOver } from "@agenteschat/client/lib/long-work";
 import { brainUnavailableOf, messageToolOff } from "@agenteschat/client/lib/machine-outages";
 import { isMediaAfterReply, messageMediaOf } from "@agenteschat/client/lib/media";
 import { memberRoleColor } from "@agenteschat/client/lib/member-groups";
+import { isServerLine } from "@agenteschat/client/lib/message-body";
 import { missionSetupOf } from "@agenteschat/client/lib/missions";
 import { noAiCardOf } from "@agenteschat/client/lib/no-ai";
 import { isTalkerReply, routineReportText, talkerWaited } from "@agenteschat/client/lib/notices";
@@ -130,6 +131,7 @@ import { consultationHref, routineHref } from "../links/logic";
 import { MessageAbout, ResolvedLine } from "../live-files/talk/AboutLine";
 import { surfaceTagText } from "../me/surface";
 import { DecisionCard, MissionCard, PlanCard, ReviewCard, SetupFailedCard } from "../missions/cards";
+import { NoInternetFoot } from "../outages/NoInternet";
 import { AwayPill, BrainWait } from "../outages/WaitCard";
 import { SettingsProposals } from "../right-hand/SettingsCard";
 import { ReplyChips, TeamCard } from "../right-hand/TeamCard";
@@ -165,7 +167,7 @@ import {
   approvalIdOf,
   artifactsOf,
   BUBBLES_EDGE,
-  BUBBLES_END,
+  bubbleFace,
   CHAT_TEXT_MAX_SCALE,
   chatNameOf,
   chatTimeOf,
@@ -205,6 +207,7 @@ import { useRowEnv } from "./row-env";
 import { useCachedReactions, useRowReactionToggle } from "./row-reactions";
 import { rowMentionsMe, rowTalkOf, rowWideOf, rowWordsOf } from "./row-text";
 import { SecretCard } from "./SecretCard";
+import { SecretItemsCard } from "./SecretItemsCard";
 import { SelectingWords } from "./SelectingWords";
 import { ModelStandInLine, SpeedFallbackLine, SpilledLine, StopPill } from "./StoppedLine";
 import { useSelectingThis } from "./selecting";
@@ -683,8 +686,9 @@ function RowBody({
   );
   // Someone else's bubble never taller than what it holds (`useBubbleCap`).
   const bubbleCap = useBubbleCap();
-  // A table or code in someone else's bubble takes the conversation's width, out to the screen's margin: at a bubble's
-  // own width a table showed two of its columns on a phone (the web's bubble widens the same way).
+  // A table or code in someone else's bubble takes the bubbles' whole column, to where they end (`BUBBLES_END`): at the
+  // width of its words a table showed two of its columns on a phone (the web's bubble widens the same way). Never to
+  // the screen's edge: a bubble there read as a page, not a message (ADR 0259).
   const wide = bubbled && rowWideOf(m, t, language, names);
 
   if (onRight) {
@@ -716,6 +720,9 @@ function RowBody({
           styles.bubbleEnd,
           MY_BUBBLE_CORNERS,
           { backgroundColor: (bubbled && look.fill) || c.bubble },
+          bubbled
+            ? { backgroundImage: bubbleFace(look.fill || c.bubble, scheme === "dark", look.tone === "strong") }
+            : null,
           bubbleEdge,
         ]}
       >
@@ -915,6 +922,12 @@ function RowBody({
           {agent.role}
         </Text>
       ) : null}
+      {/* Written by us, not the agent's AI (which may be the very thing that can't be reached). */}
+      {isAgent && isServerLine(meta) && !compact ? (
+        <Text variant="footnote" tone="faint" numberOfLines={1} accessibilityHint={t("chat.automaticTip")}>
+          {t("chat.automatic")}
+        </Text>
+      ) : null}
       {inBubble || compact ? null : (
         <Text
           variant="footnote"
@@ -947,6 +960,8 @@ function RowBody({
   const otherFill = lifted ? lift : c.bubble;
   const mentionFill = lifted ? mixHex(lift, c.amber, AMBER_TINT) : `${c.amber}21`;
   const otherBubble = tintsMe ? mentionFill : otherFill;
+  // Its face (`bubbleFace`), the light on the gray; a mention's amber stays flat, a tint over the bubble.
+  const otherFace = tintsMe ? undefined : bubbleFace(otherFill, scheme === "dark");
   // What is painted behind someone else's words, bottom first: the screen, then the bubble or a mention's tint.
   const tinted = tintsMe ? [c.bg, `${c.amber}${bubbled ? "21" : "17"}`] : null;
   const plainBehind = tinted ?? [bubbled ? c.bubble : c.bg];
@@ -975,6 +990,12 @@ function RowBody({
     <DeviceWait message={m} fallback={messageWords} />
   ) : brainWait ? (
     <BrainWait message={m} fallback={messageWords} />
+  ) : isAgent && meta?.bodyCode === "no_internet" && body ? (
+    // No internet: its words, then the way out or the card it ended as (`NoInternetFoot`).
+    <View>
+      {saying(body)}
+      <NoInternetFoot message={m} />
+    </View>
   ) : choiceReply ? (
     choiceReply
   ) : body ? (
@@ -1049,7 +1070,9 @@ function RowBody({
   const nameOrWords = Boolean(inBubble || (nameLine && !askAlone) || pinLine || reportOpened || opener || words);
   // In bubbles, the cards under these words are bubbles of the same message: its fill (`BubblePartContext`), the one
   // gap under it (`cardTop`).
-  const bubblePart = bubbled ? { fill: otherFill, edge: bubbleEdge } : null;
+  const bubblePart = bubbled
+    ? { fill: otherFill, face: bubbleFace(otherFill, scheme === "dark"), edge: bubbleEdge }
+    : null;
   return (
     <>
       {pairRow && m.author.id ? (
@@ -1143,7 +1166,7 @@ function RowBody({
                             wide && styles.wideBubble,
                             voiced && styles.voicedBubble,
                             THEIR_BUBBLE_CORNERS,
-                            { backgroundColor: otherBubble },
+                            { backgroundColor: otherBubble, ...(otherFace ? { backgroundImage: otherFace } : null) },
                             bubbleEdge,
                             bubbleCap.capStyle,
                           ]}
@@ -1288,7 +1311,11 @@ function RowBody({
                     asker={helping ? (agent?.name ?? name) : undefined}
                   />
                 ) : null}
-                {secret ? <SecretCard key={`${secret.id}:${secret.status}`} request={secret} /> : null}
+                {secret?.items ? (
+                  <SecretItemsCard key={`${secret.id}:${secret.status}`} request={secret} />
+                ) : secret ? (
+                  <SecretCard key={`${secret.id}:${secret.status}`} request={secret} />
+                ) : null}
                 {missionDecision}
                 {foot}
               </RowParts>
@@ -1777,8 +1804,8 @@ const styles = StyleSheet.create({
   mentionPlate: { position: "absolute", borderRadius: 14 },
   // Bubbles only: the other looks' cards cast shadows past the row.
   ownBox: { overflow: "hidden" },
-  // To the screen's margin past the room a bubble leaves at its end (`BUBBLES_END`), as far in as mine stands.
-  wideBubble: { alignSelf: "stretch", marginRight: -(BUBBLES_END - BUBBLES_EDGE) },
+  // The bubbles' whole column, to where they end (`BUBBLES_END`).
+  wideBubble: { alignSelf: "stretch" },
   // A voice note's bubble takes the column, up to the player's widest and the bubble's own sides: its words alone
   // would leave the wave a few columns.
   voicedBubble: { alignSelf: "stretch", maxWidth: VOICE_MAX_W + 28 },

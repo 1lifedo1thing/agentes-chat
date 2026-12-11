@@ -1432,6 +1432,10 @@ export interface AgentDraft {
   hello?: string;
   /** Catalog apps its job needs that aren't connected yet (preset ids): its chat asks to connect them. */
   later?: string[];
+  /** Its other settings from the start, as a settings card's lines (who talks to it is set as it is made). */
+  settings?: Omit<ProposalSettingLine, "from">[];
+  /** When it asks a person before acting; absent: the workspace's. */
+  approvals?: ApprovalsLevel;
   ai: SuggestedAi;
 }
 
@@ -1457,6 +1461,8 @@ export interface ProposalApplied {
   channelIds: string[];
   connectionIds: string[];
   mailAccountIds: string[];
+  /** The draft's settings it got (`field:channelId|skillId`), and "approvals". */
+  settings?: string[];
 }
 
 /** One agent on the right hand's team card (ADR 0137 §10). */
@@ -1994,7 +2000,7 @@ export interface MessageReceipts {
     /** `waiting_input` because its AI isn't answering (its provider down, or its computer refusing while online): it retries by itself. */
     outage?: true;
     /** `waiting_input` for its computer: in line for room (`queued`) or for it to come back (`away`). */
-    computer?: "queued" | "away" | "line";
+    computer?: "queued" | "away" | "line" | "offline" | "reconnecting";
     /** `waiting_input` on its plan's limit or its budget: it answers when that renews. */
     usage?: "plan" | "budget";
     /** It ended without answering: passed and posted nothing, or canceled before it started. */
@@ -2321,7 +2327,7 @@ export type ChannelEvent =
       /** `waiting_input` parked on a provider outage: it retries by itself, nobody is asked. */
       outage?: true;
       /** `waiting_input` for its computer: in line for room (`queued`) or for it to come back (`away`). */
-      computer?: "queued" | "away" | "line";
+      computer?: "queued" | "away" | "line" | "offline" | "reconnecting";
       /** `waiting_input` on its plan's limit or its budget: it answers when that renews, nobody is asked. */
       usage?: "plan" | "budget";
     }
@@ -2448,7 +2454,7 @@ export type ChannelEvent =
       /** `waiting_input` parked on a provider outage. */
       outage?: true;
       /** `waiting_input` for its computer: in line for room (`queued`) or for it to come back (`away`). */
-      computer?: "queued" | "away" | "line";
+      computer?: "queued" | "away" | "line" | "offline" | "reconnecting";
       /** `waiting_input` on its plan's limit or its budget: it answers when that renews, nobody is asked. */
       usage?: "plan" | "budget";
       /** It ended without answering: on every message the run answers (a steered one too), as `message.handled`. */
@@ -2564,7 +2570,7 @@ export type ChannelEvent =
       /** `waiting_input` parked on a provider outage. */
       outage?: true;
       /** `waiting_input` for its computer: in line for room (`queued`) or for it to come back (`away`). */
-      computer?: "queued" | "away" | "line";
+      computer?: "queued" | "away" | "line" | "offline" | "reconnecting";
       /** `waiting_input` on its plan's limit or its budget: it answers when that renews, nobody is asked. */
       usage?: "plan" | "budget";
       /** It ended without answering: passed and posted nothing, or canceled before it started. */
@@ -4414,6 +4420,23 @@ export interface SecretRequest {
   username?: string | null;
   /** A verification code: how many digits (one box each). Never saved to the Vault. Null or absent otherwise. */
   codeDigits?: number | null;
+  /** Several logins and keys in one card, each answered into the Vault (`secrets.answerItem`). Absent for one secret. */
+  items?: SecretRequestItem[];
+}
+
+/** One of a request's `items`: what the card asks, step by step, and how the person answered it. */
+export interface SecretRequestItem {
+  name: string;
+  kind: "login" | "key";
+  label: string | null;
+  /** A login's site (`https://host`). */
+  site: string | null;
+  username: string | null;
+  purpose: string;
+  /** Where the person gets it (the provider's page). */
+  help: string | null;
+  /** `shared`: the Vault already shared it with the agent, so the card leaves it out. */
+  state: "saved" | "skipped" | "shared" | null;
 }
 
 /** A secret on an agent's computer, by name (the agent page). */
@@ -6044,7 +6067,19 @@ export interface Machine {
    * internet, and it is offline, or online passing nothing on (`stalled`), so they have none now. Null or absent: they
    * have internet.
    */
-  egressOffline?: { machineId: string; name: string; userName: string | null; stalled?: boolean } | null;
+  egressOffline?: {
+    machineId: string;
+    name: string;
+    userName: string | null;
+    stalled?: boolean;
+    /** Who connected it: they, and who configures the workspace, may go back to the usual connection. */
+    userId?: string | null;
+  } | null;
+  /**
+   * Its agents wait for its internet now (`agentsReach`): `own` its own connection is down (a person's computer or a
+   * server), `ours` our side reconnects the workspace's computer. Null or absent: nothing waits on it.
+   */
+  noInternet?: "own" | "ours" | null;
   /**
    * The workspace's own computer, online, has its agents waiting for their way out: none of the proxies its network
    * requires works now, so their connections are refused for a while. Absent from an older server: they don't wait.
@@ -6556,9 +6591,17 @@ export interface ComputerQueue {
 }
 
 /** `GET …/machines/outages`. */
+/** Why a computer's agents have no internet (`agentsReach`). */
+export type NoInternetCause = "lent_offline" | "lent_stalled" | "ours" | "own";
+
 export interface MachineOutages {
   outages: MachineOutage[];
   targets: OutageTarget[];
+  /**
+   * Computers online whose agents wait for the internet, with those agents: never outages (no banner, no "went
+   * offline"), only the agents' presence reads them. Absent from an older server.
+   */
+  noInternet?: { machineId: string; cause: NoInternetCause; agentIds: string[] }[];
 }
 
 /** `POST …/machines/{machineId}/move-agents`. */
@@ -8338,6 +8381,7 @@ export type NotificationKind =
   | "computer_disk_full"
   /** ADR 0133: a computer has no Google Chrome for its agents' browsers (who connected it). `source.machineId`. */
   | "computer_no_chrome"
+  | "agents_no_internet"
   /**
    * ADR 0241: a computer the agents work on has been away 10 minutes (who configures the workspace). Once per outage;
    * `source.machineId` and its name in `source.label`, `latest.since`, `latest.runs`, `latest.calls`.
@@ -10001,7 +10045,8 @@ export interface ComputerDevice {
    * workspace's agents use only its internet (absent from an older server, which has no such choice). Null (or absent
    * from an older server): nothing to lend to.
    */
-  shareInternet?: { on: boolean; inUse: boolean; only?: boolean } | null;
+  /** `stalled`: online, its lent connections failing, so it carries nothing now (absent from an older server). */
+  shareInternet?: { on: boolean; inUse: boolean; only?: boolean; stalled?: boolean } | null;
   /** What we do to the workspace's own computer now, away (`status` says it too) or while it works, maybe slower. */
   maintenance?: ComputerMaintenance | null;
   systemMode: boolean;

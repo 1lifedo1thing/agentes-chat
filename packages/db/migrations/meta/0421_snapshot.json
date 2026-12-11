@@ -1,5 +1,5 @@
 {
-  "id": "67332342-f0d7-4d55-aba4-3726975cc5c7",
+  "id": "4f6019a7-2837-41cd-8071-eb6611ffb0c3",
   "prevId": "ada9006d-b6fb-4e56-8957-316526cc37d0",
   "version": "7",
   "dialect": "postgresql",
@@ -3732,12 +3732,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
-        },
-        "seen_at": {
-          "name": "seen_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
         },
         "muted": {
           "name": "muted",
@@ -8835,6 +8829,21 @@
           ],
           "isUnique": false,
           "concurrently": false,
+          "method": "gin",
+          "with": {}
+        },
+        "search_documents_fold_idx": {
+          "name": "search_documents_fold_idx",
+          "columns": [
+            {
+              "expression": "to_tsvector('simple', search_fold(coalesce(title, '') || ' ' || coalesce(body, '')))",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": true,
           "method": "gin",
           "with": {}
         },

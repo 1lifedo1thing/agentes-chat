@@ -152,7 +152,7 @@ import { handedReportsShown, workAnchorBody, workContinuable, workIsOver } from 
 import { supersededBrainNotices } from "@agenteschat/client/lib/machine-outages";
 import { hasWideBlock } from "@agenteschat/client/lib/markdown";
 import { isMediaAfterReply, isMediaAlone, messageMediaOf, quoteText } from "@agenteschat/client/lib/media";
-import { serverBody } from "@agenteschat/client/lib/message-body";
+import { isServerLine, serverBody } from "@agenteschat/client/lib/message-body";
 import { answerIds, joinDrafts, tooLongToSend } from "@agenteschat/client/lib/message-length";
 import {
   isOpenMission,
@@ -405,6 +405,7 @@ import { NewMissionDialog } from "@/components/missions/MissionDialogs";
 import { NavToggle } from "@/components/NavDrawer";
 import { ChannelAccessChoice, channelNameError, toChannelName, toGroupName } from "@/components/NewChannelDialog";
 import { FailedRunFix, KeyGuardDialog, NoAiBanner, NoAiCard, useNoAiAutoOpen } from "@/components/NoAi";
+import { NoInternetFoot } from "@/components/NoInternet";
 import { JUMP_TO_MESSAGE, useNotificationOpener } from "@/components/NotificationOpen";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
 import { OpensAgent } from "@/components/OpensAgent";
@@ -428,6 +429,7 @@ import {
   WaitMark,
 } from "@/components/RequestCard";
 import { ReturnLine } from "@/components/ReturnLine";
+import { SecretItemsCard } from "@/components/SecretItemsCard";
 import { SectorSelect } from "@/components/SectorSelect";
 import { SideSheet } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
@@ -5523,7 +5525,14 @@ export const TimelineMessage = memo(function TimelineMessage({
         }
         gutterTime={live ? undefined : <time dateTime={m.createdAt}>{formatClock(i18n.language, m.createdAt)}</time>}
         meta={m.local || live ? undefined : details}
-        note={joinedTip ? { label: t("chat.joined.label"), tip: joinedTip } : undefined}
+        note={
+          joinedTip
+            ? { label: t("chat.joined.label"), tip: joinedTip }
+            : m.author.type === "agent" && isServerLine(meta)
+              ? // Written by us, not the agent's AI (which may be the very thing that can't be reached).
+                { label: t("chat.automatic"), tip: t("chat.automaticTip") }
+              : undefined
+        }
         mark={viaSurface ? <SurfaceViaMark via={viaSurface} person={name} /> : undefined}
         // Its words arriving: its time and its stop after the time it started (the bar no longer says them).
         status={
@@ -5765,6 +5774,7 @@ export const TimelineMessage = memo(function TimelineMessage({
                   .filter((u) => u.action === "proposed")
                   .map((u) => <MemoryChangeCard key={`${u.action}-${u.itemId}`} update={u} agentId={agent.id} />)}
               {waitNotice && <WaitingCard notice={waitNotice} agentId={m.author.id ?? null} />}
+              {m.author.type === "agent" && meta.bodyCode === "no_internet" && <NoInternetFoot meta={meta} />}
               {m.author.type === "agent" && <WaitToolOffAction meta={meta} />}
               {deviceWait && <DeviceWaitCard wait={deviceWait} message={m} />}
               {noAi && <NoAiCard message={m} />}
@@ -5778,7 +5788,12 @@ export const TimelineMessage = memo(function TimelineMessage({
                 usageWait && !usageWait.canceled && !usageWait.ended && <UsageWaitCancel message={m} wait={usageWait} />
               )}
               {question && <QuestionCard question={question} asker={helping ? name : undefined} />}
-              {secretRequest && <SecretCard request={secretRequest} runId={m.agentRunId} />}
+              {secretRequest &&
+                (secretRequest.items ? (
+                  <SecretItemsCard request={secretRequest} runId={m.agentRunId} />
+                ) : (
+                  <SecretCard request={secretRequest} runId={m.agentRunId} />
+                ))}
               {browserHandoff && <BrowserHandoffCard handoff={browserHandoff} />}
               {missionDecision && <MissionDecisionCard message={missionDecision} />}
               {missionDelivery && <MissionDeliveryCard message={missionDelivery} />}

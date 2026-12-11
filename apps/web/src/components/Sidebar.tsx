@@ -52,7 +52,7 @@ import { workspaceNotes } from "@agenteschat/client/lib/deletion";
 import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
 import { formatTime, listTime, upperFirst } from "@agenteschat/client/lib/format";
 import { previewBody } from "@agenteschat/client/lib/message-body";
-import { waitingAgents } from "@agenteschat/client/lib/outages";
+import { noInternetAgents, noInternetTip, waitingAgents } from "@agenteschat/client/lib/outages";
 import { can, makesAgents, managesChannel } from "@agenteschat/client/lib/permissions";
 import {
   AVAILABILITIES,
@@ -371,6 +371,8 @@ export function Sidebar() {
   // Agents waiting for an offline computer: "esperando" instead of anything "working".
   const outages = useMachineOutages(orgId);
   const waitingFor = useMemo(() => waitingAgents(outages.data), [outages.data]);
+  // Agents whose computer has no internet: the same closed eyes, never "offline" (`noInternet`, beside the outages).
+  const noInternet = useMemo(() => noInternetAgents(outages.data), [outages.data]);
   // The agents' presence and lines (ADR 0084): the one place that polls them; every face reads the same list. Their
   // work for me, workspace-wide (the addendum of 2026-11-13): who works and who waits, wherever it runs.
   const agentStatuses = useAgentStatuses(orgId).data;
@@ -473,7 +475,8 @@ export function Sidebar() {
           arrival={arrivalProps(arrivedAgents, a.id)}
           unread={unread}
           waitingFor={waitingFor.get(a.id)}
-          live={busy.has(a.id) || waits.has(a.id) || waitingFor.has(a.id) || unread > 0}
+          noInternet={noInternet.get(a.id)}
+          live={busy.has(a.id) || waits.has(a.id) || waitingFor.has(a.id) || noInternet.has(a.id) || unread > 0}
           last={dm?.lastMessage}
           onPrefetch={() => dm && prefetch(dm.channelId)}
           onOpen={() => markOpen(dm?.channelId ?? a.id)}
@@ -1851,6 +1854,7 @@ function AgentRow({
   arrival,
   unread,
   waitingFor,
+  noInternet,
   live,
   last,
   onPrefetch,
@@ -1864,6 +1868,8 @@ function AgentRow({
   unread: number;
   /** The offline computer it waits for (its brain runs there). */
   waitingFor?: string;
+  /** Its computer has no internet now (`noInternetAgents`). */
+  noInternet?: "offline" | "reconnecting";
   live?: boolean;
   /** Its DM's last message, under its name in the detailed list. */
   last?: DirectMessage["lastMessage"];
@@ -1881,7 +1887,7 @@ function AgentRow({
   const shown = useAgentPresence(a.id);
   const work = shown?.work ?? null;
   // At work: a run this tab hears, or its work for me anywhere (work handed off in two agents' DM too).
-  const busy = (state !== "idle" && !waitingFor) || work?.state === "working";
+  const busy = (state !== "idle" && !waitingFor && !noInternet) || work?.state === "working";
   // Background work's minutes move with the anchor's line, every half minute; its work's every minute.
   const clock = useNow(shown?.line?.kind === "work" || work !== null, work ? WORK_TICK_MS : 30_000);
   const word = shown ? agentFaceWord(t, shown.presence) : null;
@@ -1926,7 +1932,11 @@ function AgentRow({
   const doingTitle = doing
     ? [upperFirst(doing.text, i18n.language), doing.place, place && `#${place}`, doing.time].filter(Boolean).join(" · ")
     : null;
-  const waitTip = waitingFor ? t("outage.sidebar.tip", { name: waitingFor }) : null;
+  const waitTip = waitingFor
+    ? t("outage.sidebar.tip", { name: waitingFor })
+    : noInternet
+      ? noInternetTip(t, noInternet)
+      : null;
   const list = listStyleOf(org.chatPrefs);
   const lastLine = useLastLine(last);
   // Its tip says one line the row doesn't show: its name, its role and the detailed list's line are on it (said whole
@@ -1950,7 +1960,7 @@ function AgentRow({
       presenceLabel={word ?? undefined}
       badge={count.badge}
       asleep={isOutOfOffice(shown?.line)}
-      {...(waitingFor ? { state: "idle" as const, expression: "closed" as const } : {})}
+      {...(waitingFor || noInternet ? { state: "idle" as const, expression: "closed" as const } : {})}
     />
   );
   return (
