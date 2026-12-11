@@ -24267,7 +24267,7 @@
   "problemReport": {
     "button": "Rapport versturen",
     "title": "Rapport naar agentes.chat versturen",
-    "lead": "We krijgen versies, welke instellingen aan staan, wat misging en de laatste logregels. Nooit berichten, pagina's, namen, sleutels of waarden van instellingen.",
+    "lead": "We krijgen versies, welke instellingen zijn ingesteld, wat misging en de laatste logregels. Nooit berichten, pagina's, namen, sleutels of waarden van instellingen.",
     "noteLabel": "Wat gebeurde er? (optioneel)",
     "notePlaceholder": "Wat je deed toen het stopte",
     "emailLabel": "E-mail voor een antwoord (optioneel)",

@@ -24740,7 +24740,7 @@
   "problemReport": {
     "button": "Enviar un informe",
     "title": "Enviar un informe a agentes.chat",
-    "lead": "Recibimos versiones, qué ajustes están activos, qué falló y las últimas líneas de los registros. Nunca mensajes, páginas, nombres, claves ni valores de ajustes.",
+    "lead": "Recibimos versiones, qué ajustes están definidos, qué falló y las últimas líneas de los registros. Nunca mensajes, páginas, nombres, claves ni valores de ajustes.",
     "noteLabel": "¿Qué pasó? (opcional)",
     "notePlaceholder": "Qué estabas haciendo cuando se detuvo",
     "emailLabel": "Correo para la respuesta (opcional)",

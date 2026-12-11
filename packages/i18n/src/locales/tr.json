@@ -24002,7 +24002,7 @@
   "problemReport": {
     "button": "Rapor gönder",
     "title": "agentes.chat'e rapor gönderin",
-    "lead": "Sürümleri, hangi ayarların açık olduğunu, neyin başarısız olduğunu ve günlüklerin son satırlarını alırız. Asla mesajları, sayfaları, adları, anahtarları veya ayar değerlerini almayız.",
+    "lead": "Sürümleri, hangi ayarların tanımlı olduğunu, neyin başarısız olduğunu ve günlüklerin son satırlarını alırız. Asla mesajları, sayfaları, adları, anahtarları veya ayar değerlerini almayız.",
     "noteLabel": "Ne oldu? (isteğe bağlı)",
     "notePlaceholder": "Durduğunda ne yapıyordunuz",
     "emailLabel": "Yanıt için e-posta (isteğe bağlı)",

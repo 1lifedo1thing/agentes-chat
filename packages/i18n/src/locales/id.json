@@ -23435,7 +23435,7 @@
   "problemReport": {
     "button": "Kirim laporan",
     "title": "Kirim laporan ke agentes.chat",
-    "lead": "Kami menerima versi, pengaturan mana yang aktif, apa yang gagal, dan baris terakhir log. Tidak pernah pesan, halaman, nama, kunci, atau nilai pengaturan.",
+    "lead": "Kami menerima versi, pengaturan mana yang diisi, apa yang gagal, dan baris terakhir log. Tidak pernah pesan, halaman, nama, kunci, atau nilai pengaturan.",
     "noteLabel": "Apa yang terjadi? (opsional)",
     "notePlaceholder": "Apa yang sedang kamu lakukan saat berhenti",
     "emailLabel": "Email untuk balasan (opsional)",

@@ -25884,7 +25884,7 @@ export const en = {
   problemReport: {
     button: "Send a report",
     title: "Send a report to agentes.chat",
-    lead: "We get versions, which settings are on, what failed and the last log lines. Never messages, pages, names, keys or setting values.",
+    lead: "We get versions, which settings are set, what failed and the last log lines. Never messages, pages, names, keys or setting values.",
     noteLabel: "What happened? (optional)",
     notePlaceholder: "What you were doing when it stopped",
     emailLabel: "Email for a reply (optional)",

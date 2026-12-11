@@ -58759,7 +58759,7 @@
     "value": "Send a report to agentes.chat"
   },
   "problemReport.lead": {
-    "value": "We get versions, which settings are on, what failed and the last log lines. Never messages, pages, names, keys or setting values."
+    "value": "We get versions, which settings are set, what failed and the last log lines. Never messages, pages, names, keys or setting values."
   },
   "problemReport.noteLabel": {
     "value": "What happened? (optional)"

@@ -24089,7 +24089,7 @@
   "problemReport": {
     "button": "Bericht senden",
     "title": "Bericht an agentes.chat senden",
-    "lead": "Wir bekommen Versionen, welche Einstellungen an sind, was fehlgeschlagen ist und die letzten Logzeilen. Nie Nachrichten, Seiten, Namen, Schlüssel oder Werte von Einstellungen.",
+    "lead": "Wir bekommen Versionen, welche Einstellungen gesetzt sind, was fehlgeschlagen ist und die letzten Logzeilen. Nie Nachrichten, Seiten, Namen, Schlüssel oder Werte von Einstellungen.",
     "noteLabel": "Was ist passiert? (optional)",
     "notePlaceholder": "Was du gemacht hast, als es stehen blieb",
     "emailLabel": "E-Mail für eine Antwort (optional)",

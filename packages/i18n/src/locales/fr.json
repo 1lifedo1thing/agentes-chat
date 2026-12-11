@@ -24893,7 +24893,7 @@
   "problemReport": {
     "button": "Envoyer un rapport",
     "title": "Envoyer un rapport à agentes.chat",
-    "lead": "Nous recevons les versions, les réglages activés, ce qui a échoué et les dernières lignes des journaux. Jamais de messages, pages, noms, clés ni valeurs de réglages.",
+    "lead": "Nous recevons les versions, les réglages définis, ce qui a échoué et les dernières lignes des journaux. Jamais de messages, pages, noms, clés ni valeurs de réglages.",
     "noteLabel": "Que s'est-il passé ? (facultatif)",
     "notePlaceholder": "Ce que vous faisiez quand ça s'est arrêté",
     "emailLabel": "E-mail pour la réponse (facultatif)",

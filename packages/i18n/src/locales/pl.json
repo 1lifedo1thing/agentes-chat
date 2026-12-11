@@ -25579,7 +25579,7 @@
   "problemReport": {
     "button": "Wyślij raport",
     "title": "Wyślij raport do agentes.chat",
-    "lead": "Dostajemy wersje, informację, które ustawienia są włączone, co się nie udało i ostatnie wiersze logów. Nigdy wiadomości, strony, nazwy, klucze ani wartości ustawień.",
+    "lead": "Dostajemy wersje, informację, które ustawienia są ustawione, co się nie udało i ostatnie wiersze logów. Nigdy wiadomości, strony, nazwy, klucze ani wartości ustawień.",
     "noteLabel": "Co się stało? (opcjonalnie)",
     "notePlaceholder": "Co robiłeś, gdy przestało działać",
     "emailLabel": "E-mail do odpowiedzi (opcjonalnie)",
