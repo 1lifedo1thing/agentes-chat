@@ -1172,20 +1172,21 @@
   padding: 0;
   list-style: none;
 }
+/* A step starts at its drawing's top: its words never float in the middle of a tall picture's row. */
 .ist__step {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
   gap: 32px;
-  align-items: center;
+  align-items: start;
   padding: 14px 0;
 }
-/* The line joining the numbers, from one step to the next. */
+/* The line joining the numbers, from under this one (14 + 32 + 6) to 6 above the next (its 14 less 6). */
 .ist__step:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: calc(50% + 22px);
-  bottom: calc(-50% + 22px);
+  top: 52px;
+  bottom: -8px;
   left: 15px;
   width: 2px;
   background: var(--line);
@@ -1315,11 +1316,12 @@
   margin: 0 auto;
   padding: 56px 28px 72px;
 }
+/* Top-aligned: the title stays put when another system's button has a line more or less under it. */
 .dlp__hero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 20px;
-  align-items: center;
+  align-items: start;
 }
 .dlp__icon {
   width: 76px;
@@ -1450,10 +1452,18 @@
   .dlp__main {
     padding: 32px 16px 56px;
   }
-  /* The icon on a line of its own above the title, so the words take the whole width. */
+  /* The icon on a line of its own above the title, so the words take the whole width, both smaller on a phone. */
   .dlp__hero {
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+  }
+  .dlp__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+  }
+  .dlp__hero h1 {
+    font-size: var(--text-h1);
+    line-height: 34px;
   }
   /* The icon beside the heading only, the text and marks under both at the full width. */
   .dlp__why > div {
@@ -1472,9 +1482,10 @@
   .dlp__why :is(.dlp__marks, .dlp__stores) {
     margin-top: var(--space-1);
   }
+  /* The lone download button takes the width (rule 23), its version and the other build's link under it. */
   .dlp__get {
     grid-column: 1 / -1;
-    align-items: flex-start;
+    align-items: stretch;
   }
   .dlp__get-note {
     text-align: left;

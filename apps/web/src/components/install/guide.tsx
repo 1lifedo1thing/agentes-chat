@@ -39,7 +39,8 @@ export function buildTarget({ system, arm }: InstallBuild) {
 export function fileOf({ system, arm }: InstallBuild, release: DesktopRelease | null): string {
   const named = release?.url.split("?")[0]?.split("/").pop();
   if (named) return decodeURIComponent(named);
-  const v = release?.version ?? "<version>";
+  // No build yet: a shell's wildcard, which the terminal's command takes as it is once the file is there.
+  const v = release?.version ?? "*";
   if (system === "windows") return `agentes_${v}_${arm ? "arm64" : "x64"}-setup.exe`;
   if (system === "linux") return `agentes_${v}_${arm ? "arm64" : "amd64"}.deb`;
   return `agentes_${v}_universal.dmg`;

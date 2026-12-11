@@ -2376,8 +2376,11 @@ export const en = {
       installOn: "Install on {{system}}",
       system: "System",
       whyTitle: "Why does my computer ask to confirm?",
-      whyText:
-        "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away.",
+      /** Under the question, for the system picked (none for Linux, which asks nothing of the kind). */
+      whyMac:
+        "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself.",
+      whyWindows:
+        "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself.",
       openSource: "Open source",
       onlyHere: "Published only here and in the project's releases",
       signedUpdates: "Signed updates",

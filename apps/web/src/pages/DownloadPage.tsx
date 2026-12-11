@@ -102,27 +102,30 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
           </div>
         </section>
 
-        <section className="dlp__why" aria-labelledby="dlp-why">
-          <Icon name="shield" size={20} />
-          <div>
-            <h2 id="dlp-why">{t("install.page.whyTitle")}</h2>
-            <p>{t("install.page.whyText")}</p>
-            <ul className="dlp__marks">
-              <li>
-                <Icon name="check" size={16} />
-                {t("install.page.openSource")}
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                {t("install.page.onlyHere")}
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                {t("install.page.signedUpdates")}
-              </li>
-            </ul>
-          </div>
-        </section>
+        {/* What Mac and Windows ask the first time, said for the system picked: Linux asks nothing of the kind. */}
+        {system !== "linux" && (
+          <section className="dlp__why" aria-labelledby="dlp-why">
+            <Icon name="shield" size={20} />
+            <div>
+              <h2 id="dlp-why">{t("install.page.whyTitle")}</h2>
+              <p>{t(system === "mac" ? "install.page.whyMac" : "install.page.whyWindows")}</p>
+              <ul className="dlp__marks">
+                <li>
+                  <Icon name="check" size={16} />
+                  {t("install.page.openSource")}
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  {t("install.page.onlyHere")}
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  {t("install.page.signedUpdates")}
+                </li>
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="dlp-steps">
           <div className="dlp__guide-head">
