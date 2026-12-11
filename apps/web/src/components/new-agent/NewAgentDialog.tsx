@@ -118,6 +118,9 @@ export {
   useNewAgent,
 } from "./new-agent-context";
 
+/** A name longer than this leaves the button "Create agent": the button keeps its size, the card shows the name. */
+const NAMED_CREATE = 16;
+
 /** "Trazer agentes de outro app", loaded when it opens: every app's reader stays out of the app's first load. */
 const ImportAgentsDialog = lazy(() => import("./ImportAgentsDialog").then((m) => ({ default: m.ImportAgentsDialog })));
 
@@ -303,7 +306,7 @@ export function NewAgentDialog({
   const hero = useRef<HTMLSpanElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const nameInput = useRef<HTMLInputElement>(null);
+  const nameInput = useRef<HTMLTextAreaElement>(null);
   const whatInput = useRef<HTMLTextAreaElement>(null);
   const howInput = useRef<HTMLTextAreaElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
@@ -892,7 +895,7 @@ export function NewAgentDialog({
   const createLabel =
     reviewing && task.trim()
       ? t("rightHand.card.createTest")
-      : name
+      : name && name.length <= NAMED_CREATE
         ? t("newAgentCard.create", { name })
         : t("newAgentCard.createBlank");
 
@@ -1048,16 +1051,19 @@ export function NewAgentDialog({
                               ? t("newAgentCard.hi", agentGrammar(tryName))
                               : t("newAgentCard.hiBlank")}
                         </span>
-                        <input
+                        {/* A field that wraps: a long name goes on over a second line instead of scrolling out of
+                            sight. Enter creates (the form's keys), so it never holds a line break. */}
+                        <textarea
                           ref={nameInput}
                           className="nac__name"
+                          rows={1}
                           value={draft.name}
                           maxLength={40}
                           placeholder={tryName ?? (sel === "zero" ? "…" : t("newAgentCard.namePlaceholder"))}
                           aria-label={t("newAgentCard.name")}
                           autoComplete="off"
                           spellCheck={false}
-                          onChange={(e) => update({ name: e.target.value })}
+                          onChange={(e) => update({ name: e.target.value.replace(/\s*\n\s*/g, " ") })}
                           onFocus={() => gazeAt(bubble.current)}
                           onBlur={() => {
                             setGaze(null);

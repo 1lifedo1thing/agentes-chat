@@ -9220,9 +9220,8 @@ html:not([data-pointer]) .onb__step:focus-visible {
   margin: 0 0 16px;
   padding: 10px 10px 10px 16px;
   border-radius: 18px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
+  /* Opaque: the cards scrolling under it showed through as ghost words. */
+  background: var(--raised);
   box-shadow: var(--e2), var(--top);
   box-sizing: border-box;
 }
@@ -9814,20 +9813,22 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
+  /* Its whole height, always: with the rail's `overflow: hidden` (for the horizon, hidden here) the grid could squeeze
+     its row to nothing under a long step, so the steps showed cut in half at the top. Opaque, as every bar that
+     sticks: the step scrolling under it never shows through. */
   .newag .onb__rail {
     position: sticky;
     top: 0;
     z-index: var(--z-sticky);
     height: auto;
+    overflow: visible;
     flex-direction: row;
     align-items: center;
     gap: 8px;
     padding: 10px 14px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--sunken) 92%, transparent);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: var(--sunken);
   }
   .newag .onb__rail nav {
     flex: 1;
