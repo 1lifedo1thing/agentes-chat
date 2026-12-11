@@ -426,7 +426,7 @@ export function ConnectAppDialog({
                       <span className="ac-mediarow__face">
                         <ClientMark mark={c.mark} />
                       </span>
-                      {/* Its name and where it runs on one line: under the mark a card was two loose lines. */}
+                      {/* Where it runs follows the name: on its line on a phone, under it two to a row (ai-apps.css). */}
                       <span className="ac-mediarow__head">
                         <b className="apps-client__name">{nameOf(c)}</b>{" "}
                         <span className="small muted">

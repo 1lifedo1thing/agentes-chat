@@ -81,9 +81,17 @@ html:not([data-pointer]) .apps-client:focus-visible {
 .apps-client__go {
   color: var(--faint);
 }
+/* Two to a row, where it runs goes under the name, so cards side by side say the same two lines: on the name's line,
+   one that wrapped stretched its neighbour around a blank line. One to a row (a phone), they share a line. */
+.apps-client .ac-mediarow__head > .small {
+  flex-basis: 100%;
+}
 @media (max-width: 520px) {
   .apps-clients {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .apps-client .ac-mediarow__head > .small {
+    flex-basis: auto;
   }
 }
 
