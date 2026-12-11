@@ -15407,18 +15407,26 @@ export const ptBR = {
     dmBetween: "Mensagem direta entre {{names}}",
     inDm: "Enviado numa mensagem direta",
     inThread: "Numa thread da conversa",
+    /** Quem vê um arquivo privado, depois de um cadeado no card e no visualizador (um toque abre Compartilhar). */
     audience: {
-      workspace: "Todo o workspace pode ver",
-      publicChannel: "Todo o workspace pode ver: está no canal público #{{name}}",
-      privateChannel: "Só os membros de #{{name}} e os administradores podem ver",
-      dm: "Só você e {{name}} podem ver: veio de uma mensagem direta",
-      dmGone: "Só quem estava na conversa pode ver: veio de uma mensagem direta",
-      /** Para quem não está na DM e recebeu o arquivo por Compartilhar (ADR 0157). */
-      dmBetween: "Só {{names}} podem ver: veio de uma mensagem direta",
+      privateChannel: "Membros de #{{name}}",
+      dm: "Só você e {{name}}",
+      /** Uma DM cujo outro lado saiu. */
+      dmGone: "Só quem está nessa DM",
+      /** Os dois lados de uma DM, para quem recebeu o arquivo por Compartilhar (ADR 0157). */
+      dmBetween: "Só {{names}}",
+      /** Um arquivo do próprio Drive que eu fiz e não compartilhei: os administradores também o veem. */
+      you: "Só você e administradores",
+      /** Um arquivo do próprio Drive que outra pessoa fez e não compartilhou, como um administrador o vê. */
+      keeper: "Só {{name}} e administradores",
+      /** Compartilhado com pessoas ou cargos além de onde está (ADR 0157): quantos. */
+      shared_one: "Compartilhado com mais {{count}}",
+      shared_other: "Compartilhado com mais {{count}}",
     },
     private: "Privado",
+    /** Atrás do ⓘ ao lado da seção Privado do Drive. */
     privateHint:
-      "Só quem está na conversa, ou quem criou o arquivo, vê estes arquivos. Num canal e no Drive, os administradores também.",
+      "Só quem está na conversa de onde o arquivo veio pode vê-lo, até você compartilhar. Num canal e no Drive, os administradores também.",
     downloadAs: "Baixar como",
     uploading_one: "Enviando {{count}} arquivo",
     uploading_other: "Enviando {{count}} arquivos",

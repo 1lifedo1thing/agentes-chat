@@ -115,11 +115,12 @@ html:not([data-pointer]) .thread-marker__open:focus-visible {
   width: min(400px, calc(100vw - 24px));
   padding: var(--menu-pad);
 }
+/* The head and the empty line start where the rows' faces do. */
 .thread-pop__head {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 6px 8px 8px;
+  padding: 6px var(--space-3) var(--space-2);
 }
 .thread-pop__head b {
   font-size: 14px;
@@ -130,17 +131,24 @@ html:not([data-pointer]) .thread-marker__open:focus-visible {
   font-size: 12.5px;
   color: var(--faint);
 }
+/* On a phone the list is a sheet's: its empty line under the sheet's title, on its edge. */
 .thread-pop__empty {
   margin: 0;
-  padding: 8px;
+  padding: var(--space-2) 0;
+}
+.thread-pop .thread-pop__empty {
+  padding-inline: var(--space-3);
 }
 /* The popover takes the window's height (`.ac-popover`): the list gives way under the head and scrolls past it. */
 .thread-pop__list {
   min-height: 0;
+  margin: 0;
+  padding: 0;
   overflow-y: auto;
+  list-style: none;
 }
-/* A MediaRow: a face or a kind tile (32), the name with its time or state at the line's end, what it says under them,
-   two lines at most, with a row's usual room on each side. */
+/* A MediaRow with its words beside the face or kind tile (32, `ac-mediarow--beside`): the name with its time or state at
+   its line's end, and under the name what it says, two lines at most, with a row's usual room on each side. */
 .thread-pop__row {
   width: 100%;
   padding: 8px 12px;
@@ -163,24 +171,36 @@ html:not([data-pointer]) .thread-pop__row:focus-visible {
   color: var(--ink2);
   overflow-wrap: anywhere;
 }
+/* Who a return or a pin is from: a word too long for its line breaks at a syllable, never with a letter alone on the
+   next; a shorter one moves to the next line whole. */
+.pins-pop__item .thread-pop__name b {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
 .thread-pop__sub {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 12px;
+  line-height: 18px;
   color: var(--faint);
   overflow-wrap: anywhere;
 }
 /*
  * "Fixadas": a row goes to the message, its Desafixar a button of its own (never inside the row's button), both in
- * one card that lights as a whole, the × inside its edge.
+ * one card that lights as a whole, the × inside its edge, 16 after the time (its plate shows on hover). A row with no ×
+ * in a list where others have one keeps the ×'s room, so every time ends on one edge.
  */
 .pins-pop__item {
   display: flex;
   align-items: center;
-  padding-right: 8px;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
   border-radius: var(--radius-item);
+}
+.thread-pop__list:has(> .pins-pop__item > .ac-close) > .pins-pop__item:not(:has(> .ac-close)) {
+  padding-right: calc(2 * var(--space-2) + var(--control-h-sm));
 }
 .pins-pop__item:hover,
 html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
@@ -350,8 +370,8 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .thread-head__state--archived {
   color: var(--faint);
 }
-/* The title under the bar, the conversation's size: two lines at most, then "…". The whole of it is the thread's
-   first message, right below. */
+/* The title under the bar, the conversation's size: one line, then "…", as a conversation header's lines are. The
+   whole of it is the thread's first message, right below. */
 .thread-head--rows > .thread-title {
   display: block;
   font-size: var(--text-lg);
@@ -363,7 +383,7 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
 .thread-head--rows .thread-title__button {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   overflow: hidden;
 }
 /* The title's line while the thread loads (`ChannelSkeleton`), as tall as the title's. */
@@ -1060,8 +1080,18 @@ html:not([data-pointer]) .thread-line:focus-visible {
 .thread-panel__chat[hidden] {
   display: none;
 }
+/* A side panel's header (a thread's, a task's, Auditoria's) on its body's edge: what leads it starts where the
+   messages' faces or the page's words do, 24 in (12 on a phone, where no back glyph leads it). */
 .thread-head--panel {
-  padding-left: 18px;
+  padding-left: var(--space-6);
+}
+@media (max-width: 760px) {
+  .thread-head--panel {
+    padding-left: var(--space-3);
+  }
+  .thread-head--panel > .thread-title {
+    padding-inline-start: 0;
+  }
 }
 /* Its ⋯ and × stand 8 apart, as every header's glyphs: the header's own gap is wider from the words. */
 @media (min-width: 761px) {

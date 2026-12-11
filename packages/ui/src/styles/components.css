@@ -349,6 +349,7 @@ html:not([data-pointer]) .ac-rings-inside :is(.ac-btn, .ac-select__trigger):focu
    pill fills that line, so its top meets the picture's top on the row's padding and the name centres on it. */
 .ac-captop:has(.ac-chip),
 :is(.ac-list__row, .ac-faceline):has(> .ac-captail > .ac-chip) .ac-captop,
+.ac-mediarow--beside:has(> .ac-mediarow__end > .ac-chip) > .ac-captop,
 .ac-captail.ac-captop:has(> .ac-chip) {
   margin-block-start: 0;
 }
@@ -608,12 +609,26 @@ html:not([data-pointer]) .ac-btn:focus-visible {
   width: 16px;
   height: 16px;
 }
+/* `wrap`: a name someone set, of any length (a channel's, a person's), wraps by words within its line's width instead
+   of running past it, its icon on the first line. */
+.ac-link--action.ac-link--wrap {
+  flex: 0 1 auto;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ac-link--wrap > .ac-btn__label {
+  min-width: 0;
+}
 .ac-link--action.ac-link--danger {
   color: var(--danger);
 }
 /* Two of them side by side read as one phrase when only a small gap parts them: at least a step more, and in a row of
-   actions the row's own 16. */
-:not(.ac-acts) > .ac-link--action + .ac-link--action {
+   actions the row's own 16. A name that wraps (`wrap`) stands among words, which part it from a link before it already:
+   the rule's `+` would see past them. */
+:not(.ac-acts) > .ac-link--action + .ac-link--action:not(.ac-link--wrap) {
   margin-inline-start: var(--space-2);
 }
 /* Busy: the words keep their room unseen and the spinner takes their middle, as a loading button does, so nothing
@@ -1280,6 +1295,12 @@ textarea.ac-input:not(:hover, :focus-visible) {
   border-radius: 30%;
   cursor: pointer;
   outline: none;
+}
+/* Straight in a menu, with no head around it: a row's room from the menu's edges, and its own width, so the photo
+   badge sits on its corner, not the menu's. */
+.ac-menu > .ac-face-edit {
+  align-self: flex-start;
+  margin: var(--space-1);
 }
 .ac-face-edit__glyph {
   position: absolute;
@@ -2724,8 +2745,9 @@ html:not([data-pointer]) .ac-select__trigger:focus-visible,
   flex-direction: column;
   gap: 2px;
 }
+/* As wide as its widest row, from a floor that keeps a menu of one short item ("Stop") a menu, not a chip. */
 .ac-menu--dropdown {
-  min-width: 200px;
+  min-width: 160px;
   max-height: var(--radix-dropdown-menu-content-available-height);
 }
 /* An item that explains itself (a switch with its sentence under it) wraps its sentence at a menu's width, never
@@ -2782,7 +2804,7 @@ html:not([data-pointer]) .ac-select__trigger:focus-visible,
 .ac-menu__note {
   margin: 0;
   max-width: 260px;
-  padding: 2px 10px 6px;
+  padding: 2px var(--menu-item-px) 6px;
   font-size: 12px;
   line-height: 1.4;
   color: var(--faint);
@@ -2848,11 +2870,13 @@ html:not([data-pointer]) .ac-menu__item:focus-visible,
   margin-left: auto;
   color: var(--faint);
 }
-.ac-menu__item[aria-selected="true"],
-.ac-menu__item[data-state="checked"] {
+/* The chosen option (a radio's, a select's, the time list's). A checkbox row's box already says it, and a list whose
+   `aria-selected` follows the arrows (the palette, the composer's suggestions) shows it by its highlight: they keep one
+   weight, so no row changes width as the arrows move. */
+.ac-menu__item[data-state="checked"]:not(:has(> .ac-menu__box)),
+.ac-time__option[aria-selected="true"] {
   font-weight: 600;
 }
-.ac-menu__item[aria-selected="true"] .ac-menu__check,
 .ac-menu__item[data-state="checked"] .ac-menu__check {
   visibility: visible;
 }
@@ -2875,6 +2899,19 @@ html:not([data-pointer]) .ac-menu__item:focus-visible,
 }
 .ac-menu__leading .ac-icon {
   margin-top: 0;
+}
+/* Every name of a menu starts on one edge: a lead narrower than an icon (a dot, a badge) sits in the middle of the
+   icons' 16px column, and a row with no lead (a checkbox's, a radio's) keeps that column empty when another row of the
+   menu leads with one. A list with faces lines its rows up by the face instead (OptionRow, below). */
+:is(.ac-menu--dropdown, .ac-popover):not(:has(.ac-menu__leading > .ac-avatar)) .ac-menu__leading {
+  min-width: 16px;
+  justify-content: center;
+}
+:is(.ac-menu--dropdown, .ac-popover):has(.ac-menu__item > :is(.ac-icon:first-child, .ac-menu__leading)):not(
+    :has(.ac-menu__leading > .ac-avatar)
+  )
+  .ac-menu__item:not(:has(> :is(.ac-icon:first-child, .ac-menu__leading))) {
+  padding-inline-start: calc(var(--menu-item-px) + 16px + var(--space-2));
 }
 /* An emoji suggested for a ":name" in the icons' 16px column, its name starting where theirs do. */
 .ac-suggest__emoji {
@@ -3571,6 +3608,13 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   line-height: 20px;
   /* A question about several people puts each on its own line. */
   white-space: pre-line;
+  text-wrap: pretty;
+}
+/* With no head (`bare`), the first part starts at the dialog's own inset, as a head would. */
+.ac-dialog
+  > .ac-visually-hidden:first-child
+  + :is(.ac-dialog__desc, .ac-dialog__tools, .ac-dialog__body, .ac-dialog__list) {
+  padding-top: var(--dialog-pad);
 }
 .ac-dialog__tools {
   padding: var(--dialog-ring) var(--dialog-pad) var(--dialog-part-end);
@@ -3644,26 +3688,35 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   padding-bottom: var(--form-gap);
 }
 /*
- * A press outside or Esc on a dialog holding unsaved writing: one line at its foot asks before anything is lost, the
- * way back first. Laid over the footer, on the dialog's own face, so nothing under it moves.
+ * A press outside or Esc on a dialog holding unsaved writing: one line in its footer's place asks before anything is
+ * lost, the way back first. The footer goes while it asks, so its buttons never peek out over the question, and the
+ * body keeps its last lines above it. Its line stands as far under the body as over its words.
  */
 .ac-discard {
+  flex: none;
+  margin-top: calc(var(--dialog-part-end) - var(--dialog-ring));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--dialog-part-end) var(--details-pad, var(--dialog-pad)) var(--details-pad, var(--dialog-pad));
+  border-top: 1px solid var(--line);
+  font-size: var(--control-fs-md);
+  font-weight: 600;
+}
+:is(.ac-dialog, .ac-details):has(> .ac-discard) :is(.ac-dialog__foot, .ac-details__foot) {
+  display: none;
+}
+/* Beside a side column the details are a row: the question lies over their foot instead. */
+.ac-details--side > .ac-discard {
   position: absolute;
   z-index: var(--z-raised);
   inset-inline: 0;
   bottom: 0;
   border-end-start-radius: inherit;
   border-end-end-radius: inherit;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) var(--details-pad, var(--dialog-pad));
-  border-top: 1px solid var(--line);
   background: var(--surface-raised);
-  font-size: var(--control-fs-md);
-  font-weight: 600;
 }
 .ac-discard__acts {
   display: flex;
@@ -3689,17 +3742,19 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   padding-block: var(--dialog-ring) var(--dialog-pad);
   overflow-y: auto;
 }
+/* A long name wraps inside its plate, its lines 8 from the plate's edges, as a one-line name stands in its 40. */
 .ac-dialog__navitem {
   display: flex;
   align-items: center;
   gap: var(--icon-gap);
   min-height: var(--control-h-md);
-  padding: 0 var(--plate-px);
+  padding: var(--space-2) var(--plate-px);
   border: 0;
   border-radius: var(--control-r-md);
   background: none;
   font: inherit;
   font-size: var(--control-fs-md);
+  line-height: 20px;
   text-align: start;
   color: var(--muted);
   cursor: pointer;
@@ -4596,6 +4651,10 @@ html:not([data-pointer]) .ac-back:focus-visible {
   gap: 4px;
   padding: var(--details-pad) var(--details-pad) 0;
 }
+/* Plated buttons on the bar reach past its 28px line: the title under it keeps clear of their plates. */
+.ac-details__head:has(> .ac-details__bar .ac-details__actions > .ac-btn:not(.ac-btn--ghost)) {
+  gap: var(--space-3);
+}
 /*
  * The bar: the words (the title, or the eyebrow over it) and the head's buttons in an action line (`.ac-details__lead`),
  * then the close and the ⋯ beside it (`.ac-details__close`). Buttons that don't fit beside the words go under them,
@@ -4736,6 +4795,13 @@ html:not([data-pointer]) .ac-details__name:focus-visible {
 .ac-details__body > * {
   flex: none;
 }
+/* Nothing in it (the head says it all): no body, and the head keeps the dialog's inset under it. */
+.ac-details__body:empty {
+  display: none;
+}
+.ac-details__head:has(+ .ac-details__body:empty) {
+  padding-bottom: var(--details-pad);
+}
 .ac-details__section {
   display: flex;
   flex-direction: column;
@@ -4756,11 +4822,13 @@ html:not([data-pointer]) .ac-details__name:focus-visible {
   text-transform: uppercase;
   color: var(--ink-muted);
 }
+/* As tall as the title's line, its buttons centred on it: a section with an action starts and ends as one without. */
 .ac-details__section-actions {
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: 4px;
+  height: 20px;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -9539,11 +9607,14 @@ html:not([data-pointer]) .ac-formatbar__btn:focus-visible {
   border-radius: var(--composer-file-icon-r, var(--radius-sm));
   background: var(--sunken);
 }
+/* Beside its tile, as tall as it: the name's capitals on the tile's top (`.ac-captop`, the two lines centred on the
+   tile with it), the size under the name, its last letters on the tile's foot. */
 .ac-composer__file-text {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: var(--space-1);
 }
 .ac-composer__file-detail {
   color: var(--muted);
@@ -10151,58 +10222,62 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-react--add,
   max-height: min(420px, 60vh);
   overflow-y: auto;
 }
-/* An option row's height (OptionRow) whatever the query finds, faces or none: the rows keep one height as it's typed. */
+/* Nothing to list and nothing typed: the search alone, no empty strip under a line. */
+.ac-palette__list:empty {
+  display: none;
+}
+.ac-palette__q:has(+ .ac-palette__list:empty) {
+  border-bottom-color: transparent;
+}
+/* An option row (OptionRow) whatever the query finds, faces or none: the rows keep one height, and their names one edge,
+   as it's typed. */
 .ac-palette__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: var(--option-h);
-  padding: 0 10px;
+  padding: 0 var(--menu-item-px);
   border-radius: calc(var(--radius-section) - var(--palette-pad));
   cursor: pointer;
   font-size: 14px;
 }
 .ac-palette__mark {
-  width: 22px;
+  width: var(--option-face);
   display: inline-flex;
   justify-content: center;
   color: var(--faint);
   flex: none;
 }
-.ac-palette__label {
+/* The name, then what or where it is, on one line: the place gives way first ("…"), the name only past the row's width,
+   as an option row's. */
+.ac-palette__text {
+  flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ac-palette__sub {
-  /* A long place gives way ("…") with the label, instead of pushing the row past the palette's edge. */
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-left: var(--space-2);
   color: var(--faint);
   font-size: 12.5px;
-  white-space: nowrap;
 }
 .ac-palette__enter {
   flex: none;
-  margin-left: auto;
 }
-/* When a place was: on the row's right edge, after ↵ on the active row, so every row's time ends on one edge. */
+/* When a place was: on the row's right edge (the words before it take the rest), after ↵ on the active row, so every
+   row's time ends on one edge, with the keys' hints hidden too. */
 .ac-palette__trail {
   flex: none;
-  margin-left: auto;
   color: var(--faint);
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ac-palette__enter + .ac-palette__trail {
-  margin-left: 0;
-}
+/* On the headings' edge. */
 .ac-palette__empty {
   margin: 0;
-  padding: 18px 12px;
+  padding: var(--space-4) var(--menu-item-px);
   color: var(--muted);
   font-size: 14px;
 }
@@ -12072,18 +12147,34 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
 /*
  * On a phone a lone button takes the width of what holds it, at its own height (rule 23): a card's line of buttons and
  * a MediaRow's end under its row (a plated one), a dialog's foot and an empty state's actions (their one button, on a
- * line of its own under the foot's note).
+ * line of its own under the foot's note). In a dialog every button does: the main one (the last) on top and the others
+ * under it, as the phone app's sheets stack them, with what isn't a button (a hint, a select) over them. The question
+ * asked before writing is lost too.
  */
 @media (max-width: 640px) {
   .ac-card > .ac-acts > .ac-btn:only-child:not(.ac-btn--ghost) {
     flex: 1 1 auto;
   }
-  :is(.ac-dialog__foot, .ac-empty__actions):not(:has(> .ac-btn ~ .ac-btn)) > .ac-btn {
+  :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-empty__actions):not(:has(> .ac-btn ~ .ac-btn))
+    > .ac-btn,
+  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)),
+  :is(.ac-dialog, .ac-details) :is(.ac-dialog__foot-acts, .ac-discard__acts) {
     flex: 1 1 100%;
   }
-  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)),
-  .ac-dialog__foot-acts:not(:has(> .ac-btn ~ .ac-btn)) > .ac-btn {
-    flex: 1 1 100%;
+  :is(.ac-dialog, .ac-details)
+    :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-discard__acts):has(> .ac-btn ~ .ac-btn) {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  :is(.ac-dialog, .ac-details)
+    :is(.ac-dialog__foot, .ac-dialog__foot-acts, .ac-details__foot, .ac-discard__acts):has(> .ac-btn ~ .ac-btn)
+    > * {
+    margin-inline: 0;
+    max-width: none;
+  }
+  :is(.ac-dialog, .ac-details) :is(.ac-dialog__foot, .ac-details__foot):has(> .ac-btn ~ .ac-btn) > :not(.ac-btn) {
+    order: 1;
   }
 }
 /* A phone's page head takes half the screen: the button stays in reach. */
@@ -12264,7 +12355,7 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   max-width: min(calc(100vw - 24px), var(--radix-popover-content-available-width, 100vw));
 }
 .ac-menu--dropdown:where([data-side="left"], [data-side="right"]) {
-  min-width: min(200px, var(--radix-dropdown-menu-content-available-width, 100vw));
+  min-width: min(160px, var(--radix-dropdown-menu-content-available-width, 100vw));
   max-width: min(calc(100vw - 24px), var(--radix-dropdown-menu-content-available-width, 100vw));
 }
 /* And a name wider than that wraps in its row, never cut at the menu's edge. A row with a face keeps its one line. */
@@ -12485,13 +12576,17 @@ html:not([data-pointer]) .ac-run-bars__bar:focus-visible {
   image-rendering: pixelated;
 }
 /* ---------- Menu item hint: the current value of what it opens ---------- */
+/* A value longer than the room left wraps at the row's end: the name beside it keeps its share of the width and never
+   wraps word by word. */
 .ac-menu__hint {
   margin-left: auto;
   padding-left: 10px;
   align-self: center;
   font-size: 12.5px;
   color: var(--faint);
-  white-space: nowrap;
+  text-align: end;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .ac-menu__hint + .ac-menu__check {
   margin-left: 0;
@@ -13785,7 +13880,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 }
 .ac-mo__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 /* As tall as the name and the line under it (52 + 6 + 24). */
@@ -13805,12 +13900,15 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__mark > .ac-avatar {
   font-size: 30px;
 }
+/* In the mark's middle while shorter than it; a name that wraps runs down from the mark's top. */
 .ac-mo__titles {
+  align-self: center;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+/* A long name wraps whole, never cut: it is what the menu is about. */
 .ac-mo__title {
   margin: 0;
   font-family: var(--font-display, var(--font-sans));
@@ -13818,9 +13916,8 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   font-size: 48px;
   line-height: 52px;
   letter-spacing: -0.03em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .ac-mo__meta {
   display: flex;
@@ -13829,6 +13926,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   font-size: 14px;
   line-height: 24px;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
 }
 .ac-mo__group {
   --menu-pad: var(--space-2);
@@ -13842,7 +13940,11 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__group > .ac-menu__heading {
   padding: 6px 14px 4px;
 }
-/* The touch row (40) under any pointer: a menu that fills the screen in 15px type. */
+/*
+ * The touch row (40) under any pointer: a menu that fills the screen in 15px type. The lead sits in the middle of the
+ * words (a mark) or on the name's line (an icon), and the line under the name takes the row's width, under the value
+ * too.
+ */
 .ac-mo__item {
   align-items: center;
   gap: var(--space-3);
@@ -13850,6 +13952,10 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   border-radius: calc(var(--radius-section) - var(--space-2));
   font-size: 15px;
   line-height: 20px;
+  white-space: normal;
+}
+.ac-mo__item .ac-menu__label {
+  flex: 1;
 }
 @keyframes ac-mo-in {
   from {
@@ -13867,15 +13973,16 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   margin: 0;
   color: var(--ink-muted);
 }
-/* An item with a line under its name (Adicionar workspace, Convidar pessoas): its icon on the name's line, as a menu
-   option's lead is, not in the middle of both lines. The item keeps its own room, a touch menu's described row (58). */
-.ac-mo__item:has(> .ac-menu__label > .ac-menu__desc) > .ac-icon:first-child {
+/* An icon on the name's first line, as a menu option's lead is, however many lines the name, its value or the line
+   under it (Adicionar workspace, Convidar pessoas) take: never in the middle of them. A described item keeps its own
+   room, a touch menu's described row (58). */
+.ac-mo__item > .ac-icon:first-child {
   align-self: flex-start;
   /* Browsers without the lh unit: the item's 20px line. */
   translate: 0 calc(10px - var(--cap-mid) - 50%);
 }
 @supports (top: 1lh) {
-  .ac-mo__item:has(> .ac-menu__label > .ac-menu__desc) > .ac-icon:first-child {
+  .ac-mo__item > .ac-icon:first-child {
     translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
   }
 }
@@ -13886,21 +13993,40 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 .ac-mo__item.ac-menu__item--danger > .ac-icon {
   color: currentColor;
 }
-.ac-mo__item .ac-menu__label {
-  flex: 1;
+/* The value ends the name's first line while the name keeps 8em beside it (about sixteen letters); past that it goes
+   under the name, on its edge, and the name takes the whole line. A long name wraps inside the card, its count after its
+   last word, on the capitals' middle (the chip's figures on the name's baseline). */
+.ac-mo__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--space-3);
 }
 .ac-mo__name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex: 1 1 8em;
+  overflow-wrap: anywhere;
 }
+.ac-mo__name > .ac-countchip {
+  margin-left: var(--space-2);
+}
+/* One line tall, so a count alone in it (an unread workspace's) sits in that line's middle. Browsers without the lh
+   unit: the row's 20px line. */
 .ac-mo__item .ac-menu__hint {
-  margin-left: auto;
+  align-self: flex-start;
+  min-height: 20px;
+  margin-left: 0;
+  padding-left: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font-size: 13px;
   color: var(--ink-muted);
+  text-align: start;
+}
+@supports (top: 1lh) {
+  .ac-mo__item .ac-menu__hint {
+    min-height: 1lh;
+  }
 }
 .ac-mo__kbd {
   visibility: hidden;
@@ -13977,8 +14103,19 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
     width: 70px;
     height: 70px;
   }
+  /* A name that can't stand beside the mark on one line goes under it, on the phone's whole width: beside it a long
+     word would break inside itself. Only the name decides: the line under it wraps wherever the name is. */
+  .ac-mo__head {
+    flex-wrap: wrap;
+  }
+  .ac-mo__titles {
+    flex: 1 1 auto;
+  }
+  .ac-mo__meta {
+    contain: inline-size;
+  }
 }
-.ac-mo__group > hr.ac-menu__separator {
+hr.ac-menu__separator {
   border: 0;
 }
 
@@ -14085,12 +14222,17 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   font-size: 14px;
   line-height: 20px;
 }
+/* Its face, its level and its × centred on the name and the line under it (or on the small controls' 32 with no line
+   under it), however many lines long words wrap to: never in the middle of a tall row. */
 .ac-access__row {
+  --access-axis: var(--control-h-sm);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  min-height: 48px;
-  padding: 6px 0;
+  padding: var(--space-2) 0;
+}
+.ac-access__row:has(.ac-access__detail) {
+  --access-axis: 40px;
 }
 .ac-access__row + .ac-access__row {
   border-top: 1px solid var(--line);
@@ -14103,12 +14245,21 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   width: 32px;
   margin-right: 4px;
 }
+.ac-access__lead,
+.ac-access__remove,
+.ac-access__level {
+  align-items: center;
+  height: var(--access-axis);
+}
 .ac-access__who {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   line-height: 20px;
+}
+.ac-access__row:not(:has(.ac-access__detail)) > .ac-access__who {
+  padding-top: calc((var(--control-h-sm) - 20px) / 2);
 }
 .ac-access__name {
   font-weight: 600;
@@ -14121,6 +14272,18 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 .ac-access__row .ac-select {
   flex: none;
   width: 132px;
+  margin-top: calc((var(--access-axis) - var(--control-h-sm)) / 2);
+}
+/* Only to look at: the level in words, at the row's end on the name's lines, never wrapped away onto a line of its own
+   (the words beside it wrap instead). */
+.ac-access__row:has(> .ac-access__level) {
+  flex-wrap: nowrap;
+}
+.ac-access__level {
+  flex: none;
+  display: flex;
+  color: var(--ink-muted);
+  font-size: var(--control-fs-sm);
 }
 .ac-access__remove {
   flex: none;
@@ -14762,6 +14925,31 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 /* Nothing under the name's line: no row, no gap. */
 .ac-mediarow__body:empty {
   display: none;
+}
+/* `--beside`: a list's row whose words are a name and a line or two under it (a popover's threads, pins and returns), as
+   the sidebar's and the members column's rows: the words stand beside the face, the name with what ends its line, and
+   under the name what it says. The name's capitals start at the face's top: the head and the end take `.ac-captop`,
+   on the name's line. A pill ending that line (a thread's state) doesn't rise, as `.ac-captop`'s rule for pills says:
+   its top on the face's, the name's line as tall as the pill and centred on it. A card keeps its text under the face,
+   at its full width. */
+.ac-mediarow--beside {
+  row-gap: 0;
+}
+.ac-mediarow--beside > .ac-mediarow__face {
+  grid-row: 1 / span 2;
+  margin-block-start: 0;
+}
+.ac-mediarow--beside > :is(.ac-mediarow__head, .ac-mediarow__end) {
+  height: auto;
+  padding-block-start: 0;
+  line-height: 20px;
+}
+.ac-mediarow--beside > .ac-mediarow__body {
+  grid-column: 2 / -1;
+}
+.ac-mediarow--beside:has(> .ac-mediarow__end > .ac-chip) > :is(.ac-mediarow__head, .ac-mediarow__end) {
+  /* The chip's height (`.ac-chip`). */
+  line-height: 22px;
 }
 @container (max-width: 479px) {
   .ac-mediarow__end--wrap {

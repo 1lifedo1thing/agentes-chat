@@ -130,6 +130,20 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   margin-right: 6px;
   color: var(--faint);
 }
+/*
+ * Who sees a private file, after a lock: the kit's quiet link that wraps (`wrap`), above the item's own button (it
+ * opens Compartilhar). A card gives it a line of its own, the list its Where column. The lock stays on the first
+ * line's capitals (`.ac-iconline`).
+ */
+.drive-who {
+  z-index: var(--z-lifted);
+}
+/* On a card, a line of its own under who made it, where the meta's line would cut it. */
+.drive-who.drive-card__who {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
 .drive-card__when {
   margin-left: auto;
   flex: none;
@@ -223,9 +237,11 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
 .drive-row--selected {
   background: color-mix(in srgb, var(--sunken) 85%, transparent);
 }
+/* On the row's first line, as its checkbox: a taller column beside it (who sees it, wrapped) never moves it down. */
 .drive-row__name {
   display: flex;
   align-items: flex-start;
+  align-self: start;
   gap: var(--space-3);
   min-width: 0;
 }
@@ -258,14 +274,20 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   color: var(--faint);
   white-space: nowrap;
 }
-/* The kind (and, on a phone, who and when) in one box: a flex line clips its loose text without the "…". */
+/* The kind (and, where the columns fold away, who sees it, who made it and when): each fact whole, the line breaking
+   between facts, never cutting one. */
 .drive-row__subtext {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-.drive-row__mobile {
+.drive-row__mobile,
+.drive-row__seen {
   display: none;
+}
+/* Who sees it stays whole on one line when it fits there, else wraps by words on lines of its own. */
+.drive-row__seen > span {
+  display: inline-block;
 }
 .drive-row__who {
   display: flex;
@@ -290,12 +312,6 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
 .drive-row__more {
   position: relative;
   z-index: var(--z-lifted);
-}
-
-/* The Private group's note beside its title. */
-.drive-group__hint {
-  font-size: 12px;
-  color: var(--muted);
 }
 
 /* Drop anywhere on the page. */
@@ -534,6 +550,9 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   .drive-table__head .drive-row__where,
   .drive-row__where {
     display: none;
+  }
+  .drive-row__seen {
+    display: inline;
   }
 }
 @media (max-width: 720px) {
