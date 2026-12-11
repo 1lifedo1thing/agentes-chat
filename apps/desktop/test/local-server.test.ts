@@ -258,7 +258,10 @@ describe("what the popover, the cover and Preferences say", () => {
     const labels = menuLabels(createDesktopI18n("en", "linux").t);
     expect(labels.serverTitle).toBe("agentes.chat on this computer");
     expect(labels.serverStop).toBe("Stop");
-    expect([labels.hereBack, labels.hereBackBody]).toEqual(["The update didn't start", "agentes.chat is back on {version}."]);
+    expect([labels.hereBack, labels.hereBackBody]).toEqual([
+      "The update didn't start",
+      "agentes.chat is back on {version}.",
+    ]);
   });
 
   test("Rust's notification for a setup that failed while its window was closed, in both languages", () => {

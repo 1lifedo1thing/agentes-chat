@@ -168,7 +168,9 @@ describe("Configurações do workspace", () => {
     try {
       await go(seedState({ telemetry: { enabled: true, envOff: true, report: { report: 1, install: "desktop" } } }));
       const here = screen().getByRole("region", { name: "Estatísticas de uso" });
-      expect(here.querySelector(".ac-setrow__status")?.textContent).toBe("Desligado no app do agentes.chat deste computador.");
+      expect(here.querySelector(".ac-setrow__status")?.textContent).toBe(
+        "Desligado no app do agentes.chat deste computador.",
+      );
       // Its way there on a line of its own under the row, not beside the switch.
       expect(here.querySelector(".ac-setrow__under")?.textContent).toBe("Abrir Servidor neste Mac");
       await click(within(here).getByRole("button", { name: "Abrir Servidor neste Mac" }));
