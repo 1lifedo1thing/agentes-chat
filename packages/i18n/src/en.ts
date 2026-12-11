@@ -5496,6 +5496,7 @@ export const en = {
       changed_drive_file_rename: "Renamed the file <b>{{title}}</b>",
       changed_drive_file_delete: "Deleted the file <b>{{title}}</b>",
       changed_drive_file_restore: "Restored the file <b>{{title}}</b>",
+      changed_drive_file_share: "Shared the file <b>{{title}}</b> here",
       changed_skill_admin_delete: "Deleted the skill <b>{{name}}</b>",
       changed_skill_admin_restore: "Restored the skill <b>{{name}}</b>",
       changed_skill_admin_lock: "Locked the skill <b>{{name}}</b>",

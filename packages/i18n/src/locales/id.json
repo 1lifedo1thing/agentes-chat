@@ -4676,6 +4676,7 @@
       "changed_drive_file_rename": "Mengganti nama file <b>{{title}}</b>",
       "changed_drive_file_delete": "Menghapus file <b>{{title}}</b>",
       "changed_drive_file_restore": "Memulihkan file <b>{{title}}</b>",
+      "changed_drive_file_share": "Membagikan file <b>{{title}}</b> di sini",
       "changed_skill_admin_delete": "Menghapus skill <b>{{name}}</b>",
       "changed_skill_admin_restore": "Memulihkan skill <b>{{name}}</b>",
       "changed_skill_admin_lock": "Mengunci skill <b>{{name}}</b>",

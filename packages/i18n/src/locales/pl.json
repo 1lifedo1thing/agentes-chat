@@ -5193,6 +5193,7 @@
       "changed_drive_file_rename": "Zmieniono nazwę pliku <b>{{title}}</b>",
       "changed_drive_file_delete": "Usunięto plik <b>{{title}}</b>",
       "changed_drive_file_restore": "Przywrócono plik <b>{{title}}</b>",
+      "changed_drive_file_share": "Udostępniono tutaj plik <b>{{title}}</b>",
       "changed_skill_admin_delete": "Usunięto umiejętność <b>{{name}}</b>",
       "changed_skill_admin_restore": "Przywrócono umiejętność <b>{{name}}</b>",
       "changed_skill_admin_lock": "Zablokowano umiejętność <b>{{name}}</b>",

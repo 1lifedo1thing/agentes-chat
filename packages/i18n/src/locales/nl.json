@@ -4854,6 +4854,7 @@
       "changed_drive_file_rename": "Bestand <b>{{title}}</b> hernoemd",
       "changed_drive_file_delete": "Bestand <b>{{title}}</b> verwijderd",
       "changed_drive_file_restore": "Bestand <b>{{title}}</b> teruggezet",
+      "changed_drive_file_share": "Bestand <b>{{title}}</b> hier gedeeld",
       "changed_skill_admin_delete": "Skill <b>{{name}}</b> verwijderd",
       "changed_skill_admin_restore": "Skill <b>{{name}}</b> teruggezet",
       "changed_skill_admin_lock": "Skill <b>{{name}}</b> vergrendeld",
