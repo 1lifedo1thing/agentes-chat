@@ -26,7 +26,7 @@ export function InviteLinkPanel() {
         <LoadingLine width={320} />
       ) : current?.url ? (
         <>
-          <div className="invite-link__row">
+          <div className="invite-linkrow">
             <Input
               readOnly
               value={current.url}

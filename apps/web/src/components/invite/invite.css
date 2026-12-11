@@ -84,14 +84,6 @@
   flex-direction: column;
   gap: 10px;
 }
-.invite-link__row {
-  display: flex;
-  gap: var(--space-2);
-}
-.invite-link__row > .ac-input {
-  flex: 1;
-  min-width: 0;
-}
 .invite-link__foot {
   display: flex;
   flex-wrap: wrap;
@@ -160,18 +152,26 @@
   display: flex;
   margin-inline-start: calc(-1 * var(--ghost-plate));
 }
-/* The link and its one button (Copiar link, Copiado or Criar link in one cell): the field never moves. */
+/* A link and its one button (Copiar link, Copiado or Criar link in one cell): the field never moves. Too narrow to
+   show the link beside the button (a phone), the button goes under it at the field's width. */
 .invite-linkrow {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
+  container-type: inline-size;
 }
 .invite-linkrow > .ac-input {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
 .invite-linkrow > .ac-btn {
   flex: none;
+}
+@container (width < 420px) {
+  .invite-linkrow > :is(.ac-input, .ac-btn) {
+    flex-basis: 100%;
+  }
 }
 /* Validade and Máximo de pessoas side by side, one height and one right edge; under each other when narrow. */
 .invite-pair {

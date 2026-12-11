@@ -500,7 +500,7 @@ function WaitingRequests({
         size="sm"
       >
         <DialogBody>
-          <div className="invite-link__row">
+          <div className="invite-linkrow">
             <Input
               readOnly
               value={handOff?.url ?? ""}
