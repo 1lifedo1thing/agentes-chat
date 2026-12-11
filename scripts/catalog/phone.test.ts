@@ -214,7 +214,7 @@ describe("parts of a run", () => {
 });
 
 test("the phone suite", () => {
-  expect(suiteOf("phone").context).toBe("Phone pictures");
+  expect(suiteOf("phone").manifest).toBe("phone-picture-manifest");
   expect(suiteOf().name).toBe("web");
   expect(() => suiteOf("desktop")).toThrow("--suite desktop");
 });

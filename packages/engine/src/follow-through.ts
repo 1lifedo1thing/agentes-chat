@@ -9,7 +9,9 @@ import {
   inArray,
   isNotNull,
   isNull,
+  or,
   rowsOf,
+  type SQL,
   schema,
   sql,
 } from "@agenteschat/db";
@@ -40,7 +42,7 @@ import { type AgentRun, replyThreadOf } from "./runs";
 import { refusedAtLimit, runStretchOf } from "./stretch";
 import { channelReaderSql } from "./task-access";
 import type { ToolContext, ToolDefinition, ToolOutput, ToolSource } from "./tools/types";
-import { handedHome } from "./works";
+import { handedHome, STEER_WORK_TOOL } from "./works";
 
 /**
  * Agents follow through (ADR 0037, round 3): a run that ends right after a decision without a word gets
@@ -51,7 +53,7 @@ import { handedHome } from "./works";
  * that conversation (`wakeFollowUp`).
  */
 
-const { agentRuns, agents, agentWorks, channels, messages, outbox, routines, users } = schema;
+const { agentRuns, agentRunSteps, agents, agentWorks, channels, messages, outbox, routines, users } = schema;
 
 export const FOLLOW_UP_TOOL = "follow_up";
 export const CANCEL_FOLLOW_UP_TOOL = "cancel_follow_up";
@@ -208,11 +210,22 @@ const wakingReminders = (db: Executor, run: Pick<AgentRun, "orgId" | "agentId" |
     .limit(1);
 
 /**
+ * The run passed a message on to the work with `steer_work`, whichever conversation the work reports to. Its call's
+ * result says it did: the call's step is written before the tool's checks run, so a refused one has one too.
+ */
+const steeredBy = (runId: SQL, workId: SQL) =>
+  sql`exists (select 1 from ${agentRunSteps} s join ${agentRunSteps} r on r.run_id = s.run_id and r.kind = 'tool_result'
+      and r.data->>'toolUseId' = s.data->>'toolUseId' and r.data->>'isError' is distinct from 'true'
+    where s.run_id = ${runId} and s.kind = 'tool_call'
+      and s.data->>'name' = ${STEER_WORK_TOOL} and s.data->'input'->>'work_id' = ${workId})`;
+
+/**
  * Whatever run set it, the agent comes back to this conversation by itself: a follow-up still to come (the person's,
- * in the main timeline), a reminder that runs it here, or long work of its own whose updates come here
+ * in the main timeline), a reminder that runs it here, long work of its own whose updates come here
  * (`updatesThreadOf`: a work asked in the main timeline talks in its own thread, so a new request there beside it
- * still gets its nudge). Only for a promise already made: `wakesLater` alone decides whether a turn is judged at all,
- * or every turn beside a running work would go unread.
+ * still gets its nudge), or long work this run passed a message on to (`steer_work`), wherever it reports. Only for a
+ * promise already made: `wakesLater` alone decides whether a turn is judged at all, or every turn beside a running
+ * work would go unread.
  */
 export async function comesBackHere(db: Executor, run: AgentRun) {
   const { personId } = await runAuthority(db, run);
@@ -230,7 +243,10 @@ export async function comesBackHere(db: Executor, run: AgentRun) {
               eq(agentWorks.orgId, run.orgId),
               eq(agentWorks.agentId, run.agentId),
               eq(agentWorks.channelId, run.channelId),
-              sql`(case when ${agentWorks.how} = 'handed' then ${agentWorks.handedThreadId} when ${agentWorks.ownThread} then ${agentWorks.anchorMessageId} else ${agentWorks.homeThreadId} end) is not distinct from ${threadId}::uuid`,
+              or(
+                sql`(case when ${agentWorks.how} = 'handed' then ${agentWorks.handedThreadId} when ${agentWorks.ownThread} then ${agentWorks.anchorMessageId} else ${agentWorks.homeThreadId} end) is not distinct from ${threadId}::uuid`,
+                steeredBy(sql`${run.id}::uuid`, sql`${agentWorks.id}::text`),
+              ),
               inArray(agentWorks.status, ["queued", "live"]),
             ),
           )
@@ -319,6 +335,42 @@ export const cancelRunReturns = async (
     (await runReturns(deps.db, run)).map((r) => r.id),
     { pause: "1" },
   );
+
+/**
+ * A work ended and its follow-up (`work_follow_up`) brings the agent back with `asks`, what was passed on to it: a
+ * return still to come that a run set after passing its message on (`steer_work`) is kept by that, so it is done now
+ * rather than waking the agent a second time at its time. The lines it settled.
+ */
+export async function settleSteeredReturns(
+  tx: Executor,
+  work: { id: string; orgId: string; agentId: string; channelId: string },
+  asks: string[],
+) {
+  const runId = sql`(${messages.meta}->'notice'->'refs'->>'runId')::uuid`;
+  const lines = await tx
+    .select({ id: messages.id })
+    .from(messages)
+    .where(
+      and(
+        eq(messages.orgId, work.orgId),
+        eq(messages.channelId, work.channelId),
+        eq(messages.authorAgentId, work.agentId),
+        isNull(messages.deletedAt),
+        gt(messages.createdAt, new Date(Date.now() - RETURN_LIVES_MS)),
+        sql`${messages.meta}->'notice'->>'kind' = 'follow_up'`,
+        sql`${messages.meta}->'notice'->'refs'->>'state' = 'pending'`,
+        sql`exists (select 1 from ${agentRuns} r where r.id = ${runId} and r.org_id = ${work.orgId}::uuid
+          and r.trigger_message_id = any(${`{${asks.join(",")}}`}::uuid[]))`,
+        steeredBy(runId, sql`${work.id}::text`),
+      ),
+    );
+  const settled: Message[] = [];
+  for (const line of lines) {
+    const row = await settle(tx, { id: line.id, orgId: work.orgId }, "done");
+    if (row) settled.push(row);
+  }
+  return settled;
+}
 
 /** Cancels these lines still pending as the agent's own (`agent:<id>`); how many it canceled. */
 async function cancelOwn(
