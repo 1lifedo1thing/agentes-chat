@@ -12076,10 +12076,6 @@ html:not([data-pointer]) button.agp-roletag:focus-visible .agp-roletag__pen {
 .agp-roles .ac-menu__item {
   align-items: center;
 }
-/* The highlighted option keeps its weight: the list doesn't change width as the arrows move. */
-.agp-roles .ac-menu__item[aria-selected="true"] {
-  font-weight: inherit;
-}
 .agp-roles__name {
   display: block;
   overflow: hidden;
@@ -13390,6 +13386,37 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 }
 .agp-file__title:hover {
   text-decoration: underline;
+}
+/* Narrow (a phone, a side panel), as the kit's MediaRow there: the preview never owns a column while the words beside
+   it are squeezed. The title beside it, then what the file is and who sees it at the row's full width, the line breaking
+   between whole facts, then Abrir under them, its words on their edge. */
+.agp-files {
+  container-type: inline-size;
+}
+@container (max-width: 479px) {
+  .agp-file {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+  .agp-file__text {
+    display: contents;
+  }
+  .agp-file__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .agp-file__text > .small,
+  .agp-file__open {
+    grid-column: 1 / -1;
+  }
+  .agp-file__text > .small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .agp-file__open {
+    justify-self: start;
+  }
 }
 .agp-files__note {
   gap: 6px;
