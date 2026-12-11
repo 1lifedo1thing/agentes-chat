@@ -13927,7 +13927,7 @@
     "path": "폴더 경로",
     "up": "한 단계 위로",
     "folderEmptyTitle": "이 폴더는 비어 있어요",
-    "folderEmptyText": "여기에 파일을 놓거나 업로드하세요. 파일을 폴더로 끌어다 놓으면 그 폴더로 옮겨져요.",
+    "folderEmptyText": "여기에 파일을 놓거나 업로드하세요.",
     "folderEmptyViewer": "이 폴더에 넣은 파일이 여기에 표시돼요.",
     "move": "이동",
     "moveToMenu": "이동할 위치",

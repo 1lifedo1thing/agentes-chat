@@ -35519,7 +35519,7 @@
     "value": "This folder is empty"
   },
   "drive.folderEmptyText": {
-    "value": "Drop files here, or upload them. Dragging a file onto a folder moves it."
+    "value": "Drop files here, or upload them."
   },
   "drive.folderEmptyViewer": {
     "value": "Files put in this folder show up here."

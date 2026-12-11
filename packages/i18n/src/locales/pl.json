@@ -15625,7 +15625,7 @@
     "path": "Ścieżka folderu",
     "up": "Poziom wyżej",
     "folderEmptyTitle": "Ten folder jest pusty",
-    "folderEmptyText": "Upuść tu pliki albo je prześlij. Przeciągnięcie pliku na folder przenosi go tam.",
+    "folderEmptyText": "Upuść tu pliki albo je prześlij.",
     "folderEmptyViewer": "Pliki dodane do tego folderu pojawią się tutaj.",
     "move": "Przenieś",
     "moveToMenu": "Przenieś do",

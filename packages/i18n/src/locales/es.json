@@ -14987,7 +14987,7 @@
     "path": "Ruta de la carpeta",
     "up": "Subir un nivel",
     "folderEmptyTitle": "Esta carpeta está vacía",
-    "folderEmptyText": "Suelta archivos aquí o súbelos. Arrastrar un archivo a una carpeta lo mueve allí.",
+    "folderEmptyText": "Suelta archivos aquí o súbelos.",
     "folderEmptyViewer": "Los archivos que se pongan en esta carpeta aparecen aquí.",
     "move": "Mover",
     "moveToMenu": "Mover a",

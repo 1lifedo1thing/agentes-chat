@@ -14454,7 +14454,7 @@
     "path": "Klasör yolu",
     "up": "Bir üst düzeye çık",
     "folderEmptyTitle": "Bu klasör boş",
-    "folderEmptyText": "Dosyaları buraya bırakın ya da yükleyin. Bir dosyayı klasörün üzerine sürüklemek onu oraya taşır.",
+    "folderEmptyText": "Dosyaları buraya bırakın ya da yükleyin.",
     "folderEmptyViewer": "Bu klasöre konan dosyalar burada görünür.",
     "move": "Taşı",
     "moveToMenu": "Şuraya taşı",

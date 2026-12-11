@@ -14530,7 +14530,7 @@
     "path": "Ordnerpfad",
     "up": "Eine Ebene höher",
     "folderEmptyTitle": "Dieser Ordner ist leer",
-    "folderEmptyText": "Leg Dateien hier ab oder lade sie hoch. Eine Datei auf einen Ordner ziehen verschiebt sie dorthin.",
+    "folderEmptyText": "Leg Dateien hier ab oder lade sie hoch.",
     "folderEmptyViewer": "Dateien in diesem Ordner erscheinen hier.",
     "move": "Verschieben",
     "moveToMenu": "Verschieben nach",

@@ -14006,7 +14006,7 @@
     "path": "文件夹路径",
     "up": "返回上一级",
     "folderEmptyTitle": "此文件夹为空",
-    "folderEmptyText": "将文件拖放到这里，或上传文件。把文件拖到文件夹上即可移入。",
+    "folderEmptyText": "将文件拖放到这里，或上传文件。",
     "folderEmptyViewer": "放入此文件夹的文件会显示在这里。",
     "move": "移动",
     "moveToMenu": "移动到",

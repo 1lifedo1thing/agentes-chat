@@ -15091,7 +15091,7 @@
     "path": "Percorso della cartella",
     "up": "Su di un livello",
     "folderEmptyTitle": "Questa cartella è vuota",
-    "folderEmptyText": "Trascina qui i file o caricali. Trascinare un file su una cartella lo sposta lì.",
+    "folderEmptyText": "Trascina qui i file o caricali.",
     "folderEmptyViewer": "I file messi in questa cartella compaiono qui.",
     "move": "Sposta",
     "moveToMenu": "Sposta in",

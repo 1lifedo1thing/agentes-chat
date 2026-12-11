@@ -15066,7 +15066,7 @@
     "path": "Chemin du dossier",
     "up": "Remonter d’un niveau",
     "folderEmptyTitle": "Ce dossier est vide",
-    "folderEmptyText": "Déposez des fichiers ici ou importez-les. Glisser un fichier sur un dossier l’y déplace.",
+    "folderEmptyText": "Déposez des fichiers ici ou importez-les.",
     "folderEmptyViewer": "Les fichiers placés dans ce dossier apparaissent ici.",
     "move": "Déplacer",
     "moveToMenu": "Déplacer vers",
