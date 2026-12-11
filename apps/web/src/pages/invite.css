@@ -58,11 +58,7 @@
   margin: 0 0 var(--space-4);
 }
 
-/* The address a step is about: its mark muted on the first line however many the address wraps to (`ac-iconline`),
-   green once its code proved it; without Trocar, even padding. */
-.invite .auth__who {
-  align-items: flex-start;
-}
+/* The address a step is about: its mark muted, green once its code proved it; without Trocar, even padding. */
 .invite .auth__who > .ac-icon {
   color: var(--muted);
 }
