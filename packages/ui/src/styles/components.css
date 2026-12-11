@@ -4506,9 +4506,9 @@ html:not([data-pointer]) .ac-back:focus-visible {
   width: min(1440px, calc(100% - 96px));
 }
 /* "✓ Salvo" after a field saves on its own (SavedNote). */
+/* Its check on the first line's middle (`.ac-iconline`), however many lines the words take. */
 .ac-saved {
   display: inline-flex;
-  align-items: center;
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
