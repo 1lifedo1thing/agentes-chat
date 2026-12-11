@@ -20,10 +20,13 @@
   gap: var(--space-4);
 }
 
-/* ── Stalled tasks, above the board ──────────────────────────────────────── */
-.issues-now {
-  display: flex;
-  flex-direction: column;
+/* ── Stalled tasks: a count among the page's counts ──────────────────────── */
+.issues-stalledcount {
+  white-space: nowrap;
+}
+.issues-stalledcount > .ac-icon {
+  margin-inline-end: var(--space-1);
+  color: var(--warn);
 }
 
 /* The stalled tasks' dialog: grouped by agent, each task its title, then when it stopped and its last step. */
@@ -502,6 +505,11 @@ html:not([data-pointer]) .issue-card:focus-visible {
 }
 .issue-card__state[data-tone="agent"] {
   color: var(--agent);
+}
+/* Stopped: nobody at work and nothing asked of the person, so it says so in the card's quiet words. */
+.issue-card__state[data-tone="rest"] {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 /* ── List ───────────────────────────────────────────────────────────────── */

@@ -82,7 +82,7 @@ describe("Issues (board and list)", () => {
     expect(timeout.querySelector('[title="1 de 2 critérios de aceite"]')?.textContent).toBe("1/2");
   });
 
-  test("ten agents on tasks: the ones at work stay on the board, the stalled one is the line above it, and the board still ends its page", async () => {
+  test("ten agents on tasks: the ones at work stay on the board, the stalled one is a count among the page's, and the board still ends its page", async () => {
     const state = seedState();
     const [ada] = state.agents;
     if (!ada) throw new Error("no agent");
@@ -119,10 +119,10 @@ describe("Issues (board and list)", () => {
     await go("issues", api);
     // Nobody at work gets a card above the board: their own cards on it already say so.
     expect(screen().queryByRole("region", { name: "Agentes trabalhando agora" })).toBeNull();
-    const line = screen().getByRole("region", { name: "Tarefas paradas" });
-    expect(line.querySelector(".issues-stalled")).toBeTruthy();
-    expect(line.textContent).toContain("Juno");
-    expect(line.textContent).not.toContain("Bento");
+    // No strip over the board: one quiet count beside the page's others.
+    expect(screen().queryByRole("region", { name: "Tarefas paradas" })).toBeNull();
+    const stalled = screen().getByRole("button", { name: "1 parada" });
+    expect(stalled.closest(".ac-pagehead__count")).toBeTruthy();
     // Nothing comes after the board's split, up to the work area: when what is above squeezes it, it keeps a window's
     // height and the page scrolls down to it (over-pages.css), with nothing for its columns to run over.
     let el: Element | null = document.querySelector(".issues-boardframe.page-split");
@@ -758,8 +758,11 @@ describe("Issue detail", () => {
     expect(dialog.className).not.toContain("ac-details--side");
   });
 
-  test("a card with a conversation counts its messages among its facts; a turn live in it is the card's one state", async () => {
-    const api = createFakeApi(seedState());
+  test("a card with new replies counts its messages among its facts; a turn live in it is the card's one state", async () => {
+    const state = seedState();
+    const api = createFakeApi(state);
+    // Something new in it for me: a conversation all read is no news on a card.
+    state.unreadTasks = [{ issueId: (await api.issues.get(ORG_ID, 131)).id, unread: 1, mentions: 0 }];
     const list = api.issues.list;
     const conversation = {
       channelId: "task_c",

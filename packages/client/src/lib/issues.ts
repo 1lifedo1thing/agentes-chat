@@ -136,6 +136,16 @@ export function cardState(i: Pick<Issue, "status" | "work" | "blocked">, live = 
 /** A waiting state calls on a person: the card wears its agent's sky. */
 export const cardWaits = (s: CardState | null) => s?.kind === "approval" || s?.kind === "question";
 
+/**
+ * Which facts a board card keeps, on the web and the phone alike: a high priority (a low one is no news), a checklist
+ * someone started, a conversation with something new for me. The rest stays on the task's page and in the list.
+ */
+export const cardKeeps = (i: Pick<Issue, "priority" | "criteria">, unread: number, mentions: number) => ({
+  priority: i.priority === "high",
+  criteria: i.criteria.some((c) => c.done),
+  talk: unread > 0 || mentions > 0,
+});
+
 /** The state in words: "Pede aprovação", "Pergunta algo", "Trabalhando", "Parado há 2 dias", the blocked reason. */
 export function cardStateText(t: TFunction, s: CardState, now = new Date()): string {
   switch (s.kind) {
