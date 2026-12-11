@@ -24526,7 +24526,6 @@
       "how": "Jak się aktualizuje",
       "next": "Rutyna agenta {{name}} · następna {{when}}",
       "noRoutine": "Nie aktualizuje się sam",
-      "askAnytime": "O aktualizację możesz poprosić w menu",
       "editRoutine": "Edytuj rutynę",
       "changeAlert": "Zmień",
       "reads": "Co {{name}} czyta, żeby go zbudować",
@@ -24627,11 +24626,9 @@
     "onHomeDone": "Start pokazuje teraz ten pulpit",
     "groups": {
       "workspace": "Przestrzeń robocza",
-      "workspaceHint": "widzą wszyscy",
       "roles": "Twoje role",
       "rolesHint": "należysz do: {{roles}}",
-      "mine": "Tylko twoje",
-      "mineHint": "nikt inny ich nie widzi"
+      "mine": "Tylko twoje"
     },
     "audience": {
       "label": "Kto widzi",
@@ -24792,7 +24789,6 @@
       "stop": "Zatrzymaj",
       "stillWorking": "Nadal pracuje. Prawdziwe dane mogą zająć minutę lub dwie.",
       "failedTitle": "{{name}}: nie udało się zbudować",
-      "staleHint": "Przetestuj ponownie, aby zobaczyć, jak wygląda.",
       "whoButton": "Kto się nim zajmuje: {{name}}",
       "whoHint": "Ten, kto się nim zajmuje, buduje widżet z tego, co czyta przez swoje konektory.",
       "alert": "Alert",

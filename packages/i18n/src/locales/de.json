@@ -23066,7 +23066,6 @@
       "how": "Wie es sich aktualisiert",
       "next": "Routine von {{name}} · nächste {{when}}",
       "noRoutine": "Aktualisiert sich nicht von selbst",
-      "askAnytime": "Du kannst im Menü eine Aktualisierung anfordern",
       "editRoutine": "Routine bearbeiten",
       "changeAlert": "Ändern",
       "reads": "Was {{name}} dafür liest",
@@ -23165,11 +23164,9 @@
     "onHomeDone": "Start zeigt jetzt dieses Dashboard",
     "groups": {
       "workspace": "Workspace",
-      "workspaceHint": "alle sehen es",
       "roles": "Deine Rollen",
       "rolesHint": "du bist in {{roles}}",
-      "mine": "Nur deine",
-      "mineHint": "niemand sonst sieht sie"
+      "mine": "Nur deine"
     },
     "audience": {
       "label": "Wer es sieht",
@@ -23322,7 +23319,6 @@
       "stop": "Stoppen",
       "stillWorking": "Arbeitet noch. Echte Daten können ein bis zwei Minuten dauern.",
       "failedTitle": "{{name}} konnte es nicht bauen",
-      "staleHint": "Teste noch einmal, um zu sehen, wie es aussieht.",
       "whoButton": "Wer sich darum kümmert: {{name}}",
       "whoHint": "Wer sich darum kümmert, baut das Widget aus dem, was er über seine Konnektoren liest.",
       "alert": "Alarm",

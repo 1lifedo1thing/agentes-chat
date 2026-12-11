@@ -22504,7 +22504,6 @@
       "how": "更新方式",
       "next": "{{name}} 的例行工作 · 下次 {{when}}",
       "noRoutine": "不会自动更新",
-      "askAnytime": "你可以在菜单中要求更新",
       "editRoutine": "编辑例行工作",
       "changeAlert": "更改",
       "reads": "{{name}} 创建时读取的内容",
@@ -22602,11 +22601,9 @@
     "onHomeDone": "首页现在显示此仪表板",
     "groups": {
       "workspace": "工作区",
-      "workspaceHint": "所有人可见",
       "roles": "你的角色",
       "rolesHint": "你属于{{roles}}",
-      "mine": "仅你自己",
-      "mineHint": "其他人看不到"
+      "mine": "仅你自己"
     },
     "audience": {
       "label": "谁能看到",
@@ -22755,7 +22752,6 @@
       "stop": "停止",
       "stillWorking": "仍在处理。真实数据可能需要一两分钟。",
       "failedTitle": "{{name}} 未能制作成功",
-      "staleHint": "再测试一次，看看效果。",
       "whoButton": "由谁负责：{{name}}",
       "whoHint": "负责的智能体会根据它通过连接器读取的内容制作小组件。",
       "alert": "提醒",

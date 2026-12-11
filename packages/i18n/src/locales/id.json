@@ -22428,7 +22428,6 @@
       "how": "Cara diperbarui",
       "next": "Rutinitas {{name}} · berikutnya {{when}}",
       "noRoutine": "Tidak diperbarui sendiri",
-      "askAnytime": "Kamu bisa meminta pembaruan di menu",
       "editRoutine": "Ubah rutinitas",
       "changeAlert": "Ubah",
       "reads": "Yang dibaca {{name}} untuk membuatnya",
@@ -22526,11 +22525,9 @@
     "onHomeDone": "Beranda kini menampilkan dasbor ini",
     "groups": {
       "workspace": "Ruang kerja",
-      "workspaceHint": "semua orang melihat",
       "roles": "Peranmu",
       "rolesHint": "kamu ada di {{roles}}",
-      "mine": "Hanya milikmu",
-      "mineHint": "tidak ada orang lain yang melihat"
+      "mine": "Hanya milikmu"
     },
     "audience": {
       "label": "Siapa yang melihat",
@@ -22679,7 +22676,6 @@
       "stop": "Hentikan",
       "stillWorking": "Masih bekerja. Data asli bisa butuh satu atau dua menit.",
       "failedTitle": "{{name}} tidak bisa membuatnya",
-      "staleHint": "Uji lagi untuk melihat hasilnya.",
       "whoButton": "Siapa yang mengurus: {{name}}",
       "whoHint": "Yang mengurus membuat widget dari apa yang dibacanya lewat konektornya.",
       "alert": "Peringatan",

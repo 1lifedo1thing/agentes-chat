@@ -24385,7 +24385,6 @@ export const ptBR = {
       how: "Como atualiza",
       next: "Rotina de {{name}} · próxima {{when}}",
       noRoutine: "Não atualiza sozinho",
-      askAnytime: "Dá para pedir uma atualização no menu",
       editRoutine: "Editar rotina",
       changeAlert: "Mudar",
       reads: "O que {{name}} lê para montar",
@@ -24476,11 +24475,9 @@ export const ptBR = {
     onHomeDone: "O Início agora mostra este painel",
     groups: {
       workspace: "Do workspace",
-      workspaceHint: "todo mundo vê",
       roles: "Dos seus cargos",
       rolesHint: "você está em {{roles}}",
       mine: "Só seus",
-      mineHint: "ninguém mais vê",
     },
     audience: {
       label: "Quem vê",
@@ -24616,8 +24613,7 @@ export const ptBR = {
       testFirst: "Teste antes para ver o resultado de verdade",
       titleField: "Título",
       titlePlaceholder: "Título · {{name}} sugere ao testar",
-      cardSubtitle:
-        "Escreva no card o que quer ver. Toque nas partes dele para mudar quem cuida, quando atualiza, o aviso e o tamanho.",
+      cardSubtitle: "Escreva no card o que quer ver.",
       pinTitle: "Fixar um bloco do chat",
       pinSubtitle: "O card vem do chat. Você escolhe o título e se ele se refaz.",
       pickFromChat: "Escolha um bloco que um agente já mandou:",
@@ -24635,7 +24631,6 @@ export const ptBR = {
       stop: "Parar",
       stillWorking: "Ainda trabalhando. Dados de verdade podem levar um ou dois minutos.",
       failedTitle: "{{name}} não conseguiu montar",
-      staleHint: "Teste de novo para ver como fica.",
       whoButton: "Quem cuida: {{name}}",
       whoHint: "Quem cuida monta o widget com o que lê pelos conectores dele.",
       alert: "Aviso",

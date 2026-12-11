@@ -22980,7 +22980,6 @@
       "how": "Nasıl güncellenir",
       "next": "{{name}} rutini · sonraki {{when}}",
       "noRoutine": "Kendi kendine güncellenmez",
-      "askAnytime": "Menüden güncelleme isteyebilirsiniz",
       "editRoutine": "Rutini düzenle",
       "changeAlert": "Değiştir",
       "reads": "{{name}} oluşturmak için neleri okur",
@@ -23079,11 +23078,9 @@
     "onHomeDone": "Ana sayfa artık bu panoyu gösteriyor",
     "groups": {
       "workspace": "Çalışma alanı",
-      "workspaceHint": "herkes görür",
       "roles": "Rolleriniz",
       "rolesHint": "{{roles}} içindesiniz",
-      "mine": "Yalnızca sizin",
-      "mineHint": "başka kimse görmez"
+      "mine": "Yalnızca sizin"
     },
     "audience": {
       "label": "Kimler görür",
@@ -23236,7 +23233,6 @@
       "stop": "Durdur",
       "stillWorking": "Hâlâ çalışıyor. Gerçek veriler bir iki dakika sürebilir.",
       "failedTitle": "{{name}} hazırlayamadı",
-      "staleHint": "Nasıl göründüğünü görmek için yeniden test edin.",
       "whoButton": "Kim ilgilenecek: {{name}}",
       "whoHint": "İlgilenen ajan, widget'ı bağlayıcıları üzerinden okuduklarıyla hazırlar.",
       "alert": "Uyarı",

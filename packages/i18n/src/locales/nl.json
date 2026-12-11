@@ -23244,7 +23244,6 @@
       "how": "Hoe hij bijwerkt",
       "next": "Routine van {{name}} · volgende {{when}}",
       "noRoutine": "Werkt niet vanzelf bij",
-      "askAnytime": "Je kunt in het menu om een update vragen",
       "editRoutine": "Routine bewerken",
       "changeAlert": "Wijzigen",
       "reads": "Wat {{name}} leest om hem te bouwen",
@@ -23343,11 +23342,9 @@
     "onHomeDone": "Start toont nu dit dashboard",
     "groups": {
       "workspace": "Werkruimte",
-      "workspaceHint": "iedereen ziet het",
       "roles": "Jouw rollen",
       "rolesHint": "je zit in {{roles}}",
-      "mine": "Alleen van jou",
-      "mineHint": "niemand anders ziet ze"
+      "mine": "Alleen van jou"
     },
     "audience": {
       "label": "Wie het ziet",
@@ -23500,7 +23497,6 @@
       "stop": "Stoppen",
       "stillWorking": "Nog bezig. Echte gegevens kunnen een minuut of twee duren.",
       "failedTitle": "{{name}} kon hem niet bouwen",
-      "staleHint": "Test opnieuw om te zien hoe het eruitziet.",
       "whoButton": "Wie ervoor zorgt: {{name}}",
       "whoHint": "Wie ervoor zorgt, bouwt de widget met wat hij via zijn connectors leest.",
       "alert": "Melding",

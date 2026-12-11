@@ -24792,7 +24792,6 @@ export const en = {
       how: "How it updates",
       next: "{{name}}'s routine · next {{when}}",
       noRoutine: "Doesn't update by itself",
-      askAnytime: "You can ask for an update in the menu",
       editRoutine: "Edit routine",
       changeAlert: "Change",
       reads: "What {{name}} reads to build it",
@@ -24887,11 +24886,9 @@ export const en = {
     onHomeDone: "Home now shows this dashboard",
     groups: {
       workspace: "Workspace",
-      workspaceHint: "everyone sees",
       roles: "Your roles",
       rolesHint: "you're in {{roles}}",
       mine: "Only yours",
-      mineHint: "nobody else sees",
     },
     audience: {
       label: "Who sees",
@@ -25035,8 +25032,7 @@ export const en = {
       testFirst: "Test it first to see the real result",
       titleField: "Title",
       titlePlaceholder: "Title · {{name}} suggests one on the test",
-      cardSubtitle:
-        "Write on the card what you want to see. Its parts change who looks after it, when it updates, the alert and its size.",
+      cardSubtitle: "Write on the card what you want to see.",
       pinTitle: "Pin a block from the chat",
       pinSubtitle: "The card comes from the chat. You choose its title and whether it is redone.",
       pickFromChat: "Choose a block an agent already sent:",
@@ -25054,7 +25050,6 @@ export const en = {
       stop: "Stop",
       stillWorking: "Still working. Real data can take a minute or two.",
       failedTitle: "{{name}} couldn't build it",
-      staleHint: "Test again to see how it looks.",
       whoButton: "Who looks after it: {{name}}",
       whoHint: "Whoever looks after it builds the widget from what it reads through its connectors.",
       alert: "Alert",

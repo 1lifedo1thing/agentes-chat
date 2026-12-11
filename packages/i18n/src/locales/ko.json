@@ -22314,7 +22314,6 @@
       "how": "업데이트 방식",
       "next": "{{name}}의 루틴 · 다음 {{when}}",
       "noRoutine": "스스로 업데이트하지 않아요",
-      "askAnytime": "메뉴에서 업데이트를 요청할 수 있어요",
       "editRoutine": "루틴 편집",
       "changeAlert": "변경",
       "reads": "{{name}}이(가) 만들 때 읽는 것",
@@ -22412,11 +22411,9 @@
     "onHomeDone": "이제 홈에 이 대시보드가 표시됩니다",
     "groups": {
       "workspace": "워크스페이스",
-      "workspaceHint": "모두가 봐요",
       "roles": "내 역할",
       "rolesHint": "{{roles}}에 속해 있어요",
-      "mine": "나만",
-      "mineHint": "다른 사람은 못 봐요"
+      "mine": "나만"
     },
     "audience": {
       "label": "볼 수 있는 사람",
@@ -22565,7 +22562,6 @@
       "stop": "중지",
       "stillWorking": "아직 작업 중입니다. 실제 데이터는 1~2분 걸릴 수 있습니다.",
       "failedTitle": "{{name}}이(가) 만들지 못했어요",
-      "staleHint": "다시 테스트해서 어떻게 보이는지 확인하세요.",
       "whoButton": "맡을 에이전트: {{name}}",
       "whoHint": "맡은 에이전트가 커넥터로 읽은 내용으로 위젯을 만들어요.",
       "alert": "알림",

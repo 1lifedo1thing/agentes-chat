@@ -56438,9 +56438,6 @@
   "widgets.panel.noRoutine": {
     "value": "Doesn't update by itself"
   },
-  "widgets.panel.askAnytime": {
-    "value": "You can ask for an update in the menu"
-  },
   "widgets.panel.editRoutine": {
     "value": "Edit routine"
   },
@@ -56675,9 +56672,6 @@
   "dashboards.groups.workspace": {
     "value": "Workspace"
   },
-  "dashboards.groups.workspaceHint": {
-    "value": "everyone sees"
-  },
   "dashboards.groups.roles": {
     "value": "Your roles"
   },
@@ -56686,9 +56680,6 @@
   },
   "dashboards.groups.mine": {
     "value": "Only yours"
-  },
-  "dashboards.groups.mineHint": {
-    "value": "nobody else sees"
   },
   "dashboards.audience.label": {
     "value": "Who sees"
@@ -57079,9 +57070,6 @@
   },
   "dashboards.newWidget.failedTitle": {
     "value": "{{name}} couldn't build it"
-  },
-  "dashboards.newWidget.staleHint": {
-    "value": "Test again to see how it looks."
   },
   "dashboards.newWidget.whoButton": {
     "value": "Who looks after it: {{name}}"

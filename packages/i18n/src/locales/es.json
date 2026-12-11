@@ -23712,7 +23712,6 @@
       "how": "Cómo se actualiza",
       "next": "Rutina de {{name}} · próxima {{when}}",
       "noRoutine": "No se actualiza solo",
-      "askAnytime": "Puedes pedir una actualización en el menú",
       "editRoutine": "Editar rutina",
       "changeAlert": "Cambiar",
       "reads": "Lo que {{name}} lee para armarlo",
@@ -23812,11 +23811,9 @@
     "onHomeDone": "Inicio ahora muestra este panel",
     "groups": {
       "workspace": "Espacio de trabajo",
-      "workspaceHint": "todos lo ven",
       "roles": "Tus roles",
       "rolesHint": "estás en {{roles}}",
-      "mine": "Solo tuyos",
-      "mineHint": "nadie más los ve"
+      "mine": "Solo tuyos"
     },
     "audience": {
       "label": "Quién lo ve",
@@ -23973,7 +23970,6 @@
       "stop": "Detener",
       "stillWorking": "Sigue trabajando. Los datos reales pueden tardar uno o dos minutos.",
       "failedTitle": "{{name}} no pudo armarlo",
-      "staleHint": "Prueba de nuevo para ver cómo queda.",
       "whoButton": "Quién lo cuida: {{name}}",
       "whoHint": "Quien lo cuida arma el widget con lo que lee por sus conectores.",
       "alert": "Alerta",

@@ -23864,7 +23864,6 @@
       "how": "Comment il se met à jour",
       "next": "Routine de {{name}} · prochaine {{when}}",
       "noRoutine": "Ne se met pas à jour tout seul",
-      "askAnytime": "Vous pouvez demander une mise à jour dans le menu",
       "editRoutine": "Modifier la routine",
       "changeAlert": "Modifier",
       "reads": "Ce que {{name}} lit pour le construire",
@@ -23964,11 +23963,9 @@
     "onHomeDone": "L'accueil affiche maintenant ce tableau de bord",
     "groups": {
       "workspace": "Espace de travail",
-      "workspaceHint": "visible par tous",
       "roles": "Vos rôles",
       "rolesHint": "vous êtes dans {{roles}}",
-      "mine": "Rien qu'à vous",
-      "mineHint": "personne d'autre ne les voit"
+      "mine": "Rien qu'à vous"
     },
     "audience": {
       "label": "Qui le voit",
@@ -24125,7 +24122,6 @@
       "stop": "Arrêter",
       "stillWorking": "Toujours en cours. Les vraies données peuvent prendre une ou deux minutes.",
       "failedTitle": "{{name}} n'a pas pu le construire",
-      "staleHint": "Testez à nouveau pour voir le résultat.",
       "whoButton": "Qui s'en occupe : {{name}}",
       "whoHint": "Celui qui s'en occupe construit le widget avec ce qu'il lit via ses connecteurs.",
       "alert": "Alerte",

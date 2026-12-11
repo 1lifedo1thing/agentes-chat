@@ -22322,7 +22322,6 @@
       "how": "更新の方法",
       "next": "{{name}}のルーティン · 次回{{when}}",
       "noRoutine": "自動では更新されません",
-      "askAnytime": "メニューから更新を頼めます",
       "editRoutine": "ルーティンを編集",
       "changeAlert": "変更",
       "reads": "{{name}}が作成のために読むもの",
@@ -22420,11 +22419,9 @@
     "onHomeDone": "ホームにこのダッシュボードを表示します",
     "groups": {
       "workspace": "ワークスペース",
-      "workspaceHint": "全員が見られます",
       "roles": "あなたのロール",
       "rolesHint": "あなたは{{roles}}です",
-      "mine": "あなただけ",
-      "mineHint": "ほかの人には見えません"
+      "mine": "あなただけ"
     },
     "audience": {
       "label": "見られる人",
@@ -22573,7 +22570,6 @@
       "stop": "停止",
       "stillWorking": "まだ作業中です。実際のデータは1〜2分かかることがあります。",
       "failedTitle": "{{name}}は作成できませんでした",
-      "staleHint": "もう一度テストして仕上がりを確認してください。",
       "whoButton": "担当：{{name}}",
       "whoHint": "担当のエージェントは、コネクタで読み取った内容からウィジェットを作ります。",
       "alert": "アラート",

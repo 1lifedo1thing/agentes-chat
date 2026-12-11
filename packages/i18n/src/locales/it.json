@@ -23879,7 +23879,6 @@
       "how": "Come si aggiorna",
       "next": "Routine di {{name}} · prossima {{when}}",
       "noRoutine": "Non si aggiorna da solo",
-      "askAnytime": "Puoi chiedere un aggiornamento dal menu",
       "editRoutine": "Modifica routine",
       "changeAlert": "Cambia",
       "reads": "Cosa legge {{name}} per crearlo",
@@ -23979,11 +23978,9 @@
     "onHomeDone": "La Home ora mostra questa dashboard",
     "groups": {
       "workspace": "Spazio di lavoro",
-      "workspaceHint": "la vedono tutti",
       "roles": "I tuoi ruoli",
       "rolesHint": "sei in {{roles}}",
-      "mine": "Solo tue",
-      "mineHint": "non le vede nessun altro"
+      "mine": "Solo tue"
     },
     "audience": {
       "label": "Chi la vede",
@@ -24140,7 +24137,6 @@
       "stop": "Ferma",
       "stillWorking": "Sta ancora lavorando. I dati reali possono richiedere uno o due minuti.",
       "failedTitle": "{{name}} non è riuscito a costruirlo",
-      "staleHint": "Prova di nuovo per vedere come viene.",
       "whoButton": "Chi se ne occupa: {{name}}",
       "whoHint": "Chi se ne occupa costruisce il widget con ciò che legge dai suoi connettori.",
       "alert": "Avviso",
