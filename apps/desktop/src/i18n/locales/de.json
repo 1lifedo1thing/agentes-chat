@@ -171,6 +171,8 @@
     "refusedBody": "Verbinde dich neu, um mit denselben Agenten und Berechtigungen zurückzukommen.",
     "reconnectMac": "Diesen {{device}} neu verbinden",
     "incompatibleTitle": "Installiere die App neu",
+    "appTooOldTitle": "Aktualisiere die App, um diesen Server zu nutzen",
+    "serverTooOldTitle": "Dieser Server braucht ein Update",
     "incompatibleBody": "Ein Teil der App passt nicht zum anderen. Lade die neueste Version auf agentes.chat herunter.",
     "requests": "Anfragen",
     "wantsFolder": "{{agent}} möchte einen Ordner nutzen",

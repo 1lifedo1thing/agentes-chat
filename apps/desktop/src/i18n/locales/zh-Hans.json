@@ -168,6 +168,8 @@
     "refusedBody": "重新连接后，智能体和权限保持不变。",
     "reconnectMac": "重新连接这台 {{device}}",
     "incompatibleTitle": "重新安装应用",
+    "appTooOldTitle": "请更新应用以使用此服务器",
+    "serverTooOldTitle": "此服务器需要更新",
     "incompatibleBody": "应用的某个部分与其他部分不匹配。请在 agentes.chat 下载最新版本。",
     "requests": "请求",
     "wantsFolder": "{{agent}} 想使用一个文件夹",

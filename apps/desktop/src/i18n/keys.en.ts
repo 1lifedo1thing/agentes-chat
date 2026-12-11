@@ -181,6 +181,9 @@ export const desktopEn = {
     refusedBody: "Reconnect to come back with the same agents and permissions.",
     reconnectMac: "Reconnect this {{device}}",
     incompatibleTitle: "Install the app again",
+    /** The server open in the window speaks an app API this app doesn't: the title, its name on the line under it. */
+    appTooOldTitle: "Update the app to use this server",
+    serverTooOldTitle: "This server needs an update",
     incompatibleBody: "One part of the app doesn't match the other. Download the latest version at agentes.chat.",
     requests: "Requests",
     wantsFolder: "{{agent}} wants to use a folder",

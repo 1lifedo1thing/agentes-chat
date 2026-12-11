@@ -177,6 +177,8 @@ export const desktopPtBR = {
     refusedBody: "Reconecte para voltar com os mesmos agentes e permissões.",
     reconnectMac: "Reconectar este {{device}}",
     incompatibleTitle: "Instale o app de novo",
+    appTooOldTitle: "Atualize o app para usar este servidor",
+    serverTooOldTitle: "Este servidor precisa de uma atualização",
     incompatibleBody: "Uma parte do app não combina com a outra. Baixe a versão mais nova em agentes.chat.",
     requests: "Pedidos",
     wantsFolder: "{{agent}} quer usar uma pasta",

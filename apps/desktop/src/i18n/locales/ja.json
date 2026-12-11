@@ -168,6 +168,8 @@
     "refusedBody": "再接続すると、同じエージェントと権限で戻れます。",
     "reconnectMac": "この{{device}}を再接続",
     "incompatibleTitle": "アプリを再インストールしてください",
+    "appTooOldTitle": "このサーバーを使うにはアプリを更新してください",
+    "serverTooOldTitle": "このサーバーは更新が必要です",
     "incompatibleBody": "アプリの一部がほかの部分と一致しません。agentes.chatから最新バージョンをダウンロードしてください。",
     "requests": "リクエスト",
     "wantsFolder": "{{agent}}がフォルダを使いたがっています",

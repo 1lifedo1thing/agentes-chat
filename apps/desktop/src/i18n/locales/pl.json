@@ -177,6 +177,8 @@
     "refusedBody": "Połącz ponownie, żeby wrócić z tymi samymi agentami i uprawnieniami.",
     "reconnectMac": "Połącz ponownie to urządzenie ({{device}})",
     "incompatibleTitle": "Zainstaluj aplikację ponownie",
+    "appTooOldTitle": "Zaktualizuj aplikację, aby korzystać z tego serwera",
+    "serverTooOldTitle": "Ten serwer wymaga aktualizacji",
     "incompatibleBody": "Części aplikacji do siebie nie pasują. Pobierz najnowszą wersję z agentes.chat.",
     "requests": "Prośby",
     "wantsFolder": "{{agent}} chce użyć folderu",
