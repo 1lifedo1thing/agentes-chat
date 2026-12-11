@@ -209,7 +209,7 @@ export const desktopEn = {
     quitBody:
       "Agents can't use this {{device}} while the app is closed. What is already running finishes and sends the result when you open it again.",
     quitHereBody:
-      "agentes.chat stops on this {{device}}: nobody can use it, here, on your phone or your teammates', until you open the app again.",
+      "agentes.chat stops on this {{device}} for everyone, your phone and your team too, until you open the app again.",
     quitConfirm: "Quit",
     /** The popover's head under this computer's name (ADR 0265 §7): essentials off, requests, permissions. */
     needsYou_one: "{{count}} thing needs you",
@@ -639,7 +639,7 @@ export const desktopEn = {
     reachOffTitle: "Turn off access from your devices?",
     reachOffBody: "The phone and the team lose access. Only this {{device}} keeps using it.",
     reachOffConfirm: "Turn off",
-    failingWhy: "The details say why: copy them for whoever helps you, or look at the logs.",
+    failingWhy: "The details and the logs say why.",
     showLogs: "Show the logs",
     help: "Help",
     gotIt: "Got it",
@@ -656,8 +656,8 @@ export const desktopEn = {
     installedVersion: "Installed package version",
     internalVersion: "Internal server version",
     updatesWithApp: "Updating the app updates agentes.chat on this {{device}} too.",
-    updateBack: "The update didn't start. agentes.chat is back on {{version}}.",
-    updateBackBody: "The new version is tried again with the app's next update.",
+    updateBack: "The update didn't start",
+    updateBackBody: "agentes.chat is back on {{version}}.",
     backups: "Backups",
     nightly: "Back up every night",
     nightlyLast: "At {{at}} · last one {{time}}",

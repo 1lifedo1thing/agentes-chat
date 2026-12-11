@@ -203,7 +203,7 @@ export const desktopPtBR = {
     quitBody:
       "Os agentes não conseguem usar este {{device}} com o app fechado. O que já está rodando termina e manda o resultado quando você abrir de novo.",
     quitHereBody:
-      "O agentes.chat para neste {{device}}: ninguém consegue usar, aqui, no celular ou na equipe, até você abrir o app de novo.",
+      "O agentes.chat deixa de funcionar neste {{device}} para todo mundo, celular e equipe incluídos, até você abrir o app de novo.",
     quitConfirm: "Sair",
     needsYou_one: "{{count}} coisa precisa de você",
     needsYou_other: "{{count}} coisas precisam de você",
@@ -588,7 +588,7 @@ export const desktopPtBR = {
     reachOffTitle: "Desligar o acesso pelos aparelhos?",
     reachOffBody: "O celular e a equipe perdem o acesso. Só este {{device}} continua usando.",
     reachOffConfirm: "Desligar",
-    failingWhy: "Os detalhes dizem o porquê: copie e mande para quem ajuda você, ou veja os registros.",
+    failingWhy: "Os detalhes e os registros dizem o porquê.",
     showLogs: "Mostrar os registros",
     help: "Ajuda",
     gotIt: "Entendi",
@@ -605,8 +605,8 @@ export const desktopPtBR = {
     installedVersion: "Versão do pacote instalado",
     internalVersion: "Versão interna do servidor",
     updatesWithApp: "Atualizar o app atualiza também o agentes.chat neste {{device}}.",
-    updateBack: "A atualização não iniciou. O agentes.chat voltou para a {{version}}.",
-    updateBackBody: "A versão nova é tentada de novo na próxima atualização do app.",
+    updateBack: "A atualização não iniciou",
+    updateBackBody: "O agentes.chat voltou para a {{version}}.",
     backups: "Cópias de segurança",
     nightly: "Fazer backup toda noite",
     nightlyLast: "Às {{at}} · o último {{time}}",
