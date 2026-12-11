@@ -9632,13 +9632,12 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   font-size: 12.5px;
   color: var(--faint);
 }
-/* What to add to the instructions: quiet buttons under the text (an `.ac-acts`), their words on the text's edge,
-   wrapping onto a second line when narrow. */
+/* What to add to the instructions: quiet buttons under the text (an `.ac-acts`, whose ghosts reach out by their plate
+   so the first icon sits on the text's edge), wrapping onto a second line when narrow. */
 .newag__tips {
   flex-wrap: wrap;
   row-gap: var(--space-2);
   margin-top: var(--space-3);
-  margin-inline-start: calc(-1 * var(--ghost-plate));
 }
 /* Tools */
 .newag__list-head {
