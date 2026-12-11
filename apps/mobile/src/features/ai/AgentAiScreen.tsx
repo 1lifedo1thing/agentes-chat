@@ -747,11 +747,7 @@ function AgentAiPage({ agentId, from, adding: addingNow = false }: AgentAiProps)
               </Note>
             ) : null}
             {accountNote || limitLine ? (
-              <GroupedFooter>
-                {[accountNote, limitLine]
-                  .filter(Boolean)
-                  .join("\n")}
-              </GroupedFooter>
+              <GroupedFooter>{[accountNote, limitLine].filter(Boolean).join("\n")}</GroupedFooter>
             ) : null}
             {kind && (ownFirst || addsOne) ? (
               <>
