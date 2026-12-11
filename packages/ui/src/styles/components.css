@@ -9834,13 +9834,17 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* Nothing found, or a failure: in the middle of the room the grid has. */
 .ac-media__empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: 100%;
   margin: 0;
-  padding: 32px 12px;
+  padding: var(--space-6) var(--space-3);
   text-align: center;
   font-size: 13px;
   color: var(--muted);
@@ -9852,24 +9856,29 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
   padding: 6px 0 2px;
   color: var(--faint);
 }
+/* Its hairline runs to the panel's edges, its words start on the search's and the grid's edge. */
 .ac-media__foot {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0 -8px -8px;
-  padding: 7px 12px;
+  padding: var(--space-2);
   border-top: 1px solid var(--line);
   font-size: 12px;
   color: var(--faint);
 }
 .ac-media__foot b {
+  min-width: 0;
   color: var(--muted);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+/* The hint keeps its line: a long credit wraps beside it instead. */
 .ac-media__foot span:last-child:not(:first-child) {
+  flex: none;
   margin-left: auto;
+  white-space: nowrap;
 }
 /* GIFs in two columns of their own proportions: each holds its place before its file loads. */
 .ac-gifs__grid {
