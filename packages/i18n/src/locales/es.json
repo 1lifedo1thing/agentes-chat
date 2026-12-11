@@ -25644,9 +25644,7 @@
       "empty": {
         "title": "Pizarra en blanco",
         "text": "Arrastra imágenes aquí, agrega notas o pídele imágenes a un agente en la conversación.",
-        "readOnly": "Todavía no hay nada en esta pizarra.",
-        "note": "Nueva nota",
-        "upload": "Subir una imagen"
+        "readOnly": "Todavía no hay nada en esta pizarra."
       },
       "placeholders": {
         "note": "Escribe algo",

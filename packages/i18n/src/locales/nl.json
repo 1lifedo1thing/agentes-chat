@@ -25156,9 +25156,7 @@
       "empty": {
         "title": "Leeg whiteboard",
         "text": "Sleep hier afbeeldingen naartoe, voeg notities toe of vraag een agent in het gesprek om afbeeldingen.",
-        "readOnly": "Nog niets op dit whiteboard.",
-        "note": "Nieuwe notitie",
-        "upload": "Afbeelding uploaden"
+        "readOnly": "Nog niets op dit whiteboard."
       },
       "placeholders": {
         "note": "Schrijf iets",

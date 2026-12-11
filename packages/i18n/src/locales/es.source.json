@@ -60921,12 +60921,6 @@
   "live.canvas.empty.readOnly": {
     "value": "Nothing on this canvas yet."
   },
-  "live.canvas.empty.note": {
-    "value": "New note"
-  },
-  "live.canvas.empty.upload": {
-    "value": "Upload an image"
-  },
   "live.canvas.placeholders.note": {
     "value": "Write something"
   },

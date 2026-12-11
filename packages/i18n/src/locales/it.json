@@ -25814,9 +25814,7 @@
       "empty": {
         "title": "Lavagna vuota",
         "text": "Trascina qui delle immagini, aggiungi note o chiedi immagini a un agente nella conversazione.",
-        "readOnly": "Ancora niente su questa lavagna.",
-        "note": "Nuova nota",
-        "upload": "Carica un'immagine"
+        "readOnly": "Ancora niente su questa lavagna."
       },
       "placeholders": {
         "note": "Scrivi qualcosa",

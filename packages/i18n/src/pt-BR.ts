@@ -25470,7 +25470,7 @@ export const ptBR = {
         slides: "Fontes da apresentação",
         document: "Fontes do documento",
       },
-      fileFontsNote: "Valem para todo o arquivo. Um texto com fonte própria continua com a dele.",
+      fileFontsNote: "Para o arquivo todo. Texto com fonte própria continua com a dele.",
       headingFont: "Fonte dos títulos",
       bodyFont: "Fonte do texto",
       bring: "Trazer fonte do Drive",
@@ -26303,8 +26303,6 @@ export const ptBR = {
         title: "Quadro em branco",
         text: "Arraste imagens, crie notas ou peça imagens a um agente na conversa.",
         readOnly: "Ainda não há nada neste quadro.",
-        note: "Nova nota",
-        upload: "Enviar imagem",
       },
       placeholders: {
         note: "Escreva algo",

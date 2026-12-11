@@ -25797,9 +25797,7 @@
       "empty": {
         "title": "Tableau blanc vide",
         "text": "Faites glisser des images ici, ajoutez des notes ou demandez des images à un agent dans la conversation.",
-        "readOnly": "Il n'y a encore rien sur ce tableau blanc.",
-        "note": "Nouvelle note",
-        "upload": "Importer une image"
+        "readOnly": "Il n'y a encore rien sur ce tableau blanc."
       },
       "placeholders": {
         "note": "Écrivez quelque chose",

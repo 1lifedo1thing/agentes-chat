@@ -2371,35 +2371,8 @@ function CanvasEditor({
               )}
               {empty && (
                 <div className="cnv__empty">
-                  <EmptyState
-                    size="panel"
-                    title={t("live.canvas.empty.title")}
-                    actions={
-                      readOnly ? undefined : (
-                        <>
-                          <button
-                            type="button"
-                            className="ac-btn ac-btn--sm"
-                            onClick={() => createAt("note", viewCenter())}
-                          >
-                            {t("live.canvas.empty.note")}
-                          </button>
-                          <button
-                            type="button"
-                            className="ac-btn ac-btn--sm"
-                            onClick={() => fileInput.current?.click()}
-                          >
-                            {t("live.canvas.empty.upload")}
-                          </button>
-                          {onAsk && fileAgent && (
-                            <button type="button" className="ac-btn ac-btn--agent ac-btn--sm" onClick={() => onAsk()}>
-                              {t("live.conversation.ask", agentGrammar(fileAgent.name))}
-                            </button>
-                          )}
-                        </>
-                      )
-                    }
-                  >
+                  {/* Words only: the dock under it holds the note, the picture and the agent to ask. */}
+                  <EmptyState size="panel" title={t("live.canvas.empty.title")}>
                     {readOnly ? t("live.canvas.empty.readOnly") : t("live.canvas.empty.text")}
                   </EmptyState>
                 </div>

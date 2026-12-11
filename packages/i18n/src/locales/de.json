@@ -24978,9 +24978,7 @@
       "empty": {
         "title": "Leeres Whiteboard",
         "text": "Zieh Bilder hierher, füge Notizen hinzu oder bitte einen Agenten in der Unterhaltung um Bilder.",
-        "readOnly": "Noch nichts auf diesem Whiteboard.",
-        "note": "Neue Notiz",
-        "upload": "Bild hochladen"
+        "readOnly": "Noch nichts auf diesem Whiteboard."
       },
       "placeholders": {
         "note": "Schreib etwas",

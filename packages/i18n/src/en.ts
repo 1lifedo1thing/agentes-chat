@@ -25944,7 +25944,7 @@ export const en = {
         slides: "Presentation fonts",
         document: "Document fonts",
       },
-      fileFontsNote: "They apply to the whole file. A text with a font of its own keeps it.",
+      fileFontsNote: "For the whole file. Text with its own font keeps it.",
       headingFont: "Heading font",
       bodyFont: "Text font",
       bring: "Bring a font from the Drive",
@@ -26843,8 +26843,6 @@ export const en = {
         title: "Blank canvas",
         text: "Drag images here, add notes or ask an agent for images in the conversation.",
         readOnly: "Nothing on this canvas yet.",
-        note: "New note",
-        upload: "Upload an image",
       },
       /** What a shape's text box says while it is empty, and its name for screen readers. */
       placeholders: {

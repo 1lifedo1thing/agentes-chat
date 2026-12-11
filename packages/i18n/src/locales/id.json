@@ -24308,9 +24308,7 @@
       "empty": {
         "title": "Kanvas kosong",
         "text": "Seret gambar ke sini, tambahkan catatan, atau minta gambar ke agen di percakapan.",
-        "readOnly": "Belum ada apa-apa di kanvas ini.",
-        "note": "Catatan baru",
-        "upload": "Unggah gambar"
+        "readOnly": "Belum ada apa-apa di kanvas ini."
       },
       "placeholders": {
         "note": "Tulis sesuatu",

@@ -24890,9 +24890,7 @@
       "empty": {
         "title": "Boş tuval",
         "text": "Görselleri buraya sürükleyin, not ekleyin ya da sohbette bir ajandan görsel isteyin.",
-        "readOnly": "Bu tuvalde henüz hiçbir şey yok.",
-        "note": "Yeni not",
-        "upload": "Görsel yükle"
+        "readOnly": "Bu tuvalde henüz hiçbir şey yok."
       },
       "placeholders": {
         "note": "Bir şey yazın",
