@@ -2858,6 +2858,7 @@ export const ptBR = {
       opening: "Abrindo a página",
       gone: {
         title: "Este link expirou",
+        lead: "Peça um link novo na conversa.",
       },
       done: {
         title: "Isso já foi feito por aqui",
@@ -2875,7 +2876,7 @@ export const ptBR = {
         all: "Todas as tarefas",
       },
       plan: {
-        lead: "Escolha um plano para {{org}}. Você paga na nossa página de cobrança e volta para cá.",
+        lead: "Você paga na nossa página de cobrança e volta para cá.",
         choose: "Escolher um plano",
         paid: {
           title: "Pagamento recebido",
@@ -2913,7 +2914,8 @@ export const ptBR = {
       },
       connectAi: {
         lead: "Entre com seu plano de IA ou adicione uma chave de API.",
-        forAgents: "{{agents}} vai pensar com ela. Entre com seu plano de IA ou adicione uma chave de API.",
+        forAgents_one: "{{agents}} vai pensar com ela.",
+        forAgents_other: "{{agents}} vão pensar com ela.",
       },
       connect: {
         lead: {

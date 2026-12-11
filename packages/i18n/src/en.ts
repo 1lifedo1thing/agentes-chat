@@ -3004,6 +3004,8 @@ export const en = {
       /** The link is past its time, its person lost what it shows, or it never was one. */
       gone: {
         title: "This link ran out",
+        /** Under the title of an ended page (ran out, closed): where a new one comes from. */
+        lead: "Ask for a new link in the chat.",
       },
       /** A page of this link already did what it is for: a key saved, an account connected, a request decided. */
       done: {
@@ -3028,7 +3030,7 @@ export const en = {
        * billing service's page, which sends the person back here once they paid. {{org}} is the workspace's name.
        */
       plan: {
-        lead: "Choose a plan for {{org}}. You pay on our billing page and come back here.",
+        lead: "You pay on our billing page, then come back here.",
         /** The button. Short: it is also the chat's button label. */
         choose: "Choose a plan",
         paid: {
@@ -3082,8 +3084,9 @@ export const en = {
       /** The page to connect an AI, opened from the outside chat. */
       connectAi: {
         lead: "Sign in with your AI plan, or add an API key.",
-        /** {{agents}} names the agents that think with it. */
-        forAgents: "{{agents}} will think with it. Sign in with your AI plan, or add an API key.",
+        /** {{agents}} names the agents that think with it ("Ada and Atlas"). */
+        forAgents_one: "{{agents}} will think with it.",
+        forAgents_other: "{{agents}} will think with it.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
