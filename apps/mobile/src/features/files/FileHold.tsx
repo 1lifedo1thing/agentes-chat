@@ -1,6 +1,7 @@
 import type { ArtifactDetail } from "@agenteschat/client";
 import { type ReactNode, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useScreenReaderOn } from "@/lib/screen-reader";
 import type { IconName } from "@/ui";
 import { HAS_SYSTEM_MENU, type MenuItem, SystemMenu, SystemMenuActions } from "@/ui/SystemMenu";
 import { chooseAction } from "../settings/parts";
@@ -73,8 +74,10 @@ function FileMenu({
   onOpen: () => void;
   children: ReactNode;
 }) {
-  const [armed, setArmed] = useState(false);
-  const arm = useCallback(() => setArmed(true), []);
+  const reader = useScreenReaderOn();
+  const [touched, setTouched] = useState(false);
+  const arm = useCallback(() => setTouched(true), []);
+  const armed = reader || touched;
   return (
     <SystemMenu
       actions={armed ? <FileMenuActions detail={detail} onOpen={onOpen} /> : null}

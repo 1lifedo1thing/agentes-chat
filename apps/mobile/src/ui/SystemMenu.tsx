@@ -4,8 +4,9 @@ import {
   NativeLinkPreviewAction,
   NativeLinkPreviewContent,
 } from "expo-router/build/link/preview/native";
-import { type ComponentProps, type ComponentRef, type ReactNode, useRef } from "react";
+import { type ComponentProps, type ComponentRef, type ReactNode, useEffect, useMemo, useRef } from "react";
 import { Platform, View } from "react-native";
+import { menuHold } from "./menu-hold";
 
 /** The system's symbol beside a menu action. */
 export type MenuSymbol = NonNullable<ComponentProps<typeof Link.MenuAction>["icon"]>;
@@ -56,27 +57,28 @@ export function SystemMenu({
   actions: ReactNode;
   /** What the menu shows in place of the content (`SystemMenuPreview`), or null: the content itself, lifted. */
   preview?: ReactNode;
-  /** A finger landed on the content: build the menu now, before a hold opens it. */
+  /** A finger rested on the content: build the menu before a hold opens it. */
   onArm?: (() => void) | undefined;
-  /** The content's size, measured each time a finger lands on it (before a hold opens the menu). */
+  /** The content's size, measured just before a hold opens the menu. */
   onSize?: ((size: { width: number; height: number }) => void) | undefined;
   /** The menu is gone from the screen (its closing animation over). */
   onClosed?: (() => void) | undefined;
   children: ReactNode;
 }) {
   const box = useRef<ComponentRef<typeof View>>(null);
+  const touch = useMemo(() => {
+    if (!HAS_SYSTEM_MENU || !(onArm || onSize)) return;
+    return menuHold(() => {
+      onArm?.();
+      if (onSize) box.current?.measure((_x, _y, width, height) => onSize({ width, height }));
+    });
+  }, [onArm, onSize]);
+  useEffect(() => touch?.onTouchCancel, [touch]);
   if (!HAS_SYSTEM_MENU) return <>{children}</>;
-  const touched =
-    onArm || onSize
-      ? () => {
-          onArm?.();
-          if (onSize) box.current?.measure((_x, _y, width, height) => onSize({ width, height }));
-        }
-      : undefined;
   return (
     <NativeLinkPreview previewActivationPath={undefined} onPreviewDidClose={onClosed}>
       {/* One plain view for the menu to lift (the content can be a fragment: a pair row, a quote). */}
-      <View ref={box} collapsable={false} onTouchStart={touched}>
+      <View ref={box} collapsable={false} {...touch}>
         {children}
       </View>
       {preview}
