@@ -386,6 +386,7 @@ export const SELF_TESTED = [
   "nowrapmeta",
   "platein",
   "closebtn",
+  "headplate",
   "cardbleed",
   "dialogshell",
   "pieceout",

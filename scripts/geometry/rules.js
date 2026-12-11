@@ -617,6 +617,44 @@
     }
     return found;
   };
+  /**
+   * The pointer, read from the sheets: a page can't hover or press a box itself. Each rule that holds `:hover` or
+   * `:active` is copied once, right after itself, with a class in its place (a class weighs what a pseudo-class does),
+   * so a box given the class, with the boxes around it, looks as under the pointer or held down.
+   * ponytail: a `:not(:hover)` rule keeps matching while the class is on; force the real states over DevTools
+   * (`CSS.forcePseudoState`) if a rule ever needs one.
+   */
+  const HOVER = "geometry-hover";
+  const ACTIVE = "geometry-active";
+  const pointed = new WeakSet();
+  const pointerSheets = () => {
+    const walk = (parent) => {
+      let list;
+      try {
+        list = parent.cssRules;
+      } catch {
+        return;
+      }
+      for (let i = list.length - 1; i >= 0; i--) {
+        const r = list[i];
+        if (r.styleSheet) visit(r.styleSheet);
+        else if (!(r instanceof CSSStyleRule)) {
+          if (r.cssRules) walk(r);
+        } else if (/:(hover|active)\b/.test(r.selectorText)) {
+          const selector = r.selectorText.replace(/:hover\b/g, `.${HOVER}`).replace(/:active\b/g, `.${ACTIVE}`);
+          try {
+            parent.insertRule(`${selector}{${r.style.cssText}}`, i + 1);
+          } catch {}
+        }
+      }
+    };
+    const visit = (sheet) => {
+      if (pointed.has(sheet)) return;
+      pointed.add(sheet);
+      walk(sheet);
+    };
+    for (const sheet of document.styleSheets) visit(sheet);
+  };
 
   const rules = {
     edge(out) {
@@ -2982,6 +3020,47 @@
         const line = dialog.getBoundingClientRect().right - parseFloat(style(dialog).borderRightWidth) - pad;
         if (Math.abs(ink - line) > 1)
           out.push({ ...base, box: sig(dialog), side: "ink", px: +(ink - line).toFixed(1) });
+      }
+    },
+    /**
+     * Rule 8: an icon button in a header (a `header`, the sidebar's top, a dialog's or a details' head) shows its plate
+     * under the pointer, held down and while it is on (`aria-pressed`), as every icon button does: a painted box, or a
+     * painted `::before` or `::after` (a glyph's), never only its icon's colour.
+     */
+    headplate(out) {
+      pointerSheets();
+      const plated = (el) =>
+        [null, "::before", "::after"].some((at) => {
+          const s = getComputedStyle(el, at);
+          return (!at || s.content !== "none") && (painted(s.backgroundColor) || s.backgroundImage !== "none");
+        });
+      const buttons = ":is(.ac-btn--icon,.ac-btn--glyph):not(:disabled,[aria-disabled=true])";
+      for (const btn of document.querySelectorAll(buttons)) {
+        const head = btn.closest("header,.sidebar__top,.ac-dialog__head,.ac-details__head");
+        if (!head || !seen(btn)) continue;
+        // The pointer is over the button and every box around it. Each one's class comes back as it was.
+        const chain = [];
+        for (let p = btn; p; p = p.parentElement) chain.push([p, p.getAttribute("class")]);
+        const point = (cls) => {
+          for (const [p] of chain) p.classList.add(cls);
+        };
+        const missed = [];
+        point(HOVER);
+        if (!plated(btn)) missed.push("hover");
+        point(ACTIVE);
+        if (!plated(btn)) missed.push("press");
+        for (const [p, cls] of chain) {
+          if (cls === null) p.removeAttribute("class");
+          else p.setAttribute("class", cls);
+        }
+        const pressed = btn.getAttribute("aria-pressed");
+        if (pressed !== null) {
+          btn.setAttribute("aria-pressed", "true");
+          if (!plated(btn)) missed.push("on");
+          btn.setAttribute("aria-pressed", pressed);
+        }
+        if (missed.length)
+          out.push({ rule: "headplate", node: btn, el: sig(btn), box: sig(head), side: missed.join(" ") });
       }
     },
     /**
