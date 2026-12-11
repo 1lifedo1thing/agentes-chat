@@ -335,6 +335,7 @@ html[data-pointer] :focus-visible {
    pill fills that line, so its top meets the picture's top on the row's padding and the name centres on it. */
 .ac-captop:has(.ac-chip),
 :is(.ac-list__row, .ac-faceline):has(> .ac-captail > .ac-chip) .ac-captop,
+.ac-mediarow--beside:has(> .ac-mediarow__end > .ac-chip) > .ac-captop,
 .ac-captail.ac-captop:has(> .ac-chip) {
   margin-block-start: 0;
 }
@@ -9512,11 +9513,14 @@ html:not([data-pointer]) .ac-formatbar__btn:focus-visible {
   border-radius: var(--composer-file-icon-r, var(--radius-sm));
   background: var(--sunken);
 }
+/* Beside its tile, as tall as it: the name's capitals on the tile's top (`.ac-captop`, the two lines centred on the
+   tile with it), the size under the name, its last letters on the tile's foot. */
 .ac-composer__file-text {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: var(--space-1);
 }
 .ac-composer__file-detail {
   color: var(--muted);
@@ -14714,6 +14718,31 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 /* Nothing under the name's line: no row, no gap. */
 .ac-mediarow__body:empty {
   display: none;
+}
+/* `--beside`: a list's row whose words are a name and a line or two under it (a popover's threads, pins and returns), as
+   the sidebar's and the members column's rows: the words stand beside the face, the name with what ends its line, and
+   under the name what it says. The name's capitals start at the face's top: the head and the end take `.ac-captop`,
+   on the name's line. A pill ending that line (a thread's state) doesn't rise, as `.ac-captop`'s rule for pills says:
+   its top on the face's, the name's line as tall as the pill and centred on it. A card keeps its text under the face,
+   at its full width. */
+.ac-mediarow--beside {
+  row-gap: 0;
+}
+.ac-mediarow--beside > .ac-mediarow__face {
+  grid-row: 1 / span 2;
+  margin-block-start: 0;
+}
+.ac-mediarow--beside > :is(.ac-mediarow__head, .ac-mediarow__end) {
+  height: auto;
+  padding-block-start: 0;
+  line-height: 20px;
+}
+.ac-mediarow--beside > .ac-mediarow__body {
+  grid-column: 2 / -1;
+}
+.ac-mediarow--beside:has(> .ac-mediarow__end > .ac-chip) > :is(.ac-mediarow__head, .ac-mediarow__end) {
+  /* The chip's height (`.ac-chip`). */
+  line-height: 22px;
 }
 @container (max-width: 479px) {
   .ac-mediarow__end--wrap {
