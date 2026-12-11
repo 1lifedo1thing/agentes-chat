@@ -16178,7 +16178,6 @@ export const en = {
     /** The connectors as a store: featured services, a line per service with one button, and each one's page. */
     store: {
       featured: "Featured",
-      suggested: "Suggested",
       seeAll: "See all",
       more: "See more",
       moreName: "See more about {{name}}",
@@ -16189,7 +16188,6 @@ export const en = {
       whoAll: "Every agent",
       whoChoose: "You choose later",
       asksLabel: "Approval",
-      asksSensitive: "Sensitive actions ask you",
       afterTitle: "After connecting",
       agents_one: "{{count}} agent",
       agents_other: "{{count}} agents",
@@ -16307,13 +16305,6 @@ export const en = {
       accountsText: "Each account has its own agents and levels.",
       reconnect: "Reconnect",
       replaceText: "Replaces the current sign-in. Who uses it stays the same.",
-    },
-    how: {
-      oneClick: "One click: you authorize on the service's page",
-      oauthOrKey: "You authorize on the service's page, or use an API key",
-      key: "Needs an API key",
-      appPassword: "Needs an app password",
-      addressPassword: "Needs the database address and a password",
     },
     can: {
       github: {

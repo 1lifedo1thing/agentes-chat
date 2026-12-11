@@ -15065,7 +15065,6 @@
   "connectors": {
     "store": {
       "featured": "Uitgelicht",
-      "suggested": "Voorgesteld",
       "seeAll": "Alles bekijken",
       "more": "Meer bekijken",
       "moreName": "Meer over {{name}}",
@@ -15076,7 +15075,6 @@
       "whoAll": "Alle agents",
       "whoChoose": "Kies je later",
       "asksLabel": "Goedkeuring",
-      "asksSensitive": "Gevoelige acties vragen het jou",
       "afterTitle": "Na het koppelen",
       "agents_one": "{{count}} agent",
       "agents_other": "{{count}} agents",
@@ -15186,13 +15184,6 @@
       "accountsText": "Elk account heeft eigen agents en niveaus.",
       "reconnect": "Opnieuw koppelen",
       "replaceText": "Vervangt de huidige login. Wie het gebruikt, blijft hetzelfde."
-    },
-    "how": {
-      "oneClick": "Eén klik: je geeft toestemming op de pagina van de dienst",
-      "oauthOrKey": "Je geeft toestemming op de pagina van de dienst, of gebruikt een API-sleutel",
-      "key": "Heeft een API-sleutel nodig",
-      "appPassword": "Heeft een app-wachtwoord nodig",
-      "addressPassword": "Heeft het adres van de database en een wachtwoord nodig"
     },
     "can": {
       "github": {

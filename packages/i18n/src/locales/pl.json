@@ -16123,7 +16123,6 @@
   "connectors": {
     "store": {
       "featured": "Wyróżnione",
-      "suggested": "Sugerowane",
       "seeAll": "Zobacz wszystkie",
       "more": "Zobacz więcej",
       "moreName": "Zobacz więcej: {{name}}",
@@ -16134,7 +16133,6 @@
       "whoAll": "Wszyscy agenci",
       "whoChoose": "Wybierzesz później",
       "asksLabel": "Zatwierdzanie",
-      "asksSensitive": "Wrażliwe działania pytają ciebie",
       "afterTitle": "Po połączeniu",
       "agents_one": "{{count}} agent",
       "agents_few": "{{count}} agentów",
@@ -16252,13 +16250,6 @@
       "accountsText": "Każde konto ma własnych agentów i poziomy.",
       "reconnect": "Połącz ponownie",
       "replaceText": "Zastępuje obecne logowanie. Kto z niego korzysta, pozostaje bez zmian."
-    },
-    "how": {
-      "oneClick": "Jedno kliknięcie: autoryzujesz na stronie usługi",
-      "oauthOrKey": "Autoryzujesz na stronie usługi albo używasz klucza API",
-      "key": "Wymaga klucza API",
-      "appPassword": "Wymaga hasła do aplikacji",
-      "addressPassword": "Wymaga adresu bazy danych i hasła"
     },
     "can": {
       "github": {

@@ -36675,9 +36675,6 @@
   "connectors.store.featured": {
     "value": "Featured"
   },
-  "connectors.store.suggested": {
-    "value": "Suggested"
-  },
   "connectors.store.seeAll": {
     "value": "See all"
   },
@@ -36707,9 +36704,6 @@
   },
   "connectors.store.asksLabel": {
     "value": "Approval"
-  },
-  "connectors.store.asksSensitive": {
-    "value": "Sensitive actions ask you"
   },
   "connectors.store.afterTitle": {
     "value": "After connecting"
@@ -37007,21 +37001,6 @@
   },
   "connectors.detail.replaceText": {
     "value": "Replaces the current sign-in. Who uses it stays the same."
-  },
-  "connectors.how.oneClick": {
-    "value": "One click: you authorize on the service's page"
-  },
-  "connectors.how.oauthOrKey": {
-    "value": "You authorize on the service's page, or use an API key"
-  },
-  "connectors.how.key": {
-    "value": "Needs an API key"
-  },
-  "connectors.how.appPassword": {
-    "value": "Needs an app password"
-  },
-  "connectors.how.addressPassword": {
-    "value": "Needs the database address and a password"
   },
   "connectors.can.github.1": {
     "value": "Read code, issues and pull requests"

@@ -14462,13 +14462,6 @@ html:not([data-pointer]) .store-cats button:focus-visible {
   height: 52px;
   border-radius: 14px 14px 14px 4px;
 }
-.store-kicker {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink2);
-}
 .store-open {
   all: unset;
   cursor: pointer;
@@ -14622,10 +14615,8 @@ html:not([data-pointer]) .store-item__open:focus-visible {
   line-height: 21px;
   font-weight: 600;
   color: var(--ink);
-  /* One line, as the line under it: a long name ends in an ellipsis and reads whole on its page. */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* A long name wraps whole, as the line under it does: its end is what tells two connections apart. */
+  overflow-wrap: anywhere;
 }
 /* The state under a name wraps rather than losing its end (an account, a count) to an ellipsis. */
 .store-item__text small {

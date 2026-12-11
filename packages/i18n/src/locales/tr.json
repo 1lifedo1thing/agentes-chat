@@ -14922,7 +14922,6 @@
   "connectors": {
     "store": {
       "featured": "Öne çıkanlar",
-      "suggested": "Önerilen",
       "seeAll": "Tümünü gör",
       "more": "Daha fazlası",
       "moreName": "{{name}} hakkında daha fazlası",
@@ -14933,7 +14932,6 @@
       "whoAll": "Tüm ajanlar",
       "whoChoose": "Sonra seçersiniz",
       "asksLabel": "Onay",
-      "asksSensitive": "Hassas işlemler size sorar",
       "afterTitle": "Bağladıktan sonra",
       "agents_one": "{{count}} ajan",
       "agents_other": "{{count}} ajan",
@@ -15043,13 +15041,6 @@
       "accountsText": "Her hesabın kendi ajanları ve seviyeleri vardır.",
       "reconnect": "Yeniden bağla",
       "replaceText": "Mevcut girişin yerini alır. Kimin kullandığı aynı kalır."
-    },
-    "how": {
-      "oneClick": "Tek tık: hizmetin sayfasında yetki verirsiniz",
-      "oauthOrKey": "Hizmetin sayfasında yetki verirsiniz ya da bir API anahtarı kullanırsınız",
-      "key": "API anahtarı gerekir",
-      "appPassword": "Uygulama şifresi gerekir",
-      "addressPassword": "Veritabanı adresi ve şifre gerekir"
     },
     "can": {
       "github": {

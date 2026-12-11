@@ -14384,7 +14384,6 @@
   "connectors": {
     "store": {
       "featured": "추천",
-      "suggested": "제안",
       "seeAll": "모두 보기",
       "more": "더 보기",
       "moreName": "{{name}} 자세히 보기",
@@ -14395,7 +14394,6 @@
       "whoAll": "모든 에이전트",
       "whoChoose": "나중에 고를 수 있어요",
       "asksLabel": "승인",
-      "asksSensitive": "민감한 작업은 확인을 요청해요",
       "afterTitle": "연결한 다음",
       "agents_other": "에이전트 {{count}}명",
       "whoEvery_other": "에이전트 {{count}}명 모두 사용해요.",
@@ -14501,13 +14499,6 @@
       "accountsText": "계정마다 에이전트와 수준이 따로 있어요.",
       "reconnect": "다시 연결",
       "replaceText": "현재 로그인을 대체해요. 사용하는 대상은 그대로예요."
-    },
-    "how": {
-      "oneClick": "클릭 한 번: 서비스 페이지에서 승인해요",
-      "oauthOrKey": "서비스 페이지에서 승인하거나 API 키를 사용해요",
-      "key": "API 키가 필요해요",
-      "appPassword": "앱 비밀번호가 필요해요",
-      "addressPassword": "데이터베이스 주소와 비밀번호가 필요해요"
     },
     "can": {
       "github": {

@@ -14390,7 +14390,6 @@
   "connectors": {
     "store": {
       "featured": "注目",
-      "suggested": "おすすめ",
       "seeAll": "すべて見る",
       "more": "詳しく見る",
       "moreName": "{{name}}の詳細を見る",
@@ -14401,7 +14400,6 @@
       "whoAll": "すべてのエージェント",
       "whoChoose": "あとで選べます",
       "asksLabel": "承認",
-      "asksSensitive": "重要な操作はあなたに確認します",
       "afterTitle": "接続したあと",
       "agents_other": "{{count}}体のエージェント",
       "whoEvery_other": "{{count}}体すべてのエージェントが使います。",
@@ -14507,13 +14505,6 @@
       "accountsText": "アカウントごとに、エージェントとレベルが分かれます。",
       "reconnect": "再接続",
       "replaceText": "現在のログインを置き換えます。使う人はそのままです。"
-    },
-    "how": {
-      "oneClick": "ワンクリック: サービスのページで承認します",
-      "oauthOrKey": "サービスのページで承認するか、APIキーを使います",
-      "key": "APIキーが必要です",
-      "appPassword": "アプリパスワードが必要です",
-      "addressPassword": "データベースのアドレスとパスワードが必要です"
     },
     "can": {
       "github": {

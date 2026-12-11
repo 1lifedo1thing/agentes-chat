@@ -14450,7 +14450,6 @@
   "connectors": {
     "store": {
       "featured": "Unggulan",
-      "suggested": "Disarankan",
       "seeAll": "Lihat semua",
       "more": "Lihat selengkapnya",
       "moreName": "Lihat selengkapnya tentang {{name}}",
@@ -14461,7 +14460,6 @@
       "whoAll": "Semua agen",
       "whoChoose": "Kamu pilih nanti",
       "asksLabel": "Persetujuan",
-      "asksSensitive": "Tindakan sensitif menanyakan kamu",
       "afterTitle": "Setelah terhubung",
       "agents_other": "{{count}} agen",
       "whoEvery_other": "{{count}} agen memakainya.",
@@ -14567,13 +14565,6 @@
       "accountsText": "Tiap akun punya agen dan levelnya sendiri.",
       "reconnect": "Hubungkan ulang",
       "replaceText": "Menggantikan sesi masuk saat ini. Siapa yang memakainya tetap sama."
-    },
-    "how": {
-      "oneClick": "Sekali klik: kamu memberi izin di halaman layanan",
-      "oauthOrKey": "Kamu memberi izin di halaman layanan, atau pakai kunci API",
-      "key": "Butuh kunci API",
-      "appPassword": "Butuh kata sandi aplikasi",
-      "addressPassword": "Butuh alamat database dan kata sandi"
     },
     "can": {
       "github": {

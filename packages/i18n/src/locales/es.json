@@ -15474,7 +15474,6 @@
   "connectors": {
     "store": {
       "featured": "Destacados",
-      "suggested": "Sugerido",
       "seeAll": "Ver todos",
       "more": "Ver más",
       "moreName": "Ver más sobre {{name}}",
@@ -15485,7 +15484,6 @@
       "whoAll": "Todos los agentes",
       "whoChoose": "Lo eliges después",
       "asksLabel": "Aprobación",
-      "asksSensitive": "Lo sensible te pregunta",
       "afterTitle": "Después de conectar",
       "agents_one": "{{count}} agente",
       "agents_many": "{{count}} agentes",
@@ -15599,13 +15597,6 @@
       "accountsText": "Cada cuenta tiene sus propios agentes y niveles.",
       "reconnect": "Volver a conectar",
       "replaceText": "Reemplaza el inicio de sesión actual. Quién lo usa sigue igual."
-    },
-    "how": {
-      "oneClick": "Un clic: autorizas en la página del servicio",
-      "oauthOrKey": "Autorizas en la página del servicio o usas una clave de API",
-      "key": "Necesita una clave de API",
-      "appPassword": "Necesita una contraseña de app",
-      "addressPassword": "Necesita la dirección de la base de datos y una contraseña"
     },
     "can": {
       "github": {
