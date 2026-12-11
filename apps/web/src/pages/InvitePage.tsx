@@ -283,7 +283,10 @@ function Who({
 }) {
   const { t } = useTranslation();
   return (
-    <span className={cx("auth__who", ok && "auth__who--ok")} title={locked ? t("invite.emailHelp") : undefined}>
+    <span
+      className={cx("auth__who ac-iconline", ok && "auth__who--ok")}
+      title={locked ? t("invite.emailHelp") : undefined}
+    >
       <Icon name={ok ? "check" : locked ? "lock" : "mail"} size={14} />
       <span className="auth__who-email">{email}</span>
       {onChange && (

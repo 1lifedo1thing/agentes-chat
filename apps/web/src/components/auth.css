@@ -150,10 +150,11 @@
   right: calc((var(--control-h-lg) - var(--control-h-sm)) / 2);
   border-radius: calc(var(--control-r-lg) - (var(--control-h-lg) - var(--control-h-sm)) / 2);
 }
-/* The address whole, however long: it wraps inside the chip, which grows a line for it. */
+/* The address whole, however long: it wraps inside the chip, which grows a line for it, its mark and Change on the
+   first line (`ac-iconline`). */
 .auth__who {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   align-self: flex-start;
   max-width: 100%;
