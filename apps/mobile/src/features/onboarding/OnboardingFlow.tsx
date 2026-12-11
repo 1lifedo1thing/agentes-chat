@@ -47,8 +47,8 @@ import { AuthScaffold, CENTER } from "@/ui/auth/AuthScaffold";
 import { type HeaderAction, useHeaderActionOptions } from "@/ui/headerActions";
 import { goBack, router } from "@/ui/navigation";
 import { confirmationSentTo, forgetConfirmationSent } from "../auth/confirmation";
-import { useConnectNow } from "../connectors/connect";
 import { type ConnectFormParams, ConnectFormScreen } from "../connectors/ConnectForm";
+import { useConnectNow } from "../connectors/connect";
 import { ConnectHereContext } from "../connectors/connect-here";
 import { isStill, STILL_PARAM, stillHref } from "../links/landing";
 import { chatHref } from "../links/logic";
@@ -196,7 +196,10 @@ const firstRunFormHref = (params: Record<string, string | undefined>) => {
  * run left for the first delivery (`ConnectHere`). Done, it goes back to the step.
  */
 export function FirstRunConnectForm({ params }: { params: ConnectFormParams & { org?: string; agent?: string } }) {
-  const here = useMemo(() => ({ ...(params.agent ? { agentId: params.agent } : {}), firstRunLater: true }), [params.agent]);
+  const here = useMemo(
+    () => ({ ...(params.agent ? { agentId: params.agent } : {}), firstRunLater: true }),
+    [params.agent],
+  );
   return (
     <SettingUpOrg orgId={params.org ?? null}>
       <ConnectHereContext.Provider value={here}>

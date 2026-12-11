@@ -46,8 +46,8 @@ import { router } from "@/ui/navigation";
 import { useMyZone } from "../routines/hooks";
 import { useDirectory, useOrgId } from "../shared/hooks";
 import { errorHaptic, successHaptic } from "../shared/parts";
-import { useInstallGitHubAppHere } from "./GitHubApp";
 import { useConnectHere } from "./connect-here";
+import { useInstallGitHubAppHere } from "./GitHubApp";
 import {
   APP_RETURN_URL,
   authAnswerOf,
@@ -154,8 +154,8 @@ export function useStartConnectRoutine() {
     try {
       const mine = await qc.fetchQuery(routinesQuery(api, orgId));
       if (connectRoutineMade(t, routine, mine)) return null;
-      const mine = connectRoutineAgents(agents.current);
-      const agent = mine.find((a) => a.id === here.agentId) ?? suggestedAgent(mine);
+      const may = connectRoutineAgents(agents.current);
+      const agent = may.find((a) => a.id === here.agentId) ?? suggestedAgent(may);
       const later = here.firstRunLater === true;
       const rule = connectRoutineRules(routine)[0];
       if (!agent || !rule) return null;
