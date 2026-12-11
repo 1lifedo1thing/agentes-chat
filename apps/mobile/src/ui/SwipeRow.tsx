@@ -158,26 +158,22 @@ export function SwipeRow({ left, right, children }: { left?: Side; right?: Side;
       rightThreshold={ANDROID ? ACT_AT : (PANE * Math.max(1, rights.length)) / 2}
       {...(renderLeft ? { renderLeftActions: renderLeft } : {})}
       {...(renderRight ? { renderRightActions: renderRight } : {})}
-      // Android: let go past the line (or flung), the row would open: it does the side's action and settles back
-      // instead, its tick already felt at the line (`Behind`).
-      {...(ANDROID
-        ? {
-            onSwipeableWillOpen: (direction: SwipeDirection) =>
-              run((direction === SwipeDirection.RIGHT ? lefts : rights)[0], true),
-          }
-        : {})}
+      // Register at release so a scroll or another swipe can close the pane even while its spring is running.
+      // Android acts immediately instead. Events queued on the UI thread can arrive after the row leaves.
+      onSwipeableWillOpen={(direction) => {
+        if (!ref.current) return;
+        if (ANDROID) run((direction === SwipeDirection.RIGHT ? lefts : rights)[0], true);
+        else noteWaiting(ref, true);
+      }}
       // Settled open: pulled all the way with one action, the swipe was it (the row moved right: the left pane's);
       // otherwise the row waits open and the tap marks the moment it caught.
       onSwipeableOpen={(direction) => {
-        if (ANDROID) return;
+        if (ANDROID || !ref.current || !waitingRows.has(ref)) return;
         const side = direction === SwipeDirection.RIGHT ? lefts : rights;
         const full = reach.value === (direction === SwipeDirection.RIGHT ? 1 : -1);
         reach.value = 0;
         if (full && side.length === 1) run(side[0], true);
-        else {
-          noteWaiting(ref, true);
-          haptics.light();
-        }
+        else haptics.light();
       }}
       onSwipeableClose={() => {
         reach.value = 0;
