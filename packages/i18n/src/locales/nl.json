@@ -3075,7 +3075,6 @@
     "working_other": "{{count}} agents aan het werk"
   },
   "channel": {
-    "teamStalled": "Team staat stil",
     "settingsNav": {
       "permissions": "Rechten",
       "members": "Leden"

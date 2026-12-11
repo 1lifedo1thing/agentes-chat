@@ -2956,7 +2956,6 @@
     "working_other": "{{count}} agen bekerja"
   },
   "channel": {
-    "teamStalled": "Tim terhenti",
     "settingsNav": {
       "permissions": "Izin",
       "members": "Anggota"

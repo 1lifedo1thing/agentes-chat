@@ -2956,7 +2956,6 @@
     "working_other": "{{count}} 个智能体正在工作"
   },
   "channel": {
-    "teamStalled": "团队停滞",
     "settingsNav": {
       "permissions": "权限",
       "members": "成员"

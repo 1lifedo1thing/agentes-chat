@@ -3194,7 +3194,6 @@
     "working_other": "{{count}} agents au travail"
   },
   "channel": {
-    "teamStalled": "Équipe bloquée",
     "settingsNav": {
       "permissions": "Autorisations",
       "members": "Membres"

@@ -3190,7 +3190,6 @@
     "working_other": "{{count}} agenti al lavoro"
   },
   "channel": {
-    "teamStalled": "Team fermo",
     "settingsNav": {
       "permissions": "Permessi",
       "members": "Membri"

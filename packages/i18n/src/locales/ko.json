@@ -2956,7 +2956,6 @@
     "working_other": "에이전트 {{count}}명 작업 중"
   },
   "channel": {
-    "teamStalled": "팀 작업 중단",
     "settingsNav": {
       "permissions": "권한",
       "members": "멤버"

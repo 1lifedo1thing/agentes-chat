@@ -2956,7 +2956,6 @@
     "working_other": "{{count}}体のエージェントが作業中"
   },
   "channel": {
-    "teamStalled": "チームが停止中",
     "settingsNav": {
       "permissions": "権限",
       "members": "メンバー"

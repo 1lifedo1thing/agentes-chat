@@ -7556,9 +7556,6 @@
       "other": "{{count}} agents working"
     }
   },
-  "channel.teamStalled": {
-    "value": "Team stalled"
-  },
   "channel.settingsNav.permissions": {
     "value": "Permissions"
   },

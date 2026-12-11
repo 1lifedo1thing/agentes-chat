@@ -3442,8 +3442,6 @@ export const en = {
     working_other: "{{count}} agents working",
   },
   channel: {
-    /** Above #general's composer, before who is out of budget (`notifications.teamWatch.budget_out`). */
-    teamStalled: "Team stalled",
     /** The channel settings' pages a row opens, for who manages it (ADR 0134): their titles and the rows' names. */
     settingsNav: {
       permissions: "Permissions",

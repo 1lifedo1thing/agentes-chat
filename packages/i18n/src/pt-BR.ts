@@ -3229,7 +3229,6 @@ export const ptBR = {
     working_other: "{{count}} agentes trabalhando",
   },
   channel: {
-    teamStalled: "Time parado",
     /** The channel settings' pages a row opens, for who manages it (ADR 0134): their titles and the rows' names. */
     settingsNav: {
       permissions: "Permissões",

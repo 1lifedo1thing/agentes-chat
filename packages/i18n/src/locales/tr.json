@@ -3072,7 +3072,6 @@
     "working_other": "{{count}} ajan çalışıyor"
   },
   "channel": {
-    "teamStalled": "Ekip durdu",
     "settingsNav": {
       "permissions": "İzinler",
       "members": "Üyeler"

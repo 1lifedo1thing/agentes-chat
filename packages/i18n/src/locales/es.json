@@ -3190,7 +3190,6 @@
     "working_other": "{{count}} agentes trabajando"
   },
   "channel": {
-    "teamStalled": "Equipo detenido",
     "settingsNav": {
       "permissions": "Permisos",
       "members": "Miembros"

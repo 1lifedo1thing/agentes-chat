@@ -3078,7 +3078,6 @@
     "working_other": "{{count}} Agenten arbeiten"
   },
   "channel": {
-    "teamStalled": "Team steht still",
     "settingsNav": {
       "permissions": "Berechtigungen",
       "members": "Mitglieder"

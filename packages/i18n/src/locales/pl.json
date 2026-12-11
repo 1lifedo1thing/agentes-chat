@@ -3310,7 +3310,6 @@
     "working_other": "{{count}} agentów pracuje"
   },
   "channel": {
-    "teamStalled": "Zespół stoi",
     "settingsNav": {
       "permissions": "Uprawnienia",
       "members": "Członkowie"
