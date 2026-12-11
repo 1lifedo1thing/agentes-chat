@@ -675,6 +675,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
           const result = await shareArtifact(deps, actor, ctx.orgId, str(input.artifact_id), {
             requesterUserId: await personBehindCall(ctx),
             note: str(input.note) || null,
+            onWord: true,
           });
           // A copy shows the file to everyone here: its receipt's Undo puts the copy in the trash. Written after the copy,
           // not in its transaction: the blob store reads the database on a handle of its own.

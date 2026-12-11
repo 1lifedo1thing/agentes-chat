@@ -1329,21 +1329,31 @@ const closedTo = (
   !(a.createdByType === "agent" && a.createdById === agentId) &&
   ![...a.agentViewIds, ...a.agentEditIds].includes(agentId);
 
-/** Whether `shareArtifact` brings this file on the word of the person behind the run: they read it where it lives. */
-const bringsOnWord = async (db: Database, agentId: string, person: string, orgId: string, a: ArtifactRow) =>
-  !closedTo(a, agentId) && (await readsItThere(db, person, orgId, a));
+/**
+ * Whether `share_artifact` brings this file on the word of the person behind the run: they are in the conversation it
+ * lives in, or made it in the Drive itself. Not as an administrator who isn't there, and never one closed to agents.
+ */
+async function bringsOnWord(db: Database, agentId: string, person: string, a: ArtifactRow) {
+  if (closedTo(a, agentId)) return false;
+  if (!a.channelId) return madeByPerson(a, person);
+  const [member] = await db
+    .select({ id: channelMembers.id })
+    .from(channelMembers)
+    .where(and(eq(channelMembers.channelId, a.channelId), eq(channelMembers.userId, person)));
+  return member !== undefined;
+}
 
 /** What an agent says it is private, its name and where, never what it holds: others here don't see it. */
 const PRIVATE_HERE = "is private, and not everyone who reads here sees it: they would read what you say of it";
 
 /**
  * What an agent offers, in one short sentence, for a file its person sees that not everyone where it answers sees:
- * sharing it here when it brings it on that person's word (`bringsOnWord`), else their DM or whoever shared it.
+ * sharing it here when it brings it on that person's word (`bringsOnWord`), else their DM or someone where it lives.
  */
 const waysOut = (name: string, onWord: boolean) =>
   onWord
     ? `share it here, or continue in your DM with ${name}. When ${name} says to share it here (or attached it here), call share_artifact with its id at once: their word is the approval, and it comes with Undo`
-    : `continue in your DM with ${name}, or ${name} asks whoever shared it with them to share it with the people here too`;
+    : `continue in your DM with ${name}, or someone in the conversation it lives in shares it with the people here (Share, "Compartilhar")`;
 
 /**
  * Why an agent can't open or bring a file, with what to do: a bare "not found" left agents asking people to send the
@@ -1385,11 +1395,11 @@ async function agentRefusal(
       );
     }
     const name = await makerName(db, orgId, "person", person);
-    const onWord = await bringsOnWord(db, actor.agentId, person, orgId, a);
+    const onWord = await bringsOnWord(db, actor.agentId, person, a);
     const file = view(a, false);
     const where = (await artifactOrigins(db, orgId, [file])).origin(file);
     return new ForbiddenError(
-      `You can't ${verb} this file here: "${a.title}" (from: ${where})${onWord ? "" : `, shared with ${name},`} ${PRIVATE_HERE}. Don't open it or tell what it holds. In one short sentence, say where it is private and offer: ${waysOut(name, onWord)}.`,
+      `You can't ${verb} this file here: "${a.title}" (from: ${where}) ${PRIVATE_HERE}. Don't open it or tell what it holds. In one short sentence, say where it is private and offer: ${waysOut(name, onWord)}.`,
     );
   }
   return new NotFoundError(
@@ -2723,19 +2733,19 @@ export async function privateMarks(
   }
   const name = await makerName(db, orgId, "person", person);
   const rows = await db.select().from(artifacts).where(inArray(artifacts.id, hidden));
-  const brought = await Promise.all(rows.map((a) => bringsOnWord(db, actor.agentId, person, orgId, a)));
+  const brought = await Promise.all(rows.map((a) => bringsOnWord(db, actor.agentId, person, a)));
   const onWord = new Set(rows.filter((_, i) => brought[i]).map((a) => a.id));
   const asks = hidden.some((id) => !onWord.has(id));
   return {
     mark: (id) =>
       seen.has(id)
         ? ""
-        : `; private: not everyone here sees it${onWord.has(id) ? "" : `, and ${name} can't share it here`}`,
+        : `; private: not everyone here sees it${onWord.has(id) ? "" : `, and it can't come here on ${name}'s word`}`,
     note: [
       `${keep} In one short sentence, say where it is private and offer:`,
       onWord.size > 0 ? `${waysOut(name, true)}.` : "",
       asks
-        ? `${onWord.size > 0 ? `For one ${name} can't share here, offer instead: ` : ""}${waysOut(name, false)}.`
+        ? `${onWord.size > 0 ? "For one that can't come here on their word, offer instead: " : ""}${waysOut(name, false)}.`
         : "",
     ]
       .filter(Boolean)
@@ -2803,18 +2813,21 @@ async function madeForAgentsOnly(db: Database, orgId: string, artifactId: string
 /**
  * An agent brings an artifact into its run's conversation (`share_artifact`). Visible here already (same channel,
  * org-wide, shared with the workspace or a public channel, or already where a room's run saves its files): the same
- * file is attached. From a DM or a private channel: a copy is saved here, so the people here can open it, on the word of
- * the person who asked when they read it where it lives (`bringsOnWord`), when it was made for that person in the
- * agents' DM, or when the agent reads it and everyone who reads here sees it already; the original stays where it was.
- * Audited either way.
+ * file is attached. From a DM or a private channel: a copy is saved here, so the people here can open it, when the
+ * person who asked can see where it came from (and the agent was there too), on `share_artifact` when that person says
+ * so (`bringsOnWord`), when it was made for that person in the agents' DM, or when the agent reads it and everyone who
+ * reads here sees it already; the original stays where it was. Audited either way.
  */
 export async function shareArtifact(
   deps: ArtifactDeps,
   actor: Extract<ArtifactActor, { type: "agent" }>,
   orgId: string,
   artifactId: string,
-  /** `alsoFrom`: a conversation the agent's run may take files from on its own (a routine's room). */
-  input: { requesterUserId: string | null; note?: string | null; alsoFrom?: string | null },
+  /**
+   * `alsoFrom`: a conversation the agent's run may take files from on its own (a routine's room). `onWord`:
+   * `share_artifact`, which the person who asked tells the agent to call (the agent alone picks a message's files).
+   */
+  input: { requesterUserId: string | null; note?: string | null; alsoFrom?: string | null; onWord?: boolean },
 ): Promise<{ artifact: ArtifactView; copied: boolean; from: { channelId: string | null; kind: string | null } }> {
   const { db } = deps;
   const a = await loadArtifact(db, orgId, artifactId);
@@ -2834,14 +2847,21 @@ export async function shareArtifact(
     // Already where a consulted agent's or a routine's files land: a copy would only sit beside it.
     (a.channelId !== null && a.channelId === place && (await canRead(db, actor, orgId, a)));
   if (!openHere) {
-    // From a DM, a private channel or the Drive itself (ADR 0157, amendment 2026-11-17), on the word of the person who
-    // asked: one they read where it lives, never one only shared with them, which they couldn't share on.
+    // From a DM or a private channel: the requester and the agent must both be in it. Reading for a person is no
+    // reason to carry a file into another audience, unless that person says so. From the Drive itself, not shared
+    // with everyone: its maker asks (ADR 0157, amendment 2026-11-17).
     const requester = input.requesterUserId;
     const where = a.channelId;
     const dm = requester && where ? await agentsDmReads(db, orgId, where, async () => requester) : null;
+    const theirs =
+      requester !== null &&
+      (where
+        ? (await requesterSharedChannels(db, orgId, actor.agentId, requester)).includes(where)
+        : madeByPerson(a, requester));
     const allowed =
       (input.alsoFrom != null && (where === input.alsoFrom || (await madeInRoom(db, a.id, input.alsoFrom)))) ||
-      (requester !== null && (await bringsOnWord(db, actor.agentId, requester, orgId, a))) ||
+      theirs ||
+      (input.onWord === true && requester !== null && (await bringsOnWord(db, actor.agentId, requester, a))) ||
       // No person is in the agents' DM: what a teammate made there for the person asking is theirs to have, unless
       // that teammate may only answer agents (`answersAgentsOnly`).
       (dm !== null && (await madeForSamePerson(db, dm, a.id)) && !(await madeForAgentsOnly(db, orgId, a.id))) ||

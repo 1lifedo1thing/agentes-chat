@@ -860,7 +860,7 @@ describe("a file the person sees elsewhere, asked about where others read", () =
       (await bridged(run, "read_artifact", { artifact_id: file.id })).content,
       (await bridged(run, "list_artifacts", { query: "precos" })).content,
     ]) {
-      expect(said).toContain("continue in your DM with carla, or carla asks whoever shared it with them");
+      expect(said).toContain("continue in your DM with carla, or someone in the conversation it lives in shares it");
       expect(said).not.toContain("share it here, or");
       expect(said).not.toContain("Plano Ouro");
     }
