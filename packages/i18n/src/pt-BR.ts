@@ -12069,12 +12069,7 @@ export const ptBR = {
     },
     onDay: "No dia",
     onThe: "Na",
-    nth: {
-      one: "{{n}}ª",
-      two: "{{n}}ª",
-      few: "{{n}}ª",
-      other: "{{n}}ª",
-    },
+    nth: "{{n}}ª",
     last: "última",
     lastBusinessDay: "No último dia útil",
     yearlyOn: "Todo ano em {{date}}",
