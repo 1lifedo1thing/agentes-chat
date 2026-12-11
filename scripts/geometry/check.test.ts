@@ -164,6 +164,8 @@ describe("geometry check", () => {
     expect(fixture).toContain("good-menuitem--glyph");
     // A select's option with nothing under its name, in a list where others say more, takes their room (one height).
     expect(fixture).toContain("good-menuitem--even");
+    // A search select's footer stands outside its list: a bare row there keeps a line's height beside a described one.
+    expect(fixture).toContain("good-menuitem--foot");
     // A chip field grown to a second line of tokens is still the stack's height on its first.
     expect(fixture).toContain("good-fieldwidth--grown");
     for (const rule of SELF_TESTED) {
