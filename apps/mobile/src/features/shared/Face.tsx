@@ -228,6 +228,41 @@ export function AgentFace({
   return inAura(face, look.color, size, aura, auraSize, isRound(size, radius));
 }
 
+/**
+ * An agent beside people in tiles of one size (a channel's members, a group's face): its body is the tile, as a
+ * person's photo is theirs. In its sky (`framed`) the body stood smaller than the faces beside it. The engine draws the
+ * body at the bottom of its box (`agentLayout`), so the box is grown and moved until the body fills the tile, and the
+ * tile's corner clips anything above it; at work, its aura around the tile.
+ */
+export function AgentBodyTile({
+  agentId,
+  size,
+  radius = Math.round(size * 0.3),
+  working = false,
+}: {
+  agentId: string;
+  size: number;
+  /** The tile's corner (the app's 30% of its side by default). */
+  radius?: number;
+  working?: boolean;
+}) {
+  const dir = useRowDirectory();
+  const look = agentLook(dir.anyAgent(agentId));
+  // A whole box a little past the tile, so the body is drawn on whole points; the tile clips the point or so over.
+  const box = Math.ceil(size / agentLayout(1, Boolean(look.accessory)).inner);
+  const inner = agentLayout(box, Boolean(look.accessory)).inner;
+  const body = (
+    <View style={{ width: size, height: size, borderRadius: radius, overflow: "hidden" }}>
+      <View style={[tileStyles.layer, { left: -(box - size) / 2, top: -(box - inner) - (inner - size) / 2 }]}>
+        <AgentFace agentId={agentId} size={box} framed={false} live={false} aura={false} />
+      </View>
+    </View>
+  );
+  return inAura(body, look.color, size, working, undefined, false);
+}
+
+const tileStyles = StyleSheet.create({ layer: { position: "absolute" } });
+
 function PresentAgentFace({
   agentId,
   look,

@@ -2,7 +2,7 @@ import { memo, useContext } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { Icon, Text } from "@/ui";
 import { RowGround } from "@/ui/Grouped";
-import { AgentFace, Face } from "./Face";
+import { AgentBodyTile, Face } from "./Face";
 import { cellPlace, groupCells } from "./group-face";
 import { useColors } from "./hooks";
 
@@ -11,8 +11,8 @@ const FACES = 4;
 
 /**
  * A conversation of several as one face: a personal workspace's group conversation (ADR 0159, amendment
- * of 2026-11-26) and, on the phone, every channel in place of a # (amendment of 2026-11-29). Its agents' own tiles
- * first, then its people's faces, in the box of one face (`groupCells`): two overlapping, the second ringed in what the
+ * of 2026-11-26) and, on the phone, every channel in place of a # (amendment of 2026-11-29). Its agents first, each
+ * body filling its tile as a photo fills a person's (`AgentBodyTile`), then its people's faces, in the box of one face (`groupCells`): two overlapping, the second ringed in what the
  * box stands on (`ring`), three as two over one, four as two by two, more as three and "+N". With no one, an empty tile
  * with the people mark. Still frames: it sits in lists and bars.
  * Each agent at work in it (`working`) wears its own aura, never one sign for the group (ADR 0084 §26).
@@ -78,7 +78,7 @@ export const GroupFace = memo(function GroupFace({
       {shown.map((m, i) => (
         <View key={`${m.type}:${m.id}`} style={place(i)}>
           {m.type === "agent" ? (
-            <AgentFace agentId={m.id} size={cell} live={false} framed aura={working?.includes(m.id) ?? false} />
+            <AgentBodyTile agentId={m.id} size={cell} working={working?.includes(m.id) ?? false} />
           ) : (
             <Face who={m} size={cell} live={false} />
           )}

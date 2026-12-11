@@ -8,7 +8,7 @@ import { LivePause } from "@/agent/live";
 import { agentLayout } from "@/agent/poses";
 import { Glass, haptics, motion, PressScale, SCREEN_X, Text, useReducedMotion, useTheme } from "@/ui";
 import { rippleOf } from "@/ui/ripple";
-import { AgentFace, Face } from "../../shared/Face";
+import { AgentBodyTile, AgentFace, Face } from "../../shared/Face";
 import { agentLook } from "../../shared/logic";
 import { useRowDirectory } from "../row-data";
 import { BAR_ROW, BODY_BELOW_ROW, MEMBER_GAP, membersRow, NAME_PILL, TAP_HOLD_MS, tapFace } from "./who-logic";
@@ -196,7 +196,7 @@ export const MembersRow = memo(function MembersRow({
       {faces.map((member) => (
         <View key={`${member.type}:${member.id}`} style={lifted}>
           {member.type === "agent" ? (
-            <BodyTile agentId={member.id} tile={tile} corner={corner} working={working.has(member.id)} />
+            <AgentBodyTile agentId={member.id} size={tile} radius={corner} working={working.has(member.id)} />
           ) : (
             <Face who={member} size={tile} live={false} radius={corner} />
           )}
@@ -205,42 +205,6 @@ export const MembersRow = memo(function MembersRow({
     </Pressable>
   );
 });
-
-/**
- * An agent in a members' tile: its body is the tile (the engine draws it at the bottom of its box, `agentLayout`, so
- * the box is grown and moved until the body fills the tile, and the tile's corner clips anything above it).
- */
-function BodyTile({
-  agentId,
-  tile,
-  corner,
-  working,
-}: {
-  agentId: string;
-  tile: number;
-  corner: number;
-  working: boolean;
-}) {
-  const dir = useRowDirectory();
-  const look = agentLook(dir.anyAgent(agentId));
-  // A whole box a little past the tile, so the body is drawn on whole points; the tile clips the point or so over.
-  const box = Math.ceil(tile / agentLayout(1, Boolean(look.accessory)).inner);
-  const inner = agentLayout(box, Boolean(look.accessory)).inner;
-  const body = (
-    <View style={{ width: tile, height: tile, borderRadius: corner, overflow: "hidden" }}>
-      <View style={[styles.layer, { left: -(box - tile) / 2, top: -(box - inner) - (inner - tile) / 2 }]}>
-        <AgentFace agentId={agentId} size={box} framed={false} live={false} aura={false} />
-      </View>
-    </View>
-  );
-  return working ? (
-    <AuraFace color={look.color} size={tile}>
-      {body}
-    </AuraFace>
-  ) : (
-    body
-  );
-}
 
 /**
  * The conversation's name under iOS's bar, its line after it in a quieter, smaller type ("# geral · 9 aqui", "Iara ·
