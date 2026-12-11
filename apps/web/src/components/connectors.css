@@ -67,29 +67,32 @@
   gap: var(--space-6);
   padding-bottom: var(--space-4);
 }
-/* A page of the connection's dialog keeps the service's art: its way back sits on it, top left, on the same round
-   glass as the close on the right. */
-.ac-dialog.conn-dialog--page .ac-dialog__head > .ac-dialog__lead {
-  position: absolute;
-  z-index: var(--z-raised);
-  top: 12px;
-  inset-inline-start: 12px;
-  translate: none;
+/* "Quem usa": a check per agent, the face and the name beside it, its level at the row's end on the name's line; a line
+   between rows, none over the first. */
+.conn-who__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  border-top: 1px solid var(--line);
 }
-.ac-dialog.conn-dialog--page .ac-dialog__head > .ac-dialog__lead > .ac-btn {
-  margin-inline-start: 0;
-  border-radius: 999px;
-  color: #fff;
-  background: rgb(0 0 0 / 0.32);
-  backdrop-filter: blur(6px);
-}
-.ac-dialog.conn-dialog--page .ac-dialog__head > .ac-dialog__lead > .ac-btn:hover {
-  color: #fff;
-  background: rgb(0 0 0 / 0.48);
-}
-/* "Quem usa": a check per agent, the face and the name beside it; the first row starts with no line over it. */
-.conn-who > .scope-row:first-child {
+.conn-who > .conn-who__row:first-child {
   border-top: 0;
+}
+.conn-who__row > .scope-row {
+  flex: 1;
+  min-width: 0;
+  border-top: 0;
+}
+.conn-who > .conn-who__row > .conn-who__tail {
+  margin-top: var(--row-py);
+}
+/* The level: its words and the mark that opens its menu, a small ghost button that reaches out by its padding, so its
+   chevron ends on the row's edge as a row's chevron does. */
+.conn-level {
+  gap: var(--space-1);
+  margin-inline-end: calc(-1 * var(--space-3));
+  font-weight: 400;
+  color: var(--ink2);
 }
 /* "Agentes específicos": the agents picked under it, then the way to pick them. */
 .conn-who__chosen {
@@ -99,12 +102,23 @@
   gap: var(--space-3);
 }
 .conn-who__list {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.conn-who__list > .conn-who__row {
+  border-top: 0;
+}
+.conn-who__agent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
 }
 /* "O que podem fazer": the tools by the level they work at, each group's head with its count, the names in two columns. */
 .conn-tools__group {
@@ -125,11 +139,13 @@
   color: var(--muted);
   font-weight: 400;
 }
+/* Each cell is a button with its plate's padding: the grid reaches out by it, so the names start under the group's head
+   and the second column's chevrons end on the dialog's edge. */
 .conn-tools__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 var(--space-2);
-  margin: 0;
+  margin: 0 calc(-1 * var(--space-2));
   padding: 0;
   list-style: none;
 }

@@ -14761,6 +14761,10 @@ html:not([data-pointer]) .store-back:focus-visible {
 .store-dialog .ac-dialog__head {
   padding-top: 0;
 }
+/* The name's line is 30px: the head's actions end it (`--title-line`, the kit's dialog under a cover). */
+.store-dialog {
+  --title-line: 30px;
+}
 .store-dialog .cflow__title {
   flex-direction: column;
   align-items: flex-start;

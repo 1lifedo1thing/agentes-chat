@@ -17642,6 +17642,8 @@ export const en = {
       picked_one: "{{count}} agent picked",
       picked_other: "{{count}} agents picked",
       done: "Done",
+      /** The menu at the end of an agent's row: the level it has (`access.level.*`). */
+      levelOf: "{{name}}'s access",
     },
     adjust: "Adjust",
     opening: "Opening {{name}}'s page…",

@@ -17431,6 +17431,8 @@ export const ptBR = {
       picked_one: "{{count}} agente escolhido",
       picked_other: "{{count}} agentes escolhidos",
       done: "Pronto",
+      /** The menu at the end of an agent's row: the level it has (`access.level.*`). */
+      levelOf: "Acesso de {{name}}",
     },
     adjust: "Ajustar",
     opening: "Abrindo a página do {{name}}…",

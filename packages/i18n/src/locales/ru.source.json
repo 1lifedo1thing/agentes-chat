@@ -40919,6 +40919,9 @@
   "connectorUse.who.done": {
     "value": "Done"
   },
+  "connectorUse.who.levelOf": {
+    "value": "{{name}}'s access"
+  },
   "connectorUse.adjust": {
     "value": "Adjust"
   },

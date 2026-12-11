@@ -17810,7 +17810,8 @@
       "picked_few": "Wybrano {{count}} agentów",
       "picked_many": "Wybrano {{count}} agentów",
       "picked_other": "Wybrano {{count}} agenta",
-      "done": "Gotowe"
+      "done": "Gotowe",
+      "levelOf": "Dostęp: {{name}}"
     },
     "adjust": "Dostosuj",
     "opening": "Otwieranie strony {{name}}…",

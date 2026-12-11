@@ -198,9 +198,9 @@ export const whoChoice = (title: string) =>
   within(whoGroup())
     .getAllByRole("radio")
     .find((r) => r.querySelector(".ac-optrow__title")?.textContent === title) as HTMLElement;
-/** The agents listed under "Agentes específicos": name and line. */
+/** The agents listed under "Agentes específicos": name and line (the level at the row's end apart). */
 export const whoChosen = () =>
-  [...document.querySelectorAll(".conn-dialog .conn-who__agent")].map((li) => li.textContent);
+  [...document.querySelectorAll(".conn-dialog .conn-who__agent")].map((row) => row.textContent);
 /** "Escolher agentes", over the connection's dialog, when it is open. */
 export const pickDialog = () => document.querySelector<HTMLElement>(".conn-pick");
 /** Opens "Escolher agentes": its button under "Agentes específicos", or that choice when every agent has it. */
@@ -211,6 +211,23 @@ export async function openPick() {
   await settle(4);
   return pickDialog() as HTMLElement;
 }
+/** Picks an agent's level ("Ler", "Ler e escrever") in the menu at the end of its row: it saves at once. */
+export async function setLevel(agent: string, level: string, where: HTMLElement) {
+  const button = within(where).getByRole("button", { name: new RegExp(`^Acesso de ${agent}: `) });
+  button.focus();
+  await act(async () => {
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+  });
+  await settle(2);
+  await act(async () =>
+    fireEvent.click(within(screen().getByRole("menu")).getByRole("menuitemradio", { name: level })),
+  );
+  await settle(6);
+}
+/** An agent's level at the end of its row, in words. */
+export const levelShown = (agent: string, where: HTMLElement) =>
+  within(where).queryByRole("button", { name: new RegExp(`^Acesso de ${agent}: `) })?.textContent ?? null;
 /** "Pronto" in "Escolher agentes". */
 export async function pickDone() {
   await act(async () => fireEvent.click(within(pickDialog() as HTMLElement).getByRole("button", { name: "Pronto" })));

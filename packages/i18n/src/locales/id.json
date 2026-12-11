@@ -16083,7 +16083,8 @@
       "none": "Belum ada agen yang memakainya.",
       "pick": "Pilih agen",
       "picked_other": "{{count}} agen dipilih",
-      "done": "Selesai"
+      "done": "Selesai",
+      "levelOf": "Akses {{name}}"
     },
     "adjust": "Sesuaikan",
     "opening": "Membuka halaman {{name}}…",

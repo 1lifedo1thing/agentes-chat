@@ -33,13 +33,16 @@ import {
 } from "@agenteschat/client/lib/connected";
 import {
   checkedLevel,
+  levelChoices,
   levelOfUse,
   MCP_MARK,
   namesAndMore,
   type ToolUse,
   toolGroups,
   toolUseOf,
+  topLevel,
   usesOf,
+  whoMode,
 } from "@agenteschat/client/lib/connector-use";
 import { humanize, instructionsSave, instructionsView } from "@agenteschat/client/lib/custom-tools";
 import { errorText } from "@agenteschat/client/lib/errors";
@@ -81,7 +84,7 @@ import {
 } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { FoldedBody } from "@/chat/FoldedBody";
@@ -373,18 +376,18 @@ function RefreshTools({ server }: { server: CustomServer }) {
   );
 }
 
-type WhoMode = "all" | "some";
-
 /** Past this many agents the pick list gets a search field, as the agent picker's does. */
 const PICK_SEARCH_FROM = 7;
 
 /**
- * "Quem usa": every agent (what connecting gave) or the ones picked. "Todos os agentes" gives it to each at once;
- * "Agentes específicos" opens a list with a check per agent (a search once it is long), each check saved at once,
- * and lists the ones picked under it. Which is chosen comes from who has it now. A check gives the connection's whole
- * level; an agent that has only part of it (reading, a few tools) keeps that while checked, and says so.
- * A personal connection goes on for the agents its person may change, a team one for the agents the person manages
- * (ADR 0085 addendum of 2026-11-17): the server refuses the rest.
+ * "Quem usa": every agent with the whole connection (what connecting gave) or the ones picked. "Todos os agentes" gives
+ * each the connection's top level at once; "Agentes específicos" opens a list with a check per agent (a search once it is
+ * long), each check saved at once, and lists the ones picked under it. Which is chosen comes from who has what now: an
+ * agent without it, or with only part of it, makes it "Agentes específicos" (`whoMode`). Where the connection has more
+ * than one level, an agent that has it says its level at the end of its row, and the level opens a menu ("Ler", "Ler e
+ * escrever"; "Personalizado" only as what it is now, picked tool by tool on its own page). A personal connection goes
+ * on for the agents its person may change, a team one for the agents the person manages (ADR 0085 addendum of
+ * 2026-11-17): the server refuses the rest.
  */
 function WhoPage({ item }: { item: ConnectedItem }) {
   const { t, i18n } = useTranslation();
@@ -399,7 +402,7 @@ function WhoPage({ item }: { item: ConnectedItem }) {
   );
   const access = useAgentsAccess(list);
   const resourceId = `connector:${item.id}`;
-  // What was picked while it saves, so the check moves at once.
+  // What was picked while it saves, so the check or the level moves at once.
   const [picked, setPicked] = useState<Record<string, LevelState>>({});
   const [busy, setBusy] = useState(false);
   // "Agentes específicos" chosen while every agent still has it: the list opens, and nothing changes until a check does.
@@ -408,17 +411,16 @@ function WhoPage({ item }: { item: ConnectedItem }) {
   const level = (agentId: string) => picked[agentId] ?? levelIn(access.byAgent.get(agentId), resourceId);
   const tree = list.map((a) => access.byAgent.get(a.id)).find((x) => x !== undefined);
   const levels = (tree && resourcesOf(tree).find((r) => r.id === resourceId)?.levels) ?? ["none", "read", "write"];
+  const choices = levelChoices(levels);
   const loaded = agents.isSuccess && !access.loading;
-  const set = async (ids: string[], on: boolean) => {
-    const changes = ids
-      .map((id) => ({ id, from: level(id), to: on ? checkedLevel(levels, level(id)) : ("none" as LevelState) }))
-      .filter((c) => c.to !== c.from && c.to !== "custom");
+  const save = async (wanted: { id: string; to: Level }[]) => {
+    const changes = wanted.filter((c) => c.to !== level(c.id));
     if (changes.length === 0) return;
     setPicked((p) => ({ ...p, ...Object.fromEntries(changes.map((c) => [c.id, c.to])) }));
     setBusy(true);
     try {
       for (const c of changes) {
-        const saved = await saveLevels(api, org.id, c.id, { [resourceId]: c.to as Level });
+        const saved = await saveLevels(api, org.id, c.id, { [resourceId]: c.to });
         qc.setQueryData(keys.agentAccess(org.id, c.id), saved);
       }
     } catch (e) {
@@ -429,6 +431,11 @@ function WhoPage({ item }: { item: ConnectedItem }) {
       void qc.invalidateQueries({ queryKey: keys.access(org.id) });
       void qc.invalidateQueries({ predicate: (q) => q.queryKey[0] === "org" && q.queryKey[4] === "scopes" });
     }
+  };
+  // A check on gives the connection's top level (an agent already on part of it keeps that); off takes it away.
+  const check = (id: string, on: boolean) => {
+    const to = on ? checkedLevel(levels, level(id)) : "none";
+    if (to !== "custom") void save([{ id, to }]);
   };
   if (!loaded)
     return (
@@ -442,9 +449,21 @@ function WhoPage({ item }: { item: ConnectedItem }) {
         <p className="muted">{t("connectors.usedByNone")}</p>
       </DialogBody>
     );
+  // The level at the end of an agent's row, where there is one to pick.
+  const tail = (a: Agent) =>
+    choices.length > 0 && level(a.id) !== "none" ? (
+      <LevelMenu
+        name={a.name}
+        value={level(a.id)}
+        choices={choices}
+        busy={busy}
+        onChange={(to) => void save([{ id: a.id, to }])}
+      />
+    ) : null;
+  // Under its name, its role; with no level to pick, the part it has, when it has only part.
   const line = (a: Agent) => {
     const l = level(a.id);
-    return l === "read" || l === "custom" ? t(`connectorUse.partly.${l}`) : a.role || null;
+    return choices.length === 0 && (l === "read" || l === "custom") ? t(`connectorUse.partly.${l}`) : a.role || null;
   };
   // One agent to change: its check alone, with nothing to choose between.
   if (list.length === 1)
@@ -459,7 +478,8 @@ function WhoPage({ item }: { item: ConnectedItem }) {
                 line={line(a)}
                 checked={level(a.id) !== "none"}
                 busy={busy}
-                onChange={(on) => void set([a.id], on)}
+                onChange={(on) => check(a.id, on)}
+                tail={tail(a)}
               />
             ))}
           </div>
@@ -467,26 +487,29 @@ function WhoPage({ item }: { item: ConnectedItem }) {
       </Locked>
     );
   const chosen = list.filter((a) => level(a.id) !== "none");
-  const mode: WhoMode = chosen.length === list.length && !choosing ? "all" : "some";
-  // Who has it, in the words of the connection's own row; before anyone is picked, what the choice does.
+  const mode = choosing
+    ? "some"
+    : whoMode(
+        list.map((a) => level(a.id)),
+        levels,
+      );
+  // How many are picked, as the pick list's foot says (they are listed right under it); before anyone is, what the
+  // choice does. Never "every agent": all of them listed, each at its own level, is still this choice.
   const someText =
     mode === "some" && chosen.length > 0
-      ? whoUsesText(t, i18n.language, chosen, list.length)
+      ? t("connectorUse.who.picked", { count: chosen.length })
       : t("connectorUse.who.someText");
   return (
     <Locked when={busy}>
       <DialogBody className="conn-page">
-        <OptionList<WhoMode>
+        <OptionList<"all" | "some">
           aria-label={t("connectors.who")}
           attached
           value={mode}
           onValueChange={(next) => {
             if (next === "all") {
               setChoosing(false);
-              void set(
-                list.map((a) => a.id),
-                true,
-              );
+              void save(list.map((a) => ({ id: a.id, to: topLevel(levels) })));
               return;
             }
             setChoosing(true);
@@ -519,13 +542,15 @@ function WhoPage({ item }: { item: ConnectedItem }) {
                   ) : (
                     <ul className="conn-who__list" aria-label={t("connectorUse.who.picked", { count: chosen.length })}>
                       {chosen.map((a) => (
-                        // A face beside a name and its line: the name's capitals start at the face's top.
-                        <li key={a.id} className="ac-faceline conn-who__agent">
-                          <AgentAvatar agentId={a.id} name={a.name} />
-                          <span className="scope-row__text">
-                            <span className="ac-captop">{a.name}</span>
-                            {line(a) && <span className="small muted">{line(a)}</span>}
+                        <li key={a.id} className="conn-who__row">
+                          <span className="conn-who__agent">
+                            <AgentAvatar agentId={a.id} name={a.name} size="sm" />
+                            <span className="scope-row__text">
+                              <span>{a.name}</span>
+                              {line(a) && <span className="small muted">{line(a)}</span>}
+                            </span>
                           </span>
+                          {tail(a)}
                         </li>
                       ))}
                     </ul>
@@ -545,11 +570,12 @@ function WhoPage({ item }: { item: ConnectedItem }) {
         agents={list}
         checked={(id) => level(id) !== "none"}
         line={line}
+        tail={tail}
         busy={busy}
-        onToggle={(id, on) => void set([id], on)}
+        onToggle={check}
         onClose={() => {
           setPickOpen(false);
-          // Nobody taken off: every agent still has it, so it is "Todos os agentes" again.
+          // Nobody changed: every agent still has all of it, so it is "Todos os agentes" again.
           setChoosing(false);
         }}
       />
@@ -557,29 +583,86 @@ function WhoPage({ item }: { item: ConnectedItem }) {
   );
 }
 
-/** One agent's check on "Quem usa": its face, its name and its line (a partial level, or its role). */
+/**
+ * An agent's level at the end of its row: the level in words and a menu of the ones to pick. "Personalizado" (tools
+ * picked one by one on the agent's page) is only shown as what it is now: picking a level replaces it.
+ */
+function LevelMenu({
+  name,
+  value,
+  choices,
+  busy,
+  onChange,
+}: {
+  name: string;
+  value: LevelState;
+  choices: Level[];
+  busy: boolean;
+  onChange: (level: Level) => void;
+}) {
+  const { t } = useTranslation();
+  const options = [
+    ...choices.map((l) => ({ value: l as LevelState, label: t(`access.level.${l}`) })),
+    ...(value === "custom" ? [{ value: "custom" as LevelState, label: t("access.level.custom") }] : []),
+  ];
+  const named = t("connectorUse.who.levelOf", { name });
+  return (
+    <span className="ac-captail conn-who__tail">
+      <Menu
+        label={named}
+        align="end"
+        trigger={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="conn-level"
+            disabled={busy}
+            aria-label={`${named}: ${t(`access.level.${value}`)}`}
+          >
+            {t(`access.level.${value}`)}
+            <Icon name="chevronDown" size={14} className="conn-level__more" />
+          </Button>
+        }
+      >
+        <MenuRadioGroup
+          label={name}
+          value={value}
+          onValueChange={(l) => l !== "custom" && onChange(l as Level)}
+          options={options}
+        />
+      </Menu>
+    </span>
+  );
+}
+
+/** One agent's check: its face, its name and its line (its role, or the part it has); its level after them. */
 function AgentCheck({
   agent,
   line,
   checked,
   busy,
   onChange,
+  tail,
 }: {
   agent: Agent;
   line: string | null;
   checked: boolean;
   busy: boolean;
   onChange: (on: boolean) => void;
+  tail?: ReactNode;
 }) {
   return (
-    <label htmlFor={`conn-who-${agent.id}`} className="scope-row">
-      <Checkbox id={`conn-who-${agent.id}`} checked={checked} disabled={busy} onCheckedChange={onChange} />
-      <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
-      <span className="scope-row__text">
-        <span>{agent.name}</span>
-        {line && <span className="small muted">{line}</span>}
-      </span>
-    </label>
+    <div className="conn-who__row">
+      <label htmlFor={`conn-who-${agent.id}`} className="scope-row">
+        <Checkbox id={`conn-who-${agent.id}`} checked={checked} disabled={busy} onCheckedChange={onChange} />
+        <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
+        <span className="scope-row__text">
+          <span>{agent.name}</span>
+          {line && <span className="small muted">{line}</span>}
+        </span>
+      </label>
+      {tail}
+    </div>
   );
 }
 
@@ -593,6 +676,7 @@ function AgentsPickDialog({
   agents,
   checked,
   line,
+  tail,
   busy,
   onToggle,
   onClose,
@@ -602,6 +686,8 @@ function AgentsPickDialog({
   agents: Agent[];
   checked: (agentId: string) => boolean;
   line: (agent: Agent) => string | null;
+  /** After a checked agent's name: its level, to pick. */
+  tail: (agent: Agent) => ReactNode;
   busy: boolean;
   onToggle: (agentId: string, on: boolean) => void;
   onClose: () => void;
@@ -643,6 +729,7 @@ function AgentsPickDialog({
               checked={checked(a.id)}
               busy={busy}
               onChange={(on) => onToggle(a.id, on)}
+              tail={tail(a)}
             />
           ))}
         </div>

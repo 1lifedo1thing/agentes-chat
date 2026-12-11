@@ -17143,7 +17143,8 @@
       "picked_one": "{{count}} agente elegido",
       "picked_many": "{{count}} agentes elegidos",
       "picked_other": "{{count}} agentes elegidos",
-      "done": "Listo"
+      "done": "Listo",
+      "levelOf": "Acceso de {{name}}"
     },
     "adjust": "Ajustar",
     "opening": "Abriendo la página de {{name}}…",

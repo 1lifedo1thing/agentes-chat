@@ -17222,7 +17222,8 @@
       "picked_one": "{{count}} agent choisi",
       "picked_many": "{{count}} agents choisis",
       "picked_other": "{{count}} agents choisis",
-      "done": "Terminé"
+      "done": "Terminé",
+      "levelOf": "Accès de {{name}}"
     },
     "adjust": "Ajuster",
     "opening": "Ouverture de la page de {{name}}…",

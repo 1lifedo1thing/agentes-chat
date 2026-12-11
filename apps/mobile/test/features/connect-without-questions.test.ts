@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import type { ConnectorDef } from "@agenteschat/client";
-import type { LevelState } from "@agenteschat/client/lib/access-levels";
+import type { Level, LevelState } from "@agenteschat/client/lib/access-levels";
 import type { ConnectedItem } from "@agenteschat/client/lib/connected";
+import { levelChoices, topLevel } from "@agenteschat/client/lib/connector-use";
 import {
   agentsMatching,
   agentUseLine,
@@ -13,10 +14,11 @@ import {
   connectsViaComposio,
   connectWay,
   levelChanges,
+  levelChangesTo,
   losesText,
   pickedText,
   searchesAgents,
-  whoChoice,
+  whoShown,
   whoUsesValue,
 } from "../../src/features/connectors/logic";
 import { translator } from "./fixtures";
@@ -203,33 +205,68 @@ describe("Who uses it: every agent, or only the ones picked", () => {
   const levels = (map: Record<string, LevelState>) => (id: string) => map[id] ?? "none";
   const WHOLE = ["none", "read", "write"] as const;
 
-  test("All agents is checked while every agent has it, at any level; else Specific agents", () => {
-    expect(whoChoice(["write", "write", "write"])).toBe("all");
-    // Only reading, or tool by tool, still uses it.
-    expect(whoChoice(["write", "read", "custom"])).toBe("all");
-    expect(whoChoice(["write", "none", "write"])).toBe("some");
-    expect(whoChoice(["none", "none"])).toBe("some");
-    expect(whoChoice([])).toBe("some");
+  const team = ["ana", "bia", "caio"].map((id) => ({ id }));
+  const ids = (agents: readonly { id: string }[]) => agents.map((a) => a.id);
+
+  test("All agents is checked only while every agent has the whole connection", () => {
+    const shown = (map: Record<string, LevelState>, of: readonly Level[] = WHOLE) => whoShown(team, levels(map), of);
+    expect(shown({ ana: "write", bia: "write", caio: "write" }).mode).toBe("all");
+    // A connection that only reads: reading is all of it.
+    expect(shown({ ana: "read", bia: "read", caio: "read" }, ["none", "read"]).mode).toBe("all");
+    expect(shown({ ana: "write", caio: "write" }).mode).toBe("some");
+    expect(shown({}).mode).toBe("some");
+    expect(whoShown([], levels({}), WHOLE).mode).toBe("some");
   });
 
-  test("All agents gives it to every agent without it, the connection's top level; a partial one keeps its part", () => {
+  test("Specific agents lists every agent that has it, also when each has it but one only reads or has a few tools", () => {
+    const reads = whoShown(team, levels({ ana: "write", bia: "read", caio: "write" }), WHOLE);
+    expect(reads.mode).toBe("some");
+    expect(ids(reads.using)).toEqual(["ana", "bia", "caio"]);
+    const custom = whoShown(team, levels({ ana: "write", bia: "write", caio: "custom" }), WHOLE);
+    expect(custom.mode).toBe("some");
+    expect(ids(custom.using)).toEqual(["ana", "bia", "caio"]);
+    // Without it, an agent isn't listed.
+    expect(ids(whoShown(team, levels({ bia: "read" }), WHOLE).using)).toEqual(["bia"]);
+  });
+
+  test("All agents puts every agent at the connection's top level, one that reads or has a few tools too", () => {
     const now = levels({ ana: "write", bia: "read", caio: "custom" });
-    expect(levelChanges(["ana", "bia", "caio", "dora", "eli"], true, now, WHOLE)).toEqual([
+    expect(levelChangesTo(["ana", "bia", "caio", "dora"], now, topLevel(WHOLE))).toEqual([
+      { id: "bia", from: "read", to: "write" },
+      { id: "caio", from: "custom", to: "write" },
       { id: "dora", from: "none", to: "write" },
-      { id: "eli", from: "none", to: "write" },
     ]);
     // A connection that only reads gives reading.
-    expect(levelChanges(["dora"], true, now, ["none", "read"])).toEqual([{ id: "dora", from: "none", to: "read" }]);
-    // Every agent already on it: nothing to save.
-    expect(levelChanges(["ana", "bia", "caio"], true, now, WHOLE)).toEqual([]);
+    expect(levelChangesTo(["dora"], now, topLevel(["none", "read"]))).toEqual([
+      { id: "dora", from: "none", to: "read" },
+    ]);
+    // Every agent already at it: nothing to save, and the choice it makes is All agents.
+    const whole = levels({ ana: "write", bia: "write" });
+    expect(levelChangesTo(["ana", "bia"], whole, topLevel(WHOLE))).toEqual([]);
+    expect(whoShown([{ id: "ana" }, { id: "bia" }], whole, WHOLE).mode).toBe("all");
   });
 
-  test("a tap on the pick screen turns one agent on or off, its part of it going too", () => {
+  test("an agent's own level, picked in its row: reading or reading and writing, a few tools replaced", () => {
+    const now = levels({ ana: "write", bia: "read", caio: "custom" });
+    expect(levelChoices(WHOLE)).toEqual(["read", "write"]);
+    expect(levelChangesTo(["ana"], now, "read")).toEqual([{ id: "ana", from: "write", to: "read" }]);
+    expect(levelChangesTo(["bia"], now, "write")).toEqual([{ id: "bia", from: "read", to: "write" }]);
+    expect(levelChangesTo(["caio"], now, "read")).toEqual([{ id: "caio", from: "custom", to: "read" }]);
+    // The level it has: nothing to save.
+    expect(levelChangesTo(["bia"], now, "read")).toEqual([]);
+    // A connection that only reads has nothing to pick: the row alone.
+    expect(levelChoices(["none", "read"])).toEqual([]);
+  });
+
+  test("a check on the pick screen turns one agent on or off, its part of it going too", () => {
     const now = levels({ ana: "write", caio: "custom" });
     expect(levelChanges(["bia"], true, now, WHOLE)).toEqual([{ id: "bia", from: "none", to: "write" }]);
     expect(levelChanges(["ana"], false, now, WHOLE)).toEqual([{ id: "ana", from: "write", to: "none" }]);
     expect(levelChanges(["caio"], false, now, WHOLE)).toEqual([{ id: "caio", from: "custom", to: "none" }]);
     expect(levelChanges(["bia"], false, now, WHOLE)).toEqual([]);
+    // A connection that only reads gives reading; one already on it, at any level, has nothing to save.
+    expect(levelChanges(["bia"], true, now, ["none", "read"])).toEqual([{ id: "bia", from: "none", to: "read" }]);
+    expect(levelChanges(["ana", "caio"], true, now, WHOLE)).toEqual([]);
   });
 
   test("Specific agents' line: the picked by name while a sentence says them all, else how many", async () => {
@@ -245,7 +282,7 @@ describe("Who uses it: every agent, or only the ones picked", () => {
     expect(pickedText(en, ["A", "B", "C", "D", "E", "F"])).toBe("6 agents picked");
   });
 
-  test("under an agent: the part it has when only part, else its role", async () => {
+  test("under an agent's check: the part it has when only part, else its role", async () => {
     const t = await translator("pt-BR");
     expect(agentUseLine(t, "read", "Suporte")).toBe("Só consulta");
     expect(agentUseLine(t, "custom", "Suporte")).toBe("Algumas ferramentas");

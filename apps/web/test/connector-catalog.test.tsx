@@ -17,6 +17,7 @@ import {
   connectedNames,
   connectionLine,
   connectorDialog,
+  levelShown,
   openConnection,
   openMenu,
   openPick,
@@ -29,6 +30,7 @@ import {
   rowMenu,
   searchStore,
   service,
+  setLevel,
   setUse,
   shownToolGroups,
   toastAction,
@@ -826,6 +828,16 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
       ["Agentes específicos", "true"],
     ]);
     expect(whoChosen()).toEqual(["AdaDev"]);
+    // Its level at the end of its row: picked there, saved at once.
+    expect(levelShown("Ada", conn())).toBe("Ler e escrever");
+    await setLevel("Ada", "Ler", conn());
+    expect(
+      putOf(state, ADA_ID)
+        ?.scopes.filter((s) => s.connectionId === "conn-gh")
+        .map((s) => s.scope),
+    ).toEqual(["github:repo.read"]);
+    expect(putOf(state, ADA_ID)?.connectors["conn-gh"]).toBeUndefined();
+    expect(levelShown("Ada", conn())).toBe("Ler");
     // Back on its rows, the row says it.
     await backToRows();
     expect(within(conn()).getByRole("button", { name: /^Quem usa/ }).textContent).toContain("Ada");
@@ -867,7 +879,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     ]);
   });
 
-  test("an agent with only part of a connection keeps it while checked, and says so", async () => {
+  test("an agent with only part of it: every agent listed with its level; 'Todos os agentes' gives each all of it", async () => {
     const state = seedState();
     const api = createFakeApi(state);
     everyAgent(api, "conn-gh");
@@ -883,21 +895,33 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     await settle(8);
     await openConnection("GitHub");
     await openRow("Quem usa");
-    // Some of it is still having it: every agent.
-    expect(whoChoice("Todos os agentes").getAttribute("aria-checked")).toBe("true");
-    await openPick();
+    // Not all of it for everyone: the ones picked, each with its level.
+    expect(whoChoices()).toEqual([
+      ["Todos os agentes", "false"],
+      ["Agentes específicos", "true"],
+    ]);
+    expect(whoChosen()).toEqual(["AdaDev", "AtlasOps"]);
+    // Both listed is still this choice: its line counts the picked, never "every agent".
+    expect(whoChoice("Agentes específicos").textContent).toContain("2 agentes escolhidos");
+    expect([levelShown("Ada", conn()), levelShown("Atlas", conn())]).toEqual(["Ler e escrever", "Ler"]);
+    // In the list too, after each checked agent.
+    const list = await openPick();
     expect([checked(ADA_ID), checked(ATLAS_ID)]).toEqual(["true", "true"]);
-    expect(whoCheck(ATLAS_ID).closest("label")?.textContent).toBe("AtlasSó consulta");
-    await click(whoCheck(ADA_ID));
+    expect(levelShown("Atlas", list)).toBe("Ler");
+    // Off and on again: Atlas keeps nothing of before, it gets the whole connection.
+    await click(whoCheck(ATLAS_ID));
     await settle(8);
+    expect(levelShown("Atlas", list)).toBeNull();
     await pickDone();
-    expect(whoChosen()).toEqual(["AtlasSó consulta"]);
-    // "Todos os agentes" leaves Atlas as it is: only who had none gets it.
+    expect(whoChosen()).toEqual(["AdaDev"]);
+    // "Todos os agentes": all of it for each.
     await click(whoChoice("Todos os agentes"));
     await settle(8);
-    expect(state.calls.filter((c) => c.method === "access.set").map((c) => c.args[1])).toEqual([ADA_ID, ADA_ID]);
-    await openPick();
-    expect(whoCheck(ATLAS_ID).closest("label")?.textContent).toBe("AtlasSó consulta");
+    expect(putOf(state, ATLAS_ID)?.connectors["conn-gh"]).toBe(true);
+    expect(whoChoices()).toEqual([
+      ["Todos os agentes", "true"],
+      ["Agentes específicos", "false"],
+    ]);
   });
 
   test("a new connection: every agent's, read fresh after connecting, so nothing is saved for it", async () => {

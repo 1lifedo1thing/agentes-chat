@@ -16573,7 +16573,8 @@
       "pick": "Ajan seç",
       "picked_one": "{{count}} ajan seçildi",
       "picked_other": "{{count}} ajan seçildi",
-      "done": "Tamam"
+      "done": "Tamam",
+      "levelOf": "{{name}} erişimi"
     },
     "adjust": "Ayarla",
     "opening": "{{name}} sayfası açılıyor…",

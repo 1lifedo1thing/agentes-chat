@@ -54,6 +54,27 @@ export function checkedLevel(levels: readonly Level[], current: LevelState): Lev
   return levels.includes("write") ? "write" : (levels[levels.length - 1] ?? "write");
 }
 
+/** The level "Todos os agentes" gives each agent: the connection's top one. */
+export const topLevel = (levels: readonly Level[]): Level => checkedLevel(levels, "none") as Level;
+
+/**
+ * "Quem usa"'s choice, read from every agent's level now: `all` while each has the connection's whole level, else
+ * `some`. An agent without it, or with only part of it (reading, tool by tool), is a pick of its own, listed with it.
+ */
+export function whoMode(now: readonly LevelState[], levels: readonly Level[]): "all" | "some" {
+  const top = topLevel(levels);
+  return now.length > 0 && now.every((l) => l === top) ? "all" : "some";
+}
+
+/**
+ * What a person picks between for an agent that has the connection ("Ler", "Ler e escrever"), lowest first: nothing
+ * when the connection has one level only (it only reads).
+ */
+export function levelChoices(levels: readonly Level[]): Level[] {
+  const on = levels.filter((l) => l !== "none");
+  return on.length > 1 ? on : [];
+}
+
 /** How many agents' names a sentence says before "and N more". */
 export const NAMES_SAID = 4;
 

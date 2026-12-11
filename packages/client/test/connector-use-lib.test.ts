@@ -3,6 +3,7 @@ import type { ConnectorDef, ToolDecision } from "../src/api/types";
 import {
   checkedLevel,
   connectChoices,
+  levelChoices,
   levelOfUse,
   NAMES_SAID,
   namesAndMore,
@@ -10,7 +11,9 @@ import {
   TOOL_USES,
   toolGroups,
   toolUseOf,
+  topLevel,
   usesOf,
+  whoMode,
 } from "../src/lib/connector-use";
 
 const def = (over: Partial<ConnectorDef>): ConnectorDef => ({
@@ -143,5 +146,24 @@ describe("what Advanced settings has to offer before connecting", () => {
     const sentry = def({ id: "sentry", kind: "catalog", auth: ["oauth", "api_key"], oauthConfigured: false });
     expect(connectChoices(sentry, false, false)).toBe(false);
     expect(connectChoices(sentry, true, true)).toBe(true);
+  });
+});
+
+describe("who uses it: every agent at the top level, or the ones picked", () => {
+  test("the top level is what every agent gets", () => {
+    expect(topLevel(["none", "read", "write"])).toBe("write");
+    expect(topLevel(["none", "read"])).toBe("read");
+  });
+  test("all only while each agent has the whole connection", () => {
+    expect(whoMode(["write", "write"], ["none", "read", "write"])).toBe("all");
+    expect(whoMode(["write", "read"], ["none", "read", "write"])).toBe("some");
+    expect(whoMode(["write", "custom"], ["none", "read", "write"])).toBe("some");
+    expect(whoMode(["write", "none"], ["none", "read", "write"])).toBe("some");
+    expect(whoMode(["read", "read"], ["none", "read"])).toBe("all");
+    expect(whoMode([], ["none", "read", "write"])).toBe("some");
+  });
+  test("a level to pick only where there are two", () => {
+    expect(levelChoices(["none", "read", "write"])).toEqual(["read", "write"]);
+    expect(levelChoices(["none", "read"])).toEqual([]);
   });
 });

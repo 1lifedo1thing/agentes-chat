@@ -17243,7 +17243,8 @@
       "picked_one": "{{count}} agente scelto",
       "picked_many": "{{count}} agenti scelti",
       "picked_other": "{{count}} agenti scelti",
-      "done": "Fatto"
+      "done": "Fatto",
+      "levelOf": "Accesso di {{name}}"
     },
     "adjust": "Regola",
     "opening": "Apertura della pagina di {{name}}…",

@@ -10,7 +10,7 @@ import {
   personalAllowed,
   SERVER_ICON,
 } from "@agenteschat/client/lib/connected";
-import { checkedLevel, namesAndMore } from "@agenteschat/client/lib/connector-use";
+import { checkedLevel, namesAndMore, whoMode } from "@agenteschat/client/lib/connector-use";
 import { heldWhole, joinNames } from "@agenteschat/client/lib/format";
 import { mixHex } from "@agenteschat/ui/agent/engine";
 import { matchesWords } from "@agenteschat/ui/search";
@@ -282,12 +282,21 @@ export function losesText(t: TFunction, names: readonly string[]): string {
     : t("connectorUse.loses", { names: joinNames(said.names, t), count: said.names.length });
 }
 
-/** "Who uses it" with two agents or more: every one of them uses the connection, or only the ones picked. */
-export type WhoChoice = "all" | "some";
-
-/** The choice "Who uses it" checks, read off the agents' levels: all while every one of them has it at any level. */
-export function whoChoice(levels: readonly LevelState[]): WhoChoice {
-  return levels.length > 0 && levels.every((l) => l !== "none") ? "all" : "some";
+/**
+ * What "Who uses it" shows with two agents or more, read off their levels (ADR 0016 addendum of 2026-12-10): the
+ * choice checked (`whoMode`: "All agents" while each has the connection's top level, else "Specific agents") and the
+ * agents listed under "Specific agents", every one that has it at any level, each with its own level.
+ */
+export function whoShown<A extends { id: string }>(
+  agents: readonly A[],
+  levelOf: (id: string) => LevelState,
+  levels: readonly Level[],
+) {
+  const mode = whoMode(
+    agents.map((a) => levelOf(a.id)),
+    levels,
+  );
+  return { mode, using: agents.filter((a) => levelOf(a.id) !== "none") };
 }
 
 /**
@@ -300,7 +309,10 @@ export function pickedText(t: TFunction, names: readonly string[]): string {
   return said.more > 0 ? t("connectorUse.who.picked", { count: names.length }) : joinNames(said.names, t);
 }
 
-/** The line under an agent on "Who uses it": the part of the connection it has when it has only part, else its role. */
+/**
+ * The line under an agent where its level isn't shown (its check on "Pick agents", or alone with nothing to pick): the
+ * part of the connection it has when it has only part, else its role.
+ */
 export function agentUseLine(t: TFunction, level: LevelState, role: string | null | undefined): string | undefined {
   return level === "read" || level === "custom" ? t(`connectorUse.partly.${level}`) : role || undefined;
 }
@@ -321,9 +333,9 @@ export function agentsMatching<A extends { name: string; role?: string | null }>
 }
 
 /**
- * What a tap on "Who uses it" saves for each agent it touches: on, the connection's top level for an agent without it
- * (one that has part of it keeps that part, `checkedLevel`); off, none. Only real changes, and never a level set tool
- * by tool, which only the tools' screen writes.
+ * What a check on "Pick agents" saves for each agent it touches: on, the connection's top level for an agent without
+ * it (one that has part of it keeps that part, `checkedLevel`); off, none. Only real changes, and never a level set
+ * tool by tool, which only the tools' screen writes.
  */
 export function levelChanges(
   ids: readonly string[],
@@ -338,6 +350,19 @@ export function levelChanges(
     if (to !== from && to !== "custom") out.push({ id, from, to });
   }
   return out;
+}
+
+/**
+ * What putting these agents at one level saves: each agent not at it already. "All agents" puts every agent at the
+ * connection's top level (one that only reads, or has it tool by tool, moves to it); an agent's own pick in its row
+ * puts it at the level picked, which replaces a level set tool by tool.
+ */
+export function levelChangesTo(
+  ids: readonly string[],
+  levelOf: (id: string) => LevelState,
+  to: Level,
+): { id: string; from: LevelState; to: Level }[] {
+  return ids.map((id) => ({ id, from: levelOf(id), to })).filter((x) => x.from !== to);
 }
 
 /**
