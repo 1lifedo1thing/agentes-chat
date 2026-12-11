@@ -13474,6 +13474,8 @@ label.ac-setrow__title {
   color: var(--muted);
   font-size: 13px;
   line-height: 20px;
+  /* An address or a key with no space breaks inside the row, never past its edge. */
+  overflow-wrap: anywhere;
 }
 .ac-setrow__value b {
   color: var(--ink);
