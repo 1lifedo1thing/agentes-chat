@@ -13829,6 +13829,24 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 .jev-steps__below {
   margin: 0;
 }
+/* On a phone, inside the card's own cards, a step's number stays on its title's line and what follows (its button,
+   the field and its buttons) takes the step's whole width from its edge, not the title's column. */
+@media (max-width: 640px) {
+  .jev-steps .agp-addacct__step.ac-iconline > .agp-addacct__text {
+    display: contents;
+  }
+  .jev-steps .agp-addacct__step.ac-iconline > .agp-addacct__text > :first-child {
+    flex: 1 1 calc(100% - 32px);
+    min-width: 0;
+  }
+  .jev-steps .agp-addacct__step.ac-iconline > .agp-addacct__text > :not(:first-child) {
+    flex-basis: 100%;
+  }
+  .jev-steps .agp-addacct__step.ac-iconline > :not(i, .agp-addacct__text) {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
 /* The workspace's OpenRouter key on offer for Jev: the key's name and line, then the button that turns Jev on. */
 .jev-ready {
   display: flex;
