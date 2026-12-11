@@ -66,7 +66,7 @@
 /* The list: one grid for every row (tile | name and line | who may use it | last used | chevron), its rows on it as
    subgrids, so the columns line up row after row and who and when are as wide as their widest words: the name takes
    the rest. Narrow, who and when go on one line under the name. */
-.ac-list.vlt-list {
+.vlt-body .vlt-list {
   container-type: inline-size;
   overflow: hidden;
   display: grid;

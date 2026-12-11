@@ -13447,9 +13447,6 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   box-shadow: none;
   border-radius: 0;
 }
-.ac-dialog .ai-panel > .ac-card__foot {
-  padding-block: 12px 0;
-}
 /* Under the key's steps a note's icon sits centred in the numbers' 20px, its words the kit's gap after it. */
 .ai-panel > .agp-addacct__step ~ .ac-setnote > :first-child {
   margin-inline-start: calc((20px - 14px) / 2);
@@ -13736,7 +13733,7 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   padding: var(--row-py) var(--space-4);
 }
 /* The logo as far from the name as an account's in the list above, so both lists' names start on one edge. */
-.key-row.ac-mediarow--row {
+.key-list .key-row {
   column-gap: var(--space-3);
 }
 /* Their actions are small ghost buttons, 32px boxes: the name's line takes their axis, as the kit's MediaRow gives a
@@ -13749,7 +13746,7 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 }
 /* In a wide list the key's facts start under its name, as an account's do in the list above it. */
 @container (min-width: 480px) {
-  .key-row > .ac-mediarow__body {
+  .key-row > .key-row__facts {
     grid-column: 2 / -1;
   }
 }
@@ -13842,17 +13839,17 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 /* On a phone, inside the card's own cards, a step's number stays on its title's line and what follows (its button,
    the field and its buttons) takes the step's whole width from its edge, not the title's column. */
 @media (max-width: 640px) {
-  .jev-steps .agp-addacct__step.ac-iconline > .agp-addacct__text {
+  .jev-steps .agp-addacct__step:has(> i) > .agp-addacct__text {
     display: contents;
   }
-  .jev-steps .agp-addacct__step.ac-iconline > .agp-addacct__text > :first-child {
+  .jev-steps .agp-addacct__step:has(> i) > .agp-addacct__text > :first-child {
     flex: 1 1 calc(100% - 32px);
     min-width: 0;
   }
-  .jev-steps .agp-addacct__step.ac-iconline > .agp-addacct__text > :not(:first-child) {
+  .jev-steps .agp-addacct__step:has(> i) > .agp-addacct__text > :not(:first-child) {
     flex-basis: 100%;
   }
-  .jev-steps .agp-addacct__step.ac-iconline > :not(i, .agp-addacct__text) {
+  .jev-steps .agp-addacct__step:has(> i) > :not(i, .agp-addacct__text) {
     margin-left: 0;
     max-width: 100%;
   }

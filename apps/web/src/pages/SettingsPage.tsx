@@ -812,7 +812,7 @@ function KeysGroup() {
                 <span className="ac-mediarow__head">
                   <b>{c.label}</b>
                 </span>
-                <span className="ac-mediarow__body small muted">
+                <span className="ac-mediarow__body key-row__facts small muted">
                   <span>
                     {c.endpoint
                       ? `${c.endpoint.baseURL} · `
