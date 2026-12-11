@@ -128,10 +128,14 @@ export function SignInScreen({
   const cover = !under;
   const back = stageBack(stage, cover);
 
+  // A stage reached from another one on this screen takes the keyboard as it comes in; the one it opened on takes
+  // it once the launch splash has left (below).
+  const [moved, setMoved] = useState(false);
   /** Another stage in this one's place. */
   const go = (next: SignInStage) => {
     setError(null);
     setWrong(false);
+    setMoved(true);
     setStage(next);
   };
 
@@ -372,9 +376,8 @@ export function SignInScreen({
                     enablesReturnKeyAutomatically
                     onSubmitEditing={submit}
                     accessibilityLabel={t("auth.email")}
-                    // Came from the first screen: the field takes the keyboard as it comes in. Opened on it, once the
-                    // launch splash has left (above).
-                    autoFocus={start === "cover" && !initialEmail}
+                    // Come from the first screen or back from the password: it takes the keyboard as it comes in.
+                    autoFocus={moved}
                   />
                   {fix ? (
                     <DidYouMean
