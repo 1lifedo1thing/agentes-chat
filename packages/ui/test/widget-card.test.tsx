@@ -349,7 +349,10 @@ describe("the newer kinds (ADR 0135 §21)", () => {
       288,
     );
     const rows = [...container.querySelectorAll(".wk-rank li")];
-    expect(rows.map((r) => r.querySelector(".wk-rank__l")?.textContent)).toEqual([name, "Loja online, região Nordeste"]);
+    expect(rows.map((r) => r.querySelector(".wk-rank__l")?.textContent)).toEqual([
+      name,
+      "Loja online, região Nordeste",
+    ]);
     expect(rows.map((r) => r.querySelector(".wk-rank__v")?.textContent)).toEqual(["98.765.432", "1.234.567"]);
   });
 
