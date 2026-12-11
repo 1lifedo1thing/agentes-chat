@@ -160,7 +160,8 @@ export function FullScreenButton({ onPress, plate = false }: { onPress: () => vo
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={t("mobile.code.fullScreen")}
-      hitSlop={6}
+      // The system's finger target round its 32 points: 44 on iOS, Material's 48 on Android.
+      hitSlop={(TOUCH - TOOL_H) / 2}
       style={[styles.tool, plate ? { backgroundColor: c.plate } : null]}
       contentStyle={styles.toolIn}
     >
@@ -297,7 +298,8 @@ export function CopyButton({ text, plate = false, label }: { text: string; plate
       onPress={copy}
       accessibilityRole="button"
       accessibilityLabel={done ? t("mobile.code.copied") : (label ?? t("mobile.code.copy"))}
-      hitSlop={6}
+      // The system's finger target round its 32 points: 44 on iOS, Material's 48 on Android.
+      hitSlop={(TOUCH - TOOL_H) / 2}
       style={[styles.tool, done ? styles.toolDone : null, plate ? { backgroundColor: c.plate } : null]}
       contentStyle={styles.toolIn}
     >
@@ -390,8 +392,8 @@ const styles = StyleSheet.create({
   lang: { flex: 1 },
   // Round while it holds the icon alone (its least width centers it), a pill once "Copied" shows.
   tool: {
-    height: 32,
-    minWidth: 32,
+    height: TOOL_H,
+    minWidth: TOOL_H,
     paddingHorizontal: 6,
     borderRadius: 16,
   },
