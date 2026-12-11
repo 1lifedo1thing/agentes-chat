@@ -6701,8 +6701,20 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 .ac-split {
   --split-r: var(--control-r-md);
   display: inline-flex;
+  align-items: center;
+  max-width: 100%;
   border-radius: var(--split-r);
   background: var(--b2-face) var(--b2-ground);
+}
+/* A small split is small all through: the menu's part takes the main part's size. */
+.ac-split:has(> .ac-btn--sm:first-child) {
+  --split-r: var(--control-r-sm);
+}
+.ac-split:has(> .ac-btn--sm:first-child) > .ac-btn:last-child,
+.ac-split:has(> .ac-btn--sm:first-child) > :last-child .ac-btn {
+  --control-icon-md: var(--control-icon-sm);
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
 }
 .ac-split .ac-btn {
   box-shadow: none;
