@@ -380,11 +380,7 @@ export function Table({
   // Lying flat, each header cell is the band, its ends round.
   const banded = (col: number, head: boolean) =>
     bare && head
-      ? [
-          { backgroundColor: band },
-          col === 0 && styles.bandStart,
-          col === header.length - 1 && styles.bandEnd,
-        ]
+      ? [{ backgroundColor: band }, col === 0 && styles.bandStart, col === header.length - 1 && styles.bandEnd]
       : null;
   const cell = (inline: Inline[], col: number, head: boolean) =>
     col < standing ? (

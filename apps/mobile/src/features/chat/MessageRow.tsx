@@ -969,9 +969,7 @@ function RowBody({
   const behindWords = bubbled && lifted ? [otherBubble] : plainBehind;
   // The same as one color, for a block lying flat on the words (`WordsSurfaceContext`): a tint mixed over the screen.
   const wordsSurface =
-    tintsMe && !(bubbled && lifted)
-      ? mixHex(c.bg, c.amber, (bubbled ? 0x21 : 0x17) / 0xff)
-      : (behindWords[0] ?? c.bg);
+    tintsMe && !(bubbled && lifted) ? mixHex(c.bg, c.amber, (bubbled ? 0x21 : 0x17) / 0xff) : (behindWords[0] ?? c.bg);
   const messageWords = body ? (
     <MessageText
       body={body}

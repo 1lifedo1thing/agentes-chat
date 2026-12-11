@@ -34,6 +34,7 @@ import { os } from "@/ui/Text";
 import { weightOn, weights } from "@/ui/type-scale";
 import { CellImage } from "../dashboards/cell-image";
 import { useColors } from "../shared/hooks";
+import { FullScreenButton } from "./CodeCard";
 import {
   barRowValues,
   barThickness,
@@ -45,7 +46,6 @@ import {
   deltaParts,
   ringCenter,
 } from "./chart-look";
-import { FullScreenButton } from "./CodeCard";
 import type { Inline } from "./logic";
 import { useWordsSurface } from "./look";
 import { Table } from "./MessageSpans";
@@ -209,9 +209,7 @@ export function ChartView({
         <Bars spec={spec} accent={accent} big={big} still={still} {...pick} />
       );
     case "line":
-      return (
-        <Line spec={spec} accent={accent} big={big} still={still} {...(surface ? { surface } : {})} {...pick} />
-      );
+      return <Line spec={spec} accent={accent} big={big} still={still} {...(surface ? { surface } : {})} {...pick} />;
     case "pie":
       return <Pie spec={spec} accent={accent} big={big} {...pick} />;
     default:
@@ -437,9 +435,12 @@ function SeriesBars({
   const vertical = spec.vertical === true;
   const stacked = spec.stacked === true;
   const total = (i: number) => spec.series.reduce((a, s) => a + (s.values[i] ?? 0), 0);
-  // Stacked, parts meet square and only each stack's free end is rounded.
-  const corners = (end: boolean) =>
-    !stacked ? (vertical ? styles.roundTop : null) : !end ? styles.square : vertical ? styles.roundTop : styles.roundEnd;
+  // Columns are round on top only; stacked, parts meet square and only each stack's free end is rounded.
+  const corners = (end: boolean) => {
+    if (!stacked) return vertical ? styles.roundTop : null;
+    if (!end) return styles.square;
+    return vertical ? styles.roundTop : styles.roundEnd;
+  };
   const lanes = stacked ? 1 : spec.series.length;
   // Few columns of one series say each value over its column, the last one (the latest) in semibold.
   const valued = columnValues(spec);
@@ -526,10 +527,7 @@ function SeriesBars({
       {chartLegend(spec) ? <SeriesLegend spec={spec} tone={tone} /> : null}
       {vertical ? (
         <>
-          <View
-            onLayout={onRow}
-            style={[styles.columns, { height: big ? 240 : 150, borderBottomColor: c.line2 }]}
-          >
+          <View onLayout={onRow} style={[styles.columns, { height: big ? 240 : 150, borderBottomColor: c.line2 }]}>
             {spec.labels.map((_, i) => (
               <Pressable
                 // biome-ignore lint/suspicious/noArrayIndexKey: the labels of one chart, in order
@@ -718,7 +716,12 @@ export function Line({
               points.map(([x, y], i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: the points, in order
                 <Group key={i}>
-                  <Circle cx={x} cy={y} r={i === peak || i === picked ? 4.5 : 3} color={i === peak ? ink : (surface ?? c.sunken)} />
+                  <Circle
+                    cx={x}
+                    cy={y}
+                    r={i === peak || i === picked ? 4.5 : 3}
+                    color={i === peak ? ink : (surface ?? c.sunken)}
+                  />
                   <Circle
                     cx={x}
                     cy={y}
@@ -915,7 +918,12 @@ const styles = StyleSheet.create({
   square: { borderRadius: 0 },
   roundTop: { borderRadius: 0, borderTopLeftRadius: BAR_RADIUS, borderTopRightRadius: BAR_RADIUS },
   roundEnd: { borderRadius: 0, borderTopRightRadius: BAR_RADIUS, borderBottomRightRadius: BAR_RADIUS },
-  columns: { flexDirection: "row", alignItems: "stretch", gap: COLUMN_GAP, borderBottomWidth: StyleSheet.hairlineWidth },
+  columns: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    gap: COLUMN_GAP,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
   column: { flex: 1, minWidth: 0 },
   columnTotal: {
     position: "absolute",

@@ -19,8 +19,7 @@ export function chartPick(spec: ChartSpec, i: number, locale: string): { label: 
 }
 
 /** Whether a chart names its series in a legend over it: bars or lines of more than one. */
-export const chartLegend = (spec: ChartSpec) =>
-  (spec.type === "bar" || spec.type === "line") && spec.series.length > 1;
+export const chartLegend = (spec: ChartSpec) => (spec.type === "bar" || spec.type === "line") && spec.series.length > 1;
 
 /**
  * The room between a message's chart and its head: its legend close under the head (the plot keeps its own room under
