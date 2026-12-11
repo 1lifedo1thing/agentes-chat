@@ -8812,8 +8812,9 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   align-items: center;
   gap: var(--space-2);
 }
-/* The words' first two lines, under the wave: the rest opens right there. */
+/* One line of the words, under the wave: the rest opens right there. */
 .ac-voice__preview {
+  display: block;
   width: 100%;
   padding: 0 0 2px calc(var(--control-h-sm) + var(--space-2));
   border: 0;
@@ -8823,12 +8824,9 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   line-height: 1.4;
   text-align: left;
   color: var(--muted);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  white-space: nowrap;
   overflow: hidden;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 .ac-voice__preview:hover {
@@ -9829,14 +9827,11 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
   padding: 6px 0 2px;
   color: var(--faint);
 }
-/* The provider's credit, then the hint at the line's end; a long credit keeps the line and the hint drops under it,
-   whole, at the end (never a column of single words). */
 .ac-media__foot {
   flex: none;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 2px 8px;
+  gap: 8px;
   margin: 0 -8px -8px;
   padding: 7px 12px;
   border-top: 1px solid var(--line);
@@ -9850,7 +9845,6 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
 }
 .ac-media__foot span:last-child:not(:first-child) {
   margin-left: auto;
-  white-space: nowrap;
 }
 /* GIFs in two columns of their own proportions: each holds its place before its file loads. */
 .ac-gifs__grid {
