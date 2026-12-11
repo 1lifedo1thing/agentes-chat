@@ -67,7 +67,7 @@ import { useChatSend } from "./screen/useChatSend";
 import { useConversationActions } from "./screen/useConversationActions";
 import { useFollowEnd } from "./screen/useFollowEnd";
 import { useKeepPlace } from "./screen/useKeepPlace";
-import { nameDropOf } from "./screen/who-logic";
+import { nameDropOf, TOP_EDGE_REACH } from "./screen/who-logic";
 import { HereReturns, type WorkLine } from "./screen/work-line";
 import { afterLayout } from "./scroll";
 import { createSelecting } from "./selecting";
@@ -105,11 +105,6 @@ const LIST_UP_FRAME_MS = 50;
  * tall as the bar, under its clear header. iOS's bar stays clear, the conversation fading under it.
  */
 const OPAQUE_BAR = Platform.OS === "android";
-/**
- * How far under the floating header the conversation's soft edge reaches (`EdgeBlur`): past the bar's glass, so a
- * message comes out of the blur clear before it reaches the first line read under the bar.
- */
-const TOP_EDGE_REACH = 44;
 const ANDROID = Platform.OS === "android";
 
 /** The window's size: what an iPhone's pushed conversation fills, its bar clear over it. */

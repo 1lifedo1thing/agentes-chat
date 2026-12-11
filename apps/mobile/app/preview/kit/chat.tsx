@@ -1,10 +1,26 @@
-import { useState } from "react";
-import { Platform, Text as RNText, StyleSheet, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { useHeaderHeight } from "expo-router/react-navigation";
+import { type ComponentRef, useRef, useState } from "react";
+import { Platform, Text as RNText, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { MenuBar } from "@/features/chat/screen/ChatHeader";
 import { DOCK_SIDE } from "@/features/chat/screen/constants";
+import { ChannelName } from "@/features/chat/screen/pills";
+import {
+  BAR_ROW,
+  MEMBER_GAP,
+  MEMBER_TILE,
+  nameDropOf,
+  nameTopOf,
+  TOP_EDGE_REACH,
+} from "@/features/chat/screen/who-logic";
+import { useTour } from "@/features/preview/tour";
+import { AgentTile } from "@/features/shared/Face";
 import { PushedHeader } from "@/features/shared/parts";
-import { Composer, SCREEN_X } from "@/ui";
+import { SheetHostProvider } from "@/features/shared/SheetHost";
+import { Composer, PersonAvatar, SCREEN_X, Text } from "@/ui";
+import { chatScrollAnchor, EdgeBlur } from "@/ui/EdgeBlur";
 import { ToastAnchorInView } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
 
@@ -13,6 +29,83 @@ import { useTheme } from "@/ui/theme";
  * lines standing for messages, and the composer at the foot as a conversation docks it.
  */
 export default function PreviewKitChat() {
+  const { v } = useLocalSearchParams<{ v?: string }>();
+  return v === "edge" && Platform.OS === "ios" ? <HeaderPreview /> : <DockPreview />;
+}
+
+const noop = () => {};
+const sample = [
+  "No resumo da manhã, separei os gráficos por região e coloquei a evolução das vendas logo abaixo.",
+  "Podemos abrir a apresentação com os resultados do trimestre e deixar as perguntas para o final.",
+  "As imagens e os dados de cada equipe já estão na pasta compartilhada.",
+  "Perfeito, vou revisar a versão final agora. Quando terminar, te aviso por aqui.",
+];
+
+/** `preview/kit?page=chat&v=edge` on the iOS runner. Check a flat background and text passing under the glass. */
+function HeaderPreview() {
+  const { colors } = useTheme();
+  const safe = useSafeAreaInsets();
+  const bar = useHeaderHeight();
+  const { height: screen } = useWindowDimensions();
+  const height = bar + nameDropOf(safe.top, bar);
+  const band = height + TOP_EDGE_REACH;
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useTour([
+    { name: "header-rest", ms: 500 },
+    { name: "header-text", ms: 500, run: () => scroll.current?.scrollTo({ y: band, animated: false }) },
+    { name: "done", ms: 0 },
+  ]);
+  const size = MEMBER_TILE.ios;
+  const radius = Math.round(size * 0.3);
+  const members = (
+    <View style={styles.members}>
+      <PersonAvatar size={size} radius={radius} name="João" />
+      <PersonAvatar size={size} radius={radius} name="Maria" />
+      <AgentTile size={size} radius={radius} agentId="preview-agent" />
+    </View>
+  );
+  return (
+    <SheetHostProvider>
+      <View style={[styles.fill, { backgroundColor: colors.bg }]}>
+        <MenuBar
+          title="Equipe"
+          pill={members}
+          label="Opções"
+          work={[]}
+          waiting={0}
+          onPress={noop}
+          options={{ kind: "conversation", channelId: "preview-channel", onPins: noop, onSearch: noop }}
+        />
+        <ScrollView
+          ref={scroll}
+          contentInsetAdjustmentBehavior="never"
+          contentContainerStyle={[styles.history, { paddingTop: band, minHeight: screen + band }]}
+        >
+          {chatScrollAnchor}
+          <View style={[styles.message, { backgroundColor: colors.plate }]}>
+            {sample.map((line) => (
+              <Text key={line}>{line}</Text>
+            ))}
+          </View>
+        </ScrollView>
+        <EdgeBlur edge="top" color={colors.bg} hold={safe.top / band} style={{ top: 0, height: band }} />
+        <ChannelName
+          title="Equipe"
+          subtitle="4 membros"
+          locked={false}
+          group={false}
+          top={nameTopOf(safe.top)}
+          label="Equipe"
+          onPress={noop}
+          onHold={noop}
+          holdHint="Opções"
+        />
+      </View>
+    </SheetHostProvider>
+  );
+}
+
+function DockPreview() {
   const { colors } = useTheme();
   const safe = useSafeAreaInsets();
   // The dock's height, which Android's snackbar keeps over, as the conversation publishes it (ChatScreen's DockRoom).
@@ -44,6 +137,9 @@ export default function PreviewKitChat() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  members: { flexDirection: "row", alignItems: "flex-end", height: BAR_ROW, gap: MEMBER_GAP },
+  history: { paddingHorizontal: SCREEN_X },
+  message: { padding: 16, gap: 12, borderRadius: 16 },
   messages: { flex: 1, justifyContent: "flex-end", gap: 8, paddingHorizontal: SCREEN_X, paddingBottom: 12 },
   dock: { paddingHorizontal: DOCK_SIDE, paddingTop: 6 },
   bubble: { alignSelf: "flex-start", borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10, maxWidth: "80%" },

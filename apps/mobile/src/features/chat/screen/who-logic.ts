@@ -50,6 +50,9 @@ export const BODY_BELOW_ROW = 4;
  */
 export const NAME_PILL = { height: 32, below: 8 } as const;
 
+/** Room for the blur to fade under the name, including the clear end of the gradient. */
+export const TOP_EDGE_REACH = 44;
+
 /**
  * Where the name's pill stands, from the screen's top: under the bar's row, at the body's feet (a channel's members,
  * shorter, stand 8 or so above it). Measured from the status bar, not from the bar's height: iOS's bar is taller than
