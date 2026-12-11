@@ -1205,7 +1205,7 @@ export function interruptedTurnPrompt(
 /** How many model calls before the cap a run is told to wrap up (ADR 0053 §10). */
 export const WRAP_UP_TURNS = 2;
 
-/** How many times a person's run at its cap goes on by itself while it still gets somewhere, each with a fresh count. */
+/** How many times a run at its cap goes on by itself while it still gets somewhere, each with a fresh count. */
 export const AUTO_CONTINUES = 2;
 
 /** What a background run near its tool-call cap reads once: hand off what it has instead of failing. */
@@ -5820,9 +5820,9 @@ async function executeRunInner(
   const allowed = backstop * (1 + (transcript.autoContinued ?? 0));
   let maxTurns = Math.min(allowed, transcript.stuck?.endAt ?? allowed);
   /**
-   * A person's run near its cap goes on by itself (`AUTO_CONTINUES` times) while its last steps still bring something
-   * new: never into a usage pause or a spent budget (past its cap it is long work, whatever this claim's size), nor
-   * while an approval, a question or a secret waits on a person. A person's stop ends it at the loop's top first.
+   * A run near its cap goes on by itself (`AUTO_CONTINUES` times) while its last steps still bring something new. Never
+   * a routine's, never into a usage pause or a spent budget (past its cap it is long work, whatever this claim's size),
+   * nor while an approval, a question or a secret waits on a person. A person's stop ends it at the loop's top first.
    */
   const goesOnByItself = async () => {
     const t = transcript as Transcript;
@@ -6043,7 +6043,7 @@ async function executeRunInner(
         await usageCardResumed({ db, pubsub: deps.pubsub }, run.orgId, card).catch(() => {});
       }
       // Near the cap it is told once to wrap up: a routine's run hands off what it has (ADR 0053 §10), any other
-      // replies with where it stands. Still getting somewhere, a person's run goes on instead, with nothing posted.
+      // replies with where it stands. Still getting somewhere, any but a routine's goes on instead, with nothing posted.
       if (
         plan.kind === "model" &&
         !transcript.wrapUpNoted &&
