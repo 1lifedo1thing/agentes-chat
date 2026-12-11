@@ -557,10 +557,16 @@ function DaysChart({ data, money }: { data: PersonUsage; money: boolean }) {
     <div className="pu-days">
       <UsageDays days={columns} label={t("peopleUsage.drawer.days")} />
       {sameMonth && (
-        <div className="pu-axis tabular" aria-hidden="true">
-          <span>{formatShortDate(i18n.language, `${month}-01T12:00:00`)}</span>
-          <span>15</span>
-          <span>{daysInMonth}</span>
+        <div className="pu-axis tabular" style={{ "--days": daysInMonth } as CSSProperties} aria-hidden="true">
+          {columns.map((c, i) => (
+            <span key={c.key}>
+              {i === 0
+                ? formatShortDate(i18n.language, `${month}-01T12:00:00`)
+                : i + 1 === 15 || i + 1 === daysInMonth
+                  ? i + 1
+                  : ""}
+            </span>
+          ))}
         </div>
       )}
       <div className="plan-legend">
