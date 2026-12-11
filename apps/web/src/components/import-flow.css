@@ -39,9 +39,15 @@
     grid-column: 1 / -1;
   }
 }
-/* An app to import from: its mark and its name on one line (under the mark, a card was two loose lines). */
+.imp-source {
+  padding: 12px;
+  gap: 4px;
+}
+/* An app to import from: its mark and its name on one line (under the mark, a card was two loose lines). The wiki's
+   import keeps its stacked cards. */
 .imp-source--line {
   align-items: center;
+  gap: var(--space-3);
 }
 .imp-mark {
   flex: none;
@@ -49,10 +55,14 @@
   height: 34px;
   display: grid;
   place-items: center;
+  margin-bottom: 4px;
   border-radius: 11px 11px 11px 4px;
   background: var(--sunken);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink2);
+}
+.imp-source--line .imp-mark {
+  margin-bottom: 0;
 }
 /* As the maker drew it: its own corners, never clipped to ours. */
 .imp-mark__img {
