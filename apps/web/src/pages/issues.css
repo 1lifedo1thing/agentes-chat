@@ -101,6 +101,12 @@ html:not([data-pointer]) .issues-stalled__title:focus-visible {
 .issues-stalled__meta > .ac-icon {
   color: var(--warn);
 }
+/* When it stopped, then its last step: each moves whole to the next line, no dot left at a line's end. */
+.issues-stalled__facts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+}
 .issues-stalled__task.is-sent .issues-stalled__meta {
   color: var(--agent);
 }

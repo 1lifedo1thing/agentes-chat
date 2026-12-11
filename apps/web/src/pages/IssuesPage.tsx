@@ -866,7 +866,10 @@ function StalledDialog({
                     ) : (
                       <span className="issues-stalled__meta ac-iconline">
                         <Icon name="pause" size={14} />
-                        <span>{step ? `${when} · ${step}` : when}</span>
+                        <span className="issues-stalled__facts">
+                          <span>{when}</span>
+                          {step && <span>{step}</span>}
+                        </span>
                       </span>
                     )}
                   </span>
