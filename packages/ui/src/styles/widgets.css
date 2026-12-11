@@ -777,12 +777,18 @@ html:not([data-pointer]) .wg__resolve:focus-visible {
   padding-top: 2px;
   border-top: 0;
 }
-/* On the title's first line, however many it wraps to (`.ac-iconline`'s rise). */
+/* On the title's first line, however many it wraps to (`.ac-iconline`'s rise; without the lh unit, the page's 22px
+   line). */
 .wk-list .ac-icon {
   flex: none;
   align-self: flex-start;
-  translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+  translate: 0 calc(11px - var(--cap-mid) - 50%);
   color: var(--ink2);
+}
+@supports (top: 1lh) {
+  .wk-list .ac-icon {
+    translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+  }
 }
 .wk-list__t {
   flex: 1;
