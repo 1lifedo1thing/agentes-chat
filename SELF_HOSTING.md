@@ -1051,6 +1051,8 @@ except one a sign-in provider confirmed, which needs email to change.
 
 Recordings are kept with your files, outside the Drive, for `VOICE_RETENTION_DAYS` (90 by default; 0 keeps them forever). A daily sweep then deletes the audio; the message and its words stay for agents and search, and the player says the recording is gone.
 
+**Search by words, out of the box.** With only Postgres (no embeddings, `EMBEDDINGS_PROVIDER` unset), search and agents' memory match words forgivingly: accents don't matter ("anuncio" finds "anúncio"), a word of four letters or more finds its longer forms ("anúncio" finds "anúncios", ranked after the exact word), and when the words match nothing, a near spelling still finds the newest documents that hold it ("planejamneto"). Accents fold with Postgres's `unaccent` extension and near spellings come from `pg_trgm`; both ship with Postgres (the compose file's image has them) and the migrations create them. A Postgres without them, or a database user not allowed to create extensions, still works: Latin accents are folded without `unaccent`, and there is no near-spelling search without `pg_trgm` (create it later with `CREATE EXTENSION pg_trgm;` and restart). The migration that brings this builds one index over the search index with `CREATE INDEX CONCURRENTLY`: writes go on meanwhile, and on a big install the first start after the upgrade takes longer.
+
 **Search across languages.** Search matches words, so a request in Portuguese misses a memory saved in English, and one in other words misses it too. Before every run an agent searches its memory with the message that started it; with vectors it finds what it needs by meaning, in any language. Set `EMBEDDINGS_PROVIDER=openai` and `EMBEDDINGS_URL` to a server with OpenAI's embeddings API, with `EMBEDDINGS_API_KEY` if it asks for a key:
 
 | Server | `EMBEDDINGS_URL` | `EMBEDDING_MODEL` |
@@ -1998,6 +2000,15 @@ agent on it, the added accounts follow. Add a second account in the agent's **Wh
 another account**) or in **Settings → AI and usage**, where **Order of use** sets which goes first and
 lets an admin go on with the workspace's API key once every plan is at its limit. An agent set to
 **This account only** waits instead, and so do Gemini, Grok, Cursor and OpenCode.
+
+**Memory needs an API key with a small model.** What agents learn on their own from finished work, the
+summaries of long threads and conversations, and memory's nightly upkeep run on a small model through an
+API key: the workspace's own in **Settings → AI and usage**, or the server's `PLATFORM_ANTHROPIC_API_KEY`
+(or another `PLATFORM_*_API_KEY`) for every workspace that has none. With plans alone, agents still read
+and search what was said and remember what they save themselves, but nothing is learned or summarized for
+them, and **Settings → AI and usage** says so. For memory found by meaning and across languages, not only
+by its exact words, add vectors (Search across languages, under Configuration): the `embeddings` profile
+with `EMBEDDINGS_PROVIDER=openai` keeps them on this machine.
 
 **Coding plans.** A GLM Coding Plan, Kimi Code, MiniMax or OpenCode Go key thinks through Claude Code
 on that computer, in its own account folder: the key is encrypted in the browser to the computer and

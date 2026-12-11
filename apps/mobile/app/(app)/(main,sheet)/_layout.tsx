@@ -166,10 +166,14 @@ function useScreenOptions() {
       // The wiki's graph: its night fills the screen behind the bar.
       "wiki-map": cover,
       "connectors/[id]": cover,
+      // A connection's "Who uses it": the connection's own art under a clear bar, as on its screen.
+      "connectors/who": cover,
       // A service's own page: its sky under a clear bar, the system's back over it.
       "connectors/service/[id]": cover,
       // A plugin's page in the store (ADR 0280): its sky under a clear bar, as a service's.
       "connectors/plugin/[id]": cover,
+      // Connecting by an address: a plug's art under a clear bar, as a service's page.
+      "connectors/address": cover,
       // Você: a pushed page with a clear bar over its sky; its screens pushed over it on the grouped gray.
       "me/index": cover,
       // On the sign-in's ruler, its own sky (the scanner: the camera): a clear bar, the system's back over it.
@@ -190,6 +194,9 @@ function useScreenOptions() {
       "connect-ai/plan": connectAi,
       "connect-ai/key": connectAi,
       "connect-ai/makers": connectAi,
+      // An agent's own sign-in and API key: a night cover under a clear bar, on the grouped gray.
+      "agent-sign-in/[id]": connectAi,
+      "agent-key/[id]": connectAi,
       // Create an agent: its pushed screens on the grouped gray they draw on (no white flash in a push).
       ...Object.fromEntries(NEW_AGENT_ROUTES.map((name) => [name, connectAi])),
       // Código: its grouped screens on the gray they draw on, as the steps above (no white flash in a push).

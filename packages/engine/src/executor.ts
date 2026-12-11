@@ -59,6 +59,7 @@ import { announceAgentStatus, askRunStatus, soleStatusPick, startRunStatus, stat
 import { TECHNICAL_STYLE_LINE } from "./agent-style";
 import { type Agent, getAgentCached } from "./agents";
 import { agentsDmReads, readerOfRun } from "./agents-dm-reads";
+import { reachFamily } from "./agents-reach";
 import { planKeyFallbackOn } from "./ai-accounts/fallback";
 import { runAsker } from "./ai-accounts/reply";
 import { type AgentAi, agentAiState, noAiReasonOf, ownNotSignedIn } from "./ai-status";
@@ -83,6 +84,7 @@ import {
   orgAutoModels,
   withAuto,
 } from "./auto-model";
+import { mapInBatches } from "./batches";
 import type { BlockSpecReader } from "./block-state";
 import { ASK_CHOICES_TOOL, SHOW_BLOCK_TOOL, someoneAnswers } from "./blocks";
 import { brainOf } from "./brain-settings";
@@ -98,14 +100,15 @@ import {
   brainSpeedFor,
   forgetModelLimit,
   forgetPlanLimit,
-  lentUnavailable,
   type ModelScope,
   NO_AI_CODES,
+  NO_INTERNET_CODES,
   noteAnswered,
   noteModelLimit,
   notePlanLimit,
   offRefusal,
   paidUsageOpen,
+  reachUnavailable,
   recordRunBrain,
   refusalScope,
   regionRefusal,
@@ -176,6 +179,7 @@ import {
   cliToolSummary,
   verbOfTool,
 } from "./cli-tools";
+import { isCliWork } from "./cli-work";
 import {
   type CodeSessionContext,
   codeSessionContext,
@@ -232,7 +236,7 @@ import { recordContextUse } from "./context/feedback";
 import { afterTurnDone, learnTags, reportLearnFailure } from "./context/learn";
 import { rulesForRun } from "./context/rules";
 import { memoryArmOf } from "./context/scorecard";
-import { type ContextDeps, currentThreadSummary, ensureThreadSummary } from "./context/summaries";
+import { type ContextDeps, currentPeriodSummary, currentThreadSummary, ensureThreadSummary } from "./context/summaries";
 import { EXPAND_TOOL, GET_SUMMARY_TOOL, itemLabel, retrieveForRun } from "./context/tools";
 import {
   compactToolResults,
@@ -337,6 +341,7 @@ import {
 } from "./messages";
 import { missionAsksPerson, missionReportSince, scheduleKeepGoing } from "./missions-engine";
 import { type NoAiCardReason, postNoAiCard, postStandInLine } from "./no-ai";
+import { queueNoInternetNotice, resolveAgentsNoInternet } from "./no-internet-notice";
 import {
   notifyCatchUpClosed,
   notifyCatchUpClosedAsker,
@@ -446,7 +451,7 @@ import {
 } from "./runs";
 import { SANDBOX_FILES_SCOPE, SANDBOX_SCOPE, truncateOutput } from "./sandbox";
 import { isSayNow, linesSaid, SAY_NOW_TOOL, type SaidNow, sayNowApplies, sayNowText, withoutSaidNow } from "./say-now";
-import { RUN_QUERY_CHARS, sharedQueryEmbedding } from "./search";
+import { RUN_QUERY_CHARS, runQueryText, sharedQueryEmbedding, thinTrigger } from "./search";
 import { secretResult } from "./secrets";
 import { enabledSkills } from "./skills";
 import type { VoiceStatus } from "./speech-settings";
@@ -494,6 +499,7 @@ import {
   turnMeans,
 } from "./tools/directory";
 import { type Approval, type InvokeResult, isSensitive, type ToolGateway } from "./tools/gateway";
+import { toolKind } from "./tools/run-policy";
 import { grantedScopeKeys, grantKey } from "./tools/scopes";
 import type { ToolContext, ToolDefinition, ToolOutput } from "./tools/types";
 import { closeDoneTurnThread } from "./turn-thread";
@@ -580,6 +586,8 @@ const {
 const ASKED_GRACE_MS = 250;
 /** How much of each decided call's result a run is reminded of when it ended its turn on the decision. */
 const DECIDED_LINE_MAX = 2000;
+/** How many reads of one turn run at once (`readsOnly`): a connected app's rate limit meets a few, not a burst. */
+const PARALLEL_READS = 4;
 /** How many apps a reply's `meta.work.calls` names: its closed block stacks only a few logos. */
 const WORK_CALLS = 12;
 /**
@@ -814,11 +822,6 @@ export interface Transcript {
   executedCalls?: number;
   /** A computer brain's own tool calls (not ours through the bridge), as the judge reads them (`callLine`): the last 20. */
   harnessTried?: string[];
-  /**
-   * Its prompt holds connected servers' own instructions (`serverInstructionsPrompt`), outside text (ADR 0117): the
-   * run read outside whatever it calls (`runReadOutside`).
-   */
-  readServerNotes?: true;
   /** The last judged turn end: `waiting` holds a mission from going on by itself (`keepGoingBlocker`). */
   followThroughVerdict?: "done" | "unkept" | "waiting";
   /**
@@ -1004,6 +1007,12 @@ export interface Transcript {
   activeMs?: number;
   /** The "unavailable" note already posted in this run (its code): not repeated while it waits. */
   brainNotice?: string;
+  /**
+   * Waiting for its computer's internet (`agentsReach`): since when this run first waited (ms, `OUTAGE_PARK.maxMs` ends
+   * it), the outage's key (its line in each conversation, ended as "Back online" once a turn goes through) and how far
+   * up `OUTAGE_PARK`'s ladder its retries are.
+   */
+  noInternet?: { since: number; key: string; n: number; machineId: string; cutSince?: string };
   /**
    * The computer dropped in the middle of a computer brain's turn: the turn is sent again to the same
    * computer once it is back (its session resumes), told which tools already ran so none is repeated.
@@ -1232,6 +1241,21 @@ const gaveUp = (error: ProviderError | BrainFailure, account?: { provider?: stri
     ? providerFailureText("gave_up", error)
     : (cliFailureText(error, account, "gave_up") ?? `gave_up: ${cliErrorWords(error.message)}`);
 
+/** A computer brain's CLI failed reaching its provider at all (the runner's `network` cause). */
+const networkFailure = (error: BrainFailure) => error.provider.cause === "network";
+
+/** The English of the line a run waiting for its computer's internet posts (`bodyCode` `no_internet`). */
+export function noInternetText(cause: string, computer: string): string {
+  if (cause === "lent_offline" || cause === "lent_stalled")
+    return `I have no internet. I use only ${computer}'s internet, and it isn't sharing it right now. I'll answer when it's back, or right away if I go back to the usual connection.`;
+  return cause === "ours"
+    ? "My connection dropped and is reconnecting by itself. I'll answer as soon as it's back."
+    : `${computer} has no internet, so I can't reach my AI. Check its connection. I'll answer as soon as it's back.`;
+}
+
+/** The card of a run that waited `OUTAGE_PARK.maxMs` for its computer's internet (`bodyCode` `no_internet_gave_up`). */
+const NO_INTERNET_GAVE_UP_TEXT = "I had no internet for 24 hours and didn't answer. Ask again once it's back.";
+
 /** A provider (or brain) failure that may pass by itself: the run waits it out (`OUTAGE_PARK`), anything else fails. */
 const retryableOutage = (error: unknown) =>
   (error instanceof ProviderError || error instanceof BrainFailure) && error.retryable;
@@ -1255,13 +1279,16 @@ const OUTAGE_CAUSES: ReadonlySet<string> = new Set(["rate_limit", "down", "timeo
  * turn (a sign-in it can't run yet after a restart or a move) or its CLI failed by itself.
  */
 const computersOwn = (error: unknown, account?: { provider?: string }) => {
-  if (!(error instanceof BrainFailure)) return false;
+  if (!(error instanceof BrainFailure) || networkFailure(error)) return false;
   const cli = cliFailureOf(error, account);
   return cli ? "brain" in cli : !error.provider.cause;
 };
 
 /** `brain`: the turn's brain in words, for a refusal of its runner's (a CLI's own failure names its CLI). */
 const outageNote = (error: unknown, account: { provider?: string } | undefined, brain: string) => {
+  // A connection that failed without being the computer's own (`agentsReach`): the provider's edge as likely as not, so
+  // the neutral line, never the raw error.
+  if (error instanceof BrainFailure && networkFailure(error)) return bodyCode("provider_unavailable");
   // The computer failing on its own isn't its provider: the wait is said as its brain's, a CLI's with what it said.
   const cli = error instanceof BrainFailure ? cliFailureOf(error, account) : null;
   if (cli && "brain" in cli) {
@@ -1768,7 +1795,7 @@ async function executeRunInner(
     status: "done" | "failed" | "waiting_approval" | "waiting_input" | "canceled",
     error?: string,
     outage?: true,
-    computer?: "queued" | "away" | "line",
+    computer?: "queued" | "away" | "line" | "offline" | "reconnecting",
     passed?: true,
     /** `waiting_input` on its plan's limit or its budget: the apps say it answers when that renews. */
     usage?: "plan" | "budget",
@@ -1888,7 +1915,7 @@ async function executeRunInner(
     status: RunStatus,
     error?: string,
     outage?: true,
-    computer?: "queued" | "away" | "line",
+    computer?: "queued" | "away" | "line" | "offline" | "reconnecting",
     usage?: "plan" | "budget",
   ): ChannelEvent => ({
     type: "agent.run",
@@ -2212,10 +2239,11 @@ async function executeRunInner(
    * run an app's message started: nothing of memory or the wiki comes in by itself there. Memory's kind alone: with
    * vectors for the wiki alone, a run that doesn't search it pays for none.
    */
-  const embedEarly = <T extends { body: string; authorType: string }>(rows: T[]) => {
+  const embedEarly = <T extends { body: string; authorType: string; meta: Record<string, unknown> }>(rows: T[]) => {
     const body = rows[0]?.body.trim().slice(0, RUN_QUERY_CHARS);
     const contextDeps = deps.context;
-    if (!body || !contextDeps?.gateway.hasEmbeddings()) return rows;
+    // A thin trigger searches with the messages before it (`runQueryText`): its words alone would be a wasted vector.
+    if (!body || !contextDeps?.gateway.hasEmbeddings() || (rows[0] && thinTrigger(rows[0]))) return rows;
     const viaApp = rows[0]?.authorType === "person" ? Promise.resolve(false) : authority().then(fromApp);
     void viaApp
       .then((app) =>
@@ -2921,15 +2949,20 @@ async function executeRunInner(
     const appRun = trigger?.authorType !== "person" && fromApp(await authority().catch(() => null));
     // A routine's instructions name what it checks; the wiki stays one `read_wiki_page` away.
     const searchesWiki = tools.some((t) => t.name === "read_wiki_page") && !viaRoutine && !appRun;
+    // Read beside the context, not before it: a thin trigger's earlier messages are a round trip of their own.
+    const queryText = contextDeps && trigger && !appRun ? runQueryText(db, trigger) : Promise.resolve("");
     // Only the kinds searched below: with vectors for the wiki alone, a run that doesn't search it pays for none.
-    const queryEmbedding = contextDeps
-      ? sharedQueryEmbedding(
-          contextDeps,
-          run.orgId,
-          (trigger?.body ?? "").trim().slice(0, RUN_QUERY_CHARS),
-          searchesWiki ? ["context_item", "wiki"] : ["context_item"],
+    const embedQuery = contextDeps
+      ? queryText.then((text) =>
+          sharedQueryEmbedding(
+            contextDeps,
+            run.orgId,
+            text.slice(0, RUN_QUERY_CHARS),
+            searchesWiki ? ["context_item", "wiki"] : ["context_item"],
+          ),
         )
       : undefined;
+    const queryEmbedding = embedQuery ? () => embedQuery.then((embed) => embed()) : undefined;
     const [pending, skillList, repositories, browsers, workApplies, choicesApply, sayNowHere, codeHere, voiceNow] =
       await Promise.all([
         deps.tools
@@ -3020,12 +3053,12 @@ async function executeRunInner(
                 .then((a) => (fedByWebhook(a) ? null : (trigger?.authorUserId ?? a.personId)))
                 .catch(() => null)
           )
-            .then((personId) =>
+            .then(async (personId) =>
               retrieveForRun(contextDeps, {
                 orgId: run.orgId,
                 agentId: agent.id,
                 channelId: run.channelId,
-                text: trigger?.body ?? "",
+                text: await queryText,
                 known: agent.instructions,
                 // A person's own preferences come in for the runs they are behind (ADR 0120).
                 personIds: personId ? [personId] : [],
@@ -3044,6 +3077,7 @@ async function executeRunInner(
             { db, search: contextDeps },
             {
               orgId: run.orgId,
+              // The trigger's own words: its `[[…]]` name pages, never one an earlier message linked.
               text: trigger?.body ?? "",
               channelText: channelRow?.topic ?? "",
               queryEmbedding,
@@ -3091,6 +3125,19 @@ async function executeRunInner(
         });
       else if (asks) system.push({ conversation: true, text: SUMMARY_COMING_NOTE });
       prof.part("summary");
+    } else if (context.stats.earlierCut && !appRun) {
+      // Older channel messages left out: the summary the nightly sweep keeps of its last days stands in. Read, never
+      // written here: a model call on every run of a long DM costs more than it saves. Not for an app's run: the
+      // week of every thread in its channel would go out with the reply (ADR 0252).
+      const found = await currentPeriodSummary(db, run.orgId, run.channelId).catch(() => null);
+      const dm = found
+        ? await agentsDmReads(db, run.orgId, run.channelId, () => readerOfRun(db, run.orgId, run.id))
+        : null;
+      if (found && (!dm || (await dm.item(found))))
+        system.push({
+          conversation: true,
+          text: `# Earlier in this conversation (summary, ${found.title})\n${itemLabel(found)} ${found.content}`,
+        });
     }
     // Per turn like memory: who the run acts for picks the rules, so they never move the cached prompt.
     if (rules.text) {
@@ -3212,7 +3259,6 @@ async function executeRunInner(
       notesAt: context.messages.length - 1,
       ...(toolChoice ? { toolGroups: toolChoice.groups } : every ? { toolGroups: [EVERY_TOOL] } : {}),
       ...(tools.some((t) => t.name === PASS_TOOL) ? { passListed: true } : {}),
-      ...(serverNotes ? { readServerNotes: true as const } : {}),
       sessionParts: sessionPartsKey(system),
       promptKey: sha256(JSON.stringify(keyParts.flatMap(([, value, spread]) => (spread ? value : [value])))),
       promptParts: Object.fromEntries(
@@ -3222,12 +3268,7 @@ async function executeRunInner(
       postedCount: 0,
     };
     const t0 = transcript;
-    if (serverNotes) {
-      // On the row before any model call, written here so a failed write stops the run: a tool's check by run id
-      // (`runReadOutsideById`) reads it there. What was queued before lands first, so it can't overwrite it.
-      await deferred;
-      await saveTranscript(db, t0);
-    } else later(() => saveTranscript(db, t0));
+    later(() => saveTranscript(db, t0));
   }
 
   prof.mark("context");
@@ -3246,6 +3287,30 @@ async function executeRunInner(
     if (!row) return;
     const [view] = await withWikiLinks(db, run.orgId, [messageView(row)]);
     if (view) await publishMessageCreated(deps.pubsub, view);
+  };
+
+  /**
+   * A turn went through after a wait for the internet: this agent's lines of that outage in the conversation keep their
+   * words and end as a card ("Back online"), so nothing the person read changes under them.
+   */
+  const noInternetOver = async (key: string) => {
+    const rows = await db
+      .update(messages)
+      .set({
+        meta: sql`jsonb_set(${messages.meta}, '{noInternet,backAt}', to_jsonb(${new Date().toISOString()}::text))`,
+      })
+      .where(
+        and(
+          eq(messages.orgId, run.orgId),
+          eq(messages.channelId, run.channelId),
+          eq(messages.authorAgentId, run.agentId),
+          sql`${messages.meta}->'noInternet'->>'key' = ${key} and not (${messages.meta}->'noInternet' ? 'backAt')`,
+        ),
+      )
+      .returning();
+    if (rows.length === 0) return;
+    for (const view of await withWikiLinks(db, run.orgId, rows.map(messageView)))
+      await publishMessageCreated(deps.pubsub, view);
   };
 
   /**
@@ -4548,12 +4613,14 @@ async function executeRunInner(
    * room for the turn (`busy`) is asked again every `COMPUTER_BUSY_RETRY_MS` (`PERSON_ROOM_RETRY_MS` when a person waits)
    * until it runs.
    */
-  /** `lentUnavailable` where `machineId` borrows (the workspace's computer, or this server's own); else null. */
-  const lentCutOff = async (machineId: string | null) => {
-    const status = machineId && deps.machines ? await deps.machines.status(machineId).catch(() => null) : null;
-    return deps.machines && (status?.kind === "managed" || status?.kind === "host")
-      ? lentUnavailable({ db, machines: deps.machines }, run.orgId)
-      : null;
+  /**
+   * Why `machineId`'s agents have no internet after its CLI failed a turn (`agentsReach` with that failure): the
+   * computer it borrows from carries nothing, ours reconnects, or the failure is a local network error. Null otherwise.
+   */
+  const reachCutOff = async (machineId: string | null, failure: BrainFailure) => {
+    if (!machineId) return null;
+    const status = await deps.machines?.status(machineId).catch(() => null);
+    return reachUnavailable({ db, machines: deps.machines }, run.orgId, machineId, failure, status?.kind);
   };
   const brainUnavailable = async (
     u: BrainUnavailability & { queued?: boolean; retryAt?: number; room?: RoomWaitCause },
@@ -4589,7 +4656,7 @@ async function executeRunInner(
     if (next?.plan) return "moved";
     // No internet for its computer (`lent_offline`): the run waits for the computer lent "only", whose coming back
     // resumes it as its own computer's would (`resumeRunsWaitingForMachine`).
-    const machineId = u.lent?.machineId ?? plan.session?.machineId ?? agent.machineId ?? null;
+    const machineId = u.reach?.machineId ?? u.lent?.machineId ?? plan.session?.machineId ?? agent.machineId ?? null;
     if (look && machineId && u.code === "machine_offline") {
       const back = await computerBackSoon(deps.machines, machineId, {
         waitMs: deps.computerBlipWaitMs,
@@ -4630,11 +4697,13 @@ async function executeRunInner(
       (await planKeyFallbackOn(db, run.orgId));
     // Just gone or waking from standby, the right hand waits without a word as any agent does: a standby the person
     // never sees must not read as its computer away (ADR 0161).
+    // No internet waits like any agent's run (the message is kept): no plan could think there either.
     if (
       isRightHand(agent) &&
       u.code !== "busy" &&
       !u.queued &&
       !rightHandKey &&
+      !NO_INTERNET_CODES.has(u.code) &&
       !(u.code === "machine_offline" && machineId && (await quietWait(machineId)).quietUntil !== null)
     ) {
       const ownModel = u.scope ? ownLimitsModel(plan.account?.provider, plan.model) : null;
@@ -4748,6 +4817,36 @@ async function executeRunInner(
       delete t.roomOrderSince;
     }
     await deferred;
+    // No internet (`agentsReach`): one outage, however many times this run is refused, until a turn goes through.
+    const reach = NO_INTERNET_CODES.has(u.code) ? (u.reach ?? null) : null;
+    // The cut this run already waits on keeps its key, though its start reads otherwise now (a paused lender's last
+    // seen moves, an offline lender came back stalled): one line, one notice, one 24-hour clock.
+    const kept =
+      reach &&
+      t.noInternet?.cutSince &&
+      t.noInternet.machineId === reach.machineId &&
+      reachFamily(reach.cause) === t.noInternet.key.split(":")[0]
+        ? t.noInternet
+        : undefined;
+    const cut = reach && kept?.cutSince ? { ...reach, key: kept.key, since: kept.cutSince } : reach;
+    if (cut) {
+      const same = t.noInternet?.key === cut.key ? t.noInternet : undefined;
+      const since = same?.since ?? Date.now();
+      if (Date.now() - since >= OUTAGE_PARK.maxMs) {
+        if (!run.background && viaRoutine === null) {
+          const card = await db.transaction((tx) =>
+            post(tx, replyThreadId, NO_INTERNET_GAVE_UP_TEXT, bodyCode("no_internet_gave_up"), undefined, true),
+          );
+          const [view] = await withWikiLinks(db, run.orgId, [messageView(card)]);
+          if (view) await publishMessageCreated(deps.pubsub, view);
+        }
+        await fail("no_internet", { code: "no_internet", detail: u.message });
+        await resolveAgentsNoInternet({ db, pubsub: deps.pubsub }, run.orgId, cut.machineId).catch(() => {});
+        return "failed";
+      }
+      t.noInternet = { since, key: cut.key, n: (same?.n ?? 0) + 1, machineId: cut.machineId, cutSince: cut.since };
+      if (!same) await queueNoInternetNotice(db, run.orgId, cut);
+    }
     const name = isComputerBrain(from) ? BRAIN_NAMES[from] : "Claude Code";
     // A routine's run waits quietly: it runs when the computer is back (the next slot supersedes it), and
     // Rotinas and one notification per outage say so; a note per run of a computer that naps is noise.
@@ -4760,31 +4859,52 @@ async function executeRunInner(
       (busy && Date.now() - (t.roomWaitSince ?? Date.now()) < COMPUTER_QUEUE_NOTE_MS);
     const note = quiet
       ? null
-      : await db.transaction(async (tx) => {
-          // One note per agent and conversation until it answers; an outage's, one per computer and conversation.
-          if (await waitNoteSaid(tx, run, machineId, replyThreadId, u.code === "machine_offline")) return null;
-          const m = await post(
-            tx,
-            replyThreadId,
-            busy ? "Still in line. I'll answer as soon as my turn comes." : `${u.message} I'll answer when it's back.`,
-            {
-              ...bodyCode("brain_unavailable", { brain: name, ...(u.lent ? { computer: u.lent.name } : {}) }),
-              // `machineId` and `agentId`: the app shows the note as a live "waiting" card tied to the computer's outage.
-              brainUnavailable: {
-                brain: from,
-                code: u.code,
-                machineId,
-                agentId: agent.id,
-                ...(busy ? { long: true } : {}),
-                ...(u.resetsAt ? { resetsAt: u.resetsAt } : {}),
+      : cut
+        ? await db.transaction(async (tx) => {
+            // One line per agent, conversation and outage: a lender going from offline to stalled, a retry, another
+            // message all keep the key.
+            if (await noInternetSaid(tx, run, cut.key, replyThreadId)) return null;
+            const m = await post(
+              tx,
+              replyThreadId,
+              noInternetText(cut.cause, cut.computer),
+              {
+                ...bodyCode("no_internet", { computer: cut.computer }),
+                noInternet: { cause: cut.cause, key: cut.key, computerId: cut.machineId, agentId: agent.id },
               },
-            },
-            undefined,
-            true,
-          );
-          t.postedCount++;
-          return m;
-        });
+              undefined,
+              true,
+            );
+            t.postedCount++;
+            return m;
+          })
+        : await db.transaction(async (tx) => {
+            // One note per agent and conversation until it answers; an outage's, one per computer and conversation.
+            if (await waitNoteSaid(tx, run, machineId, replyThreadId, u.code === "machine_offline")) return null;
+            const m = await post(
+              tx,
+              replyThreadId,
+              busy
+                ? "Still in line. I'll answer as soon as my turn comes."
+                : `${u.message} I'll answer when it's back.`,
+              {
+                ...bodyCode("brain_unavailable", { brain: name, ...(u.lent ? { computer: u.lent.name } : {}) }),
+                // `machineId` and `agentId`: the app shows the note as a live "waiting" card tied to the computer's outage.
+                brainUnavailable: {
+                  brain: from,
+                  code: u.code,
+                  machineId,
+                  agentId: agent.id,
+                  ...(busy ? { long: true } : {}),
+                  ...(u.resetsAt ? { resetsAt: u.resetsAt } : {}),
+                },
+              },
+              undefined,
+              true,
+            );
+            t.postedCount++;
+            return m;
+          });
     t.postedUpTo = t.messages.length;
     t.brainNotice = u.code;
     // What it was about to read (a person's decision, a cut turn, messages that joined it) is read when it picks up.
@@ -4799,6 +4919,7 @@ async function executeRunInner(
       at: Date.now(),
       ...(quietUntil !== null ? { quiet: true } : {}),
       ...(moving ? { moving: true } : {}),
+      ...(cut ? { noInternet: { cause: cut.cause, since: cut.since, key: cut.key } } : {}),
     };
     if (!stillBusy)
       await addRunStep(db, run, "error", {
@@ -4810,6 +4931,19 @@ async function executeRunInner(
     // Online and full, it sends no "back" signal: ask again soon. Just gone: look again when the grace is over (back
     // before that, `resumeRunsWaitingForMachine` resumes it and this job finds another wait). Queued before the wait
     // is stored, so a crash in between leaves at worst a job that finds another wait and does nothing.
+    // No internet sends no "back" signal of its own but for a lender's: tried again on the outage ladder.
+    if (cut) {
+      const step =
+        OUTAGE_PARK.ladderMinutes[Math.min((t.noInternet?.n ?? 1) - 1, OUTAGE_PARK.ladderMinutes.length - 1)];
+      await enqueue(db, {
+        orgId: run.orgId,
+        kind: "agent_run.execute",
+        payload: { runId: run.id, wait: t.waitingForBrain.waitId },
+        dedupeKey: `agent_run.execute:${run.id}:no_internet:${t.waitingForBrain.waitId}`,
+        runAt: new Date(Date.now() + (step ?? 60) * 60_000),
+        maxAttempts: 4,
+      });
+    }
     if (busy || quietUntil !== null) {
       await enqueue(db, {
         orgId: run.orgId,
@@ -4857,7 +4991,13 @@ async function executeRunInner(
       await publishQueueChanged(deps.pubsub, run.orgId, machineId);
       await widgetRunWaitChanged({ db, pubsub: deps.pubsub }, run).catch(() => {});
     }
-    const computer = busy ? ("queued" as const) : ("away" as const);
+    const computer = busy
+      ? ("queued" as const)
+      : cut
+        ? cut.cause === "ours"
+          ? ("reconnecting" as const)
+          : ("offline" as const)
+        : ("away" as const);
     await publishChannelEvent(deps.pubsub, event("waiting_input", undefined, undefined, computer));
     await finished("waiting_input", undefined, undefined, computer);
     return "waited";
@@ -6075,13 +6215,21 @@ async function executeRunInner(
       const backgroundCalls = new Map<string, { call: OwnCall; startedAt: number | undefined }>();
       /**
        * A code session reads like its CLI in a terminal (ADR 0215): each call of the brain's own is a line of the run's
-       * work, live and on its trail. Elsewhere they stay off the trail (ADR 0032: a write for every call).
+       * work, live and on its trail. Elsewhere only its calls of work are kept (`cliKept`), never live: a read or a
+       * search would be a write for every call (ADR 0032).
        */
       const cliLines = turnPlan.kind !== "model" && channelRow?.kind === "code";
       /** The folder its CLI works in, relative to the agent's own (the session's worktree): its paths are there. */
       const cliFolder = turnPlan.session?.cwd ?? "";
       /** A call of its own that is a line of its work (ours through the bridge have steps of their own). */
       const cliLine = (name: string) => cliLines && cliToolShown(name) && !turnTools.some((t) => t.name === name);
+      /**
+       * Outside a code session a call of its own that did work (not a read, a search or its plan) is still kept as a
+       * step, without its output: "Recent actions", `search_context` and learning read what it did there too.
+       */
+      const cliKept = (name: string) =>
+        cliLine(name) ||
+        (turnPlan.kind !== "model" && cliToolShown(name) && !turnTools.some((t) => t.name === name) && isCliWork(name));
       /**
        * A call of its own (not ours through the bridge, which says its step as it starts) is the step line now: as it
        * starts, else once it ended. In a code session its end is said too, with what it came to (ADR 0215).
@@ -6118,7 +6266,12 @@ async function executeRunInner(
       /** A call of its own in a code session on the run's trail (`cliTool`), timed from its start. */
       const cliStepNow = (call: OwnCall, startedAt: number | undefined, background = false) => {
         const ms = startedAt === undefined ? undefined : Date.now() - startedAt;
-        const cliTool = cliToolStep(call, { cwd: cliFolder, background, ...(ms !== undefined ? { ms } : {}) });
+        const { output, ...line } = cliToolStep(call, {
+          cwd: cliFolder,
+          background,
+          ...(ms !== undefined ? { ms } : {}),
+        });
+        const cliTool = cliLines && output ? { ...line, output } : line;
         later(() => addRunStep(db, run, "context", { cliTool }));
       };
       /** A call whose work went on in the background ends now: its line live, then its step. */
@@ -6289,7 +6442,7 @@ async function executeRunInner(
                 // code session the end of one told as it started is said too.
                 ownStep(call, true);
                 stepTold.delete(call.id);
-                if (cliLine(call.name)) cliStepNow(call, startedAt);
+                if (cliKept(call.name)) cliStepNow(call, startedAt);
                 // A command whose output didn't stream: what its result printed, under its line now.
                 if (cliLine(call.name) && verbOfTool(call.name) === "run" && !outputSent.has(call.id)) {
                   const printed = cliToolStep(call, { cwd: cliFolder }).output;
@@ -6587,6 +6740,21 @@ async function executeRunInner(
             return interruptedAfterTools(turnPlan.kind, failure, names, deltas.lastText());
           }
         }
+        // No internet for its computer (ADR 0237, amended 2026-12-10): the computer it borrows from carries nothing,
+        // ours reconnects, or its CLI couldn't look a name up or route at all. Never a provider outage, never the
+        // right hand's "no AI": the run waits for the internet. Only a failure of its CLI's own: its computer away or
+        // busy says nothing of its internet.
+        if (turnPlan.kind !== "model" && error instanceof BrainFailure && !UNAVAILABLE_CODES.has(error.code)) {
+          const cut = await reachCutOff(turnPlan.session?.machineId ?? agent.machineId ?? null, error);
+          if (cut) {
+            // Held or suspended meanwhile: that is why its way out is cut, never "no internet".
+            const paused = await standingRefusal(db, run.orgId, run.agentId);
+            if (paused) return fail(paused.message);
+            const handled = await brainUnavailable(cut);
+            if (handled === "fallback" || handled === "moved") continue;
+            if (handled === "waited" || handled === "failed") return;
+          }
+        }
         // A computer brain that can't answer now (offline, not logged in, plan limit, a retryable failure):
         // the model brain retries the turn, or the run waits for the computer.
         if (
@@ -6644,17 +6812,6 @@ async function executeRunInner(
         // Held or suspended meanwhile: that is why, whatever the brain made of the refusal.
         const paused = await standingRefusal(db, run.orgId, run.agentId);
         if (paused) return fail(paused.message);
-        // Its computer borrows the internet of a computer lent "only" that carries nothing now (ADR 0237): the turn
-        // failed on the workspace's own network choice, not on its provider or its CLI, and waits for that computer.
-        // Only a failure of its CLI's own: its computer away or busy says nothing of its internet.
-        if (turnPlan.kind !== "model" && error instanceof BrainFailure && !UNAVAILABLE_CODES.has(error.code)) {
-          const lent = await lentCutOff(turnPlan.session?.machineId ?? agent.machineId ?? null);
-          if (lent) {
-            const handled = await brainUnavailable(lent);
-            if (handled === "fallback" || handled === "moved") continue;
-            if (handled === "waited" || handled === "failed") return;
-          }
-        }
         // The key standing in for the right hand's plan was refused before it answered: back to that plan.
         if (turnPlan.kind === "model" && error instanceof ProviderError && keyRefused(error)) {
           const back = await backToOwnBrain(error);
@@ -6766,6 +6923,13 @@ async function executeRunInner(
       // The key answered a turn: from here the transcript is its own, and the run stays with it.
       if (turnPlan.kind === "model") standIn = null;
       if (transcript.outage?.noteId) await outageOver(transcript.outage.noteId).catch(() => {});
+      if (transcript.noInternet) {
+        const { key, machineId } = transcript.noInternet;
+        delete transcript.noInternet;
+        await noInternetOver(key).catch(() => {});
+        await saveTranscript(db, transcript);
+        await resolveAgentsNoInternet({ db, pubsub: deps.pubsub }, run.orgId, machineId).catch(() => {});
+      }
       const passedLine = transcript.outage?.line;
       delete transcript.outage;
       delete transcript.failedTries;
@@ -6909,47 +7073,75 @@ async function executeRunInner(
         // Its line on the way (`say_now`, ADR 0207) goes out before the work it announces, whatever order it wrote them in.
         const saidBefore = transcript.saidNow?.length ?? 0;
         const callingAt = transcript.messages.length - 1;
-        for (const use of [...toolUses.filter((u) => isSayNow(u.name)), ...toolUses.filter((u) => !isSayNow(u.name))]) {
+        const ordered = [...toolUses.filter((u) => isSayNow(u.name)), ...toolUses.filter((u) => !isSayNow(u.name))];
+        // Calls next to each other that only read and ask nobody run side by side; anything else (a change, a card, a
+        // tool the turn's list doesn't know) runs alone. Their results still go in in the order the model called them.
+        const readsOnly = (use: { name: string }) => {
+          const def = toolScope.turnTools?.find((t) => t.name === use.name);
+          return def !== undefined && !def.sensitive && toolKind(def).kind === "read";
+        };
+        const groups: (typeof toolUses)[] = [];
+        for (const use of ordered) {
+          const last = groups.at(-1);
+          const first = last?.[0];
+          if (last && first && readsOnly(first) && readsOnly(use)) last.push(use);
+          else groups.push([use]);
+        }
+        for (const group of groups) {
           // Canceled during a tool, or the server is shutting down: the rest never run.
           if (signal.aborted) break;
-          const outcome = await invokeWithChip(toolScope, use);
-          followThread();
-          // The shutdown aborted it while it ran: its error may hide work it already did.
-          const cutShort = shuttingDown();
-          await absorbToolOutcome(use, outcome);
-          if (outcome.type === "approval") {
-            calls.push({ toolUseId: use.id, name: use.name, approvalId: outcome.approval.id });
-            waiting.push(outcome.approval);
-          } else if (outcome.type === "secret") {
-            calls.push({ toolUseId: use.id, name: use.name, secretRequestId: outcome.requestId });
-            secretAsks.push(outcome.requestId);
-          } else if (outcome.type === "question") {
-            const questionId = Bun.randomUUIDv7();
-            calls.push({ toolUseId: use.id, name: use.name, questionId });
-            asks.push({
-              id: questionId,
-              toolUseId: use.id,
-              text: outcome.text,
-              choices: outcome.choices,
-              requestedForUserId: outcome.requestedForUserId,
-              why: outcome.why,
-              ...(outcome.kind ? { kind: outcome.kind } : {}),
-            });
-          } else if (!outcome.output.isError && waitOf(outcome.output.data)) {
-            const wait = waitOf(outcome.output.data) as { id: string };
-            calls.push({ toolUseId: use.id, name: use.name, waitId: wait.id });
-            waits.push(wait.id);
-          } else {
-            const { content, isError, images } = outcome.output;
-            calls.push({
-              toolUseId: use.id,
-              name: use.name,
-              result: {
-                content: cutShort && isError ? `${CUT_BY_RESTART}\n${content}` : content,
-                isError: isError === true,
-                ...(images?.length ? { images } : {}),
-              },
-            });
+          const ran = await mapInBatches(group, PARALLEL_READS, async (use) => {
+            if (signal.aborted) return null;
+            try {
+              const outcome = await invokeWithChip(toolScope, use);
+              // The shutdown aborted it while it ran: its error may hide work it already did.
+              return { use, outcome, cutShort: shuttingDown() };
+            } catch (error) {
+              return { use, error };
+            }
+          });
+          // A call that threw fails the run as before, once the reads beside it are done.
+          const thrown = ran.find((r) => r !== null && "error" in r);
+          if (thrown && "error" in thrown) throw thrown.error;
+          for (const r of ran) {
+            if (r === null || "error" in r) continue;
+            const { use, outcome, cutShort } = r;
+            followThread();
+            await absorbToolOutcome(use, outcome);
+            if (outcome.type === "approval") {
+              calls.push({ toolUseId: use.id, name: use.name, approvalId: outcome.approval.id });
+              waiting.push(outcome.approval);
+            } else if (outcome.type === "secret") {
+              calls.push({ toolUseId: use.id, name: use.name, secretRequestId: outcome.requestId });
+              secretAsks.push(outcome.requestId);
+            } else if (outcome.type === "question") {
+              const questionId = Bun.randomUUIDv7();
+              calls.push({ toolUseId: use.id, name: use.name, questionId });
+              asks.push({
+                id: questionId,
+                toolUseId: use.id,
+                text: outcome.text,
+                choices: outcome.choices,
+                requestedForUserId: outcome.requestedForUserId,
+                why: outcome.why,
+                ...(outcome.kind ? { kind: outcome.kind } : {}),
+              });
+            } else if (!outcome.output.isError && waitOf(outcome.output.data)) {
+              const wait = waitOf(outcome.output.data) as { id: string };
+              calls.push({ toolUseId: use.id, name: use.name, waitId: wait.id });
+              waits.push(wait.id);
+            } else {
+              const { content, isError, images } = outcome.output;
+              calls.push({
+                toolUseId: use.id,
+                name: use.name,
+                result: {
+                  content: cutShort && isError ? `${CUT_BY_RESTART}\n${content}` : content,
+                  isError: isError === true,
+                  ...(images?.length ? { images } : {}),
+                },
+              });
+            }
           }
         }
         takeStepWords(run.id);
@@ -8781,6 +8973,33 @@ async function waitNoteSaid(
     .orderBy(desc(messages.createdAt))
     .limit(1);
   return last?.code === "brain_unavailable";
+}
+
+/**
+ * Whether this agent already said the no-internet line of outage `key` in this conversation (one per agent,
+ * conversation and outage, `agentsReach`), and it hasn't ended: a line ended "Back online" means that outage is over,
+ * whatever key the next one reads. Under a lock on that key, so runs waiting together post at most one.
+ */
+async function noInternetSaid(
+  tx: Executor,
+  run: Pick<AgentRun, "orgId" | "agentId" | "channelId">,
+  key: string,
+  threadId: string | null,
+): Promise<boolean> {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtext(${`no-internet:${run.agentId}:${run.channelId}:${threadId ?? ""}:${key}`}))`,
+  );
+  const [said] = await tx
+    .select({ id: messages.id })
+    .from(messages)
+    .where(
+      sql`${messages.orgId} = ${run.orgId} and ${messages.channelId} = ${run.channelId}
+        and ${messages.threadId} is not distinct from ${threadId}::uuid and ${messages.deletedAt} is null
+        and ${messages.authorAgentId} = ${run.agentId} and ${messages.meta}->'noInternet'->>'key' = ${key}
+        and not (${messages.meta}->'noInternet' ? 'backAt')`,
+    )
+    .limit(1);
+  return said !== undefined;
 }
 
 /** What a message posted by a run a routine's report woke carries (`meta.routine`, ADR 0053 §7). */

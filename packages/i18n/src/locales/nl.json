@@ -815,7 +815,6 @@
     "switch": "Inloggen als {{email}}",
     "fullTitle": "{{org}} heeft nu geen plek meer vrij.",
     "fullLead": "Je uitnodiging werkt nog. Vraag wie je heeft uitgenodigd om een plek vrij te maken, en je doet mee via deze zelfde link.",
-    "fullFine": "Er is geen account aangemaakt. Je hoeft niets te doen tot er een plek vrijkomt.",
     "usedTitle": "Je zit al in {{org}}.",
     "usedLead": "Deze uitnodiging is gebruikt op {{date}}. Open hem gewoon.",
     "open": "{{org}} openen",
@@ -3331,6 +3330,10 @@
     "queued_other": "{{names}} staan in de wachtrij",
     "away_one": "{{names}} wacht op de computer",
     "away_other": "{{names}} wachten op de computer",
+    "offline_one": "{{names}} heeft geen internet · antwoordt zodra het terug is",
+    "offline_other": "{{names}} hebben geen internet · antwoorden zodra het terug is",
+    "reconnecting_one": "{{names}} maakt opnieuw verbinding · antwoordt zodra het terug is",
+    "reconnecting_other": "{{names}} maken opnieuw verbinding · antwoorden zodra het terug is",
     "plan_one": "{{names}} wacht op het abonnement",
     "plan_other": "{{names}} wachten op het abonnement",
     "budget_one": "{{names}} antwoordt als het budget vernieuwt",
@@ -3349,6 +3352,8 @@
       "outage": "De AI antwoordt niet · probeert het zelf opnieuw",
       "queued": "In de wachtrij",
       "away": "Wacht op de computer",
+      "offline": "Geen internet · antwoordt zodra het terug is",
+      "reconnecting": "Opnieuw verbinden · antwoordt zodra het terug is",
       "plan": "Wacht op het abonnement",
       "budget": "Antwoordt als het budget vernieuwt",
       "line": "Begint als ander werk klaar is",
@@ -4415,7 +4420,7 @@
     },
     "never": {
       "title": "Nooit vragen",
-      "text": "Vraagt nooit, ook niet bij merge, deploy, betalingen en routines.",
+      "text": "Vraagt nooit, ook niet bij merge, deploy en betalingen. Uitzondering: in een run die de webhook van een routine of een gekoppelde app startte, voert hij geen opdrachten uit op de computer en verandert hij gekoppelde apps alleen met de eigen acties van de routine, tenzij de webhook van een eigen systeem komt.",
       "when": "Nooit"
     },
     "change": "Wijzigen wanneer hij vraagt",
@@ -5324,7 +5329,21 @@
     "failed": "Kon het niet leveren. Stuur het opnieuw. Lukt het weer niet, vraag {{agent}} dan om het opnieuw aan te vragen.",
     "changed": "Dit verzoek is gewijzigd terwijl je antwoordde. Er is niets verzonden. Stuur het opnieuw.",
     "empty": "Typ de waarde.",
-    "tooLarge": "Te groot (maximaal 16 KB)."
+    "tooLarge": "Te groot (maximaal 16 KB).",
+    "items": {
+      "step": "{{n}} van {{total}}",
+      "save": "Opslaan",
+      "next": "Volgende",
+      "skip": "Overslaan",
+      "back": "Terug",
+      "stop": "Hier stoppen",
+      "help": "Zo krijg je het op {{host}}",
+      "keyPlaceholder": "Plak de sleutel",
+      "where": "Blijft in je Vault, alleen voor {{agent}}.",
+      "saved": "Opgeslagen in je Vault.",
+      "skipped": "Overgeslagen.",
+      "kept": "{{saved}} van {{total}} opgeslagen in je Vault voor {{agent}}"
+    }
   },
   "agentSecrets": {
     "title": "Geheimen",
@@ -16692,6 +16711,61 @@
       "none": "De server stuurt geen instructies."
     }
   },
+  "connectorUse": {
+    "tools": "Wat ze kunnen doen",
+    "everyone": "Alle agents",
+    "use": {
+      "auto": "Gebruikt het zelf",
+      "ask": "Vraagt om goedkeuring",
+      "off": "Uit"
+    },
+    "useOf": "Gebruik van {{name}}",
+    "group": {
+      "approval": "Vragen om je goedkeuring",
+      "write": "Veranderen dingen zonder te vragen",
+      "read": "Zoeken alleen op",
+      "off": "Uit"
+    },
+    "partly": {
+      "read": "Zoekt alleen op",
+      "custom": "Sommige tools"
+    },
+    "who": {
+      "allText_one": "De {{count}} agent kan het gebruiken.",
+      "allText_other": "Alle {{count}} agents kunnen het gebruiken.",
+      "some": "Bepaalde agents",
+      "someText": "Alleen de agents die je kiest.",
+      "none": "Nog geen agent gebruikt het.",
+      "pick": "Agents kiezen",
+      "picked_one": "{{count}} agent gekozen",
+      "picked_other": "{{count}} agents gekozen",
+      "done": "Klaar",
+      "levelOf": "Toegang van {{name}}"
+    },
+    "adjust": "Aanpassen",
+    "opening": "Pagina van {{name}} wordt geopend…",
+    "routineStarted": "{{agent}} is al met de routine {{name}} begonnen.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} verliest meteen de toegang. Koppel opnieuw en het is terug.",
+    "loses_other": "{{names}} verliezen meteen de toegang. Koppel opnieuw en ze zijn allemaal terug.",
+    "losesMore": "{{names}} en nog {{count}} verliezen meteen de toegang. Koppel opnieuw en ze zijn allemaal terug.",
+    "advanced": "Geavanceerde instellingen",
+    "advancedHide": "Geavanceerde instellingen verbergen",
+    "howIn": "Hoe je inlogt",
+    "how": {
+      "auto": "Automatisch",
+      "key": "API-sleutel",
+      "own": "Eigen OAuth-app"
+    },
+    "byAddress": {
+      "title": "Koppelen via adres",
+      "text": "Vraagt de server om in te loggen, dan doe je dat op zijn pagina."
+    },
+    "asksKey": "{{host}} vraagt om een API-sleutel.",
+    "nameFromServer": "Komt van de server als je het leeg laat.",
+    "forMe": "Alleen ik",
+    "addAccountOf": "Nog een {{name}}-account toevoegen"
+  },
   "connectFlow": {
     "steps": "Stappen",
     "step": {
@@ -18081,7 +18155,14 @@
       "via": "Agents gebruiken het internet van {{name}}",
       "viaHint": "Websites zien de locatie van die computer. Wie hem heeft verbonden, kan het op zijn pagina uitzetten.",
       "offline": "Agents hebben geen internet: {{name}} is offline",
-      "stalled": "Agents hebben geen internet: {{name}} geeft zijn verbinding niet door"
+      "stalled": "Agents hebben geen internet: {{name}} deelt zijn internet nu niet",
+      "lenderStalled": "Deelt zijn internet nu niet. De agents hebben geen internet.",
+      "own": "Geen internet op deze computer. De agents wachten tot het terug is."
+    },
+    "noInternetNotice": {
+      "lent_offline": "Agents hebben geen internet. Ze gebruiken alleen het internet van {{name}}, en die is offline.",
+      "lent_stalled": "Agents hebben geen internet. Ze gebruiken alleen het internet van {{name}}, en die deelt het nu niet.",
+      "own": "Agents hebben geen internet. {{name}} heeft geen internet. Controleer de verbinding."
     },
     "maintenance": {
       "short": {
@@ -19131,7 +19212,9 @@
       "moved": "Ik ben van computer gewisseld"
     },
     "sidebar": {
-      "tip": "Wacht op {{name}}"
+      "tip": "Wacht op {{name}}",
+      "noInternet": "Nu geen internet",
+      "reconnecting": "Opnieuw verbinden"
     },
     "titleCloud": "{{name}} reageert sinds {{ago}} niet meer",
     "cloudSub": "We zijn ermee bezig"
@@ -19410,20 +19493,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> wil toegang tot je account",
+        "named": "<b>{{name}}</b> wil toegang tot je account",
         "https": "Een app op <b>{{name}}</b> wil toegang tot je account",
-        "loopback": "Een programma <b>{{name}}</b> wil toegang tot je account",
-        "app_scheme": "<b>{{name}}</b> wil toegang tot je account"
+        "loopback": "Een programma <b>{{name}}</b> wil toegang tot je account"
       },
       "thisComputer": "op deze computer",
       "second": {
         "verified": "Identiteit bevestigd op {{host}}",
         "https": "Noemt zich {{name}}, niet geverifieerd",
-        "loopback": "Noemt zich {{name}}",
+        "loopback": "Een programma op deze computer",
         "app_scheme": "Gaat terug naar de Cursor-app op deze computer"
       },
       "reservedName": "Deze naam is niet bevestigd. Controleer het adres hierboven.",
-      "reservedNameLoopback": "Deze naam is niet bevestigd. Niets bewijst dat dit programma echt {{name}} is.",
       "signedInAs": "Ingelogd als {{name}} ({{email}})",
       "switchAccount": "Ander account",
       "workspace": "Werkruimte",
@@ -19438,28 +19519,30 @@
       "can": "Mag",
       "canSee": "De agents, kanalen en wikipagina's zien die jij ziet.",
       "canSend": "Berichten namens jou sturen, gemarkeerd met via {{app}}.",
+      "canSendNameless": "Berichten namens jou sturen.",
       "canRead": "De antwoorden lezen en zien wat agents doen.",
       "canManage": "Namens jou de wijzigingen doen die jij in agentes.chat kunt doen: agents, routines, kanalen, connectors en instellingen, elk vastgelegd met de naam van deze app.",
       "never": "Nooit",
       "neverApprove": "Een goedkeuring beslissen die jij zelf niet zou kunnen beslissen.",
       "neverSettings": "Iets wijzigen wat jouw rechten niet toestaan.",
       "neverHidden": "Zien wat jij niet kunt zien.",
-      "loopbackWarning": "Elk programma op deze computer kan deze toegang krijgen. Ga alleen door als je dit net in Claude Code of een andere app op deze computer hebt gestart.",
       "startedNow": "Ga alleen door als je deze koppeling net zelf hebt gestart.",
+      "startedIn": "Ga alleen door als je dit net zelf in {{app}} hebt gestart.",
       "returnsTo": "Gaat terug naar {{place}}",
       "allow": "Toestaan",
       "cancel": "Annuleren",
-      "footer": "Je kunt ontkoppelen in Instellingen › AI-apps.",
       "loading": "Verzoek laden",
       "doneTitle": "Klaar",
       "done": "Je kunt terug naar {{app}}.",
+      "doneNameless": "Je kunt terug naar het programma.",
       "cancelledTitle": "Koppeling geannuleerd",
       "cancelled": "Er is niets gedeeld.",
       "goHome": "Naar agentes.chat",
       "language": "Taal",
       "error": {
         "app_desconhecido": "We herkennen deze app niet",
-        "app_desconhecidoText": "De app bewaarde een registratie die niet meer geldig is. Wis de opgeslagen koppeling en maak opnieuw verbinding. Typ in Claude Code /mcp, kies agentes en Clear authentication. Log in Cursor uit bij de agentes-server in Settings › MCP.",
+        "app_desconhecidoText": "De app bewaarde een registratie die niet meer geldig is. Wis de opgeslagen koppeling en maak opnieuw verbinding.",
+        "app_desconhecidoHow": "Typ in Claude Code /mcp, kies agentes en Clear authentication. Log in Cursor uit bij de agentes-server in Settings › MCP.",
         "endereco_de_retorno": "Terugkeeradres niet geregistreerd",
         "endereco_de_retornoText": "Deze app wilde terug naar een adres dat hij niet heeft geregistreerd. Voor de veiligheid zijn we hier gestopt.",
         "pedido_invalido": "We konden dit verzoek niet gebruiken",
@@ -20559,6 +20642,15 @@
       "cant": "Beantwoord met {{via}}: {{plan}} kan nu niet denken.",
       "change": "Wijzigen"
     },
+    "noInternet": {
+      "back": "Weer online · {{time}}",
+      "useUsual": "Gewone verbinding gebruiken",
+      "usedUsual": "Agents gebruiken weer de gewone verbinding.",
+      "ownerTurnsOn": "{{owner}} kan het weer aanzetten op de pagina van {{computer}}.",
+      "undo": "Ongedaan maken"
+    },
+    "automatic": "Automatisch",
+    "automaticTip": "Geschreven door agentes.chat, niet door de AI van de agent",
     "spilled": {
       "full": "Dacht op {{to}}: {{from}} was vol.",
       "away": "Dacht op {{to}}: {{from}} was weg.",
@@ -20816,6 +20908,7 @@
         "rules": "Buiten wat agents zelf mogen doen",
         "noAccess": "De agent heeft hier geen toegang toe",
         "policy": "Niet toegestaan bij dit soort werk",
+        "outsideFed": "Gestart door een webhook of het bericht van een app, dus dit mag niet",
         "credential": "Het verstuurt iets wat op een sleutel lijkt",
         "repo": "Die repository staat niet op de lijst van de agent"
       },
@@ -21182,6 +21275,10 @@
       "brain_unavailable_shared_login": "Mijn computer kan Claudes login voor alle agents nu niet gebruiken. Ik antwoord zodra het lukt. Blijft het mislukken, verbind Claude dan opnieuw in AI-accounts.",
       "brain_unavailable_lent_offline": "Ik heb nu geen internet: {{computer}} is offline en de agents van deze workspace gebruiken alleen het internet daarvan. Ik antwoord zodra hij terug is, of zodra ‘Alleen het internet van deze computer gebruiken’ op zijn pagina uit staat.",
       "brain_unavailable_lent_stalled": "Ik heb nu geen internet: {{computer}} is online maar geeft zijn verbinding niet door, en de agents van deze workspace gebruiken alleen het internet daarvan. Ik antwoord zodra hij die weer doorgeeft, of zodra ‘Alleen het internet van deze computer gebruiken’ op zijn pagina uit staat.",
+      "no_internet_lent": "Ik heb geen internet. Ik gebruik alleen het internet van {{computer}}, en die deelt het nu niet. Ik antwoord zodra het terug is, of meteen als ik terugga naar de gewone verbinding.",
+      "no_internet_ours": "Mijn verbinding viel weg en herstelt zich vanzelf. Ik antwoord zodra hij terug is.",
+      "no_internet_own": "{{computer}} heeft geen internet, dus ik kan mijn AI niet bereiken. Controleer de verbinding. Ik antwoord zodra die terug is.",
+      "no_internet_gave_up": "Ik had 24 uur geen internet en heb niet geantwoord. Vraag het opnieuw zodra het terug is.",
       "provider_unavailable": "Mijn AI-aanbieder reageert nu niet. Ik antwoord zodra die terug is.",
       "provider_wait_rate_limit": "{{provider}} beperkt nu de verzoeken van deze sleutel. Ik antwoord zodra dat weer kan.",
       "provider_wait_down": "{{provider}} is nu uitgevallen of overbelast. Ik antwoord zodra die terug is.",
@@ -22260,10 +22357,10 @@
   },
   "emailUndo": {
     "title": "Haal je e-mailadres terug",
-    "lead": "Het adres waar deze link naartoe ging, wordt weer het e-mailadres van je account. Alle sessies worden uitgelogd, de AI-apps ontkoppeld en inlogmethoden die sinds de wijziging zijn toegevoegd, werken niet meer. Ook het wachtwoord wordt gewist, en met “Wachtwoord vergeten” stel je het volgende in.",
+    "lead": "Het adres waar deze link naartoe ging, wordt weer het e-mailadres van je account. Dit logt alle sessies uit, ontkoppelt de AI-apps en wist het wachtwoord en elke inlogmethode die sinds de wijziging is toegevoegd.",
     "button": "Dit was ik niet",
     "done": "Je e-mailadres is terug",
-    "doneLead": "{{email}} is weer het e-mailadres van je account, en alle sessies zijn uitgelogd. Inlogmethoden die sinds de wijziging zijn toegevoegd, werken niet meer, en het wachtwoord is gewist: met “Wachtwoord vergeten” stel je bij het inloggen het volgende in.",
+    "doneLead": "{{email}} is weer het e-mailadres van je account. Stel om in te loggen een nieuw wachtwoord in met “Wachtwoord vergeten”.",
     "gone": "Deze link werkt niet meer",
     "goneLead": "Hij is al gebruikt, of zijn 7 dagen zijn voorbij.",
     "taken": "Een ander account gebruikt dit e-mailadres",
