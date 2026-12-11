@@ -3380,7 +3380,6 @@ export const en = {
       reportsTo: "Reports to {{name}}",
     },
     sectors: {
-      lead: "Each department has a lead, a substitute, its agents and their channels and routines.",
       ask: "Talk to {{name}}",
       /** Left in the right hand's composer, not sent. */
       askText: "Help me organize the team into departments.",
@@ -3998,10 +3997,10 @@ export const en = {
     powers: {
       title: "Workspace powers",
       help: "Only your right hand does these.",
-      team: "Sets up and changes the whole team with cards a person applies: agents, people and workspace settings",
-      routines: "Runs and deletes any agent's routine you may manage",
-      asYou: "In your own conversation, reads the Drive, the wiki and the tasks you can see",
-      mentions: "Answers an @mention in any channel without being a member, and messages it fits best",
+      team: "Sets up the team and the workspace through cards a person applies",
+      routines: "Runs and deletes the routines you may manage",
+      asYou: "In your conversation, reads the Drive, wiki and tasks you can see",
+      mentions: "Answers @mentions in any channel, and messages it is the best fit for",
     },
     card: {
       settings: "{{name}} · Settings",
@@ -7491,6 +7490,8 @@ export const en = {
     budgetDefaultHelpAmount: "Empty: the workspace default ({{amount}}).",
     budgetInvalid: "Use a value greater than zero.",
     notFound: "This agent doesn't exist or was archived.",
+    /** Its one way out: the workspace's agents. */
+    notFoundTeam: "See the team",
   },
   agentPage: {
     work: {
@@ -7921,7 +7922,6 @@ export const en = {
       with: "Who it works with",
       computer: "Computer",
     },
-    changed: "Changed",
     undo: "Undo",
     undoLabel: "Undo: {{what}}",
     before: "Before:",
@@ -8026,7 +8026,6 @@ export const en = {
     overview: {
       approvals_one: "{{count}} approval request",
       approvals_other: "{{count}} approval requests",
-      approvalsYou: "Approve or decline in Approvals or in the chat",
       approvalsWait: "Waiting for the owner or an admin",
       seeApprovals: "See requests",
       does: "What {{name}} does",
@@ -8058,7 +8057,6 @@ export const en = {
       showDiff: "See what changed",
       hideDiff: "Hide what changed",
       diff: "What changed in the instructions",
-      add: "Add",
     },
     access: {
       search: "Search a connector or area",
@@ -8155,7 +8153,6 @@ export const en = {
     performance: {
       title: "Performance",
       hint: "Its last 7 days against its usual week, the average of the 4 weeks before. When a number is far off its usual, its owner hears about it once.",
-      week: "Last 7 days",
       runs_one: "{{count}} run done in the last 7 days",
       runs_other: "{{count}} runs done in the last 7 days",
       redo: "Asked to redo",
@@ -9046,9 +9043,9 @@ export const en = {
     characters_one: "{{count}} character",
     characters_other: "{{count}} characters",
     tips: {
-      do: { title: "What to do", desc: "Day-to-day tasks", text: "Day to day: " },
-      avoid: { title: "What to avoid", desc: "Clear limits", text: "Avoid: " },
-      help: { title: "Who to ask for help", desc: "When stuck", text: "When stuck, ask {{name}} in the channel." },
+      do: { title: "What to do", text: "Day to day: " },
+      avoid: { title: "What to avoid", text: "Avoid: " },
+      help: { title: "Who to ask for help", text: "When stuck, ask {{name}} in the channel." },
     },
     noInstructions: "Without instructions, {{name}} follows only the workspace context.",
     connectedCount_one: "{{count}} connected by the workspace",
@@ -9171,7 +9168,7 @@ export const en = {
     goTo: "Go to #{{channel}}",
     openProfile: "Open profile",
     createAnother: "Create another agent",
-    adminsOnly: "Only admins and owners create agents. Ask a {{org}} admin.",
+    adminsOnly: "Only admins and owners create agents.",
     adminsOnlyKeeper: "Ask {{keeper}} to let you create agents.",
     adminsOnlyPersonal: "Ask whoever runs this space to let you create agents.",
     proposalClosed: "This proposal was already decided or expired.",
@@ -9297,8 +9294,8 @@ export const en = {
     shuffle: "Shuffle",
     handle: "In the chat: @{{handle}}",
     handleRole: "In the chat: @{{handle}} · {{role}}",
-    handleTaken: "In the chat: @{{handle}} · there's already a {{name}} here",
-    handleBlank: "Its @ for the chat comes from the name",
+    handleTaken: "In the chat: @{{handle}}, since another {{name}} is here",
+    handleBlank: "The @ to call it in the chat comes from its name",
     similar: "Like {{name}}, who comes ready-made.",
     similarAction: "Start with {{name}}",
     uses: "Will use",
@@ -21546,7 +21543,6 @@ export const en = {
     agent: "Agent",
     agentAll: "Agent: all",
     chips: { near: "Near the limit", at: "At the limit", idle: "No use" },
-    summary: { near: "{{n}} near the limit", at: "{{n}} at the limit", idle: "{{n}} with no use in the period" },
     export: "Export CSV",
     limitsHint: "Set a limit per person in Limits",
     empty: "When someone talks to an agent, this month's usage shows up here.",

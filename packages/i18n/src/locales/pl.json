@@ -3235,7 +3235,6 @@
       "reportsTo": "Podlega: {{name}}"
     },
     "sectors": {
-      "lead": "Każdy dział ma kierownika, zastępcę, swoich agentów oraz ich kanały i rutyny.",
       "ask": "Porozmawiaj z {{name}}",
       "askText": "Pomóż mi podzielić zespół na działy.",
       "leadLabel": "Kierownik",
@@ -3829,10 +3828,10 @@
     "powers": {
       "title": "Uprawnienia w przestrzeni roboczej",
       "help": "To robi tylko Twoja prawa ręka.",
-      "team": "Buduje i zmienia cały zespół kartami, które zatwierdza człowiek: agenci, osoby i ustawienia przestrzeni roboczej",
-      "routines": "Uruchamia i usuwa rutyny dowolnego agenta, którymi możesz zarządzać",
-      "asYou": "W Twojej własnej rozmowie czyta Drive, wiki i zadania, które możesz zobaczyć",
-      "mentions": "Odpowiada na @wzmiankę w dowolnym kanale, nie będąc jego członkiem, i na wiadomości, do których pasuje najlepiej"
+      "team": "Buduje zespół i przestrzeń roboczą kartami, które zatwierdza człowiek",
+      "routines": "Uruchamia i usuwa rutyny, którymi możesz zarządzać",
+      "asYou": "W twojej rozmowie czyta Drive, wiki i zadania, które widzisz",
+      "mentions": "Odpowiada na @wzmianki w dowolnym kanale i na wiadomości, do których pasuje najlepiej"
     },
     "card": {
       "settings": "{{name}} · Ustawienia",
@@ -7215,7 +7214,8 @@
     "budgetDefaultHelp": "Puste: domyślny dla przestrzeni roboczej.",
     "budgetDefaultHelpAmount": "Puste: domyślny dla przestrzeni roboczej ({{amount}}).",
     "budgetInvalid": "Podaj wartość większą od zera.",
-    "notFound": "Ten agent nie istnieje albo został zarchiwizowany."
+    "notFound": "Ten agent nie istnieje albo został zarchiwizowany.",
+    "notFoundTeam": "Zobacz zespół"
   },
   "agentPage": {
     "work": {
@@ -7618,7 +7618,6 @@
       "with": "Z kim",
       "computer": "Komputer"
     },
-    "changed": "Zmieniono",
     "undo": "Cofnij",
     "undoLabel": "Cofnij: {{what}}",
     "before": "Przedtem:",
@@ -7727,7 +7726,6 @@
       "approvals_few": "{{count}} prośby o zatwierdzenie",
       "approvals_many": "{{count}} próśb o zatwierdzenie",
       "approvals_other": "{{count}} prośby o zatwierdzenie",
-      "approvalsYou": "Zatwierdź lub odrzuć w Zatwierdzeniach albo na czacie",
       "approvalsWait": "Czeka na właściciela lub administratora",
       "seeApprovals": "Zobacz prośby",
       "does": "Co robi {{name}}",
@@ -7759,8 +7757,7 @@
     "instructions": {
       "showDiff": "Zobacz, co się zmieniło",
       "hideDiff": "Ukryj, co się zmieniło",
-      "diff": "Co się zmieniło w instrukcjach",
-      "add": "Dodaj"
+      "diff": "Co się zmieniło w instrukcjach"
     },
     "access": {
       "search": "Szukaj konektora lub obszaru",
@@ -7849,7 +7846,6 @@
     "performance": {
       "title": "Wyniki",
       "hint": "Ostatnie 7 dni w porównaniu ze zwykłym tygodniem, średnią z 4 tygodni wcześniej. Gdy liczba mocno odbiega od normy, osoba odpowiedzialna za agenta dowiaduje się o tym raz.",
-      "week": "Ostatnie 7 dni",
       "runs_one": "{{count}} uruchomienie w ostatnich 7 dniach",
       "runs_few": "{{count}} uruchomienia w ostatnich 7 dniach",
       "runs_many": "{{count}} uruchomień w ostatnich 7 dniach",
@@ -8733,17 +8729,14 @@
     "tips": {
       "do": {
         "title": "Co robić",
-        "desc": "Codzienne zadania",
         "text": "Na co dzień: "
       },
       "avoid": {
         "title": "Czego unikać",
-        "desc": "Jasne granice",
         "text": "Unikaj: "
       },
       "help": {
         "title": "Kogo prosić o pomoc",
-        "desc": "Gdy utknie",
         "text": "Gdy utkniesz, zapytaj {{name}} na kanale."
       }
     },
@@ -8867,7 +8860,7 @@
     "goTo": "Przejdź do #{{channel}}",
     "openProfile": "Otwórz profil",
     "createAnother": "Utwórz kolejnego agenta",
-    "adminsOnly": "Agentów tworzą tylko administratorzy i właściciele. Poproś administratora {{org}}.",
+    "adminsOnly": "Agentów tworzą tylko administratorzy i właściciele.",
     "adminsOnlyKeeper": "Na tworzenie agentów może ci pozwolić {{keeper}}.",
     "adminsOnlyPersonal": "Poproś osobę, która zarządza tą przestrzenią, żeby pozwoliła ci tworzyć agentów.",
     "proposalClosed": "O tej propozycji już zdecydowano albo wygasła.",
@@ -8993,7 +8986,7 @@
     "shuffle": "Losuj",
     "handle": "W czacie: @{{handle}}",
     "handleRole": "W czacie: @{{handle}} · {{role}}",
-    "handleTaken": "W czacie: @{{handle}} · {{name}} już tu jest",
+    "handleTaken": "W czacie: @{{handle}}, bo {{name}} już tu jest",
     "handleBlank": "@ do czatu powstaje z imienia",
     "similar": "Podobny do: {{name}}, gotowy od razu.",
     "similar_female": "Podobna do: {{name}}, gotowa od razu.",
@@ -21533,11 +21526,6 @@
       "near": "Blisko limitu",
       "at": "Na limicie",
       "idle": "Bez użycia"
-    },
-    "summary": {
-      "near": "Blisko limitu: {{n}}",
-      "at": "Na limicie: {{n}}",
-      "idle": "Bez użycia w okresie: {{n}}"
     },
     "export": "Eksportuj CSV",
     "limitsHint": "Ustaw limit dla osoby w Limitach",

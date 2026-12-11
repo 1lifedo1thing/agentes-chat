@@ -3016,7 +3016,6 @@
       "reportsTo": "Rapporteert aan {{name}}"
     },
     "sectors": {
-      "lead": "Elke afdeling heeft een hoofd, een vervanger, haar agenten en hun kanalen en routines.",
       "ask": "Praat met {{name}}",
       "askText": "Help me het team in afdelingen in te delen.",
       "leadLabel": "Hoofd",
@@ -3550,10 +3549,10 @@
     "powers": {
       "title": "Bevoegdheden in de workspace",
       "help": "Alleen je rechterhand doet dit.",
-      "team": "Zet het hele team op en past het aan met kaarten die een persoon toepast: agents, mensen en workspace-instellingen",
-      "routines": "Start en verwijdert routines van elke agent die jij mag beheren",
-      "asYou": "Leest in je eigen gesprek de Drive, de wiki en de taken die jij kunt zien",
-      "mentions": "Antwoordt op een @vermelding in elk kanaal zonder lid te zijn, en op berichten waar het het best bij past"
+      "team": "Zet het team en de workspace op met kaarten die een persoon toepast",
+      "routines": "Voert de routines uit die je mag beheren, en verwijdert ze",
+      "asYou": "Leest in jouw gesprek de Drive, de wiki en de taken die je ziet",
+      "mentions": "Antwoordt op @vermeldingen in elk kanaal, en op berichten waar het het best bij past"
     },
     "card": {
       "settings": "{{name}} · Instellingen",
@@ -6728,7 +6727,8 @@
     "budgetDefaultHelp": "Leeg: de standaard van de werkruimte.",
     "budgetDefaultHelpAmount": "Leeg: de standaard van de werkruimte ({{amount}}).",
     "budgetInvalid": "Gebruik een waarde groter dan nul.",
-    "notFound": "Deze agent bestaat niet of is gearchiveerd."
+    "notFound": "Deze agent bestaat niet of is gearchiveerd.",
+    "notFoundTeam": "Bekijk het team"
   },
   "agentPage": {
     "work": {
@@ -7113,7 +7113,6 @@
       "with": "Met wie",
       "computer": "Computer"
     },
-    "changed": "Gewijzigd",
     "undo": "Ongedaan maken",
     "undoLabel": "Ongedaan maken: {{what}}",
     "before": "Eerst:",
@@ -7206,7 +7205,6 @@
     "overview": {
       "approvals_one": "{{count}} goedkeuringsverzoek",
       "approvals_other": "{{count}} goedkeuringsverzoeken",
-      "approvalsYou": "Keur goed of weiger in Goedkeuringen of in de chat",
       "approvalsWait": "Wacht op de eigenaar of een beheerder",
       "seeApprovals": "Verzoeken bekijken",
       "does": "Wat {{name}} doet",
@@ -7238,8 +7236,7 @@
     "instructions": {
       "showDiff": "Bekijk wat er veranderde",
       "hideDiff": "Verberg wat er veranderde",
-      "diff": "Wat er veranderde in de instructies",
-      "add": "Toevoegen"
+      "diff": "Wat er veranderde in de instructies"
     },
     "access": {
       "search": "Zoek een connector of onderdeel",
@@ -7325,7 +7322,6 @@
     "performance": {
       "title": "Prestaties",
       "hint": "De laatste 7 dagen tegenover een normale week, het gemiddelde van de 4 weken ervoor. Wijkt een getal sterk af, dan hoort wie voor de agent verantwoordelijk is het één keer.",
-      "week": "Laatste 7 dagen",
       "runs_one": "{{count}} run gedaan in de laatste 7 dagen",
       "runs_other": "{{count}} runs gedaan in de laatste 7 dagen",
       "redo": "Verzoeken om opnieuw",
@@ -8188,17 +8184,14 @@
     "tips": {
       "do": {
         "title": "Wat te doen",
-        "desc": "Dagelijkse taken",
         "text": "Dagelijks: "
       },
       "avoid": {
         "title": "Wat te vermijden",
-        "desc": "Duidelijke grenzen",
         "text": "Vermijd: "
       },
       "help": {
         "title": "Wie om hulp te vragen",
-        "desc": "Bij vastlopen",
         "text": "Loop je vast, vraag het dan aan {{name}} in het kanaal."
       }
     },
@@ -8321,7 +8314,7 @@
     "goTo": "Naar #{{channel}}",
     "openProfile": "Profiel openen",
     "createAnother": "Nog een agent maken",
-    "adminsOnly": "Alleen beheerders en eigenaren maken agents. Vraag het een beheerder van {{org}}.",
+    "adminsOnly": "Alleen beheerders en eigenaren maken agents.",
     "adminsOnlyKeeper": "Vraag {{keeper}} of je agents mag maken.",
     "adminsOnlyPersonal": "Vraag iemand die deze ruimte beheert of je agents mag maken.",
     "proposalClosed": "Over dit voorstel is al beslist of het is verlopen.",
@@ -8447,7 +8440,7 @@
     "shuffle": "Loten",
     "handle": "In de chat: @{{handle}}",
     "handleRole": "In de chat: @{{handle}} · {{role}}",
-    "handleTaken": "In de chat: @{{handle}} · er is hier al een {{name}}",
+    "handleTaken": "In de chat: @{{handle}}, want er is hier al een {{name}}",
     "handleBlank": "De @ voor de chat komt van de naam",
     "similar": "Lijkt op {{name}}, die al klaarstaat.",
     "similarAction": "Beginnen met {{name}}",
@@ -20306,11 +20299,6 @@
       "near": "Bijna aan de limiet",
       "at": "Aan de limiet",
       "idle": "Geen gebruik"
-    },
-    "summary": {
-      "near": "{{n}} bijna aan de limiet",
-      "at": "{{n}} aan de limiet",
-      "idle": "{{n}} zonder gebruik in de periode"
     },
     "export": "CSV exporteren",
     "limitsHint": "Stel een limiet per persoon in bij Limieten",

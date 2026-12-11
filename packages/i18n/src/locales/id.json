@@ -2902,7 +2902,6 @@
       "reportsTo": "Melapor ke {{name}}"
     },
     "sectors": {
-      "lead": "Setiap departemen punya penanggung jawab, pengganti, agen, serta kanal dan rutinitas mereka.",
       "ask": "Bicara dengan {{name}}",
       "askText": "Bantu aku menata tim ke dalam departemen.",
       "leadLabel": "Penanggung jawab",
@@ -3407,10 +3406,10 @@
     "powers": {
       "title": "Kemampuan di workspace",
       "help": "Hanya tangan kanan Anda yang melakukan ini.",
-      "team": "Menyiapkan dan mengubah seluruh tim lewat kartu yang diterapkan seseorang: agen, orang, dan pengaturan workspace",
-      "routines": "Menjalankan dan menghapus rutinitas agen mana pun yang boleh Anda kelola",
-      "asYou": "Dalam percakapan Anda sendiri, membaca Drive, wiki, dan tugas yang bisa Anda lihat",
-      "mentions": "Menjawab @mention di kanal mana pun tanpa menjadi anggota, dan pesan yang paling cocok untuknya"
+      "team": "Menyiapkan tim dan workspace lewat kartu yang diterapkan seseorang",
+      "routines": "Menjalankan dan menghapus rutinitas yang bisa kamu kelola",
+      "asYou": "Di percakapanmu, membaca Drive, wiki, dan tugas yang bisa kamu lihat",
+      "mentions": "Menjawab @mention di kanal mana pun, dan pesan yang paling cocok untuknya"
     },
     "card": {
       "settings": "{{name}} · Pengaturan",
@@ -6462,7 +6461,8 @@
     "budgetDefaultHelp": "Kosong: default ruang kerja.",
     "budgetDefaultHelpAmount": "Kosong: default ruang kerja ({{amount}}).",
     "budgetInvalid": "Gunakan nilai lebih dari nol.",
-    "notFound": "Agen ini tidak ada atau sudah diarsipkan."
+    "notFound": "Agen ini tidak ada atau sudah diarsipkan.",
+    "notFoundTeam": "Lihat tim"
   },
   "agentPage": {
     "work": {
@@ -6821,7 +6821,6 @@
       "with": "Bekerja dengan siapa",
       "computer": "Komputer"
     },
-    "changed": "Diubah",
     "undo": "Urungkan",
     "undoLabel": "Urungkan: {{what}}",
     "before": "Sebelumnya:",
@@ -6904,7 +6903,6 @@
     },
     "overview": {
       "approvals_other": "{{count}} permintaan persetujuan",
-      "approvalsYou": "Setujui atau tolak di Persetujuan atau di chat",
       "approvalsWait": "Menunggu pemilik atau admin",
       "seeApprovals": "Lihat permintaan",
       "does": "Yang dikerjakan {{name}}",
@@ -6935,8 +6933,7 @@
     "instructions": {
       "showDiff": "Lihat yang berubah",
       "hideDiff": "Sembunyikan yang berubah",
-      "diff": "Yang berubah di instruksi",
-      "add": "Tambah"
+      "diff": "Yang berubah di instruksi"
     },
     "access": {
       "search": "Cari konektor atau area",
@@ -7020,7 +7017,6 @@
     "performance": {
       "title": "Kinerja",
       "hint": "7 hari terakhirnya dibanding minggu biasanya, rata-rata 4 minggu sebelumnya. Jika satu angka jauh dari biasanya, penanggung jawab agen diberi tahu sekali.",
-      "week": "7 hari terakhir",
       "runs_other": "{{count}} proses selesai dalam 7 hari terakhir",
       "redo": "Diminta mengulang",
       "failed": "Proses yang gagal",
@@ -7860,17 +7856,14 @@
     "tips": {
       "do": {
         "title": "Apa yang dikerjakan",
-        "desc": "Tugas sehari-hari",
         "text": "Sehari-hari: "
       },
       "avoid": {
         "title": "Apa yang dihindari",
-        "desc": "Batasan yang jelas",
         "text": "Hindari: "
       },
       "help": {
         "title": "Kepada siapa minta bantuan",
-        "desc": "Saat buntu",
         "text": "Saat buntu, tanyakan {{name}} di kanal."
       }
     },
@@ -7990,7 +7983,7 @@
     "goTo": "Ke #{{channel}}",
     "openProfile": "Buka profil",
     "createAnother": "Buat agen lain",
-    "adminsOnly": "Hanya admin dan pemilik yang bisa membuat agen. Minta pada admin {{org}}.",
+    "adminsOnly": "Hanya admin dan pemilik yang bisa membuat agen.",
     "adminsOnlyKeeper": "Minta {{keeper}} untuk mengizinkanmu membuat agen.",
     "adminsOnlyPersonal": "Minta orang yang mengelola ruang ini untuk mengizinkanmu membuat agen.",
     "proposalClosed": "Usulan ini sudah diputuskan atau kedaluwarsa.",
@@ -8116,7 +8109,7 @@
     "shuffle": "Acak",
     "handle": "Di chat: @{{handle}}",
     "handleRole": "Di chat: @{{handle}} · {{role}}",
-    "handleTaken": "Di chat: @{{handle}} · sudah ada {{name}} di sini",
+    "handleTaken": "Di chat: @{{handle}}, karena sudah ada {{name}} di sini",
     "handleBlank": "@ untuk chat diambil dari nama",
     "similar": "Mirip {{name}}, yang sudah siap pakai.",
     "similarAction": "Mulai dengan {{name}}",
@@ -19604,11 +19597,6 @@
       "near": "Hampir batas",
       "at": "Di batas",
       "idle": "Tanpa pemakaian"
-    },
-    "summary": {
-      "near": "{{n}} hampir batas",
-      "at": "{{n}} di batas",
-      "idle": "{{n}} tanpa pemakaian di periode ini"
     },
     "export": "Ekspor CSV",
     "limitsHint": "Atur batas per orang di Batas",
