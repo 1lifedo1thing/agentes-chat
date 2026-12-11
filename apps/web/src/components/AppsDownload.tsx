@@ -10,7 +10,7 @@ import "./apps-download.css";
 /**
  * Configurações › Apps do agentes.chat: the desktop app for the computer this page is open on (its build, version and
  * size, the other systems in a menu, the public `/download` page for the install steps), and the phone apps
- * (`usePhoneStores`). Inside the desktop app, the computer part says so instead of offering it again.
+ * (`usePhoneStores`). Inside the desktop app, the computer part says so instead of offering it or its steps again.
  */
 export function AppsDownloadSection() {
   const { t, i18n } = useTranslation();
@@ -45,9 +45,12 @@ export function AppsDownloadSection() {
                 )}
               </div>
             )}
-            <a className="ac-link gapps__more" href="/download" target="_blank" rel="noopener noreferrer">
-              {t("appsDownload.howTo")}
-            </a>
+            {/* In the app: nothing to install here, so no steps beside "already in the app". */}
+            {!inApp && (
+              <a className="ac-link gapps__more" href="/download" target="_blank" rel="noopener noreferrer">
+                {t("appsDownload.howTo")}
+              </a>
+            )}
           </div>
         </div>
       </Card>

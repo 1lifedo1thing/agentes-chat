@@ -699,16 +699,19 @@ function UsageStatisticsCard() {
           title={t("settings.telemetry.label")}
           hint={t("settings.telemetry.help")}
           status={
-            inApp ? (
-              <span className="ac-actline">
-                <span>{t("settings.telemetry.envOffHere")}</span>
+            inApp
+              ? t("settings.telemetry.envOffHere")
+              : data.envOff &&
+                t(data.report.install === "desktop" ? "settings.telemetry.envOffDesktop" : "settings.telemetry.envOff")
+          }
+          // Its way there on a line of its own: beside the words it stood next to the switch, a second control.
+          under={
+            inApp && (
+              <span>
                 <OpenThisMacButton section="server" focus="telemetry">
                   {t("machines.thisMac.openServers")}
                 </OpenThisMacButton>
               </span>
-            ) : (
-              data.envOff &&
-              t(data.report.install === "desktop" ? "settings.telemetry.envOffDesktop" : "settings.telemetry.envOff")
             )
           }
         >
