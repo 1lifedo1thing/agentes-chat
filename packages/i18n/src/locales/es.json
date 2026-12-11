@@ -17117,6 +17117,64 @@
       "none": "El servidor no envía instrucciones."
     }
   },
+  "connectorUse": {
+    "tools": "Lo que pueden hacer",
+    "everyone": "Todos los agentes",
+    "use": {
+      "auto": "Lo usa solo",
+      "ask": "Pide aprobación",
+      "off": "Desactivada"
+    },
+    "useOf": "Uso de {{name}}",
+    "group": {
+      "approval": "Piden tu aprobación",
+      "write": "Cambian cosas sin preguntar",
+      "read": "Solo consultan",
+      "off": "Desactivadas"
+    },
+    "partly": {
+      "read": "Solo consulta",
+      "custom": "Algunas herramientas"
+    },
+    "who": {
+      "allText_one": "El {{count}} agente puede usarlo.",
+      "allText_many": "Los {{count}} agentes pueden usarlo.",
+      "allText_other": "Los {{count}} agentes pueden usarlo.",
+      "some": "Agentes específicos",
+      "someText": "Solo los que elijas.",
+      "none": "Ningún agente lo usa todavía.",
+      "pick": "Elegir agentes",
+      "picked_one": "{{count}} agente elegido",
+      "picked_many": "{{count}} agentes elegidos",
+      "picked_other": "{{count}} agentes elegidos",
+      "done": "Listo",
+      "levelOf": "Acceso de {{name}}"
+    },
+    "adjust": "Ajustar",
+    "opening": "Abriendo la página de {{name}}…",
+    "routineStarted": "{{agent}} ya empezó la rutina {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} pierde el acceso al instante. Si vuelves a conectar, vuelve a usarlo.",
+    "loses_many": "{{names}} pierden el acceso al instante. Si vuelves a conectar, todos vuelven a usarlo.",
+    "loses_other": "{{names}} pierden el acceso al instante. Si vuelves a conectar, todos vuelven a usarlo.",
+    "losesMore": "{{names}} y {{count}} más pierden el acceso al instante. Si vuelves a conectar, todos vuelven a usarlo.",
+    "advanced": "Ajustes avanzados",
+    "advancedHide": "Ocultar ajustes avanzados",
+    "howIn": "Cómo entrar",
+    "how": {
+      "auto": "Automático",
+      "key": "Clave de API",
+      "own": "App OAuth propia"
+    },
+    "byAddress": {
+      "title": "Conectar por dirección",
+      "text": "Si el servidor pide iniciar sesión, entras en su página."
+    },
+    "asksKey": "{{host}} pide una clave de API.",
+    "nameFromServer": "Viene del servidor si lo dejas vacío.",
+    "forMe": "Solo yo",
+    "addAccountOf": "Agregar otra cuenta de {{name}}"
+  },
   "connectFlow": {
     "steps": "Pasos",
     "step": {

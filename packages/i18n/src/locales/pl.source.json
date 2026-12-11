@@ -40860,6 +40860,129 @@
   "toolReview.instructions.none": {
     "value": "The server sends no instructions."
   },
+  "connectorUse.tools": {
+    "value": "What they can do"
+  },
+  "connectorUse.everyone": {
+    "value": "All agents"
+  },
+  "connectorUse.use.auto": {
+    "value": "Uses it alone"
+  },
+  "connectorUse.use.ask": {
+    "value": "Asks for approval"
+  },
+  "connectorUse.use.off": {
+    "value": "Off"
+  },
+  "connectorUse.useOf": {
+    "value": "Use of {{name}}"
+  },
+  "connectorUse.group.approval": {
+    "value": "Ask for your approval"
+  },
+  "connectorUse.group.write": {
+    "value": "Change things without asking"
+  },
+  "connectorUse.group.read": {
+    "value": "Only look things up"
+  },
+  "connectorUse.group.off": {
+    "value": "Off"
+  },
+  "connectorUse.partly.read": {
+    "value": "Only looks things up"
+  },
+  "connectorUse.partly.custom": {
+    "value": "Some tools"
+  },
+  "connectorUse.who.allText": {
+    "value": {
+      "one": "The {{count}} agent can use it.",
+      "other": "All {{count}} agents can use it."
+    }
+  },
+  "connectorUse.who.some": {
+    "value": "Specific agents"
+  },
+  "connectorUse.who.someText": {
+    "value": "Only the ones you pick."
+  },
+  "connectorUse.who.none": {
+    "value": "No agent uses it yet."
+  },
+  "connectorUse.who.pick": {
+    "value": "Pick agents"
+  },
+  "connectorUse.who.picked": {
+    "value": {
+      "one": "{{count}} agent picked",
+      "other": "{{count}} agents picked"
+    }
+  },
+  "connectorUse.who.done": {
+    "value": "Done"
+  },
+  "connectorUse.who.levelOf": {
+    "value": "{{name}}'s access"
+  },
+  "connectorUse.adjust": {
+    "value": "Adjust"
+  },
+  "connectorUse.opening": {
+    "value": "Opening {{name}}'s page…"
+  },
+  "connectorUse.routineStarted": {
+    "value": "{{agent}} already started the {{name}} routine."
+  },
+  "connectorUse.routineWhen": {
+    "value": "{{agent}} · {{when}}"
+  },
+  "connectorUse.loses": {
+    "value": {
+      "one": "{{names}} loses access right away. Connect again and it's back.",
+      "other": "{{names}} lose access right away. Connect again and they're all back."
+    }
+  },
+  "connectorUse.losesMore": {
+    "value": "{{names}} and {{count}} more lose access right away. Connect again and they're all back."
+  },
+  "connectorUse.advanced": {
+    "value": "Advanced settings"
+  },
+  "connectorUse.advancedHide": {
+    "value": "Hide advanced settings"
+  },
+  "connectorUse.howIn": {
+    "value": "How to sign in"
+  },
+  "connectorUse.how.auto": {
+    "value": "Automatic"
+  },
+  "connectorUse.how.key": {
+    "value": "API key"
+  },
+  "connectorUse.how.own": {
+    "value": "Own OAuth app"
+  },
+  "connectorUse.byAddress.title": {
+    "value": "Connect by address"
+  },
+  "connectorUse.byAddress.text": {
+    "value": "If the server asks you to sign in, you do it on its page."
+  },
+  "connectorUse.asksKey": {
+    "value": "{{host}} asks for an API key."
+  },
+  "connectorUse.nameFromServer": {
+    "value": "Comes from the server when left empty."
+  },
+  "connectorUse.forMe": {
+    "value": "Only me"
+  },
+  "connectorUse.addAccountOf": {
+    "value": "Add another {{name}} account"
+  },
   "connectFlow.steps": {
     "value": "Steps"
   },

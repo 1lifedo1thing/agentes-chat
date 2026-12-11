@@ -16692,6 +16692,61 @@
       "none": "De server stuurt geen instructies."
     }
   },
+  "connectorUse": {
+    "tools": "Wat ze kunnen doen",
+    "everyone": "Alle agents",
+    "use": {
+      "auto": "Gebruikt het zelf",
+      "ask": "Vraagt om goedkeuring",
+      "off": "Uit"
+    },
+    "useOf": "Gebruik van {{name}}",
+    "group": {
+      "approval": "Vragen om je goedkeuring",
+      "write": "Veranderen dingen zonder te vragen",
+      "read": "Zoeken alleen op",
+      "off": "Uit"
+    },
+    "partly": {
+      "read": "Zoekt alleen op",
+      "custom": "Sommige tools"
+    },
+    "who": {
+      "allText_one": "De {{count}} agent kan het gebruiken.",
+      "allText_other": "Alle {{count}} agents kunnen het gebruiken.",
+      "some": "Bepaalde agents",
+      "someText": "Alleen de agents die je kiest.",
+      "none": "Nog geen agent gebruikt het.",
+      "pick": "Agents kiezen",
+      "picked_one": "{{count}} agent gekozen",
+      "picked_other": "{{count}} agents gekozen",
+      "done": "Klaar",
+      "levelOf": "Toegang van {{name}}"
+    },
+    "adjust": "Aanpassen",
+    "opening": "Pagina van {{name}} wordt geopend…",
+    "routineStarted": "{{agent}} is al met de routine {{name}} begonnen.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} verliest meteen de toegang. Koppel opnieuw en het is terug.",
+    "loses_other": "{{names}} verliezen meteen de toegang. Koppel opnieuw en ze zijn allemaal terug.",
+    "losesMore": "{{names}} en nog {{count}} verliezen meteen de toegang. Koppel opnieuw en ze zijn allemaal terug.",
+    "advanced": "Geavanceerde instellingen",
+    "advancedHide": "Geavanceerde instellingen verbergen",
+    "howIn": "Hoe je inlogt",
+    "how": {
+      "auto": "Automatisch",
+      "key": "API-sleutel",
+      "own": "Eigen OAuth-app"
+    },
+    "byAddress": {
+      "title": "Koppelen via adres",
+      "text": "Vraagt de server om in te loggen, dan doe je dat op zijn pagina."
+    },
+    "asksKey": "{{host}} vraagt om een API-sleutel.",
+    "nameFromServer": "Komt van de server als je het leeg laat.",
+    "forMe": "Alleen ik",
+    "addAccountOf": "Nog een {{name}}-account toevoegen"
+  },
   "connectFlow": {
     "steps": "Stappen",
     "step": {
