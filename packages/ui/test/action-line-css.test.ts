@@ -56,3 +56,13 @@ test("a dialog's foot never holds a button wider than the dialog: its words end 
   expect(rule(endGhost)).toContain("max-width: calc(100% + var(--ghost-plate))");
   expect(rule(".ac-dialog__foot-acts")).toContain("flex: none");
 });
+
+test("a quiet link that wraps a name stays within its line's width, breaking by words, not past the edge", () => {
+  const wrap = rule(".ac-link--action.ac-link--wrap");
+  for (const d of ["white-space: normal", "overflow-wrap: anywhere", "max-width: 100%", "min-width: 0"])
+    expect(wrap).toContain(d);
+  // Among words, after a link earlier in the line: no extra step before it.
+  expect(rule(":not(.ac-acts) > .ac-link--action + .ac-link--action:not(.ac-link--wrap)")).toContain(
+    "margin-inline-start: var(--space-2)",
+  );
+});
