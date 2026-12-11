@@ -12836,11 +12836,13 @@ html:not([data-pointer]) .ac-optcard > .ac-optrow:focus-visible {
   gap: 10px;
   outline: none;
 }
+/* The name, and what the step means at the line's end; when both don't fit, the meaning takes the line under it. */
 .ac-effort__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 2px 12px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--faint);
