@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Manifest, Shot } from "./capture";
@@ -538,7 +538,7 @@ test("the command: a push's second take, read from files", () => {
   }
 });
 
-test("the command: the takes with the sample data swapped count, and are kept, when sample data is among the files and its list is not, as main's code decides", () => {
+test("the command: the takes with the sample data swapped count when sample data is among the files and its list is not", () => {
   const dir = mkdtempSync(join(tmpdir(), "catalog-compare-"));
   try {
     const file = (name: string, text: string) => {
@@ -558,19 +558,16 @@ test("the command: the takes with the sample data swapped count, and are kept, w
         ...["--files", file("files.txt", files), "--out", out],
       ]);
       expect(ran.exitCode).toBe(0);
-      return {
-        diff: JSON.parse(readFileSync(join(out, "diff.json"), "utf8")),
-        kept: ["main-app.json", "main-data.json"].filter((name) => existsSync(join(out, name))),
-      };
+      return JSON.parse(readFileSync(join(out, "diff.json"), "utf8"));
     };
-    const data = run("apps/web/src/Card.tsx\napps/web/test/fake-api.ts\n");
-    expect(data.diff).toMatchObject({ changed: [], sample: { only: [{ story: "A--x", mode: "m" }] } });
-    expect(data.kept).toEqual(["main-app.json", "main-data.json"]);
+    expect(run("apps/web/src/Card.tsx\napps/web/test/fake-api.ts\n")).toMatchObject({
+      changed: [],
+      sample: { only: [{ story: "A--x", mode: "m" }] },
+    });
     for (const files of ["apps/web/src/Card.tsx\n", "apps/web/test/fake-api.ts\nscripts/catalog/sample-data.ts\n"]) {
-      const app = run(files);
-      expect(app.diff.changed).toEqual([{ story: "A--x", mode: "m", before: "a1", after: "A1" }]);
-      expect(app.diff).not.toHaveProperty("sample");
-      expect(app.kept).toEqual([]);
+      const diff = run(files);
+      expect(diff.changed).toEqual([{ story: "A--x", mode: "m", before: "a1", after: "A1" }]);
+      expect(diff).not.toHaveProperty("sample");
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

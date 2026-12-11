@@ -10,7 +10,7 @@
  * changed only when the second take repeats it. `--seen` (once per manifest) is an earlier run of main: a look main drew
  * there is no change. `--files` lists the paths a pull request changes, one a line. When they change the stories' sample
  * data and not its list (`swapsCount` in sample-data.ts), `--main-app` and `--main-data` are the takes with it swapped
- * (`Swapped`), also written to `<out>/main-app.json` and `<out>/main-data.json`.
+ * (`Swapped`).
  * `--pr`: the run is a pull request's, which with no pictures of main's to compare with is `not_compared`, never
  * `none`. Writes `<out>/diff.json`, `<out>/summary.md` (text only) and `<out>/manifest.json` (the head's shards as one,
  * a picture the second take did not repeat recorded as unstable). Changed pictures never fail it.
@@ -434,8 +434,6 @@ if (import.meta.main) {
   // Read by the workflow, which warns with it.
   if (shaky) writeFileSync(join(values.out, "unstable.txt"), `${shaky.join("\n")}\n`);
   writeFileSync(join(values.out, "manifest.json"), `${JSON.stringify(kept(head, diff, base, again, seen), null, 2)}\n`);
-  if (swapped?.mainApp) writeFileSync(join(values.out, "main-app.json"), JSON.stringify(swapped.mainApp));
-  if (swapped?.mainData) writeFileSync(join(values.out, "main-data.json"), JSON.stringify(swapped.mainData));
   console.log(
     `${suite.heading}: ${diff.state}, ${diff.changed.length} changed, ${diff.added.length} added, ${diff.removed.length} removed, ${diff.unstable.length} unstable`,
   );

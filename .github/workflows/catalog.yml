@@ -315,7 +315,7 @@ jobs:
       # A pull request that changes the stories' sample data (scripts/catalog/sample-data.ts) changes pictures of screens
       # whose app is as it was. So what changed is pictured with the sample data swapped: main's app with the pull
       # request's, then the pull request's app with main's, each time the stories compare.ts leaves `mixed` (`compare`
-      # there). It leaves none when main's code would not count the takes (`swapsCount`), as when the pull request
+      # there). It leaves none when compare.ts would not count the takes (`swapsCount`), as when the pull request
       # changes the list itself. A catalog that does not build or a story that breaks that way leaves the comparison as
       # it was, and a sweeping change is not pictured again here either. Each side gets its own install: a dependency is
       # part of the app.
@@ -549,8 +549,6 @@ jobs:
           name: picture-manifest
           path: |
             catalog-out/result/manifest.json
-            catalog-out/result/main-app.json
-            catalog-out/result/main-data.json
             catalog-out/result/diff.json
             catalog-out/result/coverage.json
             catalog-out/result/summary.md
