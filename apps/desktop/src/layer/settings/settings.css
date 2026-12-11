@@ -62,7 +62,7 @@
   gap: var(--space-3);
 }
 /* A row's picture about as tall as its title's line, as the kit's rows want it: a 30 or 32 px tile over that 22 px
-   line reached into the line under it. */
+   line would reach into the line under it. */
 .dk-sx .ac-setrow__lead > :is(.dk-logo, .ac-brand--sm) {
   width: 24px;
   height: 24px;

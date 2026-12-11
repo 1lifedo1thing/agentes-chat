@@ -722,8 +722,8 @@ export function Popover() {
               <Banner
                 icon="alert"
                 tone="warn"
-                // The server's name, then why, the button under both: the whole sentence squeezed beside the button
-                // wrapped word by word.
+                // The server's name, then why, the button under both: a whole sentence beside the button would wrap
+                // word by word.
                 title={serverName(current)}
                 actions={
                   tooOld === "app-too-old" ? (

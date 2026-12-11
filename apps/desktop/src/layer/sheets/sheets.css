@@ -148,7 +148,7 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-/* Its first line takes the sheet's width: balanced, two sentences broke mid-phrase ("With / Not now"). */
+/* Its first line takes the sheet's width: balanced, two sentences would break mid-phrase ("With / Not now"). */
 .dk-sh__lead {
   color: var(--muted);
   font-size: 14.5px;
@@ -179,7 +179,7 @@
   align-items: baseline;
   gap: var(--space-1) var(--space-2);
 }
-/* The command on a chip of its own: right after the agent's name it read as part of it ("Dev ls ~/Desktop"). */
+/* The command on a chip of its own: right after the agent's name it would read as part of it ("Dev ls ~/Desktop"). */
 .dk-sh__by > .dk-sh__code {
   padding: 0 var(--space-1);
   border-radius: var(--radius-xs);
