@@ -134,9 +134,10 @@ export function BoardFacts({
       text:
         mine && owner.kind === "person" ? t("dashboards.meta.byYou") : t("dashboards.meta.by", { name: owner.name }),
     });
-  facts.push({ key: "widgets", text: t("dashboards.meta.widgets", { count: widgets }) });
+  facts.push({ key: "widgets", icon: "grid", text: t("dashboards.meta.widgets", { count: widgets }) });
   facts.push({
     key: "updated",
+    icon: "clock",
     text: t("dashboards.meta.updated", { when: relativeTime(t, i18n.language, updatedAt, new Date(now)) }),
   });
   return <FactLine facts={facts} />;

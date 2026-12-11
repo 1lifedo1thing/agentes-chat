@@ -40,7 +40,13 @@ export function DashboardsPage() {
           {t("dashboards.home")}
         </span>
         <FactLine
-          facts={[{ key: "widgets", text: t("dashboards.meta.widgets", { count: list.data.home?.widgetCount ?? 0 }) }]}
+          facts={[
+            {
+              key: "widgets",
+              icon: "grid",
+              text: t("dashboards.meta.widgets", { count: list.data.home?.widgetCount ?? 0 }),
+            },
+          ]}
         />
       </span>
     </>

@@ -892,11 +892,7 @@ function NewWidgetBody({
         {mode === "ask" && bell}
       </div>
       {/* A quiet note: the footer's main button is "Test again" while it shows. */}
-      {stale && !editing && (
-        <Notice icon="info" className="nwc__stale">
-          {t("dashboards.newWidget.stale")}.
-        </Notice>
-      )}
+      {stale && !editing && <Notice className="nwc__stale">{t("dashboards.newWidget.stale")}.</Notice>}
       <div className="wg__body">{body}</div>
       <div className="wg__foot">{foot}</div>
       {!asking && (
