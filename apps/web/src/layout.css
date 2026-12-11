@@ -14654,7 +14654,14 @@ html:not([data-pointer]) .store-item__open:focus-visible {
   line-height: 21px;
   font-weight: 600;
   color: var(--ink);
-  /* A long name wraps whole, as the line under it does: its end is what tells two connections apart. */
+  /* A store's service: one line beside its tag (a long one ends in an ellipsis and reads whole on its page). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A connection's name wraps whole, as the line under it does: its end is what tells two connections apart. */
+.store-item--link .store-item__text > b {
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 /* The state under a name wraps rather than losing its end (an account, a count) to an ellipsis. */

@@ -144,20 +144,25 @@
 }
 
 @media (max-width: 560px) {
-  /* A line on a phone: the mark, the name with its plan and owner after it, the tightest window's use (its words, no
-     bar) and the chevron on one line; the agents that think with it under them all, as on a wide row. */
+  /* A line on a phone: the mark, the name with its plan and owner after it (wrapping in the row's width) and the
+     chevron; under them, from the mark's edge, the agents that think with it and, at that line's end, the tightest
+     window's use (its words, no bar). */
   .plan-rows.aa-list .plan-row__head {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
   .plan-rows.aa-list .plan-row__head > .plan-row__chevron {
-    grid-area: 1 / 4;
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  .plan-rows.aa-list .plan-row__head > .aa-agents {
+    grid-area: 2 / 1 / 3 / 3;
   }
   .plan-rows.aa-list .plan-row__head > :is(.plan-row__meter, .aa-state) {
-    grid-area: 1 / 3;
+    grid-area: 2 / 3;
     justify-self: end;
     min-height: 0;
     font-size: 13px;
-    line-height: var(--line);
+    line-height: 20px;
   }
   .plan-rows.aa-list .plan-row__head > .plan-row__meter {
     display: block;
