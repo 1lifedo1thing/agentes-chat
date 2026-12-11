@@ -18,7 +18,16 @@ import { useReducedMotion, useTheme } from "@/ui/theme";
 import { frameClock } from "./clock";
 import { useFacesAwake, useLivePaused } from "./live";
 import type { AgentLookInput } from "./looks";
-import { type AgentMode, agentLayout, framedByDefault, framedLayout, poseFor, STILL_T, seedOf } from "./poses";
+import {
+  type AgentMode,
+  agentLayout,
+  framedByDefault,
+  framedLayout,
+  memberLayout,
+  poseFor,
+  STILL_T,
+  seedOf,
+} from "./poses";
 import { asCtx, compile, RecordingContext } from "./recorder";
 import { replay } from "./skia-ctx";
 
@@ -33,9 +42,9 @@ export interface AgentAvatarProps {
   name?: string;
   /**
    * The agent standing in its own pixel sky, in a rounded tile (like the web's framed avatar). Default:
-   * framed from 20 to 63pt; the tiny faces and the big hero stand on their own.
+   * framed from 20 to 63pt; the tiny faces and the big hero stand on their own. "member" fills a photo tile.
    */
-  framed?: boolean;
+  framed?: boolean | "member";
   /** Holds one face (the sign-in screens: eyes shut while a password is typed); writing still wins. */
   expression?: Expression;
   /**
@@ -82,18 +91,23 @@ export function agentFrame(
   t: number,
   seed: number,
   reduced: boolean,
-  frame?: { dark: boolean },
+  frame?: { dark: boolean; member?: boolean },
   expression?: Expression,
   dark = frame?.dark ?? false,
   extra?: { gaze?: Gaze | undefined; bodyless?: boolean | undefined; sky?: boolean | undefined; px?: number },
 ) {
   const accessory = agent.accessory && agent.accessory !== "none" ? agent.accessory : undefined;
-  const box = frame ? framedLayout(size, Boolean(accessory)) : agentLayout(size, Boolean(accessory));
+  const box = frame?.member
+    ? memberLayout(size, accessory)
+    : frame
+      ? framedLayout(size, Boolean(accessory))
+      : agentLayout(size, Boolean(accessory));
   const rec = new RecordingContext();
   if (frame && extra?.sky !== false) drawSky(rec, agent.color, size, frame.dark);
   // Away on a routine: the frame keeps its sky and waits for it.
   if (frame && extra?.bodyless) return compile(rec.commands);
-  const base = poseFor(mode, t, seed, reduced);
+  // Member portraits face forward. A turn or squash would push the sides past the photo's clip.
+  const base = frame?.member ? {} : poseFor(mode, t, seed, reduced);
   const looked = extra?.gaze ? { ...base, ...GAZE[extra.gaze] } : base;
   const px = extra?.px ?? 1;
   rec.save();
@@ -218,7 +232,7 @@ function AgentAvatarView({
         t,
         seed,
         reduced,
-        tile ? { dark } : undefined,
+        tile ? { dark, member: tile === "member" } : undefined,
         expression,
         onDark,
         { gaze, bodyless, sky: false, px },
@@ -279,7 +293,7 @@ function AgentAvatarView({
         tile && {
           borderRadius: radius ?? size * 0.3,
           overflow: "hidden",
-          borderWidth: StyleSheet.hairlineWidth,
+          borderWidth: tile === "member" ? 0 : StyleSheet.hairlineWidth,
           borderColor: c.line,
         },
       ]}
