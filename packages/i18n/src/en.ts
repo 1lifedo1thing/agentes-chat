@@ -7698,7 +7698,7 @@ export const en = {
           againTitle: "Sign in to {{brand}} again",
           /** Before a new sign-in where the person has accounts of that AI there: the browser would bring one of those back. */
           haveNote:
-            "You already have {{accounts}} here. To sign in with another account, sign out of {{brand}} in your browser first, or copy the link and open it in a private window.",
+            "You already have {{accounts}} here. For another account, copy the link and open it in a private window.",
           againNote: "Sign in again as {{account}}. {{name}} thinks with it again as soon as you're done.",
           footSignIn: "You type your password on {{brand}}'s page.",
           footKey: "The key goes encrypted straight to {{computer}}.",

@@ -7433,7 +7433,7 @@ export const ptBR = {
           againTitle: "Entrar de novo no {{brand}}",
           /** Before a new sign-in where the person has accounts of that AI there: the browser would bring one of those back. */
           haveNote:
-            "Você já tem {{accounts}} aqui. Para entrar com outra conta, saia do {{brand}} no navegador antes, ou copie o link e abra numa janela anônima.",
+            "Você já tem {{accounts}} aqui. Para outra conta, copie o link e abra numa janela anônima.",
           againNote: "Entre de novo como {{account}}. O {{name}} volta a pensar com ela assim que você terminar.",
           againNote_female:
             "Entre de novo como {{account}}. A {{name}} volta a pensar com ela assim que você terminar.",

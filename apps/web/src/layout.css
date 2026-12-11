@@ -13438,6 +13438,18 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 .ai-panel > .ac-setnote {
   margin: 0;
 }
+/* In a dialog the chosen option's panel is part of the dialog's body, under its picker: no card round it (a card in
+   the dialog's card), so its words and fields start on the picker's edge. */
+.ac-dialog .ai-panel {
+  --card-pad: 0px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.ac-dialog .ai-panel > .ac-card__foot {
+  padding-block: 12px 0;
+}
 /* Under the key's steps a note's icon sits centred in the numbers' 20px, its words the kit's gap after it. */
 .ai-panel > .agp-addacct__step ~ .ac-setnote > :first-child {
   margin-inline-start: calc((20px - 14px) / 2);
