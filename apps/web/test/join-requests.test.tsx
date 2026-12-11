@@ -510,7 +510,8 @@ describe("an invitation link asks to join", () => {
     expect(state.calls.find((c) => c.method === "invites.ask")?.args).toEqual(["lnk", {}]);
     expect(heading()).toBe("Pedido enviado");
     expect(lead()).toBe("Você entra assim que um admin aprovar.");
-    expect(text()).toContain("Esperando um admin da Acme");
+    // Said once: no card under it saying the request waits.
+    expect(text()).not.toContain("Esperando um admin da Acme");
 
     // Approved: the next check finds them in.
     state.previews = {

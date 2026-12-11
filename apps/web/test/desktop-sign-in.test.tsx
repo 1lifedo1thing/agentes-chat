@@ -305,7 +305,10 @@ describe("in the browser, for the app", () => {
     });
     await settle(3);
     expect(heading()).toBe("O login não terminou.");
-    expect(document.querySelector(".auth__lead")?.textContent).toMatch(/Volte ao app para tentar de novo\.$/);
+    // Its why ends in its own way on: no second one after it.
+    expect(document.querySelector(".auth__lead")?.textContent).toBe(
+      "Essa conta não informou um email confirmado. Tente outro jeito de entrar.",
+    );
   });
 
   test("an early-access token from the app's window goes on to the provider, for the sign-up it makes", async () => {

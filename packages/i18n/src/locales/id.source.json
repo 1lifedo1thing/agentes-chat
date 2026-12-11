@@ -1284,7 +1284,7 @@
     "value": "The agents stop when it's off"
   },
   "hosting.own.license": {
-    "value": "Free forever, AGPL license"
+    "value": "AGPL license"
   },
   "hosting.own.continue": {
     "value": "Continue on my server"
@@ -1944,7 +1944,7 @@
     "value": "Hi. {{org}} invited you."
   },
   "invite.helloAs": {
-    "value": "Hi. {{name}} invited you to {{org}}, as {{roles}}."
+    "value": "Hi. {{name}} invited you, as {{roles}}."
   },
   "invite.helloAsNoName": {
     "value": "Hi. {{org}} invited you, as {{roles}}."
@@ -1965,7 +1965,7 @@
     "value": "{{org}} invited you."
   },
   "invite.calledYouAs": {
-    "value": "{{name}} invited you to {{org}}, as {{roles}}."
+    "value": "{{name}} invited you, as {{roles}}."
   },
   "invite.calledYouAsNoName": {
     "value": "{{org}} invited you, as {{roles}}."
@@ -1995,7 +1995,7 @@
     "value": "You're already in {{org}}."
   },
   "invite.usedLead": {
-    "value": "This invitation was used on {{date}}. Just open it."
+    "value": "This invitation was used on {{date}}."
   },
   "invite.open": {
     "value": "Open {{org}}"
@@ -4488,8 +4488,7 @@
     "value": "Finds what people say about {{org}} online and brings what needs an answer."
   },
   "onboarding.areas.list.marketing.connect": {
-    "value": "He starts with the web already. Connect to go further",
-    "female": "She starts with the web already. Connect to go further"
+    "value": "Connect where you post"
   },
   "onboarding.areas.list.marketing.today": {
     "value": "what people say about {{org}} online"
@@ -4918,18 +4917,15 @@
     "value": "Couldn't make the photo. Try again."
   },
   "onboarding.member.title": {
-    "value": "Welcome to {{org}}, {{first}}"
-  },
-  "onboarding.member.titleNoName": {
-    "value": "Welcome to {{org}}"
-  },
-  "onboarding.member.titlePersonal": {
     "value": "Welcome, {{first}}"
   },
-  "onboarding.member.titleNoNamePersonal": {
+  "onboarding.member.titleNoName": {
     "value": "Welcome"
   },
   "onboarding.member.intro": {
+    "value": "At {{org}}, everyone brings an agent for a problem of their own."
+  },
+  "onboarding.member.introPersonal": {
     "value": "Here, everyone brings an agent for a problem of their own."
   },
   "onboarding.member.noPermission": {

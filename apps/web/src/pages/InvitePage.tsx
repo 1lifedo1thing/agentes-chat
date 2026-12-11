@@ -1829,9 +1829,7 @@ function AskAsAccount({ token, preview }: { token: string; preview: InvitationPr
                 : t("invite.ask.sentNoEmail")
           }
           step="sent"
-        >
-          <WaitCard host={host} title={t(modeKey(preview, "invite.ask.waitCard"), { org })} />
-        </InviteScreen>
+        />
       );
   }
 

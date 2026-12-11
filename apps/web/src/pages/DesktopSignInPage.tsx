@@ -83,7 +83,8 @@ export function DesktopSignInPage({
   };
 
   const name = provider ? t(`auth.provider.${provider}`) : "";
-  // A cancel at the provider is its own title: "didn't finish" over "was cancelled" would say it twice.
+  // A cancel at the provider is its own title: "didn't finish" over "was cancelled" would say it twice. Any other
+  // refusal's why ends in its own way on, so no second one follows it.
   const why = state === "refused" && error ? signInRefusalText(t, error, canReset) : "";
   const [title, lead] =
     state === "done"
@@ -98,7 +99,7 @@ export function DesktopSignInPage({
           : why
             ? cancelledReturn(error)
               ? [why, t("auth.desktop.refusedLead")]
-              : [t("auth.desktop.refused"), `${why} ${t("auth.desktop.refusedLead")}`]
+              : [t("auth.desktop.refused"), why]
             : [t("auth.desktop.opening", { provider: name }), ""];
 
   return (

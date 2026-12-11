@@ -581,7 +581,7 @@ export const en = {
       server: "You look after the server and Postgres",
       care: "Updates and backups are yours",
       off: "The agents stop when it's off",
-      license: "Free forever, AGPL license",
+      license: "AGPL license",
       continue: "Continue on my server",
       address: "Server address",
       connect: "Connect",
@@ -865,14 +865,15 @@ export const en = {
     hello: "Hi. {{name}} invited you to {{org}}.",
     helloNoName: "Hi. {{org}} invited you.",
     /** The roles the invitation gives (ADR 0184), as the email names them. */
-    helloAs: "Hi. {{name}} invited you to {{org}}, as {{roles}}.",
+    /** The page's header names the workspace, so the titles with roles leave it out. */
+    helloAs: "Hi. {{name}} invited you, as {{roles}}.",
     helloAsNoName: "Hi. {{org}} invited you, as {{roles}}.",
     nameLead: "First: what does the team call you?",
     newPasswordLead: "You'll use it to get into {{org}} now and every time after.",
     enter: "Join {{org}}",
     calledYou: "{{name}} invited you to {{org}}.",
     calledYouNoName: "{{org}} invited you.",
-    calledYouAs: "{{name}} invited you to {{org}}, as {{roles}}.",
+    calledYouAs: "{{name}} invited you, as {{roles}}.",
     calledYouAsNoName: "{{org}} invited you, as {{roles}}.",
     signedInLead: "You're signed in as {{email}}.",
     passwordLead: "Enter your password to join.",
@@ -883,7 +884,7 @@ export const en = {
     fullLead:
       "Your invitation still works. Ask whoever invited you to open a seat, and you join through this same link.",
     usedTitle: "You're already in {{org}}.",
-    usedLead: "This invitation was used on {{date}}. Just open it.",
+    usedLead: "This invitation was used on {{date}}.",
     open: "Open {{org}}",
     expiredOn: "This invitation expired on {{date}}.",
     expiredAsk: "{{name}} can send another. Shall I ask?",
@@ -2000,8 +2001,7 @@ export const en = {
           role: "Marketing",
           heading: "{{name}}, for marketing",
           does: "Finds what people say about {{org}} online and brings what needs an answer.",
-          connect: "He starts with the web already. Connect to go further",
-          connect_female: "She starts with the web already. Connect to go further",
+          connect: "Connect where you post",
           today: "what people say about {{org}} online",
           working: "{{name}} is looking for what people say about {{org}}",
           instructions:
@@ -2215,15 +2215,14 @@ export const en = {
      * in. `{{org}}`: the workspace's name. `{{first}}`: the person's first name.
      */
     member: {
-      title: "Welcome to {{org}}, {{first}}",
-      titleNoName: "Welcome to {{org}}",
-      titlePersonal: "Welcome, {{first}}",
-      titleNoNamePersonal: "Welcome",
-      /** What people do here, under the team. */
-      intro: "Here, everyone brings an agent for a problem of their own.",
+      title: "Welcome, {{first}}",
+      titleNoName: "Welcome",
+      /** What people do here, under the team: the only place the workspace's name shows. */
+      intro: "At {{org}}, everyone brings an agent for a problem of their own.",
+      introPersonal: "Here, everyone brings an agent for a problem of their own.",
       /** Without the permission to create agents: one line, then the way into the workspace. */
       noPermission: "Ask an admin to let you create agents.",
-      /** The workspace's name is the title's: the button says what it does at any length. */
+      /** The workspace's name is the intro's: the button says what it does at any length. */
       enter: "Open the workspace",
       /** The way into the workspace with no agent of theirs yet, beside the logo. */
       later: "Not now, open {{org}}",

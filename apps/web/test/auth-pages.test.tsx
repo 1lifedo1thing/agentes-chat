@@ -1040,7 +1040,7 @@ describe("Aceitar convite", () => {
         { id: ADA_ID, name: "Ada", appearance: { color: "amber", eyes: "dots", accessory: "beanie" } },
       ],
     });
-    expect(heading()).toBe("Oi. Ana chamou você para a Acme, como Suporte.");
+    expect(heading()).toBe("Oi. Ana chamou você, como Suporte.");
     const org = document.querySelector(".invite__org")?.textContent;
     expect(org).toContain("Max vai trabalhar com você");
     expect(org).not.toContain("trabalham lá");
@@ -1315,7 +1315,7 @@ describe("Aceitar convite", () => {
     });
     await settle(4);
     expect(heading()).toBe("Você já está na Acme.");
-    expect(lead()).toBe("Este convite já foi usado, em 12 out. É só abrir.");
+    expect(lead()).toBe("Este convite já foi usado, em 12 out.");
     await press("Abrir a Acme", 10);
     expect(router.state.location.pathname.startsWith(`/org/${ORG_ID}`)).toBe(true);
     cleanup();

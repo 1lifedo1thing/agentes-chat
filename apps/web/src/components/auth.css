@@ -84,6 +84,7 @@
   margin: 4px 0 0;
   font-size: 14px;
   color: var(--muted);
+  text-wrap: pretty;
 }
 .auth__step {
   display: flex;

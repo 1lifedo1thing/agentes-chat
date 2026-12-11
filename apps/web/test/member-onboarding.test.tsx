@@ -359,10 +359,10 @@ describe("a member's onboarding (ADR 0264)", () => {
   test("without the permission to create agents: the hello says so, and its one button opens the workspace", async () => {
     const state = joined({ makes: false });
     const r = await welcome(state);
-    expect(heading()).toBe(WIZARD);
+    expect(heading()).toBe("Boas-vindas, Walter");
     // No count and no question: nothing to answer here.
     expect(eyebrow()).toBeUndefined();
-    expect(lead()).toBe("Aqui, cada pessoa traz o agente que resolve um problema dela.");
+    expect(lead()).toBe("Na Acme, cada pessoa traz o agente que resolve um problema dela.");
     expect(box().querySelector(".ac-dialog__foot-note")?.textContent).toBe(
       "Peça a um admin para deixar você criar agentes.",
     );

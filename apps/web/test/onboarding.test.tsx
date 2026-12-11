@@ -1069,13 +1069,11 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     expect(heading()).toBe("O time da Acme começa com a Iara");
   });
 
-  test("work that starts with no app: Continue at once, in her own words", async () => {
+  test("work that starts with no app: Continue at once", async () => {
     await open(settingUp({ area: "marketing" }));
     expect(heading()).toBe("Gabi, do marketing");
     expect(lead()).toBe("Acha o que falam da Acme na internet e traz o que pede resposta.");
-    expect(box().querySelector(".onb-apps__label")?.textContent).toBe(
-      "Ela já começa pela internet. Conecte para ir além",
-    );
+    expect(box().querySelector(".onb-apps__label")?.textContent).toBe("Conecte onde você posta");
     expect(continueOff()).toBe(false);
   });
 

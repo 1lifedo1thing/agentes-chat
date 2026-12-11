@@ -246,12 +246,8 @@ export function MemberOnboardingPage({ orgId, returned = null }: { orgId: string
               computer={false}
             />
           }
-          title={
-            first
-              ? t(modeKey(org, "onboarding.member.title"), { org: org.name, first })
-              : t(modeKey(org, "onboarding.member.titleNoName"), { org: org.name })
-          }
-          lead={t("onboarding.member.intro")}
+          title={first ? t("onboarding.member.title", { first }) : t("onboarding.member.titleNoName")}
+          lead={t(modeKey(org, "onboarding.member.intro"), { org: org.name })}
           note={<BoxNote icon="lock">{t("onboarding.member.noPermission")}</BoxNote>}
           acts={
             <Button
