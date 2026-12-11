@@ -19339,7 +19339,7 @@ export const en = {
       removeAll: "Remove for everyone",
       removeAgent: "Only for {{name}}",
       removeTitle: "Remove {{folder}}?",
-      removeText: "No agent uses this folder on this computer anymore. To allow it again, only on the computer itself.",
+      removeText: "No agent here can use this folder anymore. Only the computer itself can allow it again.",
       removeAgentTitle: "Take {{folder}} away from {{name}}?",
       removeAgentText: "{{name}} stops using this folder. The other agents keep it.",
       remove: "Remove",

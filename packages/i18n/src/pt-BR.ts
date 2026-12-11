@@ -19065,7 +19065,7 @@ export const ptBR = {
       removeAll: "Remover para todos",
       removeAgent: "Só para {{name}}",
       removeTitle: "Remover {{folder}}?",
-      removeText: "Nenhum agente usa mais esta pasta neste computador. Para liberar de novo, só no próprio computador.",
+      removeText: "Nenhum agente daqui pode mais usar esta pasta. Só o próprio computador pode liberar de novo.",
       removeAgentTitle: "Tirar {{folder}} de {{name}}?",
       removeAgentText: "{{name}} deixa de usar esta pasta. Os outros agentes continuam.",
       remove: "Remover",
