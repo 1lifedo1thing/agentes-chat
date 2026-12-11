@@ -13735,6 +13735,10 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 .key-row {
   padding: var(--row-py) var(--space-4);
 }
+/* The logo as far from the name as an account's in the list above, so both lists' names start on one edge. */
+.key-row.ac-mediarow--row {
+  column-gap: var(--space-3);
+}
 /* Their actions are small ghost buttons, 32px boxes: the name's line takes their axis, as the kit's MediaRow gives a
    plated one's, so they keep the row's padding above as the words under them keep it below. */
 .key-row:has(> .ac-mediarow__end .ac-btn--sm) {
@@ -13742,6 +13746,12 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 }
 .key-row__tail {
   gap: var(--space-3);
+}
+/* In a wide list the key's facts start under its name, as an account's do in the list above it. */
+@container (min-width: 480px) {
+  .key-row > .ac-mediarow__body {
+    grid-column: 2 / -1;
+  }
 }
 /* Under the words in a narrow list, the key's state starts the line and its ⋯ ends it, on the row's right edge as on a
    wide row. */
