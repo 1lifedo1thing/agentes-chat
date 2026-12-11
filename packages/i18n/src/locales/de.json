@@ -14132,7 +14132,7 @@
   "access": {
     "matrixTitle": "Zugriff der Agenten",
     "matrixHint": "Standardmäßig fragen sensible Aktionen (Merge, Deploy, Teilen, Bezahlen) nach einer Freigabe. Um es pro Tool festzulegen, öffne den Konnektor.",
-    "matrixHow": "Klicke auf eine Zelle, um sie zu ändern:",
+    "matrixHow": "Klicke auf eine Zelle, um die Stufe zu ändern.",
     "openConnectors": "Konnektoren öffnen",
     "kindLabel": "Anzeigen",
     "kind": {

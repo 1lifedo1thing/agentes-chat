@@ -3508,7 +3508,7 @@ html:not([data-pointer]) .artifact-table__sort:focus-visible {
 /* The list scrolls under its search past a few rows, as tall as the roles' checklist: at 200px a dialog with room to
    spare cut its third role in half. */
 .people-picker__results {
-  max-height: min(320px, 40vh);
+  max-height: 320px;
   overflow-y: auto;
   border-bottom: 1px solid var(--line);
 }

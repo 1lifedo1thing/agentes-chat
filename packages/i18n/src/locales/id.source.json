@@ -34487,7 +34487,7 @@
     "value": "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the connector."
   },
   "access.matrixHow": {
-    "value": "Click a cell to change it:"
+    "value": "Click a cell to change its level."
   },
   "access.openConnectors": {
     "value": "Open Connectors"

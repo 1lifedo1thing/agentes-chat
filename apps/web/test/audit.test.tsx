@@ -123,8 +123,8 @@ describe("Configurações → Auditoria", () => {
   test("in German and Japanese the toolbar and the days' headings keep their places", async () => {
     const { r } = await go();
     for (const [lang, problems] of [
-      ["de", "Abgelehnt und fehlgeschlagen"],
-      ["ja", "却下と失敗"],
+      ["de", "Probleme"],
+      ["ja", "問題"],
     ] as const) {
       await showIn(r.services, lang);
       const audit = document.querySelector(".audit") as HTMLElement;

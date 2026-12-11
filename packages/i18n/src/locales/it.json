@@ -14676,7 +14676,7 @@
   "access": {
     "matrixTitle": "Accesso degli agenti",
     "matrixHint": "Di norma le azioni sensibili (merge, deploy, condivisione, pagamento) chiedono l'approvazione. Per impostarlo strumento per strumento, apri il connettore.",
-    "matrixHow": "Fai clic su una cella per cambiarla:",
+    "matrixHow": "Fai clic su una cella per cambiare il livello.",
     "openConnectors": "Apri Connettori",
     "kindLabel": "Mostra",
     "kind": {

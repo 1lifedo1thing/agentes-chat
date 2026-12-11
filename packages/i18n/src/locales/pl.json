@@ -15193,7 +15193,7 @@
   "access": {
     "matrixTitle": "Dostęp agentów",
     "matrixHint": "Domyślnie wrażliwe akcje (merge, deploy, udostępnianie, płatności) proszą o zatwierdzenie. Aby ustawić to narzędzie po narzędziu, otwórz konektor.",
-    "matrixHow": "Kliknij komórkę, żeby ją zmienić:",
+    "matrixHow": "Kliknij komórkę, aby zmienić poziom.",
     "openConnectors": "Otwórz Konektory",
     "kindLabel": "Pokaż",
     "kind": {

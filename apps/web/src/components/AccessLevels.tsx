@@ -364,11 +364,11 @@ export function AccessMatrixSection() {
         title={t("access.matrixTitle")}
         hint={{
           name: t("common.about", { label: t("access.matrixTitle") }),
-          // How a cell reads and changes, behind the ⓘ rather than a legend line under the table.
+          // How a cell changes, behind the ⓘ rather than a legend line under the table: each cell names its level,
+          // and a lock on one says it asks (its tooltip too).
           text: (
             <>
-              {t("access.matrixHow")} {levelLabel("none")}, {levelLabel("read")}, {levelLabel("write")}.{" "}
-              <Icon name="lock" size={14} /> {t("access.asksLegend")}. {t("access.matrixHint")}{" "}
+              {t("common.joinSentences", { a: t("access.matrixHow"), b: t("access.matrixHint") })}{" "}
               <Link
                 className="ac-link"
                 to="/org/$orgId/settings/$section"

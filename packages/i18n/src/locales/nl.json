@@ -14201,7 +14201,7 @@
   "access": {
     "matrixTitle": "Toegang van agents",
     "matrixHint": "Standaard vragen gevoelige acties (merge, deploy, delen, betalen) om goedkeuring. Wil je het per tool instellen? Open dan de connector.",
-    "matrixHow": "Klik op een cel om het te wijzigen:",
+    "matrixHow": "Klik op een cel om het niveau te wijzigen.",
     "openConnectors": "Connectors openen",
     "kindLabel": "Toon",
     "kind": {

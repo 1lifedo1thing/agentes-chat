@@ -104,7 +104,7 @@ export function AiAppsSection() {
             title={t("apps.server")}
             hint={{
               name: t("common.about", { label: t("apps.server") }),
-              text: `${t("apps.serverHelp")} ${t("apps.footer")}`,
+              text: t("common.joinSentences", { a: t("apps.serverHelp"), b: t("apps.footer") }),
             }}
           />
         </div>

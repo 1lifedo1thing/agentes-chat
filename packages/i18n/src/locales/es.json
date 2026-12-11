@@ -14572,7 +14572,7 @@
   "access": {
     "matrixTitle": "Acceso de los agentes",
     "matrixHint": "Por defecto, las acciones sensibles (merge, deploy, compartir, pagar) piden aprobación. Para ajustarlo herramienta por herramienta, abre el conector.",
-    "matrixHow": "Haz clic en una celda para cambiarla:",
+    "matrixHow": "Haz clic en una celda para cambiar el nivel.",
     "openConnectors": "Abrir Conectores",
     "kindLabel": "Mostrar",
     "kind": {

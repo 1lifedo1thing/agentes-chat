@@ -13625,7 +13625,7 @@
   "access": {
     "matrixTitle": "智能体权限",
     "matrixHint": "默认情况下，敏感操作（合并、部署、分享、付款）需要审批。如需逐个工具设置，请打开连接器。",
-    "matrixHow": "点击单元格即可更改：",
+    "matrixHow": "点击单元格即可更改级别。",
     "openConnectors": "打开连接器",
     "kindLabel": "显示",
     "kind": {

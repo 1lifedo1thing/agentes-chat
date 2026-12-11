@@ -243,10 +243,8 @@ describe("Configurações → Agentes e acesso: the matrix", () => {
     const about = section.getByRole("button", { name: "Sobre Acesso dos agentes" });
     const hint = document.getElementById(about.getAttribute("aria-describedby") ?? "");
     expect(hint?.textContent).toBe(
-      "Clique numa célula para trocar: Sem acesso, Ler, Ler e escrever.  pede aprovação. Por padrão, ações sensíveis (merge, deploy, compartilhar, pagar) pedem aprovação. Para ajustar ferramenta por ferramenta, abra o conector. Abrir Conectores",
+      "Clique numa célula para trocar o nível. Por padrão, ações sensíveis (merge, deploy, compartilhar, pagar) pedem aprovação. Para ajustar ferramenta por ferramenta, abra o conector. Abrir Conectores",
     );
-    // The lock that marks a cell that asks, drawn between the two spaces before its words.
-    expect(hint?.querySelector("svg")).not.toBeNull();
     // The way there is a link in the ⓘ, not a path to follow.
     expect(hint?.querySelector("a")?.getAttribute("href")).toBe(`/org/${ORG_ID}/settings/connectors`);
     // The heading keeps its own name; nothing else is said above the table.

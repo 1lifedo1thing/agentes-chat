@@ -14056,7 +14056,7 @@
   "access": {
     "matrixTitle": "Ajan erişimi",
     "matrixHint": "Varsayılan olarak hassas işlemler (birleştirme, dağıtım, paylaşım, ödeme) onay ister. Araç araç ayarlamak için bağlayıcıyı açın.",
-    "matrixHow": "Değiştirmek için bir hücreye tıklayın:",
+    "matrixHow": "Seviyeyi değiştirmek için bir hücreye tıklayın.",
     "openConnectors": "Bağlayıcıları aç",
     "kindLabel": "Göster",
     "kind": {

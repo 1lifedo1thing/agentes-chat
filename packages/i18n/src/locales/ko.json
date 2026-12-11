@@ -13546,7 +13546,7 @@
   "access": {
     "matrixTitle": "에이전트 접근 권한",
     "matrixHint": "기본적으로 민감한 작업(머지, 배포, 공유, 결제)은 승인을 요청해요. 도구별로 설정하려면 커넥터를 여세요.",
-    "matrixHow": "셀을 클릭해 변경하세요:",
+    "matrixHow": "셀을 클릭하면 수준을 바꿀 수 있어요.",
     "openConnectors": "커넥터 열기",
     "kindLabel": "표시",
     "kind": {

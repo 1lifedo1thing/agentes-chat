@@ -15213,7 +15213,7 @@ export const en = {
     matrixTitle: "Agent access",
     matrixHint:
       "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the connector.",
-    matrixHow: "Click a cell to change it:",
+    matrixHow: "Click a cell to change its level.",
     openConnectors: "Open Connectors",
     kindLabel: "Show",
     kind: { connectors: "Connectors", builtin: "Built-in" },
