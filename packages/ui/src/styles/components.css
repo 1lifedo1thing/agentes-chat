@@ -11810,6 +11810,12 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   }
 }
 
+/* QR code (`QrCode`): as wide as its box, square, a block so no line's descender room sits under it. */
+.ac-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 /* Pixel sky (the agents' world): a canvas filling its parent, blocky when scaled. */
 .ac-sky {
   position: absolute;
