@@ -296,12 +296,11 @@ th.pu-num .pu-sort {
 .pu-days .ac-usage-days {
   height: 110px;
 }
-/* A column per day, as the chart above draws them (`.ac-usage-days`): each number under its own day's bar, the first
-   and the last kept inside the chart's edges. */
+/* A column per day, as the chart above draws them (`.ac-usage-days`, whose 3px gaps move a number at most 1.5px):
+   each number under its own day's bar, the first and the last kept inside the chart's edges. */
 .pu-axis {
   display: grid;
   grid-template-columns: repeat(var(--days, 31), minmax(0, 1fr));
-  gap: 3px;
   margin: 6px 0 8px;
   font-size: 12.5px;
   color: var(--faint);
