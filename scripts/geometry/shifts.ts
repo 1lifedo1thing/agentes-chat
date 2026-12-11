@@ -74,14 +74,13 @@ export const SIZES = [
  *   side).
  *   Rows gliding (an entrance that moves them) are motion on purpose and skipped; a row only fading in still counts.
  *   Positions are relative to the list, so a panel sliding in moves nothing.
- * `__shift.why(ms)` says what the page did in its last `ms`, for a step that never ends (`stuck`): where it is, what
- * changed (element and attribute, or `childList`), how often layout moved, ResizeObserver loops, endless animations.
+ * `__shift.why(ms)` watches the page for `ms` when a step never ends (`stuck`), and says where it is, what changed
+ * (element and attribute, or `childList`), how often layout moved, its ResizeObserver loops and endless animations.
+ * Only then: watching all along would change the timing of what it is there to catch.
  */
 export const MEASURE = String.raw`(() => {
   if (window.__shift) return;
-  const s = { entries: [], jumps: [], lastInput: -1e9, lastChange: performance.now(), changes: [], moves: [], loops: [] };
-  const keep = (list) => { if (list.length > 600) list.splice(0, 300); };
-  addEventListener('error', (e) => { if (String(e.message).includes('ResizeObserver loop')) { s.loops.push(performance.now()); keep(s.loops); } });
+  const s = { entries: [], jumps: [], lastInput: -1e9, lastChange: performance.now() };
   window.__shift = s;
   const input = () => { s.lastInput = performance.now(); };
   for (const t of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(t, input, { capture: true, passive: true });
@@ -94,8 +93,6 @@ export const MEASURE = String.raw`(() => {
   };
   new PerformanceObserver((list) => {
     for (const e of list.getEntries()) {
-      s.moves.push(e.startTime);
-      keep(s.moves);
       if (e.hadRecentInput) continue;
       const stayed = (x) => {
         const el = x.node && x.node.nodeType === 3 ? x.node.parentElement : x.node;
@@ -119,12 +116,9 @@ export const MEASURE = String.raw`(() => {
       s.entries.push({ at: Math.round(e.startTime), value: e.value, where, sources: (e.sources || []).map((x) => label(x.node) + ' [' + box(x.previousRect) + ']→[' + box(x.currentRect) + ']') });
     }
   }).observe({ type: 'layout-shift', buffered: true });
-  const watch = () => new MutationObserver((records) => {
-    s.lastChange = performance.now();
-    for (const r of records) s.changes.push({ at: s.lastChange, node: r.target, kind: r.type === 'attributes' ? r.attributeName : r.type });
-    keep(s.changes);
-  })
-    .observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-busy', 'data-loading', 'src'] });
+  // What a screen waits on to settle, and what why names when it never does.
+  const changing = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-busy', 'data-loading', 'src'] };
+  const watch = () => new MutationObserver(() => { s.lastChange = performance.now(); }).observe(document, changing);
   if (document.documentElement) watch(); else addEventListener('DOMContentLoaded', watch);
   const gliding = (row) => row.getAnimations().some((a) => a.effect && a.effect.getKeyframes().some((k) => 'transform' in k || 'translate' in k || 'top' in k));
   let before = new Map();
@@ -183,17 +177,32 @@ export const MEASURE = String.raw`(() => {
     return out;
   };
   s.quietFor = () => performance.now() - s.lastChange;
-  s.why = (ms) => {
-    const since = performance.now() - ms;
-    const endless = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity);
-    return {
-      path: location.pathname + location.search,
-      changes: s.changes.filter((c) => c.at >= since).slice(-200).map((c) => label(c.node) + ' (' + c.kind + ')'),
-      moves: s.moves.filter((t) => t >= since).length,
-      loops: s.loops.filter((t) => t >= since).length,
-      animations: endless.map((a) => (a.animationName || a.id || 'animation') + ' on ' + label(a.effect.target)),
-    };
-  };
+  s.why = (ms) => new Promise((ok) => {
+    const changes = [];
+    let moves = 0;
+    let loops = 0;
+    const mo = new MutationObserver((records) => {
+      for (const r of records) changes.push(label(r.target) + ' (' + (r.type === 'attributes' ? r.attributeName : r.type) + ')');
+    });
+    mo.observe(document, changing);
+    const po = new PerformanceObserver((list) => { moves += list.getEntries().length; });
+    po.observe({ type: 'layout-shift' });
+    const loop = (e) => { if (String(e.message).includes('ResizeObserver loop')) loops += 1; };
+    addEventListener('error', loop);
+    setTimeout(() => {
+      mo.disconnect();
+      po.disconnect();
+      removeEventListener('error', loop);
+      const endless = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity);
+      ok({
+        path: location.pathname + location.search,
+        changes: changes.slice(-200),
+        moves,
+        loops,
+        animations: endless.map((a) => (a.animationName || a.id || 'animation') + ' on ' + label(a.effect.target)),
+      });
+    }, ms);
+  });
   s.click = (selector, text) => {
     const all = [...document.querySelectorAll(selector)].filter((e) => !text || (e.textContent || '').includes(text));
     const el = all.find((e) => e.getBoundingClientRect().height > 0);
@@ -516,15 +525,15 @@ async function openTab(
     if (lately.length) out.push(`${lately.length} requests answered in the last 2 s: ${mostOf(lately)}`);
     const page = await Promise.race([
       run<Why>("window.__shift.why(2000)").catch((e: Error) => e.message),
-      Bun.sleep(2000).then(() => null),
+      Bun.sleep(4000).then(() => null),
     ]);
-    if (page === null) out.push("the page didn't answer for 2 s (a script that never ends)");
+    if (page === null) out.push("the page didn't answer for 4 s (a script that never ends)");
     else if (typeof page === "string") out.push(`the page couldn't say (${page})`);
     else {
       out.unshift(`on ${page.path}`);
-      if (page.changes.length) out.push(`${page.changes.length} changes in the last 2 s: ${mostOf(page.changes)}`);
-      if (page.moves) out.push(`layout moved ${page.moves} times in the last 2 s`);
-      if (page.loops) out.push(`${page.loops} ResizeObserver loops in the last 2 s`);
+      if (page.changes.length) out.push(`${page.changes.length} changes in 2 s: ${mostOf(page.changes)}`);
+      if (page.moves) out.push(`layout moved ${page.moves} times in 2 s`);
+      if (page.loops) out.push(`${page.loops} ResizeObserver loops in 2 s`);
       if (page.animations.length) out.push(`${page.animations.length} endless animations: ${mostOf(page.animations)}`);
     }
     return out.join("; ");
