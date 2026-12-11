@@ -170,7 +170,7 @@ export function SkillsCard() {
             {offers.map(({ skill: s, why }) =>
               row(
                 s,
-                <Button size="sm" disabled={action.isPending} onClick={() => set(s, true)}>
+                <Button size="sm" className="sk-arow__teach" disabled={action.isPending} onClick={() => set(s, true)}>
                   {t("skills.page.teach")}
                 </Button>,
                 why,
