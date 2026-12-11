@@ -54,11 +54,14 @@ describe("the screens before the app never leave anyone without a way on", () =>
 
   test("the address an invitation is for wraps whole, its mark on the first line, never cut", () => {
     const parts = src("features/auth/invite-parts.tsx");
-    const locked = parts.slice(parts.indexOf("export function LockedEmail("), parts.indexOf("export function ErrorLine("));
+    const locked = parts.slice(
+      parts.indexOf("export function LockedEmail("),
+      parts.indexOf("export function ErrorLine("),
+    );
     expect(locked).not.toContain("numberOfLines");
     expect(locked).toContain('<LineIcon variant="subhead" name="lock"');
     const screen = flat("features/auth/InviteScreen.tsx");
-    expect(screen).toContain('<Text variant="body"> {invitation.email} </Text>');
+    expect(screen).toContain('<Text variant="body">{invitation.email}</Text>');
   });
 
   test("the link's three steps keep one sky, each on its own screen", () => {

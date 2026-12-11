@@ -163,9 +163,7 @@ function Invitation({ token, mail, onAsked }: { token: string; mail?: string; on
       <AgentsThere agents={invitation.agents ?? []} more={invitation.moreAgents ?? 0} />
       <View style={[styles.locked, { backgroundColor: c.sunken }]}>
         <InfoHint name={t("common.about", { label: t("auth.email") })} text={t("invite.emailHelp")} variant="body">
-          <Text variant="body">
-            {invitation.email}
-          </Text>
+          <Text variant="body">{invitation.email}</Text>
         </InfoHint>
       </View>
       {error ? (
