@@ -118,10 +118,8 @@ const WORK: Shot[] = [
   W("Agents", "Task manager", "Two at work", main("task-manager/index.tsx"), "/task-manager"),
   W("Agents", "Task", "Running", main("task-manager/[runId].tsx"), `/task-manager/${RUNNING_TASK_ID}`),
   W("Agents", "Task", "Gone", main("task-manager/[runId].tsx"), "/task-manager/run-1"),
-  // AI accounts
-  W("AI accounts", "Agent AI", "Loaded", main("agent-ai/[id].tsx"), `/agent-ai/${ADA_ID}`),
+  // AI accounts (an agent's "Thinks with" and its "More options" are the team world's)
   W("AI accounts", "Agent model", "Atlas on a plan", main("agent-model/[id].tsx"), `/agent-model/${ATLAS_ID}`),
-  W("AI accounts", "Agent AI advanced", "Loaded", main("agent-advanced/[id].tsx"), `/agent-advanced/${ADA_ID}`),
   W("AI accounts", "Add account", "Loaded", main("agent-add-account/[id].tsx"), `/agent-add-account/${ADA_ID}`),
   W("AI accounts", "Use on other agents", "Atlas's plan", main("agent-setup/[id].tsx"), `/agent-setup/${ATLAS_ID}`),
   W("AI accounts", "Change AI", "Two agents", main("agents-ai.tsx"), `/agents-ai?ids=${ADA_ID},${ATLAS_ID}`),
@@ -508,10 +506,6 @@ const WORK: Shot[] = [
   W("Shell", "Workspaces", "Sheet", "(app)/workspaces-sheet.tsx", "/workspaces-sheet", "sheet"),
   W("Shell", "Add workspace", "Sheet", "(app)/me/add-workspace.tsx", "/me/add-workspace", "sheet"),
   W("Shell", "Notifications ask", "Sheet", "(app)/push-ask.tsx", "/push-ask", "sheet"),
-  // The welcome's sheets opened on their own, with no welcome under way: the AI's and the photo's plan lines stay out.
-  W("Shell", "Welcome", "Connect an AI", "(app)/arrival-ai.tsx", "/arrival-ai", "sheet"),
-  W("Shell", "Welcome", "Photo with the team", "(app)/arrival-photo.tsx", "/arrival-photo", "sheet"),
-  W("Shell", "Welcome", "Tour", "(app)/arrival-tour.tsx", "/arrival-tour", "sheet"),
   W("Chat", "New channel", "Blank", "(app)/new-channel.tsx", "/new-channel", "sheet"),
   W("Chat", "Share to", "Nothing shared", "(app)/share-to.tsx", "/share-to", "sheet"),
   W("Chat", "Chart", "Opened on its own", "(app)/chart.tsx", "/chart", "sheet"),
@@ -549,7 +543,7 @@ const MEMBER: Shot[] = [
   M("Agents", "Team", "Member", main("team.tsx"), "/team"),
   M("Agents", "Sector", "Member", main("sector/[id].tsx"), `/sector/${SECTOR_ID}`),
   M("AI accounts", "AI accounts", "Member", main("ai-accounts.tsx"), "/ai-accounts"),
-  M("AI accounts", "Agent AI", "Member", main("agent-ai/[id].tsx"), `/agent-ai/${ADA_ID}`),
+  M("Agents", "Thinks with", "Member", main("agent-ai/[id].tsx"), `/agent-ai/${ADA_ID}`),
   M("AI accounts", "Usage", "Member", main("usage.tsx"), "/usage"),
   M("Work", "Routine", "Member", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
   M("Files", "Board", "Member", main("board/[id].tsx"), `/board/${BOARD_ID}`),
@@ -1199,6 +1193,9 @@ export const SHOTS: Shot[] = [
   ...STEPS,
 ];
 
+const WELCOME_SHEET =
+  "a welcome sheet keeps the height of its first draw: the welcome opens it once the agents are read, but a sheet's shot opens it at launch, before that read, so it comes out empty or cut short";
+
 /**
  * The route files with no shot, and why (phone-routes.test.ts holds every other route to a shot): those that only send
  * on to another screen, what the Android device cannot show, and what the made-up workspace cannot answer yet.
@@ -1224,6 +1221,9 @@ export const NOT_PICTURED: Record<string, string> = {
     "adjusts a team the right hand proposed in its card, which the pictures cannot tap",
   "(app)/(main,sheet)/new-agent/import-preview.tsx":
     "what a read of a file, a link or a reply found, which the pictures cannot pick or paste",
+  "(app)/arrival-ai.tsx": WELCOME_SHEET,
+  "(app)/arrival-photo.tsx": WELCOME_SHEET,
+  "(app)/arrival-tour.tsx": WELCOME_SHEET,
   "(app)/arrival-permissions.tsx":
     "the system's questions a welcome under way still has to ask: opened on its own, it has none and draws nothing",
 };
