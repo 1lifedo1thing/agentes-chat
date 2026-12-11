@@ -12152,8 +12152,8 @@
     "manage": "Gestionar habilidades",
     "page": {
       "meta": "Lo que el equipo de {{org}} sabe hacer.",
-      "metaFor": "Lo que {{name}} sabe, y lo que el equipo puede enseñarle.",
-      "metaFor_female": "Lo que {{name}} sabe, y lo que el equipo puede enseñarle.",
+      "metaFor": "Lo que sabe {{name}}.",
+      "metaFor_female": "Lo que sabe {{name}}.",
       "for": "Para",
       "forEveryone": "Todos los agentes",
       "teachNew": "Enseñar algo nuevo",
@@ -13235,7 +13235,7 @@
       "newRow": "Nueva sesión",
       "resize": "Ancho de la lista",
       "local": "en la computadora",
-      "empty": "Aquí aparecen las sesiones que abres o a las que te llaman."
+      "empty": "Aquí aparecen las sesiones que inicias o a las que te unes."
     },
     "home": {
       "mode": "Coding mode",
@@ -13250,7 +13250,6 @@
       "repoSearch": "Busca o escribe owner/name",
       "newLocal": "Proyecto nuevo en la computadora: {{name}}",
       "useRepo": "Usar {{repo}}",
-      "repoNote": "Un nombre sin owner crea un proyecto solo en la computadora del agente, sin repositorio remoto.",
       "hint": "@ llama a alguien a la sesión",
       "start": "Empezar"
     },
@@ -13261,8 +13260,8 @@
       "more": "Más",
       "openPr": "Abrir el PR #{{number}}",
       "close": "Cerrar esta sesión",
-      "closeHint": "Sale de la lista: el worktree se borra, la rama queda",
-      "closeHintKeeps": "Sale de la lista: el worktree se borra, la rama queda y lo que no tiene commit se guarda en la computadora",
+      "closeHint": "Borra el worktree, mantiene la rama",
+      "closeHintKeeps": "Borra el worktree, mantiene la rama y lo que no tiene commit",
       "closeDirtyTitle": "¿Cerrar la sesión sin guardar?",
       "closeDirty_one": "{{count}} archivo abierto tiene cambios que no guardaste. Se pierden al cerrar la sesión.",
       "closeDirty_many": "{{count}} archivos abiertos tienen cambios que no guardaste. Se pierden al cerrar la sesión.",
@@ -14051,7 +14050,7 @@
     "deleteTitle": "¿Mover {{title}} a la papelera?",
     "deleteText": "Va a la papelera de la wiki durante 30 días, y puedes restaurarla desde allí. Mientras tanto, los enlaces a ella pasan a “página por crear”.",
     "deleted": "{{title}} se movió a la papelera.",
-    "noBacklinksHint": "Ninguna página enlaza aquí todavía. Escribe [[{{title}}]] en otra.",
+    "noBacklinksHint": "Ninguna página enlaza aquí todavía.",
     "allVersions": "Ver las {{count}} versiones",
     "historyText": "Cada vez que se guarda es una versión, con quién la hizo y quién la pidió.",
     "pickVersion": "Elige una versión para ver qué cambió.",
@@ -14067,7 +14066,7 @@
       "week_other": "{{count}} consultas esta semana",
       "last": "{{name}} la usó {{when}}",
       "lastIn": "{{name}} la usó {{when}}, respondiendo en #{{channel}}",
-      "none": "Ningún agente la usó todavía. Entra en las respuestas cuando alguien pregunta sobre el tema."
+      "none": "Ningún agente la ha usado todavía."
     },
     "editedWhen": "editó {{when}}",
     "access": {
@@ -15029,7 +15028,7 @@
     "path": "Ruta de la carpeta",
     "up": "Subir un nivel",
     "folderEmptyTitle": "Esta carpeta está vacía",
-    "folderEmptyText": "Suelta archivos aquí o súbelos. Arrastrar un archivo a una carpeta lo mueve allí.",
+    "folderEmptyText": "Suelta archivos aquí o súbelos.",
     "folderEmptyViewer": "Los archivos que se pongan en esta carpeta aparecen aquí.",
     "move": "Mover",
     "moveToMenu": "Mover a",
@@ -18864,7 +18863,7 @@
       "removeAll": "Quitar para todos",
       "removeAgent": "Solo para {{name}}",
       "removeTitle": "¿Quitar {{folder}}?",
-      "removeText": "Ningún agente usa más esta carpeta en esta computadora. Para volver a permitirla, solo desde la propia computadora.",
+      "removeText": "Ningún agente de aquí puede usar ya esta carpeta. Solo el propio ordenador puede permitirla de nuevo.",
       "removeAgentTitle": "¿Quitarle {{folder}} a {{name}}?",
       "removeAgentText": "{{name}} deja de usar esta carpeta. Los demás agentes la conservan.",
       "remove": "Quitar",
@@ -19280,7 +19279,6 @@
       "step1": "Instala la app de agentes.chat en ella:",
       "step2": "Ábrela e inicia sesión con tu cuenta.",
       "step3": "Haz clic en Permitir cuando pregunte si los agentes de {{org}} pueden usarla.",
-      "shows": "Aparece aquí sola, solo para ti hasta que la compartas.",
       "waiting": "Esperando una computadora tuya…",
       "connected": "Conectada: {{name}}",
       "orLine": "O pega una línea en su terminal",
@@ -22525,6 +22523,7 @@
       "continue": "Continuar",
       "doneBy": "Hecho por {{name}} a las {{time}}. {{agent}} volvió a leer la página y siguió.",
       "doneByYou": "Hecho por ti a las {{time}}. {{agent}} volvió a leer la página y siguió.",
+      "doneAt": "Hecho a las {{time}}. {{agent}} volvió a leer la página y siguió.",
       "failed": "No funcionó.",
       "expired": "Nadie lo abrió a tiempo. {{name}} se detuvo y lo avisó.",
       "cancelled": "Pedido cancelado.",
@@ -23205,7 +23204,8 @@
       "doneBy": "Lo hizo {{name}} a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
       "doneBy_female": "Lo hizo {{name}} a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
       "doneByYou": "Lo hiciste tú a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
-      "doneByYou_female": "Lo hiciste tú a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió."
+      "doneByYou_female": "Lo hiciste tú a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
+      "doneAt": "Hecho a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió."
     },
     "after": {
       "titleNoSite": "Usó la pantalla",
@@ -23832,7 +23832,6 @@
       "how": "Cómo se actualiza",
       "next": "Rutina de {{name}} · próxima {{when}}",
       "noRoutine": "No se actualiza solo",
-      "askAnytime": "Puedes pedir una actualización en el menú",
       "editRoutine": "Editar rutina",
       "changeAlert": "Cambiar",
       "reads": "Lo que {{name}} lee para armarlo",
@@ -23932,11 +23931,9 @@
     "onHomeDone": "Inicio ahora muestra este panel",
     "groups": {
       "workspace": "Espacio de trabajo",
-      "workspaceHint": "todos lo ven",
       "roles": "Tus roles",
       "rolesHint": "estás en {{roles}}",
-      "mine": "Solo tuyos",
-      "mineHint": "nadie más los ve"
+      "mine": "Solo tuyos"
     },
     "audience": {
       "label": "Quién lo ve",
@@ -24075,7 +24072,7 @@
       "testFirst": "Pruébalo antes para ver el resultado real",
       "titleField": "Título",
       "titlePlaceholder": "Título · {{name}} sugiere uno al probar",
-      "cardSubtitle": "Escribe en la tarjeta lo que quieres ver. Toca sus partes para cambiar quién lo cuida, cuándo se actualiza, la alerta y el tamaño.",
+      "cardSubtitle": "Escribe en la tarjeta lo que quieres ver.",
       "pinTitle": "Fijar un bloque del chat",
       "pinSubtitle": "La tarjeta viene del chat. Tú eliges el título y si se rehace.",
       "pickFromChat": "Elige un bloque que un agente ya envió:",
@@ -24093,7 +24090,6 @@
       "stop": "Detener",
       "stillWorking": "Sigue trabajando. Los datos reales pueden tardar uno o dos minutos.",
       "failedTitle": "{{name}} no pudo armarlo",
-      "staleHint": "Prueba de nuevo para ver cómo queda.",
       "whoButton": "Quién lo cuida: {{name}}",
       "whoHint": "Quien lo cuida arma el widget con lo que lee por sus conectores.",
       "alert": "Alerta",
@@ -24922,7 +24918,7 @@
         "slides": "Fuentes de la presentación",
         "document": "Fuentes del documento"
       },
-      "fileFontsNote": "Se aplican a todo el archivo. Un texto con fuente propia la conserva.",
+      "fileFontsNote": "Para todo el archivo. El texto con su propia fuente la mantiene.",
       "headingFont": "Fuente de los títulos",
       "bodyFont": "Fuente del texto",
       "bring": "Traer fuente del Drive",
@@ -25327,7 +25323,6 @@
       "spreadsheetHint": "Números y fórmulas, en equipo",
       "slidesHint": "Diapositivas para mostrar",
       "canvasHint": "Imágenes, notas e ideas sueltas",
-      "documentHint": "Texto escrito en conjunto",
       "untitled": {
         "spreadsheet": "Hoja de cálculo sin título",
         "slides": "Presentación sin título",
@@ -25767,9 +25762,7 @@
       "empty": {
         "title": "Pizarra en blanco",
         "text": "Arrastra imágenes aquí, agrega notas o pídele imágenes a un agente en la conversación.",
-        "readOnly": "Todavía no hay nada en esta pizarra.",
-        "note": "Nueva nota",
-        "upload": "Subir una imagen"
+        "readOnly": "Todavía no hay nada en esta pizarra."
       },
       "placeholders": {
         "note": "Escribe algo",

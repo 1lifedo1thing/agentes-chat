@@ -11283,8 +11283,8 @@
     "manage": "스킬 관리",
     "page": {
       "meta": "{{org}} 팀이 할 줄 아는 일이에요.",
-      "metaFor": "{{name}}이(가) 아는 것과 팀이 가르쳐 줄 수 있는 것이에요.",
-      "metaFor_female": "{{name}}이(가) 아는 것과 팀이 가르쳐 줄 수 있는 것이에요.",
+      "metaFor": "{{name}}이(가) 아는 것.",
+      "metaFor_female": "{{name}}이(가) 아는 것.",
       "for": "대상",
       "forEveryone": "모든 에이전트",
       "teachNew": "새로운 것 가르치기",
@@ -12310,7 +12310,7 @@
       "newRow": "새 세션",
       "resize": "목록 너비",
       "local": "컴퓨터에 있음",
-      "empty": "내가 열었거나 초대받은 세션이 여기에 표시돼요."
+      "empty": "내가 시작했거나 참여한 세션이 여기에 표시돼요."
     },
     "home": {
       "mode": "Coding mode",
@@ -12325,7 +12325,6 @@
       "repoSearch": "검색하거나 owner/name 입력",
       "newLocal": "컴퓨터의 새 프로젝트: {{name}}",
       "useRepo": "{{repo}} 사용",
-      "repoNote": "owner 없는 이름은 원격 저장소 없이 에이전트의 컴퓨터에만 프로젝트를 만듭니다.",
       "hint": "@로 다른 사람을 세션에 부를 수 있어요",
       "start": "시작"
     },
@@ -12336,8 +12335,8 @@
       "more": "더 보기",
       "openPr": "PR #{{number}} 열기",
       "close": "세션 닫기",
-      "closeHint": "목록에서 빠지고, 워크트리는 삭제되며 브랜치는 남아요",
-      "closeHintKeeps": "목록에서 빠지고, 워크트리는 삭제되며 브랜치는 남고, 커밋하지 않은 변경은 컴퓨터에 보관돼요",
+      "closeHint": "워크트리를 지우고 브랜치는 남겨요",
+      "closeHintKeeps": "워크트리를 지우고 브랜치와 커밋하지 않은 변경은 남겨요",
       "closeDirtyTitle": "저장하지 않고 세션을 닫을까요?",
       "closeDirty_other": "열려 있는 파일 {{count}}개에 저장하지 않은 변경 사항이 있어요. 닫으면 사라져요.",
       "failed": "워크트리를 준비하지 못했어요.",
@@ -13080,7 +13079,7 @@
     "deleteTitle": "{{title}}을(를) 휴지통으로 옮길까요?",
     "deleteText": "Wiki 휴지통에 30일 동안 보관되고, 거기서 복원할 수 있어요. 그동안 이 페이지로 가는 링크는 “만들 페이지”가 돼요.",
     "deleted": "{{title}}을(를) 휴지통으로 옮겼어요.",
-    "noBacklinksHint": "아직 이 페이지로 연결된 페이지가 없어요. 다른 페이지에 [[{{title}}]]을(를) 적어 보세요.",
+    "noBacklinksHint": "아직 이 페이지를 링크한 페이지가 없어요.",
     "allVersions": "버전 {{count}}개 모두 보기",
     "historyText": "저장할 때마다 누가 만들고 누가 요청했는지와 함께 버전이 남아요.",
     "pickVersion": "바뀐 내용을 보려면 버전을 고르세요.",
@@ -13092,7 +13091,7 @@
       "week_other": "이번 주 {{count}}회 참조",
       "last": "{{name}}이(가) {{when}} 사용했어요",
       "lastIn": "{{name}}이(가) {{when}} #{{channel}}에서 답하며 사용했어요",
-      "none": "아직 사용한 에이전트가 없어요. 누군가 이 주제에 대해 물으면 답변에 활용돼요."
+      "none": "아직 이 페이지를 쓴 에이전트가 없어요."
     },
     "editedWhen": "{{when}} 편집",
     "access": {
@@ -13959,7 +13958,7 @@
     "path": "폴더 경로",
     "up": "한 단계 위로",
     "folderEmptyTitle": "이 폴더는 비어 있어요",
-    "folderEmptyText": "여기에 파일을 놓거나 업로드하세요. 파일을 폴더로 끌어다 놓으면 그 폴더로 옮겨져요.",
+    "folderEmptyText": "여기에 파일을 놓거나 업로드하세요.",
     "folderEmptyViewer": "이 폴더에 넣은 파일이 여기에 표시돼요.",
     "move": "이동",
     "moveToMenu": "이동할 위치",
@@ -17672,7 +17671,7 @@
       "removeAll": "모두에게서 삭제",
       "removeAgent": "{{name}}에게서만",
       "removeTitle": "{{folder}}을(를) 삭제할까요?",
-      "removeText": "이제 이 컴퓨터에서 이 폴더를 사용하는 에이전트가 없어요. 다시 허용하려면 컴퓨터에서 직접 해야 해요.",
+      "removeText": "여기의 어떤 에이전트도 이 폴더를 더 이상 쓸 수 없어요. 다시 허용하는 건 그 컴퓨터에서만 할 수 있어요.",
       "removeAgentTitle": "{{name}}에게서 {{folder}} 권한을 뺄까요?",
       "removeAgentText": "{{name}}은(는) 이 폴더를 더 이상 사용하지 않아요. 다른 에이전트는 계속 사용해요.",
       "remove": "삭제",
@@ -18076,7 +18075,6 @@
       "step1": "그 컴퓨터에 agentes.chat 앱을 설치하세요:",
       "step2": "앱을 열고 내 계정으로 로그인하세요.",
       "step3": "{{org}}의 에이전트가 사용해도 되는지 물으면 ‘허용’을 클릭하세요.",
-      "shows": "여기에 자동으로 나타나요. 공유하기 전까지는 나만 쓸 수 있어요.",
       "waiting": "내 컴퓨터를 기다리는 중…",
       "connected": "연결됨: {{name}}",
       "orLine": "또는 터미널에 한 줄 붙여 넣기",
@@ -21221,6 +21219,7 @@
       "continue": "계속",
       "doneBy": "{{name}}님이 {{time}}에 완료했어요. {{agent}}이(가) 페이지를 다시 읽고 이어 갔어요.",
       "doneByYou": "내가 {{time}}에 완료했어요. {{agent}}이(가) 페이지를 다시 읽고 이어 갔어요.",
+      "doneAt": "{{time}}에 완료했어요. {{agent}}이(가) 페이지를 다시 읽고 이어 갔어요.",
       "failed": "잘 안 됐어요.",
       "expired": "제시간에 아무도 열지 않았어요. {{name}}이(가) 멈추고 알렸어요.",
       "cancelled": "요청을 취소했어요.",
@@ -21844,7 +21843,8 @@
       "group": "{{name}}의 컴퓨터 도움 요청",
       "where": "{{name}}의 화면에서",
       "doneBy": "{{time}}에 {{name}}님이 완료했어요. {{agent}}이(가) 화면을 다시 보고 계속했어요.",
-      "doneByYou": "{{time}}에 내가 완료했어요. {{agent}}이(가) 화면을 다시 보고 계속했어요."
+      "doneByYou": "{{time}}에 내가 완료했어요. {{agent}}이(가) 화면을 다시 보고 계속했어요.",
+      "doneAt": "{{time}}에 완료했어요. {{agent}}이(가) 화면을 다시 보고 계속했어요."
     },
     "after": {
       "titleNoSite": "화면을 사용함",
@@ -22418,7 +22418,6 @@
       "how": "업데이트 방식",
       "next": "{{name}}의 루틴 · 다음 {{when}}",
       "noRoutine": "스스로 업데이트하지 않아요",
-      "askAnytime": "메뉴에서 업데이트를 요청할 수 있어요",
       "editRoutine": "루틴 편집",
       "changeAlert": "변경",
       "reads": "{{name}}이(가) 만들 때 읽는 것",
@@ -22516,11 +22515,9 @@
     "onHomeDone": "이제 홈에 이 대시보드가 표시됩니다",
     "groups": {
       "workspace": "워크스페이스",
-      "workspaceHint": "모두가 봐요",
       "roles": "내 역할",
       "rolesHint": "{{roles}}에 속해 있어요",
-      "mine": "나만",
-      "mineHint": "다른 사람은 못 봐요"
+      "mine": "나만"
     },
     "audience": {
       "label": "볼 수 있는 사람",
@@ -22651,7 +22648,7 @@
       "testFirst": "먼저 테스트해서 실제 결과를 확인하세요",
       "titleField": "제목",
       "titlePlaceholder": "제목 · 테스트할 때 {{name}}이(가) 제안해요",
-      "cardSubtitle": "보고 싶은 내용을 카드에 적으세요. 카드의 각 부분을 탭하면 맡을 에이전트, 업데이트 시점, 알림, 크기를 바꿀 수 있어요.",
+      "cardSubtitle": "보고 싶은 내용을 카드에 적으세요.",
       "pinTitle": "채팅의 블록 고정",
       "pinSubtitle": "카드는 채팅에서 가져와요. 제목과 다시 만들지 여부는 직접 정해요.",
       "pickFromChat": "에이전트가 이미 보낸 블록을 고르세요:",
@@ -22669,7 +22666,6 @@
       "stop": "중지",
       "stillWorking": "아직 작업 중입니다. 실제 데이터는 1~2분 걸릴 수 있습니다.",
       "failedTitle": "{{name}}이(가) 만들지 못했어요",
-      "staleHint": "다시 테스트해서 어떻게 보이는지 확인하세요.",
       "whoButton": "맡을 에이전트: {{name}}",
       "whoHint": "맡은 에이전트가 커넥터로 읽은 내용으로 위젯을 만들어요.",
       "alert": "알림",
@@ -23487,7 +23483,7 @@
         "slides": "프레젠테이션 글꼴",
         "document": "문서 글꼴"
       },
-      "fileFontsNote": "파일 전체에 적용됩니다. 자체 글꼴이 있는 텍스트는 그대로 유지됩니다.",
+      "fileFontsNote": "파일 전체에 적용돼요. 자체 글꼴이 있는 텍스트는 그대로예요.",
       "headingFont": "제목 글꼴",
       "bodyFont": "본문 글꼴",
       "bring": "Drive에서 글꼴 가져오기",
@@ -23886,7 +23882,6 @@
       "spreadsheetHint": "숫자와 수식을 함께",
       "slidesHint": "보여 줄 슬라이드",
       "canvasHint": "이미지, 메모, 자유로운 아이디어",
-      "documentHint": "함께 쓰는 글",
       "untitled": {
         "spreadsheet": "제목 없는 스프레드시트",
         "slides": "제목 없는 프레젠테이션",
@@ -24300,9 +24295,7 @@
       "empty": {
         "title": "빈 캔버스",
         "text": "이미지를 여기로 끌어 놓거나, 메모를 추가하거나, 대화에서 에이전트에게 이미지를 부탁하세요.",
-        "readOnly": "아직 이 캔버스에 아무것도 없어요.",
-        "note": "새 메모",
-        "upload": "이미지 업로드"
+        "readOnly": "아직 이 캔버스에 아무것도 없어요."
       },
       "placeholders": {
         "note": "무언가 써 보세요",

@@ -12648,7 +12648,7 @@ export const en = {
     /** The Skills page (its own page, the sidebar's "Skills"). */
     page: {
       meta: "What {{org}}'s team knows how to do.",
-      metaFor: "What {{name}} knows, and what the team can teach them.",
+      metaFor: "What {{name}} knows.",
       for: "For",
       forEveryone: "All agents",
       teachNew: "Teach something new",
@@ -13815,7 +13815,7 @@ export const en = {
       resize: "List width",
       /** Beside a local project's name in the list. */
       local: "on the computer",
-      empty: "The sessions you open, or are called into, show here.",
+      empty: "Sessions you start or join show up here.",
     },
     home: {
       /** The home's title, under the agent in cubes (the mode's name, the same in every language). */
@@ -13835,7 +13835,6 @@ export const en = {
       /** A name with no owner: a new project only on the agent's computer, no remote. */
       newLocal: "New project on the computer: {{name}}",
       useRepo: "Use {{repo}}",
-      repoNote: "A name with no owner starts a project on the agent's computer only, with no remote repository.",
       hint: "@ calls someone into the session",
       start: "Start",
     },
@@ -13846,10 +13845,9 @@ export const en = {
       more: "More",
       openPr: "Open PR #{{number}}",
       close: "Close the session",
-      closeHint: "It leaves the list: the worktree goes, the branch stays",
+      closeHint: "Removes the worktree, keeps the branch",
       /** Under Close the session in the session's ⋯ menu, where the computer keeps uncommitted work (ADR 0215 §17). */
-      closeHintKeeps:
-        "It leaves the list: the worktree goes, the branch stays, and what isn't committed is kept on the computer",
+      closeHintKeeps: "Removes the worktree, keeps the branch and what isn't committed",
       /** Asked before closing the session while open files have changes not saved. */
       closeDirtyTitle: "Close the session without saving?",
       closeDirty_one: "{{count}} open file has changes you didn't save. They're lost when it closes.",
@@ -14694,7 +14692,7 @@ export const en = {
     deleteText:
       "It goes to the wiki's trash for 30 days, and you can restore it from there. Meanwhile, links to it become “page to create”.",
     deleted: "{{title}} moved to the trash.",
-    noBacklinksHint: "No page links here yet. Write [[{{title}}]] in another one.",
+    noBacklinksHint: "No page links here yet.",
     allVersions: "See all {{count}} versions",
     historyText: "Every save is a version, with who made it and who asked for it.",
     pickVersion: "Pick a version to see what changed.",
@@ -14708,7 +14706,7 @@ export const en = {
       week_other: "{{count}} uses this week",
       last: "{{name}} used it {{when}}",
       lastIn: "{{name}} used it {{when}}, answering in #{{channel}}",
-      none: "No agent has used it yet. It goes into answers when someone asks about the subject.",
+      none: "No agent has used it yet.",
     },
     editedWhen: "edited {{when}}",
     access: {
@@ -15672,7 +15670,7 @@ export const en = {
     path: "Folder path",
     up: "Up one level",
     folderEmptyTitle: "This folder is empty",
-    folderEmptyText: "Drop files here, or upload them. Dragging a file onto a folder moves it.",
+    folderEmptyText: "Drop files here, or upload them.",
     folderEmptyViewer: "Files put in this folder show up here.",
     move: "Move",
     moveToMenu: "Move to",
@@ -19460,7 +19458,7 @@ export const en = {
       removeAll: "Remove for everyone",
       removeAgent: "Only for {{name}}",
       removeTitle: "Remove {{folder}}?",
-      removeText: "No agent uses this folder on this computer anymore. To allow it again, only on the computer itself.",
+      removeText: "No agent here can use this folder anymore. Only the computer itself can allow it again.",
       removeAgentTitle: "Take {{folder}} away from {{name}}?",
       removeAgentText: "{{name}} stops using this folder. The other agents keep it.",
       remove: "Remove",
@@ -19916,7 +19914,6 @@ export const en = {
       step1: "Get the agentes.chat app on it:",
       step2: "Open it and sign in as yourself.",
       step3: "Click Allow when it asks to let {{org}}'s agents use it.",
-      shows: "It shows up here by itself, only for you until you share it.",
       waiting: "Waiting for a computer of yours…",
       connected: "Connected: {{name}}",
       orLine: "Or paste one line in its terminal",
@@ -23538,6 +23535,8 @@ export const en = {
       continue: "Continue",
       doneBy: "Done by {{name}} at {{time}}. {{agent}} read the page again and went on.",
       doneByYou: "Done by you at {{time}}. {{agent}} read the page again and went on.",
+      /** Done by someone the screen can't name (no longer in the workspace, or the agent itself). */
+      doneAt: "Done at {{time}}. {{agent}} read the page again and went on.",
       failed: "Didn't work.",
       expired: "Nobody opened it in time. {{name}} stopped and said so.",
       cancelled: "Request cancelled.",
@@ -24282,6 +24281,8 @@ export const en = {
       where: "On {{name}}'s screen",
       doneBy: "Done by {{name}} at {{time}}. {{agent}} looked at the screen again and went on.",
       doneByYou: "Done by you at {{time}}. {{agent}} looked at the screen again and went on.",
+      /** Done by someone the screen can't name (no longer in the workspace, or the agent itself). */
+      doneAt: "Done at {{time}}. {{agent}} looked at the screen again and went on.",
     },
     /** What the agent did on its desktop, on its message after the run (ADR 0062); the rest is the browser card's. */
     after: {
@@ -24936,7 +24937,6 @@ export const en = {
       how: "How it updates",
       next: "{{name}}'s routine · next {{when}}",
       noRoutine: "Doesn't update by itself",
-      askAnytime: "You can ask for an update in the menu",
       editRoutine: "Edit routine",
       changeAlert: "Change",
       reads: "What {{name}} reads to build it",
@@ -25031,11 +25031,9 @@ export const en = {
     onHomeDone: "Home now shows this dashboard",
     groups: {
       workspace: "Workspace",
-      workspaceHint: "everyone sees",
       roles: "Your roles",
       rolesHint: "you're in {{roles}}",
       mine: "Only yours",
-      mineHint: "nobody else sees",
     },
     audience: {
       label: "Who sees",
@@ -25179,8 +25177,7 @@ export const en = {
       testFirst: "Test it first to see the real result",
       titleField: "Title",
       titlePlaceholder: "Title · {{name}} suggests one on the test",
-      cardSubtitle:
-        "Write on the card what you want to see. Its parts change who looks after it, when it updates, the alert and its size.",
+      cardSubtitle: "Write on the card what you want to see.",
       pinTitle: "Pin a block from the chat",
       pinSubtitle: "The card comes from the chat. You choose its title and whether it is redone.",
       pickFromChat: "Choose a block an agent already sent:",
@@ -25198,7 +25195,6 @@ export const en = {
       stop: "Stop",
       stillWorking: "Still working. Real data can take a minute or two.",
       failedTitle: "{{name}} couldn't build it",
-      staleHint: "Test again to see how it looks.",
       whoButton: "Who looks after it: {{name}}",
       whoHint: "Whoever looks after it builds the widget from what it reads through its connectors.",
       alert: "Alert",
@@ -26094,7 +26090,7 @@ export const en = {
         slides: "Presentation fonts",
         document: "Document fonts",
       },
-      fileFontsNote: "They apply to the whole file. A text with a font of its own keeps it.",
+      fileFontsNote: "For the whole file. Text with its own font keeps it.",
       headingFont: "Heading font",
       bodyFont: "Text font",
       bring: "Bring a font from the Drive",
@@ -26521,7 +26517,6 @@ export const en = {
       spreadsheetHint: "Numbers and formulas, as a team",
       slidesHint: "Slides to show",
       canvasHint: "Images, notes and loose ideas",
-      documentHint: "Text written together",
       /** The name a new file starts with, selected so the person types its own. */
       untitled: {
         spreadsheet: "Untitled spreadsheet",
@@ -26993,8 +26988,6 @@ export const en = {
         title: "Blank canvas",
         text: "Drag images here, add notes or ask an agent for images in the conversation.",
         readOnly: "Nothing on this canvas yet.",
-        note: "New note",
-        upload: "Upload an image",
       },
       /** What a shape's text box says while it is empty, and its name for screen readers. */
       placeholders: {

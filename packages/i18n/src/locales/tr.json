@@ -11705,8 +11705,8 @@
     "manage": "Becerileri yönet",
     "page": {
       "meta": "{{org}} ekibinin neler yapabildiği.",
-      "metaFor": "{{name}} neler biliyor ve ekip ona neler öğretebilir.",
-      "metaFor_female": "{{name}} neler biliyor ve ekip ona neler öğretebilir.",
+      "metaFor": "{{name}} neleri biliyor.",
+      "metaFor_female": "{{name}} neleri biliyor.",
       "for": "Kimin için",
       "forEveryone": "Tüm ajanlar",
       "teachNew": "Yeni bir şey öğret",
@@ -12758,7 +12758,7 @@
       "newRow": "Yeni oturum",
       "resize": "Liste genişliği",
       "local": "bilgisayarda",
-      "empty": "Açtığınız ya da çağrıldığınız oturumlar burada görünür."
+      "empty": "Başlattığınız ya da katıldığınız oturumlar burada görünür."
     },
     "home": {
       "mode": "Coding mode",
@@ -12773,7 +12773,6 @@
       "repoSearch": "Arayın ya da owner/name yazın",
       "newLocal": "Bilgisayarda yeni proje: {{name}}",
       "useRepo": "{{repo}} kullan",
-      "repoNote": "owner içermeyen bir ad, yalnızca ajanın bilgisayarında, uzak depo olmadan bir proje oluşturur.",
       "hint": "@ birini oturuma çağırır",
       "start": "Başlat"
     },
@@ -12784,8 +12783,8 @@
       "more": "Daha fazla",
       "openPr": "PR #{{number}} aç",
       "close": "Oturumu kapat",
-      "closeHint": "Listeden kalkar: worktree silinir, dal kalır",
-      "closeHintKeeps": "Listeden kalkar: worktree silinir, dal kalır ve commit edilmemiş olanlar bilgisayarda saklanır",
+      "closeHint": "Worktree'yi siler, dalı tutar",
+      "closeHintKeeps": "Worktree'yi siler, dalı ve commit edilmemiş olanları tutar",
       "closeDirtyTitle": "Oturum kaydedilmeden kapatılsın mı?",
       "closeDirty_one": "Açık {{count}} dosyada kaydetmediğiniz değişiklikler var. Kapatınca kaybolur.",
       "closeDirty_other": "Açık {{count}} dosyada kaydetmediğiniz değişiklikler var. Kapatınca kaybolur.",
@@ -13558,7 +13557,7 @@
     "deleteTitle": "{{title}} çöp kutusuna taşınsın mı?",
     "deleteText": "30 gün boyunca wiki'nin çöp kutusuna gider ve oradan geri yükleyebilirsin. Bu arada ona giden bağlantılar “oluşturulacak sayfa” olur.",
     "deleted": "{{title}} çöp kutusuna taşındı.",
-    "noBacklinksHint": "Henüz hiçbir sayfa buraya bağlantı vermiyor. Başka bir sayfaya [[{{title}}]] yazın.",
+    "noBacklinksHint": "Henüz buraya bağlantı veren bir sayfa yok.",
     "allVersions": "{{count}} sürümün tümünü gör",
     "historyText": "Her kayıt bir sürümdür, kimin yaptığı ve kimin istediğiyle birlikte.",
     "pickVersion": "Neyin değiştiğini görmek için bir sürüm seçin.",
@@ -13572,7 +13571,7 @@
       "week_other": "Bu hafta {{count}} kez başvuruldu",
       "last": "{{name}} {{when}} kullandı",
       "lastIn": "{{name}} {{when}}, #{{channel}} kanalında yanıt verirken kullandı",
-      "none": "Henüz hiçbir ajan kullanmadı. Biri konuyla ilgili soru sorduğunda yanıtlara girer."
+      "none": "Henüz hiçbir ajan kullanmadı."
     },
     "editedWhen": "{{when}} düzenledi",
     "access": {
@@ -14491,7 +14490,7 @@
     "path": "Klasör yolu",
     "up": "Bir üst düzeye çık",
     "folderEmptyTitle": "Bu klasör boş",
-    "folderEmptyText": "Dosyaları buraya bırakın ya da yükleyin. Bir dosyayı klasörün üzerine sürüklemek onu oraya taşır.",
+    "folderEmptyText": "Dosyaları buraya bırakın ya da yükleyin.",
     "folderEmptyViewer": "Bu klasöre konan dosyalar burada görünür.",
     "move": "Taşı",
     "moveToMenu": "Şuraya taşı",
@@ -18263,7 +18262,7 @@
       "removeAll": "Herkes için kaldır",
       "removeAgent": "Yalnızca {{name}} için",
       "removeTitle": "{{folder}} kaldırılsın mı?",
-      "removeText": "Bu bilgisayarda artık hiçbir ajan bu klasörü kullanmaz. Tekrar izin vermek yalnızca bilgisayarın kendisinden yapılabilir.",
+      "removeText": "Buradaki hiçbir ajan artık bu klasörü kullanamaz. Yeniden izin yalnızca bilgisayarın kendisinden verilebilir.",
       "removeAgentTitle": "{{folder}}, {{name}} için kaldırılsın mı?",
       "removeAgentText": "{{name}} bu klasörü kullanmayı bırakır. Diğer ajanlar kullanmaya devam eder.",
       "remove": "Kaldır",
@@ -18673,7 +18672,6 @@
       "step1": "agentes.chat uygulamasını ona yükleyin:",
       "step2": "Açın ve kendi hesabınızla oturum açın.",
       "step3": "{{org}} ajanlarının onu kullanıp kullanamayacağını sorduğunda İzin ver'e tıklayın.",
-      "shows": "Burada kendiliğinden görünür, paylaşana kadar yalnızca sizin içindir.",
       "waiting": "Bilgisayarlarınızdan biri bekleniyor…",
       "connected": "Bağlandı: {{name}}",
       "orLine": "Ya da terminaline tek bir satır yapıştırın",
@@ -21863,6 +21861,7 @@
       "continue": "Devam et",
       "doneBy": "{{time}} saatinde {{name}} yaptı. {{agent}} sayfayı yeniden okudu ve devam etti.",
       "doneByYou": "{{time}} saatinde siz yaptınız. {{agent}} sayfayı yeniden okudu ve devam etti.",
+      "doneAt": "{{time}} saatinde yapıldı. {{agent}} sayfayı yeniden okudu ve devam etti.",
       "failed": "Olmadı.",
       "expired": "Kimse zamanında açmadı. {{name}} durdu ve bunu bildirdi.",
       "cancelled": "İstek iptal edildi.",
@@ -22492,7 +22491,8 @@
       "group": "{{name}} bilgisayarda yardım istiyor",
       "where": "{{name}} ekranında",
       "doneBy": "{{time}} saatinde {{name}} tarafından yapıldı. {{agent}} ekrana yeniden baktı ve devam etti.",
-      "doneByYou": "{{time}} saatinde sizin tarafınızdan yapıldı. {{agent}} ekrana yeniden baktı ve devam etti."
+      "doneByYou": "{{time}} saatinde sizin tarafınızdan yapıldı. {{agent}} ekrana yeniden baktı ve devam etti.",
+      "doneAt": "{{time}} saatinde yapıldı. {{agent}} ekrana yeniden baktı ve devam etti."
     },
     "after": {
       "titleNoSite": "Ekranı kullandı",
@@ -23092,7 +23092,6 @@
       "how": "Nasıl güncellenir",
       "next": "{{name}} rutini · sonraki {{when}}",
       "noRoutine": "Kendi kendine güncellenmez",
-      "askAnytime": "Menüden güncelleme isteyebilirsiniz",
       "editRoutine": "Rutini düzenle",
       "changeAlert": "Değiştir",
       "reads": "{{name}} oluşturmak için neleri okur",
@@ -23191,11 +23190,9 @@
     "onHomeDone": "Ana sayfa artık bu panoyu gösteriyor",
     "groups": {
       "workspace": "Çalışma alanı",
-      "workspaceHint": "herkes görür",
       "roles": "Rolleriniz",
       "rolesHint": "{{roles}} içindesiniz",
-      "mine": "Yalnızca sizin",
-      "mineHint": "başka kimse görmez"
+      "mine": "Yalnızca sizin"
     },
     "audience": {
       "label": "Kimler görür",
@@ -23330,7 +23327,7 @@
       "testFirst": "Gerçek sonucu görmek için önce test edin",
       "titleField": "Başlık",
       "titlePlaceholder": "Başlık · {{name}} testte bir tane önerir",
-      "cardSubtitle": "Görmek istediğinizi karta yazın. Kimin ilgileneceğini, ne zaman güncelleneceğini, uyarıyı ve boyutu değiştirmek için parçalarına dokunun.",
+      "cardSubtitle": "Görmek istediğinizi karta yazın.",
       "pinTitle": "Sohbetten bir blok sabitle",
       "pinSubtitle": "Kart sohbetten gelir. Başlığını ve yeniden yapılıp yapılmayacağını siz seçersiniz.",
       "pickFromChat": "Bir ajanın zaten gönderdiği bir blok seçin:",
@@ -23348,7 +23345,6 @@
       "stop": "Durdur",
       "stillWorking": "Hâlâ çalışıyor. Gerçek veriler bir iki dakika sürebilir.",
       "failedTitle": "{{name}} hazırlayamadı",
-      "staleHint": "Nasıl göründüğünü görmek için yeniden test edin.",
       "whoButton": "Kim ilgilenecek: {{name}}",
       "whoHint": "İlgilenen ajan, widget'ı bağlayıcıları üzerinden okuduklarıyla hazırlar.",
       "alert": "Uyarı",
@@ -24176,7 +24172,7 @@
         "slides": "Sunumun yazı tipleri",
         "document": "Belgenin yazı tipleri"
       },
-      "fileFontsNote": "Tüm dosya için geçerlidir. Kendi yazı tipi olan metin onu korur.",
+      "fileFontsNote": "Tüm dosya için. Kendi yazı tipi olan metin onu korur.",
       "headingFont": "Başlıkların yazı tipi",
       "bodyFont": "Metnin yazı tipi",
       "bring": "Drive'dan yazı tipi getir",
@@ -24578,7 +24574,6 @@
       "spreadsheetHint": "Ekip olarak sayılar ve formüller",
       "slidesHint": "Gösterilecek slaytlar",
       "canvasHint": "Görseller, notlar ve serbest fikirler",
-      "documentHint": "Birlikte yazılan metin",
       "untitled": {
         "spreadsheet": "Adsız e-tablo",
         "slides": "Adsız sunum",
@@ -25005,9 +25000,7 @@
       "empty": {
         "title": "Boş tuval",
         "text": "Görselleri buraya sürükleyin, not ekleyin ya da sohbette bir ajandan görsel isteyin.",
-        "readOnly": "Bu tuvalde henüz hiçbir şey yok.",
-        "note": "Yeni not",
-        "upload": "Görsel yükle"
+        "readOnly": "Bu tuvalde henüz hiçbir şey yok."
       },
       "placeholders": {
         "note": "Bir şey yazın",

@@ -12435,8 +12435,8 @@ export const ptBR = {
     /** The Skills page (its own page, the sidebar's "Skills"). */
     page: {
       meta: "O que o time da {{org}} sabe fazer.",
-      metaFor: "O que o {{name}} sabe, e o que o time pode ensinar a ele.",
-      metaFor_female: "O que a {{name}} sabe, e o que o time pode ensinar a ela.",
+      metaFor: "O que o {{name}} sabe.",
+      metaFor_female: "O que a {{name}} sabe.",
       for: "Para",
       forEveryone: "Todos os agentes",
       teachNew: "Ensinar algo novo",
@@ -13639,7 +13639,7 @@ export const ptBR = {
       resize: "Largura da lista",
       /** Ao lado do nome de um projeto local na lista. */
       local: "no computador",
-      empty: "As sessões que você abre, ou para as quais é chamado, aparecem aqui.",
+      empty: "As sessões que você abre ou em que entra aparecem aqui.",
     },
     home: {
       /** O título da casa, embaixo do agente em cubos (o nome do modo, igual em toda língua). */
@@ -13659,7 +13659,6 @@ export const ptBR = {
       /** Um nome sem owner: um projeto novo só no computador do agente, sem remote. */
       newLocal: "Novo projeto no computador: {{name}}",
       useRepo: "Usar {{repo}}",
-      repoNote: "Um nome sem owner cria um projeto só no computador do agente, sem repositório remoto.",
       hint: "@ chama alguém para a sessão",
       start: "Começar",
     },
@@ -13670,10 +13669,9 @@ export const ptBR = {
       more: "Mais",
       openPr: "Abrir o PR #{{number}}",
       close: "Fechar a sessão",
-      closeHint: "Sai da lista: a worktree vai embora, a branch fica",
+      closeHint: "Apaga a worktree, mantém a branch",
       /** Under Close the session in the session's ⋯ menu, where the computer keeps uncommitted work (ADR 0215 §17). */
-      closeHintKeeps:
-        "Sai da lista: a worktree vai embora, a branch fica e o que não foi commitado fica guardado no computador",
+      closeHintKeeps: "Apaga a worktree, mantém a branch e o que não foi commitado",
       /** Asked before closing the session while open files have changes not saved. */
       closeDirtyTitle: "Fechar a sessão sem salvar?",
       closeDirty_one: "{{count}} arquivo aberto tem mudanças que você não salvou. Elas se perdem ao fechar.",
@@ -14522,7 +14520,7 @@ export const ptBR = {
     deleteText:
       "Vai para a Lixeira da wiki por 30 dias, e dá para restaurar de lá. Enquanto isso, os links para ela viram “página para criar”.",
     deleted: "{{title}} foi para a lixeira.",
-    noBacklinksHint: "Nenhuma página aponta para esta ainda. Escreva [[{{title}}]] em outra.",
+    noBacklinksHint: "Nenhuma página aponta para esta ainda.",
     allVersions: "Ver as {{count}} versões",
     historyText: "Cada salvamento vira uma versão, com quem fez e a pedido de quem.",
     pickVersion: "Escolha uma versão para ver o que mudou.",
@@ -14536,7 +14534,7 @@ export const ptBR = {
       week_other: "{{count}} consultas na semana",
       last: "{{name}} usou {{when}}",
       lastIn: "{{name}} usou {{when}}, respondendo no #{{channel}}",
-      none: "Nenhum agente consultou ainda. Ela entra nas respostas quando alguém perguntar sobre o assunto.",
+      none: "Nenhum agente consultou ainda.",
     },
     editedWhen: "editou {{when}}",
     access: {
@@ -15485,7 +15483,7 @@ export const ptBR = {
     path: "Caminho da pasta",
     up: "Subir um nível",
     folderEmptyTitle: "Esta pasta está vazia",
-    folderEmptyText: "Solte arquivos aqui ou envie. Arrastar um arquivo para uma pasta move ele para lá.",
+    folderEmptyText: "Solte arquivos aqui ou envie.",
     folderEmptyViewer: "Os arquivos colocados nesta pasta aparecem aqui.",
     move: "Mover",
     moveToMenu: "Mover para",
@@ -19168,7 +19166,7 @@ export const ptBR = {
       removeAll: "Remover para todos",
       removeAgent: "Só para {{name}}",
       removeTitle: "Remover {{folder}}?",
-      removeText: "Nenhum agente usa mais esta pasta neste computador. Para liberar de novo, só no próprio computador.",
+      removeText: "Nenhum agente daqui pode mais usar esta pasta. Só o próprio computador pode liberar de novo.",
       removeAgentTitle: "Tirar {{folder}} de {{name}}?",
       removeAgentText: "{{name}} deixa de usar esta pasta. Os outros agentes continuam.",
       remove: "Remover",
@@ -19591,7 +19589,6 @@ export const ptBR = {
       step1: "Instale o app do agentes.chat nele:",
       step2: "Abra e entre com a sua conta.",
       step3: "Clique em Permitir quando ele perguntar se os agentes de {{org}} podem usá-lo.",
-      shows: "Ele aparece aqui sozinho, só para você até você compartilhar.",
       waiting: "Esperando um computador seu…",
       connected: "Conectado: {{name}}",
       orLine: "Ou cole uma linha no terminal dele",
@@ -23075,6 +23072,8 @@ export const ptBR = {
       doneBy_female: "Feito por {{name}} às {{time}}. A {{agent}} leu a página de novo e seguiu.",
       doneByYou: "Feito por você às {{time}}. O {{agent}} leu a página de novo e seguiu.",
       doneByYou_female: "Feito por você às {{time}}. A {{agent}} leu a página de novo e seguiu.",
+      doneAt: "Feito às {{time}}. O {{agent}} leu a página de novo e seguiu.",
+      doneAt_female: "Feito às {{time}}. A {{agent}} leu a página de novo e seguiu.",
       failed: "Não deu.",
       expired: "Ninguém abriu a tempo. O {{name}} parou e avisou.",
       expired_female: "Ninguém abriu a tempo. A {{name}} parou e avisou.",
@@ -23876,6 +23875,8 @@ export const ptBR = {
       doneBy_female: "Feito por {{name}} às {{time}}. A {{agent}} olhou a tela de novo e seguiu.",
       doneByYou: "Feito por você às {{time}}. O {{agent}} olhou a tela de novo e seguiu.",
       doneByYou_female: "Feito por você às {{time}}. A {{agent}} olhou a tela de novo e seguiu.",
+      doneAt: "Feito às {{time}}. O {{agent}} olhou a tela de novo e seguiu.",
+      doneAt_female: "Feito às {{time}}. A {{agent}} olhou a tela de novo e seguiu.",
     },
     /** What the agent did on its desktop, on its message after the run (ADR 0062); the rest is the browser card's. */
     after: {
@@ -24510,7 +24511,6 @@ export const ptBR = {
       how: "Como atualiza",
       next: "Rotina de {{name}} · próxima {{when}}",
       noRoutine: "Não atualiza sozinho",
-      askAnytime: "Dá para pedir uma atualização no menu",
       editRoutine: "Editar rotina",
       changeAlert: "Mudar",
       reads: "O que {{name}} lê para montar",
@@ -24601,11 +24601,9 @@ export const ptBR = {
     onHomeDone: "O Início agora mostra este painel",
     groups: {
       workspace: "Do workspace",
-      workspaceHint: "todo mundo vê",
       roles: "Dos seus cargos",
       rolesHint: "você está em {{roles}}",
       mine: "Só seus",
-      mineHint: "ninguém mais vê",
     },
     audience: {
       label: "Quem vê",
@@ -24741,8 +24739,7 @@ export const ptBR = {
       testFirst: "Teste antes para ver o resultado de verdade",
       titleField: "Título",
       titlePlaceholder: "Título · {{name}} sugere ao testar",
-      cardSubtitle:
-        "Escreva no card o que quer ver. Toque nas partes dele para mudar quem cuida, quando atualiza, o aviso e o tamanho.",
+      cardSubtitle: "Escreva no card o que quer ver.",
       pinTitle: "Fixar um bloco do chat",
       pinSubtitle: "O card vem do chat. Você escolhe o título e se ele se refaz.",
       pickFromChat: "Escolha um bloco que um agente já mandou:",
@@ -24760,7 +24757,6 @@ export const ptBR = {
       stop: "Parar",
       stillWorking: "Ainda trabalhando. Dados de verdade podem levar um ou dois minutos.",
       failedTitle: "{{name}} não conseguiu montar",
-      staleHint: "Teste de novo para ver como fica.",
       whoButton: "Quem cuida: {{name}}",
       whoHint: "Quem cuida monta o widget com o que lê pelos conectores dele.",
       alert: "Aviso",
@@ -25601,7 +25597,7 @@ export const ptBR = {
         slides: "Fontes da apresentação",
         document: "Fontes do documento",
       },
-      fileFontsNote: "Valem para todo o arquivo. Um texto com fonte própria continua com a dele.",
+      fileFontsNote: "Para o arquivo todo. Texto com fonte própria continua com a dele.",
       headingFont: "Fonte dos títulos",
       bodyFont: "Fonte do texto",
       bring: "Trazer fonte do Drive",
@@ -26006,7 +26002,6 @@ export const ptBR = {
       spreadsheetHint: "Números e fórmulas, em equipe",
       slidesHint: "Slides para mostrar",
       canvasHint: "Imagens, notas e ideias soltas",
-      documentHint: "Texto escrito em conjunto",
       untitled: {
         spreadsheet: "Planilha sem título",
         slides: "Apresentação sem título",
@@ -26434,8 +26429,6 @@ export const ptBR = {
         title: "Quadro em branco",
         text: "Arraste imagens, crie notas ou peça imagens a um agente na conversa.",
         readOnly: "Ainda não há nada neste quadro.",
-        note: "Nova nota",
-        upload: "Enviar imagem",
       },
       placeholders: {
         note: "Escreva algo",

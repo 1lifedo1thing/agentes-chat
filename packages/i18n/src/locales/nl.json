@@ -11817,8 +11817,8 @@
     "manage": "Skills beheren",
     "page": {
       "meta": "Wat het team van {{org}} kan.",
-      "metaFor": "Wat {{name}} weet, en wat het team hem kan leren.",
-      "metaFor_female": "Wat {{name}} weet, en wat het team haar kan leren.",
+      "metaFor": "Wat {{name}} weet.",
+      "metaFor_female": "Wat {{name}} weet.",
       "for": "Voor",
       "forEveryone": "Alle agents",
       "teachNew": "Iets nieuws aanleren",
@@ -12900,7 +12900,7 @@
       "newRow": "Nieuwe sessie",
       "resize": "Breedte van de lijst",
       "local": "op de computer",
-      "empty": "De sessies die je opent, of waar je bij wordt geroepen, verschijnen hier."
+      "empty": "Sessies die je start of waar je aan meedoet, verschijnen hier."
     },
     "home": {
       "mode": "Coding mode",
@@ -12915,7 +12915,6 @@
       "repoSearch": "Zoek of typ owner/name",
       "newLocal": "Nieuw project op de computer: {{name}}",
       "useRepo": "{{repo}} gebruiken",
-      "repoNote": "Een naam zonder owner maakt een project alleen op de computer van de agent, zonder externe repository.",
       "hint": "@ haalt iemand bij de sessie",
       "start": "Starten"
     },
@@ -12926,8 +12925,8 @@
       "more": "Meer",
       "openPr": "PR #{{number}} openen",
       "close": "Sessie sluiten",
-      "closeHint": "Verdwijnt uit de lijst: de worktree gaat weg, de branch blijft",
-      "closeHintKeeps": "Verdwijnt uit de lijst: de worktree gaat weg, de branch blijft en wat niet gecommit is, blijft bewaard op de computer",
+      "closeHint": "Verwijdert de worktree, houdt de branch",
+      "closeHintKeeps": "Verwijdert de worktree, houdt de branch en wat niet gecommit is",
       "closeDirtyTitle": "Sessie sluiten zonder op te slaan?",
       "closeDirty_one": "{{count}} geopend bestand heeft wijzigingen die je niet hebt opgeslagen. Die gaan verloren bij het sluiten.",
       "closeDirty_other": "{{count}} geopende bestanden hebben wijzigingen die je niet hebt opgeslagen. Die gaan verloren bij het sluiten.",
@@ -13700,7 +13699,7 @@
     "deleteTitle": "{{title}} naar de prullenbak verplaatsen?",
     "deleteText": "Hij gaat 30 dagen naar de prullenbak van de wiki, en je kunt hem daar terugzetten. Intussen worden links ernaar “pagina om te maken”.",
     "deleted": "{{title}} is naar de prullenbak verplaatst.",
-    "noBacklinksHint": "Nog geen pagina linkt hiernaartoe. Schrijf [[{{title}}]] in een andere.",
+    "noBacklinksHint": "Nog geen pagina linkt hierheen.",
     "allVersions": "Alle {{count}} versies bekijken",
     "historyText": "Elke keer opslaan is een versie, met wie hem maakte en wie erom vroeg.",
     "pickVersion": "Kies een versie om te zien wat er veranderde.",
@@ -13714,7 +13713,7 @@
       "week_other": "{{count}} keer geraadpleegd deze week",
       "last": "{{name}} gebruikte hem {{when}}",
       "lastIn": "{{name}} gebruikte hem {{when}}, bij een antwoord in #{{channel}}",
-      "none": "Nog geen agent heeft hem gebruikt. Hij komt in antwoorden als iemand naar het onderwerp vraagt."
+      "none": "Nog geen agent heeft hem gebruikt."
     },
     "editedWhen": "heeft {{when}} bewerkt",
     "access": {
@@ -14636,7 +14635,7 @@
     "path": "Pad van de map",
     "up": "Eén niveau omhoog",
     "folderEmptyTitle": "Deze map is leeg",
-    "folderEmptyText": "Zet hier bestanden neer of upload ze. Een bestand naar een map slepen verplaatst het daarheen.",
+    "folderEmptyText": "Zet hier bestanden neer of upload ze.",
     "folderEmptyViewer": "Bestanden in deze map verschijnen hier.",
     "move": "Verplaatsen",
     "moveToMenu": "Verplaatsen naar",
@@ -18408,7 +18407,7 @@
       "removeAll": "Voor iedereen verwijderen",
       "removeAgent": "Alleen voor {{name}}",
       "removeTitle": "{{folder}} verwijderen?",
-      "removeText": "Geen enkele agent gebruikt deze map op deze computer nog. Opnieuw toestaan kan alleen op de computer zelf.",
+      "removeText": "Geen agent hier kan deze map nog gebruiken. Alleen de computer zelf kan hem weer toestaan.",
       "removeAgentTitle": "{{folder}} afnemen van {{name}}?",
       "removeAgentText": "{{name}} gebruikt deze map niet meer. De andere agents houden hem.",
       "remove": "Verwijderen",
@@ -18818,7 +18817,6 @@
       "step1": "Zet de agentes.chat-app erop:",
       "step2": "Open hem en log in met je eigen account.",
       "step3": "Klik op Toestaan als hij vraagt of de agents van {{org}} hem mogen gebruiken.",
-      "shows": "Hij verschijnt hier vanzelf, alleen voor jou tot je hem deelt.",
       "waiting": "Wachten op een computer van jou…",
       "connected": "Gekoppeld: {{name}}",
       "orLine": "Of plak één regel in de terminal",
@@ -22035,6 +22033,7 @@
       "doneBy_female": "Gedaan door {{name}} om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
       "doneByYou": "Gedaan door jou om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
       "doneByYou_female": "Gedaan door jou om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
+      "doneAt": "Gedaan om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
       "failed": "Lukte niet.",
       "expired": "Niemand opende het op tijd. {{name}} stopte en liet het weten.",
       "expired_female": "Niemand opende het op tijd. {{name}} stopte en liet het weten.",
@@ -22743,7 +22742,8 @@
       "doneBy": "Gedaan door {{name}} om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
       "doneBy_female": "Gedaan door {{name}} om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
       "doneByYou": "Gedaan door jou om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
-      "doneByYou_female": "Gedaan door jou om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder."
+      "doneByYou_female": "Gedaan door jou om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
+      "doneAt": "Gedaan om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder."
     },
     "after": {
       "titleNoSite": "Het scherm gebruikt",
@@ -23358,7 +23358,6 @@
       "how": "Hoe hij bijwerkt",
       "next": "Routine van {{name}} · volgende {{when}}",
       "noRoutine": "Werkt niet vanzelf bij",
-      "askAnytime": "Je kunt in het menu om een update vragen",
       "editRoutine": "Routine bewerken",
       "changeAlert": "Wijzigen",
       "reads": "Wat {{name}} leest om hem te bouwen",
@@ -23457,11 +23456,9 @@
     "onHomeDone": "Start toont nu dit dashboard",
     "groups": {
       "workspace": "Werkruimte",
-      "workspaceHint": "iedereen ziet het",
       "roles": "Jouw rollen",
       "rolesHint": "je zit in {{roles}}",
-      "mine": "Alleen van jou",
-      "mineHint": "niemand anders ziet ze"
+      "mine": "Alleen van jou"
     },
     "audience": {
       "label": "Wie het ziet",
@@ -23596,7 +23593,7 @@
       "testFirst": "Test hem eerst om het echte resultaat te zien",
       "titleField": "Titel",
       "titlePlaceholder": "Titel · {{name}} stelt er een voor bij het testen",
-      "cardSubtitle": "Schrijf op de kaart wat je wilt zien. Tik op de onderdelen om te wijzigen wie ervoor zorgt, wanneer hij bijwerkt, de melding en de grootte.",
+      "cardSubtitle": "Schrijf op de kaart wat je wilt zien.",
       "pinTitle": "Een blok uit de chat vastzetten",
       "pinSubtitle": "De kaart komt uit de chat. Jij kiest de titel en of hij opnieuw gemaakt wordt.",
       "pickFromChat": "Kies een blok dat een agent al heeft gestuurd:",
@@ -23614,7 +23611,6 @@
       "stop": "Stoppen",
       "stillWorking": "Nog bezig. Echte gegevens kunnen een minuut of twee duren.",
       "failedTitle": "{{name}} kon hem niet bouwen",
-      "staleHint": "Test opnieuw om te zien hoe het eruitziet.",
       "whoButton": "Wie ervoor zorgt: {{name}}",
       "whoHint": "Wie ervoor zorgt, bouwt de widget met wat hij via zijn connectors leest.",
       "alert": "Melding",
@@ -24443,7 +24439,7 @@
         "slides": "Lettertypen van de presentatie",
         "document": "Lettertypen van het document"
       },
-      "fileFontsNote": "Ze gelden voor het hele bestand. Tekst met een eigen lettertype houdt dat.",
+      "fileFontsNote": "Voor het hele bestand. Tekst met een eigen lettertype houdt dat.",
       "headingFont": "Lettertype van de koppen",
       "bodyFont": "Lettertype van de tekst",
       "bring": "Lettertype uit de Drive halen",
@@ -24845,7 +24841,6 @@
       "spreadsheetHint": "Getallen en formules, samen",
       "slidesHint": "Dia's om te tonen",
       "canvasHint": "Afbeeldingen, notities en losse ideeën",
-      "documentHint": "Samen geschreven tekst",
       "untitled": {
         "spreadsheet": "Naamloze spreadsheet",
         "slides": "Naamloze presentatie",
@@ -25273,9 +25268,7 @@
       "empty": {
         "title": "Leeg whiteboard",
         "text": "Sleep hier afbeeldingen naartoe, voeg notities toe of vraag een agent in het gesprek om afbeeldingen.",
-        "readOnly": "Nog niets op dit whiteboard.",
-        "note": "Nieuwe notitie",
-        "upload": "Afbeelding uploaden"
+        "readOnly": "Nog niets op dit whiteboard."
       },
       "placeholders": {
         "note": "Schrijf iets",

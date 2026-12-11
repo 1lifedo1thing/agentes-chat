@@ -1765,7 +1765,8 @@
     /**
      * A page's first line (its head, a way back, Settings' heading) starts `--page-top` under its page's top and
      * `--page-x` in from its side, within 0.5px: every page, Settings, the wiki and the calendar included. Side by side,
-     * Settings' section starts where its nav does. The agent page's sky is that page's own top.
+     * Settings' section starts where its nav does. The agent page's sky is that page's own top. A ghost may reach out
+     * by its plate, as the kit puts one at a row's edge: its icon and words then stand on the side.
      */
     pagetop(out) {
       const want = { Top: lengthOf("--page-top"), Left: lengthOf("--page-x") };
@@ -1789,9 +1790,10 @@
           Top: a.top - b.top - parseFloat(s.borderTopWidth),
           Left: a.left - b.left - parseFloat(s.borderLeftWidth),
         };
+        const reach = line.matches(".ac-btn--ghost") ? parseFloat(style(line).paddingLeft) : 0;
         for (const side of sides) {
           const px = at[side] - want[side];
-          if (Math.abs(px) > 0.5)
+          if (Math.abs(px) > 0.5 && !(side === "Left" && Math.abs(px + reach) <= 0.5))
             out.push({ rule: "pagetop", node: line, el: sig(line), box: sig(root), side, px: +px.toFixed(1) });
         }
       }

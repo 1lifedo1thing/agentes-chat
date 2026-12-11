@@ -11776,8 +11776,8 @@
     "manage": "Skills verwalten",
     "page": {
       "meta": "Was das Team von {{org}} kann.",
-      "metaFor": "Was {{name}} kann, und was das Team ihm beibringen kann.",
-      "metaFor_female": "Was {{name}} kann, und was das Team ihr beibringen kann.",
+      "metaFor": "Was {{name}} kann.",
+      "metaFor_female": "Was {{name}} kann.",
       "for": "Für",
       "forEveryone": "Alle Agenten",
       "teachNew": "Etwas Neues beibringen",
@@ -12832,7 +12832,7 @@
       "newRow": "Neue Sitzung",
       "resize": "Breite der Liste",
       "local": "auf dem Computer",
-      "empty": "Hier erscheinen die Sitzungen, die du öffnest oder in die du gerufen wirst."
+      "empty": "Sitzungen, die du startest oder denen du beitrittst, erscheinen hier."
     },
     "home": {
       "mode": "Coding mode",
@@ -12847,7 +12847,6 @@
       "repoSearch": "Suche oder gib owner/name ein",
       "newLocal": "Neues Projekt auf dem Computer: {{name}}",
       "useRepo": "{{repo}} verwenden",
-      "repoNote": "Ein Name ohne owner legt ein Projekt nur auf dem Computer des Agenten an, ohne Remote-Repository.",
       "hint": "@ holt jemanden in die Sitzung",
       "start": "Starten"
     },
@@ -12858,8 +12857,8 @@
       "more": "Mehr",
       "openPr": "PR #{{number}} öffnen",
       "close": "Sitzung schließen",
-      "closeHint": "Sie verschwindet aus der Liste: der Worktree geht, der Branch bleibt",
-      "closeHintKeeps": "Sie verschwindet aus der Liste: der Worktree geht, der Branch bleibt und was nicht committet ist, bleibt auf dem Computer erhalten",
+      "closeHint": "Löscht den Worktree, behält den Branch",
+      "closeHintKeeps": "Löscht den Worktree, behält den Branch und was nicht committet ist",
       "closeDirtyTitle": "Sitzung ohne Speichern schließen?",
       "closeDirty_one": "{{count}} geöffnete Datei hat Änderungen, die du nicht gespeichert hast. Sie gehen beim Schließen verloren.",
       "closeDirty_other": "{{count}} geöffnete Dateien haben Änderungen, die du nicht gespeichert hast. Sie gehen beim Schließen verloren.",
@@ -13632,7 +13631,7 @@
     "deleteTitle": "{{title}} in den Papierkorb verschieben?",
     "deleteText": "Sie kommt 30 Tage in den Papierkorb des Wikis und lässt sich dort wiederherstellen. Solange werden Links darauf zu „Seite erstellen“.",
     "deleted": "{{title}} in den Papierkorb verschoben.",
-    "noBacklinksHint": "Noch verlinkt keine Seite hierher. Schreib [[{{title}}]] in eine andere.",
+    "noBacklinksHint": "Noch verlinkt keine Seite hierher.",
     "allVersions": "Alle {{count}} Versionen ansehen",
     "historyText": "Jedes Speichern ist eine Version, mit wer sie erstellt und wer darum gebeten hat.",
     "pickVersion": "Wähle eine Version, um zu sehen, was sich geändert hat.",
@@ -13646,7 +13645,7 @@
       "week_other": "{{count}} Abrufe diese Woche",
       "last": "{{name}} hat sie {{when}} genutzt",
       "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}",
-      "none": "Noch hat kein Agent sie genutzt. Sie fließt in Antworten ein, wenn jemand nach dem Thema fragt."
+      "none": "Noch hat kein Agent sie genutzt."
     },
     "editedWhen": "hat {{when}} bearbeitet",
     "access": {
@@ -14567,7 +14566,7 @@
     "path": "Ordnerpfad",
     "up": "Eine Ebene höher",
     "folderEmptyTitle": "Dieser Ordner ist leer",
-    "folderEmptyText": "Leg Dateien hier ab oder lade sie hoch. Eine Datei auf einen Ordner ziehen verschiebt sie dorthin.",
+    "folderEmptyText": "Leg Dateien hier ab oder lade sie hoch.",
     "folderEmptyViewer": "Dateien in diesem Ordner erscheinen hier.",
     "move": "Verschieben",
     "moveToMenu": "Verschieben nach",
@@ -18343,7 +18342,7 @@
       "removeAll": "Für alle entfernen",
       "removeAgent": "Nur für {{name}}",
       "removeTitle": "{{folder}} entfernen?",
-      "removeText": "Kein Agent nutzt diesen Ordner auf diesem Computer mehr. Wieder erlauben geht nur auf dem Computer selbst.",
+      "removeText": "Kein Agent hier kann diesen Ordner mehr nutzen. Nur der Computer selbst kann ihn wieder erlauben.",
       "removeAgentTitle": "{{folder}} für {{name}} entfernen?",
       "removeAgentText": "{{name}} nutzt diesen Ordner nicht mehr. Die anderen Agenten behalten ihn.",
       "remove": "Entfernen",
@@ -18753,7 +18752,6 @@
       "step1": "Hol dir die agentes.chat-App darauf:",
       "step2": "Öffne sie und melde dich mit deinem eigenen Konto an.",
       "step3": "Klicke auf Erlauben, wenn sie fragt, ob die Agenten von {{org}} ihn nutzen dürfen.",
-      "shows": "Er erscheint hier von selbst, nur für dich, bis du ihn teilst.",
       "waiting": "Warte auf einen deiner Computer…",
       "connected": "Verbunden: {{name}}",
       "orLine": "Oder füge eine Zeile in sein Terminal ein",
@@ -21949,6 +21947,7 @@
       "continue": "Weiter",
       "doneBy": "Erledigt von {{name}} um {{time}}. {{agent}} hat die Seite neu gelesen und weitergemacht.",
       "doneByYou": "Von dir erledigt um {{time}}. {{agent}} hat die Seite neu gelesen und weitergemacht.",
+      "doneAt": "Erledigt um {{time}}. {{agent}} hat die Seite neu gelesen und weitergemacht.",
       "failed": "Hat nicht geklappt.",
       "expired": "Niemand hat es rechtzeitig geöffnet. {{name}} hat aufgehört und Bescheid gesagt.",
       "cancelled": "Anfrage abgebrochen.",
@@ -22578,7 +22577,8 @@
       "group": "Bitte von {{name}} um Hilfe am Computer",
       "where": "Auf dem Bildschirm von {{name}}",
       "doneBy": "Erledigt von {{name}} um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht.",
-      "doneByYou": "Von dir erledigt um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht."
+      "doneByYou": "Von dir erledigt um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht.",
+      "doneAt": "Erledigt um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht."
     },
     "after": {
       "titleNoSite": "Hat den Bildschirm genutzt",
@@ -23178,7 +23178,6 @@
       "how": "Wie es sich aktualisiert",
       "next": "Routine von {{name}} · nächste {{when}}",
       "noRoutine": "Aktualisiert sich nicht von selbst",
-      "askAnytime": "Du kannst im Menü eine Aktualisierung anfordern",
       "editRoutine": "Routine bearbeiten",
       "changeAlert": "Ändern",
       "reads": "Was {{name}} dafür liest",
@@ -23277,11 +23276,9 @@
     "onHomeDone": "Start zeigt jetzt dieses Dashboard",
     "groups": {
       "workspace": "Workspace",
-      "workspaceHint": "alle sehen es",
       "roles": "Deine Rollen",
       "rolesHint": "du bist in {{roles}}",
-      "mine": "Nur deine",
-      "mineHint": "niemand sonst sieht sie"
+      "mine": "Nur deine"
     },
     "audience": {
       "label": "Wer es sieht",
@@ -23416,7 +23413,7 @@
       "testFirst": "Teste es zuerst, um das echte Ergebnis zu sehen",
       "titleField": "Titel",
       "titlePlaceholder": "Titel · {{name}} schlägt beim Testen einen vor",
-      "cardSubtitle": "Schreib auf die Karte, was du sehen willst. Tippe auf ihre Teile, um zu ändern, wer sich darum kümmert, wann es aktualisiert wird, den Alarm und die Größe.",
+      "cardSubtitle": "Schreib auf die Karte, was du sehen willst.",
       "pinTitle": "Einen Block aus dem Chat anheften",
       "pinSubtitle": "Die Karte kommt aus dem Chat. Du wählst den Titel und ob sie neu erstellt wird.",
       "pickFromChat": "Wähle einen Block, den ein Agent schon geschickt hat:",
@@ -23434,7 +23431,6 @@
       "stop": "Stoppen",
       "stillWorking": "Arbeitet noch. Echte Daten können ein bis zwei Minuten dauern.",
       "failedTitle": "{{name}} konnte es nicht bauen",
-      "staleHint": "Teste noch einmal, um zu sehen, wie es aussieht.",
       "whoButton": "Wer sich darum kümmert: {{name}}",
       "whoHint": "Wer sich darum kümmert, baut das Widget aus dem, was er über seine Konnektoren liest.",
       "alert": "Alarm",
@@ -24263,7 +24259,7 @@
         "slides": "Schriftarten der Präsentation",
         "document": "Schriftarten des Dokuments"
       },
-      "fileFontsNote": "Sie gelten für die ganze Datei. Ein Text mit eigener Schriftart behält sie.",
+      "fileFontsNote": "Für die ganze Datei. Text mit eigener Schriftart behält sie.",
       "headingFont": "Schriftart der Überschriften",
       "bodyFont": "Schriftart des Texts",
       "bring": "Schriftart aus dem Drive holen",
@@ -24665,7 +24661,6 @@
       "spreadsheetHint": "Zahlen und Formeln, im Team",
       "slidesHint": "Folien zum Zeigen",
       "canvasHint": "Bilder, Notizen und lose Ideen",
-      "documentHint": "Gemeinsam geschriebener Text",
       "untitled": {
         "spreadsheet": "Unbenannte Tabelle",
         "slides": "Unbenannte Präsentation",
@@ -25093,9 +25088,7 @@
       "empty": {
         "title": "Leeres Whiteboard",
         "text": "Zieh Bilder hierher, füge Notizen hinzu oder bitte einen Agenten in der Unterhaltung um Bilder.",
-        "readOnly": "Noch nichts auf diesem Whiteboard.",
-        "note": "Neue Notiz",
-        "upload": "Bild hochladen"
+        "readOnly": "Noch nichts auf diesem Whiteboard."
       },
       "placeholders": {
         "note": "Schreib etwas",

@@ -12230,8 +12230,8 @@
     "manage": "Gestisci skill",
     "page": {
       "meta": "Cosa sa fare il team di {{org}}.",
-      "metaFor": "Cosa sa {{name}}, e cosa il team può insegnargli.",
-      "metaFor_female": "Cosa sa {{name}}, e cosa il team può insegnarle.",
+      "metaFor": "Cosa sa {{name}}.",
+      "metaFor_female": "Cosa sa {{name}}.",
       "for": "Per",
       "forEveryone": "Tutti gli agenti",
       "teachNew": "Insegna qualcosa di nuovo",
@@ -13339,7 +13339,7 @@
       "newRow": "Nuova sessione",
       "resize": "Larghezza dell'elenco",
       "local": "sul computer",
-      "empty": "Qui compaiono le sessioni che apri o in cui ti chiamano."
+      "empty": "Qui compaiono le sessioni che avvii o a cui partecipi."
     },
     "home": {
       "mode": "Coding mode",
@@ -13354,7 +13354,6 @@
       "repoSearch": "Cerca o scrivi owner/name",
       "newLocal": "Nuovo progetto sul computer: {{name}}",
       "useRepo": "Usa {{repo}}",
-      "repoNote": "Un nome senza owner crea un progetto solo sul computer dell’agente, senza repository remoto.",
       "hint": "@ chiama qualcuno nella sessione",
       "start": "Avvia"
     },
@@ -13365,8 +13364,8 @@
       "more": "Altro",
       "openPr": "Apri la PR #{{number}}",
       "close": "Chiudi la sessione",
-      "closeHint": "Esce dall'elenco: il worktree se ne va, il branch resta",
-      "closeHintKeeps": "Esce dall'elenco: il worktree se ne va, il branch resta e ciò che non ha un commit viene conservato sul computer",
+      "closeHint": "Elimina il worktree, tiene il branch",
+      "closeHintKeeps": "Elimina il worktree, tiene il branch e ciò che non ha un commit",
       "closeDirtyTitle": "Chiudere la sessione senza salvare?",
       "closeDirty_one": "{{count}} file aperto ha modifiche che non hai salvato. Andranno perse alla chiusura.",
       "closeDirty_many": "{{count}} file aperti hanno modifiche che non hai salvato. Andranno perse alla chiusura.",
@@ -14155,7 +14154,7 @@
     "deleteTitle": "Spostare {{title}} nel cestino?",
     "deleteText": "Va nel cestino del wiki per 30 giorni, e puoi ripristinarla da lì. Intanto i link a questa pagina diventano “pagina da creare”.",
     "deleted": "{{title}} spostata nel cestino.",
-    "noBacklinksHint": "Ancora nessuna pagina punta qui. Scrivi [[{{title}}]] in un'altra.",
+    "noBacklinksHint": "Ancora nessuna pagina punta qui.",
     "allVersions": "Vedi tutte le {{count}} versioni",
     "historyText": "Ogni salvataggio è una versione, con chi l'ha fatta e chi l'ha chiesta.",
     "pickVersion": "Scegli una versione per vedere cosa è cambiato.",
@@ -14171,7 +14170,7 @@
       "week_other": "{{count}} consultazioni questa settimana",
       "last": "{{name}} l'ha usata {{when}}",
       "lastIn": "{{name}} l'ha usata {{when}}, rispondendo in #{{channel}}",
-      "none": "Nessun agente l'ha ancora usata. Entra nelle risposte quando qualcuno chiede dell'argomento."
+      "none": "Nessun agente l'ha ancora usata."
     },
     "editedWhen": "ha modificato {{when}}",
     "access": {
@@ -15133,7 +15132,7 @@
     "path": "Percorso della cartella",
     "up": "Su di un livello",
     "folderEmptyTitle": "Questa cartella è vuota",
-    "folderEmptyText": "Trascina qui i file o caricali. Trascinare un file su una cartella lo sposta lì.",
+    "folderEmptyText": "Trascina qui i file o caricali.",
     "folderEmptyViewer": "I file messi in questa cartella compaiono qui.",
     "move": "Sposta",
     "moveToMenu": "Sposta in",
@@ -18964,7 +18963,7 @@
       "removeAll": "Rimuovi per tutti",
       "removeAgent": "Solo per {{name}}",
       "removeTitle": "Rimuovere {{folder}}?",
-      "removeText": "Nessun agente userà più questa cartella su questo computer. Per consentirla di nuovo, solo sul computer stesso.",
+      "removeText": "Nessun agente qui può più usare questa cartella. Solo il computer stesso può consentirla di nuovo.",
       "removeAgentTitle": "Togliere {{folder}} a {{name}}?",
       "removeAgentText": "{{name}} smette di usare questa cartella. Gli altri agenti la mantengono.",
       "remove": "Rimuovi",
@@ -19380,7 +19379,6 @@
       "step1": "Installa lì l'app agentes.chat:",
       "step2": "Aprila e accedi con il tuo account.",
       "step3": "Fai clic su Consenti quando chiede di far usare il computer agli agenti di {{org}}.",
-      "shows": "Compare qui da solo, solo per te finché non lo condividi.",
       "waiting": "In attesa di un tuo computer…",
       "connected": "Collegato: {{name}}",
       "orLine": "Oppure incolla una riga nel suo terminale",
@@ -22646,6 +22644,8 @@
       "doneBy_female": "Fatto da {{name}} alle {{time}}. {{agent}} ha riletto la pagina ed è andata avanti.",
       "doneByYou": "Fatto da te alle {{time}}. {{agent}} ha riletto la pagina ed è andato avanti.",
       "doneByYou_female": "Fatto da te alle {{time}}. {{agent}} ha riletto la pagina ed è andata avanti.",
+      "doneAt": "Fatto alle {{time}}. {{agent}} ha riletto la pagina ed è andato avanti.",
+      "doneAt_female": "Fatto alle {{time}}. {{agent}} ha riletto la pagina ed è andata avanti.",
       "failed": "Non ha funzionato.",
       "expired": "Nessuno l'ha aperta in tempo. {{name}} si è fermato e l'ha detto.",
       "expired_female": "Nessuno l'ha aperta in tempo. {{name}} si è fermata e l'ha detto.",
@@ -23360,7 +23360,9 @@
       "doneBy": "Fatto da {{name}} alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andato avanti.",
       "doneBy_female": "Fatto da {{name}} alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti.",
       "doneByYou": "Fatto da te alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andato avanti.",
-      "doneByYou_female": "Fatto da te alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti."
+      "doneByYou_female": "Fatto da te alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti.",
+      "doneAt": "Fatto alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andato avanti.",
+      "doneAt_female": "Fatto alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti."
     },
     "after": {
       "titleNoSite": "Ha usato lo schermo",
@@ -24001,7 +24003,6 @@
       "how": "Come si aggiorna",
       "next": "Routine di {{name}} · prossima {{when}}",
       "noRoutine": "Non si aggiorna da solo",
-      "askAnytime": "Puoi chiedere un aggiornamento dal menu",
       "editRoutine": "Modifica routine",
       "changeAlert": "Cambia",
       "reads": "Cosa legge {{name}} per crearlo",
@@ -24101,11 +24102,9 @@
     "onHomeDone": "La Home ora mostra questa dashboard",
     "groups": {
       "workspace": "Spazio di lavoro",
-      "workspaceHint": "la vedono tutti",
       "roles": "I tuoi ruoli",
       "rolesHint": "sei in {{roles}}",
-      "mine": "Solo tue",
-      "mineHint": "non le vede nessun altro"
+      "mine": "Solo tue"
     },
     "audience": {
       "label": "Chi la vede",
@@ -24244,7 +24243,7 @@
       "testFirst": "Provalo prima per vedere il risultato reale",
       "titleField": "Titolo",
       "titlePlaceholder": "Titolo · {{name}} ne suggerisce uno nel test",
-      "cardSubtitle": "Scrivi sulla scheda cosa vuoi vedere. Tocca le sue parti per cambiare chi se ne occupa, quando si aggiorna, l'avviso e la dimensione.",
+      "cardSubtitle": "Scrivi sulla scheda cosa vuoi vedere.",
       "pinTitle": "Fissa un blocco dalla chat",
       "pinSubtitle": "La scheda arriva dalla chat. Scegli tu il titolo e se viene rifatta.",
       "pickFromChat": "Scegli un blocco che un agente ha già inviato:",
@@ -24262,7 +24261,6 @@
       "stop": "Ferma",
       "stillWorking": "Sta ancora lavorando. I dati reali possono richiedere uno o due minuti.",
       "failedTitle": "{{name}} non è riuscito a costruirlo",
-      "staleHint": "Prova di nuovo per vedere come viene.",
       "whoButton": "Chi se ne occupa: {{name}}",
       "whoHint": "Chi se ne occupa costruisce il widget con ciò che legge dai suoi connettori.",
       "alert": "Avviso",
@@ -25091,7 +25089,7 @@
         "slides": "Caratteri della presentazione",
         "document": "Caratteri del documento"
       },
-      "fileFontsNote": "Valgono per tutto il file. Un testo con un carattere suo lo mantiene.",
+      "fileFontsNote": "Per tutto il file. Il testo con un carattere suo lo mantiene.",
       "headingFont": "Carattere dei titoli",
       "bodyFont": "Carattere del testo",
       "bring": "Porta un carattere dal Drive",
@@ -25496,7 +25494,6 @@
       "spreadsheetHint": "Numeri e formule, in team",
       "slidesHint": "Diapositive da mostrare",
       "canvasHint": "Immagini, note e idee sparse",
-      "documentHint": "Testo scritto insieme",
       "untitled": {
         "spreadsheet": "Foglio di calcolo senza titolo",
         "slides": "Presentazione senza titolo",
@@ -25937,9 +25934,7 @@
       "empty": {
         "title": "Lavagna vuota",
         "text": "Trascina qui delle immagini, aggiungi note o chiedi immagini a un agente nella conversazione.",
-        "readOnly": "Ancora niente su questa lavagna.",
-        "note": "Nuova nota",
-        "upload": "Carica un'immagine"
+        "readOnly": "Ancora niente su questa lavagna."
       },
       "placeholders": {
         "note": "Scrivi qualcosa",

@@ -28656,7 +28656,7 @@
     "value": "What {{org}}'s team knows how to do."
   },
   "skills.page.metaFor": {
-    "value": "What {{name}} knows, and what the team can teach them."
+    "value": "What {{name}} knows."
   },
   "skills.page.for": {
     "value": "For"
@@ -31218,7 +31218,7 @@
     "value": "on the computer"
   },
   "codeSessions.list.empty": {
-    "value": "The sessions you open, or are called into, show here."
+    "value": "Sessions you start or join show up here."
   },
   "codeSessions.home.mode": {
     "value": "Coding mode"
@@ -31256,9 +31256,6 @@
   "codeSessions.home.useRepo": {
     "value": "Use {{repo}}"
   },
-  "codeSessions.home.repoNote": {
-    "value": "A name with no owner starts a project on the agent's computer only, with no remote repository."
-  },
   "codeSessions.home.hint": {
     "value": "@ calls someone into the session"
   },
@@ -31284,10 +31281,10 @@
     "value": "Close the session"
   },
   "codeSessions.view.closeHint": {
-    "value": "It leaves the list: the worktree goes, the branch stays"
+    "value": "Removes the worktree, keeps the branch"
   },
   "codeSessions.view.closeHintKeeps": {
-    "value": "It leaves the list: the worktree goes, the branch stays, and what isn't committed is kept on the computer"
+    "value": "Removes the worktree, keeps the branch and what isn't committed"
   },
   "codeSessions.view.closeDirtyTitle": {
     "value": "Close the session without saving?"
@@ -33251,7 +33248,7 @@
     "value": "{{title}} moved to the trash."
   },
   "wiki.noBacklinksHint": {
-    "value": "No page links here yet. Write [[{{title}}]] in another one."
+    "value": "No page links here yet."
   },
   "wiki.allVersions": {
     "value": "See all {{count}} versions"
@@ -33290,7 +33287,7 @@
     "value": "{{name}} used it {{when}}, answering in #{{channel}}"
   },
   "wiki.uses.none": {
-    "value": "No agent has used it yet. It goes into answers when someone asks about the subject."
+    "value": "No agent has used it yet."
   },
   "wiki.editedWhen": {
     "value": "edited {{when}}"
@@ -35600,7 +35597,7 @@
     "value": "This folder is empty"
   },
   "drive.folderEmptyText": {
-    "value": "Drop files here, or upload them. Dragging a file onto a folder moves it."
+    "value": "Drop files here, or upload them."
   },
   "drive.folderEmptyViewer": {
     "value": "Files put in this folder show up here."
@@ -44987,7 +44984,7 @@
     "value": "Remove {{folder}}?"
   },
   "machines.access.removeText": {
-    "value": "No agent uses this folder on this computer anymore. To allow it again, only on the computer itself."
+    "value": "No agent here can use this folder anymore. Only the computer itself can allow it again."
   },
   "machines.access.removeAgentTitle": {
     "value": "Take {{folder}} away from {{name}}?"
@@ -46059,9 +46056,6 @@
   },
   "devices.computer.step3": {
     "value": "Click Allow when it asks to let {{org}}'s agents use it."
-  },
-  "devices.computer.shows": {
-    "value": "It shows up here by itself, only for you until you share it."
   },
   "devices.computer.waiting": {
     "value": "Waiting for a computer of yours…"
@@ -53764,6 +53758,9 @@
   "browser.card.doneByYou": {
     "value": "Done by you at {{time}}. {{agent}} read the page again and went on."
   },
+  "browser.card.doneAt": {
+    "value": "Done at {{time}}. {{agent}} read the page again and went on."
+  },
   "browser.card.failed": {
     "value": "Didn't work."
   },
@@ -55264,6 +55261,9 @@
   "desktop.card.doneByYou": {
     "value": "Done by you at {{time}}. {{agent}} looked at the screen again and went on."
   },
+  "desktop.card.doneAt": {
+    "value": "Done at {{time}}. {{agent}} looked at the screen again and went on."
+  },
   "desktop.after.titleNoSite": {
     "value": "Used the screen"
   },
@@ -56690,9 +56690,6 @@
   "widgets.panel.noRoutine": {
     "value": "Doesn't update by itself"
   },
-  "widgets.panel.askAnytime": {
-    "value": "You can ask for an update in the menu"
-  },
   "widgets.panel.editRoutine": {
     "value": "Edit routine"
   },
@@ -56927,9 +56924,6 @@
   "dashboards.groups.workspace": {
     "value": "Workspace"
   },
-  "dashboards.groups.workspaceHint": {
-    "value": "everyone sees"
-  },
   "dashboards.groups.roles": {
     "value": "Your roles"
   },
@@ -56938,9 +56932,6 @@
   },
   "dashboards.groups.mine": {
     "value": "Only yours"
-  },
-  "dashboards.groups.mineHint": {
-    "value": "nobody else sees"
   },
   "dashboards.audience.label": {
     "value": "Who sees"
@@ -57279,7 +57270,7 @@
     "value": "Title · {{name}} suggests one on the test"
   },
   "dashboards.newWidget.cardSubtitle": {
-    "value": "Write on the card what you want to see. Its parts change who looks after it, when it updates, the alert and its size."
+    "value": "Write on the card what you want to see."
   },
   "dashboards.newWidget.pinTitle": {
     "value": "Pin a block from the chat"
@@ -57331,9 +57322,6 @@
   },
   "dashboards.newWidget.failedTitle": {
     "value": "{{name}} couldn't build it"
-  },
-  "dashboards.newWidget.staleHint": {
-    "value": "Test again to see how it looks."
   },
   "dashboards.newWidget.whoButton": {
     "value": "Who looks after it: {{name}}"
@@ -59176,7 +59164,7 @@
     "value": "Document fonts"
   },
   "live.type.fileFontsNote": {
-    "value": "They apply to the whole file. A text with a font of its own keeps it."
+    "value": "For the whole file. Text with its own font keeps it."
   },
   "live.type.headingFont": {
     "value": "Heading font"
@@ -60128,9 +60116,6 @@
   },
   "live.kinds.canvasHint": {
     "value": "Images, notes and loose ideas"
-  },
-  "live.kinds.documentHint": {
-    "value": "Text written together"
   },
   "live.kinds.untitled.spreadsheet": {
     "value": "Untitled spreadsheet"
@@ -61181,12 +61166,6 @@
   },
   "live.canvas.empty.readOnly": {
     "value": "Nothing on this canvas yet."
-  },
-  "live.canvas.empty.note": {
-    "value": "New note"
-  },
-  "live.canvas.empty.upload": {
-    "value": "Upload an image"
   },
   "live.canvas.placeholders.note": {
     "value": "Write something"
