@@ -13576,6 +13576,11 @@ html:not([data-pointer])
 .ac-setnote .ac-icon {
   color: var(--faint);
 }
+/* A way out among the note's words (`Button variant="link"`) wraps as they do: on one line it would run past the note's
+   edge where its words are longer than the line (Russian or French at 320). */
+.ac-setnote .ac-link--action {
+  white-space: normal;
+}
 .ac-setnote--quiet {
   color: var(--faint);
 }
