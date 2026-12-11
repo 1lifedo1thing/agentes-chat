@@ -857,6 +857,7 @@ function Chat({
                   hears it open, and its first message landed under it. Right after the first frame (`listUp`). */}
                 {listUp ? (
                   <ChatList
+                    focused={focused}
                     when={when}
                     dir={dir}
                     meId={meId}

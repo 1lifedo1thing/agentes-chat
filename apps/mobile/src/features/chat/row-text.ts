@@ -9,7 +9,8 @@ import { reminderBody } from "@agenteschat/client/lib/routines";
 import { listedText } from "@agenteschat/client/lib/voice";
 import { splitCanceled } from "@agenteschat/client/lib/work";
 import type { TFunction } from "i18next";
-import { agentsByHandleIn, blocksOf, hidesBody } from "./logic";
+import { agentsByHandleIn, BLOCKS_KEPT_CHARS, blocksOf, hidesBody } from "./logic";
+import type { Row } from "./screen/rows";
 
 /**
  * A message's words as its row shows them, worked out once per message and kept with it (by the message itself: a
@@ -112,36 +113,48 @@ export interface RowReads {
 }
 
 /** How long one idle slice of `prepareRows` works before it gives the thread back (ms). */
-const SLICE_MS = 6;
+const SLICE_MS = 3;
+/** A few screens in either direction. Warming the whole history evicts the very blocks a scroll reaches first. */
+const REACH = 36;
 
 /**
- * Works out the words of `messages` ahead (`rowWordsOf`, `rowWideOf`, whether they mention me, their text's blocks), a
- * few at a time from `whenIdle` slices, newest first (the rows a scroll up reaches first). Returns what stops it.
+ * Start at the first visible row, alternating above and below it. At either end use the rest of the budget on the
+ * other side. Read the position only once the list is idle, after it has placed any newly loaded history.
  */
 export function prepareRows(
-  messages: readonly Message[],
+  rows: readonly Row[],
   reads: RowReads,
   whenIdle: (run: () => void) => () => void,
+  firstVisible: () => number | undefined = () => undefined,
 ): () => void {
   const now = () => (globalThis.performance as unknown as { now(): number }).now();
-  let at = messages.length - 1;
+  let above: number | undefined;
+  let below = rows.length;
+  let left = Math.min(rows.length, REACH * 2);
   let cancel: (() => void) | null = null;
   const slice = () => {
+    if (above === undefined) {
+      above = Math.max(0, Math.min(firstVisible() ?? rows.length - 1, rows.length - 1));
+      below = above + 1;
+    }
     const until = now() + SLICE_MS;
-    while (at >= 0 && now() < until) {
-      const m = messages[at--];
-      if (!m) continue;
+    while (left > 0 && now() < until) {
+      const up = below >= rows.length || (above >= 0 && left % 2 === 0);
+      const row = rows[up ? above-- : below++];
+      left--;
+      if (row?.kind !== "message" || row.message.body.length > BLOCKS_KEPT_CHARS) continue;
+      const m = row.message;
       try {
         const { body } = rowWordsOf(m, reads.t, reads.language, reads.names);
         rowWideOf(m, reads.t, reads.language, reads.names);
         rowMentionsMe(m, reads.t, reads.language, reads.names, reads.myHandle);
-        if (body) blocksOf(body);
+        if (body && body.length <= BLOCKS_KEPT_CHARS) blocksOf(body);
       } catch {
         // Ahead of time only: the row works it out itself when it draws.
       }
     }
-    cancel = at >= 0 ? whenIdle(slice) : null;
+    cancel = left > 0 ? whenIdle(slice) : null;
   };
-  cancel = whenIdle(slice);
+  if (left > 0) cancel = whenIdle(slice);
   return () => cancel?.();
 }

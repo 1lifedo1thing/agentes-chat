@@ -4,6 +4,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -111,7 +112,7 @@ export function useStillWhileScrolling() {
     },
     [],
   );
-  return { hold, settle };
+  return useMemo(() => ({ hold, settle }), [hold, settle]);
 }
 
 /** The longest a screen's slide holds the clock, in case its end is never told. */

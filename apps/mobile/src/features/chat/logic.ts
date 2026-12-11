@@ -1305,7 +1305,7 @@ export function parseBlocks(body: string): Block[] {
 
 /** Texts whose blocks are kept, and the longest one kept (a longer one is parsed each time, never held). */
 export const BLOCKS_KEPT = 400;
-const BLOCKS_KEPT_CHARS = 20_000;
+export const BLOCKS_KEPT_CHARS = 20_000;
 const blocksKept = new Map<string, Block[]>();
 
 /**

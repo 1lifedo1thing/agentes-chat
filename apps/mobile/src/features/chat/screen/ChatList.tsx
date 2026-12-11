@@ -64,7 +64,7 @@ import { SwipeTimeFrame } from "../swipe-time";
 import { JumpToMessageContext } from "../WorkLine";
 import { ChatMessage, type RowHands } from "./ChatMessage";
 import { ENTER } from "./constants";
-import { createValueStore, useValueOf, type ValueStore } from "./hooks";
+import { createValueStore, useLatest, useValueOf, type ValueStore } from "./hooks";
 import { REACH_LAST, reachOf, whenIdle } from "./reach";
 import { DIVIDER_KEY, type Row, rowKey, rowType, STICKER_VIEW } from "./rows";
 import type { ChatData } from "./useChatData";
@@ -616,6 +616,7 @@ export function ChatList({
   goToPinHere,
   hasPins,
   stickers,
+  focused,
   placed,
   settled,
   listFade,
@@ -670,6 +671,7 @@ export function ChatList({
   | "dm"
   | "thread"
   | "rowLook"
+  | "focused"
   | "gap"
   | "loadOlder"
   | "loadNewer"
@@ -750,15 +752,39 @@ export function ChatList({
     if (!placed || !settled || reachStep >= REACH_LAST) return;
     return whenIdle(() => setReachStep((step) => Math.min(REACH_LAST, step + 1)));
   }, [placed, settled, reachStep]);
-  // The loaded rows' words and their texts' blocks, worked out ahead at idle moments once the conversation shows and
-  // the push has ended (`prepareRows`): a row a scroll reaches finds them ready instead of working them out as it mounts.
+  // Only warm the rows around the reader, after the push or a drag has finished. A fling cancels the idle work
+  // scheduled by the end of its drag before it can run.
   const names = useRowNamesComputers();
   const myHandle = useRowMyHandle();
+  const firstVisible = useRef<number | undefined>(undefined);
+  const moving = useRef(false);
+  const cancelPreparation = useRef<(() => void) | undefined>(undefined);
+  const pausePreparation = useCallback(() => {
+    moving.current = true;
+    cancelPreparation.current?.();
+    cancelPreparation.current = undefined;
+  }, []);
+  const prepare = useCallback(() => {
+    cancelPreparation.current?.();
+    if (!placed || !settled || !focused || moving.current) return;
+    cancelPreparation.current = prepareRows(
+      shownRows,
+      { t, language, names, myHandle },
+      whenIdle,
+      () => firstVisible.current,
+    );
+  }, [placed, settled, focused, shownRows, t, language, names, myHandle]);
+  const resumePreparation = useLatest(() => {
+    moving.current = false;
+    prepare();
+  });
   useEffect(() => {
-    if (!placed || !settled) return;
-    const messages = shownRows.flatMap((r) => (r.kind === "message" ? [r.message] : []));
-    return prepareRows(messages, { t, language, names, myHandle }, whenIdle);
-  }, [placed, settled, shownRows, t, language, names, myHandle]);
+    prepare();
+    return () => {
+      cancelPreparation.current?.();
+      cancelPreparation.current = undefined;
+    };
+  }, [prepare]);
   // The floating date: the day at the top of what is in view, shown while the person drags or flings the list. Read by
   // the pill alone (`DayPill`): a day reaching the top drew the whole conversation again.
   const [topDay] = useState(() => createValueStore<string | null>(null));
@@ -771,12 +797,17 @@ export function ChatList({
     }, DATE_PILL_IDLE_MS);
   }, [dayShown]);
   const showDay = useCallback(() => {
+    clearTimeout(dayTimer.current);
     dayShown.value = withTiming(1, { duration: 120 });
-    hideDay();
-  }, [dayShown, hideDay]);
+  }, [dayShown]);
   useEffect(() => () => clearTimeout(dayTimer.current), []);
   const onViewable = useCallback<NonNullable<OnViewableItemsChanged<Row>>>(
     ({ viewableItems }) => {
+      if (viewableItems.length) {
+        let first = Infinity;
+        for (const row of viewableItems) first = Math.min(first, row.index);
+        firstVisible.current = first;
+      }
       stickers.setOnScreen(stickerRowsOnScreen(viewableItems));
       topDay.set(dayInView(viewableItems, topDay.get()));
     },
@@ -938,19 +969,22 @@ export function ChatList({
     setReachStep(REACH_LAST);
     still.hold();
     showDay();
+    pausePreparation();
     // The keys may follow the finger now: the list keeps its room until the move that ends the drag.
     keyboardDragStarted();
-  }, [showDay, still, keyboardDragStarted, dragging]);
+  }, [showDay, still, keyboardDragStarted, dragging, pausePreparation]);
   const onGlide = useCallback(() => {
     still.hold();
     showDay();
-  }, [showDay, still]);
+    pausePreparation();
+  }, [showDay, still, pausePreparation]);
   const onScrollSettled = useCallback(() => {
     still.settle();
     releaseAtEnd();
     hideDay();
     keyboardDragSettled();
-  }, [releaseAtEnd, hideDay, still, keyboardDragSettled]);
+    resumePreparation();
+  }, [releaseAtEnd, hideDay, still, keyboardDragSettled, resumePreparation]);
   // Before the conversation's start: the older pages' row (a spinner while one loads, the way to ask again when one
   // didn't). At its start, once it is loaded: the pinned messages (pulling down past the first message reveals them),
   // then the right hand's greeting or a new agent's checklist.
