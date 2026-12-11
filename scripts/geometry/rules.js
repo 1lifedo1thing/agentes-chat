@@ -1870,9 +1870,10 @@
     },
     /**
      * Menu rows are their kind's height, within 0.5px: a line 32, a name over its description 50, a list with faces 36
-     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. They stand 2 apart, the first
-     * `--menu-pad` under the menu's top. Headings, separators, the reactions' row and a face that changes the photo on
-     * top (`MenuFace`, no row) keep their own.
+     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. In a select's list where some options
+     * say more under their name, every option takes that room (the kit's one height a list), its name in the middle.
+     * They stand 2 apart, the first `--menu-pad` under the menu's top. Headings, separators, the reactions' row and a
+     * face that changes the photo on top (`MenuFace`, no row) keep their own.
      */
     menuitem(out) {
       const touch = matchMedia("(pointer: coarse)").matches;
@@ -1894,6 +1895,10 @@
         // The workspace menu (MenuOverlay) fills the screen in 15px type: its rows are the touch ones everywhere.
         const roomy = touch || menu.matches(".ac-mo__group");
         const own = [...menu.querySelectorAll(OWN)].filter((x) => style(x).display !== "none");
+        const evened =
+          !faces &&
+          (menu.matches(".ac-menu--select") || Boolean(menu.querySelector(".ac-tz__list"))) &&
+          items.some((el) => [...el.querySelectorAll(".ac-menu__desc")].some(seen));
         // A name or a description that wraps (a long one, a narrow window) adds its lines: words wrap, never cut.
         const grown = (box) => {
           if (!box || !seen(box)) return 0;
@@ -1914,7 +1919,7 @@
           // A glyph-led action among faces lays its description under its name, as a menu without faces does.
           const label = desc && el.querySelector(".ac-menu__label");
           const option = faces && !(label && style(label).flexDirection === "column");
-          const want = (option ? (roomy ? 44 : 36) : desc ? (roomy ? 58 : 50) : roomy ? 40 : 32) + extra;
+          const want = (option ? (roomy ? 44 : 36) : desc || evened ? (roomy ? 58 : 50) : roomy ? 40 : 32) + extra;
           const r = el.getBoundingClientRect();
           const base = { rule: "menuitem", node: el, el: sig(el), box: sig(menu) };
           if (Math.abs(r.height - want) > 0.5) out.push({ ...base, side: "height", px: +r.height.toFixed(1), want });
