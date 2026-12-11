@@ -32,7 +32,7 @@ import {
   outcomeText,
 } from "@agenteschat/client/lib/connected";
 import { sameServer } from "@agenteschat/client/lib/custom-tools";
-import { knownErrorText, oauthReturnText } from "@agenteschat/client/lib/errors";
+import { cancelledReturn, knownErrorText, oauthReturnText } from "@agenteschat/client/lib/errors";
 import { can } from "@agenteschat/client/lib/permissions";
 import { headerRefusal } from "@agenteschat/client/lib/request-headers";
 import { connectorName } from "@agenteschat/client/lib/scopes";
@@ -255,6 +255,8 @@ export function useConnectActions() {
       const answer = authAnswerOf(result.url);
       if (!answer) return failed(null);
       if (answer.kind === "error") {
+        // Cancelled at the provider: as if the browser sheet were closed.
+        if (cancelledReturn(answer.error)) return { kind: "closed" };
         // A connector's own refusal (Composio's unfinished sign-in) comes as its full code.
         const own = answer.error.startsWith("connector.") ? oauthReturnText(t, answer.error) : null;
         return { kind: "failed", error: null, text: own ?? t("mobile.connectors.refused", { name }) };
