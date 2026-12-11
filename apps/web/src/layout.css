@@ -13308,12 +13308,7 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   gap: 2px;
   min-width: 0;
 }
-.agp-file__text > .small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* A file's title wraps: cut with "…" it lost what the file is. */
+/* A file's title and its line wrap: cut with "…" they lost what the file is and when it changed. */
 .agp-file__title {
   padding: 0;
   border: 0;
