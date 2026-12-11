@@ -595,12 +595,26 @@ html:not([data-pointer]) .ac-btn:focus-visible {
   width: 16px;
   height: 16px;
 }
+/* `wrap`: a name someone set, of any length (a channel's, a person's), wraps by words within its line's width instead
+   of running past it, its icon on the first line. */
+.ac-link--action.ac-link--wrap {
+  flex: 0 1 auto;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ac-link--wrap > .ac-btn__label {
+  min-width: 0;
+}
 .ac-link--action.ac-link--danger {
   color: var(--danger);
 }
 /* Two of them side by side read as one phrase when only a small gap parts them: at least a step more, and in a row of
-   actions the row's own 16. */
-:not(.ac-acts) > .ac-link--action + .ac-link--action {
+   actions the row's own 16. A name that wraps (`wrap`) stands among words, which part it from a link before it already:
+   the rule's `+` would see past them. */
+:not(.ac-acts) > .ac-link--action + .ac-link--action:not(.ac-link--wrap) {
   margin-inline-start: var(--space-2);
 }
 /* Busy: the words keep their room unseen and the spinner takes their middle, as a loading button does, so nothing
