@@ -8321,7 +8321,7 @@
     "shuffle": "Rastgele",
     "handle": "Sohbette: @{{handle}}",
     "handleRole": "Sohbette: @{{handle}} · {{role}}",
-    "handleTaken": "Sohbette: @{{handle}} · burada zaten bir {{name}} var",
+    "handleTaken": "Sohbette: @{{handle}}, çünkü burada zaten bir {{name}} var",
     "handleBlank": "Sohbetteki @ addan gelir",
     "similar": "{{name}} gibi, o hazır geliyor.",
     "similarAction": "{{name}} ile başla",

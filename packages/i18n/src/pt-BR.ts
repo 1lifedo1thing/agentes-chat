@@ -8792,7 +8792,6 @@ export const ptBR = {
       avoid: { title: "O que evitar", text: "Evite: " },
       help: {
         title: "A quem pedir ajuda",
-
         text: "Quando travar, pergunte a {{name}} no canal.",
       },
     },
@@ -9055,8 +9054,8 @@ export const ptBR = {
     shuffle: "Sortear",
     handle: "No chat: @{{handle}}",
     handleRole: "No chat: @{{handle}} · {{role}}",
-    handleTaken: "No chat: @{{handle}} · já tem um {{name}} aqui",
-    handleTaken_female: "No chat: @{{handle}} · já tem uma {{name}} aqui",
+    handleTaken: "No chat: @{{handle}}, porque já tem um {{name}} aqui",
+    handleTaken_female: "No chat: @{{handle}}, porque já tem uma {{name}} aqui",
     handleBlank: "O @ para chamar no chat vem do nome",
     similar: "Parecido com o {{name}}, que já vem pronto.",
     similar_female: "Parecido com a {{name}}, que já vem pronta.",

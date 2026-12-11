@@ -8045,7 +8045,7 @@
     "shuffle": "무작위",
     "handle": "채팅에서: @{{handle}}",
     "handleRole": "채팅에서: @{{handle}} · {{role}}",
-    "handleTaken": "채팅에서: @{{handle}} · {{name}}은(는) 이미 있어요",
+    "handleTaken": "채팅에서: @{{handle}}, 이미 {{name}}이(가) 있어서요",
     "handleBlank": "채팅의 @는 이름에서 만들어져요",
     "similar": "{{name}}와(과) 비슷해요. {{name}}은(는) 바로 쓸 수 있어요.",
     "similarAction": "{{name}}(으)로 시작",

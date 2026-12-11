@@ -8951,7 +8951,7 @@
     "shuffle": "Losuj",
     "handle": "W czacie: @{{handle}}",
     "handleRole": "W czacie: @{{handle}} · {{role}}",
-    "handleTaken": "W czacie: @{{handle}} · {{name}} już tu jest",
+    "handleTaken": "W czacie: @{{handle}}, bo {{name}} już tu jest",
     "handleBlank": "@ do czatu powstaje z imienia",
     "similar": "Podobny do: {{name}}, gotowy od razu.",
     "similar_female": "Podobna do: {{name}}, gotowa od razu.",

@@ -8376,7 +8376,7 @@
     "shuffle": "Würfeln",
     "handle": "Im Chat: @{{handle}}",
     "handleRole": "Im Chat: @{{handle}} · {{role}}",
-    "handleTaken": "Im Chat: @{{handle}} · {{name}} gibt es hier schon",
+    "handleTaken": "Im Chat: @{{handle}}, denn {{name}} gibt es hier schon",
     "handleBlank": "Das @ für den Chat kommt vom Namen",
     "similar": "Ähnlich wie {{name}}, der fertig mitkommt.",
     "similarAction": "Mit {{name}} anfangen",

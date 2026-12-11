@@ -8048,7 +8048,7 @@
     "shuffle": "ランダム",
     "handle": "チャットでは @{{handle}}",
     "handleRole": "チャットでは @{{handle}} · {{role}}",
-    "handleTaken": "チャットでは @{{handle}} · {{name}} はもういます",
+    "handleTaken": "チャットでは @{{handle}}、{{name}} がすでにいるため",
     "handleBlank": "チャットの @ は名前から作られます",
     "similar": "{{name}} に似ています。{{name}} はすぐ使えます。",
     "similarAction": "{{name}} で始める",

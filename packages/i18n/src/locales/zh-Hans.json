@@ -8085,7 +8085,7 @@
     "shuffle": "随机",
     "handle": "在聊天中：@{{handle}}",
     "handleRole": "在聊天中：@{{handle}} · {{role}}",
-    "handleTaken": "在聊天中：@{{handle}} · 这里已经有 {{name}} 了",
+    "handleTaken": "在聊天中：@{{handle}}，因为这里已经有 {{name}} 了",
     "handleBlank": "聊天里的 @ 由名字生成",
     "similar": "和 {{name}} 很像，{{name}} 已经准备好了。",
     "similarAction": "从 {{name}} 开始",

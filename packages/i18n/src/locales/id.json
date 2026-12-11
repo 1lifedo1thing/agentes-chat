@@ -8083,7 +8083,7 @@
     "shuffle": "Acak",
     "handle": "Di chat: @{{handle}}",
     "handleRole": "Di chat: @{{handle}} · {{role}}",
-    "handleTaken": "Di chat: @{{handle}} · sudah ada {{name}} di sini",
+    "handleTaken": "Di chat: @{{handle}}, karena sudah ada {{name}} di sini",
     "handleBlank": "@ untuk chat diambil dari nama",
     "similar": "Mirip {{name}}, yang sudah siap pakai.",
     "similarAction": "Mulai dengan {{name}}",

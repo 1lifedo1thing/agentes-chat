@@ -8909,7 +8909,7 @@
     "shuffle": "Случайно",
     "handle": "В чате: @{{handle}}",
     "handleRole": "В чате: @{{handle}} · {{role}}",
-    "handleTaken": "В чате: @{{handle}} · {{name}} здесь уже есть",
+    "handleTaken": "В чате: @{{handle}}, потому что {{name}} здесь уже есть",
     "handleBlank": "@ для чата получается из имени",
     "similar": "Похоже на {{name}}: он уже готов.",
     "similar_female": "Похоже на {{name}}: она уже готова.",

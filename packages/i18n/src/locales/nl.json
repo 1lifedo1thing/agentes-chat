@@ -8411,7 +8411,7 @@
     "shuffle": "Loten",
     "handle": "In de chat: @{{handle}}",
     "handleRole": "In de chat: @{{handle}} · {{role}}",
-    "handleTaken": "In de chat: @{{handle}} · er is hier al een {{name}}",
+    "handleTaken": "In de chat: @{{handle}}, want er is hier al een {{name}}",
     "handleBlank": "De @ voor de chat komt van de naam",
     "similar": "Lijkt op {{name}}, die al klaarstaat.",
     "similarAction": "Beginnen met {{name}}",
