@@ -4253,6 +4253,11 @@ html:not([data-pointer]) .link-preview:focus-visible {
   white-space: normal;
   overflow-wrap: break-word;
 }
+/* The agents' column keeps room for a name and its role on the face's line: with more levels than the box holds, the
+   table gave it only its longest word ("Ada ·" over "Dev"), and the levels scroll under it anyway. */
+.level-matrix__agent {
+  min-width: 8.5rem;
+}
 /* On a phone a long name and role wrap under the face, which leads their first line: beside them it owned a column of
    three lines. */
 @media (max-width: 760px) {
