@@ -25,6 +25,7 @@ import { deliverNotice, publishDelivery } from "./delivery";
 import { eligibleChannelAgents } from "./dispatch";
 import { isAgentOnlyDm } from "./dms";
 import { publishChannelEvent, publishMessageCreated } from "./events";
+import { settleSteeredReturns } from "./follow-through";
 import { cutMarked, cutText } from "./format";
 import { linkIssueToWork, setWorkIssueState } from "./issues";
 import { deliverLive, renderSteered } from "./live-steer";
@@ -1234,7 +1235,7 @@ export async function endWork(
       .where(eq(agentWorks.id, work.id))
       .returning();
     // What people passed on to it: a person's stop and any end Continuar can't go on from follow it up now.
-    await queueWorkFollowUp(
+    const settled = await queueWorkFollowUp(
       tx,
       work,
       run.id,
@@ -1262,10 +1263,11 @@ export async function endWork(
         });
     }
     const released = await releaseQueuedWorks(tx, work.orgId);
-    return { work: closed ?? work, end, released, status };
+    return { work: closed ?? work, end, released, status, settled };
   });
   if (!ended) return null;
   if (ended.end && deps.pubsub) await publishMessageCreated(deps.pubsub, messageView(ended.end));
+  if (deps.pubsub) for (const line of ended.settled) await publishMessageCreated(deps.pubsub, messageView(line));
   if (ended.work.issueId) await setWorkIssueState(deps, ended.work, { ended: ended.status }).catch(() => null);
   await settleHandedWorkTrace(deps, ended.work).catch(() => {});
   await announceWork(deps.pubsub, db, ended.work.orgId, ended.work.id);
@@ -1304,9 +1306,15 @@ async function takeUnreadAsks(tx: Executor, work: WorkRow, runId: string, option
  * (`heldAsks`): theirs now, at any end. Its asker's did: at an end Continuar can go on from (`continued`) they go on
  * with it (its transcript, `unreadAsks`); at a stop, what it never read (what it read stays in its transcript, for a
  * Continuar); at any other end, what its runs read (reading one doesn't mean the work did it) and what is still unread,
- * since nothing else brings the agent back to it.
+ * since nothing else brings the agent back to it. Past an end Continuar can go on from, the returns set for them are
+ * kept by this follow-up (`settleSteeredReturns`); the lines it settled.
  */
-async function queueWorkFollowUp(tx: Executor, work: WorkRow, runId: string, end: "ended" | "continued" | "stopped") {
+async function queueWorkFollowUp(
+  tx: Executor,
+  work: WorkRow,
+  runId: string,
+  end: "ended" | "continued" | "stopped",
+): Promise<Message[]> {
   const [anchor] = await tx
     .select({ meta: messages.meta })
     .from(messages)
@@ -1340,7 +1348,7 @@ async function queueWorkFollowUp(tx: Executor, work: WorkRow, runId: string, end
     own = [...(await passedOnTo(tx, work.orgId, work.id, read)), ...(await takeUnreadAsks(tx, work, runId))];
   }
   const asks = [...new Set([...own, ...held])];
-  if (asks.length === 0) return;
+  if (asks.length === 0) return [];
   await enqueue(tx, {
     orgId: work.orgId,
     kind: WORK_FOLLOW_UP_JOB,
@@ -1349,6 +1357,8 @@ async function queueWorkFollowUp(tx: Executor, work: WorkRow, runId: string, end
     dedupeKey: `${WORK_FOLLOW_UP_JOB}:${work.id}:${runId}`,
     maxAttempts: 4,
   });
+  // At a continued end only the held asks are followed up now (the asker's own ones go on with Continuar).
+  return settleSteeredReturns(tx, work, end === "continued" ? held : asks);
 }
 
 /** What a follow-up's notice quotes of one message at most. */

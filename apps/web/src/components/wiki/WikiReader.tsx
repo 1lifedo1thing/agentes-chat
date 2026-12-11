@@ -17,7 +17,6 @@ import {
   diffLines,
   EmptyState,
   Icon,
-  Kbd,
   Locked,
   MoreMenu,
   modKey,
@@ -333,7 +332,6 @@ function PageMeta({
       >
         {t("wiki.editedWhen", { when: relativeTime(t, i18n.language, page.updatedAt) })}
       </button>
-      <span className="wiki-meta__dot" aria-hidden="true" />
       {chooseAudience ? (
         <button
           type="button"
@@ -533,14 +531,16 @@ function PageAbout({ page, onHistory }: { page: WikiPageData; onHistory: () => v
       </section>
       <section className="wiki-about__block" aria-label={t("wiki.backlinks")}>
         <span className="wiki-label">
-          {t("wiki.backlinks")} <span className="wiki-label__n ac-num">{page.backlinks.length}</span>
+          {t("wiki.backlinks")}
+          {page.backlinks.length > 0 && <span className="wiki-label__n ac-num"> {page.backlinks.length}</span>}
         </span>
         <Backlinks page={page} />
       </section>
       <section className="wiki-about__block" aria-label={t("wiki.history")}>
         <span className="wiki-label">{t("wiki.history")}</span>
         <ShortHistory page={page} onOpen={onHistory} />
-        <p className="wiki-about__note">{page.authors.map((a) => authorLabel(a)).join(" · ")}</p>
+        {/* Its last three versions already name who made them: the authors only when there are more versions. */}
+        {page.version > 3 && <p className="wiki-about__note">{page.authors.map((a) => authorLabel(a)).join(" · ")}</p>}
       </section>
     </section>
   );
@@ -961,9 +961,14 @@ export function WikiReader({
         >
           {t("common.cancel")}
         </Button>
-        <Button variant="primary" loading={action.isPending} disabled={action.isPending} onClick={() => void save()}>
+        <Button
+          variant="primary"
+          kbd={[modKey(), "S"]}
+          loading={action.isPending}
+          disabled={action.isPending}
+          onClick={() => void save()}
+        >
           {t("common.save")}
-          <Kbd>{`${modKey()} S`}</Kbd>
         </Button>
       </>
     );
@@ -971,9 +976,8 @@ export function WikiReader({
     actions = (
       <>
         {writes && (
-          <Button icon="edit" onClick={startEdit}>
+          <Button icon="edit" kbd={["E"]} onClick={startEdit}>
             {t("wiki.edit")}
-            <Kbd>E</Kbd>
           </Button>
         )}
         <MoreMenu label={t("wiki.more")}>
