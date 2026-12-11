@@ -81,12 +81,13 @@ describe("a message's chart", () => {
     expect(columnValues({ ...columns, series: [...columns.series, { name: "B", values: [1, 1, 1] }] })).toBe(false);
     // Whole with its unit when it fits, else the short number alone.
     expect(columnValue(240, "%", "pt-BR", 44)).toBe("240%");
-    expect(columnValue(18420, "R$", "pt-BR", 44)).toBe("18,4 mil");
+    // The language's own short form, a no-break space before its word.
+    expect(columnValue(18420, "R$", "pt-BR", 44)).toBe("18,4\u00a0mil");
   });
 
   test("a ring's hole says its total short past a thousand, its unit or its series under it", () => {
     const ring = spec({ type: "pie", unit: "US$", series: [{ name: "Receita", values: [6200, 3498] }] });
-    expect(ringCenter(ring, "pt-BR")).toEqual({ value: "9,7 mil", under: "US$" });
+    expect(ringCenter(ring, "pt-BR")).toEqual({ value: "9,7\u00a0mil", under: "US$" });
     expect(ringCenter({ ...ring, unit: undefined, series: [{ name: "Pedidos", values: [40, 60] }] }, "pt-BR")).toEqual({
       value: "100",
       under: "Pedidos",
