@@ -251,7 +251,7 @@ function OtherAccounts({ view }: { view: Overview }) {
           return (
             <li key={account.key} className="uso-line">
               <span className="uso-line__face">
-                <ProviderLogo id={account.provider ?? account.kind} size="sm" off={account.signedOut} />
+                <ProviderLogo id={account.provider ?? account.kind} size="xs" off={account.signedOut} />
               </span>
               <span className="uso-line__name">
                 <b>{accountName(t, account)}</b>

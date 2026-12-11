@@ -545,6 +545,10 @@
 }
 
 /* What bills per use (the API per agent, the default budget) and Composio's calls, under the overview. */
+/* The API's cards under the overview, spaced as the tab's panel spaces its own (`.ac-tabpanel`). */
 .uso-more {
   margin-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-gap);
 }

@@ -273,7 +273,9 @@ function OtherAccounts({ view }: { view: UsageOverview }) {
           return (
             <View key={account.key} style={styles.account}>
               <View style={styles.accountHead}>
-                <ProviderLogo id={account.provider ?? account.kind} size="sm" off={account.signedOut} />
+                <View style={styles.face}>
+                  <ProviderLogo id={account.provider ?? account.kind} size="xs" off={account.signedOut} />
+                </View>
                 <View style={styles.grow}>
                   <Text variant="subhead" tone="ink" style={styles.bold}>
                     {accountName(t, account)}
@@ -292,7 +294,7 @@ function OtherAccounts({ view }: { view: UsageOverview }) {
         {api ? (
           <View style={styles.account}>
             <View style={styles.accountHead}>
-              <View style={styles.keyFace}>
+              <View style={styles.face}>
                 <LineIcon variant="subhead" name="key" size={16} color={c.muted} />
               </View>
               <View style={styles.grow}>
@@ -527,7 +529,8 @@ const styles = StyleSheet.create({
   rows: { gap: 16 },
   account: { gap: 8 },
   accountHead: { flexDirection: "row", alignItems: "center", gap: 12 },
-  keyFace: { width: 30, alignItems: "center" },
+  // An account's bare mark or the key, in one column: no tile, as the lists' marks below.
+  face: { width: 20, alignItems: "center" },
   apiMeter: { gap: 4 },
   period: { flexDirection: "row", alignItems: "center", gap: 4 },
   total: { flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", columnGap: 8 },
