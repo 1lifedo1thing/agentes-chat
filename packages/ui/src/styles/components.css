@@ -4107,6 +4107,8 @@ html:not([data-pointer]) .ac-row:focus-visible {
   font-size: 15px;
   line-height: 22px;
   font-weight: 600;
+  /* A title that wraps breaks into even lines, never one word alone under a long line. */
+  text-wrap: balance;
 }
 .ac-empty__text {
   margin: 0 auto;
@@ -12022,7 +12024,6 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   font-size: 22px;
   line-height: 30px;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 .ac-empty--page .ac-empty__text,
 .ac-empty--panel .ac-empty__text {
