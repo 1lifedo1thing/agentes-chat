@@ -211,14 +211,13 @@ export function EmailSteps({
           <LockedEmail email={invited} />
           <OrgLine
             agent={preview.agents?.[0]}
+            // The workspace: who invited is the title's to say, never this line's too.
             strong={
               isPersonal(preview)
                 ? preview.invitedBy
                   ? t("invite.personalName", { name: preview.invitedBy })
                   : t("invite.personalNameNoName")
-                : preview.invitedBy
-                  ? t("invite.from", { name: preview.invitedBy })
-                  : org
+                : org
             }
             text={crew ?? undefined}
           />

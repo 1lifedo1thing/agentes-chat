@@ -405,7 +405,8 @@ describe("Entrar (e-mail primeiro)", () => {
       expect(line.textContent).toContain("Entrando no agentes.chat Cloud");
       await act(async () => fireEvent.click(within(line).getByRole("button", { name: "Trocar de servidor" })));
       await settle(2);
-      const sheet = screen().getByRole("dialog", { name: "Onde fica o seu workspace?" });
+      const where = () => screen().getByRole("dialog", { name: "Onde fica o seu workspace?" });
+      let sheet = where();
       const cloud = within(sheet).getByRole("radio", { name: /agentes\.chat Cloud/ });
       expect(cloud.getAttribute("aria-checked")).toBe("true");
       expect(cloud.textContent).toContain("Recomendado");
@@ -415,12 +416,14 @@ describe("Entrar (e-mail primeiro)", () => {
       await act(async () => fireEvent.click(within(sheet).getByRole("radio", { name: /No seu servidor/ })));
       expect(sheet.textContent).toContain("Os agentes param quando ele desliga");
       expect(sheet.textContent).toContain("Grátis · código aberto");
-      // "Ainda não tem um?": a server for a team, or the app on one's own computer.
-      await act(async () =>
-        fireEvent.click(within(sheet).getByRole("button", { name: "Veja como ter o seu, grátis" })),
-      );
-      await settle(2);
-      const get = screen().getByRole("dialog", { name: "Ter o seu próprio servidor" });
+      // "Ainda não tem um?": a server for a team, or the app on one's own computer, in the sheet's place.
+      const getOne = async () => {
+        await act(async () => fireEvent.click(within(where()).getByRole("button", { name: "Veja como ter o seu" })));
+        await settle(2);
+        expect(screen().queryByRole("dialog", { name: "Onde fica o seu workspace?" })).toBeNull();
+        return screen().getByRole("dialog", { name: "Ter o seu próprio servidor" });
+      };
+      let get = await getOne();
       expect(within(get).getByRole("link", { name: "Baixar o app" }).getAttribute("href")).toBe(
         "https://agentes.chat/download",
       );
@@ -430,8 +433,19 @@ describe("Entrar (e-mail primeiro)", () => {
       expect(within(get).getByRole("link", { name: "Ver o passo a passo" }).getAttribute("href")).toBe(
         "https://agentes.chat/pt/docs/install-on-a-server",
       );
+      // Back: the sheet again, as it was left.
+      await act(async () => fireEvent.click(within(get).getByRole("button", { name: "Voltar" })));
+      await settle(2);
+      expect(screen().queryByRole("dialog", { name: "Ter o seu próprio servidor" })).toBeNull();
+      expect(
+        within(where())
+          .getByRole("radio", { name: /No seu servidor/ })
+          .getAttribute("aria-checked"),
+      ).toBe("true");
+      get = await getOne();
       await act(async () => fireEvent.click(within(get).getByRole("button", { name: "Use o Cloud" })));
       await settle(2);
+      sheet = where();
       expect(
         within(sheet)
           .getByRole("radio", { name: /agentes\.chat Cloud/ })
@@ -1042,9 +1056,9 @@ describe("Aceitar convite", () => {
         },
       },
     );
-    // The workspace above the host: who invited, and the faces and names of who works there.
+    // The workspace above the host and the faces and names of who works there; who invited is the card's to say.
     const org = document.querySelector(".invite__org")?.textContent;
-    expect(org).toContain("Convite de Ana Souza");
+    expect(org).not.toContain("Ana");
     expect(org).toContain("Ada e Theo trabalham lá");
     // The host is the workspace's first agent, as it looks there.
     expect(document.querySelector(".auth__ask .ac-avatar")?.getAttribute("data-accessory")).toBe("beanie");
@@ -1137,7 +1151,7 @@ describe("Aceitar convite", () => {
       },
     );
     expect(heading()).toBe("Bom te ver de novo.");
-    expect(lead()).toBe("Ana chamou você para a Acme. Sua senha, e você já entra.");
+    expect(lead()).toBe("Digite a sua senha para entrar.");
     expect(screen().queryByLabelText("Seu nome")).toBeNull();
     expect(screen().getByRole("button", { name: /Continuar com GitHub/ })).toBeTruthy();
     await type("Senha", "senha-errada");
@@ -1175,7 +1189,7 @@ describe("Aceitar convite", () => {
 
       await openInvite({ account: { exists: true, password: false, providers: ["github"] } }, { auth: () => auth });
       expect(heading()).toBe("Ana chamou você para a Acme.");
-      expect(lead()).toBe("Sua conta entra com GitHub. Continue por aqui.");
+      expect(lead()).toBe("Sua conta entra com GitHub.");
       expect(screen().queryByLabelText("Senha")).toBeNull();
       await press(/Continuar com GitHub/);
       expect(calls).toEqual([
@@ -1192,7 +1206,7 @@ describe("Aceitar convite", () => {
     const mine = { email: "walter@acme.com.br" };
     const { state, router } = await openInvite(mine, { seed: { me: seedState().me } });
     expect(heading()).toBe("Ana chamou você para a Acme.");
-    expect(lead()).toBe("Você está como walter@acme.com.br. É só entrar.");
+    expect(lead()).toBe("Você está como walter@acme.com.br.");
     expect(screen().getByRole("button", { name: "Não é você? Sair" })).toBeTruthy();
     await press("Entrar na Acme", 10);
     expect(state.calls.filter((c) => c.method === "orgs.acceptInvitation").map((c) => c.args)).toEqual([["inv"]]);
@@ -1241,8 +1255,10 @@ describe("Aceitar convite", () => {
       { account: { exists: true, password: true, providers: [] } },
       { seed: { me: seedState().me }, auth: () => auth },
     );
-    expect(heading()).toBe("Este convite é para rafael@acme.com.br.");
-    expect(lead()).toBe("Você está como walter@acme.com.br. Entre com o e-mail do convite e você já cai na Acme.");
+    // The invited address once, on the button; the account signed in once, in the lead.
+    expect(heading()).toBe("Este convite é para outro e-mail.");
+    expect(lead()).toBe("Você está como walter@acme.com.br.");
+    expect(document.querySelector(".auth__who")).toBeNull();
     await press("Entrar como rafael@acme.com.br");
     expect(calls.map((c) => c.method)).toEqual(["signOut"]);
     expect(heading()).toBe("Bom te ver de novo.");
@@ -1337,7 +1353,7 @@ describe("Aceitar convite", () => {
     await settle(4);
     expect(heading()).toBe("Este convite expirou em 24 out.");
     expect(lead()).toBe("Ana pode mandar outro. Quer que eu peça?");
-    expect(document.querySelector(".invite__org")?.textContent).toContain("Convite de Ana Souza");
+    expect(document.querySelector(".invite__org")?.textContent).toBe("Acme");
     await press("Pedir um novo convite");
     expect(state.calls.filter((c) => c.method === "invites.requestNew").map((c) => c.args)).toEqual([["old"]]);
     expect(lead()).toBe("Pronto. Ana recebeu seu pedido por e-mail.");

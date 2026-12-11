@@ -588,7 +588,7 @@ export const en = {
       invalid: "That isn't an address. Write it as in the browser, for example agentes.example.com.",
       unreachable: "We didn't find agentes.chat at {{host}}. Check the address and that the server is on.",
       none: "Don't have one yet?",
-      noneLink: "See how to get yours, free",
+      noneLink: "See how to get one",
     },
     get: {
       title: "Get your own server",
@@ -853,6 +853,7 @@ export const en = {
     askNewFailed:
       "We couldn't ask from here. Someone may have cancelled this link or sent a newer invitation. Look for the latest invitation email, or ask whoever invited you.",
     // The invitation's page, in the sign-in's language: the workspace on top, its first agent asking (ADR 0090).
+    /** Under the workspace's name, for an invitation link: who shared it. */
     from: "Invited by {{name}}",
     crew_one: "{{names}} works there",
     crew_other: "{{names}} work there",
@@ -871,12 +872,10 @@ export const en = {
     calledYouNoName: "{{org}} invited you.",
     calledYouAs: "{{name}} invited you to {{org}}, as {{roles}}.",
     calledYouAsNoName: "{{org}} invited you, as {{roles}}.",
-    signedInLead: "You're signed in as {{email}}. Just join.",
-    passwordLead: "{{name}} invited you to {{org}}. Your password, and you're in.",
-    passwordLeadNoName: "{{org}} invited you. Your password, and you're in.",
-    socialLead: "Your account signs in with {{providers}}. Continue here.",
-    otherTitle: "This invitation is for {{email}}.",
-    otherLead: "You're signed in as {{other}}. Sign in with the invited email and you'll land in {{org}}.",
+    signedInLead: "You're signed in as {{email}}.",
+    passwordLead: "Enter your password to join.",
+    socialLead: "Your account signs in with {{providers}}.",
+    otherTitle: "This invitation is for another email.",
     switch: "Sign in as {{email}}",
     fullTitle: "{{org}} has no seat left right now.",
     fullLead:
@@ -910,9 +909,6 @@ export const en = {
     enterPersonal: "Join",
     calledYouPersonal: "{{name}} invited you in.",
     calledYouNoNamePersonal: "You were invited to a personal workspace.",
-    passwordLeadPersonal: "{{name}} invited you. Your password, and you're in.",
-    passwordLeadNoNamePersonal: "You were invited. Your password, and you're in.",
-    otherLeadPersonal: "You're signed in as {{other}}. Sign in with the invited email to get in.",
     fullTitlePersonal: "This workspace has no seat left right now.",
     enteringPersonal: "Joining",
     usedTitlePersonal: "You're already in.",
