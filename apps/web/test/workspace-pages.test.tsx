@@ -232,6 +232,12 @@ describe("Memória e propostas", () => {
     expect(document.body.textContent).toContain("Nada encontrado com “zzz”.");
   });
 
+  test("an agent that remembers nothing yet: its empty state, and no search over nothing", async () => {
+    await go(`agents/${ATLAS_ID}/memory`);
+    expect(screen().queryByRole("article")).toBeNull();
+    expect(screen().queryByRole("searchbox", { name: "Buscar" })).toBeNull();
+  });
+
   test("Agent improvements: the change drawn as Markdown, green and red; while the review weighs it, nothing to decide", async () => {
     const r = await go(`proposals?agent=${ADA_ID}`);
     // A page of its own, with no tabs: a history of what the agents changed (ADR 0219).

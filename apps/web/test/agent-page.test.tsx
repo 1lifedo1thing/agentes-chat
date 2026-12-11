@@ -505,7 +505,9 @@ describe("agent page: who edits what", () => {
     await openTab(/^Ferramentas/);
     expect(screen().queryByRole("radiogroup", { name: "Nível em GitHub" })).toBeNull();
     await openTab(/^Atividade/);
-    expect(document.body.textContent).toContain("Só admins e João veem as execuções.");
+    // Who sees the runs is one quiet line, not a card holding one sentence.
+    expect(screen().getByText("Só admins e João veem as execuções.").closest(".agp-readonly")).not.toBeNull();
+    expect(screen().getByText("Só admins e João veem as execuções.").closest(".agp-card")).toBeNull();
     // The instructions' card says who changes them in its head: no note over the card says it again.
     await openTab(/^Instruções/);
     expect(document.querySelector(".agp-readonly")).toBeNull();
@@ -922,6 +924,16 @@ describe("agent page: memory and proposals", () => {
     expect(state.notebooks?.[ADA_ID]?.shared?.content).toBe("Agora: o relatório do trimestre.");
     expect(card.textContent).toContain("Editado por Ana");
     expect(card.textContent).not.toContain("Escrito depois de ler conteúdo de fora");
+  });
+
+  test("Caderno: a page nobody signed has no empty line under it", async () => {
+    const state = seedState();
+    const unsigned = { content: "Agora: o relatório do trimestre.", fromOutside: false, updatedAt: null, by: null };
+    state.notebooks = { [ADA_ID]: { shared: unsigned, mine: { ...unsigned, content: "" } } };
+    await go("?tab=memory", state);
+    const card = screen().getByRole("region", { name: "Caderno" });
+    expect(card.textContent).toContain("Agora: o relatório do trimestre.");
+    expect(card.querySelector(".agp-mem__meta")).toBeNull();
   });
 
   test("no Caderno card when there is nothing it may show", async () => {
