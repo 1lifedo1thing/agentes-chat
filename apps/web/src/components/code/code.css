@@ -498,13 +498,11 @@
   align-items: center;
   justify-content: center;
 }
-/* The conversation card's top row: as tall as the panel's tabs, on a hairline like theirs. */
-/* A long title wraps beside who is in it; under about 12rem of room (a phone) who is in it goes under the title, which
-   then has the row's whole width instead of a column a few words wide. */
+/* The conversation card's top row: as tall as the panel's tabs, on a hairline like theirs. A long title wraps beside
+   who is in it. */
 .code-head {
   flex: none;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1) 12px;
@@ -520,7 +518,9 @@
   margin: 0;
   font-size: 17px;
   font-weight: 650;
-  line-height: 22px;
+  /* Two lines and the padding fit the 56 with its hairline. */
+  line-height: 21px;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .code-head__r {
@@ -1293,6 +1293,11 @@ html:not([data-pointer]) .code-tabs :is(.code-tabs__tab, .code-tabs__open):focus
   }
   .code-gutter {
     display: none;
+  }
+  /* Stacked, no tabs beside it to line up with: under about 12rem of room (a phone) who is in it goes under the title,
+     which then has the row's whole width instead of a column a few words wide. */
+  .code-head {
+    flex-wrap: wrap;
   }
 }
 .code-group__where {
