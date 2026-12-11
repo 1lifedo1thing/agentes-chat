@@ -399,7 +399,8 @@ function block(b: Block, src: (file: string) => string, last: boolean, pw: strin
         const hair = i ? `border-top:1px solid ${L.wellHair};` : "";
         // A label is a few words: it keeps its line, never one word a line beside a long value. A longer one (a
         // report's measure, a workspace's name) wraps, beside a value of a word or two.
-        const kept = widthOf(label) <= LABEL_KEPT ? `${P};white-space:nowrap` : pw;
+        // With a line under it, the label's cell wraps: that line ("7-day average 980,413") may be the longer one.
+        const kept = !sub && widthOf(label) <= LABEL_KEPT ? `${P};white-space:nowrap` : pw;
         // A value breaks inside a word only when it has one too long for a phone (an id, a hash): breakable anywhere,
         // a short value would give its column the width of one letter beside a long label ("61" as "6", "1").
         const wrap = /\S{20,}/.test(plain(value)) ? pw : P;

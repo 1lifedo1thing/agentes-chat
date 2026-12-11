@@ -198,10 +198,10 @@ export const words: EmailWords = {
         "Verbinde deine KI.",
         "Melde dich mit deinem Claude- oder ChatGPT-Abo an, dem Coding-Abo einer anderen KI oder einem API-Schlüssel. Damit denken deine Agenten.",
       ],
-      task: ["Gib eine erste Aufgabe.", "Ruf in #general einen Agenten mit @ und sag, was du brauchst."],
+      task: ["Gib ihnen eine erste Aufgabe.", "Ruf in #general einen Agenten mit @ und sag, was du brauchst."],
       watch: [
         "Sieh ihnen bei der Arbeit zu.",
-        "Klick auf der Seite eines Agenten auf Öffnen, um seinen Computer live zu sehen.",
+        "Öffne die Seite eines Agenten und klick auf Öffnen, um seinen Computer live zu sehen.",
       ],
       create: ["Erstelle einen Agenten.", "Er arbeitet von Anfang an auf diesem Computer."],
     },
@@ -210,7 +210,7 @@ export const words: EmailWords = {
     personal: {
       body: () => "Der Computer deiner Agenten ist an und eingerichtet, mit einem eigenen Benutzer für jeden Agenten.",
       steps: {
-        task: ["Gib eine erste Aufgabe.", "Öffne eine Unterhaltung mit einem deiner Agenten und sag, was du brauchst."],
+        task: ["Gib ihnen eine erste Aufgabe.", "Öffne eine Unterhaltung mit einem deiner Agenten und sag, was du brauchst."],
       },
       why: () => "Du erhältst diese E-Mail, weil dieser Workspace auf agentes.chat dir gehört.",
     },
@@ -230,7 +230,7 @@ export const words: EmailWords = {
     deny: "Ablehnen",
     why: (org) => `Du erhältst diese E-Mail, weil du Inhaber oder Admin von ${org} bist.`,
     personal: {
-      body: () => "Die Person hat den Einladungslink deines Workspace geöffnet und möchte beitreten.",
+      body: () => "Die Person hat den Einladungslink deines Workspaces geöffnet und möchte beitreten.",
       why: () => "Du erhältst diese E-Mail, weil du dich darum kümmerst, wer deinem Workspace beitritt.",
     },
   },
@@ -721,14 +721,14 @@ export const words: EmailWords = {
     },
     unavailable: {
       subject: (surface) => `Dein Assistent kann auf ${surface} noch nicht mit dir sprechen`,
-      preheader: "Nichts wurde verknüpft. Ein Admin deines Workspace kann das ändern.",
+      preheader: "Nichts wurde verknüpft. Ein Admin deines Workspaces kann das ändern.",
       headline: (surface) => `${surface} wurde nicht verknüpft`,
       body: (surface, display) => [
         { b: display },
         ` auf ${surface} möchte in deinem Namen mit deinem Assistenten sprechen. In deinen Workspaces ist der Assistent für dich nicht freigegeben, also wurde nichts verknüpft.`,
       ],
       askAdmin:
-        "Um ihn zu nutzen, bitte einen Admin deines Workspace, den Assistenten mit dir sprechen zu lassen. Frag dann im Chat noch einmal.",
+        "Um ihn zu nutzen, bitte einen Admin deines Workspaces, den Assistenten mit dir sprechen zu lassen. Frag dann im Chat noch einmal.",
       button: "agentes.chat öffnen",
       small: "Wenn du das nicht warst, ignoriere diese E-Mail.",
       why: (surface) =>
