@@ -1276,7 +1276,7 @@ export function Composer({
         {emoji && (
           <MenuItem
             icon="smile"
-            hint={<Kbd>:</Kbd>}
+            hint={<Kbd aria-hidden="true">:</Kbd>}
             onSelect={() => {
               toPicker.current = true;
             }}
@@ -1285,12 +1285,16 @@ export function Composer({
           </MenuItem>
         )}
         {canCall && (
-          <MenuItem icon="at" hint={<Kbd>@</Kbd>} onSelect={callAgent}>
+          <MenuItem icon="at" hint={<Kbd aria-hidden="true">@</Kbd>} onSelect={callAgent}>
             {add?.mention}
           </MenuItem>
         )}
         {canCommand && (
-          <MenuItem icon="bolt" hint={<Kbd>/</Kbd>} onSelect={() => edit(insertText(value, 0, 0, "/"))}>
+          <MenuItem
+            icon="bolt"
+            hint={<Kbd aria-hidden="true">/</Kbd>}
+            onSelect={() => edit(insertText(value, 0, 0, "/"))}
+          >
             {commands?.listLabel}
           </MenuItem>
         )}

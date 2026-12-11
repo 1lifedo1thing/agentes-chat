@@ -8669,6 +8669,7 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
    "+"'s glyph does and the text does once it takes the card's width (`data-wide`): one left edge down the card. */
 .ac-composer__header {
   padding: 10px var(--composer-words) 0;
+  text-wrap: pretty;
 }
 .ac-composer__attachments {
   display: flex;
@@ -8685,6 +8686,7 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   padding: var(--space-3) var(--composer-words) 0;
   font-size: var(--text-sm);
   color: var(--danger);
+  text-wrap: pretty;
 }
 .ac-composer__text {
   position: relative;
