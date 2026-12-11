@@ -15582,15 +15582,19 @@
     "inDm": "Wysłano w wiadomości bezpośredniej",
     "inThread": "W wątku rozmowy",
     "audience": {
-      "workspace": "Widzą go wszyscy w przestrzeni roboczej",
-      "publicChannel": "Widzą go wszyscy w przestrzeni roboczej: jest na publicznym kanale #{{name}}",
-      "privateChannel": "Widzą go tylko członkowie #{{name}} i administratorzy",
-      "dm": "Widzisz go tylko ty i {{name}}: pochodzi z wiadomości bezpośredniej",
-      "dmGone": "Widzą go tylko osoby z tej rozmowy: pochodzi z wiadomości bezpośredniej",
-      "dmBetween": "Widzą go tylko {{names}}: pochodzi z wiadomości bezpośredniej"
+      "privateChannel": "Członkowie #{{name}}",
+      "dm": "Tylko ty i {{name}}",
+      "dmGone": "Tylko osoby z tej rozmowy",
+      "dmBetween": "Tylko {{names}}",
+      "you": "Tylko ty i administratorzy",
+      "keeper": "Tylko {{name}} i administratorzy",
+      "shared_one": "Udostępniony jeszcze {{count}} osobie",
+      "shared_few": "Udostępniony jeszcze {{count}} osobom",
+      "shared_many": "Udostępniony jeszcze {{count}} osobom",
+      "shared_other": "Udostępniony jeszcze {{count}} osobom"
     },
     "private": "Prywatne",
-    "privateHint": "Te pliki widzą tylko osoby z rozmowy albo osoba, która utworzyła plik. W kanale i na Drive także administratorzy.",
+    "privateHint": "Plik widzą tylko osoby z rozmowy, z której pochodzi, dopóki go nie udostępnisz. W kanale i na Drive także administratorzy.",
     "downloadAs": "Pobierz jako",
     "uploading_one": "Przesyłanie {{count}} pliku",
     "uploading_few": "Przesyłanie {{count}} plików",
@@ -17784,6 +17788,67 @@
       "off": "Agenci nie dostają tego tekstu.",
       "none": "Serwer nie wysyła instrukcji."
     }
+  },
+  "connectorUse": {
+    "tools": "Co mogą robić",
+    "everyone": "Wszyscy agenci",
+    "use": {
+      "auto": "Używa sam",
+      "ask": "Prosi o zgodę",
+      "off": "Wyłączone"
+    },
+    "useOf": "Użycie {{name}}",
+    "group": {
+      "approval": "Proszą o twoją zgodę",
+      "write": "Zmieniają bez pytania",
+      "read": "Tylko sprawdzają",
+      "off": "Wyłączone"
+    },
+    "partly": {
+      "read": "Tylko sprawdza",
+      "custom": "Niektóre narzędzia"
+    },
+    "who": {
+      "allText_one": "{{count}} agent może z niego korzystać.",
+      "allText_few": "Wszyscy {{count}} agenci mogą z niego korzystać.",
+      "allText_many": "Wszystkich {{count}} agentów może z niego korzystać.",
+      "allText_other": "Wszystkich {{count}} agenta może z niego korzystać.",
+      "some": "Wybrani agenci",
+      "someText": "Tylko ci, których wybierzesz.",
+      "none": "Żaden agent jeszcze z niego nie korzysta.",
+      "pick": "Wybierz agentów",
+      "picked_one": "Wybrano {{count}} agenta",
+      "picked_few": "Wybrano {{count}} agentów",
+      "picked_many": "Wybrano {{count}} agentów",
+      "picked_other": "Wybrano {{count}} agenta",
+      "done": "Gotowe",
+      "levelOf": "Dostęp: {{name}}"
+    },
+    "adjust": "Dostosuj",
+    "opening": "Otwieranie strony {{name}}…",
+    "routineStarted": "{{agent}} już zaczął rutynę {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} od razu traci dostęp. Po ponownym połączeniu znów go używa.",
+    "loses_few": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "loses_many": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "loses_other": "{{names}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "losesMore": "{{names}} i jeszcze {{count}} od razu tracą dostęp. Po ponownym połączeniu wszyscy znów go używają.",
+    "advanced": "Ustawienia zaawansowane",
+    "advancedHide": "Ukryj ustawienia zaawansowane",
+    "howIn": "Jak się zalogować",
+    "how": {
+      "auto": "Automatycznie",
+      "key": "Klucz API",
+      "own": "Własna aplikacja OAuth"
+    },
+    "byAddress": {
+      "title": "Połącz przez adres",
+      "text": "Jeśli serwer poprosi o logowanie, logujesz się na jego stronie."
+    },
+    "asksKey": "{{host}} prosi o klucz API.",
+    "nameFromServer": "Pochodzi z serwera, gdy zostawisz puste.",
+    "forMe": "Tylko ja",
+    "addAccountOf": "Dodaj kolejne konto {{name}}"
   },
   "connectFlow": {
     "steps": "Kroki",

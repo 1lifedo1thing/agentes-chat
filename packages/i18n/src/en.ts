@@ -15574,18 +15574,26 @@ export const en = {
     dmBetween: "Direct message between {{names}}",
     inDm: "Sent in a direct message",
     inThread: "In a thread of the conversation",
+    /** Who sees a private file, after a lock on its card and in its viewer (a press opens Share). Short: one line. */
     audience: {
-      workspace: "Everyone in the workspace can see it",
-      publicChannel: "Everyone in the workspace can see it: it's in the public channel #{{name}}",
-      privateChannel: "Only members of #{{name}} and administrators can see it",
-      dm: "Only you and {{name}} can see it: it came from a direct message",
-      dmGone: "Only the people in that conversation can see it: it came from a direct message",
-      /** For someone who isn't in the DM and got the file through Compartilhar (ADR 0157). */
-      dmBetween: "Only {{names}} can see it: it came from a direct message",
+      privateChannel: "Members of #{{name}}",
+      dm: "Only you and {{name}}",
+      /** A DM whose other side is gone. */
+      dmGone: "Only the people in that DM",
+      /** A DM's two sides, for someone it was shared with who isn't in it (ADR 0157). */
+      dmBetween: "Only {{names}}",
+      /** A file of the Drive itself that I made and shared with nobody: administrators see it too. */
+      you: "Only you and admins",
+      /** A file of the Drive itself someone else made and shared with nobody, as an administrator sees it. */
+      keeper: "Only {{name}} and admins",
+      /** Shared with people or roles beyond where it lives (ADR 0157): how many. */
+      shared_one: "Shared with {{count}} more",
+      shared_other: "Shared with {{count}} more",
     },
     private: "Private",
+    /** Behind the ⓘ beside the Drive's Private section. */
     privateHint:
-      "Only the people in the conversation, or who made the file, see these files. In a channel and in the Drive, administrators do too.",
+      "Only the people in the conversation a file came from see it, until you share it. In a channel and in the Drive, administrators do too.",
     downloadAs: "Download as",
     uploading_one: "Uploading {{count}} file",
     uploading_other: "Uploading {{count}} files",
@@ -17627,6 +17635,61 @@ export const en = {
       off: "Agents don't get this text.",
       none: "The server sends no instructions.",
     },
+  },
+  /** A connector's dialog (web) and screen (phone) after connecting asked nothing: who uses it, what they can do. */
+  connectorUse: {
+    tools: "What they can do",
+    everyone: "All agents",
+    /** A tool's use, in three words. */
+    use: { auto: "Uses it alone", ask: "Asks for approval", off: "Off" },
+    useOf: "Use of {{name}}",
+    /** The tools page's groups, by the level the tools work at. */
+    group: {
+      approval: "Ask for your approval",
+      write: "Change things without asking",
+      read: "Only look things up",
+      off: "Off",
+    },
+    /** Under an agent on "Who uses it", when it has the connection at less than all of it. */
+    partly: { read: "Only looks things up", custom: "Some tools" },
+    /** "Who uses it": every agent, or the ones picked in a list ("All agents" is `everyone`). */
+    who: {
+      allText_one: "The {{count}} agent can use it.",
+      allText_other: "All {{count}} agents can use it.",
+      some: "Specific agents",
+      someText: "Only the ones you pick.",
+      none: "No agent uses it yet.",
+      pick: "Pick agents",
+      picked_one: "{{count}} agent picked",
+      picked_other: "{{count}} agents picked",
+      done: "Done",
+      /** The menu at the end of an agent's row: the level it has (`access.level.*`). */
+      levelOf: "{{name}}'s access",
+    },
+    adjust: "Adjust",
+    opening: "Opening {{name}}'s page…",
+    /** The connected toast's detail, when the app's routine started with it. */
+    routineStarted: "{{agent}} already started the {{name}} routine.",
+    /** The routine row's line: who runs it, and when. */
+    routineWhen: "{{agent}} · {{when}}",
+    loses_one: "{{names}} loses access right away. Connect again and it's back.",
+    loses_other: "{{names}} lose access right away. Connect again and they're all back.",
+    /** More agents than the sentence names: `count` is how many more (always 2 or more). */
+    losesMore: "{{names}} and {{count}} more lose access right away. Connect again and they're all back.",
+    advanced: "Advanced settings",
+    advancedHide: "Hide advanced settings",
+    howIn: "How to sign in",
+    how: { auto: "Automatic", key: "API key", own: "Own OAuth app" },
+    byAddress: {
+      title: "Connect by address",
+      text: "If the server asks you to sign in, you do it on its page.",
+    },
+    asksKey: "{{host}} asks for an API key.",
+    /** Under the name field of a server by address. */
+    nameFromServer: "Comes from the server when left empty.",
+    /** "For whom", beside the team's. */
+    forMe: "Only me",
+    addAccountOf: "Add another {{name}} account",
   },
   connectFlow: {
     steps: "Steps",

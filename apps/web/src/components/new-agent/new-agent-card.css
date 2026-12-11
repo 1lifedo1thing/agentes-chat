@@ -440,7 +440,7 @@
   width: 100%;
 }
 /* How it works: its instructions read as text, a field on hover and focus (as the bubble's words), about eight lines
-   before they scroll (`HOW_MAX_HEIGHT`). */
+   before they scroll. */
 .nac__how {
   position: relative;
   display: block;

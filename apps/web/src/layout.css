@@ -1169,6 +1169,22 @@ span.work-line {
   flex: 1;
   min-width: 0;
 }
+/* A member's row is the members column's: the face as big as a name's (its box, the face filling it), the name's
+   capitals on its top (`.ac-captop`), the line under the name, the row's ⋯ beside the face. */
+.member-row:has(> .list-col) {
+  align-items: flex-start;
+}
+.member-row__face {
+  display: grid;
+  flex: none;
+  width: var(--name-face);
+  height: var(--name-face);
+}
+.member-row__face > .opens-agent.profile-trigger {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
 /* Canais arquivados: the rows alone, each a MediaRow (the kit's `.ac-mediarow`): the channel's mark and name on one line
    with Restaurar at its end, when it was archived under them. */
 .archived-channels {
@@ -5152,15 +5168,6 @@ html:not([data-pointer]) .settings__link:focus-visible {
   display: block;
   margin-top: 4px;
   overflow-wrap: anywhere;
-}
-.cflow__lead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
-}
-.cflow__lead > .cflow__text {
-  flex: 1 1 260px;
 }
 /* A server by address's own instructions under its tools: the setting, then the text as agents read it, as written, in
    a well, folded as a long text on a page is (FoldedBody), "Ver mais" inside the well. Muted while agents don't get
@@ -12032,10 +12039,6 @@ html:not([data-pointer]) button.agp-roletag:focus-visible .agp-roletag__pen {
 .agp-roles .ac-menu__item {
   align-items: center;
 }
-/* The highlighted option keeps its weight: the list doesn't change width as the arrows move. */
-.agp-roles .ac-menu__item[aria-selected="true"] {
-  font-weight: inherit;
-}
 .agp-roles__name {
   display: block;
   overflow: hidden;
@@ -13336,26 +13339,37 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   cursor: pointer;
   overflow-wrap: anywhere;
 }
+.agp-file__text > .small {
+  overflow-wrap: anywhere;
+}
 .agp-file__title:hover {
   text-decoration: underline;
 }
-/* Narrow (a phone, a side panel), the preview keeps no column beside a squeezed title: the title on its line, the
-   file's line and Abrir under them at the row's width. */
+/* Narrow (a phone, a side panel), as the kit's MediaRow there: the preview never owns a column while the words beside
+   it are squeezed. The title beside it, then what the file is and who sees it at the row's full width, the line breaking
+   between whole facts without leaving its last one alone, then Abrir under them, its words on their edge. */
 @container (max-width: 479px) {
   .agp-file {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: var(--space-2) var(--space-3);
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--space-1);
   }
   .agp-file__text {
     display: contents;
   }
   .agp-file__title {
-    grid-column: 2 / -1;
+    white-space: normal;
+  }
+  .agp-file__text > .small,
+  .agp-file__open {
+    grid-column: 1 / -1;
   }
   .agp-file__text > .small {
-    grid-column: 1 / 3;
+    white-space: normal;
     text-wrap: pretty;
+  }
+  .agp-file__open {
+    justify-self: start;
   }
 }
 /* "Carregar mais": the agent's next page of files, centred under them. */
@@ -14739,6 +14753,10 @@ html:not([data-pointer]) .store-back:focus-visible {
 /* A service's dialog in the store: its mark sits on the art's lower edge, bigger, with the name under it. */
 .store-dialog .ac-dialog__head {
   padding-top: 0;
+}
+/* The name's line is 30px: the head's actions end it (`--title-line`, the kit's dialog under a cover). */
+.store-dialog {
+  --title-line: 30px;
 }
 .store-dialog .cflow__title {
   flex-direction: column;

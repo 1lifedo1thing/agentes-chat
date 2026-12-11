@@ -267,6 +267,19 @@ describe("agent page: its files", () => {
     expect(card.querySelector(".agp-files__note")).toBeNull();
     expect(within(card).getByRole("radiogroup", { name: "Tipo" })).toBeTruthy();
   });
+
+  test("a private file says who sees it, as the Drive does, in place of where it lives", async () => {
+    const state = seedState();
+    const eng = state.channels.find((c) => c.id === ENG_ID);
+    if (!eng) throw new Error("#eng expected");
+    eng.visibility = "private";
+    await go("?tab=files", state);
+    const card = screen().getByRole("region", { name: "Arquivos da Ada" });
+    const line = card.querySelector(".agp-file .small.muted")?.textContent;
+    // Each fact whole: a narrow row breaks the line between facts, never inside who sees it.
+    expect(line).toContain("Membros\u00a0de\u00a0#eng");
+    expect(line).not.toContain("· #eng");
+  });
 });
 
 describe("agent page: its usage (ADR 0063)", () => {
