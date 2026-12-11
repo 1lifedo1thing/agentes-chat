@@ -336,9 +336,7 @@ export function ChatHeader({
   // Android's own bar: a channel's members before "⋮" (`MembersRow`, a tap opens them), its title kept clear of them.
   const barMembers = !IOS && menuBar && pillKind === "channel" && !group && roster.data?.length ? roster.data : null;
   const shownMembers = barMembers ? membersRow(barMembers) : null;
-  const membersRoom = shownMembers
-    ? membersWidth(shownMembers.faces.length, shownMembers.more, MEMBER_TILE.android) + MEMBERS_END
-    : 0;
+  const membersRoom = shownMembers ? membersWidth(shownMembers.length, MEMBER_TILE.android) + MEMBERS_END : 0;
   // Reading far up, a DM's pill closes to the face (the screen is the messages); a new reply opens it again.
   const quietBelow = unseen.messages === 0;
   const pillInView = focused || peeking;

@@ -7,7 +7,6 @@ import {
   MEMBERS_SHOWN,
   membersRow,
   membersWidth,
-  moreLabel,
   NAME_PILL,
   nameDropOf,
   nameTopOf,
@@ -17,28 +16,27 @@ import {
 } from "../../src/features/chat/screen/who-logic";
 
 /*
- * The conversation's header on the phone: who it is with over its name. A channel shows its first members and "+N" for
- * the rest; a DM's agent plays when tapped; the name hangs under iOS's bar and the conversation starts below it.
+ * The conversation's header on the phone: who it is with over its name. A channel shows its first members (its count is
+ * in the name's line); a DM's agent plays when tapped; the name hangs under iOS's bar and the conversation starts below it.
  */
 describe("a channel's members in its header", () => {
   const roster = ["agent", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"];
 
-  test("three faces at most, the rest one '+N' tile", () => {
+  test("three faces at most, and no '+N' tile for the rest", () => {
     expect(MEMBERS_SHOWN).toBe(3);
-    expect(membersRow(roster)).toEqual({ faces: ["agent", "p1", "p2"], more: 6 });
-    expect(moreLabel(membersRow(roster).more)).toBe("+6");
-    // A small channel shows everyone and no "+N".
-    expect(membersRow(["agent", "p1"])).toEqual({ faces: ["agent", "p1"], more: 0 });
-    expect(membersRow([])).toEqual({ faces: [], more: 0 });
+    expect(membersRow(roster)).toEqual(["agent", "p1", "p2"]);
+    // A small channel shows everyone.
+    expect(membersRow(["agent", "p1"])).toEqual(["agent", "p1"]);
+    expect(membersRow([])).toEqual([]);
   });
 
   test("the tiles stand apart, never over each other: the row is its tiles and the gaps between them", () => {
     expect(MEMBER_GAP).toBeGreaterThan(0);
-    // iOS: three faces and "+6", 34 each, 4 apart.
-    expect(membersWidth(3, 6, MEMBER_TILE.ios)).toBe(4 * 34 + 3 * 4);
-    // Android's smaller tiles before "⋮"; two members and no "+N".
-    expect(membersWidth(2, 0, MEMBER_TILE.android)).toBe(2 * 28 + 4);
-    expect(membersWidth(0, 0, MEMBER_TILE.ios)).toBe(0);
+    // iOS: three faces, 34 each, 4 apart.
+    expect(membersWidth(3, MEMBER_TILE.ios)).toBe(3 * 34 + 2 * 4);
+    // Android's smaller tiles before "⋮".
+    expect(membersWidth(2, MEMBER_TILE.android)).toBe(2 * 28 + 4);
+    expect(membersWidth(0, MEMBER_TILE.ios)).toBe(0);
   });
 });
 

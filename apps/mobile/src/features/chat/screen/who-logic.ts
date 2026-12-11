@@ -5,7 +5,7 @@ import type { Expression } from "@agenteschat/ui/agent/engine";
  * name and its line in a pill under it. Its decisions as values, so they are tested without the screen.
  */
 
-/** The most members a channel's header shows; the rest are one "+N" tile. */
+/** The most members a channel's header shows; the count is in the name's line ("10 aqui"), so no "+N" tile. */
 export const MEMBERS_SHOWN = 3;
 
 /** A member's tile in a channel's header: on iOS's bar over the name, on Android's before "⋮" (its 48 row). */
@@ -14,20 +14,15 @@ export const MEMBER_TILE = { ios: 34, android: 28 } as const;
 /** Between two members' tiles: apart, never one over another, so every face and letter reads whole. */
 export const MEMBER_GAP = 4;
 
-/** Who a channel's header shows (the first `shown`, in the roster's order) and how many more are in it. */
-export function membersRow<T>(roster: readonly T[], shown = MEMBERS_SHOWN): { faces: T[]; more: number } {
-  const faces = roster.slice(0, Math.max(0, shown));
-  return { faces, more: roster.length - faces.length };
+/** Who a channel's header shows: the first `shown`, in the roster's order. */
+export function membersRow<T>(roster: readonly T[], shown = MEMBERS_SHOWN): T[] {
+  return roster.slice(0, Math.max(0, shown));
 }
 
-/** How wide the members' row is: its faces and the "+N" tile, `gap` apart. */
-export function membersWidth(faces: number, more: number, tile: number, gap = MEMBER_GAP): number {
-  const tiles = faces + (more > 0 ? 1 : 0);
-  return tiles > 0 ? tiles * tile + (tiles - 1) * gap : 0;
+/** How wide the members' row is: its faces, `gap` apart. */
+export function membersWidth(faces: number, tile: number, gap = MEMBER_GAP): number {
+  return faces > 0 ? faces * tile + (faces - 1) * gap : 0;
 }
-
-/** What the "+N" tile says. */
-export const moreLabel = (more: number) => `+${more}`;
 
 /** The faces an agent makes, one per tap, when its body in its DM's header is tapped. */
 export const TAP_FACES: readonly Expression[] = ["happy", "wink", "heart", "surprised"];

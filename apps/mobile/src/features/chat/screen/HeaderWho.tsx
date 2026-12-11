@@ -11,16 +11,7 @@ import { rippleOf } from "@/ui/ripple";
 import { AgentFace, Face } from "../../shared/Face";
 import { agentLook } from "../../shared/logic";
 import { useRowDirectory } from "../row-data";
-import {
-  BAR_ROW,
-  BODY_BELOW_ROW,
-  MEMBER_GAP,
-  membersRow,
-  moreLabel,
-  NAME_PILL,
-  TAP_HOLD_MS,
-  tapFace,
-} from "./who-logic";
+import { BAR_ROW, BODY_BELOW_ROW, MEMBER_GAP, membersRow, NAME_PILL, TAP_HOLD_MS, tapFace } from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -167,11 +158,10 @@ export const DmPersonFace = memo(function DmPersonFace({
 
 /**
  * Who is in a channel: its first members (`membersRow`, three at most) side by side, `MEMBER_GAP` apart and never one
- * over another, so every face and letter reads, then a "+N" tile for the rest; people and agents in the one tile of the
- * app (30% corners), an agent's body filling its tile (its sky would stand it smaller than the people beside it), in
- * its aura while it works here. On iOS's bar over the channel's name, the tiles lifted off the glass by a soft shadow;
- * on Android's before "⋮", flat, its "+N" in the bar's tonal step (the sunken tone is the bar's own there). One press
- * for the row: it opens who is in it.
+ * over another, so every face and letter reads; how many are in it is the name's line, so no "+N" tile. People and
+ * agents in the one tile of the app (30% corners), an agent's body filling its tile (its sky would stand it smaller
+ * than the people beside it), in its aura while it works here. On iOS's bar over the channel's name, the tiles lifted
+ * off the glass by a soft shadow; on Android's before "⋮", flat. One press for the row: it opens who is in it.
  */
 export const MembersRow = memo(function MembersRow({
   roster,
@@ -188,7 +178,7 @@ export const MembersRow = memo(function MembersRow({
   onPress: () => void;
 }) {
   const c = useTheme().colors;
-  const { faces, more } = membersRow(roster);
+  const faces = membersRow(roster);
   const corner = Math.round(tile * 0.3);
   const lifted = IOS ? [styles.lift, { borderRadius: corner, backgroundColor: c.bg }] : null;
   return (
@@ -212,20 +202,6 @@ export const MembersRow = memo(function MembersRow({
           )}
         </View>
       ))}
-      {more > 0 ? (
-        <View style={lifted}>
-          <View
-            style={[
-              styles.more,
-              { width: tile, height: tile, borderRadius: corner, backgroundColor: IOS ? c.sunken : c.tonal },
-            ]}
-          >
-            <Text variant="label" tone="ink2" maxFontSizeMultiplier={1}>
-              {moreLabel(more)}
-            </Text>
-          </View>
-        </View>
-      ) : null}
     </Pressable>
   );
 });
@@ -340,7 +316,6 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 3 },
   },
-  more: { alignItems: "center", justifyContent: "center" },
   nameSlot: { position: "absolute", left: 0, right: 0, alignItems: "center", zIndex: 2 },
   name: {
     flexDirection: "row",
