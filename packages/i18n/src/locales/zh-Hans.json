@@ -13975,15 +13975,16 @@
     "inDm": "在私信中发送",
     "inThread": "在对话的话题中",
     "audience": {
-      "workspace": "工作区中的所有人都能看到",
-      "publicChannel": "工作区中的所有人都能看到：它在公开频道 #{{name}} 中",
-      "privateChannel": "只有 #{{name}} 的成员和管理员能看到",
-      "dm": "只有你和 {{name}} 能看到：它来自私信",
-      "dmGone": "只有那段对话中的成员能看到：它来自私信",
-      "dmBetween": "只有 {{names}} 能看到：它来自私信"
+      "privateChannel": "#{{name}} 的成员",
+      "dm": "仅你和 {{name}}",
+      "dmGone": "仅那段对话中的成员",
+      "dmBetween": "仅 {{names}}",
+      "you": "仅你和管理员",
+      "keeper": "仅 {{name}} 和管理员",
+      "shared_other": "另与 {{count}} 人共享"
     },
     "private": "私密",
-    "privateHint": "只有对话中的成员或文件的创建者能看到这些文件。在频道和 Drive 中，管理员也能看到。",
+    "privateHint": "在你共享之前，只有文件来源对话中的成员能看到它。在频道和 Drive 中，管理员也能看到。",
     "downloadAs": "下载为",
     "uploading_other": "正在上传 {{count}} 个文件",
     "uploadWaiting": "排队中",

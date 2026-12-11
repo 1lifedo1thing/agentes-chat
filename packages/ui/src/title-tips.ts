@@ -57,8 +57,9 @@ function said(el: Element): string | null {
   const title = el.getAttribute("title");
   // A field's `title` is also its validation bubble's hint (`pattern`): it stays where the browser reads it.
   if (title !== null) return el.hasAttribute("pattern") ? "" : titled(el, title);
-  // Words cut short by their place (`.ac-btn__label` in a dialog's foot, a list row's name) are said whole.
-  const cut = cutWords(el, `:scope > .ac-btn__label, ${WHOLE}`);
+  // Words cut short by their place (`.ac-btn__label` in a dialog's foot, a filter's chip, a list row's name) are said
+  // whole.
+  const cut = cutWords(el, `:scope > :is(.ac-btn__label, .ac-filter__text), ${WHOLE}`);
   if (cut.length) return cut.join(" · ");
   if (
     !el.matches(ICON_ONLY) ||
