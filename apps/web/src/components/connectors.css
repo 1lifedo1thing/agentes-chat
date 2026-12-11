@@ -75,7 +75,7 @@
 .conn-tools__group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 .conn-tools__head {
   display: flex;
@@ -169,4 +169,8 @@
   .cflow-adv__pair {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+/* In the connect dialog the key's fields are one block of its body: the body's own gap is the space above them. */
+.store-dialog.cflow .cflow__body > .cflow__key {
+  margin-top: 0;
 }
