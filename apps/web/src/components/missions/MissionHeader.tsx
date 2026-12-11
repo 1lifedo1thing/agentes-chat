@@ -266,7 +266,7 @@ export function MissionThreadHeader({ thread, mission: m }: { thread: ThreadInfo
           </span>
         )}
         {open && (
-          <span className="mi-pill">
+          <span className="mi-pill mh__since">
             <Icon name="clock" size={14} />
             {missionSince(t, (now - Date.parse(since)) / 1000)}
           </span>
