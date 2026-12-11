@@ -622,13 +622,16 @@
   color: inherit;
   text-decoration: none;
 }
+/* One card for an agent in every column: white with a hairline, on a channel's column as on the dashed one (sunken on
+   the sunken canvas, an agent in no channel showed no card at all). */
 .team-map__card {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: var(--sunken);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
   cursor: grab;
 }
 .team-map__who {
@@ -656,8 +659,9 @@
 .team-map__facts li {
   gap: 6px;
 }
+/* A state, not a link: the kit's waiting tone. */
 .team-map__facts li[data-tone="waiting"] {
-  color: var(--agent);
+  color: var(--attention);
 }
 .team-map__others {
   position: relative;
