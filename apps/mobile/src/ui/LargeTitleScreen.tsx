@@ -20,6 +20,7 @@ import { ReadableColumn, usePane, usePaneHeader } from "./pane";
 import { RefreshControl } from "./RefreshControl";
 import { SCREEN_X } from "./rhythm";
 import { SearchSwap } from "./SearchSwap";
+import { closeWaitingRows } from "./SwipeRow";
 import { pullWhileSearching } from "./search-swap";
 import { SearchSlot, type SearchSlotBar, type SearchSlotValue } from "./searchSlot";
 import { os, Text } from "./Text";
@@ -165,6 +166,7 @@ function useStillList(then: {
   } = then;
   const onScrollBeginDrag = useCallback(() => {
     hold();
+    closeWaitingRows();
     began?.();
   }, [hold, began]);
   const onScrollEndDrag = useCallback(

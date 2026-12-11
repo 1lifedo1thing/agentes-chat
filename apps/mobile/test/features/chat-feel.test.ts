@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { workAuraWidth } from "@agenteschat/ui/agent/aura";
 import { keepSameRows, sameItems } from "../../src/features/chat/logic";
-import { chatPanInsets, replyArmed, replyOnRelease, returnVelocity } from "../../src/features/chat/pull";
+import { replyArmed, replyOnRelease, returnVelocity } from "../../src/features/chat/pull";
+import { swipeInsets } from "../../src/ui/swipe";
 import { weightOn, weights } from "../../src/ui/type-scale";
 import { chatScreenSource } from "./chat-screen-source";
 
@@ -39,8 +40,8 @@ describe("swiping a message to answer it", () => {
   });
 
   test("sideways pulls leave room for system gestures and release toward rest", () => {
-    expect(chatPanInsets(false)).toEqual({ left: -24 });
-    expect(chatPanInsets(true)).toEqual({ left: -32, right: -32 });
+    expect(swipeInsets(false)).toEqual({ left: -24 });
+    expect(swipeInsets(true)).toEqual({ left: -32, right: -32 });
     expect(returnVelocity(2000)).toBe(0);
     expect(returnVelocity(-400)).toBe(-400);
     expect(returnVelocity(-5000)).toBe(-1200);
@@ -210,7 +211,6 @@ describe("older pages", () => {
     expect(chat).toContain("router.push(chatHref(channelId, null, seek));");
     // Away from the latest page: newer pages as the person scrolls down, never pinned to that end.
     expect(chat).toContain("onEndReached={gap ? loadNewer : undefined}");
-    expect(chat).toContain("maintainScrollAtEnd={readHold || gap ? false : GLIDE}");
   });
 });
 

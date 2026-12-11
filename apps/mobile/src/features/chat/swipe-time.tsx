@@ -10,7 +10,8 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
-import { chatPanInsets, giveWay, pullOf, returnVelocity, timeShown } from "./pull";
+import { swipeInsets } from "@/ui/swipe";
+import { giveWay, pullOf, returnVelocity, timeShown } from "./pull";
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 
@@ -35,7 +36,7 @@ export function useSwipeTimePan(pull: SharedValue<number>, enabled: boolean, red
       failOffsetX: [-1e6, 8],
       failOffsetY: [-8, 8],
       maxPointers: 1,
-      hitSlop: chatPanInsets(Platform.OS === "android"),
+      hitSlop: swipeInsets(Platform.OS === "android"),
       onUpdate: (e) => {
         "worklet";
         pull.value = pullOf(-e.translationX);

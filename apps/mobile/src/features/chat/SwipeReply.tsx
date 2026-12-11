@@ -12,7 +12,8 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { haptics, Icon, useTheme } from "@/ui";
-import { chatPanInsets, REPLY_AT, replyArmed, replyOnRelease, returnVelocity, rubberband } from "./pull";
+import { swipeInsets } from "@/ui/swipe";
+import { REPLY_AT, replyArmed, replyOnRelease, returnVelocity, rubberband } from "./pull";
 
 /** How far the row follows the finger freely; past it the pull resists. */
 const TRAVEL = 72;
@@ -65,7 +66,7 @@ export function SwipeReply({
       failOffsetX: [-8, 1e6],
       failOffsetY: [-8, 8],
       maxPointers: 1,
-      hitSlop: chatPanInsets(ANDROID),
+      hitSlop: swipeInsets(ANDROID),
       onActivate: () => {
         "worklet";
         scheduleOnRN(showMark);
