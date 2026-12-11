@@ -156,6 +156,8 @@ describe("Configurações da missão", () => {
     const { api, state } = await missionThread();
     await render(api);
     const dialog = await openSettings();
+    // Nothing allowed, asked or blocked yet: no line of zeros.
+    expect(dialog.textContent).not.toContain("Nesta missão:");
     const group = within(dialog).getByRole("radiogroup", { name: "Autonomia" });
     await click(within(group).getByRole("radio", { name: /^Pergunta sempre/ }));
     await settle(6);
