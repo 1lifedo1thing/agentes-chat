@@ -324,7 +324,8 @@ export function ChatHeader({
   });
   const sides = centred ? (layout.sides ?? undefined) : undefined;
   const aura = layout.aura;
-  const hereLine = roster.data ? t("mobile.chat.here", { count: roster.data.length }) : undefined;
+  // How many are in it, in words ("10 members"), as the channel's settings say it.
+  const hereLine = roster.data ? t("channel.memberCount", { count: roster.data.length }) : undefined;
   // A personal workspace's group conversation (ADR 0159), from a server that lists its agents: its agents as its face
   // and who is in it under its name ("Você, Ana, Teo e Rita"), as the web's header.
   const groupTalk = useGroupConversation(channel, roster.data);
