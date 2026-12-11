@@ -2195,12 +2195,13 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
 .ac-bulkbar__acts > .ac-btn {
   max-width: 100%;
 }
-/* While it shows: the room a list keeps under its last row, and toasts above it. */
+/* While it shows: the room a list keeps under its last row, and toasts above it. The room outranks a page's own bottom
+   padding (`.page`, a lone class in the same layer, later); with no bar the list keeps its own. */
 :root:has(.ac-bulkbar) {
   --bulkbar-room: calc(var(--space-6) + var(--control-h-sm) + 2 * var(--action-clear) + var(--space-4));
 }
-.ac-bulkbar-room {
-  padding-bottom: var(--bulkbar-room, 0px);
+:root:has(.ac-bulkbar) .ac-bulkbar-room {
+  padding-bottom: var(--bulkbar-room);
 }
 :root:has(.ac-bulkbar) .ac-toasts {
   bottom: var(--bulkbar-room);
@@ -2212,8 +2213,19 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
     width: auto;
     max-width: none;
   }
+  /* The count takes the line's room and wraps in it, so Clear stays on its line. */
   .ac-bulkbar__count {
-    margin-inline-end: auto;
+    flex: 1 1 0;
+    white-space: normal;
+  }
+  /* Actions in words alone (no icon to fold to) take the line under the count, and Clear stays at the count's end,
+     never alone on a last line. */
+  .ac-bulkbar:has(> .ac-bulkbar__acts > .ac-btn > .ac-btn__label:first-child) > .ac-bulkbar__clear {
+    order: 1;
+  }
+  .ac-bulkbar:has(> .ac-bulkbar__acts > .ac-btn > .ac-btn__label:first-child) > .ac-bulkbar__acts {
+    order: 2;
+    flex-basis: 100%;
   }
   /* On a phone an action with an icon is its icon in a small square, its words for screen readers only, so the bar
      keeps to one line where it can. */
@@ -3942,19 +3954,25 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
 /* Meter */
 .ac-meter {
   position: relative;
+  isolation: isolate;
   height: 8px;
   border-radius: var(--radius-full);
   /* A tint of ink, not a surface: the track shows on raised and on sunken cards alike. */
   background: color-mix(in srgb, var(--ink) 10%, transparent);
   overflow: hidden;
 }
+.ac-meter[data-over] {
+  --meter-fill: var(--danger);
+}
+/* A mark is a tick in the track, under the fill: a bar past its mark goes on whole instead of looking cut. */
 .ac-meter__mark {
   position: absolute;
+  z-index: var(--z-under);
   top: 0;
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: var(--surface-raised);
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
 }
 .ac-meter__bar {
   height: 100%;
@@ -4222,20 +4240,30 @@ html:not([data-pointer]) a.ac-list__row:focus-visible {
   text-align: left;
   cursor: pointer;
 }
-.ac-row:hover {
+.ac-row:hover:not(:disabled) {
   background: var(--plate-soft);
+}
+/* Off: its words step back (still 4.5:1) and nothing lifts under the pointer. */
+.ac-row:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
 }
 html:not([data-pointer]) .ac-row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* A 20px column for a glyph; a bigger face widens it rather than spilling past the row's edge. */
 .ac-row__lead {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 20px;
+  min-width: 20px;
   color: var(--muted);
+}
+/* What ends the row (a status chip) keeps its whole word: the title wraps instead. */
+.ac-row__text ~ * {
+  flex: none;
 }
 .ac-row__text {
   display: flex;
@@ -4260,7 +4288,8 @@ html:not([data-pointer]) .ac-row:focus-visible {
   padding: 40px 24px;
   text-align: center;
   color: var(--ink-muted);
-  border: 1px dashed var(--line);
+  /* Dashes of a hairline's tone leave most of their length blank: the stronger line keeps the box in sight. */
+  border: 1px dashed var(--line2);
   border-radius: var(--radius-md);
 }
 .ac-empty__icon {
@@ -4279,6 +4308,8 @@ html:not([data-pointer]) .ac-row:focus-visible {
   font-size: 15px;
   line-height: 22px;
   font-weight: 600;
+  /* A title that wraps breaks into even lines, never one word alone under a long line. */
+  text-wrap: balance;
 }
 .ac-empty__text {
   margin: 0 auto;
@@ -4401,10 +4432,18 @@ html:not([data-pointer]) .ac-row:focus-visible {
   .ac-notice.ac-actline:has(> .ac-iconline) > :not(:first-child) {
     margin-inline-start: 0;
   }
+  /* Two plated ways out share the line, or take one each once they wrap: never two widths under each other. Grown,
+     they stand 8 apart by the gap alone (the row's pull of 8 into its 16 would push the first past the edge). */
   .ac-notice.ac-actline > .ac-btn:not(.ac-btn--ghost),
-  .ac-notice.ac-actline > .ac-acts:has(> .ac-btn:only-child:not(.ac-btn--ghost)),
-  .ac-notice.ac-actline > .ac-acts > .ac-btn:only-child:not(.ac-btn--ghost) {
+  .ac-notice.ac-actline > .ac-acts:has(> .ac-btn:not(.ac-btn--ghost)),
+  .ac-notice.ac-actline > .ac-acts > .ac-btn:not(.ac-btn--ghost) {
     flex-grow: 1;
+  }
+  .ac-notice.ac-actline > .ac-acts:has(> .ac-btn:not(.ac-btn--ghost) ~ .ac-btn:not(.ac-btn--ghost)) {
+    column-gap: var(--space-2);
+  }
+  .ac-notice.ac-actline > .ac-acts > .ac-btn:not(.ac-btn--ghost) {
+    margin-inline-end: 0;
   }
 }
 
@@ -4650,10 +4689,10 @@ html:not([data-pointer]) .ac-back:focus-visible {
 .ac-details--xl {
   width: min(1440px, calc(100% - 96px));
 }
-/* "✓ Salvo" after a field saves on its own (SavedNote). */
+/* "✓ Salvo" after a field saves on its own (SavedNote): its check on the first line's middle (`.ac-iconline`), however
+   many lines the words take. */
 .ac-saved {
   display: inline-flex;
-  align-items: center;
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
@@ -5863,32 +5902,36 @@ html:not([data-pointer]) .ac-token__choice .ac-select__trigger:focus-visible {
   width: 36px;
   height: 20px;
   border-radius: var(--radius-full);
-  background: var(--line-strong);
+  /* Off: a light track in a 3:1 outline, its thumb gray. A filled gray track read as unavailable, or as an error, on a
+     page of settings that are mostly off. */
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
   position: relative;
   cursor: pointer;
 }
 .ac-switch[data-state="checked"] {
   background: var(--action);
+  box-shadow: none;
 }
 html:not([data-pointer]) .ac-switch:focus-visible {
   box-shadow: var(--focus-ring);
 }
+html:not([data-pointer]) .ac-switch:not([data-state="checked"]):focus-visible {
+  box-shadow:
+    inset 0 0 0 1.5px var(--line-strong),
+    var(--focus-ring);
+}
+/* Unavailable: the same switch faded, on or off; on stays dark enough never to read as off. */
 .ac-switch:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-/* On and unavailable: dark enough that it never reads as a switch that is off. */
 .ac-switch:disabled[data-state="checked"] {
   opacity: 0.7;
 }
-/* Off and unavailable: an outline, not a filled track, so it never reads as a switch that is just off (in dark
-   mode dimming alone barely shows). */
-.ac-switch:disabled:not([data-state="checked"]) {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--line-strong);
-}
-.ac-switch:disabled:not([data-state="checked"]) .ac-switch__thumb {
+.ac-switch:not([data-state="checked"]) .ac-switch__thumb {
   background: var(--line-strong);
+  transform: scale(0.75);
 }
 .ac-switch__thumb {
   display: block;
@@ -5967,15 +6010,18 @@ html:not([data-pointer]) .ac-switch:focus-visible {
 .ac-skeleton-conversation {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
   padding: var(--space-4) var(--space-6);
 }
 .ac-skeleton-msg {
   display: flex;
   gap: var(--space-3);
 }
-.ac-skeleton-msg--grouped {
-  margin-top: calc(var(--space-2) * -1);
+/* The messages space themselves, in a conversation or any group: a follow-up sits closer, as in the chat. */
+.ac-skeleton-msg + .ac-skeleton-msg {
+  margin-top: var(--space-4);
+}
+.ac-skeleton-msg + .ac-skeleton-msg--grouped {
+  margin-top: var(--space-2);
 }
 .ac-skeleton-msg__gutter {
   flex: none;
@@ -6932,8 +6978,20 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 .ac-split {
   --split-r: var(--control-r-md);
   display: inline-flex;
+  align-items: center;
+  max-width: 100%;
   border-radius: var(--split-r);
   background: var(--b2-face) var(--b2-ground);
+}
+/* A small split is small all through: the menu's part takes the main part's size. */
+.ac-split:has(> .ac-btn--sm:first-child) {
+  --split-r: var(--control-r-sm);
+}
+.ac-split:has(> .ac-btn--sm:first-child) > .ac-btn:last-child,
+.ac-split:has(> .ac-btn--sm:first-child) > :last-child .ac-btn {
+  --control-icon-md: var(--control-icon-sm);
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
 }
 .ac-split .ac-btn {
   box-shadow: none;
@@ -7477,7 +7535,8 @@ html:not([data-pointer]) .ac-seg__item:focus-visible {
 .ac-card__key {
   display: grid;
   flex: none;
-  place-items: center;
+  /* The icon on the card's edge, where the words under the head start. */
+  place-items: center start;
   width: 22px;
   height: 22px;
   color: var(--muted);
@@ -9041,7 +9100,9 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
 }
 /* One line of the words, under the wave: the rest opens right there. */
 .ac-voice__preview {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   width: 100%;
   padding: 0 0 2px calc(var(--control-h-sm) + var(--space-2));
   border: 0;
@@ -9051,10 +9112,25 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   line-height: 1.4;
   text-align: left;
   color: var(--muted);
+  cursor: pointer;
+}
+/* The first line, and the chevron that says the rest opens. */
+.ac-voice__preview > span {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  cursor: pointer;
+}
+/* On the line's capitals, as `.ac-iconline` sets an icon (without the lh unit, its 13.5 × 1.4 line). */
+.ac-voice__preview > .ac-icon {
+  flex: none;
+  align-self: flex-start;
+  translate: 0 calc(9.45px - var(--cap-mid) - 50%);
+}
+@supports (top: 1lh) {
+  .ac-voice__preview > .ac-icon {
+    translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+  }
 }
 .ac-voice__preview:hover {
   color: var(--ink);
@@ -9066,11 +9142,6 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   background: none;
   font: inherit;
   font-size: 12.5px;
-  color: var(--faint);
-  cursor: pointer;
-}
-.ac-voice__words-close:hover {
-  color: var(--ink);
 }
 .ac-voice__play {
   flex: none;
@@ -10039,13 +10110,17 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* Nothing found, or a failure: in the middle of the room the grid has. */
 .ac-media__empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: 100%;
   margin: 0;
-  padding: 32px 12px;
+  padding: var(--space-6) var(--space-3);
   text-align: center;
   font-size: 13px;
   color: var(--muted);
@@ -10057,24 +10132,29 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
   padding: 6px 0 2px;
   color: var(--faint);
 }
+/* Its hairline runs to the panel's edges, its words start on the search's and the grid's edge. */
 .ac-media__foot {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0 -8px -8px;
-  padding: 7px 12px;
+  padding: var(--space-2);
   border-top: 1px solid var(--line);
   font-size: 12px;
   color: var(--faint);
 }
 .ac-media__foot b {
+  min-width: 0;
   color: var(--muted);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+/* The hint keeps its line: a long credit wraps beside it instead. */
 .ac-media__foot span:last-child:not(:first-child) {
+  flex: none;
   margin-left: auto;
+  white-space: nowrap;
 }
 /* GIFs in two columns of their own proportions: each holds its place before its file loads. */
 .ac-gifs__grid {
@@ -11287,14 +11367,22 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
 }
 .ac-grouphead__title {
   display: inline-flex;
-  gap: 8px;
+  /* A title too long for the line takes it whole and its count and note go under it, never a column beside it; an
+     address breaks inside the line. */
+  flex-wrap: wrap;
+  column-gap: 8px;
   min-width: 0;
   margin: 0;
   font: inherit;
   color: inherit;
+  overflow-wrap: anywhere;
+}
+/* With a lead, the words stay beside it and wrap there. */
+.ac-grouphead__title:has(> :is(.ac-icon, .ac-avatar, .ac-rolemark):first-child) {
+  flex-wrap: nowrap;
 }
 /* A lead before the words (a stage's icon, a channel's mark, a face): on their capitals' middle, as `.ac-iconline`'s. */
-.ac-grouphead__title > :is(.ac-icon, .ac-avatar):first-child {
+.ac-grouphead__title > :is(.ac-icon, .ac-avatar, .ac-rolemark):first-child {
   flex: none;
   translate: 0 calc(10px - var(--cap-mid) - 50%);
 }
@@ -11316,6 +11404,8 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
   background: none;
   font: inherit;
   color: inherit;
+  /* A long name wraps from its start, as the rows' titles do. */
+  text-align: start;
   cursor: pointer;
 }
 .ac-grouphead__title > button:hover {
@@ -12036,6 +12126,12 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   }
 }
 
+/* QR code (`QrCode`): as wide as its box, square, a block so no line's descender room sits under it. */
+.ac-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 /* Pixel sky (the agents' world): a canvas filling its parent, blocky when scaled. */
 .ac-sky {
   position: absolute;
@@ -12052,8 +12148,18 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   overflow: hidden;
   width: 100%;
   height: 100%;
+  container-type: inline-size;
   /* Before the first frame: the night's own blue. */
   background: #0b1330;
+}
+/* A band on a phone's sheet: a shorter trail and closer neighbours, so the team and the computer stay whole. */
+@container (width < 360px) {
+  .ac-hosting--band .ac-hosting__row {
+    gap: var(--space-2);
+  }
+  .ac-hosting--band .ac-hosting__trail i:nth-child(n + 4) {
+    display: none;
+  }
 }
 .ac-hosting__row {
   position: absolute;
@@ -12219,10 +12325,15 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
 .ac-dialog .ac-empty {
   --empty-surface: var(--surface-raised);
 }
+/* The boxed one as a card's content: the card is its frame, no dashed box in it. */
+.ac-card > .ac-empty:not([class*="ac-empty--"]) {
+  border: 0;
+  padding: var(--space-4) var(--space-2);
+}
 .ac-empty__sky {
   width: min(320px, 100%);
   height: 140px;
-  margin: 0 auto var(--space-2);
+  margin: 0 auto var(--space-4);
 }
 /* A pixel picture stands in for the icon: no dashed box either. */
 .ac-empty--art {
@@ -12278,11 +12389,9 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   font-size: 22px;
   line-height: 30px;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 .ac-empty--page .ac-empty__text,
 .ac-empty--panel .ac-empty__text {
-  max-width: 68ch;
   font-size: var(--text-md);
 }
 .ac-empty--page .ac-empty__actions {
@@ -12326,6 +12435,10 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   .ac-empty--page {
     min-height: 0;
     padding-block: var(--space-4);
+  }
+  /* Only a lone main action fills the width (rule 23): Clear or Try again under one line stays its own size. */
+  .ac-empty__actions:not(:has(> .ac-btn ~ .ac-btn)) > .ac-btn:not(.ac-btn--primary) {
+    flex: 0 1 auto;
   }
   .ac-empty__agent {
     margin-bottom: var(--space-4);
@@ -13057,19 +13170,21 @@ html:not([data-pointer]) .ac-optcard > .ac-optrow:focus-visible {
   gap: 10px;
   outline: none;
 }
+/* The name, and what the step means at the line's end; when both don't fit, the meaning takes the line under it. */
 .ac-effort__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 2px 12px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--faint);
 }
+/* Beside the name it ends the line (space-between); under it, it starts on the name's edge. */
 .ac-effort__hint {
   font-weight: 400;
   color: var(--muted);
-  text-align: right;
 }
 .ac-effort__ramp {
   display: block;
@@ -13754,6 +13869,8 @@ label.ac-setrow__title {
   color: var(--muted);
   font-size: 13px;
   line-height: 20px;
+  /* An address or a key with no space breaks inside the row, never past its edge. */
+  overflow-wrap: anywhere;
 }
 .ac-setrow__value b {
   color: var(--ink);
@@ -13766,6 +13883,7 @@ label.ac-setrow__title {
 /* A row that opens something is a button: no button look of its own. */
 button.ac-setrow--open {
   width: 100%;
+  padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -13794,15 +13912,24 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
 .ac-setrow--toggle:has(.ac-switch:disabled) .ac-setrow__hit {
   cursor: default;
 }
+/* A row whose own switch or box is off-limits: its title steps back with it (its status line says why). */
+.ac-setrow:has(> :is(.ac-setrow__text, .ac-setrow__end) :is(.ac-switch, .ac-check):disabled)
+  > .ac-setrow__text
+  .ac-setrow__title {
+  color: var(--ink-muted);
+}
 /* A setting that only applies while the row above is on: in from that row's words. */
 .ac-setrow--nested {
   padding-inline-start: var(--space-6);
 }
+/* On a phone what ends a row of several lines sits on its first line's top. A title alone, a switch or a chevron stays
+   centred on the words: a one-line title stood 10px over its button's middle. */
 @media (max-width: 760px) {
   .ac-setrow {
     align-items: flex-start;
   }
-  .ac-setrow:is(.ac-setrow--toggle, .ac-setrow--open) {
+  .ac-setrow:is(.ac-setrow--toggle, .ac-setrow--open),
+  .ac-setrow:not(:has(> .ac-setrow__text > :is(.ac-setrow__sub, .ac-setrow__status))) {
     align-items: center;
   }
 }
@@ -14517,6 +14644,8 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   --fact-frame: var(--line2);
   position: relative;
   grid-row: 1 / span 2;
+  /* At the label's top: a value that wraps grows down from it, the frame stays beside label and first line. */
+  align-self: start;
   display: grid;
   place-items: center;
   width: 32px;
@@ -14610,7 +14739,6 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   font-weight: 700;
 }
 .ac-factline__fact[data-tone="label"] {
-  display: inline-block;
   max-width: 100%;
   padding: 0 7px;
   border-radius: 10px;
@@ -14747,27 +14875,24 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  display: flex;
 }
 .ac-track__step {
-  position: relative;
   min-width: 0;
   height: var(--control-h-md);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
 }
-/* A lone step starts where the line under it does. */
-.ac-track__step:only-child {
-  justify-items: start;
+/* Every step after the first is the line that joins it, then its node: the first node starts where the line under the
+   track does, the last ends at the track's end, at any width. */
+.ac-track__step + .ac-track__step {
+  flex: 1 1 0;
 }
 .ac-track__step + .ac-track__step::before {
   content: "";
-  position: absolute;
-  top: calc(var(--control-h-md) / 2 - 1px);
-  left: calc(-50% + 18px);
-  right: calc(50% + 18px);
+  flex: 1 1 auto;
   height: 2px;
+  margin-inline: var(--space-1);
   border-radius: 2px;
   background: var(--line2);
 }
@@ -14795,11 +14920,18 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   /* The keys' ring sits outside the told node's own. */
   outline-offset: 3px;
 }
-/* A finger gets the cell's height, not only the dot. */
+/* A finger gets the cell's height, not only the dot. At the track's two ends it stops at the track's edge: the end
+   nodes sit on it, and a hit area past it ran past the box the track is in. */
 .ac-track__node::after {
   content: "";
   position: absolute;
   inset: -6px -2px;
+}
+.ac-track__step:first-child .ac-track__node::after {
+  left: 0;
+}
+.ac-track__step:last-child .ac-track__node::after {
+  right: 0;
 }
 .ac-track__node svg {
   width: 14px;
@@ -15342,7 +15474,8 @@ html:not([data-pointer]) .ac-disclosure__summary:not(.ac-foldrow__head):focus-vi
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--raised);
-  box-shadow: inset 0 0 0 1px var(--line);
+  /* Its only edge on a white card: the hairline's tone left it nearly unseen. */
+  box-shadow: inset 0 0 0 1px var(--line2);
   color: var(--ink2);
   font-weight: 600;
 }

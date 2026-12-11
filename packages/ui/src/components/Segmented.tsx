@@ -135,7 +135,10 @@ export function Segmented<V extends string>({
   );
 }
 
-/** A button with a second part that opens more options ("Criar issue" | ▾). */
+/**
+ * A button with a second part that opens more options ("Criar issue" | ▾). A label longer than its room wraps, so the
+ * second part, the only way to the options, stays in reach. Its menu belongs at the control's end (`align="end"`).
+ */
 export function SplitButton({
   children,
   onClick,
@@ -148,7 +151,7 @@ export function SplitButton({
 }) {
   return (
     <div className={cx("ac-split", className)}>
-      <Button onClick={onClick} {...rest}>
+      <Button onClick={onClick} wrap {...rest}>
         {children}
       </Button>
       {menu}

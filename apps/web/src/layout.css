@@ -8361,11 +8361,6 @@ html:not([data-pointer]) .izoom__stage:focus-visible {
   display: grid;
   place-items: center;
 }
-.phone-code__qr svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .phone-code .machine-pair__steps {
   align-self: stretch;
 }
@@ -13947,11 +13942,6 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   font-size: 14px;
 }
 
-/* Configurações › Aprovações (ADR 0139): a row whose box is the choice, on its label's line (the kit row's lead); greyed
-   when the person can't decide it. */
-.rh-check:has(.ac-check:disabled) .ac-setrow__title {
-  color: var(--muted);
-}
 .rh-money .ac-input-affix {
   width: 120px;
 }
@@ -14941,24 +14931,21 @@ html:not([data-pointer]) .store-back:focus-visible {
   padding: 14px 0;
   border-block: 1px solid var(--line);
 }
+/* The services' logos side by side, 4 apart: white tiles overlapping on the white page read as one smear. */
 .store-band__marks {
   display: flex;
   flex: none;
+  gap: var(--space-1);
 }
 .store-band__marks > span {
   display: inline-flex;
-}
-.store-band__marks > span + span {
-  margin-left: -8px;
 }
 .store-band__marks .connector-icon {
   width: 34px;
   height: 34px;
   border-radius: 10px 10px 10px 3px;
   background: var(--raised);
-  box-shadow:
-    0 0 0 2px var(--bg),
-    inset 0 0 0 1px var(--line2);
+  box-shadow: inset 0 0 0 1px var(--line2);
 }
 .store-band__text {
   min-width: 0;

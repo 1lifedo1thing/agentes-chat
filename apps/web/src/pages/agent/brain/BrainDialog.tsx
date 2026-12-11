@@ -664,7 +664,9 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
       group: view.canUsePlans || r.free ? "yours" : "others",
       name: r.title,
       ...(r.about ? { meta: r.about } : {}),
-      mark: r.mark,
+      // The maker's bare mark, as the accounts' options draw theirs: the row's own is the switch list's 30px tile, which
+      // makes a one-line option taller than the others.
+      mark: <ProviderLogo id={r.kind === "plan" && r.choice !== "key" ? planMark(r.choice) : r.brain} size="xs" />,
       usage: r.usage,
       onPick: () => confirm(r),
     }));
