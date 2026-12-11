@@ -10181,13 +10181,14 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-react--add,
   box-shadow: var(--card-shadow);
   overflow: hidden;
 }
+/* Its logos, mark and chevron in the lines' columns: 12 in from the card's edges (a line's 4 and 8), 10 apart. */
 .ac-tools__head {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   width: 100%;
   min-height: 40px;
-  padding: 0 10px 0 12px;
+  padding: 0 var(--space-3);
   border: 0;
   background: transparent;
   font: inherit;
@@ -10256,6 +10257,8 @@ html:not([data-pointer]) .ac-tools__head:focus-visible {
   width: 16px;
   height: 16px;
   flex: none;
+  /* The stop square's grey, the same in the head and in a line. */
+  color: var(--muted);
 }
 .ac-tools__chev,
 .ac-tools__linechev {
