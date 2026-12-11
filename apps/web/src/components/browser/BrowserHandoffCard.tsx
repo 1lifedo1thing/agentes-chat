@@ -62,10 +62,7 @@ export function BrowserHandoffCard({ handoff }: { handoff: BrowserHandoff }) {
   const waiting = !expired && isWaitingHandoff(current);
   const active = current.status === "active";
   const mineInControl = active && current.controllerUserId === me.user.id;
-  // Someone no longer in the workspace (or not known here yet) still reads as a person, never a blank in the sentence.
-  const helper =
-    (current.controllerUserId ? dir.memberById.get(current.controllerUserId)?.name : undefined) ??
-    t("agentActions.someone");
+  const helper = current.controllerUserId ? dir.memberById.get(current.controllerUserId)?.name : undefined;
   const settled = !waiting && !active;
   const status = current.status === "pending" ? "expired" : current.status;
   const onDesktop = handoffScreen(current) === "desktop";
@@ -117,12 +114,14 @@ export function BrowserHandoffCard({ handoff }: { handoff: BrowserHandoff }) {
           status === "done"
             ? current.controllerUserId === me.user.id
               ? t(onDesktop ? "desktop.card.doneByYou" : "browser.card.doneByYou", { time, ...g, agent: name })
-              : t(onDesktop ? "desktop.card.doneBy" : "browser.card.doneBy", {
-                  ...g,
-                  time,
-                  agent: name,
-                  name: helper,
-                })
+              : helper
+                ? t(onDesktop ? "desktop.card.doneBy" : "browser.card.doneBy", {
+                    ...g,
+                    time,
+                    agent: name,
+                    name: helper,
+                  })
+                : t(onDesktop ? "desktop.card.doneAt" : "browser.card.doneAt", { ...g, time, agent: name })
             : status === "failed"
               ? t("browser.card.failed")
               : status === "cancelled"
@@ -146,7 +145,7 @@ export function BrowserHandoffCard({ handoff }: { handoff: BrowserHandoff }) {
           active
             ? mineInControl
               ? t("browser.card.helpingYou")
-              : upperFirst(t("browser.card.helping", { name: helper }), i18n.language)
+              : upperFirst(t("browser.card.helping", { name: helper ?? t("agentActions.someone") }), i18n.language)
             : askedName
               ? t("ask.waitingFor", { name: askedName })
               : undefined
@@ -160,7 +159,6 @@ export function BrowserHandoffCard({ handoff }: { handoff: BrowserHandoff }) {
             </RequestTile>
           ),
           title: onDesktop ? t("desktop.card.where", g) : t("browser.card.where", g),
-          detail: agent?.handle ? `@${agent.handle}` : undefined,
           ...(waiting ? { more: t("ask.seeScreen") } : {}),
         }}
         open={!opensDesktop && showBrowser}

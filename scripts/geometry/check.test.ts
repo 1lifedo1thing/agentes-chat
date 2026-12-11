@@ -16,7 +16,7 @@ import {
   SELF_TESTED,
   sliceOf,
 } from "./check";
-import { LIMIT, SCROLL_TWINS, scoreOf, scrollFaults, TWINS } from "./shifts";
+import { LIMIT, SCROLL_TWINS, SETTLE_TWINS, scoreOf, scrollFaults, TWINS } from "./shifts";
 
 describe("geometry check", () => {
   test("CI's slices of the screens: each as large as the others, together every screen once", () => {
@@ -162,6 +162,8 @@ describe("geometry check", () => {
     for (const twin of ["good-menuitem--face", "good-rim--face"]) expect(fixture).toContain(twin);
     // A glyph-led action among faces wraps its line under its name: a described row's height, not an option's.
     expect(fixture).toContain("good-menuitem--glyph");
+    // A select's option with no description, among ones with it, takes their height.
+    for (const twin of ["bad-menuitem--even", "good-menuitem--even"]) expect(fixture).toContain(twin);
     // A chip field grown to a second line of tokens is still the stack's height on its first.
     expect(fixture).toContain("good-fieldwidth--grown");
     for (const rule of SELF_TESTED) {
@@ -183,10 +185,13 @@ describe("geometry check", () => {
     ]);
     expect(scoreOf({ entries: [], jumps: [] }).total).toBe(0);
     const fixture = readFileSync(join(import.meta.dir, "shifts-fixture.html"), "utf8");
-    for (const twin of TWINS) {
-      expect(fixture).toContain(twin);
-      expect(TWINS).toContain(twin.startsWith("bad-") ? twin.replace("bad-", "good-") : twin.replace("good-", "bad-"));
-    }
+    for (const twins of [TWINS, SETTLE_TWINS])
+      for (const twin of twins) {
+        expect(fixture).toContain(twin);
+        expect(twins).toContain(
+          twin.startsWith("bad-") ? twin.replace("bad-", "good-") : twin.replace("good-", "bad-"),
+        );
+      }
   });
 
   test("scrolling: rows moving by themselves and older pages asked too late fail anywhere, rows drawn late only with no anchoring", () => {
