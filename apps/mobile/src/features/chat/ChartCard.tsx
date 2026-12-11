@@ -28,22 +28,16 @@ import { useTranslation } from "react-i18next";
 import { type LayoutChangeEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import {
-  EmptyState,
-  Icon,
-  motion,
-  PressScale,
-  SheetBar,
-  Text,
-  useReducedMotion,
-  useRouteSheetScrollable,
-  useTheme,
-} from "@/ui";
+import { EmptyState, motion, SheetBar, Text, useReducedMotion, useRouteSheetScrollable, useTheme } from "@/ui";
 import { router } from "@/ui/navigation";
+import { os } from "@/ui/Text";
+import { weightOn, weights } from "@/ui/type-scale";
 import { CellImage } from "../dashboards/cell-image";
 import { useColors } from "../shared/hooks";
-import { keepOpen, keptOpen } from "./kept-sizes";
+import { chartGap, chartLegend, chartPick } from "./chart-look";
+import { FullScreenButton } from "./CodeCard";
 import type { Inline } from "./logic";
+import { useWordsSurface } from "./look";
 import { Table } from "./MessageSpans";
 
 /** Charts already drawn once (by their data): a row the list mounts again doesn't grow its chart in twice. */
@@ -60,10 +54,11 @@ let opened: { spec: ChartSpec; accent: AgentColorName } | null = null;
 const EASE = motion.easeOut;
 
 /**
- * A chart in a message: clean shapes (rounded bars, a smooth
- * line, a round ring) with a fine dither inside in the agent's tones, drawn on Skia from the same cells as
- * the web (`@agenteschat/ui/sky/chart`). Tap a bar, a point or a slice for its value; "Tabela" flips the card
- * to the same data as a table; full screen is a native form sheet with the chart big and its table under it.
+ * A chart in a message, lying flat on its words (no card of its own): its title, and under it the subtitle, or what a
+ * tap on a bar, a point or a slice picked (the label in semibold, then its values); full screen beside the title, where
+ * the chart shows big with its data as a table under it (a tap on the title opens it too). Clean shapes (rounded bars,
+ * a smooth line, a round ring) with a fine dither inside in the agent's tones, drawn on Skia from the same cells as the
+ * web (`@agenteschat/ui/sky/chart`).
  */
 export const ChartCard = memo(function ChartCard({
   spec,
@@ -72,65 +67,56 @@ export const ChartCard = memo(function ChartCard({
   spec: ChartSpec;
   accent?: AgentColorName;
 }) {
-  const { t } = useTranslation();
-  const c = useColors();
-  // Its data names it (`keyOf`): it grows in only the first time it shows, and flipped to its table it comes back as
-  // the table when its row comes back into view (`keptOpen`), at the size the list kept for it.
+  const { i18n } = useTranslation();
+  const reduced = useReducedMotion();
+  // The color under the words: the line's open points are filled with it.
+  const surface = useWordsSurface();
+  // Its data names it (`keyOf`): it grows in only the first time it shows.
   const [key] = useState(() => keyOf(spec));
-  const [table, setTable] = useState(() => keptOpen(`chart-table:${key}`));
   const [still] = useState(() => {
     const seen = drawn.has(key);
     drawn.add(key);
     return seen;
   });
+  const [picked, setPicked] = useState<number | null>(null);
+  const pick = picked === null ? null : chartPick(spec, picked, i18n.language);
+  const open = () => {
+    opened = { spec, accent };
+    router.push("/chart");
+  };
   return (
-    <View style={[styles.card, { backgroundColor: c.sunken, borderColor: c.line }]}>
-      <View style={styles.top}>
-        <View style={styles.titles}>
-          <Text variant="label" tone="ink">
+    <View>
+      <View style={styles.head}>
+        <Pressable
+          onPress={open}
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.titles, pressed && styles.pressed]}
+        >
+          <Text variant="callout" tone="ink" style={styles.strong}>
             {spec.title}
           </Text>
-          {spec.subtitle ? (
-            <Text variant="caption" tone="faint">
+          {pick ? (
+            // Each pick's words fade in over the last one's place.
+            <Animated.View key={picked} entering={reduced ? undefined : FadeIn.duration(160)}>
+              <Text variant="footnote" tone="ink2" numberOfLines={1} style={styles.num}>
+                <Text variant="footnote" tone="ink" style={styles.strong}>
+                  {pick.label}
+                </Text>
+                {` · ${pick.value}`}
+              </Text>
+            </Animated.View>
+          ) : spec.subtitle ? (
+            <Text variant="footnote" tone="faint">
               {spec.subtitle}
             </Text>
           ) : null}
+        </Pressable>
+        <View style={styles.headTool}>
+          <FullScreenButton onPress={open} plate />
         </View>
-        <PressScale
-          to={0.92}
-          onPress={() => {
-            keepOpen(`chart-table:${key}`, !table);
-            setTable(!table);
-          }}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: table }}
-          // 30 tall in the card's head: the slop gives it the 44-point target, only up and down so it doesn't reach
-          // into the full-screen button beside it.
-          hitSlop={{ top: 7, bottom: 7 }}
-          style={[styles.pill, table ? { backgroundColor: c.plate } : null]}
-          contentStyle={styles.center}
-        >
-          <Text variant="label" tone={table ? "ink" : "muted"}>
-            {t("mobile.chart.table")}
-          </Text>
-        </PressScale>
-        <PressScale
-          to={0.88}
-          onPress={() => {
-            opened = { spec, accent };
-            router.push("/chart");
-          }}
-          accessibilityRole="button"
-          accessibilityLabel={t("mobile.code.fullScreen")}
-          hitSlop={7}
-          style={styles.tool}
-          contentStyle={styles.center}
-        >
-          <Icon name="expand" size={18} color={c.muted} />
-        </PressScale>
       </View>
-      <View style={styles.body}>
-        {table ? <ChartTable spec={spec} /> : <ChartView spec={spec} accent={accent} still={still} />}
+      <View style={{ marginTop: chartGap(spec) }}>
+        <ChartView spec={spec} accent={accent} still={still} surface={surface} onPick={setPicked} />
       </View>
     </View>
   );
@@ -188,24 +174,36 @@ export function ChartView({
   accent,
   big = false,
   still = false,
+  surface,
+  onPick,
 }: {
   spec: ChartSpec;
   accent: AgentColorName;
   big?: boolean;
   /** Drawn at once, without growing in (already seen). */
   still?: boolean;
+  /** The color under it, which a line's open points are filled with (the sunken gray unless said). */
+  surface?: string;
+  /**
+   * What a tap picked (a label's index, null when let go), for a head that says it (a message's chart, in its
+   * subtitle's place); without it the chart says it on a line of its own under it (`Picked`).
+   */
+  onPick?: (i: number | null) => void;
 }) {
+  const pick = onPick ? { onPick } : {};
   switch (spec.type) {
     case "bar":
       return spec.vertical || spec.series.length > 1 ? (
-        <SeriesBars spec={spec} accent={accent} big={big} still={still} />
+        <SeriesBars spec={spec} accent={accent} big={big} still={still} {...pick} />
       ) : (
-        <Bars spec={spec} accent={accent} big={big} still={still} />
+        <Bars spec={spec} accent={accent} big={big} still={still} {...pick} />
       );
     case "line":
-      return <Line spec={spec} accent={accent} big={big} still={still} />;
+      return (
+        <Line spec={spec} accent={accent} big={big} still={still} {...(surface ? { surface } : {})} {...pick} />
+      );
     case "pie":
-      return <Pie spec={spec} accent={accent} big={big} />;
+      return <Pie spec={spec} accent={accent} big={big} {...pick} />;
     default:
       return <BigNumber spec={spec} accent={accent} big={big} still={still} />;
   }
@@ -249,14 +247,39 @@ export function Picked({ text }: { text: string | null }) {
   );
 }
 
+/**
+ * The label a tap picked: tapped again it's let go. Said to the head that shows it (`onPick`) as it changes.
+ */
+function usePicked(onPick?: (i: number | null) => void): [number | null, (i: number) => void] {
+  const [picked, setPicked] = useState<number | null>(null);
+  const toggle = (i: number) => {
+    const next = picked === i ? null : i;
+    setPicked(next);
+    onPick?.(next);
+  };
+  return [picked, toggle];
+}
+
 /* ---------- bars ---------- */
 
-function Bars({ spec, accent, big, still }: { spec: ChartSpec; accent: AgentColorName; big: boolean; still: boolean }) {
+function Bars({
+  spec,
+  accent,
+  big,
+  still,
+  onPick,
+}: {
+  spec: ChartSpec;
+  accent: AgentColorName;
+  big: boolean;
+  still: boolean;
+  onPick?: (i: number | null) => void;
+}) {
   const { i18n } = useTranslation();
   const values = spec.series[0]?.values ?? [];
   const max = Math.max(0, ...values) || 1;
   const [rail, onRail] = useWidth();
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, toggle] = usePicked(onPick);
   const height = big ? 20 : 14;
   return (
     <View style={styles.bars}>
@@ -266,7 +289,7 @@ function Bars({ spec, accent, big, still }: { spec: ChartSpec; accent: AgentColo
           <Pressable
             // biome-ignore lint/suspicious/noArrayIndexKey: the rows of one chart, in order
             key={i}
-            onPress={() => setPicked((p) => (p === i ? null : i))}
+            onPress={() => toggle(i)}
             accessibilityRole="button"
             accessibilityLabel={`${label}: ${formatChartValue(value, spec.unit, i18n.language)}`}
             style={({ pressed }) => [
@@ -293,13 +316,15 @@ function Bars({ spec, accent, big, still }: { spec: ChartSpec; accent: AgentColo
           </Pressable>
         );
       })}
-      <Picked
-        text={
-          picked === null
-            ? null
-            : `${spec.labels[picked]} · ${formatChartValue(values[picked] ?? 0, spec.unit, i18n.language)}`
-        }
-      />
+      {onPick ? null : (
+        <Picked
+          text={
+            picked === null
+              ? null
+              : `${spec.labels[picked]} · ${formatChartValue(values[picked] ?? 0, spec.unit, i18n.language)}`
+          }
+        />
+      )}
     </View>
   );
 }
@@ -354,11 +379,13 @@ function SeriesBars({
   accent,
   big,
   still,
+  onPick,
 }: {
   spec: ChartSpec;
   accent: AgentColorName;
   big: boolean;
   still: boolean;
+  onPick?: (i: number | null) => void;
 }) {
   const { i18n } = useTranslation();
   const { scheme } = useTheme();
@@ -367,7 +394,7 @@ function SeriesBars({
   const reduced = useReducedMotion() || still;
   const bars = useMemo(() => barSegments(spec), [spec]);
   const slices = useMemo(() => chartSlices(accent, dark), [accent, dark]);
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, toggle] = usePicked(onPick);
   const one = spec.series.length === 1;
   const tone = (k: number) => (one ? chartInk(accent, dark) : seriesTone(slices, k, spec.series.length));
   const vertical = spec.vertical === true;
@@ -420,12 +447,13 @@ function SeriesBars({
     </View>
   );
   const press = (i: number) => ({
-    onPress: () => setPicked((p) => (p === i ? null : i)),
+    onPress: () => toggle(i),
     accessibilityRole: "button" as const,
     accessibilityLabel: barPointText(spec, i, i18n.language),
   });
   return (
     <View>
+      {chartLegend(spec) ? <SeriesLegend spec={spec} tone={tone} /> : null}
       {vertical ? (
         <>
           <View style={[styles.columns, { height: big ? 240 : 150, borderBottomColor: c.line }]}>
@@ -479,21 +507,23 @@ function SeriesBars({
           ))}
         </View>
       )}
-      {!one ? <SeriesLegend spec={spec} tone={tone} /> : null}
-      <Picked text={picked === null ? null : barPointText(spec, picked, i18n.language)} />
+      {onPick ? null : <Picked text={picked === null ? null : barPointText(spec, picked, i18n.language)} />}
     </View>
   );
 }
 
-/** Names each series of a chart beside its tone. */
+/**
+ * Names each series of a chart beside its tone, over the plot: a short bar for a bar's series, a stroke for a line's.
+ */
 function SeriesLegend({ spec, tone }: { spec: ChartSpec; tone: (k: number) => string }) {
+  const stroke = spec.type === "line";
   return (
     <View style={styles.seriesLegend}>
       {spec.series.map((s, k) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: the series, in order
-        <View key={k} style={styles.legendRow}>
-          <View style={[styles.swatch, { backgroundColor: tone(k) }]} />
-          <Text variant="caption" tone="muted">
+        <View key={k} style={styles.legendItem}>
+          <View style={[styles.key, stroke && styles.keyStroke, { backgroundColor: tone(k) }]} />
+          <Text variant="footnote" tone="muted">
             {s.name}
           </Text>
         </View>
@@ -512,6 +542,8 @@ export function Line({
   spark = false,
   height,
   still = false,
+  surface,
+  onPick,
 }: {
   spec: ChartSpec;
   accent: AgentColorName;
@@ -519,6 +551,9 @@ export function Line({
   spark?: boolean;
   height?: number;
   still?: boolean;
+  /** The color under it, which its open points are filled with (the sunken gray unless said). */
+  surface?: string;
+  onPick?: (i: number | null) => void;
 }) {
   const { i18n } = useTranslation();
   const { scheme } = useTheme();
@@ -528,7 +563,7 @@ export function Line({
   const [width, onLayout] = useWidth();
   const h = height ?? (big ? 240 : 150);
   const values = spec.series[0]?.values ?? [];
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, toggle] = usePicked(onPick);
   // Every series on one scale; the first draws with its area and points, the others as dashed lines over it.
   const lines = useMemo(
     () =>
@@ -574,10 +609,12 @@ export function Line({
     points.forEach((p, j) => {
       if (Math.abs(p[0] - x) < Math.abs((points[i]?.[0] ?? 0) - x)) i = j;
     });
-    setPicked((p) => (p === i ? null : i));
+    toggle(i);
   };
+  const lineTone = (k: number) => (k === 0 ? ink : seriesTone(slices, k, spec.series.length));
   return (
     <View>
+      {!spark && several ? <SeriesLegend spec={spec} tone={lineTone} /> : null}
       <Pressable
         onLayout={onLayout}
         onPress={spark ? undefined : (e) => pick(e.nativeEvent.locationX)}
@@ -615,7 +652,7 @@ export function Line({
               points.map(([x, y], i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: the points, in order
                 <Group key={i}>
-                  <Circle cx={x} cy={y} r={i === peak || i === picked ? 4.5 : 3} color={i === peak ? ink : c.sunken} />
+                  <Circle cx={x} cy={y} r={i === peak || i === picked ? 4.5 : 3} color={i === peak ? ink : (surface ?? c.sunken)} />
                   <Circle
                     cx={x}
                     cy={y}
@@ -639,10 +676,7 @@ export function Line({
               </Text>
             ))}
           </View>
-          {several ? (
-            <SeriesLegend spec={spec} tone={(k) => (k === 0 ? ink : seriesTone(slices, k, spec.series.length))} />
-          ) : null}
-          <Picked text={picked === null ? null : barPointText(spec, picked, i18n.language)} />
+          {onPick ? null : <Picked text={picked === null ? null : barPointText(spec, picked, i18n.language)} />}
         </>
       ) : null}
     </View>
@@ -651,7 +685,17 @@ export function Line({
 
 /* ---------- pie ---------- */
 
-function Pie({ spec, accent, big }: { spec: ChartSpec; accent: AgentColorName; big: boolean }) {
+function Pie({
+  spec,
+  accent,
+  big,
+  onPick,
+}: {
+  spec: ChartSpec;
+  accent: AgentColorName;
+  big: boolean;
+  onPick?: (i: number | null) => void;
+}) {
   const { i18n } = useTranslation();
   const { scheme } = useTheme();
   const size = big ? 200 : 128;
@@ -659,7 +703,7 @@ function Pie({ spec, accent, big }: { spec: ChartSpec; accent: AgentColorName; b
   const slices = useMemo(() => chartSlices(accent, scheme === "dark"), [accent, scheme]);
   const values = spec.series[0]?.values ?? [];
   const total = values.reduce((a, b) => a + b, 0);
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, toggle] = usePicked(onPick);
   const side = Math.round(size / CHART_CELL);
   const cells = useMemo(() => ringCells(side, shares), [side, shares]);
   // A slice's tone by its place, round the palette again past its end.
@@ -700,7 +744,7 @@ function Pie({ spec, accent, big }: { spec: ChartSpec; accent: AgentColorName; b
             <Pressable
               // biome-ignore lint/suspicious/noArrayIndexKey: the slices, in order
               key={i}
-              onPress={() => setPicked((p) => (p === i ? null : i))}
+              onPress={() => toggle(i)}
               accessibilityRole="button"
               accessibilityLabel={`${label}: ${formatChartValue(values[i] ?? 0, spec.unit, i18n.language)}`}
               style={({ pressed }) => [
@@ -720,13 +764,15 @@ function Pie({ spec, accent, big }: { spec: ChartSpec; accent: AgentColorName; b
           ))}
         </View>
       </View>
-      <Picked
-        text={
-          picked === null
-            ? null
-            : `${spec.labels[picked]} · ${formatChartValue(values[picked] ?? 0, spec.unit, i18n.language)}`
-        }
-      />
+      {onPick ? null : (
+        <Picked
+          text={
+            picked === null
+              ? null
+              : `${spec.labels[picked]} · ${formatChartValue(values[picked] ?? 0, spec.unit, i18n.language)}`
+          }
+        />
+      )}
     </View>
   );
 }
@@ -772,13 +818,12 @@ function BigNumber({
 const BAR_RADIUS = 6;
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
-  top: { flexDirection: "row", alignItems: "flex-start", gap: 4, paddingLeft: 14, paddingRight: 4, paddingTop: 10 },
-  titles: { flex: 1, gap: 2, paddingTop: 4 },
-  pill: { minHeight: 30, paddingHorizontal: 10, borderRadius: 15 },
-  tool: { height: 30, width: 32, borderRadius: 15 },
-  center: { alignItems: "center", justifyContent: "center" },
-  body: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 12 },
+  // The title's first line and full screen beside it, the button's middle on that line's.
+  head: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  titles: { flex: 1 },
+  headTool: { marginTop: -4, marginRight: -4 },
+  // Semibold on iOS, Material's medium on Android (which has no semibold).
+  strong: { fontWeight: weightOn(os, weights.semibold) },
   bars: { gap: 8 },
   barRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   dim: { opacity: 0.5 },
@@ -809,7 +854,10 @@ const styles = StyleSheet.create({
   },
   columnLabels: { flexDirection: "row", gap: 6, paddingTop: 6 },
   columnLabel: { flex: 1, minWidth: 0, textAlign: "center" },
-  seriesLegend: { flexDirection: "row", flexWrap: "wrap", columnGap: 12, rowGap: 4, paddingTop: 10 },
+  seriesLegend: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4, paddingBottom: 16 },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: 8 },
+  key: { width: 12, height: 6, borderRadius: 3 },
+  keyStroke: { height: 2.5 },
   picked: { paddingTop: 8, fontVariant: ["tabular-nums"] },
   pie: { flexDirection: "row", alignItems: "center", gap: 16 },
   pieCenter: { alignItems: "center", justifyContent: "center" },

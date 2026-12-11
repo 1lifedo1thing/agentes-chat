@@ -145,8 +145,11 @@ export const CodeCard = memo(function CodeCard({ lang, text }: { lang: string; t
   );
 });
 
-/** Full screen, in a card's head (a code card's, a table's). */
-export function FullScreenButton({ onPress }: { onPress: () => void }) {
+/**
+ * Full screen, in a card's head (a code card's, a table's, a chart's). `plate`: on a quiet round plate, for a head
+ * with no card around it (a table or chart lying flat on a message's words).
+ */
+export function FullScreenButton({ onPress, plate = false }: { onPress: () => void; plate?: boolean }) {
   const { t } = useRowEnv();
   const c = useColors();
   return (
@@ -156,7 +159,7 @@ export function FullScreenButton({ onPress }: { onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel={t("mobile.code.fullScreen")}
       hitSlop={6}
-      style={styles.tool}
+      style={[styles.tool, plate ? { backgroundColor: c.plate } : null]}
       contentStyle={styles.toolIn}
     >
       <Icon name="expand" size={18} color={c.muted} />

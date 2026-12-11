@@ -1,0 +1,44 @@
+import { describe, expect, test } from "bun:test";
+import type { ChartSpec } from "@agenteschat/client/lib/chart";
+import { chartGap, chartLegend, chartPick } from "../../src/features/chat/chart-look";
+
+const spec = (over: Partial<ChartSpec>): ChartSpec => ({
+  type: "bar",
+  title: "Clientes ativos",
+  labels: ["S5", "S6"],
+  series: [{ name: "Clientes", values: [180, 240] }],
+  ...over,
+});
+
+describe("a message's chart", () => {
+  test("a tap says the label apart from its values, in the subtitle's place", () => {
+    expect(chartPick(spec({ unit: "clientes" }), 1, "pt-BR")).toEqual({ label: "S6", value: "240 clientes" });
+    // Several series: each named before its value, as the web's tip says them.
+    const two = spec({
+      series: [
+        { name: "Online", values: [3, 5] },
+        { name: "Loja", values: [1, 2] },
+      ],
+    });
+    expect(chartPick(two, 0, "pt-BR")).toEqual({ label: "S5", value: "Online 3 · Loja 1" });
+    // A ring's slice: its own value.
+    const ring = spec({ type: "pie", labels: ["A", "B"], unit: "R$", series: [{ name: "", values: [1200, 300] }] });
+    expect(chartPick(ring, 0, "pt-BR")).toEqual({ label: "A", value: "R$ 1.200" });
+  });
+
+  test("only bars and lines of several series name them over the plot, which sits closer to the head", () => {
+    const two = spec({
+      series: [
+        { name: "Online", values: [3, 5] },
+        { name: "Loja", values: [1, 2] },
+      ],
+    });
+    expect(chartLegend(two)).toBe(true);
+    expect(chartLegend({ ...two, type: "line" })).toBe(true);
+    expect(chartLegend(spec({}))).toBe(false);
+    expect(chartLegend({ ...two, type: "pie" })).toBe(false);
+    expect(chartGap(two)).toBe(8);
+    expect(chartGap(spec({}))).toBe(16);
+    expect(chartGap(spec({ type: "number", value: 42 }))).toBe(12);
+  });
+});

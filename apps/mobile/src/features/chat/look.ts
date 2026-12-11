@@ -15,7 +15,7 @@ import {
 } from "@agenteschat/client/lib/wallpaper";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import type { AgentColorName } from "@agenteschat/ui/agent/engine";
-import { wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
+import { WALLPAPER_LIFT, wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { type LayoutChangeEvent, type StyleProp, StyleSheet, type ViewStyle } from "react-native";
 import { useOrg } from "@/providers/org";
@@ -208,6 +208,26 @@ export function useWordsCard(): { fill: string; edge: string } {
   const { colors } = useTheme();
   const bubbled = useRowLook().style === "bubbles";
   return bubbled ? { fill: colors.bg, edge: colors.line2 } : { fill: colors.sunken, edge: colors.line };
+}
+
+/**
+ * The one color under a message's words, said by its row (`MessageRow`): someone else's bubble, a mention's amber over
+ * it, or the screen. Null where no row says it.
+ */
+export const WordsSurfaceContext = createContext<string | null>(null);
+
+/**
+ * What a block lying flat on a message's words paints where it must hide what is under it (a chart's open points, a
+ * table's standing column and its fade): the color its row says, else the look's own (the bubble's gray, lifted over a
+ * background, or the screen with no bubbles).
+ */
+export function useWordsSurface(): string {
+  const said = useContext(WordsSurfaceContext);
+  const { colors, scheme } = useTheme();
+  const look = useRowLook();
+  if (said) return said;
+  if (look.style !== "bubbles") return colors.bg;
+  return look.wallpaper ? WALLPAPER_LIFT[scheme === "dark" ? "dark" : "light"] : colors.bubble;
 }
 
 /**
