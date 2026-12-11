@@ -143,7 +143,7 @@ export function TeamWelcome({
       eyebrow={eyebrow}
       title={title}
       lead={leadFor(t("onboarding.celebrate.you"))}
-      note={
+      wayOut={
         <button
           type="button"
           className="onbx__back onbx__back--text"

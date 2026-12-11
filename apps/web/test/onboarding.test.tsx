@@ -1341,6 +1341,23 @@ describe("the plan (agentes.chat Cloud, ADR 0079)", () => {
     expect(calls(state, "orgs.billingLink").map((c) => c.args)).toEqual([[ORG_ID, "onboarding", "team"]]);
   });
 
+  test("on a phone, Not now goes under the step's button, never over it", async () => {
+    plans(PLANS);
+    const real = window.matchMedia.bind(window);
+    const media = spyOn(window, "matchMedia").mockImplementation((query: string) =>
+      query === PHONE_QUERY
+        ? ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} } as unknown as MediaQueryList)
+        : real(query),
+    );
+    try {
+      await open(settingUp({ held: true, step: "agents", area: "support" }));
+      expect(footNote() ?? "").toBe("");
+      expect(footActs()).toEqual([expect.stringMatching(/^Assinar o plano Equipe/), "Agora não"]);
+    } finally {
+      media.mockRestore();
+    }
+  });
+
   test("a personal workspace's: its agents begin with the one made, the plan for one person", async () => {
     plans(PLANS);
     await open(settingUp({ held: true, step: "agents", personal: true, area: "life" }));

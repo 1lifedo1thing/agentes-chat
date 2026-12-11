@@ -323,9 +323,15 @@ html:not([data-pointer]) .onbx__back:focus-visible {
   cursor: default;
   opacity: 0.6;
 }
-/* A way out in words alone ("Not now"): no arrow, its text on the box's edge. */
+/* A way out in words alone ("Not now"): no arrow, its text on the box's edge; on a phone (`wayOut` under the
+   buttons) centred on its own line. */
 .onbx__back--text {
   padding-inline: 8px;
+}
+@media (max-width: 640px) {
+  .onbx__back--text {
+    margin-inline: auto;
+  }
 }
 .onbx__note {
   display: inline-flex;
@@ -664,15 +670,7 @@ html:not([data-pointer]) .onbx__back:focus-visible {
   .onbx .ac-dialog__foot:has(.onbx__back-label) > .ac-dialog__foot-acts > .ac-btn {
     flex: 1 1 auto;
   }
-  /* A way out in words ("Not now", the photo's download) under the step's main button, centred, as a sheet's
-     second choice: never over it. */
-  .onbx .ac-dialog__foot-note:has(> .onbx__back--text) {
-    order: 1;
-  }
-  .onbx__back--text {
-    display: flex;
-    margin-inline: auto;
-  }
+
   .onb-pass .team-scene .team-scene__agent .ac-avatar {
     width: 38px;
     height: 38px;
