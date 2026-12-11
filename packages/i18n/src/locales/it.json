@@ -4578,7 +4578,7 @@
     },
     "risky": {
       "title": "Solo ciò che è rischioso",
-      "text": "Chiede prima di eliminare, inviare o pagare.",
+      "text": "Chiede prima di inviare, pagare o eliminare definitivamente.",
       "when": "Solo ciò che è rischioso"
     },
     "never": {
@@ -5083,6 +5083,7 @@
     "undoneBy": "Annullato da {{name}}",
     "group": "Modifiche di {{name}}",
     "several": {
+      "more": "altri {{count}}",
       "issue": {
         "created": "Ho creato le attività {{refs}}",
         "updated": "Ho cambiato {{fields}} delle attività {{refs}}",
@@ -5114,6 +5115,10 @@
       },
       "pr": {
         "merged": "Ho fatto il merge in <b>{{repo}}</b> delle PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Ho eliminato i file {{refs}}",
+        "changed_drive_file_restore": "Ho ripristinato i file {{refs}}"
       }
     },
     "errors": {
@@ -5124,7 +5129,11 @@
       "not_allowed": "Solo chi l'ha chiesto, il proprietario dell'agente o un admin può annullare.",
       "not_found": "Questa modifica non esiste più.",
       "target_gone": "Ciò che è stato modificato non esiste più.",
-      "generic": "Impossibile annullare. Riprova."
+      "generic": "Impossibile annullare. Riprova.",
+      "artifact": {
+        "delete_forbidden": "Solo chi può eliminare questo file può annullarlo, come chi l’ha creato o un admin.",
+        "restore_forbidden": "Solo chi può eliminare questo file può annullarlo, come chi l’ha creato o un admin."
+      }
     }
   },
   "inlineProposal": {
@@ -6255,6 +6264,16 @@
       "delete_branches_one": "Elimina {{count}} branch in {{repo}}",
       "delete_branches_many": "Elimina {{count}} branch in {{repo}}",
       "delete_branches_other": "Elimina {{count}} branch in {{repo}}",
+      "delete_files_one": "Sposta {{count}} file nel cestino di Drive",
+      "delete_files_many": "Sposta {{count}} file nel cestino di Drive",
+      "delete_files_other": "Sposta {{count}} file nel cestino di Drive",
+      "delete_folder": "Sposta la cartella {{folder}} nel cestino di Drive",
+      "delete_items_one": "Sposta {{count}} elemento nel cestino di Drive",
+      "delete_items_many": "Sposta {{count}} elementi nel cestino di Drive",
+      "delete_items_other": "Sposta {{count}} elementi nel cestino di Drive",
+      "restore_files_one": "Ripristina {{count}} file dal cestino di Drive",
+      "restore_files_many": "Ripristina {{count}} file dal cestino di Drive",
+      "restore_files_other": "Ripristina {{count}} file dal cestino di Drive",
       "request_branch_push": "Push su {{branch}} in {{repo}} (24 h, senza force push)",
       "action": {
         "merge": "Fare merge",
@@ -9296,7 +9315,7 @@
     },
     "drive_write": {
       "label": "Scrivere file",
-      "description": "Creare report, fogli di calcolo, presentazioni, lavagne e diff nel Drive, e generare immagini."
+      "description": "Creare, modificare, organizzare ed eliminare i file del Drive, e generare immagini."
     },
     "issues_write": {
       "label": "Attività",
@@ -10279,7 +10298,7 @@
       "hint": "Ogni esecuzione fa queste azioni nelle tue app collegate senza chiedere, e anche le altre modifiche comuni. Altri invii, eliminazioni, pagamenti e inviti chiedono prima l’approvazione di una persona. Se l’agente chiede sempre, tutto chiede l’approvazione. Se non chiede mai, niente la chiede.",
       "none": "Nelle app collegate fa le modifiche comuni senza chiedere, come in una chat. Eliminare, inviare, pagare, invitare e ciò che un admin ha impostato per chiedere richiedono prima l’approvazione di una persona. Per farla inviare da sola, di’ all’agente in chat quali azioni può fare. Se l’agente chiede sempre, tutto chiede l’approvazione.",
       "hintShort": "Ogni esecuzione fa queste azioni senza chiedere.",
-      "noneShort": "Chiede l’approvazione di una persona solo prima di eliminare, inviare o pagare.",
+      "noneShort": "Chiede l’approvazione di una persona solo prima di inviare, pagare o eliminare definitivamente.",
       "remove": "Torna a chiedere prima di: {{action}}"
     },
     "vaultKeys": {
@@ -14757,7 +14776,7 @@
       },
       "drive": {
         "read": "Legge i file di Drive.",
-        "write": "Legge, crea e modifica i file di Drive."
+        "write": "Legge, crea, modifica, organizza ed elimina i file di Drive."
       },
       "issues": {
         "read": "Legge le attività.",
@@ -17009,6 +17028,9 @@
       "create_artifact": "Crea file in Drive",
       "update_artifact": "Modifica file in Drive",
       "move_files": "Sposta file in Drive",
+      "organize_folder": "Organizza cartelle in Drive",
+      "delete_files": "Elimina file in Drive",
+      "restore_files": "Ripristina file in Drive",
       "read_artifact": "Leggi file in Drive",
       "list_artifacts": "Elenca file di Drive",
       "share_artifact": "Condividi file",
@@ -22100,11 +22122,23 @@
     },
     "update_artifact": {
       "label": "Aggiorna file",
-      "description": "Salva una nuova versione di un file."
+      "description": "Salva una nuova versione di un file, o lo rinomina."
     },
     "move_files": {
       "label": "Sposta file",
       "description": "Mette i file del Drive in una cartella, senza pubblicarli."
+    },
+    "organize_folder": {
+      "label": "Organizza cartelle",
+      "description": "Crea, rinomina e sposta le cartelle di Drive."
+    },
+    "delete_files": {
+      "label": "Elimina file",
+      "description": "Sposta file e cartelle di Drive nel cestino."
+    },
+    "restore_files": {
+      "label": "Ripristina file",
+      "description": "Recupera i file di Drive dal cestino."
     },
     "read_spreadsheet": {
       "label": "Leggi foglio di calcolo",

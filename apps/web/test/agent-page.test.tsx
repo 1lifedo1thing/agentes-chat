@@ -623,6 +623,21 @@ describe("agent page: inline editing and the save bar", () => {
     expect(saveBar()).toBeNull();
   });
 
+  test("Drive at 'Ler e escrever': its ⓘ says in plain words what she may do there, deleting files included", async () => {
+    const state = seedState();
+    const api = createFakeApi(state);
+    await api.access.set(ORG_ID, ADA_ID, {
+      all: false,
+      connectors: {},
+      scopes: ["memory:write", "drive:write"].map((scope) => ({ connectionId: null, scope })),
+      tools: { allow: [], deny: [] },
+    });
+    await renderApp(`/org/${ORG_ID}/agents/${ADA_ID}?tab=access`, { api });
+    await settle(8);
+    await click(screen().getByRole("button", { name: "Sobre Drive" }));
+    expect(document.body.textContent).toContain("Lê, cria, edita, organiza e apaga arquivos do Drive.");
+  });
+
   test("Conectores: 'Ler e escrever' gives every connector full access in one click, saved in one write", async () => {
     const state = seedState();
     const api = createFakeApi(state);

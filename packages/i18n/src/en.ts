@@ -4996,7 +4996,7 @@ export const en = {
     },
     risky: {
       title: "Only what is risky",
-      text: "Asks before deleting, sending or paying.",
+      text: "Asks before sending, paying or deleting for good.",
       when: "Only what is risky",
     },
     never: {
@@ -5554,6 +5554,8 @@ export const en = {
      * routine names…), each in bold and opening its own. What they share goes before it, so a cut list never hides it.
      */
     several: {
+      /** The last item of `{{refs}}` past its first three: "#58, #59, #60 and 37 more" (always 2 or more). */
+      more: "{{count}} more",
       issue: {
         created: "Created tasks {{refs}}",
         updated: "Changed {{fields}} of tasks {{refs}}",
@@ -5586,6 +5588,11 @@ export const en = {
       pr: {
         merged: "Merged in <b>{{repo}}</b>: PRs {{refs}}",
       },
+      /** Drive files an agent deleted or restored in one reply (their names). */
+      workspace: {
+        changed_drive_file_delete: "Deleted the files {{refs}}",
+        changed_drive_file_restore: "Restored the files {{refs}}",
+      },
     },
     errors: {
       changed_since: "Someone changed this since. Undoing now would lose that change.",
@@ -5596,6 +5603,11 @@ export const en = {
       not_found: "This change no longer exists.",
       target_gone: "What was changed no longer exists.",
       generic: "Could not undo. Try again.",
+      /** The Drive's own refusal (`artifact.*` codes): Undo of a file's delete or restore runs with the clicker's right. */
+      artifact: {
+        delete_forbidden: "Only someone who may delete this file can undo this, like who made it or an admin.",
+        restore_forbidden: "Only someone who may delete this file can undo this, like who made it or an admin.",
+      },
     },
   },
   inlineProposal: {
@@ -6810,6 +6822,14 @@ export const en = {
       request_permission: "Turn on: {{permission}}",
       delete_branches_one: "Delete {{count}} branch in {{repo}}",
       delete_branches_other: "Delete {{count}} branches in {{repo}}",
+      /** An agent's move of Drive files to its trash (they come back for 30 days); several folders and files: items. */
+      delete_files_one: "Move {{count}} file to the Drive's trash",
+      delete_files_other: "Move {{count}} files to the Drive's trash",
+      delete_folder: "Move the folder {{folder}} to the Drive's trash",
+      delete_items_one: "Move {{count}} item to the Drive's trash",
+      delete_items_other: "Move {{count}} items to the Drive's trash",
+      restore_files_one: "Restore {{count}} file from the Drive's trash",
+      restore_files_other: "Restore {{count}} files from the Drive's trash",
       request_branch_push: "Push to {{branch}} in {{repo}} (24 h, no force push)",
       action: {
         merge: "Merge",
@@ -9899,7 +9919,7 @@ export const en = {
     drive_read: { label: "Read files", description: "Read files in the Drive." },
     drive_write: {
       label: "Write files",
-      description: "Create reports, spreadsheets, presentations, canvases and diffs in the Drive, and generate images.",
+      description: "Create, edit, organize and delete Drive files, and generate images.",
     },
     issues_write: { label: "Tasks", description: "Create and update tasks." },
     github_repo_read: { label: "Read code", description: "Read files, commits and search code." },
@@ -10832,7 +10852,7 @@ export const en = {
       none: "In connected apps it makes ordinary changes without asking, as in a chat. Deleting, sending, paying, inviting and what an admin set to ask need a person's approval first. To let it send on its own, tell the agent in the chat which actions it may do. If the agent always asks, everything asks.",
       /** The one line a screen shows, with `hint` (or `none`) behind its ⓘ. */
       hintShort: "Every run does these without asking.",
-      noneShort: "It asks a person only before deleting, sending or paying.",
+      noneShort: "It asks a person only before sending, paying or deleting for good.",
       /** Screen reader name of the button that takes one action out of the routine's list. */
       remove: "Ask again before: {{action}}",
     },
@@ -15291,7 +15311,7 @@ export const en = {
         write: "Searches the context and keeps his own notes.",
         write_female: "Searches the context and keeps her own notes.",
       },
-      drive: { read: "Reads Drive files.", write: "Reads, creates and edits Drive files." },
+      drive: { read: "Reads Drive files.", write: "Reads, creates, edits, organizes and deletes Drive files." },
       issues: { read: "Reads tasks.", write: "Reads, creates and updates tasks." },
       calendar: {
         read: "Sees the calendar and free time.",
@@ -17437,6 +17457,9 @@ export const en = {
       create_artifact: "Create file in Drive",
       update_artifact: "Change file in Drive",
       move_files: "Move files in Drive",
+      organize_folder: "Organize folders in Drive",
+      delete_files: "Delete files in Drive",
+      restore_files: "Restore files in Drive",
       read_artifact: "Read file in Drive",
       list_artifacts: "List Drive files",
       share_artifact: "Share file",
@@ -22972,11 +22995,23 @@ export const en = {
     },
     update_artifact: {
       label: "Update file",
-      description: "Saves a new version of a file.",
+      description: "Saves a new version of a file, or renames it.",
     },
     move_files: {
       label: "Move files",
       description: "Puts Drive files in a folder, without posting them.",
+    },
+    organize_folder: {
+      label: "Organize folders",
+      description: "Makes, renames and moves Drive folders.",
+    },
+    delete_files: {
+      label: "Delete files",
+      description: "Moves Drive files and folders to the trash.",
+    },
+    restore_files: {
+      label: "Restore files",
+      description: "Brings Drive files back from the trash.",
     },
     read_spreadsheet: {
       label: "Read spreadsheet",

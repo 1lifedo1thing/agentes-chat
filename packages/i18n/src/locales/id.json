@@ -4241,7 +4241,7 @@
     },
     "risky": {
       "title": "Hanya yang berisiko",
-      "text": "Bertanya sebelum menghapus, mengirim, atau membayar.",
+      "text": "Bertanya sebelum mengirim, membayar, atau menghapus permanen.",
       "when": "Hanya yang berisiko"
     },
     "never": {
@@ -4730,6 +4730,7 @@
     "undoneBy": "Diurungkan oleh {{name}}",
     "group": "Perubahan oleh {{name}}",
     "several": {
+      "more": "{{count}} lainnya",
       "issue": {
         "created": "Membuat tugas {{refs}}",
         "updated": "Mengubah {{fields}} di tugas {{refs}}",
@@ -4761,6 +4762,10 @@
       },
       "pr": {
         "merged": "Merge di <b>{{repo}}</b>: PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Menghapus file {{refs}}",
+        "changed_drive_file_restore": "Memulihkan file {{refs}}"
       }
     },
     "errors": {
@@ -4771,7 +4776,11 @@
       "not_allowed": "Hanya orang yang meminta, pemilik agen, atau admin yang bisa mengurungkan.",
       "not_found": "Perubahan ini sudah tidak ada.",
       "target_gone": "Yang diubah sudah tidak ada.",
-      "generic": "Tidak bisa mengurungkan. Coba lagi."
+      "generic": "Tidak bisa mengurungkan. Coba lagi.",
+      "artifact": {
+        "delete_forbidden": "Hanya orang yang boleh menghapus file ini yang bisa membatalkannya, seperti pembuatnya atau admin.",
+        "restore_forbidden": "Hanya orang yang boleh menghapus file ini yang bisa membatalkannya, seperti pembuatnya atau admin."
+      }
     }
   },
   "inlineProposal": {
@@ -5843,6 +5852,10 @@
       "post_message": "Posting di #{{channel}}",
       "request_permission": "Nyalakan: {{permission}}",
       "delete_branches_other": "Hapus {{count}} branch di {{repo}}",
+      "delete_files_other": "Pindahkan {{count}} file ke sampah Drive",
+      "delete_folder": "Pindahkan folder {{folder}} ke sampah Drive",
+      "delete_items_other": "Pindahkan {{count}} item ke sampah Drive",
+      "restore_files_other": "Pulihkan {{count}} file dari sampah Drive",
       "request_branch_push": "Push ke {{branch}} di {{repo}} (24 jam, tanpa force push)",
       "action": {
         "merge": "Lakukan merge",
@@ -8649,7 +8662,7 @@
     },
     "drive_write": {
       "label": "Tulis file",
-      "description": "Buat laporan, spreadsheet, presentasi, kanvas, dan diff di Drive, serta buat gambar."
+      "description": "Buat, edit, atur, dan hapus file Drive, serta buat gambar."
     },
     "issues_write": {
       "label": "Tugas",
@@ -9597,7 +9610,7 @@
       "hint": "Setiap jalannya melakukan ini di aplikasi terhubung kamu tanpa bertanya, begitu juga perubahan biasa lainnya. Pengiriman, penghapusan, pembayaran, dan undangan lainnya meminta persetujuan seseorang dulu. Jika agen selalu bertanya, semuanya meminta persetujuan. Jika agen tidak pernah bertanya, tidak ada yang meminta.",
       "none": "Di aplikasi terhubung, rutinitas ini membuat perubahan biasa tanpa bertanya, seperti di chat. Menghapus, mengirim, membayar, mengundang, dan hal yang diatur admin untuk bertanya perlu persetujuan seseorang dulu. Agar bisa mengirim sendiri, beri tahu agen di chat tindakan apa saja yang boleh dilakukan. Jika agen selalu bertanya, semuanya meminta persetujuan.",
       "hintShort": "Setiap jalannya melakukan ini tanpa bertanya.",
-      "noneShort": "Rutinitas ini hanya meminta persetujuan seseorang sebelum menghapus, mengirim, atau membayar.",
+      "noneShort": "Rutinitas ini hanya meminta persetujuan seseorang sebelum mengirim, membayar, atau menghapus permanen.",
       "remove": "Tanya lagi sebelum: {{action}}"
     },
     "vaultKeys": {
@@ -13689,7 +13702,7 @@
       },
       "drive": {
         "read": "Membaca file Drive.",
-        "write": "Membaca, membuat, dan mengedit file Drive."
+        "write": "Membaca, membuat, mengedit, mengatur, dan menghapus file Drive."
       },
       "issues": {
         "read": "Membaca tugas.",
@@ -15877,6 +15890,9 @@
       "create_artifact": "Buat file di Drive",
       "update_artifact": "Ubah file di Drive",
       "move_files": "Pindahkan file di Drive",
+      "organize_folder": "Atur folder di Drive",
+      "delete_files": "Hapus file di Drive",
+      "restore_files": "Pulihkan file di Drive",
       "read_artifact": "Baca file di Drive",
       "list_artifacts": "Daftar file Drive",
       "share_artifact": "Bagikan file",
@@ -20771,11 +20787,23 @@
     },
     "update_artifact": {
       "label": "Perbarui file",
-      "description": "Menyimpan versi baru sebuah file."
+      "description": "Menyimpan versi baru sebuah file, atau mengganti namanya."
     },
     "move_files": {
       "label": "Pindahkan file",
       "description": "Menaruh file Drive ke dalam folder, tanpa mempostingnya."
+    },
+    "organize_folder": {
+      "label": "Atur folder",
+      "description": "Membuat, mengganti nama, dan memindahkan folder Drive."
+    },
+    "delete_files": {
+      "label": "Hapus file",
+      "description": "Memindahkan file dan folder Drive ke sampah."
+    },
+    "restore_files": {
+      "label": "Pulihkan file",
+      "description": "Mengembalikan file Drive dari sampah."
     },
     "read_spreadsheet": {
       "label": "Baca spreadsheet",

@@ -206,6 +206,9 @@ const BUILTIN: Record<string, ActivityKind> = {
   create_artifact: "writingDrive",
   update_artifact: "writingDrive",
   move_files: "writingDrive",
+  organize_folder: "writingDrive",
+  delete_files: "writingDrive",
+  restore_files: "writingDrive",
   // Live files (ADR 0196 §6): the file's own page shows where the agent works; the bar says it is in the Drive.
   read_spreadsheet: "readingDrive",
   read_presentation: "readingDrive",

@@ -4573,7 +4573,7 @@
     },
     "risky": {
       "title": "Seulement ce qui est risqué",
-      "text": "Demande avant de supprimer, envoyer ou payer.",
+      "text": "Demande avant d’envoyer, de payer ou de supprimer définitivement.",
       "when": "Seulement ce qui est risqué"
     },
     "never": {
@@ -5079,6 +5079,7 @@
     "undoneBy": "Annulé par {{name}}",
     "group": "Modifications de {{name}}",
     "several": {
+      "more": "{{count}} autres",
       "issue": {
         "created": "A créé les tâches {{refs}}",
         "updated": "A modifié {{fields}} des tâches {{refs}}",
@@ -5110,6 +5111,10 @@
       },
       "pr": {
         "merged": "J'ai mergé dans <b>{{repo}}</b> les PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "J'ai supprimé les fichiers {{refs}}",
+        "changed_drive_file_restore": "J'ai restauré les fichiers {{refs}}"
       }
     },
     "errors": {
@@ -5120,7 +5125,11 @@
       "not_allowed": "Seuls la personne qui a demandé, le propriétaire de l'agent ou un admin peuvent annuler.",
       "not_found": "Cette modification n'existe plus.",
       "target_gone": "Ce qui a été modifié n'existe plus.",
-      "generic": "Impossible d'annuler. Réessayez."
+      "generic": "Impossible d'annuler. Réessayez.",
+      "artifact": {
+        "delete_forbidden": "Seule une personne qui peut supprimer ce fichier peut annuler ceci, comme celle qui l’a créé ou un admin.",
+        "restore_forbidden": "Seule une personne qui peut supprimer ce fichier peut annuler ceci, comme celle qui l’a créé ou un admin."
+      }
     }
   },
   "inlineProposal": {
@@ -6252,6 +6261,16 @@
       "delete_branches_one": "Supprimer {{count}} branche dans {{repo}}",
       "delete_branches_many": "Supprimer {{count}} branches dans {{repo}}",
       "delete_branches_other": "Supprimer {{count}} branches dans {{repo}}",
+      "delete_files_one": "Mettre {{count}} fichier à la corbeille du Drive",
+      "delete_files_many": "Mettre {{count}} fichiers à la corbeille du Drive",
+      "delete_files_other": "Mettre {{count}} fichiers à la corbeille du Drive",
+      "delete_folder": "Mettre le dossier {{folder}} à la corbeille du Drive",
+      "delete_items_one": "Mettre {{count}} élément à la corbeille du Drive",
+      "delete_items_many": "Mettre {{count}} éléments à la corbeille du Drive",
+      "delete_items_other": "Mettre {{count}} éléments à la corbeille du Drive",
+      "restore_files_one": "Restaurer {{count}} fichier depuis la corbeille du Drive",
+      "restore_files_many": "Restaurer {{count}} fichiers depuis la corbeille du Drive",
+      "restore_files_other": "Restaurer {{count}} fichiers depuis la corbeille du Drive",
       "request_branch_push": "Push vers {{branch}} dans {{repo}} (24 h, sans force push)",
       "action": {
         "merge": "Merger",
@@ -9280,7 +9299,7 @@
     },
     "drive_write": {
       "label": "Écrire des fichiers",
-      "description": "Créer des rapports, feuilles de calcul, présentations, tableaux blancs et diffs dans le Drive, et générer des images."
+      "description": "Créer, modifier, organiser et supprimer des fichiers du Drive, et générer des images."
     },
     "issues_write": {
       "label": "Tâches",
@@ -10266,7 +10285,7 @@
       "hint": "Chaque exécution fait cela dans tes apps connectées sans demander, ainsi que les autres modifications courantes. Les autres envois, suppressions, paiements et invitations demandent d’abord l’accord d’une personne. Si l’agent demande toujours, tout demande l’accord. S’il ne demande jamais, rien ne le demande.",
       "none": "Dans les apps connectées, elle fait les modifications courantes sans demander, comme dans un chat. Supprimer, envoyer, payer, inviter et ce qu’un admin a réglé pour demander nécessitent d’abord l’accord d’une personne. Pour qu’elle envoie seule, dis à l’agent dans le chat quelles actions elle peut faire. Si l’agent demande toujours, tout demande l’accord.",
       "hintShort": "Chaque exécution fait cela sans demander.",
-      "noneShort": "Elle demande l’accord d’une personne seulement avant de supprimer, d’envoyer ou de payer.",
+      "noneShort": "Elle demande l’accord d’une personne seulement avant d’envoyer, de payer ou de supprimer définitivement.",
       "remove": "Redemander avant : {{action}}"
     },
     "vaultKeys": {
@@ -14732,7 +14751,7 @@
       },
       "drive": {
         "read": "Lit les fichiers du Drive.",
-        "write": "Lit, crée et modifie les fichiers du Drive."
+        "write": "Lit, crée, modifie, organise et supprime les fichiers du Drive."
       },
       "issues": {
         "read": "Lit les tâches.",
@@ -16988,6 +17007,9 @@
       "create_artifact": "Créer un fichier dans Drive",
       "update_artifact": "Modifier un fichier dans Drive",
       "move_files": "Déplacer des fichiers dans Drive",
+      "organize_folder": "Organiser des dossiers dans Drive",
+      "delete_files": "Supprimer des fichiers dans Drive",
+      "restore_files": "Restaurer des fichiers dans Drive",
       "read_artifact": "Lire un fichier dans Drive",
       "list_artifacts": "Lister les fichiers Drive",
       "share_artifact": "Partager un fichier",
@@ -22085,11 +22107,23 @@
     },
     "update_artifact": {
       "label": "Mettre à jour un fichier",
-      "description": "Enregistre une nouvelle version d'un fichier."
+      "description": "Enregistre une nouvelle version d'un fichier, ou le renomme."
     },
     "move_files": {
       "label": "Déplacer des fichiers",
       "description": "Range des fichiers du Drive dans un dossier, sans les publier."
+    },
+    "organize_folder": {
+      "label": "Organiser les dossiers",
+      "description": "Crée, renomme et déplace des dossiers du Drive."
+    },
+    "delete_files": {
+      "label": "Supprimer des fichiers",
+      "description": "Met des fichiers et dossiers du Drive à la corbeille."
+    },
+    "restore_files": {
+      "label": "Restaurer des fichiers",
+      "description": "Ramène des fichiers du Drive depuis la corbeille."
     },
     "read_spreadsheet": {
       "label": "Lire une feuille de calcul",

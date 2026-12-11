@@ -4226,7 +4226,7 @@
     },
     "risky": {
       "title": "仅有风险的操作",
-      "text": "删除、发送或付款前先询问。",
+      "text": "发送、付款或永久删除前先询问。",
       "when": "仅有风险的操作"
     },
     "never": {
@@ -4712,6 +4712,7 @@
     "undoneBy": "已由 {{name}} 撤销",
     "group": "{{name}} 的更改",
     "several": {
+      "more": "其他 {{count}} 个",
       "issue": {
         "created": "创建了任务 {{refs}}",
         "updated": "修改了任务的{{fields}}：{{refs}}",
@@ -4743,6 +4744,10 @@
       },
       "pr": {
         "merged": "已合并 <b>{{repo}}</b> 的 PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "删除了文件 {{refs}}",
+        "changed_drive_file_restore": "恢复了文件 {{refs}}"
       }
     },
     "errors": {
@@ -4753,7 +4758,11 @@
       "not_allowed": "只有提出请求的人、智能体的所有者或管理员可以撤销。",
       "not_found": "这项更改已不存在。",
       "target_gone": "被修改的内容已不存在。",
-      "generic": "无法撤销，请重试。"
+      "generic": "无法撤销，请重试。",
+      "artifact": {
+        "delete_forbidden": "只有可以删除这个文件的人才能撤销，比如创建它的人或管理员。",
+        "restore_forbidden": "只有可以删除这个文件的人才能撤销，比如创建它的人或管理员。"
+      }
     }
   },
   "inlineProposal": {
@@ -5825,6 +5834,10 @@
       "post_message": "在 #{{channel}} 中发布",
       "request_permission": "开启：{{permission}}",
       "delete_branches_other": "删除 {{repo}} 中的 {{count}} 个分支",
+      "delete_files_other": "把 {{count}} 个文件移到 Drive 回收站",
+      "delete_folder": "把文件夹 {{folder}} 移到 Drive 回收站",
+      "delete_items_other": "把 {{count}} 项移到 Drive 回收站",
+      "restore_files_other": "从 Drive 回收站恢复 {{count}} 个文件",
       "request_branch_push": "推送到 {{repo}} 的 {{branch}}（24 小时，不允许强制推送）",
       "action": {
         "merge": "合并",
@@ -8651,7 +8664,7 @@
     },
     "drive_write": {
       "label": "写入文件",
-      "description": "在 Drive 中创建报告、电子表格、演示文稿、白板和 diff，并生成图片。"
+      "description": "创建、编辑、整理和删除 Drive 文件，并生成图片。"
     },
     "issues_write": {
       "label": "任务",
@@ -9596,7 +9609,7 @@
       "hint": "每次运行都会在你已连接的应用中直接执行这些操作和其他普通更改，无需询问。其他发送、删除、付款和邀请会先请人审批。智能体设为“始终询问”时，一切都需审批。设为“从不询问”时，都不需审批。",
       "none": "在已连接的应用中，它会像在聊天中一样直接进行普通更改，无需询问。删除、发送、付款、邀请以及管理员设为需询问的操作，会先请人审批。若要让它自动发送，请在聊天中告诉智能体可以执行哪些操作。智能体设为“始终询问”时，一切都需审批。",
       "hintShort": "每次运行都会直接执行这些操作，无需询问。",
-      "noneShort": "只在删除、发送或付款前请人审批。",
+      "noneShort": "只在发送、付款或永久删除前请人审批。",
       "remove": "之前再次询问：{{action}}"
     },
     "vaultKeys": {
@@ -13702,7 +13715,7 @@
       },
       "drive": {
         "read": "读取 Drive 文件。",
-        "write": "读取、创建和编辑 Drive 文件。"
+        "write": "读取、创建、编辑、整理和删除 Drive 文件。"
       },
       "issues": {
         "read": "查看任务。",
@@ -15886,6 +15899,9 @@
       "create_artifact": "在 Drive 中创建文件",
       "update_artifact": "更新 Drive 中的文件",
       "move_files": "移动 Drive 中的文件",
+      "organize_folder": "整理 Drive 中的文件夹",
+      "delete_files": "删除 Drive 中的文件",
+      "restore_files": "恢复 Drive 中的文件",
       "read_artifact": "读取 Drive 中的文件",
       "list_artifacts": "列出 Drive 文件",
       "share_artifact": "分享文件",
@@ -20787,11 +20803,23 @@
     },
     "update_artifact": {
       "label": "更新文件",
-      "description": "保存文件的新版本。"
+      "description": "保存文件的新版本，或给文件重命名。"
     },
     "move_files": {
       "label": "移动文件",
       "description": "把 Drive 文件放进文件夹，不发到对话里。"
+    },
+    "organize_folder": {
+      "label": "整理文件夹",
+      "description": "创建、重命名和移动 Drive 文件夹。"
+    },
+    "delete_files": {
+      "label": "删除文件",
+      "description": "把 Drive 文件和文件夹移到回收站。"
+    },
+    "restore_files": {
+      "label": "恢复文件",
+      "description": "把 Drive 文件从回收站恢复。"
     },
     "read_spreadsheet": {
       "label": "读取电子表格",

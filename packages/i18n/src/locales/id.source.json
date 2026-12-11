@@ -10805,7 +10805,7 @@
     "value": "Only what is risky"
   },
   "approvalsLevel.risky.text": {
-    "value": "Asks before deleting, sending or paying."
+    "value": "Asks before sending, paying or deleting for good."
   },
   "approvalsLevel.risky.when": {
     "value": "Only what is risky"
@@ -12061,6 +12061,9 @@
   "agentActions.group": {
     "value": "Changes by {{name}}"
   },
+  "agentActions.several.more": {
+    "value": "{{count}} more"
+  },
   "agentActions.several.issue.created": {
     "value": "Created tasks {{refs}}"
   },
@@ -12115,6 +12118,12 @@
   "agentActions.several.pr.merged": {
     "value": "Merged in <b>{{repo}}</b>: PRs {{refs}}"
   },
+  "agentActions.several.workspace.changed_drive_file_delete": {
+    "value": "Deleted the files {{refs}}"
+  },
+  "agentActions.several.workspace.changed_drive_file_restore": {
+    "value": "Restored the files {{refs}}"
+  },
   "agentActions.errors.changed_since": {
     "value": "Someone changed this since. Undoing now would lose that change."
   },
@@ -12138,6 +12147,12 @@
   },
   "agentActions.errors.generic": {
     "value": "Could not undo. Try again."
+  },
+  "agentActions.errors.artifact.delete_forbidden": {
+    "value": "Only someone who may delete this file can undo this, like who made it or an admin."
+  },
+  "agentActions.errors.artifact.restore_forbidden": {
+    "value": "Only someone who may delete this file can undo this, like who made it or an admin."
   },
   "inlineProposal.group": {
     "value": "Change proposed by {{name}}"
@@ -14899,6 +14914,27 @@
     "value": {
       "one": "Delete {{count}} branch in {{repo}}",
       "other": "Delete {{count}} branches in {{repo}}"
+    }
+  },
+  "approval.titles.delete_files": {
+    "value": {
+      "one": "Move {{count}} file to the Drive's trash",
+      "other": "Move {{count}} files to the Drive's trash"
+    }
+  },
+  "approval.titles.delete_folder": {
+    "value": "Move the folder {{folder}} to the Drive's trash"
+  },
+  "approval.titles.delete_items": {
+    "value": {
+      "one": "Move {{count}} item to the Drive's trash",
+      "other": "Move {{count}} items to the Drive's trash"
+    }
+  },
+  "approval.titles.restore_files": {
+    "value": {
+      "one": "Restore {{count}} file from the Drive's trash",
+      "other": "Restore {{count}} files from the Drive's trash"
     }
   },
   "approval.titles.request_branch_push": {
@@ -21968,7 +22004,7 @@
     "value": "Write files"
   },
   "scopes.drive_write.description": {
-    "value": "Create reports, spreadsheets, presentations, canvases and diffs in the Drive, and generate images."
+    "value": "Create, edit, organize and delete Drive files, and generate images."
   },
   "scopes.issues_write.label": {
     "value": "Tasks"
@@ -24163,7 +24199,7 @@
     "value": "Every run does these without asking."
   },
   "routines.ownActions.noneShort": {
-    "value": "It asks a person only before deleting, sending or paying."
+    "value": "It asks a person only before sending, paying or deleting for good."
   },
   "routines.ownActions.remove": {
     "value": "Ask again before: {{action}}"
@@ -34680,7 +34716,7 @@
     "value": "Reads Drive files."
   },
   "access.areaText.drive.write": {
-    "value": "Reads, creates and edits Drive files."
+    "value": "Reads, creates, edits, organizes and deletes Drive files."
   },
   "access.areaText.issues.read": {
     "value": "Reads tasks."
@@ -40327,6 +40363,15 @@
   },
   "toolNames.label.move_files": {
     "value": "Move files in Drive"
+  },
+  "toolNames.label.organize_folder": {
+    "value": "Organize folders in Drive"
+  },
+  "toolNames.label.delete_files": {
+    "value": "Delete files in Drive"
+  },
+  "toolNames.label.restore_files": {
+    "value": "Restore files in Drive"
   },
   "toolNames.label.read_artifact": {
     "value": "Read file in Drive"
@@ -52792,13 +52837,31 @@
     "value": "Update file"
   },
   "builtinTools.update_artifact.description": {
-    "value": "Saves a new version of a file."
+    "value": "Saves a new version of a file, or renames it."
   },
   "builtinTools.move_files.label": {
     "value": "Move files"
   },
   "builtinTools.move_files.description": {
     "value": "Puts Drive files in a folder, without posting them."
+  },
+  "builtinTools.organize_folder.label": {
+    "value": "Organize folders"
+  },
+  "builtinTools.organize_folder.description": {
+    "value": "Makes, renames and moves Drive folders."
+  },
+  "builtinTools.delete_files.label": {
+    "value": "Delete files"
+  },
+  "builtinTools.delete_files.description": {
+    "value": "Moves Drive files and folders to the trash."
+  },
+  "builtinTools.restore_files.label": {
+    "value": "Restore files"
+  },
+  "builtinTools.restore_files.description": {
+    "value": "Brings Drive files back from the trash."
   },
   "builtinTools.read_spreadsheet.label": {
     "value": "Read spreadsheet"

@@ -4415,7 +4415,7 @@
     },
     "risky": {
       "title": "Alleen wat riskant is",
-      "text": "Vraagt voor verwijderen, verzenden of betalen.",
+      "text": "Vraagt voor verzenden, betalen of definitief verwijderen.",
       "when": "Alleen wat riskant is"
     },
     "never": {
@@ -4911,6 +4911,7 @@
     "undoneBy": "Ongedaan gemaakt door {{name}}",
     "group": "Wijzigingen door {{name}}",
     "several": {
+      "more": "nog {{count}}",
       "issue": {
         "created": "Taken aangemaakt: {{refs}}",
         "updated": "Bij taken {{fields}} gewijzigd: {{refs}}",
@@ -4942,6 +4943,10 @@
       },
       "pr": {
         "merged": "Gemerged in <b>{{repo}}</b>: PR's {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Bestanden verwijderd: {{refs}}",
+        "changed_drive_file_restore": "Bestanden teruggezet: {{refs}}"
       }
     },
     "errors": {
@@ -4952,7 +4957,11 @@
       "not_allowed": "Alleen wie het vroeg, de eigenaar van de agent of een beheerder kan dit ongedaan maken.",
       "not_found": "Deze wijziging bestaat niet meer.",
       "target_gone": "Wat gewijzigd werd, bestaat niet meer.",
-      "generic": "Ongedaan maken lukte niet. Probeer het opnieuw."
+      "generic": "Ongedaan maken lukte niet. Probeer het opnieuw.",
+      "artifact": {
+        "delete_forbidden": "Alleen wie dit bestand mag verwijderen kan dit ongedaan maken, zoals wie het maakte of een beheerder.",
+        "restore_forbidden": "Alleen wie dit bestand mag verwijderen kan dit ongedaan maken, zoals wie het maakte of een beheerder."
+      }
     }
   },
   "inlineProposal": {
@@ -6063,6 +6072,13 @@
       "request_permission": "Aanzetten: {{permission}}",
       "delete_branches_one": "{{count}} branch verwijderen in {{repo}}",
       "delete_branches_other": "{{count}} branches verwijderen in {{repo}}",
+      "delete_files_one": "{{count}} bestand naar de prullenbak van Drive verplaatsen",
+      "delete_files_other": "{{count}} bestanden naar de prullenbak van Drive verplaatsen",
+      "delete_folder": "De map {{folder}} naar de prullenbak van Drive verplaatsen",
+      "delete_items_one": "{{count}} item naar de prullenbak van Drive verplaatsen",
+      "delete_items_other": "{{count}} items naar de prullenbak van Drive verplaatsen",
+      "restore_files_one": "{{count}} bestand uit de prullenbak van Drive terugzetten",
+      "restore_files_other": "{{count}} bestanden uit de prullenbak van Drive terugzetten",
       "request_branch_push": "Pushen naar {{branch}} in {{repo}} (24 u, geen force push)",
       "action": {
         "merge": "Mergen",
@@ -9003,7 +9019,7 @@
     },
     "drive_write": {
       "label": "Bestanden schrijven",
-      "description": "Rapporten, spreadsheets, presentaties, whiteboards en diffs maken in de Drive, en afbeeldingen genereren."
+      "description": "Bestanden in de Drive maken, bewerken, ordenen en verwijderen, en afbeeldingen genereren."
     },
     "issues_write": {
       "label": "Taken",
@@ -9967,7 +9983,7 @@
       "hint": "Elke run doet dit in je gekoppelde apps zonder te vragen, en ook andere gewone wijzigingen. Andere verzendingen, verwijderingen, betalingen en uitnodigingen vragen eerst een persoon om goedkeuring. Vraagt de agent altijd, dan vraagt alles om goedkeuring. Vraagt hij nooit, dan vraagt niets erom.",
       "none": "In gekoppelde apps doet ze gewone wijzigingen zonder te vragen, zoals in een chat. Verwijderen, versturen, betalen, uitnodigen en wat een beheerder op vragen heeft gezet, hebben eerst goedkeuring van een persoon nodig. Wil je dat ze zelf verstuurt, vertel de agent in de chat welke acties ze mag doen. Vraagt de agent altijd, dan vraagt alles om goedkeuring.",
       "hintShort": "Elke run doet dit zonder te vragen.",
-      "noneShort": "Ze vraagt alleen voor verwijderen, versturen of betalen eerst een persoon om goedkeuring.",
+      "noneShort": "Ze vraagt alleen voor versturen, betalen of definitief verwijderen eerst een persoon om goedkeuring.",
       "remove": "Weer vragen vóór: {{action}}"
     },
     "vaultKeys": {
@@ -14280,7 +14296,7 @@
       },
       "drive": {
         "read": "Leest bestanden in Drive.",
-        "write": "Leest, maakt en bewerkt bestanden in Drive."
+        "write": "Leest, maakt, bewerkt, ordent en verwijdert bestanden in Drive."
       },
       "issues": {
         "read": "Leest taken.",
@@ -16498,6 +16514,9 @@
       "create_artifact": "Bestand in Drive maken",
       "update_artifact": "Bestand in Drive bijwerken",
       "move_files": "Bestanden in Drive verplaatsen",
+      "organize_folder": "Mappen in Drive ordenen",
+      "delete_files": "Bestanden in Drive verwijderen",
+      "restore_files": "Bestanden in Drive terugzetten",
       "read_artifact": "Bestand in Drive lezen",
       "list_artifacts": "Drive-bestanden weergeven",
       "share_artifact": "Bestand delen",
@@ -21496,11 +21515,23 @@
     },
     "update_artifact": {
       "label": "Bestand bijwerken",
-      "description": "Slaat een nieuwe versie van een bestand op."
+      "description": "Slaat een nieuwe versie van een bestand op, of geeft het een andere naam."
     },
     "move_files": {
       "label": "Bestanden verplaatsen",
       "description": "Zet Drive-bestanden in een map, zonder ze te plaatsen."
+    },
+    "organize_folder": {
+      "label": "Mappen ordenen",
+      "description": "Maakt, hernoemt en verplaatst Drive-mappen."
+    },
+    "delete_files": {
+      "label": "Bestanden verwijderen",
+      "description": "Zet Drive-bestanden en -mappen in de prullenbak."
+    },
+    "restore_files": {
+      "label": "Bestanden terugzetten",
+      "description": "Haalt Drive-bestanden terug uit de prullenbak."
     },
     "read_spreadsheet": {
       "label": "Spreadsheet lezen",

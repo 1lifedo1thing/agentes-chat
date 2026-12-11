@@ -4778,7 +4778,7 @@ export const ptBR = {
     },
     risky: {
       title: "Só o arriscado",
-      text: "Pergunta antes de apagar, enviar ou pagar.",
+      text: "Pergunta antes de enviar, pagar ou apagar de vez.",
       when: "Só o arriscado",
     },
     never: {
@@ -5317,6 +5317,7 @@ export const ptBR = {
      * cortada nunca esconder.
      */
     several: {
+      more: "mais {{count}}",
       issue: {
         created: "Criei as tarefas {{refs}}",
         updated: "Mudei {{fields}} das tarefas {{refs}}",
@@ -5349,6 +5350,10 @@ export const ptBR = {
       pr: {
         merged: "Fiz o merge em <b>{{repo}}</b> dos PRs {{refs}}",
       },
+      workspace: {
+        changed_drive_file_delete: "Apaguei os arquivos {{refs}}",
+        changed_drive_file_restore: "Restaurei os arquivos {{refs}}",
+      },
     },
     errors: {
       changed_since: "Alguém mudou isso depois. Não dá mais para desfazer sem perder essa mudança.",
@@ -5359,6 +5364,10 @@ export const ptBR = {
       not_found: "Essa mudança não existe mais.",
       target_gone: "O que foi mudado não existe mais.",
       generic: "Não deu para desfazer. Tente de novo.",
+      artifact: {
+        delete_forbidden: "Só quem pode apagar este arquivo consegue desfazer isso, como quem o criou ou um admin.",
+        restore_forbidden: "Só quem pode apagar este arquivo consegue desfazer isso, como quem o criou ou um admin.",
+      },
     },
   },
   inlineProposal: {
@@ -6552,6 +6561,13 @@ export const ptBR = {
       request_permission: "Ligar: {{permission}}",
       delete_branches_one: "Apagar {{count}} branch em {{repo}}",
       delete_branches_other: "Apagar {{count}} branches em {{repo}}",
+      delete_files_one: "Mover {{count}} arquivo para a lixeira do Drive",
+      delete_files_other: "Mover {{count}} arquivos para a lixeira do Drive",
+      delete_folder: "Mover a pasta {{folder}} para a lixeira do Drive",
+      delete_items_one: "Mover {{count}} item para a lixeira do Drive",
+      delete_items_other: "Mover {{count}} itens para a lixeira do Drive",
+      restore_files_one: "Restaurar {{count}} arquivo da lixeira do Drive",
+      restore_files_other: "Restaurar {{count}} arquivos da lixeira do Drive",
       request_branch_push: "Enviar para {{branch}} em {{repo}} (24 h, sem force push)",
       action: {
         merge: "Fazer um merge",
@@ -9699,8 +9715,8 @@ export const ptBR = {
     memory_write: { label: "Lembrar", description: "Guardar e esquecer as próprias notas (memórias)." },
     drive_read: { label: "Ler arquivos", description: "Ler arquivos do Drive." },
     drive_write: {
-      label: "Criar arquivos",
-      description: "Criar relatórios, planilhas, apresentações, quadros e diffs no Drive, e gerar imagens.",
+      label: "Gerenciar arquivos",
+      description: "Criar, editar, organizar e apagar arquivos do Drive, e gerar imagens.",
     },
     issues_write: { label: "Tarefas", description: "Criar e atualizar tarefas." },
     github_repo_read: { label: "Ler código", description: "Ler arquivos, commits e buscar no código." },
@@ -10628,7 +10644,7 @@ export const ptBR = {
       none: "Nos apps conectados, ela faz as mudanças comuns sem pedir, como numa conversa. Apagar, enviar, pagar, convidar e o que um admin marcou para perguntar pedem aprovação antes. Para ela enviar sozinha, diga ao agente no chat quais ações pode fazer. Se o agente sempre pergunta, tudo pede aprovação.",
       /** The one line a screen shows, with `hint` (or `none`) behind its ⓘ. */
       hintShort: "Cada execução faz isso sem pedir.",
-      noneShort: "Só pede aprovação antes de apagar, enviar ou pagar.",
+      noneShort: "Só pede aprovação antes de enviar, pagar ou apagar de vez.",
       remove: "Voltar a pedir antes de: {{action}}",
     },
     /** Vault keys a routine's commands may use without asking (`vault:NAME` own actions, ADR 0144 §2). */
@@ -15128,7 +15144,7 @@ export const ptBR = {
         read: "Busca mensagens, resumos e fatos nos canais.",
         write: "Busca no contexto e guarda as próprias notas.",
       },
-      drive: { read: "Lê arquivos do Drive.", write: "Lê, cria e edita arquivos do Drive." },
+      drive: { read: "Lê arquivos do Drive.", write: "Lê, cria, edita, organiza e apaga arquivos do Drive." },
       issues: { read: "Lê tarefas.", write: "Lê, cria e atualiza tarefas." },
       calendar: { read: "Vê a agenda e horários livres.", write: "Vê a agenda e propõe eventos. Quem pediu confirma." },
       wiki: { read: "Busca e lê a wiki.", write: "Lê a wiki e edita quando alguém pede." },
@@ -17226,6 +17242,9 @@ export const ptBR = {
       create_artifact: "Criar arquivo no Drive",
       update_artifact: "Alterar arquivo no Drive",
       move_files: "Mover arquivos no Drive",
+      organize_folder: "Organizar pastas no Drive",
+      delete_files: "Apagar arquivos no Drive",
+      restore_files: "Restaurar arquivos no Drive",
       read_artifact: "Ler arquivo do Drive",
       list_artifacts: "Listar arquivos do Drive",
       share_artifact: "Compartilhar arquivo",
@@ -22512,11 +22531,23 @@ export const ptBR = {
     },
     update_artifact: {
       label: "Atualizar arquivo",
-      description: "Salva uma nova versão de um arquivo.",
+      description: "Salva uma nova versão de um arquivo, ou muda o nome dele.",
     },
     move_files: {
       label: "Mover arquivos",
       description: "Coloca arquivos do Drive numa pasta, sem postá-los.",
+    },
+    organize_folder: {
+      label: "Organizar pastas",
+      description: "Cria, renomeia e move pastas do Drive.",
+    },
+    delete_files: {
+      label: "Apagar arquivos",
+      description: "Move arquivos e pastas do Drive para a lixeira.",
+    },
+    restore_files: {
+      label: "Restaurar arquivos",
+      description: "Traz arquivos do Drive de volta da lixeira.",
     },
     read_spreadsheet: {
       label: "Ler planilha",

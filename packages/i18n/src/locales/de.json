@@ -4416,7 +4416,7 @@
     },
     "risky": {
       "title": "Nur Riskantes",
-      "text": "Fragt vor dem Löschen, Senden oder Bezahlen.",
+      "text": "Fragt vor dem Senden, Bezahlen oder endgültigen Löschen.",
       "when": "Nur Riskantes"
     },
     "never": {
@@ -4914,6 +4914,7 @@
     "undoneBy": "Rückgängig gemacht von {{name}}",
     "group": "Änderungen von {{name}}",
     "several": {
+      "more": "{{count}} weitere",
       "issue": {
         "created": "Aufgaben erstellt: {{refs}}",
         "updated": "Bei den Aufgaben {{fields}} geändert: {{refs}}",
@@ -4945,6 +4946,10 @@
       },
       "pr": {
         "merged": "In <b>{{repo}}</b> gemergt: PRs {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Dateien gelöscht: {{refs}}",
+        "changed_drive_file_restore": "Dateien wiederhergestellt: {{refs}}"
       }
     },
     "errors": {
@@ -4955,7 +4960,11 @@
       "not_allowed": "Nur die Person, die gefragt hat, der Inhaber des Agenten oder ein Admin kann es rückgängig machen.",
       "not_found": "Diese Änderung gibt es nicht mehr.",
       "target_gone": "Was geändert wurde, gibt es nicht mehr.",
-      "generic": "Rückgängigmachen hat nicht geklappt. Versuch es noch einmal."
+      "generic": "Rückgängigmachen hat nicht geklappt. Versuch es noch einmal.",
+      "artifact": {
+        "delete_forbidden": "Nur wer diese Datei löschen darf, kann das rückgängig machen, etwa wer sie erstellt hat oder ein Admin.",
+        "restore_forbidden": "Nur wer diese Datei löschen darf, kann das rückgängig machen, etwa wer sie erstellt hat oder ein Admin."
+      }
     }
   },
   "inlineProposal": {
@@ -6066,6 +6075,13 @@
       "request_permission": "Einschalten: {{permission}}",
       "delete_branches_one": "{{count}} Branch in {{repo}} löschen",
       "delete_branches_other": "{{count}} Branches in {{repo}} löschen",
+      "delete_files_one": "{{count}} Datei in den Drive-Papierkorb verschieben",
+      "delete_files_other": "{{count}} Dateien in den Drive-Papierkorb verschieben",
+      "delete_folder": "Ordner {{folder}} in den Drive-Papierkorb verschieben",
+      "delete_items_one": "{{count}} Element in den Drive-Papierkorb verschieben",
+      "delete_items_other": "{{count}} Elemente in den Drive-Papierkorb verschieben",
+      "restore_files_one": "{{count}} Datei aus dem Drive-Papierkorb wiederherstellen",
+      "restore_files_other": "{{count}} Dateien aus dem Drive-Papierkorb wiederherstellen",
       "request_branch_push": "Push auf {{branch}} in {{repo}} (24 Std., kein Force-Push)",
       "action": {
         "merge": "Mergen",
@@ -8968,7 +8984,7 @@
     },
     "drive_write": {
       "label": "Dateien schreiben",
-      "description": "Berichte, Tabellen, Präsentationen, Whiteboards und Diffs im Drive erstellen und Bilder generieren."
+      "description": "Drive-Dateien erstellen, bearbeiten, organisieren und löschen und Bilder generieren."
     },
     "issues_write": {
       "label": "Aufgaben",
@@ -9926,7 +9942,7 @@
       "hint": "Jeder Lauf erledigt das in deinen verbundenen Apps, ohne zu fragen, und andere normale Änderungen auch. Andere Sendungen, Löschungen, Zahlungen und Einladungen fragen zuerst eine Person. Fragt der Agent immer, fragt alles. Fragt er nie, fragt nichts.",
       "none": "In verbundenen Apps macht sie normale Änderungen, ohne zu fragen, wie in einem Chat. Löschen, Senden, Bezahlen, Einladen und was ein Admin auf Fragen gestellt hat, braucht zuerst die Freigabe einer Person. Damit sie selbst sendet, sag dem Agenten im Chat, welche Aktionen sie ausführen darf. Fragt der Agent immer, fragt alles.",
       "hintShort": "Jeder Lauf erledigt das, ohne zu fragen.",
-      "noneShort": "Sie fragt eine Person nur vor dem Löschen, Senden oder Bezahlen.",
+      "noneShort": "Sie fragt eine Person nur vor dem Senden, Bezahlen oder endgültigen Löschen.",
       "remove": "Wieder vorher fragen: {{action}}"
     },
     "vaultKeys": {
@@ -14211,7 +14227,7 @@
       },
       "drive": {
         "read": "Liest Dateien in Drive.",
-        "write": "Liest, erstellt und bearbeitet Dateien in Drive."
+        "write": "Liest, erstellt, bearbeitet, organisiert und löscht Dateien in Drive."
       },
       "issues": {
         "read": "Liest Aufgaben.",
@@ -16433,6 +16449,9 @@
       "create_artifact": "Datei in Drive erstellen",
       "update_artifact": "Datei in Drive ändern",
       "move_files": "Dateien in Drive verschieben",
+      "organize_folder": "Ordner in Drive organisieren",
+      "delete_files": "Dateien in Drive löschen",
+      "restore_files": "Dateien in Drive wiederherstellen",
       "read_artifact": "Datei in Drive lesen",
       "list_artifacts": "Dateien in Drive auflisten",
       "share_artifact": "Datei teilen",
@@ -21424,11 +21443,23 @@
     },
     "update_artifact": {
       "label": "Datei aktualisieren",
-      "description": "Speichert eine neue Version einer Datei."
+      "description": "Speichert eine neue Version einer Datei oder benennt sie um."
     },
     "move_files": {
       "label": "Dateien verschieben",
       "description": "Legt Drive-Dateien in einen Ordner, ohne sie zu posten."
+    },
+    "organize_folder": {
+      "label": "Ordner organisieren",
+      "description": "Legt Drive-Ordner an, benennt sie um und verschiebt sie."
+    },
+    "delete_files": {
+      "label": "Dateien löschen",
+      "description": "Verschiebt Drive-Dateien und -Ordner in den Papierkorb."
+    },
+    "restore_files": {
+      "label": "Dateien wiederherstellen",
+      "description": "Holt Drive-Dateien aus dem Papierkorb zurück."
     },
     "read_spreadsheet": {
       "label": "Tabelle lesen",

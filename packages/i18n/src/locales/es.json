@@ -4564,7 +4564,7 @@
     },
     "risky": {
       "title": "Solo lo arriesgado",
-      "text": "Pregunta antes de borrar, enviar o pagar.",
+      "text": "Pregunta antes de enviar, pagar o borrar para siempre.",
       "when": "Solo lo arriesgado"
     },
     "never": {
@@ -5070,6 +5070,7 @@
     "undoneBy": "Deshecho por {{name}}",
     "group": "Cambios de {{name}}",
     "several": {
+      "more": "{{count}} más",
       "issue": {
         "created": "Creé las tareas {{refs}}",
         "updated": "Cambié {{fields}} de las tareas {{refs}}",
@@ -5101,6 +5102,10 @@
       },
       "pr": {
         "merged": "Hice merge en <b>{{repo}}</b> de los PR {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "Eliminé los archivos {{refs}}",
+        "changed_drive_file_restore": "Restauré los archivos {{refs}}"
       }
     },
     "errors": {
@@ -5111,7 +5116,11 @@
       "not_allowed": "Solo quien lo pidió, el responsable del agente o un admin pueden deshacerlo.",
       "not_found": "Este cambio ya no existe.",
       "target_gone": "Lo que se cambió ya no existe.",
-      "generic": "No se pudo deshacer. Inténtalo de nuevo."
+      "generic": "No se pudo deshacer. Inténtalo de nuevo.",
+      "artifact": {
+        "delete_forbidden": "Solo quien puede borrar este archivo puede deshacer esto, como quien lo creó o un admin.",
+        "restore_forbidden": "Solo quien puede borrar este archivo puede deshacer esto, como quien lo creó o un admin."
+      }
     }
   },
   "inlineProposal": {
@@ -6242,6 +6251,16 @@
       "delete_branches_one": "Eliminar {{count}} rama en {{repo}}",
       "delete_branches_many": "Eliminar {{count}} ramas en {{repo}}",
       "delete_branches_other": "Eliminar {{count}} ramas en {{repo}}",
+      "delete_files_one": "Mover {{count}} archivo a la papelera de Drive",
+      "delete_files_many": "Mover {{count}} archivos a la papelera de Drive",
+      "delete_files_other": "Mover {{count}} archivos a la papelera de Drive",
+      "delete_folder": "Mover la carpeta {{folder}} a la papelera de Drive",
+      "delete_items_one": "Mover {{count}} elemento a la papelera de Drive",
+      "delete_items_many": "Mover {{count}} elementos a la papelera de Drive",
+      "delete_items_other": "Mover {{count}} elementos a la papelera de Drive",
+      "restore_files_one": "Restaurar {{count}} archivo de la papelera de Drive",
+      "restore_files_many": "Restaurar {{count}} archivos de la papelera de Drive",
+      "restore_files_other": "Restaurar {{count}} archivos de la papelera de Drive",
       "request_branch_push": "Push a {{branch}} en {{repo}} (24 h, sin force push)",
       "action": {
         "merge": "Hacer merge",
@@ -9227,7 +9246,7 @@
     },
     "drive_write": {
       "label": "Escribir archivos",
-      "description": "Crear informes, hojas de cálculo, presentaciones, pizarras y diffs en el Drive, y generar imágenes."
+      "description": "Crear, editar, organizar y eliminar archivos del Drive, y generar imágenes."
     },
     "issues_write": {
       "label": "Tareas",
@@ -10213,7 +10232,7 @@
       "hint": "Cada ejecución hace esto en tus apps conectadas sin preguntar, y también otros cambios comunes. Otros envíos, borrados, pagos e invitaciones piden aprobación antes. Si el agente siempre pregunta, todo pide aprobación. Si nunca pregunta, nada la pide.",
       "none": "En las apps conectadas hace los cambios comunes sin preguntar, como en un chat. Borrar, enviar, pagar, invitar y lo que un admin marcó para preguntar piden aprobación antes. Para que envíe por su cuenta, dile al agente en el chat qué acciones puede hacer. Si el agente siempre pregunta, todo pide aprobación.",
       "hintShort": "Cada ejecución hace esto sin preguntar.",
-      "noneShort": "Solo pide aprobación antes de borrar, enviar o pagar.",
+      "noneShort": "Solo pide aprobación antes de enviar, pagar o borrar para siempre.",
       "remove": "Volver a preguntar antes de: {{action}}"
     },
     "vaultKeys": {
@@ -14653,7 +14672,7 @@
       },
       "drive": {
         "read": "Lee archivos del Drive.",
-        "write": "Lee, crea y edita archivos del Drive."
+        "write": "Lee, crea, edita, organiza y elimina archivos del Drive."
       },
       "issues": {
         "read": "Lee tareas.",
@@ -16909,6 +16928,9 @@
       "create_artifact": "Crear archivo en Drive",
       "update_artifact": "Actualizar archivo en Drive",
       "move_files": "Mover archivos en Drive",
+      "organize_folder": "Organizar carpetas en Drive",
+      "delete_files": "Eliminar archivos en Drive",
+      "restore_files": "Restaurar archivos en Drive",
       "read_artifact": "Leer archivo en Drive",
       "list_artifacts": "Listar archivos de Drive",
       "share_artifact": "Compartir archivo",
@@ -21993,11 +22015,23 @@
     },
     "update_artifact": {
       "label": "Actualizar archivo",
-      "description": "Guarda una nueva versión de un archivo."
+      "description": "Guarda una nueva versión de un archivo, o le cambia el nombre."
     },
     "move_files": {
       "label": "Mover archivos",
       "description": "Pone archivos de Drive en una carpeta, sin publicarlos."
+    },
+    "organize_folder": {
+      "label": "Organizar carpetas",
+      "description": "Crea, renombra y mueve carpetas de Drive."
+    },
+    "delete_files": {
+      "label": "Eliminar archivos",
+      "description": "Mueve archivos y carpetas de Drive a la papelera."
+    },
+    "restore_files": {
+      "label": "Restaurar archivos",
+      "description": "Recupera archivos de Drive de la papelera."
     },
     "read_spreadsheet": {
       "label": "Leer hoja de cálculo",
