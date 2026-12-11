@@ -1994,9 +1994,6 @@
   "invite.fullLead": {
     "value": "Your invitation still works. Ask whoever invited you to open a seat, and you join through this same link."
   },
-  "invite.fullFine": {
-    "value": "No account was made. There's nothing to do until a seat opens."
-  },
   "invite.usedTitle": {
     "value": "You're already in {{org}}."
   },
@@ -13097,6 +13094,42 @@
   },
   "secret.tooLarge": {
     "value": "Too large (16 KB at most)."
+  },
+  "secret.items.step": {
+    "value": "{{n}} of {{total}}"
+  },
+  "secret.items.save": {
+    "value": "Save"
+  },
+  "secret.items.next": {
+    "value": "Next"
+  },
+  "secret.items.skip": {
+    "value": "Skip"
+  },
+  "secret.items.back": {
+    "value": "Back"
+  },
+  "secret.items.stop": {
+    "value": "Stop here"
+  },
+  "secret.items.help": {
+    "value": "How to get it on {{host}}"
+  },
+  "secret.items.keyPlaceholder": {
+    "value": "Paste the key"
+  },
+  "secret.items.where": {
+    "value": "Kept in your Vault, only for {{agent}}."
+  },
+  "secret.items.saved": {
+    "value": "Saved in your Vault."
+  },
+  "secret.items.skipped": {
+    "value": "Skipped."
+  },
+  "secret.items.kept": {
+    "value": "{{saved}} of {{total}} saved in your Vault for {{agent}}"
   },
   "agentSecrets.title": {
     "value": "Secrets"
@@ -35401,29 +35434,35 @@
   "drive.inThread": {
     "value": "In a thread of the conversation"
   },
-  "drive.audience.workspace": {
-    "value": "Everyone in the workspace can see it"
-  },
-  "drive.audience.publicChannel": {
-    "value": "Everyone in the workspace can see it: it's in the public channel #{{name}}"
-  },
   "drive.audience.privateChannel": {
-    "value": "Only members of #{{name}} and administrators can see it"
+    "value": "Members of #{{name}}"
   },
   "drive.audience.dm": {
-    "value": "Only you and {{name}} can see it: it came from a direct message"
+    "value": "Only you and {{name}}"
   },
   "drive.audience.dmGone": {
-    "value": "Only the people in that conversation can see it: it came from a direct message"
+    "value": "Only the people in that DM"
   },
   "drive.audience.dmBetween": {
-    "value": "Only {{names}} can see it: it came from a direct message"
+    "value": "Only {{names}}"
+  },
+  "drive.audience.you": {
+    "value": "Only you and admins"
+  },
+  "drive.audience.keeper": {
+    "value": "Only {{name}} and admins"
+  },
+  "drive.audience.shared": {
+    "value": {
+      "one": "Shared with {{count}} more",
+      "other": "Shared with {{count}} more"
+    }
   },
   "drive.private": {
     "value": "Private"
   },
   "drive.privateHint": {
-    "value": "Only the people in the conversation, or who made the file, see these files. In a channel and in the Drive, administrators do too."
+    "value": "Only the people in the conversation a file came from see it, until you share it. In a channel and in the Drive, administrators do too."
   },
   "drive.downloadAs": {
     "value": "Download as"
@@ -40867,6 +40906,129 @@
   },
   "toolReview.instructions.none": {
     "value": "The server sends no instructions."
+  },
+  "connectorUse.tools": {
+    "value": "What they can do"
+  },
+  "connectorUse.everyone": {
+    "value": "All agents"
+  },
+  "connectorUse.use.auto": {
+    "value": "Uses it alone"
+  },
+  "connectorUse.use.ask": {
+    "value": "Asks for approval"
+  },
+  "connectorUse.use.off": {
+    "value": "Off"
+  },
+  "connectorUse.useOf": {
+    "value": "Use of {{name}}"
+  },
+  "connectorUse.group.approval": {
+    "value": "Ask for your approval"
+  },
+  "connectorUse.group.write": {
+    "value": "Change things without asking"
+  },
+  "connectorUse.group.read": {
+    "value": "Only look things up"
+  },
+  "connectorUse.group.off": {
+    "value": "Off"
+  },
+  "connectorUse.partly.read": {
+    "value": "Only looks things up"
+  },
+  "connectorUse.partly.custom": {
+    "value": "Some tools"
+  },
+  "connectorUse.who.allText": {
+    "value": {
+      "one": "The {{count}} agent can use it.",
+      "other": "All {{count}} agents can use it."
+    }
+  },
+  "connectorUse.who.some": {
+    "value": "Specific agents"
+  },
+  "connectorUse.who.someText": {
+    "value": "Only the ones you pick."
+  },
+  "connectorUse.who.none": {
+    "value": "No agent uses it yet."
+  },
+  "connectorUse.who.pick": {
+    "value": "Pick agents"
+  },
+  "connectorUse.who.picked": {
+    "value": {
+      "one": "{{count}} agent picked",
+      "other": "{{count}} agents picked"
+    }
+  },
+  "connectorUse.who.done": {
+    "value": "Done"
+  },
+  "connectorUse.who.levelOf": {
+    "value": "{{name}}'s access"
+  },
+  "connectorUse.adjust": {
+    "value": "Adjust"
+  },
+  "connectorUse.opening": {
+    "value": "Opening {{name}}'s page…"
+  },
+  "connectorUse.routineStarted": {
+    "value": "{{agent}} already started the {{name}} routine."
+  },
+  "connectorUse.routineWhen": {
+    "value": "{{agent}} · {{when}}"
+  },
+  "connectorUse.loses": {
+    "value": {
+      "one": "{{names}} loses access right away. Connect again and it's back.",
+      "other": "{{names}} lose access right away. Connect again and they're all back."
+    }
+  },
+  "connectorUse.losesMore": {
+    "value": "{{names}} and {{count}} more lose access right away. Connect again and they're all back."
+  },
+  "connectorUse.advanced": {
+    "value": "Advanced settings"
+  },
+  "connectorUse.advancedHide": {
+    "value": "Hide advanced settings"
+  },
+  "connectorUse.howIn": {
+    "value": "How to sign in"
+  },
+  "connectorUse.how.auto": {
+    "value": "Automatic"
+  },
+  "connectorUse.how.key": {
+    "value": "API key"
+  },
+  "connectorUse.how.own": {
+    "value": "Own OAuth app"
+  },
+  "connectorUse.byAddress.title": {
+    "value": "Connect by address"
+  },
+  "connectorUse.byAddress.text": {
+    "value": "If the server asks you to sign in, you do it on its page."
+  },
+  "connectorUse.asksKey": {
+    "value": "{{host}} asks for an API key."
+  },
+  "connectorUse.nameFromServer": {
+    "value": "Comes from the server when left empty."
+  },
+  "connectorUse.forMe": {
+    "value": "Only me"
+  },
+  "connectorUse.addAccountOf": {
+    "value": "Add another {{name}} account"
   },
   "connectFlow.steps": {
     "value": "Steps"
@@ -47584,7 +47746,7 @@
   "apps.dialog.note.continueAgent": {
     "value": "Works in Agent mode only."
   },
-  "apps.consent.title.verified": {
+  "apps.consent.title.named": {
     "value": "<b>{{name}}</b> wants to access your account"
   },
   "apps.consent.title.https": {
@@ -47592,9 +47754,6 @@
   },
   "apps.consent.title.loopback": {
     "value": "A program <b>{{name}}</b> wants to access your account"
-  },
-  "apps.consent.title.app_scheme": {
-    "value": "<b>{{name}}</b> wants to access your account"
   },
   "apps.consent.thisComputer": {
     "value": "on this computer"
@@ -47606,16 +47765,13 @@
     "value": "It calls itself {{name}}, unverified"
   },
   "apps.consent.second.loopback": {
-    "value": "It calls itself {{name}}"
+    "value": "A program on this computer"
   },
   "apps.consent.second.app_scheme": {
     "value": "Returns to the Cursor app on this computer"
   },
   "apps.consent.reservedName": {
     "value": "This name wasn't confirmed. Check the address above."
-  },
-  "apps.consent.reservedNameLoopback": {
-    "value": "This name wasn't confirmed. Nothing proves this program is really {{name}}."
   },
   "apps.consent.signedInAs": {
     "value": "Signed in as {{name}} ({{email}})"
@@ -47659,6 +47815,9 @@
   "apps.consent.canSend": {
     "value": "Send messages as you, marked via {{app}}."
   },
+  "apps.consent.canSendNameless": {
+    "value": "Send messages as you."
+  },
   "apps.consent.canRead": {
     "value": "Read the replies and what agents are doing."
   },
@@ -47677,11 +47836,11 @@
   "apps.consent.neverHidden": {
     "value": "See what you can't see."
   },
-  "apps.consent.loopbackWarning": {
-    "value": "Any program on this computer can receive this access. Continue only if you just started this in Claude Code or another app on this computer."
-  },
   "apps.consent.startedNow": {
     "value": "Continue only if you started this connection just now."
+  },
+  "apps.consent.startedIn": {
+    "value": "Continue only if you just started this in {{app}}."
   },
   "apps.consent.returnsTo": {
     "value": "Returns to {{place}}"
@@ -47692,9 +47851,6 @@
   "apps.consent.cancel": {
     "value": "Cancel"
   },
-  "apps.consent.footer": {
-    "value": "You can disconnect in Settings › AI apps."
-  },
   "apps.consent.loading": {
     "value": "Loading the request"
   },
@@ -47703,6 +47859,9 @@
   },
   "apps.consent.done": {
     "value": "You can go back to {{app}}."
+  },
+  "apps.consent.doneNameless": {
+    "value": "You can go back to the program."
   },
   "apps.consent.cancelledTitle": {
     "value": "Connection cancelled"
@@ -47720,7 +47879,10 @@
     "value": "We don't recognize this app"
   },
   "apps.consent.error.app_desconhecidoText": {
-    "value": "The app kept a registration that's no longer valid. Clear its saved connection and connect again. In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings › MCP."
+    "value": "The app kept a registration that's no longer valid. Clear its saved connection and connect again."
+  },
+  "apps.consent.error.app_desconhecidoHow": {
+    "value": "In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings › MCP."
   },
   "apps.consent.error.endereco_de_retorno": {
     "value": "Return address not registered"
@@ -54350,7 +54512,7 @@
     "value": "Bring your email back"
   },
   "emailUndo.lead": {
-    "value": "The address this link went to becomes your account's email again. Every session is signed out, the AI apps are disconnected and ways to sign in added since the change stop working. The password is cleared too, and “Forgot my password” sets the next one."
+    "value": "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change."
   },
   "emailUndo.button": {
     "value": "This wasn't me"
@@ -54359,7 +54521,7 @@
     "value": "Your email is back"
   },
   "emailUndo.doneLead": {
-    "value": "{{email}} is your account's email again. Every session is signed out, ways to sign in added since the change no longer work, and the password was cleared: “Forgot my password” sets the next one when you sign in."
+    "value": "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”."
   },
   "emailUndo.gone": {
     "value": "This link no longer works"

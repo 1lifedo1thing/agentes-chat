@@ -815,7 +815,6 @@
     "switch": "Als {{email}} anmelden",
     "fullTitle": "In {{org}} ist gerade kein Platz frei.",
     "fullLead": "Deine Einladung gilt weiterhin. Bitte die Person, die dich eingeladen hat, einen Platz freizumachen, dann trittst du über denselben Link bei.",
-    "fullFine": "Es wurde kein Konto erstellt. Bis ein Platz frei wird, gibt es nichts zu tun.",
     "usedTitle": "Du bist schon in {{org}}.",
     "usedLead": "Diese Einladung wurde am {{date}} genutzt. Öffne einfach den Workspace.",
     "open": "{{org}} öffnen",
@@ -5332,7 +5331,21 @@
     "failed": "Konnte es nicht übermitteln. Sende es noch einmal. Klappt es wieder nicht, bitte {{agent}}, es neu anzufragen.",
     "changed": "Diese Anfrage hat sich geändert, während du geantwortet hast. Nichts wurde gesendet. Sende sie noch einmal.",
     "empty": "Gib den Wert ein.",
-    "tooLarge": "Zu groß (höchstens 16 KB)."
+    "tooLarge": "Zu groß (höchstens 16 KB).",
+    "items": {
+      "step": "{{n}} von {{total}}",
+      "save": "Speichern",
+      "next": "Weiter",
+      "skip": "Überspringen",
+      "back": "Zurück",
+      "stop": "Hier aufhören",
+      "help": "So bekommst du es auf {{host}}",
+      "keyPlaceholder": "Schlüssel einfügen",
+      "where": "Bleibt in deinem Vault, nur für {{agent}}.",
+      "saved": "In deinem Vault gespeichert.",
+      "skipped": "Übersprungen.",
+      "kept": "{{saved}} von {{total}} in deinem Vault für {{agent}} gespeichert"
+    }
   },
   "agentSecrets": {
     "title": "Secrets",
@@ -14492,15 +14505,17 @@
     "inDm": "In einer Direktnachricht gesendet",
     "inThread": "In einem Thread der Unterhaltung",
     "audience": {
-      "workspace": "Alle im Workspace können es sehen",
-      "publicChannel": "Alle im Workspace können es sehen: Es ist im öffentlichen Kanal #{{name}}",
-      "privateChannel": "Nur Mitglieder von #{{name}} und Administratoren können es sehen",
-      "dm": "Nur du und {{name}} könnt es sehen: Es stammt aus einer Direktnachricht",
-      "dmGone": "Nur die Personen in dieser Unterhaltung können es sehen: Es stammt aus einer Direktnachricht",
-      "dmBetween": "Nur {{names}} können es sehen: Es stammt aus einer Direktnachricht"
+      "privateChannel": "Mitglieder von #{{name}}",
+      "dm": "Nur du und {{name}}",
+      "dmGone": "Nur die Personen in dieser Unterhaltung",
+      "dmBetween": "Nur {{names}}",
+      "you": "Nur du und Admins",
+      "keeper": "Nur {{name}} und Admins",
+      "shared_one": "Mit {{count}} weiteren geteilt",
+      "shared_other": "Mit {{count}} weiteren geteilt"
     },
     "private": "Privat",
-    "privateHint": "Nur die Personen in der Unterhaltung oder wer die Datei erstellt hat, sehen diese Dateien. In einem Kanal und im Drive auch Administratoren.",
+    "privateHint": "Nur die Personen der Unterhaltung, aus der eine Datei stammt, sehen sie, bis du sie teilst. In einem Kanal und im Drive auch Administratoren.",
     "downloadAs": "Herunterladen als",
     "uploading_one": "{{count}} Datei wird hochgeladen",
     "uploading_other": "{{count}} Dateien werden hochgeladen",
@@ -16630,6 +16645,61 @@
       "off": "Agenten bekommen diesen Text nicht.",
       "none": "Der Server sendet keine Anweisungen."
     }
+  },
+  "connectorUse": {
+    "tools": "Was sie tun können",
+    "everyone": "Alle Agenten",
+    "use": {
+      "auto": "Nutzt es selbst",
+      "ask": "Fragt nach Freigabe",
+      "off": "Aus"
+    },
+    "useOf": "Nutzung von {{name}}",
+    "group": {
+      "approval": "Fragen dich nach Freigabe",
+      "write": "Ändern Dinge ohne zu fragen",
+      "read": "Schlagen nur nach",
+      "off": "Aus"
+    },
+    "partly": {
+      "read": "Schlägt nur nach",
+      "custom": "Einige Tools"
+    },
+    "who": {
+      "allText_one": "Der {{count}} Agent kann es nutzen.",
+      "allText_other": "Alle {{count}} Agenten können es nutzen.",
+      "some": "Bestimmte Agenten",
+      "someText": "Nur die, die du auswählst.",
+      "none": "Noch nutzt es kein Agent.",
+      "pick": "Agenten auswählen",
+      "picked_one": "{{count}} Agent ausgewählt",
+      "picked_other": "{{count}} Agenten ausgewählt",
+      "done": "Fertig",
+      "levelOf": "Zugriff von {{name}}"
+    },
+    "adjust": "Anpassen",
+    "opening": "Seite von {{name}} wird geöffnet…",
+    "routineStarted": "{{agent}} hat die Routine {{name}} schon gestartet.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} verliert sofort den Zugriff. Verbinde neu, dann ist er wieder da.",
+    "loses_other": "{{names}} verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
+    "losesMore": "{{names}} und {{count}} weitere verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
+    "advanced": "Erweiterte Einstellungen",
+    "advancedHide": "Erweiterte Einstellungen ausblenden",
+    "howIn": "Wie du dich anmeldest",
+    "how": {
+      "auto": "Automatisch",
+      "key": "API-Schlüssel",
+      "own": "Eigene OAuth-App"
+    },
+    "byAddress": {
+      "title": "Über die Adresse verbinden",
+      "text": "Wenn der Server eine Anmeldung verlangt, meldest du dich auf seiner Seite an."
+    },
+    "asksKey": "{{host}} verlangt einen API-Schlüssel.",
+    "nameFromServer": "Kommt vom Server, wenn du es leer lässt.",
+    "forMe": "Nur ich",
+    "addAccountOf": "Weiteres {{name}}-Konto hinzufügen"
   },
   "connectFlow": {
     "steps": "Schritte",
@@ -19358,20 +19428,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> möchte auf dein Konto zugreifen",
+        "named": "<b>{{name}}</b> möchte auf dein Konto zugreifen",
         "https": "Eine App unter <b>{{name}}</b> möchte auf dein Konto zugreifen",
-        "loopback": "Ein Programm <b>{{name}}</b> möchte auf dein Konto zugreifen",
-        "app_scheme": "<b>{{name}}</b> möchte auf dein Konto zugreifen"
+        "loopback": "Ein Programm <b>{{name}}</b> möchte auf dein Konto zugreifen"
       },
       "thisComputer": "auf diesem Computer",
       "second": {
         "verified": "Identität bestätigt unter {{host}}",
         "https": "Nennt sich {{name}}, nicht bestätigt",
-        "loopback": "Nennt sich {{name}}",
+        "loopback": "Ein Programm auf diesem Computer",
         "app_scheme": "Kehrt zur Cursor-App auf diesem Computer zurück"
       },
       "reservedName": "Dieser Name wurde nicht bestätigt. Prüf die Adresse oben.",
-      "reservedNameLoopback": "Dieser Name wurde nicht bestätigt. Nichts beweist, dass dieses Programm wirklich {{name}} ist.",
       "signedInAs": "Angemeldet als {{name}} ({{email}})",
       "switchAccount": "Konto wechseln",
       "workspace": "Workspace",
@@ -19386,28 +19454,30 @@
       "can": "Darf",
       "canSee": "Die Agenten, Kanäle und Wiki-Seiten sehen, die du siehst.",
       "canSend": "Nachrichten in deinem Namen senden, markiert mit „via {{app}}“.",
+      "canSendNameless": "Nachrichten in deinem Namen senden.",
       "canRead": "Die Antworten lesen und sehen, was Agenten tun.",
       "canManage": "Die Änderungen in deinem Namen vornehmen, die du in agentes.chat vornehmen kannst: Agenten, Routinen, Kanäle, Konnektoren und Einstellungen, jeweils mit dem Namen dieser App protokolliert.",
       "never": "Niemals",
       "neverApprove": "Eine Freigabe entscheiden, die du selbst nicht entscheiden könntest.",
       "neverSettings": "Etwas ändern, das deine Berechtigungen nicht erlauben.",
       "neverHidden": "Sehen, was du nicht sehen kannst.",
-      "loopbackWarning": "Jedes Programm auf diesem Computer kann diesen Zugriff erhalten. Mach nur weiter, wenn du das gerade in Claude Code oder einer anderen App auf diesem Computer gestartet hast.",
       "startedNow": "Mach nur weiter, wenn du diese Verbindung gerade eben gestartet hast.",
+      "startedIn": "Mach nur weiter, wenn du das gerade eben in {{app}} gestartet hast.",
       "returnsTo": "Kehrt zurück zu {{place}}",
       "allow": "Erlauben",
       "cancel": "Abbrechen",
-      "footer": "Du kannst die Verbindung unter Einstellungen › KI-Apps trennen.",
       "loading": "Anfrage wird geladen",
       "doneTitle": "Fertig",
       "done": "Du kannst zu {{app}} zurückkehren.",
+      "doneNameless": "Du kannst zum Programm zurückkehren.",
       "cancelledTitle": "Verbindung abgebrochen",
       "cancelled": "Es wurde nichts geteilt.",
       "goHome": "Zu agentes.chat",
       "language": "Sprache",
       "error": {
         "app_desconhecido": "Wir kennen diese App nicht",
-        "app_desconhecidoText": "Die App hat eine Registrierung gespeichert, die nicht mehr gültig ist. Lösche ihre gespeicherte Verbindung und verbinde neu. In Claude Code gib /mcp ein, wähle agentes und Clear authentication. In Cursor melde dich unter Settings › MCP vom Server agentes ab.",
+        "app_desconhecidoText": "Die App hat eine Registrierung gespeichert, die nicht mehr gültig ist. Lösche ihre gespeicherte Verbindung und verbinde neu.",
+        "app_desconhecidoHow": "In Claude Code gib /mcp ein, wähle agentes und Clear authentication. In Cursor melde dich unter Settings › MCP vom Server agentes ab.",
         "endereco_de_retorno": "Rücksprungadresse nicht registriert",
         "endereco_de_retornoText": "Diese App wollte zu einer Adresse zurück, die sie nicht registriert hat. Zur Sicherheit haben wir hier angehalten.",
         "pedido_invalido": "Wir konnten diese Anfrage nicht verwenden",
@@ -22169,10 +22239,10 @@
   },
   "emailUndo": {
     "title": "Hol deine E-Mail-Adresse zurück",
-    "lead": "Die Adresse, an die dieser Link ging, wird wieder die E-Mail-Adresse deines Kontos. Alle Sitzungen werden abgemeldet, die KI-Apps getrennt, und Anmeldewege, die seit der Änderung hinzugekommen sind, funktionieren nicht mehr. Auch das Passwort wird gelöscht: Mit „Passwort vergessen“ legst du das nächste fest.",
+    "lead": "Die Adresse, an die dieser Link ging, wird wieder die E-Mail-Adresse deines Kontos. Das meldet alle Sitzungen ab, trennt die KI-Apps und löscht das Passwort und jeden Anmeldeweg, der seit der Änderung hinzugekommen ist.",
     "button": "Das war ich nicht",
     "done": "Deine E-Mail-Adresse ist zurück",
-    "doneLead": "{{email}} ist wieder die E-Mail-Adresse deines Kontos. Alle Sitzungen sind abgemeldet, Anmeldewege, die seit der Änderung hinzugekommen sind, funktionieren nicht mehr, und das Passwort wurde gelöscht: Mit „Passwort vergessen“ legst du beim Anmelden das nächste fest.",
+    "doneLead": "{{email}} ist wieder die E-Mail-Adresse deines Kontos. Leg zum Anmelden mit „Passwort vergessen“ ein neues Passwort fest.",
     "gone": "Dieser Link funktioniert nicht mehr",
     "goneLead": "Er wurde schon benutzt, oder seine 7 Tage sind vorbei.",
     "taken": "Ein anderes Konto nutzt diese E-Mail-Adresse",

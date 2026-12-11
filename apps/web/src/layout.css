@@ -1169,6 +1169,22 @@ span.work-line {
   flex: 1;
   min-width: 0;
 }
+/* A member's row is the members column's: the face as big as a name's (its box, the face filling it), the name's
+   capitals on its top (`.ac-captop`), the line under the name, the row's ⋯ beside the face. */
+.member-row:has(> .list-col) {
+  align-items: flex-start;
+}
+.member-row__face {
+  display: grid;
+  flex: none;
+  width: var(--name-face);
+  height: var(--name-face);
+}
+.member-row__face > .opens-agent.profile-trigger {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
 /* Canais arquivados: the rows alone, each a MediaRow (the kit's `.ac-mediarow`): the channel's mark and name on one line
    with Restaurar at its end, when it was archived under them. */
 .archived-channels {
@@ -4795,6 +4811,10 @@ html:not([data-pointer]) .settings__link:focus-visible {
     flex: none;
     gap: 10px;
   }
+  /* In the column the row's 560px basis is a height: a short section left an empty band under it. */
+  .settings__body {
+    flex: none;
+  }
   /* The desktop nav's inset lines the header up with its links; over the strip it keeps the page's gutter. */
   .settings__head {
     padding: 0;
@@ -5150,15 +5170,6 @@ html:not([data-pointer]) .settings__link:focus-visible {
   display: block;
   margin-top: 4px;
   overflow-wrap: anywhere;
-}
-.cflow__lead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
-}
-.cflow__lead > .cflow__text {
-  flex: 1 1 260px;
 }
 /* A server by address's own instructions under its tools: the setting, then the text as agents read it, as written, in
    a well, folded as a long text on a page is (FoldedBody), "Ver mais" inside the well. Muted while agents don't get
@@ -8831,7 +8842,7 @@ a.machine-row__name:hover {
 
 /* /conectar: confirm a computer's code (ADR 0036 §5). Calm; the sky only as a faint horizon. */
 .connect-page__code {
-  margin: 4px 0;
+  margin: 0;
   font-family: var(--font-dot);
   font-variation-settings: "ROND" 100;
   font-weight: 600;
@@ -8842,18 +8853,19 @@ a.machine-row__name:hover {
   text-align: center;
 }
 .connect-page__computer {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
+  padding: var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
+}
+/* The one caution before the buttons, its last word never alone on a line. */
+.connect-page__note {
+  text-wrap: pretty;
 }
 .connect-page__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 /* Agent page: which computer. */
@@ -12056,10 +12068,6 @@ html:not([data-pointer]) button.agp-roletag:focus-visible .agp-roletag__pen {
 .agp-roles .ac-menu__item {
   align-items: center;
 }
-/* The highlighted option keeps its weight: the list doesn't change width as the arrows move. */
-.agp-roles .ac-menu__item[aria-selected="true"] {
-  font-weight: inherit;
-}
 .agp-roles__name {
   display: block;
   overflow: hidden;
@@ -13370,6 +13378,37 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 }
 .agp-file__title:hover {
   text-decoration: underline;
+}
+/* Narrow (a phone, a side panel), as the kit's MediaRow there: the preview never owns a column while the words beside
+   it are squeezed. The title beside it, then what the file is and who sees it at the row's full width, the line breaking
+   between whole facts, then Abrir under them, its words on their edge. */
+.agp-files {
+  container-type: inline-size;
+}
+@container (max-width: 479px) {
+  .agp-file {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+  .agp-file__text {
+    display: contents;
+  }
+  .agp-file__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .agp-file__text > .small,
+  .agp-file__open {
+    grid-column: 1 / -1;
+  }
+  .agp-file__text > .small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .agp-file__open {
+    justify-self: start;
+  }
 }
 .agp-files__note {
   gap: 6px;
@@ -14756,6 +14795,10 @@ html:not([data-pointer]) .store-back:focus-visible {
 /* A service's dialog in the store: its mark sits on the art's lower edge, bigger, with the name under it. */
 .store-dialog .ac-dialog__head {
   padding-top: 0;
+}
+/* The name's line is 30px: the head's actions end it (`--title-line`, the kit's dialog under a cover). */
+.store-dialog {
+  --title-line: 30px;
 }
 .store-dialog .cflow__title {
   flex-direction: column;

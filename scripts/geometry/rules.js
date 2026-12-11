@@ -1797,10 +1797,15 @@
         };
         for (const [i, el] of items.entries()) {
           const desc = [...el.querySelectorAll(".ac-menu__desc")].some(seen);
+          // A value at the end of a one-line row wraps beside the name (`.ac-menu__hint`): the taller sets the row. The
+          // workspace menu's name and value share a line that puts the value under the name: it counts both.
           const extra = desc
             ? grown(el.querySelector(".ac-menu__label > :first-child:not(.ac-menu__desc)")) +
               grown(el.querySelector(".ac-menu__desc"))
-            : grown(el.querySelector(".ac-menu__label, .ac-filter__label"));
+            : Math.max(
+                grown(el.querySelector(".ac-mo__line") ?? el.querySelector(".ac-menu__label, .ac-filter__label")),
+                grown(el.querySelector(":scope > .ac-menu__hint")),
+              );
           // A glyph-led action among faces lays its description under its name, as a menu without faces does.
           const label = desc && el.querySelector(".ac-menu__label");
           const option = faces && !(label && style(label).flexDirection === "column");
@@ -2011,13 +2016,15 @@
     /**
      * A picture taller than 1.25 lines leading two lines or more (an `.ac-faceline`, a face, a tile, a logo): the first
      * line's capitals start at its top within 1px. A pill on that line (or ending the row on it, `.ac-captail`) doesn't
-     * rise: it never starts above the picture's top, and the name centres on it instead.
+     * rise: it never starts above the picture's top, and the name centres on it instead (measured in a MediaRow
+     * `--beside`, whose face box holds the picture).
      */
     captop(out) {
       for (const row of document.body.querySelectorAll("*")) {
         if (!seen(row) || row.closest("svg") || !isRow(style(row))) continue;
         const nodes = flowNodes(row);
-        const pic = nodes[0];
+        const wordsBeside = row.matches(".ac-mediarow--beside");
+        const pic = wordsBeside && nodes[0]?.nodeType === 1 ? nodes[0].firstElementChild : nodes[0];
         // A check's or a radio's look, in a row that is itself the button, leads as that control does: no picture.
         if (pic?.nodeType !== 1 || pic.matches(`${CONTROL},a,.ac-check,.ac-radio`)) continue;
         const tile =
@@ -2040,7 +2047,8 @@
           for (let n = walker.nextNode(); n; n = walker.nextNode())
             if (n.textContent.trim() && seen(n.parentElement)) beside.push(...textRects(n));
         }
-        if (lineCount(beside.filter((t) => t.left >= p.right - 1)) < 2) continue;
+        // Beside it is right of it and level with it: a line under it at the row's width (a MediaRow's facts) is not.
+        if (lineCount(beside.filter((t) => t.left >= p.right - 1 && t.top < p.bottom - 1)) < 2) continue;
         const line = textRects(text)[0];
         const tail = [...row.querySelectorAll(":scope > .ac-captail")];
         const pills = nodes
@@ -2056,6 +2064,12 @@
             const px = x.getBoundingClientRect().top - p.top;
             if (px < -0.5) out.push({ ...base, node: x, el: sig(x), part: "pill", px: +px.toFixed(1) });
           }
+          // ponytail: the name's centring on its pill is measured in `--beside` rows only; every pill row once their
+          // offenders are counted.
+          const pill = pills[0].getBoundingClientRect();
+          const name = wordsBeside ? capsAt(text) : null;
+          const off = name ? pill.top + pill.height / 2 - name.mid : 0;
+          if (Math.abs(off) > 1) out.push({ ...base, part: "pillmid", px: +off.toFixed(1) });
           continue;
         }
         const caps = capsAt(text);
@@ -2196,7 +2210,8 @@
     /**
      * On a phone, a lone main button fills what holds it (rule 23): the only button in a card, a request's foot, a
      * notice, a dialog's foot, an empty state or a MediaRow's end that went under the row, and a primary, at 90% or
-     * more of that box's width inside its padding. One beside a ghost (Cancelar, Ver) is a pair, not lone. Phone
+     * more of that box's width inside its padding. One beside a ghost (Cancelar, Ver) is a pair, not lone, except in a
+     * dialog's foot, whose buttons the kit stacks at the sheet's width: its main one fills it beside others too. Phone
      * widths only (`PHONE_ONLY` in check.ts).
      */
     loneprimary(out) {
@@ -2207,8 +2222,12 @@
         const buttons = [...box.querySelectorAll(".ac-btn")].filter(
           (b) => seen(b) && b.parentElement.closest(HOLDS) === box,
         );
-        const [only] = buttons;
-        if (buttons.length !== 1 || !only.matches(".ac-btn--primary")) continue;
+        const only = box.matches(".ac-dialog .ac-dialog__foot")
+          ? buttons.find((b) => b.matches(".ac-btn--primary"))
+          : buttons.length === 1
+            ? buttons[0]
+            : undefined;
+        if (!only?.matches(".ac-btn--primary")) continue;
         // An agent's request keeps its capsule in the agent's tone at its words' width on every screen, as the phone app
         // does (ADR 0277).
         if (only.matches(".ac-btn--tint")) continue;
@@ -2585,6 +2604,72 @@
           if (short > 1)
             out.push({ rule: "formfill", node: child, el: sig(child), box: sig(stack), px: +short.toFixed(1) });
         }
+      }
+    },
+    /**
+     * No empty band in a column: a box in a flex column is as tall as what it holds. A flex basis in a column is a
+     * height, so a row's `flex: 1 1 200px` (`.list-col`) reused under an app's mark made a 200px box under a two-line
+     * title, a band of empty card before what came next; a row that turns into a column on a phone does the same to
+     * each of its items. A box that fills its column's free room (as tall with no basis), one with a surface of its own
+     * (a banner, a well) and one that scrolls are its layout's choice.
+     */
+    band(out) {
+      const BAND_MIN = 16;
+      for (const el of document.body.querySelectorAll("*")) {
+        const parent = layoutParent(el);
+        if (!parent || !seen(el)) continue;
+        const ps = style(parent);
+        if (!ps.display.includes("flex") || ps.flexDirection !== "column") continue;
+        const s = style(el);
+        if (!/px$/.test(s.flexBasis) || !(parseFloat(s.flexBasis) > BAND_MIN)) continue;
+        if (hasSurface(s) || /auto|scroll/.test(s.overflowY) || ["absolute", "fixed"].includes(s.position)) continue;
+        if (el.matches("img,canvas,video,svg,iframe,picture,input,textarea,select,button")) continue;
+        // Its height with the basis left to its content: what the basis added is the band.
+        const tall = el.getBoundingClientRect().height;
+        const kept = [el.style.getPropertyValue("flex-basis"), el.style.getPropertyPriority("flex-basis")];
+        el.style.setProperty("flex-basis", "auto", "important");
+        const natural = el.getBoundingClientRect().height;
+        if (kept[0]) el.style.setProperty("flex-basis", kept[0], kept[1]);
+        else el.style.removeProperty("flex-basis");
+        const px = tall - natural;
+        if (px >= BAND_MIN)
+          out.push({ rule: "band", node: el, el: sig(el), box: sig(parent), px: +px.toFixed(1), text: words(el) });
+      }
+    },
+    /**
+     * One height for the rows of one option list (`OptionList`, `OptionLinks`): a row of one line of title, with no
+     * description, side words, tree guide or foot, is as tall as every other such row of its list, the chosen one in
+     * its attached card (`.ac-optcard`) too. A list-wide height that misses a row, or that beats a layout's own, shows
+     * as one row a step off the rest. Tiles, cards and flat links size to what they hold.
+     */
+    optheight(out) {
+      for (const list of document.querySelectorAll(".ac-optlist")) {
+        if (!seen(list) || list.matches(".ac-optlist--tiles,.ac-optlist--cards,.ac-optlinks--flat")) continue;
+        const rows = [...list.querySelectorAll(":scope > .ac-optrow, :scope > .ac-optcard > .ac-optrow")].filter(
+          (row) => {
+            if (!seen(row)) return false;
+            if (row.querySelector(".ac-optrow__desc,.ac-optrow__side,.ac-optrow__guide,.ac-optrow__foot")) return false;
+            const title = row.querySelector(".ac-optrow__title");
+            return Boolean(title && seen(title) && lineCount(textRects(title)) === 1);
+          },
+        );
+        if (rows.length < 2) continue;
+        const heights = rows.map((row) => row.getBoundingClientRect().height);
+        // The height most of them have (the shorter on a tie): the rows off it are the findings.
+        const count = new Map();
+        for (const h of heights) count.set(Math.round(h), (count.get(Math.round(h)) ?? 0) + 1);
+        const [want] = [...count].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
+        for (const [i, row] of rows.entries())
+          if (Math.abs(heights[i] - want) > 1)
+            out.push({
+              rule: "optheight",
+              node: row,
+              el: sig(row),
+              box: sig(list),
+              px: +heights[i].toFixed(1),
+              want,
+              text: words(row),
+            });
       }
     },
     /**

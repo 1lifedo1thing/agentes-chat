@@ -108,9 +108,6 @@ function Invitation({ token, mail, onAsked }: { token: string; mail?: string; on
   if (invitation.full) {
     return (
       <AuthScaffold title={t(modeKey(invitation, "invite.fullTitle"), { org })} subtitle={t("invite.fullLead")}>
-        <Text variant="small" tone="muted" style={CENTER}>
-          {t("invite.fullFine")}
-        </Text>
         <LeaveButton />
       </AuthScaffold>
     );

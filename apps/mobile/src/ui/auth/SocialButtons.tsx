@@ -141,7 +141,7 @@ export function SocialButtons({
       const signedIn = !res.error && Boolean((await authClient().getSession()).data);
       const said = socialReturnText(t, res, signedIn, emails);
       if (said) onError(said);
-      else {
+      else if (signedIn) {
         // "Last used" names a way that worked, never one that was only tried.
         rememberSignIn(provider);
         onSignedIn?.();

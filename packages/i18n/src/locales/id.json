@@ -796,7 +796,6 @@
     "switch": "Masuk sebagai {{email}}",
     "fullTitle": "{{org}} sedang tidak punya kursi kosong.",
     "fullLead": "Undanganmu tetap berlaku. Minta orang yang mengundangmu untuk membuka kursi, lalu kamu bergabung lewat tautan yang sama ini.",
-    "fullFine": "Belum ada akun yang dibuat. Tidak ada yang perlu dilakukan sampai ada kursi kosong.",
     "usedTitle": "Kamu sudah ada di {{org}}.",
     "usedLead": "Undangan ini sudah dipakai pada {{date}}. Tinggal buka saja.",
     "open": "Buka {{org}}",
@@ -5143,7 +5142,21 @@
     "failed": "Tidak bisa dikirim. Kirim lagi. Kalau masih gagal, minta {{agent}} memintanya lagi.",
     "changed": "Permintaan ini berubah saat kamu menjawab. Tidak ada yang terkirim. Kirim lagi.",
     "empty": "Ketik nilainya.",
-    "tooLarge": "Terlalu besar (maks. 16 KB)."
+    "tooLarge": "Terlalu besar (maks. 16 KB).",
+    "items": {
+      "step": "{{n}} dari {{total}}",
+      "save": "Simpan",
+      "next": "Berikutnya",
+      "skip": "Lewati",
+      "back": "Kembali",
+      "stop": "Berhenti di sini",
+      "help": "Cara mendapatkannya di {{host}}",
+      "keyPlaceholder": "Tempel kuncinya",
+      "where": "Disimpan di Vault kamu, hanya untuk {{agent}}.",
+      "saved": "Tersimpan di Vault kamu.",
+      "skipped": "Dilewati.",
+      "kept": "{{saved}} dari {{total}} tersimpan di Vault kamu untuk {{agent}}"
+    }
   },
   "agentSecrets": {
     "title": "Rahasia",
@@ -13958,15 +13971,16 @@
     "inDm": "Dikirim lewat pesan langsung",
     "inThread": "Di utas percakapan",
     "audience": {
-      "workspace": "Semua orang di ruang kerja bisa melihatnya",
-      "publicChannel": "Semua orang di ruang kerja bisa melihatnya: file ini ada di kanal publik #{{name}}",
-      "privateChannel": "Hanya anggota #{{name}} dan admin yang bisa melihatnya",
-      "dm": "Hanya kamu dan {{name}} yang bisa melihatnya: file ini berasal dari pesan langsung",
-      "dmGone": "Hanya orang di percakapan itu yang bisa melihatnya: file ini berasal dari pesan langsung",
-      "dmBetween": "Hanya {{names}} yang bisa melihatnya: file ini berasal dari pesan langsung"
+      "privateChannel": "Anggota #{{name}}",
+      "dm": "Hanya kamu dan {{name}}",
+      "dmGone": "Hanya orang di percakapan itu",
+      "dmBetween": "Hanya {{names}}",
+      "you": "Hanya kamu dan admin",
+      "keeper": "Hanya {{name}} dan admin",
+      "shared_other": "Dibagikan ke {{count}} lainnya"
     },
     "private": "Privat",
-    "privateHint": "Hanya orang di percakapan, atau pembuat file, yang bisa melihat file ini. Di kanal dan di Drive, admin juga bisa.",
+    "privateHint": "Hanya orang di percakapan asal file yang bisa melihatnya, sampai kamu membagikannya. Di kanal dan di Drive, admin juga bisa.",
     "downloadAs": "Unduh sebagai",
     "uploading_other": "Mengunggah {{count}} file",
     "uploadWaiting": "dalam antrean",
@@ -16062,6 +16076,58 @@
       "off": "Agen tidak mendapat teks ini.",
       "none": "Server tidak mengirim instruksi."
     }
+  },
+  "connectorUse": {
+    "tools": "Yang bisa mereka lakukan",
+    "everyone": "Semua agen",
+    "use": {
+      "auto": "Memakainya sendiri",
+      "ask": "Minta persetujuan",
+      "off": "Mati"
+    },
+    "useOf": "Penggunaan {{name}}",
+    "group": {
+      "approval": "Minta persetujuanmu",
+      "write": "Mengubah tanpa bertanya",
+      "read": "Hanya mencari",
+      "off": "Mati"
+    },
+    "partly": {
+      "read": "Hanya mencari",
+      "custom": "Beberapa alat"
+    },
+    "who": {
+      "allText_other": "Semua {{count}} agen bisa memakainya.",
+      "some": "Agen tertentu",
+      "someText": "Hanya yang kamu pilih.",
+      "none": "Belum ada agen yang memakainya.",
+      "pick": "Pilih agen",
+      "picked_other": "{{count}} agen dipilih",
+      "done": "Selesai",
+      "levelOf": "Akses {{name}}"
+    },
+    "adjust": "Sesuaikan",
+    "opening": "Membuka halaman {{name}}…",
+    "routineStarted": "{{agent}} sudah memulai rutinitas {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}} langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
+    "losesMore": "{{names}} dan {{count}} lainnya langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
+    "advanced": "Pengaturan lanjutan",
+    "advancedHide": "Sembunyikan pengaturan lanjutan",
+    "howIn": "Cara masuk",
+    "how": {
+      "auto": "Otomatis",
+      "key": "Kunci API",
+      "own": "Aplikasi OAuth sendiri"
+    },
+    "byAddress": {
+      "title": "Hubungkan lewat alamat",
+      "text": "Kalau server meminta masuk, kamu masuk di halamannya."
+    },
+    "asksKey": "{{host}} meminta kunci API.",
+    "nameFromServer": "Diambil dari server kalau dibiarkan kosong.",
+    "forMe": "Hanya saya",
+    "addAccountOf": "Tambah akun {{name}} lain"
   },
   "connectFlow": {
     "steps": "Langkah",
@@ -18742,20 +18808,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> ingin mengakses akunmu",
+        "named": "<b>{{name}}</b> ingin mengakses akunmu",
         "https": "Aplikasi di <b>{{name}}</b> ingin mengakses akunmu",
-        "loopback": "Program <b>{{name}}</b> ingin mengakses akunmu",
-        "app_scheme": "<b>{{name}}</b> ingin mengakses akunmu"
+        "loopback": "Program <b>{{name}}</b> ingin mengakses akunmu"
       },
       "thisComputer": "di komputer ini",
       "second": {
         "verified": "Identitas dikonfirmasi di {{host}}",
         "https": "Menyebut dirinya {{name}}, belum terverifikasi",
-        "loopback": "Menyebut dirinya {{name}}",
+        "loopback": "Program di komputer ini",
         "app_scheme": "Kembali ke aplikasi Cursor di komputer ini"
       },
       "reservedName": "Nama ini belum dikonfirmasi. Periksa alamat di atas.",
-      "reservedNameLoopback": "Nama ini belum dikonfirmasi. Tidak ada yang membuktikan program ini benar-benar {{name}}.",
       "signedInAs": "Masuk sebagai {{name}} ({{email}})",
       "switchAccount": "Ganti akun",
       "workspace": "Ruang kerja",
@@ -18770,28 +18834,30 @@
       "can": "Bisa",
       "canSee": "Melihat agen, kanal, dan halaman wiki yang kamu lihat.",
       "canSend": "Mengirim pesan atas namamu, ditandai via {{app}}.",
+      "canSendNameless": "Mengirim pesan atas namamu.",
       "canRead": "Membaca balasan dan apa yang sedang dikerjakan agen.",
       "canManage": "Membuat perubahan yang bisa kamu buat di agentes.chat atas namamu: agen, rutinitas, kanal, konektor, dan pengaturan, masing-masing dicatat dengan nama aplikasi ini.",
       "never": "Tidak pernah",
       "neverApprove": "Memutuskan persetujuan yang tidak bisa kamu putuskan sendiri.",
       "neverSettings": "Mengubah apa pun yang tidak diizinkan oleh izinmu.",
       "neverHidden": "Melihat yang tidak bisa kamu lihat.",
-      "loopbackWarning": "Program apa pun di komputer ini bisa menerima akses ini. Lanjutkan hanya jika kamu baru saja memulainya di Claude Code atau aplikasi lain di komputer ini.",
       "startedNow": "Lanjutkan hanya jika kamu baru saja memulai koneksi ini.",
+      "startedIn": "Lanjutkan hanya jika kamu baru saja memulai ini di {{app}}.",
       "returnsTo": "Kembali ke {{place}}",
       "allow": "Izinkan",
       "cancel": "Batal",
-      "footer": "Kamu bisa memutuskannya di Pengaturan › Aplikasi AI.",
       "loading": "Memuat permintaan",
       "doneTitle": "Selesai",
       "done": "Kamu bisa kembali ke {{app}}.",
+      "doneNameless": "Kamu bisa kembali ke program.",
       "cancelledTitle": "Koneksi dibatalkan",
       "cancelled": "Tidak ada yang dibagikan.",
       "goHome": "Ke agentes.chat",
       "language": "Bahasa",
       "error": {
         "app_desconhecido": "Kami tidak mengenali aplikasi ini",
-        "app_desconhecidoText": "Aplikasi menyimpan pendaftaran yang sudah tidak berlaku. Hapus koneksi yang tersimpan lalu hubungkan lagi. Di Claude Code, ketik /mcp, pilih agentes, lalu Clear authentication. Di Cursor, keluar dari server agentes di Settings › MCP.",
+        "app_desconhecidoText": "Aplikasi menyimpan pendaftaran yang sudah tidak berlaku. Hapus koneksi yang tersimpan lalu hubungkan lagi.",
+        "app_desconhecidoHow": "Di Claude Code, ketik /mcp, pilih agentes, lalu Clear authentication. Di Cursor, keluar dari server agentes di Settings › MCP.",
         "endereco_de_retorno": "Alamat kembali tidak terdaftar",
         "endereco_de_retornoText": "Aplikasi ini meminta kembali ke alamat yang tidak didaftarkannya. Demi keamanan, kami berhenti di sini.",
         "pedido_invalido": "Kami tidak bisa memakai permintaan ini",
@@ -21516,10 +21582,10 @@
   },
   "emailUndo": {
     "title": "Kembalikan emailmu",
-    "lead": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Semua sesi dikeluarkan, aplikasi AI diputuskan, dan cara masuk yang ditambahkan sejak perubahan itu tidak berlaku lagi. Kata sandi juga dihapus, dan “Lupa kata sandi” membuat yang berikutnya.",
+    "lead": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Ini mengeluarkan semua sesi, memutuskan aplikasi AI, dan menghapus kata sandi serta cara masuk yang ditambahkan sejak perubahan itu.",
     "button": "Ini bukan saya",
     "done": "Emailmu sudah kembali",
-    "doneLead": "{{email}} kembali menjadi email akunmu, dan semua sesi sudah dikeluarkan. Cara masuk yang ditambahkan sejak perubahan itu tidak berlaku lagi, dan kata sandi sudah dihapus: tekan “Lupa kata sandi” saat masuk untuk membuat yang berikutnya.",
+    "doneLead": "{{email}} kembali menjadi email akunmu. Untuk masuk, buat kata sandi baru lewat “Lupa kata sandi”.",
     "gone": "Tautan ini sudah tidak berlaku",
     "goneLead": "Tautan ini sudah dipakai, atau 7 harinya sudah lewat.",
     "taken": "Akun lain memakai email ini",

@@ -29,11 +29,12 @@ function said(el: Element): string | null {
   const title = el.getAttribute("title");
   // A field's `title` is also its validation bubble's hint (`pattern`): it stays where the browser reads it.
   if (title !== null) return el.hasAttribute("pattern") ? "" : title.trim() && title;
-  // A button's words cut short by its place (`.ac-btn__label` in a dialog's foot, a long filter's label) are said
-  // whole, and so are a token's and a closed select's chosen value (its name only, never a face's initials beside it).
+  // A button's words cut short by its place (`.ac-btn__label` in a dialog's foot, a filter's chip, a long filter's
+  // label) are said whole, and so are a token's and a closed select's chosen value (its name only, never a face's
+  // initials beside it).
   const cut = [
     ...el.querySelectorAll(
-      ":scope > :is(.ac-btn__label, .ac-filtertoggle__text, .ac-token__label, .ac-select__value), :scope > .ac-select__value .ac-select__text",
+      ":scope > :is(.ac-btn__label, .ac-filter__text, .ac-filtertoggle__text, .ac-token__label, .ac-select__value), :scope > .ac-select__value .ac-select__text",
     ),
   ].find((part) => part instanceof HTMLElement && part.scrollWidth > part.clientWidth);
   if (cut && !el.hasAttribute("data-no-tip") && el.getAttribute("aria-expanded") !== "true")
