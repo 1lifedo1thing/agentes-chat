@@ -28,6 +28,7 @@ import { ErrorState, LoadingCards } from "@/components/Loading";
 import { useNotificationOpener } from "@/components/NotificationOpen";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";
+import { useRightHandLook } from "@/hooks/useRightHandLook";
 import { InboxItemRow } from "./NotificationsPage";
 import "./unreads.css";
 
@@ -63,6 +64,7 @@ export function UnreadsPage() {
   const action = useNotificationAction(orgId);
   const markRead = useMarkChannelRead(orgId);
   const openNotification = useNotificationOpener();
+  const look = useRightHandLook();
 
   const today = new Date().toDateString();
   const items = allItems(notifications.data).filter((n) => !n.doneAt && n.kind !== "proposal_waiting");
@@ -134,7 +136,7 @@ export function UnreadsPage() {
       {!loaded && !failed && <LoadingCards count={3} />}
       {failed && <ErrorState error={failed.error} onRetry={() => void failed.refetch()} />}
       {nothing && (
-        <EmptyState size="page" mood="wave" title={t("unreads.emptyTitle")}>
+        <EmptyState size="page" agent={look} mood="deal" title={t("unreads.emptyTitle")}>
           {t("unreads.emptyText")}
         </EmptyState>
       )}

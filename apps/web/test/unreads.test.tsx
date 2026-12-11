@@ -115,6 +115,8 @@ describe("the page", () => {
     await settle(4);
     expect(s.calls.some((c) => c.method === "dms.markRead" && c.args[1] === ENG_ID)).toBe(true);
     expect(screen().getByText("Tudo em dia")).toBeTruthy();
+    // All clear, as the inbox's calm screen: the agent stands over the words.
+    expect(document.querySelector(".ac-empty--page .ac-empty__agent")).not.toBeNull();
   });
 
   test("Marcar tudo como lido, over two conversations or more, reads them all", async () => {
