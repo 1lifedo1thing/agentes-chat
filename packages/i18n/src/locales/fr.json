@@ -12166,8 +12166,8 @@
     "manage": "Gérer les compétences",
     "page": {
       "meta": "Ce que l'équipe de {{org}} sait faire.",
-      "metaFor": "Ce que {{name}} sait, et ce que l'équipe peut lui apprendre.",
-      "metaFor_female": "Ce que {{name}} sait, et ce que l'équipe peut lui apprendre.",
+      "metaFor": "Ce que {{name}} sait.",
+      "metaFor_female": "Ce que {{name}} sait.",
       "for": "Pour",
       "forEveryone": "Tous les agents",
       "teachNew": "Enseigner quelque chose de nouveau",
@@ -14089,7 +14089,7 @@
     "deleteTitle": "Mettre {{title}} à la corbeille ?",
     "deleteText": "Elle va dans la corbeille du wiki pendant 30 jours, et vous pouvez la restaurer de là. En attendant, les liens vers elle deviennent « page à créer ».",
     "deleted": "{{title}} mise à la corbeille.",
-    "noBacklinksHint": "Aucune page ne pointe encore ici. Écrivez [[{{title}}]] dans une autre.",
+    "noBacklinksHint": "Aucune page ne pointe encore ici.",
     "allVersions": "Voir les {{count}} versions",
     "historyText": "Chaque enregistrement est une version, avec qui l'a faite et qui l'a demandée.",
     "pickVersion": "Choisissez une version pour voir ce qui a changé.",
@@ -14105,7 +14105,7 @@
       "week_other": "{{count}} consultations cette semaine",
       "last": "{{name}} l'a utilisée {{when}}",
       "lastIn": "{{name}} l'a utilisée {{when}}, en répondant dans #{{channel}}",
-      "none": "Aucun agent ne l'a encore utilisée. Elle entre dans les réponses quand quelqu'un pose une question sur le sujet."
+      "none": "Aucun agent ne l'a encore utilisée."
     },
     "editedWhen": "a modifié {{when}}",
     "access": {
@@ -18840,7 +18840,7 @@
       "removeAll": "Retirer pour tout le monde",
       "removeAgent": "Seulement pour {{name}}",
       "removeTitle": "Retirer {{folder}} ?",
-      "removeText": "Plus aucun agent n'utilise ce dossier sur cet ordinateur. Pour l'autoriser de nouveau, uniquement sur l'ordinateur lui-même.",
+      "removeText": "Plus aucun agent d'ici ne peut utiliser ce dossier. Seul l'ordinateur lui-même peut l'autoriser de nouveau.",
       "removeAgentTitle": "Retirer {{folder}} à {{name}} ?",
       "removeAgentText": "{{name}} cesse d'utiliser ce dossier. Les autres agents le gardent.",
       "remove": "Retirer",
@@ -24952,7 +24952,7 @@
         "slides": "Polices de la présentation",
         "document": "Polices du document"
       },
-      "fileFontsNote": "Elles s'appliquent à tout le fichier. Un texte qui a sa propre police la garde.",
+      "fileFontsNote": "Pour tout le fichier. Un texte avec sa propre police la garde.",
       "headingFont": "Police des titres",
       "bodyFont": "Police du texte",
       "bring": "Importer une police du Drive",

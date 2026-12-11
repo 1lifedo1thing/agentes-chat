@@ -11252,8 +11252,8 @@
     "manage": "스킬 관리",
     "page": {
       "meta": "{{org}} 팀이 할 줄 아는 일이에요.",
-      "metaFor": "{{name}}이(가) 아는 것과 팀이 가르쳐 줄 수 있는 것이에요.",
-      "metaFor_female": "{{name}}이(가) 아는 것과 팀이 가르쳐 줄 수 있는 것이에요.",
+      "metaFor": "{{name}}이(가) 아는 것.",
+      "metaFor_female": "{{name}}이(가) 아는 것.",
       "for": "대상",
       "forEveryone": "모든 에이전트",
       "teachNew": "새로운 것 가르치기",
@@ -13049,7 +13049,7 @@
     "deleteTitle": "{{title}}을(를) 휴지통으로 옮길까요?",
     "deleteText": "Wiki 휴지통에 30일 동안 보관되고, 거기서 복원할 수 있어요. 그동안 이 페이지로 가는 링크는 “만들 페이지”가 돼요.",
     "deleted": "{{title}}을(를) 휴지통으로 옮겼어요.",
-    "noBacklinksHint": "아직 이 페이지로 연결된 페이지가 없어요. 다른 페이지에 [[{{title}}]]을(를) 적어 보세요.",
+    "noBacklinksHint": "아직 이 페이지를 링크한 페이지가 없어요.",
     "allVersions": "버전 {{count}}개 모두 보기",
     "historyText": "저장할 때마다 누가 만들고 누가 요청했는지와 함께 버전이 남아요.",
     "pickVersion": "바뀐 내용을 보려면 버전을 고르세요.",
@@ -13061,7 +13061,7 @@
       "week_other": "이번 주 {{count}}회 참조",
       "last": "{{name}}이(가) {{when}} 사용했어요",
       "lastIn": "{{name}}이(가) {{when}} #{{channel}}에서 답하며 사용했어요",
-      "none": "아직 사용한 에이전트가 없어요. 누군가 이 주제에 대해 물으면 답변에 활용돼요."
+      "none": "아직 이 페이지를 쓴 에이전트가 없어요."
     },
     "editedWhen": "{{when}} 편집",
     "access": {
@@ -17585,7 +17585,7 @@
       "removeAll": "모두에게서 삭제",
       "removeAgent": "{{name}}에게서만",
       "removeTitle": "{{folder}}을(를) 삭제할까요?",
-      "removeText": "이제 이 컴퓨터에서 이 폴더를 사용하는 에이전트가 없어요. 다시 허용하려면 컴퓨터에서 직접 해야 해요.",
+      "removeText": "여기의 어떤 에이전트도 이 폴더를 더 이상 쓸 수 없어요. 다시 허용하는 건 그 컴퓨터에서만 할 수 있어요.",
       "removeAgentTitle": "{{name}}에게서 {{folder}} 권한을 뺄까요?",
       "removeAgentText": "{{name}}은(는) 이 폴더를 더 이상 사용하지 않아요. 다른 에이전트는 계속 사용해요.",
       "remove": "삭제",
@@ -23380,7 +23380,7 @@
         "slides": "프레젠테이션 글꼴",
         "document": "문서 글꼴"
       },
-      "fileFontsNote": "파일 전체에 적용됩니다. 자체 글꼴이 있는 텍스트는 그대로 유지됩니다.",
+      "fileFontsNote": "파일 전체에 적용돼요. 자체 글꼴이 있는 텍스트는 그대로예요.",
       "headingFont": "제목 글꼴",
       "bodyFont": "본문 글꼴",
       "bring": "Drive에서 글꼴 가져오기",

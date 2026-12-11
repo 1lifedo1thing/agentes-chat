@@ -11301,8 +11301,8 @@
     "manage": "管理技能",
     "page": {
       "meta": "{{org}} 团队会做的事。",
-      "metaFor": "{{name}} 会什么，团队还能教它什么。",
-      "metaFor_female": "{{name}} 会什么，团队还能教它什么。",
+      "metaFor": "{{name}} 会的技能。",
+      "metaFor_female": "{{name}} 会的技能。",
       "for": "适用于",
       "forEveryone": "所有智能体",
       "teachNew": "教新本领",
@@ -13127,7 +13127,7 @@
     "deleteTitle": "将 {{title}} 移到回收站？",
     "deleteText": "它会进入 Wiki 的回收站保留 30 天，可以从那里恢复。在此期间，指向它的链接会变成“待创建页面”。",
     "deleted": "{{title}} 已移到回收站。",
-    "noBacklinksHint": "还没有页面链接到这里。在其他页面中写下 [[{{title}}]] 即可。",
+    "noBacklinksHint": "还没有页面链接到这里。",
     "allVersions": "查看全部 {{count}} 个版本",
     "historyText": "每次保存都是一个版本，记录了是谁修改的、应谁的要求。",
     "pickVersion": "选择一个版本查看改动。",
@@ -13139,7 +13139,7 @@
       "week_other": "本周被参考 {{count}} 次",
       "last": "{{name}} 在{{when}}使用过",
       "lastIn": "{{name}} 在{{when}}使用过，在 #{{channel}} 中回答时",
-      "none": "还没有智能体使用过它。当有人问到相关主题时，它会被用于回答。"
+      "none": "还没有智能体使用过。"
     },
     "editedWhen": "{{when}}编辑",
     "access": {
@@ -17662,7 +17662,7 @@
       "removeAll": "对所有人移除",
       "removeAgent": "仅对 {{name}} 移除",
       "removeTitle": "移除 {{folder}}？",
-      "removeText": "这台电脑上将不再有智能体使用这个文件夹。要重新允许，只能在这台电脑上操作。",
+      "removeText": "这里的任何智能体都不能再使用这个文件夹。只有这台电脑本身能重新允许。",
       "removeAgentTitle": "不让 {{name}} 使用 {{folder}}？",
       "removeAgentText": "{{name}} 会停止使用这个文件夹。其他智能体仍可使用。",
       "remove": "移除",
@@ -23570,7 +23570,7 @@
         "slides": "演示文稿字体",
         "document": "文档字体"
       },
-      "fileFontsNote": "适用于整个文件。有自己字体的文字保持不变。",
+      "fileFontsNote": "适用于整个文件。有自己字体的文本保持不变。",
       "headingFont": "标题字体",
       "bodyFont": "正文字体",
       "bring": "从 Drive 导入字体",

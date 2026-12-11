@@ -11314,8 +11314,8 @@
     "manage": "Kelola skill",
     "page": {
       "meta": "Apa yang bisa dikerjakan tim {{org}}.",
-      "metaFor": "Apa yang {{name}} tahu, dan apa yang bisa diajarkan tim kepadanya.",
-      "metaFor_female": "Apa yang {{name}} tahu, dan apa yang bisa diajarkan tim kepadanya.",
+      "metaFor": "Yang diketahui {{name}}.",
+      "metaFor_female": "Yang diketahui {{name}}.",
       "for": "Untuk",
       "forEveryone": "Semua agen",
       "teachNew": "Ajarkan hal baru",
@@ -13114,7 +13114,7 @@
     "deleteTitle": "Pindahkan {{title}} ke sampah?",
     "deleteText": "Halaman masuk ke sampah wiki selama 30 hari, dan bisa dipulihkan dari sana. Sementara itu, tautan ke halaman ini menjadi “halaman untuk dibuat”.",
     "deleted": "{{title}} dipindahkan ke sampah.",
-    "noBacklinksHint": "Belum ada halaman yang menautkan ke sini. Tulis [[{{title}}]] di halaman lain.",
+    "noBacklinksHint": "Belum ada halaman yang menautkan ke sini.",
     "allVersions": "Lihat semua {{count}} versi",
     "historyText": "Setiap simpanan adalah versi, lengkap dengan siapa yang membuatnya dan siapa yang memintanya.",
     "pickVersion": "Pilih versi untuk melihat apa yang berubah.",
@@ -13126,7 +13126,7 @@
       "week_other": "{{count}} kali dirujuk minggu ini",
       "last": "{{name}} memakainya {{when}}",
       "lastIn": "{{name}} memakainya {{when}}, saat menjawab di #{{channel}}",
-      "none": "Belum ada agen yang memakainya. Halaman ini masuk ke jawaban saat seseorang bertanya tentang topiknya."
+      "none": "Belum ada agen yang memakainya."
     },
     "editedWhen": "mengedit {{when}}",
     "access": {
@@ -17653,7 +17653,7 @@
       "removeAll": "Hapus untuk semua",
       "removeAgent": "Hanya untuk {{name}}",
       "removeTitle": "Hapus {{folder}}?",
-      "removeText": "Tidak ada agen yang memakai folder ini lagi di komputer ini. Untuk mengizinkannya lagi, hanya bisa dari komputer itu sendiri.",
+      "removeText": "Tidak ada agen di sini yang bisa memakai folder ini lagi. Hanya komputer itu sendiri yang bisa mengizinkannya lagi.",
       "removeAgentTitle": "Cabut {{folder}} dari {{name}}?",
       "removeAgentText": "{{name}} berhenti memakai folder ini. Agen lain tetap memakainya.",
       "remove": "Hapus",
@@ -23494,7 +23494,7 @@
         "slides": "Font presentasi",
         "document": "Font dokumen"
       },
-      "fileFontsNote": "Berlaku untuk seluruh file. Teks yang punya font sendiri tetap memakainya.",
+      "fileFontsNote": "Untuk seluruh berkas. Teks dengan fonnya sendiri tetap memakainya.",
       "headingFont": "Font judul",
       "bodyFont": "Font teks",
       "bring": "Ambil font dari Drive",

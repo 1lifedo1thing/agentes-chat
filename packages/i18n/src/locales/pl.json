@@ -12590,8 +12590,8 @@
     "manage": "Zarządzaj umiejętnościami",
     "page": {
       "meta": "Co umie zespół {{org}}.",
-      "metaFor": "Co umie {{name}} i czego zespół może go nauczyć.",
-      "metaFor_female": "Co umie {{name}} i czego zespół może ją nauczyć.",
+      "metaFor": "Co umie {{name}}.",
+      "metaFor_female": "Co umie {{name}}.",
       "for": "Dla",
       "forEveryone": "Wszyscy agenci",
       "teachNew": "Naucz czegoś nowego",
@@ -14582,7 +14582,7 @@
     "deleteTitle": "Przenieść {{title}} do kosza?",
     "deleteText": "Trafia do kosza wiki na 30 dni i można ją stamtąd przywrócić. W tym czasie linki do niej stają się „stroną do utworzenia”.",
     "deleted": "{{title}} przeniesiono do kosza.",
-    "noBacklinksHint": "Żadna strona jeszcze tu nie linkuje. Wpisz [[{{title}}]] w innej.",
+    "noBacklinksHint": "Żadna strona jeszcze tu nie linkuje.",
     "allVersions": "Zobacz wszystkie wersje ({{count}})",
     "historyText": "Każde zapisanie to wersja, z informacją, kto ją zrobił i kto o nią prosił.",
     "pickVersion": "Wybierz wersję, aby zobaczyć, co się zmieniło.",
@@ -14600,7 +14600,7 @@
       "week_other": "{{count}} odczytu w tym tygodniu",
       "last": "{{name}}: użycie {{when}}",
       "lastIn": "{{name}}: użycie {{when}}, przy odpowiedzi na #{{channel}}",
-      "none": "Żaden agent jeszcze z niej nie korzystał. Trafi do odpowiedzi, gdy ktoś zapyta o ten temat."
+      "none": "Żaden agent jeszcze z niej nie korzystał."
     },
     "editedWhen": "edytowano {{when}}",
     "access": {
@@ -19455,7 +19455,7 @@
       "removeAll": "Usuń dla wszystkich",
       "removeAgent": "Tylko dla {{name}}",
       "removeTitle": "Usunąć {{folder}}?",
-      "removeText": "Żaden agent nie będzie już używać tego folderu na tym komputerze. Ponowne zezwolenie jest możliwe tylko na samym komputerze.",
+      "removeText": "Żaden agent tutaj nie może już używać tego folderu. Ponownie zezwolić może tylko sam komputer.",
       "removeAgentTitle": "Odebrać {{folder}} agentowi {{name}}?",
       "removeAgentText": "{{name}} przestaje używać tego folderu. Pozostali agenci go zachowują.",
       "remove": "Usuń",
@@ -25640,7 +25640,7 @@
         "slides": "Czcionki prezentacji",
         "document": "Czcionki dokumentu"
       },
-      "fileFontsNote": "Dotyczą całego pliku. Tekst z własną czcionką ją zachowuje.",
+      "fileFontsNote": "Dla całego pliku. Tekst z własną czcionką ją zachowuje.",
       "headingFont": "Czcionka nagłówków",
       "bodyFont": "Czcionka tekstu",
       "bring": "Pobierz czcionkę z Drive",

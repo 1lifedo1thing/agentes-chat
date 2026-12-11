@@ -11741,8 +11741,8 @@
     "manage": "Skills verwalten",
     "page": {
       "meta": "Was das Team von {{org}} kann.",
-      "metaFor": "Was {{name}} kann, und was das Team ihm beibringen kann.",
-      "metaFor_female": "Was {{name}} kann, und was das Team ihr beibringen kann.",
+      "metaFor": "Was {{name}} kann.",
+      "metaFor_female": "Was {{name}} kann.",
       "for": "Für",
       "forEveryone": "Alle Agenten",
       "teachNew": "Etwas Neues beibringen",
@@ -13597,7 +13597,7 @@
     "deleteTitle": "{{title}} in den Papierkorb verschieben?",
     "deleteText": "Sie kommt 30 Tage in den Papierkorb des Wikis und lässt sich dort wiederherstellen. Solange werden Links darauf zu „Seite erstellen“.",
     "deleted": "{{title}} in den Papierkorb verschoben.",
-    "noBacklinksHint": "Noch verlinkt keine Seite hierher. Schreib [[{{title}}]] in eine andere.",
+    "noBacklinksHint": "Noch verlinkt keine Seite hierher.",
     "allVersions": "Alle {{count}} Versionen ansehen",
     "historyText": "Jedes Speichern ist eine Version, mit wer sie erstellt und wer darum gebeten hat.",
     "pickVersion": "Wähle eine Version, um zu sehen, was sich geändert hat.",
@@ -13611,7 +13611,7 @@
       "week_other": "{{count}} Abrufe diese Woche",
       "last": "{{name}} hat sie {{when}} genutzt",
       "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}",
-      "none": "Noch hat kein Agent sie genutzt. Sie fließt in Antworten ein, wenn jemand nach dem Thema fragt."
+      "none": "Noch hat kein Agent sie genutzt."
     },
     "editedWhen": "hat {{when}} bearbeitet",
     "access": {
@@ -18248,7 +18248,7 @@
       "removeAll": "Für alle entfernen",
       "removeAgent": "Nur für {{name}}",
       "removeTitle": "{{folder}} entfernen?",
-      "removeText": "Kein Agent nutzt diesen Ordner auf diesem Computer mehr. Wieder erlauben geht nur auf dem Computer selbst.",
+      "removeText": "Kein Agent hier kann diesen Ordner mehr nutzen. Nur der Computer selbst kann ihn wieder erlauben.",
       "removeAgentTitle": "{{folder}} für {{name}} entfernen?",
       "removeAgentText": "{{name}} nutzt diesen Ordner nicht mehr. Die anderen Agenten behalten ihn.",
       "remove": "Entfernen",
@@ -24148,7 +24148,7 @@
         "slides": "Schriftarten der Präsentation",
         "document": "Schriftarten des Dokuments"
       },
-      "fileFontsNote": "Sie gelten für die ganze Datei. Ein Text mit eigener Schriftart behält sie.",
+      "fileFontsNote": "Für die ganze Datei. Text mit eigener Schriftart behält sie.",
       "headingFont": "Schriftart der Überschriften",
       "bodyFont": "Schriftart des Texts",
       "bring": "Schriftart aus dem Drive holen",

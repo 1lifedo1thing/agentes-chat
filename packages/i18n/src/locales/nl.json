@@ -11782,8 +11782,8 @@
     "manage": "Skills beheren",
     "page": {
       "meta": "Wat het team van {{org}} kan.",
-      "metaFor": "Wat {{name}} weet, en wat het team hem kan leren.",
-      "metaFor_female": "Wat {{name}} weet, en wat het team haar kan leren.",
+      "metaFor": "Wat {{name}} weet.",
+      "metaFor_female": "Wat {{name}} weet.",
       "for": "Voor",
       "forEveryone": "Alle agents",
       "teachNew": "Iets nieuws aanleren",
@@ -13665,7 +13665,7 @@
     "deleteTitle": "{{title}} naar de prullenbak verplaatsen?",
     "deleteText": "Hij gaat 30 dagen naar de prullenbak van de wiki, en je kunt hem daar terugzetten. Intussen worden links ernaar “pagina om te maken”.",
     "deleted": "{{title}} is naar de prullenbak verplaatst.",
-    "noBacklinksHint": "Nog geen pagina linkt hiernaartoe. Schrijf [[{{title}}]] in een andere.",
+    "noBacklinksHint": "Nog geen pagina linkt hierheen.",
     "allVersions": "Alle {{count}} versies bekijken",
     "historyText": "Elke keer opslaan is een versie, met wie hem maakte en wie erom vroeg.",
     "pickVersion": "Kies een versie om te zien wat er veranderde.",
@@ -13679,7 +13679,7 @@
       "week_other": "{{count}} keer geraadpleegd deze week",
       "last": "{{name}} gebruikte hem {{when}}",
       "lastIn": "{{name}} gebruikte hem {{when}}, bij een antwoord in #{{channel}}",
-      "none": "Nog geen agent heeft hem gebruikt. Hij komt in antwoorden als iemand naar het onderwerp vraagt."
+      "none": "Nog geen agent heeft hem gebruikt."
     },
     "editedWhen": "heeft {{when}} bewerkt",
     "access": {
@@ -18313,7 +18313,7 @@
       "removeAll": "Voor iedereen verwijderen",
       "removeAgent": "Alleen voor {{name}}",
       "removeTitle": "{{folder}} verwijderen?",
-      "removeText": "Geen enkele agent gebruikt deze map op deze computer nog. Opnieuw toestaan kan alleen op de computer zelf.",
+      "removeText": "Geen agent hier kan deze map nog gebruiken. Alleen de computer zelf kan hem weer toestaan.",
       "removeAgentTitle": "{{folder}} afnemen van {{name}}?",
       "removeAgentText": "{{name}} gebruikt deze map niet meer. De andere agents houden hem.",
       "remove": "Verwijderen",
@@ -24326,7 +24326,7 @@
         "slides": "Lettertypen van de presentatie",
         "document": "Lettertypen van het document"
       },
-      "fileFontsNote": "Ze gelden voor het hele bestand. Tekst met een eigen lettertype houdt dat.",
+      "fileFontsNote": "Voor het hele bestand. Tekst met een eigen lettertype houdt dat.",
       "headingFont": "Lettertype van de koppen",
       "bodyFont": "Lettertype van de tekst",
       "bring": "Lettertype uit de Drive halen",

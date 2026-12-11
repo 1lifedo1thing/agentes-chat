@@ -12191,8 +12191,8 @@
     "manage": "Gestisci skill",
     "page": {
       "meta": "Cosa sa fare il team di {{org}}.",
-      "metaFor": "Cosa sa {{name}}, e cosa il team può insegnargli.",
-      "metaFor_female": "Cosa sa {{name}}, e cosa il team può insegnarle.",
+      "metaFor": "Cosa sa {{name}}.",
+      "metaFor_female": "Cosa sa {{name}}.",
       "for": "Per",
       "forEveryone": "Tutti gli agenti",
       "teachNew": "Insegna qualcosa di nuovo",
@@ -14116,7 +14116,7 @@
     "deleteTitle": "Spostare {{title}} nel cestino?",
     "deleteText": "Va nel cestino del wiki per 30 giorni, e puoi ripristinarla da lì. Intanto i link a questa pagina diventano “pagina da creare”.",
     "deleted": "{{title}} spostata nel cestino.",
-    "noBacklinksHint": "Ancora nessuna pagina punta qui. Scrivi [[{{title}}]] in un'altra.",
+    "noBacklinksHint": "Ancora nessuna pagina punta qui.",
     "allVersions": "Vedi tutte le {{count}} versioni",
     "historyText": "Ogni salvataggio è una versione, con chi l'ha fatta e chi l'ha chiesta.",
     "pickVersion": "Scegli una versione per vedere cosa è cambiato.",
@@ -14132,7 +14132,7 @@
       "week_other": "{{count}} consultazioni questa settimana",
       "last": "{{name}} l'ha usata {{when}}",
       "lastIn": "{{name}} l'ha usata {{when}}, rispondendo in #{{channel}}",
-      "none": "Nessun agente l'ha ancora usata. Entra nelle risposte quando qualcuno chiede dell'argomento."
+      "none": "Nessun agente l'ha ancora usata."
     },
     "editedWhen": "ha modificato {{when}}",
     "access": {
@@ -18861,7 +18861,7 @@
       "removeAll": "Rimuovi per tutti",
       "removeAgent": "Solo per {{name}}",
       "removeTitle": "Rimuovere {{folder}}?",
-      "removeText": "Nessun agente userà più questa cartella su questo computer. Per consentirla di nuovo, solo sul computer stesso.",
+      "removeText": "Nessun agente qui può più usare questa cartella. Solo il computer stesso può consentirla di nuovo.",
       "removeAgentTitle": "Togliere {{folder}} a {{name}}?",
       "removeAgentText": "{{name}} smette di usare questa cartella. Gli altri agenti la mantengono.",
       "remove": "Rimuovi",
@@ -24968,7 +24968,7 @@
         "slides": "Caratteri della presentazione",
         "document": "Caratteri del documento"
       },
-      "fileFontsNote": "Valgono per tutto il file. Un testo con un carattere suo lo mantiene.",
+      "fileFontsNote": "Per tutto il file. Il testo con un carattere suo lo mantiene.",
       "headingFont": "Carattere dei titoli",
       "bodyFont": "Carattere del testo",
       "bring": "Porta un carattere dal Drive",

@@ -11670,8 +11670,8 @@
     "manage": "Becerileri yönet",
     "page": {
       "meta": "{{org}} ekibinin neler yapabildiği.",
-      "metaFor": "{{name}} neler biliyor ve ekip ona neler öğretebilir.",
-      "metaFor_female": "{{name}} neler biliyor ve ekip ona neler öğretebilir.",
+      "metaFor": "{{name}} neleri biliyor.",
+      "metaFor_female": "{{name}} neleri biliyor.",
       "for": "Kimin için",
       "forEveryone": "Tüm ajanlar",
       "teachNew": "Yeni bir şey öğret",
@@ -13523,7 +13523,7 @@
     "deleteTitle": "{{title}} çöp kutusuna taşınsın mı?",
     "deleteText": "30 gün boyunca wiki'nin çöp kutusuna gider ve oradan geri yükleyebilirsin. Bu arada ona giden bağlantılar “oluşturulacak sayfa” olur.",
     "deleted": "{{title}} çöp kutusuna taşındı.",
-    "noBacklinksHint": "Henüz hiçbir sayfa buraya bağlantı vermiyor. Başka bir sayfaya [[{{title}}]] yazın.",
+    "noBacklinksHint": "Henüz buraya bağlantı veren bir sayfa yok.",
     "allVersions": "{{count}} sürümün tümünü gör",
     "historyText": "Her kayıt bir sürümdür, kimin yaptığı ve kimin istediğiyle birlikte.",
     "pickVersion": "Neyin değiştiğini görmek için bir sürüm seçin.",
@@ -13537,7 +13537,7 @@
       "week_other": "Bu hafta {{count}} kez başvuruldu",
       "last": "{{name}} {{when}} kullandı",
       "lastIn": "{{name}} {{when}}, #{{channel}} kanalında yanıt verirken kullandı",
-      "none": "Henüz hiçbir ajan kullanmadı. Biri konuyla ilgili soru sorduğunda yanıtlara girer."
+      "none": "Henüz hiçbir ajan kullanmadı."
     },
     "editedWhen": "{{when}} düzenledi",
     "access": {
@@ -18168,7 +18168,7 @@
       "removeAll": "Herkes için kaldır",
       "removeAgent": "Yalnızca {{name}} için",
       "removeTitle": "{{folder}} kaldırılsın mı?",
-      "removeText": "Bu bilgisayarda artık hiçbir ajan bu klasörü kullanmaz. Tekrar izin vermek yalnızca bilgisayarın kendisinden yapılabilir.",
+      "removeText": "Buradaki hiçbir ajan artık bu klasörü kullanamaz. Yeniden izin yalnızca bilgisayarın kendisinden verilebilir.",
       "removeAgentTitle": "{{folder}}, {{name}} için kaldırılsın mı?",
       "removeAgentText": "{{name}} bu klasörü kullanmayı bırakır. Diğer ajanlar kullanmaya devam eder.",
       "remove": "Kaldır",
@@ -24061,7 +24061,7 @@
         "slides": "Sunumun yazı tipleri",
         "document": "Belgenin yazı tipleri"
       },
-      "fileFontsNote": "Tüm dosya için geçerlidir. Kendi yazı tipi olan metin onu korur.",
+      "fileFontsNote": "Tüm dosya için. Kendi yazı tipi olan metin onu korur.",
       "headingFont": "Başlıkların yazı tipi",
       "bodyFont": "Metnin yazı tipi",
       "bring": "Drive'dan yazı tipi getir",

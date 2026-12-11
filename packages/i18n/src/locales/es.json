@@ -12113,8 +12113,8 @@
     "manage": "Gestionar habilidades",
     "page": {
       "meta": "Lo que el equipo de {{org}} sabe hacer.",
-      "metaFor": "Lo que {{name}} sabe, y lo que el equipo puede enseñarle.",
-      "metaFor_female": "Lo que {{name}} sabe, y lo que el equipo puede enseñarle.",
+      "metaFor": "Lo que sabe {{name}}.",
+      "metaFor_female": "Lo que sabe {{name}}.",
       "for": "Para",
       "forEveryone": "Todos los agentes",
       "teachNew": "Enseñar algo nuevo",
@@ -14012,7 +14012,7 @@
     "deleteTitle": "¿Mover {{title}} a la papelera?",
     "deleteText": "Va a la papelera de la wiki durante 30 días, y puedes restaurarla desde allí. Mientras tanto, los enlaces a ella pasan a “página por crear”.",
     "deleted": "{{title}} se movió a la papelera.",
-    "noBacklinksHint": "Ninguna página enlaza aquí todavía. Escribe [[{{title}}]] en otra.",
+    "noBacklinksHint": "Ninguna página enlaza aquí todavía.",
     "allVersions": "Ver las {{count}} versiones",
     "historyText": "Cada vez que se guarda es una versión, con quién la hizo y quién la pidió.",
     "pickVersion": "Elige una versión para ver qué cambió.",
@@ -14028,7 +14028,7 @@
       "week_other": "{{count}} consultas esta semana",
       "last": "{{name}} la usó {{when}}",
       "lastIn": "{{name}} la usó {{when}}, respondiendo en #{{channel}}",
-      "none": "Ningún agente la usó todavía. Entra en las respuestas cuando alguien pregunta sobre el tema."
+      "none": "Ningún agente la ha usado todavía."
     },
     "editedWhen": "editó {{when}}",
     "access": {
@@ -18761,7 +18761,7 @@
       "removeAll": "Quitar para todos",
       "removeAgent": "Solo para {{name}}",
       "removeTitle": "¿Quitar {{folder}}?",
-      "removeText": "Ningún agente usa más esta carpeta en esta computadora. Para volver a permitirla, solo desde la propia computadora.",
+      "removeText": "Ningún agente de aquí puede usar ya esta carpeta. Solo el propio ordenador puede permitirla de nuevo.",
       "removeAgentTitle": "¿Quitarle {{folder}} a {{name}}?",
       "removeAgentText": "{{name}} deja de usar esta carpeta. Los demás agentes la conservan.",
       "remove": "Quitar",
@@ -24799,7 +24799,7 @@
         "slides": "Fuentes de la presentación",
         "document": "Fuentes del documento"
       },
-      "fileFontsNote": "Se aplican a todo el archivo. Un texto con fuente propia la conserva.",
+      "fileFontsNote": "Para todo el archivo. El texto con su propia fuente la mantiene.",
       "headingFont": "Fuente de los títulos",
       "bodyFont": "Fuente del texto",
       "bring": "Traer fuente del Drive",

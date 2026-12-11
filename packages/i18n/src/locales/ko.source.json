@@ -28581,7 +28581,7 @@
     "value": "What {{org}}'s team knows how to do."
   },
   "skills.page.metaFor": {
-    "value": "What {{name}} knows, and what the team can teach them."
+    "value": "What {{name}} knows."
   },
   "skills.page.for": {
     "value": "For"
@@ -33176,7 +33176,7 @@
     "value": "{{title}} moved to the trash."
   },
   "wiki.noBacklinksHint": {
-    "value": "No page links here yet. Write [[{{title}}]] in another one."
+    "value": "No page links here yet."
   },
   "wiki.allVersions": {
     "value": "See all {{count}} versions"
@@ -33215,7 +33215,7 @@
     "value": "{{name}} used it {{when}}, answering in #{{channel}}"
   },
   "wiki.uses.none": {
-    "value": "No agent has used it yet. It goes into answers when someone asks about the subject."
+    "value": "No agent has used it yet."
   },
   "wiki.editedWhen": {
     "value": "edited {{when}}"
@@ -44774,7 +44774,7 @@
     "value": "Remove {{folder}}?"
   },
   "machines.access.removeText": {
-    "value": "No agent uses this folder on this computer anymore. To allow it again, only on the computer itself."
+    "value": "No agent here can use this folder anymore. Only the computer itself can allow it again."
   },
   "machines.access.removeAgentTitle": {
     "value": "Take {{folder}} away from {{name}}?"
@@ -58915,7 +58915,7 @@
     "value": "Document fonts"
   },
   "live.type.fileFontsNote": {
-    "value": "They apply to the whole file. A text with a font of its own keeps it."
+    "value": "For the whole file. Text with its own font keeps it."
   },
   "live.type.headingFont": {
     "value": "Heading font"
