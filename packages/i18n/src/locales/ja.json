@@ -16003,6 +16003,58 @@
       "none": "サーバーは指示を送っていません。"
     }
   },
+  "connectorUse": {
+    "tools": "できること",
+    "everyone": "すべてのエージェント",
+    "use": {
+      "auto": "単独で使う",
+      "ask": "承認を求める",
+      "off": "オフ"
+    },
+    "useOf": "{{name}}の使い方",
+    "group": {
+      "approval": "あなたの承認を求める",
+      "write": "確認せずに変更する",
+      "read": "参照のみ",
+      "off": "オフ"
+    },
+    "partly": {
+      "read": "参照のみ",
+      "custom": "一部のツール"
+    },
+    "who": {
+      "allText_other": "{{count}} 体のエージェントすべてが使えます。",
+      "some": "特定のエージェント",
+      "someText": "選んだエージェントだけ。",
+      "none": "まだ使っているエージェントはいません。",
+      "pick": "エージェントを選ぶ",
+      "picked_other": "{{count}} 体を選択中",
+      "done": "完了",
+      "levelOf": "{{name}} のアクセス"
+    },
+    "adjust": "調整",
+    "opening": "{{name}}のページを開いています…",
+    "routineStarted": "{{agent}}がルーティン「{{name}}」をもう始めました。",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}}はすぐにアクセスできなくなります。もう一度接続すれば、また使えます。",
+    "losesMore": "{{names}}とほか{{count}}件はすぐにアクセスできなくなります。もう一度接続すれば、また使えます。",
+    "advanced": "詳細設定",
+    "advancedHide": "詳細設定を隠す",
+    "howIn": "サインイン方法",
+    "how": {
+      "auto": "自動",
+      "key": "APIキー",
+      "own": "独自のOAuthアプリ"
+    },
+    "byAddress": {
+      "title": "アドレスで接続",
+      "text": "サーバーがサインインを求めたら、そのページでサインインします。"
+    },
+    "asksKey": "{{host}}がAPIキーを求めています。",
+    "nameFromServer": "空欄ならサーバーから取得します。",
+    "forMe": "自分だけ",
+    "addAccountOf": "別の{{name}}アカウントを追加"
+  },
   "connectFlow": {
     "steps": "ステップ",
     "step": {
