@@ -992,6 +992,18 @@ export function ChatList({
     keyboardDragSettled();
     resumePreparation();
   }, [releaseAtEnd, hideDay, still, dragging, keyboardDragSettled, resumePreparation]);
+  // A push can detach the list during a fling without delivering its final scroll event. Release the shared
+  // animation clock and the keyboard here too. Coming back should resume preparation at the same reading position.
+  useEffect(() => {
+    if (focused) return;
+    still.settle();
+    clearTimeout(dayTimer.current);
+    dayShown.value = 0;
+    if (dragging.current) {
+      dragging.current = false;
+      keyboardDragSettled();
+    }
+  }, [focused, still, dragging, keyboardDragSettled, dayShown]);
   // Before the conversation's start: the older pages' row (a spinner while one loads, the way to ask again when one
   // didn't). At its start, once it is loaded: the pinned messages (pulling down past the first message reveals them),
   // then the right hand's greeting or a new agent's checklist.
