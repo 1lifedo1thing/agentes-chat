@@ -12848,7 +12848,6 @@
       "no_credit": "Brak środków"
     },
     "line": {
-      "invalid": "TypeSafe nie przyjął tego klucza. Utwórz nowy.",
       "no_credit": "Doładuj środki w TypeSafe. Jev wznowi pracę sam.",
       "env": "Ustawiony w ustawieniach tego serwera (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe nie przyjął tego klucza. Zmień go w ustawieniach tego serwera (`TYPESAFE_API_KEY`)."
@@ -12875,7 +12874,6 @@
       "turnOn": "Włącz Jeva",
       "otherKey": "Użyj innego klucza",
       "line": {
-        "invalid": "OpenRouter nie przyjął tego klucza. Utwórz nowy.",
         "no_credit": "Doładuj środki w OpenRouter. Jev wznowi pracę sam.",
         "envInvalid": "OpenRouter nie przyjął tego klucza. Zmień go w ustawieniach tego serwera (`TYPESAFE_API_KEY`)."
       }

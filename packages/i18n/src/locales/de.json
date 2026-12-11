@@ -11971,7 +11971,6 @@
       "no_credit": "Kein Guthaben mehr"
     },
     "line": {
-      "invalid": "TypeSafe hat diesen Schlüssel nicht akzeptiert. Erstelle einen neuen.",
       "no_credit": "Lade Guthaben bei TypeSafe auf. Jev macht dann von selbst weiter.",
       "env": "In den Einstellungen dieses Servers gesetzt (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe hat diesen Schlüssel nicht akzeptiert. Ändere ihn in den Einstellungen dieses Servers (`TYPESAFE_API_KEY`)."
@@ -11998,7 +11997,6 @@
       "turnOn": "Jev einschalten",
       "otherKey": "Anderen Schlüssel verwenden",
       "line": {
-        "invalid": "OpenRouter hat diesen Schlüssel nicht akzeptiert. Erstelle einen neuen.",
         "no_credit": "Lade Guthaben bei OpenRouter auf. Jev macht dann von selbst weiter.",
         "envInvalid": "OpenRouter hat diesen Schlüssel nicht akzeptiert. Ändere ihn in den Einstellungen dieses Servers (`TYPESAFE_API_KEY`)."
       }

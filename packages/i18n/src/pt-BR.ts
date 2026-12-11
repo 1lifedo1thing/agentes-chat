@@ -12640,7 +12640,6 @@ export const ptBR = {
       no_credit: "Sem crédito",
     },
     line: {
-      invalid: "A TypeSafe não aceitou esta chave. Crie uma nova.",
       no_credit: "Adicione crédito na TypeSafe. O Jev volta sozinho.",
       env: "Definida nas configurações deste servidor (`TYPESAFE_API_KEY`).",
       envInvalid: "A TypeSafe não aceitou esta chave. Troque nas configurações deste servidor (`TYPESAFE_API_KEY`).",
@@ -12650,9 +12649,9 @@ export const ptBR = {
     via: {
       label: "Onde você paga o Jev",
       typesafe: "TypeSafe",
-      typesafeText: "Uma conta direto na TypeSafe, com crédito pré-pago.",
+      typesafeText: "Crédito pré-pago na TypeSafe.",
       openrouter: "OpenRouter",
-      openrouterText: "Com uma chave do OpenRouter, pelo mesmo preço.",
+      openrouterText: "Mesmo preço, pelo OpenRouter.",
       connected: "Chave já conectada",
     },
     /** Jev through OpenRouter: its steps, the workspace's own key, and the key's lines once saved. */
@@ -12670,7 +12669,6 @@ export const ptBR = {
       turnOn: "Ligar o Jev",
       otherKey: "Usar outra chave",
       line: {
-        invalid: "O OpenRouter não aceitou esta chave. Crie uma nova.",
         no_credit: "Adicione crédito no OpenRouter. O Jev volta sozinho.",
         envInvalid:
           "O OpenRouter não aceitou esta chave. Troque nas configurações deste servidor (`TYPESAFE_API_KEY`).",

@@ -11477,7 +11477,6 @@
       "no_credit": "クレジット切れ"
     },
     "line": {
-      "invalid": "TypeSafeがこのキーを受け付けませんでした。新しいキーを作成してください。",
       "no_credit": "TypeSafeでクレジットを追加してください。Jevは自動で再開します。",
       "env": "このサーバーの設定（`TYPESAFE_API_KEY`）で設定されています。",
       "envInvalid": "TypeSafeがこのキーを受け付けませんでした。このサーバーの設定（`TYPESAFE_API_KEY`）で変更してください。"
@@ -11504,7 +11503,6 @@
       "turnOn": "Jevをオンにする",
       "otherKey": "別のキーを使う",
       "line": {
-        "invalid": "OpenRouterがこのキーを受け付けませんでした。新しいキーを作成してください。",
         "no_credit": "OpenRouterでクレジットを追加してください。Jevは自動で再開します。",
         "envInvalid": "OpenRouterがこのキーを受け付けませんでした。このサーバーの設定（`TYPESAFE_API_KEY`）で変更してください。"
       }

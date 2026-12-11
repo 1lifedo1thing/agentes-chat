@@ -11533,7 +11533,6 @@
       "no_credit": "Saldo habis"
     },
     "line": {
-      "invalid": "TypeSafe tidak menerima kunci ini. Buat yang baru.",
       "no_credit": "Tambahkan saldo di TypeSafe. Jev lanjut dengan sendirinya.",
       "env": "Diatur di pengaturan server ini (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe tidak menerima kunci ini. Ubah di pengaturan server ini (`TYPESAFE_API_KEY`)."
@@ -11560,7 +11559,6 @@
       "turnOn": "Nyalakan Jev",
       "otherKey": "Pakai kunci lain",
       "line": {
-        "invalid": "OpenRouter tidak menerima kunci ini. Buat yang baru.",
         "no_credit": "Tambahkan saldo di OpenRouter. Jev lanjut dengan sendirinya.",
         "envInvalid": "OpenRouter tidak menerima kunci ini. Ubah di pengaturan server ini (`TYPESAFE_API_KEY`)."
       }

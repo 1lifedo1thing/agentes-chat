@@ -12815,7 +12815,6 @@
       "no_credit": "Баланс исчерпан"
     },
     "line": {
-      "invalid": "TypeSafe не принял этот ключ. Создайте новый.",
       "no_credit": "Пополните баланс в TypeSafe. Jev продолжит сам.",
       "env": "Задан в настройках этого сервера (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe не принял этот ключ. Измените его в настройках этого сервера (`TYPESAFE_API_KEY`)."
@@ -12842,7 +12841,6 @@
       "turnOn": "Включить Jev",
       "otherKey": "Другой ключ",
       "line": {
-        "invalid": "OpenRouter не принял этот ключ. Создайте новый.",
         "no_credit": "Пополните баланс в OpenRouter. Jev продолжит сам.",
         "envInvalid": "OpenRouter не принял этот ключ. Измените его в настройках этого сервера (`TYPESAFE_API_KEY`)."
       }

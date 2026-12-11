@@ -11471,7 +11471,6 @@
       "no_credit": "크레딧 부족"
     },
     "line": {
-      "invalid": "TypeSafe가 이 키를 받지 않았어요. 새 키를 만드세요.",
       "no_credit": "TypeSafe에서 크레딧을 충전하세요. Jev가 알아서 다시 시작해요.",
       "env": "이 서버의 설정(`TYPESAFE_API_KEY`)에서 지정돼요.",
       "envInvalid": "TypeSafe가 이 키를 받지 않았어요. 이 서버의 설정(`TYPESAFE_API_KEY`)에서 바꾸세요."
@@ -11498,7 +11497,6 @@
       "turnOn": "Jev 켜기",
       "otherKey": "다른 키 사용",
       "line": {
-        "invalid": "OpenRouter가 이 키를 받지 않았어요. 새 키를 만드세요.",
         "no_credit": "OpenRouter에서 크레딧을 충전하세요. Jev가 알아서 다시 시작해요.",
         "envInvalid": "OpenRouter가 이 키를 받지 않았어요. 이 서버의 설정(`TYPESAFE_API_KEY`)에서 바꾸세요."
       }

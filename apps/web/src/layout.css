@@ -13788,7 +13788,7 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
     align-self: stretch;
   }
 }
-/* Why Jev helps: an icon, the reason in bold and its few words, a line each. */
+/* Why Jev helps: an icon, the reason in bold and its few words under it. */
 .jev-why {
   display: flex;
   flex-direction: column;
@@ -13804,6 +13804,9 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
 }
 .jev-why b {
   font-weight: 600;
+}
+.jev-why .muted {
+  display: block;
 }
 /* Under the key's field: where it is kept, or why it wasn't saved. */
 .jev-steps__below {

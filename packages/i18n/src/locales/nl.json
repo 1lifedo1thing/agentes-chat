@@ -12012,7 +12012,6 @@
       "no_credit": "Tegoed op"
     },
     "line": {
-      "invalid": "TypeSafe heeft deze sleutel niet geaccepteerd. Maak een nieuwe aan.",
       "no_credit": "Voeg tegoed toe bij TypeSafe. Jev gaat vanzelf weer verder.",
       "env": "Ingesteld in de instellingen van deze server (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe heeft deze sleutel niet geaccepteerd. Wijzig hem in de instellingen van deze server (`TYPESAFE_API_KEY`)."
@@ -12039,7 +12038,6 @@
       "turnOn": "Jev aanzetten",
       "otherKey": "Een andere sleutel gebruiken",
       "line": {
-        "invalid": "OpenRouter heeft deze sleutel niet geaccepteerd. Maak een nieuwe aan.",
         "no_credit": "Voeg tegoed toe bij OpenRouter. Jev gaat vanzelf weer verder.",
         "envInvalid": "OpenRouter heeft deze sleutel niet geaccepteerd. Wijzig hem in de instellingen van deze server (`TYPESAFE_API_KEY`)."
       }

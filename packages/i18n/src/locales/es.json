@@ -12358,7 +12358,6 @@
       "no_credit": "Sin crédito"
     },
     "line": {
-      "invalid": "TypeSafe no aceptó esta clave. Crea una nueva.",
       "no_credit": "Añade crédito en TypeSafe. Jev vuelve a funcionar solo.",
       "env": "Definida en la configuración de este servidor (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe no aceptó esta clave. Cámbiala en la configuración de este servidor (`TYPESAFE_API_KEY`)."
@@ -12385,7 +12384,6 @@
       "turnOn": "Activar Jev",
       "otherKey": "Usar otra clave",
       "line": {
-        "invalid": "OpenRouter no aceptó esta clave. Crea una nueva.",
         "no_credit": "Añade crédito en OpenRouter. Jev vuelve a funcionar solo.",
         "envInvalid": "OpenRouter no aceptó esta clave. Cámbiala en la configuración de este servidor (`TYPESAFE_API_KEY`)."
       }

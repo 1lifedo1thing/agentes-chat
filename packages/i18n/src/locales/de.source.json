@@ -29136,9 +29136,6 @@
   "jev.state.no_credit": {
     "value": "Out of credit"
   },
-  "jev.line.invalid": {
-    "value": "TypeSafe didn't accept this key. Create a new one."
-  },
   "jev.line.no_credit": {
     "value": "Add credit at TypeSafe. Jev resumes by itself."
   },
@@ -29201,9 +29198,6 @@
   },
   "jev.openRouter.otherKey": {
     "value": "Use another key"
-  },
-  "jev.openRouter.line.invalid": {
-    "value": "OpenRouter didn't accept this key. Create a new one."
   },
   "jev.openRouter.line.no_credit": {
     "value": "Add credit at OpenRouter. Jev resumes by itself."

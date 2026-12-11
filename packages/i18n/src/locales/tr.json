@@ -11902,7 +11902,6 @@
       "no_credit": "Kredi bitti"
     },
     "line": {
-      "invalid": "TypeSafe bu anahtarı kabul etmedi. Yeni bir tane oluşturun.",
       "no_credit": "TypeSafe'te kredi ekleyin. Jev kendiliğinden devam eder.",
       "env": "Bu sunucunun ayarlarında tanımlı (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe bu anahtarı kabul etmedi. Bu sunucunun ayarlarından değiştirin (`TYPESAFE_API_KEY`)."
@@ -11929,7 +11928,6 @@
       "turnOn": "Jev'i aç",
       "otherKey": "Başka anahtar kullan",
       "line": {
-        "invalid": "OpenRouter bu anahtarı kabul etmedi. Yeni bir tane oluşturun.",
         "no_credit": "OpenRouter'da kredi ekleyin. Jev kendiliğinden devam eder.",
         "envInvalid": "OpenRouter bu anahtarı kabul etmedi. Bu sunucunun ayarlarından değiştirin (`TYPESAFE_API_KEY`)."
       }

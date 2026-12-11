@@ -12839,7 +12839,6 @@ export const en = {
       no_credit: "Out of credit",
     },
     line: {
-      invalid: "TypeSafe didn't accept this key. Create a new one.",
       no_credit: "Add credit at TypeSafe. Jev resumes by itself.",
       env: "Set in this server's settings (`TYPESAFE_API_KEY`).",
       envInvalid: "TypeSafe didn't accept this key. Change it in this server's settings (`TYPESAFE_API_KEY`).",
@@ -12849,9 +12848,9 @@ export const en = {
     via: {
       label: "Where you pay for Jev",
       typesafe: "TypeSafe",
-      typesafeText: "An account at TypeSafe itself, with prepaid credit.",
+      typesafeText: "Prepaid credit at TypeSafe.",
       openrouter: "OpenRouter",
-      openrouterText: "With an OpenRouter key, at the same price.",
+      openrouterText: "Same price, through OpenRouter.",
       connected: "Key already connected",
     },
     /** Jev through OpenRouter: its steps, the workspace's own key, and the key's lines once saved. */
@@ -12869,7 +12868,6 @@ export const en = {
       turnOn: "Turn on Jev",
       otherKey: "Use another key",
       line: {
-        invalid: "OpenRouter didn't accept this key. Create a new one.",
         no_credit: "Add credit at OpenRouter. Jev resumes by itself.",
         envInvalid: "OpenRouter didn't accept this key. Change it in this server's settings (`TYPESAFE_API_KEY`).",
       },

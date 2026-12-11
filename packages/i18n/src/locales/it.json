@@ -12436,7 +12436,6 @@
       "no_credit": "Credito esaurito"
     },
     "line": {
-      "invalid": "TypeSafe non ha accettato questa chiave. Creane una nuova.",
       "no_credit": "Aggiungi credito su TypeSafe. Jev riparte da solo.",
       "env": "Impostata nelle impostazioni di questo server (`TYPESAFE_API_KEY`).",
       "envInvalid": "TypeSafe non ha accettato questa chiave. Cambiala nelle impostazioni di questo server (`TYPESAFE_API_KEY`)."
@@ -12463,7 +12462,6 @@
       "turnOn": "Attiva Jev",
       "otherKey": "Usa un'altra chiave",
       "line": {
-        "invalid": "OpenRouter non ha accettato questa chiave. Creane una nuova.",
         "no_credit": "Aggiungi credito su OpenRouter. Jev riparte da solo.",
         "envInvalid": "OpenRouter non ha accettato questa chiave. Cambiala nelle impostazioni di questo server (`TYPESAFE_API_KEY`)."
       }
