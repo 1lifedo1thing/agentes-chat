@@ -181,31 +181,36 @@ function Line({
     <>
       <span className="ac-tools__logo">{line.logo}</span>
       <span className="ac-tools__label">
-        <b className={line.state === "run" ? "ac-tools__shimmer" : undefined}>{line.label}</b>
-        {line.target && (
-          <code className="ac-tools__target" title={line.target}>
-            {line.target}
-          </code>
-        )}
-        {line.hint && (
-          <small>
-            {/* A tool's snake_case name breaks after its underscores, never inside a word. */}
-            {[...line.hint.matchAll(/[^_]+_*|_+/g)].map((part) => (
-              <Fragment key={part.index}>
-                {Boolean(part.index) && <wbr />}
-                {part[0]}
-              </Fragment>
-            ))}
-          </small>
-        )}
         {(line.meta || line.count || line.time) && (
-          // The words' last line ends with them where they fit, else they take a line of their own under the words, at
-          // its end: the words keep the line's width instead of a column beside them.
+          // First, as it floats to the end of the words' first line: the words wrap under it, on the card's width.
           <span className="ac-tools__meta">
             {line.meta && <span className="ac-tools__time">{line.meta}</span>}
             {line.count && <span className="ac-tools__time">{line.count}</span>}
             {line.time && <span className="ac-tools__time">{line.time}</span>}
           </span>
+        )}
+        <b className={line.state === "run" ? "ac-tools__shimmer" : undefined}>{line.label}</b>
+        {line.target && (
+          <>
+            {" "}
+            <code className="ac-tools__target" title={line.target}>
+              {line.target}
+            </code>
+          </>
+        )}
+        {line.hint && (
+          <>
+            {" "}
+            <small>
+              {/* A tool's snake_case name breaks after its underscores, never inside a word. */}
+              {[...line.hint.matchAll(/[^_]+_*|_+/g)].map((part) => (
+                <Fragment key={part.index}>
+                  {Boolean(part.index) && <wbr />}
+                  {part[0]}
+                </Fragment>
+              ))}
+            </small>
+          </>
         )}
       </span>
       <Mark state={line.state} color={color} />
@@ -269,15 +274,18 @@ export function ToolLink({
           <button type="button" className="ac-tools__row" onClick={onClick}>
             <span className="ac-tools__logo">{logo}</span>
             <span className="ac-tools__label">
-              <b>{label}</b>
-              {target && (
-                <code className="ac-tools__target" title={target}>
-                  {target}
-                </code>
-              )}
               <span className="ac-tools__meta">
                 <span className="ac-tools__time">{action}</span>
               </span>
+              <b>{label}</b>
+              {target && (
+                <>
+                  {" "}
+                  <code className="ac-tools__target" title={target}>
+                    {target}
+                  </code>
+                </>
+              )}
             </span>
             <Chevron className="ac-tools__linechev" />
           </button>

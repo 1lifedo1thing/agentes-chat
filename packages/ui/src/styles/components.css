@@ -10352,22 +10352,23 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
   min-height: 20px;
   line-height: 0;
 }
-/* What a call came to and its time, together at the end of the words' last line, or on a line of their own under the
-   words, at its end, when they don't fit there: every time ends on the edge before the mark. */
-.ac-tools__meta {
-  display: inline-flex;
-  flex: none;
-  gap: 10px;
-  margin-left: auto;
-}
+/* A line's words wrap as text around what the call came to and its time, which end the first line as on the phone
+   (every time on the edge before the mark): under them the words take the whole width, never a column beside them. */
 .ac-tools__label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 7px;
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  /* Its own spaces, between the words and what they name: a space never starts a line, as a margin would. */
+  word-spacing: var(--space-1);
+}
+.ac-tools__label > * {
+  word-spacing: normal;
+}
+.ac-tools__meta {
+  float: right;
+  display: flex;
+  gap: var(--space-2);
+  margin-left: var(--space-2);
 }
 .ac-tools__label b {
   font-weight: 500;
@@ -10375,8 +10376,9 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
 /* What a computer's CLI worked on (a file, a pattern, a command): mono, one line, cut at its end; the whole of it on
    hover. */
 .ac-tools__target {
-  min-width: 0;
+  display: inline-block;
   max-width: 100%;
+  vertical-align: top;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10387,10 +10389,12 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
 /* The grey words after it (a tool's name, the start of another agent's answer) never grow the line: two lines at
    most, as on the phone; the whole answer reads where the line opens. */
 .ac-tools__label small {
-  display: -webkit-box;
+  display: -webkit-inline-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+  max-width: 100%;
+  vertical-align: top;
   overflow: hidden;
   font-size: 12px;
   color: var(--faint);
@@ -10401,7 +10405,8 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
 .ac-tools__why {
   margin: -4px 0 0;
   padding: 0 8px 8px 38px;
-  font-size: 12px;
+  font-size: var(--text-xs);
+  line-height: 16px;
   color: var(--danger);
 }
 .ac-tools__detail {
@@ -10437,6 +10442,7 @@ html:not([data-pointer]) button.ac-tools__row:focus-visible {
 .ac-tools__note {
   margin: 2px 8px 4px 38px;
   font-size: 12.5px;
+  line-height: 18px;
   color: var(--muted);
   /* A server's or a Vault key's name is one long word ("Left out: …"). */
   overflow-wrap: anywhere;
