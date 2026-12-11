@@ -145,9 +145,9 @@ export function HandleLine({ children }: { children: ReactNode }) {
         {children}
       </span>
       {cut && (
-        <button type="button" className="ac-link agp-handle__more" onClick={() => setWhole(true)}>
+        <Button variant="link" className="agp-handle__more" onClick={() => setWhole(true)}>
           {t("channel.long.more")}
-        </button>
+        </Button>
       )}
     </>
   );

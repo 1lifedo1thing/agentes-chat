@@ -91,7 +91,7 @@ export function AgentPublicCard({
                 {agent.role && ` · ${agent.role}`}
               </HandleLine>
               {facts && (
-                <span className="agp-private ac-iconline">
+                <span className="agp-handle agp-private ac-iconline">
                   <Icon name="lock" size={14} />
                   {t("agentPage.facts.private")}
                 </span>
