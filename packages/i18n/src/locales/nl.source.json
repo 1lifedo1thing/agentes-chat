@@ -49561,15 +49561,6 @@
   "peopleUsage.chips.idle": {
     "value": "No use"
   },
-  "peopleUsage.summary.near": {
-    "value": "{{n}} near the limit"
-  },
-  "peopleUsage.summary.at": {
-    "value": "{{n}} at the limit"
-  },
-  "peopleUsage.summary.idle": {
-    "value": "{{n}} with no use in the period"
-  },
   "peopleUsage.export": {
     "value": "Export CSV"
   },

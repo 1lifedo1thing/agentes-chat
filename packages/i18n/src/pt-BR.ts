@@ -21027,7 +21027,6 @@ export const ptBR = {
     agent: "Agente",
     agentAll: "Agente: todos",
     chips: { near: "Perto do limite", at: "No limite", idle: "Sem uso" },
-    summary: { near: "{{n}} perto do limite", at: "{{n}} no limite", idle: "{{n}} sem uso no período" },
     export: "Exportar CSV",
     limitsHint: "Defina um limite por pessoa em Limites",
     empty: "Quando alguém conversar com um agente, o uso deste mês aparece aqui.",

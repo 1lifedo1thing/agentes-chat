@@ -20793,11 +20793,6 @@
       "at": "Al limite",
       "idle": "Nessun utilizzo"
     },
-    "summary": {
-      "near": "{{n}} vicino al limite",
-      "at": "{{n}} al limite",
-      "idle": "{{n}} senza utilizzo nel periodo"
-    },
     "export": "Esporta CSV",
     "limitsHint": "Imposta un limite per persona in Limiti",
     "empty": "Quando qualcuno parla con un agente, l'uso di questo mese compare qui.",

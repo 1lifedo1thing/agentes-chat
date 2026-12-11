@@ -21435,7 +21435,6 @@ export const en = {
     agent: "Agent",
     agentAll: "Agent: all",
     chips: { near: "Near the limit", at: "At the limit", idle: "No use" },
-    summary: { near: "{{n}} near the limit", at: "{{n}} at the limit", idle: "{{n}} with no use in the period" },
     export: "Export CSV",
     limitsHint: "Set a limit per person in Limits",
     empty: "When someone talks to an agent, this month's usage shows up here.",

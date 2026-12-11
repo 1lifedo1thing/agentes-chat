@@ -21423,11 +21423,6 @@
       "at": "Na limicie",
       "idle": "Bez użycia"
     },
-    "summary": {
-      "near": "Blisko limitu: {{n}}",
-      "at": "Na limicie: {{n}}",
-      "idle": "Bez użycia w okresie: {{n}}"
-    },
     "export": "Eksportuj CSV",
     "limitsHint": "Ustaw limit dla osoby w Limitach",
     "empty": "Gdy ktoś porozmawia z agentem, tutaj pojawi się użycie z tego miesiąca.",

@@ -20210,11 +20210,6 @@
       "at": "Aan de limiet",
       "idle": "Geen gebruik"
     },
-    "summary": {
-      "near": "{{n}} bijna aan de limiet",
-      "at": "{{n}} aan de limiet",
-      "idle": "{{n}} zonder gebruik in de periode"
-    },
     "export": "CSV exporteren",
     "limitsHint": "Stel een limiet per persoon in bij Limieten",
     "empty": "Zodra iemand met een agent praat, verschijnt het gebruik van deze maand hier.",

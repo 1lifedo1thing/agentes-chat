@@ -20772,11 +20772,6 @@
       "at": "À la limite",
       "idle": "Aucune utilisation"
     },
-    "summary": {
-      "near": "{{n}} près de la limite",
-      "at": "{{n}} à la limite",
-      "idle": "{{n}} sans utilisation sur la période"
-    },
     "export": "Exporter en CSV",
     "limitsHint": "Définissez une limite par personne dans Limites",
     "empty": "Dès qu'une personne parle à un agent, l'utilisation du mois apparaît ici.",

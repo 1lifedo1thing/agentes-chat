@@ -20145,11 +20145,6 @@
       "at": "Am Limit",
       "idle": "Keine Nutzung"
     },
-    "summary": {
-      "near": "{{n}} nah am Limit",
-      "at": "{{n}} am Limit",
-      "idle": "{{n}} ohne Nutzung im Zeitraum"
-    },
     "export": "CSV exportieren",
     "limitsHint": "Lege unter Limits ein Limit pro Person fest",
     "empty": "Sobald jemand mit einem Agenten spricht, erscheint hier die Nutzung dieses Monats.",

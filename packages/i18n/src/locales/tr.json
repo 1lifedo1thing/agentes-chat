@@ -20065,11 +20065,6 @@
       "at": "Limitte",
       "idle": "Kullanım yok"
     },
-    "summary": {
-      "near": "Limite yakın: {{n}}",
-      "at": "Limitte: {{n}}",
-      "idle": "Dönemde kullanım yok: {{n}}"
-    },
     "export": "CSV dışa aktar",
     "limitsHint": "Limitler bölümünde kişi başına limit belirle",
     "empty": "Biri bir ajanla konuştuğunda bu ayın kullanımı burada görünür.",

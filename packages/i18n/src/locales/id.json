@@ -19515,11 +19515,6 @@
       "at": "Di batas",
       "idle": "Tanpa pemakaian"
     },
-    "summary": {
-      "near": "{{n}} hampir batas",
-      "at": "{{n}} di batas",
-      "idle": "{{n}} tanpa pemakaian di periode ini"
-    },
     "export": "Ekspor CSV",
     "limitsHint": "Atur batas per orang di Batas",
     "empty": "Saat ada yang berbicara dengan agen, penggunaan bulan ini muncul di sini.",

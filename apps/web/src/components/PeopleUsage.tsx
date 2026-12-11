@@ -369,13 +369,6 @@ function PeopleView({ switcher, person, onLimits }: { switcher: ReactNode; perso
         ))}
       </Toolbar>
       <Refreshing busy={usage.isPlaceholderData} label={t("common.loading")}>
-        <p className="pu-summary">
-          <span data-tone="near">{t("peopleUsage.summary.near", { n: counts.near })}</span>
-          {" · "}
-          <span data-tone="at">{t("peopleUsage.summary.at", { n: counts.at })}</span>
-          {" · "}
-          <span>{t("peopleUsage.summary.idle", { n: counts.idle })}</span>
-        </p>
         {!data.limitsOn && (
           <p className="pu-hint">
             <Icon name="info" size={16} />

@@ -40,19 +40,6 @@
   flex: none;
 }
 
-.pu-summary {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--muted);
-}
-.pu-summary [data-tone="near"] {
-  color: var(--warn);
-  font-weight: 600;
-}
-.pu-summary [data-tone="at"] {
-  color: var(--danger);
-  font-weight: 600;
-}
 .pu-hint {
   display: flex;
   align-items: center;
