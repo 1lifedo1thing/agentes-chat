@@ -100,7 +100,7 @@ export function EventChip({
   );
   const range = (
     <span className="cal-chip__time tabular">
-      {variant === "block" && item.kind === "event" ? (
+      {(variant === "block" || variant === "line") && item.kind === "event" ? (
         <>
           {at(item.start)}
           <span className="cal-chip__end">{`–${at(item.end)}`}</span>
