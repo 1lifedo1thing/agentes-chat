@@ -152,7 +152,7 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     orgName: LONG_ORG,
     inviterName: "",
     url: `${APP}/invite/T7xQ2mVb9KpL`,
-    role: "admin",
+    role: "owner",
   },
   invite_request: {
     kind: "invite_request",

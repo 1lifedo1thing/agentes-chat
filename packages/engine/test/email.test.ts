@@ -62,7 +62,10 @@ const SENTINEL = "Zq9 evil.com";
 const withoutUrls = (s: string) => s.replace(/https?:\/\/\S+/g, "");
 /** The headline as it reads: its last words keep together in a span of their own. */
 const headline = (html: string) =>
-  (html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "?").replace(/<[^>]+>/g, "").replaceAll("&#39;", "'");
+  (html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "?")
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&#39;", "'")
+    .replaceAll("\u00a0", " ");
 const buttons = (t: EmailTemplate) =>
   [...renderEmail(t, art).html.matchAll(/<a class="btn" href="([^"]*)"[^>]*>.*?<span[^>]*>([^<]*)<\/span>/g)].map(
     (m) => ({ url: (m[1] ?? "").replaceAll("&amp;", "&"), label: (m[2] ?? "").replaceAll("&#39;", "'") }),
@@ -208,10 +211,17 @@ describe("the look", () => {
     expect(html).toContain('<span style="mso-text-raise:93%;color:#fbfbfa">Approve</span>');
     expect(html).toContain('<span style="mso-text-raise:93%">Deny</span>');
     expect(html).not.toMatch(/<a [^>]*mso-line-height-rule:exactly/);
-    // Deny 16 px after the button, as the app spaces its actions. Four spaces where the width is ignored.
+    // Deny 16 px after the button, as the app spaces its actions, a quiet link in the text's ink, never an alarm's red.
+    // Four spaces where the width is ignored.
     expect(html).toContain(
-      '<span style="display:inline-block;width:16px;font-size:15px;line-height:20px">&nbsp;&nbsp;&nbsp;&nbsp;</span><a class="ln-d"',
+      '<span class="also-sp" style="display:inline-block;width:16px;font-size:15px;line-height:20px">&nbsp;&nbsp;&nbsp;&nbsp;</span><a class="ln also"',
     );
+    expect(html).not.toContain("#b42a20");
+    // A phone: the button across the card, the second action centred under it, as tall.
+    expect(html).toContain(
+      "@media (max-width:620px){.px{padding-left:16px!important;padding-right:16px!important}.card{padding:24px 20px!important}.h1{font-size:22px!important;line-height:28px!important}.sky{width:100%!important;height:auto!important}.btnt{width:100%!important}.btn{display:block!important;text-align:center!important}.also-sp{display:none!important}.also{display:block!important;text-align:center!important}}",
+    );
+    expect(html).toContain('<table class="btnt" role="presentation"');
   });
 
   test("the app's primary button is still the one the emails copy", () => {
@@ -275,7 +285,7 @@ describe("the look", () => {
     expect(line).toEndWith(" · 4\u00a0h\u00a0ago");
   });
 
-  test("a long typed word wraps where it lands instead of widening the card, and never breaks a label", () => {
+  test("a long typed word wraps where it lands instead of widening the card, and a short label keeps its line", () => {
     const word = "W".repeat(30);
     const holders = new Set<string>();
     for (const sample of Object.values(EMAIL_SAMPLES)) {
@@ -284,15 +294,30 @@ describe("the look", () => {
         const before = html.slice(0, index);
         const start = Math.max(before.lastIndexOf("<p "), before.lastIndexOf("<td "));
         const tag = html.slice(start, html.indexOf(">", start) + 1);
-        expect(tag).toContain("word-break:break-word");
+        expect(tag).toContain("overflow-wrap:anywhere;word-break:break-word");
         holders.add(tag.slice(0, tag.indexOf(" style=")));
       }
-      // With it, the table could squeeze a fact's label mid-word to make room for a long value.
-      expect(html).not.toMatch(/<td class="mu[^>]*word-break/);
+      // A label of a few words never wraps, so a long value can't squeeze it mid-word; a longer one (a report's
+      // measure, a workspace beside its count) wraps beside a value of a word or two.
+      for (const [, style = "", label = ""] of html.matchAll(
+        /<td class="mu(?: wh)?" valign="top" style="([^"]*)">([^<]*)/g,
+      ))
+        expect({ label, kept: style.includes("white-space:nowrap") }).toEqual({ label, kept: label.length <= 18 });
     }
-    // Paragraphs, facts (first row and the rest), people's names and details, a note (a denial's reason), the
-    // footer, and steps (a first agent's first day, ADR 0264).
-    expect(holders.size).toBe(8);
+    // Paragraphs, facts' values and a workspace's name as a label (first row and the rest), people's names and
+    // details, a note (a denial's reason), the footer, and steps (a first agent's first day, ADR 0264).
+    expect([...holders].sort()).toEqual([
+      '<p class="fa"',
+      '<p class="ink"',
+      '<p class="mu"',
+      '<p class="tx"',
+      '<td class="ink wh" valign="top" align="right"',
+      '<td class="ink" valign="top" align="right"',
+      '<td class="mu wh" valign="top"',
+      '<td class="mu" valign="top"',
+      '<td class="tx"',
+      '<td valign="top" class="tx"',
+    ]);
   });
 
   test("an expired invitation link's request names nobody and still reads", () => {
@@ -323,8 +348,10 @@ describe("the look", () => {
     expect(defaultEmailFrom("https://chat.acme.com:8443/")).toBe("agentes.chat <ping@chat.acme.com>");
   });
 
-  test("the footer says who sent it: agentes.chat, or a self-hosted server by its host", () => {
-    expect(renderEmail(verify, emailArtAt("https://agentes.chat")).text).toContain("\nSent by agentes.chat.\n");
+  test("the footer is one sentence on agentes.chat, whose logo says who sent it; a self-hosted server names itself", () => {
+    const cloud = renderEmail(verify, emailArtAt("https://agentes.chat"));
+    expect(cloud.text).toEndWith("\n\nYou got this email because this address was used to sign up for agentes.chat.\n");
+    expect(cloud.html.match(/<p class="fa"/g)).toHaveLength(1);
     expect(renderEmail(verify, emailArtAt("https://chat.acme.com/")).text).toContain(
       "\nSent by the agentes.chat server at chat.acme.com.\n",
     );
@@ -365,7 +392,7 @@ describe("the look", () => {
       'você, <span style="display:inline-block">ignore este e-mail.</span></p>',
     );
     expect(renderEmail(EMAIL_SAMPLES["join_request.pt-BR"] as EmailTemplate, art).html).toContain(
-      'Todos os pedidos <span style="display:inline-block">em espera estão em Membros.</span></p>',
+      'Aprove só quem <span style="display:inline-block">você espera.</span></p>',
     );
     expect(renderEmail({ ...code, locale: "pt-BR" }, art).text).toContain(
       "\n\nVale por 10 minutos. Se não foi você, ignore este e-mail.\n\n",
@@ -382,17 +409,28 @@ describe("the look", () => {
     expect(html("join_code.en")).toContain(
       `to ask to join ${nobr}<b class="ink" style="font-weight:600;color:#151514">Souza Bakery</b>.</span></p>`,
     );
-    expect(html("computer_ready-ai.pt-BR")).toContain(`dos seus agentes ${nobr}está pronto</span></h1>`);
+    expect(html("verify_email.en")).toContain(`Confirm ${nobr}your email</span></h1>`);
+    // A pair longer than half a phone's line is left free: held, it would push the word before it onto a line alone.
+    expect(html("computer_ready-ai.pt-BR")).toContain("dos seus agentes está pronto</h1>");
     // Headlines and paragraphs of every kind, the fallback's words before its address (which breaks anywhere); the
     // plain text is as written.
+    const room: Record<string, number> = { "h1 ink": 10, tx: 15, mu: 15, fa: 22 };
+    const words = (inner: string) =>
+      inner
+        .replace(/<[^>]+>/g, "")
+        .replaceAll("&#39;", "'")
+        .replaceAll("\u00a0", " ")
+        .split(" ");
     for (const id of Object.keys(EMAIL_SAMPLES)) {
-      const texts = [...html(id).matchAll(/<(h1|p) class="(?:h1 ink|tx|mu|fa)"[^>]*>(.*?)<\/\1>/g)]
-        .map(([, , inner = ""]) => inner.split("<br>")[0] ?? "")
-        .filter((inner) => inner.replace(/<[^>]+>/g, "").split(" ").length > 2);
+      const texts = [...html(id).matchAll(/<(h1|p) class="(h1 ink|tx|mu|fa)"[^>]*>(.*?)<\/\1>/g)]
+        .map(([, , cls = "", inner = ""]) => ({ cls, inner: inner.split("<br>")[0] ?? "" }))
+        .filter(({ inner }) => words(inner).length > 2);
       expect(texts.length).toBeGreaterThan(2);
-      const loose = texts.filter((inner) => {
+      const loose = texts.filter(({ cls, inner }) => {
         const tail = new RegExp(`${nobr}((?:(?!</?span)[^])*)</span>$`).exec(inner)?.[1];
-        return !tail || tail.replace(/<[^>]+>/g, "").split(" ").length < 2;
+        const pair = words(inner).slice(-2).join(" ");
+        const held = tail !== undefined && words(tail).length >= 2;
+        return !held && pair.length <= (room[cls] ?? 0) && !pair.includes("://");
       });
       expect({ id, loose }).toEqual({ id, loose: [] });
     }
@@ -412,13 +450,13 @@ describe("the look", () => {
       // 2 px under a line of text; 4 under the button, which ends on its own edge (no shadow), in both designs.
       expect({ id, last }).toEqual({
         id,
-        last: expect.stringMatching(/^<p class="mu" style="margin:0 0 2px;|^<table [^>]*"margin:8px 0 4px">/),
+        last: expect.stringMatching(/^<p class="(?:mu|tx)" style="margin:0 0 2px;|^<table [^>]*"margin:8px 0 4px">/),
       });
     }
     expect(renderEmail(verify, art).html).not.toContain("end-btn");
     // Between blocks the room stays as it was.
     expect(renderEmail(EMAIL_SAMPLES["join_request.en"] as EmailTemplate, art).html).toContain(
-      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px">',
+      '<table class="btnt" role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px">',
     );
   });
 });
@@ -981,10 +1019,10 @@ describe("a first agent from the person's own AI (ADR 0264)", () => {
 
   test("a team's invitation says joining starts with their own agent; a personal one doesn't", () => {
     expect(renderEmail(sample("invitation.en"), art).text).toContain(
-      "When you join, you create your own agent: your AI finds the task that takes most of your time and proposes an agent for it.",
+      "When you join, your AI finds the task that takes most of your time and proposes an agent for it.",
     );
     expect(renderEmail(sample("invitation.pt-BR"), art).text).toContain(
-      "Ao entrar, você cria o seu agente: a sua IA acha a tarefa que mais toma o seu tempo e propõe um agente para ela.",
+      "Ao entrar, a sua IA acha a tarefa que mais toma o seu tempo e propõe um agente para ela.",
     );
     const personal = renderEmail({ ...sample("invitation.en"), personal: true } as EmailTemplate, art).text;
     expect(personal).not.toContain("When you join");
@@ -1000,7 +1038,8 @@ describe("a first agent from the person's own AI (ADR 0264)", () => {
     expect(later.subject).toBe("As 2 primeiras entregas ainda não começaram");
     expect(later.text).toContain("O que o Caio entrega no primeiro dia na Padaria Souza:");
     expect(later.text).toContain("A lista de quem está atrasado");
-    expect(later.text).toContain("Contratando hoje, o Caio começa hoje.");
+    // The button says what is left to do: no line before it says it again.
+    expect(later.text).not.toContain("Contratando hoje");
     // A name read as feminine agrees, a role that reads as a name keeps its capital, an AI nobody knows is "your AI".
     const ada = renderEmail(
       {

@@ -96,7 +96,6 @@ describe("every email in every language (ADR 0122)", () => {
         later.subject(0),
         later.body("Ada", true, 2, "Acme"),
         later.body("Caio", false, 0, "Acme"),
-        later.start("Ada", true),
         later.personal.body("Ada", true, 2, "Acme"),
         later.personal.body("Ada", true, 0, "Acme"),
       ];
