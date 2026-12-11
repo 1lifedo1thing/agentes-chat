@@ -1,4 +1,4 @@
-import { ADA_ID, ADMIN_ROLE_ID, ATLAS_ID, ENG_ID, GENERAL_ID } from "../../web/test/fake-api";
+import { ADA_ID, ADMIN_ROLE_ID, ATLAS_ID, ENG_ID, GENERAL_ID, ORG_ID } from "../../web/test/fake-api";
 import {
   AUDIT_ID,
   BOARD_ID,
@@ -328,6 +328,8 @@ const WORK: Shot[] = [
   W("Settings", "Connectors", "Category", main("connectors/category.tsx"), "/connectors/category?c=dev"),
   W("Settings", "Connection", "GitHub", main("connectors/[id].tsx"), "/connectors/conn-gh"),
   W("Settings", "Connection tools", "GitHub", main("connectors/tools.tsx"), "/connectors/tools?id=conn-gh"),
+  W("Settings", "Who uses it", "GitHub", main("connectors/who.tsx"), "/connectors/who?id=conn-gh"),
+  W("Settings", "Pick agents", "GitHub", main("connectors/who-pick.tsx"), "/connectors/who-pick?id=conn-gh"),
   W(
     "Settings",
     "Connection instructions",
@@ -338,6 +340,8 @@ const WORK: Shot[] = [
   W("Settings", "Rename connection", "GitHub", main("connectors/rename.tsx"), "/connectors/rename?id=conn-gh"),
   W("Settings", "Service", "Connected", main("connectors/service/[id].tsx"), "/connectors/service/github"),
   W("Settings", "Service", "Not connected", main("connectors/service/[id].tsx"), "/connectors/service/linear"),
+  W("Settings", "Connect a service", "Sentry's key", main("connectors/connect.tsx"), "/connectors/connect?def=sentry"),
+  W("Settings", "Connect by address", "Blank", main("connectors/address.tsx"), "/connectors/address"),
   W("Settings", "Plugin", "Telegram", main("connectors/plugin/[id].tsx"), "/connectors/plugin/telegram"),
   W(
     "Settings",
@@ -504,7 +508,10 @@ const WORK: Shot[] = [
   W("Shell", "Workspaces", "Sheet", "(app)/workspaces-sheet.tsx", "/workspaces-sheet", "sheet"),
   W("Shell", "Add workspace", "Sheet", "(app)/me/add-workspace.tsx", "/me/add-workspace", "sheet"),
   W("Shell", "Notifications ask", "Sheet", "(app)/push-ask.tsx", "/push-ask", "sheet"),
-  W("Shell", "Plan turned on", "Sheet", "(app)/paid-moment.tsx", "/paid-moment", "sheet"),
+  // The welcome's sheets opened on their own, with no welcome under way: the AI's and the photo's plan lines stay out.
+  W("Shell", "Welcome", "Connect an AI", "(app)/arrival-ai.tsx", "/arrival-ai", "sheet"),
+  W("Shell", "Welcome", "Photo with the team", "(app)/arrival-photo.tsx", "/arrival-photo", "sheet"),
+  W("Shell", "Welcome", "Tour", "(app)/arrival-tour.tsx", "/arrival-tour", "sheet"),
   W("Chat", "New channel", "Blank", "(app)/new-channel.tsx", "/new-channel", "sheet"),
   W("Chat", "Share to", "Nothing shared", "(app)/share-to.tsx", "/share-to", "sheet"),
   W("Chat", "Chart", "Opened on its own", "(app)/chart.tsx", "/chart", "sheet"),
@@ -761,17 +768,26 @@ const SU = inWorld("setting-up");
 
 /**
  * Signed in with no workspace yet: the first run's first page, which the app opens by itself, and its name's step; then
- * a workspace still being set up, where the first run resumes at what it does, and its team's step.
+ * a workspace still being set up, where the first run resumes at its first agent's work, the agent's step with no agent
+ * made yet (its name and work to type, as "Other"), and an app's key on the first run's own screen.
  */
 const FIRST_RUN: Shot[] = [
   N("Onboarding", "First run", "No workspace yet", "onboarding/index.tsx", "/onboarding"),
   N("Onboarding", "First run", "Workspace name", "onboarding/[step].tsx", "/onboarding/name"),
-  SU("Onboarding", "First run", "What it does", "onboarding/[step].tsx", "/onboarding/business"),
-  SU("Onboarding", "First run", "Its team", "onboarding/[step].tsx", "/onboarding/team"),
+  SU("Onboarding", "First run", "First agent's work", "onboarding/[step].tsx", "/onboarding/area"),
+  SU("Onboarding", "First run", "Agent to make", "onboarding/[step].tsx", "/onboarding/agent"),
+  SU(
+    "Onboarding",
+    "First run",
+    "Sentry's key",
+    "onboarding/connect.tsx",
+    `/onboarding/connect?org=${ORG_ID}&def=sentry`,
+  ),
 ];
 
 /** Signed out: the ways in that open with no step before them. */
 const SIGNED_OUT: Shot[] = [
+  O("Onboarding", "Sign in", "Email", "(auth)/(pages)/sign-in/email.tsx", "/sign-in/email"),
   O("Onboarding", "Sign up", "Blank", "(auth)/(pages)/sign-up.tsx", "/sign-up"),
   O("Onboarding", "Server address", "Blank", "(auth)/(pages)/server.tsx", "/server"),
   O("Onboarding", "Language", "Signed out", "(auth)/(pages)/language.tsx", "/language"),
@@ -1208,4 +1224,6 @@ export const NOT_PICTURED: Record<string, string> = {
     "adjusts a team the right hand proposed in its card, which the pictures cannot tap",
   "(app)/(main,sheet)/new-agent/import-preview.tsx":
     "what a read of a file, a link or a reply found, which the pictures cannot pick or paste",
+  "(app)/arrival-permissions.tsx":
+    "the system's questions a welcome under way still has to ask: opened on its own, it has none and draws nothing",
 };
