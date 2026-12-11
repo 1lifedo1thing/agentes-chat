@@ -221,7 +221,7 @@ describe("the menu's banners say only what matters there", () => {
     await withMenu(
       (el) =>
         expect(banners(el)).toEqual([
-          { title: "Update the app to use this server", line: "agentes.chat", actions: ["Check for updates"] },
+          { title: "agentes.chat", line: "Needs a newer version of this app.", actions: ["Check for updates"] },
         ]),
       tooNew,
       (el) => banners(el).length > 0,
@@ -232,7 +232,7 @@ describe("the menu's banners say only what matters there", () => {
     await withMenu(
       (el) =>
         expect(banners(el)).toEqual([
-          { title: "This server needs an update", line: "agentes.chat", actions: ["Use another server"] },
+          { title: "agentes.chat", line: "Needs an update to work with this app.", actions: ["Use another server"] },
         ]),
       tooOld,
       (el) => banners(el).length > 0,

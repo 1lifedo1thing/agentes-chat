@@ -440,11 +440,11 @@
   "tray.incompatibleTitle": {
     "value": "Install the app again"
   },
-  "tray.appTooOldTitle": {
-    "value": "Update the app to use this server"
+  "tray.appTooOldLine": {
+    "value": "Needs a newer version of this app."
   },
-  "tray.serverTooOldTitle": {
-    "value": "This server needs an update"
+  "tray.serverTooOldLine": {
+    "value": "Needs an update to work with this app."
   },
   "tray.incompatibleBody": {
     "value": "One part of the app doesn't match the other. Download the latest version at agentes.chat."

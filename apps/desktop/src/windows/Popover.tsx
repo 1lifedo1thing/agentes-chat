@@ -722,9 +722,9 @@ export function Popover() {
               <Banner
                 icon="alert"
                 tone="warn"
-                // A short title and the server on its own line: the whole sentence squeezed beside the button wrapped
-                // word by word.
-                title={t(tooOld === "app-too-old" ? "desktop.tray.appTooOldTitle" : "desktop.tray.serverTooOldTitle")}
+                // The server's name, then why, the button under both: the whole sentence squeezed beside the button
+                // wrapped word by word.
+                title={serverName(current)}
                 actions={
                   tooOld === "app-too-old" ? (
                     <Button size="sm" variant={variant("tooOld")} onClick={() => openPrefs("updates")}>
@@ -742,7 +742,7 @@ export function Popover() {
                   )
                 }
               >
-                {serverName(current)}
+                {t(tooOld === "app-too-old" ? "desktop.tray.appTooOldLine" : "desktop.tray.serverTooOldLine")}
               </Banner>
             )}
             {incompatible && (
