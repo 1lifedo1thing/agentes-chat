@@ -1,5 +1,5 @@
 import { type SignInProvider, useAuthConfig } from "@agenteschat/client";
-import { signInRefusalText } from "@agenteschat/client/lib/errors";
+import { cancelledReturn, signInRefusalText } from "@agenteschat/client/lib/errors";
 import { Button } from "@agenteschat/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -95,7 +95,7 @@ export function DesktopSignInPage({
               name ? t("auth.desktop.expiredLead", { provider: name }) : t("auth.desktop.refusedLead"),
             ]
           : why
-            ? error === "access_denied"
+            ? cancelledReturn(error)
               ? [why, t("auth.desktop.refusedLead")]
               : [t("auth.desktop.refused"), `${why} ${t("auth.desktop.refusedLead")}`]
             : [t("auth.desktop.opening", { provider: name }), ""];
