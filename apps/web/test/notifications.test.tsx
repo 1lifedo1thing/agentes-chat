@@ -1705,7 +1705,8 @@ describe("one inbox (ADR 0218)", () => {
     const card = openRead();
     // The other one opened in its place: it ended at another time.
     expect(endedWhen()).not.toBe(laterEnded);
-    // Decided: who approved it, and nothing left to decide.
+    // Decided: it asked (no longer asks), who approved it, and nothing left to decide.
+    expect(card.querySelector(".ib-read__who")?.textContent).toStartWith("Atlas pediu uma aprovação");
     expect(outcome()).toBe("Aprovado por João");
     expect(card.querySelector("[data-approve]")).toBeNull();
     expect(within(card).queryByRole("button", { name: "Recusar" })).toBeNull();
