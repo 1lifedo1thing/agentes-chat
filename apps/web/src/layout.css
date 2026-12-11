@@ -4253,6 +4253,19 @@ html:not([data-pointer]) .link-preview:focus-visible {
   white-space: normal;
   overflow-wrap: break-word;
 }
+/* On a phone a long name and role wrap under the face, which leads their first line: beside them it owned a column of
+   three lines. */
+@media (max-width: 760px) {
+  .level-matrix__agent {
+    display: block;
+  }
+  .level-matrix__agent > :first-child {
+    display: inline-flex;
+    margin-inline-end: var(--space-2);
+    vertical-align: middle;
+    translate: none;
+  }
+}
 .level-matrix__head .connector-icon {
   width: 24px;
   height: 24px;
