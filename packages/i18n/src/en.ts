@@ -13349,11 +13349,7 @@ export const en = {
       tipEmoji: "emoji",
       tipAgent: "agent",
       tipCommand: "command",
-      attachText: "From your computer, or drag it here",
-      emojiText: "Or type : and the name",
       mention: "Call an agent",
-      mentionText: "Or type @ and the name",
-      commandsText: "Or type / at the start",
     },
     format: {
       toolbar: "Formatting",

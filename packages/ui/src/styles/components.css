@@ -8323,6 +8323,8 @@ html:not([data-pointer]) .ac-react:focus-visible {
   /* One line of text, and the send circle: the row's buttons centre on it. */
   --composer-row: var(--composer-btn);
   --composer-r: calc(var(--composer-btn) / 2 + var(--space-2));
+  /* Where words start in the card: the "+"'s glyph, `--space-2` in and centred in its circle. */
+  --composer-words: calc(var(--space-2) + (var(--composer-btn) - var(--composer-icon)) / 2);
   /* Its files' tiles, `--space-2` in from the corner, and their icons 6 in from theirs. */
   --composer-file-r: calc(var(--composer-r) - var(--space-2));
   --composer-file-icon-r: calc(var(--composer-file-r) - 6px);
@@ -8646,9 +8648,10 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   max-width: calc(100vw - 32px);
 }
 
-/* Composer: header (reply), files, formatting toolbar, drop target */
+/* Composer: header (reply), files, formatting toolbar, drop target. The header's and the notice's words start where the
+   "+"'s glyph does and the text does once it takes the card's width (`data-wide`): one left edge down the card. */
 .ac-composer__header {
-  padding: 10px 12px 0;
+  padding: 10px var(--composer-words) 0;
 }
 .ac-composer__attachments {
   display: flex;
@@ -8662,7 +8665,7 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
-  padding: var(--space-3) var(--space-3) 0;
+  padding: var(--space-3) var(--composer-words) 0;
   font-size: var(--text-sm);
   color: var(--danger);
 }
@@ -9459,8 +9462,11 @@ html:not([data-pointer]) .ac-formatbar__btn:focus-visible {
   align-items: center;
   gap: 8px;
   height: 52px;
-  width: 200px;
+  /* As wide as its name, from 200 up to the card's width: a name is cut only where the card runs out. */
+  width: max-content;
+  min-width: min(200px, 100%);
   max-width: 100%;
+  box-sizing: border-box;
   padding: 0 4px 0 6px;
   /* In a composer, concentric with the card's corner; elsewhere (a task's files) the kit's. */
   border-radius: var(--composer-file-r, var(--radius-md));
@@ -9507,6 +9513,7 @@ html:not([data-pointer]) .ac-formatbar__btn:focus-visible {
 }
 .ac-composer__file--image {
   width: 52px;
+  min-width: 0;
   padding: 0;
   overflow: hidden;
   background: var(--sunken);
