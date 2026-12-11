@@ -792,7 +792,7 @@ html:not([data-pointer]) .routine-row__title:focus-visible {
 @media (max-width: 480px) {
   .routine-row {
     grid-template-columns: auto minmax(0, 1fr) auto auto;
-    row-gap: 2px;
+    row-gap: var(--space-1);
   }
   .routine-row__main {
     display: contents;
@@ -801,7 +801,13 @@ html:not([data-pointer]) .routine-row__title:focus-visible {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
-    translate: 0 calc(0.5lh - 50%);
+    /* Browsers without the lh unit: the title's 22px line. */
+    translate: 0 calc(11px - 50%);
+  }
+  @supports (top: 1lh) {
+    .routine-row__who {
+      translate: 0 calc(0.5lh - 50%);
+    }
   }
   .routine-row__title {
     grid-column: 2 / -1;
