@@ -588,12 +588,7 @@ function ThreadRow({
             </MenuItem>
             {quickActions(thread).length > 0 && <MenuSeparator />}
             {quickActions(thread).map((a) => (
-              <MenuItem
-                key={a}
-                icon={ACTION_ICON[a]}
-                description={a === "close" ? t("threads.actions.closeHint") : undefined}
-                onSelect={() => onAction(a)}
-              >
+              <MenuItem key={a} icon={ACTION_ICON[a]} onSelect={() => onAction(a)}>
                 {t(`threads.actions.${a}`)}
               </MenuItem>
             ))}

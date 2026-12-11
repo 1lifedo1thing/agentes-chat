@@ -26951,9 +26951,6 @@
   "threads.actions.close": {
     "value": "Close"
   },
-  "threads.actions.closeHint": {
-    "value": "resolved"
-  },
   "threads.actions.reopen": {
     "value": "Reopen"
   },

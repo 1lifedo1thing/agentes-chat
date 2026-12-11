@@ -12008,7 +12008,6 @@ export const en = {
     },
     actions: {
       close: "Close",
-      closeHint: "resolved",
       reopen: "Reopen",
       archive: "Archive",
       unarchive: "Unarchive",

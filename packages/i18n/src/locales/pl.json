@@ -11874,7 +11874,6 @@
     },
     "actions": {
       "close": "Zamknij",
-      "closeHint": "rozwiązany",
       "reopen": "Otwórz ponownie",
       "archive": "Archiwizuj",
       "unarchive": "Przywróć z archiwum",

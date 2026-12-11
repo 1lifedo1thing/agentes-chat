@@ -11511,7 +11511,6 @@
     },
     "actions": {
       "close": "Chiudi",
-      "closeHint": "risolto",
       "reopen": "Riapri",
       "archive": "Archivia",
       "unarchive": "Ripristina",

@@ -10703,7 +10703,6 @@
     },
     "actions": {
       "close": "Tutup",
-      "closeHint": "beres",
       "reopen": "Buka lagi",
       "archive": "Arsipkan",
       "unarchive": "Batalkan arsip",

@@ -10641,7 +10641,6 @@
     },
     "actions": {
       "close": "닫기",
-      "closeHint": "해결됨",
       "reopen": "다시 열기",
       "archive": "보관",
       "unarchive": "보관 해제",

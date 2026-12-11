@@ -11800,7 +11800,6 @@ export const ptBR = {
     },
     actions: {
       close: "Fechar",
-      closeHint: "resolvida",
       reopen: "Reabrir",
       archive: "Arquivar",
       unarchive: "Desarquivar",

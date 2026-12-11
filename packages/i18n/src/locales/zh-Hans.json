@@ -10690,7 +10690,6 @@
     },
     "actions": {
       "close": "关闭",
-      "closeHint": "已解决",
       "reopen": "重新打开",
       "archive": "归档",
       "unarchive": "取消归档",

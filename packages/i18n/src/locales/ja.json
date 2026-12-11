@@ -10647,7 +10647,6 @@
     },
     "actions": {
       "close": "閉じる",
-      "closeHint": "解決済み",
       "reopen": "再開",
       "archive": "アーカイブ",
       "unarchive": "アーカイブを解除",

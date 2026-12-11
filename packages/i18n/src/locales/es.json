@@ -11433,7 +11433,6 @@
     },
     "actions": {
       "close": "Cerrar",
-      "closeHint": "resuelto",
       "reopen": "Reabrir",
       "archive": "Archivar",
       "unarchive": "Desarchivar",

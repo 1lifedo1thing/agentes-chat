@@ -11024,7 +11024,6 @@
     },
     "actions": {
       "close": "Kapat",
-      "closeHint": "çözüldü",
       "reopen": "Yeniden aç",
       "archive": "Arşivle",
       "unarchive": "Arşivden çıkar",

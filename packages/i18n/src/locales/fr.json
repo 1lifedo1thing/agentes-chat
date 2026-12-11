@@ -11484,7 +11484,6 @@
     },
     "actions": {
       "close": "Fermer",
-      "closeHint": "résolu",
       "reopen": "Rouvrir",
       "archive": "Archiver",
       "unarchive": "Désarchiver",
