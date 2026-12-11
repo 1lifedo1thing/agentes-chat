@@ -20972,7 +20972,7 @@ export const ptBR = {
   personalMode: {
     toTeam: {
       title: "Mudar para um workspace de time",
-      lead: "Para trabalhar com outras pessoas. Canais e pessoas aparecem.",
+      lead: "Para trabalhar com outras pessoas.",
       channels: "Canais e pessoas na barra lateral",
       roles: "Convidar pessoas, com cargos para o que cada uma pode fazer",
       admin: "Aprovar pelos outros e a auditoria, de volta nas Configurações",
