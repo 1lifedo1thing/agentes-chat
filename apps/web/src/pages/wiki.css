@@ -131,7 +131,7 @@ html:not([data-pointer]) .wiki-row:focus-visible {
 .wiki-row__t {
   flex: 1;
   min-width: 0;
-  padding-block: var(--space-1h);
+  padding-block: var(--space-1);
   line-height: 20px;
   overflow-wrap: anywhere;
 }
