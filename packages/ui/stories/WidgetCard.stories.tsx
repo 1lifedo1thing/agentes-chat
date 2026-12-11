@@ -99,7 +99,10 @@ export const Failed: Story = {
 export const Clickable: Story = { args: { onOpen: fn() } };
 export const WithActions: Story = {
   name: "With actions",
-  args: { onOpen: fn(), actions: <Button icon="refresh" iconOnly size="sm" aria-label="Update now" /> },
+  args: {
+    onOpen: fn(),
+    actions: <Button variant="ghost" icon="refresh" iconOnly size="sm" aria-label="Update now" />,
+  },
 };
 export const Organize: Story = {
   args: {
