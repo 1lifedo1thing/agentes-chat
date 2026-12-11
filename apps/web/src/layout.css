@@ -381,7 +381,6 @@ p {
 /* What each run of its routine is told, quiet under its line. */
 .waitcard__prompt {
   display: block;
-  margin-top: 2px;
   color: var(--muted);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
