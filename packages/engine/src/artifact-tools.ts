@@ -6,6 +6,7 @@ import {
   type ArtifactActor,
   type ArtifactContent,
   type ArtifactDeps,
+  type ArtifactFilters,
   type ArtifactKind,
   artifactOrigins,
   choicesText,
@@ -19,6 +20,7 @@ import {
   liveFileHint,
   moveArtifacts,
   moveToSharedDrive,
+  nothingListed,
   readableTitles,
   renameArtifact,
   restoreArtifact,
@@ -577,7 +579,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
     {
       name: "list_artifacts",
       description:
-        "List Drive files you can see, newest first, with where each came from (#channel, DM, Drive) and who made it. By default it includes the conversations (DMs, private channels) you share with the person who asked; filter by words, kind, your own files or date.",
+        "List Drive files you can see, newest first, with where each came from (#channel, DM, Drive) and who made it. By default it includes the conversations (DMs, private channels) you share with the person who asked, and your own files wherever they read them; filter by words, kind, your own files or date.",
       scope: "drive:read",
       inputSchema: {
         type: "object",
@@ -608,7 +610,8 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
             ? await folderByPath(deps, actorOf(ctx), ctx.orgId, str(input.folder), { create: false })
             : undefined;
           if (folderId === null) return { content: `No Drive folder "${str(input.folder)}".` };
-          const list = await listArtifacts(deps.db, actorOf(ctx), ctx.orgId, {
+          const actor = actorOf(ctx) as Extract<ArtifactActor, { type: "agent" }>;
+          const filters: ArtifactFilters = {
             q: str(input.query) || undefined,
             kind: (input.kind as ArtifactKind | undefined) ?? undefined,
             author: input.createdByMe === true ? { type: "agent", id: ctx.agentId } : undefined,
@@ -616,16 +619,14 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
             requesterUserId: requester,
             folderId,
             inTrash: input.in_trash === true,
+          };
+          const list = await listArtifacts(deps.db, actor, ctx.orgId, {
+            ...filters,
             limit: typeof input.limit === "number" && input.limit >= 1 ? Math.min(30, Math.floor(input.limit)) : 30,
           });
           if (list.length === 0 && input.in_trash === true)
             return { content: "No file you can reach is in the trash." };
-          if (list.length === 0) {
-            return {
-              content:
-                "No files. Conversations you aren't in aren't listed: if the person gave the file elsewhere, ask them to attach it here.",
-            };
-          }
+          if (list.length === 0) return { content: await nothingListed(deps.db, actor, ctx.orgId, filters) };
           const names = await artifactOrigins(deps.db, ctx.orgId, list);
           const folderIds = [...new Set(list.flatMap((a) => (a.folderId ? [a.folderId] : [])))];
           const paths = new Map(
@@ -648,7 +649,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
     {
       name: "share_artifact",
       description:
-        "Bring an existing file into this conversation: its card goes with your reply (documents and tables can be downloaded as PDF from the card). Use it when someone asks for a file you made elsewhere, e.g. in a DM. Only works when the person who asked can see where the file is.",
+        "Bring an existing file into this conversation: its card goes with your reply (documents and tables can be downloaded as PDF from the card). Use it when someone asks for a file you made elsewhere, e.g. in a DM. It comes as is when everyone here already sees it, and as a copy from a DM or a private channel you and the person who asked are both in. Otherwise it says why not and the way out.",
       scope: "drive:read",
       inputSchema: {
         type: "object",

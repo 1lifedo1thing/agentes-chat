@@ -14440,15 +14440,17 @@
     "inDm": "Doğrudan mesajla gönderildi",
     "inThread": "Konuşmanın bir ileti dizisinde",
     "audience": {
-      "workspace": "Çalışma alanındaki herkes görebilir",
-      "publicChannel": "Çalışma alanındaki herkes görebilir: herkese açık #{{name}} kanalında",
-      "privateChannel": "Yalnızca #{{name}} üyeleri ve yöneticiler görebilir",
-      "dm": "Yalnızca siz ve {{name}} görebilirsiniz: bir doğrudan mesajdan geldi",
-      "dmGone": "Yalnızca o konuşmadaki kişiler görebilir: bir doğrudan mesajdan geldi",
-      "dmBetween": "Yalnızca {{names}} görebilir: bir doğrudan mesajdan geldi"
+      "privateChannel": "#{{name}} üyeleri",
+      "dm": "Yalnızca siz ve {{name}}",
+      "dmGone": "Yalnızca o sohbettekiler",
+      "dmBetween": "Yalnızca {{names}}",
+      "you": "Yalnızca siz ve yöneticiler",
+      "keeper": "Yalnızca {{name}} ve yöneticiler",
+      "shared_one": "{{count}} kişiyle daha paylaşıldı",
+      "shared_other": "{{count}} kişiyle daha paylaşıldı"
     },
     "private": "Özel",
-    "privateHint": "Bu dosyaları yalnızca sohbetteki kişiler veya dosyayı oluşturan kişi görür. Bir kanalda ve Drive'da yöneticiler de görür.",
+    "privateHint": "Bir dosyayı, siz paylaşana kadar yalnızca geldiği sohbettekiler görür. Bir kanalda ve Drive'da yöneticiler de görür.",
     "downloadAs": "Şu biçimde indir",
     "uploading_one": "{{count}} dosya yükleniyor",
     "uploading_other": "{{count}} dosya yükleniyor",
@@ -16577,6 +16579,61 @@
       "off": "Ajanlar bu metni almaz.",
       "none": "Sunucu talimat göndermiyor."
     }
+  },
+  "connectorUse": {
+    "tools": "Neler yapabilirler",
+    "everyone": "Tüm ajanlar",
+    "use": {
+      "auto": "Kendisi kullanır",
+      "ask": "Onay ister",
+      "off": "Kapalı"
+    },
+    "useOf": "{{name}} kullanımı",
+    "group": {
+      "approval": "Onayınızı isterler",
+      "write": "Sormadan değiştirirler",
+      "read": "Yalnızca bakarlar",
+      "off": "Kapalı"
+    },
+    "partly": {
+      "read": "Yalnızca bakar",
+      "custom": "Bazı araçlar"
+    },
+    "who": {
+      "allText_one": "{{count}} ajan kullanabilir.",
+      "allText_other": "{{count}} ajanın hepsi kullanabilir.",
+      "some": "Belirli ajanlar",
+      "someText": "Yalnızca seçtiklerin.",
+      "none": "Henüz kullanan ajan yok.",
+      "pick": "Ajan seç",
+      "picked_one": "{{count}} ajan seçildi",
+      "picked_other": "{{count}} ajan seçildi",
+      "done": "Tamam",
+      "levelOf": "{{name}} erişimi"
+    },
+    "adjust": "Ayarla",
+    "opening": "{{name}} sayfası açılıyor…",
+    "routineStarted": "{{agent}}, {{name}} rutinini başlattı bile.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} erişimini hemen kaybeder. Yeniden bağlarsanız tekrar kullanır.",
+    "loses_other": "{{names}} erişimlerini hemen kaybeder. Yeniden bağlarsanız hepsi tekrar kullanır.",
+    "losesMore": "{{names}} ve {{count}} tane daha erişimini hemen kaybeder. Yeniden bağlarsanız hepsi tekrar kullanır.",
+    "advanced": "Gelişmiş ayarlar",
+    "advancedHide": "Gelişmiş ayarları gizle",
+    "howIn": "Nasıl giriş yapılır",
+    "how": {
+      "auto": "Otomatik",
+      "key": "API anahtarı",
+      "own": "Kendi OAuth uygulamanız"
+    },
+    "byAddress": {
+      "title": "Adresle bağla",
+      "text": "Sunucu giriş isterse, onun sayfasında giriş yaparsınız."
+    },
+    "asksKey": "{{host}} bir API anahtarı istiyor.",
+    "nameFromServer": "Boş bırakırsanız sunucudan gelir.",
+    "forMe": "Yalnızca ben",
+    "addAccountOf": "Başka bir {{name}} hesabı ekle"
   },
   "connectFlow": {
     "steps": "Adımlar",

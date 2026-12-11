@@ -13919,15 +13919,16 @@
     "inDm": "ダイレクトメッセージで送信",
     "inThread": "会話のスレッド内",
     "audience": {
-      "workspace": "ワークスペースの全員が見られます",
-      "publicChannel": "ワークスペースの全員が見られます（公開チャンネル #{{name}} にあります）",
-      "privateChannel": "#{{name}}のメンバーと管理者だけが見られます",
-      "dm": "あなたと{{name}}だけが見られます（ダイレクトメッセージから共有されました）",
-      "dmGone": "その会話の参加者だけが見られます（ダイレクトメッセージから共有されました）",
-      "dmBetween": "{{names}}だけが見られます（ダイレクトメッセージから共有されました）"
+      "privateChannel": "#{{name}}のメンバー",
+      "dm": "あなたと{{name}}だけ",
+      "dmGone": "その会話の参加者だけ",
+      "dmBetween": "{{names}}だけ",
+      "you": "あなたと管理者だけ",
+      "keeper": "{{name}}と管理者だけ",
+      "shared_other": "他{{count}}件と共有"
     },
     "private": "非公開",
-    "privateHint": "これらのファイルは、会話の参加者とファイルを作成した人だけが見られます。チャンネルとDriveでは管理者も見られます。",
+    "privateHint": "ファイルは、共有するまで、元の会話の参加者だけが見られます。チャンネルとDriveでは管理者も見られます。",
     "downloadAs": "形式を選んでダウンロード",
     "uploading_other": "{{count}}件のファイルをアップロード中",
     "uploadWaiting": "待機中",
@@ -16026,6 +16027,58 @@
       "off": "エージェントはこのテキストを受け取りません。",
       "none": "サーバーは指示を送っていません。"
     }
+  },
+  "connectorUse": {
+    "tools": "できること",
+    "everyone": "すべてのエージェント",
+    "use": {
+      "auto": "単独で使う",
+      "ask": "承認を求める",
+      "off": "オフ"
+    },
+    "useOf": "{{name}}の使い方",
+    "group": {
+      "approval": "あなたの承認を求める",
+      "write": "確認せずに変更する",
+      "read": "参照のみ",
+      "off": "オフ"
+    },
+    "partly": {
+      "read": "参照のみ",
+      "custom": "一部のツール"
+    },
+    "who": {
+      "allText_other": "{{count}} 体のエージェントすべてが使えます。",
+      "some": "特定のエージェント",
+      "someText": "選んだエージェントだけ。",
+      "none": "まだ使っているエージェントはいません。",
+      "pick": "エージェントを選ぶ",
+      "picked_other": "{{count}} 体を選択中",
+      "done": "完了",
+      "levelOf": "{{name}} のアクセス"
+    },
+    "adjust": "調整",
+    "opening": "{{name}}のページを開いています…",
+    "routineStarted": "{{agent}}がルーティン「{{name}}」をもう始めました。",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}}はすぐにアクセスできなくなります。もう一度接続すれば、また使えます。",
+    "losesMore": "{{names}}とほか{{count}}件はすぐにアクセスできなくなります。もう一度接続すれば、また使えます。",
+    "advanced": "詳細設定",
+    "advancedHide": "詳細設定を隠す",
+    "howIn": "サインイン方法",
+    "how": {
+      "auto": "自動",
+      "key": "APIキー",
+      "own": "独自のOAuthアプリ"
+    },
+    "byAddress": {
+      "title": "アドレスで接続",
+      "text": "サーバーがサインインを求めたら、そのページでサインインします。"
+    },
+    "asksKey": "{{host}}がAPIキーを求めています。",
+    "nameFromServer": "空欄ならサーバーから取得します。",
+    "forMe": "自分だけ",
+    "addAccountOf": "別の{{name}}アカウントを追加"
   },
   "connectFlow": {
     "steps": "ステップ",
