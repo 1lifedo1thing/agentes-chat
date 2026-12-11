@@ -31,6 +31,9 @@
 .dk-report__error {
   color: #b42a20;
 }
+.dk-report__help:empty {
+  display: none;
+}
 .dk-report__notes {
   margin: 0;
   padding: 12px;
@@ -126,14 +129,20 @@
     border-color: rgba(255, 255, 255, 0.14);
   }
 }
-/* Preferences: the panel over the window, on a scrim. */
+/* This Mac's settings: the panel over the whole dialog (whose transform makes it the scrim's box), on a scrim in its
+   corners. The page's scroll fade would clip the scrim and the panel to the page: it goes while the panel shows. */
 .dk-report-scrim {
   position: fixed;
   inset: 0;
   z-index: 50;
   display: grid;
   place-items: center;
+  border-radius: var(--radius-section);
   background: rgba(10, 10, 10, 0.32);
+}
+.ac-dialog__page:has(.dk-report-scrim:not(:empty)) {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .dk-report-scrim:empty {
   display: none;

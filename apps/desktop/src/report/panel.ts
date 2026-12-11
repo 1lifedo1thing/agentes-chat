@@ -128,7 +128,8 @@ export function mountReportPanel(host: HTMLElement, { words, lead, report, notes
 
     const sync = () => {
       const bad = !replyAddressOk(replyTo);
-      emailHelp.textContent = bad ? words.emailInvalid : words.emailHelp;
+      // Only when the address is wrong: its label already says it is optional.
+      emailHelp.textContent = bad ? words.emailInvalid : "";
       emailHelp.classList.toggle("is-bad", bad);
       emailBox.setAttribute("aria-invalid", String(bad));
       send.disabled = busy || !report || bad || note.trim().length > NOTE_MAX;

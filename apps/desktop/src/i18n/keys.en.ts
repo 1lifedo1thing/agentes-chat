@@ -1398,7 +1398,6 @@ export const desktopEn = {
     noteLabel: "What happened? (optional)",
     notePlaceholder: "What you were doing when it stopped",
     emailLabel: "Email for a reply (optional)",
-    emailHelp: "Only if you want an answer.",
     showAll: "See everything that's sent",
     copy: "Copy report",
     copied: "Copied",
