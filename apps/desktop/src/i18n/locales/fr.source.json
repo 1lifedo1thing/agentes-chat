@@ -741,7 +741,7 @@
     "value": "Point the camera at the code"
   },
   "first.run.phone3Text": {
-    "value": "You're signed in right away. The code renews by itself."
+    "value": "You're signed in right away."
   },
   "first.run.qrLabel": {
     "value": "QR code to sign in on your phone"
@@ -1497,7 +1497,7 @@
     "value": "No backup yet"
   },
   "server.backupFailed": {
-    "value": "The last backup didn't finish. Back up now to try again."
+    "value": "The last backup didn't finish."
   },
   "server.copyTo": {
     "value": "Copy to"
@@ -3012,7 +3012,7 @@
     "value": "This {{device}} isn't answering yet. Quit agentes.chat from its menu bar icon and open it again."
   },
   "iphone.xcodeText": {
-    "value": "Install Xcode from the App Store. This step goes on by itself when it's there."
+    "value": "Install Xcode from the App Store."
   },
   "iphone.updateXcode": {
     "value": "Update Xcode"

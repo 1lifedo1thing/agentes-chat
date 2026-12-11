@@ -1044,9 +1044,8 @@ describe("App settings › Updates", () => {
       async (el, host) => {
         const version = rowEl(el, "Version 0.6.0") as HTMLElement;
         expect(row(el, "Version 0.6.0")?.line).toBe("Version 9.9.9 is available · Not checked yet");
-        expect(version.querySelector(".ac-setrow__text > small .dk-sx__warn")?.textContent).toBe(
-          "Version 9.9.9 is available",
-        );
+        // Good news in the line's own ink, never the waiting colour: its button is the call.
+        expect(version.querySelector(".ac-setrow__text > small .dk-sx__warn")).toBeNull();
         expect(el.querySelector(".ac-chip")).toBeNull();
         // Update and reopen alone at the row's end, the screen's one filled button.
         const end = version.querySelector(".ac-setrow__end") as HTMLElement;

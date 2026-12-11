@@ -336,7 +336,7 @@ export const desktopEn = {
       phone2: "Install Tailscale and sign in with the same account",
       phone2Text: "It's what takes your phone to this {{device}}, from anywhere.",
       phone3: "Point the camera at the code",
-      phone3Text: "You're signed in right away. The code renews by itself.",
+      phone3Text: "You're signed in right away.",
       qrLabel: "QR code to sign in on your phone",
       qrFailed: "The code didn't load.",
       /** The address people use, in bold after it. */
@@ -666,7 +666,7 @@ export const desktopEn = {
     nightlyNone: "At {{at}} · no backup yet",
     lastBackup: "Last one {{time}}",
     noBackup: "No backup yet",
-    backupFailed: "The last backup didn't finish. Back up now to try again.",
+    backupFailed: "The last backup didn't finish.",
     copyTo: "Copy to",
     copyToText:
       "Each new backup is copied to this folder too, like a USB drive or iCloud Drive. The two newest stay there.",
@@ -1336,7 +1336,7 @@ export const desktopEn = {
     checking: "Looking at this {{device}}…",
     /** The app's own helper on this computer didn't answer for a while. */
     checkingStall: "This {{device}} isn't answering yet. Quit agentes.chat from its menu bar icon and open it again.",
-    xcodeText: "Install Xcode from the App Store. This step goes on by itself when it's there.",
+    xcodeText: "Install Xcode from the App Store.",
     updateXcode: "Update Xcode",
     toolsStarting: "Starting the download…",
     toolsProgress: "{{done}} of {{total}}",

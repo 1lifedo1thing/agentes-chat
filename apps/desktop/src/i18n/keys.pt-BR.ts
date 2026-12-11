@@ -307,7 +307,7 @@ export const desktopPtBR = {
       phone2: "Instale o Tailscale e entre com a mesma conta",
       phone2Text: "É o que leva o celular até este {{device}}, de qualquer lugar.",
       phone3: "Aponte a câmera para o código",
-      phone3Text: "Você já entra com a sua conta. O código se renova sozinho.",
+      phone3Text: "Você já entra com a sua conta.",
       qrLabel: "QR code para entrar no celular",
       qrFailed: "O código não carregou.",
       address: "Seu endereço: <b>{{address}}</b>",
@@ -614,7 +614,7 @@ export const desktopPtBR = {
     nightlyNone: "Às {{at}} · nenhum backup ainda",
     lastBackup: "O último {{time}}",
     noBackup: "Nenhum backup ainda",
-    backupFailed: "O último backup não terminou. Faça backup agora para tentar de novo.",
+    backupFailed: "O último backup não terminou.",
     copyTo: "Copiar para",
     copyToText:
       "Cada backup novo também é copiado para esta pasta, como um pendrive ou o iCloud Drive. Os dois mais novos ficam lá.",
@@ -1221,7 +1221,7 @@ export const desktopPtBR = {
     checking: "Olhando este {{device}}…",
     checkingStall:
       "Este {{device}} ainda não respondeu. Feche o agentes.chat pelo ícone na barra de menus e abra de novo.",
-    xcodeText: "Instale o Xcode pela App Store. Este passo continua sozinho quando ele estiver aqui.",
+    xcodeText: "Instale o Xcode pela App Store.",
     updateXcode: "Atualizar o Xcode",
     toolsStarting: "Começando o download…",
     toolsProgress: "{{done}} de {{total}}",
