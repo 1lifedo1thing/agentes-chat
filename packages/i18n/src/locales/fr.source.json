@@ -37771,34 +37771,34 @@
     "value": "Issues, projects and cycles."
   },
   "connectors.descriptions.drive": {
-    "value": "Google Drive files and folders: search, read, create and share."
+    "value": "Files and folders."
   },
   "connectors.descriptions.google_docs": {
-    "value": "Google Docs documents, read and written as text."
+    "value": "Documents, read and written as text."
   },
   "connectors.descriptions.google_sheets": {
-    "value": "Google Sheets spreadsheets: read, add rows and update cells."
+    "value": "Spreadsheets, rows and cells."
   },
   "connectors.descriptions.google_calendar": {
-    "value": "Google Calendar events, schedules and free time."
+    "value": "Events, schedules and free time."
   },
   "connectors.descriptions.onedrive": {
-    "value": "OneDrive files and folders (Microsoft 365)."
+    "value": "Files and folders in Microsoft 365."
   },
   "connectors.descriptions.slack": {
-    "value": "Slack channels, messages and threads."
+    "value": "Channels, messages and threads."
   },
   "connectors.descriptions.microsoft_teams": {
-    "value": "Microsoft Teams teams, channels, chats and meetings."
+    "value": "Teams, channels, chats and meetings."
   },
   "connectors.descriptions.zendesk": {
-    "value": "Zendesk tickets, comments, users and organizations."
+    "value": "Tickets, comments, users and organizations."
   },
   "connectors.descriptions.hubspot": {
-    "value": "HubSpot contacts, companies, deals, notes and tasks."
+    "value": "Contacts, companies, deals, notes and tasks."
   },
   "connectors.descriptions.salesforce": {
-    "value": "Salesforce accounts, contacts, leads and opportunities."
+    "value": "Accounts, contacts, leads and opportunities."
   },
   "connectors.descriptions.notion": {
     "value": "Pages and databases."
