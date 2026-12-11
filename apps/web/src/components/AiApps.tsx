@@ -426,14 +426,15 @@ export function ConnectAppDialog({
                       <span className="ac-mediarow__face">
                         <ClientMark mark={c.mark} />
                       </span>
+                      {/* Its name and where it runs on one line: under the mark a card was two loose lines. */}
                       <span className="ac-mediarow__head">
-                        <b className="apps-client__name">{nameOf(c)}</b>
+                        <b className="apps-client__name">{nameOf(c)}</b>{" "}
+                        <span className="small muted">
+                          {c.site ?? t(`apps.dialog.clientText.${c.kind ?? "other"}`)}
+                        </span>
                       </span>
                       <span className="ac-mediarow__end">
                         <Icon name="chevronRight" size={16} className="apps-client__go" />
-                      </span>
-                      <span className="ac-mediarow__body small muted">
-                        {c.site ?? t(`apps.dialog.clientText.${c.kind ?? "other"}`)}
                       </span>
                     </button>
                   ))}
