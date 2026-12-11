@@ -25413,11 +25413,10 @@ export const ptBR = {
   problemReport: {
     button: "Enviar um relatório",
     title: "Enviar um relatório para o agentes.chat",
-    lead: "A equipe do agentes.chat recebe: versões, quais configurações estão definidas (nunca os valores), o que falhou e as últimas linhas dos logs. Sem mensagens, páginas, nomes ou chaves.",
+    lead: "Recebemos versões, quais configurações estão ligadas, o que falhou e as últimas linhas dos logs. Nunca mensagens, páginas, nomes, chaves ou valores de configurações.",
     noteLabel: "O que aconteceu? (opcional)",
     notePlaceholder: "O que você estava fazendo quando parou",
     emailLabel: "E-mail para resposta (opcional)",
-    emailHelp: "Só se você quiser uma resposta.",
     showAll: "Ver tudo o que é enviado",
     copy: "Copiar relatório",
     copied: "Copiado",

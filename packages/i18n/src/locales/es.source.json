@@ -58782,9 +58782,6 @@
   "problemReport.emailLabel": {
     "value": "Email for a reply (optional)"
   },
-  "problemReport.emailHelp": {
-    "value": "Only if you want an answer."
-  },
   "problemReport.showAll": {
     "value": "See everything that's sent"
   },
