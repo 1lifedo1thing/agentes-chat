@@ -35425,29 +35425,35 @@
   "drive.inThread": {
     "value": "In a thread of the conversation"
   },
-  "drive.audience.workspace": {
-    "value": "Everyone in the workspace can see it"
-  },
-  "drive.audience.publicChannel": {
-    "value": "Everyone in the workspace can see it: it's in the public channel #{{name}}"
-  },
   "drive.audience.privateChannel": {
-    "value": "Only members of #{{name}} and administrators can see it"
+    "value": "Members of #{{name}}"
   },
   "drive.audience.dm": {
-    "value": "Only you and {{name}} can see it: it came from a direct message"
+    "value": "Only you and {{name}}"
   },
   "drive.audience.dmGone": {
-    "value": "Only the people in that conversation can see it: it came from a direct message"
+    "value": "Only the people in that DM"
   },
   "drive.audience.dmBetween": {
-    "value": "Only {{names}} can see it: it came from a direct message"
+    "value": "Only {{names}}"
+  },
+  "drive.audience.you": {
+    "value": "Only you and admins"
+  },
+  "drive.audience.keeper": {
+    "value": "Only {{name}} and admins"
+  },
+  "drive.audience.shared": {
+    "value": {
+      "one": "Shared with {{count}} more",
+      "other": "Shared with {{count}} more"
+    }
   },
   "drive.private": {
     "value": "Private"
   },
   "drive.privateHint": {
-    "value": "Only the people in the conversation, or who made the file, see these files. In a channel and in the Drive, administrators do too."
+    "value": "Only the people in the conversation a file came from see it, until you share it. In a channel and in the Drive, administrators do too."
   },
   "drive.downloadAs": {
     "value": "Download as"

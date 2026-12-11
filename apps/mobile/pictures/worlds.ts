@@ -166,10 +166,22 @@ function team(state: FakeState) {
   return state;
 }
 
-/** Two folders with fixed ids, the first holding the first two sample files. */
+/** One of the fake's sample files: not the file from the DM with Ada that `drive` adds. */
+const sample = (file: { channelId: string | null }) => file.channelId !== DM_ADA_ID;
+
+/**
+ * Two folders with fixed ids, the first holding the first two sample files. And a file from the DM with Ada, which only
+ * the two of them see: its card says so. The newest, it is no sample the folders or the fixed id take.
+ */
 function drive(api: ApiClient) {
   const files = api.artifacts;
-  const list = files.list.bind(files);
+  const all = files.list.bind(files);
+  const list = async (orgId: string) => (await all(orgId)).filter(sample);
+  void files.create(ORG_ID, {
+    title: "Logo ideas",
+    channelId: DM_ADA_ID,
+    content: { kind: "table", columns: ["Idea", "Colour"], rows: [["Wave", "Blue"]] },
+  });
   const real = files.folders.bind(files);
   const made = (id: string, name: string): DriveFolder => ({
     id,
@@ -181,10 +193,10 @@ function drive(api: ApiClient) {
   });
   let placed: Promise<unknown> | null = null;
   const place = () =>
-    (placed ??= list(ORG_ID).then((all) =>
+    (placed ??= list(ORG_ID).then((samples) =>
       files.move(
         ORG_ID,
-        all.slice(0, 2).map((f) => f.id),
+        samples.slice(0, 2).map((f) => f.id),
         REPORTS_FOLDER_ID,
       ),
     ));
@@ -194,12 +206,14 @@ function drive(api: ApiClient) {
   };
   files.list = async (orgId, filters) => {
     await place();
-    return list(orgId, filters);
+    return all(orgId, filters);
   };
 }
 
 /** The first sample file's id (`FIRST_FILE_ID`): the fake makes its files' ids up as it seeds them. */
-const firstFile = async (api: ApiClient) => ({ [FIRST_FILE_ID]: (await api.artifacts.list(ORG_ID))[0]?.id });
+const firstFile = async (api: ApiClient) => ({
+  [FIRST_FILE_ID]: (await api.artifacts.list(ORG_ID)).find(sample)?.id,
+});
 
 /**
  * A page of messages read with `onCards` hands over the approvals its messages' cards ask for, each as its own read
@@ -1099,7 +1113,7 @@ async function workMade(api: ApiClient): Promise<Record<string, string | undefin
     [FIXED.event]: range.events.find((e) => e.recurrence === "none" && e.participants.length > 2)?.id,
     [FIXED.mission]: mission.id,
     [FIXED.wikiPage]: pages.find((p) => p.slug === WIKI_SLUG)?.id,
-    [FIRST_FILE_ID]: files[0]?.id,
+    [FIRST_FILE_ID]: files.find(sample)?.id,
     [FIXED.mcp]: helpdesk.status === "connected" ? helpdesk.server.id : undefined,
     [FIXED.block]: block.id,
   };
