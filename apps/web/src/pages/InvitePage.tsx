@@ -380,6 +380,7 @@ function usePasswordField(
           className="auth__big"
           type={show ? "text" : "password"}
           aria-label={fresh ? t("invite.createPassword") : t("auth.password")}
+          placeholder={fresh ? t("invite.createPassword") : t("auth.password")}
           autoComplete={fresh ? "new-password" : "current-password"}
           value={value}
           onChange={(e) => change(e.target.value)}
