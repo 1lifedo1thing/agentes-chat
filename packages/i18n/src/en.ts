@@ -17830,7 +17830,7 @@ export const en = {
       /** The server said no to a connection that sent headers and no API key. */
       refused: "The server didn't accept these headers. Check their values, or connect with an API key.",
     },
-    nothingYet: "Nothing is available to agents until step 3.",
+    nothingYet: "Agents get nothing until you choose who uses it.",
     allCanUse: "Every agent will be able to use it.",
     replace: "Replaces the current sign-in. Who uses it stays the same.",
     replaceUnchecked:
@@ -17926,7 +17926,7 @@ export const en = {
     cardText: "Postgres, read-only: agents query your data.",
     auth: "Address and password",
     connectText:
-      "Agents read your Postgres database to answer questions about your data. They only read: nothing is changed.",
+      "Agents read your Postgres database to answer questions about your data. They never change it.",
     providerLabel: "Where the database is",
     provider: {
       supabase: "Supabase",
@@ -17940,15 +17940,15 @@ export const en = {
     namePlaceholder: "E.g.: Production",
     url: "Database address",
     urlHelp:
-      "Starts with postgres://. The database name at the end is optional. Stored encrypted on the server. Nobody sees it again, not even the agents.",
+      "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents.",
     urlPlaceholder: "postgres://user:password@host/db",
     urlInvalid: "Paste an address that starts with postgres://, or fill in the fields under Advanced.",
     scope: "Which databases",
     scopeOne: "Just this database",
-    scopeAll: "Every database on this server",
+    scopeAll: "All on the server",
     scopeAllHelp: "For one database per customer. Agents see the list and pick the database in each query.",
     prefix: "Only names starting with",
-    prefixPlaceholder: "E.g. customer_",
+    prefixPlaceholder: "E.g.: customer_",
     prefixHelp: "Leave empty for all. New databases starting this way show up on their own.",
     howTitle: "How do I create a read-only user?",
     howText: "Agents only run queries, but a user that can only read makes sure of it in the database itself.",
@@ -18132,7 +18132,6 @@ export const en = {
       "3": "Copy the password and paste it here.",
     },
     openPage: "Open the {{name}} page",
-    dedicated: "Tip: prefer an email just for the agents.",
     advanced: "Advanced",
     username: "Username",
     usernameHelp: "Only if your provider asks for something other than the email.",

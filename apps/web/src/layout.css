@@ -5358,13 +5358,10 @@ html:not([data-pointer]) .settings__link:focus-visible {
   gap: 6px;
   width: fit-content;
 }
-.mail-hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-}
-.mail-hint .ac-icon {
+/* Google's mark in the button that signs in with Google, an icon's size. */
+.mail-continue > .auth-social__mark {
+  width: 16px;
+  height: 16px;
   flex: none;
 }
 .mail-host {

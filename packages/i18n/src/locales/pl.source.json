@@ -41949,9 +41949,6 @@
   "mail.openPage": {
     "value": "Open the {{name}} page"
   },
-  "mail.dedicated": {
-    "value": "Tip: prefer an email just for the agents."
-  },
   "mail.advanced": {
     "value": "Advanced"
   },

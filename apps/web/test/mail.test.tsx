@@ -179,12 +179,12 @@ describe("Connectors → Email", () => {
     const { api, state, mail } = mailApi();
     const store = await openCatalog(api);
     await pick(store, "iCloud");
-    // What an app password is, the steps and the provider's page; the hint for a dedicated mailbox.
+    // What an app password is, the steps and the provider's page, said once: no tip line under them.
     expect(flow().textContent).toContain("O que é uma senha de app?");
     expect(within(flow()).getByRole("link", { name: "Abrir a página de iCloud" }).getAttribute("href")).toBe(
       "https://account.apple.com/account/manage",
     );
-    expect(flow().textContent).toContain("Dica: prefira um email só para os agentes.");
+    expect(flow().textContent).not.toContain("Dica:");
     expect(within(flow()).queryByText("Avançado")).toBeNull();
 
     await click(within(flow()).getByRole("button", { name: "Conectar" }));
