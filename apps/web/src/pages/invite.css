@@ -19,7 +19,7 @@
   line-height: 18px;
   color: var(--muted);
 }
-/* The name alone (nobody named as inviting, no crew) is one line: it centres on the logo. */
+/* The name's line alone (no crew under it) centres on the logo. */
 .invite__org:not(:has(.invite__org-text > :nth-child(2))) {
   align-items: center;
 }
@@ -28,16 +28,23 @@
   flex-direction: column;
   min-width: 0;
 }
-.invite__org-name {
+/* The name, then a link's sharer on its line (as the phone's): two lines at most beside the logo, with the crew. */
+.invite__org-head {
   display: block;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 20px;
-  font-weight: 650;
-  color: var(--ink);
   overflow-wrap: anywhere;
 }
+.invite__org-name {
+  font-weight: 650;
+  color: var(--ink);
+}
+/* The sharer in the header's own size, 13.5 of the name's 15. */
+.invite__org-head > span {
+  font-size: 0.9em;
+}
 /*
- * Who invited, then the faces and names of who works there on a line of their own: on a shared line the faces
+ * The faces and names of who works there on a line of their own: on a shared line the faces
  * wrapped and left a dot hanging. The faces' line keeps room above for what they wear: an accessory reaches 9/16 of
  * an 18px face over it (ACCESSORY_REACH in the agent engine), so a hat never touches the words above.
  */

@@ -231,8 +231,10 @@ function OrgLine({ org }: { org: OrgFacts }) {
     <div className="invite__org ac-faceline">
       <OrgMark logo={org.logo} size={32} />
       <div className="invite__org-text">
-        <b className={cx("invite__org-name", (from || crew) && "ac-captop")}>{name}</b>
-        {from && <span>{from}</span>}
+        <span className={cx("invite__org-head", crew && "ac-captop")}>
+          <b className="invite__org-name">{name}</b>
+          {from && <span> · {from}</span>}
+        </span>
         {crew && (
           <span className="invite__crew">
             <span className="invite__faces" aria-hidden="true">
