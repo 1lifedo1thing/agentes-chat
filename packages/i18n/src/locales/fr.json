@@ -13274,7 +13274,7 @@
       "newRow": "Nouvelle session",
       "resize": "Largeur de la liste",
       "local": "sur l'ordinateur",
-      "empty": "Les sessions que vous ouvrez, ou qu'on vous fait rejoindre, apparaissent ici."
+      "empty": "Les sessions que vous lancez ou rejoignez apparaissent ici."
     },
     "home": {
       "mode": "Coding mode",
@@ -13299,8 +13299,8 @@
       "more": "Plus",
       "openPr": "Ouvrir la PR #{{number}}",
       "close": "Fermer cette session",
-      "closeHint": "Elle quitte la liste : le worktree est supprimé, la branche reste",
-      "closeHintKeeps": "Elle quitte la liste : le worktree est supprimé, la branche reste et ce qui n'est pas commité est conservé sur l'ordinateur",
+      "closeHint": "Supprime le worktree, garde la branche",
+      "closeHintKeeps": "Supprime le worktree, garde la branche et ce qui n'est pas commité",
       "closeDirtyTitle": "Fermer la session sans enregistrer ?",
       "closeDirty_one": "{{count}} fichier ouvert a des modifications que vous n'avez pas enregistrées. Elles seront perdues à la fermeture.",
       "closeDirty_many": "{{count}} fichiers ouverts ont des modifications que vous n'avez pas enregistrées. Elles seront perdues à la fermeture.",
@@ -22509,6 +22509,7 @@
       "doneBy_female": "Fait par {{name}} à {{time}}. {{agent}} a relu la page et a continué.",
       "doneByYou": "Fait par vous à {{time}}. {{agent}} a relu la page et a continué.",
       "doneByYou_female": "Fait par vous à {{time}}. {{agent}} a relu la page et a continué.",
+      "doneAt": "Fait à {{time}}. {{agent}} a relu la page et a continué.",
       "failed": "Cela n'a pas fonctionné.",
       "expired": "Personne ne l'a ouverte à temps. {{name}} s'est arrêté et l'a signalé.",
       "expired_female": "Personne ne l'a ouverte à temps. {{name}} s'est arrêtée et l'a signalé.",
@@ -23223,7 +23224,8 @@
       "doneBy": "Fait par {{name}} à {{time}}. {{agent}} a regardé l'écran à nouveau et a continué.",
       "doneBy_female": "Fait par {{name}} à {{time}}. {{agent}} a regardé l'écran à nouveau et a continué.",
       "doneByYou": "Fait par vous à {{time}}. {{agent}} a regardé l'écran à nouveau et a continué.",
-      "doneByYou_female": "Fait par vous à {{time}}. {{agent}} a regardé l'écran à nouveau et a continué."
+      "doneByYou_female": "Fait par vous à {{time}}. {{agent}} a regardé l'écran à nouveau et a continué.",
+      "doneAt": "Fait à {{time}}. {{agent}} a regardé l'écran à nouveau et a continué."
     },
     "after": {
       "titleNoSite": "A utilisé l'écran",
@@ -24104,7 +24106,7 @@
       "testFirst": "Testez d'abord pour voir le vrai résultat",
       "titleField": "Titre",
       "titlePlaceholder": "Titre · {{name}} en propose un au test",
-      "cardSubtitle": "Écrivez sur la carte ce que vous voulez voir. Touchez ses parties pour changer qui s'en occupe, quand il se met à jour, l'alerte et la taille.",
+      "cardSubtitle": "Écrivez sur la carte ce que vous voulez voir.",
       "pinTitle": "Épingler un bloc du chat",
       "pinSubtitle": "La carte vient du chat. Vous choisissez son titre et s'il est refait.",
       "pickFromChat": "Choisissez un bloc qu'un agent a déjà envoyé :",

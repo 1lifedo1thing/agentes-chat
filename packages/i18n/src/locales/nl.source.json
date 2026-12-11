@@ -31146,7 +31146,7 @@
     "value": "on the computer"
   },
   "codeSessions.list.empty": {
-    "value": "The sessions you open, or are called into, show here."
+    "value": "Sessions you start or join show up here."
   },
   "codeSessions.home.mode": {
     "value": "Coding mode"
@@ -31209,10 +31209,10 @@
     "value": "Close the session"
   },
   "codeSessions.view.closeHint": {
-    "value": "It leaves the list: the worktree goes, the branch stays"
+    "value": "Removes the worktree, keeps the branch"
   },
   "codeSessions.view.closeHintKeeps": {
-    "value": "It leaves the list: the worktree goes, the branch stays, and what isn't committed is kept on the computer"
+    "value": "Removes the worktree, keeps the branch and what isn't committed"
   },
   "codeSessions.view.closeDirtyTitle": {
     "value": "Close the session without saving?"
@@ -53512,6 +53512,9 @@
   "browser.card.doneByYou": {
     "value": "Done by you at {{time}}. {{agent}} read the page again and went on."
   },
+  "browser.card.doneAt": {
+    "value": "Done at {{time}}. {{agent}} read the page again and went on."
+  },
   "browser.card.failed": {
     "value": "Didn't work."
   },
@@ -55011,6 +55014,9 @@
   },
   "desktop.card.doneByYou": {
     "value": "Done by you at {{time}}. {{agent}} looked at the screen again and went on."
+  },
+  "desktop.card.doneAt": {
+    "value": "Done at {{time}}. {{agent}} looked at the screen again and went on."
   },
   "desktop.after.titleNoSite": {
     "value": "Used the screen"
@@ -57018,7 +57024,7 @@
     "value": "Title · {{name}} suggests one on the test"
   },
   "dashboards.newWidget.cardSubtitle": {
-    "value": "Write on the card what you want to see. Its parts change who looks after it, when it updates, the alert and its size."
+    "value": "Write on the card what you want to see."
   },
   "dashboards.newWidget.pinTitle": {
     "value": "Pin a block from the chat"

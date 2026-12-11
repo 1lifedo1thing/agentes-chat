@@ -12358,7 +12358,7 @@
       "newRow": "新会话",
       "resize": "列表宽度",
       "local": "在电脑上",
-      "empty": "你打开的会话和被叫去参与的会话会显示在这里。"
+      "empty": "你发起或加入的会话会显示在这里。"
     },
     "home": {
       "mode": "Coding mode",
@@ -12383,8 +12383,8 @@
       "more": "更多",
       "openPr": "打开 PR #{{number}}",
       "close": "关闭会话",
-      "closeHint": "会从列表中移除：工作树会被删除，分支会保留",
-      "closeHintKeeps": "会从列表中移除：工作树会被删除，分支会保留，未提交的内容会保存在电脑上",
+      "closeHint": "删除工作树，保留分支",
+      "closeHintKeeps": "删除工作树，保留分支和未提交的内容",
       "closeDirtyTitle": "不保存就关闭会话？",
       "closeDirty_other": "{{count}} 个打开的文件有未保存的更改。关闭后这些更改会丢失。",
       "failed": "无法准备工作树。",
@@ -21213,6 +21213,7 @@
       "doneBy_female": "{{name}} 于 {{time}} 完成。{{agent}} 重新读取了页面并继续工作。",
       "doneByYou": "你于 {{time}} 完成。{{agent}} 重新读取了页面并继续工作。",
       "doneByYou_female": "你于 {{time}} 完成。{{agent}} 重新读取了页面并继续工作。",
+      "doneAt": "于 {{time}} 完成。{{agent}} 重新读取了页面并继续工作。",
       "failed": "没有成功。",
       "expired": "没有人及时打开。{{name}} 已停止并告知。",
       "expired_female": "没有人及时打开。{{name}} 已停止并告知。",
@@ -21915,7 +21916,8 @@
       "doneBy": "{{name}} 于 {{time}} 完成。{{agent}} 重新查看了屏幕并继续工作。",
       "doneBy_female": "{{name}} 于 {{time}} 完成。{{agent}} 重新查看了屏幕并继续工作。",
       "doneByYou": "你于 {{time}} 完成。{{agent}} 重新查看了屏幕并继续工作。",
-      "doneByYou_female": "你于 {{time}} 完成。{{agent}} 重新查看了屏幕并继续工作。"
+      "doneByYou_female": "你于 {{time}} 完成。{{agent}} 重新查看了屏幕并继续工作。",
+      "doneAt": "于 {{time}} 完成。{{agent}} 重新查看了屏幕并继续工作。"
     },
     "after": {
       "titleNoSite": "使用了屏幕",
@@ -22734,7 +22736,7 @@
       "testFirst": "先测试一下，看看真实结果",
       "titleField": "标题",
       "titlePlaceholder": "标题 · {{name}} 会在测试时建议一个",
-      "cardSubtitle": "在卡片上写下你想看的内容。点按卡片的各个部分，可以更改由谁负责、何时更新、提醒和大小。",
+      "cardSubtitle": "在卡片上写下你想看的内容。",
       "pinTitle": "固定聊天中的区块",
       "pinSubtitle": "卡片来自聊天。由你选择标题，以及是否重新制作。",
       "pickFromChat": "选择一个智能体已发送的区块：",

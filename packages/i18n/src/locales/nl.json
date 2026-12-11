@@ -12866,7 +12866,7 @@
       "newRow": "Nieuwe sessie",
       "resize": "Breedte van de lijst",
       "local": "op de computer",
-      "empty": "De sessies die je opent, of waar je bij wordt geroepen, verschijnen hier."
+      "empty": "Sessies die je start of waar je aan meedoet, verschijnen hier."
     },
     "home": {
       "mode": "Coding mode",
@@ -12891,8 +12891,8 @@
       "more": "Meer",
       "openPr": "PR #{{number}} openen",
       "close": "Sessie sluiten",
-      "closeHint": "Verdwijnt uit de lijst: de worktree gaat weg, de branch blijft",
-      "closeHintKeeps": "Verdwijnt uit de lijst: de worktree gaat weg, de branch blijft en wat niet gecommit is, blijft bewaard op de computer",
+      "closeHint": "Verwijdert de worktree, houdt de branch",
+      "closeHintKeeps": "Verwijdert de worktree, houdt de branch en wat niet gecommit is",
       "closeDirtyTitle": "Sessie sluiten zonder op te slaan?",
       "closeDirty_one": "{{count}} geopend bestand heeft wijzigingen die je niet hebt opgeslagen. Die gaan verloren bij het sluiten.",
       "closeDirty_other": "{{count}} geopende bestanden hebben wijzigingen die je niet hebt opgeslagen. Die gaan verloren bij het sluiten.",
@@ -21921,6 +21921,7 @@
       "doneBy_female": "Gedaan door {{name}} om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
       "doneByYou": "Gedaan door jou om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
       "doneByYou_female": "Gedaan door jou om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
+      "doneAt": "Gedaan om {{time}}. {{agent}} las de pagina opnieuw en ging verder.",
       "failed": "Lukte niet.",
       "expired": "Niemand opende het op tijd. {{name}} stopte en liet het weten.",
       "expired_female": "Niemand opende het op tijd. {{name}} stopte en liet het weten.",
@@ -22629,7 +22630,8 @@
       "doneBy": "Gedaan door {{name}} om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
       "doneBy_female": "Gedaan door {{name}} om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
       "doneByYou": "Gedaan door jou om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
-      "doneByYou_female": "Gedaan door jou om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder."
+      "doneByYou_female": "Gedaan door jou om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder.",
+      "doneAt": "Gedaan om {{time}}. {{agent}} keek opnieuw naar het scherm en ging verder."
     },
     "after": {
       "titleNoSite": "Het scherm gebruikt",
@@ -23479,7 +23481,7 @@
       "testFirst": "Test hem eerst om het echte resultaat te zien",
       "titleField": "Titel",
       "titlePlaceholder": "Titel · {{name}} stelt er een voor bij het testen",
-      "cardSubtitle": "Schrijf op de kaart wat je wilt zien. Tik op de onderdelen om te wijzigen wie ervoor zorgt, wanneer hij bijwerkt, de melding en de grootte.",
+      "cardSubtitle": "Schrijf op de kaart wat je wilt zien.",
       "pinTitle": "Een blok uit de chat vastzetten",
       "pinSubtitle": "De kaart komt uit de chat. Jij kiest de titel en of hij opnieuw gemaakt wordt.",
       "pickFromChat": "Kies een blok dat een agent al heeft gestuurd:",

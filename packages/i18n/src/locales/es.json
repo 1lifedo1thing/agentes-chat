@@ -13197,7 +13197,7 @@
       "newRow": "Nueva sesión",
       "resize": "Ancho de la lista",
       "local": "en la computadora",
-      "empty": "Aquí aparecen las sesiones que abres o a las que te llaman."
+      "empty": "Aquí aparecen las sesiones que inicias o a las que te unes."
     },
     "home": {
       "mode": "Coding mode",
@@ -13222,8 +13222,8 @@
       "more": "Más",
       "openPr": "Abrir el PR #{{number}}",
       "close": "Cerrar esta sesión",
-      "closeHint": "Sale de la lista: el worktree se borra, la rama queda",
-      "closeHintKeeps": "Sale de la lista: el worktree se borra, la rama queda y lo que no tiene commit se guarda en la computadora",
+      "closeHint": "Borra el worktree, mantiene la rama",
+      "closeHintKeeps": "Borra el worktree, mantiene la rama y lo que no tiene commit",
       "closeDirtyTitle": "¿Cerrar la sesión sin guardar?",
       "closeDirty_one": "{{count}} archivo abierto tiene cambios que no guardaste. Se pierden al cerrar la sesión.",
       "closeDirty_many": "{{count}} archivos abiertos tienen cambios que no guardaste. Se pierden al cerrar la sesión.",
@@ -22405,6 +22405,7 @@
       "continue": "Continuar",
       "doneBy": "Hecho por {{name}} a las {{time}}. {{agent}} volvió a leer la página y siguió.",
       "doneByYou": "Hecho por ti a las {{time}}. {{agent}} volvió a leer la página y siguió.",
+      "doneAt": "Hecho a las {{time}}. {{agent}} volvió a leer la página y siguió.",
       "failed": "No funcionó.",
       "expired": "Nadie lo abrió a tiempo. {{name}} se detuvo y lo avisó.",
       "cancelled": "Pedido cancelado.",
@@ -23085,7 +23086,8 @@
       "doneBy": "Lo hizo {{name}} a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
       "doneBy_female": "Lo hizo {{name}} a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
       "doneByYou": "Lo hiciste tú a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
-      "doneByYou_female": "Lo hiciste tú a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió."
+      "doneByYou_female": "Lo hiciste tú a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió.",
+      "doneAt": "Hecho a las {{time}}. {{agent}} volvió a mirar la pantalla y siguió."
     },
     "after": {
       "titleNoSite": "Usó la pantalla",
@@ -23952,7 +23954,7 @@
       "testFirst": "Pruébalo antes para ver el resultado real",
       "titleField": "Título",
       "titlePlaceholder": "Título · {{name}} sugiere uno al probar",
-      "cardSubtitle": "Escribe en la tarjeta lo que quieres ver. Toca sus partes para cambiar quién lo cuida, cuándo se actualiza, la alerta y el tamaño.",
+      "cardSubtitle": "Escribe en la tarjeta lo que quieres ver.",
       "pinTitle": "Fijar un bloque del chat",
       "pinSubtitle": "La tarjeta viene del chat. Tú eliges el título y si se rehace.",
       "pickFromChat": "Elige un bloque que un agente ya envió:",

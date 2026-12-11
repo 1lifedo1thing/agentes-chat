@@ -12798,7 +12798,7 @@
       "newRow": "Neue Sitzung",
       "resize": "Breite der Liste",
       "local": "auf dem Computer",
-      "empty": "Hier erscheinen die Sitzungen, die du öffnest oder in die du gerufen wirst."
+      "empty": "Sitzungen, die du startest oder denen du beitrittst, erscheinen hier."
     },
     "home": {
       "mode": "Coding mode",
@@ -12823,8 +12823,8 @@
       "more": "Mehr",
       "openPr": "PR #{{number}} öffnen",
       "close": "Sitzung schließen",
-      "closeHint": "Sie verschwindet aus der Liste: der Worktree geht, der Branch bleibt",
-      "closeHintKeeps": "Sie verschwindet aus der Liste: der Worktree geht, der Branch bleibt und was nicht committet ist, bleibt auf dem Computer erhalten",
+      "closeHint": "Löscht den Worktree, behält den Branch",
+      "closeHintKeeps": "Löscht den Worktree, behält den Branch und was nicht committet ist",
       "closeDirtyTitle": "Sitzung ohne Speichern schließen?",
       "closeDirty_one": "{{count}} geöffnete Datei hat Änderungen, die du nicht gespeichert hast. Sie gehen beim Schließen verloren.",
       "closeDirty_other": "{{count}} geöffnete Dateien haben Änderungen, die du nicht gespeichert hast. Sie gehen beim Schließen verloren.",
@@ -21837,6 +21837,7 @@
       "continue": "Weiter",
       "doneBy": "Erledigt von {{name}} um {{time}}. {{agent}} hat die Seite neu gelesen und weitergemacht.",
       "doneByYou": "Von dir erledigt um {{time}}. {{agent}} hat die Seite neu gelesen und weitergemacht.",
+      "doneAt": "Erledigt um {{time}}. {{agent}} hat die Seite neu gelesen und weitergemacht.",
       "failed": "Hat nicht geklappt.",
       "expired": "Niemand hat es rechtzeitig geöffnet. {{name}} hat aufgehört und Bescheid gesagt.",
       "cancelled": "Anfrage abgebrochen.",
@@ -22466,7 +22467,8 @@
       "group": "Bitte von {{name}} um Hilfe am Computer",
       "where": "Auf dem Bildschirm von {{name}}",
       "doneBy": "Erledigt von {{name}} um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht.",
-      "doneByYou": "Von dir erledigt um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht."
+      "doneByYou": "Von dir erledigt um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht.",
+      "doneAt": "Erledigt um {{time}}. {{agent}} hat sich den Bildschirm noch einmal angesehen und weitergemacht."
     },
     "after": {
       "titleNoSite": "Hat den Bildschirm genutzt",
@@ -23301,7 +23303,7 @@
       "testFirst": "Teste es zuerst, um das echte Ergebnis zu sehen",
       "titleField": "Titel",
       "titlePlaceholder": "Titel · {{name}} schlägt beim Testen einen vor",
-      "cardSubtitle": "Schreib auf die Karte, was du sehen willst. Tippe auf ihre Teile, um zu ändern, wer sich darum kümmert, wann es aktualisiert wird, den Alarm und die Größe.",
+      "cardSubtitle": "Schreib auf die Karte, was du sehen willst.",
       "pinTitle": "Einen Block aus dem Chat anheften",
       "pinSubtitle": "Die Karte kommt aus dem Chat. Du wählst den Titel und ob sie neu erstellt wird.",
       "pickFromChat": "Wähle einen Block, den ein Agent schon geschickt hat:",

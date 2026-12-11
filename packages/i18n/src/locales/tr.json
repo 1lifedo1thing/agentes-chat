@@ -12724,7 +12724,7 @@
       "newRow": "Yeni oturum",
       "resize": "Liste genişliği",
       "local": "bilgisayarda",
-      "empty": "Açtığınız ya da çağrıldığınız oturumlar burada görünür."
+      "empty": "Başlattığınız ya da katıldığınız oturumlar burada görünür."
     },
     "home": {
       "mode": "Coding mode",
@@ -12749,8 +12749,8 @@
       "more": "Daha fazla",
       "openPr": "PR #{{number}} aç",
       "close": "Oturumu kapat",
-      "closeHint": "Listeden kalkar: worktree silinir, dal kalır",
-      "closeHintKeeps": "Listeden kalkar: worktree silinir, dal kalır ve commit edilmemiş olanlar bilgisayarda saklanır",
+      "closeHint": "Worktree'yi siler, dalı tutar",
+      "closeHintKeeps": "Worktree'yi siler, dalı ve commit edilmemiş olanları tutar",
       "closeDirtyTitle": "Oturum kaydedilmeden kapatılsın mı?",
       "closeDirty_one": "Açık {{count}} dosyada kaydetmediğiniz değişiklikler var. Kapatınca kaybolur.",
       "closeDirty_other": "Açık {{count}} dosyada kaydetmediğiniz değişiklikler var. Kapatınca kaybolur.",
@@ -21751,6 +21751,7 @@
       "continue": "Devam et",
       "doneBy": "{{time}} saatinde {{name}} yaptı. {{agent}} sayfayı yeniden okudu ve devam etti.",
       "doneByYou": "{{time}} saatinde siz yaptınız. {{agent}} sayfayı yeniden okudu ve devam etti.",
+      "doneAt": "{{time}} saatinde yapıldı. {{agent}} sayfayı yeniden okudu ve devam etti.",
       "failed": "Olmadı.",
       "expired": "Kimse zamanında açmadı. {{name}} durdu ve bunu bildirdi.",
       "cancelled": "İstek iptal edildi.",
@@ -22380,7 +22381,8 @@
       "group": "{{name}} bilgisayarda yardım istiyor",
       "where": "{{name}} ekranında",
       "doneBy": "{{time}} saatinde {{name}} tarafından yapıldı. {{agent}} ekrana yeniden baktı ve devam etti.",
-      "doneByYou": "{{time}} saatinde sizin tarafınızdan yapıldı. {{agent}} ekrana yeniden baktı ve devam etti."
+      "doneByYou": "{{time}} saatinde sizin tarafınızdan yapıldı. {{agent}} ekrana yeniden baktı ve devam etti.",
+      "doneAt": "{{time}} saatinde yapıldı. {{agent}} ekrana yeniden baktı ve devam etti."
     },
     "after": {
       "titleNoSite": "Ekranı kullandı",
@@ -23215,7 +23217,7 @@
       "testFirst": "Gerçek sonucu görmek için önce test edin",
       "titleField": "Başlık",
       "titlePlaceholder": "Başlık · {{name}} testte bir tane önerir",
-      "cardSubtitle": "Görmek istediğinizi karta yazın. Kimin ilgileneceğini, ne zaman güncelleneceğini, uyarıyı ve boyutu değiştirmek için parçalarına dokunun.",
+      "cardSubtitle": "Görmek istediğinizi karta yazın.",
       "pinTitle": "Sohbetten bir blok sabitle",
       "pinSubtitle": "Kart sohbetten gelir. Başlığını ve yeniden yapılıp yapılmayacağını siz seçersiniz.",
       "pickFromChat": "Bir ajanın zaten gönderdiği bir blok seçin:",

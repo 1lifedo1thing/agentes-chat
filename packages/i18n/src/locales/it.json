@@ -13301,7 +13301,7 @@
       "newRow": "Nuova sessione",
       "resize": "Larghezza dell'elenco",
       "local": "sul computer",
-      "empty": "Qui compaiono le sessioni che apri o in cui ti chiamano."
+      "empty": "Qui compaiono le sessioni che avvii o a cui partecipi."
     },
     "home": {
       "mode": "Coding mode",
@@ -13326,8 +13326,8 @@
       "more": "Altro",
       "openPr": "Apri la PR #{{number}}",
       "close": "Chiudi la sessione",
-      "closeHint": "Esce dall'elenco: il worktree se ne va, il branch resta",
-      "closeHintKeeps": "Esce dall'elenco: il worktree se ne va, il branch resta e ciò che non ha un commit viene conservato sul computer",
+      "closeHint": "Elimina il worktree, tiene il branch",
+      "closeHintKeeps": "Elimina il worktree, tiene il branch e ciò che non ha un commit",
       "closeDirtyTitle": "Chiudere la sessione senza salvare?",
       "closeDirty_one": "{{count}} file aperto ha modifiche che non hai salvato. Andranno perse alla chiusura.",
       "closeDirty_many": "{{count}} file aperti hanno modifiche che non hai salvato. Andranno perse alla chiusura.",
@@ -22524,6 +22524,8 @@
       "doneBy_female": "Fatto da {{name}} alle {{time}}. {{agent}} ha riletto la pagina ed è andata avanti.",
       "doneByYou": "Fatto da te alle {{time}}. {{agent}} ha riletto la pagina ed è andato avanti.",
       "doneByYou_female": "Fatto da te alle {{time}}. {{agent}} ha riletto la pagina ed è andata avanti.",
+      "doneAt": "Fatto alle {{time}}. {{agent}} ha riletto la pagina ed è andato avanti.",
+      "doneAt_female": "Fatto alle {{time}}. {{agent}} ha riletto la pagina ed è andata avanti.",
       "failed": "Non ha funzionato.",
       "expired": "Nessuno l'ha aperta in tempo. {{name}} si è fermato e l'ha detto.",
       "expired_female": "Nessuno l'ha aperta in tempo. {{name}} si è fermata e l'ha detto.",
@@ -23238,7 +23240,9 @@
       "doneBy": "Fatto da {{name}} alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andato avanti.",
       "doneBy_female": "Fatto da {{name}} alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti.",
       "doneByYou": "Fatto da te alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andato avanti.",
-      "doneByYou_female": "Fatto da te alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti."
+      "doneByYou_female": "Fatto da te alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti.",
+      "doneAt": "Fatto alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andato avanti.",
+      "doneAt_female": "Fatto alle {{time}}. {{agent}} ha guardato di nuovo lo schermo ed è andata avanti."
     },
     "after": {
       "titleNoSite": "Ha usato lo schermo",
@@ -24119,7 +24123,7 @@
       "testFirst": "Provalo prima per vedere il risultato reale",
       "titleField": "Titolo",
       "titlePlaceholder": "Titolo · {{name}} ne suggerisce uno nel test",
-      "cardSubtitle": "Scrivi sulla scheda cosa vuoi vedere. Tocca le sue parti per cambiare chi se ne occupa, quando si aggiorna, l'avviso e la dimensione.",
+      "cardSubtitle": "Scrivi sulla scheda cosa vuoi vedere.",
       "pinTitle": "Fissa un blocco dalla chat",
       "pinSubtitle": "La scheda arriva dalla chat. Scegli tu il titolo e se viene rifatta.",
       "pickFromChat": "Scegli un blocco che un agente ha già inviato:",
