@@ -1070,7 +1070,6 @@ export function NewAgentDialog({
                             if (name) react();
                           }}
                         />
-                        <span aria-hidden="true">.</span>
                       </p>
                       {ideas.length > 0 && (
                         <span className="nac__names">

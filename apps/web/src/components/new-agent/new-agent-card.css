@@ -274,17 +274,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 5px;
+  gap: 0 var(--space-1);
   margin: 0;
   color: var(--ink);
   font-size: 17px;
   font-weight: 600;
   line-height: 24px;
-}
-/* The full stop, glued to the name's last line however many lines it takes. */
-.nac__hi > span:last-child {
-  align-self: flex-end;
-  margin-left: -5px;
 }
 .nac__name,
 .nac__what {
@@ -295,13 +290,11 @@
   border-radius: 6px;
   cursor: text;
 }
-/* As wide as its name, up to the bubble's line less its full stop: a longer name wraps inside it, the full stop
-   after its last line. */
+/* As wide as its name, up to the bubble's line: a longer name wraps inside it. */
 .nac__name {
   min-width: 3.2ch;
-  max-width: calc(100% - 1ch);
-  margin: 0 -3px;
-  padding: 0 3px;
+  max-width: 100%;
+  padding: 0 2px;
   overflow: hidden;
   color: var(--ink);
   white-space: pre-wrap;
@@ -915,10 +908,7 @@
   }
 }
 
-/* From scratch, while it has no name: "Oi, eu sou …" with no closing period, and three ideas with a dice. */
-.nac__name:placeholder-shown + span {
-  display: none;
-}
+/* From scratch, while it has no name: three ideas with a dice. */
 .nac__names {
   display: flex;
   flex-wrap: wrap;
