@@ -475,13 +475,14 @@ html:not([data-pointer]) .vlt-list .vlt-row:focus-visible {
 .vlt-import > .ac-setnote {
   margin: 0;
 }
+/* The drop zone: its icon and its two lines, as tall as they need. Wide, the icon leads the lines on one row. */
 .vlt-drop__area {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   width: 100%;
-  padding: 32px 20px;
+  padding: 20px;
   box-sizing: border-box;
   border: 1.5px dashed var(--line2);
   border-radius: 20px;
@@ -511,13 +512,28 @@ html:not([data-pointer]) .vlt-drop__area:focus-visible {
 .vlt-drop__icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   margin-bottom: 4px;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--raised);
   box-shadow: var(--e2), var(--top);
   color: var(--ink2);
+}
+@media (min-width: 641px) {
+  .vlt-drop__area {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    text-align: start;
+  }
+  .vlt-drop__icon {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
 }
 .vlt-import__file,
 .vlt-import__done {

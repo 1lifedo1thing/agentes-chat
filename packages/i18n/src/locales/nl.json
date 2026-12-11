@@ -5588,7 +5588,6 @@
     "import": {
       "open": "Importeren",
       "title": "Wachtwoorden importeren",
-      "text": "Uit een bestand dat je browser of wachtwoordmanager exporteert (.csv).",
       "dropTitle": "Zet het bestand hier neer",
       "dropText": "of klik om het op je computer te kiezen",
       "reading": "Bestand lezen…",

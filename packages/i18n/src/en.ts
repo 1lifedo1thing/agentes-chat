@@ -6277,7 +6277,7 @@ export const en = {
     new: {
       open: "New item",
       title: "New item",
-      text: "Save it once. Your agents use it without seeing a password or a key.",
+      text: "Agents use it without seeing passwords or keys.",
       what: "What do you want to save?",
       who: "Who can use it",
       teamLocked: "Only people who manage the Vault can save team items. This one stays yours.",
@@ -6288,7 +6288,6 @@ export const en = {
     import: {
       open: "Import",
       title: "Import passwords",
-      text: "From a file your browser or password manager exports (.csv).",
       dropTitle: "Drop the file here",
       dropText: "or click to choose it on your computer",
       reading: "Reading the file…",
@@ -6333,7 +6332,7 @@ export const en = {
     env: {
       open: "Import .env",
       title: "Import keys",
-      text: "Takes a .env file, with one NAME=value line per key, or a JSON object of names and values.",
+      text: "A .env file with one NAME=value per line, or a JSON object of names and values.",
       paste: "Or paste its contents here",
       review: "Review",
       none: "No NAME=value line found. Check the file and try again.",

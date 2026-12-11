@@ -5965,7 +5965,6 @@
     "import": {
       "open": "Importuj",
       "title": "Importuj hasła",
-      "text": "Z pliku eksportowanego przez przeglądarkę lub menedżer haseł (.csv).",
       "dropTitle": "Upuść plik tutaj",
       "dropText": "albo kliknij, aby wybrać go na komputerze",
       "reading": "Odczytywanie pliku…",

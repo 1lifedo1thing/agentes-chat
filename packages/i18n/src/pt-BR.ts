@@ -6014,7 +6014,7 @@ export const ptBR = {
     new: {
       open: "Novo item",
       title: "Novo item",
-      text: "Salve uma vez. Seus agentes usam sem ver a senha ou a chave.",
+      text: "Os agentes usam sem ver senhas ou chaves.",
       what: "O que você quer salvar?",
       who: "Quem pode usar",
       teamLocked: "Só quem gerencia o Cofre salva itens da equipe. Este fica só seu.",
@@ -6025,7 +6025,6 @@ export const ptBR = {
     import: {
       open: "Importar",
       title: "Importar senhas",
-      text: "De um arquivo que seu navegador ou gerenciador de senhas exporta (.csv).",
       dropTitle: "Solte o arquivo aqui",
       dropText: "ou clique para escolher no seu computador",
       reading: "Lendo o arquivo…",
@@ -6069,7 +6068,7 @@ export const ptBR = {
     env: {
       open: "Importar .env",
       title: "Importar chaves",
-      text: "Aceita um arquivo .env, com uma linha NOME=valor por chave, ou um JSON de nomes e valores.",
+      text: "Um arquivo .env com um NOME=valor por linha, ou um JSON de nomes e valores.",
       paste: "Ou cole o conteúdo aqui",
       review: "Revisar",
       none: "Nenhuma linha NOME=valor encontrada. Confira o arquivo e tente de novo.",

@@ -5562,7 +5562,6 @@
     "import": {
       "open": "İçe aktar",
       "title": "Şifreleri içe aktar",
-      "text": "Tarayıcınızın ya da şifre yöneticinizin dışa aktardığı bir dosyadan (.csv).",
       "dropTitle": "Dosyayı buraya bırakın",
       "dropText": "ya da bilgisayarınızda seçmek için tıklayın",
       "reading": "Dosya okunuyor…",

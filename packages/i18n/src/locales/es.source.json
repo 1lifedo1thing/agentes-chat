@@ -13729,9 +13729,6 @@
   "vault.import.title": {
     "value": "Import passwords"
   },
-  "vault.import.text": {
-    "value": "From a file your browser or password manager exports (.csv)."
-  },
   "vault.import.dropTitle": {
     "value": "Drop the file here"
   },

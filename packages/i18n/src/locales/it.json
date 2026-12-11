@@ -5775,7 +5775,6 @@
     "import": {
       "open": "Importa",
       "title": "Importa password",
-      "text": "Da un file che esporta il tuo browser o gestore di password (.csv).",
       "dropTitle": "Trascina qui il file",
       "dropText": "oppure fai clic per sceglierlo sul tuo computer",
       "reading": "Lettura del file…",

@@ -5762,7 +5762,6 @@
     "import": {
       "open": "Importar",
       "title": "Importar contraseñas",
-      "text": "Desde un archivo que exporta tu navegador o gestor de contraseñas (.csv).",
       "dropTitle": "Suelta el archivo aquí",
       "dropText": "o haz clic para elegirlo en tu computadora",
       "reading": "Leyendo el archivo…",

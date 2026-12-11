@@ -5769,7 +5769,6 @@
     "import": {
       "open": "Importer",
       "title": "Importer des mots de passe",
-      "text": "Depuis un fichier exporté par votre navigateur ou votre gestionnaire de mots de passe (.csv).",
       "dropTitle": "Déposez le fichier ici",
       "dropText": "ou cliquez pour le choisir sur votre ordinateur",
       "reading": "Lecture du fichier…",

@@ -5591,7 +5591,6 @@
     "import": {
       "open": "Importieren",
       "title": "Passwörter importieren",
-      "text": "Aus einer Datei, die dein Browser oder Passwort-Manager exportiert (.csv).",
       "dropTitle": "Datei hier ablegen",
       "dropText": "oder klicken, um sie auf deinem Computer zu wählen",
       "reading": "Datei wird gelesen…",

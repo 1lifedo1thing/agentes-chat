@@ -5390,7 +5390,6 @@
     "import": {
       "open": "Impor",
       "title": "Impor kata sandi",
-      "text": "Dari file yang diekspor browser atau pengelola kata sandimu (.csv).",
       "dropTitle": "Letakkan file di sini",
       "dropText": "atau klik untuk memilihnya di komputermu",
       "reading": "Membaca file…",
