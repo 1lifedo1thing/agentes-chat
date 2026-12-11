@@ -60,12 +60,16 @@ const TYPED = [
 ];
 const SENTINEL = "Zq9 evil.com";
 const withoutUrls = (s: string) => s.replace(/https?:\/\/\S+/g, "");
-/** The headline as it reads: its last words keep together in a span of their own. */
-const headline = (html: string) =>
-  (html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "?")
-    .replace(/<[^>]+>/g, "")
+/** The words of a fragment of the email's own HTML as they read: each tag dropped, from its "<" to its ">". */
+const read = (fragment: string) =>
+  fragment
+    .split("<")
+    .map((piece, i) => (i === 0 ? piece : piece.slice(piece.indexOf(">") + 1)))
+    .join("")
     .replaceAll("&#39;", "'")
     .replaceAll("\u00a0", " ");
+/** The headline as it reads: its last words keep together in a span of their own. */
+const headline = (html: string) => read(html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "?");
 const buttons = (t: EmailTemplate) =>
   [...renderEmail(t, art).html.matchAll(/<a class="btn" href="([^"]*)"[^>]*>.*?<span[^>]*>([^<]*)<\/span>/g)].map(
     (m) => ({ url: (m[1] ?? "").replaceAll("&amp;", "&"), label: (m[2] ?? "").replaceAll("&#39;", "'") }),
@@ -419,12 +423,7 @@ describe("the look", () => {
     // Headlines and paragraphs of every kind, the fallback's words before its address (which breaks anywhere); the
     // plain text is as written.
     const room: Record<string, number> = { "h1 ink": 10, tx: 15, mu: 15, fa: 22 };
-    const words = (inner: string) =>
-      inner
-        .replace(/<[^>]+>/g, "")
-        .replaceAll("&#39;", "'")
-        .replaceAll("\u00a0", " ")
-        .split(" ");
+    const words = (inner: string) => read(inner).split(" ");
     for (const id of Object.keys(EMAIL_SAMPLES)) {
       const texts = [...html(id).matchAll(/<(h1|p) class="(h1 ink|tx|mu|fa)"[^>]*>(.*?)<\/\1>/g)]
         .map(([, , cls = "", inner = ""]) => ({ cls, inner: inner.split("<br>")[0] ?? "" }))

@@ -210,7 +210,10 @@ export const words: EmailWords = {
     personal: {
       body: () => "Der Computer deiner Agenten ist an und eingerichtet, mit einem eigenen Benutzer für jeden Agenten.",
       steps: {
-        task: ["Gib ihnen eine erste Aufgabe.", "Öffne eine Unterhaltung mit einem deiner Agenten und sag, was du brauchst."],
+        task: [
+          "Gib ihnen eine erste Aufgabe.",
+          "Öffne eine Unterhaltung mit einem deiner Agenten und sag, was du brauchst.",
+        ],
       },
       why: () => "Du erhältst diese E-Mail, weil dieser Workspace auf agentes.chat dir gehört.",
     },
