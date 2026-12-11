@@ -16,7 +16,11 @@ describe("the providers a phone signs in with", () => {
 
   test("iOS offers them only beside Apple's, as the App Store asks; without it, the e-mail alone", () => {
     expect(socialProvidersOn(on, "ios")).toEqual([]);
-    expect(socialProvidersOn({ google: true, github: true, apple: true }, "ios")).toEqual(["apple", "google", "github"]);
+    expect(socialProvidersOn({ google: true, github: true, apple: true }, "ios")).toEqual([
+      "apple",
+      "google",
+      "github",
+    ]);
     expect(socialProvidersOn({ google: true, github: true, apple: true }, "ios", ["google"])).toEqual(["google"]);
   });
 

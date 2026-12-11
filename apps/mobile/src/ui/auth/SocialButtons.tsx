@@ -11,8 +11,8 @@ import { reportError } from "@/lib/error-reports";
 import { readValueSync, writeValue } from "@/lib/storage";
 import { Button } from "../Button";
 import { haptics } from "../haptics";
-import { withAlpha } from "../palette";
 import { PressScale } from "../PressScale";
+import { withAlpha } from "../palette";
 import { controlRadius } from "../radius";
 import { Text } from "../Text";
 import { useTheme } from "../theme";
@@ -52,6 +52,9 @@ export function LastUsed({ children, on }: { children: ReactNode; on: boolean })
   );
 }
 
+/** A provider's tile on the first screen: as tall as a button beside it. */
+const TILE = 50;
+
 const styles = StyleSheet.create({
   last: {
     position: "absolute",
@@ -85,9 +88,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
-
-/** A provider's tile on the first screen: as tall as a button beside it. */
-const TILE = 50;
 
 /** The providers this phone signs in with (`socialProvidersOn`), or only `only` (the ones an account is linked to). */
 export function useSocialProviders(only?: SignInProvider[]): SignInProvider[] {
@@ -323,11 +323,7 @@ function SocialTile({
       style={[styles.tile, { borderRadius: controlRadius(TILE), opacity: disabled ? 0.5 : 1 }]}
     >
       <View style={[styles.tileFace, { backgroundColor: colors.raised, borderColor: withAlpha(colors.ink, 0.1) }]}>
-        {pending ? (
-          <ActivityIndicator color={colors.ink} />
-        ) : (
-          <SocialMark provider={provider} color={colors.ink} />
-        )}
+        {pending ? <ActivityIndicator color={colors.ink} /> : <SocialMark provider={provider} color={colors.ink} />}
       </View>
     </PressScale>
   );
