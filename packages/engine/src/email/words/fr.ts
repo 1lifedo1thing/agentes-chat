@@ -42,7 +42,7 @@ export const words: EmailWords = {
             { b: org },
             ` en tant que ${role}.`,
           ]
-        : ["Vous êtes invité à rejoindre ", { b: org }, ` en tant que ${role}.`],
+        : [{ b: org }, ` vous invite en tant que ${role}.`],
     starts: (channels, agents) =>
       sentences(
         channels && ["Vous rejoindrez directement ", ...channels, "."],
@@ -492,7 +492,7 @@ export const words: EmailWords = {
     average: (average) => `moyenne sur 7 jours ${average}`,
     topStalls: "Le plus de blocages",
     topNoise: "Le plus d’exécutions pour rien, avec leur coût",
-    table: (day) => `Le tableau complet : bun run report:autonomy --day ${day}`,
+    table: (command) => ["Le tableau complet : ", command],
     why: "Vous recevez cet e-mail car cette adresse figure dans OPS_REPORT_EMAIL sur ce serveur.",
   },
   accountOpened: {
@@ -756,11 +756,18 @@ export const words: EmailWords = {
       resolved: "Ce que vous avez signalé est corrigé.",
       handed_over: "Une personne a maintenant votre demande et va vous répondre.",
     },
-    from: (host) =>
+    from: (host, ai) =>
       host
-        ? atHost("Réponse des personnes qui gèrent le serveur agentes.chat", "sur", host)
-        : "Réponse d’agentes.chat.",
-    ai: "Un assistant IA a rédigé cette réponse.",
+        ? atHost(
+            ai
+              ? "Un assistant IA a rédigé cette réponse pour les personnes qui gèrent le serveur agentes.chat"
+              : "Réponse des personnes qui gèrent le serveur agentes.chat",
+            "sur",
+            host,
+          )
+        : ai
+          ? "Un assistant IA d’agentes.chat a rédigé cette réponse."
+          : "Réponse d’agentes.chat.",
     reply: (address) => ["Pour répondre, écrivez à ", { mail: address }, "."],
     why: "Vous recevez cet e-mail car vous avez demandé de l’aide sur agentes.chat.",
   },

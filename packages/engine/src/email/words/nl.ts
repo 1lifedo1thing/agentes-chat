@@ -43,7 +43,7 @@ export const words: EmailWords = {
             { b: org },
             ` als ${role}.`,
           ]
-        : ["Je bent uitgenodigd om lid te worden van ", { b: org }, ` als ${role}.`],
+        : [{ b: org }, ` nodigt je uit als ${role}.`],
     starts: (channels, agents) =>
       sentences(channels && ["Je zit meteen in ", ...channels, "."], agents && ["Je werkt samen met ", ...agents, "."]),
     more: (n) => `nog ${n}`,
@@ -474,7 +474,7 @@ export const words: EmailWords = {
     average: (average) => `gemiddelde over 7 dagen ${average}`,
     topStalls: "Vaakst vastgelopen",
     topNoise: "Meeste runs voor niets, met hun kosten",
-    table: (day) => `De hele tabel: bun run report:autonomy --day ${day}`,
+    table: (command) => ["De hele tabel: ", command],
     why: "Je krijgt deze e-mail omdat dit adres in OPS_REPORT_EMAIL op deze server staat.",
   },
   accountOpened: {
@@ -732,11 +732,18 @@ export const words: EmailWords = {
       resolved: "Wat je meldde is opgelost.",
       handed_over: "Een persoon heeft je vraag nu en geeft je antwoord.",
     },
-    from: (host) =>
+    from: (host, ai) =>
       host
-        ? atHost("Beantwoord door de beheerders van de agentes.chat-server", "op", host)
-        : "Beantwoord door agentes.chat.",
-    ai: "Een AI-assistent schreef dit antwoord.",
+        ? atHost(
+            ai
+              ? "Een AI-assistent schreef dit antwoord voor de beheerders van de agentes.chat-server"
+              : "Beantwoord door de beheerders van de agentes.chat-server",
+            "op",
+            host,
+          )
+        : ai
+          ? "Een AI-assistent van agentes.chat schreef dit antwoord."
+          : "Beantwoord door agentes.chat.",
     reply: (address) => ["Wil je antwoorden? Schrijf naar ", { mail: address }, "."],
     why: "Je krijgt deze e-mail omdat je om hulp vroeg op agentes.chat.",
   },

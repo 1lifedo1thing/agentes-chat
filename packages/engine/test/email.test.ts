@@ -302,14 +302,16 @@ describe("the look", () => {
         holders.add(tag.slice(0, tag.indexOf(" style=")));
       }
       // A label of a few words never wraps, so a long value can't squeeze it mid-word; a longer one (a report's
-      // measure, a workspace beside its count) wraps beside a value of a word or two.
+      // measure, a workspace beside its count) wraps beside a value of a word or two. Past 14 letters, a phone under
+      // 360 px wraps it at its spaces.
       // With a line under it (a report's 7-day average) the cell wraps, as that line may be the longer one.
-      for (const [, style = "", label = "", under] of html.matchAll(
-        /<td class="mu(?: wh)?" valign="top" style="([^"]*)">([^<]*)(<br>)?/g,
+      for (const [, narrow, style = "", label = "", under] of html.matchAll(
+        /<td class="mu(?: wh)?( kl)?" valign="top" style="([^"]*)">([^<]*)(<br>)?/g,
       ))
-        expect({ label, kept: style.includes("white-space:nowrap") }).toEqual({
+        expect({ label, kept: style.includes("white-space:nowrap"), narrow: !!narrow }).toEqual({
           label,
           kept: label.length <= 18 && !under,
+          narrow: label.length > 14 && label.length <= 18 && !under,
         });
     }
     // Paragraphs, facts' values and a workspace's name as a label (first row and the rest), people's names and
@@ -326,6 +328,39 @@ describe("the look", () => {
       '<td class="tx"',
       '<td valign="top" class="tx"',
     ]);
+  });
+
+  test("a fact's value breaks inside a word only when one may not fit beside the widest label kept on its line", () => {
+    const value = (t: EmailTemplate, said: string) => {
+      const html = renderEmail(t, art).html;
+      const at = html.indexOf(`>${said}</td>`);
+      return html.slice(html.lastIndexOf("<td ", at), at);
+    };
+    const invite = EMAIL_SAMPLES["calendar_invite.en"] as Extract<EmailTemplate, { kind: "calendar_invite" }>;
+    // Beside "Invited by" (10 letters) a 14-letter word fits a 320 px phone; beside "Espacio de trabajo" (18) it may not.
+    expect(value({ ...invite, orgName: "Personalabteil" }, "Personalabteil")).not.toContain("overflow-wrap:anywhere");
+    expect(value({ ...invite, locale: "es", orgName: "Personalabteil" }, "Personalabteil")).toContain(
+      "overflow-wrap:anywhere",
+    );
+    // A short value stays whole: breakable anywhere, it could be squeezed to a letter a line.
+    expect(value({ ...invite, locale: "es", inviterName: "Walter" }, "Walter")).not.toContain("overflow-wrap:anywhere");
+  });
+
+  test("a waiting request's time shares its name's line, so the line under them keeps the text's whole width", () => {
+    const { html } = renderEmail(EMAIL_SAMPLES["approval_digest-many.en"] as EmailTemplate, art);
+    expect(html.slice(html.indexOf(">Atlas</p>"))).toMatch(
+      /^>Atlas<\/p><\/td><td class="mu" [^>]*>4\u00a0h\u00a0ago<\/td><\/tr><\/table><p class="mu"/,
+    );
+  });
+
+  test("the fallback address breaks only between its pieces, each held whole and underlined, and copies as sent", () => {
+    const { html } = renderEmail(EMAIL_SAMPLES["password_reset.en"] as EmailTemplate, art);
+    const [, href, inner = ""] = /<a class="ln-m" href="([^"]+)"[^>]*>(.*?)<\/a><\/p>/.exec(html) ?? [];
+    const pieces = inner
+      .split("<wbr>")
+      .map((p) => /^<span style="display:inline-block;text-decoration:underline">([^<]*)<\/span>$/.exec(p)?.[1]);
+    expect(pieces).toEqual(["https://agentes.chat", "/", "reset-password?", "token=", "Qm9h3x9TZkLw"]);
+    expect(pieces.join("")).toBe(href ?? "");
   });
 
   test("an expired invitation link's request names nobody and still reads", () => {
@@ -825,13 +860,12 @@ describe("jobs queued before this look", () => {
       expect(`${r.subject}${r.html}${r.text}`).not.toMatch(/undefined|null|\{\w+\}/);
     }
     const [invitation, budget, digest] = old.map((t) => renderEmail(t, art).text);
-    expect(invitation).toContain("You're invited to join Acme as a member.");
+    expect(invitation).toContain("Acme invited you to join as a member.");
     // A percentage only: owners who aren't admins never see money.
     expect(budget).toContain("Used 80% of this month's budget · Acme");
     expect(budget).not.toContain("$");
     expect(digest).toContain(`Ada · Merge PR #42 · 5\u00a0h\u00a0ago`);
     expect(digest).toContain(`An agent · Deploy · 1\u00a0h\u00a0ago`);
-    // No `afterHours`: the footer stops after its first sentence.
     expect(digest).toContain("You got this email because you can approve these requests in Acme.\n");
   });
 });
@@ -969,7 +1003,7 @@ describe("outbox delivery", () => {
     expect(digests).toHaveLength(1);
     for (const d of digests) {
       expect(d.payload).toMatchObject({
-        template: { url: `https://x/org/${f.org.id}/approvals?open=${approval?.id}`, afterHours: 4 },
+        template: { url: `https://x/org/${f.org.id}/approvals?open=${approval?.id}` },
       });
     }
   });

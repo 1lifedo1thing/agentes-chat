@@ -32,7 +32,7 @@ export const ptBR: Words = {
     body: (inviter, email, org, role) =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} convidou você para entrar na `, { b: org }, ` como ${role}.`]
-        : ["Você recebeu um convite para entrar na ", { b: org }, ` como ${role}.`],
+        : [{ b: org }, ` convidou você para entrar como ${role}.`],
     starts: (channels, agents) =>
       sentences(channels && ["Você já entra em ", ...channels, "."], agents && ["Vai trabalhar com ", ...agents, "."]),
     more: (n) => `mais ${n}`,
@@ -447,7 +447,7 @@ export const ptBR: Words = {
     average: (average) => `média de 7 dias ${average}`,
     topStalls: "Mais travas",
     topNoise: "Mais execuções à toa, com o custo",
-    table: (day) => `A tabela inteira: bun run report:autonomy --day ${day}`,
+    table: (command) => ["A tabela inteira: ", command],
     why: "Você recebeu este e-mail porque este endereço está em OPS_REPORT_EMAIL neste servidor.",
   },
   accountOpened: {
@@ -706,11 +706,18 @@ export const ptBR: Words = {
       resolved: "O que você relatou foi corrigido.",
       handed_over: "Uma pessoa já está com o seu pedido e vai responder a você.",
     },
-    from: (host) =>
+    from: (host, ai) =>
       host
-        ? atHost("Respondido por quem cuida do servidor do agentes.chat", "em", host)
-        : "Respondido pelo agentes.chat.",
-    ai: "Um assistente de IA escreveu esta resposta.",
+        ? atHost(
+            ai
+              ? "Um assistente de IA escreveu esta resposta para quem cuida do servidor do agentes.chat"
+              : "Respondido por quem cuida do servidor do agentes.chat",
+            "em",
+            host,
+          )
+        : ai
+          ? "Um assistente de IA do agentes.chat escreveu esta resposta."
+          : "Respondido pelo agentes.chat.",
     reply: (address) => ["Para responder, escreva para ", { mail: address }, "."],
     why: "Você recebeu este e-mail porque pediu ajuda no agentes.chat.",
   },

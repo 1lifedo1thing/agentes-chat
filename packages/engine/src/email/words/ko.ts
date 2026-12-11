@@ -41,7 +41,7 @@ export const words: EmailWords = {
     body: (inviter, email, org, role) =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} 님이 `, { b: org }, `에 ${role}로 초대했어요.`]
-        : [{ b: org }, `에 ${role}로 초대받았어요.`],
+        : [{ b: org }, `에서 ${role}로 초대했어요.`],
     starts: (channels, agents) =>
       sentences(
         channels && [...channels, " 채널에 바로 참여해요."],
@@ -430,7 +430,7 @@ export const words: EmailWords = {
     average: (average) => `7일 평균 ${average}`,
     topStalls: "멈춤이 가장 많은 곳",
     topNoise: "괜한 실행이 가장 많은 곳과 그 비용",
-    table: (day) => `전체 표: bun run report:autonomy --day ${day}`,
+    table: (command) => ["전체 표: ", command],
     why: "이 주소가 이 서버의 OPS_REPORT_EMAIL에 있어서 이 메일을 보내 드렸어요.",
   },
   accountOpened: {
@@ -681,11 +681,18 @@ export const words: EmailWords = {
       resolved: "알려 주신 문제를 고쳤어요.",
       handed_over: "이제 담당자가 요청을 맡아 답변드릴 거예요.",
     },
-    from: (host) =>
+    from: (host, ai) =>
       host
-        ? ["이 답변은 ", { nobr: host }, "의 agentes.chat 서버 운영자가 보냈어요."]
-        : "이 답변은 agentes.chat에서 보냈어요.",
-    ai: "이 답변은 AI 어시스턴트가 작성했어요.",
+        ? [
+            "이 답변은 ",
+            { nobr: host },
+            ai
+              ? "의 agentes.chat 서버 운영자를 대신해 AI 어시스턴트가 작성했어요."
+              : "의 agentes.chat 서버 운영자가 보냈어요.",
+          ]
+        : ai
+          ? "이 답변은 agentes.chat의 AI 어시스턴트가 작성했어요."
+          : "이 답변은 agentes.chat에서 보냈어요.",
     reply: (address) => ["답장하려면 ", { mail: address }, "(으)로 연락해 주세요."],
     why: "agentes.chat에서 도움을 요청하셔서 이 메일을 보내 드렸어요.",
   },

@@ -312,8 +312,6 @@ export type EmailTemplate =
       /** `agentName` empty: "an agent" in the email's language. */
       items: { agentName: string; agentColor?: string; title: string; ageHours: number }[];
       url: string;
-      /** `APPROVAL_REMINDER_HOURS` when it was queued: the footer says how often it comes. */
-      afterHours?: number;
       personal?: true;
     }
   /**
@@ -1204,7 +1202,8 @@ function docOf(t: EmailTemplate, sender: string | null): EmailDoc {
           counts(t.noise),
           ...top(c.topStalls, t.topStalls),
           ...top(c.topNoise, t.topNoise),
-          { small: c.table(t.day) },
+          // The command moves down whole: a line would split its flag from it.
+          { small: c.table({ nobr: `bun run report:autonomy --day ${t.day}` }) },
         ],
         c.why,
       );
@@ -1415,11 +1414,11 @@ function docOf(t: EmailTemplate, sender: string | null): EmailDoc {
         c.headline,
         [
           ...answer.map((p): Block => ({ p })),
-          // Who answered, and how to answer back, in one quiet line under the answer.
+          // Who answered and how, then how to answer back, in one quiet line under the answer.
           {
             small: sentences(
-              ...[c.from(sender), ...(t.assistedByAi ? [c.ai] : []), ...(t.support ? [c.reply(t.support)] : [])].map(
-                (part): Inline[] => (Array.isArray(part) ? part : [part]),
+              ...[c.from(sender, t.assistedByAi), ...(t.support ? [c.reply(t.support)] : [])].map((part): Inline[] =>
+                Array.isArray(part) ? part : [part],
               ),
             ),
           },
@@ -2094,7 +2093,6 @@ export async function queueApprovalDigests(db: Database, publicUrl: string, afte
             })),
             // One request: the button opens it.
             url: `${publicUrl.replace(/\/$/, "")}/org/${orgId}/approvals${items.length === 1 ? `?open=${items[0]?.id}` : ""}`,
-            afterHours,
             ...mode,
           },
         });

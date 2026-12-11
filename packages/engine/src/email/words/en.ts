@@ -18,9 +18,14 @@ export type Step = [title: string, text: string];
  * alone: with the word it may not fit a 320 px phone's line (digits run wide), and would then break inside again or
  * leave the word alone on a line of its own.
  */
-/** Sentences of inline parts, one space between them, the missing ones left out. */
+/** Sentences of inline parts, the missing ones left out: a space between two, none after a full-width stop ("。"). */
 export const sentences = (...parts: (Inline[] | null)[]): Inline[] =>
-  parts.filter((p): p is Inline[] => p !== null).flatMap((p, i) => (i > 0 ? [" ", ...p] : p));
+  parts
+    .filter((p): p is Inline[] => p !== null)
+    .flatMap((p, i, all) => {
+      const end = all[i - 1]?.at(-1);
+      return i > 0 && !(typeof end === "string" && /[。！？]$/.test(end)) ? [" ", ...p] : p;
+    });
 
 export const atHost = (lead: string, word: string, host: string): Text =>
   host.length > 36 ? [`${lead} ${word} `, { nobr: `${host}.` }] : [`${lead} `, { nobr: `${word} ${host}.` }];
@@ -58,7 +63,7 @@ export const en = {
     body: (inviter: string, email: string | null, org: string, role: string): Text =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} invited you to join `, { b: org }, ` as ${role}.`]
-        : ["You're invited to join ", { b: org }, ` as ${role}.`],
+        : [{ b: org }, ` invited you to join as ${role}.`],
     /**
      * What the person starts with besides #general and the right hand (ADR 0184): the channels they join and the
      * agents they work with, each list already joined in the language ("#support and #billing", each channel held
@@ -498,7 +503,7 @@ export const en = {
     average: (average: string) => `7-day average ${average}`,
     topStalls: "Most stalls",
     topNoise: "Most runs for nothing, with their cost",
-    table: (day: string) => `The whole table: bun run report:autonomy --day ${day}`,
+    table: (command: Inline): Text => ["The whole table: ", command],
     why: "You got this email because this address is in OPS_REPORT_EMAIL on this server.",
   },
   accountOpened: {
@@ -787,10 +792,22 @@ export const en = {
       resolved: "What you reported is fixed.",
       handed_over: "A person now has your request and will answer you.",
     },
-    /** Who answers: agentes.chat, or the people who run a self-hosted server, named by its host. */
-    from: (host: string | null): Text =>
-      host ? atHost("Answered by the people who run the agentes.chat server", "at", host) : "Answered by agentes.chat.",
-    ai: "An AI assistant wrote this answer.",
+    /**
+     * Who answers (agentes.chat, or the people who run a self-hosted server, named by its host), and that an AI
+     * assistant wrote it when one did, in one sentence.
+     */
+    from: (host: string | null, ai: boolean): Text =>
+      host
+        ? atHost(
+            ai
+              ? "An AI assistant wrote this answer for the people who run the agentes.chat server"
+              : "Answered by the people who run the agentes.chat server",
+            "at",
+            host,
+          )
+        : ai
+          ? "An AI assistant at agentes.chat wrote this answer."
+          : "Answered by agentes.chat.",
     reply: (address: string): Text => ["To answer, write to ", { mail: address }, "."],
     why: "You got this email because you asked for help on agentes.chat.",
   },

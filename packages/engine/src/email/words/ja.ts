@@ -39,7 +39,7 @@ export const words: EmailWords = {
     body: (inviter, email, org, role) =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} から、`, { b: org }, ` に${role}として招待されました。`]
-        : [{ b: org }, ` に${role}として招待されました。`],
+        : [{ b: org }, ` があなたを${role}として招待しています。`],
     starts: (channels, agents) => [
       ...(channels ? ["最初から ", ...channels, " に参加します。"] : []),
       ...(agents ? [...agents, " と一緒に働きます。"] : []),
@@ -453,7 +453,7 @@ export const words: EmailWords = {
     average: (average) => `7日間の平均 ${average}`,
     topStalls: "停滞が多い順",
     topNoise: "無駄な実行が多い順（コスト付き）",
-    table: (day) => `表全体: bun run report:autonomy --day ${day}`,
+    table: (command) => ["表全体: ", command],
     why: "このアドレスがこのサーバーの OPS_REPORT_EMAIL に設定されているため、このメールをお送りしています。",
   },
   accountOpened: {
@@ -711,11 +711,18 @@ export const words: EmailWords = {
       resolved: "ご報告いただいた問題は修正されました。",
       handed_over: "ここからは担当者がご依頼を引き継ぎ、お返事します。",
     },
-    from: (host) =>
+    from: (host, ai) =>
       host
-        ? ["この回答は ", { nobr: host }, " の agentes.chat サーバーの管理者からお送りしています。"]
-        : "この回答は agentes.chat からお送りしています。",
-    ai: "この回答は AI アシスタントが作成しました。",
+        ? [
+            "この回答は ",
+            { nobr: host },
+            ai
+              ? " の agentes.chat サーバーの管理者に代わり、AI アシスタントが作成しました。"
+              : " の agentes.chat サーバーの管理者からお送りしています。",
+          ]
+        : ai
+          ? "この回答は agentes.chat の AI アシスタントが作成しました。"
+          : "この回答は agentes.chat からお送りしています。",
     reply: (address) => ["返信する場合は、", { mail: address }, " までご連絡ください。"],
     why: "agentes.chat でお問い合わせいただいたため、このメールをお送りしています。",
   },

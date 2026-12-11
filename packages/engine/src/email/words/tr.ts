@@ -45,7 +45,7 @@ export const words: EmailWords = {
             { b: org },
             ` çalışma alanına ${role} olarak davet etti.`,
           ]
-        : [{ b: org }, ` çalışma alanına ${role} olarak davet edildiniz.`],
+        : [{ b: org }, ` sizi ${role} olarak davet etti.`],
     starts: (channels, agents, count) =>
       sentences(
         channels && ["Doğrudan ", ...channels, ` ${count.channels === 1 ? "kanalına" : "kanallarına"} katılacaksınız.`],
@@ -468,7 +468,7 @@ export const words: EmailWords = {
     average: (average) => `7 günlük ortalama ${average}`,
     topStalls: "En çok takılanlar",
     topNoise: "En çok boşa çalışanlar, maliyetleriyle",
-    table: (day) => `Tablonun tamamı: bun run report:autonomy --day ${day}`,
+    table: (command) => ["Tablonun tamamı: ", command],
     why: "Bu e-postayı, bu adres bu sunucudaki OPS_REPORT_EMAIL içinde olduğu için aldınız.",
   },
   accountOpened: {
@@ -715,9 +715,18 @@ export const words: EmailWords = {
       resolved: "Bildirdiğiniz sorun düzeltildi.",
       handed_over: "Talebinizle artık bir kişi ilgileniyor ve size yanıt verecek.",
     },
-    from: (host) =>
-      host ? atHost("agentes.chat sunucusunu yönetenler yanıtladı.", "Sunucu:", host) : "agentes.chat yanıtladı.",
-    ai: "Bu yanıtı bir yapay zeka asistanı yazdı.",
+    from: (host, ai) =>
+      host
+        ? atHost(
+            ai
+              ? "Bu yanıtı, agentes.chat sunucusunu yönetenler adına bir yapay zeka asistanı yazdı."
+              : "agentes.chat sunucusunu yönetenler yanıtladı.",
+            "Sunucu:",
+            host,
+          )
+        : ai
+          ? "Bu yanıtı agentes.chat'in yapay zeka asistanı yazdı."
+          : "agentes.chat yanıtladı.",
     reply: (address) => ["Yanıtlamak için ", { mail: address }, " adresine yazın."],
     why: "Bu e-postayı, agentes.chat'te yardım istediğiniz için aldınız.",
   },

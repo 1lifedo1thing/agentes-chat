@@ -36,7 +36,7 @@ export const words: EmailWords = {
     body: (inviter, email, org, role) =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} 邀请你以${role}身份加入 `, { b: org }, "。"]
-        : [`你受邀以${role}身份加入 `, { b: org }, "。"],
+        : [{ b: org }, ` 邀请你以${role}身份加入。`],
     starts: (channels, agents) => [
       ...(channels ? ["你会直接加入 ", ...channels, "。"] : []),
       ...(agents ? ["你将和 ", ...agents, " 一起工作。"] : []),
@@ -398,7 +398,7 @@ export const words: EmailWords = {
     average: (average) => `7 天平均 ${average}`,
     topStalls: "卡住最多",
     topNoise: "白跑最多，附费用",
-    table: (day) => `完整表格：bun run report:autonomy --day ${day}`,
+    table: (command) => ["完整表格：", command],
     why: "你收到这封邮件，是因为这个地址配置在这台服务器的 OPS_REPORT_EMAIL 中。",
   },
   accountOpened: {
@@ -631,9 +631,14 @@ export const words: EmailWords = {
       resolved: "你报告的问题已经修复。",
       handed_over: "现在已有专人接手你的请求，并会回复你。",
     },
-    from: (host) =>
-      host ? ["由 ", { nobr: host }, " 上 agentes.chat 服务器的管理人员回复。"] : "由 agentes.chat 回复。",
-    ai: "这条回复由 AI 助手撰写。",
+    from: (host, ai) =>
+      host
+        ? ai
+          ? ["这条回复由 AI 助手代 ", { nobr: host }, " 上 agentes.chat 服务器的管理人员撰写。"]
+          : ["由 ", { nobr: host }, " 上 agentes.chat 服务器的管理人员回复。"]
+        : ai
+          ? "这条回复由 agentes.chat 的 AI 助手撰写。"
+          : "由 agentes.chat 回复。",
     reply: (address) => ["如需回复，请写信至 ", { mail: address }, "。"],
     why: "你收到这封邮件，是因为你在 agentes.chat 上请求了帮助。",
   },

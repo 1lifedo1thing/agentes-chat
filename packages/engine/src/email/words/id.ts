@@ -36,7 +36,7 @@ export const words: EmailWords = {
     body: (inviter, email, org, role) =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} mengundangmu bergabung ke `, { b: org }, ` sebagai ${role}.`]
-        : ["Kamu diundang bergabung ke ", { b: org }, ` sebagai ${role}.`],
+        : [{ b: org }, ` mengundangmu bergabung sebagai ${role}.`],
     starts: (channels, agents) =>
       sentences(
         channels && ["Kamu langsung masuk ke ", ...channels, "."],
@@ -440,7 +440,7 @@ export const words: EmailWords = {
     average: (average) => `rata-rata 7 hari ${average}`,
     topStalls: "Paling banyak macet",
     topNoise: "Paling banyak proses sia-sia, dengan biayanya",
-    table: (day) => `Tabel lengkapnya: bun run report:autonomy --day ${day}`,
+    table: (command) => ["Tabel lengkapnya: ", command],
     why: "Kamu menerima email ini karena alamat ini ada di OPS_REPORT_EMAIL di server ini.",
   },
   accountOpened: {
@@ -693,9 +693,18 @@ export const words: EmailWords = {
       resolved: "Yang kamu laporkan sudah diperbaiki.",
       handed_over: "Sekarang permintaanmu ditangani seseorang, dan dia akan membalasmu.",
     },
-    from: (host) =>
-      host ? atHost("Dijawab oleh pengelola server agentes.chat", "di", host) : "Dijawab oleh agentes.chat.",
-    ai: "Jawaban ini ditulis oleh asisten AI.",
+    from: (host, ai) =>
+      host
+        ? atHost(
+            ai
+              ? "Jawaban ini ditulis oleh asisten AI untuk pengelola server agentes.chat"
+              : "Dijawab oleh pengelola server agentes.chat",
+            "di",
+            host,
+          )
+        : ai
+          ? "Jawaban ini ditulis oleh asisten AI agentes.chat."
+          : "Dijawab oleh agentes.chat.",
     reply: (address) => ["Untuk membalas, kirim email ke ", { mail: address }, "."],
     why: "Kamu menerima email ini karena kamu meminta bantuan di agentes.chat.",
   },

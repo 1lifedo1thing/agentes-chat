@@ -242,6 +242,9 @@ const PHONE = [
   ".also{display:block!important;text-align:center!important}",
 ];
 
+/** A phone's under 360 px: a long fact label wraps at its spaces (`LABEL_KEPT`). */
+const NARROW = ".kl{white-space:normal!important}";
+
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 
@@ -258,11 +261,20 @@ const widthOf = (text: string) =>
 /**
  * How many letters a text's last two words may take and still move down together: half a phone's line of a heading,
  * of a fact's value, of the card's sentences, of the footer. A longer pair is left free, as holding it would push the
- * word before it onto a line of its own. Mirrored in the Cloud's mails (`held` in its shared/mail.ts).
+ * word before it onto a line of its own. Mirrored in the Cloud's mails.
  */
 const ROOM = { heading: 10, fact: 10, text: 15, footer: 22 };
-/** A fact's label kept on one line up to this many letters ("Eingeladen von"); a longer one wraps. */
-const LABEL_KEPT = 18;
+/**
+ * A fact's label kept on one line up to `long` letters ("Espacio de trabajo"), a longer one wraps. Past `short`
+ * ("Eingeladen von"), a phone under 360 px wraps it at its spaces (`NARROW`): kept, it would leave its value a word a
+ * line.
+ */
+const LABEL_KEPT = { long: 18, short: 14 };
+/**
+ * About how many letters a 320 px phone's fact row holds, its label and its value's longest word together (a space
+ * or `BREAK` splits words): an 18-letter label beside a 7-letter word, in the system fonts too, which run wider.
+ */
+const FACT_ROW = 25;
 
 /**
  * A text's parts, split before its last two words: those move down together, so a wrapped text never ends on a word
@@ -292,17 +304,18 @@ function closing(parts: Inline[], room: number): [head: Inline[], tail: Inline[]
 
 /** The longest token held whole: about a phone's line of the card's sentences. */
 const TOKEN_KEPT = 28;
+/** A number kept on the line of the word or sign after it ("10 minutes", "80 %"). */
+const numbered = (s: string) => s.replace(/(\d) (?=[\p{L}%])/gu, "$1\u00a0");
 
 /**
- * Words as the HTML shows them: a number kept on the line of the word or sign after it ("10 minutes", "80 %"), and a
- * word a line could split held whole: at a hyphen ("e-mail", "#urgent-tickets"), or at the breaks typed text gets for
+ * Words as the HTML shows them: a number kept on the line of the word or sign after it (`numbered`), and a word a
+ * line could split held whole: at a hyphen ("e-mail", "#urgent-tickets"), or at the breaks typed text gets for
  * the mail apps' linkifiers (`BREAK` after a "." or an "@"), so an address or a host never splits at its dots. A
  * longer one (a hash) can't fit a phone's line anyway: it breaks where it lands. Escaped. `hold`: off inside words
  * already held together.
  */
 const shown = (s: string, hold: boolean) =>
-  s
-    .replace(/(\d) (?=[\p{L}%])/gu, "$1\u00a0")
+  numbered(s)
     .split(" ")
     .map((word) =>
       hold && (word.includes(BREAK) || word.includes("-")) && widthOf(word) <= TOKEN_KEPT ? nobr(esc(word)) : esc(word),
@@ -364,13 +377,15 @@ function pictures(art: EmailArt) {
 }
 
 /**
- * A link's address as the fallback prints it: breakable after each "/", "?", "&" and "=" past its host, and anywhere
- * else only where a piece is longer than the line.
+ * A link's address as the fallback prints it: breakable after each "/", "?", "&" and "=" past its host. Each piece
+ * between is held whole (a line would break it at its hyphens) and breaks inside only when longer than the line. The
+ * link's underline skips a held piece, so each draws its own.
  */
 function breakable(url: string) {
   const path = url.indexOf("/", url.indexOf("//") + 2);
-  if (path < 0) return esc(url);
-  return [url.slice(0, path), ...url.slice(path).split(/(?<=[/?&=])/)].map(esc).join("<wbr>");
+  return (path < 0 ? [url] : [url.slice(0, path), ...url.slice(path).split(/(?<=[/?&=])/)])
+    .map((piece) => `<span style="display:inline-block;text-decoration:underline">${esc(piece)}</span>`)
+    .join("<wbr>");
 }
 
 function block(b: Block, src: (file: string) => string, last: boolean, pw: string): string {
@@ -392,25 +407,32 @@ function block(b: Block, src: (file: string) => string, last: boolean, pw: strin
 </tr>`,
       )
       .join("")}</table>`;
-  if ("facts" in b)
+  if ("facts" in b) {
+    // A label is a few words: it keeps its line, never one word a line beside a long value. A longer one (a report's
+    // measure, a workspace's name) wraps, beside a value of a word or two. With a line under it, the label's cell
+    // wraps: that line ("7-day average 980,413") may be the longer one.
+    const keeps = (label: string, sub?: string) => !sub && widthOf(label) <= LABEL_KEPT.long;
+    // A value breaks inside a word only when its longest piece no line breaks (a word, or words a no-break space
+    // joins: "09:00 GMT-4") may not fit beside the widest label kept on its line. Breakable anywhere, a short value
+    // would give its column the width of one letter beside a long label ("61" as "6", "1"). A label left to wrap
+    // gives way to a piece of up to 20 letters.
+    const widest = Math.max(0, ...b.facts.filter(([l, , sub]) => keeps(l, sub)).map(([l]) => widthOf(l)));
+    const fits = Math.min(20, FACT_ROW - widest);
+    const pieces = (value: Text) => numbered(plain(value)).replaceAll(BREAK, " ").split(" ");
     return `<table width="100%" class="well" ${T(`background:${L.well};border-radius:12px;margin:0 0 ${gap(20, "box")}px`)}><tr><td style="padding:4px 16px">
 <table width="100%" ${T("")}>${b.facts
       .map(([label, value, sub], i) => {
         const hair = i ? `border-top:1px solid ${L.wellHair};` : "";
-        // A label is a few words: it keeps its line, never one word a line beside a long value. A longer one (a
-        // report's measure, a workspace's name) wraps, beside a value of a word or two.
-        // With a line under it, the label's cell wraps: that line ("7-day average 980,413") may be the longer one.
-        const kept = !sub && widthOf(label) <= LABEL_KEPT ? `${P};white-space:nowrap` : pw;
-        // A value breaks inside a word only when it has one too long for a phone (an id, a hash): breakable anywhere,
-        // a short value would give its column the width of one letter beside a long label ("61" as "6", "1").
-        const wrap = /\S{20,}/.test(plain(value)) ? pw : P;
+        const kept = keeps(label, sub) ? `${P};white-space:nowrap` : pw;
+        const wrap = Math.max(...pieces(value).map(widthOf)) >= fits ? pw : P;
         const note = sub ? `<br><span style="font-size:13px;line-height:19px">${html(sub, ROOM.text)}</span>` : "";
         return `<tr>
-<td class="mu${i ? " wh" : ""}" valign="top" style="padding:10px 12px 10px 0;${hair}${kept};font-size:14px;line-height:20px;color:${L.muted}">${esc(label)}${note}</td>
+<td class="mu${i ? " wh" : ""}${keeps(label, sub) && widthOf(label) > LABEL_KEPT.short ? " kl" : ""}" valign="top" style="padding:10px 12px 10px 0;${hair}${kept};font-size:14px;line-height:20px;color:${L.muted}">${esc(label)}${note}</td>
 <td class="ink${i ? " wh" : ""}" valign="top" align="right" style="padding:10px 0;${hair}${wrap};font-size:14px;line-height:20px;font-weight:600;color:${L.ink};text-align:right">${html(value, ROOM.fact)}</td>
 </tr>`;
       })
       .join("")}</table></td></tr></table>`;
+  }
   if ("note" in b)
     return `<table width="100%" class="well" ${T(`background:${L.well};border-radius:12px;margin:0 0 ${gap(16, "box")}px`)}><tr>
 <td class="tx" style="padding:14px 16px;${pw};font-size:15px;line-height:22px;color:${L.text}">${html(b.note, ROOM.text)}</td></tr></table>`;
@@ -421,9 +443,11 @@ function block(b: Block, src: (file: string) => string, last: boolean, pw: strin
     return `<table width="100%" ${T(`margin:0 0 ${gap(8)}px`)}>${b.people
       .map((p, i) => {
         const room = under(i, b.people, 12);
-        const time = p.time
-          ? `\n<td class="mu" valign="top" align="right" style="padding:0 0 ${room}px 12px;${P};white-space:nowrap;font-size:14px;line-height:20px;color:${L.muted};text-align:right">${esc(p.time)}</td>`
-          : "";
+        const name = `<p class="ink" style="margin:0;${pw};font-size:15px;line-height:20px;font-weight:600;color:${L.ink}">${esc(p.name)}</p>`;
+        // The time shares the name's line alone: the line under them keeps the text's whole width.
+        const head = p.time
+          ? `<table width="100%" ${T("")}><tr><td valign="top">${name}</td><td class="mu" valign="top" align="right" style="padding-left:12px;${P};white-space:nowrap;font-size:14px;line-height:20px;color:${L.muted};text-align:right">${esc(p.time)}</td></tr></table>`
+          : name;
         return `<tr>
 <td width="44" valign="top" style="width:44px;padding:5px 0 ${room}px">${
           p.agent
@@ -431,7 +455,7 @@ function block(b: Block, src: (file: string) => string, last: boolean, pw: strin
             : `<table ${T("")}><tr><td class="avp" width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border:1px solid ${L.border};border-radius:10px;background:${L.well};color:${L.text};${P};font-size:13px;line-height:30px;font-weight:700">${esc(initialsOf(p.name))}</td></tr></table>`
         }</td>
 <td valign="top" style="padding:0 0 ${room}px">
-<p class="ink" style="margin:0;${pw};font-size:15px;line-height:20px;font-weight:600;color:${L.ink}">${esc(p.name)}</p><p class="mu" style="margin:0;${pw};font-size:14px;line-height:20px;color:${L.muted}">${html(p.detail, ROOM.text)}</p></td>${time}
+${head}<p class="mu" style="margin:0;${pw};font-size:14px;line-height:20px;color:${L.muted}">${html(p.detail, ROOM.text)}</p></td>
 </tr>`;
       })
       .join("")}</table>`;
@@ -569,6 +593,7 @@ ${EMAIL_DARK_HEAD}
 body{margin:0!important;padding:0!important;width:100%!important}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}
 @media (max-width:620px){${PHONE.join("")}}
+@media (max-width:359px){${NARROW}}
 </style>
 ${fonts ? `<!--[if !mso]><!--><style>@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;size-adjust:107%;src:url('${esc(`${fonts}${FONT}`)}') format('woff2')}</style><!--<![endif]-->` : ""}
 </head>

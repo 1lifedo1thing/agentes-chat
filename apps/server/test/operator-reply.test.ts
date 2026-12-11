@@ -334,14 +334,14 @@ test("each sentence and a free text reach the outbox for the account's address a
       SUBJECT,
       "The export stopped at the size limit.",
       "It works again since this morning.",
-      `Answered by the people who run the agentes.chat server at localhost:3000. An AI assistant wrote this answer. To answer, write to ${SUPPORT}.`,
+      `An AI assistant wrote this answer for the people who run the agentes.chat server at localhost:3000. To answer, write to ${SUPPORT}.`,
       "You got this email because you asked for help on agentes.chat.\nSent by the agentes.chat server at localhost:3000.\n",
     ].join("\n\n"),
   );
   expect(mail?.html).toContain(`<a class="ln-m" href="mailto:${SUPPORT}"`);
   // On agentes.chat's own server the same job names agentes.chat.
   const onCloud = renderEmail(job?.payload.template as EmailTemplate, emailArtAt("https://agentes.chat"));
-  expect(onCloud.text).toContain("\n\nAnswered by agentes.chat. An AI assistant wrote this answer.");
+  expect(onCloud.text).toContain("\n\nAn AI assistant at agentes.chat wrote this answer.");
 
   // A server with no address to write to names none.
   await forget();

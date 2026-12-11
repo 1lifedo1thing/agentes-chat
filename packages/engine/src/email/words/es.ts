@@ -38,7 +38,7 @@ export const words: EmailWords = {
     body: (inviter, email, org, role) =>
       inviter
         ? [{ b: inviter }, `${email ? ` (${email})` : ""} te invitó a unirte a `, { b: org }, ` como ${role}.`]
-        : ["Te invitaron a unirte a ", { b: org }, ` como ${role}.`],
+        : [{ b: org }, ` te invitó a unirte como ${role}.`],
     starts: (channels, agents) =>
       sentences(
         channels && ["Entras directamente en ", ...channels, "."],
@@ -471,7 +471,7 @@ export const words: EmailWords = {
     average: (average) => `promedio de 7 días ${average}`,
     topStalls: "Más atascos",
     topNoise: "Más ejecuciones para nada, con su costo",
-    table: (day) => `La tabla completa: bun run report:autonomy --day ${day}`,
+    table: (command) => ["La tabla completa: ", command],
     why: "Recibiste este correo porque esta dirección está en OPS_REPORT_EMAIL en este servidor.",
   },
   accountOpened: {
@@ -724,11 +724,18 @@ export const words: EmailWords = {
       resolved: "Lo que reportaste ya está corregido.",
       handed_over: "Una persona ya tiene tu solicitud y te va a responder.",
     },
-    from: (host) =>
+    from: (host, ai) =>
       host
-        ? atHost("Respondido por quienes administran el servidor de agentes.chat", "en", host)
-        : "Respondido por agentes.chat.",
-    ai: "Un asistente de IA escribió esta respuesta.",
+        ? atHost(
+            ai
+              ? "Un asistente de IA escribió esta respuesta para quienes administran el servidor de agentes.chat"
+              : "Respondido por quienes administran el servidor de agentes.chat",
+            "en",
+            host,
+          )
+        : ai
+          ? "Un asistente de IA de agentes.chat escribió esta respuesta."
+          : "Respondido por agentes.chat.",
     reply: (address) => ["Para responder, escribe a ", { mail: address }, "."],
     why: "Recibiste este correo porque pediste ayuda en agentes.chat.",
   },
