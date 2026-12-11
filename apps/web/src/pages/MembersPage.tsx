@@ -272,11 +272,7 @@ export function MembersPage({ embedded = false }: { embedded?: boolean } = {}) {
                           </MenuSub>
                         )}
                         {linksPassword && (
-                          <MenuItem
-                            icon="key"
-                            description={t("members.passwordLink.hint")}
-                            onSelect={() => setPasswordLinkFor({ userId: m.userId, name: m.name })}
-                          >
+                          <MenuItem icon="key" onSelect={() => setPasswordLinkFor({ userId: m.userId, name: m.name })}>
                             {t("members.passwordLink.item")}
                           </MenuItem>
                         )}

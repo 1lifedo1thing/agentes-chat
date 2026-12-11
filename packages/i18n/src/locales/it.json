@@ -8829,7 +8829,6 @@
     },
     "passwordLink": {
       "item": "Crea link per nuova password",
-      "hint": "Per quando ha dimenticato la password",
       "title": "Link per una nuova password per {{name}}",
       "lead": "Funziona una volta, per 1 ora. Mandalo dove vi scrivete.",
       "label": "Link",

@@ -8813,7 +8813,6 @@
     },
     "passwordLink": {
       "item": "Créer un lien de nouveau mot de passe",
-      "hint": "Quand la personne a oublié son mot de passe",
       "title": "Lien de nouveau mot de passe pour {{name}}",
       "lead": "Il fonctionne une fois, pendant 1 heure. Envoyez-le là où vous discutez.",
       "label": "Lien",

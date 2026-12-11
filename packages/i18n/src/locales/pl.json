@@ -9104,7 +9104,6 @@
     },
     "passwordLink": {
       "item": "Utwórz link do nowego hasła",
-      "hint": "Gdy ktoś zapomniał hasła",
       "title": "Link do nowego hasła dla: {{name}}",
       "lead": "Działa raz, przez 1 godzinę. Wyślij go tam, gdzie rozmawiacie.",
       "label": "Link",

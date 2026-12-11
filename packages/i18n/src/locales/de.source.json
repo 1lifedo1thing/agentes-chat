@@ -20834,9 +20834,6 @@
   "members.passwordLink.item": {
     "value": "Make a new-password link"
   },
-  "members.passwordLink.hint": {
-    "value": "For when they forgot their password"
-  },
   "members.passwordLink.title": {
     "value": "New-password link for {{name}}"
   },

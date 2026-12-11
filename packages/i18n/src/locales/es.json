@@ -8760,7 +8760,6 @@
     },
     "passwordLink": {
       "item": "Generar enlace de contraseña nueva",
-      "hint": "Para cuando olvidó la contraseña",
       "title": "Enlace de contraseña nueva para {{name}}",
       "lead": "Funciona una vez, durante 1 hora. Envíalo por donde hablan.",
       "label": "Enlace",

@@ -9423,7 +9423,6 @@ export const en = {
     /** On a server that sends no email, an owner's new-password link for a member (ADR 0158). */
     passwordLink: {
       item: "Make a new-password link",
-      hint: "For when they forgot their password",
       title: "New-password link for {{name}}",
       lead: "It works once, for 1 hour. Send it wherever you talk.",
       label: "Link",

@@ -8470,7 +8470,6 @@
     },
     "passwordLink": {
       "item": "Yeni şifre bağlantısı oluştur",
-      "hint": "Şifresini unuttuğunda",
       "title": "{{name}} için yeni şifre bağlantısı",
       "lead": "Bir kez, 1 saat boyunca çalışır. Konuştuğunuz yerden gönder.",
       "label": "Bağlantı",

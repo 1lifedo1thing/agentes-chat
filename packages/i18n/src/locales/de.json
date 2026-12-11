@@ -8525,7 +8525,6 @@
     },
     "passwordLink": {
       "item": "Link für neues Passwort erstellen",
-      "hint": "Wenn die Person ihr Passwort vergessen hat",
       "title": "Link für ein neues Passwort für {{name}}",
       "lead": "Er funktioniert einmal, 1 Stunde lang. Schick ihn dorthin, wo ihr euch schreibt.",
       "label": "Link",

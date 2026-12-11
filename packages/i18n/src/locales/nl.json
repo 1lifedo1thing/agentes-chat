@@ -8560,7 +8560,6 @@
     },
     "passwordLink": {
       "item": "Link voor nieuw wachtwoord maken",
-      "hint": "Voor als iemand het wachtwoord vergat",
       "title": "Link voor een nieuw wachtwoord voor {{name}}",
       "lead": "Hij werkt één keer, 1 uur lang. Stuur hem waar jullie praten.",
       "label": "Link",
