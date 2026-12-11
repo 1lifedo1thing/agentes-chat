@@ -194,7 +194,9 @@ function KpiBody({
         {spec.suffix && (
           <>
             <wbr />
-            <small className={isMarkUnit(spec.suffix) ? "wk-num__suf wk-num__mark" : "wk-num__suf"}>{spec.suffix}</small>
+            <small className={isMarkUnit(spec.suffix) ? "wk-num__suf wk-num__mark" : "wk-num__suf"}>
+              {spec.suffix}
+            </small>
           </>
         )}
       </div>
