@@ -448,8 +448,13 @@
   .team-tree__top::after {
     display: none;
   }
+  /* The workspace on top as wide as the people under it, 16 above the first. */
+  .team-tree__top,
+  .team-tree__org {
+    align-items: stretch;
+  }
   .team-tree__top {
-    padding-bottom: 0;
+    padding-bottom: var(--space-4);
   }
 }
 
