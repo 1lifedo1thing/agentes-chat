@@ -1,6 +1,6 @@
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { AccessibilityInfo, Platform, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import { EDGE_STRIPS, type Edge, edgeWash } from "./edge-blur";
 import { withAlpha } from "./palette";
@@ -60,7 +60,7 @@ function useReducedTransparency(): boolean {
  * Android, where blur is slow and weak, and with Reduce Transparency, where each strip would turn into a band of its
  * own.
  */
-export function EdgeBlur({
+export const EdgeBlur = memo(function EdgeBlur({
   edge,
   color,
   hold,
@@ -104,7 +104,7 @@ export function EdgeBlur({
       ) : null}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   band: { position: "absolute", left: 0, right: 0, overflow: "hidden" },

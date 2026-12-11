@@ -150,6 +150,8 @@ export const ChatComposer = memo(function ChatComposer({
 const ANDROID = Platform.OS === "android";
 /** The slop around the way back's circle (`JUMP`) that makes the 48 a thumb needs. */
 const JUMP_SLOP = 4;
+const JUMP_IN = FadeIn.duration(160);
+const JUMP_OUT = FadeOut.duration(120);
 
 /**
  * Back to the latest messages: a round button at the bottom right, right above the composer, as on the web.
@@ -176,13 +178,14 @@ export function ToLatest({ unseen, onPress }: { unseen: Unseen; onPress: () => v
   ].filter(Boolean);
   return (
     <Animated.View
-      entering={reducedMotion ? undefined : FadeIn.duration(160)}
-      exiting={reducedMotion ? undefined : FadeOut.duration(120)}
+      entering={reducedMotion ? undefined : JUMP_IN}
+      exiting={reducedMotion ? undefined : JUMP_OUT}
       pointerEvents="box-none"
       style={ANDROID ? styles.jumpBox : undefined}
     >
       <PressScale
         to={0.92}
+        unstable_pressDelay={0}
         onPress={onPress}
         accessibilityRole="button"
         // A 40-point circle: 4 around it gives the 48 a thumb needs.

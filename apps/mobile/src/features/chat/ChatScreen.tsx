@@ -752,20 +752,25 @@ function Chat({
   // while the list is away or its shape stands in for it (the skeleton draws over the list).
   const skeleton = loading || (showList && !placed);
   const edgeInList = !loading && listUp && !skeleton;
-  const topEdge = OPAQUE_BAR ? null : walled && wallSize ? (
-    <>
-      <EdgeBlur edge="top" color={c.bg} hold={topHold} wash={false} style={{ top: 0, height: topBand }} />
-      <WallpaperBand
-        wallpaper={backdrop.wallpaper}
-        strength={backdrop.strength}
-        width={wallSize.width}
-        height={wallSize.height}
-        band={topBand}
-        solid={topHold}
-      />
-    </>
-  ) : (
-    <EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />
+  // A typing update leaves the native blur strips and wallpaper alone.
+  const topEdge = useMemo(
+    () =>
+      OPAQUE_BAR ? null : walled && wallSize ? (
+        <>
+          <EdgeBlur edge="top" color={c.bg} hold={topHold} wash={false} style={{ top: 0, height: topBand }} />
+          <WallpaperBand
+            wallpaper={backdrop.wallpaper}
+            strength={backdrop.strength}
+            width={wallSize.width}
+            height={wallSize.height}
+            band={topBand}
+            solid={topHold}
+          />
+        </>
+      ) : (
+        <EdgeBlur edge="top" color={c.bg} hold={topHold} style={{ top: 0, height: topBand }} />
+      ),
+    [walled, wallSize, topHold, topBand, c.bg, backdrop.wallpaper, backdrop.strength],
   );
   // Over the conversation, under the header: the soft edge (`topEdge`) while the list doesn't draw it. Not under a
   // pinned bar or card: the list already starts below them, and a header-tall edge there was a dark band over the first

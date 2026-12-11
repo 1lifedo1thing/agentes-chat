@@ -58,7 +58,7 @@ test("on Android the top is Material 3's opaque bar: a solid band in the bars' t
     /const barBand = OPAQUE_BAR \? \(\s*<View pointerEvents="none" style=\{\[styles\.topFade, \{ height: headerHeight, backgroundColor: c\.chrome \}\]\} \/>\s*\) : null;/,
   );
   // In place of both the soft edge and a background's band (over a background too, no edge under it); iOS keeps them.
-  expect(chat).toContain("const topEdge = OPAQUE_BAR ? null : walled && wallSize ? (");
+  expect(chat).toContain("OPAQUE_BAR ? null : walled && wallSize ? (");
   expect(chat).toContain("const underBar = hasPin ? null : OPAQUE_BAR ? barBand : edgeInList ? null : topEdge;");
   expect(chat).toContain("band={topBand}");
   // A pinned mission's card stands under the same band, the first thing in its box under the bar.
