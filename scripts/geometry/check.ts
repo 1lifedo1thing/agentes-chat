@@ -301,6 +301,8 @@ type Send = Awaited<ReturnType<typeof launch>>["send"];
 export async function openTab(send: Send, url: string) {
   const { targetId } = await send<{ targetId: string }>("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send<{ sessionId: string }>("Target.attachToTarget", { targetId, flatten: true });
+  // Each tab as the window's own: a page in a tab behind another matches no :focus, so `focusring` saw no ring.
+  await send("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId);
   await send("Page.navigate", { url }, sessionId);
   const run = async <T>(expression: string): Promise<T> => {
     const r = await send<{ result: { value: T }; exceptionDetails?: { exception?: { description?: string } } }>(
@@ -389,6 +391,7 @@ export const SELF_TESTED = [
   "pieceout",
   "textclip",
   "stripcut",
+  "focusring",
   "covered",
   "band",
   "optheight",

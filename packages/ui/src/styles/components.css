@@ -69,6 +69,20 @@ html[data-pointer] :focus-visible {
   outline: 2px solid var(--focus-color);
   outline-offset: 1px;
 }
+/*
+ * How far a control's ring reaches past its box: a field's (`--field-ring`, 4px) is the widest, a button's and this
+ * outline take 3. A box that clips or scrolls what it holds keeps this much room around it (as padding, its margin
+ * giving it back when nothing may move), or the ring is cut flat at its edge (rule 15, the geometry check's
+ * `focusring`). Where no room can exist, the control draws its ring inside (`--focus-ring-inset`).
+ */
+:root {
+  --ring-room: var(--space-1);
+}
+/* A bar that clips its controls and is only as tall as their line (an editor's toolbar that scrolls sideways) has no
+   room to keep: its controls' rings are drawn inside. */
+html:not([data-pointer]) .ac-rings-inside :is(.ac-btn, .ac-select__trigger):focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
 
 /*
  * Scrollbars, ours wherever something scrolls under a mouse or a trackpad. A touch screen keeps the platform's
@@ -442,7 +456,7 @@ html:not([data-pointer]) .ac-btn--ghost.ac-btn--glyph:focus-visible {
   background: var(--plate);
 }
 html:not([data-pointer]) .ac-btn--ghost.ac-btn--glyph:focus-visible::before {
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring-inset);
 }
 
 /* Button */
@@ -3378,6 +3392,10 @@ html:not([data-pointer]) .ac-pill:has(:focus-visible) .ac-check {
 .ac-tabpanel[hidden] {
   display: none;
 }
+/* The panel itself takes the focus (Tab from its tabs): its ring is drawn inside, where no box around it can cut it. */
+html:not([data-pointer]) .ac-tabpanel:focus-visible {
+  outline-offset: -2px;
+}
 /* Inside the strip, which clips at its hairline: the tab ends on it (a pixel less under its words keeps the strip's
    height), its underline above it and its focus ring drawn inside. */
 .ac-tab {
@@ -3477,7 +3495,7 @@ html:not([data-pointer]) .ac-tab:focus-visible {
  * dialog (the onboarding's sheet) spaces them the same.
  */
 :root {
-  --dialog-ring: var(--space-1);
+  --dialog-ring: var(--ring-room);
   --dialog-part-end: calc(var(--form-gap) - var(--dialog-ring));
   /* Above and below a title's 24px line, so it is as tall as the small buttons beside it. */
   --dialog-title-pad: calc((var(--control-h-sm) - 24px) / 2);
@@ -3816,8 +3834,11 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring-inset);
 }
+/* Beside the list the grid's gap is its room, so it starts flush: it scrolls and clips, so it keeps the rings' room at
+   that start, its margin giving it back. */
 .ac-dialog__sections > .ac-dialog__page {
-  padding-inline-start: 0;
+  margin-inline-start: calc(-1 * var(--ring-room));
+  padding-inline-start: var(--ring-room);
   padding-bottom: var(--dialog-pad);
 }
 @media (max-width: 640px) {
@@ -3840,6 +3861,7 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
     flex: none;
   }
   .ac-dialog__sections > .ac-dialog__page {
+    margin-inline-start: 0;
     padding-inline-start: var(--dialog-pad);
   }
 }
@@ -6612,6 +6634,11 @@ html:not([data-pointer]) .ac-switch:focus-visible {
 html:not([data-pointer]) .ac-btn:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+/* A ghost reaches out by its plate to its row's or card's edge (`--ghost-plate`), inside what clips: its ring is drawn
+   inside, on the plate's edge. */
+html:not([data-pointer]) .ac-btn--ghost:focus-visible {
+  box-shadow: var(--focus-ring-inset);
 }
 .ac-btn--primary {
   color: var(--bg);
@@ -10002,9 +10029,13 @@ html:not([data-pointer]) .ac-picker__panel:focus-visible {
 .ac-media__chips {
   flex: none;
 }
+/* It clips its cells: their rings keep their room around them, its margin giving it back but at its foot, so a row it
+   cuts there stays cut where it was (the room at the foot is under the last row). */
 .ac-media__scroll {
   flex: 1 1 auto;
   min-height: 0;
+  margin: calc(-1 * var(--ring-room)) calc(-1 * var(--ring-room)) 0;
+  padding: var(--ring-room);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -10531,6 +10562,10 @@ button.ac-tools__row:hover {
 html:not([data-pointer]) button.ac-tools__row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+/* One call: its line is the card, 2 inside the card's clip, so its ring goes inside. */
+html:not([data-pointer]) .ac-tools--one button.ac-tools__row:focus-visible {
+  box-shadow: var(--focus-ring-inset);
 }
 .ac-tools__logo {
   display: inline-grid;
@@ -14235,13 +14270,16 @@ hr.ac-menu__separator {
   min-width: 0;
 }
 /* Its padding is the room its cards' ring and shadow keep inside the scroller, and a card snaps to that room, not to
-   the scroller's edge, where the ring would be cut. */
+   the scroller's edge, where the ring would be cut. The margin gives back what the room takes past the 2 the cards
+   stood in, so nothing moves, and the fades below start that much further in. */
 .ac-carousel__track {
+  --carousel-room: calc(var(--ring-room) - 2px);
   display: flex;
   gap: 6px;
   min-width: 0;
-  padding: 2px;
-  scroll-padding-inline: 2px;
+  margin: calc(-1 * var(--carousel-room));
+  padding: var(--ring-room);
+  scroll-padding-inline: var(--ring-room);
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -14255,13 +14293,23 @@ hr.ac-menu__separator {
   scroll-snap-align: start;
 }
 .ac-carousel[data-more="end"] .ac-carousel__track {
-  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 56px - var(--carousel-room)),
+    transparent calc(100% - var(--carousel-room))
+  );
 }
 .ac-carousel[data-more="start"] .ac-carousel__track {
-  mask-image: linear-gradient(to right, transparent, #000 56px);
+  mask-image: linear-gradient(to right, transparent var(--carousel-room), #000 calc(56px + var(--carousel-room)));
 }
 .ac-carousel[data-more="both"] .ac-carousel__track {
-  mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--carousel-room),
+    #000 calc(56px + var(--carousel-room)),
+    #000 calc(100% - 56px - var(--carousel-room)),
+    transparent calc(100% - var(--carousel-room))
+  );
 }
 .ac-carousel__arrow {
   position: absolute;
@@ -15205,7 +15253,7 @@ html:not([data-pointer]) .ac-foldrow__head:focus-visible {
 .ac-disclosure__reset {
   display: flex;
 }
-html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
+html:not([data-pointer]) .ac-disclosure__summary:not(.ac-foldrow__head):focus-visible {
   outline: none;
   border-radius: var(--radius-sm);
   box-shadow: var(--focus-ring);
@@ -15235,15 +15283,23 @@ html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
   .ac-disclosure:not([open]) > .ac-disclosure__body {
     transition: visibility 0s var(--dur-panel);
   }
+  /* The growing box clips what it holds only while it moves: open, it clips nothing once it has grown, so a field's
+     ring at its edge shows whole (the fold flush with what it holds has no room for one); closing, it clips at once. */
   .ac-disclosure::details-content {
     block-size: 0;
     overflow: clip;
     transition:
       block-size var(--dur-panel) ease,
-      content-visibility var(--dur-panel) allow-discrete;
+      content-visibility var(--dur-panel) allow-discrete,
+      overflow 0s allow-discrete;
   }
   .ac-disclosure[open]::details-content {
     block-size: auto;
+    overflow: visible;
+    transition:
+      block-size var(--dur-panel) ease,
+      content-visibility var(--dur-panel) allow-discrete,
+      overflow 0s var(--dur-panel) allow-discrete;
   }
   .ac-disclosure__chevron {
     transition: rotate var(--dur-base) ease;
@@ -15349,10 +15405,11 @@ html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
 .ac-resize[data-active]::after {
   background: var(--ink);
 }
+/* A handle stands on a pane's edge or runs the panes' whole height, inside what clips them: its ring goes inside. */
 html:not([data-pointer]) .ac-resize:focus-visible {
   outline: none;
   border-radius: var(--radius-sm);
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring-inset);
 }
 html:not([data-pointer]) .ac-resize:focus-visible::after {
   background: var(--ink);
