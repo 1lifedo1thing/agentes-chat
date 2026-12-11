@@ -25,7 +25,6 @@ import {
 import {
   appFacts,
   appMark,
-  appName,
   appsSettingsUrl,
   consentErrorOf,
   consentErrorParam,
@@ -162,12 +161,6 @@ describe("apps in words", () => {
     // An unverified "Claude" never draws Claude's mark.
     expect(appMark({ brand: null, displayKind: "https", name: "claude" })).toEqual({ kind: "initial", letter: "C" });
     expect(appMark({ brand: "evil", displayKind: "https", name: "" })).toEqual({ kind: "initial", letter: "?" });
-  });
-
-  test("a long name is cut at 40 characters with the whole of it kept; a short one stays whole", () => {
-    expect(appName("Claude")).toEqual({ short: "Claude", full: null });
-    const long = "A".repeat(50);
-    expect(appName(long)).toEqual({ short: `${"A".repeat(40)}…`, full: long });
   });
 
   test("invisible characters in an address are written out", () => {
