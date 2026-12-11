@@ -320,12 +320,6 @@
   const BOXES = ".ac-pill > .ac-check";
   /** A menu item that is a face and nothing else (`MenuFace`, on a menu's top): no row, so no row's room or height. */
   const FACE_ITEM = ".ac-face-edit";
-  /**
-   * An option of a list where some say more under their name, people and roles aside: the kit's list of one height
-   * (components.css), where one with nothing under its name takes their room.
-   */
-  const EVEN_OPTION =
-    ":is(.ac-menu--select, .ac-tz__list):has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark))) :is(.ac-menu__item, .ac-tz__option)";
   /** The box that lays `node` out: its parent, or past a `display: contents` one. */
   const layoutParent = (node) => {
     let p = node.parentElement;
@@ -1876,15 +1870,19 @@
     },
     /**
      * Menu rows are their kind's height, within 0.5px: a line 32, a name over its description 50, a list with faces 36
-     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines, and a line among described rows
-     * their height (`EVEN_OPTION`). They stand 2 apart, the first `--menu-pad` under the menu's top. Headings,
-     * separators, the reactions' row and a face that changes the photo on top (`MenuFace`, no row) keep their own.
+     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. In a select's list where some options
+     * have a description, one without takes theirs. They stand 2 apart, the first
+     * `--menu-pad` under the menu's top. Headings, separators, the reactions' row and a face that changes the photo on
+     * top (`MenuFace`, no row) keep their own.
      */
     menuitem(out) {
       const touch = matchMedia("(pointer: coarse)").matches;
       const MENU = ".ac-menu,[role=menu],[role=listbox]";
       const ITEM = "[role^=menuitem],[role=option],.ac-menu__item";
       const OWN = `.ac-menu__reactions,.ac-menu__heading,.ac-menu__separator,[role=separator],${FACE_ITEM}`;
+      // Mirrors components.css: every option of one list is one height.
+      const EVEN =
+        ":is(.ac-menu--select, .ac-tz__list):has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark))) :is(.ac-menu__item, .ac-tz__option)";
       const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
       for (const menu of document.querySelectorAll(MENU)) {
         if (!seen(menu) || menu.parentElement?.closest(MENU)) continue;
@@ -1921,10 +1919,10 @@
           const label = desc && el.querySelector(".ac-menu__label");
           const option = faces && !(label && style(label).flexDirection === "column");
           const described = roomy ? 58 : 50;
-          const one = (option ? (roomy ? 44 : 36) : desc ? described : roomy ? 40 : 32) + extra;
-          // In the kit's list of one height a row with nothing under its name is a described one's height, or its own if
-          // its name wraps taller.
-          const want = !option && !desc && el.matches(EVEN_OPTION) ? Math.max(described, one) : one;
+          const natural = (option ? (roomy ? 44 : 36) : desc ? described : roomy ? 40 : 32) + extra;
+          // A select's list where some options say more under their name: one with nothing under it takes their room
+          // (the kit's min-height, so its own wrapped lines still count).
+          const want = !option && !desc && el.matches(EVEN) ? Math.max(described, natural) : natural;
           const r = el.getBoundingClientRect();
           const base = { rule: "menuitem", node: el, el: sig(el), box: sig(menu) };
           if (Math.abs(r.height - want) > 0.5) out.push({ ...base, side: "height", px: +r.height.toFixed(1), want });
