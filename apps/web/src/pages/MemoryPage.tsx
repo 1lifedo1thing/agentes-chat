@@ -224,18 +224,21 @@ function MemoryView({ agent, item }: { agent: Agent; item?: string }) {
         >
           {null}
         </Tabs>
-        <Toolbar
-          search={
-            <SearchField
-              aria-label={t("memory.search")}
-              placeholder={t("memory.searchPlaceholder", g)}
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              onClear={() => setQ("")}
-              clearLabel={t("filters.clearSearch")}
-            />
-          }
-        />
+        {/* Nothing remembered yet: nothing to search (while it loads the field stays, so nothing jumps in). */}
+        {!(memory.isSuccess && all.length === 0) && (
+          <Toolbar
+            search={
+              <SearchField
+                aria-label={t("memory.search")}
+                placeholder={t("memory.searchPlaceholder", g)}
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                onClear={() => setQ("")}
+                clearLabel={t("filters.clearSearch")}
+              />
+            }
+          />
+        )}
       </div>
 
       <List role="tabpanel" aria-label={t(`memory.tabs.${tab}`)}>
