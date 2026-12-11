@@ -86,7 +86,7 @@ import { WorkspaceApprovalsRow } from "@/components/ApprovalsLevelDialog";
 import { AppsDownloadSection } from "@/components/AppsDownload";
 import { AuditSection } from "@/components/Audit";
 import { AutoModelsRow } from "@/components/AutoModels";
-import { AiAccountsTab } from "@/components/ai/AiHub";
+import { AiAccountsActions, AiAccountsTab } from "@/components/ai/AiHub";
 import { EndpointForm } from "@/components/ai/EndpointForm";
 import { WhoPicksSection } from "@/components/ai/Jev";
 import { usePlanHold } from "@/components/ai/plan-hold";
@@ -405,7 +405,7 @@ function SettingsPart({ id, here, children }: { id: "billing"; here: boolean; ch
   }, [here]);
   // Named by its card's title (`settings-part-<id>`).
   return (
-    <section ref={part} className="settings__section" aria-labelledby={`settings-part-${id}`}>
+    <section ref={part} className="settings__section settings__part" aria-labelledby={`settings-part-${id}`}>
       {children}
     </section>
   );
@@ -1159,16 +1159,19 @@ function UsageTabsSection({ person }: { person?: string }) {
   const composio = useComposioUsage(org.id);
   const summary = usesApi || (composio.data !== undefined && showsComposioUsage(composio.data));
   return (
-    <UsageTabs
-      {...(person ? { person } : {})}
-      accounts={
-        <>
-          <AiAccountsTab keys={<KeysGroup />} />
-          <WhoPicksSection />
-        </>
-      }
-      {...(summary ? { summary: <UsageSection /> } : {})}
-    />
+    <>
+      <AiAccountsActions />
+      <UsageTabs
+        {...(person ? { person } : {})}
+        accounts={
+          <>
+            <AiAccountsTab keys={<KeysGroup />} />
+            <WhoPicksSection />
+          </>
+        }
+        {...(summary ? { summary: <UsageSection /> } : {})}
+      />
+    </>
   );
 }
 
