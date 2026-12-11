@@ -752,7 +752,7 @@ function Chat({
   // while the list is away or its shape stands in for it (the skeleton draws over the list).
   const skeleton = loading || (showList && !placed);
   const edgeInList = !loading && listUp && !skeleton;
-  // A typing update leaves the native blur strips and wallpaper alone.
+  // A typing update leaves the native blur and wallpaper alone.
   const topEdge = useMemo(
     () =>
       OPAQUE_BAR ? null : walled && wallSize ? (

@@ -30,6 +30,7 @@ import { useStillWhileScrolling } from "@/agent/live";
 import { StickerStageContext } from "@/agent/StickerCanvas";
 import { chatShown, markChatOpening, noteChatOpening, noteChatOpeningValue, PERF_BENCH } from "@/lib/perf-bench";
 import { Text } from "@/ui";
+import { chatScrollAnchor } from "@/ui/EdgeBlur";
 import { AgentSetupIntro } from "../../agents/setup/SetupCard";
 import { BrowserCard, BrowserRunCard } from "../../browser/BrowserCard";
 import { CodeOrigin } from "../../coding/Origin";
@@ -995,26 +996,30 @@ export function ChatList({
   // didn't). At its start, once it is loaded: the pinned messages (pulling down past the first message reveals them),
   // then the right hand's greeting or a new agent's checklist.
   const listHeader = useMemo(
-    () =>
-      !atStart ? (
-        <OlderRow loading={loadingOlder} failed={olderFailed} onRetry={fetchOlder} />
-      ) : startCover || hasPins || (dmAgent && (rightHand || setupIntro)) ? (
-        <>
-          {startCover ?? null}
-          {hasPins ? (
-            <PinnedLines channelId={channelId} threadId={threadId} onOpen={openPinsHere} onPick={goToPinHere} />
-          ) : null}
-          {dmAgent && rightHand ? (
-            <RightHandIntro agent={dmAgent} channelId={channelId} waveFrom={waveFrom} />
-          ) : dmAgent && setupIntro ? (
-            <AgentSetupIntro agent={dmAgent} channelId={channelId} />
-          ) : null}
-        </>
-      ) : (
-        // The older pages' row keeps its room once the start is reached: taking it out moved every message up as the
-        // last page came in.
-        <View style={styles.older} />
-      ),
+    () => (
+      <>
+        {chatScrollAnchor}
+        {!atStart ? (
+          <OlderRow loading={loadingOlder} failed={olderFailed} onRetry={fetchOlder} />
+        ) : startCover || hasPins || (dmAgent && (rightHand || setupIntro)) ? (
+          <>
+            {startCover ?? null}
+            {hasPins ? (
+              <PinnedLines channelId={channelId} threadId={threadId} onOpen={openPinsHere} onPick={goToPinHere} />
+            ) : null}
+            {dmAgent && rightHand ? (
+              <RightHandIntro agent={dmAgent} channelId={channelId} waveFrom={waveFrom} />
+            ) : dmAgent && setupIntro ? (
+              <AgentSetupIntro agent={dmAgent} channelId={channelId} />
+            ) : null}
+          </>
+        ) : (
+          // The older pages' row keeps its room once the start is reached: taking it out moved every message up as the
+          // last page came in.
+          <View style={styles.older} />
+        )}
+      </>
+    ),
     [
       atStart,
       startCover,
