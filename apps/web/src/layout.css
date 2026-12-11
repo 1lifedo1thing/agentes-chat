@@ -13363,6 +13363,7 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A file's title wraps: cut with "…" it lost what the file is. */
 .agp-file__title {
   padding: 0;
   border: 0;
@@ -13372,16 +13373,10 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .agp-file__title:hover {
   text-decoration: underline;
-}
-.agp-files__note {
-  gap: 6px;
-  margin: 12px 0 0;
 }
 /* "Carregar mais": the agent's next page of files, centred under them. */
 .agp-files__more {
