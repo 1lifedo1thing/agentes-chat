@@ -11793,8 +11793,18 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
   overflow: hidden;
   width: 100%;
   height: 100%;
+  container-type: inline-size;
   /* Before the first frame: the night's own blue. */
   background: #0b1330;
+}
+/* A band on a phone's sheet: a shorter trail and closer neighbours, so the team and the computer stay whole. */
+@container (width < 360px) {
+  .ac-hosting--band .ac-hosting__row {
+    gap: var(--space-2);
+  }
+  .ac-hosting--band .ac-hosting__trail i:nth-child(n + 4) {
+    display: none;
+  }
 }
 .ac-hosting__row {
   position: absolute;
