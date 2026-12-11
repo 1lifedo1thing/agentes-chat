@@ -1305,7 +1305,7 @@
     "value": "Don't have one yet?"
   },
   "hosting.own.noneLink": {
-    "value": "See how to get yours, free"
+    "value": "See how to get one"
   },
   "hosting.get.title": {
     "value": "Get your own server"
@@ -1731,7 +1731,7 @@
     "value": "All set."
   },
   "auth.desktop.doneLead": {
-    "value": "You're signed in to the agentes app. You can close this tab."
+    "value": "You're signed in to the agentes.chat app. You can close this tab."
   },
   "auth.desktop.back": {
     "value": "Going back to the app."
@@ -1749,10 +1749,10 @@
     "value": "Signing in with your account from the other device…"
   },
   "auth.desktop.handoverFailed": {
-    "value": "The code expired or was already used."
+    "value": "This code no longer works."
   },
   "auth.desktop.handoverFailedLead": {
-    "value": "Sign in with your email, or show a new code on the other device."
+    "value": "Sign in here, or show a new code on the other device."
   },
   "auth.desktop.notFinished": {
     "value": "{{service}} didn't finish"
@@ -1968,22 +1968,16 @@
     "value": "{{org}} invited you, as {{roles}}."
   },
   "invite.signedInLead": {
-    "value": "You're signed in as {{email}}. Just join."
+    "value": "You're signed in as {{email}}."
   },
   "invite.passwordLead": {
-    "value": "{{name}} invited you to {{org}}. Your password, and you're in."
-  },
-  "invite.passwordLeadNoName": {
-    "value": "{{org}} invited you. Your password, and you're in."
+    "value": "Enter your password to join."
   },
   "invite.socialLead": {
-    "value": "Your account signs in with {{providers}}. Continue here."
+    "value": "Your account signs in with {{providers}}."
   },
   "invite.otherTitle": {
-    "value": "This invitation is for {{email}}."
-  },
-  "invite.otherLead": {
-    "value": "You're signed in as {{other}}. Sign in with the invited email and you'll land in {{org}}."
+    "value": "This invitation is for another email."
   },
   "invite.switch": {
     "value": "Sign in as {{email}}"
@@ -2065,15 +2059,6 @@
   },
   "invite.calledYouNoNamePersonal": {
     "value": "You were invited to a personal workspace."
-  },
-  "invite.passwordLeadPersonal": {
-    "value": "{{name}} invited you. Your password, and you're in."
-  },
-  "invite.passwordLeadNoNamePersonal": {
-    "value": "You were invited. Your password, and you're in."
-  },
-  "invite.otherLeadPersonal": {
-    "value": "You're signed in as {{other}}. Sign in with the invited email to get in."
   },
   "invite.fullTitlePersonal": {
     "value": "This workspace has no seat left right now."
@@ -2436,8 +2421,7 @@
     "value": "Continue without an AI?"
   },
   "onboarding.flow.ai.skipText": {
-    "value": "Without an AI, {{name}} doesn't make the first delivery or answer. He waits until you connect one.",
-    "female": "Without an AI, {{name}} doesn't make the first delivery or answer. She waits until you connect one."
+    "value": "Without an AI, {{name}} doesn't answer or make the first delivery."
   },
   "onboarding.flow.ai.skipGo": {
     "value": "Continue without AI"
@@ -4377,14 +4361,8 @@
   "onboarding.areas.startAi": {
     "value": "Your AI"
   },
-  "onboarding.areas.startAiLine": {
-    "value": "Suggests the first agent from what you already do"
-  },
   "onboarding.areas.startApps": {
     "value": "Agents from another app"
-  },
-  "onboarding.areas.startAppsLine": {
-    "value": "Brings the agents with their instructions and routines"
   },
   "onboarding.areas.startMoreAi": {
     "value": "Another AI"
@@ -4952,15 +4930,12 @@
     "value": "Welcome"
   },
   "onboarding.member.intro": {
-    "value": "Here, each person brings the agent that solves a problem of theirs."
+    "value": "Here, everyone brings an agent for a problem of their own."
   },
   "onboarding.member.noPermission": {
-    "value": "To create your agent, ask an admin for the permission to create agents."
+    "value": "Ask an admin to let you create agents."
   },
   "onboarding.member.enter": {
-    "value": "Open {{org}}"
-  },
-  "onboarding.member.enterPersonal": {
     "value": "Open the workspace"
   },
   "onboarding.member.later": {
