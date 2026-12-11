@@ -8839,7 +8839,9 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
 }
 /* One line of the words, under the wave: the rest opens right there. */
 .ac-voice__preview {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   width: 100%;
   padding: 0 0 2px calc(var(--control-h-sm) + var(--space-2));
   border: 0;
@@ -8849,10 +8851,17 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   line-height: 1.4;
   text-align: left;
   color: var(--muted);
+  cursor: pointer;
+}
+/* The first line, and the chevron that says the rest opens. */
+.ac-voice__preview > span {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  cursor: pointer;
+}
+.ac-voice__preview > .ac-icon {
+  flex: none;
 }
 .ac-voice__preview:hover {
   color: var(--ink);
@@ -8864,11 +8873,6 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   background: none;
   font: inherit;
   font-size: 12.5px;
-  color: var(--faint);
-  cursor: pointer;
-}
-.ac-voice__words-close:hover {
-  color: var(--ink);
 }
 .ac-voice__play {
   flex: none;
