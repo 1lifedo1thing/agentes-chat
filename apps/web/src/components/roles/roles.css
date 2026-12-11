@@ -733,16 +733,17 @@ html:not([data-pointer]) .roles-names__more:focus-visible {
   font-size: 13px;
   color: var(--muted);
 }
+/* A color is the mark's own circle; the chosen one's ring (2 of gap, 2 of ink) stays inside the 8 between them. */
 .roles-colors {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-2);
 }
 .roles-color {
   all: unset;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-agent);
+  border-radius: 50%;
   background: center / 100% 100% no-repeat;
   image-rendering: pixelated;
   cursor: pointer;
@@ -760,6 +761,7 @@ html:not([data-pointer]) .roles-color:focus-visible {
   cursor: not-allowed;
   opacity: 0.5;
 }
+/* The server's sixteen icons, two even rows of eight. */
 .roles-icons {
   display: grid;
   grid-template-columns: repeat(8, 32px);
@@ -807,7 +809,7 @@ html:not([data-pointer]) .roles-iconpick:focus-visible {
 
 @media (max-width: 640px) {
   .roles-icons {
-    grid-template-columns: repeat(6, 32px);
+    gap: 4px;
   }
   .roles-perm__end {
     flex-wrap: wrap;
