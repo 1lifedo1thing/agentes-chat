@@ -26,7 +26,7 @@ export function AppsDownloadSection() {
         <div className="gapps__words">
           <div className="gapps__head">
             <span className="gapps__mark" aria-hidden="true">
-              <ComputerPortrait kind={kind} state="online" size={32} />
+              <ComputerPortrait kind={kind} state="online" />
             </span>
             <h2 id="gapps-computer" className="gapps__title">
               {t("appsDownload.computer")}
@@ -58,8 +58,8 @@ export function AppsDownloadSection() {
           <div className="gapps__words">
             <div className="gapps__head">
               <span className="gapps__mark" aria-hidden="true">
-                {stores.some((s) => s.mark === "apple") && <ComputerPortrait kind="iphone" state="online" size={32} />}
-                <ComputerPortrait kind="android" state="online" size={32} />
+                {stores.some((s) => s.mark === "apple") && <ComputerPortrait kind="iphone" state="online" />}
+                <ComputerPortrait kind="android" state="online" />
               </span>
               <h2 id="gapps-phone" className="gapps__title">
                 {t("appsDownload.phone")}
