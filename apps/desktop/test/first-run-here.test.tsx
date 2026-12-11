@@ -856,7 +856,7 @@ describe("Setting everything up", () => {
         const reach = stepOf(el, "Turning on access from anywhere") as HTMLElement;
         expect(reach.dataset.state).toBe("active");
         expect(reach.querySelector(".dk-first__ask")?.textContent).toStartWith(
-          "One click left. On the Tailscale page that opened, click Enable.",
+          "One click left. On the Tailscale page that opened, click Enable to secure your address.",
         );
         expect([...reach.querySelectorAll(".dk-first__ask b")].map((b) => b.textContent)).toEqual([
           "One click left.",

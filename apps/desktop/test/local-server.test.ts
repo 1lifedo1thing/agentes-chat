@@ -316,11 +316,11 @@ describe("an address of the person's own (ADR 0265 §4)", () => {
     expect(say("unreachable", undefined, null)).toBe(
       "We couldn't open it. Check that your tunnel is on and points to this Mac.",
     );
-    expect(say("otherServer", undefined, 4310)).toBe("It opens another server, not this Mac's.");
+    expect(say("otherServer", undefined, 4310)).toBe("That address leads to another server, not this Mac.");
     expect(say("error", 502, 4310)).toBe("It answered with an error (502).");
     expect(say("error", undefined, 4310)).toBe("It answered with an error.");
     const pt = createDesktopI18n("pt-BR", "windows");
     const words = addressWords("otherServer", undefined, 4310);
-    expect(pt.t(words.key, words.values)).toBe("Ele abre outro servidor, não o deste PC.");
+    expect(pt.t(words.key, words.values)).toBe("Esse endereço leva a outro servidor, não a este PC.");
   });
 });

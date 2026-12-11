@@ -324,7 +324,7 @@ export const desktopEn = {
       /** The setup's access step, an address that doesn't lead here: back to the step with its field. */
       changeAddress: "Change the address",
       /** Under the access step while Tailscale's page waits for HTTPS. "Enable" is that page's own button. */
-      ask: "<b>One click left.</b> On the Tailscale page that opened, click <b>Enable</b>. It makes your address secure, with a lock. We go on by ourselves, no rush.",
+      ask: "<b>One click left.</b> On the Tailscale page that opened, click <b>Enable</b> to secure your address.",
       askOpen: "Open the page",
       askSkip: "Finish without it",
       doneTitle: "Done. Take it to your phone",
@@ -355,14 +355,14 @@ export const desktopEn = {
     checking: "Checking Tailscale on this {{device}}…",
     tailscaleOn: "Tailscale is connected on this {{device}}.",
     download: "Download Tailscale",
-    downloadNote: "Free, from Tailscale's own site.",
+    downloadNote: "From Tailscale's own site.",
     openApp: "Open Tailscale and sign in",
     tray: "Open Tailscale from its icon by the clock and sign in.",
     /** The command to copy follows. */
     terminal: "Connect Tailscale in the terminal:",
     waitNow: "Waiting for Tailscale…",
-    waitInstall: "Install it, open it and sign in. This goes on by itself, no rush.",
-    waitSignIn: "Sign in there. This goes on by itself, no rush.",
+    waitInstall: "Install it, open it and sign in. This goes on by itself.",
+    waitSignIn: "Sign in there. This goes on by itself.",
     addressLabel: "Your address",
     /** Under the address field, before the loopback address in bold and Copy. */
     pointAt: "Point it at",
@@ -371,7 +371,7 @@ export const desktopEn = {
       notHttps: "The address must start with https://",
       unreachable: "We couldn't open it. Check that your tunnel is on and points to {{target}}.",
       unreachablePlain: "We couldn't open it. Check that your tunnel is on and points to this {{device}}.",
-      otherServer: "It opens another server, not this {{device}}'s.",
+      otherServer: "That address leads to another server, not this {{device}}.",
       error: "It answered with an error ({{status}}).",
       errorPlain: "It answered with an error.",
     },
@@ -449,8 +449,7 @@ export const desktopEn = {
     invalid: "Check the address, something like agentes.example.com.",
     httpRefused:
       "{{host}} doesn't use a secure connection (https), and only servers on this {{device}} may go without one. Use its https address or its Tailscale one.",
-    noOwner:
-      "{{host}} has no owner yet. Whoever installed the server got a link to create the owner account: open that link on this {{device}} or on your phone.",
+    noOwner: "{{host}} has no owner yet. Open the link its install showed, on this {{device}} or your phone.",
     unreachable: "We can't reach {{host}}. Check the address and that the server is on, then try again.",
     /** The same, for a server on a Tailscale network (its address ends in .ts.net). */
     unreachableTailnet:
