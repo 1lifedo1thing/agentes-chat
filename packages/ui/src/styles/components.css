@@ -8806,7 +8806,7 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   align-items: center;
   gap: var(--space-2);
 }
-/* One line of the words, under the wave: the rest opens right there. */
+/* The words' first two lines, under the wave: the rest opens right there. */
 .ac-voice__preview {
   width: 100%;
   padding: 0 0 2px calc(var(--control-h-sm) + var(--space-2));
@@ -8817,7 +8817,6 @@ html:not([data-pointer]) .ac-composer__send:focus-visible {
   line-height: 1.4;
   text-align: left;
   color: var(--muted);
-  /* Its first two lines, as a tool line's words: enough to know what was said; the whole of it opens on a click. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
