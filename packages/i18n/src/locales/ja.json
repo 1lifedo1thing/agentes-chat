@@ -4220,7 +4220,7 @@
     },
     "risky": {
       "title": "リスクのあるものだけ",
-      "text": "削除、送信、支払いの前に確認します。",
+      "text": "送信、支払い、完全な削除の前に確認します。",
       "when": "リスクのあるものだけ"
     },
     "never": {
@@ -4708,6 +4708,7 @@
     "undoneBy": "{{name}}が元に戻しました",
     "group": "{{name}}による変更",
     "several": {
+      "more": "ほか{{count}}件",
       "issue": {
         "created": "タスクを作成しました: {{refs}}",
         "updated": "タスクの{{fields}}を変更しました: {{refs}}",
@@ -4739,6 +4740,10 @@
       },
       "pr": {
         "merged": "<b>{{repo}}</b>のPRをマージしました: {{refs}}"
+      },
+      "workspace": {
+        "changed_drive_file_delete": "ファイルを削除しました: {{refs}}",
+        "changed_drive_file_restore": "ファイルを復元しました: {{refs}}"
       }
     },
     "errors": {
@@ -4749,7 +4754,11 @@
       "not_allowed": "元に戻せるのは、依頼した人、エージェントのオーナー、管理者だけです。",
       "not_found": "この変更はもう存在しません。",
       "target_gone": "変更対象はもう存在しません。",
-      "generic": "元に戻せませんでした。もう一度お試しください。"
+      "generic": "元に戻せませんでした。もう一度お試しください。",
+      "artifact": {
+        "delete_forbidden": "このファイルを削除できる人（作成した人や管理者など）だけが元に戻せます。",
+        "restore_forbidden": "このファイルを削除できる人（作成した人や管理者など）だけが元に戻せます。"
+      }
     }
   },
   "inlineProposal": {
@@ -5821,6 +5830,10 @@
       "post_message": "#{{channel}}に投稿",
       "request_permission": "オンにする: {{permission}}",
       "delete_branches_other": "{{repo}}のブランチ{{count}}個を削除",
+      "delete_files_other": "{{count}}件のファイルをDriveのゴミ箱に移動",
+      "delete_folder": "フォルダー「{{folder}}」をDriveのゴミ箱に移動",
+      "delete_items_other": "{{count}}件の項目をDriveのゴミ箱に移動",
+      "restore_files_other": "{{count}}件のファイルをDriveのゴミ箱から復元",
       "request_branch_push": "{{repo}}の{{branch}}にプッシュ（24時間、強制プッシュなし）",
       "action": {
         "merge": "マージ",
@@ -8610,7 +8623,7 @@
     },
     "drive_write": {
       "label": "ファイルを書く",
-      "description": "Driveにレポート、スプレッドシート、プレゼンテーション、キャンバス、差分を作成し、画像を生成します。"
+      "description": "Driveのファイルを作成、編集、整理、削除し、画像を生成します。"
     },
     "issues_write": {
       "label": "タスク",
@@ -9549,7 +9562,7 @@
       "hint": "毎回の実行で、接続済みアプリでこれらとその他の通常の変更を確認なしで行います。それ以外の送信、削除、支払い、招待は先に人の承認を求めます。エージェントが「常に確認する」ならすべて確認し、「確認しない」なら何も確認しません。",
       "none": "接続済みアプリでは、チャットと同じく通常の変更を確認なしで行います。削除、送信、支払い、招待と、管理者が確認するよう設定した操作は、先に人の承認を求めます。自動で送信させるには、チャットでエージェントにどの操作をしてよいか伝えてください。エージェントが「常に確認する」なら、すべて確認します。",
       "hintShort": "毎回の実行で、これらを確認なしで行います。",
-      "noneShort": "削除、送信、支払いの前だけ人の承認を求めます。",
+      "noneShort": "送信、支払い、完全な削除の前だけ人の承認を求めます。",
       "remove": "次の前に再度確認する: {{action}}"
     },
     "vaultKeys": {
@@ -10918,7 +10931,12 @@
     },
     "onDay": "日付",
     "onThe": "曜日指定",
-    "nth": "第{{n}}",
+    "nth": {
+      "one": "第{{n}}",
+      "two": "第{{n}}",
+      "few": "第{{n}}",
+      "other": "第{{n}}"
+    },
     "last": "最終",
     "lastBusinessDay": "最終平日",
     "yearlyOn": "毎年{{date}}",
@@ -13625,7 +13643,7 @@
       },
       "drive": {
         "read": "Driveのファイルを読み取ります。",
-        "write": "Driveのファイルを読み取り、作成、編集します。"
+        "write": "Driveのファイルを読み取り、作成、編集、整理、削除します。"
       },
       "issues": {
         "read": "タスクを読み取ります。",
@@ -15813,6 +15831,9 @@
       "create_artifact": "Driveにファイルを作成",
       "update_artifact": "Driveのファイルを更新",
       "move_files": "Driveのファイルを移動",
+      "organize_folder": "Driveのフォルダーを整理",
+      "delete_files": "Driveのファイルを削除",
+      "restore_files": "Driveのファイルを復元",
       "read_artifact": "Driveのファイルを読み取り",
       "list_artifacts": "Driveのファイルを一覧表示",
       "share_artifact": "ファイルを共有",
@@ -19926,6 +19947,8 @@
       "waitingInput": "回答を待っています",
       "waitingComputer": "コンピューターを待っています",
       "waitingProvider": "AIが応答していません · 自動で再試行します",
+      "waitingPlan": "プランの更新を待っています",
+      "waitingBudget": "予算の更新を待っています",
       "waitingAgents": "一部を引き継ぎ、返事を待っています",
       "queued": "順番待ちです",
       "answered": "書いています。{{name}}が回答しました",
@@ -19941,6 +19964,8 @@
         "waitingInput": "回答待ち",
         "waitingComputer": "コンピューター待ち",
         "waitingProvider": "AIが応答していません",
+        "waitingPlan": "プラン待ち",
+        "waitingBudget": "予算待ち",
         "waitingYourApproval": "あなたの承認待ち",
         "waitingYourAnswer": "あなたの回答待ち",
         "queued": "順番待ち",
@@ -19973,7 +19998,7 @@
       "chainStopped": "依頼元の作業と一緒に停止しました。",
       "neverStarted": "この作業は一度も始まりませんでした。",
       "waitedComputer": "コンピューターが何時間も引き受けられませんでした。",
-      "waitedPlan": "AIのプランまたは予算が何時間も上限のままでした。",
+      "waitedPlan": "AIのプランまたは予算が上限に達しました。",
       "waitedAi": "AIが何時間も使えないままでした。",
       "waitedWork": "すでに進めていた長い作業の後ろで止まっていました。",
       "again": "{{why}}もう一度試すには、{{name}}と話してください。"
@@ -19985,6 +20010,8 @@
       "waitingInput": "{{name}}は回答を待っています",
       "waitingComputer": "{{name}}はコンピューターを待っています",
       "waitingProvider": "{{name}}: AIが応答していません · 自動で再試行します",
+      "waitingPlan": "{{name}}はプランの更新を待っています",
+      "waitingBudget": "{{name}}は予算の更新を待っています",
       "waitingAgents": "{{name}}は一部を引き継ぎ、返事を待っています",
       "queued": "{{name}}は順番待ちです"
     },
@@ -19996,6 +20023,8 @@
       "waitingInput": "回答待ち",
       "waitingComputer": "コンピューター待ち",
       "waitingProvider": "AIが応答していません",
+      "waitingPlan": "プラン待ち",
+      "waitingBudget": "予算待ち",
       "waitingYourApproval": "あなたの承認待ち",
       "waitingYourAnswer": "あなたの回答待ち",
       "queued": "順番待ち",
@@ -20707,11 +20736,23 @@
     },
     "update_artifact": {
       "label": "ファイルを更新",
-      "description": "ファイルの新しいバージョンを保存します。"
+      "description": "ファイルの新しいバージョンを保存するか、名前を変更します。"
     },
     "move_files": {
       "label": "ファイルを移動",
       "description": "Driveのファイルをフォルダーに入れます。投稿はしません。"
+    },
+    "organize_folder": {
+      "label": "フォルダーを整理",
+      "description": "Driveのフォルダーを作成、名前変更、移動します。"
+    },
+    "delete_files": {
+      "label": "ファイルを削除",
+      "description": "Driveのファイルとフォルダーをゴミ箱に移動します。"
+    },
+    "restore_files": {
+      "label": "ファイルを復元",
+      "description": "Driveのファイルをゴミ箱から戻します。"
     },
     "read_spreadsheet": {
       "label": "スプレッドシートを読む",

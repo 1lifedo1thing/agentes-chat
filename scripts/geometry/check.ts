@@ -390,6 +390,7 @@ export const SELF_TESTED = [
   "textclip",
   "stripcut",
   "ghostedge",
+  "covered",
   "band",
   "optheight",
 ];

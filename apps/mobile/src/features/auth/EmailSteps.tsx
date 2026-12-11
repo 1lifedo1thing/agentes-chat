@@ -18,7 +18,6 @@ import { AuthScaffold } from "@/ui/auth/AuthScaffold";
 import { PasswordField } from "@/ui/auth/PasswordField";
 import { rememberSignIn, SocialButtons, useSocialProviders } from "@/ui/auth/SocialButtons";
 import { router } from "@/ui/navigation";
-import { LAST_EMAIL, NameHint, Quiet } from "./AuthFlow";
 import { useHumanCheck } from "./HumanCheck";
 import { CheckCancelled, refusalOf, refusalText } from "./human-check";
 import { inviteStepHref } from "./InviteSteps";
@@ -26,6 +25,7 @@ import { forgetInvite } from "./invite";
 import { endInviteFlow, setInviteFlow, updateEmailInvite, useInviteFlow } from "./invite-flow";
 import { CloseIfFirst, ErrorLine, InviteCrew, InviteTerms, LockedEmail, OrgLine, useAgentsLine } from "./invite-parts";
 import { EMAIL_ACTIONS, emailStart } from "./invite-steps";
+import { LAST_EMAIL, NameHint, Quiet } from "./sign-in-parts";
 
 /**
  * An email invitation, signed out (ADR 0090 §6): only what its address is missing, on the invitation's own screens,
