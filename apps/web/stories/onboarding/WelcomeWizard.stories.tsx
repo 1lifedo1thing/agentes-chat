@@ -27,11 +27,16 @@ const path = `/org/${ORG_ID}?arrival=1`;
 const page = () => within(document.body);
 const state = () => withoutAi(withRightHand(seedState(), { setup: { role: null, done: [] } }));
 
-/** Presses Next `times` times, each time until the next step shows. */
+/**
+ * Presses Next `times` times, each time until the next step shows. Found as the foot's main button, not by its words:
+ * the long-text stories play in German too.
+ */
 async function next(wizard: HTMLElement, times: number) {
   for (let i = 0; i < times; i++) {
     const was = wizard.textContent;
-    await userEvent.click(within(wizard).getByRole("button", { name: /^Next/ }));
+    const go = wizard.querySelector<HTMLElement>(".wiz__foot .ac-btn--primary");
+    if (!go) throw new Error("The tour has no main button");
+    await userEvent.click(go);
     await waitFor(() => expect(wizard.textContent).not.toBe(was), { timeout: 5000 });
   }
 }
