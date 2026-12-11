@@ -1152,7 +1152,6 @@ function NewAgentFlow({ channelId = null }: { channelId?: string | null }) {
               error={errorOf("name") ? errorText(errorOf("name") as DraftError) : undefined}
             >
               <Input
-                className="newag__big"
                 value={name}
                 maxLength={32}
                 autoComplete="off"
@@ -1171,7 +1170,6 @@ function NewAgentFlow({ channelId = null }: { channelId?: string | null }) {
               }}
             >
               <AffixInput
-                className="newag__big"
                 prefix="@"
                 value={handle}
                 maxLength={32}

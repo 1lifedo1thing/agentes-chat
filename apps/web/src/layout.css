@@ -9505,19 +9505,6 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   gap: 14px;
 }
 /* The agent's name: the large step of the ruler (48, r14), the screen's main field. */
-.newag__big.ac-input {
-  padding: 0 var(--control-px-lg);
-}
-.newag__big.ac-input,
-.newag__big.ac-input-affix {
-  height: var(--control-h-lg);
-  border-radius: var(--control-r-lg);
-  font-size: 18px;
-  font-weight: 500;
-}
-.newag__big.ac-input-affix input {
-  font-size: 18px;
-}
 .newag__look {
   gap: 16px;
 }
