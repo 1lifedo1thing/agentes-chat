@@ -283,6 +283,8 @@ describe("in the browser, for the app", () => {
     await settle(3);
     expect(back.calls.some((c) => c.method === "desktopHandoff" && c.args[0] === request)).toBe(true);
     expect(heading()).toBe("Tudo certo.");
+    // Done is at rest: the face stops working once the hand-over answers.
+    expect(document.querySelector(".auth__ask .ac-avatar")?.getAttribute("data-state")).toBe("idle");
   });
 
   test("refused by the provider or the server: why, and back to the app, never the provider again", async () => {

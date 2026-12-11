@@ -78,6 +78,7 @@ export function DesktopSignInPage({
     if (!request || working) return;
     setWorking(true);
     const r = await auth.desktopHandoff(request).catch(() => ({ ok: false }));
+    setWorking(false);
     setState(r.ok ? "done" : "expired");
   };
 
