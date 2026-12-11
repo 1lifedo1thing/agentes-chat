@@ -175,7 +175,7 @@ export const StopAllAsks: StoryObj = {
     play: async () => {
       await openMenu("More actions: Ada");
       await press("Stop all of Ada's tasks", "menuitem");
-      await dialogOpen(/of Ada\?$/);
+      await dialogOpen(/^Stop Ada's \d+ tasks\?$/);
     },
   }),
   parameters: menus,
