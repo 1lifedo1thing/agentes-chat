@@ -159,9 +159,8 @@ export const DmPersonFace = memo(function DmPersonFace({
 /**
  * Who is in a channel: its first members (`membersRow`, three at most) side by side, `MEMBER_GAP` apart and never one
  * over another, so every face and letter reads; how many are in it is the name's line, so no "+N" tile. People and
- * agents in the one tile of the app (30% corners), an agent in its sky with its body nearly a person's face
- * (`AgentTile`), in its aura while it works here. On iOS's bar over the channel's name, the tiles lifted
- * off the glass by a soft shadow; on Android's before "⋮", flat. One press for the row: it opens who is in it.
+ * agents fill the same tile (30% corners), an agent in its aura while it works here. A soft shadow lifts the tiles
+ * over the channel's name on iOS. On Android they sit flat before "⋮". Pressing the row opens the member list.
  */
 export const MembersRow = memo(function MembersRow({
   roster,
