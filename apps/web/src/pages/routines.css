@@ -801,7 +801,7 @@ html:not([data-pointer]) .routine-row__title:focus-visible {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
-    margin-top: calc(0.5lh - 12px);
+    translate: 0 calc(0.5lh - 50%);
   }
   .routine-row__title {
     grid-column: 2 / -1;
