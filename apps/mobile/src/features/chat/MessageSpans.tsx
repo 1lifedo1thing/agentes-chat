@@ -51,6 +51,9 @@ import { MessageRefText } from "./MessageRefText";
 import { useRowDirectory, useRowMyHandle } from "./row-data";
 import { useRowEnv } from "./row-env";
 
+/** A cited site's icon before its words: the size of a site pill's (`SitePillText`), under the words' capitals. */
+const CITED_ICON = 14;
+
 /**
  * Inline marks of a message (bold, italic, `code`, links, a message's or a file's link as its pill, an internal id as
  * what it names, @mentions, #channels), inside a Text. `channelRefs`: the
@@ -113,6 +116,9 @@ export function Spans({
             // Any other site written bare: its icon and a few words, as a known service's pill.
             const site = bare && !own ? sitePill(s.href) : null;
             if (site) return <SitePillText key={key} href={s.href} pill={site} />;
+            // A link with its own words to another site (a source an answer cites): the site's icon before them, so
+            // where it leads shows without reading the address.
+            const cited = own ? null : linkSite(s.href);
             return (
               <RNText
                 key={key}
@@ -120,6 +126,11 @@ export function Spans({
                 onPress={() => (own ? router.push(own as never) : openLink(s.href))}
                 style={[styles.link, { textDecorationColor: c.faint }]}
               >
+                {cited ? (
+                  <View style={styles.cited}>
+                    <SiteIcon host={cited} size={CITED_ICON} />
+                  </View>
+                ) : null}
                 {s.text}
               </RNText>
             );
@@ -544,5 +555,8 @@ const styles = StyleSheet.create({
   bold: { fontWeight: weightOn(os, weights.semibold) },
   italic: { fontStyle: "italic" },
   link: { textDecorationLine: "underline" },
+  // A text's inline view stands on the line's baseline: brought down to sit on the capitals' middle, its room after
+  // it in its own box (a space there would be underlined with the words).
+  cited: { paddingRight: 4, transform: [{ translateY: 2 }] },
   inlineCode: { fontFamily: MONO, fontSize: 15 },
 });

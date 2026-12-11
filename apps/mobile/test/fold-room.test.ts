@@ -214,8 +214,7 @@ describe("the fold in the app (ADR 0212)", () => {
     const dock = src("src/features/chat/screen/ChatDock.tsx");
     const wrap = dock.indexOf('<View pointerEvents="box-none" style={room && padPastFold(room, 0)}>');
     expect(dock.indexOf("<Animated.View style={[styles.float, floatRest]}", wrap)).toBeGreaterThan(wrap);
-    // The box's background stays across the screen: it fills the box whatever its padding (its top moves down on the
-    // glass, `DockBox`).
-    expect(dock).toContain('<Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, ground]}>');
+    // The box's background stays across the screen: it fills the box whatever its padding (`DockBox`).
+    expect(dock).toContain('<View pointerEvents="none" style={StyleSheet.absoluteFill}>');
   });
 });

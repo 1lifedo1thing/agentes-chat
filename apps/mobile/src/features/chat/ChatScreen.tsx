@@ -23,7 +23,7 @@ import { markChatOpening, markChatOpeningAfter, noteChatScreen, PERF_BENCH } fro
 import { holdOpenConversation } from "@/lib/push";
 import { usePush } from "@/providers/push";
 import { useToast } from "@/ui";
-import { createComposerFloat } from "@/ui/Composer";
+import { COMPOSER_FIELD, createComposerFloat } from "@/ui/Composer";
 import { EdgeBlur } from "@/ui/EdgeBlur";
 import { usePane } from "@/ui/pane";
 import { ToastAnchorInView } from "@/ui/Toast";
@@ -57,7 +57,7 @@ import { ChatDock } from "./screen/ChatDock";
 import { ChatHeader, useChatTitle } from "./screen/ChatHeader";
 import { ChatList, useListPlacement } from "./screen/ChatList";
 import type { RowHands } from "./screen/ChatMessage";
-import { DOCK_SIDE } from "./screen/constants";
+import { DOCK_SIDE, JUMP_END } from "./screen/constants";
 import { useLatest, useTurnEndTap } from "./screen/hooks";
 import { useSettled } from "./screen/opening";
 import { ChannelGreeting, DockGestureArea, DockRoom, OpeningMark, ReadMark } from "./screen/parts";
@@ -67,6 +67,7 @@ import { useChatSend } from "./screen/useChatSend";
 import { useConversationActions } from "./screen/useConversationActions";
 import { useFollowEnd } from "./screen/useFollowEnd";
 import { useKeepPlace } from "./screen/useKeepPlace";
+import { HEADER_NAME_DROP } from "./screen/who-logic";
 import { HereReturns, type WorkLine } from "./screen/work-line";
 import { createSelecting } from "./selecting";
 import { ThreadLanding, useMarkThreadOpen } from "./thread-open";
@@ -75,8 +76,6 @@ import { ThreadLanding, useMarkThreadOpen } from "./thread-open";
 const END_SLACK = 2;
 /** The composer's safe-area padding hides behind the open keyboard; this much stays between them. */
 const KEYBOARD_GAP = 8;
-/** The dock with a one-line field and nothing over it, above its bottom padding (the box's 6 and the field's 49). */
-const DOCK_LINE = 55;
 /**
  * At rest (no keyboard) the capsule floats this much narrower on each side, and opens to `DOCK_SIDE` with the keyboard,
  * frame by frame on its progress (so dragging the keyboard down closes it back too).
@@ -86,6 +85,8 @@ const DOCK_REST = 16;
 const LIST_END_AIR = 22;
 /** The composer's box over its field (`ChatDock`'s `composer`): part of the gap from the list's end to the field. */
 const DOCK_TOP = 6;
+/** The dock with a one-line field and nothing over it, above its bottom padding: the box's top and the field. */
+const DOCK_LINE = DOCK_TOP + COMPOSER_FIELD;
 /** The notifications line was shown and answered here: it doesn't come back on this screen. */
 const OFFER_DONE = "done";
 /**
@@ -204,7 +205,9 @@ function Chat({
   const restSide = useDerivedValue(() => DOCK_REST * (1 - keyboardAt.progress.get()));
   const capsuleRest = useAnimatedStyle(() => ({ marginHorizontal: restSide.get() }));
   const floatRest = useAnimatedStyle(() => ({ paddingHorizontal: DOCK_SIDE + restSide.get() }));
-  const jumpRest = useAnimatedStyle(() => ({ marginRight: DOCK_SIDE + 4 + restSide.get() }));
+  const jumpRest = useAnimatedStyle(() => ({ marginRight: DOCK_SIDE + JUMP_END + restSide.get() }));
+  // The working line docked over the field: the field's sides, at rest narrower with it.
+  const lineRest = useAnimatedStyle(() => ({ paddingHorizontal: DOCK_SIDE + restSide.get() }));
   const when = useWhen();
   // The requests waiting here and which messages are on screen: the line above the composer says when one
   // waits out of view (waiting beats working).
@@ -629,7 +632,9 @@ function Chat({
   // Peeked at from the list (iOS's long press): no bar over it and no composer, so no room for either (no stack's
   // header there to measure: read without `useHeaderHeight`, which throws where there is none).
   const barHeight = useContext(HeaderHeightContext) ?? 0;
-  const headerHeight = peeking ? 0 : barHeight;
+  // On iOS's own bar a DM's and a channel's name hangs under the bar (`NamePill`): the conversation starts below it.
+  const nameDrop = Platform.OS === "ios" && !pane && !isThread && (dm || channel) ? HEADER_NAME_DROP : 0;
+  const headerHeight = peeking ? 0 : barHeight + nameDrop;
   // iOS: the soft edge under the header (`EdgeBlur`), down to `TOP_EDGE_REACH` under it; its wash stays strong behind
   // the status bar, so a message passing there never reads between the clock and the indicators.
   const topBand = headerHeight + TOP_EDGE_REACH;
@@ -661,12 +666,12 @@ function Chat({
   const showList = !loading && !(rows.length === 0 && runs.length === 0);
   // The list is mounted and has rows: what places it and listens to it starts with it (`listUp`).
   const listShows = showList && listUp;
-  // Who works and who types here, and at rest who comes back when: the conversation's last line, under its last
-  // message and scrolling with it (the list's footer, `WORK_FOOTER`), as a reply on its way. Pinned above the composer,
-  // it stayed over the words being read and moved the conversation's end each time an agent started or finished.
-  // Above the composer only while there is no conversation to end with. The composer's edges, and a turn's gap on
-  // both sides: above it from the last message, under it to the field. Under it, the list's end air and the composer's
-  // box give way to that gap; its own padding under it is for when it sits above the composer.
+  // Who works here, and at rest who comes back when: the conversation's last line, under its last message and
+  // scrolling with it (the list's footer, `WORK_FOOTER`), as a reply on its way. Pinned above the composer, it stayed
+  // over the words being read and moved the conversation's end each time an agent started or finished. Above the
+  // composer only while there is no conversation to end with. At rest (the returns): the composer's edges, and a
+  // turn's gap on both sides, above it from the last message, under it to the field; under it, the list's end air and
+  // the composer's box give way to that gap.
   const lineInList = useMemo(
     () => ({
       paddingHorizontal: DOCK_SIDE,
@@ -680,6 +685,13 @@ function Chat({
     () => <HereReturns channelId={channelId} threadId={threadId} onOpen={openReturns} style={lineInList} />,
     [channelId, threadId, openReturns, lineInList],
   );
+  // Someone at work: the line docks over the field, as wide as it, its columns the field's (`WorkingLine`). A turn's
+  // gap above it; under it, the list's end air and the box's top give way, so its own padding (8) is all between it
+  // and the field. The box's soft edge starts at its top meanwhile (`DockBox`'s `lead`), so the line reads sharp.
+  const lineDocked = useMemo(
+    () => [{ paddingTop: rhythm.turn, marginBottom: -(LIST_END_AIR + DOCK_TOP) }, lineRest],
+    [rhythm.turn, lineRest],
+  );
   const workLine = useMemo<WorkLine | null>(
     () =>
       member && showList
@@ -692,10 +704,10 @@ function Chat({
             onOpenBrowser: openBrowserLine,
             stop: lineStop,
             rest: listReturns,
-            style: lineInList,
+            style: lineDocked,
           }
         : null,
-    [member, showList, runs, lineBase, consultData, seeConsult, openBrowserLine, lineStop, listReturns, lineInList],
+    [member, showList, runs, lineBase, consultData, seeConsult, openBrowserLine, lineStop, listReturns, lineDocked],
   );
   // The conversation starts below the clear bar by our own padding, on both platforms (the pinned card, when there
   // is one, already holds that room). iOS's automatic inset made keyboard moves land short at the end.

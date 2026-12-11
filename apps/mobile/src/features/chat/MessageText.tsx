@@ -63,7 +63,9 @@ export const MessageText = memo(function MessageText({
   const line = card ? styles.lineCard : small ? undefined : (sized ?? styles.line);
   const fit = sized ? { maxFontSizeMultiplier: CHAT_TEXT_MAX_SCALE } : {};
   const spans = (inline: Inline[]) => <Spans inline={inline} channelRefs={channelRefs} everyone={everyone} ink={ink} />;
-  const tone = muted ? "muted" : "ink";
+  // A conversation's words in the near-black ink: the pure one read harsh on a bubble's gray, and left the name no
+  // darker than what it heads.
+  const tone = muted ? "muted" : sized ? "ink2" : "ink";
   // A list's marker stands in the middle of its first line.
   const lineHeight = sized?.lineHeight ?? (card ? CARD_LINE : small ? SMALL_LINE : styles.line.lineHeight);
   const headed = [

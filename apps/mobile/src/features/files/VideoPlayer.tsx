@@ -25,11 +25,12 @@ import Animated, { Easing, useSharedValue, withTiming } from "react-native-reani
 import { reportError } from "@/lib/error-reports";
 import { useScreenReaderOn } from "@/lib/screen-reader";
 import { INACTIVE_GRACE_MS, useAppActive } from "@/lib/useAppActive";
-import { CHROME_MAX_SCALE, Glass, Icon, PressScale, RADIUS, TOUCH } from "@/ui";
+import { CHROME_MAX_SCALE, Glass, Icon, PressScale, TOUCH } from "@/ui";
 import { useMessageCardCorners } from "../chat/look";
 import { playableNow, type TileLink } from "../lightbox/link";
 import { lightboxKey, openMedia } from "../lightbox/open";
 import { useLightboxTile } from "../lightbox/store";
+import { BUBBLE_RADIUS } from "../shared/bubble-part";
 import { useColors } from "../shared/hooks";
 import { onVoiceStarts, stopPlayback } from "../voice/playback";
 import { type FileRef, stillAt, videoClock, videoHeight } from "./logic";
@@ -370,7 +371,7 @@ export function VideoPlayer({
   const tileRef = useLightboxTile(opens ? lightboxKey(opens.file) : null, {
     image: frame,
     aspect: frame && frame.width > 0 && frame.height > 0 ? frame.width / frame.height : h > 0 ? width / h : null,
-    radius: RADIUS.xl,
+    radius: BUBBLE_RADIUS,
     contain: true,
     video: { ...source, readAt: linkReadAt },
     handOff: () => {

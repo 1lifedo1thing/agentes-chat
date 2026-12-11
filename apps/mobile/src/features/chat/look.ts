@@ -22,9 +22,9 @@ import { useOrg } from "@/providers/org";
 import { useTheme } from "@/ui";
 import { cardEdge, type Scheme } from "@/ui/palette";
 import { usePane } from "@/ui/pane";
-import { type Corners, RADIUS } from "@/ui/radius";
+import type { Corners } from "@/ui/radius";
 import { os } from "@/ui/Text";
-import { BUBBLE_PART_CORNERS, MESSAGE_CARD_CORNERS, useBubblePart } from "../shared/bubble-part";
+import { BUBBLE_PART_CORNERS, BUBBLE_RADIUS, MESSAGE_CARD_CORNERS, useBubblePart } from "../shared/bubble-part";
 import { BUBBLE_PAD_V } from "./bubble-cap";
 import { keepSize, keptSize } from "./kept-sizes";
 import {
@@ -249,12 +249,13 @@ export const lookRows = StyleSheet.create({
   bubblesSlot: { width: 30, paddingTop: 0 },
   compactRow: { paddingLeft: MSG_INSET, paddingRight: 12, gap: COMPACT_GAP },
   compactSlot: { width: COMPACT_FACE, paddingTop: 1 },
-  // Room to breathe: one line is 48 tall, its 24 and 12 above and under, 16 at the sides.
+  // Snug around its words: one line is 47 tall, its 23 and 12 above and under, 12 at the sides, so a one-line bubble
+  // is a capsule (`BUBBLE_RADIUS`).
   bubble: {
     alignSelf: "flex-start",
     maxWidth: "100%",
     paddingVertical: BUBBLE_PAD_V,
-    paddingHorizontal: 16,
-    borderRadius: RADIUS.xl,
+    paddingHorizontal: 12,
+    borderRadius: BUBBLE_RADIUS,
   },
 });

@@ -7,7 +7,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Text as RNText, StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";
-import { Button, CHROME_MAX_SCALE, Icon, MESSAGE_CARD_X, PressScale, RADIUS, Text } from "@/ui";
+import { Button, CHROME_MAX_SCALE, Icon, MESSAGE_CARD_X, PressScale, Text } from "@/ui";
 import { ChoicesCard } from "../blocks/ChoicesCard";
 import { LiveBlockCard } from "../blocks/LiveBlock";
 import { PollCard } from "../blocks/PollCard";
@@ -17,6 +17,7 @@ import { lightboxKey, openMedia } from "../lightbox/open";
 import { useLightboxTile } from "../lightbox/store";
 import { LiveFileCard } from "../live-files/LiveFileCard";
 import { opensLive } from "../live-files/routes";
+import { BUBBLE_RADIUS } from "../shared/bubble-part";
 import { useColors, useOrgId } from "../shared/hooks";
 import { AttachmentTile } from "./AttachmentTile";
 import { FileVoice } from "./FileVoice";
@@ -323,7 +324,7 @@ function InlineImage({
   const tileRef = useLightboxTile(lightboxKey(opens), {
     image: source && !failed ? source : null,
     aspect: drawn ?? (height > 0 ? width / height : null),
-    radius: RADIUS.xl,
+    radius: BUBBLE_RADIUS,
     contain: true,
   });
   return (
@@ -604,14 +605,13 @@ export function useFileLine() {
 
 /**
  * The file type's tile: the extension in capitals on a folded page (or the file icon without one), on the quiet sunken
- * fill; `clear`, on none of its own (a file waiting in the field on iOS 26's glass, its card's translucent fill under
- * it: `AttachmentStrip`).
+ * fill.
  */
-export function FileTile({ ext, clear = false }: { ext: string; clear?: boolean }) {
+export function FileTile({ ext }: { ext: string }) {
   const c = useColors();
   return (
     <View
-      style={[styles.tile, { backgroundColor: clear ? "transparent" : c.sunken }]}
+      style={[styles.tile, { backgroundColor: c.sunken }]}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >

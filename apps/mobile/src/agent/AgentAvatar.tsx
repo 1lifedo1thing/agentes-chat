@@ -55,13 +55,18 @@ export interface AgentAvatarProps {
   ground?: "light" | "dark";
 }
 
-/** Up or down the screen. */
-export type Gaze = "up" | "down";
+/**
+ * Up or down the screen; `aside`, turned a little so one side shows (a DM's header, where it stands on its
+ * own over its name); `you`, straight at whoever holds the phone (a tap on it).
+ */
+export type Gaze = "up" | "down" | "aside" | "you";
 
 /** The eyes and the head turned toward `gaze` (fractions of the body, as the engine's `look` and `turn`). */
 const GAZE: Record<Gaze, { look: [number, number]; turn: [number, number] }> = {
   up: { look: [0, -0.14], turn: [0, -0.35] },
   down: { look: [0, 0.14], turn: [0, 0.35] },
+  aside: { look: [-0.06, 0.02], turn: [-0.42, 0.16] },
+  you: { look: [0, 0], turn: [0, 0] },
 };
 
 /**

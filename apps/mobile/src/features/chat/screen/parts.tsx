@@ -15,8 +15,7 @@ import { KeyboardGestureArea } from "react-native-keyboard-controller";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { markChatOpening, PERF_BENCH } from "@/lib/perf-bench";
 import { useAppActive } from "@/lib/useAppActive";
-import { Composer, type ComposerProps, Count, Glass, Icon, PressScale, useTheme } from "@/ui";
-import { useFieldGlass } from "@/ui/Composer";
+import { Composer, type ComposerProps, Count, Icon, PressScale, useTheme } from "@/ui";
 import { usePane } from "@/ui/pane";
 import { useDirectory } from "../../shared/hooks";
 import { useVoiceComposer } from "../../voice/useVoiceComposer";
@@ -25,6 +24,7 @@ import { ChannelWelcome } from "../ChannelWelcome";
 import type { DockHeight } from "../dock-height";
 import { readMark } from "../logic";
 import type { Unseen } from "../scroll";
+import { JUMP } from "./constants";
 import { useValueOf, type ValueStore } from "./hooks";
 
 /** The dock's height where it is drawn (`DockHeight`): what reads it redraws, not the conversation around it. */
@@ -134,6 +134,7 @@ export const ChatComposer = memo(function ChatComposer({
     channelId,
     threadId,
     agentId,
+    accent: composer.accent,
     replyTo,
     authorId,
     enabled: voiceOn,
@@ -147,8 +148,7 @@ export const ChatComposer = memo(function ChatComposer({
 });
 
 const ANDROID = Platform.OS === "android";
-/** The way back's circle, and the slop around it that makes the 48 a thumb needs. */
-const JUMP = 40;
+/** The slop around the way back's circle (`JUMP`) that makes the 48 a thumb needs. */
 const JUMP_SLOP = 4;
 
 /**
@@ -174,8 +174,6 @@ export function ToLatest({ unseen, onPress }: { unseen: Unseen; onPress: () => v
       : "",
     unseen.mentionsMe ? t("mobile.chat.unseen.mentionsYou") : "",
   ].filter(Boolean);
-  const glass = useFieldGlass();
-  const glyph = <Icon name="down" size={ANDROID ? 24 : 20} color={colors.ink2} />;
   return (
     <Animated.View
       entering={reducedMotion ? undefined : FadeIn.duration(160)}
@@ -192,19 +190,12 @@ export function ToLatest({ unseen, onPress }: { unseen: Unseen; onPress: () => v
         accessibilityLabel={
           said.length > 0 ? t("mobile.chat.toLatestNew", { text: said.join(" · ") }) : t("mobile.chat.toLatest")
         }
-        // A glass circle where the composer under it is glass (`useFieldGlass`); raised elsewhere.
-        style={[
-          styles.jump,
-          glass ? null : { backgroundColor: colors.raised, boxShadow: `${shadows.e2}, ${shadows.top}` },
-        ]}
+        // Raised over the conversation, as the field under it.
+        style={[styles.jump, { backgroundColor: colors.raised, boxShadow: `${shadows.e2}, ${shadows.top}` }]}
       >
-        {glass ? (
-          <Glass liquid interactive={false} style={styles.jumpGlass}>
-            {glyph}
-          </Glass>
-        ) : (
-          <View style={styles.jumpIcon}>{glyph}</View>
-        )}
+        <View style={styles.jumpIcon}>
+          <Icon name="down" size={ANDROID ? 24 : 20} color={colors.ink2} />
+        </View>
       </PressScale>
       {unseen.messages > 0 ? (
         <View
@@ -278,14 +269,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   jumpIcon: { flex: 1, alignItems: "center", justifyContent: "center" },
-  // Not clipped to its box, as the field's glass (`Composer`'s `FieldGlass`): its shadow sets it off a plain page.
-  jumpGlass: {
-    flexGrow: 1,
-    borderRadius: JUMP / 2,
-    overflow: "visible",
-    alignItems: "center",
-    justifyContent: "center",
-  },
   jumpCount: { position: "absolute", top: -6, right: -6, borderWidth: 2, borderRadius: 999 },
   // The count where it sits on the circle, from the larger box.
   jumpCountInBox: { top: -6 + JUMP_SLOP, right: -6 + JUMP_SLOP },

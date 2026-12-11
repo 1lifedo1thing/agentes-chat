@@ -179,8 +179,8 @@ test("who is working is the conversation's last line, scrolling with it: above t
   // Someone stays a moment past their last frame, so a pause doesn't make the line blink.
   expect(src("features/chat/screen/work-line.tsx")).toContain("Date.now() - TYPING_LINGER_MS");
   expect(src("features/chat/live.ts")).toContain("typing.expire(Date.now() - TYPING_LINGER_MS)");
-  // The composer's edges and a turn's gap on both sides, only while the line says something (a return at rest too):
-  // under it the list's end air and the composer's box give way to that gap.
+  // A return at rest: the composer's edges and a turn's gap on both sides, under it the list's end air and the
+  // composer's box giving way to that gap.
   expect(chat).toMatch(
     /const lineInList = useMemo\(\s*\(\) => \(\{\s*paddingHorizontal: DOCK_SIDE,\s*paddingTop: rhythm\.turn,\s*paddingBottom: 0,\s*marginBottom: rhythm\.turn - LIST_END_AIR - DOCK_TOP,\s*\}\),\s*\[rhythm\.turn\],\s*\);/,
   );
@@ -189,6 +189,14 @@ test("who is working is the conversation's last line, scrolling with it: above t
   expect(dock).toContain("const BOX_TOP = 6;");
   expect(dock).toContain("composer: { paddingHorizontal: DOCK_SIDE, paddingTop: BOX_TOP },");
   expect(chat).toContain("onOpen={openReturns} style={lineInList} />");
+  // Someone at work: the line docks over the field, its sides the field's as the keyboard moves them, its own 8 the
+  // only gap between it, and the box's soft edge starting at the box's top while it shows there.
+  expect(chat).toContain(
+    "const lineRest = useAnimatedStyle(() => ({ paddingHorizontal: DOCK_SIDE + restSide.get() }));",
+  );
+  expect(chat).toContain("() => [{ paddingTop: rhythm.turn, marginBottom: -(LIST_END_AIR + DOCK_TOP) }, lineRest],");
+  expect(chat).toContain("style: lineDocked,");
+  expect(dock).toContain("lead={!lineAtEnd}");
   expect(src("features/chat/LiveRows.tsx")).toContain("<View style={[styles.dock, style]}>");
   expect(src("features/chat/Returns.tsx")).toContain("<View style={[styles.dock, style]}>");
 });

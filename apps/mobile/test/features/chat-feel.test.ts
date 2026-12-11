@@ -347,20 +347,22 @@ describe("the working line", () => {
     expect(lines).toContain(
       "hitSlop={{ top: (TOUCH - seeLine) / 2, bottom: (TOUCH - seeLine) / 2, left: 12, right: 12 }}",
     );
-    // Its line: a caption's, or the small text's beside agents talking to one another.
+    // Its line: the working line's words', or the small text's beside agents talking to one another.
     expect(lines).toContain("const seeLine = talk ? TALK_LINE : SEE_LINE;");
-    expect(lines).toContain("const SEE_LINE = 16;");
+    expect(lines).toContain("const SEE_LINE = LINE_LINE;");
+    expect(lines).toContain("const LINE_LINE = 20;");
     expect(lines).toContain("const TALK_LINE = 20;");
   });
 
   test("on Android the line and the return resting in its place are one 48-point row: the dock never jumps", () => {
-    // The 28-point line in the middle of a finger's row on Android; iOS keeps 6 under it. Both the same, so the dock
-    // above the composer keeps its height as one replaces the other.
-    const row = 'dock: Platform.OS === "android" ? { paddingVertical: (TOUCH - 28) / 2 } : { paddingBottom: 6 },';
+    // The 28-point line in the middle of a finger's row on Android; iOS keeps 8 under it, over the field. Both the
+    // same, so the dock above the composer keeps its height as one replaces the other.
+    const row = 'dock: Platform.OS === "android" ? { paddingVertical: (TOUCH - 28) / 2 } : { paddingBottom: 8 },';
     expect(lines).toContain(row);
     const returns = src("features/chat/Returns.tsx");
     expect(returns).toContain(row);
-    for (const file of [lines, returns]) expect(file).toContain("<View style={[styles.dock, style]}>");
+    expect(lines).toContain("<Animated.View style={[styles.dock, style]}>");
+    expect(returns).toContain("<View style={[styles.dock, style]}>");
   });
 
   test("its names in ink are semibold on iOS and Material's medium on Android, inside a caption's raw text too", () => {
@@ -383,7 +385,7 @@ describe("small targets", () => {
     expect(quote).toContain("const X = 16;");
     // Android: slop past the bar never reached the ×, so the bar is a finger's target tall and the × a square of it at
     // the bar's end, pressed with Material's round ripple instead of a fade.
-    expect(quote).toContain("<View style={[styles.bar, ANDROID && styles.barTall, linePlate(c, glass)]}>");
+    expect(quote).toContain("<View style={[styles.bar, ANDROID && styles.barTall, { backgroundColor: c.sunken }]}>");
     expect(quote).toContain("barTall: { minHeight: TOUCH },");
     expect(quote).toContain(
       'xBox: { width: TOUCH, height: TOUCH, marginRight: -BAR_X, alignItems: "center", justifyContent: "center" },',

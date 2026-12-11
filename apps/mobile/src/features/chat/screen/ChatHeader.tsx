@@ -12,7 +12,8 @@ import { groupFaceOf } from "@agenteschat/client/lib/group-conversations";
 import { issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
 import { textOrMedia } from "@agenteschat/client/lib/media";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { HeaderHeightContext } from "expo-router/react-navigation";
+import { type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { markChatOpening, PERF_BENCH } from "@/lib/perf-bench";
@@ -33,18 +34,24 @@ import { barLayout, moreMenu, workRows } from "../bar-layout";
 import { DmComputerWords, dmComputerAction, openDmComputer } from "../DmComputerButton";
 import { useGroupConversation } from "../GroupCover";
 import { optionMenuItem, useChannelOptionRows, useThreadOptionRows } from "../sheets";
+import { MembersRow } from "./HeaderWho";
 import { useLatest } from "./hooks";
-import { ChannelPill, DmPill, ThreadPill, who } from "./pills";
+import { ChannelName, ChannelPill, ChannelWho, DmName, DmPill, DmWho, ThreadPill, who } from "./pills";
 import type { ChatData } from "./useChatData";
 import type { ChatRows } from "./useChatRows";
 import type { ConversationActions, ConversationOptionsOf } from "./useConversationActions";
 import type { FollowEnd } from "./useFollowEnd";
+import { MEMBER_TILE, membersRow, membersWidth, NAME_PILL } from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
 /** No work handed to the header's pill (a channel's, a thread's, a person's DM): the same lists each time. */
 const NO_RUNS: LiveRun[] = [];
 const NO_LINE: LiveConsult[] = [];
+/** Android's members before "⋮" stand still (their aura is iOS's, over the name). */
+const NO_WORKING: ReadonlySet<string> = new Set();
+/** Android: room between the members and "⋮". */
+const MEMBERS_END = 8;
 
 /**
  * A code session's line under its name (ADR 0215): its state in words and its branch once its worktree stands, as the
@@ -236,6 +243,10 @@ export function ChatHeader({
   const pane = usePane();
   const menuBar = pane === null;
   const centred = IOS && menuBar;
+  // iOS's own bar, a DM's and a channel's: who it is with on the bar (`DmWho`, `ChannelWho`), its name and line in a
+  // pill under it (`DmName`, `ChannelName`). A thread, a code session and a pane's bar keep the pill. The conversation
+  // keeps the room under the bar for the name by the same rule (`HEADER_NAME_DROP`, `ChatScreen`).
+  const whoBar = centred && !isThread;
   // A code session's conversation (ADR 0215): the session's name and its state and branch in the pill, which opens its
   // code (its mark the code's); in the bar its agent's computer (where it shows what it builds) and the session's "…"
   // (outside a pane the computer leads the session's menu). One button besides "…" at most: with two, the pill kept
@@ -320,6 +331,12 @@ export function ChatHeader({
     [groupTalk],
   );
   const groupLine = groupTalk?.who;
+  // Android's own bar: a channel's members before "⋮" (`MembersRow`, a tap opens them), its title kept clear of them.
+  const barMembers = !IOS && menuBar && pillKind === "channel" && !group && roster.data?.length ? roster.data : null;
+  const shownMembers = barMembers ? membersRow(barMembers) : null;
+  const membersRoom = shownMembers
+    ? membersWidth(shownMembers.faces.length, shownMembers.more, MEMBER_TILE.android) + MEMBERS_END
+    : 0;
   // Reading far up, a DM's pill closes to the face (the screen is the messages); a new reply opens it again.
   const quietBelow = unseen.messages === 0;
   const pillInView = focused || peeking;
@@ -371,7 +388,7 @@ export function ChatHeader({
           roster={roster.data}
           onPress={pressMembers}
           extraActions={menuBar ? 0 : channelExtra}
-          leadRoom={leadRoom}
+          leadRoom={leadRoom + membersRoom}
           sides={sides}
           onHold={onHoldPill}
           holdHint={holdHint}
@@ -414,6 +431,54 @@ export function ChatHeader({
       leadRoom,
       sides,
       aura,
+      membersRoom,
+    ],
+  );
+  const working = whoBar && pillKind === "channel" ? runs : NO_RUNS;
+  const whoPill = useMemo(
+    () =>
+      !whoBar ? null : pillKind === "dm" && dm ? (
+        <DmWho
+          agentId={dmAgentId}
+          withType={dm.with.type}
+          withId={dm.with.id}
+          says={!isThread}
+          runs={pillRuns}
+          consults={pillConsults}
+          consultData={consultData}
+          inView={pillInView}
+          aura={aura}
+          onPress={pressOptions}
+        />
+      ) : pillKind === "channel" && channel ? (
+        <ChannelWho
+          roster={roster.data}
+          group={group}
+          runs={working}
+          label={t("mobile.chat.headerMembers", { who: who(title, subtitle ?? "") })}
+          onPress={pressMembers}
+        />
+      ) : null,
+    [
+      whoBar,
+      pillKind,
+      dm,
+      dmAgentId,
+      isThread,
+      pillRuns,
+      pillConsults,
+      consultData,
+      pillInView,
+      aura,
+      pressOptions,
+      channel,
+      roster.data,
+      group,
+      working,
+      t,
+      title,
+      subtitle,
+      pressMembers,
     ],
   );
   // An agent's DM also opens its tasks (ADR 0128), pushed like a thread (a button while it has some in a pane; a row of
@@ -426,6 +491,53 @@ export function ChatHeader({
     router.push(agentTasksHref(dmAgentId, { channelId, threadId }));
   };
   const hasBar = Boolean((isThread && info) || dm || channel);
+  // The name under iOS's bar, `NAME_PILL.gap` below it, over the conversation (which keeps that room,
+  // `HEADER_NAME_DROP`).
+  const barHeight = useContext(HeaderHeightContext) ?? 0;
+  const nameTop = barHeight + NAME_PILL.gap;
+  const namePill =
+    !whoBar || peeking || !hasBar ? null : pillKind === "dm" && dm ? (
+      <DmName
+        name={dm.with.name}
+        withType={dm.with.type}
+        withId={dm.with.id}
+        agentId={dmAgentId}
+        says={!isThread}
+        roleLine={subtitle}
+        runs={pillRuns}
+        consults={pillConsults}
+        consultData={consultData}
+        far={far}
+        quietBelow={quietBelow}
+        top={nameTop}
+        onPress={dmAgentId ? pressAgent : pressOptions}
+        onHold={onHoldPill}
+        holdHint={holdHint}
+      />
+    ) : pillKind === "channel" && channel ? (
+      <ChannelName
+        title={channel.name}
+        subtitle={groupLine ?? hereLine}
+        locked={channel.visibility === "private"}
+        group={Boolean(group)}
+        top={nameTop}
+        label={t("mobile.chat.headerMembers", { who: who(title, subtitle ?? "") })}
+        onPress={pressMembers}
+        onHold={onHoldPill}
+        holdHint={holdHint}
+      />
+    ) : null;
+  const membersLead = barMembers ? (
+    <View style={styles.barMembers}>
+      <MembersRow
+        roster={barMembers}
+        working={NO_WORKING}
+        tile={MEMBER_TILE.android}
+        label={t("mobile.chat.headerMembers", { who: who(title, subtitle ?? "") })}
+        onPress={pressMembers}
+      />
+    </View>
+  ) : undefined;
   // Outside a pane what has no room on the bar leads "…"'s menu, each saying under its name only what stays until
   // someone acts (`workRows`: iOS's rows show it; Material's menu rows are one line): what waits on the reader, how the
   // computer stands for people, its line.
@@ -509,7 +621,8 @@ export function ChatHeader({
       {menuBar ? (
         <MenuBar
           title={title}
-          pill={pill}
+          pill={whoPill ?? pill}
+          lead={membersLead}
           shown={hasBar}
           label={codeMore?.label ?? t("mobile.chat.options")}
           work={work}
@@ -526,6 +639,7 @@ export function ChatHeader({
           {...(barActions ? { actions: barActions, lead: barLead } : {})}
         />
       )}
+      {namePill}
       {dmComputer ? (
         <DmComputerWords
           agentId={dmComputer.agentId}
@@ -559,6 +673,7 @@ export function ChatHeader({
 export function MenuBar({
   title,
   pill,
+  lead,
   shown = true,
   label,
   work,
@@ -569,6 +684,8 @@ export function MenuBar({
 }: {
   title: string;
   pill: ReactNode;
+  /** Android: our own view before "⋮" (a channel's members). */
+  lead?: ReactNode;
   /** "…" stands on the bar (not while the conversation's place is unknown: the system's title alone). */
   shown?: boolean;
   /** "…"'s name ("Options", a code session's own). */
@@ -596,10 +713,20 @@ export function MenuBar({
         ...rows.map((row) => optionMenuItem(row, "options")),
       ];
   const more = moreMenu({ t, label, work, options: listed, waiting, onPress });
-  return <PushedHeader title={pill ?? title} plate solid={false} {...(shown ? { actions: [more] } : {})} />;
+  return (
+    <PushedHeader
+      title={pill ?? title}
+      plate
+      solid={false}
+      {...(shown ? { actions: [more] } : {})}
+      {...(shown && lead ? { lead } : {})}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
   // The counted buttons side by side, first in the bar's group (`barLead`).
   barLead: { flexDirection: "row", alignItems: "center" },
+  // Android: a channel's members, `MEMBERS_END` before "⋮".
+  barMembers: { paddingRight: MEMBERS_END },
 });

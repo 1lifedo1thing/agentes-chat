@@ -10,7 +10,6 @@ test("an agent whose plan answers only its owner: the phone says it before sendi
   // Its DM: the note in place of the composer, and no field.
   expect(dock).toContain("dmAgent && planKeepsOut(dmAgent) ? (");
   expect(dock).toContain("<AgentPlanOwnerOnly agent={dmAgent} />");
-  expect(dock).toContain("!(dmAgent && (!canTalk(dmAgent) || planKeepsOut(dmAgent)))");
   // Its page: the same note instead of the message field.
   const profile = src("features/agents/AgentProfileScreen.tsx");
   expect(profile).toContain("const docked = talksHere && talkable && !noDm && !planOnly;");

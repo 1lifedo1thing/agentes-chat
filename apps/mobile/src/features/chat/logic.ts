@@ -109,15 +109,16 @@ export const quietInset = (look: InsetLook) => (look.faces ? MSG_TEXT : rowBodyI
 /**
  * A message's words per Tamanho do texto (`textSize`, packages/client/src/lib/chat-look.ts), in points, both systems
  * alike. The system's own text size (Dynamic Type, Android's font scale) multiplies them, up to `CHAT_TEXT_MAX_SCALE`.
- * `md`, the default, is iOS's body (17 on 24), the size people read comfortably in a chat on the phone; the steps
- * around it go two points each way. Lines about 1.4 times the size.
+ * `md`, the default, is 16 on 23: at the system's 17 a long reply in a bubble read as a block, and the name over it
+ * (a point under) barely stood apart from it. The steps around it go two points each way. Lines about 1.4 times the
+ * size.
  */
 export const CHAT_TEXT: Record<ChatTextSize, { fontSize: number; lineHeight: number }> = {
-  xs: { fontSize: 13, lineHeight: 18 },
-  sm: { fontSize: 15, lineHeight: 21 },
-  md: { fontSize: 17, lineHeight: 24 },
-  lg: { fontSize: 19, lineHeight: 27 },
-  xl: { fontSize: 21, lineHeight: 29 },
+  xs: { fontSize: 12, lineHeight: 17 },
+  sm: { fontSize: 14, lineHeight: 20 },
+  md: { fontSize: 16, lineHeight: 23 },
+  lg: { fontSize: 18, lineHeight: 25 },
+  xl: { fontSize: 20, lineHeight: 28 },
 };
 /**
  * How far the system's text size may grow a message's words and the name over them: every Android scale (up to 2) and
@@ -125,17 +126,20 @@ export const CHAT_TEXT: Record<ChatTextSize, { fontSize: number; lineHeight: num
  */
 export const CHAT_TEXT_MAX_SCALE = 2;
 export type ChatText = (typeof CHAT_TEXT)[ChatTextSize];
-/** The name over the words: a step under them, on a line that holds it (16 on 22 at the default). */
+/** The name over the words: two points under them (14 on 20 at the default), never under 12, so it reads as a label. */
 export const chatNameOf = (text: ChatText) => ({
-  fontSize: text.fontSize - 1,
-  lineHeight: text.lineHeight - 2,
+  fontSize: Math.max(12, text.fontSize - 2),
+  lineHeight: text.lineHeight - 3,
 });
-/** The time beside the name, on its line: two points under the words (15 at the default), never under 11. */
+/**
+ * The time beside the name, on its line: three points under the words (13 at the default, the size of the tags beside
+ * it), never under 11, so always under the name.
+ */
 export const chatTimeOf = (text: ChatText) => ({
-  fontSize: Math.max(11, text.fontSize - 2),
-  lineHeight: text.lineHeight - 2,
+  fontSize: Math.max(11, text.fontSize - 3),
+  lineHeight: text.lineHeight - 3,
 });
-/** Code, inline or in its card: the mono face runs wide, so two points under the words (15 on 23 at the default). */
+/** Code, inline or in its card: the mono face runs wide, so two points under the words (14 on 22 at the default). */
 export const chatCodeOf = (text: ChatText) => ({
   fontSize: text.fontSize - 2,
   lineHeight: text.lineHeight - 1,
