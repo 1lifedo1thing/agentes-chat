@@ -12076,10 +12076,6 @@ html:not([data-pointer]) button.agp-roletag:focus-visible .agp-roletag__pen {
 .agp-roles .ac-menu__item {
   align-items: center;
 }
-/* The highlighted option keeps its weight: the list doesn't change width as the arrows move. */
-.agp-roles .ac-menu__item[aria-selected="true"] {
-  font-weight: inherit;
-}
 .agp-roles__name {
   display: block;
   overflow: hidden;
