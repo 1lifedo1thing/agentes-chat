@@ -49,11 +49,11 @@ const at = (n: number, change?: (s: FakeState) => FakeState, shows?: string): St
   });
 
 export const Hello: StoryObj = at(1);
-export const Computer: StoryObj = at(2);
+export const Computer: StoryObj = { ...at(2), tags: ["long-text", "narrow"] };
 export const Channels: StoryObj = at(3);
 export const Wiki: StoryObj = at(4);
 export const Memory: StoryObj = at(5);
-export const Routines: StoryObj = at(6);
+export const Routines: StoryObj = { ...at(6), tags: ["long-text", "narrow"] };
 export const ReadyWithSetupRows: StoryObj = at(7, undefined, "GitHub connected");
 
 export const ConnectAnAiAfterTheTour: StoryObj = screen(path, {
