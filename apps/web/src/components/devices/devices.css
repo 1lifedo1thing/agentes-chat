@@ -481,20 +481,21 @@ a.dv-row__detail {
   color: var(--ink2);
   font-weight: 500;
 }
-/* Wide, a done step is one line: its title, and what it found at the line's end. */
+/* Wide, a done step is one line: its title, and what it found at the line's end. One opened again (its extras
+   showing) reads as a step. */
 @media (width > 640px) {
-  .dv-step[data-state="done"] {
+  .dv-step[data-state="done"]:not(:has(> .dv-step__more)) {
     grid-template-columns: 24px auto minmax(0, 1fr);
-    grid-template-areas: "mark title text" "more more more";
+    grid-template-areas: "mark title text";
   }
-  .dv-step[data-state="done"] .dv-step__text {
+  .dv-step[data-state="done"]:not(:has(> .dv-step__more)) .dv-step__text {
     margin-top: 0;
     text-align: end;
   }
 }
 /* A phone: what it found follows the title on its line, or goes whole under it, the mark on the first line. */
 @media (width <= 640px) {
-  .dv-step[data-state="done"] .dv-step__head {
+  .dv-step[data-state="done"]:not(:has(> .dv-step__more)) .dv-step__head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -502,10 +503,10 @@ a.dv-row__detail {
     grid-area: title;
     min-width: 0;
   }
-  .dv-step[data-state="done"] .dv-step__text {
+  .dv-step[data-state="done"]:not(:has(> .dv-step__more)) .dv-step__text {
     margin: 0;
   }
-  .dv-step[data-state="done"] .dv-step__mark {
+  .dv-step[data-state="done"]:not(:has(> .dv-step__more)) .dv-step__mark {
     align-self: start;
     margin-block-start: -2px;
   }
