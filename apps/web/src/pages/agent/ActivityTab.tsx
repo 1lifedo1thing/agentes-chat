@@ -193,14 +193,13 @@ export function ActivityTab() {
     [routines.data, agent.id],
   );
   const month = formatMonth(locale, new Date());
+  // Who sees its runs, as one quiet line, the other read-only notes' look: not a tall card holding one sentence.
   if (!allowed) {
     return (
-      <Card className="agp-card">
-        <div className="agp-empty">
-          <Icon name="lock" />
-          <b>{t("agentPage.activity.hidden", { owner: ownerLabel ?? t("roles.adminLower") })}</b>
-        </div>
-      </Card>
+      <p className="agp-readonly ac-iconline">
+        <Icon name="lock" size={16} />
+        <span>{t("agentPage.activity.hidden", { owner: ownerLabel ?? t("roles.adminLower") })}</span>
+      </p>
     );
   }
   // Newest first (the day groups rely on it).
