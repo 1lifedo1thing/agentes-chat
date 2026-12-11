@@ -107,6 +107,7 @@ import {
   useColumnTitle,
   useStageName,
   useStepText,
+  withoutOwnNumber,
 } from "@/lib/issues";
 import { lookOf } from "@/lib/look";
 import { inPlaceClick } from "@/lib/navigate";
@@ -736,8 +737,7 @@ function useTaskStep() {
   const stepText = useStepText();
   return (i: Issue) => {
     const last = shownSteps(i.work?.steps ?? []).at(-1);
-    if (!last) return "";
-    return stepText(last.detail?.trim() === `#${i.number}` ? { ...last, detail: undefined } : last);
+    return last ? stepText(withoutOwnNumber(last, i.number)) : "";
   };
 }
 

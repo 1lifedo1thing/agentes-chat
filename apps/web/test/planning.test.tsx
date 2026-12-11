@@ -832,6 +832,24 @@ describe("Issue detail", () => {
       "Recusado: rm /etc/agentes",
     ]);
   });
+
+  test("the agent's work never names the task's own number; another task's stays", async () => {
+    const api = createFakeApi(seedState());
+    const get = api.issues.get;
+    const at = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+    api.issues.get = async (orgId, number) => {
+      const issue = await get(orgId, number);
+      if (!issue.work) return issue;
+      const steps = [
+        { tool: "update_issue", detail: "#7", at: at(2) },
+        { tool: "update_issue", detail: `#${number}`, at: at(1) },
+      ];
+      return { ...issue, work: { ...issue.work, steps } };
+    };
+    await go("issues/129", api);
+    const lines = [...document.querySelectorAll(".issue-work__steps li")];
+    expect(lines.map((li) => li.children[1]?.textContent)).toEqual(["Atualizou uma tarefa · #7", "Atualizou uma tarefa"]);
+  });
 });
 
 describe("Rotinas", () => {

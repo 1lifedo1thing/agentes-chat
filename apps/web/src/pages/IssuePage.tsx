@@ -90,6 +90,7 @@ import {
   useColumnTitle,
   useStageName,
   useStepText,
+  withoutOwnNumber,
 } from "@/lib/issues";
 import { Markdown } from "@/lib/markdown";
 import { useOpenParam } from "@/lib/open-param";
@@ -688,7 +689,7 @@ function WorkBox({ issue: i }: { issue: Issue }) {
   const stalled = w.state === "stalled";
   const waiting = w.state === "waiting_approval" || w.state === "waiting_input";
   const when = relativeTime(t, i18n.language, w.since);
-  const steps = shownSteps(w.steps);
+  const steps = shownSteps(w.steps).map((s) => withoutOwnNumber(s, i.number));
   const last = steps.at(-1);
   const lines = foldSteps(steps, stepText);
   return (

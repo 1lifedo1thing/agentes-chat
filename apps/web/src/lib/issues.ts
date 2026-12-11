@@ -22,6 +22,13 @@ export function useStepText() {
   return (step: Parameters<typeof stepPhrase>[1] | undefined) => (step ? stepPhrase(t, step, i18n.language) : "");
 }
 
+/**
+ * A task's own step without the task's own number: "Updated a task · #86" on #86 says nothing the task doesn't.
+ * Another task's number stays.
+ */
+export const withoutOwnNumber = <S extends { detail?: string | null }>(step: S, number: number): S =>
+  step.detail?.trim() === `#${number}` ? { ...step, detail: undefined } : step;
+
 // ── The board: one per org, custom columns, each in a fixed stage ───────────
 
 /** A column's title: its own name, or the stage's ("A fazer"; "Canceladas" for the canceled one). */
