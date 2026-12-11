@@ -455,36 +455,48 @@ async function openTab(
     const at = pair.indexOf("=");
     await s("Network.setCookie", { name: pair.slice(0, at), value: pair.slice(at + 1), url: options.origin });
   }
-  let inFlight = 0;
   let lastNetwork = Date.now();
-  // This tab's requests unanswered, by id (a redirect's hops under one), and those answered lately: what `stuck` names.
-  const pending = new Map<string, { url: string; type: string; at: number; hops: number }>();
-  const answered: { url: string; at: number; hops: number }[] = [];
-  // One tab at a time: every request is this tab's.
+  /**
+   * This tab's requests in flight, by id (a redirect goes on under its first one's), with the document that made each,
+   * and those answered lately: what a screen waits on to settle, and what `stuck` names.
+   */
+  const pending = new Map<string, { url: string; type: string; at: number; loader: string }>();
+  const answered: { url: string; at: number }[] = [];
   browser.on("Network.requestWillBeSent", (p, from) => {
-    if (p.type === "WebSocket") return;
-    inFlight += 1;
+    if (from !== sessionId || p.type === "WebSocket") return;
     lastNetwork = Date.now();
-    if (from !== sessionId) return;
     const request = p.request as { url: string; method: string };
-    const was = pending.get(String(p.requestId));
-    pending.set(String(p.requestId), {
+    const id = String(p.requestId);
+    pending.set(id, {
       url: `${request.method} ${request.url}`,
       type: String(p.type),
-      at: was?.at ?? Date.now(),
-      hops: was ? was.hops + 1 : 0,
+      at: pending.get(id)?.at ?? lastNetwork,
+      loader: String(p.loaderId),
     });
   });
   for (const done of ["Network.loadingFinished", "Network.loadingFailed"])
     browser.on(done, (p, from) => {
-      inFlight = Math.max(0, inFlight - 1);
+      if (from !== sessionId) return;
       lastNetwork = Date.now();
-      const request = from === sessionId && pending.get(String(p.requestId));
+      const request = pending.get(String(p.requestId));
       if (!request) return;
       pending.delete(String(p.requestId));
-      answered.push({ url: request.url, at: lastNetwork, hops: request.hops });
+      answered.push({ url: request.url, at: lastNetwork });
       if (answered.length > 600) answered.splice(0, 300);
     });
+  // A request the page had in flight as it was left never ends for DevTools (measured: Chromium reports neither
+  // loadingFinished nor loadingFailed for a request its frame's navigation cut). Counted, it kept the tab from ever
+  // settling again; it can't change the page that came. Said with the step's time (`at`).
+  let cut: string[] = [];
+  browser.on("Page.frameNavigated", (p, from) => {
+    const frame = p.frame as { parentId?: string; loaderId: string };
+    if (from !== sessionId || frame.parentId) return;
+    for (const [id, r] of pending) {
+      if (r.loader === frame.loaderId) continue;
+      pending.delete(id);
+      cut.push(r.url);
+    }
+  });
   const run = async <T>(expression: string): Promise<T> => {
     const r = await s<{ result: { value: T }; exceptionDetails?: { exception?: { description?: string } } }>(
       "Runtime.evaluate",
@@ -497,16 +509,18 @@ async function openTab(
   /** The step under way (`at`): named when the check fails, timed by the watchdog below. */
   let step = { label: "", since: Date.now(), most: STEP_MAX_MS };
   const where = () => `${name} ${step.label || "opening"}`;
+  const short = (url: string) => url.replace(/^(\w+ )https?:\/\/[^/]+/, "$1").slice(0, 100);
   const at = (label: string, most = STEP_MAX_MS) => {
     if (label === step.label) return;
     if (step.label) {
       const ms = Date.now() - step.since;
       took.push({ step: where(), ms });
-      console.log(`${where()}: ${(ms / 1000).toFixed(1)} s`);
+      const left = cut.length ? `, left in flight by the page it left: ${mostOf(cut.map(short))}` : "";
+      console.log(`${where()}: ${(ms / 1000).toFixed(1)} s${left}`);
     }
+    cut = [];
     step = { label, since: Date.now(), most };
   };
-  const short = (url: string) => url.replace(/^(\w+ )https?:\/\/[^/]+/, "$1").slice(0, 100);
   /** What the page is still doing: requests unanswered or coming, what changes, layout moving, loops, animations. */
   const stuck = async () => {
     const now = Date.now();
@@ -515,14 +529,8 @@ async function openTab(
         .slice(0, 4)
         .map((r) => `unanswered ${short(r.url)} (${r.type}, ${((now - r.at) / 1000).toFixed(1)} s)`),
     ];
-    if (inFlight > pending.size) {
-      const hopped = answered.filter((r) => r.hops).map((r) => `${short(r.url)} (${r.hops})`);
-      out.push(
-        `${inFlight - pending.size} more counted in flight than unanswered${hopped.length ? `; redirected: ${mostOf(hopped)}` : ""}`,
-      );
-    }
     const lately = answered.filter((r) => now - r.at < 2000).map((r) => short(r.url));
-    if (lately.length) out.push(`${lately.length} requests answered in the last 2 s: ${mostOf(lately)}`);
+    if (lately.length) out.push(`answered in the last 2 s: ${mostOf(lately)}`);
     const page = await Promise.race([
       run<Why>("window.__shift.why(2000)").catch((e: Error) => e.message),
       Bun.sleep(4000).then(() => null),
@@ -545,11 +553,11 @@ async function openTab(
     let quiet = 0;
     while (Date.now() < end) {
       quiet = await run<number>("window.__shift ? window.__shift.quietFor() : 0").catch(() => 0);
-      if (inFlight === 0 && Date.now() - lastNetwork > QUIET_MS && quiet > QUIET_MS) return;
+      if (pending.size === 0 && Date.now() - lastNetwork > QUIET_MS && quiet > QUIET_MS) return;
       await Bun.sleep(100);
     }
     const waits = [
-      inFlight > 0 && "its requests",
+      pending.size > 0 && "its requests",
       Date.now() - lastNetwork <= QUIET_MS && "the network to rest",
       quiet <= QUIET_MS && "the page to stop changing",
     ].filter(Boolean);
@@ -695,7 +703,8 @@ export const SETTLE_TWINS = ["bad-settle--churn", "good-settle--churn"];
 
 /**
  * The fixture's twins: each `bad-` case must score over the limit, each `good-` one stay under it; a `bad-` page that
- * never settles fails its settle naming what changed, a `good-` one settles.
+ * never settles fails its settle naming what changed, a `good-` one settles. Then a page's request in flight is waited
+ * on until its page is left.
  */
 async function selfTest(browser: Browser) {
   const tab = await openTab(browser, SIZES[0], {});
@@ -725,6 +734,36 @@ async function selfTest(browser: Browser) {
       if (twin.startsWith("bad-") && !/div\.box\.settle-churn.* \(class\)/.test(failed))
         wrong.push(`missed ${twin} (${failed || "settled"})`);
       if (twin.startsWith("good-") && failed) wrong.push(`flagged ${twin} (${failed})`);
+    }
+    // A request in flight keeps its page from settling, and is named; cut by a navigation, it keeps the next page no
+    // longer. Served here: a file's page can't keep a request waiting.
+    const slow = Bun.serve({
+      port: 0,
+      hostname: "127.0.0.1",
+      fetch: async (req) => {
+        if (new URL(req.url).pathname !== "/slow")
+          return new Response("<script>fetch('/slow')</script>", { headers: { "content-type": "text/html" } });
+        await Bun.sleep(5000);
+        return new Response("");
+      },
+    });
+    try {
+      await tab.navigate(`http://127.0.0.1:${slow.port}/`);
+      const held = await tab.settle(2000).then(
+        () => "",
+        (e: Error) => e.message,
+      );
+      if (!held.includes("unanswered GET /slow")) wrong.push(`missed a request in flight (${held || "settled"})`);
+      await tab.navigate(`http://127.0.0.1:${slow.port}/`);
+      await Bun.sleep(300);
+      await tab.navigate(`file://${join(HERE, "shifts-fixture.html")}?case=good-settle--churn`);
+      const cut = await tab.settle(3000).then(
+        () => "",
+        (e: Error) => e.message,
+      );
+      if (cut) wrong.push(`waited on a request its page's navigation cut (${cut})`);
+    } finally {
+      slow.stop(true);
     }
   } finally {
     await tab.close();
