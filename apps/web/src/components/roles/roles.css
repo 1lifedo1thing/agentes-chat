@@ -782,9 +782,10 @@ html:not([data-pointer]) .roles-color:focus-visible {
 .roles-iconpick:hover {
   background: var(--plate);
 }
+/* Chosen, pressed in like every chosen tile: a raised face on the dialog's white showed nothing in light. */
 .roles-iconpick[aria-checked="true"] {
-  background: linear-gradient(180deg, var(--card-face-top), var(--raised));
-  box-shadow: var(--card-key);
+  background: var(--chosen-bg);
+  box-shadow: var(--chosen-shadow);
   color: var(--ink);
 }
 html:not([data-pointer]) .roles-iconpick:focus-visible {
