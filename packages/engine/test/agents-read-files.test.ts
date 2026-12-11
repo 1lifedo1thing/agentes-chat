@@ -843,6 +843,22 @@ describe("a file the person sees elsewhere, asked about where others read", () =
     expect((await bridged(run, "share_artifact", { artifact_id: file.id })).isError).toBeUndefined();
   });
 
+  test("an administrator not in the file's conversation: it never comes here on their word", async () => {
+    f = await world();
+    const bento = await addMember(f.db, f.org.id, "member", "bento");
+    const room = await createChannel(f.db, bento.id, f.org.id, { name: "segredos", visibility: "private" });
+    const file = await upload(room.id, bento.id);
+    const run = await runOf(f.agent.id, f.general.id, "@dev compartilha aqui a tabela de preços");
+    const read = await bridged(run, "read_artifact", { artifact_id: file.id });
+    expect(read.content).toContain('"precos.html" (from: #segredos) is private');
+    expect(read.content).toContain("continue in your DM with ana, or someone in the conversation it lives in");
+    expect(read.content).not.toContain("Plano Ouro");
+    const shared = await bridged(run, "share_artifact", { artifact_id: file.id });
+    expect(shared.isError).toBe(true);
+    expect(shared.content).toContain("You can't bring this file here");
+    expect(await f.db.select().from(schema.artifacts).where(eq(schema.artifacts.channelId, f.general.id))).toEqual([]);
+  });
+
   test("one only shared with the person: the way out is their DM or whoever shared it, never sharing it on", async () => {
     f = await world();
     const bento = await addMember(f.db, f.org.id, "member", "bento");
