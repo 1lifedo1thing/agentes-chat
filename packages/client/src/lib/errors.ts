@@ -1262,6 +1262,8 @@ export function signInRefusalText(t: TFunction, code: string, emails: boolean): 
  */
 const OAUTH_RETURNS = {
   cancelled: "oauthReturn.cancelled",
+  // The provider's own word for it (OAuth's `error=access_denied`), as Better Auth and the phone's answer carry it.
+  access_denied: "oauthReturn.cancelled",
   expired: "oauthReturn.expired",
   "oauth.link_expired": "oauthReturn.expired",
   used: "oauthReturn.used",
@@ -1289,6 +1291,12 @@ const OAUTH_RETURNS = {
   account_already_linked_to_different_user: "githubApp.linkOtherUser",
   email_does_not_match: "signIns.emailMismatch",
 } as const;
+
+/**
+ * A provider's return called off at the provider, by the person or by the provider with nothing changed: our callbacks'
+ * `cancelled`, OAuth's own `access_denied`. News, never an error: the page or sheet comes back as it was.
+ */
+export const cancelledReturn = (code: string | null | undefined) => code === "cancelled" || code === "access_denied";
 
 /**
  * A provider's return that didn't connect, by its code, in the person's words (any other code: it failed). `params`:
