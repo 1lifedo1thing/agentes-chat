@@ -863,7 +863,6 @@ export const ptBR = {
     fullTitle: "A {{org}} está com todas as vagas ocupadas agora.",
     fullLead:
       "Seu convite continua valendo. Peça a quem convidou você para abrir uma vaga, e você entra por este mesmo link.",
-    fullFine: "Nenhuma conta foi criada. Você não precisa fazer nada até abrir uma vaga.",
     usedTitle: "Você já está na {{org}}.",
     usedLead: "Este convite já foi usado, em {{date}}. É só abrir.",
     open: "Abrir a {{org}}",
@@ -3500,6 +3499,10 @@ export const ptBR = {
     queued_other: "{{names}} estão na fila",
     away_one: "{{names}} aguarda o computador",
     away_other: "{{names}} aguardam o computador",
+    offline_one: "{{names}} está sem internet · responde quando voltar",
+    offline_other: "{{names}} estão sem internet · respondem quando voltar",
+    reconnecting_one: "{{names}} está reconectando · responde quando voltar",
+    reconnecting_other: "{{names}} estão reconectando · respondem quando voltar",
     plan_one: "{{names}} está esperando o plano",
     plan_other: "{{names}} estão esperando o plano",
     budget_one: "{{names}} responde quando o orçamento renovar",
@@ -3518,6 +3521,8 @@ export const ptBR = {
       outage: "A IA não está respondendo · tenta de novo sozinho",
       queued: "Na fila",
       away: "Aguardando o computador",
+      offline: "Sem internet · responde quando voltar",
+      reconnecting: "Reconectando · responde quando voltar",
       plan: "Esperando o plano",
       budget: "Responde quando o orçamento renovar",
       line: "Começa quando terminar outro trabalho",
@@ -4778,7 +4783,7 @@ export const ptBR = {
     },
     never: {
       title: "Nunca perguntar",
-      text: "Não pergunta nada, nem em merge, deploy, pagamentos e rotinas.",
+      text: "Não pergunta nada, nem em merge, deploy e pagamentos. Exceção: numa execução iniciada pelo webhook de uma rotina ou por um app integrado, não roda comandos no computador nem muda apps conectados além das ações da rotina, a menos que o webhook venha de um sistema nosso.",
       when: "Nunca",
     },
     /** The quiet link on a waiting approval that opens its agent's three choices in place. */
@@ -5760,6 +5765,21 @@ export const ptBR = {
     changed: "Este pedido mudou enquanto você respondia. Nada foi enviado. Envie de novo.",
     empty: "Digite o valor.",
     tooLarge: "Grande demais (máximo de 16 KB).",
+    /** A card that asks for several logins and keys, one a step, each kept in the person's Vault as it's saved. */
+    items: {
+      step: "{{n}} de {{total}}",
+      save: "Salvar",
+      next: "Próximo",
+      skip: "Pular",
+      back: "Voltar",
+      stop: "Parar aqui",
+      help: "Como conseguir em {{host}}",
+      keyPlaceholder: "Cole a chave",
+      where: "Fica no seu Cofre, só para {{agent}}.",
+      saved: "Salvo no seu Cofre.",
+      skipped: "Pulado.",
+      kept: "{{saved}} de {{total}} salvos no seu Cofre para {{agent}}",
+    },
   },
   agentSecrets: {
     title: "Segredos",
@@ -8559,7 +8579,7 @@ export const ptBR = {
       role: {
         name: "Função",
         title: "Qual vai ser a função?",
-        lead: "Escolha um ponto de partida: o resto a gente preenche.",
+        lead: "Escolha um ponto de partida. O resto a gente preenche.",
       },
       identity: {
         name: "Identidade",
@@ -13640,7 +13660,7 @@ export const ptBR = {
       failed: "Não deu para preparar a worktree.",
       retry: "Tentar de novo",
       githubAccess:
-        "Este workspace não tem acesso a esse repositório. Conecte onde ele fica (GitHub, GitLab ou Bitbucket) em Configurações\u00a0›\u00a0Conectores, ou comece uma sessão num projeto no computador (só um nome).",
+        "Este workspace não tem acesso a esse repositório. Conecte-o em Configurações\u00a0›\u00a0Conectores.",
     },
     leave: {
       /** Asked before leaving the session's page while open files have changes not saved. */
@@ -17399,6 +17419,61 @@ export const ptBR = {
       none: "O servidor não manda instruções.",
     },
   },
+  /** A connector's dialog (web) and screen (phone) after connecting asked nothing: who uses it, what they can do. */
+  connectorUse: {
+    tools: "O que podem fazer",
+    everyone: "Todos os agentes",
+    /** A tool's use, in three words. */
+    use: { auto: "Usa sozinho", ask: "Pede aprovação", off: "Desligada" },
+    useOf: "Uso de {{name}}",
+    /** The tools page's groups, by the level the tools work at. */
+    group: {
+      approval: "Pedem sua aprovação",
+      write: "Mudam coisas sem perguntar",
+      read: "Só consultam",
+      off: "Desligadas",
+    },
+    /** Under an agent on "Quem usa", when it has the connection at less than all of it. */
+    partly: { read: "Só consulta", custom: "Algumas ferramentas" },
+    /** "Quem usa": every agent, or the ones picked in a list ("Todos os agentes" is `everyone`). */
+    who: {
+      allText_one: "O {{count}} agente pode usar.",
+      allText_other: "Os {{count}} agentes podem usar.",
+      some: "Agentes específicos",
+      someText: "Só os que você escolher.",
+      none: "Nenhum agente usa ainda.",
+      pick: "Escolher agentes",
+      picked_one: "{{count}} agente escolhido",
+      picked_other: "{{count}} agentes escolhidos",
+      done: "Pronto",
+      /** The menu at the end of an agent's row: the level it has (`access.level.*`). */
+      levelOf: "Acesso de {{name}}",
+    },
+    adjust: "Ajustar",
+    opening: "Abrindo a página do {{name}}…",
+    /** The connected toast's detail, when the app's routine started with it. */
+    routineStarted: "{{agent}} já começou a rotina {{name}}.",
+    /** The routine row's line: who runs it, and when. */
+    routineWhen: "{{agent}} · {{when}}",
+    loses_one: "{{names}} perde o acesso na hora. Conectando de novo, volta a usar.",
+    loses_other: "{{names}} perdem o acesso na hora. Conectando de novo, todos voltam a usar.",
+    /** More agents than the sentence names: `count` is how many more (always 2 or more). */
+    losesMore: "{{names}} e mais {{count}} perdem o acesso na hora. Conectando de novo, todos voltam a usar.",
+    advanced: "Configurações avançadas",
+    advancedHide: "Ocultar configurações avançadas",
+    howIn: "Como entrar",
+    how: { auto: "Automático", key: "Chave de API", own: "App OAuth próprio" },
+    byAddress: {
+      title: "Conectar pelo endereço",
+      text: "Se o servidor pedir login, você entra na página dele.",
+    },
+    asksKey: "{{host}} pede uma chave de API.",
+    /** Under the name field of a server by address. */
+    nameFromServer: "Vem do servidor quando vazio.",
+    /** "Para quem", beside the team's. */
+    forMe: "Só eu",
+    addAccountOf: "Adicionar outra conta do {{name}}",
+  },
   connectFlow: {
     steps: "Passos",
     step: { "0": "Conectar", "1": "O que faz", "2": "Quem pode usar" },
@@ -18826,7 +18901,14 @@ export const ptBR = {
       via: "Agentes usam a internet de {{name}}",
       viaHint: "Os sites veem a localização desse computador. Quem o conectou pode desligar na página dele.",
       offline: "Agentes sem internet: {{name}} está offline",
-      stalled: "Agentes sem internet: {{name}} não está repassando a conexão",
+      stalled: "Agentes sem internet: {{name}} não está compartilhando a internet agora",
+      lenderStalled: "Não está compartilhando a internet agora. Os agentes estão sem internet.",
+      own: "Sem internet neste computador. Os agentes esperam até ela voltar.",
+    },
+    noInternetNotice: {
+      lent_offline: "Agentes sem internet. Eles usam só a internet de {{name}}, e ele está offline.",
+      lent_stalled: "Agentes sem internet. Eles usam só a internet de {{name}}, e ele não está compartilhando agora.",
+      own: "Agentes sem internet. {{name}} está sem internet. Confira a conexão dele.",
     },
     maintenance: {
       short: {
@@ -19928,6 +20010,8 @@ export const ptBR = {
     },
     sidebar: {
       tip: "Esperando o {{name}}",
+      noInternet: "Sem internet agora",
+      reconnecting: "Reconectando",
     },
     titleCloud: "O {{name}} parou de responder {{ago}}",
     /** One part of the notice's dotted line, so no period. */
@@ -20213,20 +20297,18 @@ export const ptBR = {
     },
     consent: {
       title: {
-        verified: "<b>{{name}}</b> quer acessar sua conta",
+        named: "<b>{{name}}</b> quer acessar sua conta",
         https: "Um app em <b>{{name}}</b> quer acessar sua conta",
         loopback: "Um programa <b>{{name}}</b> quer acessar sua conta",
-        app_scheme: "<b>{{name}}</b> quer acessar sua conta",
       },
       thisComputer: "neste computador",
       second: {
         verified: "Identidade confirmada em {{host}}",
         https: "Ele se apresenta como {{name}}, sem verificação",
-        loopback: "Ele se apresenta como {{name}}",
+        loopback: "Um programa neste computador",
         app_scheme: "Volta para o app Cursor neste computador",
       },
       reservedName: "Este nome não foi confirmado. Confira o endereço acima.",
-      reservedNameLoopback: "Este nome não foi confirmado. Nada prova que este programa é mesmo {{name}}.",
       signedInAs: "Entrando como {{name}} ({{email}})",
       switchAccount: "Trocar de conta",
       workspace: "Workspace",
@@ -20241,6 +20323,7 @@ export const ptBR = {
       can: "Pode",
       canSee: "Ver os agentes, os canais e as páginas da wiki que você vê.",
       canSend: "Mandar mensagens como você, marcadas com via {{app}}.",
+      canSendNameless: "Mandar mensagens como você.",
       canRead: "Ler as respostas e o que os agentes estão fazendo.",
       canManage:
         "Fazer as mudanças que você pode fazer no agentes.chat, como você: agentes, rotinas, canais, conectores e configurações, cada uma registrada com o nome deste app.",
@@ -20248,16 +20331,15 @@ export const ptBR = {
       neverApprove: "Decidir uma aprovação que você não poderia decidir.",
       neverSettings: "Mudar o que as suas permissões não deixam.",
       neverHidden: "Ver o que você não vê.",
-      loopbackWarning:
-        "Qualquer programa neste computador pode receber este acesso. Continue só se acabou de pedir isto no Claude Code ou em outro app neste computador.",
       startedNow: "Continue só se você começou esta conexão agora.",
+      startedIn: "Continue só se você acabou de pedir isto no {{app}}.",
       returnsTo: "Volta para {{place}}",
       allow: "Permitir",
       cancel: "Cancelar",
-      footer: "Você pode desconectar em Configurações\u00a0›\u00a0Apps de IA.",
       loading: "Carregando o pedido",
       doneTitle: "Pronto",
       done: "Pode voltar ao {{app}}.",
+      doneNameless: "Pode voltar ao programa.",
       cancelledTitle: "Conexão cancelada",
       cancelled: "Nada foi compartilhado.",
       goHome: "Ir para o agentes.chat",
@@ -20265,7 +20347,9 @@ export const ptBR = {
       error: {
         app_desconhecido: "Não reconhecemos este app",
         app_desconhecidoText:
-          "O app guardou um registro que não vale mais. Apague a conexão salva nele e conecte de novo. No Claude Code, digite /mcp, escolha agentes e Clear authentication. No Cursor, saia do servidor agentes em Configurações\u00a0›\u00a0MCP.",
+          "O app guardou um registro que não vale mais. Apague a conexão salva nele e conecte de novo.",
+        app_desconhecidoHow:
+          "No Claude Code, digite /mcp, escolha agentes e Clear authentication. No Cursor, saia do servidor agentes em Configurações\u00a0›\u00a0MCP.",
         endereco_de_retorno: "Endereço de retorno não registrado",
         endereco_de_retornoText:
           "Este app pediu para voltar a um endereço que ele não registrou. Por segurança, paramos aqui.",
@@ -21390,6 +21474,15 @@ export const ptBR = {
       cant: "Respondi com {{via}}: {{plan}} não consegue pensar agora.",
       change: "Trocar",
     },
+    noInternet: {
+      back: "Internet de volta · {{time}}",
+      useUsual: "Usar a conexão de sempre",
+      usedUsual: "Os agentes voltaram à conexão de sempre.",
+      ownerTurnsOn: "{{owner}} pode ligar de novo na página de {{computer}}.",
+      undo: "Desfazer",
+    },
+    automatic: "Automática",
+    automaticTip: "Escrita pelo agentes.chat, não pela IA do agente",
     spilled: {
       full: "Pensou em {{to}}: {{from}} estava cheio.",
       away: "Pensou em {{to}}: {{from}} estava fora.",
@@ -21742,6 +21835,8 @@ export const ptBR = {
         rules: "Fora do que agentes podem fazer sozinhos",
         noAccess: "O agente não tem acesso a isso",
         policy: "Não é permitido neste tipo de trabalho",
+        /** A write or code in a run a webhook's call or an app's message started, at "Nunca perguntar". */
+        outsideFed: "Iniciado por um webhook ou pela mensagem de um app, então não pode fazer isso",
         credential: "Envia o que parece uma chave",
         repo: "Esse repositório não está na lista do agente",
       },
@@ -22139,6 +22234,12 @@ export const ptBR = {
         "Estou sem internet agora: {{computer}} está offline, e os agentes deste workspace usam só a internet dele. Respondo quando ele voltar, ou assim que “Usar só a internet deste computador” for desligado na página dele.",
       brain_unavailable_lent_stalled:
         "Estou sem internet agora: {{computer}} está online, mas não está repassando a conexão, e os agentes deste workspace usam só a internet dele. Respondo quando ele voltar a repassar, ou assim que “Usar só a internet deste computador” for desligado na página dele.",
+      no_internet_lent:
+        "Estou sem internet. Uso só a internet de {{computer}}, e ele não está compartilhando agora. Respondo quando ela voltar, ou na hora se eu voltar à conexão de sempre.",
+      no_internet_ours: "Minha conexão caiu e está se reconectando sozinha. Respondo assim que ela voltar.",
+      no_internet_own:
+        "{{computer}} está sem internet, então não alcanço minha IA. Confira a conexão dele. Respondo assim que ela voltar.",
+      no_internet_gave_up: "Fiquei 24 horas sem internet e não respondi. Peça de novo quando ela voltar.",
       provider_unavailable: "Meu provedor de IA não está respondendo agora. Respondo assim que ele voltar.",
       provider_wait_rate_limit: "{{provider}} está limitando os pedidos desta chave agora. Respondo assim que liberar.",
       provider_wait_down: "{{provider}} está fora do ar ou sobrecarregado agora. Respondo assim que voltar.",
@@ -23312,12 +23413,11 @@ export const ptBR = {
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
     title: "Trazer seu e-mail de volta",
-    lead: "O endereço que recebeu este link volta a ser o e-mail da sua conta. Todas as sessões são encerradas, os apps de IA são desconectados e jeitos de entrar adicionados depois da troca deixam de valer. A senha também é apagada, e “Esqueci a senha” cria a próxima.",
+    lead: "O endereço que recebeu este link volta a ser o e-mail da sua conta. Isso encerra todas as sessões, desconecta os apps de IA e apaga a senha e os jeitos de entrar adicionados depois da troca.",
     button: "Não fui eu",
     done: "Seu e-mail voltou",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
-    doneLead:
-      "{{email}} voltou a ser o e-mail da sua conta. Todas as sessões foram encerradas, jeitos de entrar adicionados depois da troca não valem mais e a senha foi apagada: “Esqueci a senha” cria a próxima quando você for entrar.",
+    doneLead: "{{email}} voltou a ser o e-mail da sua conta. Para entrar, crie uma senha nova em “Esqueci a senha”.",
     gone: "Este link não vale mais",
     goneLead: "Ele já foi usado, ou os 7 dias dele passaram.",
     taken: "Outra conta usa este e-mail",

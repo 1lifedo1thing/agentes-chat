@@ -2037,7 +2037,8 @@
           for (let n = walker.nextNode(); n; n = walker.nextNode())
             if (n.textContent.trim() && seen(n.parentElement)) beside.push(...textRects(n));
         }
-        if (lineCount(beside.filter((t) => t.left >= p.right - 1)) < 2) continue;
+        // Beside it is right of it and level with it: a line under it at the row's width (a MediaRow's facts) is not.
+        if (lineCount(beside.filter((t) => t.left >= p.right - 1 && t.top < p.bottom - 1)) < 2) continue;
         const line = textRects(text)[0];
         const tail = [...row.querySelectorAll(":scope > .ac-captail")];
         const pills = nodes
@@ -2582,6 +2583,72 @@
           if (short > 1)
             out.push({ rule: "formfill", node: child, el: sig(child), box: sig(stack), px: +short.toFixed(1) });
         }
+      }
+    },
+    /**
+     * No empty band in a column: a box in a flex column is as tall as what it holds. A flex basis in a column is a
+     * height, so a row's `flex: 1 1 200px` (`.list-col`) reused under an app's mark made a 200px box under a two-line
+     * title, a band of empty card before what came next; a row that turns into a column on a phone does the same to
+     * each of its items. A box that fills its column's free room (as tall with no basis), one with a surface of its own
+     * (a banner, a well) and one that scrolls are its layout's choice.
+     */
+    band(out) {
+      const BAND_MIN = 16;
+      for (const el of document.body.querySelectorAll("*")) {
+        const parent = layoutParent(el);
+        if (!parent || !seen(el)) continue;
+        const ps = style(parent);
+        if (!ps.display.includes("flex") || ps.flexDirection !== "column") continue;
+        const s = style(el);
+        if (!/px$/.test(s.flexBasis) || !(parseFloat(s.flexBasis) > BAND_MIN)) continue;
+        if (hasSurface(s) || /auto|scroll/.test(s.overflowY) || ["absolute", "fixed"].includes(s.position)) continue;
+        if (el.matches("img,canvas,video,svg,iframe,picture,input,textarea,select,button")) continue;
+        // Its height with the basis left to its content: what the basis added is the band.
+        const tall = el.getBoundingClientRect().height;
+        const kept = [el.style.getPropertyValue("flex-basis"), el.style.getPropertyPriority("flex-basis")];
+        el.style.setProperty("flex-basis", "auto", "important");
+        const natural = el.getBoundingClientRect().height;
+        if (kept[0]) el.style.setProperty("flex-basis", kept[0], kept[1]);
+        else el.style.removeProperty("flex-basis");
+        const px = tall - natural;
+        if (px >= BAND_MIN)
+          out.push({ rule: "band", node: el, el: sig(el), box: sig(parent), px: +px.toFixed(1), text: words(el) });
+      }
+    },
+    /**
+     * One height for the rows of one option list (`OptionList`, `OptionLinks`): a row of one line of title, with no
+     * description, side words, tree guide or foot, is as tall as every other such row of its list, the chosen one in
+     * its attached card (`.ac-optcard`) too. A list-wide height that misses a row, or that beats a layout's own, shows
+     * as one row a step off the rest. Tiles, cards and flat links size to what they hold.
+     */
+    optheight(out) {
+      for (const list of document.querySelectorAll(".ac-optlist")) {
+        if (!seen(list) || list.matches(".ac-optlist--tiles,.ac-optlist--cards,.ac-optlinks--flat")) continue;
+        const rows = [...list.querySelectorAll(":scope > .ac-optrow, :scope > .ac-optcard > .ac-optrow")].filter(
+          (row) => {
+            if (!seen(row)) return false;
+            if (row.querySelector(".ac-optrow__desc,.ac-optrow__side,.ac-optrow__guide,.ac-optrow__foot")) return false;
+            const title = row.querySelector(".ac-optrow__title");
+            return Boolean(title && seen(title) && lineCount(textRects(title)) === 1);
+          },
+        );
+        if (rows.length < 2) continue;
+        const heights = rows.map((row) => row.getBoundingClientRect().height);
+        // The height most of them have (the shorter on a tie): the rows off it are the findings.
+        const count = new Map();
+        for (const h of heights) count.set(Math.round(h), (count.get(Math.round(h)) ?? 0) + 1);
+        const [want] = [...count].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
+        for (const [i, row] of rows.entries())
+          if (Math.abs(heights[i] - want) > 1)
+            out.push({
+              rule: "optheight",
+              node: row,
+              el: sig(row),
+              box: sig(list),
+              px: +heights[i].toFixed(1),
+              want,
+              text: words(row),
+            });
       }
     },
     /**

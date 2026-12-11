@@ -796,7 +796,6 @@
     "switch": "以 {{email}} 登录",
     "fullTitle": "{{org}} 目前没有空余席位。",
     "fullLead": "你的邀请仍然有效。请邀请你的人空出一个席位，之后通过这个链接即可加入。",
-    "fullFine": "没有创建账号。在有席位空出之前，你什么都不用做。",
     "usedTitle": "你已经在 {{org}} 中了。",
     "usedLead": "此邀请已于 {{date}} 使用，直接打开即可。",
     "open": "打开 {{org}}",
@@ -3194,6 +3193,8 @@
     "outage_other": "{{names}}：AI 没有响应 · 会自动重试",
     "queued_other": "{{names}} 正在排队",
     "away_other": "{{names}} 正在等待电脑",
+    "offline_other": "{{names}} 没有网络 · 恢复后回复",
+    "reconnecting_other": "{{names}} 正在重新连接 · 恢复后回复",
     "plan_other": "{{names}} 正在等待套餐",
     "budget_other": "{{names}} 将在预算更新后回答",
     "line_other": "其他工作结束后 {{names}} 就会开始",
@@ -3208,6 +3209,8 @@
       "outage": "AI 没有响应 · 会自动重试",
       "queued": "排队中",
       "away": "等待电脑",
+      "offline": "没有网络 · 恢复后回复",
+      "reconnecting": "正在重新连接 · 恢复后回复",
       "plan": "正在等待套餐",
       "budget": "预算更新后回答",
       "line": "其他工作结束后开始",
@@ -4228,7 +4231,7 @@
     },
     "never": {
       "title": "从不询问",
-      "text": "从不询问，包括合并、部署、付款和例程。",
+      "text": "从不询问，包括合并、部署和付款。例外：由例程的 Webhook 或集成应用启动的运行中，除非该 Webhook 来自我们自己的系统，否则不会在电脑上运行命令，也不会更改已连接的应用（例程自身的操作除外）。",
       "when": "从不"
     },
     "change": "更改何时询问",
@@ -5121,7 +5124,21 @@
     "failed": "无法送达。请再发送一次。如果仍然失败，请让 {{agent}} 重新发起请求。",
     "changed": "你回复时此请求已更改。未发送任何内容。请重新发送。",
     "empty": "请输入值。",
-    "tooLarge": "太大了（最多 16 KB）。"
+    "tooLarge": "太大了（最多 16 KB）。",
+    "items": {
+      "step": "第 {{n}} 项，共 {{total}} 项",
+      "save": "保存",
+      "next": "下一步",
+      "skip": "跳过",
+      "back": "返回",
+      "stop": "到此为止",
+      "help": "在 {{host}} 获取的方法",
+      "keyPlaceholder": "粘贴密钥",
+      "where": "保存在你的 Vault 中，仅供 {{agent}} 使用。",
+      "saved": "已保存到你的 Vault。",
+      "skipped": "已跳过。",
+      "kept": "已为 {{agent}} 在你的 Vault 中保存 {{saved}} 项，共 {{total}} 项"
+    }
   },
   "agentSecrets": {
     "title": "机密信息",
@@ -7619,7 +7636,7 @@
       "role": {
         "name": "角色",
         "title": "它将担任什么角色？",
-        "lead": "选一个起点：其余的我们来填。"
+        "lead": "选一个起点。其余的我们来填。"
       },
       "identity": {
         "name": "身份",
@@ -12386,7 +12403,7 @@
       "closeDirty_other": "{{count}} 个打开的文件有未保存的更改。关闭后这些更改会丢失。",
       "failed": "无法准备工作树。",
       "retry": "重试",
-      "githubAccess": "此工作区无权访问该仓库。请在设置 › 连接器中连接它所在的平台（GitHub、GitLab 或 Bitbucket），或在电脑上的项目中开始会话（只需一个名称）。"
+      "githubAccess": "此工作区无权访问该仓库。请在设置 › 连接器中连接它。"
     },
     "leave": {
       "title": "不保存就离开？",
@@ -16063,6 +16080,58 @@
       "none": "服务器没有发送指令。"
     }
   },
+  "connectorUse": {
+    "tools": "它们能做什么",
+    "everyone": "所有智能体",
+    "use": {
+      "auto": "自行使用",
+      "ask": "请求批准",
+      "off": "关闭"
+    },
+    "useOf": "{{name}}的使用方式",
+    "group": {
+      "approval": "请求你的批准",
+      "write": "直接修改",
+      "read": "只查询",
+      "off": "已关闭"
+    },
+    "partly": {
+      "read": "只查询",
+      "custom": "部分工具"
+    },
+    "who": {
+      "allText_other": "全部 {{count}} 个智能体都能用。",
+      "some": "指定智能体",
+      "someText": "只给你选的智能体。",
+      "none": "还没有智能体在用。",
+      "pick": "选择智能体",
+      "picked_other": "已选 {{count}} 个智能体",
+      "done": "完成",
+      "levelOf": "{{name}} 的权限"
+    },
+    "adjust": "调整",
+    "opening": "正在打开{{name}}的页面…",
+    "routineStarted": "{{agent}}已经开始了{{name}}例程。",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}}会立即失去访问权限。重新连接后即可恢复使用。",
+    "losesMore": "{{names}}和另外{{count}}个会立即失去访问权限。重新连接后即可恢复使用。",
+    "advanced": "高级设置",
+    "advancedHide": "隐藏高级设置",
+    "howIn": "登录方式",
+    "how": {
+      "auto": "自动",
+      "key": "API 密钥",
+      "own": "自有 OAuth 应用"
+    },
+    "byAddress": {
+      "title": "通过地址连接",
+      "text": "如果服务器要求登录，你会在它的页面上登录。"
+    },
+    "asksKey": "{{host}}需要 API 密钥。",
+    "nameFromServer": "留空时由服务器提供。",
+    "forMe": "仅我自己",
+    "addAccountOf": "添加另一个{{name}}账号"
+  },
   "connectFlow": {
     "steps": "步骤",
     "step": {
@@ -17427,7 +17496,14 @@
       "via": "智能体正在使用 {{name}} 的网络",
       "viaHint": "网站会看到那台电脑的位置。连接它的人可以在它的页面上关闭。",
       "offline": "智能体无法上网：{{name}} 已离线",
-      "stalled": "智能体无法上网：{{name}} 没有转发它的网络连接"
+      "stalled": "智能体无法上网：{{name}} 现在没有共享网络",
+      "lenderStalled": "现在没有共享网络。智能体无法上网。",
+      "own": "这台电脑没有网络。智能体会等到网络恢复。"
+    },
+    "noInternetNotice": {
+      "lent_offline": "智能体没有网络。它们只使用 {{name}} 的网络，而它已离线。",
+      "lent_stalled": "智能体没有网络。它们只使用 {{name}} 的网络，而它现在没有共享。",
+      "own": "智能体没有网络。{{name}} 没有网络。请检查它的连接。"
     },
     "maintenance": {
       "short": {
@@ -18460,7 +18536,9 @@
       "moved": "我已更换电脑"
     },
     "sidebar": {
-      "tip": "正在等待 {{name}}"
+      "tip": "正在等待 {{name}}",
+      "noInternet": "当前没有网络",
+      "reconnecting": "正在重新连接"
     },
     "titleCloud": "{{name}} 在{{ago}}停止响应",
     "cloudSub": "我们正在处理"
@@ -18733,20 +18811,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> 想要访问你的账号",
+        "named": "<b>{{name}}</b> 想要访问你的账号",
         "https": "位于 <b>{{name}}</b> 的应用想要访问你的账号",
-        "loopback": "程序 <b>{{name}}</b> 想要访问你的账号",
-        "app_scheme": "<b>{{name}}</b> 想要访问你的账号"
+        "loopback": "程序 <b>{{name}}</b> 想要访问你的账号"
       },
       "thisComputer": "在这台电脑上",
       "second": {
         "verified": "身份已在 {{host}} 确认",
         "https": "自称 {{name}}，未经验证",
-        "loopback": "自称 {{name}}",
+        "loopback": "这台电脑上的程序",
         "app_scheme": "将返回这台电脑上的 Cursor 应用"
       },
       "reservedName": "这个名称未经确认。请检查上方的地址。",
-      "reservedNameLoopback": "这个名称未经确认。无法证明这个程序真的是 {{name}}。",
       "signedInAs": "已登录为 {{name}}（{{email}}）",
       "switchAccount": "切换账号",
       "workspace": "工作区",
@@ -18761,28 +18837,30 @@
       "can": "可以",
       "canSee": "查看你能看到的智能体、频道和 Wiki 页面。",
       "canSend": "以你的身份发送消息，并标注“通过 {{app}}”。",
+      "canSendNameless": "以你的身份发送消息。",
       "canRead": "读取回复以及智能体正在做的事。",
       "canManage": "以你的身份进行你在 agentes.chat 中能做的更改：智能体、例行工作、频道、连接器和设置，每项更改都会以此应用的名称记录。",
       "never": "绝不",
       "neverApprove": "决定你自己无法决定的审批。",
       "neverSettings": "更改你的权限不允许更改的内容。",
       "neverHidden": "查看你看不到的内容。",
-      "loopbackWarning": "这台电脑上的任何程序都可能获得这项访问权限。只有当你刚刚在 Claude Code 或这台电脑上的其他应用中发起时，才继续。",
       "startedNow": "只有当你刚刚发起这个连接时，才继续。",
+      "startedIn": "只有当你刚刚在 {{app}} 中发起这个连接时，才继续。",
       "returnsTo": "将返回 {{place}}",
       "allow": "允许",
       "cancel": "取消",
-      "footer": "你可以在 设置 › AI 应用 中断开连接。",
       "loading": "正在加载请求",
       "doneTitle": "完成",
       "done": "你可以返回 {{app}} 了。",
+      "doneNameless": "你可以返回该程序了。",
       "cancelledTitle": "已取消连接",
       "cancelled": "没有分享任何内容。",
       "goHome": "前往 agentes.chat",
       "language": "语言",
       "error": {
         "app_desconhecido": "无法识别这个应用",
-        "app_desconhecidoText": "该应用保存的注册信息已失效。请清除它保存的连接后重新连接。在 Claude Code 中，输入 /mcp，选择 agentes，然后选择 Clear authentication。在 Cursor 中，前往 设置 › MCP 退出 agentes 服务器的登录。",
+        "app_desconhecidoText": "该应用保存的注册信息已失效。请清除它保存的连接后重新连接。",
+        "app_desconhecidoHow": "在 Claude Code 中，输入 /mcp，选择 agentes，然后选择 Clear authentication。在 Cursor 中，前往 设置 › MCP 退出 agentes 服务器的登录。",
         "endereco_de_retorno": "返回地址未注册",
         "endereco_de_retornoText": "该应用请求返回到一个未注册的地址。为了安全，我们在这里停止了。",
         "pedido_invalido": "无法使用这个请求",
@@ -19859,6 +19937,15 @@
       "cant": "已用{{via}}回答：{{plan}}现在无法思考。",
       "change": "更改"
     },
+    "noInternet": {
+      "back": "已恢复联网 · {{time}}",
+      "useUsual": "使用常用连接",
+      "usedUsual": "智能体已改回常用连接。",
+      "ownerTurnsOn": "{{owner}} 可以在 {{computer}} 的页面重新开启。",
+      "undo": "撤销"
+    },
+    "automatic": "自动",
+    "automaticTip": "由 agentes.chat 撰写，而不是智能体的 AI",
     "spilled": {
       "full": "在 {{to}} 上思考：{{from}} 已满载。",
       "away": "在 {{to}} 上思考：{{from}} 不在线。",
@@ -20110,6 +20197,7 @@
         "rules": "超出了智能体可自行执行的范围",
         "noAccess": "智能体无权访问此内容",
         "policy": "此类工作中不允许",
+        "outsideFed": "由 Webhook 或应用消息发起，因此无法执行此操作",
         "credential": "会发送看起来像密钥的内容",
         "repo": "该仓库不在智能体的列表中"
       },
@@ -20475,6 +20563,10 @@
       "brain_unavailable_shared_login": "我的电脑现在无法使用面向所有智能体的 Claude 登录。能用时我会回复。如果一直失败，请在 AI 账号中重新连接 Claude。",
       "brain_unavailable_lent_offline": "我现在无法上网：{{computer}} 已离线，而这个工作区的智能体只用它的网络。它恢复后，或在它的页面上关闭“只用这台电脑的网络”后，我会回复。",
       "brain_unavailable_lent_stalled": "我现在无法上网：{{computer}} 在线，但没有转发它的网络连接，而这个工作区的智能体只用它的网络。它恢复转发后，或在它的页面上关闭“只用这台电脑的网络”后，我会回复。",
+      "no_internet_lent": "我没有网络。我只使用 {{computer}} 的网络，而它现在没有共享。网络恢复后我会回复，改回常用连接则立即回复。",
+      "no_internet_ours": "我的连接断开了，正在自动重新连接。恢复后我会立即回复。",
+      "no_internet_own": "{{computer}} 没有网络，所以我无法连接到我的 AI。请检查它的连接。网络恢复后我会立即回复。",
+      "no_internet_gave_up": "我已经 24 小时没有网络，没能回复。网络恢复后请再问一次。",
       "provider_unavailable": "我的 AI 服务商暂时没有响应。恢复后我会尽快回复。",
       "provider_wait_rate_limit": "{{provider}} 正在限制这个密钥的请求。一旦放开我会尽快回复。",
       "provider_wait_down": "{{provider}} 目前已中断或过载。恢复后我会尽快回复。",
@@ -21546,10 +21638,10 @@
   },
   "emailUndo": {
     "title": "找回你的邮箱",
-    "lead": "收到这个链接的地址会重新成为你账号的邮箱。所有会话都会退出，AI 应用会断开连接，更改之后添加的登录方式会失效。密码也会被清除，下一个密码可通过“忘记密码”设置。",
+    "lead": "收到这个链接的地址会重新成为你账号的邮箱。所有会话都会退出，AI 应用会断开连接，密码和更改之后添加的登录方式都会被清除。",
     "button": "不是我",
     "done": "你的邮箱已找回",
-    "doneLead": "{{email}} 已重新成为你账号的邮箱，所有会话都已退出。更改之后添加的登录方式已失效，密码也已清除。登录时请点“忘记密码”设置下一个密码。",
+    "doneLead": "{{email}} 已重新成为你账号的邮箱。登录时请点“忘记密码”设置新密码。",
     "gone": "这个链接已失效",
     "goneLead": "它已经用过了，或者 7 天已过。",
     "taken": "另一个账号在用这个邮箱",

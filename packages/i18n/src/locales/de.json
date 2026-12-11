@@ -815,7 +815,6 @@
     "switch": "Als {{email}} anmelden",
     "fullTitle": "In {{org}} ist gerade kein Platz frei.",
     "fullLead": "Deine Einladung gilt weiterhin. Bitte die Person, die dich eingeladen hat, einen Platz freizumachen, dann trittst du über denselben Link bei.",
-    "fullFine": "Es wurde kein Konto erstellt. Bis ein Platz frei wird, gibt es nichts zu tun.",
     "usedTitle": "Du bist schon in {{org}}.",
     "usedLead": "Diese Einladung wurde am {{date}} genutzt. Öffne einfach den Workspace.",
     "open": "{{org}} öffnen",
@@ -3331,6 +3330,10 @@
     "queued_other": "{{names}} stehen in der Warteschlange",
     "away_one": "{{names}} wartet auf den Computer",
     "away_other": "{{names}} warten auf den Computer",
+    "offline_one": "{{names}} hat kein Internet · antwortet, sobald es zurück ist",
+    "offline_other": "{{names}} haben kein Internet · antworten, sobald es zurück ist",
+    "reconnecting_one": "{{names}} verbindet sich neu · antwortet, sobald es zurück ist",
+    "reconnecting_other": "{{names}} verbinden sich neu · antworten, sobald es zurück ist",
     "plan_one": "{{names}} wartet auf das Abo",
     "plan_other": "{{names}} warten auf das Abo",
     "budget_one": "{{names}} antwortet, wenn sich das Budget erneuert",
@@ -3349,6 +3352,8 @@
       "outage": "Die KI antwortet nicht · versucht es von selbst erneut",
       "queued": "In der Warteschlange",
       "away": "Wartet auf den Computer",
+      "offline": "Kein Internet · antwortet, sobald es zurück ist",
+      "reconnecting": "Verbindet neu · antwortet, sobald es zurück ist",
       "plan": "Wartet auf das Abo",
       "budget": "Antwortet, wenn sich das Budget erneuert",
       "line": "Beginnt, wenn eine andere Arbeit endet",
@@ -4416,7 +4421,7 @@
     },
     "never": {
       "title": "Nie fragen",
-      "text": "Fragt nie, auch nicht bei Merge, Deploy, Zahlungen und Routinen.",
+      "text": "Fragt nie, auch nicht bei Merge, Deploy und Zahlungen. Ausnahme: In einem Lauf, den der Webhook einer Routine oder eine verbundene App gestartet hat, führt er keine Befehle auf dem Computer aus und ändert verbundene Apps nur mit den eigenen Aktionen der Routine, außer der Webhook kommt von einem eurer Systeme.",
       "when": "Nie"
     },
     "change": "Ändern, wann gefragt wird",
@@ -5326,7 +5331,21 @@
     "failed": "Konnte es nicht übermitteln. Sende es noch einmal. Klappt es wieder nicht, bitte {{agent}}, es neu anzufragen.",
     "changed": "Diese Anfrage hat sich geändert, während du geantwortet hast. Nichts wurde gesendet. Sende sie noch einmal.",
     "empty": "Gib den Wert ein.",
-    "tooLarge": "Zu groß (höchstens 16 KB)."
+    "tooLarge": "Zu groß (höchstens 16 KB).",
+    "items": {
+      "step": "{{n}} von {{total}}",
+      "save": "Speichern",
+      "next": "Weiter",
+      "skip": "Überspringen",
+      "back": "Zurück",
+      "stop": "Hier aufhören",
+      "help": "So bekommst du es auf {{host}}",
+      "keyPlaceholder": "Schlüssel einfügen",
+      "where": "Bleibt in deinem Vault, nur für {{agent}}.",
+      "saved": "In deinem Vault gespeichert.",
+      "skipped": "Übersprungen.",
+      "kept": "{{saved}} von {{total}} in deinem Vault für {{agent}} gespeichert"
+    }
   },
   "agentSecrets": {
     "title": "Secrets",
@@ -7894,7 +7913,7 @@
       "role": {
         "name": "Rolle",
         "title": "Welche Rolle bekommt er?",
-        "lead": "Wähle einen Ausgangspunkt: Den Rest füllen wir aus."
+        "lead": "Wähle einen Ausgangspunkt. Den Rest füllen wir aus."
       },
       "identity": {
         "name": "Identität",
@@ -12825,7 +12844,7 @@
       "closeDirty_other": "{{count}} geöffnete Dateien haben Änderungen, die du nicht gespeichert hast. Sie gehen beim Schließen verloren.",
       "failed": "Der Worktree konnte nicht vorbereitet werden.",
       "retry": "Erneut versuchen",
-      "githubAccess": "Dieser Workspace hat keinen Zugriff auf dieses Repository. Verbinde den Ort, an dem es liegt (GitHub, GitLab oder Bitbucket), unter Einstellungen › Konnektoren oder starte eine Sitzung in einem Projekt auf dem Computer (nur ein Name)."
+      "githubAccess": "Dieser Workspace hat keinen Zugriff auf dieses Repository. Verbinde es unter Einstellungen › Konnektoren."
     },
     "leave": {
       "title": "Ohne Speichern verlassen?",
@@ -16620,6 +16639,61 @@
       "none": "Der Server sendet keine Anweisungen."
     }
   },
+  "connectorUse": {
+    "tools": "Was sie tun können",
+    "everyone": "Alle Agenten",
+    "use": {
+      "auto": "Nutzt es selbst",
+      "ask": "Fragt nach Freigabe",
+      "off": "Aus"
+    },
+    "useOf": "Nutzung von {{name}}",
+    "group": {
+      "approval": "Fragen dich nach Freigabe",
+      "write": "Ändern Dinge ohne zu fragen",
+      "read": "Schlagen nur nach",
+      "off": "Aus"
+    },
+    "partly": {
+      "read": "Schlägt nur nach",
+      "custom": "Einige Tools"
+    },
+    "who": {
+      "allText_one": "Der {{count}} Agent kann es nutzen.",
+      "allText_other": "Alle {{count}} Agenten können es nutzen.",
+      "some": "Bestimmte Agenten",
+      "someText": "Nur die, die du auswählst.",
+      "none": "Noch nutzt es kein Agent.",
+      "pick": "Agenten auswählen",
+      "picked_one": "{{count}} Agent ausgewählt",
+      "picked_other": "{{count}} Agenten ausgewählt",
+      "done": "Fertig",
+      "levelOf": "Zugriff von {{name}}"
+    },
+    "adjust": "Anpassen",
+    "opening": "Seite von {{name}} wird geöffnet…",
+    "routineStarted": "{{agent}} hat die Routine {{name}} schon gestartet.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} verliert sofort den Zugriff. Verbinde neu, dann ist er wieder da.",
+    "loses_other": "{{names}} verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
+    "losesMore": "{{names}} und {{count}} weitere verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
+    "advanced": "Erweiterte Einstellungen",
+    "advancedHide": "Erweiterte Einstellungen ausblenden",
+    "howIn": "Wie du dich anmeldest",
+    "how": {
+      "auto": "Automatisch",
+      "key": "API-Schlüssel",
+      "own": "Eigene OAuth-App"
+    },
+    "byAddress": {
+      "title": "Über die Adresse verbinden",
+      "text": "Wenn der Server eine Anmeldung verlangt, meldest du dich auf seiner Seite an."
+    },
+    "asksKey": "{{host}} verlangt einen API-Schlüssel.",
+    "nameFromServer": "Kommt vom Server, wenn du es leer lässt.",
+    "forMe": "Nur ich",
+    "addAccountOf": "Weiteres {{name}}-Konto hinzufügen"
+  },
   "connectFlow": {
     "steps": "Schritte",
     "step": {
@@ -18009,7 +18083,14 @@
       "via": "Agenten nutzen die Internetverbindung von {{name}}",
       "viaHint": "Websites sehen den Standort dieses Computers. Wer ihn verbunden hat, kann das auf seiner Seite ausschalten.",
       "offline": "Agenten haben kein Internet: {{name}} ist offline",
-      "stalled": "Agenten haben kein Internet: {{name}} gibt seine Verbindung nicht weiter"
+      "stalled": "Agenten haben kein Internet: {{name}} teilt sein Internet gerade nicht",
+      "lenderStalled": "Teilt sein Internet gerade nicht. Die Agenten haben kein Internet.",
+      "own": "Kein Internet auf diesem Computer. Die Agenten warten, bis es zurück ist."
+    },
+    "noInternetNotice": {
+      "lent_offline": "Agenten haben kein Internet. Sie nutzen nur das Internet von {{name}}, und der ist offline.",
+      "lent_stalled": "Agenten haben kein Internet. Sie nutzen nur das Internet von {{name}}, und er teilt es gerade nicht.",
+      "own": "Agenten haben kein Internet. {{name}} hat kein Internet. Prüfe seine Verbindung."
     },
     "maintenance": {
       "short": {
@@ -19059,7 +19140,9 @@
       "moved": "Ich habe den Computer gewechselt"
     },
     "sidebar": {
-      "tip": "Wartet auf {{name}}"
+      "tip": "Wartet auf {{name}}",
+      "noInternet": "Gerade kein Internet",
+      "reconnecting": "Verbindet neu"
     },
     "titleCloud": "{{name}} antwortet seit {{ago}} nicht mehr",
     "cloudSub": "Wir kümmern uns darum"
@@ -19338,20 +19421,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> möchte auf dein Konto zugreifen",
+        "named": "<b>{{name}}</b> möchte auf dein Konto zugreifen",
         "https": "Eine App unter <b>{{name}}</b> möchte auf dein Konto zugreifen",
-        "loopback": "Ein Programm <b>{{name}}</b> möchte auf dein Konto zugreifen",
-        "app_scheme": "<b>{{name}}</b> möchte auf dein Konto zugreifen"
+        "loopback": "Ein Programm <b>{{name}}</b> möchte auf dein Konto zugreifen"
       },
       "thisComputer": "auf diesem Computer",
       "second": {
         "verified": "Identität bestätigt unter {{host}}",
         "https": "Nennt sich {{name}}, nicht bestätigt",
-        "loopback": "Nennt sich {{name}}",
+        "loopback": "Ein Programm auf diesem Computer",
         "app_scheme": "Kehrt zur Cursor-App auf diesem Computer zurück"
       },
       "reservedName": "Dieser Name wurde nicht bestätigt. Prüf die Adresse oben.",
-      "reservedNameLoopback": "Dieser Name wurde nicht bestätigt. Nichts beweist, dass dieses Programm wirklich {{name}} ist.",
       "signedInAs": "Angemeldet als {{name}} ({{email}})",
       "switchAccount": "Konto wechseln",
       "workspace": "Workspace",
@@ -19366,28 +19447,30 @@
       "can": "Darf",
       "canSee": "Die Agenten, Kanäle und Wiki-Seiten sehen, die du siehst.",
       "canSend": "Nachrichten in deinem Namen senden, markiert mit „via {{app}}“.",
+      "canSendNameless": "Nachrichten in deinem Namen senden.",
       "canRead": "Die Antworten lesen und sehen, was Agenten tun.",
       "canManage": "Die Änderungen in deinem Namen vornehmen, die du in agentes.chat vornehmen kannst: Agenten, Routinen, Kanäle, Konnektoren und Einstellungen, jeweils mit dem Namen dieser App protokolliert.",
       "never": "Niemals",
       "neverApprove": "Eine Freigabe entscheiden, die du selbst nicht entscheiden könntest.",
       "neverSettings": "Etwas ändern, das deine Berechtigungen nicht erlauben.",
       "neverHidden": "Sehen, was du nicht sehen kannst.",
-      "loopbackWarning": "Jedes Programm auf diesem Computer kann diesen Zugriff erhalten. Mach nur weiter, wenn du das gerade in Claude Code oder einer anderen App auf diesem Computer gestartet hast.",
       "startedNow": "Mach nur weiter, wenn du diese Verbindung gerade eben gestartet hast.",
+      "startedIn": "Mach nur weiter, wenn du das gerade eben in {{app}} gestartet hast.",
       "returnsTo": "Kehrt zurück zu {{place}}",
       "allow": "Erlauben",
       "cancel": "Abbrechen",
-      "footer": "Du kannst die Verbindung unter Einstellungen › KI-Apps trennen.",
       "loading": "Anfrage wird geladen",
       "doneTitle": "Fertig",
       "done": "Du kannst zu {{app}} zurückkehren.",
+      "doneNameless": "Du kannst zum Programm zurückkehren.",
       "cancelledTitle": "Verbindung abgebrochen",
       "cancelled": "Es wurde nichts geteilt.",
       "goHome": "Zu agentes.chat",
       "language": "Sprache",
       "error": {
         "app_desconhecido": "Wir kennen diese App nicht",
-        "app_desconhecidoText": "Die App hat eine Registrierung gespeichert, die nicht mehr gültig ist. Lösche ihre gespeicherte Verbindung und verbinde neu. In Claude Code gib /mcp ein, wähle agentes und Clear authentication. In Cursor melde dich unter Settings › MCP vom Server agentes ab.",
+        "app_desconhecidoText": "Die App hat eine Registrierung gespeichert, die nicht mehr gültig ist. Lösche ihre gespeicherte Verbindung und verbinde neu.",
+        "app_desconhecidoHow": "In Claude Code gib /mcp ein, wähle agentes und Clear authentication. In Cursor melde dich unter Settings › MCP vom Server agentes ab.",
         "endereco_de_retorno": "Rücksprungadresse nicht registriert",
         "endereco_de_retornoText": "Diese App wollte zu einer Adresse zurück, die sie nicht registriert hat. Zur Sicherheit haben wir hier angehalten.",
         "pedido_invalido": "Wir konnten diese Anfrage nicht verwenden",
@@ -20493,6 +20576,15 @@
       "cant": "Mit {{via}} geantwortet: {{plan}} kann gerade nicht denken.",
       "change": "Ändern"
     },
+    "noInternet": {
+      "back": "Wieder online · {{time}}",
+      "useUsual": "Übliche Verbindung nutzen",
+      "usedUsual": "Die Agenten nutzen wieder die übliche Verbindung.",
+      "ownerTurnsOn": "{{owner}} kann es auf der Seite von {{computer}} wieder einschalten.",
+      "undo": "Rückgängig"
+    },
+    "automatic": "Automatisch",
+    "automaticTip": "Von agentes.chat geschrieben, nicht von der KI des Agenten",
     "spilled": {
       "full": "Hat auf {{to}} gedacht: {{from}} war voll.",
       "away": "Hat auf {{to}} gedacht: {{from}} war weg.",
@@ -20738,6 +20830,7 @@
         "rules": "Außerhalb dessen, was Agenten selbstständig tun dürfen",
         "noAccess": "Der Agent hat keinen Zugriff darauf",
         "policy": "Bei dieser Art Arbeit nicht erlaubt",
+        "outsideFed": "Von einem Webhook oder der Nachricht einer App gestartet, daher nicht erlaubt",
         "credential": "Es sendet etwas, das wie ein Schlüssel aussieht",
         "repo": "Dieses Repository steht nicht auf der Liste des Agenten"
       },
@@ -21103,6 +21196,10 @@
       "brain_unavailable_shared_login": "Mein Computer kann Claudes Anmeldung für alle Agenten gerade nicht nutzen. Ich antworte, sobald es geht. Wenn es weiter fehlschlägt, verbinde Claude in KI-Konten neu.",
       "brain_unavailable_lent_offline": "Ich habe gerade kein Internet: {{computer}} ist offline, und die Agenten dieses Workspace nutzen nur sein Internet. Ich antworte, sobald er zurück ist oder sobald „Nur das Internet dieses Computers nutzen“ auf seiner Seite aus ist.",
       "brain_unavailable_lent_stalled": "Ich habe gerade kein Internet: {{computer}} ist online, gibt seine Verbindung aber nicht weiter, und die Agenten dieses Workspace nutzen nur sein Internet. Ich antworte, sobald er sie wieder weitergibt oder sobald „Nur das Internet dieses Computers nutzen“ auf seiner Seite aus ist.",
+      "no_internet_lent": "Ich habe kein Internet. Ich nutze nur das Internet von {{computer}}, und er teilt es gerade nicht. Ich antworte, sobald es zurück ist, oder sofort, wenn ich wieder die übliche Verbindung nutze.",
+      "no_internet_ours": "Meine Verbindung ist abgebrochen und stellt sich von selbst wieder her. Ich antworte, sobald sie zurück ist.",
+      "no_internet_own": "{{computer}} hat kein Internet, deshalb erreiche ich meine KI nicht. Prüfe seine Verbindung. Ich antworte, sobald sie zurück ist.",
+      "no_internet_gave_up": "Ich hatte 24 Stunden kein Internet und habe nicht geantwortet. Frag noch einmal, sobald es zurück ist.",
       "provider_unavailable": "Mein KI-Anbieter antwortet gerade nicht. Ich antworte, sobald er wieder da ist.",
       "provider_wait_rate_limit": "{{provider}} begrenzt gerade die Anfragen dieses Schlüssels. Ich antworte, sobald es wieder geht.",
       "provider_wait_down": "{{provider}} ist gerade ausgefallen oder überlastet. Ich antworte, sobald es wieder da ist.",
@@ -22135,10 +22232,10 @@
   },
   "emailUndo": {
     "title": "Hol deine E-Mail-Adresse zurück",
-    "lead": "Die Adresse, an die dieser Link ging, wird wieder die E-Mail-Adresse deines Kontos. Alle Sitzungen werden abgemeldet, die KI-Apps getrennt, und Anmeldewege, die seit der Änderung hinzugekommen sind, funktionieren nicht mehr. Auch das Passwort wird gelöscht: Mit „Passwort vergessen“ legst du das nächste fest.",
+    "lead": "Die Adresse, an die dieser Link ging, wird wieder die E-Mail-Adresse deines Kontos. Das meldet alle Sitzungen ab, trennt die KI-Apps und löscht das Passwort und jeden Anmeldeweg, der seit der Änderung hinzugekommen ist.",
     "button": "Das war ich nicht",
     "done": "Deine E-Mail-Adresse ist zurück",
-    "doneLead": "{{email}} ist wieder die E-Mail-Adresse deines Kontos. Alle Sitzungen sind abgemeldet, Anmeldewege, die seit der Änderung hinzugekommen sind, funktionieren nicht mehr, und das Passwort wurde gelöscht: Mit „Passwort vergessen“ legst du beim Anmelden das nächste fest.",
+    "doneLead": "{{email}} ist wieder die E-Mail-Adresse deines Kontos. Leg zum Anmelden mit „Passwort vergessen“ ein neues Passwort fest.",
     "gone": "Dieser Link funktioniert nicht mehr",
     "goneLead": "Er wurde schon benutzt, oder seine 7 Tage sind vorbei.",
     "taken": "Ein anderes Konto nutzt diese E-Mail-Adresse",

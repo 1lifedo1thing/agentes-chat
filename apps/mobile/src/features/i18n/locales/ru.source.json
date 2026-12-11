@@ -892,12 +892,6 @@
   "chat.missionWith": {
     "value": "Mission with {{name}}"
   },
-  "chat.startedIn": {
-    "value": "Started in #{{channel}}"
-  },
-  "chat.startedWith": {
-    "value": "Started in the conversation with {{name}}"
-  },
   "chat.replies": {
     "value": {
       "one": "{{count}} reply",
@@ -1993,9 +1987,6 @@
   "agents.managerQuiet": {
     "value": "Nothing in progress"
   },
-  "agents.state.waitsYou": {
-    "value": "waiting for you"
-  },
   "agents.state.noAi": {
     "value": "No AI connected"
   },
@@ -2826,16 +2817,16 @@
     "value": "You"
   },
   "me.role.owner": {
-    "value": "owner"
+    "value": "Owner"
   },
   "me.role.member": {
-    "value": "member"
+    "value": "Member"
   },
   "me.role.ownerPersonal": {
-    "value": "your personal workspace"
+    "value": "Your personal workspace"
   },
   "me.role.memberPersonal": {
-    "value": "a personal workspace shared with you"
+    "value": "A personal workspace shared with you"
   },
   "me.appearance": {
     "value": "Appearance"
@@ -2913,7 +2904,7 @@
     "value": "Sign out of this account?"
   },
   "me.signOutConfirmText": {
-    "value": "To come back, sign in again with your e-mail."
+    "value": "To come back, sign in again with your email."
   },
   "me.deleteAccount": {
     "value": "Delete account"
@@ -5536,9 +5527,6 @@
   "connectors.addMcp": {
     "value": "Add MCP"
   },
-  "connectors.connectedState": {
-    "value": "Connected"
-  },
   "connectors.connected": {
     "value": "Connected"
   },
@@ -5560,23 +5548,11 @@
   "connectors.adminsOnlyPersonal": {
     "value": "Only whoever runs this workspace connects apps. Ask them."
   },
-  "connectors.canTitle": {
-    "value": "Agents will be able to"
-  },
   "connectors.asks": {
     "value": "{{text}} · asks for your approval"
   },
   "connectors.connect": {
     "value": "Connect"
-  },
-  "connectors.signIn": {
-    "value": "Sign in to {{name}}"
-  },
-  "connectors.useKey": {
-    "value": "Use a key"
-  },
-  "connectors.useSignIn": {
-    "value": "Sign in in the browser"
   },
   "connectors.keyLabel": {
     "value": "{{name}} key"
@@ -5589,12 +5565,6 @@
   },
   "connectors.paste": {
     "value": "Paste"
-  },
-  "connectors.addressTitle": {
-    "value": "Connect by address"
-  },
-  "connectors.addressHelp": {
-    "value": "The service's MCP server address (starts with https://)."
   },
   "connectors.addressLabel": {
     "value": "Address"
@@ -5629,17 +5599,11 @@
   "connectors.disconnectFailed": {
     "value": "Couldn't disconnect {{name}}. Try again."
   },
-  "connectors.needsReconnect": {
-    "value": "The {{name}} account stopped working. Agents can't use it until someone reconnects it."
-  },
   "connectors.noTools": {
     "value": "{{name}}'s tools couldn't be read. Agents go without them until they're read again."
   },
   "connectors.readAgain": {
     "value": "Read again"
-  },
-  "connectors.accountTitle": {
-    "value": "Account"
   },
   "connectors.renameFailed": {
     "value": "Couldn't rename it. Try again."
@@ -5664,9 +5628,6 @@
   },
   "connectors.done": {
     "value": "Done"
-  },
-  "connectors.step": {
-    "value": "Step {{n}} of {{total}}: {{label}}"
   },
   "connectors.disconnect": {
     "value": "Disconnect"
@@ -5750,17 +5711,8 @@
   "connectors.fromAgent": {
     "value": "Connect a service"
   },
-  "connectors.githubApp.useApp": {
-    "value": "Use the agentes.chat app"
-  },
-  "connectors.githubApp.useAccount": {
-    "value": "Use a GitHub account"
-  },
   "connectors.githubApp.createInBrowser": {
     "value": "Create in the browser"
-  },
-  "connectors.review.stepAbout": {
-    "value": "What it can do"
   },
   "connectors.review.saveFailed": {
     "value": "Couldn't save {{name}}'s tools. Try again."
@@ -5826,13 +5778,13 @@
     "value": "Only you are missing."
   },
   "invite.ask.emailConfirmed": {
-    "value": "E-mail confirmed"
+    "value": "Email confirmed"
   },
   "invite.ask.stepOf": {
     "value": "{{n}} of {{total}} · {{name}}"
   },
   "invite.ask.step.email": {
-    "value": "Your e-mail"
+    "value": "Your email"
   },
   "invite.ask.step.code": {
     "value": "Code"
@@ -5856,7 +5808,7 @@
     "value": "You're in as soon as an admin approves. You can close the app: we'll let you know by email."
   },
   "invite.join.waitLeadOpen": {
-    "value": "With the app open, you're in by yourself once they approve. Closed, we'll tell you by e-mail."
+    "value": "With the app open, you're in by yourself once they approve. Closed, we'll tell you by email."
   },
   "invite.join.passwordLead": {
     "value": "Your password, and you're in."
@@ -5958,7 +5910,7 @@
     "value": "On agentes.chat. You stay in {{org}} and can switch any time."
   },
   "onb.suggested": {
-    "value": "From your {{domain}} e-mail, I suggested {{org}}."
+    "value": "From your {{domain}} email, I suggested {{org}}."
   },
   "onb.create": {
     "value": "Create"
@@ -5971,6 +5923,50 @@
   },
   "onb.failed": {
     "value": "Couldn't save. Try again."
+  },
+  "onb.purposeLead": {
+    "value": "Hi, {{first}}. You can change it later without losing anything."
+  },
+  "onb.nameFrom": {
+    "value": "The name came from your e-mail, {{domain}}."
+  },
+  "onb.nameSeen": {
+    "value": "The whole team sees the name and the logo."
+  },
+  "onb.logoFailed": {
+    "value": "The logo didn't go through. You can change it in Settings."
+  },
+  "onb.orPick": {
+    "value": "Or pick a job"
+  },
+  "onb.askTitle": {
+    "value": "Ask {{app}}"
+  },
+  "onb.askOpen": {
+    "value": "Open {{app}}"
+  },
+  "onb.guideOpen": {
+    "value": "Open"
+  },
+  "onb.appsOn": {
+    "value": {
+      "one": "{{apps}} connected",
+      "other": "{{apps}} connected"
+    }
+  },
+  "onb.appsLater": {
+    "value": "Apps can come later"
+  },
+  "onb.sleeping": {
+    "value": "Asleep until the plan"
+  },
+  "onb.sleepingLine": {
+    "value": "An agentes.chat plan is all it needs to start.",
+    "female": "An agentes.chat plan is all it needs to start."
+  },
+  "onb.wakes": {
+    "value": "When the plan turns on, {{name}} wakes up and I'll tell you here.",
+    "female": "When the plan turns on, {{name}} wakes up and I'll tell you here."
   },
   "ai.dontRunTitle": {
     "value": "Don't run this request?"
@@ -6049,9 +6045,6 @@
   "ai.questionAny": {
     "value": "How will the agents think?"
   },
-  "ai.questionLead": {
-    "value": "You can change it later, on the profile."
-  },
   "ai.planRow": {
     "value": "My AI plan"
   },
@@ -6066,6 +6059,18 @@
   },
   "ai.stepOf": {
     "value": "{{step}} of {{total}}"
+  },
+  "ai.forAgent": {
+    "value": "{{name}} will think with it. The account stays on {{computer}}.",
+    "female": "{{name}} will think with it. The account stays on {{computer}}."
+  },
+  "ai.forAgentKey": {
+    "value": "{{name}} will think with it. You pay for use, straight to the provider.",
+    "female": "{{name}} will think with it. You pay for use, straight to the provider."
+  },
+  "ai.useOn": {
+    "value": "Use on {{name}}",
+    "female": "Use on {{name}}"
   },
   "crash.text": {
     "value": "Try again to carry on."
@@ -8380,5 +8385,107 @@
   },
   "surface.orType": {
     "value": "Or send this code there"
+  },
+  "arrival.ai.more": {
+    "value": "More options"
+  },
+  "arrival.ai.moreLine": {
+    "value": "Cursor, coding plans or an API key"
+  },
+  "arrival.perm.why": {
+    "value": "So the app works well on your phone"
+  },
+  "arrival.perm.whyCount": {
+    "value": "{{n}} of {{total}} · So the app works well on your phone"
+  },
+  "arrival.perm.footIos": {
+    "value": "You can change this anytime in iPhone Settings."
+  },
+  "arrival.perm.footAndroid": {
+    "value": "You can change this anytime in Android settings."
+  },
+  "arrival.perm.mic.title": {
+    "value": "Talk to the team"
+  },
+  "arrival.perm.mic.text": {
+    "value": "Send voice messages to agents and people. The microphone only records while you hold the button."
+  },
+  "arrival.perm.mic.row": {
+    "value": "Voice messages"
+  },
+  "arrival.perm.mic.rowLine": {
+    "value": "In conversations and replies to agents"
+  },
+  "arrival.perm.photos.title": {
+    "value": "Show instead of explaining"
+  },
+  "arrival.perm.photos.text": {
+    "value": "Send screenshots and photos in conversations, right from your library."
+  },
+  "arrival.perm.photos.row": {
+    "value": "Send photos and screenshots"
+  },
+  "arrival.perm.photos.rowLine": {
+    "value": "You pick which, one by one"
+  },
+  "arrival.perm.location.title": {
+    "value": "When an agent needs to know where you are"
+  },
+  "arrival.perm.location.text": {
+    "value": "It asks in the conversation, and your location only goes when you tap Share."
+  },
+  "arrival.perm.location.row": {
+    "value": "Only when you share"
+  },
+  "arrival.perm.location.rowLine": {
+    "value": "Never in the background"
+  },
+  "arrival.tour.computerText": {
+    "value": "They open sites, use apps and run code on their own. On the iPhone you follow along in the Dynamic Island and on the Lock Screen, watch live or take control."
+  },
+  "arrival.tour.computerTextAndroid": {
+    "value": "They open sites, use apps and run code on their own. On your phone you follow along in the notification, watch live or take control."
+  },
+  "arrival.tour.doing": {
+    "value": "Answering the customer"
+  },
+  "arrival.tour.live": {
+    "value": "Live"
+  },
+  "arrival.tour.lines.a": {
+    "value": "Did anyone see the new proposal?"
+  },
+  "arrival.tour.lines.c": {
+    "value": "The month's summary is ready."
+  },
+  "arrival.tour.lines.d": {
+    "value": "The new site goes live on Friday."
+  },
+  "arrival.tour.linesPersonal.a": {
+    "value": "The cleaning moved to Thursday."
+  },
+  "arrival.tour.linesPersonal.c": {
+    "value": "The flights got cheaper."
+  },
+  "arrival.tour.linesPersonal.d": {
+    "value": "Appointment booked for Tuesday."
+  },
+  "arrival.tour.wrote": {
+    "value": "{{name}} wrote today: “Late? Offer free shipping.”"
+  },
+  "arrival.tour.wrotePersonal": {
+    "value": "{{name}} wrote today: “The power bill is due on the 10th.”"
+  },
+  "arrival.tour.savedToday": {
+    "value": "{{name}} saved it today"
+  },
+  "arrival.tour.savedYesterday": {
+    "value": "{{name}} saved it yesterday"
+  },
+  "arrival.tour.savedMonday": {
+    "value": "{{name}} saved it on Monday"
+  },
+  "arrival.tour.now": {
+    "value": "now"
   }
 }

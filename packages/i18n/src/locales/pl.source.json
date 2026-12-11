@@ -1994,9 +1994,6 @@
   "invite.fullLead": {
     "value": "Your invitation still works. Ask whoever invited you to open a seat, and you join through this same link."
   },
-  "invite.fullFine": {
-    "value": "No account was made. There's nothing to do until a seat opens."
-  },
   "invite.usedTitle": {
     "value": "You're already in {{org}}."
   },
@@ -8215,6 +8212,18 @@
       "other": "{{names}} are waiting for the computer"
     }
   },
+  "receipts.offline": {
+    "value": {
+      "one": "{{names}} has no internet · answers when it's back",
+      "other": "{{names}} have no internet · answer when it's back"
+    }
+  },
+  "receipts.reconnecting": {
+    "value": {
+      "one": "{{names}} is reconnecting · answers when it's back",
+      "other": "{{names}} are reconnecting · answer when it's back"
+    }
+  },
   "receipts.plan": {
     "value": {
       "one": "{{names}} is waiting on the plan",
@@ -8265,6 +8274,12 @@
   },
   "receipts.status.away": {
     "value": "Waiting for the computer"
+  },
+  "receipts.status.offline": {
+    "value": "No internet · answers when it's back"
+  },
+  "receipts.status.reconnecting": {
+    "value": "Reconnecting · answers when it's back"
   },
   "receipts.status.plan": {
     "value": "Waiting on the plan"
@@ -10799,7 +10814,7 @@
     "value": "Never ask"
   },
   "approvalsLevel.never.text": {
-    "value": "Never asks, merge, deploy, payments and routines included."
+    "value": "Never asks, merge, deploy and payments included. One exception: in a run started by a routine's webhook or an integration app, it doesn't run commands on the computer or change connected apps beyond the routine's own actions, unless the webhook comes from one of your own systems."
   },
   "approvalsLevel.never.when": {
     "value": "Never"
@@ -13079,6 +13094,42 @@
   },
   "secret.tooLarge": {
     "value": "Too large (16 KB at most)."
+  },
+  "secret.items.step": {
+    "value": "{{n}} of {{total}}"
+  },
+  "secret.items.save": {
+    "value": "Save"
+  },
+  "secret.items.next": {
+    "value": "Next"
+  },
+  "secret.items.skip": {
+    "value": "Skip"
+  },
+  "secret.items.back": {
+    "value": "Back"
+  },
+  "secret.items.stop": {
+    "value": "Stop here"
+  },
+  "secret.items.help": {
+    "value": "How to get it on {{host}}"
+  },
+  "secret.items.keyPlaceholder": {
+    "value": "Paste the key"
+  },
+  "secret.items.where": {
+    "value": "Kept in your Vault, only for {{agent}}."
+  },
+  "secret.items.saved": {
+    "value": "Saved in your Vault."
+  },
+  "secret.items.skipped": {
+    "value": "Skipped."
+  },
+  "secret.items.kept": {
+    "value": "{{saved}} of {{total}} saved in your Vault for {{agent}}"
   },
   "agentSecrets.title": {
     "value": "Secrets"
@@ -19454,7 +19505,7 @@
     "value": "What role will it have?"
   },
   "newAgent.steps.role.lead": {
-    "value": "Pick a starting point: we fill in the rest."
+    "value": "Pick a starting point. We fill in the rest."
   },
   "newAgent.steps.identity.name": {
     "value": "Identity"
@@ -31215,7 +31266,7 @@
     "value": "Try again"
   },
   "codeSessions.view.githubAccess": {
-    "value": "This workspace has no access to this repository. Connect where it lives (GitHub, GitLab or Bitbucket) in Settings › Connectors, or start a session on a project on the computer (just a name)."
+    "value": "This workspace has no access to this repository. Connect it in Settings › Connectors."
   },
   "codeSessions.leave.title": {
     "value": "Leave without saving?"
@@ -40841,6 +40892,129 @@
   "toolReview.instructions.none": {
     "value": "The server sends no instructions."
   },
+  "connectorUse.tools": {
+    "value": "What they can do"
+  },
+  "connectorUse.everyone": {
+    "value": "All agents"
+  },
+  "connectorUse.use.auto": {
+    "value": "Uses it alone"
+  },
+  "connectorUse.use.ask": {
+    "value": "Asks for approval"
+  },
+  "connectorUse.use.off": {
+    "value": "Off"
+  },
+  "connectorUse.useOf": {
+    "value": "Use of {{name}}"
+  },
+  "connectorUse.group.approval": {
+    "value": "Ask for your approval"
+  },
+  "connectorUse.group.write": {
+    "value": "Change things without asking"
+  },
+  "connectorUse.group.read": {
+    "value": "Only look things up"
+  },
+  "connectorUse.group.off": {
+    "value": "Off"
+  },
+  "connectorUse.partly.read": {
+    "value": "Only looks things up"
+  },
+  "connectorUse.partly.custom": {
+    "value": "Some tools"
+  },
+  "connectorUse.who.allText": {
+    "value": {
+      "one": "The {{count}} agent can use it.",
+      "other": "All {{count}} agents can use it."
+    }
+  },
+  "connectorUse.who.some": {
+    "value": "Specific agents"
+  },
+  "connectorUse.who.someText": {
+    "value": "Only the ones you pick."
+  },
+  "connectorUse.who.none": {
+    "value": "No agent uses it yet."
+  },
+  "connectorUse.who.pick": {
+    "value": "Pick agents"
+  },
+  "connectorUse.who.picked": {
+    "value": {
+      "one": "{{count}} agent picked",
+      "other": "{{count}} agents picked"
+    }
+  },
+  "connectorUse.who.done": {
+    "value": "Done"
+  },
+  "connectorUse.who.levelOf": {
+    "value": "{{name}}'s access"
+  },
+  "connectorUse.adjust": {
+    "value": "Adjust"
+  },
+  "connectorUse.opening": {
+    "value": "Opening {{name}}'s page…"
+  },
+  "connectorUse.routineStarted": {
+    "value": "{{agent}} already started the {{name}} routine."
+  },
+  "connectorUse.routineWhen": {
+    "value": "{{agent}} · {{when}}"
+  },
+  "connectorUse.loses": {
+    "value": {
+      "one": "{{names}} loses access right away. Connect again and it's back.",
+      "other": "{{names}} lose access right away. Connect again and they're all back."
+    }
+  },
+  "connectorUse.losesMore": {
+    "value": "{{names}} and {{count}} more lose access right away. Connect again and they're all back."
+  },
+  "connectorUse.advanced": {
+    "value": "Advanced settings"
+  },
+  "connectorUse.advancedHide": {
+    "value": "Hide advanced settings"
+  },
+  "connectorUse.howIn": {
+    "value": "How to sign in"
+  },
+  "connectorUse.how.auto": {
+    "value": "Automatic"
+  },
+  "connectorUse.how.key": {
+    "value": "API key"
+  },
+  "connectorUse.how.own": {
+    "value": "Own OAuth app"
+  },
+  "connectorUse.byAddress.title": {
+    "value": "Connect by address"
+  },
+  "connectorUse.byAddress.text": {
+    "value": "If the server asks you to sign in, you do it on its page."
+  },
+  "connectorUse.asksKey": {
+    "value": "{{host}} asks for an API key."
+  },
+  "connectorUse.nameFromServer": {
+    "value": "Comes from the server when left empty."
+  },
+  "connectorUse.forMe": {
+    "value": "Only me"
+  },
+  "connectorUse.addAccountOf": {
+    "value": "Add another {{name}} account"
+  },
   "connectFlow.steps": {
     "value": "Steps"
   },
@@ -44175,7 +44349,22 @@
     "value": "Agents have no internet: {{name}} is offline"
   },
   "machines.egress.stalled": {
-    "value": "Agents have no internet: {{name}} isn't passing its connection on"
+    "value": "Agents have no internet: {{name}} isn't sharing its internet right now"
+  },
+  "machines.egress.lenderStalled": {
+    "value": "Not sharing its internet right now. Agents have no internet."
+  },
+  "machines.egress.own": {
+    "value": "No internet on this computer. Agents wait until it's back."
+  },
+  "machines.noInternetNotice.lent_offline": {
+    "value": "Agents have no internet. They use only {{name}}'s internet, and it's offline."
+  },
+  "machines.noInternetNotice.lent_stalled": {
+    "value": "Agents have no internet. They use only {{name}}'s internet, and it isn't sharing it right now."
+  },
+  "machines.noInternetNotice.own": {
+    "value": "Agents have no internet. {{name}} has no internet. Check its connection."
   },
   "machines.maintenance.short.moving": {
     "value": "Moving servers"
@@ -46849,6 +47038,12 @@
   "outage.sidebar.tip": {
     "value": "Waiting for {{name}}"
   },
+  "outage.sidebar.noInternet": {
+    "value": "No internet right now"
+  },
+  "outage.sidebar.reconnecting": {
+    "value": "Reconnecting"
+  },
   "outage.titleCloud": {
     "value": "{{name}} stopped answering {{ago}}"
   },
@@ -47536,7 +47731,7 @@
   "apps.dialog.note.continueAgent": {
     "value": "Works in Agent mode only."
   },
-  "apps.consent.title.verified": {
+  "apps.consent.title.named": {
     "value": "<b>{{name}}</b> wants to access your account"
   },
   "apps.consent.title.https": {
@@ -47544,9 +47739,6 @@
   },
   "apps.consent.title.loopback": {
     "value": "A program <b>{{name}}</b> wants to access your account"
-  },
-  "apps.consent.title.app_scheme": {
-    "value": "<b>{{name}}</b> wants to access your account"
   },
   "apps.consent.thisComputer": {
     "value": "on this computer"
@@ -47558,16 +47750,13 @@
     "value": "It calls itself {{name}}, unverified"
   },
   "apps.consent.second.loopback": {
-    "value": "It calls itself {{name}}"
+    "value": "A program on this computer"
   },
   "apps.consent.second.app_scheme": {
     "value": "Returns to the Cursor app on this computer"
   },
   "apps.consent.reservedName": {
     "value": "This name wasn't confirmed. Check the address above."
-  },
-  "apps.consent.reservedNameLoopback": {
-    "value": "This name wasn't confirmed. Nothing proves this program is really {{name}}."
   },
   "apps.consent.signedInAs": {
     "value": "Signed in as {{name}} ({{email}})"
@@ -47611,6 +47800,9 @@
   "apps.consent.canSend": {
     "value": "Send messages as you, marked via {{app}}."
   },
+  "apps.consent.canSendNameless": {
+    "value": "Send messages as you."
+  },
   "apps.consent.canRead": {
     "value": "Read the replies and what agents are doing."
   },
@@ -47629,11 +47821,11 @@
   "apps.consent.neverHidden": {
     "value": "See what you can't see."
   },
-  "apps.consent.loopbackWarning": {
-    "value": "Any program on this computer can receive this access. Continue only if you just started this in Claude Code or another app on this computer."
-  },
   "apps.consent.startedNow": {
     "value": "Continue only if you started this connection just now."
+  },
+  "apps.consent.startedIn": {
+    "value": "Continue only if you just started this in {{app}}."
   },
   "apps.consent.returnsTo": {
     "value": "Returns to {{place}}"
@@ -47644,9 +47836,6 @@
   "apps.consent.cancel": {
     "value": "Cancel"
   },
-  "apps.consent.footer": {
-    "value": "You can disconnect in Settings › AI apps."
-  },
   "apps.consent.loading": {
     "value": "Loading the request"
   },
@@ -47655,6 +47844,9 @@
   },
   "apps.consent.done": {
     "value": "You can go back to {{app}}."
+  },
+  "apps.consent.doneNameless": {
+    "value": "You can go back to the program."
   },
   "apps.consent.cancelledTitle": {
     "value": "Connection cancelled"
@@ -47672,7 +47864,10 @@
     "value": "We don't recognize this app"
   },
   "apps.consent.error.app_desconhecidoText": {
-    "value": "The app kept a registration that's no longer valid. Clear its saved connection and connect again. In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings › MCP."
+    "value": "The app kept a registration that's no longer valid. Clear its saved connection and connect again."
+  },
+  "apps.consent.error.app_desconhecidoHow": {
+    "value": "In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings › MCP."
   },
   "apps.consent.error.endereco_de_retorno": {
     "value": "Return address not registered"
@@ -50377,6 +50572,27 @@
   "chat.standIn.change": {
     "value": "Change"
   },
+  "chat.noInternet.back": {
+    "value": "Back online · {{time}}"
+  },
+  "chat.noInternet.useUsual": {
+    "value": "Use the usual connection"
+  },
+  "chat.noInternet.usedUsual": {
+    "value": "Agents use the usual connection again."
+  },
+  "chat.noInternet.ownerTurnsOn": {
+    "value": "{{owner}} can turn it back on from {{computer}}'s page."
+  },
+  "chat.noInternet.undo": {
+    "value": "Undo"
+  },
+  "chat.automatic": {
+    "value": "Automatic"
+  },
+  "chat.automaticTip": {
+    "value": "Written by agentes.chat, not by the agent's AI"
+  },
   "chat.spilled.full": {
     "value": "Thought on {{to}}: {{from}} was full."
   },
@@ -50999,6 +51215,9 @@
   },
   "chat.work.refusal.policy": {
     "value": "Not allowed in this kind of work"
+  },
+  "chat.work.refusal.outsideFed": {
+    "value": "Started by a webhook or an app's message, so it can't do this"
   },
   "chat.work.refusal.credential": {
     "value": "It sends what looks like a key"
@@ -52037,6 +52256,18 @@
   },
   "chat.body.brain_unavailable_lent_stalled": {
     "value": "I have no internet right now: {{computer}} is online but isn't passing its connection on, and this workspace's agents use only its internet. I'll answer once it does again, or once “Use only this computer's internet” is off on its page."
+  },
+  "chat.body.no_internet_lent": {
+    "value": "I have no internet. I use only {{computer}}'s internet, and it isn't sharing it right now. I'll answer when it's back, or right away if I go back to the usual connection."
+  },
+  "chat.body.no_internet_ours": {
+    "value": "My connection dropped and is reconnecting by itself. I'll answer as soon as it's back."
+  },
+  "chat.body.no_internet_own": {
+    "value": "{{computer}} has no internet, so I can't reach my AI. Check its connection. I'll answer as soon as it's back."
+  },
+  "chat.body.no_internet_gave_up": {
+    "value": "I had no internet for 24 hours and didn't answer. Ask again once it's back."
   },
   "chat.body.provider_unavailable": {
     "value": "My AI provider isn't answering right now. I'll answer as soon as it's back."
@@ -54266,7 +54497,7 @@
     "value": "Bring your email back"
   },
   "emailUndo.lead": {
-    "value": "The address this link went to becomes your account's email again. Every session is signed out, the AI apps are disconnected and ways to sign in added since the change stop working. The password is cleared too, and “Forgot my password” sets the next one."
+    "value": "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change."
   },
   "emailUndo.button": {
     "value": "This wasn't me"
@@ -54275,7 +54506,7 @@
     "value": "Your email is back"
   },
   "emailUndo.doneLead": {
-    "value": "{{email}} is your account's email again. Every session is signed out, ways to sign in added since the change no longer work, and the password was cleared: “Forgot my password” sets the next one when you sign in."
+    "value": "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”."
   },
   "emailUndo.gone": {
     "value": "This link no longer works"

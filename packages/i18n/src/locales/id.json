@@ -796,7 +796,6 @@
     "switch": "Masuk sebagai {{email}}",
     "fullTitle": "{{org}} sedang tidak punya kursi kosong.",
     "fullLead": "Undanganmu tetap berlaku. Minta orang yang mengundangmu untuk membuka kursi, lalu kamu bergabung lewat tautan yang sama ini.",
-    "fullFine": "Belum ada akun yang dibuat. Tidak ada yang perlu dilakukan sampai ada kursi kosong.",
     "usedTitle": "Kamu sudah ada di {{org}}.",
     "usedLead": "Undangan ini sudah dipakai pada {{date}}. Tinggal buka saja.",
     "open": "Buka {{org}}",
@@ -3191,6 +3190,8 @@
     "outage_other": "{{names}}: AI tidak menjawab · mencoba lagi sendiri",
     "queued_other": "{{names}} dalam antrean",
     "away_other": "{{names}} menunggu komputer",
+    "offline_other": "{{names}} tidak punya internet · menjawab saat kembali",
+    "reconnecting_other": "{{names}} sedang menyambung ulang · menjawab saat kembali",
     "plan_other": "{{names}} sedang menunggu paket",
     "budget_other": "{{names}} menjawab saat anggaran diperbarui",
     "line_other": "{{names}} mulai setelah pekerjaan lain selesai",
@@ -3205,6 +3206,8 @@
       "outage": "AI tidak menjawab · mencoba lagi sendiri",
       "queued": "Dalam antrean",
       "away": "Menunggu komputer",
+      "offline": "Tidak ada internet · menjawab saat kembali",
+      "reconnecting": "Menyambung ulang · menjawab saat kembali",
       "plan": "Menunggu paket",
       "budget": "Menjawab saat anggaran diperbarui",
       "line": "Mulai setelah pekerjaan lain selesai",
@@ -4243,7 +4246,7 @@
     },
     "never": {
       "title": "Jangan pernah tanya",
-      "text": "Tidak pernah bertanya, termasuk untuk merge, deploy, pembayaran, dan rutinitas.",
+      "text": "Tidak pernah bertanya, termasuk untuk merge, deploy, dan pembayaran. Pengecualian: dalam eksekusi yang dimulai webhook rutinitas atau aplikasi terintegrasi, agen tidak menjalankan perintah di komputer dan tidak mengubah aplikasi terhubung di luar tindakan rutinitas, kecuali webhook itu dari sistem kita sendiri.",
       "when": "Tidak pernah"
     },
     "change": "Ubah kapan bertanya",
@@ -5139,7 +5142,21 @@
     "failed": "Tidak bisa dikirim. Kirim lagi. Kalau masih gagal, minta {{agent}} memintanya lagi.",
     "changed": "Permintaan ini berubah saat kamu menjawab. Tidak ada yang terkirim. Kirim lagi.",
     "empty": "Ketik nilainya.",
-    "tooLarge": "Terlalu besar (maks. 16 KB)."
+    "tooLarge": "Terlalu besar (maks. 16 KB).",
+    "items": {
+      "step": "{{n}} dari {{total}}",
+      "save": "Simpan",
+      "next": "Berikutnya",
+      "skip": "Lewati",
+      "back": "Kembali",
+      "stop": "Berhenti di sini",
+      "help": "Cara mendapatkannya di {{host}}",
+      "keyPlaceholder": "Tempel kuncinya",
+      "where": "Disimpan di Vault kamu, hanya untuk {{agent}}.",
+      "saved": "Tersimpan di Vault kamu.",
+      "skipped": "Dilewati.",
+      "kept": "{{saved}} dari {{total}} tersimpan di Vault kamu untuk {{agent}}"
+    }
   },
   "agentSecrets": {
     "title": "Rahasia",
@@ -7607,7 +7624,7 @@
       "role": {
         "name": "Peran",
         "title": "Apa perannya?",
-        "lead": "Pilih titik awal: sisanya kami isi."
+        "lead": "Pilih titik awal. Sisanya kami isi."
       },
       "identity": {
         "name": "Identitas",
@@ -12373,7 +12390,7 @@
       "closeDirty_other": "{{count}} file yang terbuka punya perubahan yang belum kamu simpan. Perubahan itu hilang saat sesi ditutup.",
       "failed": "Worktree tidak bisa disiapkan.",
       "retry": "Coba lagi",
-      "githubAccess": "Workspace ini tidak punya akses ke repositori ini. Hubungkan tempat repositori itu berada (GitHub, GitLab, atau Bitbucket) di Pengaturan › Konektor, atau mulai sesi pada proyek di komputer (cukup sebuah nama)."
+      "githubAccess": "Workspace ini tidak punya akses ke repositori ini. Hubungkan di Pengaturan › Konektor."
     },
     "leave": {
       "title": "Keluar tanpa menyimpan?",
@@ -16054,6 +16071,58 @@
       "none": "Server tidak mengirim instruksi."
     }
   },
+  "connectorUse": {
+    "tools": "Yang bisa mereka lakukan",
+    "everyone": "Semua agen",
+    "use": {
+      "auto": "Memakainya sendiri",
+      "ask": "Minta persetujuan",
+      "off": "Mati"
+    },
+    "useOf": "Penggunaan {{name}}",
+    "group": {
+      "approval": "Minta persetujuanmu",
+      "write": "Mengubah tanpa bertanya",
+      "read": "Hanya mencari",
+      "off": "Mati"
+    },
+    "partly": {
+      "read": "Hanya mencari",
+      "custom": "Beberapa alat"
+    },
+    "who": {
+      "allText_other": "Semua {{count}} agen bisa memakainya.",
+      "some": "Agen tertentu",
+      "someText": "Hanya yang kamu pilih.",
+      "none": "Belum ada agen yang memakainya.",
+      "pick": "Pilih agen",
+      "picked_other": "{{count}} agen dipilih",
+      "done": "Selesai",
+      "levelOf": "Akses {{name}}"
+    },
+    "adjust": "Sesuaikan",
+    "opening": "Membuka halaman {{name}}…",
+    "routineStarted": "{{agent}} sudah memulai rutinitas {{name}}.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}} langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
+    "losesMore": "{{names}} dan {{count}} lainnya langsung kehilangan akses. Hubungkan lagi dan semuanya kembali.",
+    "advanced": "Pengaturan lanjutan",
+    "advancedHide": "Sembunyikan pengaturan lanjutan",
+    "howIn": "Cara masuk",
+    "how": {
+      "auto": "Otomatis",
+      "key": "Kunci API",
+      "own": "Aplikasi OAuth sendiri"
+    },
+    "byAddress": {
+      "title": "Hubungkan lewat alamat",
+      "text": "Kalau server meminta masuk, kamu masuk di halamannya."
+    },
+    "asksKey": "{{host}} meminta kunci API.",
+    "nameFromServer": "Diambil dari server kalau dibiarkan kosong.",
+    "forMe": "Hanya saya",
+    "addAccountOf": "Tambah akun {{name}} lain"
+  },
   "connectFlow": {
     "steps": "Langkah",
     "step": {
@@ -17418,7 +17487,14 @@
       "via": "Agen memakai internet {{name}}",
       "viaHint": "Situs melihat lokasi komputer itu. Orang yang menghubungkannya bisa mematikannya di halamannya.",
       "offline": "Agen tidak punya internet: {{name}} sedang offline",
-      "stalled": "Agen tidak punya internet: {{name}} tidak meneruskan koneksinya"
+      "stalled": "Agen tidak punya internet: {{name}} sedang tidak membagikan internetnya",
+      "lenderStalled": "Sedang tidak membagikan internetnya. Agen tidak punya internet.",
+      "own": "Komputer ini tidak punya internet. Agen menunggu sampai kembali."
+    },
+    "noInternetNotice": {
+      "lent_offline": "Agen tidak punya internet. Mereka hanya memakai internet {{name}}, dan ia sedang offline.",
+      "lent_stalled": "Agen tidak punya internet. Mereka hanya memakai internet {{name}}, dan saat ini ia tidak membagikannya.",
+      "own": "Agen tidak punya internet. {{name}} tidak punya internet. Periksa koneksinya."
     },
     "maintenance": {
       "short": {
@@ -18451,7 +18527,9 @@
       "moved": "Aku pindah komputer"
     },
     "sidebar": {
-      "tip": "Menunggu {{name}}"
+      "tip": "Menunggu {{name}}",
+      "noInternet": "Sedang tidak ada internet",
+      "reconnecting": "Menyambung ulang"
     },
     "titleCloud": "{{name}} berhenti merespons sejak {{ago}}",
     "cloudSub": "Sedang kami tangani"
@@ -18724,20 +18802,18 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> ingin mengakses akunmu",
+        "named": "<b>{{name}}</b> ingin mengakses akunmu",
         "https": "Aplikasi di <b>{{name}}</b> ingin mengakses akunmu",
-        "loopback": "Program <b>{{name}}</b> ingin mengakses akunmu",
-        "app_scheme": "<b>{{name}}</b> ingin mengakses akunmu"
+        "loopback": "Program <b>{{name}}</b> ingin mengakses akunmu"
       },
       "thisComputer": "di komputer ini",
       "second": {
         "verified": "Identitas dikonfirmasi di {{host}}",
         "https": "Menyebut dirinya {{name}}, belum terverifikasi",
-        "loopback": "Menyebut dirinya {{name}}",
+        "loopback": "Program di komputer ini",
         "app_scheme": "Kembali ke aplikasi Cursor di komputer ini"
       },
       "reservedName": "Nama ini belum dikonfirmasi. Periksa alamat di atas.",
-      "reservedNameLoopback": "Nama ini belum dikonfirmasi. Tidak ada yang membuktikan program ini benar-benar {{name}}.",
       "signedInAs": "Masuk sebagai {{name}} ({{email}})",
       "switchAccount": "Ganti akun",
       "workspace": "Ruang kerja",
@@ -18752,28 +18828,30 @@
       "can": "Bisa",
       "canSee": "Melihat agen, kanal, dan halaman wiki yang kamu lihat.",
       "canSend": "Mengirim pesan atas namamu, ditandai via {{app}}.",
+      "canSendNameless": "Mengirim pesan atas namamu.",
       "canRead": "Membaca balasan dan apa yang sedang dikerjakan agen.",
       "canManage": "Membuat perubahan yang bisa kamu buat di agentes.chat atas namamu: agen, rutinitas, kanal, konektor, dan pengaturan, masing-masing dicatat dengan nama aplikasi ini.",
       "never": "Tidak pernah",
       "neverApprove": "Memutuskan persetujuan yang tidak bisa kamu putuskan sendiri.",
       "neverSettings": "Mengubah apa pun yang tidak diizinkan oleh izinmu.",
       "neverHidden": "Melihat yang tidak bisa kamu lihat.",
-      "loopbackWarning": "Program apa pun di komputer ini bisa menerima akses ini. Lanjutkan hanya jika kamu baru saja memulainya di Claude Code atau aplikasi lain di komputer ini.",
       "startedNow": "Lanjutkan hanya jika kamu baru saja memulai koneksi ini.",
+      "startedIn": "Lanjutkan hanya jika kamu baru saja memulai ini di {{app}}.",
       "returnsTo": "Kembali ke {{place}}",
       "allow": "Izinkan",
       "cancel": "Batal",
-      "footer": "Kamu bisa memutuskannya di Pengaturan › Aplikasi AI.",
       "loading": "Memuat permintaan",
       "doneTitle": "Selesai",
       "done": "Kamu bisa kembali ke {{app}}.",
+      "doneNameless": "Kamu bisa kembali ke program.",
       "cancelledTitle": "Koneksi dibatalkan",
       "cancelled": "Tidak ada yang dibagikan.",
       "goHome": "Ke agentes.chat",
       "language": "Bahasa",
       "error": {
         "app_desconhecido": "Kami tidak mengenali aplikasi ini",
-        "app_desconhecidoText": "Aplikasi menyimpan pendaftaran yang sudah tidak berlaku. Hapus koneksi yang tersimpan lalu hubungkan lagi. Di Claude Code, ketik /mcp, pilih agentes, lalu Clear authentication. Di Cursor, keluar dari server agentes di Settings › MCP.",
+        "app_desconhecidoText": "Aplikasi menyimpan pendaftaran yang sudah tidak berlaku. Hapus koneksi yang tersimpan lalu hubungkan lagi.",
+        "app_desconhecidoHow": "Di Claude Code, ketik /mcp, pilih agentes, lalu Clear authentication. Di Cursor, keluar dari server agentes di Settings › MCP.",
         "endereco_de_retorno": "Alamat kembali tidak terdaftar",
         "endereco_de_retornoText": "Aplikasi ini meminta kembali ke alamat yang tidak didaftarkannya. Demi keamanan, kami berhenti di sini.",
         "pedido_invalido": "Kami tidak bisa memakai permintaan ini",
@@ -19856,6 +19934,15 @@
       "cant": "Dijawab dengan {{via}}: {{plan}} tidak bisa berpikir sekarang.",
       "change": "Ubah"
     },
+    "noInternet": {
+      "back": "Kembali online · {{time}}",
+      "useUsual": "Gunakan koneksi biasa",
+      "usedUsual": "Agen kembali memakai koneksi biasa.",
+      "ownerTurnsOn": "{{owner}} bisa menyalakannya lagi dari halaman {{computer}}.",
+      "undo": "Urungkan"
+    },
+    "automatic": "Otomatis",
+    "automaticTip": "Ditulis oleh agentes.chat, bukan oleh AI agen",
     "spilled": {
       "full": "Berpikir di {{to}}: {{from}} sedang penuh.",
       "away": "Berpikir di {{to}}: {{from}} sedang tidak ada.",
@@ -20095,6 +20182,7 @@
         "rules": "Di luar yang boleh dilakukan agen sendiri",
         "noAccess": "Agen tidak punya akses ke ini",
         "policy": "Tidak diizinkan dalam jenis pekerjaan ini",
+        "outsideFed": "Dimulai oleh webhook atau pesan aplikasi, jadi tidak bisa melakukan ini",
         "credential": "Mengirim sesuatu yang tampak seperti kunci",
         "repo": "Repositori itu tidak ada di daftar agen"
       },
@@ -20459,6 +20547,10 @@
       "brain_unavailable_shared_login": "Komputerku belum bisa memakai login Claude untuk semua agen sekarang. Aku akan menjawab begitu bisa. Kalau terus gagal, hubungkan Claude lagi di Akun AI.",
       "brain_unavailable_lent_offline": "Aku tidak punya internet sekarang: {{computer}} sedang offline, dan agen di workspace ini hanya memakai internetnya. Aku akan menjawab saat komputer itu kembali, atau setelah “Pakai hanya internet komputer ini” dimatikan di halamannya.",
       "brain_unavailable_lent_stalled": "Aku tidak punya internet sekarang: {{computer}} sedang online, tapi tidak meneruskan koneksinya, dan agen di workspace ini hanya memakai internetnya. Aku akan menjawab saat komputer itu meneruskannya lagi, atau setelah “Pakai hanya internet komputer ini” dimatikan di halamannya.",
+      "no_internet_lent": "Saya tidak punya internet. Saya hanya memakai internet {{computer}}, dan saat ini ia tidak membagikannya. Saya akan menjawab saat internet kembali, atau langsung jika saya kembali ke koneksi biasa.",
+      "no_internet_ours": "Koneksi saya terputus dan sedang tersambung kembali dengan sendirinya. Saya akan menjawab begitu koneksi kembali.",
+      "no_internet_own": "{{computer}} tidak punya internet, jadi saya tidak bisa menjangkau AI saya. Periksa koneksinya. Saya akan menjawab begitu internet kembali.",
+      "no_internet_gave_up": "Saya tidak punya internet selama 24 jam dan tidak menjawab. Tanyakan lagi setelah internet kembali.",
       "provider_unavailable": "Penyedia AI-ku sedang tidak merespons. Aku akan menjawab begitu ia kembali.",
       "provider_wait_rate_limit": "{{provider}} sedang membatasi permintaan dari kunci ini. Aku akan menjawab begitu diizinkan.",
       "provider_wait_down": "{{provider}} sedang mati atau kelebihan beban. Aku akan menjawab begitu ia kembali.",
@@ -21484,10 +21576,10 @@
   },
   "emailUndo": {
     "title": "Kembalikan emailmu",
-    "lead": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Semua sesi dikeluarkan, aplikasi AI diputuskan, dan cara masuk yang ditambahkan sejak perubahan itu tidak berlaku lagi. Kata sandi juga dihapus, dan “Lupa kata sandi” membuat yang berikutnya.",
+    "lead": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Ini mengeluarkan semua sesi, memutuskan aplikasi AI, dan menghapus kata sandi serta cara masuk yang ditambahkan sejak perubahan itu.",
     "button": "Ini bukan saya",
     "done": "Emailmu sudah kembali",
-    "doneLead": "{{email}} kembali menjadi email akunmu, dan semua sesi sudah dikeluarkan. Cara masuk yang ditambahkan sejak perubahan itu tidak berlaku lagi, dan kata sandi sudah dihapus: tekan “Lupa kata sandi” saat masuk untuk membuat yang berikutnya.",
+    "doneLead": "{{email}} kembali menjadi email akunmu. Untuk masuk, buat kata sandi baru lewat “Lupa kata sandi”.",
     "gone": "Tautan ini sudah tidak berlaku",
     "goneLead": "Tautan ini sudah dipakai, atau 7 harinya sudah lewat.",
     "taken": "Akun lain memakai email ini",

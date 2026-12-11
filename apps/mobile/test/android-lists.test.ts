@@ -99,10 +99,7 @@ describe("Android's grouped lists are Material 3's lists", () => {
     // Past two lines of text everything starts at the top, 10 down, as Material's list has it.
     expect(grouped).toContain('tall: { alignItems: "flex-start", paddingVertical: M3_ROW.padY },');
     // Android centres one and two lines (Material's two-line item); iOS's own first-line rows don't touch it.
-    expect(grouped).toContain(
-      'const line = (tall || firstLine || headFirst) && !ANDROID ? textLineOf("body", fontScale) : null;',
-    );
-    expect(grouped).toContain("const firstLine = !ANDROID && !flat && !tall && laid.label + (sub ? laid.sub : 0) > 1;");
+    expect(grouped).toContain('const line = (tall || headFirst) && !ANDROID ? textLineOf("body", fontScale) : null;');
     expect(grouped).toContain("const headFirst = flat && laid.label > (ANDROID ? 2 : 1);");
     // A tree's portrait starts at that top too, where its lines meet it.
     expect(grouped).toContain("const TREE_TOP = ANDROID ? M3_ROW.padY : GROUPED_ROW.tallPadY;");
@@ -120,8 +117,9 @@ describe("Android's grouped lists are Material 3's lists", () => {
   });
 
   test("what a row is set to is its summary under the label, in the secondary ink, as a setting's", () => {
+    // A figure (a count, a share used) stays at the row's end, Material's trailing supporting text.
     expect(grouped).toContain(
-      'const summary = ANDROID && !valueLeading ? [value, valueNote].filter(Boolean).join(" · ") : "";',
+      'const summary = ANDROID && !valueLeading && !figure ? [value, valueNote].filter(Boolean).join(" · ") : "";',
     );
     expect(grouped).toMatch(
       /\{summary \? \(\s*<Text variant=\{SMALL_TEXT\.variant\} numberOfLines=\{1\} style=\{\{ color: valueColor \}\}>/,

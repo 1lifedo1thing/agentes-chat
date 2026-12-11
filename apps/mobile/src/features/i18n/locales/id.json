@@ -365,8 +365,6 @@
     "threadWith": "Utas dengan {{name}}",
     "closedThreadWith": "Utas tertutup dengan {{name}}",
     "missionWith": "Misi dengan {{name}}",
-    "startedIn": "Dimulai di #{{channel}}",
-    "startedWith": "Dimulai di percakapan dengan {{name}}",
     "replies_other": "{{count}} balasan",
     "repliesWord_other": "balasan",
     "dayAt": "{{day}} {{time}}",
@@ -811,7 +809,6 @@
     "teamSectionPersonal": "Agenmu",
     "managerQuiet": "Tidak ada yang berjalan",
     "state": {
-      "waitsYou": "menunggumu",
       "noAi": "Belum ada AI terhubung",
       "connect": "Hubungkan",
       "archived": "Diarsipkan",
@@ -1079,10 +1076,10 @@
   "me": {
     "title": "Kamu",
     "role": {
-      "owner": "pemilik",
-      "member": "anggota",
-      "ownerPersonal": "ruang kerja pribadimu",
-      "memberPersonal": "ruang kerja pribadi yang dibagikan denganmu"
+      "owner": "Pemilik",
+      "member": "Anggota",
+      "ownerPersonal": "Ruang kerja pribadimu",
+      "memberPersonal": "Ruang kerja pribadi yang dibagikan denganmu"
     },
     "appearance": "Tampilan",
     "notifications": "Notifikasi",
@@ -2136,7 +2133,6 @@
     "mcps": "MCP",
     "mcpsNone": "Server MCP yang kamu hubungkan lewat alamatnya muncul di sini.",
     "addMcp": "Tambah MCP",
-    "connectedState": "Terhubung",
     "connected": "Terhubung",
     "seeAll": "Lihat semua",
     "noResults": "Tidak ada layanan dengan nama itu. Coba alamatnya.",
@@ -2144,18 +2140,12 @@
     "loadFailed": "Tidak bisa memuat konektor.",
     "adminsOnly": "Hanya admin {{org}} yang bisa menghubungkan layanan. Minta ke salah satunya.",
     "adminsOnlyPersonal": "Hanya yang mengelola ruang kerja ini yang bisa menghubungkan aplikasi. Minta ke orang itu.",
-    "canTitle": "Agen akan bisa",
     "asks": "{{text}} · meminta persetujuanmu",
     "connect": "Hubungkan",
-    "signIn": "Masuk ke {{name}}",
-    "useKey": "Pakai kunci",
-    "useSignIn": "Masuk lewat browser",
     "keyLabel": "Kunci {{name}}",
     "keyHelp": "Disimpan terenkripsi. Kamu maupun agen tidak akan melihatnya lagi.",
     "keyShort": "Kuncinya tampak terlalu pendek.",
     "paste": "Tempel",
-    "addressTitle": "Hubungkan lewat alamat",
-    "addressHelp": "Alamat server MCP layanan itu (diawali https://).",
     "addressLabel": "Alamat",
     "addressInvalid": "Pakai alamat https://.",
     "needsKey": "Server ini meminta kunci.",
@@ -2167,10 +2157,8 @@
     "levelFailed": "Tidak bisa mengubah akses {{name}}. Coba lagi.",
     "everyoneFailed": "Tidak bisa mengubah akses semua orang. Coba lagi.",
     "disconnectFailed": "Tidak bisa memutus {{name}}. Coba lagi.",
-    "needsReconnect": "Akun {{name}} berhenti berfungsi. Agen tidak bisa memakainya sampai ada yang menghubungkannya lagi.",
     "noTools": "Alat dari {{name}} tidak bisa dibaca. Agen tidak bisa memakainya sampai dibaca lagi.",
     "readAgain": "Baca lagi",
-    "accountTitle": "Akun",
     "renameFailed": "Tidak bisa mengganti nama. Coba lagi.",
     "whoTitle": "Siapa yang memakainya",
     "level": {
@@ -2181,7 +2169,6 @@
     },
     "safe": "Menghapus dan memublikasikan selalu meminta izinmu dulu.",
     "done": "Selesai",
-    "step": "Langkah {{n}} dari {{total}}: {{label}}",
     "disconnect": "Putuskan",
     "disconnected": "{{name}} diputus.",
     "usedBy_other": "{{names}} memakainya",
@@ -2212,12 +2199,9 @@
     },
     "fromAgent": "Hubungkan layanan",
     "githubApp": {
-      "useApp": "Pakai aplikasi agentes.chat",
-      "useAccount": "Pakai akun GitHub",
       "createInBrowser": "Buat di browser"
     },
     "review": {
-      "stepAbout": "Yang bisa dilakukannya",
       "saveFailed": "Tidak bisa menyimpan alat {{name}}. Coba lagi.",
       "refreshing": "Mencari…",
       "refreshFailed": "Tidak bisa mencari alat lagi. Coba lagi.",
@@ -2311,7 +2295,22 @@
     "create": "Buat",
     "enter": "Masuk ke ruang kerja",
     "shareMessage": "Gabung ke {{org}} di agentes.chat: {{url}}",
-    "failed": "Tidak bisa menyimpan. Coba lagi."
+    "failed": "Tidak bisa menyimpan. Coba lagi.",
+    "purposeLead": "Hai, {{first}}. Kamu bisa menggantinya nanti tanpa kehilangan apa pun.",
+    "nameFrom": "Namanya diambil dari emailmu, {{domain}}.",
+    "nameSeen": "Seluruh tim melihat nama dan logonya.",
+    "logoFailed": "Logonya gagal diunggah. Kamu bisa menggantinya di Pengaturan.",
+    "orPick": "Atau pilih pekerjaan",
+    "askTitle": "Tanya {{app}}",
+    "askOpen": "Buka {{app}}",
+    "guideOpen": "Buka",
+    "appsOn_other": "{{apps}} terhubung",
+    "appsLater": "Aplikasi bisa menyusul",
+    "sleeping": "Tidur sampai ada paket",
+    "sleepingLine": "Ia hanya butuh paket agentes.chat untuk mulai.",
+    "sleepingLine_female": "Ia hanya butuh paket agentes.chat untuk mulai.",
+    "wakes": "Saat paket aktif, {{name}} bangun dan aku akan mengabarimu di sini.",
+    "wakes_female": "Saat paket aktif, {{name}} bangun dan aku akan mengabarimu di sini."
   },
   "ai": {
     "dontRunTitle": "Jangan jalankan permintaan ini?",
@@ -2338,12 +2337,17 @@
     "another": "AI lain",
     "question": "Dengan apa {{name}} akan berpikir?",
     "questionAny": "Dengan apa agen akan berpikir?",
-    "questionLead": "Kamu bisa menggantinya nanti, di profil.",
     "planRow": "Paket AI-ku",
     "planRowSub": "Masuk di komputer agen, tanpa kunci",
     "keyRow": "Kunci API",
     "keyRowSub": "Kamu bayar per pemakaian, langsung ke penyedia",
-    "stepOf": "{{step}} dari {{total}}"
+    "stepOf": "{{step}} dari {{total}}",
+    "forAgent": "{{name}} akan berpikir dengannya. Akunnya tetap di {{computer}}.",
+    "forAgent_female": "{{name}} akan berpikir dengannya. Akunnya tetap di {{computer}}.",
+    "forAgentKey": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
+    "forAgentKey_female": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
+    "useOn": "Pakai di {{name}}",
+    "useOn_female": "Pakai di {{name}}"
   },
   "crash": {
     "text": "Coba lagi untuk melanjutkan.",
@@ -3293,5 +3297,57 @@
     "codeText": "Kirim pesan yang terbuka di sana, lalu kembali ke sini.",
     "openFailed": "Tidak bisa membuka {{surface}} di ponsel ini. Kirim kode di bawah ke sana.",
     "orType": "Atau kirim kode ini di sana"
+  },
+  "arrival": {
+    "ai": {
+      "more": "Opsi lainnya",
+      "moreLine": "Cursor, paket coding, atau kunci API"
+    },
+    "perm": {
+      "why": "Agar aplikasi berjalan lancar di ponselmu",
+      "whyCount": "{{n}} dari {{total}} · Agar aplikasi berjalan lancar di ponselmu",
+      "footIos": "Kamu bisa mengubahnya kapan saja di Pengaturan iPhone.",
+      "footAndroid": "Kamu bisa mengubahnya kapan saja di Setelan Android.",
+      "mic": {
+        "title": "Bicara dengan tim",
+        "text": "Kirim pesan suara ke agen dan orang lain. Mikrofon hanya merekam selama kamu menahan tombolnya.",
+        "row": "Pesan suara",
+        "rowLine": "Di percakapan dan balasan ke agen"
+      },
+      "photos": {
+        "title": "Tunjukkan, bukan jelaskan",
+        "text": "Kirim tangkapan layar dan foto di percakapan, langsung dari perpustakaan fotomu.",
+        "row": "Kirim foto dan tangkapan layar",
+        "rowLine": "Kamu pilih satu per satu"
+      },
+      "location": {
+        "title": "Saat agen perlu tahu di mana kamu berada",
+        "text": "Agen bertanya di percakapan, dan lokasimu hanya dikirim saat kamu mengetuk Bagikan.",
+        "row": "Hanya saat kamu bagikan",
+        "rowLine": "Tidak pernah di latar belakang"
+      }
+    },
+    "tour": {
+      "computerText": "Mereka membuka situs, memakai aplikasi, dan menjalankan kode sendiri. Di iPhone, kamu bisa mengikutinya di Dynamic Island dan Layar Terkunci, menonton langsung, atau mengambil alih.",
+      "computerTextAndroid": "Mereka membuka situs, memakai aplikasi, dan menjalankan kode sendiri. Di ponselmu, kamu bisa mengikutinya lewat notifikasi, menonton langsung, atau mengambil alih.",
+      "doing": "Membalas pelanggan",
+      "live": "Langsung",
+      "lines": {
+        "a": "Ada yang sudah lihat proposal baru?",
+        "c": "Ringkasan bulan ini sudah siap.",
+        "d": "Situs baru tayang hari Jumat."
+      },
+      "linesPersonal": {
+        "a": "Bersih-bersih pindah ke hari Kamis.",
+        "c": "Tiket pesawat turun harga.",
+        "d": "Janji temu dibuat untuk hari Selasa."
+      },
+      "wrote": "{{name}} menulis hari ini: “Terlambat? Tawarkan gratis ongkir.”",
+      "wrotePersonal": "{{name}} menulis hari ini: “Tagihan listrik jatuh tempo tanggal 10.”",
+      "savedToday": "{{name}} menyimpannya hari ini",
+      "savedYesterday": "{{name}} menyimpannya kemarin",
+      "savedMonday": "{{name}} menyimpannya hari Senin",
+      "now": "sekarang"
+    }
   }
 }
