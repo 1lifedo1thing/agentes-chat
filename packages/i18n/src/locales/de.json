@@ -16635,6 +16635,61 @@
       "none": "Der Server sendet keine Anweisungen."
     }
   },
+  "connectorUse": {
+    "tools": "Was sie tun können",
+    "everyone": "Alle Agenten",
+    "use": {
+      "auto": "Nutzt es selbst",
+      "ask": "Fragt nach Freigabe",
+      "off": "Aus"
+    },
+    "useOf": "Nutzung von {{name}}",
+    "group": {
+      "approval": "Fragen dich nach Freigabe",
+      "write": "Ändern Dinge ohne zu fragen",
+      "read": "Schlagen nur nach",
+      "off": "Aus"
+    },
+    "partly": {
+      "read": "Schlägt nur nach",
+      "custom": "Einige Tools"
+    },
+    "who": {
+      "allText_one": "Der {{count}} Agent kann es nutzen.",
+      "allText_other": "Alle {{count}} Agenten können es nutzen.",
+      "some": "Bestimmte Agenten",
+      "someText": "Nur die, die du auswählst.",
+      "none": "Noch nutzt es kein Agent.",
+      "pick": "Agenten auswählen",
+      "picked_one": "{{count}} Agent ausgewählt",
+      "picked_other": "{{count}} Agenten ausgewählt",
+      "done": "Fertig",
+      "levelOf": "Zugriff von {{name}}"
+    },
+    "adjust": "Anpassen",
+    "opening": "Seite von {{name}} wird geöffnet…",
+    "routineStarted": "{{agent}} hat die Routine {{name}} schon gestartet.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} verliert sofort den Zugriff. Verbinde neu, dann ist er wieder da.",
+    "loses_other": "{{names}} verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
+    "losesMore": "{{names}} und {{count}} weitere verlieren sofort den Zugriff. Verbinde neu, dann sind alle wieder da.",
+    "advanced": "Erweiterte Einstellungen",
+    "advancedHide": "Erweiterte Einstellungen ausblenden",
+    "howIn": "Wie du dich anmeldest",
+    "how": {
+      "auto": "Automatisch",
+      "key": "API-Schlüssel",
+      "own": "Eigene OAuth-App"
+    },
+    "byAddress": {
+      "title": "Über die Adresse verbinden",
+      "text": "Wenn der Server eine Anmeldung verlangt, meldest du dich auf seiner Seite an."
+    },
+    "asksKey": "{{host}} verlangt einen API-Schlüssel.",
+    "nameFromServer": "Kommt vom Server, wenn du es leer lässt.",
+    "forMe": "Nur ich",
+    "addAccountOf": "Weiteres {{name}}-Konto hinzufügen"
+  },
   "connectFlow": {
     "steps": "Schritte",
     "step": {

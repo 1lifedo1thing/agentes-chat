@@ -190,6 +190,8 @@ describe("on the icon rail, which hides the lines", () => {
       const title = (id: string) => agentRow(id).querySelector(".sidebar__item")?.getAttribute("title");
       expect(title(ATLAS_ID)).toBe("Trabalhando · ajudando a Ada · #general · 22 min");
       expect(title(ADA_ID)).toStartWith("Sem limite no plano");
+      // Why she is out, once.
+      expect(title(ADA_ID)?.split("Sem limite no plano")).toHaveLength(2);
     } finally {
       // The rail is kept for the whole page: back to the full sidebar for the other tests.
       await act(async () => fireEvent.click(toggle()));

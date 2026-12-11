@@ -17415,6 +17415,61 @@ export const ptBR = {
       none: "O servidor não manda instruções.",
     },
   },
+  /** A connector's dialog (web) and screen (phone) after connecting asked nothing: who uses it, what they can do. */
+  connectorUse: {
+    tools: "O que podem fazer",
+    everyone: "Todos os agentes",
+    /** A tool's use, in three words. */
+    use: { auto: "Usa sozinho", ask: "Pede aprovação", off: "Desligada" },
+    useOf: "Uso de {{name}}",
+    /** The tools page's groups, by the level the tools work at. */
+    group: {
+      approval: "Pedem sua aprovação",
+      write: "Mudam coisas sem perguntar",
+      read: "Só consultam",
+      off: "Desligadas",
+    },
+    /** Under an agent on "Quem usa", when it has the connection at less than all of it. */
+    partly: { read: "Só consulta", custom: "Algumas ferramentas" },
+    /** "Quem usa": every agent, or the ones picked in a list ("Todos os agentes" is `everyone`). */
+    who: {
+      allText_one: "O {{count}} agente pode usar.",
+      allText_other: "Os {{count}} agentes podem usar.",
+      some: "Agentes específicos",
+      someText: "Só os que você escolher.",
+      none: "Nenhum agente usa ainda.",
+      pick: "Escolher agentes",
+      picked_one: "{{count}} agente escolhido",
+      picked_other: "{{count}} agentes escolhidos",
+      done: "Pronto",
+      /** The menu at the end of an agent's row: the level it has (`access.level.*`). */
+      levelOf: "Acesso de {{name}}",
+    },
+    adjust: "Ajustar",
+    opening: "Abrindo a página do {{name}}…",
+    /** The connected toast's detail, when the app's routine started with it. */
+    routineStarted: "{{agent}} já começou a rotina {{name}}.",
+    /** The routine row's line: who runs it, and when. */
+    routineWhen: "{{agent}} · {{when}}",
+    loses_one: "{{names}} perde o acesso na hora. Conectando de novo, volta a usar.",
+    loses_other: "{{names}} perdem o acesso na hora. Conectando de novo, todos voltam a usar.",
+    /** More agents than the sentence names: `count` is how many more (always 2 or more). */
+    losesMore: "{{names}} e mais {{count}} perdem o acesso na hora. Conectando de novo, todos voltam a usar.",
+    advanced: "Configurações avançadas",
+    advancedHide: "Ocultar configurações avançadas",
+    howIn: "Como entrar",
+    how: { auto: "Automático", key: "Chave de API", own: "App OAuth próprio" },
+    byAddress: {
+      title: "Conectar pelo endereço",
+      text: "Se o servidor pedir login, você entra na página dele.",
+    },
+    asksKey: "{{host}} pede uma chave de API.",
+    /** Under the name field of a server by address. */
+    nameFromServer: "Vem do servidor quando vazio.",
+    /** "Para quem", beside the team's. */
+    forMe: "Só eu",
+    addAccountOf: "Adicionar outra conta do {{name}}",
+  },
   connectFlow: {
     steps: "Passos",
     step: { "0": "Conectar", "1": "O que faz", "2": "Quem pode usar" },

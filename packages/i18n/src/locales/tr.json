@@ -16555,6 +16555,61 @@
       "none": "Sunucu talimat göndermiyor."
     }
   },
+  "connectorUse": {
+    "tools": "Neler yapabilirler",
+    "everyone": "Tüm ajanlar",
+    "use": {
+      "auto": "Kendisi kullanır",
+      "ask": "Onay ister",
+      "off": "Kapalı"
+    },
+    "useOf": "{{name}} kullanımı",
+    "group": {
+      "approval": "Onayınızı isterler",
+      "write": "Sormadan değiştirirler",
+      "read": "Yalnızca bakarlar",
+      "off": "Kapalı"
+    },
+    "partly": {
+      "read": "Yalnızca bakar",
+      "custom": "Bazı araçlar"
+    },
+    "who": {
+      "allText_one": "{{count}} ajan kullanabilir.",
+      "allText_other": "{{count}} ajanın hepsi kullanabilir.",
+      "some": "Belirli ajanlar",
+      "someText": "Yalnızca seçtiklerin.",
+      "none": "Henüz kullanan ajan yok.",
+      "pick": "Ajan seç",
+      "picked_one": "{{count}} ajan seçildi",
+      "picked_other": "{{count}} ajan seçildi",
+      "done": "Tamam",
+      "levelOf": "{{name}} erişimi"
+    },
+    "adjust": "Ayarla",
+    "opening": "{{name}} sayfası açılıyor…",
+    "routineStarted": "{{agent}}, {{name}} rutinini başlattı bile.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_one": "{{names}} erişimini hemen kaybeder. Yeniden bağlarsanız tekrar kullanır.",
+    "loses_other": "{{names}} erişimlerini hemen kaybeder. Yeniden bağlarsanız hepsi tekrar kullanır.",
+    "losesMore": "{{names}} ve {{count}} tane daha erişimini hemen kaybeder. Yeniden bağlarsanız hepsi tekrar kullanır.",
+    "advanced": "Gelişmiş ayarlar",
+    "advancedHide": "Gelişmiş ayarları gizle",
+    "howIn": "Nasıl giriş yapılır",
+    "how": {
+      "auto": "Otomatik",
+      "key": "API anahtarı",
+      "own": "Kendi OAuth uygulamanız"
+    },
+    "byAddress": {
+      "title": "Adresle bağla",
+      "text": "Sunucu giriş isterse, onun sayfasında giriş yaparsınız."
+    },
+    "asksKey": "{{host}} bir API anahtarı istiyor.",
+    "nameFromServer": "Boş bırakırsanız sunucudan gelir.",
+    "forMe": "Yalnızca ben",
+    "addAccountOf": "Başka bir {{name}} hesabı ekle"
+  },
   "connectFlow": {
     "steps": "Adımlar",
     "step": {
