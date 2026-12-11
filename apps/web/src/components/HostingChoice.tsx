@@ -218,9 +218,6 @@ function GetServerDialog({
       open={open}
       onOpenChange={onOpenChange}
       title={t("hosting.get.title")}
-      leading={
-        <Button variant="ghost" size="sm" iconOnly icon="chevronLeft" aria-label={t("common.back")} onClick={onBack} />
-      }
       closeLabel={t("common.close")}
       size="sm"
     >
@@ -268,7 +265,9 @@ function GetServerDialog({
             </button>
           </span>
         }
-      />
+      >
+        <Button onClick={onBack}>{t("common.back")}</Button>
+      </DialogFooter>
     </Dialog>
   );
 }
