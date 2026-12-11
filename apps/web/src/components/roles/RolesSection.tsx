@@ -38,6 +38,7 @@ import {
   MenuItem,
   MenuSeparator,
   MoreMenu,
+  Notice,
   RoleMark,
   SavedNote,
   SearchField,
@@ -126,14 +127,16 @@ function RoleGone({ deleted }: { deleted: boolean }) {
   const nav = useRoleNav();
   return (
     <div className="roles">
-      <Alert tone="neutral">
-        <span className="ac-actline">
-          <span>{deleted ? t("rolesPage.gone") : t("errors.role.unknown")}</span>
+      <Notice
+        icon="alert"
+        action={
           <Button size="sm" onClick={nav.list}>
             {t("rolesPage.backToList")}
           </Button>
-        </span>
-      </Alert>
+        }
+      >
+        {deleted ? t("rolesPage.gone") : t("errors.role.unknown")}
+      </Notice>
     </div>
   );
 }
