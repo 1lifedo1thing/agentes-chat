@@ -29,7 +29,7 @@ import {
   personalAllowed,
 } from "@agenteschat/client/lib/connected";
 import { isServerUrl, KEY_GUIDES, type KeyGuideId, keyGuideOf, sameServer } from "@agenteschat/client/lib/custom-tools";
-import { knownErrorText, oauthReturnText } from "@agenteschat/client/lib/errors";
+import { cancelledReturn, knownErrorText, oauthReturnText } from "@agenteschat/client/lib/errors";
 import { ownerSplit } from "@agenteschat/client/lib/owner-split";
 import { can } from "@agenteschat/client/lib/permissions";
 import {
@@ -792,6 +792,8 @@ function ConnectStep({
       const answer: AuthAnswer | null = authAnswerOf(result.url);
       if (!answer) return fail();
       if (answer.kind === "error") {
+        // Cancelled at the provider: as if the browser sheet were closed, the sheet stays as it was.
+        if (cancelledReturn(answer.error)) return;
         // A connector's own refusal (Composio's unfinished sign-in) comes as its full code.
         const own = answer.error.startsWith("connector.") ? oauthReturnText(t, answer.error) : null;
         return oops(own ?? t("mobile.connectors.refused", { name: shownName }));

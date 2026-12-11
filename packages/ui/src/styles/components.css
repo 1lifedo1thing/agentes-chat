@@ -3984,7 +3984,7 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
   border-radius: var(--radius-lg);
   gap: 20px;
 }
-/* A phone's width goes to the words, not to the frame. */
+/* On a phone the page's own margin is the room around the card: inside, the words keep the width. */
 @media (max-width: 640px) {
   .ac-card--padded {
     --card-pad: var(--space-6);
@@ -12616,6 +12616,11 @@ html:not([data-pointer]) .ac-run-bars__bar:focus-visible {
 }
 .ac-optrow--lead {
   padding-left: 12px;
+}
+/* A list of titles alone: each row as tall as a main control, not as a row of two lines, the chosen one inside its
+   attached card too. Only the plain rows' height: `:where` leaves the tiles', the list's and the flat links' own. */
+:where(.ac-optlist:not(:has(.ac-optrow__desc, .ac-optrow__lead))) .ac-optrow {
+  min-height: var(--control-h-lg);
 }
 .ac-optrow:hover {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent);
