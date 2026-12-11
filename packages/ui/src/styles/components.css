@@ -552,6 +552,16 @@ html:not([data-pointer]) .ac-btn:focus-visible {
   font: inherit;
   text-align: start;
 }
+/* `Button variant="bare"`: the caller's words and look, pressable. Before the caller's classes, so they set the rest. */
+:where(button).ac-bare {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
 /* `Locked`: a fieldset for what it turns off, with no box of its own, so a row or a grid around it lays out as before. */
 .ac-locked {
   display: contents;
