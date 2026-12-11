@@ -206,21 +206,36 @@ describe("Configurações do workspace", () => {
     expect(screen().getByRole("dialog", { name: "Abrir em outro dispositivo" })).toBeTruthy();
   });
 
-  test("Notificações in a browser: the Mac app's row offers the app, on the apps tab", async () => {
+  test("Notificações: the Mac app's row offers the app in a browser, its own settings in the app", async () => {
     await go(seedState(), "settings/notifications");
     const row = document.getElementById("notice-mac-help")?.closest(".ac-setrow") as HTMLElement;
     const get = within(row).getByRole("link", { name: "Baixar" });
     expect(get.getAttribute("href")).toBe(`/org/${ORG_ID}/settings/download`);
     // In the app itself there is nothing to download.
     cleanup();
-    const win = window as { __agentesDesktop?: unknown };
+    const win = window as { __agentesDesktop?: unknown; __TAURI_INTERNALS__?: unknown };
     win.__agentesDesktop = { version: "0.8.6" };
+    const asked: Record<string, unknown>[] = [];
     try {
       await go(seedState(), "settings/notifications");
       const inApp = document.getElementById("notice-mac-help")?.closest(".ac-setrow") as HTMLElement;
       expect(within(inApp).queryByRole("link")).toBeNull();
+      // An app with its own settings: the row opens them where its notifications are chosen.
+      cleanup();
+      win.__agentesDesktop = { version: "0.20.0", settings: 1 };
+      win.__TAURI_INTERNALS__ = {
+        invoke: async (cmd: string, args: { request?: Record<string, unknown> }) => {
+          if (cmd === "this_mac" && args.request) asked.push(args.request);
+          return args.request?.kind === "status" ? { orgs: [] } : {};
+        },
+      };
+      await go(seedState(), "settings/notifications");
+      const withSettings = document.getElementById("notice-mac-help")?.closest(".ac-setrow") as HTMLElement;
+      await click(within(withSettings).getByRole("button", { name: "Ajustes do app" }));
+      expect(asked.at(-1)).toEqual({ kind: "settings", section: "app", focus: "notifications" });
     } finally {
       delete win.__agentesDesktop;
+      delete win.__TAURI_INTERNALS__;
     }
   });
 

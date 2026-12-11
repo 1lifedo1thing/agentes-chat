@@ -222,7 +222,7 @@ export function StorageSection() {
             {/* Under the options, not in one: each option is a label, which can't hold a button. */}
             {!cloud && reveals && config.platform.folder && (
               <div className="row">
-                <Button size="sm" variant="ghost" onClick={() => void thisMac.revealFiles().catch(() => {})}>
+                <Button variant="link" onClick={() => void thisMac.revealFiles().catch(() => {})}>
                   {t("storage.showFolder")}
                 </Button>
               </div>
