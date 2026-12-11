@@ -1869,17 +1869,19 @@
       }
     },
     /**
-     * Menu rows are their kind's height, within 0.5px: a line 32, a name over its description 50 (a line among a select's
-     * described options too), a list with faces 36 (40, 58 and 44 on touch), a wrapped name or description by its extra
-     * lines. They stand 2 apart, the first `--menu-pad` under the menu's top. Headings, separators, the reactions' row
-     * and a face that changes the photo on top (`MenuFace`, no row) keep their own.
+     * Menu rows are their kind's height, within 0.5px: a line 32, a name over its description 50, a list with faces 36
+     * (40, 58 and 44 on touch), a wrapped name or description by its extra lines. In a select's list where some options
+     * have a description, one without takes theirs. They stand 2 apart, the first
+     * `--menu-pad` under the menu's top. Headings, separators, the reactions' row and a face that changes the photo on
+     * top (`MenuFace`, no row) keep their own.
      */
     menuitem(out) {
       const touch = matchMedia("(pointer: coarse)").matches;
       const MENU = ".ac-menu,[role=menu],[role=listbox]";
       const ITEM = "[role^=menuitem],[role=option],.ac-menu__item";
       const OWN = `.ac-menu__reactions,.ac-menu__heading,.ac-menu__separator,[role=separator],${FACE_ITEM}`;
-      const ALIKE =
+      // Mirrors components.css: every option of one list is one height.
+      const EVEN =
         ":is(.ac-menu--select, .ac-tz__list):has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark))) :is(.ac-menu__item, .ac-tz__option)";
       const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
       for (const menu of document.querySelectorAll(MENU)) {
@@ -1916,12 +1918,11 @@
           // A glyph-led action among faces lays its description under its name, as a menu without faces does.
           const label = desc && el.querySelector(".ac-menu__label");
           const option = faces && !(label && style(label).flexDirection === "column");
-          // A select's list where some options say more under their name gives the rest that room too, their name in
-          // the middle (components.css, "Every option of one list is one height"): a line's row as tall as a described one.
-          const want =
-            !desc && el.matches(ALIKE)
-              ? Math.max(roomy ? 58 : 50, (roomy ? 40 : 32) + extra)
-              : (option ? (roomy ? 44 : 36) : desc ? (roomy ? 58 : 50) : roomy ? 40 : 32) + extra;
+          const described = roomy ? 58 : 50;
+          const natural = (option ? (roomy ? 44 : 36) : desc ? described : roomy ? 40 : 32) + extra;
+          // A select's list where some options say more under their name: one with nothing under it takes their room
+          // (the kit's min-height, so its own wrapped lines still count).
+          const want = !option && !desc && el.matches(EVEN) ? Math.max(described, natural) : natural;
           const r = el.getBoundingClientRect();
           const base = { rule: "menuitem", node: el, el: sig(el), box: sig(menu) };
           if (Math.abs(r.height - want) > 0.5) out.push({ ...base, side: "height", px: +r.height.toFixed(1), want });
