@@ -259,7 +259,7 @@ export const ChannelPill = memo(function ChannelPill({
   const lead = useMemo(
     () =>
       group ? (
-        <GroupFace agentIds={group.agentIds} size={32} tile={tile} ring={ring} />
+        <GroupFace agentIds={group.agentIds} count={group.count} size={32} tile={tile} ring={ring} />
       ) : ANDROID ? undefined : (
         <Icon name={locked ? "lock" : "hash"} size={18} color={c.muted} />
       ),
@@ -415,7 +415,7 @@ export const ChannelWho = memo(function ChannelWho({
   if (group)
     return (
       <Pressable onPress={onPress} accessible={false} accessibilityElementsHidden>
-        <GroupFace agentIds={group.agentIds} size={40} ring={c.bg} />
+        <GroupFace agentIds={group.agentIds} count={group.count} size={40} ring={c.bg} />
       </Pressable>
     );
   if (!roster || roster.length === 0) return null;

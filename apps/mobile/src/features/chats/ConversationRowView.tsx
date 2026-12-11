@@ -115,7 +115,13 @@ export const ConversationItem = memo(function ConversationItem({
       <Face who={r.face} size={AVATAR} live={live} />
     ) : r.kind === "channel" && r.face ? (
       // Who is in it, agents first, in place of a # (ADR 0159, amendment of 2026-11-29).
-      <GroupFace agentIds={r.face.agentIds} personIds={r.face.personIds} size={AVATAR} working={facts.working} />
+      <GroupFace
+        agentIds={r.face.agentIds}
+        personIds={r.face.personIds}
+        count={r.face.count}
+        size={AVATAR}
+        working={facts.working}
+      />
     ) : (
       <ChannelTile size={AVATAR} />
     );

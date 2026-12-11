@@ -30,6 +30,22 @@ export function groupCells(count: number, size: number): GroupCells {
 }
 
 /**
+ * A group's "+N" past the two faces it draws: a small pill on the box's free top-right corner, its type about a quarter
+ * of the box, ringed in what the box stands on as the pair's second face is.
+ */
+export function moreBadge(size: number) {
+  const font = Math.max(9, Math.round(size * 0.24));
+  const height = Math.round(font * 1.45);
+  return {
+    font,
+    height,
+    minWidth: Math.round(font * 1.6),
+    padX: Math.round(font * 0.4),
+    ring: Math.max(1, Math.round(size / 20)),
+  };
+}
+
+/**
  * Where cell `i` of a group's face stands in its box: a pair's second face with its ring's room around it, to be filled
  * with what the box stands on; the first at its place.
  */

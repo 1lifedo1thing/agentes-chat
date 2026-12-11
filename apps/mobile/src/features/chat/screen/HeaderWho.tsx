@@ -191,7 +191,7 @@ export const MembersRow = memo(function MembersRow({
       accessibilityLabel={label}
       android_ripple={rippleOf(c.ripple, { borderless: true })}
       hitSlop={6}
-      style={styles.members}
+      style={[styles.members, IOS && styles.membersOnBar]}
     >
       {faces.map((member) => (
         <View key={`${member.type}:${member.id}`} style={lifted}>
@@ -273,6 +273,8 @@ const styles = StyleSheet.create({
   layer: { position: "absolute" },
   person: { width: PERSON_FACE, height: PERSON_FACE },
   members: { flexDirection: "row", alignItems: "center", gap: MEMBER_GAP },
+  // On iOS's bar the tiles stand at the row's foot, `BODY_BELOW_ROW` over the name's pill, as the DM's agent does.
+  membersOnBar: { height: BAR_ROW, alignItems: "flex-end" },
   // A tile off the glass: a hairline's worth of edge and a soft shadow under it.
   lift: {
     shadowColor: "#000000",
