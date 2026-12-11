@@ -21,12 +21,27 @@
 }
 
 /* ── Stalled tasks: a count among the page's counts ──────────────────────── */
+/* In the count line's own muted words, underlined as a link, which it is (it opens the stalled ones). */
 .issues-stalledcount {
   white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line2);
+  text-underline-offset: 3px;
 }
-.issues-stalledcount > .ac-icon {
-  margin-inline-end: var(--space-1);
-  color: var(--warn);
+.issues-stalledcount:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+/* A finger's target past the line's own height, as the kit's link actions have. */
+@media (pointer: coarse) {
+  .issues-stalledcount {
+    position: relative;
+  }
+  .issues-stalledcount::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--space-3)) 0;
+  }
 }
 
 /* The stalled tasks' dialog: grouped by agent, each task its title, then when it stopped and its last step. */

@@ -24,8 +24,10 @@
   border-radius: var(--radius-md);
   background: var(--surface);
 }
+/* A name too long for the buttons beside it keeps its words whole: the buttons go to the line under it. */
 .unreads__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   min-height: var(--control-h-sm);
@@ -81,15 +83,4 @@
   margin: 0;
   color: var(--muted);
   font-size: 13px;
-}
-/* A phone keeps the buttons on the name's row: Mark as read is its mark alone (its name stays in its label). */
-@media (max-width: 640px) {
-  .unreads__read.ac-btn {
-    width: var(--control-h-sm);
-    padding: 0;
-    justify-content: center;
-  }
-  .unreads__read > .ac-btn__label {
-    display: none;
-  }
 }

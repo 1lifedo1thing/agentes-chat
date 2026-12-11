@@ -11,7 +11,16 @@ import { formatTime } from "@agenteschat/client/lib/format";
 import { previewBody } from "@agenteschat/client/lib/message-body";
 import { allItems, sortWaiting } from "@agenteschat/client/lib/notifications";
 import { badgeCount, looksUnread } from "@agenteschat/client/lib/unread";
-import { Button, CountBadge, EmptyState, GroupHeading, Icon, PageHeader } from "@agenteschat/ui";
+import {
+  Button,
+  CountBadge,
+  EmptyState,
+  GroupHeading,
+  Icon,
+  PageHeader,
+  PHONE_QUERY,
+  useMatchMedia,
+} from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";
@@ -166,6 +175,8 @@ function UnreadConversation({ c, onRead }: { c: Unread; onRead: () => void }) {
   const { org, me } = useOrg();
   const navigate = useNavigate();
   const dir = useDirectory(org.id);
+  // A phone keeps both buttons on the name's row: Mark as read as its mark alone.
+  const phone = useMatchMedia(PHONE_QUERY);
   const messages = useMessages(org.id, c.channelId).data ?? [];
   const unread = messages.filter(
     (m) => m.threadId === null && m.author.id !== me.user.id && (c.lastReadAt === null || m.createdAt > c.lastReadAt),
@@ -204,13 +215,13 @@ function UnreadConversation({ c, onRead }: { c: Unread; onRead: () => void }) {
           </CountBadge>
         )}
         <span className="unreads__acts">
-          {/* Its name is its words, or its mark alone where a phone keeps it on the name's row (unreads.css). */}
           <Button
             variant="ghost"
             size="sm"
             icon="check"
-            className="unreads__read"
-            aria-label={t("unreads.markRead")}
+            iconOnly={phone}
+            aria-label={phone ? t("unreads.markRead") : undefined}
+            title={phone ? t("unreads.markRead") : undefined}
             onClick={onRead}
           >
             {t("unreads.markRead")}
