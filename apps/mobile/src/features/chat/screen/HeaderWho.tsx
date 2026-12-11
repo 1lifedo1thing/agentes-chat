@@ -8,7 +8,7 @@ import { LivePause } from "@/agent/live";
 import { agentLayout } from "@/agent/poses";
 import { Glass, haptics, motion, PressScale, SCREEN_X, Text, useReducedMotion, useTheme } from "@/ui";
 import { rippleOf } from "@/ui/ripple";
-import { AgentBodyTile, AgentFace, Face } from "../../shared/Face";
+import { AgentFace, AgentTile, Face } from "../../shared/Face";
 import { agentLook } from "../../shared/logic";
 import { useRowDirectory } from "../row-data";
 import { BAR_ROW, BODY_BELOW_ROW, MEMBER_GAP, membersRow, NAME_PILL, TAP_HOLD_MS, tapFace } from "./who-logic";
@@ -159,8 +159,8 @@ export const DmPersonFace = memo(function DmPersonFace({
 /**
  * Who is in a channel: its first members (`membersRow`, three at most) side by side, `MEMBER_GAP` apart and never one
  * over another, so every face and letter reads; how many are in it is the name's line, so no "+N" tile. People and
- * agents in the one tile of the app (30% corners), an agent's body filling its tile (its sky would stand it smaller
- * than the people beside it), in its aura while it works here. On iOS's bar over the channel's name, the tiles lifted
+ * agents in the one tile of the app (30% corners), an agent in its sky with its body nearly a person's face
+ * (`AgentTile`), in its aura while it works here. On iOS's bar over the channel's name, the tiles lifted
  * off the glass by a soft shadow; on Android's before "⋮", flat. One press for the row: it opens who is in it.
  */
 export const MembersRow = memo(function MembersRow({
@@ -196,7 +196,7 @@ export const MembersRow = memo(function MembersRow({
       {faces.map((member) => (
         <View key={`${member.type}:${member.id}`} style={lifted}>
           {member.type === "agent" ? (
-            <AgentBodyTile agentId={member.id} size={tile} radius={corner} working={working.has(member.id)} />
+            <AgentTile agentId={member.id} size={tile} radius={corner} working={working.has(member.id)} />
           ) : (
             <Face who={member} size={tile} live={false} radius={corner} />
           )}
@@ -207,7 +207,7 @@ export const MembersRow = memo(function MembersRow({
 });
 
 /**
- * The conversation's name under iOS's bar, its line after it in a quieter, smaller type ("# geral · 9 aqui", "Iara ·
+ * The conversation's name under iOS's bar, its line after it in a quieter, smaller type ("# geral · 10 members", "Iara ·
  * Pesquisando na web"), in the bar's glass, in the middle of the screen: who it is with stands over it on the bar
  * (`DmBody`, `MembersRow`). It is the press: a tap opens what the conversation's pill opened, a hold the conversation
  * switcher. Its width is its words', set at once: a new step only changes its words, never springs a width. Reading

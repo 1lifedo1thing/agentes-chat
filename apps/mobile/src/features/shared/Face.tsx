@@ -228,13 +228,16 @@ export function AgentFace({
   return inAura(face, look.color, size, aura, auraSize, isRound(size, radius));
 }
 
+/** An agent's body in its tile beside people (`AgentTile`): this share of the tile, its feet this share above its foot. */
+const TILE_BODY = { share: 0.82, lift: 0.04 } as const;
+
 /**
- * An agent beside people in tiles of one size (a channel's members, a group's face): its body is the tile, as a
- * person's photo is theirs. In its sky (`framed`) the body stood smaller than the faces beside it. The engine draws the
- * body at the bottom of its box (`agentLayout`), so the box is grown and moved until the body fills the tile, and the
- * tile's corner clips anything above it; at work, its aura around the tile.
+ * An agent beside people in tiles of one size (a channel's members, a group's face): in its own sky, as everywhere in
+ * the app, but its body nearly as big as a person's face beside it (`TILE_BODY`); the sky's usual body, two thirds of
+ * the tile and floating, stood it smaller than the people. The sky is its framed face with no body (`bodyless`), the
+ * body its unframed face over it, on whole points; at work, its aura around the tile.
  */
-export function AgentBodyTile({
+export function AgentTile({
   agentId,
   size,
   radius = Math.round(size * 0.3),
@@ -248,17 +251,17 @@ export function AgentBodyTile({
 }) {
   const dir = useRowDirectory();
   const look = agentLook(dir.anyAgent(agentId));
-  // A whole box a little past the tile, so the body is drawn on whole points; the tile clips the point or so over.
-  const box = Math.ceil(size / agentLayout(1, Boolean(look.accessory)).inner);
-  const inner = agentLayout(box, Boolean(look.accessory)).inner;
-  const body = (
+  // The unframed face draws its body at the bottom of its box, `agentLayout(1).inner` of it.
+  const box = Math.round((size * TILE_BODY.share) / agentLayout(1, Boolean(look.accessory)).inner);
+  const tile = (
     <View style={{ width: size, height: size, borderRadius: radius, overflow: "hidden" }}>
-      <View style={[tileStyles.layer, { left: -(box - size) / 2, top: -(box - inner) - (inner - size) / 2 }]}>
+      <AgentFace agentId={agentId} size={size} framed bodyless live={false} radius={radius} aura={false} />
+      <View style={[tileStyles.layer, { left: (size - box) / 2, top: size - Math.round(size * TILE_BODY.lift) - box }]}>
         <AgentFace agentId={agentId} size={box} framed={false} live={false} aura={false} />
       </View>
     </View>
   );
-  return inAura(body, look.color, size, working, undefined, false);
+  return inAura(tile, look.color, size, working, undefined, false);
 }
 
 const tileStyles = StyleSheet.create({ layer: { position: "absolute" } });

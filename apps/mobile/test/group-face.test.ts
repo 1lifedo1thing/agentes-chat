@@ -16,24 +16,11 @@ test("two faces overlap, each two thirds of the box, the second at its bottom-ri
   expect((pair.at[1]?.[0] ?? 0) + pair.cell).toBe(40);
 });
 
-test("one fills the box; three and four keep the two-by-two grid with no ring", () => {
+test("one fills the box; three or more draw the first two as a pair", () => {
   expect(groupCells(1, 40)).toEqual({ cell: 40, at: [[0, 0]], ring: 0 });
-  const three = groupCells(3, 40);
-  expect(three.cell).toBe(19);
-  expect(three.at).toEqual([
-    [0, 0],
-    [21, 0],
-    [10.5, 21],
-  ]);
-  expect(three.ring).toBe(0);
-  const four = groupCells(4, 36);
-  expect(four.cell).toBe(17);
-  expect(four.at).toEqual([
-    [0, 0],
-    [19, 0],
-    [0, 19],
-    [19, 19],
-  ]);
+  // Only two are drawn, so any more take the pair's cells: no two-by-two grid and no "+N" tile.
+  expect(groupCells(3, 40)).toEqual(groupCells(2, 40));
+  expect(groupCells(4, 36)).toEqual(groupCells(2, 36));
 });
 
 test("a small pill's pair keeps a ring of at least a point", () => {
@@ -48,11 +35,9 @@ test("a small pill's pair keeps a ring of at least a point", () => {
   });
 });
 
-test('a pair\'s second cell, a face or the "+N" after one face, is ringed in what its row stands on', () => {
+test("a pair's second face is ringed in what its row stands on", () => {
   const pair = groupCells(2, 40);
   expect(cellPlace(pair, 0)).toEqual({ left: 0, top: 0 });
   // The ring's room around the second cell: 2 out from its place, its corner the face's plus the ring.
   expect(cellPlace(pair, 1)).toEqual({ left: 12, top: 12, padding: 2, borderRadius: 26 * 0.3 + 2 });
-  // Three and four sit side by side: no ring.
-  expect(cellPlace(groupCells(3, 40), 1)).toEqual({ left: 21, top: 0 });
 });

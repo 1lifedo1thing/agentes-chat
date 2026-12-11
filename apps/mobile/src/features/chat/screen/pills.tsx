@@ -259,7 +259,7 @@ export const ChannelPill = memo(function ChannelPill({
   const lead = useMemo(
     () =>
       group ? (
-        <GroupFace agentIds={group.agentIds} count={group.count} size={32} tile={tile} ring={ring} />
+        <GroupFace agentIds={group.agentIds} size={32} tile={tile} ring={ring} />
       ) : ANDROID ? undefined : (
         <Icon name={locked ? "lock" : "hash"} size={18} color={c.muted} />
       ),
@@ -393,7 +393,7 @@ export const DmName = memo(function DmName({
 });
 
 /**
- * Who is in an iOS channel, on the bar over its name (`ChannelName`): its first members and "+N" (`MembersRow`), the
+ * Who is in an iOS channel, on the bar over its name (`ChannelName`): its first three members (`MembersRow`), the
  * agents at work here in their aura; a personal workspace's group conversation (ADR 0159), its agents' face. A tap
  * opens who is in it, as the name's does.
  */
@@ -415,14 +415,14 @@ export const ChannelWho = memo(function ChannelWho({
   if (group)
     return (
       <Pressable onPress={onPress} accessible={false} accessibilityElementsHidden>
-        <GroupFace agentIds={group.agentIds} count={group.count} size={40} ring={c.bg} />
+        <GroupFace agentIds={group.agentIds} size={40} ring={c.bg} />
       </Pressable>
     );
   if (!roster || roster.length === 0) return null;
   return <MembersRow roster={roster} working={working} tile={MEMBER_TILE.ios} label={label} onPress={onPress} />;
 });
 
-/** An iOS channel's name under the bar (`NamePill`): its "#" or lock, its name, and who is in it ("9 aqui"). */
+/** An iOS channel's name under the bar (`NamePill`): its "#" or lock, its name, and how many are in it ("10 members"). */
 export const ChannelName = memo(function ChannelName({
   title,
   subtitle,

@@ -5,7 +5,7 @@ import type { Expression } from "@agenteschat/ui/agent/engine";
  * name and its line in a pill under it. Its decisions as values, so they are tested without the screen.
  */
 
-/** The most members a channel's header shows; the count is in the name's line ("10 aqui"), so no "+N" tile. */
+/** The most members a channel's header shows; the count is in the name's line ("10 members"), so no "+N" tile. */
 export const MEMBERS_SHOWN = 3;
 
 /** A member's tile in a channel's header: on iOS's bar over the name, on Android's before "⋮" (its 48 row). */
