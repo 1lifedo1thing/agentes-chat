@@ -12,10 +12,10 @@ export const TITLE_TIP_ID = "ac-title-tip";
 const NEAR = { width: 320, height: 96 };
 
 /**
- * What can carry a tip: a DOM `title`, a control whose only content is an icon (its `aria-label`), or a button whose
- * words are cut short.
+ * What can carry a tip: a DOM `title`, a control whose only content is an icon (its `aria-label`), or a button or a
+ * token whose words are cut short.
  */
-const SOURCES = '[title], button, a[href], [role="button"]';
+const SOURCES = '[title], button, a[href], [role="button"], .ac-token';
 const ICON_ONLY = 'button:not([role]), a[href]:not([role]), [role="button"]';
 const FIELDS = "input, textarea, select, [contenteditable]";
 
@@ -57,10 +57,21 @@ function said(el: Element): string | null {
   const title = el.getAttribute("title");
   // A field's `title` is also its validation bubble's hint (`pattern`): it stays where the browser reads it.
   if (title !== null) return el.hasAttribute("pattern") ? "" : titled(el, title);
-  // Words cut short by their place (`.ac-btn__label` in a dialog's foot, a filter's chip, a list row's name) are said
-  // whole.
-  const cut = cutWords(el, `:scope > :is(.ac-btn__label, .ac-filter__text), ${WHOLE}`);
-  if (cut.length) return cut.join(" · ");
+  // One with a tip of its own, or open (its menu covers where the tip would go), says no cut words.
+  if (!el.hasAttribute("data-no-tip") && el.getAttribute("aria-expanded") !== "true") {
+    // Words cut short by their place (`.ac-btn__label` in a dialog's foot, a filter's chip, a long filter's label, a
+    // token's, a list row's name) are said whole.
+    const cut = cutWords(
+      el,
+      `:scope > :is(.ac-btn__label, .ac-filter__text, .ac-filtertoggle__text, .ac-token__label), ${WHOLE}`,
+    );
+    if (cut.length) return cut.join(" · ");
+    // So is a closed select's chosen value: its name only, never a face's initials beside it.
+    const value = [
+      ...el.querySelectorAll(":scope > .ac-select__value, :scope > .ac-select__value .ac-select__text"),
+    ].find((part) => part instanceof HTMLElement && part.scrollWidth > part.clientWidth);
+    if (value) return (value.querySelector(".ac-select__text") ?? value).textContent ?? "";
+  }
   if (
     !el.matches(ICON_ONLY) ||
     // One that opens a hover card or an ⓘ already says more on hover, an open menu covers where the tip would go.
