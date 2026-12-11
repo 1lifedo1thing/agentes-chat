@@ -84,6 +84,7 @@ import {
   cardLevelFor,
   freeHandle,
   handleForName,
+  NAMED_CREATE,
   PERSONAL_STARTERS,
   type PersonalStarter,
   presetChannels,
@@ -117,9 +118,6 @@ export {
   type NewAgentRequest,
   useNewAgent,
 } from "./new-agent-context";
-
-/** A name longer than this leaves the button "Create agent": the button keeps its size, the card shows the name. */
-const NAMED_CREATE = 16;
 
 /** "Trazer agentes de outro app", loaded when it opens: every app's reader stays out of the app's first load. */
 const ImportAgentsDialog = lazy(() => import("./ImportAgentsDialog").then((m) => ({ default: m.ImportAgentsDialog })));
