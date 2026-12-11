@@ -1362,7 +1362,7 @@ export const desktopEn = {
     offline: "No internet connection · trying again…",
     unreachable: "Can't reach {{host}} · trying again…",
     starting: "Starting agentes.chat on this {{device}}…",
-    migrating: "Updating agentes.chat on this {{device}}. This can take a minute.",
+    migrating: "Updating agentes.chat on this {{device}}…",
     stopped: "agentes.chat stopped on this {{device}}",
     failing: "agentes.chat isn't starting on this {{device}}",
     start: "Start it",
@@ -1371,11 +1371,10 @@ export const desktopEn = {
     retry: "Try again",
     openTailscale: "Open Tailscale",
     otherServer: "Use another server",
-    stuck: "agentes.chat didn't open. Try again, or see the page as it is.",
+    stuck: "The page didn't open.",
     /** Something other than agentes.chat answers at the server's address (another program, an error page). */
     notAppTitle: "{{host}} isn't answering as agentes.chat",
-    notAppLine:
-      "Something else answers at this address now. Check that agentes.chat runs there, or use another server.",
+    notAppLine: "Something else answers at this address now.",
     showAnyway: "Show it anyway",
     copyFailed: "Couldn't copy",
     /** Stopped by the person to stay stopped (until Start, or until a time). */
@@ -1387,13 +1386,10 @@ export const desktopEn = {
     /** A workspace on someone's private network (Tailscale) that this computer can't reach now (ADR 0265). */
     privateTitle: "{{org}} is on the private network",
     privateTitleAny: "This workspace is on the private network",
-    privateLine: "And the network is off on this {{device}}. Turn it on and the workspace opens by itself.",
-    privateMissing:
-      "And Tailscale, the private network, isn't on this {{device}} yet. Get it, sign in, and the workspace opens by itself.",
-    privateTray:
-      "And the network is off on this {{device}}. Turn it on from Tailscale's icon by the clock, and the workspace opens by itself.",
-    privateElsewhere:
-      "And the network is off on this {{device}}. Turn Tailscale on, and the workspace opens by itself.",
+    privateLine: "Tailscale is off on this {{device}}. Turn it on and the workspace opens by itself.",
+    privateMissing: "Tailscale isn't on this {{device}} yet. Get it, sign in, and the workspace opens by itself.",
+    privateTray: "Tailscale is off on this {{device}}. Turn it on from its icon in the taskbar.",
+    privateElsewhere: "Tailscale is off on this {{device}}. Turn it on and the workspace opens by itself.",
     useOther: "Use another workspace",
     getTailscale: "Download Tailscale",
   },

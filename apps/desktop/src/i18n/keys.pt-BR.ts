@@ -1247,7 +1247,7 @@ export const desktopPtBR = {
     offline: "Sem conexão com a internet · tentando de novo…",
     unreachable: "Sem acesso a {{host}} · tentando de novo…",
     starting: "Iniciando o agentes.chat neste {{device}}…",
-    migrating: "Atualizando o agentes.chat neste {{device}}. Pode levar um minuto.",
+    migrating: "Atualizando o agentes.chat neste {{device}}…",
     stopped: "O agentes.chat parou neste {{device}}",
     failing: "O agentes.chat não está iniciando neste {{device}}",
     start: "Iniciar",
@@ -1256,10 +1256,10 @@ export const desktopPtBR = {
     retry: "Tentar de novo",
     openTailscale: "Abrir o Tailscale",
     otherServer: "Usar outro servidor",
-    stuck: "O agentes.chat não abriu. Tente de novo ou veja a página como está.",
+    stuck: "A página não abriu.",
     /** Something other than agentes.chat answers at the server's address (another program, an error page). */
     notAppTitle: "{{host}} não está respondendo como agentes.chat",
-    notAppLine: "Outra coisa responde neste endereço agora. Confira se o agentes.chat roda lá, ou use outro servidor.",
+    notAppLine: "Outra coisa responde neste endereço agora.",
     showAnyway: "Mostrar assim mesmo",
     copyFailed: "Não deu para copiar",
     /** Stopped by the person to stay stopped (until Start, or until a time). */
@@ -1270,12 +1270,10 @@ export const desktopPtBR = {
     openOther: "Abrir {{server}}",
     privateTitle: "{{org}} fica na rede particular",
     privateTitleAny: "Este workspace fica na rede particular",
-    privateLine: "E a rede está desligada neste {{device}}. Ligue e a gente abre o workspace sozinho.",
-    privateMissing:
-      "E o Tailscale, a rede particular, ainda não está neste {{device}}. Instale, entre, e a gente abre o workspace sozinho.",
-    privateTray:
-      "E a rede está desligada neste {{device}}. Ligue pelo ícone do Tailscale perto do relógio e a gente abre o workspace sozinho.",
-    privateElsewhere: "E a rede está desligada neste {{device}}. Ligue o Tailscale e a gente abre o workspace sozinho.",
+    privateLine: "O Tailscale está desligado neste {{device}}. Ligue e o workspace abre sozinho.",
+    privateMissing: "O Tailscale ainda não está neste {{device}}. Instale, entre, e o workspace abre sozinho.",
+    privateTray: "O Tailscale está desligado neste {{device}}. Ligue pelo ícone dele na barra de tarefas.",
+    privateElsewhere: "O Tailscale está desligado neste {{device}}. Ligue e o workspace abre sozinho.",
     useOther: "Usar outro workspace",
     getTailscale: "Baixar o Tailscale",
   },

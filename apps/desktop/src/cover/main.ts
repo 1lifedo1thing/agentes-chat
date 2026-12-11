@@ -94,6 +94,9 @@ function sayAside(text: string, ms = 2500) {
   tick();
 }
 
+/** The stack's words and buttons: the sky settles on a deep tone behind them and its agents pass behind. */
+const spoken = [heading, line, time, acts, moreAct];
+
 if (sky) {
   // The same sky as the site's BootSplash (apps/web Sky.tsx), so the hand-over doesn't show.
   startSky(sky, () => ({
@@ -102,6 +105,9 @@ if (sky) {
     sprites: { area: 700, max: 40 },
     rise: 2.2,
     light: 0.12,
+    // White words read at 4.5:1 or more on the deepest two tones, however light the sky is around them.
+    calm: () => spoken,
+    calmV: 0.12,
     base: (u, v, t) => {
       const fill = Math.min(1, (performance.now() - shownAt) / SKY_FILL_MS) * (unreachable ? 0.55 : 1);
       return -0.3 + 1.15 * fill * (0.35 + 0.65 * v) + 0.05 * Math.sin(u * 6 + t);
@@ -185,7 +191,7 @@ function buttons(list: Act[], main?: Act, link?: Act) {
 
 /**
  * The wait's time from 10 s, and once it takes longer than expected (30 s starting, 2 minutes updating), that line
- * with Copy details.
+ * with Copy details. Another server is a way out the whole time.
  */
 function tick() {
   const word = aside && performance.now() < aside.until ? aside.text : null;
@@ -201,8 +207,8 @@ function tick() {
   const clock = stepClock(ms, waitSince.state === "migrating" ? UPDATE_SLOW_MS : STEP_SLOW_MS);
   if (time)
     time.textContent = clock.slow ? `${strings.here.slow} · ${elapsedClock(ms)}` : clock.time ? elapsedClock(ms) : "";
-  if (clock.slow) buttons([[words.copy, copyDiagnostics]], undefined, overHere ? report : undefined);
-  else buttons([]);
+  if (clock.slow) buttons([[words.copy, copyDiagnostics], another], undefined, overHere ? report : undefined);
+  else buttons([], undefined, another);
 }
 
 /** Shown again (cover.rs `show`): the sky fills again, nothing is said yet. */
