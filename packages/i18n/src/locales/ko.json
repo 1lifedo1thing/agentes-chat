@@ -13900,15 +13900,16 @@
     "inDm": "다이렉트 메시지로 보냄",
     "inThread": "대화의 스레드에 있음",
     "audience": {
-      "workspace": "워크스페이스의 모든 사람이 볼 수 있어요",
-      "publicChannel": "공개 채널 #{{name}}에 있어서 워크스페이스의 모든 사람이 볼 수 있어요",
-      "privateChannel": "#{{name}} 멤버와 관리자만 볼 수 있어요",
-      "dm": "다이렉트 메시지에서 온 파일이라 나와 {{name}}만 볼 수 있어요",
-      "dmGone": "다이렉트 메시지에서 온 파일이라 그 대화에 있는 사람만 볼 수 있어요",
-      "dmBetween": "다이렉트 메시지에서 온 파일이라 {{names}}만 볼 수 있어요"
+      "privateChannel": "#{{name}} 멤버",
+      "dm": "나와 {{name}}만",
+      "dmGone": "그 대화에 있는 사람만",
+      "dmBetween": "{{names}}만",
+      "you": "나와 관리자만",
+      "keeper": "{{name}} 님과 관리자만",
+      "shared_other": "외 {{count}}명과 공유"
     },
     "private": "비공개",
-    "privateHint": "대화에 있는 사람이나 파일을 만든 사람만 이 파일들을 볼 수 있어요. 채널과 Drive에서는 관리자도 볼 수 있어요.",
+    "privateHint": "파일은 공유하기 전까지 그 파일이 나온 대화에 있는 사람만 볼 수 있어요. 채널과 Drive에서는 관리자도 볼 수 있어요.",
     "downloadAs": "다른 형식으로 다운로드",
     "uploading_other": "파일 {{count}}개 업로드 중",
     "uploadWaiting": "대기 중",
@@ -16004,6 +16005,58 @@
       "off": "에이전트는 이 텍스트를 받지 않아요.",
       "none": "서버가 지침을 보내지 않아요."
     }
+  },
+  "connectorUse": {
+    "tools": "할 수 있는 일",
+    "everyone": "모든 에이전트",
+    "use": {
+      "auto": "혼자 사용",
+      "ask": "승인 요청",
+      "off": "끔"
+    },
+    "useOf": "{{name}} 사용 방식",
+    "group": {
+      "approval": "내 승인을 요청",
+      "write": "묻지 않고 변경",
+      "read": "조회만",
+      "off": "끔"
+    },
+    "partly": {
+      "read": "조회만",
+      "custom": "일부 도구"
+    },
+    "who": {
+      "allText_other": "에이전트 {{count}}명 모두 사용할 수 있어요.",
+      "some": "특정 에이전트",
+      "someText": "고른 에이전트만 사용해요.",
+      "none": "아직 사용하는 에이전트가 없어요.",
+      "pick": "에이전트 고르기",
+      "picked_other": "에이전트 {{count}}명 선택됨",
+      "done": "완료",
+      "levelOf": "{{name}}의 접근 권한"
+    },
+    "adjust": "조정",
+    "opening": "{{name}} 페이지를 여는 중…",
+    "routineStarted": "{{agent}}이(가) {{name}} 루틴을 이미 시작했어요.",
+    "routineWhen": "{{agent}} · {{when}}",
+    "loses_other": "{{names}}은(는) 바로 접근할 수 없게 돼요. 다시 연결하면 다시 사용할 수 있어요.",
+    "losesMore": "{{names}} 외 {{count}}명은 바로 접근할 수 없게 돼요. 다시 연결하면 다시 사용할 수 있어요.",
+    "advanced": "고급 설정",
+    "advancedHide": "고급 설정 숨기기",
+    "howIn": "로그인 방법",
+    "how": {
+      "auto": "자동",
+      "key": "API 키",
+      "own": "자체 OAuth 앱"
+    },
+    "byAddress": {
+      "title": "주소로 연결",
+      "text": "서버가 로그인을 요청하면 서버 페이지에서 로그인해요."
+    },
+    "asksKey": "{{host}}에서 API 키를 요청해요.",
+    "nameFromServer": "비워 두면 서버에서 가져와요.",
+    "forMe": "나만",
+    "addAccountOf": "다른 {{name}} 계정 추가"
   },
   "connectFlow": {
     "steps": "단계",
