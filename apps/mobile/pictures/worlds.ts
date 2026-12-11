@@ -338,7 +338,6 @@ export const LIVE = {
 export const SIGN_IN_FLOWS = {
   account: "sign-in-account",
   social: "sign-in-social",
-  new: "sign-in-new",
   closed: "sign-in-closed",
 } as const;
 /** A link to no screen of the app, whose "not found" screen is pictured (host.tsx lets it settle). */
@@ -1441,6 +1440,14 @@ export const WORLDS: Record<string, World> = {
           invitedBy: "Walter",
         },
       };
+      return state;
+    },
+  },
+  /** Signed out, where the server answers any address as an account that signs in with a password. */
+  "signed-out-account": {
+    signedIn: false,
+    state: (state) => {
+      state.signInOptions = { account: true, password: true, providers: ["github"], canSignUp: false };
       return state;
     },
   },

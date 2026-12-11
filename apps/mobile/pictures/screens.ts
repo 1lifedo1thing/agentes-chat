@@ -699,15 +699,8 @@ const FORMS: Shot[] = [
 const S = inWorld("signed-out-steps");
 const step = (file: string, flow: string) => `/sign-in/${file}?flow=${flow}&depth=1`;
 
-/** The sign-in's steps past the email, each with what the server answered for the address (`forms.ts`). */
+/** The sign-in's steps pushed past the email, each with what the server answered for the address (`forms.ts`). */
 const STEPS: Shot[] = [
-  S(
-    "Onboarding",
-    "Sign in",
-    "Password",
-    "(auth)/(pages)/sign-in/password.tsx",
-    step("password", SIGN_IN_FLOWS.account),
-  ),
   S(
     "Onboarding",
     "Sign in",
@@ -730,7 +723,6 @@ const STEPS: Shot[] = [
     "(auth)/(pages)/sign-in/email-code.tsx",
     step("email-code", SIGN_IN_FLOWS.social),
   ),
-  S("Onboarding", "Sign in", "Your name", "(auth)/(pages)/sign-in/name.tsx", step("name", SIGN_IN_FLOWS.new)),
   S(
     "Onboarding",
     "Sign in",
@@ -781,7 +773,11 @@ const FIRST_RUN: Shot[] = [
 
 /** Signed out: the ways in that open with no step before them. */
 const SIGNED_OUT: Shot[] = [
-  O("Onboarding", "Sign in", "Email", "(auth)/(pages)/sign-in/email.tsx", "/sign-in/email"),
+  // Come with an address, the sign-in looks it up as it opens: one new here gets its name and password in place.
+  {
+    ...O("Onboarding", "Sign in", "Your name", "(auth)/(pages)/sign-in/index.tsx", "/sign-in?email=bento@example.com"),
+    cold: true,
+  },
   O("Onboarding", "Sign up", "Blank", "(auth)/(pages)/sign-up.tsx", "/sign-up"),
   O("Onboarding", "Server address", "Blank", "(auth)/(pages)/server.tsx", "/server"),
   O("Onboarding", "Language", "Signed out", "(auth)/(pages)/language.tsx", "/language"),
@@ -795,6 +791,17 @@ const SIGNED_OUT: Shot[] = [
   O("Onboarding", "Invitation", "Walter invites Bento", "invite/[token]/index.tsx", `/invite/${INVITED_BENTO}`),
   O("Onboarding", "Invitation", "No longer works", "invite/[token]/index.tsx", "/invite/invite-acme-gone-00000001"),
   O("Onboarding", "Scan a code", "Camera not allowed", "(auth)/(pages)/scan.tsx", "/scan"),
+];
+
+/** Signed out, Walter's address answered as an account with a password: the sign-in asks for it in place. */
+const SIGNED_OUT_ACCOUNT: Shot[] = [
+  inWorld("signed-out-account")(
+    "Onboarding",
+    "Sign in",
+    "Password",
+    "(auth)/(pages)/sign-in/index.tsx",
+    "/sign-in?email=walter@example.com",
+  ),
 ];
 
 export const SHOTS: Shot[] = [
@@ -1180,6 +1187,7 @@ export const SHOTS: Shot[] = [
     path: "/sign-in",
   },
   ...SIGNED_OUT,
+  ...SIGNED_OUT_ACCOUNT,
   ...WORK,
   ...PREPARING,
   ...MEMBER,

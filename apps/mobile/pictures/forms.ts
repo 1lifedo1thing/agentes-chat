@@ -115,7 +115,7 @@ export function openForms() {
   });
   // Connect an AI, past its first page: `connect-1`, the first flow of the app.
   startConnectAi({});
-  // The sign-in past its email: Walter's account, an address new here, and one that can't sign up.
+  // The sign-in's pushed steps: Walter's account, with a password and with none, and an address that can't sign up.
   const email = "walter@example.com";
   setSignInFlow(SIGN_IN_FLOWS.account, {
     start: "in",
@@ -126,11 +126,6 @@ export function openForms() {
     start: "in",
     email,
     options: { account: true, password: false, providers: ["github"], canSignUp: false },
-  });
-  setSignInFlow(SIGN_IN_FLOWS.new, {
-    start: "up",
-    email: "bento@example.com",
-    options: { account: false, password: false, providers: [], canSignUp: true },
   });
   setSignInFlow(SIGN_IN_FLOWS.closed, {
     start: "in",
