@@ -392,6 +392,7 @@ export const SELF_TESTED = [
   "textclip",
   "stripcut",
   "focusring",
+  "covered",
   "band",
   "optheight",
 ];
