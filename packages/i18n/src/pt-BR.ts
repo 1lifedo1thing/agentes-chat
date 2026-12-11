@@ -863,7 +863,6 @@ export const ptBR = {
     fullTitle: "A {{org}} está com todas as vagas ocupadas agora.",
     fullLead:
       "Seu convite continua valendo. Peça a quem convidou você para abrir uma vaga, e você entra por este mesmo link.",
-    fullFine: "Nenhuma conta foi criada. Você não precisa fazer nada até abrir uma vaga.",
     usedTitle: "Você já está na {{org}}.",
     usedLead: "Este convite já foi usado, em {{date}}. É só abrir.",
     open: "Abrir a {{org}}",
@@ -20223,20 +20222,18 @@ export const ptBR = {
     },
     consent: {
       title: {
-        verified: "<b>{{name}}</b> quer acessar sua conta",
+        named: "<b>{{name}}</b> quer acessar sua conta",
         https: "Um app em <b>{{name}}</b> quer acessar sua conta",
         loopback: "Um programa <b>{{name}}</b> quer acessar sua conta",
-        app_scheme: "<b>{{name}}</b> quer acessar sua conta",
       },
       thisComputer: "neste computador",
       second: {
         verified: "Identidade confirmada em {{host}}",
         https: "Ele se apresenta como {{name}}, sem verificação",
-        loopback: "Ele se apresenta como {{name}}",
+        loopback: "Um programa neste computador",
         app_scheme: "Volta para o app Cursor neste computador",
       },
       reservedName: "Este nome não foi confirmado. Confira o endereço acima.",
-      reservedNameLoopback: "Este nome não foi confirmado. Nada prova que este programa é mesmo {{name}}.",
       signedInAs: "Entrando como {{name}} ({{email}})",
       switchAccount: "Trocar de conta",
       workspace: "Workspace",
@@ -20251,6 +20248,7 @@ export const ptBR = {
       can: "Pode",
       canSee: "Ver os agentes, os canais e as páginas da wiki que você vê.",
       canSend: "Mandar mensagens como você, marcadas com via {{app}}.",
+      canSendNameless: "Mandar mensagens como você.",
       canRead: "Ler as respostas e o que os agentes estão fazendo.",
       canManage:
         "Fazer as mudanças que você pode fazer no agentes.chat, como você: agentes, rotinas, canais, conectores e configurações, cada uma registrada com o nome deste app.",
@@ -20258,16 +20256,15 @@ export const ptBR = {
       neverApprove: "Decidir uma aprovação que você não poderia decidir.",
       neverSettings: "Mudar o que as suas permissões não deixam.",
       neverHidden: "Ver o que você não vê.",
-      loopbackWarning:
-        "Qualquer programa neste computador pode receber este acesso. Continue só se acabou de pedir isto no Claude Code ou em outro app neste computador.",
       startedNow: "Continue só se você começou esta conexão agora.",
+      startedIn: "Continue só se você acabou de pedir isto no {{app}}.",
       returnsTo: "Volta para {{place}}",
       allow: "Permitir",
       cancel: "Cancelar",
-      footer: "Você pode desconectar em Configurações\u00a0›\u00a0Apps de IA.",
       loading: "Carregando o pedido",
       doneTitle: "Pronto",
       done: "Pode voltar ao {{app}}.",
+      doneNameless: "Pode voltar ao programa.",
       cancelledTitle: "Conexão cancelada",
       cancelled: "Nada foi compartilhado.",
       goHome: "Ir para o agentes.chat",
@@ -20275,7 +20272,9 @@ export const ptBR = {
       error: {
         app_desconhecido: "Não reconhecemos este app",
         app_desconhecidoText:
-          "O app guardou um registro que não vale mais. Apague a conexão salva nele e conecte de novo. No Claude Code, digite /mcp, escolha agentes e Clear authentication. No Cursor, saia do servidor agentes em Configurações\u00a0›\u00a0MCP.",
+          "O app guardou um registro que não vale mais. Apague a conexão salva nele e conecte de novo.",
+        app_desconhecidoHow:
+          "No Claude Code, digite /mcp, escolha agentes e Clear authentication. No Cursor, saia do servidor agentes em Configurações\u00a0›\u00a0MCP.",
         endereco_de_retorno: "Endereço de retorno não registrado",
         endereco_de_retornoText:
           "Este app pediu para voltar a um endereço que ele não registrou. Por segurança, paramos aqui.",
@@ -23338,12 +23337,11 @@ export const ptBR = {
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
     title: "Trazer seu e-mail de volta",
-    lead: "O endereço que recebeu este link volta a ser o e-mail da sua conta. Todas as sessões são encerradas, os apps de IA são desconectados e jeitos de entrar adicionados depois da troca deixam de valer. A senha também é apagada, e “Esqueci a senha” cria a próxima.",
+    lead: "O endereço que recebeu este link volta a ser o e-mail da sua conta. Isso encerra todas as sessões, desconecta os apps de IA e apaga a senha e os jeitos de entrar adicionados depois da troca.",
     button: "Não fui eu",
     done: "Seu e-mail voltou",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
-    doneLead:
-      "{{email}} voltou a ser o e-mail da sua conta. Todas as sessões foram encerradas, jeitos de entrar adicionados depois da troca não valem mais e a senha foi apagada: “Esqueci a senha” cria a próxima quando você for entrar.",
+    doneLead: "{{email}} voltou a ser o e-mail da sua conta. Para entrar, crie uma senha nova em “Esqueci a senha”.",
     gone: "Este link não vale mais",
     goneLead: "Ele já foi usado, ou os 7 dias dele passaram.",
     taken: "Outra conta usa este e-mail",
