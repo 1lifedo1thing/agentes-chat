@@ -2076,9 +2076,12 @@
           out.push({ ...base, part: "caps", px: +(caps.top - p.top).toFixed(1) });
       }
     },
-    /** A list's times (each row's `time`, `__time` or `.nt-tm` at its end) end on one right edge, within 0.5px. */
+    /**
+     * A list's times (each row's `time`, `__time` or `.nt-tm` at its end) end on one right edge, within 0.5px: a popover's
+     * list of rows (`.thread-pop__list`) too, where a row with a × beside its time and one without share the list.
+     */
     timeedge(out) {
-      const LIST = "ul,ol,.list-card,[role=list],[role=feed]";
+      const LIST = "ul,ol,.list-card,[role=list],[role=feed],.thread-pop__list";
       const isTime = (el) => el.matches("time,.nt-tm") || /(^|\s)[\w-]+__time(\s|$)/.test(el.className);
       for (const list of document.querySelectorAll(LIST)) {
         if (!seen(list)) continue;
@@ -2099,6 +2102,38 @@
         for (const [t, right] of ends)
           if (edge - right > 0.5)
             out.push({ rule: "timeedge", node: t, el: sig(t), box: sig(list), px: +(edge - right).toFixed(1) });
+      }
+    },
+    /**
+     * A control a row's own press covers: a link or a button that reaches the row's edges with a pseudo-element
+     * (`.tm-hit`, a card's stretched link: `::after` absolute over the nearest positioned box) is the topmost thing at
+     * the middle of another control in that box, so a pointer never gets to the control. The control goes above the
+     * press: `position: relative` and `z-index: 1` (`.tm-lead`, `.opens-agent`). Only what the window shows: the browser
+     * says what is on top at a point of the window alone (a list's rows further down share the first rows' rules).
+     */
+    covered(out) {
+      const PRESS = "a[href],button,[role=button]";
+      for (const press of document.querySelectorAll(PRESS)) {
+        if (style(press).position !== "static" || !seen(press)) continue;
+        const stretched = ["::before", "::after"].some((part) => {
+          const s = getComputedStyle(press, part);
+          return s.position === "absolute" && s.content !== "none" && s.content !== "normal";
+        });
+        if (!stretched) continue;
+        let box = press.parentElement;
+        while (box && box !== document.body && style(box).position === "static") box = box.parentElement;
+        if (!box || box === document.body) continue;
+        for (const control of box.querySelectorAll(`${PRESS},input,select,textarea`)) {
+          if (control === press || press.contains(control) || control.contains(press) || !seen(control)) continue;
+          // Out of reach on purpose until the row is hovered (a row's ⋯): then it shows, above the press.
+          if (style(control).pointerEvents === "none") continue;
+          const r = control.getBoundingClientRect();
+          const x = r.left + r.width / 2;
+          const y = r.top + r.height / 2;
+          if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue;
+          const hit = document.elementFromPoint(x, y);
+          if (hit && press.contains(hit)) out.push({ rule: "covered", node: control, el: sig(control), box: sig(box) });
+        }
       }
     },
     /**
