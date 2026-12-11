@@ -3017,7 +3017,6 @@
       "reportsTo": "Rapporteert aan {{name}}"
     },
     "sectors": {
-      "lead": "Elke afdeling heeft een hoofd, een vervanger, haar agenten en hun kanalen en routines.",
       "ask": "Praat met {{name}}",
       "askText": "Help me het team in afdelingen in te delen.",
       "leadLabel": "Hoofd",

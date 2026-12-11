@@ -584,7 +584,9 @@ describe("Equipe (ADR 0148)", () => {
     const table = screen().getByRole("table");
     const ada = within(table).getByRole("link", { name: /Ada/ }).closest("tr") as HTMLElement;
     expect(ada.textContent).toContain("Dev");
-    expect(ada.textContent).toContain("João");
+    // Grouped by who looks after them: João heads Ada's group, not a column repeating him on each row.
+    expect(ada.textContent).not.toContain("João");
+    expect(table.querySelector(".team-table__section")?.textContent).toContain("João");
     expect(ada.textContent).toContain("eng");
     // The fixture's request waits for Walter: that is what Ada is on now.
     expect(ada.textContent).toContain("Esperando você");
@@ -645,11 +647,23 @@ describe("Equipe (ADR 0148)", () => {
         target: { value: "" },
       }),
     );
-    // Walter looks after none of them.
-    await click(screen().getByRole("button", { name: /^Meus/ }));
+    // Walter looks after none of them: a filter that would show nobody isn't offered.
+    expect(screen().queryByRole("button", { name: /^Meus/ })).toBeNull();
+    await act(async () =>
+      fireEvent.change(screen().getByRole("searchbox", { name: "Buscar no time" }), {
+        target: { value: "nobody" },
+      }),
+    );
     expect(rows()).toEqual([]);
     expect(screen().getByText("Nenhum agente encontrado.")).toBeTruthy();
-    await click(screen().getByRole("button", { name: /^Meus/ }));
+    await act(async () =>
+      fireEvent.change(screen().getByRole("searchbox", { name: "Buscar no time" }), {
+        target: { value: "" },
+      }),
+    );
+    await click(screen().getByRole("button", { name: /^Esperando você/ }));
+    expect(rows()).toEqual(["Ada", "Atlas"]);
+    await click(screen().getByRole("button", { name: /^Esperando você/ }));
     await click(screen().getByRole("button", { name: "Agente" }));
     expect(rows()).toEqual(["Atlas", "Ada"]);
   });

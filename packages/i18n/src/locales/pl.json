@@ -3236,7 +3236,6 @@
       "reportsTo": "Podlega: {{name}}"
     },
     "sectors": {
-      "lead": "Każdy dział ma kierownika, zastępcę, swoich agentów oraz ich kanały i rutyny.",
       "ask": "Porozmawiaj z {{name}}",
       "askText": "Pomóż mi podzielić zespół na działy.",
       "leadLabel": "Kierownik",

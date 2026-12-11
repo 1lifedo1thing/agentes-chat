@@ -3129,7 +3129,6 @@
       "reportsTo": "Rend compte à {{name}}"
     },
     "sectors": {
-      "lead": "Chaque service a un responsable, un suppléant, ses agents, leurs canaux et leurs routines.",
       "ask": "Parler à {{name}}",
       "askText": "Aide-moi à organiser l'équipe en services.",
       "leadLabel": "Responsable",

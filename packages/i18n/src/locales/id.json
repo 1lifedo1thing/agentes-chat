@@ -2903,7 +2903,6 @@
       "reportsTo": "Melapor ke {{name}}"
     },
     "sectors": {
-      "lead": "Setiap departemen punya penanggung jawab, pengganti, agen, serta kanal dan rutinitas mereka.",
       "ask": "Bicara dengan {{name}}",
       "askText": "Bantu aku menata tim ke dalam departemen.",
       "leadLabel": "Penanggung jawab",

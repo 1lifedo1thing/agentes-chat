@@ -3123,7 +3123,6 @@
       "reportsTo": "Risponde a {{name}}"
     },
     "sectors": {
-      "lead": "Ogni reparto ha un responsabile, un sostituto, i suoi agenti e i loro canali e routine.",
       "ask": "Parla con {{name}}",
       "askText": "Aiutami a organizzare il team in reparti.",
       "leadLabel": "Responsabile",

@@ -7423,9 +7423,6 @@
   "team.map.reportsTo": {
     "value": "Reports to {{name}}"
   },
-  "team.sectors.lead": {
-    "value": "Each department has a lead, a substitute, its agents and their channels and routines."
-  },
   "team.sectors.ask": {
     "value": "Talk to {{name}}"
   },

@@ -3381,7 +3381,6 @@ export const en = {
       reportsTo: "Reports to {{name}}",
     },
     sectors: {
-      lead: "Each department has a lead, a substitute, its agents and their channels and routines.",
       ask: "Talk to {{name}}",
       /** Left in the right hand's composer, not sent. */
       askText: "Help me organize the team into departments.",

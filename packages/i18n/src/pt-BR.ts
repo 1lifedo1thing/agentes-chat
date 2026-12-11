@@ -3174,7 +3174,6 @@ export const ptBR = {
       reportsTo: "Responde a {{name}}",
     },
     sectors: {
-      lead: "Cada setor tem um responsável, um substituto, seus agentes e os canais e rotinas deles.",
       ask: "Falar com {{name}}",
       askText: "Me ajuda a organizar o time em setores.",
       leadLabel: "Responsável",

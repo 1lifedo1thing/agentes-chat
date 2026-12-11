@@ -71,8 +71,9 @@
 .team-now[data-busy] {
   color: var(--ink);
 }
+/* A state, not a link: the kit's waiting tone. */
 .team-now[data-waiting] {
-  color: var(--agent);
+  color: var(--attention);
 }
 .team-now__dot,
 .team-node__dot {
@@ -89,6 +90,12 @@
   padding-top: 16px;
   font-size: 13px;
   color: var(--ink);
+}
+/* A department's heading (an `.ac-iconline`): a long name wraps, its count after its last word, its mark on the first
+   line. */
+.team-table__group {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .team-table__role {
   max-width: 220px;
@@ -160,8 +167,11 @@
     min-width: 0;
     order: 1;
   }
+  /* Its desktop width (1%, a column as narrow as its button) squeezed the "…" past the card's edge here. */
   .team-table--agents .team-table__menu {
     order: 2;
+    flex: none;
+    width: auto;
   }
   /* The break between the first line and the rest. */
   .team-table--agents .team-table__row::before {
@@ -645,11 +655,12 @@
   flex-direction: column;
   gap: 16px;
 }
+/* Its buttons at the view's end, as a page's actions. */
 .team-sectors__bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
 }
 .team-sectors__acts {
@@ -698,22 +709,12 @@
   min-width: 0;
   margin: 0;
 }
-.team-sector-card__people {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
+/* What the department lacks (a lead, a substitute): one quiet line with its dot, not a band across the card. An
+   `.ac-iconline`, the dot on its first line. */
 .team-sector-card__gap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 -16px -16px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 14px 14px;
-  background: var(--warn-soft);
-  color: var(--warn);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
 }
 .team-sector-card__gap-dot {
   width: 7px;
@@ -722,8 +723,7 @@
   background: var(--warn);
 }
 .team-gap {
-  font-weight: 600;
-  color: var(--warn);
+  color: var(--muted);
 }
 .agent-group-look {
   display: flex;

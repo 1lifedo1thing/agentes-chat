@@ -3012,7 +3012,6 @@
       "reportsTo": "{{name}} adlı ajana rapor verir"
     },
     "sectors": {
-      "lead": "Her departmanın bir sorumlusu, bir yedeği, ajanları ve onların kanalları ile rutinleri vardır.",
       "ask": "{{name}} ile konuşun",
       "askText": "Ekibi departmanlara ayırmama yardım et.",
       "leadLabel": "Sorumlu",

@@ -3020,7 +3020,6 @@
       "reportsTo": "Berichtet an {{name}}"
     },
     "sectors": {
-      "lead": "Jede Abteilung hat eine Leitung, eine Vertretung, ihre Agenten und deren Kanäle und Routinen.",
       "ask": "Mit {{name}} sprechen",
       "askText": "Hilf mir, das Team in Abteilungen zu ordnen.",
       "leadLabel": "Leitung",

@@ -3123,7 +3123,6 @@
       "reportsTo": "Responde a {{name}}"
     },
     "sectors": {
-      "lead": "Cada departamento tiene un responsable, un suplente, sus agentes y los canales y rutinas de ellos.",
       "ask": "Hablar con {{name}}",
       "askText": "Ayúdame a organizar el equipo en departamentos.",
       "leadLabel": "Responsable",
