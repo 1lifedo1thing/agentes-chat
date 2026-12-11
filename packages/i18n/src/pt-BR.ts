@@ -5940,7 +5940,7 @@ export const ptBR = {
       newPassword: "Nova senha",
       newValue: "Novo valor",
       newValueHelp: "Substitui o salvo quando você salvar.",
-      sealedHelp: "Por segurança, o que foi salvo aqui não aparece mais. Para mudar, digite de novo.",
+      sealedHelp: "Por segurança, o que foi salvo aqui não aparece mais.",
       keepValue: "Manter o atual",
       saved: "Salvo",
       delete: "Excluir",
