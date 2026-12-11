@@ -51,6 +51,12 @@ export const formatBudgetUsd = (locale: string, n: number) =>
     maximumFractionDigits: 2,
   }).format(n);
 
+/** "$" or "US$": the dollar's sign as the language writes it, for an amount field's prefix beside amounts in it. */
+export const usdSign = (locale: string) =>
+  numberFormat(locale, { style: "currency", currency: "USD" })
+    .formatToParts(0)
+    .find((p) => p.type === "currency")?.value ?? "US$";
+
 /** Budget use: "37,5%", "12%", "<1%" (members never see money, only this). */
 export function formatPercent(locale: string, value: number) {
   const fmt = (v: number, digits: number) =>

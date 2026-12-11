@@ -27,6 +27,7 @@ import {
   formatShortDate,
   formatUsd,
   relativeTime,
+  usdSign,
 } from "@agenteschat/client/lib/format";
 import { can } from "@agenteschat/client/lib/permissions";
 import {
@@ -852,7 +853,7 @@ function LimitPick({
     <span className="pu-pick">
       {choice === "amount" && (
         <span className="pu-usd">
-          <span aria-hidden="true">US$</span>
+          <span aria-hidden="true">{usdSign(i18n.language)}</span>
           <Input
             aria-label={label}
             inputMode="decimal"

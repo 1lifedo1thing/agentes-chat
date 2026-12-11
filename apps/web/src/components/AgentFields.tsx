@@ -2,7 +2,7 @@ import type { Credential, Member, OrgRole } from "@agenteschat/client";
 import { useRoles } from "@agenteschat/client";
 import { ownerRoles, roleOfOwnerValue, roleOwnerValue } from "@agenteschat/client/lib/agent-owner";
 import { apiPickOptions, type BrainPickOption, brainPickText } from "@agenteschat/client/lib/brain-picker";
-import { formatBudgetUsd } from "@agenteschat/client/lib/format";
+import { formatBudgetUsd, usdSign } from "@agenteschat/client/lib/format";
 import { keyLine, keySource, type ModelChoice } from "@agenteschat/client/lib/providers";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import {
@@ -625,7 +625,7 @@ export function BudgetField({
         className={custom ? "newag__money-field newag__money-field--on" : "newag__money-field"}
       >
         <AffixInput
-          prefix="US$"
+          prefix={usdSign(locale)}
           inputMode="decimal"
           value={custom ? value : ""}
           onChange={(e) => onChange(e.target.value)}
