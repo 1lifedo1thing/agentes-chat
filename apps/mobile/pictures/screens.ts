@@ -1042,6 +1042,23 @@ export const SHOTS: Shot[] = [
     sheet: true,
   },
   {
+    area: "Agents",
+    screen: "Agent profile",
+    state: "What she can use",
+    world: "drive-access",
+    route: "(app)/(main,sheet)/agent-view/[id].tsx",
+    path: `/agent-view/${ADA_ID}?v=access`,
+  },
+  {
+    area: "Work",
+    screen: "Approval",
+    state: "Drive trash",
+    world: "drive-trash",
+    route: "(app)/approval/[id].tsx",
+    path: "/approval/ap-trash",
+    sheet: true,
+  },
+  {
     area: "Chat",
     screen: "Chats",
     state: "First day",
