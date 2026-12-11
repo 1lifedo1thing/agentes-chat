@@ -213,7 +213,7 @@ a.dv-row__detail {
   .dv-row:not(.dv-row--phone, .dv-row--ask) > .dv-row__main {
     align-self: center;
   }
-  .dv-row:not(.dv-row--phone, .dv-row--ask) .dv-row__name.ac-captop {
+  .dv-row:not(.dv-row--phone, .dv-row--ask) .dv-row__name {
     margin-block-start: 0;
   }
   .dv-row__status {
@@ -1063,7 +1063,7 @@ a.dv-chiplink:hover {
     grid-column: 2 / -1;
     align-self: center;
   }
-  .dv-row--ask .dv-row__name.ac-captop {
+  .dv-row.dv-row--ask .dv-row__name {
     margin-block-start: 0;
   }
   /* What a computer asking to join says about itself stays: it's what Let it join is decided on. */

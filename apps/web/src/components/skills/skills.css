@@ -793,7 +793,7 @@ html:not([data-pointer]) .sk-line__open:focus-visible {
 
 /* A phone: a smaller tile beside the title alone, which centres on it; when to use it goes under both, at the page's
    width (a tile never owns a column of three lines). */
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .sk-one__head > .sk-mark--xl {
     width: 40px;
     height: 40px;
@@ -802,7 +802,7 @@ html:not([data-pointer]) .sk-line__open:focus-visible {
   .sk-one__titles {
     display: contents;
   }
-  .sk-one__titles > h1.ac-captop {
+  .sk-one__head .sk-one__titles > h1 {
     align-self: center;
     margin-block-start: 0;
   }
