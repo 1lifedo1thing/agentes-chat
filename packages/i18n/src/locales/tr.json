@@ -10789,7 +10789,6 @@
       "homeHint": "Misyonun bir ileti dizisi olur: {{name}} orada konuşur, karar ister ve çalışmasını gösterir.",
       "homeHint_female": "Misyonun bir ileti dizisi olur: {{name}} orada konuşur, karar ister ve çalışmasını gösterir.",
       "offline": "{{name}} çevrimdışı. Geri gelince plan başlar.",
-      "commandHint": "Herhangi bir sohbetin mesaj kutusuna yazarak da başlatabilirsiniz:",
       "approvals": "Varsayılan olarak birleştirme, dağıtım ve geri alma onay ister",
       "start": "Misyonu başlat",
       "created": "Misyon oluşturuldu: {{name}} planı hazırlıyor.",
@@ -10946,7 +10945,6 @@
       "handText": "Bilgisayar el değiştirmez. Sizinkini ödünç verirseniz {{executor}} onun üzerinde çalışmaya devam eder. Vermezseniz {{name}} kendi bilgisayarlarından birini seçer.",
       "lend": "{{computer}} kullanılmaya devam etsin",
       "lendText": "Bundan sonra her şeye {{name}} karar verir. İş ajanın bilgisayarında devam eder.",
-      "handNote": "Misyonda kalırsınız ve karar vermeye devam edebilirsiniz.",
       "handConfirm": "{{name}} kişisine devret",
       "handed": "Misyon artık {{name}} kişisinde.",
       "handedNeedsComputer": "Misyon artık {{name}} kişisinde ve bir bilgisayar seçene kadar duraklatıldı."

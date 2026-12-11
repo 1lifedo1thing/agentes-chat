@@ -26356,9 +26356,6 @@
   "missions.new.offline": {
     "value": "{{name}} is offline. The plan starts when it's back."
   },
-  "missions.new.commandHint": {
-    "value": "You can also start one by typing in any conversation's composer:"
-  },
   "missions.new.approvals": {
     "value": "By default, merge, deploy and rollback ask for approval"
   },
@@ -26740,9 +26737,6 @@
   },
   "missions.share.lendText": {
     "value": "{{name}} decides everything from now on. The work continues on the agent's computer."
-  },
-  "missions.share.handNote": {
-    "value": "You stay in the mission and can still decide."
   },
   "missions.share.handConfirm": {
     "value": "Hand to {{name}}"

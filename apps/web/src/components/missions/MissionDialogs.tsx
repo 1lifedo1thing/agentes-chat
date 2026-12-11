@@ -63,9 +63,6 @@ import "./missions.css";
  * comment, handing it over; the computer never moves by itself).
  */
 
-/** The composer command (English, like the server's). */
-const MISSION_COMMAND = "/mission";
-
 // ── Nova missão ───────────────────────────────────────────────────────────────
 
 export function NewMissionDialog({
@@ -360,12 +357,6 @@ export function NewMissionDialog({
               <span>{t("missions.new.offline", { name: machine.name })}</span>
             </div>
           )}
-          <div className="mi-notes ac-iconline">
-            <Icon name="bolt" size={14} />
-            <span>
-              {t("missions.new.commandHint")} <code className="mi-mono">{MISSION_COMMAND}</code>
-            </span>
-          </div>
           {error && (
             <p className="ac-field__error" role="alert">
               {error}
@@ -665,7 +656,17 @@ export function ShareMissionDialog({
               </>
             )}
             {mission.canAct && <JoinRequests mission={mission} enabled={open} />}
-            <GroupHeading level={3} title={t("missions.share.who")} />
+            <GroupHeading
+              level={3}
+              title={
+                <span className="ac-hintline">
+                  {t("missions.share.who")}
+                  <InfoHint name={t("common.about", { label: t("missions.share.who") })}>
+                    {t("missions.share.seeing")}
+                  </InfoHint>
+                </span>
+              }
+            />
             <ul className="mi-people">
               {list?.owner && (
                 <li className="mi-person">
@@ -724,10 +725,6 @@ export function ShareMissionDialog({
               ))}
             </ul>
             {list && list.participants.length === 0 && <p className="mi-hint">{t("missions.share.onlyOwner")}</p>}
-            <div className="mi-notes ac-iconline">
-              <Icon name="lock" size={14} />
-              <span>{t("missions.share.seeing")}</span>
-            </div>
           </DialogBody>
         </Locked>
         <DialogFooter>
@@ -763,10 +760,6 @@ export function ShareMissionDialog({
                 <Switch id={lendId} checked={lend} onCheckedChange={setLend} />
               </div>
             )}
-            <div className="mi-notes ac-iconline">
-              <Icon name="info" size={14} />
-              <span>{t("missions.share.handNote")}</span>
-            </div>
           </DialogBody>
         </Locked>
         <DialogFooter>

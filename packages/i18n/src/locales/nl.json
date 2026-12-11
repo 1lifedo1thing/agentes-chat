@@ -10894,7 +10894,6 @@
       "homeHint": "De missie krijgt een thread: daar praat {{name}}, vraagt om besluiten en laat zijn werk zien.",
       "homeHint_female": "De missie krijgt een thread: daar praat {{name}}, vraagt om besluiten en laat haar werk zien.",
       "offline": "{{name}} is offline. Het plan start zodra hij terug is.",
-      "commandHint": "Je kunt er ook een starten door te typen in het invoerveld van elk gesprek:",
       "approvals": "Standaard vragen merge, deploy en rollback om goedkeuring",
       "start": "Missie starten",
       "created": "Missie gemaakt: {{name}} stelt het plan op.",
@@ -11056,7 +11055,6 @@
       "handText_female": "De computer wisselt niet van eigenaar. Leen je de jouwe uit, dan blijft {{executor}} erop werken. Zo niet, dan kiest {{name}} een eigen computer.",
       "lend": "{{computer}} blijven gebruiken",
       "lendText": "{{name}} beslist voortaan alles. Het werk gaat verder op de computer van de agent.",
-      "handNote": "Je blijft in de missie en kunt nog steeds beslissen.",
       "handConfirm": "Overdragen aan {{name}}",
       "handed": "De missie is nu van {{name}}.",
       "handedNeedsComputer": "De missie is nu van {{name}} en gepauzeerd tot die persoon een computer kiest."

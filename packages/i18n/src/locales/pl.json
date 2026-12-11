@@ -11619,7 +11619,6 @@
       "homeHint": "Misja dostaje wątek: tam {{name}} rozmawia, prosi o decyzje i pokazuje swoją pracę.",
       "homeHint_female": "Misja dostaje wątek: tam {{name}} rozmawia, prosi o decyzje i pokazuje swoją pracę.",
       "offline": "{{name}} jest offline. Plan ruszy, gdy wróci.",
-      "commandHint": "Możesz też rozpocząć misję, pisząc w polu wiadomości dowolnej rozmowy:",
       "approvals": "Domyślnie merge, wdrożenie i rollback wymagają zatwierdzenia",
       "start": "Rozpocznij misję",
       "created": "Utworzono misję: {{name}} przygotowuje plan.",
@@ -11782,7 +11781,6 @@
       "handText": "Komputer nie zmienia właściciela. Jeśli użyczysz swojego, {{executor}} dalej będzie na nim pracować. Jeśli nie, {{name}} wybierze własny komputer.",
       "lend": "Dalej używaj {{computer}}",
       "lendText": "Od teraz o wszystkim decyduje {{name}}. Praca toczy się dalej na komputerze agenta.",
-      "handNote": "Zostajesz w misji i nadal możesz decydować.",
       "handConfirm": "Przekaż do {{name}}",
       "handed": "Misja należy teraz do {{name}}.",
       "handedNeedsComputer": "Misja należy teraz do {{name}} i jest wstrzymana, dopóki nie zostanie wybrany komputer."

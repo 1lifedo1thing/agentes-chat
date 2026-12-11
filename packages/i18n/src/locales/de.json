@@ -10853,7 +10853,6 @@
       "homeHint": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt seine Arbeit.",
       "homeHint_female": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt ihre Arbeit.",
       "offline": "{{name}} ist offline. Der Plan startet, sobald er wieder da ist.",
-      "commandHint": "Du kannst auch eine starten, indem du in einer beliebigen Unterhaltung im Eingabefeld tippst:",
       "approvals": "Standardmäßig fragen Merge, Deploy und Rollback nach Freigabe",
       "start": "Mission starten",
       "created": "Mission erstellt: {{name}} stellt den Plan zusammen.",
@@ -11015,7 +11014,6 @@
       "handText_female": "Der Computer wechselt nicht den Besitzer. Wenn du deinen leihst, arbeitet {{executor}} weiter darauf. Wenn nicht, wählt {{name}} einen eigenen Computer.",
       "lend": "{{computer}} weiter nutzen",
       "lendText": "{{name}} entscheidet ab jetzt alles. Die Arbeit geht auf dem Computer des Agenten weiter.",
-      "handNote": "Du bleibst in der Mission und kannst weiter entscheiden.",
       "handConfirm": "An {{name}} übergeben",
       "handed": "Die Mission gehört jetzt {{name}}.",
       "handedNeedsComputer": "Die Mission gehört jetzt {{name}} und ist pausiert, bis ein Computer gewählt ist."

@@ -11188,7 +11188,6 @@
       "homeHint": "La misión tiene un hilo: ahí {{name}} habla, pide decisiones y muestra su trabajo.",
       "homeHint_female": "La misión tiene un hilo: ahí {{name}} habla, pide decisiones y muestra su trabajo.",
       "offline": "{{name}} está sin conexión. El plan empieza cuando vuelva.",
-      "commandHint": "También puedes empezar una escribiendo en el campo de mensaje de cualquier conversación:",
       "approvals": "Por defecto, merge, deploy y rollback piden aprobación",
       "start": "Empezar misión",
       "created": "Misión creada: {{name}} está armando el plan.",
@@ -11348,7 +11347,6 @@
       "handText": "La computadora no cambia de manos. Si prestas la tuya, {{executor}} sigue trabajando en ella. Si no, {{name}} elige una computadora propia.",
       "lend": "Seguir usando {{computer}}",
       "lendText": "{{name}} decide todo de ahora en adelante. El trabajo sigue en la computadora del agente.",
-      "handNote": "Sigues en la misión y todavía puedes decidir.",
       "handConfirm": "Pasarla a {{name}}",
       "handed": "Ahora la misión es de {{name}}.",
       "handedNeedsComputer": "Ahora la misión es de {{name}} y está en pausa hasta que elija una computadora."

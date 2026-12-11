@@ -11261,7 +11261,6 @@
       "homeHint": "La missione ha un thread: è lì che {{name}} parla, chiede decisioni e mostra il suo lavoro.",
       "homeHint_female": "La missione ha un thread: è lì che {{name}} parla, chiede decisioni e mostra il suo lavoro.",
       "offline": "{{name}} è offline. Il piano parte quando torna.",
-      "commandHint": "Puoi anche avviarne una scrivendo nel campo di testo di qualsiasi conversazione:",
       "approvals": "Di norma merge, deploy e rollback chiedono l'approvazione",
       "start": "Avvia missione",
       "created": "Missione creata: {{name}} sta preparando il piano.",
@@ -11426,7 +11425,6 @@
       "handText_female": "Il computer non cambia proprietario. Se presti il tuo, {{executor}} continua a lavorarci. Altrimenti {{name}} sceglie un suo computer.",
       "lend": "Continua a usare {{computer}}",
       "lendText": "Da ora in poi decide tutto {{name}}. Il lavoro continua sul computer dell'agente.",
-      "handNote": "Resti nella missione e puoi ancora decidere.",
       "handConfirm": "Passa a {{name}}",
       "handed": "Ora la missione è di {{name}}.",
       "handedNeedsComputer": "Ora la missione è di {{name}} ed è in pausa finché non sceglie un computer."

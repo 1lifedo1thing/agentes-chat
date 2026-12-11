@@ -11239,7 +11239,6 @@
       "homeHint": "La mission a son fil : c'est là que {{name}} parle, demande des décisions et montre son travail.",
       "homeHint_female": "La mission a son fil : c'est là que {{name}} parle, demande des décisions et montre son travail.",
       "offline": "{{name}} est hors ligne. Le plan démarre à son retour.",
-      "commandHint": "Vous pouvez aussi en lancer une en tapant dans la zone de saisie de n'importe quelle conversation :",
       "approvals": "Par défaut, le merge, le déploiement et le rollback demandent une approbation",
       "start": "Démarrer la mission",
       "created": "Mission créée : {{name}} prépare le plan.",
@@ -11399,7 +11398,6 @@
       "handText": "L'ordinateur ne change pas de mains. Si vous prêtez le vôtre, {{executor}} continue d'y travailler. Sinon, {{name}} choisit l'un de ses ordinateurs.",
       "lend": "Continuer avec {{computer}}",
       "lendText": "{{name}} décide de tout désormais. Le travail continue sur l'ordinateur de l'agent.",
-      "handNote": "Vous restez dans la mission et pouvez toujours décider.",
       "handConfirm": "Transmettre à {{name}}",
       "handed": "La mission appartient désormais à {{name}}.",
       "handedNeedsComputer": "La mission appartient désormais à {{name}} et reste en pause jusqu'au choix d'un ordinateur."
