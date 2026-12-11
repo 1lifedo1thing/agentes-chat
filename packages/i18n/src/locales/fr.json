@@ -7445,8 +7445,7 @@
     "instructions": {
       "showDiff": "Voir ce qui a changé",
       "hideDiff": "Masquer ce qui a changé",
-      "diff": "Ce qui a changé dans les instructions",
-      "add": "Ajouter"
+      "diff": "Ce qui a changé dans les instructions"
     },
     "access": {
       "search": "Rechercher un connecteur ou un domaine",
@@ -8408,17 +8407,14 @@
     "tips": {
       "do": {
         "title": "Quoi faire",
-        "desc": "Tâches du quotidien",
         "text": "Au quotidien : "
       },
       "avoid": {
         "title": "Quoi éviter",
-        "desc": "Des limites claires",
         "text": "À éviter : "
       },
       "help": {
         "title": "À qui demander de l'aide",
-        "desc": "En cas de blocage",
         "text": "En cas de blocage, demandez à {{name}} dans le canal."
       }
     },

@@ -7452,8 +7452,7 @@
     "instructions": {
       "showDiff": "Vedi cosa è cambiato",
       "hideDiff": "Nascondi cosa è cambiato",
-      "diff": "Cosa è cambiato nelle istruzioni",
-      "add": "Aggiungi"
+      "diff": "Cosa è cambiato nelle istruzioni"
     },
     "access": {
       "search": "Cerca un connettore o un'area",
@@ -8417,17 +8416,14 @@
     "tips": {
       "do": {
         "title": "Cosa fare",
-        "desc": "Attività di ogni giorno",
         "text": "Ogni giorno: "
       },
       "avoid": {
         "title": "Cosa evitare",
-        "desc": "Limiti chiari",
         "text": "Evita: "
       },
       "help": {
         "title": "A chi chiedere aiuto",
-        "desc": "Quando è bloccato",
         "text": "Quando sei bloccato, chiedi a {{name}} nel canale."
       }
     },

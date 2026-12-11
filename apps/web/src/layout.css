@@ -9365,8 +9365,7 @@ html:not([data-pointer]) .onb__step:focus-visible {
   gap: var(--space-3);
 }
 /* Pressable cards: the role presets, the look options. */
-.newag__role,
-.newag__tip {
+.newag__role {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -9384,8 +9383,7 @@ html:not([data-pointer]) .onb__step:focus-visible {
     transform 0.2s var(--spring),
     box-shadow 0.2s;
 }
-.newag__role:hover,
-.newag__tip:hover {
+.newag__role:hover {
   box-shadow: var(--e2), var(--top);
 }
 .newag__role[aria-pressed="true"] {
@@ -9394,7 +9392,6 @@ html:not([data-pointer]) .onb__step:focus-visible {
   transform: var(--chosen-lift);
 }
 html:not([data-pointer]) .newag__role:focus-visible,
-html:not([data-pointer]) .newag__tip:focus-visible,
 html:not([data-pointer]) .newag__opt:focus-visible,
 html:not([data-pointer]) .newag__swatch:focus-visible,
 html:not([data-pointer]) .newag__tog:focus-visible,
@@ -9635,27 +9632,13 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   font-size: 12.5px;
   color: var(--faint);
 }
+/* What to add to the instructions: quiet buttons under the text (an `.ac-acts`), their words on the text's edge,
+   wrapping onto a second line when narrow. */
 .newag__tips {
-  display: grid;
-  /* Three across when there's room; one per row in a narrow card (titles stay on one line). */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
   margin-top: var(--space-3);
-}
-.newag__tip {
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: 16px;
-}
-.newag__tip b {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-}
-.newag__tip span {
-  color: var(--muted);
-  font-size: 12.5px;
+  margin-inline-start: calc(-1 * var(--ghost-plate));
 }
 /* Tools */
 .newag__list-head {
@@ -9888,24 +9871,6 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   .newag__grid2 {
     grid-template-columns: minmax(0, 1fr);
   }
-  .newag__tips {
-    display: flex;
-    margin: var(--space-3) -16px 0;
-    padding: 2px 16px 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-  .newag__tips::-webkit-scrollbar {
-    display: none;
-  }
-  .newag__tip {
-    flex: none;
-    padding: 10px 14px;
-  }
-  .newag__tip span {
-    display: none;
-  }
   .newag__foot {
     bottom: 10px;
     margin-bottom: 10px;
@@ -9931,7 +9896,6 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .newag__content > *,
   .newag__role,
-  .newag__tip,
   .newag__opt,
   .newag__swatch,
   .newag__tog,

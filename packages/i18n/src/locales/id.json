@@ -6907,8 +6907,7 @@
     "instructions": {
       "showDiff": "Lihat yang berubah",
       "hideDiff": "Sembunyikan yang berubah",
-      "diff": "Yang berubah di instruksi",
-      "add": "Tambah"
+      "diff": "Yang berubah di instruksi"
     },
     "access": {
       "search": "Cari konektor atau area",
@@ -7831,17 +7830,14 @@
     "tips": {
       "do": {
         "title": "Apa yang dikerjakan",
-        "desc": "Tugas sehari-hari",
         "text": "Sehari-hari: "
       },
       "avoid": {
         "title": "Apa yang dihindari",
-        "desc": "Batasan yang jelas",
         "text": "Hindari: "
       },
       "help": {
         "title": "Kepada siapa minta bantuan",
-        "desc": "Saat buntu",
         "text": "Saat buntu, tanyakan {{name}} di kanal."
       }
     },

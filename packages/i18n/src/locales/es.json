@@ -7406,8 +7406,7 @@
     "instructions": {
       "showDiff": "Ver qué cambió",
       "hideDiff": "Ocultar qué cambió",
-      "diff": "Qué cambió en las instrucciones",
-      "add": "Agregar"
+      "diff": "Qué cambió en las instrucciones"
     },
     "access": {
       "search": "Busca un conector o área",
@@ -8354,17 +8353,14 @@
     "tips": {
       "do": {
         "title": "Qué hacer",
-        "desc": "Tareas del día a día",
         "text": "Día a día:"
       },
       "avoid": {
         "title": "Qué evitar",
-        "desc": "Límites claros",
         "text": "Evitar:"
       },
       "help": {
         "title": "A quién pedir ayuda",
-        "desc": "Cuando se traba",
         "text": "Cuando te trabes, pregúntale a {{name}} en el canal."
       }
     },

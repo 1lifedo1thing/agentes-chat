@@ -13,6 +13,7 @@ import {
   type AgentAppearance,
   Avatar,
   agentGradient,
+  Button,
   Carousel,
   ChosenValue,
   ColorPicker,
@@ -642,20 +643,18 @@ export function BudgetField({
 export function InstructionTips({ helper, onAdd }: { helper: string; onAdd: (text: string) => void }) {
   const { t } = useTranslation();
   return (
-    <div className="newag__tips">
+    // Quiet buttons under the text, as the new agent's card has them: what each adds is in its name.
+    <div className="newag__tips ac-acts">
       {(["do", "avoid", "help"] as const).map((tip) => (
-        <button
+        <Button
           key={tip}
-          type="button"
-          className="newag__tip"
+          size="sm"
+          variant="ghost"
+          icon="plus"
           onClick={() => onAdd(t(`newAgent.tips.${tip}.text`, { name: helper }))}
         >
-          <b>
-            <Icon name="plus" size={14} />
-            {t(`newAgent.tips.${tip}.title`)}
-          </b>
-          <span>{t(`newAgent.tips.${tip}.desc`)}</span>
-        </button>
+          {t(`newAgent.tips.${tip}.title`)}
+        </Button>
       ))}
     </div>
   );

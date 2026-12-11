@@ -17710,9 +17710,6 @@
   "agentPage.instructions.diff": {
     "value": "What changed in the instructions"
   },
-  "agentPage.instructions.add": {
-    "value": "Add"
-  },
   "agentPage.access.search": {
     "value": "Search a connector or area"
   },
@@ -19891,26 +19888,17 @@
   "newAgent.tips.do.title": {
     "value": "What to do"
   },
-  "newAgent.tips.do.desc": {
-    "value": "Day-to-day tasks"
-  },
   "newAgent.tips.do.text": {
     "value": "Day to day: "
   },
   "newAgent.tips.avoid.title": {
     "value": "What to avoid"
   },
-  "newAgent.tips.avoid.desc": {
-    "value": "Clear limits"
-  },
   "newAgent.tips.avoid.text": {
     "value": "Avoid: "
   },
   "newAgent.tips.help.title": {
     "value": "Who to ask for help"
-  },
-  "newAgent.tips.help.desc": {
-    "value": "When stuck"
   },
   "newAgent.tips.help.text": {
     "value": "When stuck, ask {{name}} in the channel."

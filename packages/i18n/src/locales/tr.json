@@ -7145,8 +7145,7 @@
     "instructions": {
       "showDiff": "Neyin değiştiğini gör",
       "hideDiff": "Neyin değiştiğini gizle",
-      "diff": "Talimatlarda neler değişti",
-      "add": "Ekle"
+      "diff": "Talimatlarda neler değişti"
     },
     "access": {
       "search": "Bağlayıcı veya alan ara",
@@ -8071,17 +8070,14 @@
     "tips": {
       "do": {
         "title": "Ne yapmalı",
-        "desc": "Günlük işler",
         "text": "Günlük işler: "
       },
       "avoid": {
         "title": "Nelerden kaçınmalı",
-        "desc": "Net sınırlar",
         "text": "Kaçın: "
       },
       "help": {
         "title": "Kimden yardım istemeli",
-        "desc": "Takıldığında",
         "text": "Takıldığında kanalda {{name}} kişisine sor."
       }
     },

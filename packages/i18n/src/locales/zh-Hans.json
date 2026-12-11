@@ -6916,8 +6916,7 @@
     "instructions": {
       "showDiff": "查看改动",
       "hideDiff": "隐藏改动",
-      "diff": "指令的改动",
-      "add": "添加"
+      "diff": "指令的改动"
     },
     "access": {
       "search": "搜索连接器或领域",
@@ -7838,17 +7837,14 @@
     "tips": {
       "do": {
         "title": "该做什么",
-        "desc": "日常任务",
         "text": "日常："
       },
       "avoid": {
         "title": "要避免什么",
-        "desc": "明确的界限",
         "text": "避免："
       },
       "help": {
         "title": "找谁帮忙",
-        "desc": "遇到困难时",
         "text": "遇到困难时，在频道里问 {{name}}。"
       }
     },

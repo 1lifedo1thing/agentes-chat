@@ -7207,8 +7207,7 @@
     "instructions": {
       "showDiff": "Bekijk wat er veranderde",
       "hideDiff": "Verberg wat er veranderde",
-      "diff": "Wat er veranderde in de instructies",
-      "add": "Toevoegen"
+      "diff": "Wat er veranderde in de instructies"
     },
     "access": {
       "search": "Zoek een connector of onderdeel",
@@ -8156,17 +8155,14 @@
     "tips": {
       "do": {
         "title": "Wat te doen",
-        "desc": "Dagelijkse taken",
         "text": "Dagelijks: "
       },
       "avoid": {
         "title": "Wat te vermijden",
-        "desc": "Duidelijke grenzen",
         "text": "Vermijd: "
       },
       "help": {
         "title": "Wie om hulp te vragen",
-        "desc": "Bij vastlopen",
         "text": "Loop je vast, vraag het dan aan {{name}} in het kanaal."
       }
     },

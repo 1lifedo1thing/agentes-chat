@@ -8022,7 +8022,6 @@ export const en = {
       showDiff: "See what changed",
       hideDiff: "Hide what changed",
       diff: "What changed in the instructions",
-      add: "Add",
     },
     access: {
       search: "Search a connector or area",
@@ -9009,9 +9008,9 @@ export const en = {
     characters_one: "{{count}} character",
     characters_other: "{{count}} characters",
     tips: {
-      do: { title: "What to do", desc: "Day-to-day tasks", text: "Day to day: " },
-      avoid: { title: "What to avoid", desc: "Clear limits", text: "Avoid: " },
-      help: { title: "Who to ask for help", desc: "When stuck", text: "When stuck, ask {{name}} in the channel." },
+      do: { title: "What to do", text: "Day to day: " },
+      avoid: { title: "What to avoid", text: "Avoid: " },
+      help: { title: "Who to ask for help", text: "When stuck, ask {{name}} in the channel." },
     },
     noInstructions: "Without instructions, {{name}} follows only the workspace context.",
     connectedCount_one: "{{count}} connected by the workspace",

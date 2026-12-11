@@ -7722,8 +7722,7 @@
     "instructions": {
       "showDiff": "Zobacz, co się zmieniło",
       "hideDiff": "Ukryj, co się zmieniło",
-      "diff": "Co się zmieniło w instrukcjach",
-      "add": "Dodaj"
+      "diff": "Co się zmieniło w instrukcjach"
     },
     "access": {
       "search": "Szukaj konektora lub obszaru",
@@ -8695,17 +8694,14 @@
     "tips": {
       "do": {
         "title": "Co robić",
-        "desc": "Codzienne zadania",
         "text": "Na co dzień: "
       },
       "avoid": {
         "title": "Czego unikać",
-        "desc": "Jasne granice",
         "text": "Unikaj: "
       },
       "help": {
         "title": "Kogo prosić o pomoc",
-        "desc": "Gdy utknie",
         "text": "Gdy utkniesz, zapytaj {{name}} na kanale."
       }
     },

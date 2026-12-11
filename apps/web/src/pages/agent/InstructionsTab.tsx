@@ -28,7 +28,7 @@ export function InstructionsTab() {
   return (
     <>
       <ReadOnlyNote field="instructions" />
-      <div className="agp-cols">
+      <div className="agp-cols agp-cols--one">
         <div className="agp-col">
           <Card as="section" className="agp-card" data-changed={changed || undefined} aria-labelledby="in-title">
             <CardHead
@@ -75,6 +75,18 @@ export function InstructionsTab() {
                     lines={diffLines(saved.instructions.split("\n"), draft.instructions.split("\n"))}
                   />
                 )}
+                <InstructionTips
+                  helper={helper}
+                  onAdd={(line) => {
+                    const v = draft.instructions;
+                    set("instructions", (v.trim() ? `${v.replace(/\s+$/, "")}\n` : "") + line);
+                    setTimeout(() => {
+                      const ta = area.current;
+                      ta?.focus();
+                      ta?.setSelectionRange?.(ta.value.length, ta.value.length);
+                    });
+                  }}
+                />
               </>
             ) : agent.instructions.trim() ? (
               <Markdown source={agent.instructions} variant="message" className="agp-prose" />
@@ -82,25 +94,6 @@ export function InstructionsTab() {
               <p className="muted">{t("agent.noInstructions", g)}</p>
             )}
           </Card>
-        </div>
-        <div className="agp-col">
-          {editable && (
-            <Card as="section" className="agp-card" aria-labelledby="in-add">
-              <CardHead id="in-add" icon="plus" title={t("agentPage.instructions.add")} />
-              <InstructionTips
-                helper={helper}
-                onAdd={(line) => {
-                  const v = draft.instructions;
-                  set("instructions", (v.trim() ? `${v.replace(/\s+$/, "")}\n` : "") + line);
-                  setTimeout(() => {
-                    const ta = area.current;
-                    ta?.focus();
-                    ta?.setSelectionRange?.(ta.value.length, ta.value.length);
-                  });
-                }}
-              />
-            </Card>
-          )}
         </div>
       </div>
     </>

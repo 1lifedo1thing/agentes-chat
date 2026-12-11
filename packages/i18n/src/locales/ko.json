@@ -6883,8 +6883,7 @@
     "instructions": {
       "showDiff": "변경 내용 보기",
       "hideDiff": "변경 내용 숨기기",
-      "diff": "지침 변경 내용",
-      "add": "추가"
+      "diff": "지침 변경 내용"
     },
     "access": {
       "search": "커넥터나 영역 검색",
@@ -7799,17 +7798,14 @@
     "tips": {
       "do": {
         "title": "할 일",
-        "desc": "일상 업무",
         "text": "일상 업무: "
       },
       "avoid": {
         "title": "피할 일",
-        "desc": "명확한 한계",
         "text": "피할 일: "
       },
       "help": {
         "title": "도움을 요청할 사람",
-        "desc": "막혔을 때",
         "text": "막히면 채널에서 {{name}} 님에게 물어봐요."
       }
     },
