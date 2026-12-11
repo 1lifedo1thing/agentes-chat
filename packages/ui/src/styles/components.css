@@ -13524,6 +13524,17 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
 .ac-setrow--nested {
   padding-inline-start: var(--space-6);
 }
+/* On a phone what ends a row of several lines sits on its first line's top. A title alone, a switch or a chevron stays
+   centred on the words: a one-line title stood 10px over its button's middle. */
+@media (max-width: 760px) {
+  .ac-setrow {
+    align-items: flex-start;
+  }
+  .ac-setrow:is(.ac-setrow--toggle, .ac-setrow--open),
+  .ac-setrow:not(:has(> .ac-setrow__text > :is(.ac-setrow__sub, .ac-setrow__status))) {
+    align-items: center;
+  }
+}
 /*
  * `SettingRows`: rows in a card, grouped by space (no hairlines), each the card's width so its hover reaches the card's
  * edges. One compact control's height and the row's room above and below it (48); a status line makes it two lines,
