@@ -881,7 +881,6 @@ export const en = {
     fullTitle: "{{org}} has no seat left right now.",
     fullLead:
       "Your invitation still works. Ask whoever invited you to open a seat, and you join through this same link.",
-    fullFine: "No account was made. There's nothing to do until a seat opens.",
     usedTitle: "You're already in {{org}}.",
     usedLead: "This invitation was used on {{date}}. Just open it.",
     open: "Open {{org}}",
@@ -6011,6 +6010,22 @@ export const en = {
     changed: "This request changed while you answered. Nothing was sent. Send it again.",
     empty: "Type the value.",
     tooLarge: "Too large (16 KB at most).",
+    /** A card that asks for several logins and keys, one a step, each kept in the person's Vault as it's saved. */
+    items: {
+      step: "{{n}} of {{total}}",
+      save: "Save",
+      next: "Next",
+      skip: "Skip",
+      back: "Back",
+      stop: "Stop here",
+      /** A link the agent gave, with the site it opens. */
+      help: "How to get it on {{host}}",
+      keyPlaceholder: "Paste the key",
+      where: "Kept in your Vault, only for {{agent}}.",
+      saved: "Saved in your Vault.",
+      skipped: "Skipped.",
+      kept: "{{saved}} of {{total}} saved in your Vault for {{agent}}",
+    },
   },
   agentSecrets: {
     title: "Secrets",
@@ -17616,6 +17631,61 @@ export const en = {
       none: "The server sends no instructions.",
     },
   },
+  /** A connector's dialog (web) and screen (phone) after connecting asked nothing: who uses it, what they can do. */
+  connectorUse: {
+    tools: "What they can do",
+    everyone: "All agents",
+    /** A tool's use, in three words. */
+    use: { auto: "Uses it alone", ask: "Asks for approval", off: "Off" },
+    useOf: "Use of {{name}}",
+    /** The tools page's groups, by the level the tools work at. */
+    group: {
+      approval: "Ask for your approval",
+      write: "Change things without asking",
+      read: "Only look things up",
+      off: "Off",
+    },
+    /** Under an agent on "Who uses it", when it has the connection at less than all of it. */
+    partly: { read: "Only looks things up", custom: "Some tools" },
+    /** "Who uses it": every agent, or the ones picked in a list ("All agents" is `everyone`). */
+    who: {
+      allText_one: "The {{count}} agent can use it.",
+      allText_other: "All {{count}} agents can use it.",
+      some: "Specific agents",
+      someText: "Only the ones you pick.",
+      none: "No agent uses it yet.",
+      pick: "Pick agents",
+      picked_one: "{{count}} agent picked",
+      picked_other: "{{count}} agents picked",
+      done: "Done",
+      /** The menu at the end of an agent's row: the level it has (`access.level.*`). */
+      levelOf: "{{name}}'s access",
+    },
+    adjust: "Adjust",
+    opening: "Opening {{name}}'s page…",
+    /** The connected toast's detail, when the app's routine started with it. */
+    routineStarted: "{{agent}} already started the {{name}} routine.",
+    /** The routine row's line: who runs it, and when. */
+    routineWhen: "{{agent}} · {{when}}",
+    loses_one: "{{names}} loses access right away. Connect again and it's back.",
+    loses_other: "{{names}} lose access right away. Connect again and they're all back.",
+    /** More agents than the sentence names: `count` is how many more (always 2 or more). */
+    losesMore: "{{names}} and {{count}} more lose access right away. Connect again and they're all back.",
+    advanced: "Advanced settings",
+    advancedHide: "Hide advanced settings",
+    howIn: "How to sign in",
+    how: { auto: "Automatic", key: "API key", own: "Own OAuth app" },
+    byAddress: {
+      title: "Connect by address",
+      text: "If the server asks you to sign in, you do it on its page.",
+    },
+    asksKey: "{{host}} asks for an API key.",
+    /** Under the name field of a server by address. */
+    nameFromServer: "Comes from the server when left empty.",
+    /** "For whom", beside the team's. */
+    forMe: "Only me",
+    addAccountOf: "Add another {{name}} account",
+  },
   connectFlow: {
     steps: "Steps",
     step: { "0": "Connect", "1": "What it does", "2": "Who can use it" },
@@ -20593,20 +20663,18 @@ export const en = {
     },
     consent: {
       title: {
-        verified: "<b>{{name}}</b> wants to access your account",
+        named: "<b>{{name}}</b> wants to access your account",
         https: "An app at <b>{{name}}</b> wants to access your account",
         loopback: "A program <b>{{name}}</b> wants to access your account",
-        app_scheme: "<b>{{name}}</b> wants to access your account",
       },
       thisComputer: "on this computer",
       second: {
         verified: "Identity confirmed at {{host}}",
         https: "It calls itself {{name}}, unverified",
-        loopback: "It calls itself {{name}}",
+        loopback: "A program on this computer",
         app_scheme: "Returns to the Cursor app on this computer",
       },
       reservedName: "This name wasn't confirmed. Check the address above.",
-      reservedNameLoopback: "This name wasn't confirmed. Nothing proves this program is really {{name}}.",
       signedInAs: "Signed in as {{name}} ({{email}})",
       switchAccount: "Switch account",
       workspace: "Workspace",
@@ -20622,6 +20690,8 @@ export const en = {
       can: "Can",
       canSee: "See the agents, channels and wiki pages you see.",
       canSend: "Send messages as you, marked via {{app}}.",
+      /** A program on this computer that gave no name: its messages carry none either. */
+      canSendNameless: "Send messages as you.",
       canRead: "Read the replies and what agents are doing.",
       canManage:
         "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name.",
@@ -20629,16 +20699,16 @@ export const en = {
       neverApprove: "Decide an approval you couldn't decide yourself.",
       neverSettings: "Change anything your own permissions don't allow.",
       neverHidden: "See what you can't see.",
-      loopbackWarning:
-        "Any program on this computer can receive this access. Continue only if you just started this in Claude Code or another app on this computer.",
       startedNow: "Continue only if you started this connection just now.",
+      /** A program on this computer, by the name it gave ({{app}}: "Claude Code"), in place of `startedNow`. */
+      startedIn: "Continue only if you just started this in {{app}}.",
       returnsTo: "Returns to {{place}}",
       allow: "Allow",
       cancel: "Cancel",
-      footer: "You can disconnect in Settings\u00a0›\u00a0AI apps.",
       loading: "Loading the request",
       doneTitle: "Done",
       done: "You can go back to {{app}}.",
+      doneNameless: "You can go back to the program.",
       cancelledTitle: "Connection cancelled",
       cancelled: "Nothing was shared.",
       goHome: "Go to agentes.chat",
@@ -20646,7 +20716,10 @@ export const en = {
       error: {
         app_desconhecido: "We don't recognize this app",
         app_desconhecidoText:
-          "The app kept a registration that's no longer valid. Clear its saved connection and connect again. In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings\u00a0›\u00a0MCP.",
+          "The app kept a registration that's no longer valid. Clear its saved connection and connect again.",
+        /** Behind the ⓘ after `app_desconhecidoText`: how, in the two apps people connect most. */
+        app_desconhecidoHow:
+          "In Claude Code, type /mcp, pick agentes and Clear authentication. In Cursor, log out of the agentes server in Settings\u00a0›\u00a0MCP.",
         endereco_de_retorno: "Return address not registered",
         endereco_de_retornoText:
           "This app asked to return to an address it didn't register. For safety, we stopped here.",
@@ -23763,12 +23836,11 @@ export const en = {
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
     title: "Bring your email back",
-    lead: "The address this link went to becomes your account's email again. Every session is signed out, the AI apps are disconnected and ways to sign in added since the change stop working. The password is cleared too, and “Forgot my password” sets the next one.",
+    lead: "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change.",
     button: "This wasn't me",
     done: "Your email is back",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
-    doneLead:
-      "{{email}} is your account's email again. Every session is signed out, ways to sign in added since the change no longer work, and the password was cleared: “Forgot my password” sets the next one when you sign in.",
+    doneLead: "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”.",
     gone: "This link no longer works",
     goneLead: "It was already used, or its 7 days are over.",
     taken: "Another account has this email",

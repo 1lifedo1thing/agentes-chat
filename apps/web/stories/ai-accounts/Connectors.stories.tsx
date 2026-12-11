@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 import type { FakeState } from "../../test/fake-api";
 import { ORG_ID, screen } from "../app";
-import { dialogOpen, keyFocus, onPage, press } from "../plays";
+import { keyFocus, onPage } from "../plays";
 
 const meta = {
   title: "Web/AI accounts/Connectors",
@@ -14,6 +14,7 @@ const meta = {
         "components/ConnectorCatalog.tsx",
         "components/Connectors.tsx",
         "components/ConnectFlow.tsx",
+        "components/ConnectorDialog.tsx",
         "components/ConnectedRow.tsx",
         "components/ReconnectPill.tsx",
         "pages/settings-sections.ts",
@@ -26,7 +27,7 @@ export default meta;
 const STORE = `/org/${ORG_ID}/connectors`;
 const SETTINGS = `/org/${ORG_ID}/settings/connectors`;
 
-/** The seeded GitHub connection's own page in Settings. */
+/** The seeded GitHub connection's dialog, over Settings' list. */
 const GITHUB = `${SETTINGS}?service=on:conn-gh`;
 
 /** The store: featured services, the categories, what is already connected. */
@@ -39,7 +40,7 @@ export const StoreCategoryFocused: StoryObj = screen(STORE, {
   },
 });
 
-/** A connected service's page: its account, who uses it, what agents can do with it. */
+/** A connected service's dialog: its account, who uses it, what agents can do with it, its routine. */
 export const ServicePage: StoryObj = screen(GITHUB, {});
 
 /** A connected service as the store shows it. */
@@ -100,38 +101,44 @@ export const Rename: StoryObj = screen(GITHUB, {
   },
 });
 
-/** Disconnecting a connection asks first. */
+/** Disconnecting a connection asks first: the faces of the agents that lose it, then the sentence naming them. */
 export const Disconnect: StoryObj = screen(GITHUB, {
   play: async () => {
-    const page = within(document.body);
-    await userEvent.click(await page.findByRole("button", { name: "Disconnect GitHub" }, { timeout: 5000 }));
-    await expect(await page.findByRole("dialog", {}, { timeout: 5000 })).toBeVisible();
+    await userEvent.click(within(await openMenu()).getByRole("menuitem", { name: "Disconnect" }));
+    await expect(
+      await within(document.body).findByRole("dialog", { name: "Disconnect GitHub?" }, { timeout: 5000 }),
+    ).toBeVisible();
   },
 });
 
-/** Connecting a service from its page: the connect flow. */
-export const Connect: StoryObj = screen(`${STORE}?service=sentry`, {
+/** A row of the connection's dialog, opened: its own page in the dialog. */
+const openRow = (name: RegExp) => async () => {
+  const page = within(document.body);
+  await userEvent.click(await page.findByRole("button", { name }, { timeout: 5000 }));
+  await page.findByRole("button", { name: "Back" }, { timeout: 5000 });
+};
+
+/** "Who uses it": a check per agent, and all of them at once. */
+export const WhoUsesIt: StoryObj = screen(GITHUB, { play: openRow(/^Who uses it/) });
+
+/** "What they can do": the tools by the level they work at, each group with its count. */
+export const WhatTheyCanDo: StoryObj = screen(GITHUB, { play: openRow(/^What they can do/) });
+
+/** Connecting a server by its address: the address, with the advanced settings under their button. */
+export const ConnectByAddress: StoryObj = screen(STORE, {
   play: async () => {
     const page = within(document.body);
-    await userEvent.click(await page.findByRole("button", { name: "Connect Sentry" }, { timeout: 5000 }));
-    await page.findAllByRole("dialog", {}, { timeout: 5000 });
+    await userEvent.click(await page.findByRole("button", { name: "Connect by address" }, { timeout: 5000 }));
+    await page.findByRole("dialog", { name: /Connect by address/ }, { timeout: 5000 });
   },
 });
 
-/** A server by its address, a fold of the flow opened by its line, and a field in it pressed. */
-const byAddressField = (fold: string, field: string) =>
-  screen(SETTINGS, {
-    play: async () => {
-      await press("Connect by address");
-      const flow = within(await dialogOpen());
-      await userEvent.type(flow.getByLabelText("MCP server address"), "https://mcp.example.com/mcp");
-      await userEvent.click(flow.getByText(fold));
-      await userEvent.click(await flow.findByLabelText(field, {}, { timeout: 5000 }));
-    },
-  });
-
-/** The API key's field, focused: its ring whole inside the fold, which clips what it holds. */
-export const KeyFieldFocused: StoryObj = byAddressField("Connect with an API key", "API key");
-
-/** A request header's name, focused: the first field of the fold's row keeps its ring at the fold's edge. */
-export const HeaderFieldFocused: StoryObj = byAddressField("Request headers", "Name of header 1");
+/** The same, its advanced settings open: name, for whom, how to sign in, request headers. */
+export const ConnectByAddressAdvanced: StoryObj = screen(STORE, {
+  play: async () => {
+    const page = within(document.body);
+    await userEvent.click(await page.findByRole("button", { name: "Connect by address" }, { timeout: 5000 }));
+    await userEvent.click(await page.findByRole("button", { name: "Advanced settings" }, { timeout: 5000 }));
+    await page.findByRole("button", { name: "Hide advanced settings" }, { timeout: 5000 });
+  },
+});

@@ -1432,6 +1432,10 @@ export interface AgentDraft {
   hello?: string;
   /** Catalog apps its job needs that aren't connected yet (preset ids): its chat asks to connect them. */
   later?: string[];
+  /** Its other settings from the start, as a settings card's lines (who talks to it is set as it is made). */
+  settings?: Omit<ProposalSettingLine, "from">[];
+  /** When it asks a person before acting; absent: the workspace's. */
+  approvals?: ApprovalsLevel;
   ai: SuggestedAi;
 }
 
@@ -1457,6 +1461,8 @@ export interface ProposalApplied {
   channelIds: string[];
   connectionIds: string[];
   mailAccountIds: string[];
+  /** The draft's settings it got (`field:channelId|skillId`), and "approvals". */
+  settings?: string[];
 }
 
 /** One agent on the right hand's team card (ADR 0137 §10). */
@@ -4414,6 +4420,23 @@ export interface SecretRequest {
   username?: string | null;
   /** A verification code: how many digits (one box each). Never saved to the Vault. Null or absent otherwise. */
   codeDigits?: number | null;
+  /** Several logins and keys in one card, each answered into the Vault (`secrets.answerItem`). Absent for one secret. */
+  items?: SecretRequestItem[];
+}
+
+/** One of a request's `items`: what the card asks, step by step, and how the person answered it. */
+export interface SecretRequestItem {
+  name: string;
+  kind: "login" | "key";
+  label: string | null;
+  /** A login's site (`https://host`). */
+  site: string | null;
+  username: string | null;
+  purpose: string;
+  /** Where the person gets it (the provider's page). */
+  help: string | null;
+  /** `shared`: the Vault already shared it with the agent, so the card leaves it out. */
+  state: "saved" | "skipped" | "shared" | null;
 }
 
 /** A secret on an agent's computer, by name (the agent page). */
