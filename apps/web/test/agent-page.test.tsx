@@ -502,6 +502,10 @@ describe("agent page: who edits what", () => {
     expect(screen().queryByRole("radiogroup", { name: "Nível em GitHub" })).toBeNull();
     await openTab(/^Atividade/);
     expect(document.body.textContent).toContain("Só admins e João veem as execuções.");
+    // The instructions' card says who changes them in its head: no note over the card says it again.
+    await openTab(/^Instruções/);
+    expect(document.querySelector(".agp-readonly")).toBeNull();
+    expect(screen().getByRole("region", { name: "Como a Ada trabalha" }).textContent).toContain("João");
     expect(saveBar()).toBeNull();
   });
 

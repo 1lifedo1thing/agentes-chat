@@ -10,7 +10,6 @@ import { useDirectory } from "@/hooks/useDirectory";
 import { useTextLimit } from "@/hooks/useTextLimit";
 import { Markdown } from "@/lib/markdown";
 import { CardHead, useAgentEdit } from "./context";
-import { ReadOnlyNote } from "./pieces";
 
 /** Instruções: the text, edited in place (admins); what changed, as a diff; tips to add a line. */
 export function InstructionsTab() {
@@ -27,7 +26,7 @@ export function InstructionsTab() {
     (agent.ownerUserId ? dir.memberById.get(agent.ownerUserId)?.name : me.user.name)?.split(/\s+/)[0] ?? me.user.name;
   return (
     <>
-      <ReadOnlyNote field="instructions" />
+      {/* Who changes them is the card's own lock line: no note over it saying it again. */}
       <div className="agp-cols agp-cols--one">
         <div className="agp-col">
           <Card as="section" className="agp-card" data-changed={changed || undefined} aria-labelledby="in-title">
