@@ -531,16 +531,17 @@ export function BudgetEditor() {
         {modelUnpriced(models.data?.models, agent.model) && (
           <SettingNote icon="info">{t("endpoint.budgetUnpriced")}</SettingNote>
         )}
+        {/* Each icon on its words' capitals (`.ac-iconline`), however the line wraps. */}
         <ul className="agp-spent__stats">
-          <li>
+          <li className="ac-iconline">
             <Icon name="bolt" size={14} />
             {t("agent.runsCount", { count: detail.data?.runsThisMonth ?? 0 })}
           </li>
-          <li>
+          <li className="ac-iconline">
             <Icon name="coin" size={14} />
             {t("agent.tokensCount", { tokens: formatTokensShort(t, locale, detail.data?.tokensThisMonth ?? 0) })}
           </li>
-          <li>
+          <li className="ac-iconline">
             <Icon name="bell" size={14} />
             {t("agentPage.settings.budgetAlert", { who: ownerLabel ?? t("agentPage.settings.theAdmins") })}
           </li>
