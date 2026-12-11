@@ -12224,7 +12224,12 @@
     },
     "onDay": "Dnia",
     "onThe": "W",
-    "nth": "{{n}}.",
+    "nth": {
+      "one": "{{n}}.",
+      "two": "{{n}}.",
+      "few": "{{n}}.",
+      "other": "{{n}}."
+    },
     "last": "ostatni",
     "lastBusinessDay": "W ostatni dzień roboczy",
     "yearlyOn": "Co roku {{date}}",
