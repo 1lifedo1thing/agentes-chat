@@ -7812,7 +7812,6 @@
     "performance": {
       "title": "Wyniki",
       "hint": "Ostatnie 7 dni w porównaniu ze zwykłym tygodniem, średnią z 4 tygodni wcześniej. Gdy liczba mocno odbiega od normy, osoba odpowiedzialna za agenta dowiaduje się o tym raz.",
-      "week": "Ostatnie 7 dni",
       "runs_one": "{{count}} uruchomienie w ostatnich 7 dniach",
       "runs_few": "{{count}} uruchomienia w ostatnich 7 dniach",
       "runs_many": "{{count}} uruchomień w ostatnich 7 dniach",

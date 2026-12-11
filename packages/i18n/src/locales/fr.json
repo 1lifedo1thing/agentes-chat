@@ -7533,7 +7533,6 @@
     "performance": {
       "title": "Performances",
       "hint": "Ses 7 derniers jours face à sa semaine habituelle, la moyenne des 4 semaines d'avant. Quand un chiffre s'écarte beaucoup de l'habitude, la personne responsable de l'agent l'apprend une fois.",
-      "week": "7 derniers jours",
       "runs_one": "{{count}} exécution faite ces 7 derniers jours",
       "runs_many": "{{count}} exécutions faites ces 7 derniers jours",
       "runs_other": "{{count}} exécutions faites ces 7 derniers jours",

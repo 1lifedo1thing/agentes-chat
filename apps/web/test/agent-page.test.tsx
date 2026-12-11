@@ -1054,7 +1054,11 @@ describe("agent page: activity", () => {
     await go("?tab=activity", seedState());
     const card = await screen().findByRole("region", { name: "Desempenho" });
     expect(card.textContent).toContain("23 execuções concluídas nos últimos 7 dias");
+    // That line says the period: no "Últimos 7 dias" over it too.
+    expect(card.textContent).not.toContain("Últimos 7 dias");
     const off = within(card).getByText("Pedidos para refazer").closest("li");
+    // Each value at its row's end, one column of values: the row is not a face line (whose first child keeps its size).
+    expect(off?.classList.contains("ac-faceline")).toBe(false);
     expect(off?.textContent).toContain("O normal é 1 por semana. Muito fora do normal");
     expect(off?.querySelector(".agp-li__tail")?.getAttribute("data-tone")).toBe("warn");
     expect(within(card).getByText("Tempo de uma execução típica").closest("li")?.textContent).toContain("2 min");

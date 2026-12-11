@@ -7265,7 +7265,6 @@
     "performance": {
       "title": "Leistung",
       "hint": "Die letzten 7 Tage im Vergleich zur normalen Woche, dem Schnitt der 4 Wochen davor. Weicht eine Zahl stark ab, erfährt es die verantwortliche Person einmal.",
-      "week": "Letzte 7 Tage",
       "runs_one": "{{count}} Ausführung in den letzten 7 Tagen erledigt",
       "runs_other": "{{count}} Ausführungen in den letzten 7 Tagen erledigt",
       "redo": "Bitten um Neumachen",

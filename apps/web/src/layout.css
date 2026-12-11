@@ -11011,6 +11011,12 @@ html:not([data-pointer]) .agp-asks__see:focus-visible {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A measure (Desempenho): its name and usual on the left, its value on the row's right edge, one column of values. */
+.agp-li--stat {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
 /* A value far off its usual (Desempenho). */
 .agp-li__tail[data-tone="warn"] {
   color: var(--warn);
@@ -11326,6 +11332,13 @@ html:not([data-pointer]) .agp-chipbtn:focus-visible {
 }
 .agp-month__legend dt .ac-icon {
   color: var(--faint);
+}
+/* A run's 8px mark in the icons' 14px slot, so every label starts on one edge. */
+.agp-month__mark {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: 14px;
 }
 .agp-month__legend dd {
   margin: 0;

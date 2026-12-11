@@ -8119,7 +8119,6 @@ export const en = {
     performance: {
       title: "Performance",
       hint: "Its last 7 days against its usual week, the average of the 4 weeks before. When a number is far off its usual, its owner hears about it once.",
-      week: "Last 7 days",
       runs_one: "{{count}} run done in the last 7 days",
       runs_other: "{{count}} runs done in the last 7 days",
       redo: "Asked to redo",

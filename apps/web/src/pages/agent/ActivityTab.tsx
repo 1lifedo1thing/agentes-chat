@@ -122,12 +122,16 @@ function MonthStrip({
       </div>
       <dl className="agp-month__legend">
         <dt>
-          <RunMark color={color} status="ok" />
+          <span className="agp-month__mark">
+            <RunMark color={color} status="ok" />
+          </span>
           {t("agentPage.activity.runs")}
         </dt>
         <dd>{formatInt(locale, runs)}</dd>
         <dt>
-          <RunMark color={color} status="failed" />
+          <span className="agp-month__mark">
+            <RunMark color={color} status="failed" />
+          </span>
           {t("agentPage.activity.failures")}
         </dt>
         <dd>{formatInt(locale, failures)}</dd>

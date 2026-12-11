@@ -7294,7 +7294,6 @@
     "performance": {
       "title": "Prestaties",
       "hint": "De laatste 7 dagen tegenover een normale week, het gemiddelde van de 4 weken ervoor. Wijkt een getal sterk af, dan hoort wie voor de agent verantwoordelijk is het één keer.",
-      "week": "Laatste 7 dagen",
       "runs_one": "{{count}} run gedaan in de laatste 7 dagen",
       "runs_other": "{{count}} runs gedaan in de laatste 7 dagen",
       "redo": "Verzoeken om opnieuw",

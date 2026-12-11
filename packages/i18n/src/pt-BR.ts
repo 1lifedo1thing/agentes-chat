@@ -7893,7 +7893,6 @@ export const ptBR = {
     performance: {
       title: "Desempenho",
       hint: "Os últimos 7 dias comparados com a semana normal, a média das 4 semanas anteriores. Quando um número foge muito do normal, quem responde pelo agente fica sabendo uma vez.",
-      week: "Últimos 7 dias",
       runs_one: "{{count}} execução concluída nos últimos 7 dias",
       runs_other: "{{count}} execuções concluídas nos últimos 7 dias",
       redo: "Pedidos para refazer",

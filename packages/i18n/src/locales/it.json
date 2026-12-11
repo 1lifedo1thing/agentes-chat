@@ -7541,7 +7541,6 @@
     "performance": {
       "title": "Rendimento",
       "hint": "Gli ultimi 7 giorni rispetto alla settimana abituale, la media delle 4 settimane prima. Quando un numero si allontana molto dal solito, chi risponde dell'agente lo viene a sapere una volta.",
-      "week": "Ultimi 7 giorni",
       "runs_one": "{{count}} esecuzione fatta negli ultimi 7 giorni",
       "runs_many": "{{count}} esecuzioni fatte negli ultimi 7 giorni",
       "runs_other": "{{count}} esecuzioni fatte negli ultimi 7 giorni",

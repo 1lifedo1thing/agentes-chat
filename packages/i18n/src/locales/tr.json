@@ -7231,7 +7231,6 @@
     "performance": {
       "title": "Performans",
       "hint": "Son 7 günü, olağan haftasıyla (önceki 4 haftanın ortalaması) karşılaştırır. Bir sayı olağandan çok saparsa, ajandan sorumlu kişi bunu bir kez öğrenir.",
-      "week": "Son 7 gün",
       "runs_one": "Son 7 günde {{count}} çalıştırma bitti",
       "runs_other": "Son 7 günde {{count}} çalıştırma bitti",
       "redo": "Yeniden yapma istekleri",

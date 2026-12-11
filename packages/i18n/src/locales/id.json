@@ -6992,7 +6992,6 @@
     "performance": {
       "title": "Kinerja",
       "hint": "7 hari terakhirnya dibanding minggu biasanya, rata-rata 4 minggu sebelumnya. Jika satu angka jauh dari biasanya, penanggung jawab agen diberi tahu sekali.",
-      "week": "7 hari terakhir",
       "runs_other": "{{count}} proses selesai dalam 7 hari terakhir",
       "redo": "Diminta mengulang",
       "failed": "Proses yang gagal",

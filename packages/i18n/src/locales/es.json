@@ -7493,7 +7493,6 @@
     "performance": {
       "title": "Desempeño",
       "hint": "Sus últimos 7 días frente a su semana normal, el promedio de las 4 semanas anteriores. Cuando un número se aleja mucho de lo normal, quien responde por el agente se entera una vez.",
-      "week": "Últimos 7 días",
       "runs_one": "{{count}} ejecución hecha en los últimos 7 días",
       "runs_many": "{{count}} ejecuciones hechas en los últimos 7 días",
       "runs_other": "{{count}} ejecuciones hechas en los últimos 7 días",
