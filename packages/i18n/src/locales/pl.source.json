@@ -849,7 +849,7 @@
     "value": "Same as"
   },
   "rolesPage.deleteLeave": {
-    "value": "Leaving channels they saw only through {{name}}:"
+    "value": "Losing access to channels they had only through {{name}}:"
   },
   "rolesPage.deleteReading": {
     "value": "Checking who leaves channels…"
@@ -30630,7 +30630,7 @@
     "value": "Nothing turns voice into text on this server yet. Choose it below."
   },
   "voiceSetup.switch.unavailableAsk": {
-    "value": "Nothing turns voice into text on this server yet. Whoever runs it chooses what does, on this same page."
+    "value": "This server can't turn voice into text yet. Whoever runs it can set that up here."
   },
   "voiceSetup.here.title": {
     "value": "Your own server"
@@ -47765,13 +47765,13 @@
     "value": "All"
   },
   "audit.filter.problems": {
-    "value": "Refused and failed"
+    "value": "Problems"
   },
   "audit.filter.waiting": {
     "value": "Waiting"
   },
   "audit.filter.people": {
-    "value": "Changes by people"
+    "value": "By people"
   },
   "audit.agent": {
     "value": "Agent"
@@ -49406,7 +49406,7 @@
     "value": "Switch to a team workspace"
   },
   "personalMode.toTeam.lead": {
-    "value": "For working with other people. Channels and people come into sight."
+    "value": "For working with other people."
   },
   "personalMode.toTeam.channels": {
     "value": "Channels and people in the sidebar"
@@ -58771,7 +58771,7 @@
     "value": "Send a report to agentes.chat"
   },
   "problemReport.lead": {
-    "value": "The agentes.chat team gets: versions, which settings are set (never their values), what failed, and the last lines of the logs. No messages, pages, names or keys."
+    "value": "We get versions, which settings are on, what failed and the last log lines. Never messages, pages, names, keys or setting values."
   },
   "problemReport.noteLabel": {
     "value": "What happened? (optional)"

@@ -315,7 +315,7 @@
     },
     "previewWhere": "di chat",
     "sameAs": "Sama seperti",
-    "deleteLeave": "Keluar dari kanal yang hanya mereka lihat lewat {{name}}:",
+    "deleteLeave": "Kehilangan akses ke kanal yang hanya mereka punya lewat {{name}}:",
     "deleteReading": "Memeriksa siapa yang keluar dari kanal…",
     "ownerAdd": "Tambah pemilik"
   },
@@ -12127,7 +12127,7 @@
       "onNoEngineAsk": "Orang di sini bisa mengirim audio. Agen belum bisa mendengarnya sampai pengelola server ini memilih apa yang mengubah suara menjadi teks.",
       "off": "Tidak ada yang bisa mengirim audio di sini.",
       "unavailable": "Belum ada yang mengubah suara menjadi teks di server ini. Pilih di bawah.",
-      "unavailableAsk": "Belum ada yang mengubah suara menjadi teks di server ini. Pengelolanya memilih apa yang melakukannya, di halaman ini juga."
+      "unavailableAsk": "Server ini belum bisa mengubah suara menjadi teks. Pengelolanya bisa mengaturnya di sini."
     },
     "here": {
       "title": "Server milikmu sendiri",
@@ -18809,9 +18809,9 @@
     "filters": "Tampilkan",
     "filter": {
       "all": "Semua",
-      "problems": "Ditolak dan gagal",
+      "problems": "Masalah",
       "waiting": "Menunggu",
-      "people": "Perubahan oleh orang"
+      "people": "Oleh orang"
     },
     "agent": "Agen",
     "anyAgent": "Semua agen",
@@ -19451,7 +19451,7 @@
   "personalMode": {
     "toTeam": {
       "title": "Beralih ke ruang kerja tim",
-      "lead": "Untuk bekerja dengan orang lain. Kanal dan orang jadi terlihat.",
+      "lead": "Untuk bekerja dengan orang lain.",
       "channels": "Kanal dan orang di bilah samping",
       "roles": "Mengundang orang, dengan peran untuk apa yang boleh dilakukan tiap orang",
       "admin": "Menyetujui atas nama orang lain dan log audit, kembali di Pengaturan",
@@ -23439,7 +23439,7 @@
   "problemReport": {
     "button": "Kirim laporan",
     "title": "Kirim laporan ke agentes.chat",
-    "lead": "Tim agentes.chat menerima: versi, pengaturan mana yang diisi (tanpa nilainya), apa yang gagal, dan baris terakhir log. Tanpa pesan, halaman, nama, atau kunci.",
+    "lead": "Kami menerima versi, pengaturan mana yang aktif, apa yang gagal, dan baris terakhir log. Tidak pernah pesan, halaman, nama, kunci, atau nilai pengaturan.",
     "noteLabel": "Apa yang terjadi? (opsional)",
     "notePlaceholder": "Apa yang sedang kamu lakukan saat berhenti",
     "emailLabel": "Email untuk balasan (opsional)",

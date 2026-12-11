@@ -329,7 +329,7 @@
     },
     "previewWhere": "in de chat",
     "sameAs": "Zoals",
-    "deleteLeave": "Verlaten kanalen die ze alleen via {{name}} zagen:",
+    "deleteLeave": "Verliezen toegang tot kanalen die ze alleen via {{name}} hadden:",
     "deleteReading": "Kijken wie kanalen verlaat…",
     "ownerAdd": "Eigenaren toevoegen"
   },
@@ -12647,7 +12647,7 @@
       "onNoEngineAsk": "Hier kan iedereen audio sturen. Agents horen het pas als wie deze server beheert kiest wat spraak omzet in tekst.",
       "off": "Niemand kan hier audio sturen.",
       "unavailable": "Op deze server zet nog niets spraak om in tekst. Kies het hieronder.",
-      "unavailableAsk": "Op deze server zet nog niets spraak om in tekst. Wie hem beheert kiest wat dat doet, op deze zelfde pagina."
+      "unavailableAsk": "Deze server zet spraak nog niet om in tekst. Wie hem beheert, kan dat hier instellen."
     },
     "here": {
       "title": "Je eigen server",
@@ -19490,9 +19490,9 @@
     "filters": "Toon",
     "filter": {
       "all": "Alle",
-      "problems": "Geweigerd en mislukt",
+      "problems": "Problemen",
       "waiting": "Wachtend",
-      "people": "Wijzigingen door mensen"
+      "people": "Door mensen"
     },
     "agent": "Agent",
     "anyAgent": "Alle agents",
@@ -20143,7 +20143,7 @@
   "personalMode": {
     "toTeam": {
       "title": "Naar een teamwerkruimte wisselen",
-      "lead": "Om met anderen te werken. Kanalen en mensen worden zichtbaar.",
+      "lead": "Om met anderen te werken.",
       "channels": "Kanalen en mensen in de zijbalk",
       "roles": "Mensen uitnodigen, met rollen voor wat ieder mag doen",
       "admin": "Goedkeuren voor anderen en het auditlog, terug in Instellingen",
@@ -24271,7 +24271,7 @@
   "problemReport": {
     "button": "Rapport versturen",
     "title": "Rapport naar agentes.chat versturen",
-    "lead": "Het agentes.chat-team krijgt: versies, welke instellingen zijn ingesteld (nooit hun waarden), wat misging en de laatste regels van de logs. Geen berichten, pagina's, namen of sleutels.",
+    "lead": "We krijgen versies, welke instellingen aan staan, wat misging en de laatste logregels. Nooit berichten, pagina's, namen, sleutels of waarden van instellingen.",
     "noteLabel": "Wat gebeurde er? (optioneel)",
     "notePlaceholder": "Wat je deed toen het stopte",
     "emailLabel": "E-mail voor een antwoord (optioneel)",

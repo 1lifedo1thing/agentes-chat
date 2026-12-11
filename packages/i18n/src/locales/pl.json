@@ -357,7 +357,7 @@
     },
     "previewWhere": "na czacie",
     "sameAs": "Jak",
-    "deleteLeave": "Opuszczają kanały, które widzieli tylko dzięki {{name}}:",
+    "deleteLeave": "Tracą dostęp do kanałów, które mieli tylko dzięki {{name}}:",
     "deleteReading": "Sprawdzam, kto opuszcza kanały…",
     "ownerAdd": "Dodaj właścicieli"
   },
@@ -13503,7 +13503,7 @@
       "onNoEngineAsk": "Tutaj można wysyłać audio. Agenci go nie usłyszą, dopóki osoba prowadząca ten serwer nie wybierze, co zamienia głos na tekst.",
       "off": "Nikt tutaj nie może wysyłać audio.",
       "unavailable": "Na tym serwerze nic jeszcze nie zamienia głosu na tekst. Wybierz to poniżej.",
-      "unavailableAsk": "Na tym serwerze nic jeszcze nie zamienia głosu na tekst. Osoba, która go prowadzi, wybiera to na tej samej stronie."
+      "unavailableAsk": "Ten serwer nie zamienia jeszcze głosu na tekst. Osoba, która go prowadzi, może to tutaj ustawić."
     },
     "here": {
       "title": "Twój własny serwer",
@@ -20675,9 +20675,9 @@
     "filters": "Pokaż",
     "filter": {
       "all": "Wszystko",
-      "problems": "Odrzucone i nieudane",
+      "problems": "Problemy",
       "waiting": "Oczekujące",
-      "people": "Zmiany wprowadzone przez osoby"
+      "people": "Przez osoby"
     },
     "agent": "Agent",
     "anyAgent": "Wszyscy agenci",
@@ -21350,7 +21350,7 @@
   "personalMode": {
     "toTeam": {
       "title": "Przełącz na przestrzeń zespołu",
-      "lead": "Do pracy z innymi. Pojawiają się kanały i osoby.",
+      "lead": "Do pracy z innymi.",
       "channels": "Kanały i osoby na pasku bocznym",
       "roles": "Zapraszanie osób, z rolami określającymi, co każda może robić",
       "admin": "Zatwierdzanie za innych i dziennik audytu, z powrotem w Ustawieniach",
@@ -25583,7 +25583,7 @@
   "problemReport": {
     "button": "Wyślij raport",
     "title": "Wyślij raport do agentes.chat",
-    "lead": "Zespół agentes.chat dostaje: wersje, które ustawienia są ustawione (nigdy ich wartości), co się nie udało i ostatnie wiersze logów. Bez wiadomości, stron, nazw i kluczy.",
+    "lead": "Dostajemy wersje, informację, które ustawienia są włączone, co się nie udało i ostatnie wiersze logów. Nigdy wiadomości, strony, nazwy, klucze ani wartości ustawień.",
     "noteLabel": "Co się stało? (opcjonalnie)",
     "notePlaceholder": "Co robiłeś, gdy przestało działać",
     "emailLabel": "E-mail do odpowiedzi (opcjonalnie)",

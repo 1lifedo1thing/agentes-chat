@@ -343,7 +343,7 @@
     },
     "previewWhere": "en el chat",
     "sameAs": "Igual a",
-    "deleteLeave": "Salen de canales que veían solo por {{name}}:",
+    "deleteLeave": "Pierden el acceso a canales que tenían solo por {{name}}:",
     "deleteReading": "Viendo quién sale de los canales…",
     "ownerAdd": "Agregar propietarios"
   },
@@ -12978,7 +12978,7 @@
       "onNoEngineAsk": "Aquí se puede enviar audio. Los agentes no lo oirán hasta que quien administra este servidor elija qué convierte la voz en texto.",
       "off": "Nadie aquí puede enviar audio.",
       "unavailable": "Nada convierte la voz en texto en este servidor todavía. Elígelo abajo.",
-      "unavailableAsk": "Nada convierte la voz en texto en este servidor todavía. Quien lo administra elige qué lo hace, en esta misma página."
+      "unavailableAsk": "Este servidor todavía no convierte la voz en texto. Quien lo administra puede configurarlo aquí."
     },
     "here": {
       "title": "Tu propio servidor",
@@ -19959,9 +19959,9 @@
     "filters": "Mostrar",
     "filter": {
       "all": "Todo",
-      "problems": "Rechazadas y fallidas",
+      "problems": "Problemas",
       "waiting": "Pendientes",
-      "people": "Cambios de personas"
+      "people": "Por personas"
     },
     "agent": "Agente",
     "anyAgent": "Todos los agentes",
@@ -20623,7 +20623,7 @@
   "personalMode": {
     "toTeam": {
       "title": "Cambiar a un espacio de trabajo de equipo",
-      "lead": "Para trabajar con otras personas. Aparecen los canales y las personas.",
+      "lead": "Para trabajar con otras personas.",
       "channels": "Canales y personas en la barra lateral",
       "roles": "Invitar personas, con roles para lo que cada una puede hacer",
       "admin": "Aprobar por otros y el registro de auditoría, de vuelta en Configuración",
@@ -24744,7 +24744,7 @@
   "problemReport": {
     "button": "Enviar un informe",
     "title": "Enviar un informe a agentes.chat",
-    "lead": "El equipo de agentes.chat recibe: versiones, qué ajustes están definidos (nunca sus valores), qué falló y las últimas líneas de los registros. Sin mensajes, páginas, nombres ni claves.",
+    "lead": "Recibimos versiones, qué ajustes están activos, qué falló y las últimas líneas de los registros. Nunca mensajes, páginas, nombres, claves ni valores de ajustes.",
     "noteLabel": "¿Qué pasó? (opcional)",
     "notePlaceholder": "Qué estabas haciendo cuando se detuvo",
     "emailLabel": "Correo para la respuesta (opcional)",

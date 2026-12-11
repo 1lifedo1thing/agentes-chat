@@ -329,7 +329,7 @@
     },
     "previewWhere": "sohbette",
     "sameAs": "Aynısı",
-    "deleteLeave": "Yalnızca {{name}} sayesinde gördükleri kanallardan ayrılacaklar:",
+    "deleteLeave": "Yalnızca {{name}} sayesinde gördükleri kanallara erişimi kaybedecekler:",
     "deleteReading": "Kanallardan kimin ayrılacağına bakılıyor…",
     "ownerAdd": "Sahip ekle"
   },
@@ -12506,7 +12506,7 @@
       "onNoEngineAsk": "Burada ses gönderilebilir. Bu sunucuyu yöneten kişi sesi metne neyin çevireceğini seçene kadar ajanlar onu duyamaz.",
       "off": "Burada kimse ses gönderemez.",
       "unavailable": "Bu sunucuda henüz sesi metne çeviren bir şey yok. Aşağıdan seçin.",
-      "unavailableAsk": "Bu sunucuda henüz sesi metne çeviren bir şey yok. Sunucuyu yöneten kişi bunu bu sayfada seçer."
+      "unavailableAsk": "Bu sunucu henüz sesi metne çeviremiyor. Sunucuyu yöneten kişi bunu burada ayarlayabilir."
     },
     "here": {
       "title": "Kendi sunucunuz",
@@ -19345,9 +19345,9 @@
     "filters": "Göster",
     "filter": {
       "all": "Tümü",
-      "problems": "Reddedilen ve başarısız olanlar",
+      "problems": "Sorunlar",
       "waiting": "Bekleyenler",
-      "people": "Kişilerin yaptığı değişiklikler"
+      "people": "Kişilerden"
     },
     "agent": "Ajan",
     "anyAgent": "Tüm ajanlar",
@@ -19998,7 +19998,7 @@
   "personalMode": {
     "toTeam": {
       "title": "Ekip çalışma alanına geç",
-      "lead": "Başkalarıyla çalışmak için. Kanallar ve kişiler görünür olur.",
+      "lead": "Başkalarıyla çalışmak için.",
       "channels": "Kenar çubuğunda kanallar ve kişiler",
       "roles": "Kişi davet etme ve herkesin neler yapabileceğini belirleyen roller",
       "admin": "Başkaları adına onay ve denetim kaydı, yeniden Ayarlar'da",
@@ -24006,7 +24006,7 @@
   "problemReport": {
     "button": "Rapor gönder",
     "title": "agentes.chat'e rapor gönderin",
-    "lead": "agentes.chat ekibi şunları alır: sürümler, hangi ayarların tanımlı olduğu (değerleri asla), neyin başarısız olduğu ve günlüklerin son satırları. Mesaj, sayfa, ad veya anahtar yoktur.",
+    "lead": "Sürümleri, hangi ayarların açık olduğunu, neyin başarısız olduğunu ve günlüklerin son satırlarını alırız. Asla mesajları, sayfaları, adları, anahtarları veya ayar değerlerini almayız.",
     "noteLabel": "Ne oldu? (isteğe bağlı)",
     "notePlaceholder": "Durduğunda ne yapıyordunuz",
     "emailLabel": "Yanıt için e-posta (isteğe bağlı)",

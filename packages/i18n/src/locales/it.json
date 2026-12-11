@@ -343,7 +343,7 @@
     },
     "previewWhere": "nella chat",
     "sameAs": "Uguale a",
-    "deleteLeave": "Escono dai canali che vedevano solo tramite {{name}}:",
+    "deleteLeave": "Perdono l'accesso ai canali che avevano solo tramite {{name}}:",
     "deleteReading": "Controllo chi esce dai canali…",
     "ownerAdd": "Aggiungi proprietari"
   },
@@ -13081,7 +13081,7 @@
       "onNoEngineAsk": "Qui si possono inviare audio. Gli agenti non li sentiranno finché chi gestisce questo server non sceglie cosa trasforma la voce in testo.",
       "off": "Qui nessuno può inviare audio.",
       "unavailable": "Su questo server niente trasforma ancora la voce in testo. Sceglilo qui sotto.",
-      "unavailableAsk": "Su questo server niente trasforma ancora la voce in testo. Chi lo gestisce sceglie cosa usare, in questa stessa pagina."
+      "unavailableAsk": "Questo server non trasforma ancora la voce in testo. Chi lo gestisce può configurarlo qui."
     },
     "here": {
       "title": "Il tuo server",
@@ -20059,9 +20059,9 @@
     "filters": "Mostra",
     "filter": {
       "all": "Tutto",
-      "problems": "Rifiutate e non riuscite",
+      "problems": "Problemi",
       "waiting": "In attesa",
-      "people": "Modifiche delle persone"
+      "people": "Da persone"
     },
     "agent": "Agente",
     "anyAgent": "Tutti gli agenti",
@@ -20723,7 +20723,7 @@
   "personalMode": {
     "toTeam": {
       "title": "Passa a uno spazio di lavoro di team",
-      "lead": "Per lavorare con altre persone. Compaiono i canali e le persone.",
+      "lead": "Per lavorare con altre persone.",
       "channels": "Canali e persone nella barra laterale",
       "roles": "Invitare persone, con ruoli per ciò che ognuna può fare",
       "admin": "Approvare per gli altri e il registro attività, di nuovo nelle Impostazioni",
@@ -24911,7 +24911,7 @@
   "problemReport": {
     "button": "Invia una segnalazione",
     "title": "Invia una segnalazione ad agentes.chat",
-    "lead": "Il team di agentes.chat riceve: versioni, quali impostazioni sono definite (mai i loro valori), cosa non ha funzionato e le ultime righe dei log. Niente messaggi, pagine, nomi o chiavi.",
+    "lead": "Riceviamo le versioni, quali impostazioni sono attive, cosa non ha funzionato e le ultime righe dei log. Mai messaggi, pagine, nomi, chiavi o valori delle impostazioni.",
     "noteLabel": "Cos'è successo? (facoltativo)",
     "notePlaceholder": "Cosa stavi facendo quando si è fermato",
     "emailLabel": "Email per la risposta (facoltativa)",
