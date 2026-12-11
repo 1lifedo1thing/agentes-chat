@@ -8475,7 +8475,6 @@
       "making": "Bağlantı oluşturuluyor…",
       "copy": "Bağlantıyı kopyala"
     },
-    "everyoneNote": "Herkes, çalışma alanındaki her kişi için geçerlidir.",
     "everyoneNotePersonal": "Rolü yoksa ajanları kullanır. {{role}} rolüyle buranın yönetimine yardım eder.",
     "noRolesToGive": "Verebileceğiniz, sizinkinden düşük bir rol yok.",
     "rolesAbove": "Sizinkinin üstündeki roller görünmez.",

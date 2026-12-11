@@ -8765,7 +8765,6 @@
       "making": "Generando el enlace…",
       "copy": "Copiar enlace"
     },
-    "everyoneNote": "Todos aplica a cada persona del espacio de trabajo.",
     "everyoneNotePersonal": "Sin rol, usa los agentes. Con {{role}}, te ayuda a administrarlo.",
     "noRolesToGive": "No hay roles por debajo del tuyo para dar.",
     "rolesAbove": "Los roles por encima del tuyo no aparecen.",

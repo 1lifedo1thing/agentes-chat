@@ -9428,7 +9428,6 @@ export const en = {
       making: "Making the link…",
       copy: "Copy link",
     },
-    everyoneNote: "Everyone applies to every person in the workspace.",
     /** A personal workspace (ADR 0159): `role` is its helper role's own name ("Admin"). */
     everyoneNotePersonal: "Without a role, they use the agents. With {{role}}, they help you run it.",
     noRolesToGive: "No roles below yours to give.",

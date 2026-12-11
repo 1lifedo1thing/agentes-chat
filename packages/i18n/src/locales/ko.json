@@ -8199,7 +8199,6 @@
       "making": "링크 만드는 중…",
       "copy": "링크 복사"
     },
-    "everyoneNote": "모두는 워크스페이스의 모든 사람에게 적용돼요.",
     "everyoneNotePersonal": "역할이 없으면 에이전트를 사용해요. {{role}} 역할이 있으면 관리를 도와줘요.",
     "noRolesToGive": "부여할 수 있는 하위 역할이 없어요.",
     "rolesAbove": "내 역할보다 위의 역할은 보이지 않아요.",

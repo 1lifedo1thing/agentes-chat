@@ -9241,7 +9241,6 @@ export const ptBR = {
       making: "Gerando o link…",
       copy: "Copiar link",
     },
-    everyoneNote: "Todos vale para toda pessoa do workspace.",
     everyoneNotePersonal: "Sem cargo, a pessoa usa os agentes. Com {{role}}, ajuda você a cuidar daqui.",
     noRolesToGive: "Nenhum cargo abaixo do seu para dar.",
     rolesAbove: "Cargos acima do seu não aparecem.",

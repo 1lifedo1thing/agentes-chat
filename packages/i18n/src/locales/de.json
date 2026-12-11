@@ -8530,7 +8530,6 @@
       "making": "Link wird erstellt…",
       "copy": "Link kopieren"
     },
-    "everyoneNote": "Alle gilt für jede Person im Workspace.",
     "everyoneNotePersonal": "Ohne Rolle nutzt die Person die Agenten. Mit {{role}} hilft sie dir, alles zu verwalten.",
     "noRolesToGive": "Keine Rollen unter deiner, die du vergeben kannst.",
     "rolesAbove": "Rollen über deiner werden nicht angezeigt.",

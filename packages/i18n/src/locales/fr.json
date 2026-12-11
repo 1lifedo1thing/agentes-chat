@@ -8818,7 +8818,6 @@
       "making": "Création du lien…",
       "copy": "Copier le lien"
     },
-    "everyoneNote": "Tout le monde s'applique à chaque personne de l'espace de travail.",
     "everyoneNotePersonal": "Sans rôle, la personne utilise les agents. Avec {{role}}, elle vous aide à le gérer.",
     "noRolesToGive": "Aucun rôle en dessous du vôtre à attribuer.",
     "rolesAbove": "Les rôles au-dessus du vôtre n'apparaissent pas.",

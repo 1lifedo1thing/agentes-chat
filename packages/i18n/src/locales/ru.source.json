@@ -20846,9 +20846,6 @@
   "members.passwordLink.copy": {
     "value": "Copy link"
   },
-  "members.everyoneNote": {
-    "value": "Everyone applies to every person in the workspace."
-  },
   "members.everyoneNotePersonal": {
     "value": "Without a role, they use the agents. With {{role}}, they help you run it."
   },

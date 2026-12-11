@@ -8834,7 +8834,6 @@
       "making": "Creazione del link…",
       "copy": "Copia link"
     },
-    "everyoneNote": "Tutti vale per ogni persona dello spazio di lavoro.",
     "everyoneNotePersonal": "Senza ruolo, usa gli agenti. Con {{role}}, ti aiuta a gestirlo.",
     "noRolesToGive": "Nessun ruolo sotto il tuo da assegnare.",
     "rolesAbove": "I ruoli sopra il tuo non compaiono.",

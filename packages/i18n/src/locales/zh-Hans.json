@@ -8239,7 +8239,6 @@
       "making": "正在生成链接…",
       "copy": "复制链接"
     },
-    "everyoneNote": "“所有人”适用于工作区中的每个人。",
     "everyoneNotePersonal": "没有角色时，对方使用智能体。有了{{role}}，对方会帮你一起管理。",
     "noRolesToGive": "没有比你低的角色可以授予。",
     "rolesAbove": "高于你的角色不会显示。",
