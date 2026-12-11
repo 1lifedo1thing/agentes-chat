@@ -372,9 +372,6 @@ p {
   line-height: 18px;
   color: var(--ink2);
 }
-.waitcard__lines > li > .ac-icon {
-  color: var(--muted);
-}
 .waitcard__lines > li[data-given="true"] > .ac-icon {
   color: var(--success);
 }
