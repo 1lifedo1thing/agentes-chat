@@ -2118,10 +2118,11 @@ function CreatedMoment({
               {t("newAgent.openProfile")}
             </Link>
           </Button>
-          <Button icon="plus" className="newag__on-sky" onClick={onAgain}>
-            {t("newAgent.createAnother")}
-          </Button>
         </div>
+        {/* The way back to making one more is a link under the two ways on, not a third button beside them. */}
+        <Button variant="link" className="newag__born-again" onClick={onAgain}>
+          {t("newAgent.createAnother")}
+        </Button>
       </div>
     </section>
   );
