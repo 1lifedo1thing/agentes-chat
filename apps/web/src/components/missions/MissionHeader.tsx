@@ -272,8 +272,8 @@ export function MissionThreadHeader({ thread, mission: m }: { thread: ThreadInfo
             {missionSince(t, (now - Date.parse(since)) / 1000)}
           </span>
         )}
-        {/* The computer is in the executor chip; only a missing one gets its own. */}
-        {!m.machine && <MachineChip machine={m.machine} />}
+        {/* The computer is in the executor chip; only a missing one gets its own, unless the note under says so. */}
+        {!m.machine && !m.needsComputer && <MachineChip machine={m.machine} />}
         {open && m.canAct && m.pending.provisional > 0 && (
           <Button
             size="sm"
