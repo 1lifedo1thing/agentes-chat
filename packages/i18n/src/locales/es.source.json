@@ -20469,10 +20469,10 @@
     "value": "In the chat: @{{handle}} · {{role}}"
   },
   "newAgentCard.handleTaken": {
-    "value": "In the chat: @{{handle}} · there's already a {{name}} here"
+    "value": "In the chat: @{{handle}}, since another {{name}} is here"
   },
   "newAgentCard.handleBlank": {
-    "value": "Its @ for the chat comes from the name"
+    "value": "The @ to call it in the chat comes from its name"
   },
   "newAgentCard.similar": {
     "value": "Like {{name}}, who comes ready-made."
