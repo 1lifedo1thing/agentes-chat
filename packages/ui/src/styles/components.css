@@ -14938,7 +14938,8 @@ html:not([data-pointer]) .ac-disclosure__summary:focus-visible {
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--raised);
-  box-shadow: inset 0 0 0 1px var(--line);
+  /* Its only edge on a white card: the hairline's tone left it nearly unseen. */
+  box-shadow: inset 0 0 0 1px var(--line2);
   color: var(--ink2);
   font-weight: 600;
 }
