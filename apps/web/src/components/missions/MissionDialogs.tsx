@@ -326,7 +326,6 @@ export function NewMissionDialog({
             </span>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               <Segmented
-                size="sm"
                 label={t("missions.new.home")}
                 value={home}
                 onValueChange={setHome}
@@ -338,7 +337,6 @@ export function NewMissionDialog({
               {home === "channel" ? (
                 <div style={{ flex: 1, minWidth: 160 }}>
                   <Select
-                    size="sm"
                     aria-label={t("missions.new.channel")}
                     value={channelId || undefined}
                     onValueChange={setChannelId}
