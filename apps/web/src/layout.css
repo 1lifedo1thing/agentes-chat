@@ -9999,12 +9999,24 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
-/* A long role wraps, never cut: with the face above the name on a phone it takes the page's width. */
+/* Two lines at most, then "Ver mais" (HandleLine), which shows it whole. */
 .agp-handle {
+  display: -webkit-box;
+  overflow: hidden;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.agp-handle[data-whole] {
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}
+.agp-handle__more {
+  font-size: 13px;
 }
 /* The right hand's name story, its own line under the handle. */
 .agp-story {
@@ -11023,6 +11035,9 @@ html:not([data-pointer]) .agp-asks__see:focus-visible {
 .agp-private {
   display: inline-flex;
   gap: var(--space-1);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
 }
 .agp-res .connector-icon {
   width: 14px;

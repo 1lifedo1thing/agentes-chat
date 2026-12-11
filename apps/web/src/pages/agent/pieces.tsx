@@ -5,9 +5,11 @@ import { modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { Button, Chip, EmptyState, Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
+import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { WorkingFace } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";
+import { useOverflows } from "@/hooks/useOverflows";
 import { useKeeperName } from "@/hooks/usePersonalView";
 import type { Field } from "@/lib/agent-edit";
 import { useAgentEdit } from "./context";
@@ -125,5 +127,28 @@ export function AgentNotFound() {
     >
       {t("agent.notFound")}
     </EmptyState>
+  );
+}
+
+/**
+ * The @handle and role under an agent's name: two lines at most (a long role took a phone's first screen), with
+ * "Ver mais" when that cuts it, which shows it whole in place.
+ */
+export function HandleLine({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const box = useRef<HTMLSpanElement>(null);
+  const [whole, setWhole] = useState(false);
+  const cut = useOverflows(box, !whole) && !whole;
+  return (
+    <>
+      <span ref={box} className="agp-handle" data-whole={whole || undefined}>
+        {children}
+      </span>
+      {cut && (
+        <button type="button" className="ac-link agp-handle__more" onClick={() => setWhole(true)}>
+          {t("channel.long.more")}
+        </button>
+      )}
+    </>
   );
 }

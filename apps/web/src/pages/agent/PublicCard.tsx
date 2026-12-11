@@ -20,6 +20,7 @@ import { AgentCover } from "@/components/Sky";
 import { useAgentThinks } from "@/hooks/useAgentThinks";
 import { useDirectory } from "@/hooks/useDirectory";
 import { lookOf } from "@/lib/look";
+import { HandleLine } from "./pieces";
 
 /**
  * "Ask for access": a direct message to the agent's owner (none without one: the note names the admins; none either
@@ -85,12 +86,12 @@ export function AgentPublicCard({
             </span>
             <div className="agp-ident">
               <h1 className="agp-name">{agent.name}</h1>
-              <span className="agp-handle">
+              <HandleLine>
                 @{agent.handle}
                 {agent.role && ` · ${agent.role}`}
-              </span>
+              </HandleLine>
               {facts && (
-                <span className="agp-handle agp-private ac-iconline">
+                <span className="agp-private ac-iconline">
                   <Icon name="lock" size={14} />
                   {t("agentPage.facts.private")}
                 </span>

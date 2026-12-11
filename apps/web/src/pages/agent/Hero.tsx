@@ -14,6 +14,7 @@ import { ownsOrManages } from "@/lib/agent-edit";
 import { useToast } from "@/lib/toast";
 import { useStreams } from "@/realtime/context";
 import { useAgentEdit } from "./context";
+import { HandleLine } from "./pieces";
 
 const LIVE = new Set(["running", "queued", "thinking", "waiting_approval"]);
 
@@ -161,7 +162,7 @@ export function AgentHero({
           </span>
           <div className="agp-ident">
             <h1 className="agp-name">{name}</h1>
-            <span className="agp-handle">{handleLine}</span>
+            <HandleLine>{handleLine}</HandleLine>
             <NoAiChip agentId={agent.id} />
             <UsageQueueChip agentId={agent.id} />
           </div>
