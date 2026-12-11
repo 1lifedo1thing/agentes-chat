@@ -9885,8 +9885,8 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   .newag .onb__steps li {
     flex: none;
   }
-  /* The strips clip what they hold, 2 around their steps and tips: their ring goes inside. */
-  html:not([data-pointer]) :is(.newag .onb__step, .newag__tip):focus-visible {
+  /* The strip clips its steps, 2 around them: their ring goes inside. */
+  html:not([data-pointer]) .newag .onb__step:focus-visible {
     box-shadow: var(--focus-ring-inset);
   }
   .newag .onb__step {
