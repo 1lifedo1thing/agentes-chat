@@ -1,7 +1,7 @@
 import { useAgentDetail } from "@agenteschat/client";
 import { startsDm } from "@agenteschat/client/lib/audience";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { type AgentColor, Button, Icon, MenuItem, MoreMenu } from "@agenteschat/ui";
+import { type AgentColor, Button, Icon, MenuItem, MenuSeparator, MoreMenu } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -131,9 +131,13 @@ export function AgentHero({
                 {t("agentPage.copyHandle", { handle: agent.handle })}
               </MenuItem>
               {viewer === "admin" && (
-                <MenuItem icon="archive" danger onSelect={onArchive}>
-                  {t("agentPage.archive.action", g)}
-                </MenuItem>
+                <>
+                  {/* Archive stands apart from the everyday actions above it. */}
+                  <MenuSeparator />
+                  <MenuItem icon="archive" danger onSelect={onArchive}>
+                    {t("agentPage.archive.action", g)}
+                  </MenuItem>
+                </>
               )}
             </MoreMenu>
             {onExpand && (
