@@ -1383,14 +1383,15 @@ html:not([data-pointer]) .member-row--add:focus-visible {
   margin: 0;
   font-weight: 500;
 }
-/* How often it was used, at its foot's end, after where it came from. */
+/* How often it was used, at the foot's end: beside where it came from when both fit, else under it at the end. */
 .memory-item__used {
+  margin-left: auto;
   font-size: 13px;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 .memory-item__source {
-  flex: 1 1 260px;
+  flex: 1 1 auto;
   min-width: 0;
 }
 .struck {
