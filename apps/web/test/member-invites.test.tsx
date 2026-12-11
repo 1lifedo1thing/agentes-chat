@@ -192,15 +192,18 @@ describe("the invite dialog, one screen", () => {
     const state = withSupport();
     state.authConfig = { ...state.authConfig, localOnly: true };
     await members(state);
-    expect(screen().getByRole("alert").textContent).toBe(NOTE);
+    // An expected state, not a failure: the neutral notice (a status), never the red alert.
+    const note = (root: HTMLElement) => within(root).getByText(NOTE).closest(".ac-alert");
+    expect(note(document.body)?.getAttribute("role")).toBe("status");
+    expect(document.body.querySelector('[role="alert"]')).toBeNull();
     const invite = await openInvite();
-    expect(within(invite).getByRole("alert").textContent).toBe(NOTE);
+    expect(note(invite)?.classList.contains("ac-alert--neutral")).toBe(true);
     expect(invite.textContent).toContain(
       "ligue Acessar pelo celular e pela equipe em Configurações\u00a0›\u00a0Servidor neste Mac",
     );
     cleanup();
     await members(state, "invites");
-    expect(screen().getByRole("alert").textContent).toBe(NOTE);
+    expect(note(document.body)?.getAttribute("role")).toBe("status");
     cleanup();
     // Any other server: not a word of it.
     await members(withSupport());
