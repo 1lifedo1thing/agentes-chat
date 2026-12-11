@@ -68,15 +68,14 @@
   padding-bottom: var(--space-4);
 }
 /* "Quem usa": each agent is the kit's list row (`ac-mediarow--control`: its face, its name and line, its level at the
-   end, on an axis as tall as the level's button). "Escolher agentes": the check, the agent (a label for the check), its
-   level, each on that axis; a line between rows, none over the first. */
+   end, on an axis as tall as the level's button). "Escolher agentes": a pick row (`scope-row`, as the member picker's)
+   with the check, the agent (a label for the check) and its level, each on that axis; a line between rows, none over
+   the first. Only the label toggles the check. */
 .conn-who__row--check {
   --mediarow-axis: var(--control-h-sm);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--row-py) 0;
-  border-top: 1px solid var(--line);
+}
+.conn-who > .conn-who__row--check {
+  cursor: auto;
 }
 .conn-who > .conn-who__row--check:first-child {
   border-top: 0;

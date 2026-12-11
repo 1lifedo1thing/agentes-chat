@@ -672,7 +672,7 @@ function AgentCheck({
 }) {
   const id = `conn-who-${agent.id}`;
   return (
-    <div className="conn-who__row conn-who__row--check">
+    <div className="scope-row conn-who__row conn-who__row--check">
       <span className="conn-who__check">
         <Checkbox id={id} checked={checked} disabled={busy} onCheckedChange={onChange} />
       </span>

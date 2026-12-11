@@ -3384,6 +3384,8 @@ html:not([data-pointer]) .ac-tab:focus-visible {
 :root {
   --dialog-ring: var(--space-1);
   --dialog-part-end: calc(var(--form-gap) - var(--dialog-ring));
+  /* Above and below a title's 24px line, so it is as tall as the small buttons beside it. */
+  --dialog-title-pad: calc((var(--control-h-sm) - 24px) / 2);
 }
 .ac-dialog__head {
   display: flex;
@@ -3397,7 +3399,7 @@ html:not([data-pointer]) .ac-tab:focus-visible {
 /* A title alone is as tall as the small buttons beside it, its 24px line in their middle: under it, actions that went
    to a row of their own stand clear of its words. */
 .ac-actline > .ac-dialog__title {
-  padding-block: calc((var(--control-h-sm) - 24px) / 2);
+  padding-block: var(--dialog-title-pad);
 }
 .ac-dialog__lead {
   display: flex;
@@ -3484,7 +3486,7 @@ html:not([data-pointer]) .ac-tab:focus-visible {
   align-items: center;
   align-content: center;
   height: var(--title-line, 24px);
-  margin-bottom: calc((var(--control-h-sm) - 24px) / 2);
+  margin-bottom: var(--dialog-title-pad);
   translate: none;
 }
 /* Over art (a cover, a scene, a brand band), a close sits on a round glass of its own (`CloseButton glass`), and so
