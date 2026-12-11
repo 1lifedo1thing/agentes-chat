@@ -59,6 +59,7 @@
 }
 .routines-horizon__body {
   position: relative;
+  container-type: inline-size;
   display: grid;
   grid-template-columns: var(--lab) minmax(0, 1fr);
   row-gap: 2px;
@@ -171,6 +172,12 @@ html:not([data-pointer]) .routines-horizon__label:focus-visible {
 /* Near the right edge the words go before the sprite, so they stay in the card. */
 .routines-horizon__next.is-before {
   transform: translate(calc(-100% - 14px), -50%);
+}
+/* A phone's lane has room for the time alone: the routine's name is in the list under it. */
+@container (max-width: 480px) {
+  .routines-horizon__next i {
+    display: none;
+  }
 }
 /* Under the lanes: the agents that have none here, and the way to all of them. */
 .routines-horizon__rest {
@@ -317,6 +324,12 @@ html:not([data-pointer]) .routine-row__title:focus-visible {
 }
 .routine-row__to > svg {
   color: var(--faint);
+}
+/* When it runs, then its next run, as a line of facts: each moves whole to the next line, no "·" left at a line's end. */
+.routine-row__when {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
 }
 .routine-row__chip {
   flex: none;

@@ -997,14 +997,9 @@ function RoutineRow({
         <span className="routine-row__sub">
           <span className="routine-row__to ac-iconline">
             <Icon name={triggerIcon(r, Boolean(widget), reminder)} size={14} />
-            <span>
+            <span className="routine-row__when">
               <span>{when(r)}</span>
-              {nextText(r, now) && (
-                <>
-                  {" · "}
-                  <span className={cx(running && "is-live")}>{nextText(r, now)}</span>
-                </>
-              )}
+              {nextText(r, now) && <span className={cx(running && "is-live")}>{nextText(r, now)}</span>}
             </span>
           </span>
           {mailTrouble(r) && (
