@@ -69,6 +69,7 @@ import { useFollowEnd } from "./screen/useFollowEnd";
 import { useKeepPlace } from "./screen/useKeepPlace";
 import { nameDropOf } from "./screen/who-logic";
 import { HereReturns, type WorkLine } from "./screen/work-line";
+import { afterLayout } from "./scroll";
 import { createSelecting } from "./selecting";
 import { ThreadLanding, useMarkThreadOpen } from "./thread-open";
 
@@ -328,6 +329,7 @@ function Chat({
   if (PERF_BENCH) markChatOpening("rows");
   const follow = useFollowEnd({ channelId, threadId, orgId, meId, myHandle, keyboardAt, awayAsk, rows, data });
   const {
+    aimed,
     atEnd,
     band,
     dock,
@@ -336,6 +338,7 @@ function Chat({
     gliding,
     isFresh,
     listRef,
+    movement,
     openedMessages,
     postedNow,
     readHold,
@@ -352,7 +355,7 @@ function Chat({
     waitingHere,
     markTouched,
   } = follow;
-  const { freeze, leavePlace, placeNow, stickers } = useKeepPlace({ sheet, follow });
+  const { freeze, leavePlace, placeNow, stickers, takeOver } = useKeepPlace({ sheet, follow });
   if (PERF_BENCH) markChatOpening("follow");
   const {
     afterVoice,
@@ -595,12 +598,12 @@ function Chat({
   useTurnEndTap(runs, list, focused && !peeking, followingNow);
   // Whether the conversation follows its end right now. The screen's `atEnd` is false while the list is still on its
   // way down to a message just sent; the list's own follow (`maintainScrollAtEnd`) is on then, and is what counts.
-  const followsEnd = () => {
-    if (readHold) return false;
+  const followsEnd = useLatest(() => {
+    if (!focused || readHold || dragging.current) return false;
     if (followingEnd.current) return true;
     const state = listRef.current?.getState();
     return !!state && (state.isFollowingEnd || state.isAtEnd);
-  };
+  });
   const onComposerBoxLayout = (e: LayoutChangeEvent) => {
     const height = e.nativeEvent.layout.height;
     const before = dock.get();
@@ -618,12 +621,14 @@ function Chat({
     // that the scroll view already shifted is at its end and isn't moved twice.
     // While a send glides, the list's own follow takes the grown dock into the same motion.
     if (grew && followsEnd() && !gliding.current)
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
+      afterLayout(
+        aimed,
+        () => {
+          if (dock.get() !== height || gliding.current || !followsEnd()) return;
           const state = listRef.current?.getState();
-          if (followsEnd() && state && state.distanceFromEnd > END_SLACK)
-            void listRef.current?.scrollToEnd({ animated: true });
-        }),
+          if (state && state.distanceFromEnd > END_SLACK) void listRef.current?.scrollToEnd(movement);
+        },
+        2,
       );
   };
   const bottomPad = Math.max(insets.bottom, 10);
@@ -897,6 +902,8 @@ function Chat({
                     setupIntro={setupIntro}
                     waveFrom={waveFrom}
                     dragging={dragging}
+                    takeOver={takeOver}
+                    movement={movement}
                     releaseAtEnd={releaseAtEnd}
                     openPinsHere={openPinsHere}
                     goToPinHere={goToPinHere}

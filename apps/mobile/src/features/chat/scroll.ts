@@ -17,6 +17,31 @@ import type { Row } from "./screen/rows";
  */
 export const STICK_TO_END_THRESHOLD = 0.15;
 
+const GLIDE = { animated: true } as const;
+const INSTANT = { animated: false } as const;
+
+/** Stable options for the list and for explicit jumps. Reduced motion still follows a conversation at its end. */
+export const scrollMotion = (reduced: boolean) => (reduced ? INSTANT : GLIDE);
+
+export const followAtEnd = (motion: ReturnType<typeof scrollMotion>, reading: boolean, gap: boolean) =>
+  reading || gap ? false : motion;
+
+/** A layout correction queued before a drag or a new destination must never take the list back from the reader. */
+export function afterLayout(
+  aimed: { current: number },
+  move: () => void,
+  frames = 1,
+  frame: (run: () => void) => void = requestAnimationFrame,
+) {
+  const target = aimed.current;
+  const next = () => {
+    if (target !== aimed.current) return;
+    if (--frames > 0) frame(next);
+    else move();
+  };
+  frame(next);
+}
+
 /** How far before the screen opened a message may be dated and still be one arriving now (the clocks differ). */
 export const ARRIVING_SLACK_MS = 2000;
 

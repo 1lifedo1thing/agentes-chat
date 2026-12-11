@@ -13,7 +13,17 @@ import type { useAwayAsk } from "../asks";
 import type { OpenedMessages } from "../ClippedMessage";
 import { composerLift, createDockHeight } from "../dock-height";
 import { timesOnPull } from "../look";
-import { appendedKeys, arrivesNow, bandAim, lastSeenKey, scrollRowReader, type Unseen, unseenBelow } from "../scroll";
+import {
+  afterLayout,
+  appendedKeys,
+  arrivesNow,
+  bandAim,
+  lastSeenKey,
+  scrollMotion,
+  scrollRowReader,
+  type Unseen,
+  unseenBelow,
+} from "../scroll";
 import { useSwipeTimePan } from "../swipe-time";
 import { FRESH_MS } from "./constants";
 import { createValueStore, useLatest } from "./hooks";
@@ -51,6 +61,8 @@ export function useFollowEnd({
   data: Pick<ChatData, "atWork" | "focused" | "gap" | "list" | "rowLook" | "toLatest">;
 }) {
   const { atWork, focused, gap, list, rowLook, toLatest } = data;
+  const stillRows = useReducedMotion();
+  const movement = scrollMotion(stillRows);
   // ── Following the end ──
   // The list sticks to the end only while the person is near it (Legend List's maintainScrollAtEnd); farther
   // up nothing moves (the scroll is never taken): the round button at the top right counts what arrived below (in
@@ -164,9 +176,9 @@ export function useFollowEnd({
     toReadRef.current = null;
     setReadHold(false);
     setAtEnd(true);
-    setGlide((n) => n + 1);
-    requestAnimationFrame(() => void listRef.current?.scrollToEnd({ animated: true }));
-  }, [letGo, gap, toLatest]);
+    if (movement.animated) setGlide((n) => n + 1);
+    afterLayout(aimed, () => void listRef.current?.scrollToEnd(movement));
+  }, [letGo, gap, toLatest, movement]);
 
   // The person is at the end of what they were reading (they scrolled there, or the list landed there): the list
   // follows again, and the round button, with nothing below to go to, goes.
@@ -185,14 +197,14 @@ export function useFollowEnd({
       letGo();
       setReadHold(true);
       // After the render that turns following off, so the end doesn't pull it back down.
-      requestAnimationFrame(() => {
+      afterLayout(aimed, () => {
         const index = listRef.current?.getState().indexByKey(key);
         if (index === undefined) return;
-        void listRef.current?.scrollToIndex({ index, animated: true, ...aimAt(index, 0.5, "end") })?.then(releaseAtEnd);
+        void listRef.current?.scrollToIndex({ index, ...movement, ...aimAt(index, 0.5, "end") })?.then(releaseAtEnd);
       });
       return true;
     },
-    [rows, letGo, aimAt, releaseAtEnd],
+    [rows, letGo, aimAt, releaseAtEnd, movement],
   );
   // The same function whatever the rows: the line above the composer isn't drawn again by each message.
   const seeAsk = useLatest(() => void holdAt(awayAsk?.ask.messageId));
@@ -233,8 +245,6 @@ export function useFollowEnd({
   useEffect(() => {
     prevKeysRef.current = rowKeys;
   }, [rowKeys]);
-  // Less motion asked for: nothing rises in.
-  const stillRows = useReducedMotion();
   // The way to the times in a conversation of bubbles (they hold none): a pull to the left (`swipe-time.tsx`).
   const timePull = useSharedValue(0);
   const timePan = useSwipeTimePan(timePull, timesOnPull(rowLook.style), stillRows);
@@ -261,6 +271,7 @@ export function useFollowEnd({
     isFresh,
     letGo,
     listRef,
+    movement,
     openedAt,
     openedMessages,
     postedNow,
