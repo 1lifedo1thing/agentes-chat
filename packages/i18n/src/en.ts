@@ -17915,8 +17915,7 @@ export const en = {
     name: "Database",
     cardText: "Postgres, read-only: agents query your data.",
     auth: "Address and password",
-    connectText:
-      "Agents read your Postgres database to answer questions about your data. They never change it.",
+    connectText: "Agents read your Postgres database to answer questions about your data. They never change it.",
     providerLabel: "Where the database is",
     provider: {
       supabase: "Supabase",
@@ -17929,8 +17928,7 @@ export const en = {
     nameHelp: "How the database shows for you and for the agents.",
     namePlaceholder: "E.g.: Production",
     url: "Database address",
-    urlHelp:
-      "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents.",
+    urlHelp: "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents.",
     urlPlaceholder: "postgres://user:password@host/db",
     urlInvalid: "Paste an address that starts with postgres://, or fill in the fields under Advanced.",
     scope: "Which databases",

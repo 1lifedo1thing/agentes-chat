@@ -7432,8 +7432,7 @@ export const ptBR = {
           titlePlan: "Adicionar o {{plan}}",
           againTitle: "Entrar de novo no {{brand}}",
           /** Before a new sign-in where the person has accounts of that AI there: the browser would bring one of those back. */
-          haveNote:
-            "Você já tem {{accounts}} aqui. Para outra conta, copie o link e abra numa janela anônima.",
+          haveNote: "Você já tem {{accounts}} aqui. Para outra conta, copie o link e abra numa janela anônima.",
           againNote: "Entre de novo como {{account}}. O {{name}} volta a pensar com ela assim que você terminar.",
           againNote_female:
             "Entre de novo como {{account}}. A {{name}} volta a pensar com ela assim que você terminar.",
@@ -12952,8 +12951,7 @@ export const ptBR = {
       /** Every Grok login the viewer owns at once (issue #319): one sign-in per agent, removed together. */
       removeAllGrok: "Remover todos os logins do Grok",
       removeAllTitle: "Remover todos os {{n}} logins do Grok?",
-      removeAllText:
-        "Os agentes deles em {{computers}} param de usar o Grok. Os logins de outras pessoas ficam.",
+      removeAllText: "Os agentes deles em {{computers}} param de usar o Grok. Os logins de outras pessoas ficam.",
       removeAllDone: "{{n}} logins do Grok removidos.",
       disconnect: "Desconectar",
       renameTitle: "Renomear {{label}}",
@@ -12961,11 +12959,9 @@ export const ptBR = {
       disconnectTitle: "Desconectar {{label}}?",
       disconnectAgent: "{{agent}} deixa de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
       disconnectAgents_one: "{{agents}} deixa de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
-      disconnectAgents_other:
-        "{{agents}} deixam de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
+      disconnectAgents_other: "{{agents}} deixam de pensar com ela. O {{computer}} sai da conta e apaga o login salvo.",
       disconnectNone: "O {{computer}} sai da conta e apaga o login salvo.",
-      disconnectMoves_one:
-        "{{agents}} passa a pensar com {{next}}. O {{computer}} sai da conta e apaga o login salvo.",
+      disconnectMoves_one: "{{agents}} passa a pensar com {{next}}. O {{computer}} sai da conta e apaga o login salvo.",
       disconnectMoves_other:
         "{{agents}} passam a pensar com {{next}}. O {{computer}} sai da conta e apaga o login salvo.",
       disconnected: "{{label}} desconectada.",
@@ -17667,8 +17663,7 @@ export const ptBR = {
     name: "Banco de dados",
     cardText: "Postgres, só leitura: os agentes consultam seus dados.",
     auth: "Endereço e senha",
-    connectText:
-      "Os agentes leem o seu banco Postgres para responder sobre os seus dados. Eles nunca o alteram.",
+    connectText: "Os agentes leem o seu banco Postgres para responder sobre os seus dados. Eles nunca o alteram.",
     providerLabel: "Onde fica o banco",
     provider: {
       supabase: "Supabase",
@@ -17681,8 +17676,7 @@ export const ptBR = {
     nameHelp: "É como o banco aparece para você e para os agentes.",
     namePlaceholder: "Ex.: Produção",
     url: "Endereço do banco",
-    urlHelp:
-      "Começa com postgres://. Fica cifrado. Ninguém vê depois, nem os agentes.",
+    urlHelp: "Começa com postgres://. Fica cifrado. Ninguém vê depois, nem os agentes.",
     urlPlaceholder: "postgres://usuario:senha@host/banco",
     urlInvalid: "Cole um endereço que comece com postgres://, ou preencha os campos em Avançado.",
     scope: "Quais bancos",

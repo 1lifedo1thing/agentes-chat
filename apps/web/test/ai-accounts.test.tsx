@@ -343,9 +343,7 @@ describe("IA e uso: the viewer's own accounts", () => {
     const { state } = await page([WORK, MINIMAX]);
     await click(await action(await opened(rows()[0]), "Desconectar"));
     const confirm = screen().getAllByRole("dialog", { name: "Desconectar Trabalho?" }).at(-1) as HTMLElement;
-    expect(confirm.textContent).toContain(
-      "Ada deixa de pensar com ela. O MacBook sai da conta e apaga o login salvo.",
-    );
+    expect(confirm.textContent).toContain("Ada deixa de pensar com ela. O MacBook sai da conta e apaga o login salvo.");
     await click(within(confirm).getByRole("button", { name: "Desconectar" }));
     await settle(4);
     expect(state.calls.find((c) => c.method === "machines.removeAccount")?.args).toEqual([
