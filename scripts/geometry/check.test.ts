@@ -162,8 +162,10 @@ describe("geometry check", () => {
     for (const twin of ["good-menuitem--face", "good-rim--face"]) expect(fixture).toContain(twin);
     // A glyph-led action among faces wraps its line under its name: a described row's height, not an option's.
     expect(fixture).toContain("good-menuitem--glyph");
-    // An option with nothing under its name, in a list where others say more, is their height.
-    expect(fixture).toContain("good-menuitem--even");
+    // A select's option with no description, among ones with it, takes their height.
+    for (const twin of ["bad-menuitem--even", "good-menuitem--even"]) expect(fixture).toContain(twin);
+    // A search list's option with nothing under its name, among ones with it, takes their height too.
+    expect(fixture).toContain("good-menuitem--search");
     // A chip field grown to a second line of tokens is still the stack's height on its first.
     expect(fixture).toContain("good-fieldwidth--grown");
     for (const rule of SELF_TESTED) {
