@@ -32,7 +32,7 @@ import {
   union,
   updateShape,
 } from "@agenteschat/live/canvas";
-import { DetailsDialog, EmptyState, isApple, transferFiles } from "@agenteschat/ui";
+import { Button, DetailsDialog, EmptyState, isApple, PHONE_QUERY, transferFiles, useMatchMedia } from "@agenteschat/ui";
 import {
   type ClipboardEvent,
   type CSSProperties,
@@ -301,6 +301,7 @@ function CanvasEditor({
   const peers = useLivePeers(room);
   const bg = useLiveSelector(room, canvasBackground) ?? "dots";
   const fileAgent = useFileAgentHere();
+  const phone = useMatchMedia(PHONE_QUERY);
   const retry = useRetryImages(orgId, fileId);
   // Who adds what this person draws (ADR 0196 §6): the app's own edits carry no author, so each new shape says it.
   const { me: account } = useOrg();
@@ -2371,8 +2372,27 @@ function CanvasEditor({
               )}
               {empty && (
                 <div className="cnv__empty">
-                  {/* Words only: the dock under it holds the note, the picture and the agent to ask. */}
-                  <EmptyState size="panel" title={t("live.canvas.empty.title")}>
+                  {/* The dock under it holds the picture and the agent to ask: on a phone they sit past its edge, so
+                      they show here too. */}
+                  <EmptyState
+                    size="panel"
+                    title={t("live.canvas.empty.title")}
+                    actions={
+                      phone &&
+                      !readOnly && (
+                        <>
+                          <Button size="sm" icon="image" onClick={() => fileInput.current?.click()}>
+                            {t("live.canvas.tools.image")}
+                          </Button>
+                          {onAsk && fileAgent && (
+                            <Button size="sm" variant="agent" onClick={() => onAsk()}>
+                              {t("live.conversation.ask", agentGrammar(fileAgent.name))}
+                            </Button>
+                          )}
+                        </>
+                      )
+                    }
+                  >
                     {readOnly ? t("live.canvas.empty.readOnly") : t("live.canvas.empty.text")}
                   </EmptyState>
                 </div>
