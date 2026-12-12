@@ -307,6 +307,7 @@ import type {
   UndoAllResult,
   UnreadFile,
   UnreadTask,
+  UsageOverview,
   UsageQueue,
   UsageReport,
   WaitingList,
@@ -437,6 +438,8 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
           `${org(orgId)}/channels/${enc(channelId)}/mute`,
           muted ? { method: "PUT", json: {} } : { method: "DELETE" },
         ),
+      markUnread: (orgId, channelId) =>
+        request<void>(`${org(orgId)}/channels/${enc(channelId)}/read`, { method: "DELETE" }),
       markThreadRead: (orgId, threadId) => request<void>(`${org(orgId)}/threads/${enc(threadId)}/read`, { json: {} }),
       unreadThreads: async (orgId) => unreadThreadsOf(await request<UnreadThreads>(`${org(orgId)}/unread-threads`)),
       markAllThreadsRead: async (orgId) =>
@@ -976,6 +979,7 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         ),
       usageReport: (orgId, since) => request<UsageReport>(`${org(orgId)}/usage/report`, { query: { since } }),
       planUsage: (orgId) => request<OrgPlanUsage>(`${org(orgId)}/usage/plans`),
+      usageOverview: (orgId, period) => request<UsageOverview>(`${org(orgId)}/usage/overview`, { query: { period } }),
       peopleUsage: (orgId, period = {}) => request<PeopleUsage>(`${org(orgId)}/usage/people`, { query: period }),
       peopleUsageCsvUrl: (orgId, period = {}) => {
         const qs = new URLSearchParams(Object.entries(period).filter((e): e is [string, string] => !!e[1]));
@@ -1204,8 +1208,6 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         request<void>(`${org(orgId)}/runs/${enc(runId)}/cancel`, {
           json: { ...(reason ? { reason } : {}), ...(chain ? { chain } : {}) },
         }),
-      stopReason: (orgId, runId, reason) =>
-        request<void>(`${org(orgId)}/runs/${enc(runId)}/stop-reason`, { json: { reason } }),
       continueRun: (orgId, runId) =>
         request<{ runId: string }>(`${org(orgId)}/runs/${enc(runId)}/continue`, { json: {} }),
       activeRuns: async (orgId, channelId) => {

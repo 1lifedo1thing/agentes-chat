@@ -169,8 +169,10 @@ describe("Configurações do workspace", () => {
       await go(seedState({ telemetry: { enabled: true, envOff: true, report: { report: 1, install: "desktop" } } }));
       const here = screen().getByRole("region", { name: "Estatísticas de uso" });
       expect(here.querySelector(".ac-setrow__status")?.textContent).toBe(
-        "Desligado no app do agentes.chat deste computador.Abrir Servidor neste Mac",
+        "Desligado no app do agentes.chat deste computador.",
       );
+      // Its way there on a line of its own under the row, not beside the switch.
+      expect(here.querySelector(".ac-setrow__under")?.textContent).toBe("Abrir Servidor neste Mac");
       await click(within(here).getByRole("button", { name: "Abrir Servidor neste Mac" }));
       expect(asked).toContainEqual({ kind: "settings", section: "server", focus: "telemetry" });
       // An app from before This Mac's settings: its Preferences, on Servers.
@@ -204,21 +206,36 @@ describe("Configurações do workspace", () => {
     expect(screen().getByRole("dialog", { name: "Abrir em outro dispositivo" })).toBeTruthy();
   });
 
-  test("Notificações in a browser: the Mac app's row offers the app, on the apps tab", async () => {
+  test("Notificações: the Mac app's row offers the app in a browser, its own settings in the app", async () => {
     await go(seedState(), "settings/notifications");
     const row = document.getElementById("notice-mac-help")?.closest(".ac-setrow") as HTMLElement;
     const get = within(row).getByRole("link", { name: "Baixar" });
     expect(get.getAttribute("href")).toBe(`/org/${ORG_ID}/settings/download`);
     // In the app itself there is nothing to download.
     cleanup();
-    const win = window as { __agentesDesktop?: unknown };
+    const win = window as { __agentesDesktop?: unknown; __TAURI_INTERNALS__?: unknown };
     win.__agentesDesktop = { version: "0.8.6" };
+    const asked: Record<string, unknown>[] = [];
     try {
       await go(seedState(), "settings/notifications");
       const inApp = document.getElementById("notice-mac-help")?.closest(".ac-setrow") as HTMLElement;
       expect(within(inApp).queryByRole("link")).toBeNull();
+      // An app with its own settings: the row opens them where its notifications are chosen.
+      cleanup();
+      win.__agentesDesktop = { version: "0.20.0", settings: 1 };
+      win.__TAURI_INTERNALS__ = {
+        invoke: async (cmd: string, args: { request?: Record<string, unknown> }) => {
+          if (cmd === "this_mac" && args.request) asked.push(args.request);
+          return args.request?.kind === "status" ? { orgs: [] } : {};
+        },
+      };
+      await go(seedState(), "settings/notifications");
+      const withSettings = document.getElementById("notice-mac-help")?.closest(".ac-setrow") as HTMLElement;
+      await click(within(withSettings).getByRole("button", { name: "Ajustes do app" }));
+      expect(asked.at(-1)).toEqual({ kind: "settings", section: "app", focus: "notifications" });
     } finally {
       delete win.__agentesDesktop;
+      delete win.__TAURI_INTERNALS__;
     }
   });
 
@@ -733,7 +750,7 @@ describe("Configurações do workspace", () => {
     expect(screen().queryByRole("button", { name: "Adicionar conector" })).toBeNull();
     cleanup();
     // IA e uso: the plans in percentages, never the workspace's keys, money or report.
-    await go(state, "settings/usage");
+    await go(state, "settings/usage?tab=accounts");
     expect(screen().queryByRole("region", { name: "Chaves de API" })).toBeNull();
     const plans = screen().getByRole("region", { name: "Contas" });
     expect(within(plans).getByRole("meter", { name: "5 horas" }).getAttribute("aria-valuenow")).toBe("62");
@@ -781,10 +798,10 @@ describe("Configurações do workspace", () => {
     expect(screen().getByRole("heading", { level: 2, name: "Sua conta" })).toBeTruthy();
   });
 
-  test("AI and usage: the accounts' card says what it lists behind its title's ⓘ; no card has a subtitle or footer", async () => {
-    await go(seedState(), "settings/usage");
+  test("AI and usage: the accounts' lists stand on the page, no card around them; no card has a subtitle or footer", async () => {
+    await go(seedState(), "settings/usage?tab=accounts");
     const plans = screen().getByRole("region", { name: "Contas" });
-    expect(hintOf("Contas", plans)).toMatchObject({ hidden: true });
+    expect(plans.closest(".ac-card")).toBeNull();
     expect(plans.querySelector(".ac-card__sub, .ac-card__foot")).toBeNull();
     await usageTab();
     expect(
@@ -820,7 +837,7 @@ describe("a plan account's agents (IA e uso › Contas)", () => {
   };
 
   test("the bar split in each agent's color, then one list biggest share first, then when it renews and the month", async () => {
-    await renderApp(`/org/${ORG_ID}/settings/usage`, { api: crowded() });
+    await renderApp(`/org/${ORG_ID}/settings/usage?tab=accounts`, { api: crowded() });
     await settle(5);
     await click(screen().getByRole("button", { name: /^A conta que os seus agentes dividem/ }));
     const plans = screen().getAllByRole("dialog").at(-1) as HTMLElement;

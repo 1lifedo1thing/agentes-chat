@@ -276,6 +276,7 @@ import type {
   ThreadPatch,
   ToolDecision,
   UnreadEvent,
+  UsageOverviewPeriod,
   WebhookProvider,
   WebhookSetup,
   WifiPairing,
@@ -4829,6 +4830,17 @@ export const usePlanUsage = (orgId: string) => {
   return useQuery({ queryKey: keys.planUsage(orgId), queryFn: () => api.orgs.planUsage(orgId) });
 };
 
+/** Configurações › IA e uso › Uso (ADR 0296): will the AI last until it renews, and a period's use. */
+export const useUsageOverview = (orgId: string, period: UsageOverviewPeriod = "month") => {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.usageOverview(orgId, period),
+    queryFn: () => api.orgs.usageOverview(orgId, period),
+    // Another period keeps the last one's numbers on screen until its own come.
+    placeholderData: (previous) => previous,
+  });
+};
+
 /** Uso › Pessoas (ADR 0141): each person's use; "Agora" stays live while the page is open. */
 export const usePeopleUsage = (orgId: string, period: { since?: string; until?: string } = {}, enabled = true) => {
   const api = useApi();
@@ -5426,7 +5438,6 @@ export function useToggleReaction(orgId: string, messageId: string) {
   const api = useApi();
   const onAgentReaction = useAgentReaction();
   const qc = useQueryClient();
-  const meId = useMe().data?.user.id;
   const mutationKey = ["reaction", orgId, messageId];
   const queryKey = keys.reactions(orgId, messageId);
   return useMutation({
@@ -5435,6 +5446,8 @@ export function useToggleReaction(orgId: string, messageId: string) {
       on ? api.chat.react(orgId, messageId, reaction) : api.chat.unreact(orgId, messageId, reaction),
     // The pill shows at once; a refused reaction goes back to what was there.
     onMutate: ({ reaction, on }) => {
+      // Only a tap needs the current user. Avoid a subscription to the session for every message.
+      const meId = meUser(qc)?.id;
       if (!meId) return undefined;
       void qc.cancelQueries({ queryKey });
       const before = knownReactions(qc, orgId, messageId);
@@ -9170,6 +9183,30 @@ export function useMarkChannelRead(orgId: string) {
 }
 
 /**
+ * "Marcar como não lida": the row looks unread at once (at least its newest message counts), then the lists read again
+ * for the server's own count. A failure says why (the app's error toast).
+ */
+export function useMarkChannelUnread(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (channelId: string) => part(api, "reads").markUnread?.(orgId, channelId),
+    onMutate: (channelId) => {
+      patchList<Channel[]>(qc, keys.channels(orgId), (list) =>
+        list?.map((c) => (c.id === channelId ? { ...c, unreadCount: Math.max(1, c.unreadCount ?? 0) } : c)),
+      );
+      patchList<DirectMessage[]>(qc, keys.dms(orgId), (list) =>
+        list?.map((d) => (d.channelId === channelId ? { ...d, unread: Math.max(1, d.unread) } : d)),
+      );
+    },
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: keys.channels(orgId) });
+      void qc.invalidateQueries({ queryKey: keys.dms(orgId) });
+    },
+  });
+}
+
+/**
  * The right hand waves under its greeting on the person's first visit to its DM (ADR 0137 §6): decided once, as the
  * DM opens, and kept for the visit. That visit marks the DM read, even with nothing in it yet, so the next one, on
  * any device, has no wave.
@@ -9215,23 +9252,32 @@ export function addDm(qc: QueryClient, orgId: string, dm: DirectMessage) {
 /**
  * A conversation shows nothing unread in the cached lists (read here or on another device), read up to `lastReadAt`
  * when the server said (`channel.read`). True when its last line came after that read: something there may be unread
- * still, and the list reads again.
+ * still (a read moved back, "Marcar como não lida"), so its row keeps its count until the list reads again.
  */
 function clearUnread(qc: QueryClient, orgId: string, channelId: string, lastReadAt?: string): boolean {
   let after = false;
   const read = lastReadAt ? { lastReadAt } : {};
+  const past = (line: { id: string; createdAt: string } | null | undefined) =>
+    Boolean(lastReadAt && line && landedAfter(line, Date.parse(lastReadAt)));
   patchList<Channel[]>(qc, keys.channels(orgId), (list) =>
     list?.map((c) => {
       if (c.id !== channelId) return c;
-      if (lastReadAt && c.lastMessage && landedAfter(c.lastMessage, Date.parse(lastReadAt))) after = true;
+      if (past(c.lastMessage)) {
+        after = true;
+        return { ...c, ...read };
+      }
       return { ...c, unreadCount: 0, mentionCount: 0, ...read };
     }),
   );
   patchList<DirectMessage[]>(qc, keys.dms(orgId), (list) =>
     list?.map((d) => {
       if (d.channelId !== channelId) return d;
-      if (lastReadAt && d.lastMessage && landedAfter(d.lastMessage, Date.parse(lastReadAt))) after = true;
-      return { ...d, unread: 0, ...(lastReadAt ? { lastReadAt, everRead: true } : {}) };
+      const marked = lastReadAt ? { lastReadAt, everRead: true } : {};
+      if (past(d.lastMessage)) {
+        after = true;
+        return { ...d, ...marked };
+      }
+      return { ...d, unread: 0, ...marked };
     }),
   );
   return after;
@@ -9872,19 +9918,6 @@ export function useContinueTasks(orgId: string) {
       readList(qc, `${orgId}:task-manager`, { queryKey: keys.taskManager(orgId) });
       void qc.invalidateQueries({ queryKey: keys.working(orgId) });
     },
-  });
-}
-
-/** "Dizer por quê" after stopping a task: the agent reads it (only who stopped it, once). */
-export function useStopReason(orgId: string) {
-  const api = useApi();
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (input: { runId: string; reason: string }) => {
-      if (!api.agents.stopReason) throw new Error("This server can't take a reason yet");
-      return api.agents.stopReason(orgId, input.runId, input.reason);
-    },
-    onSettled: () => readList(qc, `${orgId}:task-manager`, { queryKey: keys.taskManager(orgId) }),
   });
 }
 
