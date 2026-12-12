@@ -52,7 +52,8 @@ workers=$(( $(getconf _NPROCESSORS_ONLN) * 3 / 4 ))
 [ "$workers" -ge 1 ] || workers=1
 step "test backend 1/3" "bun test --parallel=$workers packages/engine/test/[a-m]*.test.ts"
 step "test backend 2/3" "bun test --parallel=$workers packages/engine/test/[!a-m]*.test.ts packages/adapters packages/analytics packages/config packages/db packages/modules packages/providers packages/client packages/i18n packages/tokens packages/setup packages/live"
-step "test backend 3/3" "bun test --parallel=$workers apps/server"
+# The runner fixtures define their own remotes. A machine-wide URL rewrite changes what Git reports to them.
+step "test backend 3/3" "GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null bun test --parallel=$workers apps/server"
 geometry=$(mktemp -d "${TMPDIR:-/tmp}/agentes-geometry.XXXXXX")
 step "test web and design system" "GEOMETRY_OUT=$geometry bun test --parallel=$workers --preload ./scripts/geometry/capture.ts apps/web packages/ui"
 step "geometry" "bun run check:geometry $geometry --text-size xs,xl"
