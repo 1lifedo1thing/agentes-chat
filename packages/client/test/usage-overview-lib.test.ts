@@ -142,7 +142,7 @@ test("the number's words, the change against the span before and the cost", () =
   );
   expect(plain(costLine(pt, "pt-BR", view({ usd: 38.49 })))).toBe("US$ 38,49 cobrados pela chave de API.");
   expect(plain(costLine(pt, "pt-BR", view({ billedUsd: 0 })))).toBe(
-    "≈ US$ 526 pelo preço da API, que os planos já cobrem.",
+    "≈ US$ 526 pelo preço da API, cobertos pelos planos.",
   );
   // Without money, no cost at all.
   expect(costLine(pt, "pt-BR", view({ usd: undefined }))).toBeNull();
