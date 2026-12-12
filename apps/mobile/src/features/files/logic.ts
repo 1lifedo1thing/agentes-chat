@@ -372,6 +372,24 @@ export function pageStep(index: number, by: -1 | 1, count: number): number | nul
   return to >= 0 && to < count ? to : null;
 }
 
+interface ViewerControls {
+  zoomed: boolean;
+  chrome: boolean;
+  restore: boolean;
+}
+
+/** Zoom hides the bars temporarily. A tap or the video's own controls make an explicit choice instead. */
+export function viewerControls(
+  state: ViewerControls,
+  action: "zoom" | "fit" | "tap" | "show" | "hide",
+): ViewerControls {
+  if (action === "zoom") return state.zoomed ? state : { zoomed: true, chrome: false, restore: state.chrome };
+  if (action === "fit")
+    return state.zoomed ? { zoomed: false, chrome: state.restore || state.chrome, restore: false } : state;
+  const chrome = action === "tap" ? !state.chrome : action === "show";
+  return state.chrome === chrome && !state.restore ? state : { zoomed: state.zoomed, chrome, restore: false };
+}
+
 /** The iOS viewer keeps the page count between the arrows if the translated text fits. Otherwise
  * show it in the subtitle. Keep 44 points for every button, including both ends of the gallery. */
 export function pagerLabelRoom(width: number, scale: number, label: string, actions: number): number {

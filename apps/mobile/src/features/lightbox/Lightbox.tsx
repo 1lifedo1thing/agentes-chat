@@ -34,7 +34,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 import { haptics, useReducedMotion } from "@/ui";
-import { GAP, PageVideo, PLAYED_S, ViewerBars, viewerStyles } from "../files/ImageViewer";
+import { GAP, PageVideo, PLAYED_S, useViewerControls, ViewerBars, viewerStyles } from "../files/ImageViewer";
 import { pictureKey, pictureWasDrawn, standInOf, usePicture } from "../files/source";
 import { keptStill } from "../files/VideoPlayer";
 import type { VideoMoment } from "../files/video-controls";
@@ -230,9 +230,8 @@ function LightboxView({
   const pager = useRef<PagerView>(null);
   const { items } = open;
   const [index, setIndex] = useState(open.index);
-  const [zoomed, setZoomed] = useState(false);
   const [paging, setPaging] = useState(false);
-  const [chrome, setChrome] = useState(true);
+  const { chrome, zoomed, onTap, onZoom, setChrome } = useViewerControls(true);
   const [bars, setBars] = useState(lastBars);
   // A finger on a video's timeline: the pages hold still under it.
   const [holding, setHolding] = useState(false);
@@ -406,11 +405,6 @@ function LightboxView({
     });
   }, [media, talkFile, pins, openTalk, leave]);
 
-  const onZoom = useCallback((now: boolean) => {
-    setZoomed(now);
-    if (now) setChrome(false);
-  }, []);
-  const onTap = useCallback(() => setChrome((v) => !v), []);
   const turn = (to: number) => {
     if (reduced) pager.current?.setPageWithoutAnimation(to);
     else pager.current?.setPage(to);
@@ -433,7 +427,7 @@ function LightboxView({
         onPageSelected={(e) => {
           const next = Math.round(e.nativeEvent.position);
           setIndex(next);
-          setZoomed(false);
+          onZoom(false);
           open.onIndexChange?.(next);
         }}
         onPageScrollStateChanged={(e) => setPaging(e.nativeEvent.pageScrollState !== "idle")}

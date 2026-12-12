@@ -7,7 +7,16 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useIsFocused, useNavigation } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import type { VideoPlayer as Player, VideoThumbnail } from "expo-video";
-import { type MutableRefObject, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type MutableRefObject,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
@@ -68,12 +77,25 @@ import { FileTalkLine, TALK_LINE_H } from "../live-files/talk/TalkLine";
 import { useDirectory, useMeId, useOrgId } from "../shared/hooks";
 import { goBack } from "../shared/parts";
 import { savedAt, useFileActions, useSavedWhen } from "./actions";
-import { decodeFileList, fileInfo, type MediaView, pagerLabelRoom, pageStep } from "./logic";
+import { decodeFileList, fileInfo, type MediaView, pagerLabelRoom, pageStep, viewerControls } from "./logic";
 import { pictureKey, standInOf, usePicture, useRemoteFile } from "./source";
 import { keptStill, ViewerVideo } from "./VideoPlayer";
 import type { VideoMoment } from "./video-controls";
 import { PageWait, ZoomPicture } from "./ZoomPicture";
 import { awaySpeed, type PictureTap, pullCloses, pullDirection, pulledPlacement, type Size } from "./zoom";
+
+/** The viewer pushed by a file link and the one growing out of a chat tile share the same gestures. */
+export function useViewerControls(initiallyShown: boolean) {
+  const [{ chrome, zoomed }, update] = useReducer(viewerControls, {
+    zoomed: false,
+    chrome: initiallyShown,
+    restore: false,
+  });
+  const onZoom = useCallback((now: boolean) => update(now ? "zoom" : "fit"), []);
+  const onTap = useCallback(() => update("tap"), []);
+  const setChrome = useCallback((visible: boolean) => update(visible ? "show" : "hide"), []);
+  return { chrome, zoomed, onTap, onZoom, setChrome };
+}
 
 /**
  * Pictures and videos, full screen, as the phone's own photos: one viewer for both, wherever they open from (a
@@ -156,10 +178,9 @@ function Viewer({
   const files = decodeFileList(rawFiles);
   const first = Math.min(Math.max(Number(at) || 0, 0), Math.max(files.length - 1, 0));
   const [index, setIndex] = useState(first);
-  const [zoomed, setZoomed] = useState(false);
   const [paging, setPaging] = useState(false);
   // Opening on a video, the picture shows alone: a tap brings the bars and its controls.
-  const [chrome, setChrome] = useState(() => files[first]?.view !== "video");
+  const { chrome, zoomed, onTap, onZoom, setChrome } = useViewerControls(files[first]?.view !== "video");
   // How tall the bars are: a video's controls sit just over the bottom one.
   const [bars, setBars] = useState({ top: 0, bottom: 0 });
   // A finger on a video's timeline: the pages hold still under it.
@@ -226,13 +247,6 @@ function Viewer({
     else openTalk({ selection: null });
   }, [media, talkFile, pins, openTalk]);
 
-  // Zoomed in, the pager holds still (the fingers move the picture), the side buttons step aside and the bars go.
-  const onZoom = useCallback((now: boolean) => {
-    setZoomed(now);
-    if (now) setChrome(false);
-  }, []);
-  const onTap = useCallback(() => setChrome((v) => !v), []);
-
   // The side buttons: the pager slides there, as a swipe would.
   const turn = (to: number) => {
     if (reducedMotion) pager.current?.setPageWithoutAnimation(to);
@@ -255,7 +269,7 @@ function Viewer({
         offscreenPageLimit={1}
         onPageSelected={(e) => {
           setIndex(Math.round(e.nativeEvent.position));
-          setZoomed(false);
+          onZoom(false);
         }}
         onPageScrollStateChanged={(e) => setPaging(e.nativeEvent.pageScrollState !== "idle")}
       >
@@ -1008,9 +1022,9 @@ export function Chrome({
   onTouch?: (() => void) | undefined;
   children: ReactNode;
 }) {
-  const shown = useSharedValue(1);
+  const shown = useSharedValue(visible ? 1 : 0);
   useEffect(() => {
-    shown.value = withTiming(visible ? 1 : 0, { duration: 180 });
+    shown.value = withTiming(visible ? 1 : 0, { duration: 140 });
   }, [visible, shown]);
   const anim = useAnimatedStyle(() => ({
     opacity: shown.value * (1 - Math.min(Math.abs(drag.value) / 80, 1)),

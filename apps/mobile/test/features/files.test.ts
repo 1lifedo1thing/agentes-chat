@@ -27,6 +27,7 @@ import {
   videoBox,
   videoClock,
   videoHeight,
+  viewerControls,
   whereKnown,
   withExtension,
 } from "../../src/features/files/logic";
@@ -329,6 +330,27 @@ describe("viewer", () => {
     // Mounted over the app's screens, and in the sheet that shows the agents' conversations (it presents over them).
     expect(src("../app/(app)/_layout.tsx")).toContain("<Lightbox />");
     expect(src("features/chat/ConsultationScreen.tsx")).toContain("<Lightbox />");
+  });
+
+  test("fitting a picture restores controls hidden by zoom, even after repeated pinch notifications", () => {
+    const shown = { chrome: true, zoomed: false, restore: false };
+    const zoom = viewerControls(shown, "zoom");
+    expect(zoom).toEqual({ zoomed: true, chrome: false, restore: true });
+    expect(viewerControls(zoom, "zoom")).toBe(zoom);
+    expect(viewerControls(zoom, "fit")).toEqual(shown);
+    expect(viewerControls(shown, "fit")).toBe(shown);
+  });
+
+  test("an explicit choice before or during zoom survives going back to fit", () => {
+    const hidden = { chrome: false, zoomed: false, restore: false };
+    const full = viewerControls(hidden, "zoom");
+    expect(viewerControls(full, "fit")).toEqual(hidden);
+    const tapped = viewerControls(full, "tap");
+    expect(viewerControls(tapped, "fit").chrome).toBe(true);
+    const temporary = viewerControls(viewerControls(hidden, "show"), "zoom");
+    expect(viewerControls(viewerControls(temporary, "hide"), "fit")).toEqual(hidden);
+    const twice = viewerControls(viewerControls(temporary, "tap"), "tap");
+    expect(viewerControls(twice, "fit")).toEqual(hidden);
   });
 
   test("‹ › go one picture at a time and never round past the first or the last", () => {
