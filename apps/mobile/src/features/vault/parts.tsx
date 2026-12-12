@@ -2,7 +2,7 @@ import { useRoles, type VaultAccess, type VaultScope } from "@agenteschat/client
 import { type Ref, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, type TextInputInstance, type TextInputProps, View } from "react-native";
-import { fieldText, GROUPED_ROW, GroupedField, GroupedHeader, GroupedList, GroupedRow, Text } from "@/ui";
+import { fieldText, GROUPED_ROW, GroupedField, GroupedHeader, GroupedList, GroupedRow, rowFace, Text } from "@/ui";
 import { AgentFace } from "../shared/Face";
 import { useColors, useDirectory, useOrgId } from "../shared/hooks";
 import { MONO } from "../shared/parts";
@@ -178,7 +178,7 @@ export function AgentRows({
         {agents.map((a) => (
           <GroupedRow
             key={a.id}
-            leading={<AgentFace agentId={a.id} size={32} live={false} />}
+            leading={<AgentFace agentId={a.id} size={rowFace(32)} live={false} />}
             label={a.name}
             {...(a.role ? { sub: a.role } : {})}
             toggle={agentOn(access, a.id)}

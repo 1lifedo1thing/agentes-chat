@@ -45,6 +45,7 @@ import {
   type IconName,
   LineIcon,
   Refreshing,
+  rowFace,
   SCREEN_X,
   SkeletonList,
   Text,
@@ -69,7 +70,7 @@ import { Gap, ReadOnlyNote, SettingsPage } from "./parts";
  * technical detail, and the conversation and the request to open. Words in `@agenteschat/client/lib/audit`.
  */
 
-const FACE = 30;
+const FACE = rowFace(30);
 
 /** Each mark of the shared outcome (`auditOutcome`) as this app's icon. */
 const MARK_ICON: Record<AuditMark, IconName> = {
@@ -227,7 +228,8 @@ function AuditRowView({ row, time }: { row: AuditRow; time: string }) {
       leading={<AuditFace row={row} />}
       label={name ? `${name} ${text}` : text}
       labelLines={2}
-      {...(sub ? { sub } : {})}
+      // Who asked ends the line: it wraps rather than being cut.
+      {...(sub ? { sub, subLines: 2 } : {})}
       below={
         <View style={styles.end}>
           {look ? <OutcomeLine mood={look.mood} mark={look.mark} text={look.text} /> : null}
@@ -340,7 +342,8 @@ export function AuditRowScreen({ id }: { id: string }) {
             onPress={() => router.push(chatHref(row.channel?.id ?? ""))}
           />
         ) : null}
-        {connector ? <GroupedRow label={t("audit.panel.via")} value={connector} /> : null}
+        {/* A fact the sentence above already says (the app it used, when, in the bar's line) isn't said again. */}
+        {connector && !text.includes(connector) ? <GroupedRow label={t("audit.panel.via")} value={connector} /> : null}
         {row.approval ? (
           <GroupedRow label={t("audit.panel.approval")} value={auditApprovalText(t, row.approval)} />
         ) : auditUnasked(row) ? (
@@ -350,7 +353,6 @@ export function AuditRowScreen({ id }: { id: string }) {
           />
         ) : null}
         {row.secret ? <GroupedRow label={t("audit.panel.secret")} value={auditSecretText(t, row.secret)} /> : null}
-        <GroupedRow label={t("audit.panel.when")} value={whenAt(t, i18n.language, row.at)} />
       </GroupedList>
 
       {sent.length > 0 ? (

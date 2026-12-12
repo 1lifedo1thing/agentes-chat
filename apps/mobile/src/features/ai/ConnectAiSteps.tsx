@@ -93,6 +93,7 @@ import {
   InfoHint,
   Locked,
   ProviderLogo,
+  rowFace,
   SkeletonList,
   Text,
   useTheme,
@@ -1129,7 +1130,7 @@ function PlanPage(
           <GroupedHeader>{t("connectAi.agent")}</GroupedHeader>
           <GroupedList>
             <GroupedRow
-              leading={<AgentFace agentId={agent.id} size={30} live={false} />}
+              leading={<AgentFace agentId={agent.id} size={rowFace(30)} live={false} />}
               label={agent.name}
               // Another of the person's agents is a choice on the agent picker's screen, pushed: the row's chevron.
               {...(agents.length > 1 ? { chevron: true, onPress: pick } : {})}

@@ -474,11 +474,14 @@ export function KeyField({
   value,
   onChange,
   label,
+  placeholder,
   onSubmit,
 }: {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  /** Under no header of its own: the label inside the empty field (under one, it would say the header again). */
+  placeholder?: string;
   onSubmit: () => void;
 }) {
   const { t } = useTranslation();
@@ -494,20 +497,22 @@ export function KeyField({
         autoComplete="off"
         spellCheck={false}
         textContentType="none"
-        placeholder={label}
-        placeholderTextColor={c.faint}
+        {...(placeholder ? { placeholder, placeholderTextColor: c.faint } : {})}
         accessibilityLabel={label}
         returnKeyType="done"
         onSubmitEditing={onSubmit}
         style={[fieldText("callout"), styles.input, { color: c.ink }]}
       />
+      {/* A button keeps to its row's top (`alignSelf: flex-start`): its box holds it on the field's middle. */}
       {value ? null : (
-        <Button
-          variant="secondary"
-          size="sm"
-          label={t("mobile.connectors.paste")}
-          onPress={() => void Clipboard.getStringAsync().then((v) => onChange(v.trim()))}
-        />
+        <View>
+          <Button
+            variant="secondary"
+            size="sm"
+            label={t("mobile.connectors.paste")}
+            onPress={() => void Clipboard.getStringAsync().then((v) => onChange(v.trim()))}
+          />
+        </View>
       )}
     </View>
   );

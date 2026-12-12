@@ -5,7 +5,7 @@ import { can } from "@agenteschat/client/lib/permissions";
 import { holdsAll, isEveryone, peopleWith, roleLock, roleName } from "@agenteschat/client/lib/roles";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
-import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, type IconName, useToast } from "@/ui";
+import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, type IconName, rowFace, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { Note } from "../ai/parts";
 import { confirmAction, Gap, SettingsPage } from "../settings/parts";
@@ -231,7 +231,7 @@ function OwnerScreen({ people }: { people: Person[] }) {
         {owners.map((p) => (
           <GroupedRow
             key={p.userId}
-            leading={<Face who={{ type: "person", id: p.userId }} size={30} live={false} />}
+            leading={<Face who={{ type: "person", id: p.userId }} size={rowFace(30)} live={false} />}
             label={p.userId === viewer.userId ? `${p.name}${t("common.youSuffix")}` : p.name}
             sub={p.email}
             subLines={2}

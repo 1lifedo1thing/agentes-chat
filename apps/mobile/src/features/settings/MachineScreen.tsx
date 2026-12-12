@@ -93,6 +93,7 @@ import {
   GroupedRow,
   Icon,
   ProviderLogo,
+  rowFace,
   SkeletonList,
   Text,
   useToast,
@@ -365,7 +366,7 @@ function MachinePage({ machineId }: { machineId: string }) {
             {m.agents.map((a, i) => (
               <GroupedRow
                 key={a.id}
-                leading={<AgentFace agentId={a.id} size={30} live={false} />}
+                leading={<AgentFace agentId={a.id} size={rowFace(30)} live={false} />}
                 label={a.name}
                 sub={`@${a.handle}`}
                 // View screen: the agent's computer, full screen, for whoever may watch it (its screen's state answers
@@ -384,7 +385,7 @@ function MachinePage({ machineId }: { machineId: string }) {
             ))}
             {sharedOf && sharedDesktop.isSuccess ? (
               <GroupedRow
-                leading={<AgentFace agentId={sharedOf.id} size={30} live={false} />}
+                leading={<AgentFace agentId={sharedOf.id} size={rowFace(30)} live={false} />}
                 label={t("rightHand.sharedName", { name: sharedOf.name })}
                 hint={{
                   name: t("common.about", { label: t("rightHand.sharedName", { name: sharedOf.name }) }),
@@ -1128,7 +1129,7 @@ function BrowserSection({ machine: m, onTurnOff }: { machine: Machine; onTurnOff
                 return (
                   <GroupedRow
                     key={agent.id}
-                    leading={<AgentFace agentId={agent.id} size={30} mode={waiting ? "idle" : "think"} />}
+                    leading={<AgentFace agentId={agent.id} size={rowFace(30)} mode={waiting ? "idle" : "think"} />}
                     label={agent.name}
                     {...(open.kind === "ask" && open.instructions
                       ? { sub: open.instructions }
@@ -1157,7 +1158,7 @@ function BrowserSection({ machine: m, onTurnOff }: { machine: Machine; onTurnOff
               {allowed.map(({ agent, domains }) => (
                 <GroupedRow
                   key={agent.id}
-                  leading={<AgentFace agentId={agent.id} size={30} live={false} />}
+                  leading={<AgentFace agentId={agent.id} size={rowFace(30)} live={false} />}
                   label={agent.name}
                   sub={
                     domains?.length
@@ -1292,7 +1293,7 @@ function GrantSection({ machine: m }: { machine: Machine }) {
         <>
           <GroupedFooter>
             {app
-              ? t("machines.access.grantText")
+              ? t("machines.access.grantText", { device: t(`machines.thisMac.device.${computerKind(m.os)}`) })
               : system
                 ? t("machines.access.grantTextAdmin")
                 : t("machines.access.grantTextTerminal")}
@@ -1338,7 +1339,7 @@ export function FolderScreen({ machineId, path }: { machineId: string; path: str
               {grant.agents.map((id) => (
                 <GroupedRow
                   key={id}
-                  leading={<AgentFace agentId={id} size={30} live={false} />}
+                  leading={<AgentFace agentId={id} size={rowFace(30)} live={false} />}
                   label={nameOf(id)}
                   // The row's ×: this agent alone off the folder (the system's confirmation first).
                   remove={{

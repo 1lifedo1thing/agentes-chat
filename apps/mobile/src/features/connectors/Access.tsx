@@ -26,6 +26,7 @@ import {
   GroupedFooter,
   GroupedList,
   GroupedRow,
+  rowFace,
   SearchField,
   SkeletonList,
   Text,
@@ -54,7 +55,7 @@ import {
 import { pickLevel } from "./pick-level";
 
 /** A face in the rows' 36 pt leading column, as the other pickers'. */
-const FACE = 36;
+const FACE = rowFace(36);
 
 /** The agents that have a connection now, read from their access trees, and how many the team has. */
 export function useConnectionUsers(item: ConnectedItem | undefined) {

@@ -28,6 +28,7 @@ import {
   Locked,
   PersonAvatar,
   type RowMenuItem,
+  rowFace,
   useRevealCount,
   useToast,
 } from "@/ui";
@@ -207,7 +208,7 @@ const MemberRow = memo(function MemberRow({
   ];
   return (
     <GroupedRow
-      leading={<Face who={{ type: "person", id: m.userId }} size={30} live={false} presence ring={ring} />}
+      leading={<Face who={{ type: "person", id: m.userId }} size={rowFace(30)} live={false} presence ring={ring} />}
       label={mine ? `${m.name}${t("common.youSuffix")}` : m.name}
       sub={sub}
       {...(outside ? { belowText: outside } : {})}

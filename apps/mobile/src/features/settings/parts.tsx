@@ -524,7 +524,8 @@ const styles = StyleSheet.create({
   gap: { height: 14 },
   // The page's line, in the lists' text column (the footers'); what follows brings its own room above it.
   line: { paddingHorizontal: 16, paddingBottom: 8 },
-  command: { paddingHorizontal: 14, paddingVertical: 12 },
+  // The command's words where the rows' words start (16 in), as the Copy row's under it.
+  command: { paddingHorizontal: 16, paddingVertical: 12 },
   mono: { fontFamily: MONO, fontSize: 13, lineHeight: 19 },
   track: { height: 6, borderRadius: 999, overflow: "hidden" },
   done: { height: 6, borderRadius: 999 },

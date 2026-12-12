@@ -13,7 +13,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
-import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, haptics, SearchField } from "@/ui";
+import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, haptics, rowFace, SearchField } from "@/ui";
 import { router } from "@/ui/navigation";
 import { openAgentAi } from "../ai/AgentAiScreen";
 import { listedAgents } from "../roles/logic";
@@ -243,7 +243,7 @@ function AgentsPick({ draft, change }: PickProps) {
   const row = (p: (typeof others)[number]) => (
     <GroupedRow
       key={p.agent.id}
-      leading={<AgentFace agentId={p.agent.id} size={30} live={false} />}
+      leading={<AgentFace agentId={p.agent.id} size={rowFace(30)} live={false} />}
       label={p.agent.name}
       labelLines={2}
       {...(p.sub ? { sub: p.sub, subLines: 2 } : {})}
@@ -278,7 +278,7 @@ function AgentsPick({ draft, change }: PickProps) {
             {rightShown ? (
               <GroupedRow
                 key={rightShown.id}
-                leading={<AgentFace agentId={rightShown.id} size={30} live={false} />}
+                leading={<AgentFace agentId={rightShown.id} size={rowFace(30)} live={false} />}
                 label={rightShown.name}
                 sub={t("invites.agent.rightHand", agentGrammar(rightShown.name))}
                 checked

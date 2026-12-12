@@ -4,7 +4,17 @@ import { isEveryone, newRoleInput, ROLE_TEMPLATES, roleLock, roleName } from "@a
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
-import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, Icon, RoleMark, roleMarkIcon, useToast } from "@/ui";
+import {
+  GroupedFooter,
+  GroupedHeader,
+  GroupedList,
+  GroupedRow,
+  Icon,
+  RoleMark,
+  roleMarkIcon,
+  rowFace,
+  useToast,
+} from "@/ui";
 import { router } from "@/ui/navigation";
 import { Gap, SettingsPage } from "../settings/parts";
 import { useColors } from "../shared/hooks";
@@ -42,7 +52,7 @@ export function RoleLookScreen({ roleId }: { roleId: string }) {
       <GroupedHeader>{t("rolesPage.name")}</GroupedHeader>
       <GroupedList>
         <GroupedRow
-          leading={<CargoMark role={role} size={30} />}
+          leading={<CargoMark role={role} size={rowFace(30)} />}
           label={roleName(t, role)}
           labelLines={0}
           media

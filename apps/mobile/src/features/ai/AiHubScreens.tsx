@@ -557,6 +557,7 @@ export function AccountOrderScreen() {
                 renderItem={(r) => (
                   <OrderAccountRow
                     row={r}
+                    numbered={placed > 0}
                     locale={i18n.language}
                     disabled={move.isPending}
                     steps={
@@ -609,11 +610,14 @@ const groupKey = (g: Pick<AccountOrderGroup, "machineId" | "kind">) => `${g.mach
 /** One account of an order: its number, name, plan and owner, its state; its menu moves it up or down. */
 function OrderAccountRow({
   row,
+  numbered,
   locale,
   steps,
   disabled,
 }: {
   row: OrderRow;
+  /** Some account of its group has a place: the numbers' column stands in every row, so the names line up. */
+  numbered: boolean;
   locale: string;
   steps: { label: string; onPress: () => void }[];
   disabled: boolean;
@@ -627,11 +631,15 @@ function OrderAccountRow({
     : state?.text;
   return (
     <GroupedRow
-      leading={
-        <Text variant="callout" tone="muted" style={styles.place}>
-          {row.place ?? ""}
-        </Text>
-      }
+      {...(numbered
+        ? {
+            leading: (
+              <Text variant="callout" tone="muted" style={styles.place}>
+                {row.place ?? ""}
+              </Text>
+            ),
+          }
+        : {})}
       leadingSaid={row.place?.toString()}
       label={hubTitle(t, a)}
       faint={skipped}

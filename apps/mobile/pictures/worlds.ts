@@ -1190,6 +1190,9 @@ function memberApi(api: ApiClient) {
     });
   const list = api.routines.list.bind(api.routines);
   api.routines.list = async (orgId) => (await list(orgId)).map((r) => ({ ...r, canManage: false }));
+  // Walter connected the computer and the member is no admin: its page is the member's, not the admin's.
+  const machines = api.machines.list.bind(api.machines);
+  api.machines.list = async (orgId) => (await machines(orgId)).map((m) => ({ ...m, canManage: false }));
 }
 
 /** The work world's, the onboarding page locked: only who configures the workspace edits it. */
@@ -1386,6 +1389,8 @@ export const WORLDS: Record<string, World> = {
       api.orgs.audit = refused;
       api.joinRequests.list = refused;
       api.orgs.planUsage = refused;
+      // Usage's Summary reads the overview: without it the "Could not load" shot was the loaded Summary.
+      api.orgs.usageOverview = refused;
       api.notifications.list = refused;
       api.artifacts.page = refused;
       api.code.list = refused;

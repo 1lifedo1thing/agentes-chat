@@ -152,6 +152,7 @@ export function AddressScreen({ initialUrl, personal }: { initialUrl: string; pe
           value={key}
           onChange={setKey}
           label={t("mobile.connectors.keyLabel", { name: host })}
+          placeholder={t("mobile.connectors.keyLabel", { name: host })}
           onSubmit={() => void submit()}
         />
       </GroupedList>

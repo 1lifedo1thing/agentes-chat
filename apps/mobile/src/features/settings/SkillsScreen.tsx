@@ -81,6 +81,7 @@ import {
   GroupedHeader,
   GroupedList,
   GroupedRow,
+  rowFace,
   SCREEN_X,
   SearchField,
   Segmented,
@@ -746,7 +747,7 @@ function SkillAgents({ skill, users }: { skill: SkillDetail; users: { id: string
               <GroupedRow
                 key={a.id}
                 label={a.name}
-                leading={<AgentFace agentId={a.id} size={36} live={false} />}
+                leading={<AgentFace agentId={a.id} size={rowFace(36)} live={false} />}
                 toggle={checked}
                 disabled={action.isPending}
                 onPress={() =>

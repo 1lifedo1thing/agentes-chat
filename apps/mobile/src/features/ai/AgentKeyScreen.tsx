@@ -21,18 +21,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
-import {
-  Button,
-  GroupedFooter,
-  GroupedHeader,
-  GroupedList,
-  GroupedRow,
-  Icon,
-  Locked,
-  ProviderLogo,
-  Text,
-  useToast,
-} from "@/ui";
+import { Button, GroupedHeader, GroupedList, GroupedRow, Icon, Locked, ProviderLogo, Text, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { useDirectory, useMeId } from "../shared/hooks";
 import { changesAgentAi } from "../shared/owner";
@@ -194,7 +183,6 @@ export function AgentKeyScreen({
               />
             </GroupedList>
           </Locked>
-          <GroupedFooter>{t("connectAi.key.sub")}</GroupedFooter>
           {form.custom ? (
             <View style={styles.steps}>
               <EndpointForm orgId={orgId} onDone={settle} />
