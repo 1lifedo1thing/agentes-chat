@@ -753,7 +753,7 @@
       "lead": "创建它的所有者账号。之后再邀请你的团队。",
       "create": "创建所有者账号",
       "noLink": "打开这个服务器的所有者链接",
-      "noLinkLead": "这个页面需要这个服务器的所有者链接（以 #claim=… 结尾）。",
+      "noLinkLead": "它在设置这个服务器时显示过。",
       "wrongLink": "这个链接不属于这个服务器。",
       "wrongLinkLead": "请打开为这个服务器生成的最新所有者链接。",
       "taken": "这个服务器已有所有者。",
@@ -2073,7 +2073,8 @@
       "installOn": "在 {{system}} 上安装",
       "system": "系统",
       "whyTitle": "为什么我的电脑要求确认？",
-      "whyText": "agentes.chat 还在测试阶段：Mac 版本还没有经过 Apple 公证，Windows 安装程序也还没有 Microsoft 证书。没有这些，电脑在打开从网上下载的应用之前会询问一次。之后它会直接打开，并自动更新。测试阶段结束前，这一步会取消。",
+      "whyMac": "Mac 版本还没有经过 Apple 公证，所以 macOS 在打开前会询问一次。之后它会直接打开，并自动更新。",
+      "whyWindows": "Windows 安装程序还没有 Microsoft 证书，所以 Windows 在运行前会询问一次。之后应用会直接打开，并自动更新。",
       "openSource": "开源",
       "onlyHere": "只在这里和项目的发布页发布",
       "signedUpdates": "签名更新"
@@ -2620,7 +2621,8 @@
       "closes": "可用至{{when}}",
       "opening": "正在打开页面",
       "gone": {
-        "title": "此链接已过期"
+        "title": "此链接已过期",
+        "lead": "请在聊天中索取新链接。"
       },
       "done": {
         "title": "这里已经完成了"
@@ -2638,7 +2640,7 @@
         "all": "全部任务"
       },
       "plan": {
-        "lead": "为 {{org}} 选择一个套餐。在我们的账单页面付款后会回到这里。",
+        "lead": "在我们的账单页面付款后会回到这里。",
         "choose": "选择套餐",
         "paid": {
           "title": "已收到付款",
@@ -2676,7 +2678,7 @@
       },
       "connectAi": {
         "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。",
-        "forAgents": "{{agents}} 会用它思考。用你的 AI 套餐登录，或添加一个 API 密钥。"
+        "forAgents_other": "{{agents}} 会用它思考。"
       },
       "connect": {
         "lead": {
@@ -2761,7 +2763,7 @@
       "done": "已取消关联{{surface}}",
       "doneLead": "{{display}}再也无法联系到你的账号。",
       "ended": "已经取消关联",
-      "endedLead": "{{surface}}上的{{display}}之前已取消关联。无需再做什么。",
+      "endedLead": "{{surface}}上的{{display}}再也无法联系到你的账号。",
       "gone": "这个撤销链接已失效",
       "sender": "该发送者"
     },
@@ -14345,12 +14347,12 @@
     },
     "undo": {
       "title": "解除 GitHub 账号的关联？",
-      "lead": "刚刚有一个 GitHub 账号关联到了你的账号。如果不是你本人操作，请在这里解除关联。你账号的所有会话也会退出登录。",
+      "lead": "刚刚有一个 GitHub 账号关联到了你的账号。如果不是你本人操作，请解除关联。所有会话也会退出登录。",
       "button": "解除关联",
       "done": "已解除 @{{login}} 的关联",
-      "doneLead": "它在 GitHub 上的评论不会再以你的身份唤醒智能体。为防有人持有你的会话，你账号的所有会话都已退出登录。请重新登录。",
+      "doneLead": "它再也不能在 GitHub 上以你的身份行动。所有会话都已退出登录。",
       "ended": "已经解除过关联",
-      "endedLead": "@{{login}} 之前已经解除了关联。为防有人持有你的会话，你账号的所有会话都已退出登录。请重新登录。",
+      "endedLead": "@{{login}} 不能在 GitHub 上以你的身份行动。所有会话都已退出登录。",
       "gone": "这个链接已失效",
       "goneLead": "它已被使用或已过期。请在你账号的登录方式中解除 GitHub 的关联。"
     },
@@ -18565,25 +18567,25 @@
     "near": "位于 {{place}} 附近",
     "org": "工作区",
     "orgHelp": "有人选择这台电脑后，工作区的智能体就能使用它。",
-    "noOrgs": "你无法在任何工作区中连接电脑，请联系管理员。",
+    "noOrgsTitle": "你无法连接电脑",
+    "noOrgsAsk": "请工作区管理员连接它，或给你权限。",
     "confirm": "连接",
     "deny": "不是我",
     "loading": "正在查找电脑…",
     "expiredTitle": "代码已过期",
     "expired": "此代码已过期，请在电脑上重新开始。",
-    "missing": "缺少代码，请打开电脑上显示的链接。",
+    "missingTitle": "缺少代码",
+    "missingText": "请打开电脑上显示的链接。",
     "doneTitle": "电脑已连接",
-    "done": "完成，你可以回到电脑上了。",
-    "doneText": "{{name}} 已加入 {{org}}。还没有智能体使用它：在智能体的页面中选择它。",
+    "doneLine": "{{name}} 已加入 {{org}}。要使用它，请在智能体的页面中选择它。",
     "openComputer": "查看电脑",
     "reconnectTitle": "重新连接 {{name}}？",
-    "reconnectLead": "之前使用这台电脑的智能体会继续使用它。",
-    "reconnectIn": "在 {{org}} 中，名称和权限保持不变。",
+    "reconnectLead": "它会以同样的名称和权限回到 {{org}}，之前的智能体会继续使用它。",
     "reconnectConfirm": "重新连接",
     "reconnectDoneTitle": "电脑已重新连接",
     "reconnectDoneText": "{{name}} 已回到 {{org}}。",
     "deniedTitle": "未连接",
-    "denied": "电脑没有连接。如果不是你打开的，也没有人获得访问权限。",
+    "denied": "如果不是你打开的，也没有人获得访问权限。",
     "home": "前往 agentes"
   },
   "integrations": {
@@ -21770,9 +21772,11 @@
     "submit": "删除工作区"
   },
   "emailUndo": {
-    "title": "找回你的邮箱",
-    "lead": "收到这个链接的地址会重新成为你账号的邮箱。所有会话都会退出，AI 应用会断开连接，密码和更改之后添加的登录方式都会被清除。",
-    "button": "不是我",
+    "title": "要找回你的邮箱吗？",
+    "lead": "所有会话都会退出，密码会被清除。",
+    "moreAbout": "还有哪些变化",
+    "more": "收到这个链接的地址会重新成为你账号的邮箱。AI 应用会断开连接，更改之后添加的登录方式将无法再使用。",
+    "button": "找回",
     "done": "你的邮箱已找回",
     "doneLead": "{{email}} 已重新成为你账号的邮箱。登录时请点“忘记密码”设置新密码。",
     "gone": "这个链接已失效",

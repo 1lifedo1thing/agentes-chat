@@ -832,7 +832,7 @@ export const en = {
       lead: "Create its owner account. You'll invite your team after.",
       create: "Create the owner account",
       noLink: "Open this server's owner link",
-      noLinkLead: "This page needs this server's owner link (it ends in #claim=…).",
+      noLinkLead: "It was shown when this server was set up.",
       wrongLink: "This link isn't this server's.",
       wrongLinkLead: "Open the newest owner link made for this server.",
       taken: "This server already has its owner.",
@@ -2379,8 +2379,11 @@ export const en = {
       installOn: "Install on {{system}}",
       system: "System",
       whyTitle: "Why does my computer ask to confirm?",
-      whyText:
-        "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away.",
+      /** Under the question, for the system picked (none for Linux, which asks nothing of the kind). */
+      whyMac:
+        "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself.",
+      whyWindows:
+        "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself.",
       openSource: "Open source",
       onlyHere: "Published only here and in the project's releases",
       signedUpdates: "Signed updates",
@@ -3010,6 +3013,8 @@ export const en = {
       /** The link is past its time, its person lost what it shows, or it never was one. */
       gone: {
         title: "This link ran out",
+        /** Under the title of an ended page (ran out, closed): where a new one comes from. */
+        lead: "Ask for a new link in the chat.",
       },
       /** A page of this link already did what it is for: a key saved, an account connected, a request decided. */
       done: {
@@ -3034,7 +3039,7 @@ export const en = {
        * billing service's page, which sends the person back here once they paid. {{org}} is the workspace's name.
        */
       plan: {
-        lead: "Choose a plan for {{org}}. You pay on our billing page and come back here.",
+        lead: "You pay on our billing page, then come back here.",
         /** The button. Short: it is also the chat's button label. */
         choose: "Choose a plan",
         paid: {
@@ -3088,8 +3093,9 @@ export const en = {
       /** The page to connect an AI, opened from the outside chat. */
       connectAi: {
         lead: "Sign in with your AI plan, or add an API key.",
-        /** {{agents}} names the agents that think with it. */
-        forAgents: "{{agents}} will think with it. Sign in with your AI plan, or add an API key.",
+        /** {{agents}} names the agents that think with it ("Ada and Atlas"). */
+        forAgents_one: "{{agents}} will think with it.",
+        forAgents_other: "{{agents}} will think with it.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
@@ -3209,7 +3215,7 @@ export const en = {
       done: "{{surface}} unlinked",
       doneLead: "{{display}} can't reach your account anymore.",
       ended: "Already unlinked",
-      endedLead: "{{display}} on {{surface}} was unlinked before. Nothing else to do.",
+      endedLead: "{{display}} on {{surface}} can't reach your account.",
       gone: "This undo link no longer works",
       /** In place of the sender's name when the server has none. */
       sender: "That sender",
@@ -16053,14 +16059,12 @@ export const en = {
     /** The page the "linked" email's "This wasn't me" opens (`/email-undo?kind=github`). Signed out: the login comes with the answer. */
     undo: {
       title: "Unlink the GitHub account?",
-      lead: "A GitHub account was just linked to your account. If that wasn't you, unlink it here. Every session of your account is signed out too.",
+      lead: "A GitHub account was just linked to yours. If that wasn't you, unlink it. Every session is signed out too.",
       button: "Unlink it",
       done: "@{{login}} unlinked",
-      doneLead:
-        "Its comments on GitHub no longer wake agents as you. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      doneLead: "It can no longer act as you on GitHub. Every session was signed out.",
       ended: "Already unlinked",
-      endedLead:
-        "@{{login}} was unlinked before. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      endedLead: "@{{login}} can't act as you on GitHub. Every session was signed out.",
       gone: "This link no longer works",
       goneLead: "It was already used or ran out. Unlink GitHub from your account's sign-in methods instead.",
     },
@@ -20434,25 +20438,26 @@ export const en = {
     near: "Near {{place}}",
     org: "Workspace",
     orgHelp: "Its agents will be able to use this computer, once someone picks it.",
-    noOrgs: "You can't connect computers in any workspace. Ask an admin.",
+    /** No workspace where this person may connect computers: the page says so in place of the form. */
+    noOrgsTitle: "You can't connect computers",
+    noOrgsAsk: "Ask a workspace admin to connect it, or to let you.",
     confirm: "Connect",
     deny: "It wasn't me",
     loading: "Looking up the computer…",
     expiredTitle: "Code expired",
     expired: "This code expired. Start again on the computer.",
-    missing: "The code is missing. Open the link shown on the computer.",
+    missingTitle: "The code is missing",
+    missingText: "Open the link shown on the computer.",
     doneTitle: "Computer connected",
-    done: "Done. You can go back to the computer.",
-    doneText: "{{name}} joined {{org}}. No agent uses it yet: pick it on an agent's page.",
+    doneLine: "{{name}} joined {{org}}. To use it, pick it on an agent's page.",
     openComputer: "See the computer",
     reconnectTitle: "Reconnect {{name}}?",
-    reconnectLead: "The agents that used this computer will use it again.",
-    reconnectIn: "In {{org}}, with the same name and permissions.",
+    reconnectLead: "It goes back to {{org}} with the same name and permissions, and its agents use it again.",
     reconnectConfirm: "Reconnect",
     reconnectDoneTitle: "Computer reconnected",
     reconnectDoneText: "{{name}} is back in {{org}}.",
     deniedTitle: "Not connected",
-    denied: "The computer wasn't connected. If it wasn't you who opened it, nobody got access.",
+    denied: "If it wasn't you who opened it, nobody got access.",
     home: "Go to agentes",
   },
   /** Integration apps (ADR 0251): programs an admin connects that post in channels as themselves, never as a person. */
@@ -24014,9 +24019,12 @@ export const en = {
   },
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
-    title: "Bring your email back",
-    lead: "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change.",
-    button: "This wasn't me",
+    title: "Bring your email back?",
+    /** Then an ⓘ named `moreAbout` that holds `more`: the rest of what the undo does. */
+    lead: "Every session is signed out and the password is cleared.",
+    moreAbout: "What else changes",
+    more: "The address this link went to becomes your account's email again. AI apps are disconnected, and ways to sign in added since the change stop working.",
+    button: "Bring it back",
     done: "Your email is back",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
     doneLead: "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”.",

@@ -770,7 +770,7 @@
       "lead": "Maak het eigenaarsaccount. Daarna nodig je je team uit.",
       "create": "Eigenaarsaccount maken",
       "noLink": "Open de eigenaarslink van deze server",
-      "noLinkLead": "Deze pagina heeft de eigenaarslink van deze server nodig (die eindigt op #claim=…).",
+      "noLinkLead": "Die werd getoond toen deze server werd ingesteld.",
       "wrongLink": "Deze link hoort niet bij deze server.",
       "wrongLinkLead": "Open de nieuwste eigenaarslink die voor deze server is gemaakt.",
       "taken": "Deze server heeft al een eigenaar.",
@@ -2151,7 +2151,8 @@
       "installOn": "Installeren op {{system}}",
       "system": "Systeem",
       "whyTitle": "Waarom vraagt mijn computer om een bevestiging?",
-      "whyText": "agentes.chat is in beta: de Mac-versie is nog niet door Apple genotariseerd, en het Windows-installatieprogramma heeft nog geen Microsoft-certificaat. Zonder die twee vraagt je computer één keer om bevestiging voordat hij een app van internet opent. Daarna opent hij meteen en werkt hij zichzelf bij. Voordat de beta afloopt, verdwijnt deze stap.",
+      "whyMac": "De Mac-versie is nog niet door Apple genotariseerd, dus macOS vraagt één keer om bevestiging voordat hij opent. Daarna opent hij meteen en werkt hij zichzelf bij.",
+      "whyWindows": "Het Windows-installatieprogramma heeft nog geen Microsoft-certificaat, dus Windows vraagt één keer om bevestiging voordat het start. Daarna opent de app meteen en werkt hij zichzelf bij.",
       "openSource": "Opensource",
       "onlyHere": "Alleen hier en in de releases van het project gepubliceerd",
       "signedUpdates": "Ondertekende updates"
@@ -2714,7 +2715,8 @@
       "closes": "Werkt tot {{when}}",
       "opening": "Pagina wordt geopend",
       "gone": {
-        "title": "Deze link is verlopen"
+        "title": "Deze link is verlopen",
+        "lead": "Vraag in de chat om een nieuwe link."
       },
       "done": {
         "title": "Dit is hier al gedaan"
@@ -2732,7 +2734,7 @@
         "all": "Alle taken"
       },
       "plan": {
-        "lead": "Kies een abonnement voor {{org}}. Je betaalt op onze factuurpagina en komt daarna hier terug.",
+        "lead": "Je betaalt op onze factuurpagina en komt daarna hier terug.",
         "choose": "Kies een abonnement",
         "paid": {
           "title": "Betaling ontvangen",
@@ -2770,7 +2772,8 @@
       },
       "connectAi": {
         "lead": "Log in met je AI-abonnement of voeg een API-sleutel toe.",
-        "forAgents": "{{agents}} denkt ermee. Log in met je AI-abonnement of voeg een API-sleutel toe."
+        "forAgents_one": "{{agents}} denkt ermee.",
+        "forAgents_other": "{{agents}} denken ermee."
       },
       "connect": {
         "lead": {
@@ -2855,7 +2858,7 @@
       "done": "{{surface}} ontkoppeld",
       "doneLead": "{{display}} kan je account niet meer bereiken.",
       "ended": "Al ontkoppeld",
-      "endedLead": "{{display}} op {{surface}} was al ontkoppeld. Je hoeft niets meer te doen.",
+      "endedLead": "{{display}} op {{surface}} kan je account niet meer bereiken.",
       "gone": "Deze link om ongedaan te maken werkt niet meer",
       "sender": "Die afzender"
     },
@@ -14947,12 +14950,12 @@
     },
     "undo": {
       "title": "GitHub-account ontkoppelen?",
-      "lead": "Er is net een GitHub-account aan je account gekoppeld. Was jij het niet, ontkoppel het dan hier. Elke sessie van je account wordt ook afgemeld.",
+      "lead": "Er is net een GitHub-account aan het jouwe gekoppeld. Was jij het niet, ontkoppel het dan. Elke sessie wordt ook afgemeld.",
       "button": "Ontkoppelen",
       "done": "@{{login}} ontkoppeld",
-      "doneLead": "Reacties ervan op GitHub wekken geen agents meer namens jou. Elke sessie van je account is afgemeld, voor het geval iemand anders er een had. Log opnieuw in.",
+      "doneLead": "Het kan op GitHub niet meer namens jou handelen. Elke sessie is afgemeld.",
       "ended": "Al ontkoppeld",
-      "endedLead": "@{{login}} was al ontkoppeld. Elke sessie van je account is afgemeld, voor het geval iemand anders er een had. Log opnieuw in.",
+      "endedLead": "@{{login}} kan op GitHub niet namens jou handelen. Elke sessie is afgemeld.",
       "gone": "Deze link werkt niet meer",
       "goneLead": "Hij is al gebruikt of verlopen. Ontkoppel GitHub bij de inlogmethoden van je account."
     },
@@ -19237,25 +19240,25 @@
     "near": "In de buurt van {{place}}",
     "org": "Werkruimte",
     "orgHelp": "De agents ervan kunnen deze computer gebruiken zodra iemand hem kiest.",
-    "noOrgs": "Je kunt in geen enkele werkruimte computers koppelen. Vraag het aan een beheerder.",
+    "noOrgsTitle": "Je kunt geen computers koppelen",
+    "noOrgsAsk": "Vraag een beheerder van de werkruimte om hem te koppelen, of om het jou toe te staan.",
     "confirm": "Koppelen",
     "deny": "Dat was ik niet",
     "loading": "De computer opzoeken…",
     "expiredTitle": "Code verlopen",
     "expired": "Deze code is verlopen. Begin opnieuw op de computer.",
-    "missing": "De code ontbreekt. Open de link die op de computer staat.",
+    "missingTitle": "De code ontbreekt",
+    "missingText": "Open de link die op de computer staat.",
     "doneTitle": "Computer gekoppeld",
-    "done": "Klaar. Je kunt terug naar de computer.",
-    "doneText": "{{name}} hoort nu bij {{org}}. Nog geen agent gebruikt hem: kies hem op de pagina van een agent.",
+    "doneLine": "{{name}} hoort nu bij {{org}}. Kies hem op de pagina van een agent om hem te gebruiken.",
     "openComputer": "Bekijk de computer",
     "reconnectTitle": "{{name}} opnieuw koppelen?",
-    "reconnectLead": "De agents die deze computer gebruikten, gaan hem weer gebruiken.",
-    "reconnectIn": "In {{org}}, met dezelfde naam en rechten.",
+    "reconnectLead": "Hij gaat terug naar {{org}} met dezelfde naam en rechten, en zijn agents gebruiken hem weer.",
     "reconnectConfirm": "Opnieuw koppelen",
     "reconnectDoneTitle": "Computer opnieuw gekoppeld",
     "reconnectDoneText": "{{name}} is terug in {{org}}.",
     "deniedTitle": "Niet gekoppeld",
-    "denied": "De computer is niet gekoppeld. Als jij hem niet hebt geopend, heeft niemand toegang gekregen.",
+    "denied": "Als jij hem niet hebt geopend, heeft niemand toegang gekregen.",
     "home": "Naar agentes"
   },
   "integrations": {
@@ -22488,9 +22491,11 @@
     "submit": "Werkruimte verwijderen"
   },
   "emailUndo": {
-    "title": "Haal je e-mailadres terug",
-    "lead": "Het adres waar deze link naartoe ging, wordt weer het e-mailadres van je account. Dit logt alle sessies uit, ontkoppelt de AI-apps en wist het wachtwoord en elke inlogmethode die sinds de wijziging is toegevoegd.",
-    "button": "Dit was ik niet",
+    "title": "Je e-mailadres terughalen?",
+    "lead": "Elke sessie wordt uitgelogd en het wachtwoord wordt gewist.",
+    "moreAbout": "Wat er nog verandert",
+    "more": "Het adres waar deze link naartoe ging, wordt weer het e-mailadres van je account. AI-apps worden ontkoppeld, en inlogmethodes die sinds de wijziging zijn toegevoegd, werken niet meer.",
+    "button": "Terughalen",
     "done": "Je e-mailadres is terug",
     "doneLead": "{{email}} is weer het e-mailadres van je account. Stel om in te loggen een nieuw wachtwoord in met “Wachtwoord vergeten”.",
     "gone": "Deze link werkt niet meer",
