@@ -146,6 +146,13 @@ export const cardKeeps = (i: Pick<Issue, "priority" | "criteria">, unread: numbe
   talk: unread > 0 || mentions > 0,
 });
 
+/**
+ * A task's own step without the task's own number, on the web and the phone alike: "Updated a task · #86" on #86
+ * says nothing the task doesn't. Another task's number stays.
+ */
+export const withoutOwnNumber = <S extends { detail?: string | null }>(step: S, number: number): S =>
+  step.detail?.trim() === `#${number}` ? { ...step, detail: undefined } : step;
+
 /** The state in words: "Pede aprovação", "Pergunta algo", "Trabalhando", "Parado há 2 dias", the blocked reason. */
 export function cardStateText(t: TFunction, s: CardState, now = new Date()): string {
   switch (s.kind) {
