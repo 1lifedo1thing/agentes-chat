@@ -2,6 +2,24 @@ import { isSafeId } from "../shared/logic";
 
 const CHAT = "chat/[channelId]";
 
+/**
+ * The conversation already supplies its own clear bar. On iOS 26, animating a second
+ * header and the transition shadow held up the first moving frame. Use the native
+ * stack's simpler slide for a plain conversation. The stack still owns interactive
+ * back, cancellation and the system's reduced-motion transition.
+ */
+export function conversationSlide(
+  stack: "main" | "sheet",
+  iosVersion: number,
+  reducedMotion: boolean,
+  params: object | undefined,
+) {
+  if (stack !== "main" || !(iosVersion >= 26) || reducedMotion || !params) return;
+  if (!("channelId" in params) || !isSafeId(params.channelId)) return;
+  if ("thread" in params || "m" in params || "end" in params || "handoff" in params || "still" in params) return;
+  return { animation: "simple_push", animationDuration: 300, fullScreenGestureShadowEnabled: false } as const;
+}
+
 /** Only the navigation methods needed to follow a row on the Chats tab. */
 interface Navigator {
   isFocused(): boolean;

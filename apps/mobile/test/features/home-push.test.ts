@@ -1,5 +1,31 @@
 import { describe, expect, test } from "bun:test";
-import { holdChatsHome, openFromChatsHome } from "../../src/features/chats/home-push";
+import { conversationSlide, holdChatsHome, openFromChatsHome } from "../../src/features/chats/home-push";
+
+describe("the native conversation slide", () => {
+  const dm = { channelId: "dm-ada" };
+
+  test("a full-screen conversation on iOS 26 can move without the second bar transition", () => {
+    expect(conversationSlide("main", 26, false, dm)).toEqual({
+      animation: "simple_push",
+      animationDuration: 300,
+      fullScreenGestureShadowEnabled: false,
+    });
+  });
+
+  test("a sheet, reduced motion and other platforms keep the system defaults", () => {
+    expect(conversationSlide("sheet", 26, false, dm)).toBeUndefined();
+    expect(conversationSlide("main", 26, true, dm)).toBeUndefined();
+    for (const version of [0, 18, Number.NaN]) expect(conversationSlide("main", version, false, dm)).toBeUndefined();
+  });
+
+  test("explicit positions and non-conversation destinations keep their original transition", () => {
+    for (const key of ["thread", "m", "end", "handoff", "still"]) {
+      expect(conversationSlide("main", 26, false, { ...dm, [key]: "1" })).toBeUndefined();
+    }
+    expect(conversationSlide("main", 26, false, undefined)).toBeUndefined();
+    expect(conversationSlide("main", 26, false, {})).toBeUndefined();
+  });
+});
 
 function tab() {
   const actions: unknown[] = [];

@@ -2,7 +2,15 @@ import { type ErrorBoundaryProps, type NativeStackNavigationOptions, Stack, useL
 import { useMemo } from "react";
 import { Platform } from "react-native";
 import { slideListeners } from "@/agent/live";
-import { BASE_GROUP, DOCK_HREF, isMenuSection, SECTION_ROUTE, SHEET_GROUP } from "@/features/dock/logic";
+import { conversationSlide } from "@/features/chats/home-push";
+import {
+  BASE_GROUP,
+  CONVERSATION_ROUTE,
+  DOCK_HREF,
+  isMenuSection,
+  SECTION_ROUTE,
+  SHEET_GROUP,
+} from "@/features/dock/logic";
 import { SectionSheetStack, useSectionOptions } from "@/features/dock/SectionSheet";
 import { noteBaseStack, type StackState } from "@/features/dock/sheets";
 import { noteScreenMove } from "@/features/lightbox/screen";
@@ -105,7 +113,7 @@ export default function AppScreens({ segment }: { segment?: string }) {
  * and slide for when it is pushed inside a sheet (`useSectionOptions`).
  */
 function MainStack() {
-  const screenOptions = useScreenOptions();
+  const screenOptions = useScreenOptions("main");
   return (
     <Stack screenOptions={screenOptions} screenListeners={mainListeners}>
       <Stack.Screen name="(tabs)" />
@@ -131,12 +139,14 @@ function SheetCopy() {
 }
 
 function SheetStack() {
-  const screenOptions = useScreenOptions();
+  const screenOptions = useScreenOptions("sheet");
   return <SectionSheetStack screenOptions={screenOptions} screenListeners={stackListeners} />;
 }
 
-function useScreenOptions() {
-  const { colors } = useTheme();
+const iosVersion = Platform.OS === "ios" ? Number.parseInt(Platform.Version, 10) : 0;
+
+function useScreenOptions(stack: "main" | "sheet") {
+  const { colors, reducedMotion } = useTheme();
   const pushed = usePushedOptions();
   const scrollUnder = useScrollUnderPushedOptions();
   const side = useSideInsets();
@@ -159,7 +169,7 @@ function useScreenOptions() {
     const connectAi = { ...page, contentStyle: { backgroundColor: colors.grouped, ...side } };
     const own: Record<string, NativeStackNavigationOptions> = {
       "(tabs)": base,
-      "chat/[channelId]": chat,
+      [CONVERSATION_ROUTE]: chat,
       // Writing a wiki page: its text and the tools over the keys lay out below an opaque bar (nothing under it).
       "wiki-write": solid,
       "block/[id]": solid,
@@ -246,9 +256,13 @@ function useScreenOptions() {
       if (route.name === SECTION_ROUTE) return section(route.params);
       const options = own[route.name] ?? page;
       if (isStill(route.params)) return { ...options, animation: "none" };
+      if (route.name === CONVERSATION_ROUTE) {
+        const slide = conversationSlide(stack, iosVersion, reducedMotion, route.params);
+        if (slide) return { ...options, ...slide };
+      }
       // The You screen opened by the swipe on Chats: a crossfade between the two equal skies (`YOU_SKY_PUSH`).
       if (isFromSky(route.params)) return { ...options, ...YOU_SKY_PUSH };
       return options;
     };
-  }, [colors, pushed, scrollUnder, side, section]);
+  }, [colors, pushed, scrollUnder, side, section, stack, reducedMotion]);
 }
