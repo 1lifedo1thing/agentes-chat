@@ -8,6 +8,7 @@ import {
   endedState,
   opensInChat,
   taskPlace,
+  taskProgram,
   taskState,
   taskTime,
   taskTitle,
@@ -112,12 +113,14 @@ export function TaskPanel({
   ) : (
     "—"
   );
-  const using = task ? <UsingNow task={task} /> : "—";
   const facts: [string, ReactNode][] = [
     [t("taskManager.columns.state"), state],
     [t("taskManager.columns.time"), task ? taskTime(t, task, now) : took !== null ? formatDuration(t, took) : "—"],
-    [t("taskManager.columns.using"), using],
   ];
+  // Once it ended it uses nothing. While it works the line above says what it does: Using now names only the program
+  // running it (Claude Code), never that tool or its page again.
+  if (task && (!working || taskProgram(task).kind === "brain"))
+    facts.push([t("taskManager.columns.using"), <UsingNow key="using" task={task} line={working} />]);
   const hasSteps = steps.data?.steps.some((s) => s.kind === "tool_call") ?? false;
 
   return (

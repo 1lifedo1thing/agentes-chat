@@ -1,5 +1,5 @@
 {
-  "id": "dd871180-da38-48d1-94eb-6f39bbb67d69",
+  "id": "dda525b3-8f18-4991-b46a-794c5e482ceb",
   "prevId": "388210f1-92ad-4b62-9f92-dbdde53d015b",
   "version": "7",
   "dialect": "postgresql",
@@ -3732,12 +3732,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
-        },
-        "seen_at": {
-          "name": "seen_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
         },
         "muted": {
           "name": "muted",
@@ -20853,6 +20847,28 @@
           ],
           "isUnique": false,
           "where": "\"agent_works\".\"consultation_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "agent_works_handed_thread_id_channel_id_index": {
+          "name": "agent_works_handed_thread_id_channel_id_index",
+          "columns": [
+            {
+              "expression": "handed_thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "channel_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"agent_works\".\"handed_thread_id\" is not null",
           "concurrently": false,
           "method": "btree",
           "with": {}

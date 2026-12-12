@@ -552,6 +552,9 @@ describe("the task manager page", () => {
     expect(facts).toEqual(["Estado", "Tempo", "Usando agora"]);
     expect(panel.textContent).toContain("Trabalhando");
     expect(panel.textContent).toContain("Claude Code");
+    // The line says what it does now: Usando agora names the program running it, never that page again.
+    expect(panel.querySelector(".tm-panel__now")?.textContent).toContain("página de cancelar");
+    expect(panel.querySelector(".tm-panel__facts")?.textContent).not.toContain("página de cancelar");
     expect(panel.textContent).not.toContain("MacBook");
     expect(panel.textContent).not.toContain("Onde roda");
     expect(panel.textContent).not.toMatch(/US\$|R\$|\$/);
@@ -596,6 +599,9 @@ describe("the task manager page", () => {
     await settle(4);
     const panel = () => screen().getByRole("complementary", { name: "Investigar a lentidão da API" });
     expect(panel().textContent).toContain("Nenhum passo ainda.");
+    // A tool it calls itself, no program running it: the line says it, so no Usando agora.
+    expect([...panel().querySelectorAll(".tm-panel__facts dt")].map((d) => d.textContent)).toEqual(["Estado", "Tempo"]);
+    expect(panel().querySelector(".tm-panel__now")?.textContent).toContain("consultas lentas");
     await click(within(panel()).getByRole("button", { name: "Parar tarefa" }));
     await settle(4);
     expect(stopCalls(state)).toEqual([["r-api"]]);
