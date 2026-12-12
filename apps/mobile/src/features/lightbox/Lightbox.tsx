@@ -768,10 +768,8 @@ function Page({
           ) : null}
         </Animated.View>
       </Animated.View>
-      {/* Open: the viewer's own page, at the same pixels. */}
-      <Animated.View style={[StyleSheet.absoluteFill, resting]} pointerEvents="box-none">
-        {content}
-      </Animated.View>
+      {/* Keep touch targets mounted and hittable throughout the lift. Only their contents fade. */}
+      {content}
     </Animated.View>
   );
 
@@ -805,6 +803,7 @@ function Page({
                         styles.window,
                         { left: whole.x, top: whole.y, width: whole.width, height: whole.height },
                         videoCorners,
+                        resting,
                       ]}
                       collapsable={false}
                     >
@@ -825,6 +824,7 @@ function Page({
               cacheKey={picture.key}
               screen={screen}
               pull={pull}
+              pictureStyle={resting}
               enabled={!paging}
               active={active}
               onTap={tapped}
@@ -843,12 +843,14 @@ function Page({
           ) : (
             <GestureDetector gesture={pull}>
               <View style={StyleSheet.absoluteFill} collapsable={false}>
-                <PageWait
-                  failed={picture.failed}
-                  retrying={picture.retrying}
-                  standIn={standIn}
-                  onRetry={picture.retry}
-                />
+                <Animated.View style={[StyleSheet.absoluteFill, resting]}>
+                  <PageWait
+                    failed={picture.failed}
+                    retrying={picture.retrying}
+                    standIn={standIn}
+                    onRetry={picture.retry}
+                  />
+                </Animated.View>
               </View>
             </GestureDetector>
           ),
