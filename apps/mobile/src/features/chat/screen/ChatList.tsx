@@ -66,7 +66,7 @@ import { JumpToMessageContext } from "../WorkLine";
 import { ChatMessage, type RowHands } from "./ChatMessage";
 import { ENTER } from "./constants";
 import { createValueStore, useLatest, useValueOf, type ValueStore } from "./hooks";
-import { type ListBox, placingEnd, REACH_LAST, reachOf, whenIdle } from "./reach";
+import { type ListBox, placingEnd, REACH_LAST, REACH_SETTLED, reachOf, whenIdle } from "./reach";
 import {
   DIVIDER_KEY,
   dividerInPlace,
@@ -798,11 +798,12 @@ export function ChatList({
   // Keep the last bubble still as those estimates become real sizes. Only remember its key.
   const last = shownRows.at(-1)?.key;
   const [firstEnd] = useState(() => (openingSize && !openingLine && !settled ? last : undefined));
+  const lastStep = firstEnd === undefined ? REACH_LAST : REACH_SETTLED;
   const placing = placingEnd(reachStep, firstEnd, last, glide);
   useEffect(() => {
-    if (!placed || !settled || reachStep >= REACH_LAST) return;
-    return whenIdle(() => setReachStep((step) => Math.min(REACH_LAST, step + 1)));
-  }, [placed, settled, reachStep]);
+    if (!placed || !settled || reachStep >= lastStep) return;
+    return whenIdle(() => setReachStep((step) => Math.min(lastStep, step + 1)));
+  }, [placed, settled, reachStep, lastStep]);
   // Only warm the rows around the reader, after the push or a drag has finished. A fling cancels the idle work
   // scheduled by the end of its drag before it can run.
   const names = useRowNamesComputers();
@@ -1009,14 +1010,14 @@ export function ChatList({
   const still = useStillWhileScrolling();
   const onDragStart = useCallback(() => {
     dragging.current = true;
-    setReachStep(REACH_LAST);
+    setReachStep(lastStep);
     still.hold();
     showDay();
     takeOver();
     pausePreparation();
     // The keys may follow the finger now: the list keeps its room until the move that ends the drag.
     keyboardDragStarted();
-  }, [showDay, still, keyboardDragStarted, dragging, takeOver, pausePreparation]);
+  }, [showDay, still, keyboardDragStarted, dragging, takeOver, pausePreparation, lastStep]);
   const onGlide = useCallback(() => {
     still.hold();
     showDay();

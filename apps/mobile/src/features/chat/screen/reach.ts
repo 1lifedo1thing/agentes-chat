@@ -8,6 +8,9 @@
 export const OPEN_DRAW_DISTANCE = 100;
 /** The list's last reach step (`reachOf`): a screen's height. */
 export const REACH_LAST = 2;
+/** The last step requests the outer rows. Their measurements arrive after that render.
+ * One more idle turn releases the opening position without increasing the draw distance. */
+export const REACH_SETTLED = REACH_LAST + 1;
 /** A step started from `whenIdle` waits at least this long (a few frames), then for an idle moment (ms). */
 const IDLE_GAP_MS = 50;
 /** How long that idle moment is waited for before the step runs anyway (ms). */
@@ -21,10 +24,10 @@ export const reachOf = (step: number, windowHeight: number) =>
       ? Math.max(OPEN_DRAW_DISTANCE, Math.round(windowHeight / 2))
       : Math.round(windowHeight);
 
-/** Only the unchanged tail of the opening page needs silent corrections. A drag takes the
- * reach to its last step, and a send or the jump button starts its own glide immediately. */
+/** Only the unchanged tail of the opening page needs silent corrections. A drag settles
+ * the reach at once, and a send or the jump button starts its own glide immediately. */
 export function placingEnd(step: number, first: string | undefined, last: string | undefined, glide: number) {
-  return step < REACH_LAST && first !== undefined && first === last && glide === 0;
+  return step < REACH_SETTLED && first !== undefined && first === last && glide === 0;
 }
 
 /** The room the list will fill. A pinned card or a preview can take some of it, so those measure for themselves. */
