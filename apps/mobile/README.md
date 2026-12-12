@@ -56,6 +56,11 @@ key, Xcode asks Apple for the certificate and the profiles of the app and its sh
 (`chat.agentes.app.share-extension`, app group `group.chat.agentes.app`); only the development certificate the archive
 is signed with is kept, as a secret (step 3). Nothing goes through EAS.
 
+For an internal build, enable both **Send to TestFlight** and **TestFlight Internal Only**. This keeps the current
+version and limits the build to internal testing. After the upload, **Internal TestFlight status** checks App Store
+Connect for up to ten minutes. `IN_BETA_TESTING` confirms availability to internal testers. If the check times out,
+look up that build number in TestFlight before starting another upload. The check leaves tester groups unchanged.
+
 One time:
 1. In App Store Connect: the app exists for `chat.agentes.app` (an upload is refused before that), and an API key
    with the **Admin** role (Users and Access → Integrations → App Store Connect API); automatic signing takes no
