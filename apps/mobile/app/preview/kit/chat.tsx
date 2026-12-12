@@ -11,7 +11,7 @@ import { PEEK_AT } from "@/features/chat/peek";
 import { DockBox } from "@/features/chat/screen/ChatDock";
 import { MenuBar } from "@/features/chat/screen/ChatHeader";
 import { DOCK_SIDE } from "@/features/chat/screen/constants";
-import { MemberPortraits } from "@/features/chat/screen/HeaderWho";
+import { MemberButton, MemberPortraits } from "@/features/chat/screen/HeaderWho";
 import { ChannelName } from "@/features/chat/screen/pills";
 import { MEMBER_TILE, nameDropOf, nameTopOf, TOP_EDGE_REACH } from "@/features/chat/screen/who-logic";
 import { useTour } from "@/features/preview/tour";
@@ -51,7 +51,7 @@ function HeaderPreview() {
   const keyboardAt = { height: useSharedValue(0), progress: useSharedValue(0) };
   const [paper, setPaper] = useState(false);
   const wallpaper = { kind: "drawings", color: "mist" } as const;
-  const height = bar + nameDropOf(safe.top, bar);
+  const height = bar + nameDropOf(safe.top, bar, true);
   const band = height + TOP_EDGE_REACH;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useTour([
@@ -84,7 +84,7 @@ function HeaderPreview() {
         ) : null}
         <MenuBar
           title="Equipe"
-          pill={members}
+          pill={<MemberButton count={3} onPress={noop} onHold={noop} />}
           label="Opções"
           work={[]}
           waiting={0}
@@ -120,7 +120,8 @@ function HeaderPreview() {
           subtitle="4 membros"
           locked={false}
           group={false}
-          top={nameTopOf(safe.top)}
+          portraits={members}
+          top={nameTopOf(safe.top, true)}
           label="Equipe"
           onPress={noop}
           onHold={noop}
