@@ -18,7 +18,7 @@ import { rightHandOf } from "@agenteschat/client/lib/right-hand";
 import { storageUsageLine } from "@agenteschat/client/lib/storage";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { StyleSheet, TextInput, View } from "react-native";
+import { Platform, StyleSheet, TextInput, View } from "react-native";
 import { useOrg } from "@/providers/org";
 import {
   Button,
@@ -44,6 +44,8 @@ import { confirmAction, Gap, Meter, NEXT_FIELD, ReadOnlyNote, SettingsPage, useU
 
 type Choice = "agentes" | "s3";
 
+const ANDROID = Platform.OS === "android";
+
 const STEP_ICON: Record<"ok" | "failed" | "skipped", IconName> = { ok: "check", failed: "x", skipped: "info" };
 
 /**
@@ -67,7 +69,10 @@ export function StorageScreen() {
   const cloud = edition === "cloud";
   const place = t(cloud ? "storage.place.agentes" : "storage.place.server");
   const usage = config ? storageUsageLine(t, i18n.language, config) : null;
-  const inUse = { value: t("storage.current"), belowText: usage ?? undefined };
+  // Android says the value under the label: "In use" and what the files take on one line there, not three.
+  const inUse = ANDROID
+    ? { value: t("storage.current"), valueNote: usage ?? undefined }
+    : { value: t("storage.current"), belowText: usage ?? undefined };
   // With the bucket's six fields open, the bar over the keyboard walks them.
   return (
     <SettingsPage title={t("storage.title")} frozen={settingsFrozen(org, "storage")} toolbar={choice === "s3"}>

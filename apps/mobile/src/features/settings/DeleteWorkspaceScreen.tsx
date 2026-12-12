@@ -14,7 +14,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
-import { Button, GroupedFooter, GroupedList, GroupedRow, HoldButton, Locked, Text, useToast } from "@/ui";
+import { Button, GroupedList, GroupedRow, HoldButton, Locked, Text, useToast } from "@/ui";
 import { AuthField } from "@/ui/auth/AuthField";
 import { PasswordField } from "@/ui/auth/PasswordField";
 import { router } from "@/ui/navigation";
@@ -100,8 +100,11 @@ export function DeleteWorkspaceScreen({ reset = false }: { reset?: boolean }) {
   return (
     <SettingsPage title={t(reset ? "resetOrg.row.title" : "deleteOrg.card.title")} locked={busy}>
       <Gap />
+      {/* What happens, whole, in the page's words: no smaller note under the rows to say it again or say it last. */}
       <Text variant="body" tone="ink2" style={styles.intro}>
-        {reset ? t("resetOrg.row.text") : t("mobile.settings.deleteIntro", { name })}
+        {reset
+          ? t("common.joinSentences", { a: t("resetOrg.row.text"), b: t("resetOrg.now") })
+          : t("mobile.settings.deleteIntro", { name })}
       </Text>
       {/* No header over what goes: it said the page's title again. */}
       <Gap />
@@ -114,11 +117,9 @@ export function DeleteWorkspaceScreen({ reset = false }: { reset?: boolean }) {
       ) : (
         <GroupedList>
           <GroupedRow key="content" icon="archive" label={t("deleteOrg.goes.content")} labelLines={3} />
-          <GroupedRow key="people" icon="members" label={t("deleteOrg.goes.peopleQuiet")} labelLines={3} />
           <GroupedRow key="connectors" icon="join" label={t("deleteOrg.goes.connectors")} labelLines={3} />
         </GroupedList>
       )}
-      <GroupedFooter>{t(reset ? "resetOrg.now" : "mobile.settings.deleteFoot")}</GroupedFooter>
       {reset ? null : <PlanMoveSection plan={plan} />}
 
       <View style={styles.proof}>

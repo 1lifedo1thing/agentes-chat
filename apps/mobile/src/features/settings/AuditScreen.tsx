@@ -93,6 +93,7 @@ export function AuditScreen({ agentId: first = null }: { agentId?: string | null
   const [agentId, setAgentId] = useState<string | null>(first);
   const audit = useAudit(orgId, auditQueryOf(show, agentId), admin);
   const rows = useMemo(() => audit.data?.pages.flatMap((p) => p.rows) ?? [], [audit.data]);
+  const nothing = audit.isSuccess && rows.length === 0 && show === "all" && !agentId;
   // A screenful of rows while the page slides in, the rest once it is in (each row has a face to draw).
   const reveal = useRevealCount();
   const days = useMemo(() => byDay(rows.slice(0, reveal), when.day), [rows, reveal, when.day]);
@@ -111,39 +112,44 @@ export function AuditScreen({ agentId: first = null }: { agentId?: string | null
       largeTitle
       {...(admin ? { onRefresh: () => audit.refetch() } : {})}
     >
-      <GroupedFooter>{t("settings.sectionText.audit")}</GroupedFooter>
+      {/* An empty log's own words say what it holds, with nothing yet to filter. */}
+      {nothing ? null : <GroupedFooter>{t("settings.sectionText.audit")}</GroupedFooter>}
       {!admin ? (
         <ReadOnlyNote />
       ) : (
         <>
-          <Gap />
-          {/* The chips scroll to the screen's edges; the first one starts where the groups do. */}
-          <View style={styles.bleed}>
-            <Filters
-              items={AUDIT_SHOWS.map((s) => ({ key: s, label: t(`audit.filter.${s}`) }))}
-              value={show}
-              onChange={(key) => setShow(key as AuditShow)}
-            />
-          </View>
-          {show !== "people" ? (
+          {nothing ? null : (
             <>
               <Gap />
-              <GroupedList>
-                <GroupedRow
-                  icon="agent"
-                  label={t("audit.agent")}
-                  value={agent?.name ?? t("audit.anyAgent")}
-                  {...(agent
-                    ? { valueLeading: <Face who={{ type: "agent", id: agent.id }} size={22} live={false} /> }
-                    : {})}
-                  {...(agentId
-                    ? { remove: { label: t("audit.anyAgent"), onPress: () => setAgentId(null) } }
-                    : { chevron: true })}
-                  onPress={pickAgent}
+              {/* The chips scroll to the screen's edges; the first one starts where the groups do. */}
+              <View style={styles.bleed}>
+                <Filters
+                  items={AUDIT_SHOWS.map((s) => ({ key: s, label: t(`audit.filter.${s}`) }))}
+                  value={show}
+                  onChange={(key) => setShow(key as AuditShow)}
                 />
-              </GroupedList>
+              </View>
+              {show !== "people" ? (
+                <>
+                  <Gap />
+                  <GroupedList>
+                    <GroupedRow
+                      icon="agent"
+                      label={t("audit.agent")}
+                      value={agent?.name ?? t("audit.anyAgent")}
+                      {...(agent
+                        ? { valueLeading: <Face who={{ type: "agent", id: agent.id }} size={22} live={false} /> }
+                        : {})}
+                      {...(agentId
+                        ? { remove: { label: t("audit.anyAgent"), onPress: () => setAgentId(null) } }
+                        : { chevron: true })}
+                      onPress={pickAgent}
+                    />
+                  </GroupedList>
+                </>
+              ) : null}
             </>
-          ) : null}
+          )}
           <Refreshing busy={audit.isPlaceholderData} label={t("common.loading")}>
             {audit.isPending ? <SkeletonList rows={4} /> : null}
             {audit.isError && !audit.data ? <LoadFailed onRetry={() => void audit.refetch()} /> : null}

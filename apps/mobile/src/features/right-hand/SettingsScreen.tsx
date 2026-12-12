@@ -611,7 +611,8 @@ function OwnRows({ name }: { name: string }) {
         ) : null}
         {admin ? (
           <GroupedRow
-            icon="clock"
+            // The week's report has its own mark: the day's summary has the clock.
+            icon="chart"
             label={weekLabel}
             hint={about(weekLabel, t("teamWeek.settings.help", g))}
             toggle={weekOn}

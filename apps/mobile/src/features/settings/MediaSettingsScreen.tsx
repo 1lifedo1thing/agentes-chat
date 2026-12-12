@@ -130,7 +130,8 @@ export function MediaSettingsScreen() {
           ))}
         </GroupedList>
         {shown.agentMediaAvailable ? null : <GroupedFooter>{t("settings.media.levelUnavailable")}</GroupedFooter>}
-        <GroupedHeader>{t("settings.media.agentsTitle")}</GroupedHeader>
+        {/* The header says what each switch does, so each row is the agent alone. */}
+        <GroupedHeader>{t("mobile.settings.mediaAgents")}</GroupedHeader>
         <GroupedList>
           {team.map((agent) => (
             <AgentMediaRow key={agent.id} agent={agent} />
@@ -156,7 +157,7 @@ function AgentMediaRow({ agent }: { agent: Agent }) {
   return (
     <GroupedRow
       leading={<AgentFace agentId={agent.id} size={rowFace(32)} live={false} />}
-      label={t("settings.media.agentOn", { name: agent.name })}
+      label={agent.name}
       labelLines={2}
       {...(agent.role ? { sub: agent.role } : {})}
       toggle={on}

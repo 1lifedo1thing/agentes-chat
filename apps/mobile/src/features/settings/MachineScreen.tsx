@@ -39,7 +39,7 @@ import {
   terminalInstall,
 } from "@agenteschat/client/lib/devices";
 import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt, firstName, formatTime, joinNames, relativeTime } from "@agenteschat/client/lib/format";
+import { clockAt, firstName, formatTime, joinNames, lowerFirst, relativeTime } from "@agenteschat/client/lib/format";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import {
   allowedFolders,
@@ -861,7 +861,7 @@ function ToolsSection({ machine: m, onReduce }: { machine: Machine; onReduce: (r
  * on the web.
  */
 function ProfilesSection({ machine: m }: { machine: Machine }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const { orgId, org } = useOrg();
   const dir = useDirectory();
@@ -938,17 +938,21 @@ function ProfilesSection({ machine: m }: { machine: Machine }) {
             key={p.id}
             icon="globe"
             label={p.name}
-            sub={
-              p.holder
-                ? t("browser.profiles.inUsePerson", {
-                    name:
-                      p.holder.type === "agent"
-                        ? dir.nameOf({ type: "agent", id: p.holder.agentId })
-                        : dir.nameOf({ type: "person", id: p.holder.userId }),
-                  })
-                : t("browser.profiles.free")
-            }
-            value={t("browser.profiles.agents", { count: p.agentIds.length })}
+            // How many agents use it and who has it now, on one line under its name.
+            sub={[
+              t("browser.profiles.agents", { count: p.agentIds.length }),
+              lowerFirst(
+                p.holder
+                  ? t("browser.profiles.inUsePerson", {
+                      name:
+                        p.holder.type === "agent"
+                          ? dir.nameOf({ type: "agent", id: p.holder.agentId })
+                          : dir.nameOf({ type: "person", id: p.holder.userId }),
+                    })
+                  : t("browser.profiles.free"),
+                i18n.language,
+              ),
+            ].join(" · ")}
             {...(drive
               ? {
                   more: true,
@@ -1357,9 +1361,9 @@ export function FolderScreen({ machineId, path }: { machineId: string; path: str
           <Gap />
           <GroupedList>
             <GroupedRow
-              icon="x"
               label={t("machines.access.removeAll")}
               danger
+              centered
               onPress={() => askReduce({ kind: "folder", path }, goBack)}
             />
           </GroupedList>
