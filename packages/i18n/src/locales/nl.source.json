@@ -56083,10 +56083,10 @@
     }
   },
   "taskManager.confirm.body": {
-    "value": "{{name}} is told you stopped it. What's done stays."
+    "value": "What's done stays, and {{name}} is told."
   },
   "taskManager.confirm.short": {
-    "value": "{{name}} is told that you stopped it."
+    "value": "{{name}} is told."
   },
   "taskManager.confirm.reason": {
     "value": "Why? (optional)"

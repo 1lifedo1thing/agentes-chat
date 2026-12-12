@@ -23096,8 +23096,8 @@
       "chainBody": "Wat al gedaan is blijft bewaard, en iedereen hoort het.",
       "title_one": "De taak van {{name}} stoppen?",
       "title_other": "De {{count}} taken van {{name}} stoppen?",
-      "body": "Wat al gedaan is, blijft bewaard, en {{name}} hoort dat jij het hebt gestopt.",
-      "short": "{{name}} hoort dat jij het hebt gestopt.",
+      "body": "Wat al gedaan is, blijft bewaard, en {{name}} krijgt het te horen.",
+      "short": "{{name}} krijgt het te horen.",
       "reason": "Waarom? (optioneel)",
       "stop_one": "Stoppen",
       "stop_other": "{{count}} stoppen"

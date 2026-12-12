@@ -9413,7 +9413,7 @@
       "stalledText": "Die Aufgabe liegt noch bei {{name}}, aber gerade läuft keine Ausführung.",
       "started": "begonnen {{when}}",
       "starting": "Startet…",
-      "stalled": "Steckt fest seit {{when}}",
+      "stalled": "Gestoppt {{when}}",
       "lastStep": "Letzter Schritt: {{step}}",
       "waitingApproval": "Bittet um Freigabe",
       "waitingInput": "Hat eine Frage",
