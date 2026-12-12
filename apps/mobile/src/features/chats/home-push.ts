@@ -1,0 +1,56 @@
+import { isSafeId } from "../shared/logic";
+
+const CHAT = "chat/[channelId]";
+
+/** Only the navigation methods needed to follow a row on the Chats tab. */
+interface Navigator {
+  isFocused(): boolean;
+  getParent(): Navigator | undefined;
+  getState():
+    | {
+        key: string;
+        type?: string | undefined;
+        index: number;
+        routes: readonly { name: string }[];
+        routeNames: readonly string[];
+      }
+    | undefined;
+  dispatchSync?(action: {
+    type: "NAVIGATE";
+    target: string;
+    payload: { name: string; params: { channelId: string } };
+  }): void;
+}
+
+let home: Navigator | undefined;
+
+/** Held only by the focused, single-pane Chats tab, never a screen in a sheet. */
+export function holdChatsHome(navigation: Navigator) {
+  home = navigation;
+  return () => {
+    if (home === navigation) home = undefined;
+  };
+}
+
+/**
+ * A plain conversation from the Chats tab has a known destination in the stack immediately above the
+ * tabs. Give that navigator the same action directly on release. A URL would go through the router's
+ * queue, another React commit and an effect before it reached this stack. Check the active route again
+ * at press time. The caller keeps the link for any other layout, a sheet, a thread or a native preview.
+ */
+export function openFromChatsHome(channelId: string): boolean {
+  if (!home?.isFocused() || !isSafeId(channelId)) return false;
+  const stack = home.getParent()?.getParent();
+  const state = stack?.getState();
+  if (
+    !stack?.dispatchSync ||
+    state?.type !== "stack" ||
+    state.index !== 0 ||
+    state.routes.length !== 1 ||
+    state.routes[0]?.name !== "(tabs)" ||
+    !state.routeNames.includes(CHAT)
+  )
+    return false;
+  stack.dispatchSync({ type: "NAVIGATE", target: state.key, payload: { name: CHAT, params: { channelId } } });
+  return true;
+}

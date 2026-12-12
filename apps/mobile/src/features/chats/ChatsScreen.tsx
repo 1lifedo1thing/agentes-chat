@@ -13,7 +13,7 @@ import { isRightHand, rightHandOf } from "@agenteschat/client/lib/right-hand";
 import { WORKING_POLL_MS } from "@agenteschat/client/lib/working";
 import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useQueryClient } from "@tanstack/react-query";
-import { Stack, useIsFocused } from "expo-router";
+import { Stack, useIsFocused, useNavigation } from "expo-router";
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
@@ -77,6 +77,7 @@ import {
 import { HomeServerError, HomeServerNotice } from "./HomeServerError";
 import { HomeWidgets } from "./HomeWidgets";
 import { type HidablePart, type HomePart, LAST_PART, setShown, shows } from "./home-layout";
+import { holdChatsHome } from "./home-push";
 import { InvitedNotice } from "./InvitedNotice";
 import {
   agentStarters,
@@ -210,6 +211,11 @@ function HomeFocus({ onFresh, recent }: { onFresh: (keys: ReadonlySet<string>) =
   const orgId = useOrgId();
   const qc = useQueryClient();
   const focused = useIsFocused();
+  const navigation = useNavigation();
+  const opener = useChatOpener();
+  useEffect(() => {
+    if (Platform.OS === "ios" && focused && !opener) return holdChatsHome(navigation);
+  }, [focused, opener, navigation]);
   const { t, language } = useRowEnv();
   const myHandle = useRowMyHandle();
   const names = useRowNamesComputers();

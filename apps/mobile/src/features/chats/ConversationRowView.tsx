@@ -19,7 +19,7 @@ import { ChannelTile, PickMark } from "../shared/parts";
 import { StatusWord } from "../shared/StatusBadge";
 import type { ConversationRow } from "./logic";
 import type { AgentRowState } from "./now";
-import { startChatPush } from "./push";
+import { openChatRow, startChatPush } from "./push";
 import type { RowFacts } from "./rowFacts";
 import { chatOfRow, useChatOpener, useIsChosen } from "./split";
 import { useRowFacts } from "./useRows";
@@ -360,7 +360,13 @@ export function OpensConversation({
     <Link href={peekHref} asChild>
       <Link.Trigger>
         {/* A conversation that starts keeps its own press; the link only serves its preview. */}
-        <RowTrigger row={item} onOpen={onOpen} own={starts ? open : undefined} channelId={r.channelId} />
+        <RowTrigger
+          row={item}
+          onOpen={onOpen}
+          own={starts ? open : undefined}
+          channelId={r.channelId}
+          direct={r.kind === "dm" || r.kind === "channel"}
+        />
       </Link.Trigger>
       <Link.Preview />
       {starts || actions.length > 0 ? (
@@ -388,12 +394,14 @@ export function OpensConversation({
 function RowTrigger({
   row,
   channelId,
+  direct,
   onOpen,
   own,
   onPress,
 }: {
   row: (press: () => void) => ReactNode;
   channelId: string;
+  direct: boolean;
   onOpen?: (() => void) | undefined;
   own?: (() => void) | undefined;
   onPress?: () => void;
@@ -402,8 +410,10 @@ function RowTrigger({
     own ??
       (() => {
         onOpen?.();
-        if (onPress) startChatPush(channelId);
-        onPress?.();
+        if (!onPress) return;
+        if (direct) return openChatRow(channelId, onPress);
+        startChatPush(channelId);
+        onPress();
       }),
   );
 }

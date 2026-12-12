@@ -1,6 +1,8 @@
 import { Platform } from "react-native";
 import { slideListeners } from "@/agent/live";
-import { noteChatPush, PERF_BENCH } from "@/lib/perf-bench";
+import { noteChatPush, noteDirectChatPush, PERF_BENCH } from "@/lib/perf-bench";
+import { sectionSheetUp } from "../dock/sheets";
+import { openFromChatsHome } from "./home-push";
 
 /** A confirmed tap, after a scroll or a long press has had its chance. Native transitionStart reaches JS
  * after the screen has been built, too late to keep avatar work out of that first render. Reuse the stack's
@@ -8,4 +10,14 @@ import { noteChatPush, PERF_BENCH } from "@/lib/perf-bench";
 export function startChatPush(channelId: string) {
   if (PERF_BENCH) noteChatPush(channelId);
   if (Platform.OS === "ios") slideListeners.transitionStart();
+}
+
+/** A tap on an existing DM or channel, including the same action on a measuring walk. */
+export function openChatRow(channelId: string, followLink: () => void) {
+  startChatPush(channelId);
+  if (Platform.OS === "ios" && !sectionSheetUp() && openFromChatsHome(channelId)) {
+    if (PERF_BENCH) noteDirectChatPush();
+    return;
+  }
+  followLink();
 }

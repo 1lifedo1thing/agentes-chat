@@ -148,9 +148,13 @@ let openingValues: Record<string, number | null> = {};
 
 // The system may keep a pressed row visible for the whole push. Time from the navigation request, including
 // routing and the screen's first task, separately from the list's own measurements. Never log a conversation id.
-let requested: { channelId: string; at: number } | null = null;
+let requested: { channelId: string; at: number; direct?: boolean } | null = null;
 export function noteChatPush(channelId: string) {
   if (PERF_BENCH) requested = { channelId, at: now() };
+}
+
+export function noteDirectChatPush() {
+  if (PERF_BENCH && requested) requested.direct = true;
 }
 
 /** The conversation's screen drew for the first time: a new opening's moments start here. */
@@ -159,9 +163,12 @@ export function noteChatScreen(channelId: string) {
   const screen = now();
   openingStages = { screen };
   // A cancelled navigation, then a deep link or a peek at the same conversation, is not a slow tap.
-  if (requested?.channelId === channelId && screen - requested.at < 5000) openingStages.request = requested.at;
-  requested = null;
   openingValues = {};
+  if (requested?.channelId === channelId && screen - requested.at < 5000) {
+    openingStages.request = requested.at;
+    openingValues.direct = requested.direct ? 1 : 0;
+  }
+  requested = null;
 }
 
 /** A value the opening measured (`chatOpenValues`), the first one kept. */
