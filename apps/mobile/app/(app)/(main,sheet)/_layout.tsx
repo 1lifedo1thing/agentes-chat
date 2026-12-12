@@ -169,7 +169,7 @@ function useScreenOptions(stack: "main" | "sheet") {
     const connectAi = { ...page, contentStyle: { backgroundColor: colors.grouped, ...side } };
     const own: Record<string, NativeStackNavigationOptions> = {
       "(tabs)": base,
-      [CONVERSATION_ROUTE]: chat,
+      "chat/[channelId]": chat,
       // Writing a wiki page: its text and the tools over the keys lay out below an opaque bar (nothing under it).
       "wiki-write": solid,
       "block/[id]": solid,
