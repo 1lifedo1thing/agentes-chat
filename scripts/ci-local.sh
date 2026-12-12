@@ -46,14 +46,14 @@ step "migrations up to date with the schema" \
   "bun run db:generate ci-drift-check < /dev/null; s=\$(git status --porcelain -- packages/db/migrations); echo \"\$s\"; if [ -n \"\$s\" ]; then git checkout -- packages/db/migrations; git clean -fdq -- packages/db/migrations; exit 1; fi"
 step "migrations keep the running version working" "bun test scripts/check-migrations.test.ts && bun run check:migrations"
 step "deploy and backup scripts" "bun test ./deploy/deploy.test.ts"
-step "test backend 1/3" "bun test packages/engine/test/[a-m]*.test.ts"
-step "test backend 2/3" "bun test packages/engine/test/[!a-m]*.test.ts packages/adapters packages/analytics packages/config packages/db packages/modules packages/providers packages/client packages/i18n packages/tokens packages/setup packages/live"
-step "test backend 3/3" "bun test apps/server"
-geometry=$(mktemp -d "${TMPDIR:-/tmp}/agentes-geometry.XXXXXX")
-# Each web test file in a process of its own, with CI's workers (three for every four cores). In one process,
-# files that leave timers, mocks or DOM state behind fail the files after them.
+# Isolate each backend and web file as CI does. A shared process keeps mocks, timers, DOM state
+# and single-use WebAssembly modules (resvg) alive across files. Leave some CPU for the rest of the machine.
 workers=$(( $(getconf _NPROCESSORS_ONLN) * 3 / 4 ))
 [ "$workers" -ge 1 ] || workers=1
+step "test backend 1/3" "bun test --parallel=$workers packages/engine/test/[a-m]*.test.ts"
+step "test backend 2/3" "bun test --parallel=$workers packages/engine/test/[!a-m]*.test.ts packages/adapters packages/analytics packages/config packages/db packages/modules packages/providers packages/client packages/i18n packages/tokens packages/setup packages/live"
+step "test backend 3/3" "bun test --parallel=$workers apps/server"
+geometry=$(mktemp -d "${TMPDIR:-/tmp}/agentes-geometry.XXXXXX")
 step "test web and design system" "GEOMETRY_OUT=$geometry bun test --parallel=$workers --preload ./scripts/geometry/capture.ts apps/web packages/ui"
 step "geometry" "bun run check:geometry $geometry --text-size xs,xl"
 rm -rf "$geometry"
