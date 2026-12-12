@@ -39,6 +39,7 @@ export default function Connect() {
   const [signingIn, setSigningIn] = useState(false);
   const [slow, setSlow] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` asks again (Tentar de novo)
   useEffect(() => {
     if (!server) return;
     let alive = true;

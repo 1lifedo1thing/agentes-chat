@@ -250,6 +250,7 @@ function LightboxView({
   const pullX = useSharedValue(0);
   const pullY = useSharedValue(0);
   // The tiles' views, by page, looked up again as the person pages (a deck's card, a row that came into the list).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: read again on each page
   const refs = useMemo(() => items.map((it) => tileOf(it.key)?.ref ?? null), [items, index]);
   const animated = !reduced;
 
@@ -264,6 +265,7 @@ function LightboxView({
   );
 
   // Start just once, from the original tile. Swiping to another item keeps the viewer open.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: opened once, from the tile it opened at
   useLayoutEffect(() => {
     scheduleOnUI(
       startOpening,

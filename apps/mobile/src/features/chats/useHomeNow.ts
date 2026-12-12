@@ -67,7 +67,7 @@ export function useFinished(work: WorkItem[], rows: ConversationRow[]) {
   }, [work, rows]);
 
   const fromInbox = useMemo(() => finishedFromInbox(inbox.data?.pages[0]?.items ?? []), [inbox.data]);
-  // `version` tracks changes to the session store.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `version` stands for the store's changes
   const finished = useMemo(
     () => latestFinished([...store.kept, ...fromInbox], store.dismissed, now),
     [fromInbox, now, version],
