@@ -378,6 +378,11 @@ interface ViewerControls {
   restore: boolean;
 }
 
+/** Start video playback without a flash of controls. A photo or an unresolved link opens with its actions. */
+export function initialViewerControls(media: MediaView | undefined): ViewerControls {
+  return { zoomed: false, chrome: media !== "video", restore: false };
+}
+
 /** Zoom hides the bars temporarily. A tap or the video's own controls make an explicit choice instead. */
 export function viewerControls(
   state: ViewerControls,

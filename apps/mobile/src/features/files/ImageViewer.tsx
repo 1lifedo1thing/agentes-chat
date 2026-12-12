@@ -8,6 +8,7 @@ import { useIsFocused, useNavigation } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import type { VideoPlayer as Player, VideoThumbnail } from "expo-video";
 import {
+  type ComponentProps,
   type MutableRefObject,
   type ReactNode,
   useCallback,
@@ -60,6 +61,7 @@ import {
   useTheme,
 } from "@/ui";
 import { rippleOf } from "@/ui/ripple";
+import { ThemeSchemeOverride } from "@/ui/theme";
 import { useSettled } from "../chat/screen/opening";
 import { useMediaPins, useOpenFileTalk, useTalkFocus } from "../live-files/talk/hooks";
 import {
@@ -77,7 +79,15 @@ import { FileTalkLine, TALK_LINE_H } from "../live-files/talk/TalkLine";
 import { useDirectory, useMeId, useOrgId } from "../shared/hooks";
 import { goBack } from "../shared/parts";
 import { savedAt, useFileActions, useSavedWhen } from "./actions";
-import { decodeFileList, fileInfo, type MediaView, pagerLabelRoom, pageStep, viewerControls } from "./logic";
+import {
+  decodeFileList,
+  fileInfo,
+  initialViewerControls,
+  type MediaView,
+  pagerLabelRoom,
+  pageStep,
+  viewerControls,
+} from "./logic";
 import { pictureKey, standInOf, usePicture, useRemoteFile } from "./source";
 import { keptStill, ViewerVideo } from "./VideoPlayer";
 import type { VideoMoment } from "./video-controls";
@@ -85,12 +95,8 @@ import { PageWait, ZoomPicture } from "./ZoomPicture";
 import { awaySpeed, type PictureTap, pullCloses, pullDirection, pulledPlacement, type Size } from "./zoom";
 
 /** The viewer pushed by a file link and the one growing out of a chat tile share the same gestures. */
-export function useViewerControls(initiallyShown: boolean) {
-  const [{ chrome, zoomed }, update] = useReducer(viewerControls, {
-    zoomed: false,
-    chrome: initiallyShown,
-    restore: false,
-  });
+export function useViewerControls(first: MediaView | undefined) {
+  const [{ chrome, zoomed }, update] = useReducer(viewerControls, first, initialViewerControls);
   const onZoom = useCallback((now: boolean) => update(now ? "zoom" : "fit"), []);
   const onTap = useCallback(() => update("tap"), []);
   const setChrome = useCallback((visible: boolean) => update(visible ? "show" : "hide"), []);
@@ -180,7 +186,7 @@ function Viewer({
   const [index, setIndex] = useState(first);
   const [paging, setPaging] = useState(false);
   // Opening on a video, the picture shows alone: a tap brings the bars and its controls.
-  const { chrome, zoomed, onTap, onZoom, setChrome } = useViewerControls(files[first]?.view !== "video");
+  const { chrome, zoomed, onTap, onZoom, setChrome } = useViewerControls(files[first]?.view);
   // How tall the bars are: a video's controls sit just over the bottom one.
   const [bars, setBars] = useState({ top: 0, bottom: 0 });
   // A finger on a video's timeline: the pages hold still under it.
@@ -775,7 +781,17 @@ export function PageVideo({
  * controls sit just over the bottom one). `onTouch`: any touch on them (a playing video's controls rest with them, from
  * the last one). `onDrive`: "View in Drive" goes through it (the lightbox steps aside once the Drive is in front).
  */
-export function ViewerBars({
+export function ViewerBars(props: ComponentProps<typeof BarContent>) {
+  // Both ways into the viewer put controls over black or a dark gradient. Scope the palette
+  // to the controls, so opening a conversation or sheet keeps the workspace's appearance.
+  return (
+    <ThemeSchemeOverride scheme="dark">
+      <BarContent {...props} />
+    </ThemeSchemeOverride>
+  );
+}
+
+function BarContent({
   detail,
   index,
   count,

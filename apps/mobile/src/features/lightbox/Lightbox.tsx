@@ -231,7 +231,7 @@ function LightboxView({
   const { items } = open;
   const [index, setIndex] = useState(open.index);
   const [paging, setPaging] = useState(false);
-  const { chrome, zoomed, onTap, onZoom, setChrome } = useViewerControls(true);
+  const { chrome, zoomed, onTap, onZoom, setChrome } = useViewerControls(items[open.index]?.kind);
   const [bars, setBars] = useState(lastBars);
   // A finger on a video's timeline: the pages hold still under it.
   const [holding, setHolding] = useState(false);
