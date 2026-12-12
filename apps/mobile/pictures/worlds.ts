@@ -55,6 +55,29 @@ export const OFFER_THREADS = {
 
 const ago = (minutes: number) => new Date(NOW.getTime() - minutes * 60_000).toISOString();
 
+/** The timing walk's other destination. A recent DM has a last message to prefetch, a live agent in the
+ * header and a full viewport of text to lay out. The ordinary pictures and channel walk keep their fixtures. */
+export function timingDm(state: FakeState) {
+  const me = state.me?.user.id;
+  if (!me) return;
+  for (let i = 0; i < 32; i++) {
+    const issue = Math.floor(i / 2) + 1;
+    const ask = i % 2 === 0;
+    state.messages.push({
+      id: `report-${i}`,
+      channelId: DM_ADA_ID,
+      threadId: null,
+      author: ask ? { type: "person", id: me } : { type: "agent", id: ADA_ID },
+      body: ask
+        ? `What changed in report ${issue}? Please include the feedback from the team.`
+        : `**Weekly report ${issue}**\n\nThe team sent the new cover and the updated table of contents. I moved the summary to the first page and kept the detailed notes next to each chart.\n\nThe final page now lists the remaining questions for the next meeting.`,
+      mentionedAgentIds: [],
+      agentRunId: null,
+      createdAt: ago((32 - i) / 3),
+    });
+  }
+}
+
 function team(state: FakeState) {
   state.channels.push({
     id: DESIGN_ID,

@@ -1,9 +1,10 @@
 import type { ApiClient } from "@agenteschat/client";
 import * as Linking from "expo-linking";
+import { Platform, Settings } from "react-native";
 import { englishAnswers, inEnglish } from "../../web/stories/english";
 import { createFakeApi, fakeLiveOf, seedState } from "../../web/test/fake-api";
 import { FakeSocket, fakeSockets } from "../../web/test/fake-socket";
-import { pageCards, WORLDS, type World } from "./worlds";
+import { DM_ADA_ID, pageCards, timingDm, WORLDS, type World } from "./worlds";
 
 /** A shot's link carries `pictures=<world>/<shot id>`. */
 export function shotOf(url: string | null) {
@@ -35,6 +36,13 @@ export function current(): Built {
   const world = WORLDS[name] ?? (WORLDS.team as World);
   const seeded = inEnglish(seedState());
   const state = inEnglish(world.state?.(seeded) ?? seeded);
+  if (
+    name === "team" &&
+    process.env.EXPO_PUBLIC_PERF_LOG === "1" &&
+    Platform.OS === "ios" &&
+    Settings.get("perfTour") === DM_ADA_ID
+  )
+    timingDm(state);
   if (state.me) state.me.user = { ...state.me.user, locale: "en", localeAuto: false };
   if (!world.signedIn) state.me = null;
   const api = createFakeApi(state, { seed: world.samples ?? true });

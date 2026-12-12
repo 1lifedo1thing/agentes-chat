@@ -98,6 +98,7 @@ For a paired run, also pass **ios_baseline**, the full SHA of an ancestor with t
 The same simulator runs both versions with fresh installs in each theme, first the baseline then the new code,
 then the reverse. The baseline substitutes only `apps/mobile/app` and `apps/mobile/src`. The sample team, native
 binary and dependencies stay fixed. Compare the `before` and `after` logs within that run.
+Use **ios_agent** for a recent agent DM with several screens of messages. The default is a short team channel.
 
 ## Get a build on a phone with EAS
 
