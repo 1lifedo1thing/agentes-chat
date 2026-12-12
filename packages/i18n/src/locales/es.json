@@ -5282,10 +5282,10 @@
     "clearsOn": "Se borra {{when}}",
     "help": {
       "auto": "En línea mientras agentes.chat está abierto.",
-      "away": "Fuera un rato: los demás saben que las respuestas pueden tardar.",
-      "busy": "Todos ven que mejor no interrumpir ahora.",
-      "out": "Fuera del trabajo (vacaciones, día libre): todos lo ven hasta que tu estado desaparezca.",
-      "hidden": "Apareces desconectado para todos y puedes seguir usando todo."
+      "away": "Las respuestas pueden tardar.",
+      "busy": "Mejor no interrumpir.",
+      "out": "De vacaciones o con el día libre.",
+      "hidden": "Apareces desconectado y puedes seguir usando todo."
     },
     "suggest": {
       "meeting": "En una reunión",
@@ -15698,6 +15698,10 @@
         "1": "Ver servicios y logs",
         "2": "Hacer deploys y cambiar variables"
       },
+      "elevenlabs": {
+        "1": "Ver agentes de voz y sus conversaciones",
+        "2": "Generar voz y crear agentes de voz"
+      },
       "datadog": {
         "1": "Buscar logs y métricas",
         "2": "Ver monitores e incidentes"
@@ -16100,6 +16104,7 @@
       "tiktok_ads": "Campañas, grupos de anuncios y anuncios de TikTok, con sus resultados.",
       "klaviyo": "Campañas, flujos, listas y perfiles.",
       "millionsend": "Campañas de correo, listas y contactos.",
+      "elevenlabs": "Voces, síntesis de voz y agentes de voz.",
       "semrush": "Datos de palabras clave, dominios y backlinks.",
       "ahrefs": "Datos de palabras clave, backlinks y sitios.",
       "wix": "Sitios, CMS, tiendas y reservas.",
@@ -18151,7 +18156,8 @@
       "ownClientId": "Revisa el ID de cliente: una sola palabra, tal como lo muestra el proveedor.",
       "closedToGateways": "{{name}} todavía no deja que servicios como agentes.chat inicien sesión, así que no se puede conectar aquí.",
       "wrongIssuer": "Ese inicio de sesión volvió de un servidor distinto al que lo empezó, así que se detuvo. Conecta de nuevo.",
-      "missingIssuer": "El inicio de sesión volvió sin el nombre del servidor, que ese servidor dice enviar siempre, así que se detuvo. Pide a quien administra el servidor que corrija su inicio de sesión."
+      "missingIssuer": "El inicio de sesión volvió sin el nombre del servidor, que ese servidor dice enviar siempre, así que se detuvo. Pide a quien administra el servidor que corrija su inicio de sesión.",
+      "oauthOnly": "{{name}} solo se conecta iniciando sesión, no con una clave. Borra la clave y vuelve a conectar para iniciar sesión en su página."
     },
     "wiki": {
       "githubNoNotes": "No hay notas en Markdown en este enlace.",
@@ -20457,7 +20463,7 @@
           "color": "Color",
           "photos": "Tus fotos",
           "choosePhoto": "Elegir una foto",
-          "skyAutoHelp": "El primero cambia con la conversación: un cielo del color del agente en un mensaje directo y el del espacio de trabajo en los canales.",
+          "skyAutoHelp": "El primero toma el cielo de la conversación, el del agente en un mensaje directo y el del espacio de trabajo en los canales.",
           "skyAutoHelpDms": "El primero es un cielo del color del agente.",
           "skyAutoHelpChannels": "El primero es el cielo del espacio de trabajo.",
           "neutral": {
@@ -24372,7 +24378,7 @@
   },
   "share": {
     "button": "Compartir",
-    "title": "Compartir {{name}}",
+    "title": "Compartir “{{name}}”",
     "everyone": "Todo el espacio de trabajo",
     "everyonePersonal": "Todos aquí",
     "whereDm": "El mensaje directo con {{name}}",

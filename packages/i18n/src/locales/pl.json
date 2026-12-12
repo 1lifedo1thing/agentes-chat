@@ -5465,10 +5465,10 @@
     "clearsOn": "Zniknie {{when}}",
     "help": {
       "auto": "Online, gdy agentes.chat jest otwarte.",
-      "away": "Nie ma cię przez chwilę: inni wiedzą, że odpowiedź może potrwać.",
-      "busy": "Wszyscy widzą, że lepiej teraz nie przeszkadzać.",
-      "out": "Poza pracą (urlop, dzień wolny): wszyscy to widzą, dopóki twój status nie zniknie.",
-      "hidden": "Wszyscy widzą cię jako offline, a ty dalej możesz ze wszystkiego korzystać."
+      "away": "Odpowiedź może potrwać.",
+      "busy": "Lepiej nie przeszkadzać.",
+      "out": "Urlop albo dzień wolny.",
+      "hidden": "Widać cię jako offline, a dalej możesz ze wszystkiego korzystać."
     },
     "suggest": {
       "meeting": "Na spotkaniu",
@@ -16349,6 +16349,10 @@
         "1": "Podgląd usług i logów",
         "2": "Wdrażanie i zmiana zmiennych"
       },
+      "elevenlabs": {
+        "1": "Przeglądać agentów głosowych i ich rozmowy",
+        "2": "Generować mowę i budować agentów głosowych"
+      },
       "datadog": {
         "1": "Wyszukiwanie logów i metryk",
         "2": "Podgląd monitorów i incydentów"
@@ -16755,6 +16759,7 @@
       "tiktok_ads": "Kampanie, grupy reklam i reklamy w TikToku oraz ich wyniki.",
       "klaviyo": "Kampanie, przepływy, listy i profile.",
       "millionsend": "Kampanie e-mailowe, listy i kontakty.",
+      "elevenlabs": "Głosy, mowa i agenci głosowi.",
       "semrush": "Dane o słowach kluczowych, domenach i linkach zwrotnych.",
       "ahrefs": "Dane o słowach kluczowych, linkach zwrotnych i witrynach.",
       "wix": "Witryny, CMS, sklepy i rezerwacje.",
@@ -18848,7 +18853,8 @@
       "ownClientId": "Sprawdź identyfikator klienta: jedno słowo, tak jak pokazuje go dostawca.",
       "closedToGateways": "{{name}} nie pozwala jeszcze logować się usługom takim jak agentes.chat, więc nie można go tu połączyć.",
       "wrongIssuer": "To logowanie wróciło z innego serwera niż ten, na którym się zaczęło, więc zostało zatrzymane. Połącz ponownie.",
-      "missingIssuer": "Logowanie wróciło bez nazwy serwera, którą ten serwer według siebie zawsze wysyła, więc zostało zatrzymane. Poproś osobę zarządzającą serwerem o naprawienie logowania."
+      "missingIssuer": "Logowanie wróciło bez nazwy serwera, którą ten serwer według siebie zawsze wysyła, więc zostało zatrzymane. Poproś osobę zarządzającą serwerem o naprawienie logowania.",
+      "oauthOnly": "{{name}} łączy się tylko przez zalogowanie, nie kluczem. Usuń klucz i połącz ponownie, aby zalogować się na jego stronie."
     },
     "wiki": {
       "githubNoNotes": "Pod tym linkiem nie ma notatek Markdown.",
@@ -21184,7 +21190,7 @@
           "color": "Kolor",
           "photos": "Twoje zdjęcia",
           "choosePhoto": "Wybierz zdjęcie",
-          "skyAutoHelp": "Pierwsze zmienia się z rozmową: w wiadomości bezpośredniej niebo w kolorze agenta, na kanałach niebo przestrzeni roboczej.",
+          "skyAutoHelp": "Pierwsze bierze niebo rozmowy, w wiadomości bezpośredniej niebo agenta, na kanałach niebo przestrzeni roboczej.",
           "skyAutoHelpDms": "Pierwsze to niebo w kolorze agenta.",
           "skyAutoHelpChannels": "Pierwsze to niebo przestrzeni roboczej.",
           "neutral": {
@@ -25211,7 +25217,7 @@
   },
   "share": {
     "button": "Udostępnij",
-    "title": "Udostępnij {{name}}",
+    "title": "Udostępnij „{{name}}”",
     "everyone": "Cała przestrzeń robocza",
     "everyonePersonal": "Wszyscy tutaj",
     "whereDm": "Wiadomość bezpośrednia z: {{name}}",

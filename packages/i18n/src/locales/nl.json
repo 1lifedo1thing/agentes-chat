@@ -5118,10 +5118,10 @@
     "clearsOn": "Wordt gewist {{when}}",
     "help": {
       "auto": "Online zolang agentes.chat open is.",
-      "away": "Even weg: mensen weten dat antwoorden wat langer kunnen duren.",
-      "busy": "Iedereen ziet dat je nu liever niet gestoord wordt.",
-      "out": "Niet aan het werk (vakantie, vrije dag): iedereen ziet het tot je status verdwijnt.",
-      "hidden": "Je bent voor iedereen offline en kunt toch alles gebruiken."
+      "away": "Antwoorden kunnen even duren.",
+      "busy": "Liever niet storen.",
+      "out": "Op vakantie of een vrije dag.",
+      "hidden": "Je bent offline te zien en kunt toch alles gebruiken."
     },
     "suggest": {
       "meeting": "In een vergadering",
@@ -15287,6 +15287,10 @@
         "1": "Services en logs bekijken",
         "2": "Deployen en variabelen wijzigen"
       },
+      "elevenlabs": {
+        "1": "Spraakagents en hun gesprekken bekijken",
+        "2": "Spraak maken en spraakagents bouwen"
+      },
       "datadog": {
         "1": "Logs en statistieken doorzoeken",
         "2": "Monitors en incidenten bekijken"
@@ -15685,6 +15689,7 @@
       "tiktok_ads": "TikTok-advertentiecampagnes, advertentiegroepen, advertenties en hun resultaten.",
       "klaviyo": "Campagnes, flows, lijsten en profielen.",
       "millionsend": "E-mailcampagnes, lijsten en contacten.",
+      "elevenlabs": "Stemmen, spraak en spraakagents.",
       "semrush": "Data over zoekwoorden, domeinen en backlinks.",
       "ahrefs": "Data over zoekwoorden, backlinks en sites.",
       "wix": "Sites, CMS, winkels en boekingen.",
@@ -17698,7 +17703,8 @@
       "ownClientId": "Controleer de client-ID: één woord, zoals de aanbieder hem toont.",
       "closedToGateways": "{{name}} laat diensten zoals agentes.chat nog niet inloggen, dus het kan hier niet worden gekoppeld.",
       "wrongIssuer": "Die aanmelding kwam terug van een andere server dan waar ze begon, dus is ze gestopt. Koppel opnieuw.",
-      "missingIssuer": "De aanmelding kwam terug zonder de naam van de server, die deze server naar eigen zeggen altijd meestuurt, dus is ze gestopt. Vraag wie de server beheert om de aanmelding te herstellen."
+      "missingIssuer": "De aanmelding kwam terug zonder de naam van de server, die deze server naar eigen zeggen altijd meestuurt, dus is ze gestopt. Vraag wie de server beheert om de aanmelding te herstellen.",
+      "oauthOnly": "{{name}} koppel je alleen door in te loggen, niet met een sleutel. Wis de sleutel en koppel opnieuw om op de pagina in te loggen."
     },
     "wiki": {
       "githubNoNotes": "Geen Markdown-notities in deze link.",
@@ -19975,7 +19981,7 @@
           "color": "Kleur",
           "photos": "Je foto's",
           "choosePhoto": "Kies een foto",
-          "skyAutoHelp": "De eerste volgt het gesprek: in een direct bericht een lucht in de kleur van de agent, in kanalen de lucht van de werkruimte.",
+          "skyAutoHelp": "De eerste neemt de lucht van het gesprek, in een direct bericht die van de agent, in kanalen die van de werkruimte.",
           "skyAutoHelpDms": "De eerste is een lucht in de kleur van de agent.",
           "skyAutoHelpChannels": "De eerste is de lucht van de werkruimte.",
           "neutral": {
@@ -23889,7 +23895,7 @@
   },
   "share": {
     "button": "Delen",
-    "title": "{{name}} delen",
+    "title": "“{{name}}” delen",
     "everyone": "De hele werkruimte",
     "everyonePersonal": "Iedereen hier",
     "whereDm": "Het directe bericht met {{name}}",

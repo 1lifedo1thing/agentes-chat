@@ -5092,10 +5092,10 @@
     "clearsOn": "{{when}} temizlenir",
     "help": {
       "auto": "agentes.chat açıkken çevrimiçi.",
-      "away": "Bir süreliğine dışarıdasınız: kişiler yanıtların gecikebileceğini bilir.",
-      "busy": "Herkes şu anda rahatsız etmemenin daha iyi olduğunu görür.",
-      "out": "İşten uzakta (tatil, izin günü): durumun kaybolana kadar herkes görür.",
-      "hidden": "Herkese çevrimdışı görünürsünüz ve yine her şeyi kullanabilirsiniz."
+      "away": "Yanıtlar gecikebilir.",
+      "busy": "Rahatsız etmemek daha iyi.",
+      "out": "Tatilde ya da izinli.",
+      "hidden": "Çevrimdışı görünürsünüz ve yine her şeyi kullanabilirsiniz."
     },
     "suggest": {
       "meeting": "Toplantıda",
@@ -15144,6 +15144,10 @@
         "1": "Hizmetleri ve günlükleri görür",
         "2": "Dağıtım yapar ve değişkenleri değiştirir"
       },
+      "elevenlabs": {
+        "1": "Sesli ajanları ve konuşmalarını gör",
+        "2": "Konuşma üret ve sesli ajanlar oluştur"
+      },
       "datadog": {
         "1": "Günlüklerde ve ölçümlerde arama yapar",
         "2": "İzleyicileri ve olayları görür"
@@ -15542,6 +15546,7 @@
       "tiktok_ads": "TikTok reklam kampanyaları, reklam grupları, reklamlar ve sonuçları.",
       "klaviyo": "Kampanyalar, akışlar, listeler ve profiller.",
       "millionsend": "E-posta kampanyaları, listeler ve kişiler.",
+      "elevenlabs": "Sesler, konuşma ve sesli ajanlar.",
       "semrush": "Anahtar kelime, alan adı ve geri bağlantı verileri.",
       "ahrefs": "Anahtar kelime, geri bağlantı ve site verileri.",
       "wix": "Siteler, CMS, mağazalar ve rezervasyonlar.",
@@ -17555,7 +17560,8 @@
       "ownClientId": "İstemci kimliğini kontrol et: sağlayıcının gösterdiği gibi tek bir kelime.",
       "closedToGateways": "{{name}}, agentes.chat gibi hizmetlerin oturum açmasına henüz izin vermiyor, bu yüzden burada bağlanamıyor.",
       "wrongIssuer": "Bu oturum açma, başladığı sunucudan farklı bir sunucudan döndü, bu yüzden durduruldu. Yeniden bağlan.",
-      "missingIssuer": "Oturum açma, sunucunun adı olmadan döndü. Bu sunucu adını her zaman gönderdiğini söylüyor, bu yüzden durduruldu. Sunucuyu yöneten kişiden oturum açmayı düzeltmesini iste."
+      "missingIssuer": "Oturum açma, sunucunun adı olmadan döndü. Bu sunucu adını her zaman gönderdiğini söylüyor, bu yüzden durduruldu. Sunucuyu yöneten kişiden oturum açmayı düzeltmesini iste.",
+      "oauthOnly": "{{name}} yalnızca oturum açarak bağlanır, anahtarla bağlanmaz. Anahtarı silip yeniden bağlan ve sayfasında oturum aç."
     },
     "wiki": {
       "githubNoNotes": "Bu bağlantıda Markdown notu yok.",
@@ -19832,7 +19838,7 @@
           "color": "Renk",
           "photos": "Fotoğraflarınız",
           "choosePhoto": "Fotoğraf seçin",
-          "skyAutoHelp": "İlki sohbete göre değişir: doğrudan mesajda ajanın renginde bir gökyüzü, kanallarda çalışma alanının gökyüzü.",
+          "skyAutoHelp": "İlki sohbetin gökyüzünü kullanır, doğrudan mesajda ajanınkini, kanallarda çalışma alanınınkini.",
           "skyAutoHelpDms": "İlki ajanın renginde bir gökyüzü.",
           "skyAutoHelpChannels": "İlki çalışma alanının gökyüzü.",
           "neutral": {
@@ -23625,7 +23631,7 @@
   },
   "share": {
     "button": "Paylaş",
-    "title": "{{name}} paylaş",
+    "title": "“{{name}}” dosyasını paylaş",
     "everyone": "Tüm çalışma alanı",
     "everyonePersonal": "Buradaki herkes",
     "whereDm": "{{name}} ile doğrudan mesaj",
