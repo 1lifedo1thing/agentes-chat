@@ -8,7 +8,6 @@ import { can } from "@agenteschat/client/lib/permissions";
 import { PLUGIN_OTHER, pluginCapabilities } from "@agenteschat/client/lib/plugins";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { connectorDescription, connectorName, scopeText } from "@agenteschat/client/lib/scopes";
-import { formatList, openList } from "@agenteschat/i18n/format";
 import {
   AgentSearching,
   Button,
@@ -456,17 +455,16 @@ export function StoreFeatured({
 
 /**
  * Settings › Connectors' way to the store: a few services' marks (the suggestions first), how many this server
- * connects and "Browse connectors", on one line between hairlines.
+ * connects and "Browse connectors", on one line between hairlines. The marks say which: no line of their names.
  */
 export function StoreBand({ entries, onOpen }: { entries: CatalogEntry[]; onOpen: () => void }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const ready = entries.filter((e) => e.available && !e.connected);
   if (ready.length === 0) return null;
   const shown = [
     ...SUGGESTED.map((k) => ready.find((e) => e.key === k)).filter((e): e is CatalogEntry => !!e),
     ...ready.filter((e) => !SUGGESTED.includes(e.key)),
   ].slice(0, 5);
-  const names = shown.slice(0, 4).map((e) => e.name);
   return (
     <div className="store-band">
       <span className="store-band__marks" aria-hidden="true">
@@ -476,11 +474,6 @@ export function StoreBand({ entries, onOpen }: { entries: CatalogEntry[]; onOpen
       </span>
       <span className="store-band__text">
         <b>{t("connectors.store.bandTitle", { count: ready.length })}</b>
-        <small>
-          {ready.length > names.length
-            ? t("connectors.store.bandText", { names: openList(i18n.language, names) })
-            : formatList(i18n.language, names)}
-        </small>
       </span>
       <Button variant="primary" size="sm" onClick={onOpen}>
         {t("connectors.store.browse")}

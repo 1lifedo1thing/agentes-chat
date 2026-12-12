@@ -617,6 +617,44 @@
     }
     return found;
   };
+  /**
+   * The pointer, read from the sheets: a page can't hover or press a box itself. Each rule that holds `:hover` or
+   * `:active` is copied once, right after itself, with a class in its place (a class weighs what a pseudo-class does),
+   * so a box given the class, with the boxes around it, looks as under the pointer or held down.
+   * ponytail: a `:not(:hover)` rule keeps matching while the class is on; force the real states over DevTools
+   * (`CSS.forcePseudoState`) if a rule ever needs one.
+   */
+  const HOVER = "geometry-hover";
+  const ACTIVE = "geometry-active";
+  const pointed = new WeakSet();
+  const pointerSheets = () => {
+    const walk = (parent) => {
+      let list;
+      try {
+        list = parent.cssRules;
+      } catch {
+        return;
+      }
+      for (let i = list.length - 1; i >= 0; i--) {
+        const r = list[i];
+        if (r.styleSheet) visit(r.styleSheet);
+        else if (!(r instanceof CSSStyleRule)) {
+          if (r.cssRules) walk(r);
+        } else if (/:(hover|active)\b/.test(r.selectorText)) {
+          const selector = r.selectorText.replace(/:hover\b/g, `.${HOVER}`).replace(/:active\b/g, `.${ACTIVE}`);
+          try {
+            parent.insertRule(`${selector}{${r.style.cssText}}`, i + 1);
+          } catch {}
+        }
+      }
+    };
+    const visit = (sheet) => {
+      if (pointed.has(sheet)) return;
+      pointed.add(sheet);
+      walk(sheet);
+    };
+    for (const sheet of document.styleSheets) visit(sheet);
+  };
 
   const rules = {
     edge(out) {
@@ -1235,6 +1273,51 @@
         const oy = b ? Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) : 0;
         const px = Math.max(ox > 0.5 && oy > 0.5 ? Math.min(ox, oy) : 0, r.left - a.left);
         if (px > 0.5) out.push({ rule: "msgaside", node: aside, el: sig(aside), box: sig(row), px: +px.toFixed(1) });
+      }
+    },
+    /**
+     * A message that mentions me paints a plate past its words (its `--msg-block`, paid back by the list): the plate
+     * never reaches into the message above or under it, whose words would then sit on its edge.
+     */
+    plateover(out) {
+      for (const row of document.querySelectorAll(".ac-msg--mentions-me")) {
+        if (!seen(row)) continue;
+        const r = row.getBoundingClientRect();
+        for (const near of [row.previousElementSibling, row.nextElementSibling]) {
+          if (!near?.matches(".ac-msg") || !seen(near)) continue;
+          const n = near.getBoundingClientRect();
+          const ox = Math.min(r.right, n.right) - Math.max(r.left, n.left);
+          const oy = Math.min(r.bottom, n.bottom) - Math.max(r.top, n.top);
+          if (ox > 0.5 && oy > 0.5)
+            out.push({ rule: "plateover", node: row, el: sig(row), box: sig(near), px: +oy.toFixed(1) });
+        }
+      }
+    },
+    /**
+     * A line inside a message (a stopped reply, a stand-in, a request) starts where the message's words start, and so
+     * do its actions when they wrap under its sentence: only a line standing alone in the conversation is centred. A
+     * line set to the end (an own bubble's tab) is its look's choice.
+     */
+    pillstart(out) {
+      for (const pill of document.querySelectorAll(".ac-msg__body > .ac-eventpill")) {
+        const frame = pill.querySelector(":scope > .ac-eventpill__frame");
+        if (!frame || !seen(frame)) continue;
+        const main = frame.querySelector(":scope > .ac-eventpill__main");
+        const actions = frame.querySelector(":scope > .ac-eventpill__actions");
+        const pairs = [[frame, pill]];
+        if (main && actions && seen(actions))
+          if (actions.getBoundingClientRect().top >= main.getBoundingClientRect().bottom - 0.5)
+            pairs.push([actions, frame]);
+        for (const [el, box] of pairs) {
+          const b = box.getBoundingClientRect();
+          const s = style(box);
+          const left = b.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft);
+          const right = b.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight);
+          const r = el.getBoundingClientRect();
+          const px = r.left - left;
+          if (px > 0.5 && Math.abs(px - (right - r.right)) < 1)
+            out.push({ rule: "pillstart", node: el, el: sig(el), box: sig(box), px: +px.toFixed(1) });
+        }
       }
     },
     /**
@@ -2982,6 +3065,69 @@
         const line = dialog.getBoundingClientRect().right - parseFloat(style(dialog).borderRightWidth) - pad;
         if (Math.abs(ink - line) > 1)
           out.push({ ...base, box: sig(dialog), side: "ink", px: +(ink - line).toFixed(1) });
+      }
+    },
+    /**
+     * Rule 8: an icon button in a header (a `header`, the sidebar's top, a dialog's or a details' head) shows its plate
+     * under the pointer and held down, and a toggle (`aria-pressed`) keeps it while on: each looked at off and on,
+     * whichever the screen caught. A plate is a painted box, or a painted `::before` or `::after` over the whole box (a
+     * glyph's), never only the icon's colour. A channel header's button keeps its plate while what it opens is open
+     * (`aria-expanded`) too: only there, as the kit's ⋯ in a dialog's head shows none. Not looked at: a bar that is no
+     * `header`. A hover plate kept under `@media (hover: hover)` reads as missing where the page has no hover (a phone's
+     * width): keep a header's out of it.
+     */
+    headplate(out) {
+      pointerSheets();
+      // A status dot or a faded plate is no plate.
+      const plated = (el) =>
+        [null, "::before", "::after"].some((at) => {
+          const s = getComputedStyle(el, at);
+          const whole =
+            !at ||
+            (s.content !== "none" &&
+              +s.opacity > 0 &&
+              s.visibility !== "hidden" &&
+              parseFloat(s.width) >= el.clientWidth - 1 &&
+              parseFloat(s.height) >= el.clientHeight - 1);
+          return whole && (painted(s.backgroundColor) || s.backgroundImage !== "none");
+        });
+      const buttons = ":is(.ac-btn--icon,.ac-btn--glyph):not(:disabled,[aria-disabled=true])";
+      for (const btn of document.querySelectorAll(buttons)) {
+        const head = btn.closest("header,.sidebar__top,.ac-dialog__head,.ac-details__head");
+        if (!head || !seen(btn)) continue;
+        // The pointer is over the button and every box around it. Each one's class comes back as it was.
+        const chain = [];
+        for (let p = btn; p; p = p.parentElement) chain.push([p, p.getAttribute("class")]);
+        const missed = [];
+        const point = (state) => {
+          for (const [cls, how] of [
+            [HOVER, "hover"],
+            [ACTIVE, "press"],
+          ]) {
+            for (const [p] of chain) p.classList.add(cls);
+            if (!plated(btn)) missed.push(state ? `${state}+${how}` : how);
+          }
+          for (const [p, cls] of chain) {
+            if (cls === null) p.removeAttribute("class");
+            else p.setAttribute("class", cls);
+          }
+        };
+        const toggles = [
+          ["aria-pressed", "on"],
+          ["aria-expanded", "open"],
+        ].filter(([attr]) => btn.hasAttribute(attr) && (attr === "aria-pressed" || btn.matches(".channel__icon")));
+        const was = toggles.map(([attr]) => [attr, btn.getAttribute(attr)]);
+        for (const [attr] of toggles) btn.setAttribute(attr, "false");
+        point("");
+        for (const [attr, state] of toggles) {
+          btn.setAttribute(attr, "true");
+          if (!plated(btn)) missed.push(state);
+          point(state);
+          btn.setAttribute(attr, "false");
+        }
+        for (const [attr, value] of was) btn.setAttribute(attr, value);
+        if (missed.length)
+          out.push({ rule: "headplate", node: btn, el: sig(btn), box: sig(head), side: missed.join(" ") });
       }
     },
     /**
