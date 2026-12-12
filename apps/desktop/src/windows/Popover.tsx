@@ -593,7 +593,7 @@ export function Popover() {
   // It counts every note below with something for the person to do, so it never says All set over one of them (an
   // update the app needs is an essential already).
   const fallen = bannerEssential(essentials.list);
-  const notes = [refused, tooOld, hereNeeds, outdated && !update.state.required].filter(Boolean).length;
+  const notes = [refused, tooOld, hereNeeds, outdated && !update.state.required, incompatible].filter(Boolean).length;
   const head = busyHere ? (
     <PopHead
       name={machine}
