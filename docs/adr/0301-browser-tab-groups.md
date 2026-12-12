@@ -1,8 +1,8 @@
-# 0300. Identify an agent's tabs in Chromium
+# 0301. Identify an agent's tabs in Chromium
 
 - Status: Proposed
 - Date: 2026-12-12
-- Extends [ADR 0298](0298-personal-browser-devices.md) and [ADR 0299](0299-browser-autonomy.md).
+- Extends [ADR 0299](0299-personal-browser-devices.md) and [ADR 0300](0300-browser-autonomy.md).
 
 ## Context
 
