@@ -847,6 +847,7 @@ export function ChannelPage({
         <div className="page page--mid">
           <EmptyState
             icon="channel"
+            size="page"
             actions={
               <Button asChild>
                 <Link to="/">{t("empty.goHome")}</Link>
