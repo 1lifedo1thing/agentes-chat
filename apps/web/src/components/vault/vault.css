@@ -112,6 +112,15 @@ html:not([data-pointer]) .vlt-list .vlt-row:focus-visible {
   gap: 8px;
   min-width: 0;
 }
+/* With a line under the name, the tile's top is on the name's capitals (its line's room above them) however many lines
+   the name wraps to: centred on a name and its line it was already, and on a long name it would sink to its middle. A
+   name alone centres on the tile. */
+@supports (top: 1lh) {
+  .vlt-list .vlt-row:has(.vlt-row__sub:not(:empty)) > .vlt-tile {
+    align-self: start;
+    margin-block-start: calc(0.5lh - var(--cap-top));
+  }
+}
 /* Wide, a name is one line of the list's widest column (the whole in its tooltip); narrow, it wraps whole, its end is
    what tells two items apart. */
 .vlt-row__title {

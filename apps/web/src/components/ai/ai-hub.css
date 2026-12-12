@@ -149,9 +149,15 @@
      with it. Beside the mark only the name, never a column of lines. */
   .plan-rows.aa-list .plan-row__head {
     grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: var(--space-1);
   }
   .plan-rows.aa-list .plan-row__head > .plan-acct__name {
     display: contents;
+  }
+  /* The name runs on over the use's column (the use is a line lower), clear of the chevron: its 16px and the gap. */
+  .plan-rows.aa-list .plan-row__title {
+    grid-column: 2 / -1;
+    padding-inline-end: calc(var(--space-4) + var(--space-3));
   }
   .plan-rows.aa-list .plan-row__head > .plan-row__chevron {
     grid-area: 1 / 3;
