@@ -45,6 +45,10 @@ on:
         description: "Time chat pushes on iPhone 17 instead of taking Android pictures. Supply the run ID of an iOS Simulator build."
         type: string
         required: false
+      ios_baseline:
+        description: "With ios_simulator, compare mobile app and src against this ancestor (full commit SHA) on the same device."
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -70,7 +74,7 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.ios_simulator }}
     name: Conversation pushes (iOS Simulator)
     runs-on: ${{ vars.CI_RUNNER_MACOS || 'xcode-27' }}
-    timeout-minutes: 35
+    timeout-minutes: 55
     permissions:
       contents: read
       actions: read
@@ -81,11 +85,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ inputs.ios_baseline && '0' || '1' }}
       - uses: ./.github/actions/ios-simulator
         env:
           EXPO_PUBLIC_PICTURES: "1"
         with:
           run-id: ${{ inputs.ios_simulator }}
+          compare: ${{ inputs.ios_baseline }}
       - name: Time first and repeat openings
         working-directory: apps/mobile
         run: |
@@ -96,11 +102,11 @@ jobs:
           xcrun simctl boot "$device" || true
           xcrun simctl bootstatus "$device" -b
           trap 'xcrun simctl shutdown "$device" || true' EXIT
-          xcrun simctl install "$device" "$APP"
           mkdir -p "$RUNNER_TEMP/timing"
-          for look in light dark; do
-            xcrun simctl ui "$device" appearance "$look"
-            log="$RUNNER_TEMP/timing/$look.log"
+          measure_openings() {
+            local log="$RUNNER_TEMP/timing/$3.log"
+            xcrun simctl install "$device" "$1"
+            xcrun simctl ui "$device" appearance "$2"
             xcrun simctl spawn "$device" log stream --style compact --level debug \
               --predicate 'eventMessage CONTAINS "[perf]"' > "$log" 2>&1 &
             stream=$!
@@ -110,10 +116,22 @@ jobs:
             until grep -Fq '[perf] tour.done' "$log" || [ "$SECONDS" -ge "$deadline" ]; do sleep 2; done
             kill "$stream" 2> /dev/null || true
             xcrun simctl terminate "$device" "$bundle" || true
+            xcrun simctl uninstall "$device" "$bundle"
             grep -F '[perf] tour.done' "$log"
             grep -F '[perf] chatPush ' "$log"
             test "$(grep -Fc '[perf] chatPush ' "$log")" -eq 3
-          done
+          }
+          if [ -n "${BEFORE_APP:-}" ]; then
+            # Reverse the order for each theme. Neither version always pays for a freshly booted device.
+            for look in light dark; do
+              measure_openings "$BEFORE_APP" "$look" "before-$look-1"
+              measure_openings "$APP" "$look" "after-$look-1"
+              measure_openings "$APP" "$look" "after-$look-2"
+              measure_openings "$BEFORE_APP" "$look" "before-$look-2"
+            done
+          else
+            for look in light dark; do measure_openings "$APP" "$look" "$look"; done
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

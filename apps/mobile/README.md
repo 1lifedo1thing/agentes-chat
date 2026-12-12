@@ -94,6 +94,11 @@ from requesting navigation, including the stack event received by JavaScript (`t
 list (`shown`). These are timings on that runner, without a physical tap. Compare a first opening with a first
 opening and repeat visits with repeat visits.
 
+For a paired run, also pass **ios_baseline**, the full SHA of an ancestor with the same timing probes.
+The same simulator runs both versions with fresh installs in each theme, first the baseline then the new code,
+then the reverse. The baseline substitutes only `apps/mobile/app` and `apps/mobile/src`. The sample team, native
+binary and dependencies stay fixed. Compare the `before` and `after` logs within that run.
+
 ## Get a build on a phone with EAS
 
 1. One time, on expo.dev: create an access token (Account settings → Access tokens). The EAS project

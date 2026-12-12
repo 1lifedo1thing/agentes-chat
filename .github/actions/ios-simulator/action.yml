@@ -4,6 +4,9 @@ inputs:
   run-id:
     description: Run ID of the iOS workflow that built the unsigned Simulator app
     required: true
+  compare:
+    description: Optional ancestor SHA for a second copy with its mobile app and src directories
+    required: false
 runs:
   using: composite
   steps:
@@ -38,10 +41,28 @@ runs:
     - name: This commit's JavaScript
       working-directory: apps/mobile
       shell: bash
+      env:
+        COMPARE: ${{ inputs.compare }}
       run: |
         entry=$(node -e "require('expo/scripts/resolveAppEntry')" "$PWD" ios absolute | tail -n 1)
-        bunx expo export:embed --platform ios --dev false --reset-cache \
-          --entry-file "$entry" --bundle-output "$RUNNER_TEMP/main.js" --assets-dest "$APP"
         hermesc=$(ls ../../node_modules/.bun/hermes-compiler@*/node_modules/hermes-compiler/hermesc/osx-bin/hermesc | head -1)
-        "$hermesc" -emit-binary -max-diagnostic-width=80 -O -out "$APP/main.jsbundle" "$RUNNER_TEMP/main.js"
-        codesign --force --sign - "$APP"
+        bundle_simulator() {
+          bunx expo export:embed --platform ios --dev false --reset-cache \
+            --entry-file "$entry" --bundle-output "$RUNNER_TEMP/main.js" --assets-dest "$1"
+          "$hermesc" -emit-binary -max-diagnostic-width=80 -O -out "$1/main.jsbundle" "$RUNNER_TEMP/main.js"
+          codesign --force --sign - "$1"
+        }
+        if [ -n "$COMPARE" ]; then
+          [[ "$COMPARE" =~ ^[a-f0-9]{40}$ ]] && git merge-base --is-ancestor "$COMPARE" HEAD || exit 1
+          # Match the binary, packages, sample team and bundler. Vary only the screen code in this CI checkout.
+          before="$RUNNER_TEMP/before.app"
+          ditto "$APP" "$before"
+          git diff --quiet HEAD -- app src
+          trap 'git restore --source=HEAD --staged --worktree -- app src' EXIT
+          git restore --source="$COMPARE" --staged --worktree -- app src
+          bundle_simulator "$before"
+          git restore --source=HEAD --staged --worktree -- app src
+          trap - EXIT
+          echo "BEFORE_APP=$before" >> "$GITHUB_ENV"
+        fi
+        bundle_simulator "$APP"
