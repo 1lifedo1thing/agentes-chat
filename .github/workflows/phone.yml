@@ -139,7 +139,7 @@ jobs:
             kill "$stream" 2> /dev/null || true
             if [ -n "$capture" ]; then
               kill -INT "$capture"
-              for i in {1..30}; do kill -0 "$capture" 2>/dev/null || break; sleep 1; done
+              for _ in {1..30}; do kill -0 "$capture" 2>/dev/null || break; sleep 1; done
               if kill -TERM "$capture" 2>/dev/null; then echo "Timed out saving the recording"; return 1; fi
               wait "$capture" || true
               test -s "${log%.log}.mp4"
