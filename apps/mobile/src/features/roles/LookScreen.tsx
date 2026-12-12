@@ -48,7 +48,8 @@ export function RoleLookScreen({ roleId }: { roleId: string }) {
   const patch = (p: Parameters<typeof update.mutate>[0]["patch"]) =>
     update.mutate({ roleId: role.id, patch: p }, { onError: fail });
   return (
-    <SettingsPage title={title} subtitle={roleName(t, role)}>
+    // The Name row says whose look it is: no line under the title to say it first.
+    <SettingsPage title={title}>
       <GroupedHeader>{t("rolesPage.name")}</GroupedHeader>
       <GroupedList>
         <GroupedRow

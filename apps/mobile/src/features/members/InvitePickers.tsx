@@ -273,7 +273,8 @@ function AgentsPick({ draft, change }: PickProps) {
       ) : null}
       {rightShown || others.length > 0 ? (
         <>
-          <GroupedHeader>{t("members.agents")}</GroupedHeader>
+          {/* "Agents" over the list only beside a role's group: the title says it already. */}
+          {fromCargo.length > 0 ? <GroupedHeader>{t("members.agents")}</GroupedHeader> : <Gap />}
           <GroupedList>
             {rightShown ? (
               <GroupedRow

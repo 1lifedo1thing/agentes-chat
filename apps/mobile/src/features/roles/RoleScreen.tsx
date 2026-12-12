@@ -110,7 +110,7 @@ function CargoPage({ role, people }: { role: OrgRole; people: Person[] }) {
     });
   return (
     <SettingsPage title={name} locked={busy}>
-      <CargoHead role={role} everyone={everyone} areas={data.areas} people={holders.length} />
+      <CargoHead role={role} people={holders.length} />
       {locked ? (
         <View style={styles.note}>
           <Note icon="lock">{t(`rolesPage.locked.${locked}`)}</Note>
@@ -123,7 +123,8 @@ function CargoPage({ role, people }: { role: OrgRole; people: Person[] }) {
             key={r.key}
             icon={r.icon}
             label={r.label}
-            {...(r.value ? { value: r.value } : {})}
+            // A count at the row's end, as the settings' rows: every row one line, one height.
+            {...(r.value ? { value: r.value, figure: true } : {})}
             chevron
             onPress={r.onPress}
           />
@@ -141,7 +142,15 @@ function CargoPage({ role, people }: { role: OrgRole; people: Person[] }) {
               />
             ) : null}
             {mine ? <GroupedRow icon="copy" label={t("rolesPage.duplicate")} onPress={duplicate} /> : null}
-            {mine ? <GroupedRow icon="trash" danger label={t("rolesPage.delete")} onPress={askDelete} /> : null}
+          </GroupedList>
+        </>
+      ) : null}
+      {/* Deleting stands apart from the rows that only copy or invite, as every destructive action of the settings. */}
+      {mine ? (
+        <>
+          <Gap />
+          <GroupedList>
+            <GroupedRow danger centered label={t("rolesPage.delete")} onPress={askDelete} />
           </GroupedList>
         </>
       ) : null}

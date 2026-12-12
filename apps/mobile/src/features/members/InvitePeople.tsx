@@ -57,7 +57,7 @@ import {
   useToast,
 } from "@/ui";
 import { router } from "@/ui/navigation";
-import { usePlanHold } from "../ai/parts";
+import { Note, usePlanHold } from "../ai/parts";
 import { Page } from "../me/parts";
 import { Gap } from "../settings/parts";
 import { useColors, useMeId } from "../shared/hooks";
@@ -109,10 +109,21 @@ export function InvitePeopleScreen() {
   const params = useLocalSearchParams<{ emails?: string; channel?: string; role?: string; family?: string }>();
   // Family or friends, in a personal workspace: the form's own step, pushed over the question (ADR 0159 §4).
   const family = params.family === "1";
+  // Who may not invite suggests someone, as on Members: the lock says why, the row is the way on.
   if (!allowed)
     return (
       <Page title={t("members.inviteTitle")}>
-        <GroupedFooter>{t("common.notAllowed")}</GroupedFooter>
+        <Note icon="lock" inset>
+          {t("common.notAllowed")}
+        </Note>
+        <Gap />
+        <GroupedList>
+          <GroupedRow
+            icon="plus"
+            label={t("members.suggest.button")}
+            onPress={() => router.replace("/suggest-person")}
+          />
+        </GroupedList>
       </Page>
     );
   if (held)

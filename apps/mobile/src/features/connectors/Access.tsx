@@ -332,22 +332,25 @@ function WhoChoices({ item }: { item: ConnectedItem }) {
         />
       </GroupedList>
       {all ? null : (
-        <>
-          <GroupedList>
-            {using.map((a) => (
-              <AgentLevelRow
-                key={a.id}
-                agent={a}
-                level={who.level(a.id)}
-                choices={choices}
-                disabled={who.busy}
-                onPick={(to) => void who.setLevel(a.id, to)}
-              />
-            ))}
-            <GroupedRow icon="plus" label={t("connectorUse.who.pick")} chevron onPress={pick} />
-          </GroupedList>
-          {using.length === 0 ? <GroupedFooter>{t("connectorUse.who.none")}</GroupedFooter> : null}
-        </>
+        <GroupedList>
+          {using.map((a) => (
+            <AgentLevelRow
+              key={a.id}
+              agent={a}
+              level={who.level(a.id)}
+              choices={choices}
+              disabled={who.busy}
+              onPick={(to) => void who.setLevel(a.id, to)}
+            />
+          ))}
+          <GroupedRow
+            icon="plus"
+            label={t("connectorUse.who.pick")}
+            {...(using.length === 0 ? { sub: t("mobile.connectors.nonePicked") } : {})}
+            chevron
+            onPress={pick}
+          />
+        </GroupedList>
       )}
     </>
   );

@@ -214,7 +214,7 @@ export function EditLinkScreen() {
       {uses > 0 ? <GroupedFooter>{t("invites.usedSoFar", { count: uses })}</GroupedFooter> : null}
       <Gap />
       <GroupedList>
-        <GroupedRow icon="x" label={t("invites.turnOff")} danger disabled={busy} onPress={confirmOff} />
+        <GroupedRow label={t("invites.turnOff")} danger centered disabled={busy} onPress={confirmOff} />
       </GroupedList>
     </SettingsPage>
   );
