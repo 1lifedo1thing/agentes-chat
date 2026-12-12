@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PAGE_AHEAD_SCREENS } from "@agenteschat/client";
-import { firstListFrame, whenIdle } from "../../src/features/chat/screen/reach";
+import { firstListFrame, initialListFrame, whenIdle } from "../../src/features/chat/screen/reach";
 import { chatScreenPiece, chatScreenSource } from "./chat-screen-source";
 
 const chatFile = readFileSync(join(import.meta.dir, "../../src/features/chat/ChatScreen.tsx"), "utf8");
@@ -73,9 +73,24 @@ describe("a conversation opening", () => {
     expect(firstListFrame(open, { width: 390, height: 844 })).toBe(open);
   });
 
+  test("a full iPhone push mounts its list with the screen and only trusts a usable window", () => {
+    const size = { width: 390, height: 844 };
+    expect(initialListFrame(true, true, () => size)).toEqual({ listUp: true, size });
+    const rotating = initialListFrame(true, true, () => ({ ...size, height: 0 }));
+    expect(rotating).toEqual({ listUp: false, size: null });
+    expect(firstListFrame(rotating, size)).toEqual({ listUp: true, size });
+  });
+
+  test("a preview, explicit target or pane measures its own room, as does Android", () => {
+    const noWindow = (): never => {
+      throw new Error("The window isn't the list's viewport");
+    };
+    expect(initialListFrame(true, false, noWindow)).toEqual({ listUp: false, size: null });
+    expect(initialListFrame(false, true, noWindow)).toEqual({ listUp: true, size: null });
+    expect(initialListFrame(false, false, noWindow)).toEqual({ listUp: true, size: null });
+  });
+
   test("the push starts on the bar, the composer and the background", () => {
-    // Only on iOS, whose push is animated apart from the app's threads: Android's runs on the thread that mounts views.
-    expect(chatFile).toContain('const LIST_WITH_SCREEN = Platform.OS !== "ios";');
     expect(chatFile).toMatch(/\{listUp \? \(\s*<ChatList\b/);
     // What places the list and listens to it starts with it; a message to go to is scrolled to once it is there.
     expect(chatFile).toContain("const listShows = showList && listUp;");

@@ -9,7 +9,6 @@ import {
   startTransition,
   useCallback,
   useContext,
-  useDeferredValue,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -64,7 +63,7 @@ import { DOCK_SIDE, JUMP_END } from "./screen/constants";
 import { useLatest, useTurnEndTap } from "./screen/hooks";
 import { useSettled } from "./screen/opening";
 import { ChannelGreeting, DockGestureArea, DockRoom, OpeningMark, ReadMark } from "./screen/parts";
-import { firstListFrame } from "./screen/reach";
+import { firstListFrame, initialListFrame } from "./screen/reach";
 import { useChatData } from "./screen/useChatData";
 import { useChatRows, useRowReceipts } from "./screen/useChatRows";
 import { useChatSend } from "./screen/useChatSend";
@@ -94,12 +93,6 @@ const DOCK_TOP = 6;
 const DOCK_LINE = DOCK_TOP + COMPOSER_FIELD;
 /** The notifications line was shown and answered here: it doesn't come back on this screen. */
 const OFFER_DONE = "done";
-/**
- * The list mounts with the screen's first commit (`listUp` from the start) where the push is drawn on the thread that
- * mounts views: Android's slide runs on its UI thread, and rows mounting there during it would make it stutter. iOS
- * animates the push apart from the app's threads, so there the rows come in during it.
- */
-const LIST_WITH_SCREEN = Platform.OS !== "ios";
 /** Even if a layout never reaches us, let the list measure itself after this long (ms). */
 const LIST_UP_MAX_MS = 120;
 /**
@@ -153,12 +146,9 @@ export function ChatScreen({
   );
   // A thread's screen: its message stays marked in the conversation under it, and its first rows fade in, in turn.
   useMarkThreadOpen(threadId ?? null);
-  // Let UIKit take the native bar and start moving on tap. React can prepare the body immediately
-  // afterwards, interruptibly, without waiting for a JS frame or a timer. Keep explicit destinations
-  // together with their placement logic. A split, a preview or a swap in place doesn't need this turn.
+  // Give UIKit the conversation with its bar. Committing an empty scene first let a slow
+  // phone finish the push before React could mount the messages.
   const [sliding] = useState(() => pushed && !threadId && !handoffId && !focusId && !handed && !openAtEnd);
-  const showBody = useDeferredValue(true, !sliding);
-  if (!showBody) return null;
   // Its rows read the agents' questions once for the conversation (`ConversationRowData`), its sheets included.
   return (
     <ThreadLanding on={Boolean(threadId)}>
@@ -292,16 +282,11 @@ function Chat({
   const screenSize = useRef<{ width: number; height: number } | null>(null);
   const walledRef = useRef(walled);
   walledRef.current = walled;
-  // Keep row measurement off the task that hands the screen to UIKit. When messages are already here, React
-  // can start preparing them at lower priority after that commit. The window fits a full-screen iPhone push.
-  // A real layout arriving first takes precedence and also handles previews and split panes.
+  // The full-screen window is already known. A preview or a split pane needs its own measurement.
   const [{ listUp, size: openingSize }, askListUp] = useReducer(
     firstListFrame,
     sliding && !peeking && pane === null,
-    (bodyAfterPush) => ({
-      listUp: LIST_WITH_SCREEN || bodyAfterPush,
-      size: bodyAfterPush ? windowSize() : null,
-    }),
+    (fullPush) => initialListFrame(Platform.OS === "ios", fullPush, windowSize),
   );
   if (PERF_BENCH && listUp) markChatOpening("listUp");
   const fullPageReady = !peeking && pane === null && Boolean((isThread ? threadMessages.data : top.data)?.length);
@@ -897,7 +882,7 @@ function Chat({
             {loading ? null : (
               <>
                 {/* Mounted before the first message too: a list that appears while the keyboard is already up never
-                  hears it open, and its first message landed under it. Right after the first frame (`listUp`). */}
+                  hears it open, and its first message landed under it. */}
                 {listUp ? (
                   <ChatList
                     openingLine={openingLine}
