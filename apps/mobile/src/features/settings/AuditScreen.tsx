@@ -316,7 +316,8 @@ export function AuditRowScreen({ id }: { id: string }) {
   return (
     <SettingsPage
       title={auditHint(t, row) ?? auditPhrase(t, row, i18n.language)}
-      subtitle={`${name} · ${whenAt(t, i18n.language, row.at)}`}
+      // The sentence under it starts with who did it: then the time alone.
+      subtitle={who ? whenAt(t, i18n.language, row.at) : `${name} · ${whenAt(t, i18n.language, row.at)}`}
     >
       <View style={styles.lead}>
         <Text variant="body" tone="ink">
