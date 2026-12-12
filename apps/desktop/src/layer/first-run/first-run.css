@@ -466,6 +466,9 @@ label.dk-first__pick {
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: var(--space-3);
   row-gap: var(--space-1);
+  /* The title's type, which a title's ⓘ line takes too, so the ⓘ sits on its capitals. */
+  font-size: 14px;
+  line-height: 20px;
 }
 .dk-first__numbered li::before {
   content: counter(dk-first-step);
@@ -488,11 +491,6 @@ label.dk-first__pick {
 }
 .dk-first__numbered li > * {
   grid-column: 2;
-}
-/* A title with its ⓘ: the line in the title's type, so the ⓘ sits on its capitals. */
-.dk-first__numbered :is(b, .ac-hintline) {
-  font-size: 14px;
-  line-height: 20px;
 }
 .dk-first__numbered b {
   font-weight: 600;
