@@ -804,7 +804,7 @@ test("Auditoria says an operator's disclosure of a safety review as the web does
   ]);
   expect(auditDetailEntries(many.details, many.action)).toEqual([]);
   const src = readFileSync(join(import.meta.dir, "..", "..", "src", "features", "settings", "AuditScreen.tsx"), "utf8");
-  expect(src).toContain("{...(sub ? { sub } : {})}");
+  expect(src).toContain("{...(sub ? { sub, subLines: 2 } : {})}");
   expect(src).toMatch(/\{reasonLabel \? `[^`]+` : reason\}/);
   expect(src).toContain("const changeDetails = isCall ? [] : auditDetailEntries(row.details, row.action);");
 });
