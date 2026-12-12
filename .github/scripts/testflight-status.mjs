@@ -9,7 +9,7 @@ const key = process.env.ASC_API_KEY_P8 || readFileSync(`${RUNNER_TEMP}/AuthKey.p
 const once = process.argv.includes("--once");
 const encode = (data) => Buffer.from(JSON.stringify(data)).toString("base64url");
 
-async function read(path) {
+async function read(path, { optional = false } = {}) {
   // Short-lived and scoped to the single read being made.
   const iat = Math.floor(Date.now() / 1000);
   const header = encode({ alg: "ES256", kid, typ: "JWT" });
@@ -21,6 +21,11 @@ async function read(path) {
     redirect: "error",
     signal: AbortSignal.timeout(15000),
   });
+  // The optional upload lookup can return 500 while Apple indexes a just-finished upload. Keep reading the
+  // build itself. Authentication errors and a build explicitly rejected by Apple must still fail the check.
+  if (optional && (response.status === 429 || response.status >= 500)) {
+    return { data: [], unavailable: response.status };
+  }
   if (!response.ok) throw new Error(`App Store Connect status unavailable (HTTP ${response.status})`);
   return response.json();
 }
@@ -37,11 +42,14 @@ async function report() {
     let build = result.data[0]?.attributes;
     let included = result.included;
     let uploadState;
+    let unavailable;
     if (!build) {
       // An upload is visible before the TestFlight build. The upload also links to the exact build Apple created.
       const uploads = await read(
         `/v1/apps/${app}/buildUploads?filter[cfBundleVersion]=${number}&filter[platform]=IOS&include=build`,
+        { optional: true },
       );
+      unavailable = uploads.unavailable;
       const upload = uploads.data[0];
       uploadState = upload?.attributes.state?.state;
       const id = upload?.relationships?.build?.data?.id;
@@ -56,7 +64,9 @@ async function report() {
       ? [build.buildAudienceType, build.processingState, internal].filter(Boolean).join(" / ")
       : uploadState
         ? `Upload ${uploadState}`
-        : "Waiting";
+        : unavailable
+          ? `Waiting for the build (upload lookup returned HTTP ${unavailable})`
+          : "Waiting";
     if (state !== last) console.log(`Build ${number}: ${state}`);
     last = state;
     if (build?.buildAudienceType && build.buildAudienceType !== "INTERNAL_ONLY") {
