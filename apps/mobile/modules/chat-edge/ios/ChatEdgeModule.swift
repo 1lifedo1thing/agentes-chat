@@ -74,6 +74,9 @@ final class ChatScrollAnchor: ExpoView {
     while let view = parent {
       if let scroll = view as? UIScrollView {
         scroll.topEdgeEffect.isHidden = true
+        #if targetEnvironment(simulator)
+        ChatPushSampler.list = scroll
+        #endif
         return
       }
       parent = view.superview

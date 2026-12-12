@@ -96,7 +96,9 @@ opening and repeat visits with repeat visits.
 
 Simulator binaries with the native sampler also log `chatSlide` for each push. `moving` is the first sample
 partway across the window and `landed` is the first sample at the destination, in milliseconds since the
-navigation request. `maxGap` measures the longest interval between samples during motion. A missing sample
+navigation request. `maxGap` measures the longest interval between samples during motion. `gapStepPct`
+is how far the screen moved over that interval as a percentage of its width. `maxStepPct` is the largest
+step including the distance already covered by the first moving sample. A missing sample
 means the sampler missed that part of the transition. Leave it out of the comparison. The picture build
 writes the JavaScript results together at the end of the walk. The workflow appends the native samples
 in order. Match them by opening number only if both counts agree.
@@ -104,6 +106,11 @@ in order. Match them by opening number only if both counts agree.
 Compare `shown` with `moving` and `landed` for the same opening. A screen can start moving early and still arrive
 empty if `shown` comes after `landed`. JavaScript reports `shown` when the list is in position and requests its
 reveal. Use the recording to check the first visible text and look for a jump after it appears.
+
+For a visit that opens at the bottom, compare `endMin`, `endMax` and `endLast` in `chatSlide` when
+`endSamples` is present. The iOS 26 Simulator follows the distance from the bottom of the scroll view
+in points for 900 ms after arrival. A large range with a final distance of zero can expose a brief shift
+while earlier rows are being measured. A visit to the unread line can be far from the bottom by design.
 
 For a paired run, also pass **ios_baseline**, the full SHA of an ancestor with the same timing probes.
 The same simulator runs both versions with fresh installs in each theme, first the baseline then the new code,
