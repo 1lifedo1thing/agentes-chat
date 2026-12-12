@@ -654,74 +654,77 @@ export function ShareMissionDialog({
               </>
             )}
             {mission.canAct && <JoinRequests mission={mission} enabled={open} />}
-            <GroupHeading
-              level={3}
-              title={
-                <span className="ac-hintline">
-                  {t("missions.share.who")}
-                  <InfoHint name={t("common.about", { label: t("missions.share.who") })}>
-                    {t("missions.share.seeing")}
-                  </InfoHint>
-                </span>
-              }
-            />
-            <ul className="mi-people">
-              {list?.owner && (
-                <li className="mi-person">
-                  <ActorAvatar actor={{ type: "person", id: list.owner.userId }} name={list.owner.name} size="sm" />
-                  <span className="mi-person__name">
-                    {list.owner.name}
-                    {list.owner.userId === me.user.id && <small> · {t("missions.share.you")}</small>}
+            {/* The heading and its rows in one section: the heading 8 above its list, not the body's gap more. */}
+            <section aria-label={t("missions.share.who")}>
+              <GroupHeading
+                level={3}
+                title={
+                  <span className="ac-hintline">
+                    {t("missions.share.who")}
+                    <InfoHint name={t("common.about", { label: t("missions.share.who") })}>
+                      {t("missions.share.seeing")}
+                    </InfoHint>
                   </span>
-                  <span className="mi-hint">{t("missions.share.owner")}</span>
-                </li>
-              )}
-              {(list?.participants ?? []).map((p) => (
-                <li key={p.userId} className="mi-person">
-                  <ActorAvatar actor={{ type: "person", id: p.userId }} name={p.name} size="sm" />
-                  <span className="mi-person__name">
-                    {p.name}
-                    {p.userId === me.user.id && <small> · {t("missions.share.you")}</small>}
-                  </span>
-                  {manage ? (
-                    <>
-                      <div style={{ width: 150 }}>
-                        <Select
-                          size="sm"
-                          aria-label={t("missions.share.roleOf", { name: p.name })}
-                          value={p.role}
-                          onValueChange={(v) =>
-                            void run(() => api.missions.setParticipant(org.id, mission.id, p.userId, v, true))
-                          }
-                          options={roleOptions}
-                        />
-                      </div>
-                      <MoreMenu label={t("missions.share.more", { name: p.name })}>
-                        {mission.role === "owner" && (
-                          <MenuItem icon="arrowRight" onSelect={() => setHanding({ userId: p.userId, name: p.name })}>
-                            {t("missions.share.handOver")}
+                }
+              />
+              <ul className="mi-people">
+                {list?.owner && (
+                  <li className="mi-person">
+                    <ActorAvatar actor={{ type: "person", id: list.owner.userId }} name={list.owner.name} size="sm" />
+                    <span className="mi-person__name">
+                      {list.owner.name}
+                      {list.owner.userId === me.user.id && <small> · {t("missions.share.you")}</small>}
+                    </span>
+                    <span className="mi-hint">{t("missions.share.owner")}</span>
+                  </li>
+                )}
+                {(list?.participants ?? []).map((p) => (
+                  <li key={p.userId} className="mi-person">
+                    <ActorAvatar actor={{ type: "person", id: p.userId }} name={p.name} size="sm" />
+                    <span className="mi-person__name">
+                      {p.name}
+                      {p.userId === me.user.id && <small> · {t("missions.share.you")}</small>}
+                    </span>
+                    {manage ? (
+                      <>
+                        <div style={{ width: 150 }}>
+                          <Select
+                            size="sm"
+                            aria-label={t("missions.share.roleOf", { name: p.name })}
+                            value={p.role}
+                            onValueChange={(v) =>
+                              void run(() => api.missions.setParticipant(org.id, mission.id, p.userId, v, true))
+                            }
+                            options={roleOptions}
+                          />
+                        </div>
+                        <MoreMenu label={t("missions.share.more", { name: p.name })}>
+                          {mission.role === "owner" && (
+                            <MenuItem icon="arrowRight" onSelect={() => setHanding({ userId: p.userId, name: p.name })}>
+                              {t("missions.share.handOver")}
+                            </MenuItem>
+                          )}
+                          {mission.role === "owner" && <MenuSeparator />}
+                          <MenuItem
+                            icon="trash"
+                            onSelect={() =>
+                              void run(
+                                () => api.missions.removeParticipant(org.id, mission.id, p.userId),
+                                t("missions.share.removed", { name: p.name }),
+                              )
+                            }
+                          >
+                            {t("missions.share.remove")}
                           </MenuItem>
-                        )}
-                        {mission.role === "owner" && <MenuSeparator />}
-                        <MenuItem
-                          icon="trash"
-                          onSelect={() =>
-                            void run(
-                              () => api.missions.removeParticipant(org.id, mission.id, p.userId),
-                              t("missions.share.removed", { name: p.name }),
-                            )
-                          }
-                        >
-                          {t("missions.share.remove")}
-                        </MenuItem>
-                      </MoreMenu>
-                    </>
-                  ) : (
-                    <span className="mi-hint">{t(`missions.share.${p.role}`)}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+                        </MoreMenu>
+                      </>
+                    ) : (
+                      <span className="mi-hint">{t(`missions.share.${p.role}`)}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
             {list && list.participants.length === 0 && <p className="mi-hint">{t("missions.share.onlyOwner")}</p>}
           </DialogBody>
         </Locked>
@@ -794,7 +797,7 @@ function JoinRequests({ mission, enabled }: { mission: Mission; enabled: boolean
     );
   };
   return (
-    <>
+    <section aria-label={t("missions.join.title", { count: list.length })}>
       <GroupHeading level={3} title={t("missions.join.title", { count: list.length })} />
       <ul className="mi-people">
         {list.map((r) => (
@@ -821,6 +824,6 @@ function JoinRequests({ mission, enabled }: { mission: Mission; enabled: boolean
           </li>
         ))}
       </ul>
-    </>
+    </section>
   );
 }
