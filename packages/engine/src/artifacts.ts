@@ -1330,11 +1330,11 @@ const closedTo = (
   ![...a.agentViewIds, ...a.agentEditIds].includes(agentId);
 
 /**
- * Whether `share_artifact` brings this file on the word of the person behind the run: they are in the conversation it
- * lives in, or made it in the Drive itself. Not as an administrator who isn't there, and never one closed to agents.
+ * The person is in the conversation this file lives in, or made it in the Drive itself: the only files whose name and
+ * place an agent says where others read. Not one they see as an administrator or only through its sharing: its place
+ * would name someone else's private conversation (ADR 0111).
  */
-async function bringsOnWord(db: Database, agentId: string, person: string, a: ArtifactRow) {
-  if (closedTo(a, agentId)) return false;
+async function inItsPlace(db: Database, person: string, a: ArtifactRow) {
   if (!a.channelId) return madeByPerson(a, person);
   const [member] = await db
     .select({ id: channelMembers.id })
@@ -1343,23 +1343,31 @@ async function bringsOnWord(db: Database, agentId: string, person: string, a: Ar
   return member !== undefined;
 }
 
-/** What an agent says it is private, its name and where, never what it holds: others here don't see it. */
+/**
+ * Whether `share_artifact` brings this file on the word of the person behind the run: theirs where it lives
+ * (`inItsPlace`), never one closed to agents.
+ */
+const bringsOnWord = async (db: Database, agentId: string, person: string, a: ArtifactRow) =>
+  !closedTo(a, agentId) && (await inItsPlace(db, person, a));
+
+/** What an agent says it is private, never what it holds: others here don't see it. */
 const PRIVATE_HERE = "is private, and not everyone who reads here sees it: they would read what you say of it";
 
 /**
  * What an agent offers, in one short sentence, for a file its person sees that not everyone where it answers sees:
- * sharing it here when it brings it on that person's word (`bringsOnWord`), else their DM or someone where it lives.
+ * sharing it here when it brings it on that person's word (`bringsOnWord`), else their DM.
  */
 const waysOut = (name: string, onWord: boolean) =>
   onWord
     ? `share it here, or continue in your DM with ${name}. When ${name} says to share it here (or attached it here), call share_artifact with its id at once: their word is the approval, and it comes with Undo`
-    : `continue in your DM with ${name}, or someone in the conversation it lives in shares it with the people here (Share, "Compartilhar")`;
+    : `continue in your DM with ${name}`;
 
 /**
  * Why an agent can't open or bring a file, with what to do: a bare "not found" left agents asking people to send the
  * file again, and telling them it was missing when they saw it. A file the person behind the run sees is never called
- * missing: the agent hears its name, where it is private and the way out, never what it holds. Any other id gets one
- * text for wrong and out of reach, deleted or not: which of them it is would say a private conversation holds it.
+ * missing: the agent hears the way out, never what it holds, and its name and where it is private only when it is
+ * theirs where it lives (`inItsPlace`). Any other id gets one text for wrong and out of reach, deleted or not: which of
+ * them it is would say a private conversation holds it.
  */
 async function agentRefusal(
   db: Database,
@@ -1381,6 +1389,12 @@ async function agentRefusal(
     );
   }
   const person = await runPerson(db, orgId, actor.runId ?? undefined);
+  // Out of this run's reach here but theirs: restore_files can't reach it here either.
+  if (gone && person && (await personCanRead(db, person, orgId, gone))) {
+    return new NotFoundError(
+      "File not found: it was deleted and is in the Drive's trash. Say so: a person restores it from the trash.",
+    );
+  }
   if (!person) {
     return new NotFoundError(
       `File not found from here: ${id}. Nobody is behind this run (a routine or a scheduled run), so you open only this conversation's files, public channels you are in and what the whole workspace sees. If the id is right, the file is private: say so, and that someone who sees it can share it with the whole workspace (Share, "Compartilhar", in the Drive) for runs like this one to use it.`,
@@ -1395,11 +1409,15 @@ async function agentRefusal(
       );
     }
     const name = await makerName(db, orgId, "person", person);
-    const onWord = await bringsOnWord(db, actor.agentId, person, a);
+    if (!(await inItsPlace(db, person, a))) {
+      return new ForbiddenError(
+        `You can't ${verb} this file here: it ${PRIVATE_HERE}. The id is right, the file is there. In one short sentence, say it is private, without its name, where it is or what it holds, and offer: ${waysOut(name, false)}.`,
+      );
+    }
     const file = view(a, false);
     const where = (await artifactOrigins(db, orgId, [file])).origin(file);
     return new ForbiddenError(
-      `You can't ${verb} this file here: "${a.title}" (from: ${where}) ${PRIVATE_HERE}. Don't open it or tell what it holds. In one short sentence, say where it is private and offer: ${waysOut(name, onWord)}.`,
+      `You can't ${verb} this file here: "${a.title}" (from: ${where}) ${PRIVATE_HERE}. Don't open it or tell what it holds. In one short sentence, say where it is private and offer: ${waysOut(name, true)}.`,
     );
   }
   return new NotFoundError(
@@ -2712,7 +2730,8 @@ export async function artifactOrigins(
 
 /**
  * How listed files stand where the run answers (`list_artifacts`): a mark on each one not everyone who reads there sees,
- * private (its name and where it is are said, never what it holds), and what to offer for those (`waysOut`).
+ * private (its name and where it is are said, never what it holds), and what to offer for those (`waysOut`). Those the
+ * person isn't in where they live (`inItsPlace`) are `unnamed`: left out of the list, only counted in the note.
  */
 export async function privateMarks(
   db: Database,
@@ -2720,32 +2739,40 @@ export async function privateMarks(
   orgId: string,
   ids: string[],
   person: string | null,
-): Promise<{ mark: (id: string) => string; note: string }> {
+): Promise<{ mark: (id: string) => string; note: string; unnamed: Set<string> }> {
+  const none = { mark: () => "", note: "", unnamed: new Set<string>() };
+  if (ids.length === 0) return none;
   const seen = await readersSee(db, ids, await runPlace(db, actor, orgId));
   const hidden = ids.filter((id) => !seen.has(id));
-  if (hidden.length === 0) return { mark: () => "", note: "" };
+  if (hidden.length === 0) return none;
   const keep = "Marked private: don't open it or tell what it holds.";
   if (!person) {
     return {
+      ...none,
       mark: (id) => (seen.has(id) ? "" : "; private: not everyone here sees it"),
       note: `${keep} Nobody is behind this run: say it is private, and that someone who sees it can share it with the people here.`,
     };
   }
   const name = await makerName(db, orgId, "person", person);
   const rows = await db.select().from(artifacts).where(inArray(artifacts.id, hidden));
-  const brought = await Promise.all(rows.map((a) => bringsOnWord(db, actor.agentId, person, a)));
-  const onWord = new Set(rows.filter((_, i) => brought[i]).map((a) => a.id));
-  const asks = hidden.some((id) => !onWord.has(id));
+  const placed = await Promise.all(rows.map((a) => inItsPlace(db, person, a)));
+  const named = rows.filter((_, i) => placed[i]);
+  const unnamed = new Set(rows.filter((_, i) => !placed[i]).map((a) => a.id));
+  const onWord = new Set(named.filter((a) => !closedTo(a, actor.agentId)).map((a) => a.id));
   return {
+    unnamed,
     mark: (id) =>
       seen.has(id)
         ? ""
         : `; private: not everyone here sees it${onWord.has(id) ? "" : `, and it can't come here on ${name}'s word`}`,
     note: [
-      `${keep} In one short sentence, say where it is private and offer:`,
+      named.length > 0 ? `${keep} In one short sentence, say where it is private and offer:` : "",
       onWord.size > 0 ? `${waysOut(name, true)}.` : "",
-      asks
+      named.length > onWord.size
         ? `${onWord.size > 0 ? "For one that can't come here on their word, offer instead: " : ""}${waysOut(name, false)}.`
+        : "",
+      unnamed.size > 0
+        ? `Not listed here: ${unnamed.size === 1 ? "a file" : `${unnamed.size} files`} private elsewhere, which not everyone here sees. If what they ask for isn't listed, say in one short sentence that it is private, without its name or where it is, and offer: ${waysOut(name, false)}.`
         : "",
     ]
       .filter(Boolean)
@@ -2756,8 +2783,8 @@ export async function privateMarks(
 /**
  * What `list_artifacts` says when it lists nothing (`filters` as it asked): that the words found nothing, never that a
  * file is out of reach. Then what the person behind the run sees elsewhere that matches, by id, name and place, those
- * not everyone here sees marked private (`privateMarks`), so the agent can say a file exists and where without what it
- * holds.
+ * not everyone here sees marked private or only counted (`privateMarks`), so the agent can say a file exists without
+ * what it holds.
  */
 export async function nothingListed(
   db: Database,
@@ -2779,21 +2806,24 @@ export async function nothingListed(
     () => [],
   );
   if (theirs.length === 0) return none;
-  const name = await makerName(db, orgId, "person", person);
-  const names = await artifactOrigins(db, orgId, theirs);
-  const { mark, note } = await privateMarks(
+  const { mark, note, unnamed } = await privateMarks(
     db,
     actor,
     orgId,
     theirs.map((f) => f.id),
     person,
   );
+  const listed = theirs.filter((f) => !unnamed.has(f.id));
+  const name = await makerName(db, orgId, "person", person);
+  const names = await artifactOrigins(db, orgId, listed);
   return [
     none,
-    note
-      ? `${name} sees these elsewhere:`
-      : `${name} sees these elsewhere, and so does everyone here: read_artifact and share_artifact take them.`,
-    ...theirs.map((f) => `${f.id} "${f.title}" (${f.kind}) — from: ${names.origin(f)}${mark(f.id)}`),
+    listed.length === 0
+      ? ""
+      : listed.some((f) => mark(f.id))
+        ? `${name} sees these elsewhere:`
+        : `${name} sees these elsewhere, and so does everyone here: read_artifact and share_artifact take them.`,
+    ...listed.map((f) => `${f.id} "${f.title}" (${f.kind}) — from: ${names.origin(f)}${mark(f.id)}`),
     note,
   ]
     .filter(Boolean)

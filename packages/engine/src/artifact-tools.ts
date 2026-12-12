@@ -622,21 +622,22 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
             folderId,
             inTrash: input.in_trash === true,
           };
-          const list = await listArtifacts(deps.db, actor, ctx.orgId, {
+          const found = await listArtifacts(deps.db, actor, ctx.orgId, {
             ...filters,
             limit: typeof input.limit === "number" && input.limit >= 1 ? Math.min(30, Math.floor(input.limit)) : 30,
           });
+          const { mark, note, unnamed } = await privateMarks(
+            deps.db,
+            actor,
+            ctx.orgId,
+            found.map((a) => a.id),
+            person,
+          );
+          const list = found.filter((a) => !unnamed.has(a.id));
           if (list.length === 0 && input.in_trash === true)
             return { content: "No file you can reach is in the trash." };
           if (list.length === 0) return { content: await nothingListed(deps.db, actor, ctx.orgId, filters) };
           const names = await artifactOrigins(deps.db, ctx.orgId, list);
-          const { mark, note } = await privateMarks(
-            deps.db,
-            actor,
-            ctx.orgId,
-            list.map((a) => a.id),
-            person,
-          );
           const folderIds = [...new Set(list.flatMap((a) => (a.folderId ? [a.folderId] : [])))];
           const paths = new Map(
             await Promise.all(folderIds.map(async (id) => [id, await folderPath(deps.db, ctx.orgId, id)] as const)),
