@@ -1,4 +1,3 @@
-import { matchesWords } from "@agenteschat/ui/search";
 import type { TFunction } from "i18next";
 import type { UsageOutlook, UsageOverview, UsageOverviewPeriod } from "../api/types";
 import { CLI_OF_BRAIN, CLI_PROGRAMS } from "./activity";
@@ -15,6 +14,7 @@ import {
   upcomingAt,
 } from "./format";
 import { accountName } from "./plan-usage";
+import { norm } from "./tool-review";
 
 /*
  * Configurações › IA e uso › Uso (ADR 0296), shared by the web and the phone: the outlook in words, the chart's days
@@ -97,12 +97,13 @@ export function overviewLists(t: TFunction, { models, agents }: Pick<UsageOvervi
 /** Like the agent picker, offer search from seven entries on. Filtering never changes the period's shares. */
 export function overviewMatches(list: OverviewList, query: string) {
   const searchable = list.all.length >= 7;
-  const rows =
-    searchable && query.trim()
-      ? list.all.filter((part) =>
-          matchesWords("key" in part ? `${part.label ?? part.name} ${part.key} ${part.provider}` : part.name, query),
-        )
-      : list.all;
+  const search = searchable ? norm(query.trim()) : "";
+  if (!search) return { searchable, rows: list.all };
+  const words = search.split(/\s+/);
+  const rows = list.all.filter((part) => {
+    const text = norm("key" in part ? `${part.label ?? part.name} ${part.key} ${part.provider}` : part.name);
+    return words.every((word) => text.includes(word));
+  });
   return { searchable, rows };
 }
 

@@ -119,6 +119,7 @@ test("both summaries stop at five, but search covers each original model and vis
   expect(overviewMatches(agents, "julia").rows).toEqual(data.agents.slice(-1));
   expect(overviewMatches(models, "claude 4").rows.map((m) => m.name)).toEqual(["Model 4"]);
   expect(overviewMatches(models, "anthropic 5").rows.map((m) => m.name)).toEqual(["Model 5"]);
+  expect(overviewMatches(models, "  5  CLAUDE  anthropic ").rows.map((m) => m.name)).toEqual(["Model 5"]);
   expect(overviewMatches(models, "id-6").rows[0]).toMatchObject({ name: "Model 6", tokens: 94 });
   expect(overviewMatches(models, " ").rows.map((m) => m.tokens)).toEqual(data.models.map((m) => m.tokens));
   expect(overviewMatches(agents, "absent").rows).toEqual([]);
