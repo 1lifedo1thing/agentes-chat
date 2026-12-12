@@ -3,7 +3,7 @@
  * on one line, centred on each other, and what waits on a person under them from the name's edge, wrapping whole. On a
  * phone the button goes under that line, full width.
  */
-/* The connector mark's size (`.connector-icon`): a step's state line starts past it, a name's first line on its middle. */
+/* The connector mark's size (`.connector-icon`): a step's state line starts past it, a name's one line on its middle. */
 .store-item {
   --store-mark: 36px;
 }
@@ -58,14 +58,19 @@
 .store-item__open > .store-item__text > small {
   grid-column: 1 / -1;
 }
-/* A connection's name that wraps keeps its first line on the mark's middle and the mark at the row's top (a MediaRow's
-   head), never the middle of its lines. */
+/* A connection's name of one line centres on its mark, one that wraps starts its capitals at the mark's top (the
+   `.ac-captop` rise). The name's box is as tall as one line's centring needs, its words at its foot: a second line
+   outgrows it, so the words start on the rise. */
 @supports (top: 1lh) {
   .store-item__open:has(> .store-item__text > b.ac-captop + small) {
     align-items: start;
   }
   .store-item__open > .store-item__text > b.ac-captop {
-    margin-block-start: calc((var(--store-mark) - 1lh) / 2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: calc(var(--store-mark) / 2 + 1lh - var(--cap-top));
+    margin-block-start: calc(var(--cap-top) - 0.5lh);
   }
 }
 
