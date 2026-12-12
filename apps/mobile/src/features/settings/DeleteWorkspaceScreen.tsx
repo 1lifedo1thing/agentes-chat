@@ -110,7 +110,8 @@ export function DeleteWorkspaceScreen({ reset = false }: { reset?: boolean }) {
       <Gap />
       {reset ? (
         <GroupedList>
-          <GroupedRow key="goes" icon="archive" label={t("resetOrg.goes")} labelLines={3} />
+          {/* What is erased beside what is kept, as the web's lines: the trash, then the check. */}
+          <GroupedRow key="goes" icon="trash" label={t("resetOrg.goes")} labelLines={3} />
           <GroupedRow key="stays" icon="check" label={t("resetOrg.stays")} labelLines={3} />
           <GroupedRow key="fresh" icon="undo" label={t("resetOrg.fresh")} labelLines={3} />
         </GroupedList>
