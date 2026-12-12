@@ -755,13 +755,13 @@
     },
     "desktopOwner": {
       "continue": "Continuar en esta {{device}}",
-      "text": "Configuraste agentes.chat en esta {{device}}: no hace falta contraseña.",
+      "text": "Configuraste agentes.chat en esta {{device}}, así que no hace falta contraseña.",
       "gone": "El propietario de este servidor eliminó su cuenta, así que «Continuar en esta {{device}}» no puede iniciar sesión con nadie. Entra con tu propio correo.",
-      "none": "Ya no queda ninguna cuenta en el agentes.chat de esta {{device}}. Crea su nuevo propietario en la ventana que se abrió."
+      "none": "Ya no queda ninguna cuenta en agentes.chat de esta {{device}}. Crea su nuevo propietario en la ventana que se abrió."
     },
     "server": {
       "into": "Entrando en <b>{{server}}</b>",
-      "intoHere": "Entrando en el agentes.chat <b>de esta {{device}}</b>",
+      "intoHere": "Entrando en agentes.chat <b>de esta {{device}}</b>",
       "intoCloud": "Entrando a <b>agentes.chat Cloud</b>",
       "change": "Cambiar de servidor"
     },
@@ -18755,7 +18755,7 @@
       "seeRequest": "Ver en la app",
       "offline": "Esta {{device}} está sin conexión ahora.",
       "outageTitle": "Esta {{device}} perdió la conexión {{ago}}",
-      "toolsOff": "Desactivado en esta {{device}}. Actívalo en Configuración de esta {{device}}, en Carpetas y herramientas.",
+      "toolsOff": "Desactivado en esta {{device}}.",
       "noReport": "Esta {{device}} aún no informó qué permite. Actualiza la app.",
       "update": "Actualizar la app"
     },

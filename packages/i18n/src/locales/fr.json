@@ -755,13 +755,13 @@
     },
     "desktopOwner": {
       "continue": "Continuer sur ce {{device}}",
-      "text": "Vous avez installé agentes.chat sur ce {{device}} : pas besoin de mot de passe.",
+      "text": "Vous avez installé agentes.chat sur ce {{device}}, donc pas besoin de mot de passe.",
       "gone": "Le propriétaire de ce serveur a supprimé son compte, donc « Continuer sur ce {{device}} » ne peut connecter personne. Connectez-vous plutôt avec votre propre e-mail.",
-      "none": "Il ne reste plus aucun compte sur l’agentes.chat de ce {{device}}. Créez son nouveau propriétaire dans la fenêtre qui s’est ouverte."
+      "none": "Il ne reste plus aucun compte sur agentes.chat de ce {{device}}. Créez son nouveau propriétaire dans la fenêtre qui s’est ouverte."
     },
     "server": {
       "into": "Connexion à <b>{{server}}</b>",
-      "intoHere": "Connexion à l’agentes.chat <b>de ce {{device}}</b>",
+      "intoHere": "Connexion à agentes.chat <b>de ce {{device}}</b>",
       "intoCloud": "Connexion à <b>agentes.chat Cloud</b>",
       "change": "Changer de serveur"
     },
@@ -18832,7 +18832,7 @@
       "seeRequest": "Voir dans l'app",
       "offline": "Ce {{device}} est hors ligne pour le moment.",
       "outageTitle": "Ce {{device}} a perdu sa connexion {{ago}}",
-      "toolsOff": "Désactivé sur ce {{device}}. Activez-le dans Paramètres de ce {{device}}, sous Dossiers et outils.",
+      "toolsOff": "Désactivé sur ce {{device}}.",
       "noReport": "Ce {{device}} n'a pas encore indiqué ce qu'il autorise. Mettez l'app à jour.",
       "update": "Mettre l'app à jour"
     },

@@ -17579,7 +17579,7 @@
       "seeRequest": "アプリで確認",
       "offline": "この{{device}}は現在オフラインです。",
       "outageTitle": "この{{device}}は{{ago}}に接続が切れました",
-      "toolsOff": "この{{device}}ではオフです。この{{device}}の設定の「フォルダとツール」でオンにしてください。",
+      "toolsOff": "この{{device}}ではオフになっています。",
       "noReport": "この{{device}}は、許可している内容をまだ報告していません。アプリをアップデートしてください。",
       "update": "アプリをアップデート"
     },
