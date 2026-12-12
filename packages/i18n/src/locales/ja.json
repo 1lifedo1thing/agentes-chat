@@ -8911,7 +8911,6 @@
       "group": "グループ化",
       "sort": "並べ替え",
       "fields": "カードに表示",
-      "saved": "このワークスペースであなた用に保存されます",
       "reset": "デフォルトに戻す",
       "by": {
         "stage": "段階",
@@ -9035,17 +9034,11 @@
     "auto": "自動",
     "autoHint": "エージェントの作業に応じて、自動で列が変わりました。",
     "now": {
-      "stalledCount_other": "{{count}}件のタスクが停止中",
-      "viewStalled": "停止中を見る",
+      "stalledCount_other": "停止中 {{count}}",
       "continue": "続ける",
-      "continueAll": "すべて続ける",
       "continueAllCount": "すべて続ける（{{count}}）",
-      "sent_other": "依頼しました。{{names}}が止まったところから再開します。",
       "rowSent": "依頼しました。止まったところから再開します。",
       "stalledTitle": "停止中のタスク",
-      "stalledSub": "{{tasks}} · {{agents}}",
-      "tasks_other": "{{count}}件のタスク",
-      "agents_other": "{{count}}人のエージェント",
       "stalledText": "エージェントは終わる前に止まりました。「続ける」で止まったところから再開を依頼します。",
       "stoppedNow": "たった今停止",
       "stoppedAgo": "{{ago}}に停止",
@@ -9147,6 +9140,7 @@
       "createHint": "{{keys}}でタスクを作成"
     },
     "back": "タスク",
+    "notFoundTitle": "タスクが見つかりません",
     "notFound": "このタスクは存在しないか、アクセス権がありません。",
     "createdBy": "#{{number}} · 作成者: {{name}}",
     "createdByShort": "作成者: {{name}}",
@@ -9177,8 +9171,8 @@
       "waits": "#{{number}} が完了したら {{name}} が始めます",
       "startNow": "今すぐ始める"
     },
-    "askText": "{{name}}は必要な情報を読み、ここに計画をコメントしてから実行します。公開など重要な操作は、あなたの承認を求めます。",
-    "askText_female": "{{name}}は必要な情報を読み、ここに計画をコメントしてから実行します。公開など重要な操作は、あなたの承認を求めます。",
+    "askText": "{{name}}は必要な情報を読み、ここに計画をコメントしてから実行します。",
+    "askText_female": "{{name}}は必要な情報を読み、ここに計画をコメントしてから実行します。",
     "askFirst": "チームの最初のタスクを作るのを手伝ってください。",
     "askButton": "{{name}}に頼む",
     "askSection": "エージェントに頼む",
@@ -9487,8 +9481,8 @@
     "horizon": {
       "label": "この先の数時間",
       "title": "この先{{count}}時間",
-      "lanes_other": "時刻指定のルーティン: {{count}}件",
-      "later_other": "{{count}}件はそれ以降に実行",
+      "lanes_other": "予定のルーティン {{count}}件",
+      "later_other": "その後 {{count}}件",
       "now": "現在",
       "lane": "{{name}}: 次回{{when}}",
       "laneNone": "{{name}}: この先数時間は予定なし",
@@ -10434,7 +10428,6 @@
       "homeHint": "ミッションにはスレッドができます。{{name}}はそこで話し、判断を求め、作業を見せます。",
       "homeHint_female": "ミッションにはスレッドができます。{{name}}はそこで話し、判断を求め、作業を見せます。",
       "offline": "{{name}}はオフラインです。復帰すると計画が始まります。",
-      "commandHint": "どの会話の入力欄でも、次のように入力して開始できます:",
       "approvals": "既定では、マージ、デプロイ、ロールバックは承認を求めます",
       "start": "ミッションを開始",
       "created": "ミッションを作成しました。{{name}}が計画をまとめています。",
@@ -10454,15 +10447,11 @@
     "menu": {
       "label": "ミッションの操作",
       "pause": "一時停止",
-      "pauseHint": "新しい作業は始まりません。実行中のものは最後まで続きます。",
       "resume": "再開",
-      "resumeHint": "待機中のタスクが再び動き出します。",
       "stop": "今すぐ停止",
       "stopHint": "実行中のタスクを中断し、ミッションを一時停止します。",
       "share": "共有",
-      "shareHint": "見たり判断したりする人を招きます。",
       "close": "ミッションを終了",
-      "closeHint": "ミッションを終えます。以降は何も実行されません。",
       "settings": "ミッションの設定"
     },
     "settings": {
@@ -10592,7 +10581,6 @@
       "handText": "コンピューターの持ち主は変わりません。あなたのコンピューターを貸す場合、{{executor}}はそこで作業を続けます。貸さない場合は、{{name}}が自分のコンピューターを選びます。",
       "lend": "{{computer}}を引き続き使う",
       "lendText": "これからは{{name}}がすべてを判断します。作業はエージェントのコンピューターで続きます。",
-      "handNote": "あなたもミッションに残り、引き続き判断できます。",
       "handConfirm": "{{name}}に引き継ぐ",
       "handed": "ミッションは{{name}}のものになりました。",
       "handedNeedsComputer": "ミッションは{{name}}のものになりました。{{name}}がコンピューターを選ぶまで一時停止します。"

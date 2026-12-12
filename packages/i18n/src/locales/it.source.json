@@ -22347,7 +22347,7 @@
     "value": "Delete task #{{number}}?"
   },
   "issues.delete.body": {
-    "value": "It goes for everyone, with its conversation and the conversation's files."
+    "value": "Deletes it for everyone, with its conversation and its files."
   },
   "issues.delete.steps": {
     "value": {
@@ -22356,7 +22356,7 @@
     }
   },
   "issues.delete.working": {
-    "value": "{{name}} stops what it's doing on it."
+    "value": "{{name}} stops working on it."
   },
   "issues.delete.confirm": {
     "value": "Delete"
@@ -22486,9 +22486,6 @@
   },
   "issues.display.fields": {
     "value": "On the cards"
-  },
-  "issues.display.saved": {
-    "value": "Saved for you in this workspace"
   },
   "issues.display.reset": {
     "value": "Back to default"
@@ -22798,48 +22795,21 @@
   },
   "issues.now.stalledCount": {
     "value": {
-      "one": "{{count}} stalled task",
-      "other": "{{count}} stalled tasks"
+      "one": "{{count}} stalled",
+      "other": "{{count}} stalled"
     }
-  },
-  "issues.now.viewStalled": {
-    "value": "See stalled"
   },
   "issues.now.continue": {
     "value": "Continue"
   },
-  "issues.now.continueAll": {
-    "value": "Continue all"
-  },
   "issues.now.continueAllCount": {
     "value": "Continue all ({{count}})"
-  },
-  "issues.now.sent": {
-    "value": {
-      "one": "Asked. {{names}} picks up where they left off.",
-      "other": "Asked. {{names}} pick up where they left off."
-    }
   },
   "issues.now.rowSent": {
     "value": "Asked: picks up where it left off."
   },
   "issues.now.stalledTitle": {
     "value": "Stalled tasks"
-  },
-  "issues.now.stalledSub": {
-    "value": "{{tasks}} · {{agents}}"
-  },
-  "issues.now.tasks": {
-    "value": {
-      "one": "{{count}} task",
-      "other": "{{count}} tasks"
-    }
-  },
-  "issues.now.agents": {
-    "value": {
-      "one": "{{count}} agent",
-      "other": "{{count}} agents"
-    }
   },
   "issues.now.stalledText": {
     "value": "The agents stopped before finishing. Continue asks them to pick up where they left off."
@@ -23094,6 +23064,9 @@
   "issues.back": {
     "value": "Tasks"
   },
+  "issues.notFoundTitle": {
+    "value": "Task not found"
+  },
   "issues.notFound": {
     "value": "This task doesn't exist or you don't have access."
   },
@@ -23176,8 +23149,8 @@
     "value": "Start now"
   },
   "issues.askText": {
-    "value": "{{name}} reads what he needs, comments the plan here and does it. Anything sensitive, like publishing, asks for your approval.",
-    "female": "{{name}} reads what she needs, comments the plan here and does it. Anything sensitive, like publishing, asks for your approval."
+    "value": "{{name}} reads what he needs, comments the plan here and does it.",
+    "female": "{{name}} reads what she needs, comments the plan here and does it."
   },
   "issues.askFirst": {
     "value": "Help me create the team's first tasks."
@@ -23994,14 +23967,14 @@
   },
   "routines.horizon.lanes": {
     "value": {
-      "one": "{{count}} routine on the clock",
-      "other": "{{count}} routines on the clock"
+      "one": "{{count}} scheduled routine",
+      "other": "{{count}} scheduled routines"
     }
   },
   "routines.horizon.later": {
     "value": {
-      "one": "{{count}} runs later",
-      "other": "{{count}} run later"
+      "one": "{{count}} after that",
+      "other": "{{count}} after that"
     }
   },
   "routines.horizon.now": {
@@ -25897,7 +25870,7 @@
     }
   },
   "missions.command.blockedText": {
-    "value": "The session couldn't run these commands because nobody was there to approve them. Allow the ones that make sense and it goes on."
+    "value": "Nobody was there to approve these commands. Allow the ones you trust and the session continues."
   },
   "missions.command.release": {
     "value": "Allow selected and continue"
@@ -26404,9 +26377,6 @@
   "missions.new.offline": {
     "value": "{{name}} is offline. The plan starts when it's back."
   },
-  "missions.new.commandHint": {
-    "value": "You can also start one by typing in any conversation's composer:"
-  },
   "missions.new.approvals": {
     "value": "By default, merge, deploy and rollback ask for approval"
   },
@@ -26452,14 +26422,8 @@
   "missions.menu.pause": {
     "value": "Pause"
   },
-  "missions.menu.pauseHint": {
-    "value": "Nothing new starts. What's running finishes."
-  },
   "missions.menu.resume": {
     "value": "Resume"
-  },
-  "missions.menu.resumeHint": {
-    "value": "The queued tasks move again."
   },
   "missions.menu.stop": {
     "value": "Stop now"
@@ -26470,14 +26434,8 @@
   "missions.menu.share": {
     "value": "Share"
   },
-  "missions.menu.shareHint": {
-    "value": "Bring someone in to see or decide."
-  },
   "missions.menu.close": {
     "value": "Close mission"
-  },
-  "missions.menu.closeHint": {
-    "value": "Ends the mission. Nothing else runs."
   },
   "missions.menu.settings": {
     "value": "Mission settings"
@@ -26800,9 +26758,6 @@
   },
   "missions.share.lendText": {
     "value": "{{name}} decides everything from now on. The work continues on the agent's computer."
-  },
-  "missions.share.handNote": {
-    "value": "You stay in the mission and can still decide."
   },
   "missions.share.handConfirm": {
     "value": "Hand to {{name}}"
@@ -56140,7 +56095,7 @@
     "value": "Now"
   },
   "taskManager.agentTasks": {
-    "value": "Tasks of {{name}}"
+    "value": "{{name}}'s tasks"
   },
   "taskManager.tasks": {
     "value": {
@@ -56371,7 +56326,7 @@
     "value": "Stop all"
   },
   "taskManager.actions.stopAllOf": {
-    "value": "Stop everything of {{name}}"
+    "value": "Stop all of {{name}}'s tasks"
   },
   "taskManager.actions.open": {
     "value": "Open in the conversation"
@@ -56393,15 +56348,15 @@
   },
   "taskManager.confirm.title": {
     "value": {
-      "one": "Stop the task of {{name}}?",
-      "other": "Stop the {{count}} tasks of {{name}}?"
+      "one": "Stop {{name}}'s task?",
+      "other": "Stop {{name}}'s {{count}} tasks?"
     }
   },
   "taskManager.confirm.body": {
-    "value": "What was already done stays, and {{name}} is told that you stopped it."
+    "value": "What's done stays, and {{name}} is told."
   },
   "taskManager.confirm.short": {
-    "value": "{{name}} is told that you stopped it."
+    "value": "{{name}} is told."
   },
   "taskManager.confirm.reason": {
     "value": "Why? (optional)"
