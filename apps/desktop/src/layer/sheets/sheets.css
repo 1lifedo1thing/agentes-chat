@@ -154,6 +154,8 @@
   font-size: 14.5px;
   line-height: 21px;
   text-wrap: pretty;
+  /* A workspace's name kept whole breaks only when it is wider than the sheet. */
+  overflow-wrap: anywhere;
 }
 /* A paragraph of the body (who asked, what to do in System Settings). */
 .dk-sh__text {

@@ -169,9 +169,9 @@ describe("pairing from the app", () => {
       expect(el.querySelector('.dk-shf[data-mode="sheet"] [role="dialog"] [data-screen="ready"]')).toBeTruthy();
       // A Mac with permissions still off: the first of two steps.
       await until(() => el.querySelector(".dk-sh__step")?.textContent === "This Mac · 1 of 2");
-      // A server this Mac only opens: lending it is optional.
+      // A server this Mac only opens: lending it is optional. The workspace's name never breaks across lines.
       expect(el.querySelector(".dk-sh__lead")?.textContent).toBe(
-        "Only if you want this Mac to do agents' work too. With Not now you still use Estúdio Norte here as usual.",
+        "Only if you want this Mac to do agents' work too. With Not now you still use Estúdio Norte here as usual.",
       );
       // The four lines, the coding tools found here by name.
       await until(() => el.textContent?.includes("Claude Code and Codex, already here."));
