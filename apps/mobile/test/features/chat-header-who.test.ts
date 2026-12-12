@@ -2,9 +2,11 @@ import { describe, expect, test } from "bun:test";
 import {
   BAR_ROW,
   BODY_BELOW_ROW,
+  MEMBER_NAME_TOP,
   MEMBER_RIM,
   MEMBER_TILE,
   MEMBERS_SHOWN,
+  memberNameWidth,
   memberPosition,
   membersRow,
   membersWidth,
@@ -72,6 +74,35 @@ describe("a DM's agent when its body is tapped", () => {
 });
 
 describe("the name under iOS's bar", () => {
+  test("the glass overlaps both side faces and keeps the raised centre and a single face clear", () => {
+    const edge = nameTopOf(0, true);
+    expect(edge).toBe(MEMBER_NAME_TOP);
+    for (const count of [1, 2, 3]) {
+      for (let index = 0; index < count; index++) {
+        const { bottom } = memberPosition(index, count, MEMBER_TILE.ios);
+        const lowerEdge = BAR_ROW - bottom - MEMBER_RIM;
+        if (count === 1 || (count === 3 && index === 1)) expect(lowerEdge).toBeLessThan(edge);
+        else expect(lowerEdge - edge).toBe(3);
+      }
+    }
+    for (const available of [96, 200, 270, 700]) {
+      const room = memberNameWidth(available);
+      expect(room.maxWidth).toBe(available);
+      expect(room.minWidth).toBe(Math.min(available, membersWidth(3, MEMBER_TILE.ios) + NAME_PILL.height));
+    }
+  });
+
+  test("the first message moves up with the channel name, keeping space even in landscape", () => {
+    for (const safe of [0, 20, 59, 62]) {
+      for (const height of [32, 44, 54, 100]) {
+        const bar = safe + height;
+        const top = nameTopOf(safe, true);
+        expect(top).toBe(nameTopOf(safe) - 9);
+        expect(bar + nameDropOf(safe, bar, true)).toBe(Math.max(bar, top + NAME_PILL.height + NAME_PILL.below));
+      }
+    }
+  });
+
   test("it stands at the body's feet, under the bar's row, whatever the bar's own height", () => {
     // A phone with a 59 status bar: the row is 59 to 103, the body's feet at 107, the pill from there.
     expect(nameTopOf(59)).toBe(59 + BAR_ROW + BODY_BELOW_ROW);

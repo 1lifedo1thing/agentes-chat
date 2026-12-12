@@ -35,14 +35,14 @@ import { barLayout, moreMenu, workRows } from "../bar-layout";
 import { DmComputerWords, dmComputerAction, openDmComputer } from "../DmComputerButton";
 import { useGroupConversation } from "../GroupCover";
 import { optionMenuItem, useChannelOptionRows, useThreadOptionRows } from "../sheets";
-import { MembersRow } from "./HeaderWho";
+import { MemberButton, MembersRow } from "./HeaderWho";
 import { useLatest } from "./hooks";
 import { ChannelName, ChannelPill, ChannelWho, DmName, DmPill, DmWho, ThreadPill, who } from "./pills";
 import type { ChatData } from "./useChatData";
 import type { ChatRows } from "./useChatRows";
 import type { ConversationActions, ConversationOptionsOf } from "./useConversationActions";
 import type { FollowEnd } from "./useFollowEnd";
-import { MEMBER_TILE, membersRow, membersWidth, nameTopOf } from "./who-logic";
+import { MEMBER_TILE, MEMBERS_SHOWN, membersRow, membersWidth, nameTopOf } from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -492,8 +492,15 @@ export function ChatHeader({
     router.push(agentTasksHref(dmAgentId, { channelId, threadId }));
   };
   const hasBar = Boolean((isThread && info) || dm || channel);
-  // The name under iOS's bar's row, at the body's feet, over the conversation (which keeps that room, `nameDropOf`).
-  const nameTop = nameTopOf(insets.top);
+  // The navigation bar always draws above the screen. Put the portraits on the same surface as the glass,
+  // leaving their touch target on the bar. Reserve the same height while the roster loads.
+  const layered = whoBar && pillKind === "channel" && !group && !peeking;
+  const count = layered ? Math.min(MEMBERS_SHOWN, roster.data?.length ?? 0) : 0;
+  const memberButton = useMemo(
+    () => (layered ? <MemberButton count={count} onPress={pressMembers} onHold={onHoldPill} /> : null),
+    [layered, count, pressMembers, onHoldPill],
+  );
+  const nameTop = nameTopOf(insets.top, layered);
   const namePill =
     !whoBar || peeking || !hasBar ? null : pillKind === "dm" && dm ? (
       <DmName
@@ -513,6 +520,7 @@ export function ChatHeader({
       />
     ) : pillKind === "channel" && channel ? (
       <ChannelName
+        portraits={layered ? whoPill : null}
         title={channel.name}
         subtitle={groupLine ?? hereLine}
         locked={channel.visibility === "private"}
@@ -618,7 +626,7 @@ export function ChatHeader({
       {menuBar ? (
         <MenuBar
           title={title}
-          pill={whoPill ?? pill}
+          pill={memberButton ?? whoPill ?? pill}
           lead={membersLead}
           shown={hasBar}
           label={codeMore?.label ?? t("mobile.chat.options")}

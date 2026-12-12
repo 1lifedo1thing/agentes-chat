@@ -13,7 +13,10 @@ import { useRowDirectory } from "../row-data";
 import {
   BAR_ROW,
   BODY_BELOW_ROW,
+  MEMBER_NAME_TOP,
   MEMBER_RIM,
+  MEMBER_TILE,
+  memberNameWidth,
   memberPosition,
   membersRow,
   membersWidth,
@@ -190,6 +193,21 @@ export function MemberPortraits({ tile, children }: { tile: number; children: Re
   );
 }
 
+/** iOS's bar takes the touches in its row. The portraits are on the screen, just behind the glass. */
+export function MemberButton({ count, onPress, onHold }: { count: number; onPress: () => void; onHold: () => void }) {
+  if (!count) return null;
+  return (
+    <PressScale
+      accessible={false}
+      accessibilityElementsHidden
+      onPress={onPress}
+      onLongPress={onHold}
+      delayLongPress={300}
+      style={{ width: membersWidth(count, MEMBER_TILE.ios), height: BAR_ROW }}
+    />
+  );
+}
+
 /** The first three members in roster order. Their count lives in the channel name. The whole group opens the list. */
 export const MembersRow = memo(function MembersRow({
   roster,
@@ -206,46 +224,45 @@ export const MembersRow = memo(function MembersRow({
   onPress: () => void;
 }) {
   const corner = Math.round(tile * 0.3);
+  const faces = (
+    <MemberPortraits tile={tile}>
+      {membersRow(roster).map((member) =>
+        member.type === "agent" ? (
+          <AgentTile
+            key={`agent:${member.id}`}
+            agentId={member.id}
+            size={tile}
+            radius={corner}
+            working={working.has(member.id)}
+          />
+        ) : (
+          <Face key={`person:${member.id}`} who={member} size={tile} live={false} radius={corner} />
+        ),
+      )}
+    </MemberPortraits>
+  );
+  if (IOS) return faces;
   return (
     <PressScale
       onPress={onPress}
       haptic={false}
-      // On iOS the name under it says the same and does the same: a screen reader reads that one.
-      accessible={!IOS}
-      accessibilityElementsHidden={IOS}
       accessibilityRole="button"
       accessibilityLabel={label}
       ripple={{ borderless: true }}
       hitSlop={6}
     >
-      <MemberPortraits tile={tile}>
-        {membersRow(roster).map((member) =>
-          member.type === "agent" ? (
-            <AgentTile
-              key={`agent:${member.id}`}
-              agentId={member.id}
-              size={tile}
-              radius={corner}
-              working={working.has(member.id)}
-            />
-          ) : (
-            <Face key={`person:${member.id}`} who={member} size={tile} live={false} radius={corner} />
-          ),
-        )}
-      </MemberPortraits>
+      {faces}
     </PressScale>
   );
 });
 
 /**
- * The conversation's name under iOS's bar, its line after it in a quieter, smaller type ("# geral · 10 members", "Iara ·
- * Pesquisando na web"), in the bar's glass, in the middle of the screen: who it is with stands over it on the bar
- * (`DmBody`, `MembersRow`). It is the press: a tap opens what the conversation's pill opened, a hold the conversation
- * switcher. Its width is its words', set at once: a new step only changes its words, never springs a width. Reading
- * far up a DM (`hidden`), it fades out and the body stays.
+ * The name and its quieter line in one glass button. A channel draws its portraits just behind this glass.
+ * Tapping opens the conversation's details, holding switches conversations.
  */
 export function NamePill({
   mark,
+  portraits,
   name,
   line,
   top,
@@ -256,6 +273,7 @@ export function NamePill({
 }: {
   /** Before the name: a channel's "#" or lock. */
   mark?: ReactNode;
+  portraits?: ReactNode;
   name: string;
   line: string | undefined;
   /** Where it stands: at the body's feet, under the bar's row (`nameTopOf`). */
@@ -267,9 +285,14 @@ export function NamePill({
 }) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
-  // It stays while the conversation scrolls: the name is the screen's title.
+  const room = portraits ? memberNameWidth(width - 2 * (SCREEN_X + TOUCH)) : { maxWidth: width - 2 * SCREEN_X };
   return (
     <View pointerEvents="box-none" style={[styles.nameSlot, { top }]}>
+      {portraits ? (
+        <View pointerEvents="none" accessibilityElementsHidden style={styles.behindName}>
+          {portraits}
+        </View>
+      ) : null}
       <PressScale
         to={0.97}
         onPress={onPress}
@@ -277,9 +300,9 @@ export function NamePill({
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityHint={holdHint}
-        style={{ maxWidth: width - 2 * SCREEN_X }}
+        style={room}
       >
-        <Glass liquid intensity={70} style={[styles.name, { borderColor: colors.line2 }]}>
+        <Glass liquid interactive={!portraits} intensity={70} style={[styles.name, { borderColor: colors.line2 }]}>
           {mark}
           <Text variant="callout" numberOfLines={1} maxFontSizeMultiplier={NAME_MAX} style={styles.nameWords}>
             {name}
@@ -316,9 +339,11 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
   },
   nameSlot: { position: "absolute", left: 0, right: 0, alignItems: "center", zIndex: 2 },
+  behindName: { position: "absolute", top: -MEMBER_NAME_TOP },
   name: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 4,
     height: NAME_PILL.height,
     paddingHorizontal: 12,

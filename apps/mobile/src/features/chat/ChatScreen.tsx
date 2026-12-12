@@ -634,7 +634,9 @@ function Chat({
   const barHeight = useContext(HeaderHeightContext) ?? 0;
   // On iOS's own bar a DM's and a channel's name hangs under the bar (`NamePill`): the conversation starts below it.
   const nameDrop =
-    Platform.OS === "ios" && !pane && !isThread && (dm || channel) ? nameDropOf(insets.top, barHeight) : 0;
+    Platform.OS === "ios" && !pane && !isThread && (dm || channel)
+      ? nameDropOf(insets.top, barHeight, !dm && !group)
+      : 0;
   const headerHeight = peeking ? 0 : barHeight + nameDrop;
   // iOS: the soft edge under the header (`EdgeBlur`), down to `TOP_EDGE_REACH` under it; its wash stays strong behind
   // the status bar, so a message passing there never reads between the clock and the indicators.
