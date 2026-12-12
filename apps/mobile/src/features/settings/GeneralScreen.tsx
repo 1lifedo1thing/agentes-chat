@@ -18,7 +18,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
-import { AccessibilityInfo, StyleSheet, TextInput, type TextInputInstance, View } from "react-native";
+import { AccessibilityInfo, ScrollView, StyleSheet, TextInput, type TextInputInstance, View } from "react-native";
 import { useOrg } from "@/providers/org";
 import {
   Button,
@@ -593,11 +593,12 @@ export function TelemetryScreen() {
       <Gap />
       {report ? (
         <GroupedList>
-          <View style={styles.code}>
+          {/* Its lines whole, sliding sideways where one is wider than the card: a wrapped value lost its indent. */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.code}>
             <Text selectable style={[styles.mono, { color: c.ink }]}>
               {JSON.stringify(report, null, 2)}
             </Text>
-          </View>
+          </ScrollView>
         </GroupedList>
       ) : telemetry.isError ? (
         <LoadFailed onRetry={() => void refetch()} />
@@ -640,6 +641,6 @@ const styles = StyleSheet.create({
   ideas: { gap: 8, paddingTop: 10 },
   ideasLead: { paddingHorizontal: 16 },
   ideaRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  code: { paddingHorizontal: 14, paddingVertical: 12 },
+  code: { padding: 16 },
   mono: { fontFamily: MONO, fontSize: 12, lineHeight: 17 },
 });

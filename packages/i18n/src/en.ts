@@ -6454,9 +6454,9 @@ export const en = {
     source: {
       onepassword: {
         step: {
-          "1": "Create a vault in 1Password only for your agents and move into it the logins they may use",
-          "2": "Create a service account with access to that vault only (read and write, if your agents should save new logins there)",
-          "3": "Paste the service account token here",
+          "1": "Create a 1Password vault for your agents, with the logins they may use",
+          "2": "Create a service account for that vault only (read and write if agents should save logins)",
+          "3": "Paste its token here",
         },
         field: {
           token: "Service account token",
@@ -12541,7 +12541,7 @@ export const en = {
     refreshed: "{{name}} updated from its link.",
     upToDate: "{{name}} already has what its link has.",
     waitingToast: "The update of {{name}} changes files that run, so it waits for a review.",
-    autoUpdate: "Update by itself",
+    autoUpdate: "Update from its link",
     autoUpdateHelp:
       "Reads its link every day. New text goes in with Undo. Changes to scripts wait for someone who manages skills.",
     autoChip: "Updates by itself",

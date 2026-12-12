@@ -6183,9 +6183,9 @@ export const ptBR = {
     source: {
       onepassword: {
         step: {
-          "1": "Crie no 1Password um cofre só para seus agentes e mova para ele os logins que eles podem usar",
-          "2": "Crie uma conta de serviço com acesso só a esse cofre (leitura e escrita, se seus agentes forem salvar novos logins nele)",
-          "3": "Cole aqui o token da conta de serviço",
+          "1": "Crie no 1Password um cofre para seus agentes, com os logins que eles podem usar",
+          "2": "Crie uma conta de serviço só para esse cofre (leitura e escrita se os agentes forem salvar logins)",
+          "3": "Cole o token dela aqui",
         },
         field: {
           token: "Token da conta de serviço",
@@ -12319,7 +12319,7 @@ export const ptBR = {
     refreshed: "{{name}} atualizada do link.",
     upToDate: "{{name}} já tem o que o link tem.",
     waitingToast: "A atualização de {{name}} muda arquivos que rodam, então espera uma revisão.",
-    autoUpdate: "Atualizar sozinha",
+    autoUpdate: "Atualizar pelo link",
     autoUpdateHelp:
       "Lê o link todo dia. Texto novo entra com Desfazer. Mudanças em scripts esperam alguém que gerencia skills.",
     autoChip: "Atualiza sozinha",
