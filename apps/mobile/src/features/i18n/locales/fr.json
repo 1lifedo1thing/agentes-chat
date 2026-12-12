@@ -2392,7 +2392,7 @@
       "toolsAsk_many": "{{count}} ont besoin d'approbation",
       "toolsAsk_other": "{{count}} ont besoin d'approbation",
       "toolsAskNone": "aucun n'a besoin d'approbation",
-      "toolsLater": "après la connexion",
+      "toolsLater": "Visibles après la connexion",
       "who": "Qui connecte",
       "whoAdmins": "Admins de {{org}}",
       "whoRuns": "Qui gère le workspace",

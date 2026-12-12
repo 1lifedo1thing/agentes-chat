@@ -5926,9 +5926,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "Crea in 1Password una cassaforte solo per i tuoi agenti e spostaci i login che possono usare",
-          "2": "Crea un account di servizio con accesso solo a quella cassaforte (lettura e scrittura, se i tuoi agenti devono salvarci nuovi login)",
-          "3": "Incolla qui il token dell'account di servizio"
+          "1": "Crea in 1Password una cassaforte per i tuoi agenti, con i login che possono usare",
+          "2": "Crea un account di servizio solo per quella cassaforte (lettura e scrittura se gli agenti devono salvare login)",
+          "3": "Incolla qui il suo token"
         },
         "field": {
           "token": "Token dell'account di servizio"
@@ -12115,7 +12115,7 @@
     "refreshed": "{{name}} aggiornata dal suo link.",
     "upToDate": "{{name}} ha già quello che c'è nel suo link.",
     "waitingToast": "L'aggiornamento di {{name}} cambia file che vengono eseguiti, quindi aspetta una revisione.",
-    "autoUpdate": "Aggiorna da sola",
+    "autoUpdate": "Aggiorna dal suo link",
     "autoUpdateHelp": "Legge il suo link ogni giorno. Il testo nuovo entra con Annulla. Le modifiche agli script aspettano chi gestisce le skill.",
     "autoChip": "Si aggiorna da sola",
     "waitingChip": "Aggiornamento in attesa",

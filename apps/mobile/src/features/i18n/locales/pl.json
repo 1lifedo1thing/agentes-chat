@@ -2504,7 +2504,7 @@
       "toolsAsk_many": "{{count}} wymaga zatwierdzenia",
       "toolsAsk_other": "{{count}} wymaga zatwierdzenia",
       "toolsAskNone": "żadne nie wymaga zatwierdzenia",
-      "toolsLater": "po połączeniu",
+      "toolsLater": "Widoczne po połączeniu",
       "who": "Kto łączy",
       "whoAdmins": "Administratorzy {{org}}",
       "whoRuns": "Kto zarządza workspace",

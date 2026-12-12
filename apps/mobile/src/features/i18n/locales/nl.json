@@ -2288,7 +2288,7 @@
       "toolsAsk_one": "{{count}} heeft goedkeuring nodig",
       "toolsAsk_other": "{{count}} hebben goedkeuring nodig",
       "toolsAskNone": "geen enkele heeft goedkeuring nodig",
-      "toolsLater": "na het verbinden",
+      "toolsLater": "Zichtbaar na het verbinden",
       "who": "Wie verbindt",
       "whoAdmins": "Beheerders van {{org}}",
       "whoRuns": "Wie de workspace beheert",

@@ -5913,9 +5913,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "Crea en 1Password una bóveda solo para tus agentes y mueve a ella los inicios de sesión que pueden usar",
-          "2": "Crea una cuenta de servicio con acceso solo a esa bóveda (lectura y escritura, si tus agentes van a guardar allí nuevos inicios de sesión)",
-          "3": "Pega aquí el token de la cuenta de servicio"
+          "1": "Crea en 1Password una bóveda para tus agentes, con los inicios de sesión que pueden usar",
+          "2": "Crea una cuenta de servicio solo para esa bóveda (lectura y escritura si los agentes van a guardar inicios de sesión)",
+          "3": "Pega aquí su token"
         },
         "field": {
           "token": "Token de la cuenta de servicio"
@@ -12037,7 +12037,7 @@
     "refreshed": "{{name}} actualizada desde su enlace.",
     "upToDate": "{{name}} ya tiene lo que tiene su enlace.",
     "waitingToast": "La actualización de {{name}} cambia archivos que se ejecutan, así que espera una revisión.",
-    "autoUpdate": "Actualizar sola",
+    "autoUpdate": "Actualizar desde su enlace",
     "autoUpdateHelp": "Lee su enlace todos los días. El texto nuevo entra con Deshacer. Los cambios en scripts esperan a alguien que gestione habilidades.",
     "autoChip": "Se actualiza sola",
     "waitingChip": "Actualización en espera",

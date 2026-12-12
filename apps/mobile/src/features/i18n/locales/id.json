@@ -2180,7 +2180,7 @@
       "tools": "Alat",
       "toolsAsk_other": "{{count}} perlu persetujuan",
       "toolsAskNone": "tidak ada yang perlu persetujuan",
-      "toolsLater": "setelah terhubung",
+      "toolsLater": "Tampil setelah terhubung",
       "who": "Siapa yang menghubungkan",
       "whoAdmins": "Admin {{org}}",
       "whoRuns": "Pengelola workspace",

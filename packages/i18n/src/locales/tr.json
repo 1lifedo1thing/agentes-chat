@@ -5712,9 +5712,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "1Password'de yalnızca ajanlarınız için bir kasa oluşturun ve kullanabilecekleri giriş bilgilerini oraya taşıyın",
-          "2": "Yalnızca o kasaya erişimi olan bir hizmet hesabı oluşturun (ajanlarınız oraya yeni giriş bilgileri kaydedecekse okuma ve yazma)",
-          "3": "Hizmet hesabının token'ını buraya yapıştırın"
+          "1": "1Password'de ajanlarınız için, kullanabilecekleri giriş bilgileriyle bir kasa oluşturun",
+          "2": "Yalnızca o kasa için bir hizmet hesabı oluşturun (ajanlar giriş bilgisi kaydedecekse okuma ve yazma)",
+          "3": "Token'ını buraya yapıştırın"
         },
         "field": {
           "token": "Hizmet hesabı token'ı"
@@ -11593,7 +11593,7 @@
     "refreshed": "{{name}} bağlantısından güncellendi.",
     "upToDate": "{{name}} zaten bağlantısındakiyle aynı.",
     "waitingToast": "{{name}} güncellemesi çalışan dosyaları değiştiriyor, bu yüzden inceleme bekliyor.",
-    "autoUpdate": "Kendi kendine güncelle",
+    "autoUpdate": "Bağlantısından güncelle",
     "autoUpdateHelp": "Bağlantısını her gün okur. Yeni metin Geri al ile gelir. Betik değişiklikleri becerileri yöneten birini bekler.",
     "autoChip": "Kendi kendine güncellenir",
     "waitingChip": "Güncelleme bekliyor",

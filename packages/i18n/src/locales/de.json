@@ -5741,9 +5741,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "Leg in 1Password einen Tresor nur für deine Agenten an und verschiebe die Logins hinein, die sie verwenden dürfen",
-          "2": "Leg ein Dienstkonto an, das nur auf diesen Tresor Zugriff hat (Lesen und Schreiben, wenn deine Agenten dort neue Logins speichern sollen)",
-          "3": "Füge hier das Token des Dienstkontos ein"
+          "1": "Leg in 1Password einen Tresor für deine Agenten an, mit den Logins, die sie nutzen dürfen",
+          "2": "Leg ein Dienstkonto nur für diesen Tresor an (Lesen und Schreiben, wenn Agenten Logins speichern sollen)",
+          "3": "Füge hier sein Token ein"
         },
         "field": {
           "token": "Token des Dienstkontos"
@@ -11662,7 +11662,7 @@
     "refreshed": "{{name}} über seinen Link aktualisiert.",
     "upToDate": "{{name}} hat schon, was sein Link enthält.",
     "waitingToast": "Das Update von {{name}} ändert Dateien, die ausgeführt werden, und wartet deshalb auf eine Prüfung.",
-    "autoUpdate": "Selbst aktualisieren",
+    "autoUpdate": "Über seinen Link aktualisieren",
     "autoUpdateHelp": "Liest seinen Link jeden Tag. Neuer Text kommt mit Rückgängig. Änderungen an Skripten warten auf jemanden, der Skills verwaltet.",
     "autoChip": "Aktualisiert sich selbst",
     "waitingChip": "Update wartet",

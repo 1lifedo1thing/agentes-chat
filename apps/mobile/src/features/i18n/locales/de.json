@@ -2288,7 +2288,7 @@
       "toolsAsk_one": "{{count}} braucht eine Freigabe",
       "toolsAsk_other": "{{count}} brauchen eine Freigabe",
       "toolsAskNone": "keines braucht eine Freigabe",
-      "toolsLater": "nach dem Verbinden",
+      "toolsLater": "Nach dem Verbinden sichtbar",
       "who": "Wer verbindet",
       "whoAdmins": "Admins von {{org}}",
       "whoRuns": "Wer den Workspace verwaltet",

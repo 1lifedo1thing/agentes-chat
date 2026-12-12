@@ -14120,13 +14120,13 @@
     "value": "Try Sync now, or reconnect."
   },
   "vault.source.onepassword.step.1": {
-    "value": "Create a vault in 1Password only for your agents and move into it the logins they may use"
+    "value": "Create a 1Password vault for your agents, with the logins they may use"
   },
   "vault.source.onepassword.step.2": {
-    "value": "Create a service account with access to that vault only (read and write, if your agents should save new logins there)"
+    "value": "Create a service account for that vault only (read and write if agents should save logins)"
   },
   "vault.source.onepassword.step.3": {
-    "value": "Paste the service account token here"
+    "value": "Paste its token here"
   },
   "vault.source.onepassword.field.token": {
     "value": "Service account token"
@@ -28357,7 +28357,7 @@
     "value": "The update of {{name}} changes files that run, so it waits for a review."
   },
   "skills.autoUpdate": {
-    "value": "Update by itself"
+    "value": "Update from its link"
   },
   "skills.autoUpdateHelp": {
     "value": "Reads its link every day. New text goes in with Undo. Changes to scripts wait for someone who manages skills."

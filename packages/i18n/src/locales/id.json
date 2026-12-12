@@ -5527,9 +5527,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "Buat brankas di 1Password khusus untuk agenmu dan pindahkan ke sana login yang boleh mereka gunakan",
-          "2": "Buat akun layanan yang hanya punya akses ke brankas itu (baca dan tulis, jika agenmu perlu menyimpan login baru di sana)",
-          "3": "Tempel token akun layanan di sini"
+          "1": "Buat brankas 1Password untuk agenmu, berisi login yang boleh mereka gunakan",
+          "2": "Buat akun layanan khusus untuk brankas itu (baca dan tulis jika agen perlu menyimpan login)",
+          "3": "Tempel tokennya di sini"
         },
         "field": {
           "token": "Token akun layanan"
@@ -11237,7 +11237,7 @@
     "refreshed": "{{name}} diperbarui dari tautannya.",
     "upToDate": "{{name}} sudah sama dengan isi tautannya.",
     "waitingToast": "Pembaruan {{name}} mengubah file yang dijalankan, jadi menunggu tinjauan.",
-    "autoUpdate": "Perbarui sendiri",
+    "autoUpdate": "Perbarui dari tautannya",
     "autoUpdateHelp": "Membaca tautannya setiap hari. Teks baru masuk dengan Urungkan. Perubahan skrip menunggu orang yang mengelola skill.",
     "autoChip": "Diperbarui sendiri",
     "waitingChip": "Pembaruan menunggu",

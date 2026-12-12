@@ -5920,9 +5920,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "Créez dans 1Password un coffre réservé à vos agents et déplacez-y les identifiants qu'ils peuvent utiliser",
-          "2": "Créez un compte de service avec accès à ce coffre uniquement (lecture et écriture, si vos agents doivent y enregistrer de nouveaux identifiants)",
-          "3": "Collez ici le jeton du compte de service"
+          "1": "Créez dans 1Password un coffre pour vos agents, avec les identifiants qu'ils peuvent utiliser",
+          "2": "Créez un compte de service pour ce coffre uniquement (lecture et écriture si les agents doivent enregistrer des identifiants)",
+          "3": "Collez ici son jeton"
         },
         "field": {
           "token": "Jeton du compte de service"
@@ -12088,7 +12088,7 @@
     "refreshed": "{{name}} mise à jour depuis son lien.",
     "upToDate": "{{name}} a déjà ce que contient son lien.",
     "waitingToast": "La mise à jour de {{name}} modifie des fichiers qui s'exécutent, elle attend donc un examen.",
-    "autoUpdate": "Se mettre à jour seule",
+    "autoUpdate": "Mettre à jour depuis son lien",
     "autoUpdateHelp": "Lit son lien chaque jour. Le nouveau texte arrive avec Annuler. Les changements de scripts attendent une personne qui gère les compétences.",
     "autoChip": "Se met à jour seule",
     "waitingChip": "Mise à jour en attente",

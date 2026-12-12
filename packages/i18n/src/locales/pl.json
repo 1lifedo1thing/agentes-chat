@@ -6141,9 +6141,9 @@
     "source": {
       "onepassword": {
         "step": {
-          "1": "Utwórz w 1Password sejf tylko dla swoich agentów i przenieś do niego loginy, których mogą używać",
-          "2": "Utwórz konto usługi z dostępem tylko do tego sejfu (odczyt i zapis, jeśli agenci mają zapisywać tam nowe loginy)",
-          "3": "Wklej tutaj token konta usługi"
+          "1": "Utwórz w 1Password sejf dla swoich agentów z loginami, których mogą używać",
+          "2": "Utwórz konto usługi tylko dla tego sejfu (odczyt i zapis, jeśli agenci mają zapisywać loginy)",
+          "3": "Wklej tutaj jego token"
         },
         "field": {
           "token": "Token konta usługi"
@@ -12513,7 +12513,7 @@
     "refreshed": "{{name}}: zaktualizowano z linku.",
     "upToDate": "{{name}} ma już to, co jest pod jej linkiem.",
     "waitingToast": "Aktualizacja {{name}} zmienia uruchamiane pliki, więc czeka na przegląd.",
-    "autoUpdate": "Aktualizuj sama",
+    "autoUpdate": "Aktualizuj z linku",
     "autoUpdateHelp": "Czyta swój link codziennie. Nowy tekst wchodzi z opcją Cofnij. Zmiany w skryptach czekają na osobę, która zarządza umiejętnościami.",
     "autoChip": "Aktualizuje się sama",
     "waitingChip": "Aktualizacja czeka",

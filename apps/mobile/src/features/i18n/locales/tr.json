@@ -2288,7 +2288,7 @@
       "toolsAsk_one": "{{count}} onay gerektiriyor",
       "toolsAsk_other": "{{count}} onay gerektiriyor",
       "toolsAskNone": "hiçbiri onay gerektirmiyor",
-      "toolsLater": "bağlandıktan sonra",
+      "toolsLater": "Bağlandıktan sonra görünür",
       "who": "Kim bağlar",
       "whoAdmins": "{{org}} yöneticileri",
       "whoRuns": "Workspace'i yöneten kişi",
