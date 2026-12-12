@@ -118,8 +118,7 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
     },
     {
       name: "search_wiki",
-      description:
-        "Search the organization's wiki (the team's documented knowledge: processes, decisions, guides). Returns pages with their [[link]] to cite.",
+      description: "Search the team's wiki (processes, decisions, guides). Cite pages by their [[link]].",
       scope: "wiki:read",
       inputSchema: {
         type: "object",
@@ -152,7 +151,7 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
     },
     {
       name: "read_wiki_page",
-      description: "Read a wiki page in full (by title or slug), with its version and what links to it.",
+      description: "Read a wiki page, its version and backlinks.",
       scope: "wiki:read",
       inputSchema: {
         type: "object",
@@ -162,7 +161,7 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
             type: "integer",
             minimum: 0,
             maximum: 200_000,
-            description: "Continue a long page at the returned character offset.",
+            description: "Resume at the returned character offset.",
           },
         },
         required: ["page"],
