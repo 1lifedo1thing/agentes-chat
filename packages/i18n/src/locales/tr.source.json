@@ -849,7 +849,7 @@
     "value": "Same as"
   },
   "rolesPage.deleteLeave": {
-    "value": "Leaving channels they saw only through {{name}}:"
+    "value": "Losing access to channels they had only through {{name}}:"
   },
   "rolesPage.deleteReading": {
     "value": "Checking who leaves channels…"
@@ -20856,9 +20856,6 @@
   "members.passwordLink.item": {
     "value": "Make a new-password link"
   },
-  "members.passwordLink.hint": {
-    "value": "For when they forgot their password"
-  },
   "members.passwordLink.title": {
     "value": "New-password link for {{name}}"
   },
@@ -20873,9 +20870,6 @@
   },
   "members.passwordLink.copy": {
     "value": "Copy link"
-  },
-  "members.everyoneNote": {
-    "value": "Everyone applies to every person in the workspace."
   },
   "members.everyoneNotePersonal": {
     "value": "Without a role, they use the agents. With {{role}}, they help you run it."
@@ -21276,9 +21270,6 @@
   "members.invitations.roleSaved": {
     "value": "{{email}} joins as {{roles}}."
   },
-  "members.suggest.title": {
-    "value": "Want to bring someone to {{org}}?"
-  },
   "members.suggest.lead": {
     "value": {
       "one": "{{names}} invites people here. Suggest someone: they get it and approve with one click.",
@@ -21513,9 +21504,6 @@
   },
   "members.link.renewed": {
     "value": "The link works until {{date}}. It's still the same."
-  },
-  "members.link.none": {
-    "value": "No active link."
   },
   "members.ownerLine": {
     "value": "Owner: {{name}}"
@@ -29214,9 +29202,6 @@
   "aiHub.accounts": {
     "value": "Accounts"
   },
-  "aiHub.accountsHint": {
-    "value": "Every plan and API key the agents can think with, whoever connected it."
-  },
   "aiHub.apiKey": {
     "value": "API key"
   },
@@ -30664,7 +30649,7 @@
     "value": "Nothing turns voice into text on this server yet. Choose it below."
   },
   "voiceSetup.switch.unavailableAsk": {
-    "value": "Nothing turns voice into text on this server yet. Whoever runs it chooses what does, on this same page."
+    "value": "This server can't turn voice into text yet. Whoever runs it can set that up here."
   },
   "voiceSetup.here.title": {
     "value": "Your own server"
@@ -34521,7 +34506,7 @@
     "value": "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the connector."
   },
   "access.matrixHow": {
-    "value": "Click a cell to change it:"
+    "value": "Click a cell to change its level."
   },
   "access.openConnectors": {
     "value": "Open Connectors"
@@ -35951,12 +35936,6 @@
   "storage.connect.regionOption": {
     "value": "{{name}} · {{code}}"
   },
-  "storage.connect.theirName.r2Key": {
-    "value": "In Cloudflare: Access Key ID"
-  },
-  "storage.connect.theirName.r2Secret": {
-    "value": "In Cloudflare: Secret Access Key"
-  },
   "storage.connect.theirName.r2Endpoint": {
     "value": "In Cloudflare: the endpoint, ending in r2.cloudflarestorage.com."
   },
@@ -36746,9 +36725,6 @@
       "one": "{{count}} service to connect",
       "other": "{{count}} services to connect"
     }
-  },
-  "connectors.store.bandText": {
-    "value": "{{names}} and more."
   },
   "connectors.store.appMissing": {
     "value": "Not created yet"
@@ -47946,13 +47922,13 @@
     "value": "All"
   },
   "audit.filter.problems": {
-    "value": "Refused and failed"
+    "value": "Problems"
   },
   "audit.filter.waiting": {
     "value": "Waiting"
   },
   "audit.filter.people": {
-    "value": "Changes by people"
+    "value": "By people"
   },
   "audit.agent": {
     "value": "Agent"
@@ -49587,7 +49563,7 @@
     "value": "Switch to a team workspace"
   },
   "personalMode.toTeam.lead": {
-    "value": "For working with other people. Channels and people come into sight."
+    "value": "For working with other people."
   },
   "personalMode.toTeam.channels": {
     "value": "Channels and people in the sidebar"
@@ -59192,7 +59168,7 @@
     "value": "Send a report to agentes.chat"
   },
   "problemReport.lead": {
-    "value": "The agentes.chat team gets: versions, which settings are set (never their values), what failed, and the last lines of the logs. No messages, pages, names or keys."
+    "value": "We get versions, which settings are set, what failed and the last log lines. Never messages, pages, names, keys or setting values."
   },
   "problemReport.noteLabel": {
     "value": "What happened? (optional)"
@@ -59202,9 +59178,6 @@
   },
   "problemReport.emailLabel": {
     "value": "Email for a reply (optional)"
-  },
-  "problemReport.emailHelp": {
-    "value": "Only if you want an answer."
   },
   "problemReport.showAll": {
     "value": "See everything that's sent"
