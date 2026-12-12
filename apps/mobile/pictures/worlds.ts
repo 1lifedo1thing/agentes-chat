@@ -78,6 +78,16 @@ export function timingDm(state: FakeState) {
   }
 }
 
+/** A file whose bytes are local, so holding, exporting and cancelling work with no real server or account. */
+export async function demoAttachment(api: ApiClient) {
+  const doc = await api.artifacts.create(ORG_ID, {
+    title: "Meeting notes",
+    channelId: ENG_ID,
+    content: { kind: "document", markdown: "# Meeting notes\n\nReview the weekly report and update the cover." },
+  });
+  await api.chat.post(ORG_ID, ENG_ID, { body: "Notes from our last meeting.", attachments: [doc.id] });
+}
+
 function team(state: FakeState) {
   state.channels.push({
     id: DESIGN_ID,

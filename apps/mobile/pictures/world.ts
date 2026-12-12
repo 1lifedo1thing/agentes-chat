@@ -4,7 +4,7 @@ import { Platform, Settings } from "react-native";
 import { englishAnswers, inEnglish } from "../../web/stories/english";
 import { createFakeApi, fakeLiveOf, seedState } from "../../web/test/fake-api";
 import { FakeSocket, fakeSockets } from "../../web/test/fake-socket";
-import { DM_ADA_ID, pageCards, timingDm, WORLDS, type World } from "./worlds";
+import { DM_ADA_ID, demoAttachment, pageCards, timingDm, WORLDS, type World } from "./worlds";
 
 /** A shot's link carries `pictures=<world>/<shot id>`. */
 export function shotOf(url: string | null) {
@@ -32,23 +32,24 @@ let built: Built | null = null;
 /** The world the app was started in (its launch link), built once: one world per process. */
 export function current(): Built {
   if (built) return built;
-  const name = shotOf(Linking.getLinkingURL())?.world ?? "team";
+  const shot = shotOf(Linking.getLinkingURL());
+  const name = shot?.world ?? "team";
   const world = WORLDS[name] ?? (WORLDS.team as World);
   const seeded = inEnglish(seedState());
   const state = inEnglish(world.state?.(seeded) ?? seeded);
-  if (
-    name === "team" &&
-    process.env.EXPO_PUBLIC_PERF_LOG === "1" &&
-    Platform.OS === "ios" &&
-    Settings.get("perfTour") === DM_ADA_ID
-  )
-    timingDm(state);
+  const measuring = !shot && process.env.EXPO_PUBLIC_PERF_LOG === "1" && Platform.OS === "ios";
+  const tour = measuring ? Settings.get("perfTour") : null;
+  // A manual launch of the Simulator copy can exercise both the long DM and an attachment. Keep
+  // gestures, scripted walks and the catalog's screenshots independent.
+  const interactive = measuring && !tour;
+  if (interactive || tour === DM_ADA_ID) timingDm(state);
   if (state.me) state.me.user = { ...state.me.user, locale: "en", localeAuto: false };
   if (!world.signedIn) state.me = null;
   const api = createFakeApi(state, { seed: world.samples ?? true });
   englishAnswers(api);
   pageCards(api);
   world.prepare?.(api);
+  if (interactive) void demoAttachment(api);
   const sockets = fakeSockets({ live: fakeLiveOf.get(api)?.server });
   built = { name, world, user: state.me?.user ?? null, api, sockets };
   return built;
