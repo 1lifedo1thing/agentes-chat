@@ -1266,7 +1266,9 @@
       "plugins.agentLabel",
       "plugins.settings.versionLabel",
       "codeSessions.tabs.conversationN",
-      "codeSessions.tabs.newConversation"
+      "codeSessions.tabs.newConversation",
+      "usageOverview.chart.budget",
+      "usageOverview.chart.budgetMoney"
     ],
     "de": [
       "artifacts.versionShort",
@@ -2265,7 +2267,9 @@
       "plugins.kind.plugin",
       "plugins.settings.computerLabel",
       "codeSessions.summary.offline",
-      "codeSessions.tabs.screenshot"
+      "codeSessions.tabs.screenshot",
+      "usageOverview.chart.budget",
+      "usageOverview.chart.budgetMoney"
     ],
     "nl": [
       "aiHub.detail.agents",
@@ -2993,7 +2997,11 @@
       "plugins.settings.computerLabel",
       "codeSessions.summary.offline",
       "codeSessions.tabs.screenshot",
-      "live.conversation.what.element"
+      "live.conversation.what.element",
+      "usageOverview.chart.budget",
+      "usageOverview.chart.budgetMoney",
+      "usageOverview.total.month",
+      "usageOverview.total.lastMonth"
     ],
     "ja": [
       "artifacts.versionShort",
@@ -3194,7 +3202,8 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "format.tokensBillions"
     ],
     "ko": [
       "artifacts.versionShort",
@@ -3389,7 +3398,8 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "format.tokensBillions"
     ],
     "zh-Hans": [
       "artifacts.versionShort",
@@ -3573,7 +3583,8 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "format.tokensBillions"
     ],
     "id": [
       "artifacts.versionShort",
@@ -4552,7 +4563,8 @@
       "plugins.googlePlay.name",
       "plugins.agentLabel",
       "codeSessions.summary.offline",
-      "live.conversation.what.element"
+      "live.conversation.what.element",
+      "usageOverview.chart.limit"
     ],
     "ru": [
       "artifacts.versionShort",
