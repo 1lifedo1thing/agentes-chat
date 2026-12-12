@@ -3,20 +3,38 @@ import { type ReactNode, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useScreenReaderOn } from "@/lib/screen-reader";
 import type { IconName } from "@/ui";
-import { HAS_SYSTEM_MENU, type MenuItem, SystemMenu, SystemMenuActions } from "@/ui/SystemMenu";
+import { HAS_SYSTEM_MENU, type MenuItem, SystemMenu, SystemMenuActions, useMenuClose } from "@/ui/SystemMenu";
 import { chooseAction } from "../settings/parts";
 import { useFileActions } from "./actions";
-import { type FileHoldKey, fileHoldKeys, fileInfo } from "./logic";
+import { type FileHoldKey, type FileRef, fileHoldKeys, fileInfo } from "./logic";
+import { openFile } from "./open";
 
-/** One thing holding a file offers: the system menu's symbol (iOS) and the app's icon (the list elsewhere). */
+interface HeldFile {
+  file: FileRef & { title: string };
+  detail: ArtifactDetail | undefined;
+  /** A photo or video can open in place, among its siblings. */
+  onOpen?: () => void;
+}
+
+type HoldProps = HeldFile & { children: (onHold: (() => void) | undefined) => ReactNode };
 type FileChoice = MenuItem & { glyph: IconName };
 
-/** `fileHoldKeys` under their words, symbols and actions. */
-function useFileChoices(detail: ArtifactDetail | undefined, onOpen: () => void): FileChoice[] {
+function useFileChoices({ file, detail, onOpen }: HeldFile): FileChoice[] {
   const { t } = useTranslation();
   const actions = useFileActions(detail);
   const choice: Record<FileHoldKey, Omit<FileChoice, "key">> = {
-    open: { label: t("contextMenu.open"), icon: "eye", glyph: "eye", onPress: onOpen },
+    open: {
+      label: t("contextMenu.open"),
+      icon: "eye",
+      glyph: "eye",
+      onPress: onOpen ?? (() => openFile({ ...file, detail })),
+    },
+    download: {
+      label: t("artifacts.download"),
+      icon: "arrow.down.to.line",
+      glyph: "down",
+      onPress: () => void actions.download(file),
+    },
     copy: {
       label: t("mobile.files.sendCopy"),
       icon: "square.and.arrow.up",
@@ -36,83 +54,43 @@ function useFileChoices(detail: ArtifactDetail | undefined, onOpen: () => void):
   return keys.map((key) => ({ key, ...choice[key] }));
 }
 
-/**
- * A file in a message under a hold of its own, so holding it offers the file's actions instead of the message's
- * (`useFileChoices`). On iOS the system's menu on the file (the innermost menu under the finger is the one that opens),
- * built once a finger lands on it, as a message's is (`MessageMenuFor`); elsewhere `children` gets the hold to put on
- * the file's own press, which opens the app's list of the same actions.
- */
-export function FileHold({
-  detail,
-  title,
-  onOpen,
-  children,
-}: {
-  detail: ArtifactDetail | undefined;
-  /** The file's name, over the list (Android). */
-  title: string;
-  onOpen: () => void;
-  children: (onHold: (() => void) | undefined) => ReactNode;
-}) {
-  return HAS_SYSTEM_MENU ? (
-    <FileMenu detail={detail} onOpen={onOpen}>
-      {children(undefined)}
-    </FileMenu>
-  ) : (
-    <FileList detail={detail} title={title} onOpen={onOpen}>
-      {children}
-    </FileList>
-  );
+/** The system lifts just the held attachment on iOS. Elsewhere the file's own press opens the same actions. */
+export function FileHold(props: HoldProps) {
+  return HAS_SYSTEM_MENU ? <FileMenu {...props} /> : <FileList {...props} />;
 }
 
-function FileMenu({
-  detail,
-  onOpen,
-  children,
-}: {
-  detail: ArtifactDetail | undefined;
-  onOpen: () => void;
-  children: ReactNode;
-}) {
+function FileMenu({ children, ...held }: HoldProps) {
   const reader = useScreenReaderOn();
   const [touched, setTouched] = useState(false);
   const arm = useCallback(() => setTouched(true), []);
   const armed = reader || touched;
+  const { after, closed } = useMenuClose();
   return (
     <SystemMenu
-      actions={armed ? <FileMenuActions detail={detail} onOpen={onOpen} /> : null}
+      nested
+      actions={armed ? <FileMenuActions held={held} after={after} /> : null}
       onArm={armed ? undefined : arm}
+      onClosed={closed}
     >
-      {children}
+      {children(undefined)}
     </SystemMenu>
   );
 }
 
-function FileMenuActions({ detail, onOpen }: { detail: ArtifactDetail | undefined; onOpen: () => void }) {
-  const choices = useFileChoices(detail, onOpen);
+function FileMenuActions({ held, after }: { held: HeldFile; after: (action: () => void) => void }) {
+  const choices = useFileChoices(held).map((choice) => ({ ...choice, onPress: () => after(choice.onPress) }));
   return <SystemMenuActions groups={[choices.slice(0, 1), choices.slice(1)]} />;
 }
 
-function FileList({
-  detail,
-  title,
-  onOpen,
-  children,
-}: {
-  detail: ArtifactDetail | undefined;
-  title: string;
-  onOpen: () => void;
-  children: (onHold: (() => void) | undefined) => ReactNode;
-}) {
+function FileList({ children, ...held }: HoldProps) {
   const { t } = useTranslation();
-  const choices = useFileChoices(detail, onOpen);
-  // The press it is put on gives the hold's tick (`PressScale`).
+  const choices = useFileChoices(held);
   const hold = () => {
     chooseAction(
-      title,
+      held.detail?.title || held.file.title,
       choices.map((c) => ({ label: c.label, icon: c.glyph, onPress: c.onPress })),
       t("mobile.common.cancel"),
     );
   };
-  return <>{children(detail ? hold : undefined)}</>;
+  return <>{children(hold)}</>;
 }

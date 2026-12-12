@@ -6,7 +6,14 @@ import {
 } from "expo-router/build/link/preview/native";
 import { type ComponentProps, type ComponentRef, type ReactNode, useEffect, useMemo, useRef } from "react";
 import { Platform, View } from "react-native";
-import { menuHold } from "./menu-hold";
+import { OWN_HOLD } from "./HoldButton";
+import { menuClose, menuHold } from "./menu-hold";
+
+export function useMenuClose() {
+  const menu = useMemo(menuClose, []);
+  useEffect(() => menu.cancel, [menu]);
+  return menu;
+}
 
 /** The system's symbol beside a menu action. */
 export type MenuSymbol = NonNullable<ComponentProps<typeof Link.MenuAction>["icon"]>;
@@ -51,6 +58,7 @@ export function SystemMenu({
   onArm,
   onSize,
   onClosed,
+  nested,
   children,
 }: {
   /** The menu's views (`SystemMenuActions`), or null while none are built. */
@@ -63,6 +71,8 @@ export function SystemMenu({
   onSize?: ((size: { width: number; height: number }) => void) | undefined;
   /** The menu is gone from the screen (its closing animation over). */
   onClosed?: (() => void) | undefined;
+  /** A file inside a message. Only the inner menu should prepare and lift its content. */
+  nested?: boolean;
   children: ReactNode;
 }) {
   const box = useRef<ComponentRef<typeof View>>(null);
@@ -78,7 +88,21 @@ export function SystemMenu({
   return (
     <NativeLinkPreview previewActivationPath={undefined} onPreviewDidClose={onClosed}>
       {/* One plain view for the menu to lift (the content can be a fragment: a pair row, a quote). */}
-      <View ref={box} collapsable={false} {...touch}>
+      {/* The native menu ignores a hold on a marked descendant, stopping its search at its own host. */}
+      <View
+        ref={box}
+        collapsable={false}
+        testID={nested ? OWN_HOLD : undefined}
+        {...touch}
+        onTouchStart={
+          nested
+            ? (event) => {
+                event.stopPropagation();
+                touch?.onTouchStart(event);
+              }
+            : touch?.onTouchStart
+        }
+      >
         {children}
       </View>
       {preview}

@@ -1,18 +1,21 @@
 import { expect, test } from "bun:test";
 import { fileHoldKeys } from "../../src/features/files/logic";
 
-/*
- * Holding a file in a message offers the file's actions, not the message's: open it first, send a copy, Photos only for
- * a picture or a video, sharing and the Drive only for what lives in the Drive.
- */
-test("holding a file offers open, a copy, Photos for a picture or a video, and sharing and the Drive", () => {
-  expect(fileHoldKeys("pdf", true)).toEqual(["open", "copy", "share", "drive"]);
-  expect(fileHoldKeys("image", true)).toEqual(["open", "copy", "photos", "share", "drive"]);
-  expect(fileHoldKeys("video", true)).toEqual(["open", "copy", "photos", "share", "drive"]);
-  // What lives in its conversation, not in the Drive (ADR 0113): nothing to share or find there.
-  expect(fileHoldKeys("other", false)).toEqual(["open", "copy"]);
+test("a file can be downloaded directly, independently of sending a copy or sharing access", () => {
+  for (const kind of ["pdf", "audio", "live", "text", "other"]) {
+    expect(fileHoldKeys(kind, true)).toEqual(["open", "download", "copy", "share", "drive"]);
+    expect(fileHoldKeys(kind, false)).toEqual(["open", "download", "copy"]);
+  }
 });
 
-test("before its details come, holding a file offers only to open it", () => {
-  expect(fileHoldKeys(null, true)).toEqual(["open"]);
+test("pictures and videos can be saved separately to Files and Photos", () => {
+  for (const kind of ["image", "video"]) {
+    expect(fileHoldKeys(kind, true)).toEqual(["open", "download", "photos", "copy", "share", "drive"]);
+    expect(fileHoldKeys(kind, false)).toEqual(["open", "download", "photos", "copy"]);
+  }
+});
+
+test("a hold before details load still offers Download without assuming a Drive entry", () => {
+  expect(fileHoldKeys(null, true)).toEqual(["open", "download"]);
+  expect(fileHoldKeys(null, false)).toEqual(["open", "download"]);
 });

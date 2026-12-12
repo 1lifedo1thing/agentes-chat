@@ -95,9 +95,7 @@ export function AttachmentTile({
     : metaOf(t, detail, i18n.language || "en");
   const icon: IconName =
     !content || content.kind === "file" ? (picture ? "image" : fileIconOf(info?.type)) : KIND_ICON[content.kind];
-  const open = () => {
-    if (detail) openFile({ id: file.id, version: file.version, title: file.title, detail }, siblings);
-  };
+  const open = () => openFile({ ...file, detail }, siblings);
   const coverHeight = single ? 150 : 104;
   // A picture draws its small copy from the first frame, at the message's version, never waiting for its details (the
   // same version they load at, so nothing draws again when they come); by its details once they're here.
@@ -109,7 +107,6 @@ export function AttachmentTile({
       haptic={false}
       onPress={open}
       onLongPress={onHold}
-      disabled={!detail}
       accessibilityRole={picture ? "imagebutton" : "button"}
       accessibilityLabel={`${name}, ${meta}`}
       style={[styles.tile, { width, backgroundColor: c.raised, borderColor: picture ? c.line : c.line2 }, cardCorners]}

@@ -9,19 +9,27 @@ import type { Expression } from "@agenteschat/ui/agent/engine";
 export const MEMBERS_SHOWN = 3;
 
 /** A member's tile in a channel's header: on iOS's bar over the name, on Android's before "⋮" (its 48 row). */
-export const MEMBER_TILE = { ios: 34, android: 28 } as const;
+export const MEMBER_TILE = { ios: 36, android: 30 } as const;
 
-/** Between two members' tiles: apart, never one over another, so every face and letter reads whole. */
-export const MEMBER_GAP = 4;
+/** A narrow outline in the page color separates the portraits, including over a wallpaper. */
+export const MEMBER_RIM = 2;
+/** Leave the middle of each face and its initials visible, including the two behind the centre portrait. */
+const memberStep = (tile: number) => tile - 1;
 
 /** Who a channel's header shows: the first `shown`, in the roster's order. */
 export function membersRow<T>(roster: readonly T[], shown = MEMBERS_SHOWN): T[] {
   return roster.slice(0, Math.max(0, shown));
 }
 
-/** How wide the members' row is: its faces, `gap` apart. */
-export function membersWidth(faces: number, tile: number, gap = MEMBER_GAP): number {
-  return faces > 0 ? faces * tile + (faces - 1) * gap : 0;
+/** The same footprint is reserved by the toolbar and used by the press target. */
+export function membersWidth(faces: number, tile: number): number {
+  return faces > 0 ? tile + 2 * MEMBER_RIM + (faces - 1) * memberStep(tile) : 0;
+}
+
+/** A shallow arc of portraits. Keep the pixels upright and move the middle portrait a little higher and forward. */
+export function memberPosition(index: number, count: number, tile: number) {
+  const center = count === 3 && index === 1;
+  return { left: index * memberStep(tile), bottom: center ? 4 : 0, zIndex: center ? 1 : 0 };
 }
 
 /** The faces an agent makes, one per tap, when its body in its DM's header is tapped. */
@@ -54,8 +62,8 @@ export const NAME_PILL = { height: 32, below: 8 } as const;
 export const TOP_EDGE_REACH = 44;
 
 /**
- * Where the name's pill stands, from the screen's top: under the bar's row, at the body's feet (a channel's members,
- * shorter, stand 8 or so above it). Measured from the status bar, not from the bar's height: iOS's bar is taller than
+ * Where the name's pill stands, from the screen's top: under the bar's row, at the body's feet (a channel's members
+ * end at the row's foot). Measured from the status bar, not from the bar's height: iOS's bar is taller than
  * its row, and a pill under all of it stood apart from the body.
  */
 export const nameTopOf = (statusBar: number) => statusBar + BAR_ROW + BODY_BELOW_ROW;

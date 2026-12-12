@@ -174,8 +174,8 @@ export function MessageFiles({ files: all, align = "start" }: { files: MessageFi
       {only && onlyBox && pictures.length === 1 ? (
         <View style={{ width: onlyBox.width }}>
           <FileHold
+            file={only.file}
             detail={only.detail}
-            title={only.detail?.title || only.file.title}
             onOpen={() =>
               openMedia(
                 { id: only.file.id, version: only.file.version, title: only.file.title, detail: only.detail },
@@ -197,10 +197,14 @@ export function MessageFiles({ files: all, align = "start" }: { files: MessageFi
         </View>
       ) : null}
       {videos.map(({ file, detail }) => (
-        <InlineVideo key={file.id} file={file} detail={detail} width={blockWidth} siblings={media} />
+        <FileHold key={file.id} file={file} detail={detail} onOpen={() => openMedia({ ...file, detail }, media)}>
+          {(onHold) => <InlineVideo file={file} detail={detail} width={blockWidth} siblings={media} onHold={onHold} />}
+        </FileHold>
       ))}
       {sounds.map(({ file, detail }) => (
-        <InlineAudio key={file.id} file={file} detail={detail} width={blockWidth} />
+        <FileHold key={file.id} file={file} detail={detail}>
+          {(onHold) => <InlineAudio file={file} detail={detail} width={blockWidth} onHold={onHold} />}
+        </FileHold>
       ))}
       {blocks.map((b) =>
         b.kind === "poll" ? (
@@ -212,20 +216,14 @@ export function MessageFiles({ files: all, align = "start" }: { files: MessageFi
         ),
       )}
       {liveFiles.map((d) => (
-        <LiveFileCard key={d.id} detail={d} width={blockWidth} />
+        <FileHold key={d.id} file={d} detail={d}>
+          {(onHold) => <LiveFileCard detail={d} width={blockWidth} onHold={onHold} />}
+        </FileHold>
       ))}
       {tiles.length > 0 ? (
         <View style={[styles.grid, { width: blockWidth }, align === "end" && styles.gridEnd]}>
-          {/* Holding a file offers the file's actions (open, send a copy, Photos, share, Drive), not the message's. */}
           {tiles.map(({ file, detail, failed, picture }) => (
-            <FileHold
-              key={file.id}
-              detail={detail}
-              title={detail?.title || file.title}
-              onOpen={() => {
-                if (detail) openFile({ id: file.id, version: file.version, title: file.title, detail }, media);
-              }}
-            >
+            <FileHold key={file.id} file={file} detail={detail} onOpen={() => openFile({ ...file, detail }, media)}>
               {(onHold) => (
                 <AttachmentTile
                   file={file}
@@ -276,10 +274,12 @@ function InlineAudio({
   file,
   detail,
   width,
+  onHold,
 }: {
   file: MessageFile;
   detail: ArtifactDetail | undefined;
   width: number;
+  onHold: (() => void) | undefined;
 }) {
   const { t } = useTranslation();
   const title = detail?.title || file.title;
@@ -301,12 +301,14 @@ function InlineAudio({
             width={width}
             single
             siblings={[]}
+            onHold={onHold}
           />
         }
       />
       <PressScale
         haptic={false}
         onPress={() => openFile({ id: file.id, version: file.version, title: file.title, detail })}
+        onLongPress={onHold}
         accessibilityRole="button"
         accessibilityLabel={t("artifacts.open", { title })}
         style={styles.audioName}
@@ -405,11 +407,13 @@ function InlineVideo({
   detail,
   width,
   siblings,
+  onHold,
 }: {
   file: MessageFile;
   detail: ArtifactDetail | undefined;
   width: number;
   siblings: readonly FileRef[];
+  onHold: (() => void) | undefined;
 }) {
   const cardCorners = useMessageCardCorners();
   const orgId = useOrgId();
@@ -429,7 +433,7 @@ function InlineVideo({
   }, [refetch]);
   // A link that couldn't be read at all; a new one that failed keeps the one it has (a tap tries again).
   if (failed || (link.isError && !link.data))
-    return <AttachmentTile file={file} detail={detail} width={width} single siblings={siblings} />;
+    return <AttachmentTile file={file} detail={detail} width={width} single siblings={siblings} onHold={onHold} />;
   const info = detail ? fileInfo(detail) : null;
   return (
     <View>
@@ -440,6 +444,7 @@ function InlineVideo({
           linkReadAt={link.dataUpdatedAt}
           renewLink={renewLink}
           stillKey={pictureKey(file.id, file.version)}
+          onLongPress={onHold}
           name={info?.name || file.title}
           width={box.width}
           height={box.height}

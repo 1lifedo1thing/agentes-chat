@@ -258,6 +258,7 @@ export interface VideoPlayerProps {
   height?: number;
   /** What its corner opens in the lightbox, among the message's pictures and videos. */
   opens?: { file: FileRef; siblings: readonly FileRef[] } | undefined;
+  onLongPress?: (() => void) | undefined;
   /** It can't play on this device (a format it lacks): the caller shows the file's card instead. */
   onFailed?: () => void;
 }
@@ -284,6 +285,7 @@ export function VideoPlayer({
   width = 300,
   height,
   opens,
+  onLongPress,
   onFailed,
 }: VideoPlayerProps) {
   const { t } = useTranslation();
@@ -390,6 +392,7 @@ export function VideoPlayer({
       to={0.9}
       haptic={false}
       onPress={open}
+      onLongPress={onLongPress}
       accessibilityRole="button"
       accessibilityLabel={`${openWord}: ${name}`}
       hitSlop={(TOUCH - CORNER) / 2}
@@ -404,6 +407,7 @@ export function VideoPlayer({
     // At rest the whole tile plays it (its corner, inside, opens it); playing, its own controls take the touches.
     <PressScale
       onPress={live ? undefined : start}
+      onLongPress={onLongPress}
       disabled={live}
       accessible={!live}
       accessibilityRole="button"
@@ -424,6 +428,7 @@ export function VideoPlayer({
             source={link}
             name={name}
             variant="tile"
+            onLongPress={onLongPress}
             startAt={resumeAt(moments.get(stillKey)?.time ?? 0, duration, false)}
             autoPlay
             poster={frame}
@@ -514,6 +519,7 @@ interface LiveVideoProps {
   restTick?: number | undefined;
   /** A finger holds the timeline (the viewer's pages hold still meanwhile), or let it go. */
   onHold?: ((holding: boolean) => void) | undefined;
+  onLongPress?: (() => void) | undefined;
   /** The viewer's: where its page's tap on the picture lands. */
   tapRef?: MutableRefObject<(() => void) | null> | undefined;
   /** A tile's: its player goes (another video or a voice message started, its end was left, its screen or the app). */
@@ -549,6 +555,7 @@ function LiveVideo({
   onShown,
   restTick = 0,
   onHold,
+  onLongPress,
   tapRef,
   onRelease,
   barWidth,
@@ -879,7 +886,9 @@ function LiveVideo({
         onFirstFrameRender={() => setDrawn(true)}
       />
       {/* A tile's picture takes its own taps; the viewer's page takes them for it (`tapRef`), with its pull. */}
-      {tile ? <Pressable accessible={false} onPress={onPicture} style={StyleSheet.absoluteFill} /> : null}
+      {tile ? (
+        <Pressable accessible={false} onPress={onPicture} onLongPress={onLongPress} style={StyleSheet.absoluteFill} />
+      ) : null}
       {drawn ? (
         buffering && phase === "playing" ? (
           <View style={styles.center} pointerEvents="none">

@@ -2,9 +2,10 @@ import { describe, expect, test } from "bun:test";
 import {
   BAR_ROW,
   BODY_BELOW_ROW,
-  MEMBER_GAP,
+  MEMBER_RIM,
   MEMBER_TILE,
   MEMBERS_SHOWN,
+  memberPosition,
   membersRow,
   membersWidth,
   NAME_PILL,
@@ -30,13 +31,33 @@ describe("a channel's members in its header", () => {
     expect(membersRow([])).toEqual([]);
   });
 
-  test("the tiles stand apart, never over each other: the row is its tiles and the gaps between them", () => {
-    expect(MEMBER_GAP).toBeGreaterThan(0);
-    // iOS: three faces, 34 each, 4 apart.
-    expect(membersWidth(3, MEMBER_TILE.ios)).toBe(3 * 34 + 2 * 4);
-    // Android's smaller tiles before "⋮".
-    expect(membersWidth(2, MEMBER_TILE.android)).toBe(2 * 28 + 4);
-    expect(membersWidth(0, MEMBER_TILE.ios)).toBe(0);
+  test("the group fits the reserved width and one tap target, on whole points, with every face readable", () => {
+    for (const [tile, height, oldWidth] of [
+      [MEMBER_TILE.ios, 44, 110],
+      [MEMBER_TILE.android, 48, 92],
+    ] as const) {
+      const diameter = tile + 2 * MEMBER_RIM;
+      expect(membersWidth(0, tile)).toBe(0);
+      expect(membersWidth(3, tile)).toBeLessThanOrEqual(oldWidth);
+      for (const count of [1, 2, 3]) {
+        const positions = Array.from({ length: count }, (_, i) => memberPosition(i, count, tile));
+        expect(positions[0]?.left).toBe(0);
+        expect((positions.at(-1)?.left ?? 0) + diameter).toBe(membersWidth(count, tile));
+        for (const [i, pos] of positions.entries()) {
+          expect(Number.isInteger(pos.left)).toBe(true);
+          expect(pos.bottom + diameter).toBeLessThanOrEqual(height);
+          const prev = positions[i - 1];
+          if (!prev) continue;
+          expect(pos.left - prev.left).toBeLessThan(tile);
+          expect(pos.left - prev.left - MEMBER_RIM).toBeGreaterThanOrEqual(tile * 0.9);
+        }
+      }
+      const center = memberPosition(1, 3, tile);
+      for (const i of [0, 2]) {
+        expect(center.zIndex).toBeGreaterThan(memberPosition(i, 3, tile).zIndex);
+        expect(center.bottom).toBeGreaterThan(memberPosition(i, 3, tile).bottom);
+      }
+    }
   });
 });
 

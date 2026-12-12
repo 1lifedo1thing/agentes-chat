@@ -31,3 +31,28 @@ export function menuHold(prepare: () => void) {
     onTouchCancel: cancel,
   };
 }
+
+/** Wait for the native menu to relinquish presentation before pushing a screen or opening a picker. */
+export function menuClose() {
+  let pending: (() => void) | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const cancel = () => {
+    clearTimeout(timer);
+    pending = undefined;
+  };
+  const closed = () => {
+    const run = pending;
+    cancel();
+    run?.();
+  };
+  return {
+    after(action: () => void) {
+      cancel();
+      pending = action;
+      // UIKit can close without an animator, in which case there is no completion event.
+      timer = setTimeout(closed, 700);
+    },
+    closed,
+    cancel,
+  };
+}

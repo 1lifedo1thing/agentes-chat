@@ -227,9 +227,6 @@ export function ChatDock({
   const lineAtEnd = Boolean(member && showList && atEnd && (runs.length > 0 || lineBase.length > 0));
   return (
     <KeyboardStickyView offset={{ opened: lift }} style={styles.composerDock} pointerEvents="box-none">
-      {/* First in the dock, so everything in it draws over the face. Unseen until a pull past the end: it
-          mounts after the push. */}
-      {peekAgentId && showList && settled ? <ChatPeek agentId={peekAgentId} pull={pull} dock={boxHeight} /> : null}
       {/* Right above the composer and its working line, in the same dock: it rides the keyboard with them and
           moves with the box in the same frame when the field grows a line (placed from the box's measured
           height it came a render later). */}
@@ -248,7 +245,7 @@ export function ChatDock({
       {/* The "@" picker, right above the box and outside it: the box's height insets the list, and the picker
           comes and goes with each key typed. */}
       {/* Its rest padding moves on the UI thread with the keyboard; the fold's room is added around it. */}
-      <View pointerEvents="box-none" style={room && padPastFold(room, 0)}>
+      <View pointerEvents="box-none" style={[styles.overDock, room && padPastFold(room, 0)]}>
         <Animated.View style={[styles.float, floatRest]} pointerEvents="box-none">
           <SelectingBar store={selecting} onQuote={onQuoteText} />
           <ComposerFloat slot={composerFloat} />
@@ -265,6 +262,8 @@ export function ChatDock({
         keyboardAt={keyboardAt}
         lift={lift}
       >
+        {/* In front of the dock's fade and wallpaper blur, behind the field and its controls. */}
+        {peekAgentId && showList && settled ? <ChatPeek agentId={peekAgentId} pull={pull} /> : null}
         {banner && !org?.deletion ? <NoAiBanner banner={banner} /> : null}
         {channel?.name === "general" && !threadId && !dmAgentId && !org?.deletion ? <TeamStalledLine /> : null}
         <UnavailableLines notices={notices} />
@@ -472,5 +471,6 @@ const styles = StyleSheet.create({
   // under the rest of its row still takes the touches.
   jumpAt: { alignSelf: "flex-end", marginRight: DOCK_SIDE + JUMP_END, marginBottom: 10 },
   // The composer's side inset, so the picker and the pills line up with the field under them.
+  overDock: { zIndex: 1 },
   float: { paddingHorizontal: DOCK_SIDE },
 });

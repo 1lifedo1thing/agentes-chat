@@ -3,18 +3,17 @@ import { useHeaderHeight } from "expo-router/react-navigation";
 import { type ComponentRef, useRef, useState } from "react";
 import { Platform, Text as RNText, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
+import { useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ChatPeek } from "@/features/chat/ChatPeek";
+import { ChatWallpaper } from "@/features/chat/ChatWallpaper";
+import { PEEK_AT } from "@/features/chat/peek";
+import { DockBox } from "@/features/chat/screen/ChatDock";
 import { MenuBar } from "@/features/chat/screen/ChatHeader";
 import { DOCK_SIDE } from "@/features/chat/screen/constants";
+import { MemberPortraits } from "@/features/chat/screen/HeaderWho";
 import { ChannelName } from "@/features/chat/screen/pills";
-import {
-  BAR_ROW,
-  MEMBER_GAP,
-  MEMBER_TILE,
-  nameDropOf,
-  nameTopOf,
-  TOP_EDGE_REACH,
-} from "@/features/chat/screen/who-logic";
+import { MEMBER_TILE, nameDropOf, nameTopOf, TOP_EDGE_REACH } from "@/features/chat/screen/who-logic";
 import { useTour } from "@/features/preview/tour";
 import { AgentTile } from "@/features/shared/Face";
 import { PushedHeader } from "@/features/shared/parts";
@@ -46,27 +45,43 @@ function HeaderPreview() {
   const { colors } = useTheme();
   const safe = useSafeAreaInsets();
   const bar = useHeaderHeight();
-  const { height: screen } = useWindowDimensions();
+  const { width, height: screen } = useWindowDimensions();
+  const pull = useSharedValue(0);
+  const boxHeight = useSharedValue(0);
+  const keyboardAt = { height: useSharedValue(0), progress: useSharedValue(0) };
+  const [paper, setPaper] = useState(false);
+  const wallpaper = { kind: "drawings", color: "mist" } as const;
   const height = bar + nameDropOf(safe.top, bar);
   const band = height + TOP_EDGE_REACH;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useTour([
     { name: "header-rest", ms: 500 },
     { name: "header-text", ms: 500, run: () => scroll.current?.scrollTo({ y: band, animated: false }) },
+    {
+      name: "peek-on-paper",
+      ms: 700,
+      run: () => {
+        setPaper(true);
+        pull.set(PEEK_AT);
+      },
+    },
     { name: "done", ms: 0 },
   ]);
   const size = MEMBER_TILE.ios;
   const radius = Math.round(size * 0.3);
   const members = (
-    <View style={styles.members}>
-      <PersonAvatar size={size} radius={radius} name="João" />
-      <PersonAvatar size={size} radius={radius} name="Maria" />
-      <AgentTile size={size} radius={radius} agentId="preview-agent" />
-    </View>
+    <MemberPortraits tile={size}>
+      <PersonAvatar key="one" size={size} radius={radius} name="João" />
+      <PersonAvatar key="two" size={size} radius={radius} name="Maria" />
+      <AgentTile key="three" size={size} radius={radius} agentId="preview-agent" />
+    </MemberPortraits>
   );
   return (
     <SheetHostProvider>
       <View style={[styles.fill, { backgroundColor: colors.bg }]}>
+        {paper ? (
+          <ChatWallpaper wallpaper={wallpaper} width={width} height={screen} style={StyleSheet.absoluteFill} />
+        ) : null}
         <MenuBar
           title="Equipe"
           pill={members}
@@ -88,6 +103,17 @@ function HeaderPreview() {
             ))}
           </View>
         </ScrollView>
+        <DockBox
+          bottomPad={Math.max(safe.bottom, 10)}
+          wall={paper ? { wallpaper, strength: 1, size: { width, height: screen } } : null}
+          boxHeight={boxHeight}
+          onLayout={(event) => boxHeight.set(event.nativeEvent.layout.height)}
+          keyboardAt={keyboardAt}
+          lift={0}
+        >
+          <ChatPeek agentId="preview-agent" pull={pull} />
+          <Composer placeholder="Mensagem em #Equipe" onSend={noop} onPlus={noop} />
+        </DockBox>
         <EdgeBlur edge="top" color={colors.bg} hold={safe.top / band} style={{ top: 0, height: band }} />
         <ChannelName
           title="Equipe"
@@ -137,7 +163,6 @@ function DockPreview() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  members: { flexDirection: "row", alignItems: "flex-end", height: BAR_ROW, gap: MEMBER_GAP },
   history: { paddingHorizontal: SCREEN_X },
   message: { padding: 16, gap: 12, borderRadius: 16 },
   messages: { flex: 1, justifyContent: "flex-end", gap: 8, paddingHorizontal: SCREEN_X, paddingBottom: 12 },
