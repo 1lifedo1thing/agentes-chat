@@ -229,6 +229,8 @@ describe("the agents' pages on the phone's standards", () => {
     const brakes = src("agents/BrakesSection.tsx");
     expect(brakes).toContain("multi: true,");
     expect(brakes).not.toContain("toggle={b.callAgentIds.includes(a.id)}");
+    // Several to choose: a checkbox per agent on Android, never a radio that says only one is taken.
+    expect(src("agents/AgentChooseScreen.tsx")).toMatch(/checked=\{picked\.has\(a\.id\)\}\s*many=\{pick\.multi\}/);
     // Each opener closes its choice when it goes away, so a stale form never hears a pick.
     for (const file of ["agents/ReportsToSection.tsx", "agents/BrakesSection.tsx", "agents/LookPicker.tsx"])
       expect(src(file)).toMatch(/useEffect\(\(\) => \(\) => close\w+\(\), \[\]\);/);

@@ -80,6 +80,7 @@ export function AgentChooseScreen() {
                 label={a.name}
                 {...(a.role.trim() ? { sub: a.role.trim() } : {})}
                 checked={picked.has(a.id)}
+                many={pick.multi}
                 onPress={() => choose(a)}
               />
             ))}
