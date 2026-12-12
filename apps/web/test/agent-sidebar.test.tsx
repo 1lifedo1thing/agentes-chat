@@ -392,12 +392,14 @@ describe("what the viewer sees", () => {
     const computer = section("Computador") as HTMLElement;
     expect(computer).toBeTruthy();
     expect(within(computer).getByRole("button", { name: "Assistir" })).toBeTruthy();
-    // Each person's AI for it (ADR 0137 §11): its header names no model, so its column keeps Como pensa.
+    // The personal choice stays available in Details as well as in the header.
+    expect(screen().getByRole("button", { name: "Mudar o modelo de Lodi" })).toBeTruthy();
     expect(section("Como pensa")?.textContent).toContain("Sua IA");
     expect(section("Uso no mês")).toBeNull();
     expect(side()?.textContent).not.toContain("Assistente do workspace");
     // The sidebar closed, its header keeps the way in, as for any agent.
     await act(async () => fireEvent.click(toggle() as HTMLElement));
+    expect(screen().getByRole("button", { name: "Mudar o modelo de Lodi" })).toBeTruthy();
     expect(screen().getByRole("button", { name: "Computador" })).toBeTruthy();
   });
 

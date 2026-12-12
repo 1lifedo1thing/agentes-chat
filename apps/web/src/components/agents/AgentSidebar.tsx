@@ -40,7 +40,7 @@ import { useOpenComputer } from "@/components/computer/open";
 import { OpensAgent } from "@/components/OpensAgent";
 import { useOrg } from "@/components/org-context";
 import { StatusLine } from "@/components/Presence";
-import { RightHandMineRow, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
+import { RightHandMinePicker, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
 import { RecentFiles, SideSection as Section, SideHead, useRecentFiles } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
 import { AgentCover, ComputerSky, colorOf } from "@/components/Sky";
@@ -91,9 +91,9 @@ export function AgentSidebar({
           </>
         )}
         {isRightHand(agent) && (
-          // Each person's DM with the right hand thinks with their own AI (ADR 0137 §11): the header has no model.
+          // The header names the model. Here the viewer can also see whose account it uses (ADR 0137 §11).
           <Section id="thinks" title={t("agentSide.thinks")} hint={mineHint}>
-            <RightHandMineRow agent={agent} />
+            <RightHandMinePicker agent={agent} />
           </Section>
         )}
         <RecentFiles channelId={channelId} files={files} alone={!details && !isRightHand(agent)} />
