@@ -158,6 +158,9 @@ const KNOWN = {
   "account.windows_one_gemini": "errors.machine.windowsOneGemini",
   "account.signed_in_as_gone": "errors.machine.signedInAsGone",
   "brain.unavailable": "errors.machine.brainUnavailable",
+  "brain.invalid_model": "errors.brain.invalidModel",
+  "brain.invalid_effort": "errors.brain.invalidEffort",
+  "brain.invalid": "errors.brain.invalid",
   "machine.pairing_invalid": "errors.machine.pairingInvalid",
   "machine.pairing_off": "errors.machine.pairingOff",
   "machine.target_offline": "errors.machine.targetOffline",
@@ -1351,6 +1354,10 @@ export function errorText(t: TFunction, error: unknown, locale?: string, { maxMb
   if (noAnswer(error)) return noAnswerText(t);
   return error instanceof ApiError ? untranslatedText(t, error) : t("common.unknownError");
 }
+
+/** A failed save: the server's reason when it answered, else "couldn't save, try again" (never "unknown error"). */
+export const saveErrorText = (t: TFunction, error: unknown): string =>
+  error instanceof ApiError ? errorText(t, error) : t("agentPage.work.failed");
 
 const KEY_FAILURES = new Set([
   "run.missing_credential",
