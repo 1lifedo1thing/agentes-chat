@@ -25267,6 +25267,7 @@
     "files": "Każdy, kto ma link, może wyświetlić i pobrać zapisane wersje bez logowania. Nie obejmuje to prywatnych plików, rozmów ani plików dodanych później.",
     "countLabel": "Pliki do udostępnienia · {{total}}",
     "empty": "Nie ma tu plików udostępnionych całemu obszarowi roboczemu.",
+    "tooMany": "Aby udostępnić pliki przez link, wybierz folder z maksymalnie {{limit}} plikami.",
     "loading": "Sprawdzanie linku",
     "failed": "Nie udało się sprawdzić linku. Spróbuj ponownie.",
     "review": "Wybór się zmienił. Sprawdź pliki przed utworzeniem nowego linku.",

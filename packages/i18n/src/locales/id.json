@@ -23111,6 +23111,7 @@
     "files": "Siapa pun yang memiliki tautan bisa melihat dan mengunduh versi tersimpan tanpa masuk. File pribadi, percakapan, dan unggahan berikutnya tidak disertakan.",
     "countLabel": "File untuk dibagikan · {{total}}",
     "empty": "Tidak ada file di sini yang dibagikan ke seluruh ruang kerja.",
+    "tooMany": "Untuk berbagi lewat tautan, pilih folder yang berisi maksimal {{limit}} file.",
     "loading": "Memeriksa tautan",
     "failed": "Tautan tidak dapat diperiksa. Coba lagi.",
     "review": "Pilihan berubah. Periksa file sebelum membuat tautan baru.",

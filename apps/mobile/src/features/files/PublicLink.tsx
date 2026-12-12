@@ -1,5 +1,5 @@
 import { type DriveLinkTarget, useDriveLink } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { errorText, knownErrorText } from "@agenteschat/client/lib/errors";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -43,13 +43,15 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
   const { inspection, change } = useDriveLink(useOrgId(), target);
   const data = inspection.data;
   const link = data?.link;
-  if (inspection.isError) return <LoadFailed onRetry={() => void inspection.refetch()} />;
+  if (inspection.isError)
+    return (
+      <LoadFailed
+        title={knownErrorText(t, inspection.error, i18n.language) ?? t("publicLink.failed")}
+        onRetry={() => void inspection.refetch()}
+      />
+    );
   if (!data) return <SkeletonList rows={2} />;
-  const failure = (e: unknown) =>
-    toast({
-      title: (e as { status?: number })?.status === 409 ? t("publicLink.review") : errorText(t, e, i18n.language),
-      icon: "x",
-    });
+  const failure = (e: unknown) => toast({ title: errorText(t, e, i18n.language), icon: "x" });
   const minutes = Number(duration);
   const publish = () =>
     change.mutate(

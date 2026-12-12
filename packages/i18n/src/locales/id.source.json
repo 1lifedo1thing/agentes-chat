@@ -58128,6 +58128,9 @@
   "publicLink.empty": {
     "value": "There are no workspace-wide files here to share."
   },
+  "publicLink.tooMany": {
+    "value": "Choose a folder with up to {{limit}} files to share by link."
+  },
   "publicLink.loading": {
     "value": "Checking the link"
   },

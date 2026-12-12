@@ -24428,6 +24428,7 @@
     "files": "Cualquiera que tenga el enlace podrá ver y descargar las versiones guardadas sin iniciar sesión. Se excluyen archivos privados, conversaciones y nuevas subidas.",
     "countLabel": "Archivos para compartir · {{total}}",
     "empty": "Aquí no hay archivos compartidos con todo el espacio.",
+    "tooMany": "Para compartir por enlace, elige una carpeta con un máximo de {{limit}} archivos.",
     "loading": "Comprobando el enlace",
     "failed": "No se pudo comprobar el enlace. Inténtalo de nuevo.",
     "review": "La selección cambió. Revisa los archivos antes de crear otro enlace.",

@@ -25113,6 +25113,7 @@ export const ptBR = {
       "Quem tiver o link poderá ver e baixar as versões salvas sem entrar na conta. Arquivos privados, conversas e novos envios ficam de fora.",
     countLabel: "Arquivos para compartilhar · {{total}}",
     empty: "Aqui não há arquivos compartilhados com todo o espaço.",
+    tooMany: "Para compartilhar por link, escolha uma pasta com até {{limit}} arquivos.",
     loading: "Verificando o link",
     failed: "Não foi possível verificar o link. Tente de novo.",
     review: "A seleção mudou. Confira os arquivos antes de criar um novo link.",

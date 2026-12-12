@@ -15,12 +15,12 @@ export function useEmptyLook(): StickerLook | true {
 }
 
 /** A list that didn't load is not an empty one: what happened, and the way to ask again. */
-export function LoadFailed({ onRetry }: { onRetry: () => void }) {
+export function LoadFailed({ onRetry, title }: { onRetry: () => void; title?: string }) {
   const { t } = useTranslation();
   return (
     <EmptyState
       size="inline"
-      title={t("common.loadFailed")}
+      title={title ?? t("common.loadFailed")}
       action={<Button variant="secondary" size="sm" label={t("mobile.common.retry")} onPress={onRetry} />}
     />
   );

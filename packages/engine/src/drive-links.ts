@@ -34,6 +34,7 @@ export interface DriveLinkTarget {
 export const DRIVE_LINK_MAX_MINUTES = 7 * 24 * 60;
 const MAX_ITEMS = 5000;
 const missing = () => new NotFoundError("This link is unavailable", "drive.link_unavailable");
+const tooManyFiles = () => new ValidationError("Share a smaller folder", "drive.too_many_files", { limit: MAX_ITEMS });
 const person = (userId: string) => ({ type: "person" as const, userId });
 const targetOf = (a: DriveLinkTarget) =>
   a.artifactId
@@ -126,9 +127,9 @@ async function selectFiles(deps: ArtifactDeps, userId: string, orgId: string, ta
     const path = row.folderId ? paths.get(row.folderId) : root ? undefined : [];
     if (!path) continue;
     files.push({ artifactId: row.artifactId, version: row.version, title: row.title, path });
-    if (files.length > MAX_ITEMS) throw new ValidationError("Share a smaller folder", "drive.too_many_files");
   }
-  return { title: root?.name ?? "Drive", live: null, files };
+  // Never offer the first part of an oversized selection as a publishable snapshot.
+  return { title: root?.name ?? "Drive", live: null, files: files.length > MAX_ITEMS ? null : files };
 }
 
 async function inspect(deps: PublicLinkDeps, userId: string, orgId: string, target: DriveLinkTarget, agent?: Agent) {
@@ -153,6 +154,12 @@ export async function inspectDriveLink(
   agent?: Agent,
 ) {
   const { selection, link, snapshot } = await inspect(deps, userId, orgId, target, agent);
+  if (!selection.files) {
+    // A person can still copy, renew or revoke the existing link after the Drive grows.
+    if (!link || agent) throw tooManyFiles();
+    const count = await deps.db.$count(items, and(eq(items.orgId, orgId), eq(items.linkId, link.id)));
+    return { title: selection.title, count, link, snapshot };
+  }
   return { title: selection.title, count: selection.files.length, link, snapshot };
 }
 
@@ -172,6 +179,7 @@ export async function createDriveLink(
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`public:${orgId}:${scope}`}))`);
     const current = { ...deps, db };
     const { selection, snapshot } = await inspect(current, userId, orgId, input, agent);
+    if (!selection.files) throw tooManyFiles();
     if (input.snapshot !== snapshot)
       throw new ConflictError("The selection changed. Review it again.", "drive.link_changed");
     if (!selection.files.length) throw new ValidationError("No files to share", "drive.link_empty");

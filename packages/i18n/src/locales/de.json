@@ -23765,6 +23765,7 @@
     "files": "Alle mit dem Link können die gespeicherten Versionen ohne Anmeldung ansehen und herunterladen. Private Dateien, Gespräche und spätere Uploads bleiben ausgeschlossen.",
     "countLabel": "Zu teilende Dateien · {{total}}",
     "empty": "Hier gibt es keine mit dem ganzen Arbeitsbereich geteilten Dateien.",
+    "tooMany": "Wähle zum Teilen per Link einen Ordner mit höchstens {{limit}} Dateien.",
     "loading": "Link wird geprüft",
     "failed": "Der Link konnte nicht geprüft werden. Versuche es erneut.",
     "review": "Die Auswahl hat sich geändert. Prüfe die Dateien, bevor du einen neuen Link erstellst.",

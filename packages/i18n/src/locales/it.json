@@ -24599,6 +24599,7 @@
     "files": "Chiunque abbia il link può vedere e scaricare le versioni salvate senza accedere. Sono esclusi i file privati, le conversazioni e i nuovi caricamenti.",
     "countLabel": "File da condividere · {{total}}",
     "empty": "Qui non ci sono file condivisi con tutto lo spazio di lavoro.",
+    "tooMany": "Per condividere tramite link, scegli una cartella con al massimo {{limit}} file.",
     "loading": "Verifica del link",
     "failed": "Impossibile verificare il link. Riprova.",
     "review": "La selezione è cambiata. Controlla i file prima di creare un nuovo link.",

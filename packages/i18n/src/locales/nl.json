@@ -23945,6 +23945,7 @@
     "files": "Iedereen met de link kan de opgeslagen versies zonder inloggen bekijken en downloaden. Privébestanden, gesprekken en latere uploads blijven uitgesloten.",
     "countLabel": "Te delen bestanden · {{total}}",
     "empty": "Hier zijn geen bestanden die met de hele werkruimte worden gedeeld.",
+    "tooMany": "Kies een map met maximaal {{limit}} bestanden om via een link te delen.",
     "loading": "Link controleren",
     "failed": "Kan deze link niet controleren. Probeer het opnieuw.",
     "review": "De selectie is gewijzigd. Controleer de bestanden voor je een nieuwe link maakt.",

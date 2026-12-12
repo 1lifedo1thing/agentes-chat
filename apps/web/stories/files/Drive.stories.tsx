@@ -1,4 +1,4 @@
-import type { ApiClient } from "@agenteschat/client";
+import { type ApiClient, ApiError } from "@agenteschat/client";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { STORAGE_KEYS, storage } from "@/lib/storage";
@@ -273,6 +273,18 @@ export const ShareDrive: StoryObj = screen(drive, {
   play: async () => {
     const sheet = await showSharing();
     await sheet.findByRole("button", { name: "Create public link" });
+  },
+});
+
+export const TooManyFilesForLink: StoryObj = screen(drive, {
+  prepare: (api) => {
+    api.artifacts.inspectLink = async () => {
+      throw new ApiError(400, "drive.too_many_files", "Share a smaller folder", { limit: 5000 });
+    };
+  },
+  play: async () => {
+    const sheet = await showSharing();
+    await sheet.findByRole("alert");
   },
 });
 

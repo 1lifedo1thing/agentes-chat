@@ -1,5 +1,5 @@
 import { type DriveLinkTarget, useDriveLink } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { errorText, knownErrorText } from "@agenteschat/client/lib/errors";
 import { Button, Dialog, DialogBody, Icon, Input, Select, Skeleton, SkeletonGroup } from "@agenteschat/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -19,11 +19,7 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
   const link = data?.link;
   const pending = change.isPending;
   const minutes = Number(duration);
-  const error = (e: unknown) =>
-    toast.show(
-      (e as { status?: number })?.status === 409 ? t("publicLink.review") : errorText(t, e, i18n.language),
-      "error",
-    );
+  const error = (e: unknown) => toast.show(errorText(t, e, i18n.language), "error");
   const save = () => {
     if (!data) return;
     change.mutate(
@@ -46,7 +42,7 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
       <p>{t(target.artifactId ? "publicLink.file" : "publicLink.files")}</p>
       {inspection.isError ? (
         <div role="alert">
-          {t("publicLink.failed")}{" "}
+          {knownErrorText(t, inspection.error, i18n.language) ?? t("publicLink.failed")}{" "}
           <Button variant="link" onClick={() => void inspection.refetch()}>
             {t("common.retry")}
           </Button>

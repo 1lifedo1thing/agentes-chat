@@ -23681,6 +23681,7 @@
     "files": "Bağlantıya sahip herkes oturum açmadan kayıtlı sürümleri görüntüleyebilir ve indirebilir. Özel dosyalar, konuşmalar ve sonraki yüklemeler dahil edilmez.",
     "countLabel": "Paylaşılacak dosyalar · {{total}}",
     "empty": "Burada tüm çalışma alanıyla paylaşılan dosya yok.",
+    "tooMany": "Bağlantıyla paylaşmak için en fazla {{limit}} dosya içeren bir klasör seçin.",
     "loading": "Bağlantı kontrol ediliyor",
     "failed": "Bağlantı kontrol edilemedi. Tekrar deneyin.",
     "review": "Seçim değişti. Yeni bir bağlantı oluşturmadan önce dosyaları kontrol edin.",

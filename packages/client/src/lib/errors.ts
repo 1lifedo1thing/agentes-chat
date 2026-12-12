@@ -113,6 +113,14 @@ const KNOWN = {
   "artifact.sharing_too_many": "errors.artifact.sharingTooMany",
   "artifact.not_in_drive": "errors.artifact.notInDrive",
   "drive.folder_into_itself": "errors.drive.folderIntoItself",
+  "drive.link_changed": "publicLink.review",
+  "drive.link_empty": "publicLink.empty",
+  "drive.link_unavailable": "publicLink.unavailable",
+  "drive.too_many_files": "publicLink.tooMany",
+  "agent_package.changed": "agentPackage.changed",
+  "agent_package.closed": "agentPackage.closed",
+  "agent_package.column": "agentPackage.conflict",
+  "agent_package.skill": "agentPackage.conflict",
   // Who edits (ADR 0202): a change from someone whose access lets them only view the file, an access that doesn't read.
   "artifact.view_only": "errors.artifact.viewOnly",
   "artifact.access_invalid": "errors.artifact.accessInvalid",
@@ -1036,10 +1044,6 @@ export const deviceFailure = (error: unknown) =>
  */
 export function knownErrorText(t: TFunction, error: unknown, locale = "en"): string | null {
   if (!(error instanceof ApiError)) return null;
-  if (error.code === "agent_package.changed") return t("agentPackage.changed");
-  if (error.code === "agent_package.closed") return t("agentPackage.closed");
-  if (error.code === "agent_package.column" || error.code === "agent_package.skill")
-    return t("agentPackage.conflict", { name: String(error.params?.name ?? "") });
   const restriction = restrictionLine(t, error.code, error.params);
   if (restriction) return restriction;
   const limit = limitRefusalText(t, locale, error.code, error.params);

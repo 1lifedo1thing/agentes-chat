@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { resolve } from "node:path";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema, sql } from "@agenteschat/db";
 import { grantScopes, writeXlsx } from "@agenteschat/engine";
 import {
   type Browser,
@@ -159,6 +159,30 @@ test("a sheet opens in the anonymous viewer with tabs and cells. An expired or u
   expect((await t.app.request(short)).status).toBe(404);
   expect((await t.app.request(`${api}/${key}/preview`)).status).toBe(404);
   expect((await owner(`${path}/${id}`, { method: "PATCH", json: { minutes: 60 } })).status).toBe(404);
+});
+
+test("a shared Drive that grows past the limit can still revoke its link, without publishing a partial selection", async () => {
+  const first = await file("poster.png", "image/png", "poster");
+  const root = await publish({});
+  await t.db.execute(sql`insert into artifacts
+    (id, org_id, kind, title, share, created_by_type, created_by_id, updated_by_type, updated_by_id)
+    select gen_random_uuid(), org_id, kind, 'extra-' || i, share, created_by_type, created_by_id, updated_by_type, updated_by_id
+    from artifacts cross join generate_series(1, 5000) i where org_id = ${orgId} and id = ${first}`);
+
+  const current = await review({});
+  expect(current.link?.url).toBe(root.url);
+  expect(current.count).toBe(1);
+  const tooMany = { error: { code: "drive.too_many_files", params: { limit: 5000 } } };
+  const publishAgain = await owner(path, { json: { minutes: 60, snapshot: current.snapshot } });
+  expect(publishAgain.status).toBe(400);
+  expect(await publishAgain.json()).toMatchObject(tooMany);
+  expect(await (await t.app.request(root.api)).json()).toMatchObject({ files: [{ title: "poster.png" }] });
+
+  expect((await owner(`${path}/${root.id}`, { method: "DELETE" })).status).toBe(200);
+  expect((await t.app.request(root.api)).status).toBe(404);
+  const overLimit = await owner(path);
+  expect(overLimit.status).toBe(400);
+  expect(await overLimit.json()).toMatchObject(tooMany);
 });
 
 test("the shared Drive and a folder freeze the reviewed selection, exclude private and conversation files and stop serving removed files", async () => {

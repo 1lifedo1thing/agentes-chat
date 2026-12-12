@@ -25581,6 +25581,7 @@ export const en = {
       "Anyone with this link can view and download the saved versions without signing in. Private files, conversations and future uploads stay out.",
     countLabel: "Files to share · {{total}}",
     empty: "There are no workspace-wide files here to share.",
+    tooMany: "Choose a folder with up to {{limit}} files to share by link.",
     loading: "Checking the link",
     failed: "Couldn’t check this link. Try again.",
     review: "The selection changed. Review the files before creating a new link.",

@@ -3,7 +3,7 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 
 setupDom();
 
-import type { ApiClient, Artifact } from "@agenteschat/client";
+import { type ApiClient, ApiError, type Artifact } from "@agenteschat/client";
 import { onlyItsConversation } from "@agenteschat/client/lib/drive";
 import { filePath, parseFileLink } from "@agenteschat/client/lib/message-links";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
@@ -127,6 +127,26 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     await settle(2);
     expect(copied).toEqual([`http://localhost:3000${filePath(ORG_ID, report.id)}`]);
     expect(copied[0]).not.toContain("/api/");
+  });
+
+  test("a Drive too large to share explains the limit and offers a retry without publishing", async () => {
+    const { api, state } = await drive();
+    const inspect = api.artifacts.inspectLink;
+    api.artifacts.inspectLink = async () => {
+      throw new ApiError(400, "drive.too_many_files", "Share a smaller folder", { limit: 5000 });
+    };
+    await click(screen().getByRole("button", { name: "Compartilhar" }));
+    await settle(4);
+    const dialog = within(shareDialog("Drive"));
+    const alert = dialog.getByRole("alert");
+    expect(alert.textContent).toContain("até 5000 arquivos");
+    expect(alert.textContent).not.toContain("Share a smaller folder");
+    expect(dialog.queryByRole("button", { name: "Criar link público" })).toBeNull();
+    api.artifacts.inspectLink = inspect;
+    await click(within(alert).getByRole("button"));
+    await settle(4);
+    expect(dialog.queryByRole("alert")).toBeNull();
+    expect(state.calls.some((call) => call.method === "artifacts.publishLink")).toBe(false);
   });
 
   test("a public link is explicit, separate from workspace access, copyable and revocable", async () => {
