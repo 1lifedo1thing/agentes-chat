@@ -16890,7 +16890,7 @@
     "scopeAll": "Alle auf dem Server",
     "scopeAllHelp": "Für eine Datenbank pro Kunde. Agenten sehen die Liste und wählen bei jeder Abfrage die Datenbank.",
     "prefix": "Nur Namen, die beginnen mit",
-    "prefixPlaceholder": "Z. B. kunde_",
+    "prefixPlaceholder": "Z. B.: kunde_",
     "prefixHelp": "Leer lassen für alle. Neue Datenbanken mit diesem Anfang erscheinen von selbst.",
     "howTitle": "Wie erstelle ich einen Benutzer mit reinem Lesezugriff?",
     "howText": "Agenten führen nur Abfragen aus, aber ein Benutzer, der nur lesen darf, stellt das in der Datenbank selbst sicher.",

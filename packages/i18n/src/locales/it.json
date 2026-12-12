@@ -17492,7 +17492,7 @@
     "scopeAll": "Tutti quelli del server",
     "scopeAllHelp": "Per chi ha un database per cliente. Gli agenti vedono l'elenco e scelgono il database a ogni query.",
     "prefix": "Solo i nomi che iniziano con",
-    "prefixPlaceholder": "Es. cliente_",
+    "prefixPlaceholder": "Es.: cliente_",
     "prefixHelp": "Lascia vuoto per tutti. I nuovi database con questo inizio compaiono da soli.",
     "howTitle": "Come creo un utente in sola lettura?",
     "howText": "Gli agenti eseguono solo query, ma un utente che può solo leggere lo garantisce nel database stesso.",

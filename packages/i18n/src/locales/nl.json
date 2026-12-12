@@ -16955,7 +16955,7 @@
     "scopeAll": "Alle op de server",
     "scopeAllHelp": "Voor één database per klant. Agents zien de lijst en kiezen bij elke query de database.",
     "prefix": "Alleen namen die beginnen met",
-    "prefixPlaceholder": "Bijv. klant_",
+    "prefixPlaceholder": "Bijv.: klant_",
     "prefixHelp": "Leeg laten voor alle. Nieuwe databases met dit begin verschijnen vanzelf.",
     "howTitle": "Hoe maak ik een gebruiker die alleen kan lezen?",
     "howText": "Agents voeren alleen queries uit, maar een gebruiker die alleen kan lezen, zorgt daar in de database zelf voor.",

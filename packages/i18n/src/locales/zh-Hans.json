@@ -16319,7 +16319,7 @@
     "scopeAll": "服务器上的全部",
     "scopeAllHelp": "适合每个客户一个数据库的情况。智能体会看到列表，每次查询时选择一个数据库。",
     "prefix": "仅名称以此开头的",
-    "prefixPlaceholder": "例如 customer_",
+    "prefixPlaceholder": "例如：customer_",
     "prefixHelp": "留空表示全部。以此开头的新数据库会自动出现。",
     "howTitle": "如何创建只读用户？",
     "howText": "智能体只会执行查询，但只读用户能在数据库层面确保这一点。",

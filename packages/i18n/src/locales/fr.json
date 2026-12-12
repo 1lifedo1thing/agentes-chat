@@ -17469,7 +17469,7 @@
     "scopeAll": "Toutes celles du serveur",
     "scopeAllHelp": "Pour une base par client. Les agents voient la liste et choisissent la base à chaque requête.",
     "prefix": "Seulement les noms qui commencent par",
-    "prefixPlaceholder": "Ex. : client_",
+    "prefixPlaceholder": "Ex. : client_",
     "prefixHelp": "Laissez vide pour toutes. Les nouvelles bases qui commencent ainsi apparaissent d'elles-mêmes.",
     "howTitle": "Comment créer un utilisateur en lecture seule ?",
     "howText": "Les agents ne font que des requêtes, mais un utilisateur qui ne peut que lire le garantit dans la base de données elle-même.",

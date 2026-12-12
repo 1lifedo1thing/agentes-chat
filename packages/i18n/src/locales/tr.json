@@ -16812,7 +16812,7 @@
     "scopeAll": "Sunucudakilerin tümü",
     "scopeAllHelp": "Her müşteri için ayrı veritabanı olanlar için. Ajanlar listeyi görür ve her sorguda veritabanını seçer.",
     "prefix": "Yalnızca adı şununla başlayanlar",
-    "prefixPlaceholder": "Örn. musteri_",
+    "prefixPlaceholder": "Örn.: musteri_",
     "prefixHelp": "Hepsi için boş bırakın. Bu şekilde başlayan yeni veritabanları kendiliğinden görünür.",
     "howTitle": "Salt okunur kullanıcıyı nasıl oluştururum?",
     "howText": "Ajanlar yalnızca sorgu çalıştırır ama yalnızca okuyabilen bir kullanıcı bunu veritabanının kendisinde garanti eder.",

@@ -16310,7 +16310,7 @@
     "scopeAll": "Semua di server",
     "scopeAllHelp": "Untuk satu database per pelanggan. Agen melihat daftarnya dan memilih database di setiap kueri.",
     "prefix": "Hanya nama yang diawali",
-    "prefixPlaceholder": "Mis. pelanggan_",
+    "prefixPlaceholder": "Mis.: pelanggan_",
     "prefixHelp": "Kosongkan untuk semua. Database baru dengan awalan ini muncul sendiri.",
     "howTitle": "Bagaimana cara membuat pengguna hanya baca?",
     "howText": "Agen hanya menjalankan query, tapi pengguna yang hanya bisa membaca memastikannya langsung di database.",
