@@ -72,6 +72,7 @@ describe("an agent's row says what matters", () => {
     const state = indexAgentRows(
       [work("r:1", "theo", { channelId: "c1" }), active],
       [
+        { agentId: null, kind: "question", title: "Unassigned" },
         { agentId: "theo", kind: "question", title: "Ready?" },
         { agentId: "theo", kind: "approval", title: "Send" },
       ],

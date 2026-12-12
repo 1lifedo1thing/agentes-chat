@@ -34,6 +34,7 @@ export function indexAgentRows(
   const first = new Map<string, AgentRowState>();
   const channels = new Map<string, Map<string, AgentRowState>>();
   for (const { agentId, kind, title } of waiting) {
+    if (agentId === null) continue;
     if (!first.has(agentId)) first.set(agentId, { kind: "waiting", wait: kind, title });
   }
   if (offline) {
