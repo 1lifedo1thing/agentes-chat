@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { BLOCKS_KEPT, BLOCKS_KEPT_CHARS, blocksOf } from "../../src/features/chat/logic";
-import { prepareRows } from "../../src/features/chat/row-text";
+import { prepareOpenings, prepareRows } from "../../src/features/chat/row-text";
 import { message, translator } from "./fixtures";
 
 const reads = { t: await translator("pt-BR"), language: "pt-BR", myHandle: "ada", names: false };
@@ -27,6 +27,45 @@ function idleQueue() {
 }
 
 describe("preparing messages during idle time", () => {
+  test("an opening reads only a short tail of each cached page, newest first, skipping thread replies", () => {
+    const touched = new Set<number>();
+    const page = (start: number) =>
+      Array.from({ length: 80 }, (_, i) => ({
+        ...row(start + i).message,
+        threadId: i === 78 ? "thread" : null,
+        get body() {
+          touched.add(start + i);
+          return "**hello**";
+        },
+      }));
+    const { idle, flush } = idleQueue();
+    prepareOpenings([page(0), page(100)], reads, idle);
+    expect(touched.size).toBe(0);
+    flush();
+    expect([...touched].slice(0, 2)).toEqual([79, 77]);
+    expect(touched.has(67)).toBe(false);
+    expect(touched.has(178)).toBe(false);
+    expect(touched.has(179)).toBe(true);
+    expect(touched.size).toBe(22);
+  });
+
+  test("leaving home cancels preparation before any words are read", () => {
+    const { idle, flush, pending } = idleQueue();
+    let readsOfBody = 0;
+    const sample = {
+      ...row(1).message,
+      get body() {
+        readsOfBody++;
+        return "hi";
+      },
+    };
+    const cancel = prepareOpenings([[sample]], reads, idle);
+    expect(pending.size).toBe(1);
+    cancel();
+    flush();
+    expect(readsOfBody).toBe(0);
+  });
+
   test("history longer than the text cache never evicts the rows about to show", () => {
     const messages = Array.from({ length: BLOCKS_KEPT + 50 }, (_, i) => row(i));
     const last = messages.at(-1)?.message;

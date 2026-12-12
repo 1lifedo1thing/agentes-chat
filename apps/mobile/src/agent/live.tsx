@@ -49,7 +49,8 @@ export function LiveRow({ rows, id, children }: { rows: RowsOnScreen; id: string
  */
 export const workStill = makeMutable(false);
 frameClock.watchStill((still) => {
-  if (workStill.value !== still) workStill.value = still;
+  // The clock already filters unchanged values. Reading a shared value here would wait on UIKit before a push.
+  workStill.value = still;
 });
 
 /**

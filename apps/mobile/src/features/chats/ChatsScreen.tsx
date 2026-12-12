@@ -1,4 +1,12 @@
-import { keys, useChannels, useMuteChannel, useRecents, useSidebarView } from "@agenteschat/client";
+import {
+  keys,
+  type Message,
+  RECENT_PREFETCH,
+  useChannels,
+  useMuteChannel,
+  useRecents,
+  useSidebarView,
+} from "@agenteschat/client";
 import { canTalk, listsAgent } from "@agenteschat/client/lib/audience";
 import { waitingComputerByAgent } from "@agenteschat/client/lib/machine-outages";
 import { isRightHand, rightHandOf } from "@agenteschat/client/lib/right-hand";
@@ -9,6 +17,8 @@ import { Stack, useIsFocused } from "expo-router";
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
+import { frameClock } from "@/agent/clock";
+import { afterLaunch } from "@/lib/after-launch";
 import { markFirstRows } from "@/lib/perf";
 import { readValueSync, STORED, writeValue } from "@/lib/storage";
 import { useOrg } from "@/providers/org";
@@ -28,6 +38,10 @@ import {
 } from "@/ui";
 import { router } from "@/ui/navigation";
 import { useRowMenus } from "../channel-sectors/menus";
+import { useRowMyHandle, useRowNamesComputers } from "../chat/row-data";
+import { useRowEnv } from "../chat/row-env";
+import { prepareOpenings } from "../chat/row-text";
+import { whenIdle } from "../chat/screen/reach";
 import { SetupNotice } from "../computer/SetupWait";
 import { chatHref } from "../links/logic";
 import { useOpenStart } from "../me/useStart";
@@ -191,11 +205,30 @@ export function ChatsScreen() {
 const SPLIT_OPTIONS = { headerShown: false };
 const LIST_OPTIONS = { headerShown: true };
 
-/** Losing focus on a push only stops the poll. Keep it and the other focus effects off Home's row render. */
-function HomeFocus({ onFresh }: { onFresh: (keys: ReadonlySet<string>) => void }) {
+/** Losing focus stops the poll and idle preparation without redrawing Home's rows. */
+function HomeFocus({ onFresh, recent }: { onFresh: (keys: ReadonlySet<string>) => void; recent: string }) {
   const orgId = useOrgId();
   const qc = useQueryClient();
   const focused = useIsFocused();
+  const { t, language } = useRowEnv();
+  const myHandle = useRowMyHandle();
+  const names = useRowNamesComputers();
+  // The recent pages are normally in the workspace snapshot or the client's launch prefetch. Parse their
+  // first visible words while idle, without mounting a screen, starting requests or marking anything read.
+  useEffect(() => {
+    if (!focused || !recent) return;
+    const idle = (run: () => void) =>
+      whenIdle(() => {
+        if (!frameClock.idleHeld) run();
+      });
+    let cancel = afterLaunch(() => {
+      cancel = idle(() => {
+        const pages = recent.split(" ").map((id) => qc.getQueryData<Message[]>(keys.messages(orgId, id)) ?? []);
+        cancel = prepareOpenings(pages, { t, language, myHandle, names }, idle);
+      });
+    });
+    return () => cancel();
+  }, [focused, recent, orgId, qc, t, language, myHandle, names]);
   // What the person chose to open when the app starts goes over Conversas, once (ADR 0108).
   useOpenStart(focused);
   // A team just made from Lodi's card: its conversations come in once, the next time Conversas shows.
@@ -585,7 +618,18 @@ function Home() {
           ? { pastEnd: (scroll) => <TeamPeek scroll={scroll} agents={peekers} /> }
           : {})}
     >
-      <HomeFocus onFresh={setFresh} />
+      <HomeFocus
+        onFresh={setFresh}
+        recent={
+          Platform.OS === "ios" && !opener
+            ? recent
+                .slice(0, RECENT_PREFETCH)
+                .filter((r) => r.kind === "dm" || r.kind === "channel")
+                .map((r) => r.channelId)
+                .join(" ")
+            : ""
+        }
+      />
       {opener ? <OpenFirstChat channelId={first?.channelId ?? null} threadId={first?.threadId ?? null} /> : null}
       {/* Being deleted, its line comes first and alone: its work stopped, nothing else is news (ADR 0088 §7). */}
       {org?.deletion ? (

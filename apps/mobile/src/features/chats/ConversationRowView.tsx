@@ -5,7 +5,6 @@ import { memo, type ReactNode, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { TAB_BADGE } from "@/lib/nav";
-import { noteChatPush, PERF_BENCH } from "@/lib/perf-bench";
 import { Count, haptics, LIST_AVATAR, LIST_PREVIEW, LineIcon, ListRow, Tag, Text } from "@/ui";
 import { InSectionSheet } from "@/ui/inSectionSheet";
 import { router } from "@/ui/navigation";
@@ -20,6 +19,7 @@ import { ChannelTile, PickMark } from "../shared/parts";
 import { StatusWord } from "../shared/StatusBadge";
 import type { ConversationRow } from "./logic";
 import type { AgentRowState } from "./now";
+import { startChatPush } from "./push";
 import type { RowFacts } from "./rowFacts";
 import { chatOfRow, useChatOpener, useIsChosen } from "./split";
 import { useRowFacts } from "./useRows";
@@ -324,7 +324,7 @@ export function OpensConversation({
       const chat = chatOfRow(r);
       if (chat) opener.open(chat);
     } else if (href) {
-      if (PERF_BENCH) noteChatPush(r.channelId);
+      startChatPush(r.channelId);
       router.push(href);
     }
   };
@@ -402,7 +402,7 @@ function RowTrigger({
     own ??
       (() => {
         onOpen?.();
-        if (PERF_BENCH) noteChatPush(channelId);
+        if (onPress) startChatPush(channelId);
         onPress?.();
       }),
   );

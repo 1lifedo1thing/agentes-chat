@@ -127,23 +127,65 @@ export function prepareRows(
   whenIdle: (run: () => void) => () => void,
   firstVisible: () => number | undefined = () => undefined,
 ): () => void {
+  return prepareMessages(
+    rows.length,
+    (i) => {
+      const row = rows[i];
+      return row?.kind === "message" ? row.message : undefined;
+    },
+    reads,
+    whenIdle,
+    firstVisible,
+  );
+}
+
+/** A short tail from each recent conversation already on the phone. Never load a page to prepare it.
+ * Each page is in reading order. The newest visible words take priority over older thread replies. */
+export function prepareOpenings(
+  pages: readonly (readonly Message[])[],
+  reads: RowReads,
+  whenIdle: (run: () => void) => () => void,
+): () => void {
+  const latest: Message[] = [];
+  for (const page of pages) {
+    for (let i = page.length - 1, left = 12; i >= 0 && left > 0; i--, left--) {
+      const message = page[i];
+      if (message && !message.threadId) latest.push(message);
+    }
+    if (latest.length >= REACH * 2) break;
+  }
+  return prepareMessages(
+    latest.length,
+    (i) => latest[latest.length - i - 1],
+    reads,
+    whenIdle,
+    () => undefined,
+  );
+}
+
+function prepareMessages(
+  count: number,
+  messageAt: (i: number) => Message | undefined,
+  reads: RowReads,
+  whenIdle: (run: () => void) => () => void,
+  firstVisible: () => number | undefined,
+): () => void {
   const now = () => (globalThis.performance as unknown as { now(): number }).now();
   let above: number | undefined;
-  let below = rows.length;
-  let left = Math.min(rows.length, REACH * 2);
+  let below = count;
+  let left = Math.min(count, REACH * 2);
   let cancel: (() => void) | null = null;
   const slice = () => {
     if (above === undefined) {
-      above = Math.max(0, Math.min(firstVisible() ?? rows.length - 1, rows.length - 1));
+      above = Math.max(0, Math.min(firstVisible() ?? count - 1, count - 1));
       below = above + 1;
     }
     const until = now() + SLICE_MS;
     while (left > 0 && now() < until) {
-      const up = below >= rows.length || (above >= 0 && left % 2 === 0);
-      const row = rows[up ? above-- : below++];
+      const up = below >= count || (above >= 0 && left % 2 === 0);
+      const m = messageAt(up ? above-- : below++);
       left--;
-      if (row?.kind !== "message" || row.message.body.length > BLOCKS_KEPT_CHARS) continue;
-      const m = row.message;
+      if (!m || m.body.length > BLOCKS_KEPT_CHARS) continue;
       try {
         const { body } = rowWordsOf(m, reads.t, reads.language, reads.names);
         rowWideOf(m, reads.t, reads.language, reads.names);

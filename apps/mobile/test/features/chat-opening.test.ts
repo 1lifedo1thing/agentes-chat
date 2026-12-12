@@ -101,7 +101,7 @@ describe("a conversation opening", () => {
 
   test("a skeleton that a held conversation never shows starts no pulse", () => {
     const skeleton = readFileSync(join(import.meta.dir, "../../src/features/chat/ChatSkeleton.tsx"), "utf8");
-    expect(skeleton).toContain("return late ? <Bones look={look} top={top} bottom={bottom} /> : null;");
+    expect(skeleton).toContain("return late ? <Bones {...props} /> : null;");
     const outer = skeleton.slice(
       skeleton.indexOf("export function ChatSkeleton("),
       skeleton.indexOf("function Bones("),

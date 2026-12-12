@@ -6,6 +6,7 @@ import type { LegendListRef } from "@legendapp/list/react-native";
 import { HeaderHeightContext } from "expo-router/react-navigation";
 import {
   type ComponentRef,
+  startTransition,
   useCallback,
   useContext,
   useEffect,
@@ -278,18 +279,21 @@ function Chat({
   const screenSize = useRef<{ width: number; height: number } | null>(null);
   const walledRef = useRef(walled);
   walledRef.current = walled;
-  // Keep synchronous row measurement off the task that hands the screen to UIKit. Its layout already tells us
-  // the actual size behind the floating bar and dock. Start the list there without waiting another frame.
+  // Keep row measurement off the task that hands the screen to UIKit. When messages are already here, React
+  // can start preparing them at lower priority after that commit. The window fits a full-screen iPhone push.
+  // A real layout arriving first takes precedence and also handles previews and split panes.
   const [{ listUp, size: openingSize }, askListUp] = useReducer(firstListFrame, {
     listUp: LIST_WITH_SCREEN,
     size: null,
   });
   if (PERF_BENCH && listUp) markChatOpening("listUp");
+  const fullPageReady = !peeking && pane === null && Boolean((isThread ? threadMessages.data : top.data)?.length);
   useEffect(() => {
     if (listUp) return;
+    if (fullPageReady && !screenSize.current) startTransition(() => askListUp(windowSize()));
     const timer = setTimeout(() => askListUp(null), LIST_UP_MAX_MS);
     return () => clearTimeout(timer);
-  }, [listUp]);
+  }, [listUp, fullPageReady]);
   const onScreenLayout = useCallback(
     (e: LayoutChangeEvent) => {
       if (PERF_BENCH) markChatOpening("layout");
@@ -997,7 +1001,14 @@ function Chat({
             {/* The messages on their way, or the list still placing itself at its end: their shape, never a blank screen. */}
             {skeleton ? (
               <DockRoom dock={dock}>
-                {(dockHeight) => <ChatSkeleton look={rowLook} top={hasPin ? 0 : headerHeight} bottom={dockHeight} />}
+                {(dockHeight) => (
+                  <ChatSkeleton
+                    look={rowLook}
+                    top={hasPin ? 0 : headerHeight}
+                    bottom={dockHeight}
+                    sliding={Platform.OS === "ios" && !settled}
+                  />
+                )}
               </DockRoom>
             ) : null}
             {underBar}

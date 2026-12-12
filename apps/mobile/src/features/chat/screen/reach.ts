@@ -33,7 +33,7 @@ interface OpeningLayout {
 }
 
 /**
- * iOS already laid out the bar and composer. Give the list those bounds on its first render, so the rows can
+ * Give the list the first usable viewport from the full-screen window or the screen's layout, so the rows can
  * start measuring without a second trip through native layout. A zero-size pass during navigation is provisional.
  * A missed layout (null) releases the list without a hint. Later resizes belong to the mounted list.
  */
