@@ -13,6 +13,7 @@ import { useRowDirectory } from "../row-data";
 import {
   BAR_ROW,
   BODY_BELOW_ROW,
+  FRONT_TILE,
   MEMBER_NAME_TOP,
   MEMBER_RIM,
   MEMBER_TILE,
@@ -169,32 +170,45 @@ export const DmPersonFace = memo(function DmPersonFace({
 });
 
 /** Portraits share their size, corner and outline. The middle one sits above the others without rotating the art. */
-export function MemberPortraits({ tile, children }: { tile: number; children: ReactElement[] }) {
+export function MemberPortraits({ tile, children }: { tile: number; children: (ReactElement | null)[] }) {
   const c = useTheme().colors;
   const size = tile + 2 * MEMBER_RIM;
   const borderRadius = Math.round(tile * 0.3) + MEMBER_RIM;
   return (
     <View pointerEvents="none" style={[styles.members, { width: membersWidth(children.length, tile) }]}>
-      {children.map((face, i) => (
-        <View
-          key={face.key}
-          style={[
-            styles.portrait,
-            IOS && styles.lift,
-            { width: size, height: size, borderRadius, backgroundColor: c.bg },
-            memberPosition(i, children.length, tile),
-            !IOS && { marginBottom: (TOUCH - size) / 2 },
-          ]}
-        >
-          {face}
-        </View>
-      ))}
+      {children.map(
+        (face, i) =>
+          face && (
+            <View
+              key={face.key}
+              style={[
+                styles.portrait,
+                IOS && styles.lift,
+                { width: size, height: size, borderRadius, backgroundColor: c.bg },
+                memberPosition(i, children.length, tile),
+                !IOS && { marginBottom: (TOUCH - size) / 2 },
+              ]}
+            >
+              {face}
+            </View>
+          ),
+      )}
     </View>
   );
 }
 
-/** iOS's bar takes the touches in its row. The portraits are on the screen, just behind the glass. */
-export function MemberButton({ count, onPress, onHold }: { count: number; onPress: () => void; onHold: () => void }) {
+/** The bar is in front of the glass. It owns the entire group's press and paints just its middle portrait. */
+export function MemberButton({
+  count,
+  onPress,
+  onHold,
+  children,
+}: {
+  count: number;
+  onPress: () => void;
+  onHold: () => void;
+  children?: ReactElement | null;
+}) {
   if (!count) return null;
   return (
     <PressScale
@@ -203,8 +217,21 @@ export function MemberButton({ count, onPress, onHold }: { count: number; onPres
       onPress={onPress}
       onLongPress={onHold}
       delayLongPress={300}
+      contentStyle={styles.memberButton}
       style={{ width: membersWidth(count, MEMBER_TILE.ios), height: BAR_ROW }}
-    />
+    >
+      {children ? <MemberPortraits tile={FRONT_TILE}>{[children]}</MemberPortraits> : null}
+    </PressScale>
+  );
+}
+
+/** A member keeps the same proportions in either layer, including an agent with an accessory. */
+export function MemberFace({ member, tile, working }: { member: RosterMember; tile: number; working: boolean }) {
+  const radius = Math.round(tile * 0.3);
+  return member.type === "agent" ? (
+    <AgentTile agentId={member.id} size={tile} radius={radius} working={working} />
+  ) : (
+    <Face who={member} size={tile} live={false} radius={radius} />
   );
 }
 
@@ -216,28 +243,25 @@ export const MembersRow = memo(function MembersRow({
   label,
   onPress,
 }: {
-  roster: RosterMember[];
+  roster: (RosterMember | null)[];
   /** The agents at work here. */
   working: ReadonlySet<string>;
   tile: number;
   label: string;
   onPress: () => void;
 }) {
-  const corner = Math.round(tile * 0.3);
   const faces = (
     <MemberPortraits tile={tile}>
-      {membersRow(roster).map((member) =>
-        member.type === "agent" ? (
-          <AgentTile
-            key={`agent:${member.id}`}
-            agentId={member.id}
-            size={tile}
-            radius={corner}
-            working={working.has(member.id)}
-          />
-        ) : (
-          <Face key={`person:${member.id}`} who={member} size={tile} live={false} radius={corner} />
-        ),
+      {membersRow(roster).map(
+        (member) =>
+          member && (
+            <MemberFace
+              key={`${member.type}:${member.id}`}
+              member={member}
+              tile={tile}
+              working={working.has(member.id)}
+            />
+          ),
       )}
     </MemberPortraits>
   );
@@ -326,6 +350,7 @@ const styles = StyleSheet.create({
   caster: { position: "absolute", shadowOpacity: 0.28, shadowRadius: 8, shadowOffset: { width: 0, height: 6 } },
   layer: { position: "absolute" },
   person: { width: PERSON_FACE, height: PERSON_FACE },
+  memberButton: { alignItems: "center", justifyContent: "center" },
   members: { height: TOUCH },
   portrait: {
     position: "absolute",

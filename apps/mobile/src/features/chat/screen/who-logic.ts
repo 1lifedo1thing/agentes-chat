@@ -21,6 +21,14 @@ export function membersRow<T>(roster: readonly T[], shown = MEMBERS_SHOWN): T[] 
   return roster.slice(0, Math.max(0, shown));
 }
 
+/** iOS draws the middle portrait on the navigation bar, above the name. Leave its place in the row behind it. */
+export function memberLayers<T>(roster: readonly T[]) {
+  const back = membersRow<T | null>(roster);
+  const front = back.length === 3 ? back[1] : null;
+  if (front != null) back[1] = null;
+  return { back, front };
+}
+
 /** The same footprint is reserved by the toolbar and used by the press target. */
 export function membersWidth(faces: number, tile: number): number {
   return faces > 0 ? tile + 2 * MEMBER_RIM + (faces - 1) * memberStep(tile) : 0;
@@ -47,6 +55,9 @@ export const TAP_HOLD_MS = 1300;
 /** iOS's bar row under the status bar: its buttons and its title (who the conversation is with) stand in it. */
 export const BAR_ROW = 44;
 
+/** The middle face reaches the glass while keeping its crown at the top of the row. */
+export const FRONT_TILE = BAR_ROW - 2 * MEMBER_RIM;
+
 /**
  * The DM's agent stands this far below the bar's row (its box overflows the row), so its feet meet the name's pill.
  */
@@ -58,7 +69,7 @@ export const BODY_BELOW_ROW = 4;
  */
 export const NAME_PILL = { height: 32, below: 8 } as const;
 
-/** The glass covers the two-point rim and three points of each side portrait. The middle face clears it. */
+/** Three points of the side portraits go under the glass. The middle portrait sits the same distance over it. */
 export const MEMBER_NAME_TOP = BAR_ROW - MEMBER_RIM - 3;
 
 /** Measure from the safe area so the portraits and glass meet even when the navigation bar changes height. */

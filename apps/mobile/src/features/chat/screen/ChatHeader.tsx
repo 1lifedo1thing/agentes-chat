@@ -35,14 +35,14 @@ import { barLayout, moreMenu, workRows } from "../bar-layout";
 import { DmComputerWords, dmComputerAction, openDmComputer } from "../DmComputerButton";
 import { useGroupConversation } from "../GroupCover";
 import { optionMenuItem, useChannelOptionRows, useThreadOptionRows } from "../sheets";
-import { MemberButton, MembersRow } from "./HeaderWho";
+import { MemberButton, MemberFace, MembersRow } from "./HeaderWho";
 import { useLatest } from "./hooks";
 import { ChannelName, ChannelPill, ChannelWho, DmName, DmPill, DmWho, ThreadPill, who } from "./pills";
 import type { ChatData } from "./useChatData";
 import type { ChatRows } from "./useChatRows";
 import type { ConversationActions, ConversationOptionsOf } from "./useConversationActions";
 import type { FollowEnd } from "./useFollowEnd";
-import { MEMBER_TILE, MEMBERS_SHOWN, membersRow, membersWidth, nameTopOf } from "./who-logic";
+import { FRONT_TILE, MEMBER_TILE, memberLayers, membersRow, membersWidth, nameTopOf } from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -436,6 +436,23 @@ export function ChatHeader({
     ],
   );
   const working = whoBar && pillKind === "channel" ? runs : NO_RUNS;
+  // The glass sits between the two side faces on the screen and the centre face on the system bar.
+  // Keep the same room while the roster loads. Each portrait is mounted in exactly one layer.
+  const layered = whoBar && pillKind === "channel" && !group && !peeking;
+  const layers = useMemo(() => (layered ? memberLayers(roster.data ?? []) : null), [layered, roster.data]);
+  const behind = layers?.back ?? roster.data;
+  const front = layers?.front;
+  const count = layers?.back.length ?? 0;
+  const active = front?.type === "agent" && working.some((run) => run.agentId === front.id);
+  const memberButton = useMemo(
+    () =>
+      layered ? (
+        <MemberButton count={count} onPress={pressMembers} onHold={onHoldPill}>
+          {front ? <MemberFace key={front.id} member={front} tile={FRONT_TILE} working={active} /> : null}
+        </MemberButton>
+      ) : null,
+    [layered, count, pressMembers, onHoldPill, front, active],
+  );
   const whoPill = useMemo(
     () =>
       !whoBar ? null : pillKind === "dm" && dm ? (
@@ -453,7 +470,7 @@ export function ChatHeader({
         />
       ) : pillKind === "channel" && channel ? (
         <ChannelWho
-          roster={roster.data}
+          roster={behind}
           group={group}
           runs={working}
           label={t("mobile.chat.headerMembers", { who: who(title, subtitle ?? "") })}
@@ -473,7 +490,7 @@ export function ChatHeader({
       aura,
       pressOptions,
       channel,
-      roster.data,
+      behind,
       group,
       working,
       t,
@@ -492,14 +509,6 @@ export function ChatHeader({
     router.push(agentTasksHref(dmAgentId, { channelId, threadId }));
   };
   const hasBar = Boolean((isThread && info) || dm || channel);
-  // The navigation bar always draws above the screen. Put the portraits on the same surface as the glass,
-  // leaving their touch target on the bar. Reserve the same height while the roster loads.
-  const layered = whoBar && pillKind === "channel" && !group && !peeking;
-  const count = layered ? Math.min(MEMBERS_SHOWN, roster.data?.length ?? 0) : 0;
-  const memberButton = useMemo(
-    () => (layered ? <MemberButton count={count} onPress={pressMembers} onHold={onHoldPill} /> : null),
-    [layered, count, pressMembers, onHoldPill],
-  );
   const nameTop = nameTopOf(insets.top, layered);
   const namePill =
     !whoBar || peeking || !hasBar ? null : pillKind === "dm" && dm ? (
