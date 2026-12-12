@@ -5,6 +5,7 @@ import { memo, type ReactNode, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { TAB_BADGE } from "@/lib/nav";
+import { noteChatPush, PERF_BENCH } from "@/lib/perf-bench";
 import { Count, haptics, LIST_AVATAR, LIST_PREVIEW, LineIcon, ListRow, Tag, Text } from "@/ui";
 import { InSectionSheet } from "@/ui/inSectionSheet";
 import { router } from "@/ui/navigation";
@@ -322,7 +323,10 @@ export function OpensConversation({
     else if (opener && r.channelId) {
       const chat = chatOfRow(r);
       if (chat) opener.open(chat);
-    } else if (href) router.push(href);
+    } else if (href) {
+      if (PERF_BENCH) noteChatPush(r.channelId);
+      router.push(href);
+    }
   };
   const prefetch = usePrefetchConversation(orgId);
   const warm = () => {
@@ -356,7 +360,7 @@ export function OpensConversation({
     <Link href={peekHref} asChild>
       <Link.Trigger>
         {/* A conversation that starts keeps its own press; the link only serves its preview. */}
-        <RowTrigger row={item} onOpen={onOpen} own={starts ? open : undefined} />
+        <RowTrigger row={item} onOpen={onOpen} own={starts ? open : undefined} channelId={r.channelId} />
       </Link.Trigger>
       <Link.Preview />
       {starts || actions.length > 0 ? (
@@ -383,11 +387,13 @@ export function OpensConversation({
  */
 function RowTrigger({
   row,
+  channelId,
   onOpen,
   own,
   onPress,
 }: {
   row: (press: () => void) => ReactNode;
+  channelId: string;
   onOpen?: (() => void) | undefined;
   own?: (() => void) | undefined;
   onPress?: () => void;
@@ -396,6 +402,7 @@ function RowTrigger({
     own ??
       (() => {
         onOpen?.();
+        if (PERF_BENCH) noteChatPush(channelId);
         onPress?.();
       }),
   );

@@ -146,10 +146,21 @@ let openingStages: Record<string, number> = {};
 /** What the opening measured on its way (how far from its end the list was at each look), logged as `chatOpenValues`. */
 let openingValues: Record<string, number | null> = {};
 
+// The system may keep a pressed row visible for the whole push. Time from the navigation request, including
+// routing and the screen's first task, separately from the list's own measurements. Never log a conversation id.
+let requested: { channelId: string; at: number } | null = null;
+export function noteChatPush(channelId: string) {
+  if (PERF_BENCH) requested = { channelId, at: now() };
+}
+
 /** The conversation's screen drew for the first time: a new opening's moments start here. */
-export function noteChatScreen() {
+export function noteChatScreen(channelId: string) {
   if (!PERF_BENCH) return;
-  openingStages = { screen: now() };
+  const screen = now();
+  openingStages = { screen };
+  // A cancelled navigation, then a deep link or a peek at the same conversation, is not a slow tap.
+  if (requested?.channelId === channelId && screen - requested.at < 5000) openingStages.request = requested.at;
+  requested = null;
   openingValues = {};
 }
 
@@ -191,6 +202,7 @@ export function chatShown(list: BenchList | null | undefined) {
     markChatOpening("shown");
     logPerf("chatOpen", shownAt - openingAt);
     logPerf("chatOpenStages", openingStagesFrom(openingAt));
+    if (openingStages.request !== undefined) logPerf("chatPush", openingStagesFrom(openingStages.request));
     logPerf("chatOpenValues", openingValues);
   }
   openingAt = 0;

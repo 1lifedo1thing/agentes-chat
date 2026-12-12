@@ -52,7 +52,7 @@ on:
         type: string
         required: false
       tours:
-        description: "With `screens`: the preview links to walk, separated by spaces (what follows agenteschat://)"
+        description: "With `screens`: preview links separated by spaces (what follows agenteschat://), or just perf-chat to time the sample workspace"
         type: string
         default: "preview?tour=toolbar&v=toolbar preview/kit preview/kit?header=menu preview/sheet"
       devices:
@@ -392,7 +392,16 @@ jobs:
       # As the Xcode build does it: the bundle, its assets beside it, compiled for Hermes.
       - name: This commit's JavaScript
         working-directory: apps/mobile
+        env:
+          TOURS: ${{ inputs.tours }}
         run: |
+          # Only this unsigned Simulator copy can use the phone pictures' team. The existing Metro guard still
+          # refuses picture data in the production app and on EAS.
+          if [ "$TOURS" = perf-chat ]; then
+            export APP_VARIANT=preview EXPO_PUBLIC_PICTURES=1
+            channel=$(bun -e 'import { ENG_ID } from "../web/test/fake-api"; console.log(ENG_ID)')
+            echo "PERF_CHANNEL=$channel" >> "$GITHUB_ENV"
+          fi
           entry=$(node -e "require('expo/scripts/resolveAppEntry')" "$PWD" ios absolute | tail -n 1)
           bunx expo export:embed --platform ios --dev false --reset-cache \
             --entry-file "$entry" --bundle-output "$RUNNER_TEMP/main.js" --assets-dest "$APP"
@@ -452,6 +461,16 @@ jobs:
                   --predicate 'eventMessage CONTAINS "[perf]"' > "$log" 2>&1 &
                 stream=$!
                 sleep 1
+                if [ "$TOURS" = perf-chat ]; then
+                  # The measuring walk opens the same channel three times. No screenshots while timing frames.
+                  xcrun simctl launch "$udid" "$bundle" -perfTour "$PERF_CHANNEL" > /dev/null
+                  deadline=$((SECONDS + 240))
+                  until grep -Fq '[perf] tour.done' "$log" || [ "$SECONDS" -ge "$deadline" ]; do sleep 2; done
+                  kill "$stream" 2> /dev/null || true
+                  grep -F '[perf] tour.done' "$log"
+                  grep -F '[perf] chatPush ' "$log"
+                  continue
+                fi
                 docs="$(xcrun simctl get_app_container "$udid" "$bundle" data 2> /dev/null)/Documents"
                 rm -f "$docs/preview-step.txt" "$docs/preview-error.txt" "$docs/preview-shot.txt"
                 # Each picture is answered (`preview-shot.txt`) and the walk waits for it (tour.ts `whenShot`): one

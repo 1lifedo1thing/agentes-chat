@@ -87,6 +87,13 @@ needs the watchOS platform on the runner; a run downloads it when it's missing. 
 watch app built for the watchOS Simulator and opened on its sample screens (`-demo <scene>`), the pictures kept as the
 run's artifact (`watch-screens-<run>`).
 
+To time conversation pushes, set **screens** to an iOS Simulator run ID, **tours** to `perf-chat` and **devices**
+to the same device on both runs. This rebundles just the unsigned Simulator copy with the phone pictures' sample
+team. The logs in `ios-screens-<run>` include three `chatPush` entries per theme. Each time is in milliseconds
+from requesting navigation, including the stack event received by JavaScript (`transitionStart`) and the placed
+list (`shown`). These are timings on that runner, without a physical tap. Compare a first opening with a first
+opening and repeat visits with repeat visits.
+
 ## Get a build on a phone with EAS
 
 1. One time, on expo.dev: create an access token (Account settings → Access tokens). The EAS project

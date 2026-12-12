@@ -26,7 +26,8 @@ class FixedDate extends RealDate {
     return fixed;
   }
 }
-globalThis.Date = FixedDate as DateConstructor;
+// The Simulator's timing walk uses the same team. Its scroll and transition timers need a running clock.
+if (process.env.EXPO_PUBLIC_PERF_LOG !== "1") globalThis.Date = FixedDate as DateConstructor;
 
 const world = current();
 

@@ -5,7 +5,7 @@ import { openSectionSheet } from "@/features/dock/SectionSheet";
 import { isDocked } from "@/features/dock/sheets";
 import { hasLaunched } from "@/lib/after-launch";
 import { msSinceStart } from "@/lib/perf";
-import { type FrameStats, frameStats, logPerf, PERF_BENCH } from "@/lib/perf-bench";
+import { type FrameStats, frameStats, logPerf, noteChatPush, PERF_BENCH } from "@/lib/perf-bench";
 import { type TourStep, tourSteps } from "@/lib/perf-tour";
 import { router } from "@/ui/navigation";
 
@@ -162,8 +162,10 @@ const WATCH_MS: Record<TourStep["go"], number> = { chat: 2000, back: 1200, tab: 
 
 async function runTour(conversation: string) {
   const go = (step: TourStep) => {
-    if (step.go === "chat") router.push(`/chat/${conversation}` as never);
-    else if (step.go === "back") router.back();
+    if (step.go === "chat") {
+      noteChatPush(conversation);
+      router.push(`/chat/${conversation}` as never);
+    } else if (step.go === "back") router.back();
     else if (step.go === "tab") router.navigate(step.href as never);
     else openSectionSheet(step.section);
   };

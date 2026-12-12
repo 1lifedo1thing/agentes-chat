@@ -135,7 +135,7 @@ export function ChatScreen({
 }) {
   // Measuring builds only: the screen's first render starts the opening's moments, and its first commit is one of them,
   // as are the end of the task that made it (its views handed to the system: the push can start) and the next frame.
-  useState(noteChatScreen);
+  useState(() => noteChatScreen(channelId));
   useLayoutEffect(() => {
     if (!PERF_BENCH) return;
     markChatOpening("screenCommit");
@@ -306,6 +306,7 @@ function Chat({
   }, [askListUp]);
   const onScreenLayout = useCallback(
     (e: LayoutChangeEvent) => {
+      if (PERF_BENCH) markChatOpening("layout");
       const { width, height } = e.nativeEvent.layout;
       screenSize.current = { width, height };
       if (walledRef.current)

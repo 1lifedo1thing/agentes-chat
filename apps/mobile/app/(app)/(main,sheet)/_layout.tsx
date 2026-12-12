@@ -9,6 +9,7 @@ import { noteScreenMove } from "@/features/lightbox/screen";
 import { isStill, STILL_PARAM } from "@/features/links/landing";
 import { ScreenError } from "@/features/shared/ScreenError";
 import { isFromSky, YOU_SKY_PARAM, YOU_SKY_PUSH } from "@/features/you-sky/logic";
+import { markChatOpening, PERF_BENCH } from "@/lib/perf-bench";
 import { coverBarOptions, usePushedOptions, useScrollUnderPushedOptions, useSideInsets, useTheme } from "@/ui";
 import { LandOn } from "@/ui/navigation";
 import { noteTransitionEnd } from "@/ui/transition";
@@ -39,9 +40,10 @@ const stackListeners = ({
   route,
 }: {
   navigation: { setParams: (params: object) => void };
-  route: { key: string; params?: object | undefined };
+  route: { key: string; name?: string; params?: object | undefined };
 }) => ({
   transitionStart: (e: { data?: { closing?: boolean } }) => {
+    if (PERF_BENCH && !e.data?.closing && route.name === "chat/[channelId]") markChatOpening("transitionStart");
     slideListeners.transitionStart();
     noteScreenMove(route.key, e.data?.closing ? "disappear" : "appear");
   },
