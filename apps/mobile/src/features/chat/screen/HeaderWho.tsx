@@ -1,17 +1,26 @@
 import type { RosterMember } from "@agenteschat/client";
 import { bodyTones, type Expression } from "@agenteschat/ui/agent/engine";
-import { memo, type ReactNode, useEffect, useRef, useState } from "react";
+import { memo, type ReactElement, type ReactNode, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { AuraFace } from "@/agent/AuraFace";
 import { LivePause } from "@/agent/live";
 import { agentLayout } from "@/agent/poses";
-import { Glass, haptics, motion, PressScale, SCREEN_X, Text, useReducedMotion, useTheme } from "@/ui";
-import { rippleOf } from "@/ui/ripple";
+import { Glass, haptics, motion, PressScale, SCREEN_X, Text, TOUCH, useReducedMotion, useTheme } from "@/ui";
 import { AgentFace, AgentTile, Face } from "../../shared/Face";
 import { agentLook } from "../../shared/logic";
 import { useRowDirectory } from "../row-data";
-import { BAR_ROW, BODY_BELOW_ROW, MEMBER_GAP, membersRow, NAME_PILL, TAP_HOLD_MS, tapFace } from "./who-logic";
+import {
+  BAR_ROW,
+  BODY_BELOW_ROW,
+  MEMBER_RIM,
+  memberPosition,
+  membersRow,
+  membersWidth,
+  NAME_PILL,
+  TAP_HOLD_MS,
+  tapFace,
+} from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -156,12 +165,32 @@ export const DmPersonFace = memo(function DmPersonFace({
   );
 });
 
-/**
- * Who is in a channel: its first members (`membersRow`, three at most) side by side, `MEMBER_GAP` apart and never one
- * over another, so every face and letter reads; how many are in it is the name's line, so no "+N" tile. People and
- * agents fill the same tile (30% corners), an agent in its aura while it works here. A soft shadow lifts the tiles
- * over the channel's name on iOS. On Android they sit flat before "⋮". Pressing the row opens the member list.
- */
+/** Portraits share their size, corner and outline. The middle one sits above the others without rotating the art. */
+export function MemberPortraits({ tile, children }: { tile: number; children: ReactElement[] }) {
+  const c = useTheme().colors;
+  const size = tile + 2 * MEMBER_RIM;
+  const borderRadius = Math.round(tile * 0.3) + MEMBER_RIM;
+  return (
+    <View pointerEvents="none" style={[styles.members, { width: membersWidth(children.length, tile) }]}>
+      {children.map((face, i) => (
+        <View
+          key={face.key}
+          style={[
+            styles.portrait,
+            IOS && styles.lift,
+            { width: size, height: size, borderRadius, backgroundColor: c.bg },
+            memberPosition(i, children.length, tile),
+            !IOS && { marginBottom: (TOUCH - size) / 2 },
+          ]}
+        >
+          {face}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** The first three members in roster order. Their count lives in the channel name. The whole group opens the list. */
 export const MembersRow = memo(function MembersRow({
   roster,
   working,
@@ -176,32 +205,35 @@ export const MembersRow = memo(function MembersRow({
   label: string;
   onPress: () => void;
 }) {
-  const c = useTheme().colors;
-  const faces = membersRow(roster);
   const corner = Math.round(tile * 0.3);
-  const lifted = IOS ? [styles.lift, { borderRadius: corner, backgroundColor: c.bg }] : null;
   return (
-    <Pressable
+    <PressScale
       onPress={onPress}
+      haptic={false}
       // On iOS the name under it says the same and does the same: a screen reader reads that one.
       accessible={!IOS}
       accessibilityElementsHidden={IOS}
       accessibilityRole="button"
       accessibilityLabel={label}
-      android_ripple={rippleOf(c.ripple, { borderless: true })}
+      ripple={{ borderless: true }}
       hitSlop={6}
-      style={[styles.members, IOS && styles.membersOnBar]}
     >
-      {faces.map((member) => (
-        <View key={`${member.type}:${member.id}`} style={lifted}>
-          {member.type === "agent" ? (
-            <AgentTile agentId={member.id} size={tile} radius={corner} working={working.has(member.id)} />
+      <MemberPortraits tile={tile}>
+        {membersRow(roster).map((member) =>
+          member.type === "agent" ? (
+            <AgentTile
+              key={`agent:${member.id}`}
+              agentId={member.id}
+              size={tile}
+              radius={corner}
+              working={working.has(member.id)}
+            />
           ) : (
-            <Face who={member} size={tile} live={false} radius={corner} />
-          )}
-        </View>
-      ))}
-    </Pressable>
+            <Face key={`person:${member.id}`} who={member} size={tile} live={false} radius={corner} />
+          ),
+        )}
+      </MemberPortraits>
+    </PressScale>
   );
 });
 
@@ -271,10 +303,12 @@ const styles = StyleSheet.create({
   caster: { position: "absolute", shadowOpacity: 0.28, shadowRadius: 8, shadowOffset: { width: 0, height: 6 } },
   layer: { position: "absolute" },
   person: { width: PERSON_FACE, height: PERSON_FACE },
-  members: { flexDirection: "row", alignItems: "center", gap: MEMBER_GAP },
-  // On iOS's bar the tiles stand at the row's foot, `BODY_BELOW_ROW` over the name's pill, as the DM's agent does.
-  membersOnBar: { height: BAR_ROW, alignItems: "flex-end" },
-  // A tile off the glass: a hairline's worth of edge and a soft shadow under it.
+  members: { height: TOUCH },
+  portrait: {
+    position: "absolute",
+    alignItems: "center",
+    justifyContent: "center",
+  },
   lift: {
     shadowColor: "#000000",
     shadowOpacity: 0.12,
