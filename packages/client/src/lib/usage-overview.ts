@@ -1,3 +1,4 @@
+import { matchesWords } from "@agenteschat/ui/search";
 import type { TFunction } from "i18next";
 import type { UsageOutlook, UsageOverview, UsageOverviewPeriod } from "../api/types";
 import { CLI_OF_BRAIN, CLI_PROGRAMS } from "./activity";
@@ -32,19 +33,22 @@ export const modelName = (m: { key: string; label: string | null }) =>
 
 /** The chart's series key for the models past the biggest ones. */
 export const OTHER_MODELS = "other";
-/** At most this many series in the chart: past it, the smallest models go together. */
-const SERIES = 5;
+/** The two summaries show as many rows as the chart has room for series. */
+const OVERVIEW_ROWS = 5;
 
 export type OverviewModel = UsageOverview["models"][number] & { name: string };
+export type OverviewPart = OverviewModel | UsageOverview["agents"][number];
+
+/** The full model list keeps the chart legend's names, including those grouped under "Other". */
+const namedModel = (m: UsageOverview["models"][number]): OverviewModel => ({ ...m, name: modelName(m) });
 
 /** The models as the chart and its list show them: the biggest, then the rest as one ("Outros modelos"). */
 export function overviewModels(t: TFunction, models: UsageOverview["models"]): OverviewModel[] {
-  const named = models.map((m) => ({ ...m, name: modelName(m) }));
-  if (named.length <= SERIES) return named;
-  const rest = named.slice(SERIES - 1);
+  if (models.length <= OVERVIEW_ROWS) return models.map(namedModel);
+  const rest = models.slice(OVERVIEW_ROWS - 1);
   const priced = rest.filter((m) => m.usd !== undefined && m.usd !== null);
   return [
-    ...named.slice(0, SERIES - 1),
+    ...models.slice(0, OVERVIEW_ROWS - 1).map(namedModel),
     {
       key: OTHER_MODELS,
       label: null,
@@ -59,6 +63,47 @@ export function overviewModels(t: TFunction, models: UsageOverview["models"]): O
         : {}),
     },
   ];
+}
+
+export interface OverviewList {
+  kind: "model" | "agent";
+  title: string;
+  search: string;
+  rows: OverviewPart[];
+  all: OverviewPart[];
+}
+
+/** The chart keeps its legend. Opening a list shows each entry separately, in the server's order. */
+export function overviewLists(t: TFunction, { models, agents }: Pick<UsageOverview, "models" | "agents">) {
+  const legend = overviewModels(t, models);
+  return {
+    models: {
+      kind: "model",
+      title: t("usageOverview.byModel"),
+      search: t("models.search"),
+      rows: legend,
+      all: models.length > legend.length ? models.map(namedModel) : legend,
+    },
+    agents: {
+      kind: "agent",
+      title: t("usageOverview.byAgent"),
+      search: t("agentPicker.search"),
+      rows: agents.slice(0, OVERVIEW_ROWS),
+      all: agents,
+    },
+  } satisfies Record<"models" | "agents", OverviewList>;
+}
+
+/** Like the agent picker, offer search from seven entries on. Filtering never changes the period's shares. */
+export function overviewMatches(list: OverviewList, query: string) {
+  const searchable = list.all.length >= 7;
+  const rows =
+    searchable && query.trim()
+      ? list.all.filter((part) =>
+          matchesWords("key" in part ? `${part.label ?? part.name} ${part.key} ${part.provider}` : part.name, query),
+        )
+      : list.all;
+  return { searchable, rows };
 }
 
 export interface OverviewDay {
