@@ -744,6 +744,8 @@ function Makers({ form, onDone }: { form: ConnectKey; onDone: () => void }) {
           value: CUSTOM_PROVIDER as string,
           label: t("endpoint.option"),
           description: t("endpoint.optionSub"),
+          // Whole: the servers it names are how a person knows it's theirs.
+          subLines: 0,
           mark: CUSTOM_PROVIDER as string,
           keywords: "",
         },

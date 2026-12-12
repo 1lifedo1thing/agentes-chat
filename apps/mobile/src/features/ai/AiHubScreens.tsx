@@ -31,6 +31,7 @@ import {
   GroupedList,
   GroupedRow,
   ProviderLogo,
+  rowFace,
   SkeletonList,
   Text,
   type TextTone,
@@ -39,7 +40,9 @@ import {
 import { router } from "@/ui/navigation";
 import { ReorderList } from "@/ui/ReorderList";
 import { SCREEN_X, SPACE } from "@/ui/rhythm";
+import { CargoMark } from "../roles/parts";
 import { chooseAction, SettingsPage } from "../settings/parts";
+import { Face } from "../shared/Face";
 import { LoadFailed } from "../shared/FirstUse";
 import { useColors, useDirectory, useMeId } from "../shared/hooks";
 import { pickOne } from "../shared/PickerSheet";
@@ -415,10 +418,19 @@ export function AccountAudienceScreen({
   const saved = now?.mode === mode ? (mode === "roles" ? now.roleIds : now.userIds) : [];
   const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
   const chosen = picked ?? new Set(saved);
+  // Each with its mark: a role's own, a person's small face (a list of people shows who they are).
   const options =
     mode === "roles"
-      ? (roles.data?.roles ?? []).filter((r) => !isEveryone(r)).map((r) => ({ id: r.id, label: roleName(t, r) }))
-      : (members.data ?? []).filter((m) => m.userId !== a?.ownerId).map((m) => ({ id: m.userId, label: m.name }));
+      ? (roles.data?.roles ?? [])
+          .filter((r) => !isEveryone(r))
+          .map((r) => ({ id: r.id, label: roleName(t, r), lead: <CargoMark role={r} size={rowFace(30)} /> }))
+      : (members.data ?? [])
+          .filter((m) => m.userId !== a?.ownerId)
+          .map((m) => ({
+            id: m.userId,
+            label: m.name,
+            lead: <Face who={{ type: "person", id: m.userId }} size={rowFace(30)} live={false} />,
+          }));
   const loading = ai.isPending || (mode === "roles" ? roles.isPending : members.isPending);
   const save = () => {
     if (!a || !now || chosen.size === 0) return;
@@ -459,8 +471,10 @@ export function AccountAudienceScreen({
             {options.map((o) => (
               <GroupedRow
                 key={o.id}
+                leading={o.lead}
                 label={o.label}
                 checked={chosen.has(o.id)}
+                many
                 onPress={() =>
                   setPicked(() => {
                     const next = new Set(chosen);
