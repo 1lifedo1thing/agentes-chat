@@ -1,4 +1,11 @@
-import type { DirectMessage, LiveConsult, LiveRun, RosterMember, RunConsultation } from "@agenteschat/client";
+import type {
+  ChannelMember,
+  DirectMessage,
+  LiveConsult,
+  LiveRun,
+  RosterMember,
+  RunConsultation,
+} from "@agenteschat/client";
 import { activityVerb } from "@agenteschat/client/lib/activity";
 import { capitalize } from "@agenteschat/client/lib/format";
 import { memo, type ReactNode, useMemo } from "react";
@@ -401,7 +408,7 @@ export const ChannelWho = memo(function ChannelWho({
   label,
   onPress,
 }: WhoHands & {
-  roster: (RosterMember | null)[] | undefined;
+  roster: (ChannelMember | null)[] | undefined;
   group: { agentIds: string[]; count: number } | null;
   runs: LiveRun[];
   label: string;

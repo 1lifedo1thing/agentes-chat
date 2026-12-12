@@ -12,8 +12,7 @@ import { groupFaceOf } from "@agenteschat/client/lib/group-conversations";
 import { issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
 import { textOrMedia } from "@agenteschat/client/lib/media";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useNavigation } from "expo-router";
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -34,6 +33,7 @@ import { agentTasksHref } from "../../task-manager/logic";
 import { barLayout, moreMenu, workRows } from "../bar-layout";
 import { DmComputerWords, dmComputerAction, openDmComputer } from "../DmComputerButton";
 import { useGroupConversation } from "../GroupCover";
+import { useRowMeId } from "../row-data";
 import { optionMenuItem, useChannelOptionRows, useThreadOptionRows } from "../sheets";
 import { MemberButton, MemberFace, MembersRow } from "./HeaderWho";
 import { useLatest } from "./hooks";
@@ -42,7 +42,15 @@ import type { ChatData } from "./useChatData";
 import type { ChatRows } from "./useChatRows";
 import type { ConversationActions, ConversationOptionsOf } from "./useConversationActions";
 import type { FollowEnd } from "./useFollowEnd";
-import { FRONT_TILE, MEMBER_TILE, memberLayers, membersRow, membersWidth, nameTopOf } from "./who-logic";
+import {
+  FRONT_TILE,
+  MEMBER_TILE,
+  memberLayers,
+  membersRow,
+  membersWidth,
+  nameTopOf,
+  openingMembers,
+} from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -191,6 +199,7 @@ export function useChatTitle({
  */
 export function ChatHeader({
   channelId,
+  sliding,
   threadId,
   title,
   subtitle,
@@ -220,6 +229,7 @@ export function ChatHeader({
   Pick<ChatRows, "lineBase" | "consultData"> &
   Pick<FollowEnd, "far" | "unseen"> & {
     channelId: string;
+    sliding: boolean;
     threadId: string | null;
     title: string;
     subtitle: string | undefined;
@@ -325,7 +335,13 @@ export function ChatHeader({
   const sides = centred ? (layout.sides ?? undefined) : undefined;
   const aura = layout.aura;
   // How many are in it, in words ("10 members"), as the channel's settings say it.
-  const hereLine = roster.data ? t("channel.memberCount", { count: roster.data.length }) : undefined;
+  const me = useRowMeId();
+  const opening = useMemo(
+    () => (channel && !isThread && !roster.data ? openingMembers(channel, me) : undefined),
+    [channel, isThread, roster.data, me],
+  );
+  const total = roster.data?.length ?? opening?.count;
+  const hereLine = total !== undefined ? t("channel.memberCount", { count: total }) : undefined;
   // A personal workspace's group conversation (ADR 0159), from a server that lists its agents: its agents as its face
   // and who is in it under its name ("Você, Ana, Teo e Rita"), as the web's header.
   const groupTalk = useGroupConversation(channel, roster.data);
@@ -439,7 +455,8 @@ export function ChatHeader({
   // The glass sits between the two side faces on the screen and the centre face on the system bar.
   // Keep the same room while the roster loads. Each portrait is mounted in exactly one layer.
   const layered = whoBar && pillKind === "channel" && !group && !peeking;
-  const layers = useMemo(() => (layered ? memberLayers(roster.data ?? []) : null), [layered, roster.data]);
+  const portraits = roster.data ?? opening?.faces;
+  const layers = useMemo(() => (layered ? memberLayers(portraits ?? []) : null), [layered, portraits]);
   const behind = layers?.back ?? roster.data;
   const front = layers?.front;
   const count = layers?.back.length ?? 0;
@@ -654,7 +671,9 @@ export function ChatHeader({
         />
       )}
       {namePill}
-      {dmComputer ? (
+      {/* Reading the computer adds another item to the native menu and rebuilds the bar.
+          A plain iPhone push can wait until the menu is interactive. */}
+      {dmComputer && !sliding ? (
         <DmComputerWords
           agentId={dmComputer.agentId}
           onWords={setComputerWords}
@@ -715,13 +734,6 @@ export function MenuBar({
   onPress: () => void;
 }) {
   const { t } = useTranslation();
-  // iOS 26 blurs the conversation under its own bar only down to the bar's foot: under a name that hangs below the bar
-  // (`NamePill`) that foot read as a line across the screen. The conversation's own soft edge (`EdgeBlur`, `ChatScreen`)
-  // already reaches past the name, so the system's stays off here.
-  const navigation = useNavigation();
-  useLayoutEffect(() => {
-    if (IOS) navigation.setOptions({ scrollEdgeEffects: { top: "hidden" } });
-  }, [navigation]);
   // The options' rows only where "…" is the system's menu and lists them (not a session's, which has its own).
   const lists = work.length > 0 && !session;
   const [first, second] = useThreadOptionRows(lists && options.kind === "thread" ? options : null);

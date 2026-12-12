@@ -3,7 +3,7 @@ import { textOrMedia } from "@agenteschat/client/lib/media";
 import { plainLines } from "@agenteschat/ui/markdown";
 import { useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, type RefObject, useCallback, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { Dimensions, StyleSheet, View } from "react-native";
 import { useScreenReaderOn } from "@/lib/screen-reader";
 import { Text, useTheme, useToast } from "@/ui";
 import { type MenuItem, SystemMenu, SystemMenuActions, SystemMenuPreview, useMenuClose } from "@/ui/SystemMenu";
@@ -70,17 +70,16 @@ export function MessageMenuFor({ context, children }: { context: MessageActionsC
   // A message taller than a third of the screen isn't lifted whole: the menu shows its start (`MessagePreview`). Lifted
   // whole, a long one filled the screen and the menu sat over half of it. Measured as the finger rests, each time (its
   // words may have grown since).
-  const screen = useWindowDimensions();
   const [tall, setTall] = useState(false);
-  const sized = useCallback(
-    (size: { height: number }) => setTall(size.height > screen.height * TALL_SHARE),
-    [screen.height],
-  );
-  const previewWidth = Math.min(screen.width - 2 * PREVIEW_SIDE, PREVIEW_MAX);
+  const sized = useCallback((size: { height: number }) => {
+    // Only a hold needs the height. A dimensions listener on every row added work to every list mount.
+    const screen = Dimensions.get("window");
+    setTall(size.height > screen.height * TALL_SHARE);
+  }, []);
   return (
     <SystemMenu
       actions={armed ? <BuiltMenu context={menuContext} /> : null}
-      preview={armed && tall ? <MessagePreview message={context.message} width={previewWidth} /> : null}
+      preview={armed && tall ? <MessagePreview message={context.message} /> : null}
       onArm={armed ? undefined : arm}
       onSize={sized}
       onClosed={closed}
@@ -139,8 +138,9 @@ function MenuWrites({ messageId, into }: { messageId: string; into: RefObject<Wr
  * A long message's start, shown by its menu in place of the whole message: who wrote it and its first lines, in the
  * conversation's text size (its words, else what it holds: "Photo", "File"). Its height is its own, measured.
  */
-function MessagePreview({ message: m, width }: { message: Message; width: number }) {
-  const { t } = useRowEnv();
+function MessagePreview({ message: m }: { message: Message }) {
+  const { t, width: screenWidth } = useRowEnv();
+  const width = Math.min(screenWidth - 2 * PREVIEW_SIDE, PREVIEW_MAX);
   const dir = useRowDirectory();
   const c = useColors();
   const { scheme } = useTheme();

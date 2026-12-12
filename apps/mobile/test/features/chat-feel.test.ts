@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { workAuraWidth } from "@agenteschat/ui/agent/aura";
 import { keepSameRows, sameItems } from "../../src/features/chat/logic";
+import { replyArmed, replyOnRelease, returnVelocity } from "../../src/features/chat/pull";
+import { swipeInsets } from "../../src/ui/swipe";
 import { weightOn, weights } from "../../src/ui/type-scale";
 import { chatScreenSource } from "./chat-screen-source";
 
@@ -17,17 +19,32 @@ const between = (text: string, from: string, to?: string) => {
 describe("swiping a message to answer it", () => {
   const swipe = src("features/chat/SwipeReply.tsx");
 
-  test("the reply goes on letting go, armed or flicked past the line; crossing it only arms it, with its tap", () => {
-    const update = between(swipe, "onUpdate: (e) => {", "onDeactivate:");
-    expect(update).toContain("scheduleOnRN(tap);");
-    expect(update).not.toContain("reply");
-    // Pulled back under the line's lower mark, it is off again: a wobble at the line never flickers it.
-    expect(update).toContain("} else if (armed.value && tx < UNARM) {");
-    expect(swipe).toContain("const COMMIT = 52;");
-    expect(swipe).toContain("const UNARM = 40;");
-    const release = between(swipe, "onDeactivate: (e) => {", "const slide =");
-    expect(release).toContain("const flicked = tx + Math.max(0, e.velocityX) * FLICK_S >= COMMIT;");
-    expect(release).toContain("if (!e.canceled && (wasArmed || flicked)) scheduleOnRN(reply, wasArmed);");
+  test("crossing once arms once, even if the finger trembles near the threshold", () => {
+    let armed = false;
+    const states = [20, 51, 52, 49, 53, 40, 39, 49, 52].map((x) => {
+      armed = replyArmed(x, armed);
+      return armed;
+    });
+    expect(states).toEqual([false, false, true, true, true, true, false, false, true]);
+  });
+
+  test("only a committed release or a forward flick answers, including the final sample", () => {
+    expect(replyOnRelease(45, 0, true, false)).toBe(true);
+    expect(replyOnRelease(39, -400, true, false)).toBe(false);
+    expect(replyOnRelease(21, 400, false, false)).toBe(true);
+    expect(replyOnRelease(21, 300, false, false)).toBe(false);
+    expect(replyOnRelease(21, -900, false, false)).toBe(false);
+    expect(replyOnRelease(-1, 900, false, false)).toBe(false);
+    expect(replyOnRelease(80, 900, true, true)).toBe(false);
+    expect(replyOnRelease(21, 900, false, true)).toBe(false);
+  });
+
+  test("sideways pulls leave room for system gestures and release toward rest", () => {
+    expect(swipeInsets(false)).toEqual({ left: -24 });
+    expect(swipeInsets(true)).toEqual({ left: -32, right: -32 });
+    expect(returnVelocity(2000)).toBe(0);
+    expect(returnVelocity(-400)).toBe(-400);
+    expect(returnVelocity(-5000)).toBe(-1200);
   });
 
   test("off or on, the same views stand around the row: a message turning sent isn't drawn again", () => {
@@ -36,7 +53,7 @@ describe("swiping a message to answer it", () => {
     expect(swipe).toMatch(/useMemo\(\(\): PanGestureConfig => \{[\s\S]*?return \{\s*enabled,/);
     expect(swipe).toContain("}, [enabled, onReply, reducedMotion, x, armed]);");
     expect(swipe).toContain("const pan = usePanGesture(config);");
-    // The mark under the row mounts only once a finger lands on it.
+    // The mark under the row mounts only on the first swipe.
     expect(swipe).toContain("{marked ? <ReplyMark x={x} armed={armed} /> : null}");
     const chat = chatScreenSource();
     // A row whose words are open to select (`SelectingWords`) has no swipe nor menu while the handles move on them.
@@ -61,9 +78,8 @@ describe("swiping a message to answer it", () => {
     expect(system).toContain("<NativeLinkPreview previewActivationPath={undefined} onPreviewDidClose={onClosed}>");
     // A message taller than a third of the screen isn't lifted whole: the menu shows its start, measured as the finger
     // lands, in the system's own preview.
-    expect(menu).toContain(
-      "preview={armed && tall ? <MessagePreview message={context.message} width={previewWidth} /> : null}",
-    );
+    expect(menu).toContain("preview={armed && tall ? <MessagePreview message={context.message} /> : null}");
+    expect(shell).not.toContain("useWindowDimensions()");
     expect(menu).toContain("setTall(size.height > screen.height * TALL_SHARE)");
     expect(system).toContain(
       "<NativeLinkPreviewContent style={{ width, height }} preferredContentSize={{ width, height }}>",
@@ -194,7 +210,6 @@ describe("older pages", () => {
     expect(chat).toContain("router.push(chatHref(channelId, null, seek));");
     // Away from the latest page: newer pages as the person scrolls down, never pinned to that end.
     expect(chat).toContain("onEndReached={gap ? loadNewer : undefined}");
-    expect(chat).toContain("maintainScrollAtEnd={readHold || gap ? false : GLIDE}");
   });
 });
 

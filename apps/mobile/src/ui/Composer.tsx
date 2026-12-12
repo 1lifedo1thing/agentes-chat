@@ -796,6 +796,7 @@ export function Composer({
             {/* A quiet round button: the neutral fill, the "+"'s at the capsule's other end. */}
             <PressScale
               to={0.9}
+              unstable_pressDelay={0}
               onPress={mediaButton.onPress}
               accessibilityRole="button"
               accessibilityLabel={mediaButton.label}
@@ -861,6 +862,7 @@ const PlusButton = memo(function PlusButton({
   return (
     <PressScale
       to={0.9}
+      unstable_pressDelay={0}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -955,58 +957,7 @@ const SendButton = memo(function SendButton({
   const { colors, reducedMotion } = useTheme();
   const fill = accent ?? colors.ink;
   const onFill = accent ? TINT_TEXT : colors.bg;
-  const hold = holdHint !== null;
   const mode = useSharedValue(stop ? 1 : 0);
-  const ring = useSharedValue(0);
-  const pressed = useSharedValue(0);
-  const held = useSharedValue(false);
-  const trackOpacity = useDerivedValue(() => (ring.value > 0.001 ? 1 : 0));
-  const holdNow = () => {
-    haptics.firm();
-    onHold();
-  };
-  const longPress = useLongPressGesture({
-    enabled: hold,
-    minDuration: HOLD_SEND_MS,
-    maxDistance: 24,
-    // The capsule's height to the finger, as the plain button's: the view takes the same slop (iOS routes the touch
-    // by it).
-    hitSlop: INSET,
-    onBegin: () => {
-      "worklet";
-      held.value = false;
-      pressed.value = reducedMotion ? 1 : withTiming(1, PRESS_IN);
-      // Linear, as time passes, and only once the touch has lasted past a tap: it still closes when the hold lands.
-      ring.value = withDelay(
-        RING_DELAY_MS,
-        withTiming(1, { duration: HOLD_SEND_MS - RING_DELAY_MS, easing: Easing.linear }),
-      );
-    },
-    onActivate: () => {
-      "worklet";
-      held.value = true;
-      ring.value = withTiming(0, { duration: 200, easing: EASE_OUT });
-      scheduleOnRN(holdNow);
-    },
-    onFinalize: () => {
-      "worklet";
-      pressed.value = reducedMotion ? 0 : withTiming(0, PRESS_OUT);
-      if (held.value) return;
-      cancelAnimation(ring);
-      ring.value = withTiming(0, { duration: 150, easing: EASE_OUT });
-    },
-  });
-  const tap = useTapGesture({
-    enabled: hold,
-    maxDuration: HOLD_SEND_MS - 20,
-    hitSlop: INSET,
-    onDeactivate: () => {
-      "worklet";
-      scheduleOnRN(onPress);
-    },
-  });
-  const gesture = useExclusiveGestures(longPress, tap);
-  const pressStyle = useAnimatedStyle(() => ({ transform: [{ scale: 1 - 0.1 * pressed.value }] }));
   useEffect(() => {
     const to = stop ? 1 : 0;
     // Both springs give their mass: with Reanimated 4's default of 4 they overshoot by half and take seconds to settle.
@@ -1038,41 +989,13 @@ const SendButton = memo(function SendButton({
       style={styles.sendBox}
     >
       {holdHint !== null ? (
-        <>
-          {ANDROID ? (
-            <HoldRing ring={ring} track={colors.line2} ink={fill} />
-          ) : (
-            <Canvas style={styles.ring} pointerEvents="none">
-              <Group origin={vec(RING / 2, RING / 2)} transform={[{ rotate: -Math.PI / 2 }]}>
-                <Path path={RING_PATH} style="stroke" strokeWidth={2} color={colors.line2} opacity={trackOpacity} />
-                <Path
-                  path={RING_PATH}
-                  style="stroke"
-                  strokeWidth={2.5}
-                  strokeCap="round"
-                  color={fill}
-                  start={0}
-                  end={ring}
-                />
-              </Group>
-            </Canvas>
-          )}
-          <GestureDetector gesture={gesture}>
-            <Animated.View
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel={label}
-              accessibilityHint={holdHint}
-              hitSlop={INSET}
-              style={[styles.send, { backgroundColor: fill }, pressStyle]}
-            >
-              {glyphs}
-            </Animated.View>
-          </GestureDetector>
-        </>
+        <HoldSendButton label={label} holdHint={holdHint} onPress={onPress} onHold={onHold} fill={fill} onFill={onFill}>
+          {glyphs}
+        </HoldSendButton>
       ) : (
         <PressScale
           to={0.9}
+          unstable_pressDelay={0}
           haptic={false}
           onPress={onPress}
           accessibilityRole="button"
@@ -1088,6 +1011,125 @@ const SendButton = memo(function SendButton({
     </Animated.View>
   );
 });
+
+/** Only install the two native recognizers and the progress ring while a hold can interrupt active work. */
+function HoldSendButton({
+  label,
+  holdHint,
+  onPress,
+  onHold,
+  fill,
+  onFill,
+  children,
+}: {
+  label: string;
+  holdHint: string;
+  onPress: () => void;
+  onHold: () => void;
+  fill: string;
+  onFill: string;
+  children: ReactNode;
+}) {
+  const { colors, reducedMotion } = useTheme();
+  const ring = useSharedValue(0);
+  const pressed = useSharedValue(0);
+  const held = useSharedValue(false);
+  const trackOpacity = useDerivedValue(() => (ring.value > 0.001 ? 1 : 0));
+  const holdNow = () => {
+    haptics.firm();
+    onHold();
+  };
+  const longPress = useLongPressGesture({
+    minDuration: HOLD_SEND_MS,
+    maxDistance: 24,
+    // The capsule's height to the finger, as the plain button's: the view takes the same slop (iOS routes the touch
+    // by it).
+    hitSlop: INSET,
+    onBegin: () => {
+      "worklet";
+      held.value = false;
+      pressed.value = reducedMotion ? 1 : withTiming(1, PRESS_IN);
+      // Linear, as time passes, and only once the touch has lasted past a tap: it still closes when the hold lands.
+      ring.value = withDelay(
+        RING_DELAY_MS,
+        withTiming(1, { duration: HOLD_SEND_MS - RING_DELAY_MS, easing: Easing.linear }),
+      );
+    },
+    onActivate: () => {
+      "worklet";
+      held.value = true;
+      ring.value = withTiming(0, { duration: 200, easing: EASE_OUT });
+      scheduleOnRN(holdNow);
+    },
+    onFinalize: () => {
+      "worklet";
+      pressed.value = reducedMotion ? 0 : withTiming(0, PRESS_OUT);
+      if (held.value) return;
+      cancelAnimation(ring);
+      ring.value = withTiming(0, { duration: 150, easing: EASE_OUT });
+    },
+  });
+  const tap = useTapGesture({
+    maxDuration: HOLD_SEND_MS,
+    maxDistance: 24,
+    hitSlop: INSET,
+    onDeactivate: (e) => {
+      "worklet";
+      if (!e.canceled && !held.value) scheduleOnRN(onPress);
+    },
+  });
+  const gesture = useExclusiveGestures(longPress, tap);
+  const feedback = useAnimatedStyle(() => {
+    if (ANDROID) return { opacity: pressed.value * 0.12 };
+    if (reducedMotion) return { opacity: 1 - pressed.value * 0.15 };
+    return { transform: [{ scale: 1 - 0.1 * pressed.value }] };
+  });
+  return (
+    <>
+      {ANDROID ? (
+        <HoldRing ring={ring} track={colors.line2} ink={fill} />
+      ) : (
+        <Canvas style={styles.ring} pointerEvents="none">
+          <Group origin={vec(RING / 2, RING / 2)} transform={[{ rotate: -Math.PI / 2 }]}>
+            <Path path={RING_PATH} style="stroke" strokeWidth={2} color={colors.line2} opacity={trackOpacity} />
+            <Path
+              path={RING_PATH}
+              style="stroke"
+              strokeWidth={2.5}
+              strokeCap="round"
+              color={fill}
+              start={0}
+              end={ring}
+            />
+          </Group>
+        </Canvas>
+      )}
+      <GestureDetector gesture={gesture}>
+        <Animated.View
+          accessible
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          accessibilityHint={holdHint}
+          accessibilityActions={[{ name: "activate" }, { name: "longpress", label: holdHint }]}
+          onAccessibilityAction={(e) => {
+            if (e.nativeEvent.actionName === "activate") onPress();
+            if (e.nativeEvent.actionName === "longpress") holdNow();
+          }}
+          hitSlop={INSET}
+          style={[styles.send, { backgroundColor: fill }, !ANDROID && feedback]}
+        >
+          {ANDROID ? (
+            <Animated.View
+              pointerEvents="none"
+              style={[StyleSheet.absoluteFill, { backgroundColor: onFill }, feedback]}
+            />
+          ) : null}
+          {children}
+        </Animated.View>
+      </GestureDetector>
+    </>
+  );
+}
 
 /**
  * The field's text: one line is exactly the send button's height, so text, "+" and send share a center

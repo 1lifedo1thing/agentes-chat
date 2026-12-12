@@ -69,7 +69,7 @@ describe("the rows follow the same choice as the web", () => {
     expect(row).not.toContain("compactClock");
     expect(row).toContain("{inBubble || compact ? (");
     expect(row).toContain('move={bubbled ? "giveWay" : compact ? "slide" : null}');
-    expect(await read("chat/swipe-time.tsx")).toContain("const slide = useSwipeSlide(true);");
+    expect(await read("chat/swipe-time.tsx")).toContain("const slide = useContext(PullStyles)?.slide;");
     expect(await read("chat/look.ts")).toContain(
       "compactRow: { paddingLeft: MSG_INSET, paddingRight: 12, gap: COMPACT_GAP },",
     );

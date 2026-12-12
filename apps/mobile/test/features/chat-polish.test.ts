@@ -52,7 +52,7 @@ describe("the floating date while the conversation scrolls", () => {
     // The faces hold still while it moves (`useStillWhileScrolling`): a drag or a glide holds them, the end lets go.
     // (A drag also takes the list's reach to a screen's height at once: `setReachStep`.)
     expect(screen).toMatch(
-      /const onDragStart = useCallback\(\(\) => \{\s*dragging\.current = true;\s*setReachStep\(REACH_LAST\);\s*still\.hold\(\);\s*showDay\(\);/,
+      /const onDragStart = useCallback\(\(\) => \{\s*dragging\.current = true;\s*setReachStep\(lastStep\);\s*still\.hold\(\);\s*showDay\(\);/,
     );
     expect(screen).toContain("onScrollBeginDrag={onDragStart}");
     expect(screen).toMatch(/const onGlide = useCallback\(\(\) => \{\s*still\.hold\(\);\s*showDay\(\);/);

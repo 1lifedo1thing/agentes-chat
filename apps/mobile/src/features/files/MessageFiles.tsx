@@ -477,6 +477,7 @@ export function LocalFiles({
   sending: boolean;
 }) {
   const c = useColors();
+  const orgId = useOrgId();
   // The same room as the sent ones' (`MessageFiles`), kept the same way.
   const [width, onWidth] = useKeptWidth(`files:${align}`);
   const blockWidth = Math.min(width || MAX_WIDTH, MAX_WIDTH);
@@ -491,7 +492,7 @@ export function LocalFiles({
     () =>
       pictures.map((f): StackImage => {
         const id = `local-${hashUri(f.uri)}`;
-        rememberLocalCopy(id, f.uri);
+        rememberLocalCopy(orgId, id, f.uri);
         return {
           file: {
             id,
@@ -502,7 +503,7 @@ export function LocalFiles({
           detail: undefined,
         };
       }),
-    [pictures],
+    [orgId, pictures],
   );
   return (
     <View onLayout={onWidth} style={[styles.wrap, align === "end" && styles.end]}>

@@ -267,9 +267,10 @@ function AgentAvatarView({
   // A living face's frame, put on its canvas by the clock with no render of its own (25 a second, several faces on
   // a screen): the frame is recorded, or taken from another face of the same agent at the same moment, and handed to
   // Skia as a value.
-  // Mounted living, it starts on the clock's moment, never on its still frame for the frame before the clock's next.
+  // A face mounting during a push already has its still picture. Recording a second one while the clock
+  // is held delayed the first frame of the chat. Its subscription draws the next frame when the slide ends.
   const [first] = useState(() => {
-    if (!running) return { at: null, picture: still };
+    if (!running || frameClock.still) return { at: null, picture: still };
     const at = frameClock.time();
     return { at, picture: kept(frames, `${faceKey}|${at}`, () => draw(at), FRAMES_KEPT) };
   });
@@ -280,7 +281,7 @@ function AgentAvatarView({
     const show = (t: number) => {
       moving.value = kept(frames, `${faceKey}|${t}`, () => draw(t), FRAMES_KEPT);
     };
-    show(firstAt.current ?? frameClock.time());
+    if (!frameClock.still) show(firstAt.current ?? frameClock.time());
     firstAt.current = null;
     return frameClock.subscribe(show, atWork);
   }, [running, atWork, faceKey, draw, moving]);
