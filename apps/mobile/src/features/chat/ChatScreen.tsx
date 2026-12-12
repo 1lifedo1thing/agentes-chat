@@ -313,7 +313,19 @@ function Chat({
   const rowData = useChatRows({ channelId, threadId, orgId, t, data });
   const { consultData, consultFolds, lineBase, rows, shownMessages, stoppedRuns, stopsMoved } = rowData;
   if (PERF_BENCH) markChatOpening("rows");
-  const follow = useFollowEnd({ channelId, threadId, orgId, meId, myHandle, keyboardAt, awayAsk, rows, data });
+  const follow = useFollowEnd({
+    channelId,
+    threadId,
+    orgId,
+    meId,
+    myHandle,
+    focusId,
+    openAtEnd,
+    keyboardAt,
+    awayAsk,
+    rows,
+    data,
+  });
   const {
     aimed,
     atEnd,
@@ -712,25 +724,34 @@ function Chat({
     [hasPin, headerHeight],
   );
 
-  const { listFade, listFrame, listScroll, onListReady, onListScroll, peekAgentId, placed, pull, watchList } =
-    useListPlacement({
-      focusId,
-      openAtEnd,
-      meId,
-      asks,
-      keyboardAt,
-      settled,
-      hasPin,
-      headerHeight,
-      lift,
-      showList: listShows,
-      rowsRef,
-      setAround,
-      setSeek,
-      rowData,
-      follow,
-      data,
-    });
+  const {
+    listFade,
+    listFrame,
+    listScroll,
+    onListReady,
+    onListScroll,
+    openingLine,
+    peekAgentId,
+    placed,
+    pull,
+    watchList,
+  } = useListPlacement({
+    focusId,
+    meId,
+    asks,
+    keyboardAt,
+    settled,
+    hasPin,
+    headerHeight,
+    lift,
+    showList: listShows,
+    rowsRef,
+    setAround,
+    setSeek,
+    rowData,
+    follow,
+    data,
+  });
   const openPinsHere = useLatest(openPins);
   const goToPinHere = useLatest(goToPin);
   // iOS: the conversation dissolves under the floating header, as it does under the box: it passes under the bar's
@@ -855,6 +876,7 @@ function Chat({
                   hears it open, and its first message landed under it. Right after the first frame (`listUp`). */}
                 {listUp ? (
                   <ChatList
+                    openingLine={openingLine}
                     openingSize={hasPin || peeking || pane !== null ? null : openingSize}
                     focused={focused}
                     when={when}

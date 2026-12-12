@@ -1,7 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import { BLOCKS_KEPT, BLOCKS_KEPT_CHARS, blocksOf } from "../../src/features/chat/logic";
 import { prepareOpenings, prepareRows } from "../../src/features/chat/row-text";
-import { openingRowSize, type Row } from "../../src/features/chat/screen/rows";
+import {
+  DIVIDER_KEY,
+  dividerInPlace,
+  openingDivider,
+  openingRowSize,
+  type Row,
+  unreadKey,
+} from "../../src/features/chat/screen/rows";
 import { message, translator } from "./fixtures";
 
 const reads = { t: await translator("pt-BR"), language: "pt-BR", myHandle: "ada", names: false };
@@ -10,6 +17,45 @@ const row = (i: number) => ({
   key: String(i),
   message: message({ id: String(i), body: `**row ${i}**` }),
   grouped: false,
+});
+
+describe("opening directly on the unread line", () => {
+  const before = message({ id: "before", createdAt: "2026-12-01T11:00:00Z" });
+  const mine = message({ id: "mine", author: { type: "person", id: "me" }, createdAt: "2026-12-01T11:01:00Z" });
+  const reply = message({ id: "reply", author: { type: "agent", id: "a1" }, createdAt: "2026-12-01T11:02:00Z" });
+  const list = [before, mine, reply];
+  const rows = list.map((message, i) => ({ ...row(i), message }));
+  const marker: Row = { key: DIVIDER_KEY, kind: "unseen" };
+  const shown = [...rows.slice(0, 2), marker, ...rows.slice(2)];
+  const start = { at: before.createdAt };
+
+  test("skip my own row, use the row key even if it isn't the message id, keep space below the bar", () => {
+    const key = unreadKey(rows, list, start, "me");
+    expect(key).toBe("2");
+    expect(openingDivider(shown, key, 112)).toEqual({ index: 2, viewOffset: 112, viewPosition: 0 });
+    expect(unreadKey(rows, list, { at: null }, "me")).toBe("0");
+    expect(openingDivider([marker, ...rows], "0", 8)?.index).toBe(0);
+  });
+
+  test("a missing or moved row never anchors the wrong conversation page", () => {
+    expect(unreadKey(rows, list.slice(0, 2), start, "me")).toBeNull();
+    expect(unreadKey(rows.slice(0, 2), list, start, "me")).toBeNull();
+    expect(openingDivider(rows, "2", 96)).toBeNull();
+    expect(openingDivider(shown, null, 96)).toBeNull();
+    expect(openingDivider(shown, "1", 96)).toBeNull();
+  });
+
+  test("skip a second scroll only if the initial position is visible and still correct", () => {
+    const target = openingDivider(shown, "2", 112);
+    if (!target) throw Error("missing read point");
+    const state = { start: 1, end: 3, indexByKey: (key: string) => shown.findIndex((r) => r.key === key) };
+    expect(dividerInPlace(target, "2", 112, state)).toBe(true);
+    expect(dividerInPlace(target, "2", 96, state)).toBe(false);
+    expect(dividerInPlace(target, "1", 112, state)).toBe(false);
+    expect(dividerInPlace(target, "2", 112, { ...state, start: 3 })).toBe(false);
+    expect(dividerInPlace(target, "2", 112, { ...state, end: 1 })).toBe(false);
+    expect(dividerInPlace(target, "2", 112, { ...state, indexByKey: () => undefined })).toBe(false);
+  });
 });
 
 describe("sizing the first viewport of a chat", () => {
@@ -50,6 +96,13 @@ describe("sizing the first viewport of a chat", () => {
     expect(size).toBe(240);
     expect(openingRowSize([...big, { kind: "unseen", key: "unread" }], phone, 1, null)).toBeLessThan(size);
     expect(openingRowSize([old, ...small], { ...phone, height: 2000 }, 1, null)).toBe(72);
+  });
+
+  test("sample the unread viewport first, then fill above it when the last messages fit", () => {
+    const size = openingRowSize(replies, phone, 1, null);
+    expect(openingRowSize([...small, ...replies, ...small], phone, 1, null, small.length)).toBe(size);
+    expect(openingRowSize([...small, ...replies], phone, 1, null, 0)).toBe(72);
+    expect(openingRowSize([...replies, ...small.slice(-1)], phone, 1, null, replies.length)).toBeGreaterThan(72);
   });
 });
 

@@ -1,9 +1,11 @@
 import { useWaitingOnMe } from "@agenteschat/client";
+import { opensAtLastRead } from "@agenteschat/client/lib/chat-look";
 import { answerIds, shownWhole } from "@agenteschat/client/lib/message-length";
 import { lastPostedId } from "@agenteschat/client/lib/timeline";
 import { waitingAway, waitingNotification } from "@agenteschat/client/lib/waiting";
 import type { LegendListRef } from "@legendapp/list/react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Platform } from "react-native";
 import type { useReanimatedKeyboardAnimation } from "react-native-keyboard-controller";
 import { useSharedValue } from "react-native-reanimated";
 import { useReducedMotion } from "@/ui";
@@ -22,12 +24,13 @@ import {
   scrollMotion,
   scrollRowReader,
   type Unseen,
+  unreadOnOpening,
   unseenBelow,
 } from "../scroll";
 import { useSwipeTimePan } from "../swipe-time";
 import { FRESH_MS } from "./constants";
 import { createValueStore, useLatest } from "./hooks";
-import { type Row, rowKey } from "./rows";
+import { type Row, rowKey, unreadKey } from "./rows";
 import type { ChatData } from "./useChatData";
 import { useShownRows } from "./useChatRows";
 
@@ -45,6 +48,8 @@ export function useFollowEnd({
   orgId,
   meId,
   myHandle,
+  focusId,
+  openAtEnd,
   keyboardAt,
   awayAsk,
   rows,
@@ -55,12 +60,29 @@ export function useFollowEnd({
   orgId: string;
   meId: string | null;
   myHandle: string | null;
+  focusId: string | null;
+  openAtEnd: boolean;
   keyboardAt: ReturnType<typeof useReanimatedKeyboardAnimation>;
   awayAsk: ReturnType<typeof useAwayAsk>;
   rows: Row[];
-  data: Pick<ChatData, "atWork" | "focused" | "gap" | "list" | "rowLook" | "toLatest">;
+  data: Pick<
+    ChatData,
+    | "atWork"
+    | "channel"
+    | "dm"
+    | "focused"
+    | "gap"
+    | "isThread"
+    | "list"
+    | "org"
+    | "peeking"
+    | "rowLook"
+    | "top"
+    | "toLatest"
+    | "unlisted"
+  >;
 }) {
-  const { atWork, focused, gap, list, rowLook, toLatest } = data;
+  const { atWork, channel, dm, focused, gap, isThread, list, org, peeking, rowLook, top, toLatest, unlisted } = data;
   const stillRows = useReducedMotion();
   const movement = scrollMotion(stillRows);
   // ── Following the end ──
@@ -103,9 +125,30 @@ export function useFollowEnd({
   const [atEnd, setAtEnd] = useState(true);
   const atEndRef = useRef(atEnd);
   atEndRef.current = atEnd;
+  // Keep the read point as it was on opening. A notification can arrive before the lists do. A thread,
+  // a pin and a push that asks for the latest message never aim at the unread line.
+  const unreadAtOpening = unreadOnOpening({
+    thread: isThread,
+    focus: Boolean(focusId),
+    end: openAtEnd,
+    unread: channel?.unreadCount ?? dm?.unread ?? 0,
+  });
+  const readFrom = useRef<{ at: string | null | undefined } | null | undefined>(undefined);
+  if (readFrom.current === undefined && (isThread || focusId || openAtEnd || channel || dm || unlisted))
+    readFrom.current = opensAtLastRead(org?.chatPrefs, unreadAtOpening)
+      ? { at: channel?.lastReadAt ?? dm?.lastReadAt }
+      : null;
+  const openFrom = readFrom.current;
+  // If the phone already holds that message, include the line and stop following the end before mounting
+  // the list. Otherwise useListPlacement can still place the line as a fresh page comes in.
+  const [openingKey] = useState(() =>
+    Platform.OS === "ios" && focused && !peeking && !gap && openFrom && top.data?.length
+      ? unreadKey(rows, list, openFrom, meId)
+      : null,
+  );
   // Held at the start of a long message someone else wrote (see "Reading from the top"), or where "Ver mais" opened
   // one: the list doesn't follow the end until the person gets there, sends, or takes the pill.
-  const [readHold, setReadHold] = useState(false);
+  const [readHold, setReadHold] = useState(openingKey !== null);
   // Going to the end (a send, the round button): for `GLIDE_MS` the list's own follow of its end glides instead of
   // jumping (`GLIDE`), so a message just sent slides up into view in one motion as the rows and the dock settle under it.
   // A count, so each send starts its own.
@@ -164,7 +207,7 @@ export function useFollowEnd({
         : { ...unseenBelow(scrollRows, seenKey, seenPostedId), working: writingKey ? writingKey.split(" ") : [] },
     [atEnd, scrollRows, seenKey, seenPostedId, writingKey],
   );
-  const { shownRows, setPlacedDivider } = useShownRows({ rows, unseen, focused });
+  const { shownRows, setPlacedDivider } = useShownRows({ rows, unseen, focused, openingKey });
   // A long message someone else wrote, waiting to be measured and read from its top (see "Reading from the top").
   const toReadRef = useRef<string | null>(null);
   const toEnd = useCallback(() => {
@@ -274,6 +317,8 @@ export function useFollowEnd({
     movement,
     openedAt,
     openedMessages,
+    openFrom,
+    openingKey,
     postedNow,
     readHold,
     releaseAtEnd,
@@ -293,6 +338,7 @@ export function useFollowEnd({
     toReadRef,
     touched,
     markTouched,
+    unreadAtOpening,
     unseen,
     waitingFirst,
     waitingHere,

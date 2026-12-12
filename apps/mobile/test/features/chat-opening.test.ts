@@ -51,7 +51,7 @@ describe("a conversation opening", () => {
     const place = chatScreenPiece("ChatList.tsx");
     const reveal = place.slice(
       place.indexOf("const revealList = useCallback("),
-      place.indexOf("const readFrom = useRef"),
+      place.indexOf("opensAtEnd.current = openFrom"),
     );
     expect(reveal).not.toContain("settled");
   });

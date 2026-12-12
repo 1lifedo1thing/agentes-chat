@@ -6,6 +6,7 @@ import {
   type Message,
   type TalkKind,
 } from "@agenteschat/client";
+import { firstUnreadId } from "@agenteschat/client/lib/chat-look";
 import type { ConversationWait } from "@agenteschat/client/lib/computer-queue";
 import { issueTakenOf } from "@agenteschat/client/lib/issues";
 import { messageMediaOf } from "@agenteschat/client/lib/media";
@@ -37,17 +38,59 @@ export type Row =
 
 export const rowKey = (r: Row) => r.key;
 
+/** Use the same message for a page on the phone and one that arrives after the list mounts. */
+export function unreadKey(
+  rows: readonly Row[],
+  list: readonly Message[],
+  openFrom: { at: string | null | undefined },
+  meId: string | null,
+): string | null {
+  const id = firstUnreadId(list, openFrom.at, meId);
+  return id ? (rows.find((r) => r.kind === "message" && r.message.id === id)?.key ?? null) : null;
+}
+
+/** Freeze the index only once the list mounts. A page may have changed while the screen was being laid out. */
+export function openingDivider(rows: readonly Row[], key: string | null, viewOffset: number) {
+  if (!key) return null;
+  const index = rows.findIndex((row) => row.key === DIVIDER_KEY);
+  if (index < 0 || rows[index + 1]?.key !== key) return null;
+  return { index, viewPosition: 0, viewOffset };
+}
+
+/** The list finished its initial placement. If the page or the bar moved meanwhile, aim again by key. */
+export function dividerInPlace(
+  target: NonNullable<ReturnType<typeof openingDivider>>,
+  key: string,
+  viewOffset: number,
+  state: { start: number; end: number; indexByKey: (key: string) => number | undefined },
+): boolean {
+  const { index } = target;
+  return (
+    viewOffset === target.viewOffset &&
+    state.indexByKey(DIVIDER_KEY) === index &&
+    state.indexByKey(key) === index + 1 &&
+    state.start <= index &&
+    state.end >= index
+  );
+}
+
 /** The usual height of a short message including its share of the space between turns. */
 const SHORT_ROW = 72;
 
 /**
  * Legend List divides the viewport by a single estimate before it has measured a row. With long replies
  * that first pass could build several screens of bubbles, including their menus, before showing one.
- * Sample the end that opens first, once. Count wraps and explicit breaks in a bounded prefix, without
+ * Sample the part that opens first, once. Count wraps and explicit breaks in a bounded prefix, without
  * parsing markdown. A single huge code block or URL mustn't crowd all the other rows out of the sample.
  * This is only the initial allocation. Measurements and the list's per-type averages still take over.
  */
-export function openingRowSize(rows: readonly Row[], box: ListBox | null, fontScale: number, text: ChatText | null) {
+export function openingRowSize(
+  rows: readonly Row[],
+  box: ListBox | null,
+  fontScale: number,
+  text: ChatText | null,
+  from = rows.length,
+) {
   if (!box || !(box.width > 0 && box.height > 0) || rows.length * SHORT_ROW <= box.height) return SHORT_ROW;
   const { fontSize, lineHeight } = text ?? CHAT_TEXT.md;
   const scale = Math.min(CHAT_TEXT_MAX_SCALE, Math.max(1, fontScale));
@@ -55,7 +98,10 @@ export function openingRowSize(rows: readonly Row[], box: ListBox | null, fontSc
   const columns = Math.max(1, Math.floor((box.width * 1.5) / (fontSize * scale)));
   let sum = 0;
   let count = 0;
-  for (let i = rows.length - 1; i >= 0 && count < 16 && sum < box.height; i--) {
+  // At "Novas" fill down from the line, then up if all the unread rows fit. At the end fill up as usual.
+  const below = rows.length - from;
+  while (count < Math.min(16, rows.length) && sum < box.height) {
+    const i = count < below ? from + count : rows.length - count - 1;
     const row = rows[i];
     let size = SHORT_ROW;
     if (row?.kind === "message" && !row.standIn && !row.talk) {
