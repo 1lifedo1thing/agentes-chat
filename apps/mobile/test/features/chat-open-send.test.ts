@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { openingDockHeight, rememberDockHeight } from "../../src/features/chat/dock-height";
-import { followAtEnd, scrollMotion } from "../../src/features/chat/scroll";
+import { followAtEnd, listRevealMs, scrollMotion } from "../../src/features/chat/scroll";
 import { chatScreenSource } from "./chat-screen-source";
 
 const src = (path: string) => readFileSync(join(import.meta.dir, "../../src", path), "utf8");
@@ -36,6 +36,13 @@ test("opening at its latest message, the list shows only once it sits at its end
   // Once: the fallback timer and the list's own word don't place it twice.
   expect(chat).toMatch(/if \(revealing\.current\) return;\s*revealing\.current = true;/);
   expect(chat).toContain("opensAtEnd.current = openFrom === null && !focusId;");
+});
+
+test("placed messages are fully visible during a push and with reduced motion", () => {
+  expect(listRevealMs(scrollMotion(false), true)).toBe(0);
+  expect(listRevealMs(scrollMotion(false), false)).toBe(80);
+  expect(listRevealMs(scrollMotion(true), true)).toBe(0);
+  expect(listRevealMs(scrollMotion(true), false)).toBe(0);
 });
 
 test("sending and following the end share the motion setting and never pull a reader out of history", () => {

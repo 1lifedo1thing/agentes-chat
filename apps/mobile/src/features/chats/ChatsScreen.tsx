@@ -191,22 +191,35 @@ export function ChatsScreen() {
 const SPLIT_OPTIONS = { headerShown: false };
 const LIST_OPTIONS = { headerShown: true };
 
-function Home() {
-  const { t } = useTranslation();
+/** Losing focus on a push only stops the poll. Keep it and the other focus effects off Home's row render. */
+function HomeFocus({ onFresh }: { onFresh: (keys: ReadonlySet<string>) => void }) {
   const orgId = useOrgId();
-  const { org } = useOrg();
-  const hideGeneral = useHidesQuietGeneral();
   const qc = useQueryClient();
   const focused = useIsFocused();
   // What the person chose to open when the app starts goes over Conversas, once (ADR 0108).
   useOpenStart(focused);
   // A team just made from Lodi's card: its conversations come in once, the next time Conversas shows.
-  const [fresh, setFresh] = useState<ReadonlySet<string>>(() => new Set());
   useEffect(() => {
     if (!focused) return;
     const keys = teamArrivals.takeFresh();
-    if (keys.size > 0) setFresh(keys);
-  }, [focused]);
+    if (keys.size > 0) onFresh(keys);
+  }, [focused, onFresh]);
+  // With the socket open, every run's start and end arrives as agent.status.
+  const socketOpen = useRealtime().status === "open";
+  useEffect(() => {
+    if (!focused || socketOpen) return;
+    const timer = setInterval(() => void qc.invalidateQueries({ queryKey: keys.working(orgId) }), WORKING_POLL_MS);
+    return () => clearInterval(timer);
+  }, [focused, socketOpen, qc, orgId]);
+  return null;
+}
+
+function Home() {
+  const { t } = useTranslation();
+  const orgId = useOrgId();
+  const { org } = useOrg();
+  const hideGeneral = useHidesQuietGeneral();
+  const [fresh, setFresh] = useState<ReadonlySet<string>>(() => new Set());
   const tabHeader = useTabHeader();
   // A swipe to the right opens You through the workspace's sky (ADR 0035); the bar's mark plays the same.
   const swipeToYou = useSwipeToYouFrame();
@@ -293,15 +306,6 @@ function Home() {
     },
     [muteChannel],
   );
-
-  // Who is working: with the socket open, every run's start and end comes as `agent.status` and reads it again; the
-  // poll is for a socket that isn't there.
-  const socketOpen = useRealtime().status === "open";
-  useEffect(() => {
-    if (!focused || socketOpen) return;
-    const timer = setInterval(() => void qc.invalidateQueries({ queryKey: keys.working(orgId) }), WORKING_POLL_MS);
-    return () => clearInterval(timer);
-  }, [focused, socketOpen, qc, orgId]);
 
   const outages = useMachineOutages();
   const offline = useMemo(() => waitingComputerByAgent(outages.outages), [outages.outages]);
@@ -581,6 +585,7 @@ function Home() {
           ? { pastEnd: (scroll) => <TeamPeek scroll={scroll} agents={peekers} /> }
           : {})}
     >
+      <HomeFocus onFresh={setFresh} />
       {opener ? <OpenFirstChat channelId={first?.channelId ?? null} threadId={first?.threadId ?? null} /> : null}
       {/* Being deleted, its line comes first and alone: its work stopped, nothing else is news (ADR 0088 §7). */}
       {org?.deletion ? (

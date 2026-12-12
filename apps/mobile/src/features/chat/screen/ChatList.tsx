@@ -62,6 +62,7 @@ import {
   afterLayout,
   appendedKeys,
   followAtEnd,
+  listRevealMs,
   readFromTop,
   STICK_TO_END_THRESHOLD,
   unreadOnOpening,
@@ -95,8 +96,6 @@ const TIME_LINE_AIR = 6;
 const PEEK = Platform.OS === "ios";
 /** The list shows by itself after this even if it never said it was placed (ms). */
 const SHOW_LIST_MS = 700;
-/** Its fade in once placed (ms): short, the rows are already where they stay. */
-const REVEAL_MS = 80;
 /**
  * How long the threads' links and the agents' questions (rows the list waits for, `rowsComplete`) may hold the
  * conversation once its messages are in (ms): past it, it shows and a late one grows its row.
@@ -266,6 +265,9 @@ export function useListPlacement({
   // shows. From a little opacity, not none, so the glass inside rows keeps drawing.
   const listShown = useSharedValue(0.05);
   const listFade = useAnimatedStyle(() => ({ opacity: listShown.value }));
+  // Read at placement, even if it took another frame to reach the end. The iOS slide is already revealing
+  // this content. Stacking a second fade on it made a ready conversation look empty halfway through the push.
+  const revealDuration = useLatest(() => listRevealMs(movement, Platform.OS === "ios" && !settled));
   // Until then the conversation's skeleton stands where the messages will (`ChatSkeleton`), and leaves as they fade in.
   const [placed, setPlaced] = useState(false);
   // Opening at the latest message (no "Novas" line to open at, no message asked for): set once the lists say so.
@@ -276,7 +278,8 @@ export function useListPlacement({
     revealing.current = true;
     if (PERF_BENCH) markChatOpening("reveal");
     const show = () => {
-      listShown.value = withTiming(1, { duration: REVEAL_MS });
+      const duration = revealDuration();
+      listShown.value = duration ? withTiming(1, { duration }) : 1;
       listPlaced.current = true;
       setPlaced(true);
       watchList();
@@ -309,7 +312,7 @@ export function useListPlacement({
         show();
       });
     });
-  }, [listShown, watchList, listRef]);
+  }, [listShown, watchList, listRef, revealDuration]);
   // Shown by `SHOW_LIST_MS` whatever happened (measuring builds say so: `perf-bench`).
   const revealLate = useCallback(() => {
     if (PERF_BENCH && !revealing.current) markChatOpening("revealLate");

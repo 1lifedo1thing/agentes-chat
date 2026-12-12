@@ -23,6 +23,10 @@ const INSTANT = { animated: false } as const;
 /** Stable options for the list and for explicit jumps. Reduced motion still follows a conversation at its end. */
 export const scrollMotion = (reduced: boolean) => (reduced ? INSTANT : GLIDE);
 
+/** A native push already brings the placed rows in. Fade only when the list appears on a stationary screen. */
+export const listRevealMs = (motion: ReturnType<typeof scrollMotion>, sliding: boolean) =>
+  motion.animated && !sliding ? 80 : 0;
+
 export const followAtEnd = (motion: ReturnType<typeof scrollMotion>, reading: boolean, gap: boolean) =>
   reading || gap ? false : motion;
 
