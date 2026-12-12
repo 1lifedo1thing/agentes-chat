@@ -2036,20 +2036,23 @@ function ChannelView({
     const heights = anchorsScroll() ? null : new WeakMap<Element, number>();
     const hold = (entries: ResizeObserverEntry[]) => {
       if (!heights) return;
+      const holding = !stick.current && Date.now() >= autoScrollUntil.current;
+      const scrollTop = holding ? el.scrollTop : 0;
+      const listTop = holding ? el.getBoundingClientRect().top - scrollTop : 0;
       const resized: RowResize[] = [];
-      const listTop = el.getBoundingClientRect().top - el.scrollTop;
+      const first: HTMLElement[] = [];
       for (const { target } of entries) {
         if (!(target instanceof HTMLElement) || target === el) continue;
         const before = heights.get(target);
         const after = target.offsetHeight;
         heights.set(target, after);
-        // Laid out whole once: it may be skipped now, at the height it remembers (layout.css).
-        if (before === undefined) target.dataset.sized = "";
-        if (before !== undefined && before !== after)
+        if (before === undefined) first.push(target);
+        else if (holding && before !== after)
           resized.push({ top: target.getBoundingClientRect().top - listTop, before, after });
       }
-      if (stick.current || Date.now() < autoScrollUntil.current) return;
-      move.by(anchorShift(resized, el.scrollTop));
+      // Marking a row enables content-visibility on WebKit. Finish measuring the batch before any style changes.
+      for (const row of first) row.dataset.sized = "";
+      if (resized.length) move.by(anchorShift(resized, scrollTop));
     };
     // What stands above the list folding away (the day's greeting, a bar) moves its top edge up: read further up, the
     // words on screen stay where they are. Only up: what appears above it as the conversation opens is where the

@@ -1,17 +1,23 @@
 import type { Me, OrgSummary } from "@agenteschat/client";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { usePresenceQueries } from "@/hooks/presence-queries";
 import { DirectoryContext, useDirectoryData } from "@/hooks/useDirectory";
 
-interface OrgContextValue {
+interface Membership {
   org: OrgSummary;
   me: Me;
 }
 
+interface OrgContextValue extends Membership {
+  presence: ReturnType<typeof usePresenceQueries>;
+}
+
 const OrgContext = createContext<OrgContextValue | null>(null);
 
-export function OrgProvider({ org, me, children }: OrgContextValue & { children: ReactNode }) {
+export function OrgProvider({ org, me, children }: Membership & { children: ReactNode }) {
   // Stable across the layout's re-renders (every navigation): every row and avatar reads it.
-  const value = useMemo(() => ({ org, me }), [org, me]);
+  const presence = usePresenceQueries(org.id);
+  const value = useMemo(() => ({ org, me, presence }), [org, me, presence]);
   // Keep the socket mounted through a suspension so we hear when it ends. Only the directory reads pause.
   const directory = useDirectoryData(org.id, org.standing?.state !== "suspended");
   return (

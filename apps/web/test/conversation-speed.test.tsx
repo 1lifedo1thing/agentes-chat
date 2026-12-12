@@ -80,6 +80,9 @@ describe("conversations load fast", () => {
         keys.wikiTree(ORG_ID),
         keys.channels(ORG_ID),
         keys.machines(ORG_ID),
+        keys.people(ORG_ID),
+        keys.agentStatus(ORG_ID),
+        keys.aiStatus(ORG_ID),
       ].map((queryKey) => services.queryClient.getQueryCache().find({ queryKey })?.getObserversCount() ?? 0);
     const observers = sharedObservers();
     const list = screen().getByRole("region", { name: "Mensagens" });
@@ -167,6 +170,56 @@ describe("conversations load fast", () => {
       ownLayout();
     }
   }, 15_000);
+
+  test("Safari measures the batch before letting WebKit skip offscreen rows", async () => {
+    const supports = spyOn(Object.getPrototypeOf(CSS) as typeof CSS, "supports").mockImplementation(
+      (property: string) => property !== "overflow-anchor",
+    );
+    const native = globalThis.ResizeObserver;
+    const observed = new Map<Element, ResizeObserverCallback>();
+    globalThis.ResizeObserver = class {
+      constructor(private readonly callback: ResizeObserverCallback) {}
+      observe(target: Element) {
+        observed.set(target, this.callback);
+      }
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      const state = seedState();
+      state.messages = history(4);
+      await renderApp(`/org/${ORG_ID}/c/${GENERAL_ID}`, { api: createFakeApi(state) });
+      await settle();
+      const list = screen().getByRole("region", { name: "Mensagens" });
+      const rows = Array.from(list.children) as HTMLElement[];
+      const resize = observed.get(rows[0] as HTMLElement);
+      if (!resize || rows.length < 2) throw new Error("missing row observer");
+      let interleaved = false;
+      for (const row of rows) {
+        delete row.dataset.sized;
+        Object.defineProperty(row, "offsetHeight", {
+          configurable: true,
+          get: () => {
+            if (rows.some((r) => r.dataset.sized !== undefined)) interleaved = true;
+            return 40;
+          },
+        });
+      }
+      const entries = rows.map((target) => ({
+        target,
+        contentRect: target.getBoundingClientRect(),
+        borderBoxSize: [],
+        contentBoxSize: [],
+        devicePixelContentBoxSize: [],
+      }));
+      await act(async () => resize(entries, {} as ResizeObserver));
+      expect(rows.every((row) => row.dataset.sized === "")).toBe(true);
+      expect(interleaved).toBe(false);
+    } finally {
+      supports.mockRestore();
+      globalThis.ResizeObserver = native;
+    }
+  });
 
   test("Safari: an older page still on its way at the first scroll up lands above the same row too", async () => {
     const state = seedState();
