@@ -772,7 +772,7 @@
     },
     "desktopOwner": {
       "continue": "Kontynuuj tutaj ({{device}})",
-      "text": "agentes.chat zostało skonfigurowane na tym urządzeniu ({{device}}): hasło nie jest potrzebne.",
+      "text": "agentes.chat zostało skonfigurowane na tym urządzeniu ({{device}}), więc hasło nie jest potrzebne.",
       "gone": "Właściciel tego serwera usunął swoje konto, więc „Kontynuuj tutaj ({{device}})” nie może nikogo zalogować. Zaloguj się zamiast tego własnym e-mailem.",
       "none": "W agentes.chat na tym urządzeniu ({{device}}) nie zostało żadne konto. Utwórz nowego właściciela w oknie, które się otworzyło."
     },
@@ -804,7 +804,7 @@
       "lead": "Utwórz konto właściciela. Zespół zaprosisz potem.",
       "create": "Utwórz konto właściciela",
       "noLink": "Otwórz link właściciela tego serwera",
-      "noLinkLead": "Ta strona wymaga linku właściciela tego serwera (kończy się na #claim=…).",
+      "noLinkLead": "Został pokazany podczas konfiguracji tego serwera.",
       "wrongLink": "Ten link nie należy do tego serwera.",
       "wrongLinkLead": "Otwórz najnowszy link właściciela utworzony dla tego serwera.",
       "taken": "Ten serwer ma już właściciela.",
@@ -2302,7 +2302,8 @@
       "installOn": "Zainstaluj na {{system}}",
       "system": "System",
       "whyTitle": "Dlaczego komputer prosi o potwierdzenie?",
-      "whyText": "agentes.chat jest w wersji beta: wersja na Maca nie jest jeszcze notaryzowana przez Apple, a instalator na Windows nie ma jeszcze certyfikatu Microsoft. Bez nich komputer raz pyta, zanim otworzy aplikację pobraną z internetu. Potem otwiera się od razu i sama się aktualizuje. Przed końcem bety ten krok zniknie.",
+      "whyMac": "Wersja na Maca nie jest jeszcze notaryzowana przez Apple, więc macOS raz pyta, zanim ją otworzy. Potem otwiera się od razu i sama się aktualizuje.",
+      "whyWindows": "Instalator na Windows nie ma jeszcze certyfikatu Microsoft, więc Windows raz pyta, zanim go uruchomi. Potem aplikacja otwiera się od razu i sama się aktualizuje.",
       "openSource": "Otwarty kod źródłowy",
       "onlyHere": "Publikowana tylko tutaj i w wydaniach projektu",
       "signedUpdates": "Podpisane aktualizacje"
@@ -2897,7 +2898,8 @@
       "closes": "Działa do: {{when}}",
       "opening": "Otwieranie strony",
       "gone": {
-        "title": "Ten link wygasł"
+        "title": "Ten link wygasł",
+        "lead": "Poproś o nowy link na czacie."
       },
       "done": {
         "title": "To zostało tu już zrobione"
@@ -2915,7 +2917,7 @@
         "all": "Wszystkie zadania"
       },
       "plan": {
-        "lead": "Wybierz plan dla {{org}}. Płacisz na naszej stronie rozliczeń i wracasz tutaj.",
+        "lead": "Płacisz na naszej stronie rozliczeń, a potem wracasz tutaj.",
         "choose": "Wybierz plan",
         "paid": {
           "title": "Płatność otrzymana",
@@ -2953,7 +2955,10 @@
       },
       "connectAi": {
         "lead": "Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "forAgents": "{{agents}} będzie z nim myśleć. Zaloguj się swoim planem AI albo dodaj klucz API."
+        "forAgents_one": "{{agents}} będzie z nim myśleć.",
+        "forAgents_few": "{{agents}} będą z nim myśleć.",
+        "forAgents_many": "{{agents}} będą z nim myśleć.",
+        "forAgents_other": "{{agents}} będą z nim myśleć."
       },
       "connect": {
         "lead": {
@@ -3038,7 +3043,7 @@
       "done": "{{surface}} rozłączony",
       "doneLead": "{{display}} nie może już dotrzeć do twojego konta.",
       "ended": "Już rozłączono",
-      "endedLead": "{{display}} w {{surface}} był już rozłączony. Nie trzeba nic więcej robić.",
+      "endedLead": "{{display}} w {{surface}} nie może już dotrzeć do twojego konta.",
       "gone": "Ten link do cofnięcia już nie działa",
       "sender": "Ten nadawca"
     },
@@ -5195,6 +5200,7 @@
       "changed_drive_file_rename": "Zmieniono nazwę pliku <b>{{title}}</b>",
       "changed_drive_file_delete": "Usunięto plik <b>{{title}}</b>",
       "changed_drive_file_restore": "Przywrócono plik <b>{{title}}</b>",
+      "changed_drive_file_share": "Udostępniono tutaj plik <b>{{title}}</b>",
       "changed_skill_admin_delete": "Usunięto umiejętność <b>{{name}}</b>",
       "changed_skill_admin_restore": "Przywrócono umiejętność <b>{{name}}</b>",
       "changed_skill_admin_lock": "Zablokowano umiejętność <b>{{name}}</b>",
@@ -8785,6 +8791,7 @@
       "opus": "Długie, trudne zadania",
       "haiku": "Szybki i tani",
       "other": "{{input}} USD / {{output}} USD za milion tokenów",
+      "estimated": "Cena szacunkowa: do {{input}} USD / {{output}} USD za milion tokenów",
       "free": "Darmowy, z dziennym limitem"
     },
     "price": "{{input}} / {{output}} USD za milion tokenów",
@@ -9906,7 +9913,6 @@
       "group": "Grupuj według",
       "sort": "Sortuj według",
       "fields": "Na kartach",
-      "saved": "Zapisane dla ciebie w tej przestrzeni roboczej",
       "reset": "Wróć do domyślnych",
       "by": {
         "stage": "Etap",
@@ -10039,29 +10045,14 @@
     "auto": "automatycznie",
     "autoHint": "Zmieniło kolumnę samo, na podstawie pracy agenta.",
     "now": {
-      "stalledCount_one": "{{count}} zadanie utknęło",
-      "stalledCount_few": "{{count}} zadania utknęły",
-      "stalledCount_many": "{{count}} zadań utknęło",
-      "stalledCount_other": "{{count}} zadania utknęło",
-      "viewStalled": "Zobacz zatrzymane",
+      "stalledCount_one": "zatrzymane: {{count}}",
+      "stalledCount_few": "zatrzymane: {{count}}",
+      "stalledCount_many": "zatrzymane: {{count}}",
+      "stalledCount_other": "zatrzymane: {{count}}",
       "continue": "Kontynuuj",
-      "continueAll": "Kontynuuj wszystkie",
       "continueAllCount": "Kontynuuj wszystkie ({{count}})",
-      "sent_one": "Poproszono. {{names}} wraca tam, gdzie skończył.",
-      "sent_few": "Poproszono. {{names}} wracają tam, gdzie skończyli.",
-      "sent_many": "Poproszono. {{names}} wracają tam, gdzie skończyli.",
-      "sent_other": "Poproszono. {{names}} wracają tam, gdzie skończyli.",
       "rowSent": "Poproszono: wraca tam, gdzie skończył.",
       "stalledTitle": "Zatrzymane zadania",
-      "stalledSub": "{{tasks}} · {{agents}}",
-      "tasks_one": "{{count}} zadanie",
-      "tasks_few": "{{count}} zadania",
-      "tasks_many": "{{count}} zadań",
-      "tasks_other": "{{count}} zadania",
-      "agents_one": "{{count}} agent",
-      "agents_few": "{{count}} agentów",
-      "agents_many": "{{count}} agentów",
-      "agents_other": "{{count}} agenta",
       "stalledText": "Agenci zatrzymali się przed końcem. Kontynuuj prosi ich, by wrócili tam, gdzie skończyli.",
       "stoppedNow": "Zatrzymane przed chwilą",
       "stoppedAgo": "Zatrzymane {{ago}}",
@@ -10167,6 +10158,7 @@
       "createHint": "{{keys}} tworzy zadanie"
     },
     "back": "Zadania",
+    "notFoundTitle": "Nie znaleziono zadania",
     "notFound": "To zadanie nie istnieje albo nie masz do niego dostępu.",
     "createdBy": "#{{number}} · utworzone przez: {{name}}",
     "createdByShort": "Utworzone przez: {{name}}",
@@ -10200,8 +10192,8 @@
       "waits": "{{name}} zacznie, gdy #{{number}} będzie gotowe",
       "startNow": "Zacznij teraz"
     },
-    "askText": "{{name}} przeczyta, co potrzebne, opisze tu plan w komentarzu i go wykona. Wszystko, co wrażliwe, np. publikacja, poprosi o twoje zatwierdzenie.",
-    "askText_female": "{{name}} przeczyta, co potrzebne, opisze tu plan w komentarzu i go wykona. Wszystko, co wrażliwe, np. publikacja, poprosi o twoje zatwierdzenie.",
+    "askText": "{{name}} przeczyta, co potrzebne, opisze tu plan w komentarzu i go wykona.",
+    "askText_female": "{{name}} przeczyta, co potrzebne, opisze tu plan w komentarzu i go wykona.",
     "askFirst": "Pomóż mi utworzyć pierwsze zadania zespołu.",
     "askButton": "Poproś: {{name}}",
     "askSection": "Poproś agenta",
@@ -10519,14 +10511,14 @@
     "horizon": {
       "label": "Najbliższe godziny",
       "title": "Najbliższe {{count}} godz.",
-      "lanes_one": "{{count}} rutyna według zegara",
-      "lanes_few": "{{count}} rutyny według zegara",
-      "lanes_many": "{{count}} rutyn według zegara",
-      "lanes_other": "{{count}} rutyny według zegara",
-      "later_one": "{{count}} uruchomi się później",
-      "later_few": "{{count}} uruchomią się później",
-      "later_many": "{{count}} uruchomi się później",
-      "later_other": "{{count}} uruchomią się później",
+      "lanes_one": "{{count}} zaplanowana rutyna",
+      "lanes_few": "{{count}} zaplanowane rutyny",
+      "lanes_many": "{{count}} zaplanowanych rutyn",
+      "lanes_other": "{{count}} zaplanowanej rutyny",
+      "later_one": "później: {{count}}",
+      "later_few": "później: {{count}}",
+      "later_many": "później: {{count}}",
+      "later_other": "później: {{count}}",
       "now": "teraz",
       "lane": "{{name}}: następne {{when}}",
       "laneNone": "{{name}}: nic w najbliższych godzinach",
@@ -11635,7 +11627,6 @@
       "homeHint": "Misja dostaje wątek: tam {{name}} rozmawia, prosi o decyzje i pokazuje swoją pracę.",
       "homeHint_female": "Misja dostaje wątek: tam {{name}} rozmawia, prosi o decyzje i pokazuje swoją pracę.",
       "offline": "{{name}} jest offline. Plan ruszy, gdy wróci.",
-      "commandHint": "Możesz też rozpocząć misję, pisząc w polu wiadomości dowolnej rozmowy:",
       "approvals": "Domyślnie merge, wdrożenie i rollback wymagają zatwierdzenia",
       "start": "Rozpocznij misję",
       "created": "Utworzono misję: {{name}} przygotowuje plan.",
@@ -11655,15 +11646,11 @@
     "menu": {
       "label": "Akcje misji",
       "pause": "Wstrzymaj",
-      "pauseHint": "Nic nowego nie ruszy. To, co działa, dokończy się.",
       "resume": "Wznów",
-      "resumeHint": "Zadania w kolejce znów ruszą.",
       "stop": "Zatrzymaj teraz",
       "stopHint": "Przerywa uruchomione zadania i wstrzymuje misję.",
       "share": "Udostępnij",
-      "shareHint": "Dodaj kogoś, kto będzie oglądać lub decydować.",
       "close": "Zakończ misję",
-      "closeHint": "Kończy misję. Nic więcej nie zostanie uruchomione.",
       "settings": "Ustawienia misji"
     },
     "settings": {
@@ -11802,7 +11789,6 @@
       "handText": "Komputer nie zmienia właściciela. Jeśli użyczysz swojego, {{executor}} dalej będzie na nim pracować. Jeśli nie, {{name}} wybierze własny komputer.",
       "lend": "Dalej używaj {{computer}}",
       "lendText": "Od teraz o wszystkim decyduje {{name}}. Praca toczy się dalej na komputerze agenta.",
-      "handNote": "Zostajesz w misji i nadal możesz decydować.",
       "handConfirm": "Przekaż do {{name}}",
       "handed": "Misja należy teraz do {{name}}.",
       "handedNeedsComputer": "Misja należy teraz do {{name}} i jest wstrzymana, dopóki nie zostanie wybrany komputer."
@@ -13374,11 +13360,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "agent",
       "tipCommand": "polecenie",
-      "attachText": "Z komputera albo przeciągnij tutaj",
-      "emojiText": "Albo wpisz : i nazwę",
-      "mention": "Zawołaj agenta",
-      "mentionText": "Albo wpisz @ i nazwę",
-      "commandsText": "Albo wpisz / na początku"
+      "mention": "Zawołaj agenta"
     },
     "format": {
       "toolbar": "Formatowanie",
@@ -15995,12 +15977,12 @@
     },
     "undo": {
       "title": "Odłączyć konto GitHub?",
-      "lead": "Do twojego konta właśnie połączono konto GitHub. Jeśli to nie ty, odłącz je tutaj. Wszystkie sesje twojego konta też zostaną wylogowane.",
+      "lead": "Do twojego konta właśnie połączono konto GitHub. Jeśli to nie ty, odłącz je. Wszystkie sesje też zostaną wylogowane.",
       "button": "Odłącz",
       "done": "Odłączono @{{login}}",
-      "doneLead": "Jego komentarze na GitHubie nie budzą już agentów w twoim imieniu. Wszystkie sesje twojego konta zostały wylogowane, na wypadek gdyby ktoś inny miał którąś z nich. Zaloguj się ponownie.",
+      "doneLead": "Nie może już działać w twoim imieniu na GitHubie. Wszystkie sesje zostały wylogowane.",
       "ended": "Już odłączone",
-      "endedLead": "@{{login}} było już odłączone. Wszystkie sesje twojego konta zostały wylogowane, na wypadek gdyby ktoś inny miał którąś z nich. Zaloguj się ponownie.",
+      "endedLead": "@{{login}} nie może działać w twoim imieniu na GitHubie. Wszystkie sesje zostały wylogowane.",
       "gone": "Ten link już nie działa",
       "goneLead": "Został już użyty albo wygasł. Odłącz GitHub w metodach logowania swojego konta."
     },
@@ -19469,7 +19451,7 @@
       "seeRequest": "Zobacz w aplikacji",
       "offline": "Ten {{device}} jest teraz offline.",
       "outageTitle": "Ten {{device}} stracił połączenie {{ago}}",
-      "toolsOff": "Ten {{device}} ma to wyłączone. Włącz w ustawieniach tego urządzenia, w sekcji Foldery i narzędzia.",
+      "toolsOff": "Wyłączone na tym urządzeniu ({{device}}).",
       "noReport": "Ten {{device}} jeszcze nie zgłosił, na co pozwala. Zaktualizuj aplikację.",
       "update": "Zaktualizuj aplikację"
     },
@@ -20425,25 +20407,25 @@
     "near": "W pobliżu: {{place}}",
     "org": "Przestrzeń robocza",
     "orgHelp": "Jej agenci będą mogli korzystać z tego komputera, gdy ktoś go wybierze.",
-    "noOrgs": "Nie możesz podłączać komputerów w żadnej przestrzeni roboczej. Poproś administratora.",
+    "noOrgsTitle": "Nie możesz podłączać komputerów",
+    "noOrgsAsk": "Poproś administratora przestrzeni roboczej, żeby go podłączył albo dał ci uprawnienia.",
     "confirm": "Połącz",
     "deny": "To nie ja",
     "loading": "Szukamy komputera…",
     "expiredTitle": "Kod wygasł",
     "expired": "Ten kod wygasł. Zacznij od nowa na komputerze.",
-    "missing": "Brakuje kodu. Otwórz link widoczny na komputerze.",
+    "missingTitle": "Brakuje kodu",
+    "missingText": "Otwórz link widoczny na komputerze.",
     "doneTitle": "Komputer podłączony",
-    "done": "Gotowe. Możesz wrócić do komputera.",
-    "doneText": "Komputer {{name}} jest teraz w {{org}}. Żaden agent jeszcze go nie używa: wybierz go na stronie agenta.",
+    "doneLine": "Komputer {{name}} jest teraz w {{org}}. Żeby go używać, wybierz go na stronie agenta.",
     "openComputer": "Zobacz komputer",
     "reconnectTitle": "Połączyć ponownie {{name}}?",
-    "reconnectLead": "Agenci, którzy używali tego komputera, znów będą z niego korzystać.",
-    "reconnectIn": "W {{org}}, z tą samą nazwą i uprawnieniami.",
+    "reconnectLead": "Wraca do {{org}} z tą samą nazwą i uprawnieniami, a jego agenci znów z niego korzystają.",
     "reconnectConfirm": "Połącz ponownie",
     "reconnectDoneTitle": "Komputer połączony ponownie",
     "reconnectDoneText": "Komputer {{name}} wrócił do {{org}}.",
     "deniedTitle": "Nie połączono",
-    "denied": "Komputer nie został podłączony. Jeśli to nie ty, nikt nie uzyskał dostępu.",
+    "denied": "Jeśli to nie ty, nikt nie uzyskał dostępu.",
     "home": "Przejdź do agentes"
   },
   "integrations": {
@@ -22160,6 +22142,9 @@
       "noReply": "skończył bez odpowiedzi",
       "someAnswered": "odpowiedziało {{done}} z {{total}}",
       "labelMany": "Rozmowy {{from}} z {{to}}",
+      "exchangeQuestion": "Pytanie {{time}}",
+      "exchangeNote": "Zadanie {{time}}",
+      "exchangeOf": "{{name}} · {{exchange}}",
       "askedHere": "→",
       "forYou": "za ciebie",
       "askedIn": "w {{channel}}"
@@ -23766,9 +23751,11 @@
     "submit": "Usuń przestrzeń roboczą"
   },
   "emailUndo": {
-    "title": "Odzyskaj swój e-mail",
-    "lead": "Adres, na który trafił ten link, znowu staje się e-mailem Twojego konta. To wylogowuje wszystkie sesje, odłącza aplikacje AI i usuwa hasło oraz sposoby logowania dodane po zmianie.",
-    "button": "To nie ja",
+    "title": "Odzyskać twój e-mail?",
+    "lead": "Wszystkie sesje zostaną wylogowane, a hasło usunięte.",
+    "moreAbout": "Co jeszcze się zmienia",
+    "more": "Adres, na który trafił ten link, znowu staje się e-mailem twojego konta. Aplikacje AI zostaną odłączone, a sposoby logowania dodane po zmianie przestaną działać.",
+    "button": "Odzyskaj",
     "done": "Twój e-mail wrócił",
     "doneLead": "{{email}} znowu jest e-mailem Twojego konta. Aby się zalogować, ustaw nowe hasło przez „Nie pamiętam hasła”.",
     "gone": "Ten link już nie działa",
@@ -24516,8 +24503,8 @@
       "title_few": "Zatrzymać {{count}} zadania agenta {{name}}?",
       "title_many": "Zatrzymać {{count}} zadań agenta {{name}}?",
       "title_other": "Zatrzymać {{count}} zadania agenta {{name}}?",
-      "body": "To, co już zrobione, zostaje, a {{name}} dowie się, że to zatrzymałeś(-aś).",
-      "short": "{{name}} dowie się, że to zatrzymałeś(-aś).",
+      "body": "To, co już zrobione, zostaje, a {{name}} się o tym dowie.",
+      "short": "{{name}} się o tym dowie.",
       "reason": "Dlaczego? (opcjonalnie)",
       "stop_one": "Zatrzymaj",
       "stop_few": "Zatrzymaj {{count}}",

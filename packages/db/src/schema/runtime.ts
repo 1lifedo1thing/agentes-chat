@@ -345,6 +345,8 @@ export const agentWorks = pgTable(
     index().on(t.agentId, t.status).where(sql`${t.status} in ('queued', 'live')`),
     index().on(t.issueId).where(sql`${t.issueId} is not null`),
     index().on(t.consultationId).where(sql`${t.consultationId} is not null`),
+    // A thread's listing reads every work handed into it (`handedWorksOf`).
+    index().on(t.handedThreadId, t.channelId).where(sql`${t.handedThreadId} is not null`),
   ],
 );
 
@@ -488,6 +490,8 @@ export const usageRecords = pgTable(
      * failing, or counted/estimated (docs/adr/0012-budget-reservation-and-usage.md).
      */
     partial: boolean().notNull().default(false),
+    /** Priced at an estimate: a model a workspace's key listed before the catalog had its prices (`ModelInfo.estimated`). */
+    costEstimated: boolean().notNull().default(false),
     /**
      * Who it is billed to: `org` for model calls and embeddings, also when the
      * platform model key paid (`credentialId` null), `platform` for internal

@@ -721,7 +721,7 @@
     },
     "desktopOwner": {
       "continue": "Lanjutkan di {{device}} ini",
-      "text": "Kamu memasang agentes.chat di {{device}} ini: tidak perlu kata sandi.",
+      "text": "Kamu memasang agentes.chat di {{device}} ini, jadi tidak perlu kata sandi.",
       "gone": "Pemilik server ini menghapus akunnya, jadi Lanjutkan di {{device}} ini tidak bisa memasukkan siapa pun. Masuk dengan emailmu sendiri.",
       "none": "Tidak ada akun yang tersisa di agentes.chat pada {{device}} ini. Buat pemilik barunya di jendela yang terbuka."
     },
@@ -753,7 +753,7 @@
       "lead": "Buat akun pemiliknya. Kamu bisa mengundang timmu setelahnya.",
       "create": "Buat akun pemilik",
       "noLink": "Buka tautan pemilik server ini",
-      "noLinkLead": "Halaman ini butuh tautan pemilik server ini (berakhiran #claim=…).",
+      "noLinkLead": "Tautan itu ditampilkan saat server ini disiapkan.",
       "wrongLink": "Tautan ini bukan milik server ini.",
       "wrongLinkLead": "Buka tautan pemilik terbaru yang dibuat untuk server ini.",
       "taken": "Server ini sudah punya pemilik.",
@@ -2073,7 +2073,8 @@
       "installOn": "Pasang di {{system}}",
       "system": "Sistem",
       "whyTitle": "Kenapa komputerku meminta konfirmasi?",
-      "whyText": "agentes.chat masih beta: versi Mac belum dinotarisasi oleh Apple, dan penginstal Windows belum membawa sertifikat Microsoft. Tanpa keduanya, komputermu bertanya sekali sebelum membuka aplikasi yang diunduh dari internet. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri. Sebelum beta berakhir, langkah ini akan hilang.",
+      "whyMac": "Versi Mac belum dinotarisasi oleh Apple, jadi macOS bertanya sekali sebelum membukanya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
+      "whyWindows": "Penginstal Windows belum membawa sertifikat Microsoft, jadi Windows bertanya sekali sebelum menjalankannya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
       "openSource": "Sumber terbuka",
       "onlyHere": "Hanya diterbitkan di sini dan di rilis proyek",
       "signedUpdates": "Pembaruan bertanda tangan"
@@ -2620,7 +2621,8 @@
       "closes": "Berlaku sampai {{when}}",
       "opening": "Membuka halaman",
       "gone": {
-        "title": "Tautan ini sudah kedaluwarsa"
+        "title": "Tautan ini sudah kedaluwarsa",
+        "lead": "Minta tautan baru di chat."
       },
       "done": {
         "title": "Ini sudah selesai di sini"
@@ -2638,7 +2640,7 @@
         "all": "Semua tugas"
       },
       "plan": {
-        "lead": "Pilih paket untuk {{org}}. Kamu bayar di halaman tagihan kami lalu kembali ke sini.",
+        "lead": "Kamu bayar di halaman tagihan kami, lalu kembali ke sini.",
         "choose": "Pilih paket",
         "paid": {
           "title": "Pembayaran diterima",
@@ -2676,7 +2678,7 @@
       },
       "connectAi": {
         "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API.",
-        "forAgents": "{{agents}} akan berpikir dengannya. Masuk dengan paket AI-mu, atau tambahkan kunci API."
+        "forAgents_other": "{{agents}} akan berpikir dengannya."
       },
       "connect": {
         "lead": {
@@ -2761,7 +2763,7 @@
       "done": "Tautan {{surface}} dilepas",
       "doneLead": "{{display}} tidak bisa lagi menjangkau akunmu.",
       "ended": "Tautan sudah dilepas",
-      "endedLead": "{{display}} di {{surface}} sudah dilepas sebelumnya. Tidak ada lagi yang perlu dilakukan.",
+      "endedLead": "{{display}} di {{surface}} tidak bisa lagi menjangkau akunmu.",
       "gone": "Tautan pembatalan ini sudah tidak berfungsi",
       "sender": "Pengirim itu"
     },
@@ -4678,6 +4680,7 @@
       "changed_drive_file_rename": "Mengganti nama file <b>{{title}}</b>",
       "changed_drive_file_delete": "Menghapus file <b>{{title}}</b>",
       "changed_drive_file_restore": "Memulihkan file <b>{{title}}</b>",
+      "changed_drive_file_share": "Membagikan file <b>{{title}}</b> di sini",
       "changed_skill_admin_delete": "Menghapus skill <b>{{name}}</b>",
       "changed_skill_admin_restore": "Memulihkan skill <b>{{name}}</b>",
       "changed_skill_admin_lock": "Mengunci skill <b>{{name}}</b>",
@@ -7908,6 +7911,7 @@
       "opus": "Tugas panjang dan sulit",
       "haiku": "Cepat dan murah",
       "other": "US$ {{input}} / US$ {{output}} per sejuta token",
+      "estimated": "Harga perkiraan: hingga US$ {{input}} / US$ {{output}} per sejuta token",
       "free": "Gratis, dengan batas harian"
     },
     "price": "US$ {{input}} / {{output}} per sejuta token",
@@ -8941,7 +8945,6 @@
       "group": "Kelompokkan menurut",
       "sort": "Urutkan menurut",
       "fields": "Di kartu",
-      "saved": "Disimpan untukmu di ruang kerja ini",
       "reset": "Kembali ke bawaan",
       "by": {
         "stage": "Tahap",
@@ -9065,17 +9068,11 @@
     "auto": "otomatis",
     "autoHint": "Kolomnya berubah sendiri, dari pekerjaan agen.",
     "now": {
-      "stalledCount_other": "{{count}} tugas macet",
-      "viewStalled": "Lihat yang macet",
+      "stalledCount_other": "{{count}} macet",
       "continue": "Lanjutkan",
-      "continueAll": "Lanjutkan semua",
       "continueAllCount": "Lanjutkan semua ({{count}})",
-      "sent_other": "Sudah diminta. {{names}} melanjutkan dari tempat terakhir.",
       "rowSent": "Sudah diminta: melanjutkan dari tempat terakhir.",
       "stalledTitle": "Tugas macet",
-      "stalledSub": "{{tasks}} · {{agents}}",
-      "tasks_other": "{{count}} tugas",
-      "agents_other": "{{count}} agen",
       "stalledText": "Para agen berhenti sebelum selesai. Lanjutkan meminta mereka melanjutkan dari tempat terakhir.",
       "stoppedNow": "Berhenti barusan",
       "stoppedAgo": "Berhenti {{ago}}",
@@ -9183,6 +9180,7 @@
       "createHint": "{{keys}} membuat tugas"
     },
     "back": "Tugas",
+    "notFoundTitle": "Tugas tidak ditemukan",
     "notFound": "Tugas ini tidak ada atau kamu tidak punya akses.",
     "createdBy": "#{{number}} · dibuat oleh {{name}}",
     "createdByShort": "Dibuat oleh {{name}}",
@@ -9214,8 +9212,8 @@
       "waits": "{{name}} mulai saat #{{number}} selesai",
       "startNow": "Mulai sekarang"
     },
-    "askText": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya. Apa pun yang sensitif, seperti publikasi, akan meminta persetujuanmu.",
-    "askText_female": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya. Apa pun yang sensitif, seperti publikasi, akan meminta persetujuanmu.",
+    "askText": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya.",
+    "askText_female": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya.",
     "askFirst": "Bantu aku membuat tugas pertama tim.",
     "askButton": "Minta {{name}}",
     "askButton_female": "Minta {{name}}",
@@ -9527,7 +9525,7 @@
       "label": "Beberapa jam ke depan",
       "title": "{{count}} jam ke depan",
       "lanes_other": "{{count}} rutinitas terjadwal",
-      "later_other": "{{count}} proses lagi nanti",
+      "later_other": "{{count}} setelahnya",
       "now": "sekarang",
       "lane": "{{name}}: berikutnya {{when}}",
       "laneNone": "{{name}}: tidak ada dalam beberapa jam ke depan",
@@ -10480,7 +10478,6 @@
       "homeHint": "Misi mendapat utas: di sanalah {{name}} berbicara, meminta keputusan, dan menunjukkan hasil kerjanya.",
       "homeHint_female": "Misi mendapat utas: di sanalah {{name}} berbicara, meminta keputusan, dan menunjukkan hasil kerjanya.",
       "offline": "{{name}} sedang offline. Rencana dimulai saat ia kembali.",
-      "commandHint": "Kamu juga bisa memulainya dengan mengetik di kolom pesan percakapan mana pun:",
       "approvals": "Secara default, merge, deploy, dan rollback meminta persetujuan",
       "start": "Mulai misi",
       "created": "Misi dibuat: {{name}} sedang menyusun rencananya.",
@@ -10500,15 +10497,11 @@
     "menu": {
       "label": "Tindakan misi",
       "pause": "Jeda",
-      "pauseHint": "Tidak ada yang baru dimulai. Yang berjalan akan diselesaikan.",
       "resume": "Lanjutkan",
-      "resumeHint": "Tugas dalam antrean bergerak lagi.",
       "stop": "Hentikan sekarang",
       "stopHint": "Menghentikan tugas yang berjalan dan menjeda misi.",
       "share": "Bagikan",
-      "shareHint": "Ajak seseorang untuk melihat atau memutuskan.",
       "close": "Tutup misi",
-      "closeHint": "Mengakhiri misi. Tidak ada lagi yang berjalan.",
       "settings": "Pengaturan misi"
     },
     "settings": {
@@ -10643,7 +10636,6 @@
       "handText_female": "Komputernya tidak berpindah tangan. Jika kamu meminjamkan komputermu, {{executor}} tetap bekerja di sana. Jika tidak, {{name}} memilih komputernya sendiri.",
       "lend": "Tetap pakai {{computer}}",
       "lendText": "Mulai sekarang {{name}} yang memutuskan semuanya. Pekerjaan berlanjut di komputer agen.",
-      "handNote": "Kamu tetap ada di misi dan masih bisa memutuskan.",
       "handConfirm": "Serahkan ke {{name}}",
       "handed": "Misi sekarang milik {{name}}.",
       "handedNeedsComputer": "Misi sekarang milik {{name}} dan dijeda sampai ia memilih komputer."
@@ -11986,11 +11978,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "agen",
       "tipCommand": "perintah",
-      "attachText": "Dari komputer, atau seret ke sini",
-      "emojiText": "Atau ketik : dan namanya",
-      "mention": "Panggil agen",
-      "mentionText": "Atau ketik @ dan namanya",
-      "commandsText": "Atau ketik / di awal"
+      "mention": "Panggil agen"
     },
     "format": {
       "toolbar": "Format",
@@ -14330,12 +14318,12 @@
     },
     "undo": {
       "title": "Lepas tautan akun GitHub?",
-      "lead": "Sebuah akun GitHub baru saja ditautkan ke akunmu. Kalau bukan kamu, lepas tautannya di sini. Semua sesi akunmu juga dikeluarkan.",
+      "lead": "Sebuah akun GitHub baru saja ditautkan ke akunmu. Kalau bukan kamu, lepas tautannya. Semua sesi juga dikeluarkan.",
       "button": "Lepas tautan",
       "done": "Tautan @{{login}} dilepas",
-      "doneLead": "Komentarnya di GitHub tidak lagi membangunkan agen atas namamu. Semua sesi akunmu sudah dikeluarkan, kalau-kalau ada orang lain yang punya sesi. Masuk lagi.",
+      "doneLead": "Akun itu tidak bisa lagi bertindak atas namamu di GitHub. Semua sesi sudah dikeluarkan.",
       "ended": "Tautan sudah dilepas",
-      "endedLead": "Tautan @{{login}} sudah dilepas sebelumnya. Semua sesi akunmu sudah dikeluarkan, kalau-kalau ada orang lain yang punya sesi. Masuk lagi.",
+      "endedLead": "@{{login}} tidak bisa bertindak atas namamu di GitHub. Semua sesi sudah dikeluarkan.",
       "gone": "Tautan ini sudah tidak berlaku",
       "goneLead": "Tautan ini sudah dipakai atau kedaluwarsa. Lepas tautan GitHub dari cara masuk di akunmu."
     },
@@ -17649,7 +17637,7 @@
       "seeRequest": "Lihat di aplikasi",
       "offline": "{{device}} ini sedang offline.",
       "outageTitle": "{{device}} ini kehilangan koneksi {{ago}}",
-      "toolsOff": "Mati di {{device}} ini. Nyalakan di Pengaturan {{device}} ini, di bagian Folder dan alat.",
+      "toolsOff": "Dimatikan di {{device}} ini.",
       "noReport": "{{device}} ini belum melaporkan apa yang diizinkannya. Perbarui aplikasinya.",
       "update": "Perbarui aplikasi"
     },
@@ -18554,25 +18542,25 @@
     "near": "Dekat {{place}}",
     "org": "Ruang kerja",
     "orgHelp": "Agen-agennya bisa memakai komputer ini setelah seseorang memilihnya.",
-    "noOrgs": "Kamu tidak bisa menghubungkan komputer di ruang kerja mana pun. Minta bantuan Admin.",
+    "noOrgsTitle": "Kamu tidak bisa menghubungkan komputer",
+    "noOrgsAsk": "Minta Admin ruang kerja untuk menghubungkannya, atau untuk mengizinkanmu.",
     "confirm": "Hubungkan",
     "deny": "Bukan saya",
     "loading": "Mencari komputer…",
     "expiredTitle": "Kode kedaluwarsa",
     "expired": "Kode ini sudah kedaluwarsa. Mulai lagi dari komputer.",
-    "missing": "Kodenya tidak ada. Buka tautan yang tampil di komputer.",
+    "missingTitle": "Kodenya tidak ada",
+    "missingText": "Buka tautan yang tampil di komputer.",
     "doneTitle": "Komputer terhubung",
-    "done": "Selesai. Kamu bisa kembali ke komputer.",
-    "doneText": "{{name}} bergabung ke {{org}}. Belum ada agen yang memakainya: pilih di halaman agen.",
+    "doneLine": "{{name}} bergabung ke {{org}}. Untuk memakainya, pilih di halaman agen.",
     "openComputer": "Lihat komputer",
     "reconnectTitle": "Hubungkan ulang {{name}}?",
-    "reconnectLead": "Agen yang dulu memakai komputer ini akan memakainya lagi.",
-    "reconnectIn": "Di {{org}}, dengan nama dan izin yang sama.",
+    "reconnectLead": "Komputer ini kembali ke {{org}} dengan nama dan izin yang sama, dan agennya memakainya lagi.",
     "reconnectConfirm": "Hubungkan ulang",
     "reconnectDoneTitle": "Komputer terhubung kembali",
     "reconnectDoneText": "{{name}} kembali ke {{org}}.",
     "deniedTitle": "Tidak terhubung",
-    "denied": "Komputer tidak dihubungkan. Kalau bukan kamu yang membukanya, tidak ada yang mendapat akses.",
+    "denied": "Kalau bukan kamu yang membukanya, tidak ada yang mendapat akses.",
     "home": "Ke agentes"
   },
   "integrations": {
@@ -20183,6 +20171,9 @@
       "noReply": "selesai tanpa membalas",
       "someAnswered": "{{done}} dari {{total}} menjawab",
       "labelMany": "Percakapan {{from}} dengan {{to}}",
+      "exchangeQuestion": "Pertanyaan {{time}}",
+      "exchangeNote": "Tugas {{time}}",
+      "exchangeOf": "{{name}} · {{exchange}}",
       "askedHere": "meminta",
       "forYou": "untukmu",
       "askedIn": "di {{channel}}"
@@ -21700,9 +21691,11 @@
     "submit": "Hapus ruang kerja"
   },
   "emailUndo": {
-    "title": "Kembalikan emailmu",
-    "lead": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Ini mengeluarkan semua sesi, memutuskan aplikasi AI, dan menghapus kata sandi serta cara masuk yang ditambahkan sejak perubahan itu.",
-    "button": "Ini bukan saya",
+    "title": "Kembalikan emailmu?",
+    "lead": "Semua sesi dikeluarkan dan kata sandi dihapus.",
+    "moreAbout": "Apa lagi yang berubah",
+    "more": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Aplikasi AI diputuskan, dan cara masuk yang ditambahkan sejak perubahan itu tidak berfungsi lagi.",
+    "button": "Kembalikan",
     "done": "Emailmu sudah kembali",
     "doneLead": "{{email}} kembali menjadi email akunmu. Untuk masuk, buat kata sandi baru lewat “Lupa kata sandi”.",
     "gone": "Tautan ini sudah tidak berlaku",

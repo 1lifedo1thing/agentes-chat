@@ -1797,19 +1797,19 @@
     "value": "Continue on this {{device}}"
   },
   "auth.desktopOwner.text": {
-    "value": "You set up agentes.chat on this {{device}}: no password needed."
+    "value": "You set up agentes.chat on this {{device}}, so no password is needed."
   },
   "auth.desktopOwner.gone": {
     "value": "This server's owner deleted their account, so Continue on this {{device}} can't sign anyone in. Sign in with your own email instead."
   },
   "auth.desktopOwner.none": {
-    "value": "No account is left on the agentes.chat on this {{device}}. Make its new owner in the window that opened."
+    "value": "No account is left on agentes.chat on this {{device}}. Make its new owner in the window that opened."
   },
   "auth.server.into": {
     "value": "Signing in to <b>{{server}}</b>"
   },
   "auth.server.intoHere": {
-    "value": "Signing in to the agentes.chat <b>on this {{device}}</b>"
+    "value": "Signing in to agentes.chat <b>on this {{device}}</b>"
   },
   "auth.server.intoCloud": {
     "value": "Signing in to <b>agentes.chat Cloud</b>"
@@ -1869,7 +1869,7 @@
     "value": "Open this server's owner link"
   },
   "auth.owner.noLinkLead": {
-    "value": "This page needs this server's owner link (it ends in #claim=…)."
+    "value": "It was shown when this server was set up."
   },
   "auth.owner.wrongLink": {
     "value": "This link isn't this server's."
@@ -5309,8 +5309,11 @@
   "install.page.whyTitle": {
     "value": "Why does my computer ask to confirm?"
   },
-  "install.page.whyText": {
-    "value": "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away."
+  "install.page.whyMac": {
+    "value": "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself."
+  },
+  "install.page.whyWindows": {
+    "value": "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself."
   },
   "install.page.openSource": {
     "value": "Open source"
@@ -6728,6 +6731,9 @@
   "surface.view.gone.title": {
     "value": "This link ran out"
   },
+  "surface.view.gone.lead": {
+    "value": "Ask for a new link in the chat."
+  },
   "surface.view.done.title": {
     "value": "This was already done here"
   },
@@ -6744,7 +6750,7 @@
     "value": "All tasks"
   },
   "surface.view.plan.lead": {
-    "value": "Choose a plan for {{org}}. You pay on our billing page and come back here."
+    "value": "You pay on our billing page, then come back here."
   },
   "surface.view.plan.choose": {
     "value": "Choose a plan"
@@ -6816,7 +6822,10 @@
     "value": "Sign in with your AI plan, or add an API key."
   },
   "surface.view.connectAi.forAgents": {
-    "value": "{{agents}} will think with it. Sign in with your AI plan, or add an API key."
+    "value": {
+      "one": "{{agents}} will think with it.",
+      "other": "{{agents}} will think with it."
+    }
   },
   "surface.view.connect.lead.personal": {
     "value": "Your own connection. Your agents use it when you ask them."
@@ -7008,7 +7017,7 @@
     "value": "Already unlinked"
   },
   "surface.undo.endedLead": {
-    "value": "{{display}} on {{surface}} was unlinked before. Nothing else to do."
+    "value": "{{display}} on {{surface}} can't reach your account."
   },
   "surface.undo.gone": {
     "value": "This undo link no longer works"
@@ -11917,6 +11926,9 @@
   },
   "agentActions.workspace.changed_drive_file_restore": {
     "value": "Restored the file <b>{{title}}</b>"
+  },
+  "agentActions.workspace.changed_drive_file_share": {
+    "value": "Shared the file <b>{{title}}</b> here"
   },
   "agentActions.workspace.changed_skill_admin_delete": {
     "value": "Deleted the skill <b>{{name}}</b>"
@@ -20081,6 +20093,9 @@
   "newAgent.modelDesc.other": {
     "value": "US$ {{input}} / US$ {{output}} per million tokens"
   },
+  "newAgent.modelDesc.estimated": {
+    "value": "Price estimated: up to US$ {{input}} / US$ {{output}} per million tokens"
+  },
   "newAgent.modelDesc.free": {
     "value": "Free, with a daily limit"
   },
@@ -22329,7 +22344,7 @@
     "value": "Delete task #{{number}}?"
   },
   "issues.delete.body": {
-    "value": "It goes for everyone, with its conversation and the conversation's files."
+    "value": "Deletes it for everyone, with its conversation and its files."
   },
   "issues.delete.steps": {
     "value": {
@@ -22338,7 +22353,7 @@
     }
   },
   "issues.delete.working": {
-    "value": "{{name}} stops what it's doing on it."
+    "value": "{{name}} stops working on it."
   },
   "issues.delete.confirm": {
     "value": "Delete"
@@ -22468,9 +22483,6 @@
   },
   "issues.display.fields": {
     "value": "On the cards"
-  },
-  "issues.display.saved": {
-    "value": "Saved for you in this workspace"
   },
   "issues.display.reset": {
     "value": "Back to default"
@@ -22780,48 +22792,21 @@
   },
   "issues.now.stalledCount": {
     "value": {
-      "one": "{{count}} stalled task",
-      "other": "{{count}} stalled tasks"
+      "one": "{{count}} stalled",
+      "other": "{{count}} stalled"
     }
-  },
-  "issues.now.viewStalled": {
-    "value": "See stalled"
   },
   "issues.now.continue": {
     "value": "Continue"
   },
-  "issues.now.continueAll": {
-    "value": "Continue all"
-  },
   "issues.now.continueAllCount": {
     "value": "Continue all ({{count}})"
-  },
-  "issues.now.sent": {
-    "value": {
-      "one": "Asked. {{names}} picks up where they left off.",
-      "other": "Asked. {{names}} pick up where they left off."
-    }
   },
   "issues.now.rowSent": {
     "value": "Asked: picks up where it left off."
   },
   "issues.now.stalledTitle": {
     "value": "Stalled tasks"
-  },
-  "issues.now.stalledSub": {
-    "value": "{{tasks}} · {{agents}}"
-  },
-  "issues.now.tasks": {
-    "value": {
-      "one": "{{count}} task",
-      "other": "{{count}} tasks"
-    }
-  },
-  "issues.now.agents": {
-    "value": {
-      "one": "{{count}} agent",
-      "other": "{{count}} agents"
-    }
   },
   "issues.now.stalledText": {
     "value": "The agents stopped before finishing. Continue asks them to pick up where they left off."
@@ -23076,6 +23061,9 @@
   "issues.back": {
     "value": "Tasks"
   },
+  "issues.notFoundTitle": {
+    "value": "Task not found"
+  },
   "issues.notFound": {
     "value": "This task doesn't exist or you don't have access."
   },
@@ -23158,8 +23146,8 @@
     "value": "Start now"
   },
   "issues.askText": {
-    "value": "{{name}} reads what he needs, comments the plan here and does it. Anything sensitive, like publishing, asks for your approval.",
-    "female": "{{name}} reads what she needs, comments the plan here and does it. Anything sensitive, like publishing, asks for your approval."
+    "value": "{{name}} reads what he needs, comments the plan here and does it.",
+    "female": "{{name}} reads what she needs, comments the plan here and does it."
   },
   "issues.askFirst": {
     "value": "Help me create the team's first tasks."
@@ -23976,14 +23964,14 @@
   },
   "routines.horizon.lanes": {
     "value": {
-      "one": "{{count}} routine on the clock",
-      "other": "{{count}} routines on the clock"
+      "one": "{{count}} scheduled routine",
+      "other": "{{count}} scheduled routines"
     }
   },
   "routines.horizon.later": {
     "value": {
-      "one": "{{count}} runs later",
-      "other": "{{count}} run later"
+      "one": "{{count}} after that",
+      "other": "{{count}} after that"
     }
   },
   "routines.horizon.now": {
@@ -25879,7 +25867,7 @@
     }
   },
   "missions.command.blockedText": {
-    "value": "The session couldn't run these commands because nobody was there to approve them. Allow the ones that make sense and it goes on."
+    "value": "Nobody was there to approve these commands. Allow the ones you trust and the session continues."
   },
   "missions.command.release": {
     "value": "Allow selected and continue"
@@ -26386,9 +26374,6 @@
   "missions.new.offline": {
     "value": "{{name}} is offline. The plan starts when it's back."
   },
-  "missions.new.commandHint": {
-    "value": "You can also start one by typing in any conversation's composer:"
-  },
   "missions.new.approvals": {
     "value": "By default, merge, deploy and rollback ask for approval"
   },
@@ -26434,14 +26419,8 @@
   "missions.menu.pause": {
     "value": "Pause"
   },
-  "missions.menu.pauseHint": {
-    "value": "Nothing new starts. What's running finishes."
-  },
   "missions.menu.resume": {
     "value": "Resume"
-  },
-  "missions.menu.resumeHint": {
-    "value": "The queued tasks move again."
   },
   "missions.menu.stop": {
     "value": "Stop now"
@@ -26452,14 +26431,8 @@
   "missions.menu.share": {
     "value": "Share"
   },
-  "missions.menu.shareHint": {
-    "value": "Bring someone in to see or decide."
-  },
   "missions.menu.close": {
     "value": "Close mission"
-  },
-  "missions.menu.closeHint": {
-    "value": "Ends the mission. Nothing else runs."
   },
   "missions.menu.settings": {
     "value": "Mission settings"
@@ -26782,9 +26755,6 @@
   },
   "missions.share.lendText": {
     "value": "{{name}} decides everything from now on. The work continues on the agent's computer."
-  },
-  "missions.share.handNote": {
-    "value": "You stay in the mission and can still decide."
   },
   "missions.share.handConfirm": {
     "value": "Hand to {{name}}"
@@ -30246,20 +30216,8 @@
   "composer.add.tipCommand": {
     "value": "command"
   },
-  "composer.add.attachText": {
-    "value": "From your computer, or drag it here"
-  },
-  "composer.add.emojiText": {
-    "value": "Or type : and the name"
-  },
   "composer.add.mention": {
     "value": "Call an agent"
-  },
-  "composer.add.mentionText": {
-    "value": "Or type @ and the name"
-  },
-  "composer.add.commandsText": {
-    "value": "Or type / at the start"
   },
   "composer.format.toolbar": {
     "value": "Formatting"
@@ -36378,7 +36336,7 @@
     "value": "Unlink the GitHub account?"
   },
   "githubApp.undo.lead": {
-    "value": "A GitHub account was just linked to your account. If that wasn't you, unlink it here. Every session of your account is signed out too."
+    "value": "A GitHub account was just linked to yours. If that wasn't you, unlink it. Every session is signed out too."
   },
   "githubApp.undo.button": {
     "value": "Unlink it"
@@ -36387,13 +36345,13 @@
     "value": "@{{login}} unlinked"
   },
   "githubApp.undo.doneLead": {
-    "value": "Its comments on GitHub no longer wake agents as you. Every session of your account was signed out, in case someone else had one. Sign in again."
+    "value": "It can no longer act as you on GitHub. Every session was signed out."
   },
   "githubApp.undo.ended": {
     "value": "Already unlinked"
   },
   "githubApp.undo.endedLead": {
-    "value": "@{{login}} was unlinked before. Every session of your account was signed out, in case someone else had one. Sign in again."
+    "value": "@{{login}} can't act as you on GitHub. Every session was signed out."
   },
   "githubApp.undo.gone": {
     "value": "This link no longer works"
@@ -44740,7 +44698,7 @@
     "value": "This {{device}} lost its connection {{ago}}"
   },
   "machines.thisMac.toolsOff": {
-    "value": "Off on this {{device}}. Turn it on in This {{device}} settings, under Folders and tools."
+    "value": "Turned off on this {{device}}."
   },
   "machines.thisMac.noReport": {
     "value": "This {{device}} hasn't reported what it allows yet. Update the app."
@@ -47090,8 +47048,11 @@
   "connect.orgHelp": {
     "value": "Its agents will be able to use this computer, once someone picks it."
   },
-  "connect.noOrgs": {
-    "value": "You can't connect computers in any workspace. Ask an admin."
+  "connect.noOrgsTitle": {
+    "value": "You can't connect computers"
+  },
+  "connect.noOrgsAsk": {
+    "value": "Ask a workspace admin to connect it, or to let you."
   },
   "connect.confirm": {
     "value": "Connect"
@@ -47108,17 +47069,17 @@
   "connect.expired": {
     "value": "This code expired. Start again on the computer."
   },
-  "connect.missing": {
-    "value": "The code is missing. Open the link shown on the computer."
+  "connect.missingTitle": {
+    "value": "The code is missing"
+  },
+  "connect.missingText": {
+    "value": "Open the link shown on the computer."
   },
   "connect.doneTitle": {
     "value": "Computer connected"
   },
-  "connect.done": {
-    "value": "Done. You can go back to the computer."
-  },
-  "connect.doneText": {
-    "value": "{{name}} joined {{org}}. No agent uses it yet: pick it on an agent's page."
+  "connect.doneLine": {
+    "value": "{{name}} joined {{org}}. To use it, pick it on an agent's page."
   },
   "connect.openComputer": {
     "value": "See the computer"
@@ -47127,10 +47088,7 @@
     "value": "Reconnect {{name}}?"
   },
   "connect.reconnectLead": {
-    "value": "The agents that used this computer will use it again."
-  },
-  "connect.reconnectIn": {
-    "value": "In {{org}}, with the same name and permissions."
+    "value": "It goes back to {{org}} with the same name and permissions, and its agents use it again."
   },
   "connect.reconnectConfirm": {
     "value": "Reconnect"
@@ -47145,7 +47103,7 @@
     "value": "Not connected"
   },
   "connect.denied": {
-    "value": "The computer wasn't connected. If it wasn't you who opened it, nobody got access."
+    "value": "If it wasn't you who opened it, nobody got access."
   },
   "connect.home": {
     "value": "Go to agentes"
@@ -51161,6 +51119,15 @@
   "chat.consultPair.labelMany": {
     "value": "{{from}}'s talks with {{to}}"
   },
+  "chat.consultPair.exchangeQuestion": {
+    "value": "Question {{time}}"
+  },
+  "chat.consultPair.exchangeNote": {
+    "value": "Task {{time}}"
+  },
+  "chat.consultPair.exchangeOf": {
+    "value": "{{name}} · {{exchange}}"
+  },
   "chat.consultPair.askedHere": {
     "value": "asked"
   },
@@ -54765,13 +54732,19 @@
     "value": "Delete workspace"
   },
   "emailUndo.title": {
-    "value": "Bring your email back"
+    "value": "Bring your email back?"
   },
   "emailUndo.lead": {
-    "value": "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change."
+    "value": "Every session is signed out and the password is cleared."
+  },
+  "emailUndo.moreAbout": {
+    "value": "What else changes"
+  },
+  "emailUndo.more": {
+    "value": "The address this link went to becomes your account's email again. AI apps are disconnected, and ways to sign in added since the change stop working."
   },
   "emailUndo.button": {
-    "value": "This wasn't me"
+    "value": "Bring it back"
   },
   "emailUndo.done": {
     "value": "Your email is back"
@@ -56113,7 +56086,7 @@
     "value": "Now"
   },
   "taskManager.agentTasks": {
-    "value": "Tasks of {{name}}"
+    "value": "{{name}}'s tasks"
   },
   "taskManager.tasks": {
     "value": {
@@ -56344,7 +56317,7 @@
     "value": "Stop all"
   },
   "taskManager.actions.stopAllOf": {
-    "value": "Stop everything of {{name}}"
+    "value": "Stop all of {{name}}'s tasks"
   },
   "taskManager.actions.open": {
     "value": "Open in the conversation"
@@ -56366,15 +56339,15 @@
   },
   "taskManager.confirm.title": {
     "value": {
-      "one": "Stop the task of {{name}}?",
-      "other": "Stop the {{count}} tasks of {{name}}?"
+      "one": "Stop {{name}}'s task?",
+      "other": "Stop {{name}}'s {{count}} tasks?"
     }
   },
   "taskManager.confirm.body": {
-    "value": "What was already done stays, and {{name}} is told that you stopped it."
+    "value": "What's done stays, and {{name}} is told."
   },
   "taskManager.confirm.short": {
-    "value": "{{name}} is told that you stopped it."
+    "value": "{{name}} is told."
   },
   "taskManager.confirm.reason": {
     "value": "Why? (optional)"

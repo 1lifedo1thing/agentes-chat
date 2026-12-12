@@ -794,16 +794,16 @@ export const en = {
     },
     desktopOwner: {
       continue: "Continue on this {{device}}",
-      text: "You set up agentes.chat on this {{device}}: no password needed.",
+      text: "You set up agentes.chat on this {{device}}, so no password is needed.",
       /** Continue on this Mac refused: the server's owner deleted their account, while others still have one. */
       gone: "This server's owner deleted their account, so Continue on this {{device}} can't sign anyone in. Sign in with your own email instead.",
       /** Continue on this Mac refused: no account is left, and the app opened its window to make the new owner. */
-      none: "No account is left on the agentes.chat on this {{device}}. Make its new owner in the window that opened.",
+      none: "No account is left on agentes.chat on this {{device}}. Make its new owner in the window that opened.",
     },
     /** The line under every sign-in: which server it signs in to (ADR 0158). */
     server: {
       into: "Signing in to <b>{{server}}</b>",
-      intoHere: "Signing in to the agentes.chat <b>on this {{device}}</b>",
+      intoHere: "Signing in to agentes.chat <b>on this {{device}}</b>",
       intoCloud: "Signing in to <b>agentes.chat Cloud</b>",
       /** Change's name for screen readers: the email's Change sits on the same screen. */
       change: "Change server",
@@ -832,7 +832,7 @@ export const en = {
       lead: "Create its owner account. You'll invite your team after.",
       create: "Create the owner account",
       noLink: "Open this server's owner link",
-      noLinkLead: "This page needs this server's owner link (it ends in #claim=…).",
+      noLinkLead: "It was shown when this server was set up.",
       wrongLink: "This link isn't this server's.",
       wrongLinkLead: "Open the newest owner link made for this server.",
       taken: "This server already has its owner.",
@@ -2379,8 +2379,11 @@ export const en = {
       installOn: "Install on {{system}}",
       system: "System",
       whyTitle: "Why does my computer ask to confirm?",
-      whyText:
-        "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away.",
+      /** Under the question, for the system picked (none for Linux, which asks nothing of the kind). */
+      whyMac:
+        "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself.",
+      whyWindows:
+        "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself.",
       openSource: "Open source",
       onlyHere: "Published only here and in the project's releases",
       signedUpdates: "Signed updates",
@@ -3010,6 +3013,8 @@ export const en = {
       /** The link is past its time, its person lost what it shows, or it never was one. */
       gone: {
         title: "This link ran out",
+        /** Under the title of an ended page (ran out, closed): where a new one comes from. */
+        lead: "Ask for a new link in the chat.",
       },
       /** A page of this link already did what it is for: a key saved, an account connected, a request decided. */
       done: {
@@ -3034,7 +3039,7 @@ export const en = {
        * billing service's page, which sends the person back here once they paid. {{org}} is the workspace's name.
        */
       plan: {
-        lead: "Choose a plan for {{org}}. You pay on our billing page and come back here.",
+        lead: "You pay on our billing page, then come back here.",
         /** The button. Short: it is also the chat's button label. */
         choose: "Choose a plan",
         paid: {
@@ -3088,8 +3093,9 @@ export const en = {
       /** The page to connect an AI, opened from the outside chat. */
       connectAi: {
         lead: "Sign in with your AI plan, or add an API key.",
-        /** {{agents}} names the agents that think with it. */
-        forAgents: "{{agents}} will think with it. Sign in with your AI plan, or add an API key.",
+        /** {{agents}} names the agents that think with it ("Ada and Atlas"). */
+        forAgents_one: "{{agents}} will think with it.",
+        forAgents_other: "{{agents}} will think with it.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
@@ -3209,7 +3215,7 @@ export const en = {
       done: "{{surface}} unlinked",
       doneLead: "{{display}} can't reach your account anymore.",
       ended: "Already unlinked",
-      endedLead: "{{display}} on {{surface}} was unlinked before. Nothing else to do.",
+      endedLead: "{{display}} on {{surface}} can't reach your account.",
       gone: "This undo link no longer works",
       /** In place of the sender's name when the server has none. */
       sender: "That sender",
@@ -5503,6 +5509,7 @@ export const en = {
       changed_drive_file_rename: "Renamed the file <b>{{title}}</b>",
       changed_drive_file_delete: "Deleted the file <b>{{title}}</b>",
       changed_drive_file_restore: "Restored the file <b>{{title}}</b>",
+      changed_drive_file_share: "Shared the file <b>{{title}}</b> here",
       changed_skill_admin_delete: "Deleted the skill <b>{{name}}</b>",
       changed_skill_admin_restore: "Restored the skill <b>{{name}}</b>",
       changed_skill_admin_lock: "Locked the skill <b>{{name}}</b>",
@@ -9107,6 +9114,8 @@ export const en = {
       opus: "Long, hard tasks",
       haiku: "Fast and cheap",
       other: "US$ {{input}} / US$ {{output}} per million tokens",
+      /** A model the workspace's key lists with no price here yet: budgets count it at its family's dearest rates. */
+      estimated: "Price estimated: up to US$ {{input}} / US$ {{output}} per million tokens",
       free: "Free, with a daily limit",
     },
     price: "US$ {{input}} / {{output}} per million tokens",
@@ -10156,10 +10165,10 @@ export const en = {
     delete: {
       action: "Delete task",
       title: "Delete task #{{number}}?",
-      body: "It goes for everyone, with its conversation and the conversation's files.",
+      body: "Deletes it for everyone, with its conversation and its files.",
       steps_one: "Its step goes too.",
       steps_other: "Its {{count}} steps go too.",
-      working: "{{name}} stops what it's doing on it.",
+      working: "{{name}} stops working on it.",
       confirm: "Delete",
       done: "Task #{{number}} deleted.",
     },
@@ -10206,7 +10215,6 @@ export const en = {
       group: "Group by",
       sort: "Sort by",
       fields: "On the cards",
-      saved: "Saved for you in this workspace",
       reset: "Back to default",
       by: { stage: "Stage", assignee: "Assignee", priority: "Priority" },
       order: { manual: "Manual", priority: "Priority", due: "Due date", updated: "Recent" },
@@ -10324,21 +10332,12 @@ export const en = {
     auto: "automatic",
     autoHint: "It changed column on its own, from the agent's work.",
     now: {
-      stalledCount_one: "{{count}} stalled task",
-      stalledCount_other: "{{count}} stalled tasks",
-      viewStalled: "See stalled",
+      stalledCount_one: "{{count}} stalled",
+      stalledCount_other: "{{count}} stalled",
       continue: "Continue",
-      continueAll: "Continue all",
       continueAllCount: "Continue all ({{count}})",
-      sent_one: "Asked. {{names}} picks up where they left off.",
-      sent_other: "Asked. {{names}} pick up where they left off.",
       rowSent: "Asked: picks up where it left off.",
       stalledTitle: "Stalled tasks",
-      stalledSub: "{{tasks}} · {{agents}}",
-      tasks_one: "{{count}} task",
-      tasks_other: "{{count}} tasks",
-      agents_one: "{{count}} agent",
-      agents_other: "{{count}} agents",
       stalledText: "The agents stopped before finishing. Continue asks them to pick up where they left off.",
       stoppedNow: "Stopped just now",
       stoppedAgo: "Stopped {{ago}}",
@@ -10434,6 +10433,7 @@ export const en = {
       createHint: "{{keys}} creates the task",
     },
     back: "Tasks",
+    notFoundTitle: "Task not found",
     notFound: "This task doesn't exist or you don't have access.",
     createdBy: "#{{number}} · created by {{name}}",
     createdByShort: "Created by {{name}}",
@@ -10466,10 +10466,8 @@ export const en = {
       waits: "{{name}} starts when #{{number}} is done",
       startNow: "Start now",
     },
-    askText:
-      "{{name}} reads what he needs, comments the plan here and does it. Anything sensitive, like publishing, asks for your approval.",
-    askText_female:
-      "{{name}} reads what she needs, comments the plan here and does it. Anything sensitive, like publishing, asks for your approval.",
+    askText: "{{name}} reads what he needs, comments the plan here and does it.",
+    askText_female: "{{name}} reads what she needs, comments the plan here and does it.",
     askFirst: "Help me create the team's first tasks.",
     askButton: "Ask {{name}}",
     askSection: "Ask an agent",
@@ -10797,10 +10795,10 @@ export const en = {
     horizon: {
       label: "Next hours",
       title: "Next {{count}} hours",
-      lanes_one: "{{count}} routine on the clock",
-      lanes_other: "{{count}} routines on the clock",
-      later_one: "{{count}} runs later",
-      later_other: "{{count}} run later",
+      lanes_one: "{{count}} scheduled routine",
+      lanes_other: "{{count}} scheduled routines",
+      later_one: "{{count}} after that",
+      later_other: "{{count}} after that",
       now: "now",
       lane: "{{name}}: next {{when}}",
       laneNone: "{{name}}: nothing in the next hours",
@@ -11591,8 +11589,7 @@ export const en = {
       see: "See",
       blockedTitle_one: "{{count}} command blocked",
       blockedTitle_other: "{{count}} commands blocked",
-      blockedText:
-        "The session couldn't run these commands because nobody was there to approve them. Allow the ones that make sense and it goes on.",
+      blockedText: "Nobody was there to approve these commands. Allow the ones you trust and the session continues.",
       release: "Allow selected and continue",
       releasing: "Allowing…",
       releasedResuming_one: "{{count}} command allowed · resuming the session",
@@ -11795,7 +11792,6 @@ export const en = {
       homeHint: "The mission gets a thread: that's where {{name}} talks, asks for decisions and shows his work.",
       homeHint_female: "The mission gets a thread: that's where {{name}} talks, asks for decisions and shows her work.",
       offline: "{{name}} is offline. The plan starts when it's back.",
-      commandHint: "You can also start one by typing in any conversation's composer:",
       approvals: "By default, merge, deploy and rollback ask for approval",
       start: "Start mission",
       created: "Mission created: {{name}} is putting the plan together.",
@@ -11815,15 +11811,11 @@ export const en = {
     menu: {
       label: "Mission actions",
       pause: "Pause",
-      pauseHint: "Nothing new starts. What's running finishes.",
       resume: "Resume",
-      resumeHint: "The queued tasks move again.",
       stop: "Stop now",
       stopHint: "Interrupts the running tasks and pauses the mission.",
       share: "Share",
-      shareHint: "Bring someone in to see or decide.",
       close: "Close mission",
-      closeHint: "Ends the mission. Nothing else runs.",
       settings: "Mission settings",
     },
     settings: {
@@ -11955,7 +11947,6 @@ export const en = {
         "The computer doesn't change hands. If you lend yours, {{executor}} keeps working on it. If not, {{name}} picks a computer of their own.",
       lend: "Keep using {{computer}}",
       lendText: "{{name}} decides everything from now on. The work continues on the agent's computer.",
-      handNote: "You stay in the mission and can still decide.",
       handConfirm: "Hand to {{name}}",
       handed: "The mission is now {{name}}'s.",
       handedNeedsComputer: "The mission is now {{name}}'s and paused until they pick a computer.",
@@ -13398,11 +13389,7 @@ export const en = {
       tipEmoji: "emoji",
       tipAgent: "agent",
       tipCommand: "command",
-      attachText: "From your computer, or drag it here",
-      emojiText: "Or type : and the name",
       mention: "Call an agent",
-      mentionText: "Or type @ and the name",
-      commandsText: "Or type / at the start",
     },
     format: {
       toolbar: "Formatting",
@@ -16050,14 +16037,12 @@ export const en = {
     /** The page the "linked" email's "This wasn't me" opens (`/email-undo?kind=github`). Signed out: the login comes with the answer. */
     undo: {
       title: "Unlink the GitHub account?",
-      lead: "A GitHub account was just linked to your account. If that wasn't you, unlink it here. Every session of your account is signed out too.",
+      lead: "A GitHub account was just linked to yours. If that wasn't you, unlink it. Every session is signed out too.",
       button: "Unlink it",
       done: "@{{login}} unlinked",
-      doneLead:
-        "Its comments on GitHub no longer wake agents as you. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      doneLead: "It can no longer act as you on GitHub. Every session was signed out.",
       ended: "Already unlinked",
-      endedLead:
-        "@{{login}} was unlinked before. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      endedLead: "@{{login}} can't act as you on GitHub. Every session was signed out.",
       gone: "This link no longer works",
       goneLead: "It was already used or ran out. Unlink GitHub from your account's sign-in methods instead.",
     },
@@ -19369,7 +19354,8 @@ export const en = {
       seeRequest: "See in the app",
       offline: "This {{device}} is offline right now.",
       outageTitle: "This {{device}} lost its connection {{ago}}",
-      toolsOff: "Off on this {{device}}. Turn it on in This {{device}} settings, under Folders and tools.",
+      /** Its button opens This Mac's tools, where it is turned on: the line doesn't say the way again. */
+      toolsOff: "Turned off on this {{device}}.",
       noReport: "This {{device}} hasn't reported what it allows yet. Update the app.",
       update: "Update the app",
     },
@@ -20431,25 +20417,26 @@ export const en = {
     near: "Near {{place}}",
     org: "Workspace",
     orgHelp: "Its agents will be able to use this computer, once someone picks it.",
-    noOrgs: "You can't connect computers in any workspace. Ask an admin.",
+    /** No workspace where this person may connect computers: the page says so in place of the form. */
+    noOrgsTitle: "You can't connect computers",
+    noOrgsAsk: "Ask a workspace admin to connect it, or to let you.",
     confirm: "Connect",
     deny: "It wasn't me",
     loading: "Looking up the computer…",
     expiredTitle: "Code expired",
     expired: "This code expired. Start again on the computer.",
-    missing: "The code is missing. Open the link shown on the computer.",
+    missingTitle: "The code is missing",
+    missingText: "Open the link shown on the computer.",
     doneTitle: "Computer connected",
-    done: "Done. You can go back to the computer.",
-    doneText: "{{name}} joined {{org}}. No agent uses it yet: pick it on an agent's page.",
+    doneLine: "{{name}} joined {{org}}. To use it, pick it on an agent's page.",
     openComputer: "See the computer",
     reconnectTitle: "Reconnect {{name}}?",
-    reconnectLead: "The agents that used this computer will use it again.",
-    reconnectIn: "In {{org}}, with the same name and permissions.",
+    reconnectLead: "It goes back to {{org}} with the same name and permissions, and its agents use it again.",
     reconnectConfirm: "Reconnect",
     reconnectDoneTitle: "Computer reconnected",
     reconnectDoneText: "{{name}} is back in {{org}}.",
     deniedTitle: "Not connected",
-    denied: "The computer wasn't connected. If it wasn't you who opened it, nobody got access.",
+    denied: "If it wasn't you who opened it, nobody got access.",
     home: "Go to agentes",
   },
   /** Integration apps (ADR 0251): programs an admin connects that post in channels as themselves, never as a person. */
@@ -22248,6 +22235,12 @@ export const en = {
       someAnswered: "{{done}} of {{total}} answered",
       /** Its tip when several were asked: "Theo's talks with Atlas, Rio and Iris". */
       labelMany: "{{from}}'s talks with {{to}}",
+      /** A choice in the dialog of several exchanges between the same two agents, by when each began. */
+      exchangeQuestion: "Question {{time}}",
+      /** The same, for work handed off (`tell_agent`). */
+      exchangeNote: "Task {{time}}",
+      /** A choice of that dialog when it mixes agents: "Theo · Question 17:17". */
+      exchangeOf: "{{name}} · {{exchange}}",
       /** Between the two names on another agent's request in this agent's DM: "Atlas asked Ada · subject". */
       askedHere: "asked",
       /** After the second name on that row: the person it was for ("Atlas asked Ada for you"). */
@@ -24004,9 +23997,12 @@ export const en = {
   },
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
-    title: "Bring your email back",
-    lead: "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change.",
-    button: "This wasn't me",
+    title: "Bring your email back?",
+    /** Then an ⓘ named `moreAbout` that holds `more`: the rest of what the undo does. */
+    lead: "Every session is signed out and the password is cleared.",
+    moreAbout: "What else changes",
+    more: "The address this link went to becomes your account's email again. AI apps are disconnected, and ways to sign in added since the change stop working.",
+    button: "Bring it back",
     done: "Your email is back",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
     doneLead: "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”.",
@@ -24713,7 +24709,7 @@ export const en = {
     waiting_other: "{{count}} wait for you",
     all: "All",
     now: "Now",
-    agentTasks: "Tasks of {{name}}",
+    agentTasks: "{{name}}'s tasks",
     tasks_one: "{{count}} task",
     tasks_other: "{{count}} tasks",
     free: "Free",
@@ -24813,7 +24809,7 @@ export const en = {
       stop: "Stop",
       stopTask: "Stop task",
       stopAll: "Stop all",
-      stopAllOf: "Stop everything of {{name}}",
+      stopAllOf: "Stop all of {{name}}'s tasks",
       open: "Open in the conversation",
       openManager: "Open in the task manager",
       /** A row's ⋯: its tooltip, and with the row's title for screen readers. */
@@ -24824,10 +24820,10 @@ export const en = {
       chainTitle_one: "Stop {{name}} and {{count}} helper?",
       chainTitle_other: "Stop {{name}} and {{count}} helpers?",
       chainBody: "What's done stays, and they are all told.",
-      title_one: "Stop the task of {{name}}?",
-      title_other: "Stop the {{count}} tasks of {{name}}?",
-      body: "What was already done stays, and {{name}} is told that you stopped it.",
-      short: "{{name}} is told that you stopped it.",
+      title_one: "Stop {{name}}'s task?",
+      title_other: "Stop {{name}}'s {{count}} tasks?",
+      body: "What's done stays, and {{name}} is told.",
+      short: "{{name}} is told.",
       reason: "Why? (optional)",
       stop_one: "Stop",
       stop_other: "Stop {{count}}",

@@ -172,12 +172,14 @@ html:not([data-pointer]) .apps-client:focus-visible {
   align-items: flex-start;
   gap: var(--space-3);
 }
+/* A name is shown whole (64 characters at most): with no space in it, it breaks where it must, in the title and under it. */
 .consent__names {
   display: flex;
   flex-direction: column;
   align-self: stretch;
   gap: var(--space-1);
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .consent__title {
   margin: 0;

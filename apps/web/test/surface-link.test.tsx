@@ -749,7 +749,8 @@ describe("the linked email's undo", () => {
     await undoPage({ unlinked: false, display: null });
     await click(screen().getByRole("button", { name: /Desvincular/ }));
     expect(screen().getByRole("heading", { name: "Já desvinculado" })).toBeTruthy();
-    expect(document.body.textContent).toContain("Esse remetente no Example Chat já tinha sido desvinculado.");
+    // Said as what it means now, not that it happened before: the title says that.
+    expect(document.body.textContent).toContain("Esse remetente no Example Chat não alcança mais a sua conta.");
     cleanup();
 
     await undoPage(undefined);
