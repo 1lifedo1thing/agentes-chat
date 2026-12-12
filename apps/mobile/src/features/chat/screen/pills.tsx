@@ -252,18 +252,16 @@ export const ChannelPill = memo(function ChannelPill({
   // A group's "+N" and empty tiles take the sunken tone, which in light is the bars' tone too: on Android's opaque bar
   // they take the tonal step off it instead, as the kit's fills on a bar do.
   const tile = Platform.OS === "android" ? c.tonal : undefined;
-  // A pair's second face is ringed in what the pill stands on, as the DM's presence badge is.
-  const ring = Platform.OS === "android" ? c.chrome : c.glassSolid;
   // Android: the channel's "#" (a lock when private) is part of its name in the title, muted (`ChannelMark`); iOS's
   // pill leads with it.
   const lead = useMemo(
     () =>
       group ? (
-        <GroupFace agentIds={group.agentIds} count={group.count} size={32} tile={tile} ring={ring} />
+        <GroupFace agentIds={group.agentIds} count={group.count} size={32} tile={tile} />
       ) : ANDROID ? undefined : (
         <Icon name={locked ? "lock" : "hash"} size={18} color={c.muted} />
       ),
-    [c.muted, group, tile, ring, locked],
+    [c.muted, group, tile, locked],
   );
   const mark = useMemo(() => (!group && ANDROID ? <ChannelMark locked={locked} /> : undefined), [group, locked]);
   const trailing = useMemo(
@@ -410,12 +408,11 @@ export const ChannelWho = memo(function ChannelWho({
   label: string;
 }) {
   if (PERF_BENCH) markChatOpening("pill");
-  const c = useColors();
   const working = useMemo(() => new Set(runs.map((r) => r.agentId)), [runs]);
   if (group)
     return (
       <Pressable onPress={onPress} accessible={false} accessibilityElementsHidden>
-        <GroupFace agentIds={group.agentIds} count={group.count} size={40} ring={c.bg} />
+        <GroupFace agentIds={group.agentIds} count={group.count} size={40} />
       </Pressable>
     );
   if (!roster || roster.length === 0) return null;

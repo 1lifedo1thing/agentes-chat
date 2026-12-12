@@ -43,8 +43,9 @@ export interface AgentAvatarProps {
   /**
    * The agent standing in its own pixel sky, in a rounded tile (like the web's framed avatar). Default:
    * framed from 20 to 63pt; the tiny faces and the big hero stand on their own. "member" fills a photo tile.
+   * "group" uses the same portrait without the sky or a clipping frame, keeping small accessories whole.
    */
-  framed?: boolean | "member";
+  framed?: boolean | "member" | "group";
   /** Holds one face (the sign-in screens: eyes shut while a password is typed); writing still wins. */
   expression?: Expression;
   /**
@@ -213,7 +214,7 @@ function AgentAvatarView({
   const drawn = drawnKey(color);
   // The sky never moves: drawn once per color, size and theme (`drawn`: what `color` draws as now), under every frame.
   const sky = useMemo(() => {
-    if (!tile) return null;
+    if (!tile || tile === "group") return null;
     return kept(skies, `${drawn}|${size}|${dark}`, () => {
       const rec = new RecordingContext();
       drawSky(rec, color, size, dark);
@@ -232,7 +233,7 @@ function AgentAvatarView({
         t,
         seed,
         reduced,
-        tile ? { dark, member: tile === "member" } : undefined,
+        tile ? { dark, member: tile === "member" || tile === "group" } : undefined,
         expression,
         onDark,
         { gaze, bodyless, sky: false, px },
@@ -290,12 +291,13 @@ function AgentAvatarView({
       accessibilityLabel={label}
       style={[
         { width: size, height: size },
-        tile && {
-          borderRadius: radius ?? size * 0.3,
-          overflow: "hidden",
-          borderWidth: tile === "member" ? 0 : StyleSheet.hairlineWidth,
-          borderColor: c.line,
-        },
+        tile &&
+          tile !== "group" && {
+            borderRadius: radius ?? size * 0.3,
+            overflow: "hidden",
+            borderWidth: tile === "member" ? 0 : StyleSheet.hairlineWidth,
+            borderColor: c.line,
+          },
       ]}
     >
       <Canvas style={{ width: size, height: size }}>
