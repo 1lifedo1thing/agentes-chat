@@ -13,7 +13,14 @@ import { MenuBar } from "@/features/chat/screen/ChatHeader";
 import { DOCK_SIDE } from "@/features/chat/screen/constants";
 import { MemberButton, MemberPortraits } from "@/features/chat/screen/HeaderWho";
 import { ChannelName } from "@/features/chat/screen/pills";
-import { MEMBER_TILE, nameDropOf, nameTopOf, TOP_EDGE_REACH } from "@/features/chat/screen/who-logic";
+import {
+  FRONT_TILE,
+  MEMBER_TILE,
+  memberLayers,
+  nameDropOf,
+  nameTopOf,
+  TOP_EDGE_REACH,
+} from "@/features/chat/screen/who-logic";
 import { useTour } from "@/features/preview/tour";
 import { AgentTile } from "@/features/shared/Face";
 import { PushedHeader } from "@/features/shared/parts";
@@ -50,6 +57,7 @@ function HeaderPreview() {
   const boxHeight = useSharedValue(0);
   const keyboardAt = { height: useSharedValue(0), progress: useSharedValue(0) };
   const [paper, setPaper] = useState(false);
+  const [agentInFront, setAgentInFront] = useState(false);
   const wallpaper = { kind: "drawings", color: "mist" } as const;
   const height = bar + nameDropOf(safe.top, bar, true);
   const band = height + TOP_EDGE_REACH;
@@ -65,16 +73,19 @@ function HeaderPreview() {
         pull.set(PEEK_AT);
       },
     },
+    { name: "agent-in-front", ms: 500, run: () => setAgentInFront(true) },
     { name: "done", ms: 0 },
   ]);
   const size = MEMBER_TILE.ios;
-  const radius = Math.round(size * 0.3);
+  const { back, front } = memberLayers(agentInFront ? ["João", "agent", "Maria"] : ["João", "Maria", "agent"]);
+  const portrait = (name: string, tile: number) =>
+    name === "agent" ? (
+      <AgentTile key={name} size={tile} radius={Math.round(tile * 0.3)} agentId="preview-agent" />
+    ) : (
+      <PersonAvatar key={name} size={tile} radius={Math.round(tile * 0.3)} name={name} />
+    );
   const members = (
-    <MemberPortraits tile={size}>
-      <PersonAvatar key="one" size={size} radius={radius} name="João" />
-      <PersonAvatar key="two" size={size} radius={radius} name="Maria" />
-      <AgentTile key="three" size={size} radius={radius} agentId="preview-agent" />
-    </MemberPortraits>
+    <MemberPortraits tile={size}>{back.map((name) => (name ? portrait(name, size) : null))}</MemberPortraits>
   );
   return (
     <SheetHostProvider>
@@ -84,7 +95,11 @@ function HeaderPreview() {
         ) : null}
         <MenuBar
           title="Equipe"
-          pill={<MemberButton count={3} onPress={noop} onHold={noop} />}
+          pill={
+            <MemberButton count={back.length} onPress={noop} onHold={noop}>
+              {front ? portrait(front, FRONT_TILE) : null}
+            </MemberButton>
+          }
           label="Opções"
           work={[]}
           waiting={0}
@@ -116,7 +131,7 @@ function HeaderPreview() {
         </DockBox>
         <EdgeBlur edge="top" color={colors.bg} hold={safe.top / band} style={{ top: 0, height: band }} />
         <ChannelName
-          title="Equipe"
+          title={agentInFront ? "Planejamento de campanhas e parcerias" : "Equipe"}
           subtitle="4 membros"
           locked={false}
           group={false}
