@@ -210,9 +210,10 @@ test("a row's ⓘ sits right after its label, and a short fact about its value g
   expect(grouped).toMatch(/\{children\}\n\s+<\/View>\n\s+\{info\.button\}/);
   expect(grouped).toMatch(/<View style=\{styles\.labelLine\}>\s*<Text\s+variant="body"/);
   // The label keeps to its words, never the line's whole room (that put the ⓘ under the switch at the row's end), with
-  // Android's hair space of slack so a label that just fits keeps its last word; wrapped, the ⓘ follows its last word.
+  // Android's hair space of slack so a label that just fits keeps its last word; wrapped, the ⓘ follows its last word
+  // by the one-line gap (the last line's reported width counts the hair space, as the one-line box does).
   expect(grouped).toMatch(
-    /<View style=\{styles\.labelLine\}>\s*<Text[^>]*style=\{\[styles\.shrink, \{ color: tone \}\]\}\s*>[\s\S]*?: label\}\s*\{LABEL_SLACK\}\s*<\/Text>\s*\{\/\*[\s\S]*?\*\/\}\s*\{tail \? <View style=\{styles\.tailRoom\} \/> : null\}\s*\{tail \? \(\s*<View style=\{\[styles\.tail, \{ left: tail\.x \+ INFO_GAP, top: tail\.y \}\]\}>\{labelAfter\}<\/View>\s*\) : \(\s*labelAfter\s*\)\}/,
+    /<View style=\{styles\.labelLine\}>\s*<Text[^>]*style=\{\[styles\.shrink, \{ color: tone \}\]\}\s*>[\s\S]*?: label\}\s*\{LABEL_SLACK\}\s*<\/Text>\s*\{\/\*[\s\S]*?\*\/\}\s*\{tail \? <View style=\{styles\.tailRoom\} \/> : null\}\s*\{tail \? \(\s*<View style=\{\[styles\.tail, \{ left: tail\.x \+ LABEL_GAP, top: tail\.y \}\]\}>\{labelAfter\}<\/View>\s*\) : \(\s*labelAfter\s*\)\}/,
   );
   expect(grouped).toContain('const LABEL_SLACK = ANDROID ? "\\u200A" : "";');
   expect(grouped).toContain('labelLine: { flexDirection: "row", alignItems: "flex-start", gap: LABEL_GAP },');

@@ -111,9 +111,9 @@ const LEAD_COLUMN = ANDROID ? M3_ROW.lead : LEAD;
 /**
  * A label sized to its words, before its ⓘ: Android measures it a pixel or two narrower than it draws it, so a label
  * that just fit wrapped its last word out of its one-line box (Ask before costly work lost "work"). A hair space after
- * the words widens the box by about 2 (it hangs past the line's end where the label wraps), and the gap to the ⓘ is that
- * much shorter, so the ⓘ stays 6 after the words. Never the line's whole room: the ⓘ then went under the switch at the
- * row's end.
+ * the words widens the box by about 2, and the gap to the ⓘ is that much shorter, so the ⓘ stays 6 after the words.
+ * Wrapped, the same: the last line's width React Native reports (Android's `getLineWidth`) counts the trailing hair
+ * space. Never the line's whole room: the ⓘ then went under the switch at the row's end.
  */
 const LABEL_SLACK = ANDROID ? "\u200A" : "";
 const LABEL_GAP = ANDROID ? INFO_GAP - 2 : INFO_GAP;
@@ -868,11 +868,11 @@ function Row({
               : label}
             {LABEL_SLACK}
           </Text>
-          {/* Wrapped: its room stays in the line, so the words keep their breaks, and the ⓘ follows the last word. The
-              whole `INFO_GAP` there: the slack's hair space hangs past a wrapped line, outside its measured width. */}
+          {/* Wrapped: its room stays in the line, so the words keep their breaks, and the ⓘ follows the last word as
+              far as on one line (`LABEL_SLACK`). */}
           {tail ? <View style={styles.tailRoom} /> : null}
           {tail ? (
-            <View style={[styles.tail, { left: tail.x + INFO_GAP, top: tail.y }]}>{labelAfter}</View>
+            <View style={[styles.tail, { left: tail.x + LABEL_GAP, top: tail.y }]}>{labelAfter}</View>
           ) : (
             labelAfter
           )}
