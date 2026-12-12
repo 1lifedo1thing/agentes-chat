@@ -26,6 +26,10 @@ on:
         description: "Send to TestFlight"
         type: boolean
         default: true
+      internal:
+        description: "TestFlight Internal Only (upload to the team only, keep the current version)"
+        type: boolean
+        default: false
       release:
         description: "fix = 0.0.x, feature = 0.x.0, major = x.0.0; none = build the current version (a branch always does)"
         type: choice
@@ -91,7 +95,7 @@ jobs:
         uses: ./.github/actions/mobile-version
         with:
           platform: ios
-          release: ${{ inputs.upload && !inputs.simulator && inputs.release || 'none' }}
+          release: ${{ inputs.upload && !inputs.simulator && !inputs.internal && inputs.release || 'none' }}
           notes: ${{ inputs.notes }}
           deploy-key-set: ${{ secrets.RELEASE_DEPLOY_KEY != '' }}
 
@@ -242,6 +246,7 @@ jobs:
           ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
           UPLOAD: ${{ inputs.upload }}
+          INTERNAL: ${{ inputs.upload && inputs.internal }}
         run: |
           destination=export
           if [ "$UPLOAD" = true ]; then destination=upload; fi
@@ -256,6 +261,10 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
+          if [ "$INTERNAL" = true ]; then
+            plutil -insert testFlightInternalTestingOnly -bool YES "$RUNNER_TEMP/ExportOptions.plist"
+            echo "::notice::Build $IOS_BUILD_NUMBER is for internal TestFlight testing only."
+          fi
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates \
@@ -264,6 +273,14 @@ jobs:
           if [ "$UPLOAD" = true ]; then
             echo "::notice::Build $IOS_BUILD_NUMBER sent to App Store Connect; it shows in TestFlight once Apple processes it."
           fi
+      # An upload can succeed while the build is still processing. Report Apple's state before handing it to testers.
+      - name: Internal TestFlight status
+        if: ${{ inputs.upload && inputs.internal && !inputs.simulator }}
+        timeout-minutes: 12
+        env:
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: node .github/scripts/testflight-status.mjs
       # For the Simulator: a Release build for Apple silicon, signed to run locally (no certificate, no profile), its
       # .app zipped as the run's artifact (`xcrun simctl install booted <app>`). No `-sdk`: the destination picks
       # each target's, so the Apple Watch app inside builds for the watch's Simulator.
