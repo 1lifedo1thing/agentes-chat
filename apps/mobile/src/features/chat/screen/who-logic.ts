@@ -28,7 +28,7 @@ export function membersWidth(faces: number, tile: number): number {
 
 /** A shallow arc of portraits. Keep the pixels upright and move the middle portrait a little higher and forward. */
 export function memberPosition(index: number, count: number, tile: number) {
-  const center = count === 3 && index === 1;
+  const center = (count === 3 && index === 1) || (count === 1 && tile === MEMBER_TILE.ios);
   return { left: index * memberStep(tile), bottom: center ? 4 : 0, zIndex: center ? 1 : 0 };
 }
 
@@ -61,13 +61,19 @@ export const NAME_PILL = { height: 32, below: 8 } as const;
 /** Room for the blur to fade under the name, including the clear end of the gradient. */
 export const TOP_EDGE_REACH = 44;
 
-/**
- * Where the name's pill stands, from the screen's top: under the bar's row, at the body's feet (a channel's members
- * end at the row's foot). Measured from the status bar, not from the bar's height: iOS's bar is taller than
- * its row, and a pill under all of it stood apart from the body.
- */
-export const nameTopOf = (statusBar: number) => statusBar + BAR_ROW + BODY_BELOW_ROW;
+/** The glass covers the two-point rim and three points of each side portrait. The middle face clears it. */
+export const MEMBER_NAME_TOP = BAR_ROW - MEMBER_RIM - 3;
+
+/** Measure from the safe area so the portraits and glass meet even when the navigation bar changes height. */
+export const nameTopOf = (statusBar: number, members = false) =>
+  statusBar + (members ? MEMBER_NAME_TOP : BAR_ROW + BODY_BELOW_ROW);
 
 /** How much more room than the bar's the conversation keeps on top, so it starts under the name's pill. */
-export const nameDropOf = (statusBar: number, barHeight: number) =>
-  Math.max(0, nameTopOf(statusBar) + NAME_PILL.height + NAME_PILL.below - barHeight);
+export const nameDropOf = (statusBar: number, barHeight: number, members = false) =>
+  Math.max(0, nameTopOf(statusBar, members) + NAME_PILL.height + NAME_PILL.below - barHeight);
+
+/** Keep the straight part of the glass over both outside faces, clear of Back and More on short screens. */
+export function memberNameWidth(available: number) {
+  const maxWidth = Math.max(0, available);
+  return { minWidth: Math.min(maxWidth, membersWidth(MEMBERS_SHOWN, MEMBER_TILE.ios) + NAME_PILL.height), maxWidth };
+}

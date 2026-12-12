@@ -1,7 +1,7 @@
 import type { DirectMessage, LiveConsult, LiveRun, RosterMember, RunConsultation } from "@agenteschat/client";
 import { activityVerb } from "@agenteschat/client/lib/activity";
 import { capitalize } from "@agenteschat/client/lib/format";
-import { memo, useMemo } from "react";
+import { memo, type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { LivePause } from "@/agent/live";
@@ -391,9 +391,8 @@ export const DmName = memo(function DmName({
 });
 
 /**
- * Who is in an iOS channel, on the bar over its name (`ChannelName`): its first three members (`MembersRow`), the
- * agents at work here in their aura; a personal workspace's group conversation (ADR 0159), its agents' face. A tap
- * opens who is in it, as the name's does.
+ * A channel's portraits behind its glass name on iOS. Working agents keep their aura. A personal workspace's
+ * group conversation (ADR 0159) keeps its own group face on the navigation bar.
  */
 export const ChannelWho = memo(function ChannelWho({
   roster,
@@ -422,6 +421,7 @@ export const ChannelWho = memo(function ChannelWho({
 /** An iOS channel's name under the bar (`NamePill`): its "#" or lock, its name, and how many are in it ("10 members"). */
 export const ChannelName = memo(function ChannelName({
   title,
+  portraits,
   subtitle,
   locked,
   group,
@@ -432,6 +432,7 @@ export const ChannelName = memo(function ChannelName({
   holdHint,
 }: {
   title: string;
+  portraits?: ReactNode;
   subtitle: string | undefined;
   locked: boolean;
   /** A group conversation has no "#": its agents are its face. */
@@ -444,6 +445,7 @@ export const ChannelName = memo(function ChannelName({
 }) {
   return (
     <NamePill
+      portraits={portraits}
       mark={group ? undefined : <ChannelMark locked={locked} size="name" />}
       name={title}
       line={subtitle}
