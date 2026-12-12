@@ -23547,9 +23547,12 @@ export const ptBR = {
   },
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
-    title: "Trazer seu e-mail de volta",
-    lead: "O endereço que recebeu este link volta a ser o e-mail da sua conta. Isso encerra todas as sessões, desconecta os apps de IA e apaga a senha e os jeitos de entrar adicionados depois da troca.",
-    button: "Não fui eu",
+    title: "Trazer seu e-mail de volta?",
+    /** Then an ⓘ named `moreAbout` that holds `more`: the rest of what the undo does. */
+    lead: "Todas as sessões são encerradas e a senha é apagada.",
+    moreAbout: "O que mais muda",
+    more: "O endereço que recebeu este link volta a ser o e-mail da sua conta. Os apps de IA são desconectados, e os jeitos de entrar adicionados depois da troca param de funcionar.",
+    button: "Trazer de volta",
     done: "Seu e-mail voltou",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
     doneLead: "{{email}} voltou a ser o e-mail da sua conta. Para entrar, crie uma senha nova em “Esqueci a senha”.",

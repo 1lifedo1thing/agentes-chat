@@ -21696,9 +21696,11 @@
     "submit": "Hapus ruang kerja"
   },
   "emailUndo": {
-    "title": "Kembalikan emailmu",
-    "lead": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Ini mengeluarkan semua sesi, memutuskan aplikasi AI, dan menghapus kata sandi serta cara masuk yang ditambahkan sejak perubahan itu.",
-    "button": "Ini bukan saya",
+    "title": "Kembalikan emailmu?",
+    "lead": "Semua sesi dikeluarkan dan kata sandi dihapus.",
+    "moreAbout": "Apa lagi yang berubah",
+    "more": "Alamat yang menerima tautan ini kembali menjadi email akunmu. Aplikasi AI diputuskan, dan cara masuk yang ditambahkan sejak perubahan itu tidak berfungsi lagi.",
+    "button": "Kembalikan",
     "done": "Emailmu sudah kembali",
     "doneLead": "{{email}} kembali menjadi email akunmu. Untuk masuk, buat kata sandi baru lewat “Lupa kata sandi”.",
     "gone": "Tautan ini sudah tidak berlaku",

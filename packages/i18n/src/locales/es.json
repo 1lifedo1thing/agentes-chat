@@ -22942,9 +22942,11 @@
     "submit": "Eliminar espacio de trabajo"
   },
   "emailUndo": {
-    "title": "Recupera tu correo",
-    "lead": "La dirección que recibió este enlace vuelve a ser el correo de tu cuenta. Esto cierra todas las sesiones, desconecta las apps de IA y borra la contraseña y las formas de iniciar sesión añadidas desde el cambio.",
-    "button": "No fui yo",
+    "title": "¿Recuperar tu correo?",
+    "lead": "Se cierran todas las sesiones y se borra la contraseña.",
+    "moreAbout": "Qué más cambia",
+    "more": "La dirección que recibió este enlace vuelve a ser el correo de tu cuenta. Las apps de IA se desconectan, y las formas de iniciar sesión añadidas desde el cambio dejan de funcionar.",
+    "button": "Recuperarlo",
     "done": "Tu correo volvió",
     "doneLead": "{{email}} vuelve a ser el correo de tu cuenta. Para iniciar sesión, crea una contraseña nueva con “Olvidé mi contraseña”.",
     "gone": "Este enlace ya no sirve",

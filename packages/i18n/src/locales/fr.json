@@ -23080,9 +23080,11 @@
     "submit": "Supprimer l'espace de travail"
   },
   "emailUndo": {
-    "title": "Récupérer votre e-mail",
-    "lead": "L’adresse qui a reçu ce lien redevient l’e-mail de votre compte. Cela ferme toutes les sessions, déconnecte les apps d’IA et efface le mot de passe et les moyens de connexion ajoutés depuis le changement.",
-    "button": "Ce n’était pas moi",
+    "title": "Récupérer votre e-mail ?",
+    "lead": "Toutes les sessions sont fermées et le mot de passe est effacé.",
+    "moreAbout": "Ce qui change aussi",
+    "more": "L’adresse qui a reçu ce lien redevient l’e-mail de votre compte. Les apps d’IA sont déconnectées, et les moyens de connexion ajoutés depuis le changement ne fonctionnent plus.",
+    "button": "Le récupérer",
     "done": "Votre e-mail est revenu",
     "doneLead": "{{email}} est de nouveau l’e-mail de votre compte. Pour vous connecter, définissez un nouveau mot de passe avec « Mot de passe oublié ».",
     "gone": "Ce lien ne marche plus",

@@ -22275,9 +22275,11 @@
     "submit": "Çalışma alanını sil"
   },
   "emailUndo": {
-    "title": "E-postanı geri al",
-    "lead": "Bu bağlantının gittiği adres yeniden hesabının e-postası olur. Bu, tüm oturumları kapatır, yapay zekâ uygulamalarının bağlantısını keser ve şifreyle birlikte değişiklikten sonra eklenen giriş yollarını siler.",
-    "button": "Bu ben değildim",
+    "title": "E-postanız geri gelsin mi?",
+    "lead": "Tüm oturumlar kapatılır ve şifre silinir.",
+    "moreAbout": "Başka neler değişir",
+    "more": "Bu bağlantının gittiği adres yeniden hesabınızın e-postası olur. Yapay zekâ uygulamalarının bağlantısı kesilir ve değişiklikten sonra eklenen giriş yolları artık çalışmaz.",
+    "button": "Geri getir",
     "done": "E-postan geri geldi",
     "doneLead": "{{email}} yeniden hesabının e-postası. Giriş yapmak için “Şifremi unuttum” ile yeni bir şifre belirle.",
     "gone": "Bu bağlantı artık çalışmıyor",

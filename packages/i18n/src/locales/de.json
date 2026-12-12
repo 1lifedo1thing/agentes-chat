@@ -22359,9 +22359,11 @@
     "submit": "Workspace löschen"
   },
   "emailUndo": {
-    "title": "Hol deine E-Mail-Adresse zurück",
-    "lead": "Die Adresse, an die dieser Link ging, wird wieder die E-Mail-Adresse deines Kontos. Das meldet alle Sitzungen ab, trennt die KI-Apps und löscht das Passwort und jeden Anmeldeweg, der seit der Änderung hinzugekommen ist.",
-    "button": "Das war ich nicht",
+    "title": "Deine E-Mail-Adresse zurückholen?",
+    "lead": "Jede Sitzung wird abgemeldet und das Passwort gelöscht.",
+    "moreAbout": "Was sich noch ändert",
+    "more": "Die Adresse, an die dieser Link ging, wird wieder die E-Mail-Adresse deines Kontos. KI-Apps werden getrennt, und Anmeldewege, die seit der Änderung hinzugekommen sind, funktionieren nicht mehr.",
+    "button": "Zurückholen",
     "done": "Deine E-Mail-Adresse ist zurück",
     "doneLead": "{{email}} ist wieder die E-Mail-Adresse deines Kontos. Leg zum Anmelden mit „Passwort vergessen“ ein neues Passwort fest.",
     "gone": "Dieser Link funktioniert nicht mehr",

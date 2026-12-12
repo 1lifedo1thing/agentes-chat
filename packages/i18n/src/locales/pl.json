@@ -23765,9 +23765,11 @@
     "submit": "Usuń przestrzeń roboczą"
   },
   "emailUndo": {
-    "title": "Odzyskaj swój e-mail",
-    "lead": "Adres, na który trafił ten link, znowu staje się e-mailem Twojego konta. To wylogowuje wszystkie sesje, odłącza aplikacje AI i usuwa hasło oraz sposoby logowania dodane po zmianie.",
-    "button": "To nie ja",
+    "title": "Odzyskać twój e-mail?",
+    "lead": "Wszystkie sesje zostaną wylogowane, a hasło usunięte.",
+    "moreAbout": "Co jeszcze się zmienia",
+    "more": "Adres, na który trafił ten link, znowu staje się e-mailem twojego konta. Aplikacje AI zostaną odłączone, a sposoby logowania dodane po zmianie przestaną działać.",
+    "button": "Odzyskaj",
     "done": "Twój e-mail wrócił",
     "doneLead": "{{email}} znowu jest e-mailem Twojego konta. Aby się zalogować, ustaw nowe hasło przez „Nie pamiętam hasła”.",
     "gone": "Ten link już nie działa",

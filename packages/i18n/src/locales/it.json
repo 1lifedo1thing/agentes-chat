@@ -23098,9 +23098,11 @@
     "submit": "Elimina spazio di lavoro"
   },
   "emailUndo": {
-    "title": "Riprendi la tua email",
-    "lead": "L’indirizzo che ha ricevuto questo link torna a essere l’email del tuo account. Questo chiude tutte le sessioni, scollega le app di IA e cancella la password e i modi di accesso aggiunti dopo la modifica.",
-    "button": "Non ero io",
+    "title": "Riprendere la tua email?",
+    "lead": "Tutte le sessioni vengono chiuse e la password viene cancellata.",
+    "moreAbout": "Cos’altro cambia",
+    "more": "L’indirizzo che ha ricevuto questo link torna a essere l’email del tuo account. Le app di IA vengono scollegate, e i modi di accesso aggiunti dopo la modifica smettono di funzionare.",
+    "button": "Riprendila",
     "done": "La tua email è tornata",
     "doneLead": "{{email}} è di nuovo l’email del tuo account. Per accedere, imposta una nuova password con “Ho dimenticato la password”.",
     "gone": "Questo link non vale più",

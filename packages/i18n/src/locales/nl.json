@@ -22479,9 +22479,11 @@
     "submit": "Werkruimte verwijderen"
   },
   "emailUndo": {
-    "title": "Haal je e-mailadres terug",
-    "lead": "Het adres waar deze link naartoe ging, wordt weer het e-mailadres van je account. Dit logt alle sessies uit, ontkoppelt de AI-apps en wist het wachtwoord en elke inlogmethode die sinds de wijziging is toegevoegd.",
-    "button": "Dit was ik niet",
+    "title": "Je e-mailadres terughalen?",
+    "lead": "Elke sessie wordt uitgelogd en het wachtwoord wordt gewist.",
+    "moreAbout": "Wat er nog verandert",
+    "more": "Het adres waar deze link naartoe ging, wordt weer het e-mailadres van je account. AI-apps worden ontkoppeld, en inlogmethodes die sinds de wijziging zijn toegevoegd, werken niet meer.",
+    "button": "Terughalen",
     "done": "Je e-mailadres is terug",
     "doneLead": "{{email}} is weer het e-mailadres van je account. Stel om in te loggen een nieuw wachtwoord in met “Wachtwoord vergeten”.",
     "gone": "Deze link werkt niet meer",
