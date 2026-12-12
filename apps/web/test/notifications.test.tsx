@@ -1696,7 +1696,9 @@ describe("one inbox (ADR 0218)", () => {
     expect(requestIds()).toEqual(["ap-later", "ap-old"]);
     expect(rowIds()).toEqual([]);
     // Under its day's heading a decided row says its time alone, the day said once.
-    expect(requestRow("ap-later").querySelector(".ap-li__when")?.textContent).toMatch(/^Aprovado por João · \d{1,2}:\d{2}$/);
+    expect(requestRow("ap-later").querySelector(".ap-li__when")?.textContent).toMatch(
+      /^Aprovado por João · \d{1,2}:\d{2}$/,
+    );
     // The newest opens by itself.
     expect(requestRow("ap-later").getAttribute("aria-current")).toBe("true");
     const laterEnded = endedWhen();

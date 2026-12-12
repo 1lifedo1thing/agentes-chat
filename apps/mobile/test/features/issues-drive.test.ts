@@ -342,10 +342,17 @@ describe("issue row details", () => {
       "Rodando: npm publish",
     ]);
     // On #129 the card drops the task's own number, as the web's does; another task's number stays.
-    const on = (n: number) => workLines(en, steps.map((s) => withoutOwnNumber(s, n)), false).at(-1)?.text;
+    const on = (n: number) =>
+      workLines(
+        en,
+        steps.map((s) => withoutOwnNumber(s, n)),
+        false,
+      ).at(-1)?.text;
     expect(on(129)).toBe("Updated a task");
     expect(on(130)).toBe("Updated a task · #129");
-    expect(await read("issues/IssueScreen.tsx")).toContain("shownSteps(w.steps).map((s) => withoutOwnNumber(s, i.number))");
+    expect(await read("issues/IssueScreen.tsx")).toContain(
+      "shownSteps(w.steps).map((s) => withoutOwnNumber(s, i.number))",
+    );
   });
 
   test("late only while open", () => {
