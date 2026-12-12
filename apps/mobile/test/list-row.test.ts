@@ -181,7 +181,7 @@ describe("the app's other rows keep what leads them on the first line of words t
     expect(grouped).toContain("const headFirst = flat && laid.label > (ANDROID ? 2 : 1);");
     // The tile's middle on the label's line, what ends the row there too, whichever made `line`.
     expect(grouped).toContain("<View style={[styles.lead, tileOnLine, dim]}>");
-    expect(grouped).toMatch(/\{chevron && !ANDROID \? \(\s*<View style=\{onLine\(ROW_MARK\.disclosure\)\}>/);
+    expect(grouped).toMatch(/\{chevron && !ANDROID \? \(\s*<View style=\{\[onLine\(ROW_MARK\.disclosure\), dim\]\}>/);
   });
 
   test("a card's row: a subtitle that wraps tops the lead and keeps the meta and the chevron on the title's line", () => {
