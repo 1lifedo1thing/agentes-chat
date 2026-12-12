@@ -20,7 +20,7 @@ export function LoadFailed({ onRetry, title }: { onRetry: () => void; title?: st
   return (
     <EmptyState
       size="inline"
-      title={title ?? t("common.loadFailed")}
+      title={title ?? t("mobile.common.loadFailed")}
       action={<Button variant="secondary" size="sm" label={t("mobile.common.retry")} onPress={onRetry} />}
     />
   );
