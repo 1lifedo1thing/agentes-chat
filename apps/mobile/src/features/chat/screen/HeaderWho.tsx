@@ -7,7 +7,7 @@ import { AuraFace } from "@/agent/AuraFace";
 import { LivePause } from "@/agent/live";
 import { agentLayout } from "@/agent/poses";
 import { Glass, haptics, motion, PressScale, SCREEN_X, Text, TOUCH, useReducedMotion, useTheme } from "@/ui";
-import { AgentFace, AgentTile, Face } from "../../shared/Face";
+import { AgentFace, AgentPortrait, Face } from "../../shared/Face";
 import { agentLook } from "../../shared/logic";
 import { useRowDirectory } from "../row-data";
 import {
@@ -169,11 +169,23 @@ export const DmPersonFace = memo(function DmPersonFace({
   );
 });
 
-/** Portraits share their size, corner and outline. The middle one sits above the others without rotating the art. */
-export function MemberPortraits({ tile, children }: { tile: number; children: (ReactElement | null)[] }) {
+/** Only photos have a rim. An agent's silhouette, including its hat, stands directly on the glass or wallpaper. */
+export function MemberPhoto({ tile, children }: { tile: number; children: ReactElement }) {
   const c = useTheme().colors;
   const size = tile + 2 * MEMBER_RIM;
   const borderRadius = Math.round(tile * 0.3) + MEMBER_RIM;
+  return (
+    <View
+      style={[styles.center, IOS && styles.lift, { width: size, height: size, borderRadius, backgroundColor: c.bg }]}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** Transparent slots keep the same positions whether the member is a person or an agent. */
+export function MemberPortraits({ tile, children }: { tile: number; children: (ReactElement | null)[] }) {
+  const size = tile + 2 * MEMBER_RIM;
   return (
     <View pointerEvents="none" style={[styles.members, { width: membersWidth(children.length, tile) }]}>
       {children.map(
@@ -183,8 +195,7 @@ export function MemberPortraits({ tile, children }: { tile: number; children: (R
               key={face.key}
               style={[
                 styles.portrait,
-                IOS && styles.lift,
-                { width: size, height: size, borderRadius, backgroundColor: c.bg },
+                { width: size, height: size },
                 memberPosition(i, children.length, tile),
                 !IOS && { marginBottom: (TOUCH - size) / 2 },
               ]}
@@ -217,7 +228,7 @@ export function MemberButton({
       onPress={onPress}
       onLongPress={onHold}
       delayLongPress={300}
-      contentStyle={styles.memberButton}
+      contentStyle={styles.center}
       style={{ width: membersWidth(count, MEMBER_TILE.ios), height: BAR_ROW }}
     >
       {children ? <MemberPortraits tile={FRONT_TILE}>{[children]}</MemberPortraits> : null}
@@ -229,9 +240,11 @@ export function MemberButton({
 export function MemberFace({ member, tile, working }: { member: RosterMember; tile: number; working: boolean }) {
   const radius = Math.round(tile * 0.3);
   return member.type === "agent" ? (
-    <AgentTile agentId={member.id} size={tile} radius={radius} working={working} />
+    <AgentPortrait agentId={member.id} size={tile} working={working} />
   ) : (
-    <Face who={member} size={tile} live={false} radius={radius} />
+    <MemberPhoto tile={tile}>
+      <Face who={member} size={tile} live={false} radius={radius} />
+    </MemberPhoto>
   );
 }
 
@@ -350,7 +363,7 @@ const styles = StyleSheet.create({
   caster: { position: "absolute", shadowOpacity: 0.28, shadowRadius: 8, shadowOffset: { width: 0, height: 6 } },
   layer: { position: "absolute" },
   person: { width: PERSON_FACE, height: PERSON_FACE },
-  memberButton: { alignItems: "center", justifyContent: "center" },
+  center: { alignItems: "center", justifyContent: "center" },
   members: { height: TOUCH },
   portrait: {
     position: "absolute",

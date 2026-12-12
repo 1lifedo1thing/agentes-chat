@@ -42,10 +42,11 @@ export interface AgentAvatarProps {
   name?: string;
   /**
    * The agent standing in its own pixel sky, in a rounded tile (like the web's framed avatar). Default:
-   * framed from 20 to 63pt; the tiny faces and the big hero stand on their own. "member" fills a photo tile.
-   * "group" uses the same portrait without the sky or a clipping frame, keeping small accessories whole.
+   * framed from 20 to 63pt; the tiny faces and the big hero stand on their own.
    */
-  framed?: boolean | "member" | "group";
+  framed?: boolean;
+  /** A member's still portrait beside photos. The full silhouette fits on a transparent canvas. */
+  portrait?: boolean;
   /** Holds one face (the sign-in screens: eyes shut while a password is typed); writing still wins. */
   expression?: Expression;
   /**
@@ -104,10 +105,10 @@ export function agentFrame(
       ? framedLayout(size, Boolean(accessory))
       : agentLayout(size, Boolean(accessory));
   const rec = new RecordingContext();
-  if (frame && extra?.sky !== false) drawSky(rec, agent.color, size, frame.dark);
+  if (frame && !frame.member && extra?.sky !== false) drawSky(rec, agent.color, size, frame.dark);
   // Away on a routine: the frame keeps its sky and waits for it.
   if (frame && extra?.bodyless) return compile(rec.commands);
-  // Member portraits face forward. A turn or squash would push the sides past the photo's clip.
+  // Member portraits face forward so even a wide accessory fits on the canvas.
   const base = frame?.member ? {} : poseFor(mode, t, seed, reduced);
   const looked = extra?.gaze ? { ...base, ...GAZE[extra.gaze] } : base;
   const px = extra?.px ?? 1;
@@ -188,6 +189,7 @@ function AgentAvatarView({
   live = true,
   name,
   framed,
+  portrait = false,
   expression,
   gaze,
   bodyless = false,
@@ -196,7 +198,7 @@ function AgentAvatarView({
 }: AgentAvatarProps) {
   const reduced = useReducedMotion();
   const { scheme, colors: c } = useTheme();
-  const tile = framed ?? framedByDefault(size);
+  const tile = !portrait && (framed ?? framedByDefault(size));
   const dark = scheme === "dark";
   // The ink beside the body: in a tile, its sky's (the theme's), standing on its own, its ground's if it has one.
   const onDark = !tile && ground ? ground === "dark" : dark;
@@ -214,7 +216,7 @@ function AgentAvatarView({
   const drawn = drawnKey(color);
   // The sky never moves: drawn once per color, size and theme (`drawn`: what `color` draws as now), under every frame.
   const sky = useMemo(() => {
-    if (!tile || tile === "group") return null;
+    if (!tile) return null;
     return kept(skies, `${drawn}|${size}|${dark}`, () => {
       const rec = new RecordingContext();
       drawSky(rec, color, size, dark);
@@ -233,14 +235,14 @@ function AgentAvatarView({
         t,
         seed,
         reduced,
-        tile ? { dark, member: tile === "member" || tile === "group" } : undefined,
+        tile || portrait ? { dark, member: portrait } : undefined,
         expression,
         onDark,
         { gaze, bodyless, sky: false, px },
       );
       return createPicture((canvas) => replay(canvas, frame), { width: size, height: size });
     },
-    [color, eyes, accessory, size, mode, seed, reduced, tile, dark, expression, onDark, gaze, bodyless, px],
+    [color, eyes, accessory, size, mode, seed, reduced, tile, portrait, dark, expression, onDark, gaze, bodyless, px],
   );
   // What shapes the face but the moment: its still frame, and each living frame with the moment.
   const faceKey = [
@@ -252,6 +254,7 @@ function AgentAvatarView({
     seed,
     reduced,
     tile,
+    portrait,
     dark,
     onDark,
     expression ?? "",
@@ -291,13 +294,12 @@ function AgentAvatarView({
       accessibilityLabel={label}
       style={[
         { width: size, height: size },
-        tile &&
-          tile !== "group" && {
-            borderRadius: radius ?? size * 0.3,
-            overflow: "hidden",
-            borderWidth: tile === "member" ? 0 : StyleSheet.hairlineWidth,
-            borderColor: c.line,
-          },
+        tile && {
+          borderRadius: radius ?? size * 0.3,
+          overflow: "hidden",
+          borderWidth: StyleSheet.hairlineWidth,
+          borderColor: c.line,
+        },
       ]}
     >
       <Canvas style={{ width: size, height: size }}>
@@ -321,6 +323,7 @@ export const AgentAvatar = memo(
     a.live === b.live &&
     a.name === b.name &&
     a.framed === b.framed &&
+    a.portrait === b.portrait &&
     a.expression === b.expression &&
     a.gaze === b.gaze &&
     a.bodyless === b.bodyless &&
