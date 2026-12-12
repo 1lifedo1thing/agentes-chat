@@ -4661,6 +4661,7 @@
       "changed_drive_file_rename": "파일 <b>{{title}}</b> 이름을 바꿨어요",
       "changed_drive_file_delete": "파일 <b>{{title}}</b>을(를) 삭제했어요",
       "changed_drive_file_restore": "파일 <b>{{title}}</b>을(를) 복원했어요",
+      "changed_drive_file_share": "파일 <b>{{title}}</b>을(를) 여기에 공유했어요",
       "changed_skill_admin_delete": "스킬 <b>{{name}}</b>을(를) 삭제했어요",
       "changed_skill_admin_restore": "스킬 <b>{{name}}</b>을(를) 복원했어요",
       "changed_skill_admin_lock": "스킬 <b>{{name}}</b>을(를) 잠갔어요",
