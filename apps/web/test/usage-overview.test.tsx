@@ -34,7 +34,7 @@ test("Uso comes first: the answer, the window's chart, how much was used by mode
 
   const used = screen().getByRole("region", { name: "Quanto foi usado" });
   expect(text(used)).toMatch(/tokens em \S+/);
-  expect(text(used)).toContain("≈ US$ 77,00 pelo preço da API, cobertos pelos planos.");
+  expect(text(used)).toContain("≈ US$ 77,00 pelo preço da API, que os planos já cobrem.");
   const lists = within(used).getAllByRole("list");
   expect(lists.map((l) => [...l.querySelectorAll(".uso-parts__name")].map((n) => n.textContent))).toEqual([
     ["Opus 5.5", "Sonnet 5.5"],

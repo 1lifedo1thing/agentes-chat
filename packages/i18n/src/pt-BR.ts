@@ -21121,7 +21121,7 @@ export const ptBR = {
     cost: {
       mixed: "{{total}} pelo preço da API: {{billed}} pagos pela chave, o resto já vem nos planos.",
       billed: "{{billed}} cobrados pela chave de API.",
-      plans: "{{total}} pelo preço da API, cobertos pelos planos.",
+      plans: "{{total}} pelo preço da API, que os planos já cobrem.",
     },
     days: {
       label: "Tokens por dia e por modelo",
