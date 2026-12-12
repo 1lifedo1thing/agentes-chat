@@ -9925,7 +9925,7 @@ export const ptBR = {
     delete: {
       action: "Excluir tarefa",
       title: "Excluir a tarefa #{{number}}?",
-      body: "Ela sai para todos, com a conversa e os arquivos da conversa.",
+      body: "Ela é excluída para todos, com a conversa e os arquivos dela.",
       steps_one: "A etapa dela sai junto.",
       steps_other: "As {{count}} etapas dela saem juntas.",
       working: "{{name}} para o que está fazendo nela.",
