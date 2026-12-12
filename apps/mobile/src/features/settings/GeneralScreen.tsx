@@ -377,7 +377,8 @@ export function GeneralScreen() {
         onChangeText={changeContext}
         onBlur={flushContext}
         editable={editable}
-        placeholder={t(modeKey(org, "settings.contextPlaceholder"))}
+        // An example to whoever writes it; to a member who can't, it read as what the agents know.
+        {...(editable ? { placeholder: t(modeKey(org, "settings.contextPlaceholder")) } : {})}
         accessibilityLabel={t(modeKey(org, "settings.context"))}
         minHeight={168}
       />

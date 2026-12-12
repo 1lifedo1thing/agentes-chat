@@ -127,6 +127,8 @@ export function RolesScreen() {
             }
           : {
               value: formatInt(i18n.language, peopleWith(role, people).length),
+              // How many hold it, at the row's end: a bare number on its own line read as a broken one.
+              figure: true,
               chevron: true,
               onPress: () => router.push(rolesHref.role(role.id)),
             })}
@@ -173,6 +175,7 @@ export function RolesScreen() {
               subLines={2}
               media
               value={formatInt(i18n.language, people.length)}
+              figure
               chevron={!ordering}
               disabled={ordering}
               onPress={() => router.push(rolesHref.role(everyone.id))}
@@ -195,6 +198,7 @@ export function RolesScreen() {
             subLines={2}
             media
             value={formatInt(i18n.language, owners.length)}
+            figure
             chevron={!ordering}
             disabled={ordering}
             onPress={() => router.push(rolesHref.role(OWNER_ROLE))}

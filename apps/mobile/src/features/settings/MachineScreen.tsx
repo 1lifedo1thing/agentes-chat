@@ -1045,7 +1045,8 @@ function BrowserSection({ machine: m, onTurnOff }: { machine: Machine; onTurnOff
     );
   return (
     <>
-      <GroupedHeader>{t("browser.title")}</GroupedHeader>
+      {/* No "Browser" header: the bar says it. */}
+      <Gap />
       <GroupedList>
         <GroupedRow
           icon="globe"
@@ -1053,7 +1054,8 @@ function BrowserSection({ machine: m, onTurnOff }: { machine: Machine; onTurnOff
           {...(ready && !noChrome && m.browser?.chrome ? { value: m.browser.chrome } : {})}
         />
         {switchedOn && canReduceAccess(m) ? (
-          <GroupedRow icon="x" label={t("browser.machine.turnOff")} danger onPress={onTurnOff} />
+          // A switch's other side, not a loss: in the rows' own colors (its question says what stops).
+          <GroupedRow icon="x" label={t("browser.machine.turnOff")} onPress={onTurnOff} />
         ) : null}
       </GroupedList>
       {!switchedOn && oneClick && oneClick.kind !== "outdated" ? (

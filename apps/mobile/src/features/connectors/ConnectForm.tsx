@@ -371,6 +371,8 @@ function Form({
                 wide
                 label={viaApp ? t("githubApp.install") : t("mobile.connectors.connect")}
                 loading={busy}
+                // Off until a key is typed, as the vault's Connect is.
+                disabled={way === "key" && !viaApp && !key.trim()}
                 onPress={() => void (way === "key" && !viaApp ? submitKey() : signIn())}
               />
             ),

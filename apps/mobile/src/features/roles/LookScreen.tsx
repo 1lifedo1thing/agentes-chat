@@ -219,7 +219,8 @@ export function RenameRoleScreen({ roleId }: { roleId: string }) {
   };
   return (
     <SettingsPage
-      title={t("rolesPage.name")}
+      // What the page does to which role: the field under it is already called Name.
+      title={role ? t("connectors.renameTitle", { name: roleName(t, role) }) : t("rolesPage.name")}
       action={{ label: t("common.save"), disabled: !ready, onPress: save }}
       busy={update.isPending}
     >

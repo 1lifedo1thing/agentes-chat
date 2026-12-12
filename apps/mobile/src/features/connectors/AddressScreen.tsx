@@ -314,11 +314,13 @@ export function AddressScreen({ initialUrl, personal }: { initialUrl: string; pe
         </Animated.ScrollView>
         {way === "own" ? null : (
           <BottomBar bottom={insets.bottom} ridesKeyboard>
+            {/* Off until there is an address to connect to, as every form's main action with nothing typed. */}
             <Button
               variant="primary"
               wide
               label={t("mobile.connectors.connect")}
               loading={busy}
+              disabled={!address.trim()}
               onPress={() => void submit()}
             />
           </BottomBar>

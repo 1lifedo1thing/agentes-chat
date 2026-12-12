@@ -205,7 +205,7 @@ describe("docked bars are Material 3's bottom bar on Android", () => {
     expect(ai).toContain(
       'docked: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: SCREEN_X, paddingTop: 12 },',
     );
-    expect(ai).toContain("{ paddingBottom: insets.bottom + 12, backgroundColor: colors.chrome },");
+    expect(ai).toContain("{ paddingBottom: insets.bottom + 12, backgroundColor: colors.raised },");
     const wallpaper = src("features/me/WallpaperPhotoPage.tsx");
     expect(wallpaper).toContain(
       'docked: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 12, gap: 14 },',

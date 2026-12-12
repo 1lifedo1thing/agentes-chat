@@ -1464,7 +1464,8 @@ function InstallSkill({
           ? { label: t("common.cancel"), onPress: () => stop.current?.abort() }
           : {
               label: t("skills.installSubmit"),
-              disabled: busy || (tab === "zip" && tooBig),
+              // Off with no link to read, as the zip's is with a file too big.
+              disabled: busy || (tab === "zip" && tooBig) || (tab === "github" && !url.trim()),
               onPress: () => void submit(),
             }
       }

@@ -1,12 +1,19 @@
 import type { MarkId } from "@agenteschat/ui/brand/marks";
 import { Image } from "expo-image";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import Svg, { Defs, LinearGradient, Path, Stop } from "react-native-svg";
 import { LOGO_SIZES, type LogoSize, MARK_GRADIENT, markShapes, STACK_RING, stackChips } from "./provider-marks";
 import { useTheme } from "./theme";
 import { initialText } from "./type-scale";
 
 const INITIAL_SIZE = { xs: 9, chip: 10, sm: 13, tile: 18, hero: 24 } as const;
+
+/**
+ * `sm` is a list row's tile: on Android the row's 40dp (Material's avatar, as `IconTile`'s), so a maker's logo and the
+ * icon tiles beside it share one size and one left edge; the web's 30 elsewhere.
+ */
+const SM: readonly [number, number] = Platform.OS === "android" ? [40, 22] : LOGO_SIZES.sm;
+const sizeOf = (size: LogoSize) => (size === "sm" ? SM : LOGO_SIZES[size]);
 
 /** The phone's own copies of the image marks (assets/images/brands/README.md). */
 const MARK_IMAGES: Partial<Record<MarkId, number>> = {
@@ -33,7 +40,7 @@ export interface ProviderLogoProps {
 export function ProviderLogo({ id, size = "tile", off = false, label }: ProviderLogoProps) {
   const { colors, scheme, shadows } = useTheme();
   const drawn = markShapes(id, scheme, colors.ink2);
-  const [box, drawing] = LOGO_SIZES[size];
+  const [box, drawing] = sizeOf(size);
   const tile = size !== "xs" || !drawn;
   return (
     <View
@@ -113,8 +120,9 @@ export function ProviderStack({ ids, label }: { ids: readonly string[]; label?: 
  */
 export function ProviderQuad({ ids, label, off = false }: { ids: readonly string[]; label?: string; off?: boolean }) {
   const { colors, scheme } = useTheme();
-  const [box] = LOGO_SIZES.sm;
-  const cell = 10;
+  const [box] = SM;
+  // Four marks in the tile, a third of it each.
+  const cell = Math.round(box / 3);
   return (
     <View
       {...(label

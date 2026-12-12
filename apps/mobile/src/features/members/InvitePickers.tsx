@@ -124,7 +124,7 @@ function CargoPick({ draft, change }: PickProps) {
               return (
                 <GroupedRow
                   key={p.id ?? "member"}
-                  {...(role && !personal ? { leading: <CargoMark role={role} size={30} /> } : {})}
+                  {...(role && !personal ? { leading: <CargoMark role={role} size={rowFace(30)} /> } : {})}
                   label={p.label}
                   labelLines={2}
                   sub={p.sub}
