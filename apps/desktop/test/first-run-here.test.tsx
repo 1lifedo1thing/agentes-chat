@@ -964,11 +964,16 @@ describe("Done, take it to your phone", () => {
           expect(el.querySelector('.dk-first__qr svg[role="img"]')?.getAttribute("aria-label")).toBe(
             "QR code to sign in on your phone",
           );
-          expect([...el.querySelectorAll(".dk-first__numbered > li > b")].map((b) => b.textContent)).toEqual([
+          // Titles only: why Tailscale too is behind its ⓘ.
+          expect([...el.querySelectorAll(".dk-first__numbered > li b")].map((b) => b.textContent)).toEqual([
             "Install the agentes.chat app",
             "Install Tailscale and sign in with the same account",
             "Point the camera at the code",
           ]);
+          expect(el.querySelector(".dk-first__numbered small")).toBeNull();
+          expect(el.querySelector(".dk-first__numbered .ac-hint")?.getAttribute("aria-label")).toBe(
+            "About Install Tailscale and sign in with the same account",
+          );
           expect(el.querySelector(".dk-first__addr")?.textContent).toBe("Your address: ana-mac.tail1234.ts.netCopy");
           expect(el.querySelector(".dk-first__addr b")?.textContent).toBe("ana-mac.tail1234.ts.net");
           await press("Copy");

@@ -303,11 +303,9 @@ export const desktopPtBR = {
       askSkip: "Terminar sem isso",
       doneTitle: "Pronto. Leve para o celular",
       phone1: "Instale o app agentes.chat",
-      phone1Text: "App Store ou Google Play.",
       phone2: "Instale o Tailscale e entre com a mesma conta",
       phone2Text: "É o que leva o celular até este {{device}}, de qualquer lugar.",
       phone3: "Aponte a câmera para o código",
-      phone3Text: "Você já entra com a sua conta.",
       qrLabel: "QR code para entrar no celular",
       qrFailed: "O código não carregou.",
       address: "Seu endereço: <b>{{address}}</b>",
@@ -404,7 +402,7 @@ export const desktopPtBR = {
     invalid: "Confira o endereço, algo como agentes.example.com.",
     httpRefused:
       "{{host}} não usa uma conexão segura (https), e só servidores neste {{device}} podem ficar sem ela. Use o endereço com https dele ou o do Tailscale.",
-    noOwner: "{{host}} ainda não tem dono. Abra o link que a instalação mostrou, neste {{device}} ou no celular.",
+    noOwner: "{{host}} ainda não tem dono. Abra o link da instalação, neste {{device}} ou no celular.",
     unreachable: "Não conseguimos acessar {{host}}. Confira o endereço e se o servidor está ligado, e tente de novo.",
     unreachableTailnet:
       "Não conseguimos acessar {{host}}, que fica na sua rede do Tailscale. Abra o Tailscale neste {{device}}, conecte e tente de novo.",

@@ -332,11 +332,9 @@ export const desktopEn = {
       askSkip: "Finish without it",
       doneTitle: "Done. Take it to your phone",
       phone1: "Install the agentes.chat app",
-      phone1Text: "From the App Store or Google Play.",
       phone2: "Install Tailscale and sign in with the same account",
       phone2Text: "It's what takes your phone to this {{device}}, from anywhere.",
       phone3: "Point the camera at the code",
-      phone3Text: "You're signed in right away.",
       qrLabel: "QR code to sign in on your phone",
       qrFailed: "The code didn't load.",
       /** The address people use, in bold after it. */
@@ -452,7 +450,7 @@ export const desktopEn = {
     invalid: "Check the address, something like agentes.example.com.",
     httpRefused:
       "{{host}} doesn't use a secure connection (https), and only servers on this {{device}} may go without one. Use its https address or its Tailscale one.",
-    noOwner: "{{host}} has no owner yet. Open the link its install showed, on this {{device}} or your phone.",
+    noOwner: "{{host}} has no owner yet. Open the link from its install, on this {{device}} or your phone.",
     unreachable: "We can't reach {{host}}. Check the address and that the server is on, then try again.",
     /** The same, for a server on a Tailscale network (its address ends in .ts.net). */
     unreachableTailnet:

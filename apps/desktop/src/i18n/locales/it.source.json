@@ -728,9 +728,6 @@
   "first.run.phone1": {
     "value": "Install the agentes.chat app"
   },
-  "first.run.phone1Text": {
-    "value": "From the App Store or Google Play."
-  },
   "first.run.phone2": {
     "value": "Install Tailscale and sign in with the same account"
   },
@@ -739,9 +736,6 @@
   },
   "first.run.phone3": {
     "value": "Point the camera at the code"
-  },
-  "first.run.phone3Text": {
-    "value": "You're signed in right away."
   },
   "first.run.qrLabel": {
     "value": "QR code to sign in on your phone"
@@ -975,7 +969,7 @@
     "value": "{{host}} doesn't use a secure connection (https), and only servers on this {{device}} may go without one. Use its https address or its Tailscale one."
   },
   "connect.noOwner": {
-    "value": "{{host}} has no owner yet. Open the link its install showed, on this {{device}} or your phone."
+    "value": "{{host}} has no owner yet. Open the link from its install, on this {{device}} or your phone."
   },
   "connect.unreachable": {
     "value": "We can't reach {{host}}. Check the address and that the server is on, then try again."
