@@ -104,6 +104,16 @@ describe("Android's own controls in the app's ink", () => {
     });
   });
 
+  test("a transparent navigation bar uses the DayNight theme for the contrast of the system buttons", () => {
+    const template: StylesXml = {
+      resources: { style: [{ $: { name: "AppTheme", parent: "Theme.AppCompat.DayNight.NoActionBar" }, item: [] }] },
+    };
+    const out = theme.withThemeItems(theme.withThemeItems(template));
+    const items = out.resources.style?.find((style) => style.$.name === "AppTheme")?.item;
+    const controls = items?.filter((item) => item.$.name === "android:windowLightNavigationBar");
+    expect(controls?.map((item) => item._)).toEqual(["?attr/isLightTheme"]);
+  });
+
   test("the top bar is Material 3's small app bar: 64dp, its back arrow in the middle, the title right after it", () => {
     // The template's theme, as prebuild writes it.
     const template: StylesXml = {

@@ -38,6 +38,9 @@ const TOOLBAR_ITEMS = [
 const THEME_ITEMS = [
   { name: "colorAccent", value: `@color/${COLOR}` },
   { name: "colorControlActivated", value: `@color/${COLOR}` },
+  // With the contrast strip off, React Native leaves the navigation icons to the theme on Android 10+.
+  // AppCompat's DayNight parent resolves this at launch even on phones with three-button navigation.
+  { name: "android:windowLightNavigationBar", value: "?attr/isLightTheme", targetApi: "27" },
   { name: "android:enforceNavigationBarContrast", value: "false", targetApi: "29" },
   { name: "toolbarStyle", value: `@style/${TOOLBAR_STYLE.name}` },
 ];
