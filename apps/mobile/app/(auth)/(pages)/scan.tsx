@@ -1,8 +1,8 @@
 import { checkServer, parseConnectLink, serverHost } from "@agenteschat/client/lib/server";
 import { skyHourOf, workspaceInk } from "@agenteschat/ui/sky/workspace";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { Camera, CameraView } from "expo-camera";
 import { type NativeStackNavigationOptions, Stack } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppState, Linking, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, {
@@ -16,6 +16,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AgentAvatar } from "@/agent/AgentAvatar";
+import { checkScanAccess, type ScanAccess } from "@/features/auth/scan-access";
 import { ALLOW_HTTP } from "@/lib/server";
 import { AuthScaffold } from "@/ui/auth/AuthScaffold";
 import { Button } from "@/ui/Button";
@@ -55,20 +56,30 @@ export default function Scan() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
-  const [permission, requestPermission, readPermission] = useCameraPermissions();
+  const [access, setAccess] = useState<ScanAccess>("loading");
+  const stopCheck = useRef<() => void>(undefined);
   const [notOurs, setNotOurs] = useState(false);
   const [read, setRead] = useState<{ server: string; token?: string } | null>(null);
   const done = useRef(false);
   const lock = useSharedValue(1);
   const lockStyle = useAnimatedStyle(() => ({ transform: [{ scale: lock.value }] }));
 
+  const check = useCallback((read = Camera.getCameraPermissionsAsync) => {
+    stopCheck.current?.();
+    stopCheck.current = checkScanAccess(read, setAccess);
+  }, []);
+
   // Back from Ajustes: Android keeps the app running when the camera is allowed there, so read it again.
   useEffect(() => {
+    check();
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") void readPermission();
+      if (state === "active") check();
     });
-    return () => sub.remove();
-  }, [readPermission]);
+    return () => {
+      sub.remove();
+      stopCheck.current?.();
+    };
+  }, [check]);
 
   // Read: the server is asked once here (the confirmation asks again), and the card stays its moment either way.
   useEffect(() => {
@@ -89,24 +100,28 @@ export default function Scan() {
     };
   }, [read]);
 
-  // iOS can still be reading the permission when the push ends. Show the same sky and
-  // loading state as the other sign-in steps until we know which action is available.
-  if (!permission) return <AuthScaffold />;
-  if (!permission.granted)
+  if (access === "loading") return <AuthScaffold />;
+  if (access !== "camera") {
+    const act = () => {
+      if (access === "settings") {
+        void Linking.openSettings().catch(() => setAccess("retry"));
+        return;
+      }
+      setAccess("loading");
+      check(access === "allow" ? Camera.requestCameraPermissionsAsync : Camera.getCameraPermissionsAsync);
+    };
     return (
       <AuthScaffold title={t("mobile.auth.scan.cameraTitle")} subtitle={t("mobile.auth.scan.cameraText")}>
-        {permission.canAskAgain ? (
-          <Button variant="primary" wide label={t("mobile.auth.scan.allow")} onPress={() => void requestPermission()} />
-        ) : (
-          <Button
-            variant="primary"
-            wide
-            label={t("mobile.auth.scan.settings")}
-            onPress={() => void Linking.openSettings()}
-          />
-        )}
+        <Button
+          variant="primary"
+          wide
+          label={access === "retry" ? t("mobile.common.retry") : t(`mobile.auth.scan.${access}`)}
+          onPress={act}
+        />
+        <Button variant="ghost" wide label={t("mobile.auth.scan.typeAddress")} onPress={() => router.back()} />
       </AuthScaffold>
     );
+  }
 
   const host = read ? serverHost(read.server) : "";
   // The corners take the tone of that server's sky once read: dusk on a team's own, day on the Cloud.

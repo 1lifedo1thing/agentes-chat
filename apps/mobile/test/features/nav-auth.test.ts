@@ -10,6 +10,7 @@ import {
   updateEmailInvite,
   updateLinkInvite,
 } from "../../src/features/auth/invite-flow";
+import { checkScanAccess, type ScanAccess } from "../../src/features/auth/scan-access";
 import {
   endSignInFlow,
   newSignInFlowId,
@@ -202,6 +203,44 @@ describe("an invitation's link: its first screen, and each step pushed over it",
 });
 
 describe("the server's address and the QR scanner", () => {
+  test("the camera needs a real grant and a failed read can be retried without a system prompt", async () => {
+    const states: ScanAccess[] = [];
+    const show = (value: ScanAccess) => states.push(value);
+    for (const [granted, canAskAgain] of [
+      [false, true],
+      [false, false],
+      [true, false],
+    ] as const) {
+      checkScanAccess(async () => ({ granted, canAskAgain }), show);
+      await Promise.resolve();
+    }
+    checkScanAccess(() => Promise.reject(new Error("unavailable")), show);
+    await Promise.resolve();
+    expect(states).toEqual(["allow", "settings", "camera", "retry"]);
+  });
+
+  test("a stalled check offers another way in and a late result only counts for the current check", async () => {
+    const states: ScanAccess[] = [];
+    const pending = Promise.withResolvers<{ granted: boolean; canAskAgain: boolean }>();
+    const stop = checkScanAccess(
+      () => pending.promise,
+      (value) => states.push(value),
+      0,
+    );
+    await Bun.sleep(10);
+    expect(states).toEqual(["retry"]);
+    stop();
+    checkScanAccess(
+      () => pending.promise,
+      (value) => states.push(value),
+      0,
+    );
+    await Bun.sleep(10);
+    pending.resolve({ granted: true, canAskAgain: false });
+    await pending.promise;
+    expect(states).toEqual(["retry", "retry", "camera"]);
+  });
+
   test("pushed with the system's back over their sky or the camera, signed out and from Workspaces", () => {
     const scan = read(`${PAGES}/scan.tsx`);
     expect(scan).not.toContain("IconButton");
