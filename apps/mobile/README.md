@@ -99,6 +99,9 @@ The same simulator runs both versions with fresh installs in each theme, first t
 then the reverse. The baseline substitutes only `apps/mobile/app` and `apps/mobile/src`. The sample team, native
 binary and dependencies stay fixed. Compare the `before` and `after` logs within that run.
 Use **ios_agent** for a recent agent DM with several screens of messages. The default is a short team channel.
+With **ios_record**, the artifact also includes clips of the first two openings and returns in light mode.
+Each clip runs separately after timing. Use the `clip-*.mp4` files to check the movement and placement visually.
+Exclude the `clip-*.log` files from comparisons because recording adds work on the simulator.
 
 ## Get a build on a phone with EAS
 
