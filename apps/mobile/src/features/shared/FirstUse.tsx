@@ -14,9 +14,21 @@ export function useEmptyLook(): StickerLook | true {
   return lodi ? agentLook(lodi) : true;
 }
 
-/** A list that didn't load is not an empty one: what happened, and the way to ask again. */
-export function LoadFailed({ onRetry, title }: { onRetry: () => void; title?: string }) {
+/**
+ * A sheet or section can explain the failure inline with its own title.
+ * A full page centres the icon, short title, hint and retry button together.
+ */
+export function LoadFailed({ onRetry, title, page = false }: { onRetry: () => void; title?: string; page?: boolean }) {
   const { t } = useTranslation();
+  if (page)
+    return (
+      <EmptyState
+        icon="cloud"
+        title={t("mobile.common.loadFailedTitle")}
+        subtitle={t("mobile.common.loadFailedHint")}
+        action={<Button variant="secondary" size="sm" label={t("mobile.common.retry")} onPress={onRetry} />}
+      />
+    );
   return (
     <EmptyState
       size="inline"
