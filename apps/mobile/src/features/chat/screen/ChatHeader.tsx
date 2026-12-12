@@ -33,6 +33,7 @@ import { agentTasksHref } from "../../task-manager/logic";
 import { barLayout, moreMenu, workRows } from "../bar-layout";
 import { DmComputerWords, dmComputerAction, openDmComputer } from "../DmComputerButton";
 import { useGroupConversation } from "../GroupCover";
+import { useRowMeId } from "../row-data";
 import { optionMenuItem, useChannelOptionRows, useThreadOptionRows } from "../sheets";
 import { MemberButton, MemberFace, MembersRow } from "./HeaderWho";
 import { useLatest } from "./hooks";
@@ -41,7 +42,15 @@ import type { ChatData } from "./useChatData";
 import type { ChatRows } from "./useChatRows";
 import type { ConversationActions, ConversationOptionsOf } from "./useConversationActions";
 import type { FollowEnd } from "./useFollowEnd";
-import { FRONT_TILE, MEMBER_TILE, memberLayers, membersRow, membersWidth, nameTopOf } from "./who-logic";
+import {
+  FRONT_TILE,
+  MEMBER_TILE,
+  memberLayers,
+  membersRow,
+  membersWidth,
+  nameTopOf,
+  openingMembers,
+} from "./who-logic";
 
 const IOS = Platform.OS === "ios";
 
@@ -324,7 +333,13 @@ export function ChatHeader({
   const sides = centred ? (layout.sides ?? undefined) : undefined;
   const aura = layout.aura;
   // How many are in it, in words ("10 members"), as the channel's settings say it.
-  const hereLine = roster.data ? t("channel.memberCount", { count: roster.data.length }) : undefined;
+  const me = useRowMeId();
+  const opening = useMemo(
+    () => (channel && !isThread && !roster.data ? openingMembers(channel, me) : undefined),
+    [channel, isThread, roster.data, me],
+  );
+  const total = roster.data?.length ?? opening?.count;
+  const hereLine = total !== undefined ? t("channel.memberCount", { count: total }) : undefined;
   // A personal workspace's group conversation (ADR 0159), from a server that lists its agents: its agents as its face
   // and who is in it under its name ("Você, Ana, Teo e Rita"), as the web's header.
   const groupTalk = useGroupConversation(channel, roster.data);
@@ -438,7 +453,8 @@ export function ChatHeader({
   // The glass sits between the two side faces on the screen and the centre face on the system bar.
   // Keep the same room while the roster loads. Each portrait is mounted in exactly one layer.
   const layered = whoBar && pillKind === "channel" && !group && !peeking;
-  const layers = useMemo(() => (layered ? memberLayers(roster.data ?? []) : null), [layered, roster.data]);
+  const portraits = roster.data ?? opening?.faces;
+  const layers = useMemo(() => (layered ? memberLayers(portraits ?? []) : null), [layered, portraits]);
   const behind = layers?.back ?? roster.data;
   const front = layers?.front;
   const count = layers?.back.length ?? 0;

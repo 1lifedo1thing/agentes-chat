@@ -1,3 +1,4 @@
+import type { Channel, ChannelMember } from "@agenteschat/client";
 import type { Expression } from "@agenteschat/ui/agent/engine";
 
 /**
@@ -7,6 +8,32 @@ import type { Expression } from "@agenteschat/ui/agent/engine";
 
 /** The most members a channel's header shows; the count is in the name's line ("10 members"), so no "+N" tile. */
 export const MEMBERS_SHOWN = 3;
+
+/**
+ * A channel row already has its people (apart from me) and agents. Use them for the first paint only,
+ * never to decide access or actions. Older servers may list only agents. For a large group its two
+ * lists cannot tell which three joined first, so let the roster pick the faces.
+ */
+export function openingMembers(
+  channel: Pick<Channel, "isMember" | "createdByUserId" | "personIds" | "personCount" | "agentIds" | "agentCount">,
+  me: string | null,
+): { count: number; faces: ChannelMember[] } | undefined {
+  const { agentIds, personIds, agentCount, personCount } = channel;
+  if (!channel.isMember || !agentIds || !personIds || agentCount === undefined || personCount === undefined)
+    return undefined;
+  const count = 1 + personCount + agentCount;
+  const faces: ChannelMember[] = [];
+  if (me && count <= MEMBERS_SHOWN && personCount === personIds.length && agentCount === agentIds.length) {
+    const people = [me, ...personIds];
+    // The creator normally joined first. A creator who has left isn't in the list.
+    for (const id of people) {
+      if (id === channel.createdByUserId) faces.unshift({ type: "person", id });
+      else faces.push({ type: "person", id });
+    }
+    for (const id of agentIds) faces.push({ type: "agent", id });
+  }
+  return { count, faces };
+}
 
 /** A member's tile in a channel's header: on iOS's bar over the name, on Android's before "⋮" (its 48 row). */
 export const MEMBER_TILE = { ios: 36, android: 30 } as const;

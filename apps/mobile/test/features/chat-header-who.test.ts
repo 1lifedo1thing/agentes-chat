@@ -15,6 +15,7 @@ import {
   NAME_PILL,
   nameDropOf,
   nameTopOf,
+  openingMembers,
   TAP_FACES,
   TAP_HOLD_MS,
   tapFace,
@@ -25,6 +26,41 @@ import {
  * in the name's line); a DM's agent plays when tapped; the name hangs under iOS's bar and the conversation starts below it.
  */
 describe("a channel's members in its header", () => {
+  const channel = {
+    isMember: true,
+    createdByUserId: "founder",
+    personIds: ["founder"],
+    personCount: 1,
+    agentIds: ["agent"],
+    agentCount: 1,
+  };
+
+  test("a small channel opens with the people and agents already on the row, including me once", () => {
+    expect(openingMembers(channel, "me")).toEqual({
+      count: 3,
+      faces: [
+        { type: "person", id: "founder" },
+        { type: "person", id: "me" },
+        { type: "agent", id: "agent" },
+      ],
+    });
+    const pair = openingMembers({ ...channel, personCount: 0, personIds: [] }, "me");
+    expect(pair).toEqual({
+      count: 2,
+      faces: [
+        { type: "person", id: "me" },
+        { type: "agent", id: "agent" },
+      ],
+    });
+  });
+
+  test("unknown membership, older servers and partial lists do not invent faces", () => {
+    expect(openingMembers({ ...channel, isMember: false }, "me")).toBeUndefined();
+    expect(openingMembers({ isMember: true, agentIds: [], agentCount: 0 }, "me")).toBeUndefined();
+    expect(openingMembers(channel, null)).toEqual({ count: 3, faces: [] });
+    expect(openingMembers({ ...channel, personIds: [] }, "me")).toEqual({ count: 3, faces: [] });
+    expect(openingMembers({ ...channel, personCount: 25 }, "me")).toEqual({ count: 27, faces: [] });
+  });
   const roster = ["agent", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"];
 
   test("three faces at most, and no '+N' tile for the rest", () => {

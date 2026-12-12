@@ -1,4 +1,4 @@
-import type { RosterMember } from "@agenteschat/client";
+import type { ChannelMember } from "@agenteschat/client";
 import { bodyTones, type Expression } from "@agenteschat/ui/agent/engine";
 import { memo, type ReactElement, type ReactNode, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -17,6 +17,7 @@ import {
   MEMBER_NAME_TOP,
   MEMBER_RIM,
   MEMBER_TILE,
+  MEMBERS_SHOWN,
   memberNameWidth,
   memberPosition,
   membersRow,
@@ -220,16 +221,19 @@ export function MemberButton({
   onHold: () => void;
   children?: ReactElement | null;
 }) {
-  if (!count) return null;
+  // A zero-width title on the first layout can stay that way until the next push. Give UIKit a real
+  // title from the start, even on older servers where the first portraits arrive with the roster.
+  const width = membersWidth(MEMBERS_SHOWN, MEMBER_TILE.ios);
   return (
     <PressScale
       accessible={false}
       accessibilityElementsHidden
+      disabled={!count}
       onPress={onPress}
       onLongPress={onHold}
       delayLongPress={300}
       contentStyle={styles.center}
-      style={{ width: membersWidth(count, MEMBER_TILE.ios), height: BAR_ROW }}
+      style={{ width, height: BAR_ROW }}
     >
       {children ? <MemberPortraits tile={FRONT_TILE}>{[children]}</MemberPortraits> : null}
     </PressScale>
@@ -237,7 +241,7 @@ export function MemberButton({
 }
 
 /** A member keeps the same proportions in either layer, including an agent with an accessory. */
-export function MemberFace({ member, tile, working }: { member: RosterMember; tile: number; working: boolean }) {
+export function MemberFace({ member, tile, working }: { member: ChannelMember; tile: number; working: boolean }) {
   const radius = Math.round(tile * 0.3);
   return member.type === "agent" ? (
     <AgentPortrait agentId={member.id} size={tile} working={working} />
@@ -256,7 +260,7 @@ export const MembersRow = memo(function MembersRow({
   label,
   onPress,
 }: {
-  roster: (RosterMember | null)[];
+  roster: (ChannelMember | null)[];
   /** The agents at work here. */
   working: ReadonlySet<string>;
   tile: number;
