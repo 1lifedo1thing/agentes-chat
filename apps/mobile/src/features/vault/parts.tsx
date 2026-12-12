@@ -214,8 +214,9 @@ export function SavedValue({ label }: { label: string }) {
 }
 
 const styles = StyleSheet.create({
-  input: { flex: 1, paddingVertical: GROUPED_ROW.tallPadY, paddingHorizontal: 0 },
-  readOnly: { paddingVertical: GROUPED_ROW.tallPadY },
+  // As every form's field (General's name, an address): 12 over and under its words.
+  input: { flex: 1, paddingVertical: 12, paddingHorizontal: 0 },
+  readOnly: { paddingVertical: 12 },
   mono: { fontFamily: MONO, fontSize: 14 },
   grow: { flex: 1, minWidth: 0 },
   valueRow: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: GROUPED_ROW.minHeight },
