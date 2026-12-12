@@ -103,9 +103,10 @@ export function ConnectPage({ code }: { code: string }) {
     if (isGoneCode(err)) setExpired(true);
     else setError(errorText(t, err));
   };
-  // The way on from a card that asks nothing: what to do is on the computer, or with an admin.
+  // The way on from a card that asks nothing: what to do is on the computer, or with an admin. Its lone next step, so
+  // the primary look, as "See the computer" once connected.
   const home = (
-    <Button asChild>
+    <Button asChild variant="primary">
       <Link to="/">{t("connect.home")}</Link>
     </Button>
   );
