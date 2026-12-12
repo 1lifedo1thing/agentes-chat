@@ -107,8 +107,10 @@ test("a feedback email: what was reported is quoted, the app's facts listed, the
     '<a href="https://chat.example.com/api/feedback-files/tok" class="ln" style="color:#151514;text-decoration:underline;text-underline-offset:3px">screen.png</a>',
   );
   expect(mail.html).not.toContain("<li>");
-  // A dark mail app gets the emails' dark ink, not a white page.
+  // A dark mail app gets the emails' dark ink, and the page turns with it: never light words on a white page.
   expect(mail.html).toContain(EMAIL_DARK_HEAD);
+  expect(mail.html).toContain('<body class="bg" style="background:#ffffff">');
+  expect(mail.html).toMatch(/<div class="ink bg" style="[^"]*background:#ffffff/);
   expect(renderFeedback({ ...feedback, about: { kind: "card", label: "Deploy" } }).text).toContain(
     "About card “Deploy”",
   );

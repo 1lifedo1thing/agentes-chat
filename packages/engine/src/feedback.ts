@@ -181,16 +181,17 @@ export function renderFeedback(f: Feedback) {
   ].join("\n\n");
 
   // Plain, for whoever runs the server (ADR 0160), yet in the product's ink: a link is the text's colour, underlined,
-  // never a mail app's blue, and the facts run as wide as the words above them. A dark mail app gets the dark ink by
-  // the emails' own classes (`EMAIL_DARK_HEAD`: `ink`, `mu`, `ln`, `wh`), instead of a white page.
+  // never a mail app's blue, and the facts run as wide as the words above them. A dark mail app gets the dark design by
+  // the emails' own classes (`EMAIL_DARK_HEAD`: `bg`, `ink`, `mu`, `ln`, `wh`): the page turns with the words, so an app
+  // that keeps a white message never shows light words on it.
   const quiet = "font-size:13px;color:#5c5c58";
   const picture = (x: FeedbackFileRef) =>
     inline.has(x.id)
       ? `<br><img src="cid:${inline.get(x.id)}" alt="" class="wh" style="max-width:560px;margin:6px 0 10px;border:1px solid #e5e5e2">`
       : "";
   const html = [
-    `<!doctype html><html><head>${EMAIL_DARK_HEAD}</head><body>`,
-    `<div class="ink" style="font:15px/1.5 system-ui,sans-serif;color:#151514;max-width:600px">`,
+    `<!doctype html><html><head>${EMAIL_DARK_HEAD}</head><body class="bg" style="background:#ffffff">`,
+    `<div class="ink bg" style="font:15px/1.5 system-ui,sans-serif;color:#151514;background:#ffffff;max-width:600px">`,
     `<p style="white-space:pre-wrap;margin:0 0 20px">${escapeHtml(text)}</p>`,
     about ? `<p class="mu" style="${quiet};margin:0 0 6px">About ${escapeHtml(about.title)}</p>` : "",
     about?.text

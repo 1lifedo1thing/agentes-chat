@@ -121,7 +121,7 @@ function systemColors(scheme: Scheme): AppColors {
       amber: "#e8ac4c",
       amberInk: "#e8ac4c",
       // The web's tray (the ink at 10%): dark's sunken tone is darker than the page, where a chip read as a hole.
-      chip: "rgba(239, 239, 236, 0.1)",
+      chip: withAlpha(darkTokens.ink, 0.1),
       badge: "#ff453a",
       grabber: "rgba(235, 235, 245, 0.3)",
       outline: "#7c7c80",
