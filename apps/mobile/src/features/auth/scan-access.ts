@@ -1,5 +1,8 @@
 export type ScanAccess = "loading" | "allow" | "settings" | "camera" | "retry";
 
+/** The scanner also opens directly from the sign-in menu, without an address screen underneath. */
+export const scanAddressRoute = (path: string) => (path === "/me/scan" ? "/me/team-server" : "/server");
+
 /**
  * A stalled native permission check must still leave a way to connect. A slow answer is
  * useful until another check starts (for example on return from Settings) or we leave.

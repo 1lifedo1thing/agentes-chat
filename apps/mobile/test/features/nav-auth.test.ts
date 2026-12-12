@@ -10,7 +10,7 @@ import {
   updateEmailInvite,
   updateLinkInvite,
 } from "../../src/features/auth/invite-flow";
-import { checkScanAccess, type ScanAccess } from "../../src/features/auth/scan-access";
+import { checkScanAccess, type ScanAccess, scanAddressRoute } from "../../src/features/auth/scan-access";
 import {
   endSignInFlow,
   newSignInFlowId,
@@ -203,6 +203,11 @@ describe("an invitation's link: its first screen, and each step pushed over it",
 });
 
 describe("the server's address and the QR scanner", () => {
+  test("manual entry goes to the right address form even when the scanner opened directly", () => {
+    expect(scanAddressRoute("/scan")).toBe("/server");
+    expect(scanAddressRoute("/me/scan")).toBe("/me/team-server");
+  });
+
   test("the camera needs a real grant and a failed read can be retried without a system prompt", async () => {
     const states: ScanAccess[] = [];
     const show = (value: ScanAccess) => states.push(value);
@@ -246,7 +251,7 @@ describe("the server's address and the QR scanner", () => {
     expect(scan).not.toContain("IconButton");
     expect(scan).not.toContain("onBack=");
     expect(scan).toContain("<Stack.Screen options={OVER_CAMERA} />");
-    // Type the address: the address's screen is the one under the scanner.
+    // Keep a partially entered address if the form is already under the scanner.
     expect(scan).not.toContain('router.replace("/server")');
     const main = read("app/(app)/(main,sheet)/_layout.tsx");
     expect(main).toContain('"me/team-server": cover,');

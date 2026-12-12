@@ -1,7 +1,7 @@
 import { checkServer, parseConnectLink, serverHost } from "@agenteschat/client/lib/server";
 import { skyHourOf, workspaceInk } from "@agenteschat/ui/sky/workspace";
 import { Camera, CameraView } from "expo-camera";
-import { type NativeStackNavigationOptions, Stack } from "expo-router";
+import { type NativeStackNavigationOptions, Stack, usePathname } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppState, Linking, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
@@ -16,7 +16,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AgentAvatar } from "@/agent/AgentAvatar";
-import { checkScanAccess, type ScanAccess } from "@/features/auth/scan-access";
+import { checkScanAccess, type ScanAccess, scanAddressRoute } from "@/features/auth/scan-access";
 import { ALLOW_HTTP } from "@/lib/server";
 import { AuthScaffold } from "@/ui/auth/AuthScaffold";
 import { Button } from "@/ui/Button";
@@ -54,6 +54,8 @@ const OVER_CAMERA: NativeStackNavigationOptions = { headerTintColor: "white" };
  */
 export default function Scan() {
   const { t } = useTranslation();
+  const path = usePathname();
+  const typeAddress = () => router.dismissTo(scanAddressRoute(path));
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
   const [access, setAccess] = useState<ScanAccess>("loading");
@@ -118,7 +120,7 @@ export default function Scan() {
           label={access === "retry" ? t("mobile.common.retry") : t(`mobile.auth.scan.${access}`)}
           onPress={act}
         />
-        <Button variant="ghost" wide label={t("mobile.auth.scan.typeAddress")} onPress={() => router.back()} />
+        <Button variant="ghost" wide label={t("mobile.auth.scan.typeAddress")} onPress={typeAddress} />
       </AuthScaffold>
     );
   }
@@ -192,10 +194,9 @@ export default function Scan() {
               {notOurs ? t("mobile.auth.scan.notOurs") : t("mobile.auth.scan.hint")}
             </Text>
           </Glass>
-          {/* The camera comes first (a team's computer shows the code); the address stays one tap away, on the
-              address's screen right under this one (signed out, or a team's server added from Workspaces). */}
+          {/* Dismiss to the existing form when possible so a partially typed address survives. */}
           <Pressable
-            onPress={() => router.back()}
+            onPress={typeAddress}
             accessibilityRole="button"
             hitSlop={12}
             style={({ pressed }) => [styles.type, pressed && styles.pressed]}
