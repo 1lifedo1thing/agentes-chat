@@ -74,7 +74,7 @@ export function framedLayout(size: number, hasAccessory: boolean) {
 }
 
 /**
- * A still portrait beside people's photos. The body fills the same square. If it wears something, fit the
+ * A transparent portrait draws the complete body at the photo's size. When it wears something, fit the
  * union of the body and that accessory on the engine's 16-cell grid, including a cap's brim or a scarf below.
  */
 export function memberLayout(size: number, accessory?: string) {
@@ -85,7 +85,7 @@ export function memberLayout(size: number, accessory?: string) {
   const top = Math.min(0, art.oy);
   const width = Math.max(16, art.ox + Math.max(...art.rows.map((row) => row.length))) - left;
   const height = Math.max(16, art.oy + art.rows.length) - top;
-  // A half cell either side keeps the outermost pixels clear of the rounded clip.
+  // A half cell either side keeps the outermost pixels inside the canvas.
   const unit = size / (Math.max(width, height) + 1);
   return {
     x: (size - width * unit) / 2 - left * unit,

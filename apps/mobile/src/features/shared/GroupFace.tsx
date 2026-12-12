@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { Icon, Text } from "@/ui";
-import { AgentTile, Face } from "./Face";
+import { AgentPortrait, Face } from "./Face";
 import { groupCells } from "./group-face";
 import { useColors } from "./hooks";
 
@@ -62,7 +62,7 @@ export const GroupFace = memo(function GroupFace({
       {shown.map((m, i) => (
         <View key={`${m.type}:${m.id}`} style={[styles.cell, at[i]]}>
           {m.type === "agent" ? (
-            <AgentTile group agentId={m.id} size={cell} working={working?.includes(m.id) ?? false} />
+            <AgentPortrait agentId={m.id} size={cell} working={working?.includes(m.id) ?? false} />
           ) : (
             <Face who={m} size={cell} live={false} />
           )}
