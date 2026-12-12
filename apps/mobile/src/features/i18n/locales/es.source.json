@@ -6719,7 +6719,7 @@
     "value": "Import from a computer"
   },
   "vault.import.text": {
-    "value": "From a browser or a password manager, on the web."
+    "value": "From a browser or a password manager, on the web."
   },
   "vault.connections.text": {
     "value": "Connect a password manager and your agents use the logins kept there. Nothing is copied: a password is read only when it's used."

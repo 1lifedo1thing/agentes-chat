@@ -2727,7 +2727,7 @@
     },
     "import": {
       "title": "Von einem Computer importieren",
-      "text": "Aus einem Browser oder Passwort-Manager, im Web."
+      "text": "Aus einem Browser oder Passwort-Manager, im Web."
     },
     "connections": {
       "text": "Verbinde einen Passwort-Manager, und deine Agenten verwenden die Logins, die dort liegen. Nichts wird kopiert: Ein Passwort wird erst gelesen, wenn es gebraucht wird.",

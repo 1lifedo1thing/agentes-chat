@@ -2842,7 +2842,7 @@
     },
     "import": {
       "title": "Importer depuis un ordinateur",
-      "text": "Depuis un navigateur ou un gestionnaire de mots de passe, sur le web."
+      "text": "Depuis un navigateur ou un gestionnaire de mots de passe, sur le web."
     },
     "connections": {
       "text": "Connectez un gestionnaire de mots de passe et vos agents utilisent les identifiants qui y sont gardés. Rien n'est copié : un mot de passe n'est lu qu'au moment où il sert.",

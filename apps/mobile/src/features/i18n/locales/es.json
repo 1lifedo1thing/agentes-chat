@@ -2842,7 +2842,7 @@
     },
     "import": {
       "title": "Importar desde una computadora",
-      "text": "Desde un navegador o un gestor de contraseñas, en la web."
+      "text": "Desde un navegador o un gestor de contraseñas, en la web."
     },
     "connections": {
       "text": "Conecta un gestor de contraseñas y tus agentes usan los inicios de sesión guardados allí. No se copia nada: una contraseña solo se lee cuando se usa.",

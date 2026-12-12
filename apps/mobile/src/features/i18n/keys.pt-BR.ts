@@ -2853,7 +2853,7 @@ export const featureKeysPtBR = {
     },
     import: {
       title: "Importar de um computador",
-      text: "De um navegador ou de um gerenciador de senhas, pela web.",
+      text: "De um navegador ou de um gerenciador de senhas, pela\u00a0web.",
     },
     connections: {
       text: "Conecte um gerenciador de senhas e seus agentes usam os logins guardados lá. Nada é copiado: a senha só é lida na hora do uso.",

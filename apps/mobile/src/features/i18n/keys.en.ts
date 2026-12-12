@@ -3048,7 +3048,7 @@ export const featureKeysEn = {
     },
     import: {
       title: "Import from a computer",
-      text: "From a browser or a password manager, on the web.",
+      text: "From a browser or a password manager, on\u00a0the\u00a0web.",
     },
     connections: {
       text: "Connect a password manager and your agents use the logins kept there. Nothing is copied: a password is read only when it's used.",

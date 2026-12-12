@@ -2965,7 +2965,7 @@
     },
     "import": {
       "title": "Import z komputera",
-      "text": "Z przeglądarki lub menedżera haseł, w wersji webowej."
+      "text": "Z przeglądarki lub menedżera haseł, w wersji webowej."
     },
     "connections": {
       "text": "Połącz menedżer haseł, a twoi agenci będą używać przechowywanych w nim loginów. Nic nie jest kopiowane: hasło jest odczytywane dopiero wtedy, gdy jest potrzebne.",

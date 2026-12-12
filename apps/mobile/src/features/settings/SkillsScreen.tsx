@@ -68,7 +68,7 @@ import { diffLines } from "@agenteschat/ui/diff";
 import { useQueryClient } from "@tanstack/react-query";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
-import { useEffect, useRef, useState } from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
@@ -774,6 +774,16 @@ function SkillAgents({ skill, users }: { skill: SkillDetail; users: { id: string
   );
 }
 
+/** A diff on the page: one code block on the cards' surface, its hairline alone being lost on the grouped gray. */
+function SurfaceDiff(props: ComponentProps<typeof DiffView>) {
+  const c = useColors();
+  return (
+    <View style={[styles.surface, { backgroundColor: c.raised }]}>
+      <DiffView {...props} />
+    </View>
+  );
+}
+
 /** A skill's text and the version it is on: a draft, Lodi's proposal, or the skill read again. */
 type VersionedText = SkillText & { version: number };
 
@@ -785,10 +795,10 @@ function TextDiff({ before, after }: { before: SkillText; after: SkillText }) {
   return (
     <View style={styles.diff}>
       {before.description !== after.description ? (
-        <DiffView prose lines={diffLines([before.description], [after.description])} />
+        <SurfaceDiff prose lines={diffLines([before.description], [after.description])} />
       ) : null}
       {before.body !== after.body ? (
-        <DiffView lines={diffLines(before.body.split("\n"), after.body.split("\n"))} />
+        <SurfaceDiff lines={diffLines(before.body.split("\n"), after.body.split("\n"))} />
       ) : null}
     </View>
   );
@@ -826,7 +836,7 @@ function PendingDiff({ skill: s }: { skill: SkillDetail }) {
                   {t("skills.diff.large")}
                 </Text>
               ) : (
-                <DiffView lines={diffLines(f.before?.split("\n") ?? [], f.after.split("\n"))} />
+                <SurfaceDiff lines={diffLines(f.before?.split("\n") ?? [], f.after.split("\n"))} />
               )}
             </View>
           ))}
@@ -1019,7 +1029,7 @@ export function SkillChangeScreen({ id, changeId }: { id: string; changeId: stri
     <SettingsPage title={skill.data?.name ?? t("skills.history.title")} subtitle={line}>
       {change ? (
         <View style={styles.diff}>
-          <DiffView lines={diffLines(change.before.split("\n"), change.after.split("\n"))} />
+          <SurfaceDiff lines={diffLines(change.before.split("\n"), change.after.split("\n"))} />
         </View>
       ) : skill.isLoading ? (
         <SkeletonList rows={3} />
@@ -1716,6 +1726,8 @@ const styles = StyleSheet.create({
   search: { paddingTop: 4, paddingBottom: 8 },
   page: { paddingHorizontal: 16, paddingVertical: 14 },
   diff: { gap: 8, paddingTop: 10, paddingHorizontal: 4 },
+  // The diff's own corner, so the surface ends where its hairline does.
+  surface: { borderRadius: 14 },
   tabs: { paddingTop: 10 },
   // Under the page's 16 at its sides: the chips' own row runs from edge to edge.
   bleed: { paddingTop: 10, marginHorizontal: -SCREEN_X },

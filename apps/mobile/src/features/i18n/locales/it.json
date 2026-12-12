@@ -2842,7 +2842,7 @@
     },
     "import": {
       "title": "Importa da un computer",
-      "text": "Da un browser o da un gestore di password, dal web."
+      "text": "Da un browser o da un gestore di password, dal web."
     },
     "connections": {
       "text": "Collega un gestore di password e i tuoi agenti usano i login conservati lì. Non viene copiato niente: una password viene letta solo quando serve.",
