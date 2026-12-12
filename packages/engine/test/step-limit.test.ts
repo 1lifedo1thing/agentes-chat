@@ -459,6 +459,54 @@ describe("a run at its step limit that still gets somewhere", () => {
     expect(await autoContinued(run?.id ?? "")).toEqual([]);
     expect((await agentMessages(run?.id ?? "")).at(-1)?.meta.stepLimit).toEqual({});
   });
+
+  test("with an approval of its own still pending on a person, it wraps up with Continuar instead", async () => {
+    const card: ToolSource = {
+      name: "card",
+      tools: async () => [
+        {
+          name: "leave_card",
+          description: "Leave a card for a person to decide later",
+          scope: "context:read",
+          inputSchema: { type: "object", properties: {} },
+          execute: async (_input, ctx) => {
+            await ctx.db.insert(schema.approvals).values({
+              orgId: ctx.orgId,
+              runId: ctx.runId,
+              agentId: ctx.agentId,
+              channelId: ctx.channelId,
+              threadRootId: ctx.threadRootId,
+              toolUseId: "card-1",
+              tool: "publish",
+              scope: "",
+              params: {},
+              actionHash: "publish",
+              title: "Publish the report",
+              expiresAt: new Date(Date.now() + 86_400_000),
+            });
+            return { content: "Card left." };
+          },
+        },
+      ],
+    };
+    f = await setup({
+      toolSources: [reportTools(), card],
+      reply: (req, n) =>
+        wrapsUp(req)
+          ? { chunks: [wrapped] }
+          : n === 1
+            ? { chunks: [], toolUses: [{ name: "leave_card", input: {} }] }
+            : page(n),
+    });
+    await ask("@dev lê o relatório inteiro");
+    await drainOutbox(f.db, handlers(10));
+
+    expect(f.provider.calls.map((c) => c.request).findIndex(wrapsUp)).toBe(8);
+    const [run] = await runs();
+    expect(run).toMatchObject({ status: "done", turns: 9 });
+    expect(await autoContinued(run?.id ?? "")).toEqual([]);
+    expect((await agentMessages(run?.id ?? "")).map((m) => [m.body, m.meta.stepLimit])).toEqual([[wrapped, {}]]);
+  });
 });
 
 test("Continuar keeps the tools and the model the run chose: the same request, so its thinking blocks stay valid", () => {

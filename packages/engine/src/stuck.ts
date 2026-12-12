@@ -50,6 +50,8 @@ export interface StepPrint {
   error?: string;
   /** Every call was made before in a remembered step, and got the same back. */
   stale: boolean;
+  /** A call that worked got back what no remembered step had (`progressing`). */
+  found?: true;
   /** Each call's tool, input and the start of what came back. */
   said: { tool: string; input: string; result: string; failed?: true }[];
 }
@@ -97,6 +99,7 @@ export function noteStep(
     outcomes,
     ...(failed.length > 0 ? { error: print(failed.sort().join("\n")) } : {}),
     stale: outcomes.every((o) => seen.has(o)),
+    ...(outcomes.some((o, i) => !seen.has(o) && !calls[i]?.isError) ? { found: true as const } : {}),
     said: calls.map((c) => ({
       tool: c.name,
       input: cutText(canonicalJson(c.input ?? {}), 200),
@@ -125,9 +128,7 @@ export function noteStep(
  */
 export function progressing(state: StuckState | undefined): boolean {
   const steps = state?.steps ?? [];
-  return (
-    steps.length >= STUCK.window && steps.slice(-STUCK.progress).some((s) => !s.stale && s.said.some((c) => !c.failed))
-  );
+  return steps.length >= STUCK.window && steps.slice(-STUCK.progress).some((s) => s.found);
 }
 
 const REPEATED: Record<StuckSign, string> = {
