@@ -1693,7 +1693,7 @@ export function NotificationsPage({
           className="ib-head"
           title={title}
           meta={meta}
-          // In sight while something is unread: the menu keeps it too, with the other whole-list actions.
+          // Mark all as read lives here alone, in sight while something is unread (the filter menu has no copy).
           actions={
             !requestsView &&
             !doneView &&
@@ -1798,7 +1798,13 @@ export function NotificationsPage({
                   <GroupHeading title={t(`approvals.groups.${day}`)} />
                   <div className="ap-list__rows">
                     {rows.map((a) => (
-                      <ApprovalRow key={a.id} approval={a} selected={req === a.id} onOpen={() => setReq(a.id)} />
+                      <ApprovalRow
+                        key={a.id}
+                        approval={a}
+                        selected={req === a.id}
+                        onOpen={() => setReq(a.id)}
+                        clock={day !== "earlier"}
+                      />
                     ))}
                   </div>
                 </section>
