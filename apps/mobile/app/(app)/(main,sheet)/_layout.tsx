@@ -153,12 +153,16 @@ function useScreenOptions() {
     const page = { ...solid, ...scrollUnder };
     // Over a full-bleed cover (a sky): a clear bar, the back button over the art.
     const cover = { ...solid, ...coverBarOptions };
+    // A conversation already draws its own soft edge past the name. Start with the clear iOS bar in place.
+    // Switching from opaque and then disabling the system edge from a layout effect cost a second layout.
+    const chat: NativeStackNavigationOptions =
+      Platform.OS === "ios" ? { ...cover, scrollEdgeEffects: { top: "hidden" } } : solid;
     // Screens that only find where to go and replace themselves: no bar, no slide.
     const bare = { ...base, animation: "none" as const };
     const connectAi = { ...page, contentStyle: { backgroundColor: colors.grouped, ...side } };
     const own: Record<string, NativeStackNavigationOptions> = {
       "(tabs)": base,
-      "chat/[channelId]": solid,
+      "chat/[channelId]": chat,
       // Writing a wiki page: its text and the tools over the keys lay out below an opaque bar (nothing under it).
       "wiki-write": solid,
       "block/[id]": solid,

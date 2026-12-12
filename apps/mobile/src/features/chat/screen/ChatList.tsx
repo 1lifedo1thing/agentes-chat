@@ -74,7 +74,7 @@ import { JumpToMessageContext } from "../WorkLine";
 import { ChatMessage, type RowHands } from "./ChatMessage";
 import { ENTER } from "./constants";
 import { createValueStore, useLatest, useValueOf, type ValueStore } from "./hooks";
-import { REACH_LAST, reachOf, whenIdle } from "./reach";
+import { type ListBox, REACH_LAST, reachOf, whenIdle } from "./reach";
 import { DIVIDER_KEY, type Row, rowKey, rowType, STICKER_VIEW } from "./rows";
 import type { ChatData } from "./useChatData";
 import type { ChatRows, useRowReceipts } from "./useChatRows";
@@ -584,6 +584,7 @@ export type ListPlacement = ReturnType<typeof useListPlacement>;
  * once it shows and the push has ended. Drawn with the conversation; its reach, growing, redraws it alone.
  */
 export function ChatList({
+  openingSize,
   when,
   dir,
   meId,
@@ -733,6 +734,7 @@ export function ChatList({
     workLine: WorkLine | null;
     /** The message whose words are open to select, in place ("Select text"). */
     selecting: SelectingStore;
+    openingSize: ListBox | null;
     attachList: (list: LegendListRef | null) => void;
     lift: number;
     listEnd: SharedValue<number>;
@@ -1084,6 +1086,9 @@ export function ChatList({
                                 // The list redraws mounted rows only when this changes (`rowsVersion`).
                                 extraData={rowsVersion}
                                 estimatedItemSize={72}
+                                // Start with the viewport we already measured. Placement still waits for onReady
+                                // and the read position, so the list never shows the estimated scroll offset.
+                                {...(openingSize ? { showImmediately: true, estimatedListSize: openingSize } : {})}
                                 drawDistance={reachOf(reachStep, windowHeight)}
                                 // Opens at the latest message, short conversations sit at the bottom like any
                                 // chat.

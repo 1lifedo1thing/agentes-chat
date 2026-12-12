@@ -11,6 +11,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from "react";
@@ -61,6 +62,7 @@ import { DOCK_SIDE, JUMP_END } from "./screen/constants";
 import { useLatest, useTurnEndTap } from "./screen/hooks";
 import { useSettled } from "./screen/opening";
 import { ChannelGreeting, DockGestureArea, DockRoom, OpeningMark, ReadMark } from "./screen/parts";
+import { firstListFrame } from "./screen/reach";
 import { useChatData } from "./screen/useChatData";
 import { useChatRows, useRowReceipts } from "./screen/useChatRows";
 import { useChatSend } from "./screen/useChatSend";
@@ -96,10 +98,8 @@ const OFFER_DONE = "done";
  * animates the push apart from the app's threads, so there the rows come in during it.
  */
 const LIST_WITH_SCREEN = Platform.OS !== "ios";
-/** The list mounts by then at the latest, whether or not the screen's first layout was heard (ms, `listUp`). */
+/** Even if a layout never reaches us, let the list measure itself after this long (ms). */
 const LIST_UP_MAX_MS = 120;
-/** Asked to mount, the list waits for the next frame, or this long where none comes (ms, `listUp`). */
-const LIST_UP_FRAME_MS = 50;
 /**
  * Android's conversation bar is Material 3's opaque top app bar: a solid band in the bars' tone (`colors.chrome`), as
  * tall as the bar, under its clear header. iOS's bar stays clear, the conversation fading under it.
@@ -278,32 +278,18 @@ function Chat({
   const screenSize = useRef<{ width: number; height: number } | null>(null);
   const walledRef = useRef(walled);
   walledRef.current = walled;
-  // The list mounts right after the screen's first frame (`listUp`), never in it: placing itself at its end, the list
-  // draws and measures its first rows in the very task it mounts in (it measures in its layout effects), and the system
-  // starts the push only once that task hands its views over. So the push starts on the bar, the composer and the
-  // background, and the rows come in during it, hidden until placed (`placed`). At the frame after the screen's first
-  // layout is heard: what that layout sets (the bar's pill measured, the background's size, the dock's height) is drawn
-  // before the rows' task, never behind it. `LIST_UP_MAX_MS` at the latest. Only on iOS (`LIST_WITH_SCREEN`).
-  const [listUp, setListUp] = useState(LIST_WITH_SCREEN);
-  const listUpAsked = useRef(LIST_WITH_SCREEN);
-  const askListUp = useCallback(() => {
-    if (listUpAsked.current) return;
-    listUpAsked.current = true;
-    let up = false;
-    const mount = () => {
-      if (up) return;
-      up = true;
-      if (PERF_BENCH) markChatOpening("listUp");
-      setListUp(true);
-    };
-    requestAnimationFrame(mount);
-    // Where no frame comes (the app not in front), it still mounts.
-    setTimeout(mount, LIST_UP_FRAME_MS);
-  }, []);
+  // Keep synchronous row measurement off the task that hands the screen to UIKit. Its layout already tells us
+  // the actual size behind the floating bar and dock. Start the list there without waiting another frame.
+  const [{ listUp, size: openingSize }, askListUp] = useReducer(firstListFrame, {
+    listUp: LIST_WITH_SCREEN,
+    size: null,
+  });
+  if (PERF_BENCH && listUp) markChatOpening("listUp");
   useEffect(() => {
-    const timer = setTimeout(askListUp, LIST_UP_MAX_MS);
+    if (listUp) return;
+    const timer = setTimeout(() => askListUp(null), LIST_UP_MAX_MS);
     return () => clearTimeout(timer);
-  }, [askListUp]);
+  }, [listUp]);
   const onScreenLayout = useCallback(
     (e: LayoutChangeEvent) => {
       if (PERF_BENCH) markChatOpening("layout");
@@ -311,9 +297,9 @@ function Chat({
       screenSize.current = { width, height };
       if (walledRef.current)
         setWallSize((now) => (now && now.width === width && now.height === height ? now : { width, height }));
-      askListUp();
+      if (!listUp) askListUp({ width, height });
     },
-    [askListUp],
+    [listUp],
   );
   useEffect(() => {
     const size = screenSize.current;
@@ -865,6 +851,7 @@ function Chat({
                   hears it open, and its first message landed under it. Right after the first frame (`listUp`). */}
                 {listUp ? (
                   <ChatList
+                    openingSize={hasPin || peeking || pane !== null ? null : openingSize}
                     focused={focused}
                     when={when}
                     dir={dir}

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PAGE_AHEAD_SCREENS } from "@agenteschat/client";
-import { whenIdle } from "../../src/features/chat/screen/reach";
+import { firstListFrame, whenIdle } from "../../src/features/chat/screen/reach";
 import { chatScreenPiece, chatScreenSource } from "./chat-screen-source";
 
 const chatFile = readFileSync(join(import.meta.dir, "../../src/features/chat/ChatScreen.tsx"), "utf8");
@@ -56,19 +56,27 @@ describe("a conversation opening", () => {
     expect(reveal).not.toContain("settled");
   });
 
-  test("the list mounts right after the screen's first frame, never in it: the push starts on the bar, the composer and the background", () => {
-    // Placing itself, the list draws and measures its first rows in the task it mounts in, and the push waits for
-    // that task: it mounts at the frame after the screen's first layout is heard, 120 ms at the latest.
-    expect(chatFile).toContain("const [listUp, setListUp] = useState(LIST_WITH_SCREEN);");
+  test("iOS reuses the first real screen layout to measure the rows, once", () => {
+    const waiting = { listUp: false, size: null };
+    const size = { width: 430, height: 932 };
+    expect(firstListFrame(waiting, { ...size, width: 0 })).toBe(waiting);
+    expect(firstListFrame(waiting, { ...size, height: 0 })).toBe(waiting);
+    const open = firstListFrame(waiting, size);
+    expect(open).toEqual({ listUp: true, size });
+    expect(firstListFrame(open, { width: 932, height: 430 })).toBe(open);
+    expect(firstListFrame(open, null)).toBe(open);
+  });
+
+  test("a missed layout and a list already mounted on Android keep the list's own measurement", () => {
+    const open = firstListFrame({ listUp: false, size: null }, null);
+    expect(open).toEqual({ listUp: true, size: null });
+    expect(firstListFrame(open, { width: 390, height: 844 })).toBe(open);
+  });
+
+  test("the push starts on the bar, the composer and the background", () => {
     // Only on iOS, whose push is animated apart from the app's threads: Android's runs on the thread that mounts views.
     expect(chatFile).toContain('const LIST_WITH_SCREEN = Platform.OS !== "ios";');
-    expect(chatFile).toContain("const listUpAsked = useRef(LIST_WITH_SCREEN);");
     expect(chatFile).toMatch(/\{listUp \? \(\s*<ChatList\b/);
-    expect(chatFile).toMatch(/setWallSize\([^\n]*\n\s*askListUp\(\);/);
-    expect(chatFile).toContain("requestAnimationFrame(mount);");
-    expect(chatFile).toContain("setTimeout(mount, LIST_UP_FRAME_MS);");
-    expect(chatFile).toContain("const timer = setTimeout(askListUp, LIST_UP_MAX_MS);");
-    expect(chatFile).toContain("const LIST_UP_MAX_MS = 120;");
     // What places the list and listens to it starts with it; a message to go to is scrolled to once it is there.
     expect(chatFile).toContain("const listShows = showList && listUp;");
     expect(chatFile).toContain("showList: listShows,");

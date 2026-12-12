@@ -12,8 +12,7 @@ import { groupFaceOf } from "@agenteschat/client/lib/group-conversations";
 import { issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
 import { textOrMedia } from "@agenteschat/client/lib/media";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useNavigation } from "expo-router";
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -715,13 +714,6 @@ export function MenuBar({
   onPress: () => void;
 }) {
   const { t } = useTranslation();
-  // iOS 26 blurs the conversation under its own bar only down to the bar's foot: under a name that hangs below the bar
-  // (`NamePill`) that foot read as a line across the screen. The conversation's own soft edge (`EdgeBlur`, `ChatScreen`)
-  // already reaches past the name, so the system's stays off here.
-  const navigation = useNavigation();
-  useLayoutEffect(() => {
-    if (IOS) navigation.setOptions({ scrollEdgeEffects: { top: "hidden" } });
-  }, [navigation]);
   // The options' rows only where "…" is the system's menu and lists them (not a session's, which has its own).
   const lists = work.length > 0 && !session;
   const [first, second] = useThreadOptionRows(lists && options.kind === "thread" ? options : null);

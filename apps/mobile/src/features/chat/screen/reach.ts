@@ -21,6 +21,27 @@ export const reachOf = (step: number, windowHeight: number) =>
       ? Math.max(OPEN_DRAW_DISTANCE, Math.round(windowHeight / 2))
       : Math.round(windowHeight);
 
+/** The room the list will fill. A pinned card or a preview can take some of it, so those measure for themselves. */
+export interface ListBox {
+  width: number;
+  height: number;
+}
+
+interface OpeningLayout {
+  listUp: boolean;
+  size: ListBox | null;
+}
+
+/**
+ * iOS already laid out the bar and composer. Give the list those bounds on its first render, so the rows can
+ * start measuring without a second trip through native layout. A zero-size pass during navigation is provisional.
+ * A missed layout (null) releases the list without a hint. Later resizes belong to the mounted list.
+ */
+export function firstListFrame(opening: OpeningLayout, size: ListBox | null): OpeningLayout {
+  if (opening.listUp || (size && !(size.width > 0 && size.height > 0))) return opening;
+  return { listUp: true, size };
+}
+
 /**
  * `run` at an idle moment, at least `IDLE_GAP_MS` from now (`requestIdleCallback` where the platform has one, else
  * right after the gap). Returns what cancels it.
