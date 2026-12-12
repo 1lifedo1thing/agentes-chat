@@ -94,6 +94,15 @@ from requesting navigation, including the stack event received by JavaScript (`t
 list (`shown`). These are timings on that runner, without a physical tap. Compare a first opening with a first
 opening and repeat visits with repeat visits.
 
+Simulator binaries with the native sampler also log `chatSlide` for each push. `moving` is the first sample
+partway across the window and `landed` is the first sample at the destination, in milliseconds since the
+navigation request. `maxGap` measures the longest interval between samples during motion. A missing sample
+means the sampler missed that part of the transition. Leave it out of the comparison.
+
+Compare `shown` with `moving` and `landed` for the same opening. A screen can start moving early and still arrive
+empty if `shown` comes after `landed`. JavaScript reports `shown` when the list is in position and requests its
+reveal. Use the recording to check the first visible text and look for a jump after it appears.
+
 For a paired run, also pass **ios_baseline**, the full SHA of an ancestor with the same timing probes.
 The same simulator runs both versions with fresh installs in each theme, first the baseline then the new code,
 then the reverse. The baseline substitutes only `apps/mobile/app` and `apps/mobile/src`. The sample team, native
