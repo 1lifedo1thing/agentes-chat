@@ -234,16 +234,21 @@ export function AgentTile({
   size,
   radius = Math.round(size * 0.3),
   working = false,
+  group = false,
 }: {
   agentId: string;
   size: number;
   /** The tile's corner (the app's 30% of its side by default). */
   radius?: number;
   working?: boolean;
+  /** In a pair the portrait stands directly on the list, including its hat or headset. */
+  group?: boolean;
 }) {
   const dir = useRowDirectory();
   const look = agentLook(dir.anyAgent(agentId));
-  const tile = <AgentAvatar agent={look} size={size} framed="member" live={false} radius={radius} />;
+  const tile = (
+    <AgentAvatar agent={look} size={size} framed={group ? "group" : "member"} live={false} radius={radius} />
+  );
   return inAura(tile, look.color, size, working, undefined, isRound(size, radius));
 }
 
