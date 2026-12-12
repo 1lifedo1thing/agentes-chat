@@ -3185,6 +3185,32 @@
       }
     },
     /**
+     * Rule 8: a conversation header's glyph (a control among its glyphs, `.channel__acts`, that shows no words) is the
+     * 32 box every glyph there is. A mark with a chevron and an outline of its own, beside four glyphs on a phone, left
+     * the line under the name "Your r…".
+     */
+    headglyph(out) {
+      const side = parseFloat(style(document.documentElement).getPropertyValue("--control-h-sm")) || 32;
+      for (const el of document.querySelectorAll(".channel__acts > :is(button, a, [role=button])")) {
+        if (!seen(el)) continue;
+        let shows = false;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n && !shows; n = walker.nextNode())
+          shows = Boolean(n.textContent.trim()) && seen(n.parentElement);
+        if (shows) continue;
+        const r = el.getBoundingClientRect();
+        if (Math.abs(r.width - side) > 0.5 || Math.abs(r.height - side) > 0.5)
+          out.push({
+            rule: "headglyph",
+            node: el,
+            el: sig(el),
+            box: placeOf(el),
+            w: +r.width.toFixed(1),
+            h: +r.height.toFixed(1),
+          });
+      }
+    },
+    /**
      * A part made to reach a card's edges (`margin` or `inset` of `calc(-1 * var(--card-pad))`) only where a card or a
      * dialog's body sets `--card-pad`: anywhere else the reach is lost and the part sits off its box's padding.
      */

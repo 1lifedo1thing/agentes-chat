@@ -12,7 +12,7 @@ import { greetingSuggestions } from "@agenteschat/client/lib/chat";
 import { errorCode, isGone } from "@agenteschat/client/lib/errors";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { Avatar, Button, EmptyState } from "@agenteschat/ui";
+import { Avatar, Button, EmptyState, PHONE_QUERY, useMatchMedia } from "@agenteschat/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -70,6 +70,7 @@ export function DmPage({ target, focusMessageId }: { target: DmTarget; focusMess
   // An agent's DM waits for its agent, then for its checklist's data when it has one: its rows show once, under the
   // intro they keep, never before an intro that pushes them away.
   const introPending = "agentId" in target && (agent ? setup && !setupSettled : dir.loading);
+  const phone = useMatchMedia(PHONE_QUERY);
 
   if (dm.isError) {
     // An old link to an archived agent, or to someone who left: gone, said as the agent's and channel's pages say it.
@@ -83,6 +84,7 @@ export function DmPage({ target, focusMessageId }: { target: DmTarget; focusMess
           ) : isGone(dm.error) ? (
             <EmptyState
               icon={toAgent ? "agent" : "person"}
+              size="page"
               actions={
                 <Button asChild>
                   <Link to="/">{t("empty.goHome")}</Link>
@@ -118,6 +120,8 @@ export function DmPage({ target, focusMessageId }: { target: DmTarget; focusMess
         ? t("dm.subtitle", { role, owner })
         : t("dm.subtitleNoOwner", { role })
     : undefined;
+  // A phone's line says only what it is, as the phone app's bar does: whose stays in the tip and on its page.
+  const shownLine = phone && agent ? (rightHand ? t("rightHand.label") : role) : agentLine;
   const header = ({
     onSearch,
     side,
@@ -143,7 +147,7 @@ export function DmPage({ target, focusMessageId }: { target: DmTarget; focusMess
             </h1>
             {agent && (
               <span className="channel__topic channel__topic--line" data-right-hand={rightHand || undefined}>
-                {agentLine}
+                {shownLine}
               </span>
             )}
             {person && <span className="channel__topic">{person.email}</span>}

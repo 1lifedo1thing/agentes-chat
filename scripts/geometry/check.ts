@@ -389,6 +389,7 @@ export const SELF_TESTED = [
   "platein",
   "closebtn",
   "headplate",
+  "headglyph",
   "cardbleed",
   "dialogshell",
   "pieceout",
