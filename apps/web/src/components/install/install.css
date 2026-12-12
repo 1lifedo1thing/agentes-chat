@@ -1337,6 +1337,8 @@
   font-size: 30px;
   line-height: var(--title-line);
   letter-spacing: -0.015em;
+  /* On a phone the title takes two lines: never "app" and Beta alone on the second. */
+  text-wrap: balance;
 }
 /* Beside the app's icon, the title's capitals start at the icon's top (as `.ac-captop`, from half its line), on a
    computer only: on a phone the icon has a line of its own. */
