@@ -12,6 +12,7 @@ final class ChatPushSampler: NSObject {
   private var previous: CFTimeInterval?
   private var movingFrames = 0
   private var longestGap = 0
+  private var lastTick = 0
 
   init(start: CFTimeInterval) {
     self.start = start
@@ -40,6 +41,13 @@ final class ChatPushSampler: NSObject {
     let now = CACurrentMediaTime()
     let elapsed = Int(((now - start) * 1000).rounded())
     if elapsed >= 1750 { finish(link); return }
+    // Count the wait before the first moving frame separately. A busy main thread can miss the
+    // beginning of the animation, even though the remaining frames arrive at regular intervals.
+    if movingFrames == 0 {
+      if lastTick == 0 { samples["firstTick"] = elapsed }
+      samples["startGap"] = max(samples["startGap"] ?? 0, elapsed - lastTick)
+      lastTick = elapsed
+    }
     if destination == nil {
       let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         .first { $0.activationState == .foregroundActive }
