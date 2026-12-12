@@ -347,7 +347,7 @@ function WorkspaceAi({ agent, dir }: { agent: Agent; dir: Directory }) {
                 return (
                   <GroupedRow
                     key={u.id}
-                    leading={<ProviderLogo id={u.own.kind} size="sm" />}
+                    leading={<ProviderLogo id={u.own.kind} size="row" />}
                     label={ownSignInTitle(t, u.own)}
                     sub={t("rightHand.unusable.computerOnly", { ...g, computer: u.own.computer })}
                     subLines={0}
@@ -357,7 +357,7 @@ function WorkspaceAi({ agent, dir }: { agent: Agent; dir: Directory }) {
               return (
                 <GroupedRow
                   key={u.id}
-                  leading={<ProviderLogo id={u.account.provider ?? u.account.kind} size="sm" />}
+                  leading={<ProviderLogo id={u.account.provider ?? u.account.kind} size="row" />}
                   label={accountTitle(t, u.account)}
                   sub={
                     owner

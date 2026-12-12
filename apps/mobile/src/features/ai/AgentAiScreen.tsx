@@ -656,7 +656,7 @@ function AgentAiPage({ agentId, from, adding: addingNow = false }: AgentAiProps)
                 {ownRow && kind ? (
                   <GroupedRow
                     key={OWN}
-                    leading={<ProviderLogo id={kind} size="sm" />}
+                    leading={<ProviderLogo id={kind} size="row" />}
                     label={ownSignInName(t, view.ownSignIn && view.canUsePlans, computer, kind)}
                     checked={ownChecked}
                     disabled={!view.canEdit}
@@ -666,7 +666,7 @@ function AgentAiPage({ agentId, from, adding: addingNow = false }: AgentAiProps)
                 {rows.map((r) => (
                   <GroupedRow
                     key={r.key}
-                    leading={r.mark ? <ProviderLogo id={r.mark} size="sm" off={r.off} /> : undefined}
+                    leading={r.mark ? <ProviderLogo id={r.mark} size="row" off={r.off} /> : undefined}
                     {...(r.icon ? { icon: r.icon } : {})}
                     label={r.label}
                     {...(r.sub ? { sub: r.sub } : {})}
@@ -1023,7 +1023,7 @@ export function AgentModelScreen({ agentId, scope }: { agentId: string; scope?: 
                       {...(r.note ? { hint: { name: t("common.about", { label: r.label }), text: r.note } } : {})}
                       {...(isAuto(r.value)
                         ? { icon: "sparkle" as const }
-                        : { leading: <ProviderLogo id={r.maker ?? mark} size="sm" /> })}
+                        : { leading: <ProviderLogo id={r.maker ?? mark} size="row" /> })}
                       checked={checked}
                       disabled={!view.canEdit}
                       onPress={() => {

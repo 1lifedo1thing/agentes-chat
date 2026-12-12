@@ -120,7 +120,7 @@ export function HubList({ hub, connect, before }: { hub: AiHub; connect: boolean
           return (
             <GroupedRow
               key={a.id}
-              leading={<ProviderLogo id={a.provider ?? a.kind} size="sm" off={a.status !== "active"} />}
+              leading={<ProviderLogo id={a.provider ?? a.kind} size="row" off={a.status !== "active"} />}
               label={hubTitle(t, a)}
               sub={hubLine(t, a)}
               {...(state ? { below: <StateLine {...state} /> } : {})}
@@ -134,7 +134,7 @@ export function HubList({ hub, connect, before }: { hub: AiHub; connect: boolean
           : hub.keys.map((k) => (
               <GroupedRow
                 key={k.id}
-                leading={<ProviderLogo id={k.provider} size="sm" />}
+                leading={<ProviderLogo id={k.provider} size="row" />}
                 label={k.label}
                 sub={[t("mobile.aiHub.choice.key"), k.isDefault ? t("mobile.aiHub.choice.keyDefault") : null]
                   .filter(Boolean)

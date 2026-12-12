@@ -95,7 +95,7 @@ export function AppsScreen() {
                     belowText={appFacts(t, i18n.language, app)}
                     {...(mark.kind === "computer"
                       ? { icon: "laptop" as const }
-                      : { leading: <ProviderLogo id={mark.kind === "brand" ? mark.id : mark.letter} size="sm" /> })}
+                      : { leading: <ProviderLogo id={mark.kind === "brand" ? mark.id : mark.letter} size="row" /> })}
                     more
                     onPress={() => drop("app", app)}
                   />

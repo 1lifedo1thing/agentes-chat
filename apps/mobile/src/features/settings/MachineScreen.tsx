@@ -837,7 +837,7 @@ function ToolsSection({ machine: m, onReduce }: { machine: Machine; onReduce: (r
               key={tool}
               {...(tool === "commands"
                 ? { icon: "code" as const }
-                : { leading: <ProviderLogo id={tool} size="sm" off={!on} /> })}
+                : { leading: <ProviderLogo id={tool} size="row" off={!on} /> })}
               label={label}
               {...(note ? { hint: { name: t("common.about", { label }), text: note } } : {})}
               value={on ? t("machines.access.on") : t("machines.access.off")}

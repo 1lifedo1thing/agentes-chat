@@ -1488,7 +1488,7 @@ export function PlanSteps({
             return (
               <GroupedRow
                 key={a.id}
-                leading={<ProviderLogo id={a.provider ?? a.kind} size="sm" />}
+                leading={<ProviderLogo id={a.provider ?? a.kind} size="row" />}
                 label={accountTitle(t, a)}
                 faint={unnamedAccount(a)}
                 {...(sub ? { sub } : {})}
@@ -1733,7 +1733,7 @@ function KeyPage({
       <Locked when={form.saving}>
         <GroupedList>
           <GroupedRow
-            leading={<ProviderLogo id={custom ? CUSTOM_PROVIDER : form.provider} size="sm" />}
+            leading={<ProviderLogo id={custom ? CUSTOM_PROVIDER : form.provider} size="row" />}
             label={custom ? t("endpoint.option") : providerLabel(form.provider)}
             chevron
             onPress={onMakers}
