@@ -9,6 +9,12 @@ import type { ModelRequest, ModelUsage } from "./types";
  * 1-hour writes cost `LONG_CACHE_WRITE` × input.
  * Update this table when prices change: usage records store the computed cost,
  * so history is never repriced.
+ * New models: the `model-catalog` workflow (`scripts/model-catalog.ts`) reads
+ * OpenRouter's public model list daily and opens one draft pull request,
+ * "Catalog: new models", adding a row for each model a provider here gained,
+ * with the list's prices and window and no tier or `recommended`. A person
+ * checks each row on the provider's own pages before merging; a model not to
+ * carry goes in the script's `IGNORED`.
  */
 export interface TokenPrices {
   input: number;
@@ -254,11 +260,25 @@ export const MODEL_CATALOG: Record<string, ModelInfo> = {
     tier: "small",
   },
   // OpenAI, Standard tier, checked on developers.openai.com/api/docs/pricing (2026-10-20, GPT-6.1 Terra
-  // 2026-10-31, GPT-6 Astra 2026-11-09, GPT-6.2 Sol and Astra 2026-11-17); cache writes at the 30-minute rate.
-  // Above 272K prompt tokens, input, cached input and cache writes cost 2×, output 1.5×. Context windows from each
-  // model's page (2026-10-26, Terra's 2026-10-31, Astra's 2026-11-09, 6.2's 2026-11-17).
-  // GPT-6.2 Astra, OpenAI's flagship ("our most capable model"), 4× GPT-6.2 Sol's prices: like GPT-6 Astra, no tier
+  // 2026-10-31, GPT-6 Astra 2026-11-09, GPT-6.2 Sol and Astra 2026-11-17, GPT-6.3 Astra 2026-12-11); cache writes at
+  // the 30-minute rate. Above 272K prompt tokens, input, cached input and cache writes cost 2×, output 1.5×. Context
+  // windows from each model's page (2026-10-26, Terra's 2026-10-31, Astra's 2026-11-09, 6.2's 2026-11-17, 6.3 Astra's
+  // 2026-12-11).
+  // GPT-6.3 Astra, OpenAI's flagship, at GPT-6.2 Astra's prices (4× GPT-6.2 Sol's): like the earlier Astras, no tier
   // and no pick for routing or system tasks, so Automatic never chooses it, people do.
+  "gpt-6.3-astra": {
+    provider: "openai",
+    label: "GPT-6.3 Astra",
+    prices: { input: 8000, output: 40000, cacheRead: 400, cacheWrite: 10000 },
+    longContext: {
+      aboveInputTokens: 272_000,
+      prices: { input: 16000, output: 60000, cacheRead: 800, cacheWrite: 20000 },
+    },
+    contextWindow: 1_050_000,
+    serverSideFallback: false,
+    reasoning: true,
+  },
+  // OpenAI's previous flagship, priced like GPT-6.3 Astra.
   "gpt-6.2-astra": {
     provider: "openai",
     label: "GPT-6.2 Astra",
@@ -867,6 +887,79 @@ function withoutBracketSuffix(name: string): string {
 export function catalogModelOf(model: string | null | undefined): string | null {
   const base = model ? withoutBracketSuffix(model).replace(/-\d{8}$/, "") : model;
   return base && isKnownModel(base) ? base : null;
+}
+
+const MAKER_NAMES: readonly (readonly [RegExp, string])[] = [
+  [/^(claude-|(fable|opus|sonnet|haiku)$)/i, "anthropic"],
+  [/^(gpt-|o\d)/i, "openai"],
+  [/^gemini-/i, "gemini"],
+  [/^grok-/i, "xai"],
+];
+
+/** Whose model a name is, by its family or the catalog; null for a name neither knows. */
+export const makerOfModel = (v: string): string | null =>
+  MAKER_NAMES.find(([names]) => names.test(v))?.[1] ?? MODEL_CATALOG[catalogModelOf(v) ?? ""]?.provider ?? null;
+
+/**
+ * Each maker's family words, in the order a name is matched (`flash-lite` is a `lite` before a `flash`), with the
+ * tier a family priced by none of its own rows takes (`mini` at the small model's price).
+ */
+const FAMILIES: Record<string, readonly (readonly [string, ModelTier?])[]> = {
+  anthropic: [["haiku", "small"], ["sonnet", "medium"], ["opus", "large"], ["fable"]],
+  openai: [["luna", "small"], ["terra", "medium"], ["sol", "medium"], ["astra"], ["mini", "small"], ["nano", "small"]],
+  gemini: [
+    ["lite", "small"],
+    ["flash", "small"],
+    ["pro", "large"],
+  ],
+};
+
+const nameWords = (name: string) => name.toLowerCase().split(/[^a-z0-9]+/);
+/** A catalog id's version, by its numbers in order (`gpt-6.2-sol` → 6, 2; `claude-fable-5-2` → 5, 2). */
+const versionOf = (id: string) => (id.match(/\d+/g) ?? []).map(Number);
+function newer(a: string, b: string) {
+  const [x, y] = [versionOf(a), versionOf(b)];
+  for (let i = 0; i < Math.max(x.length, y.length); i++)
+    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
+  return false;
+}
+const newest = (ids: string[]) =>
+  ids.reduce<string | undefined>((best, id) => (!best || newer(id, best) ? id : best), undefined);
+
+/**
+ * The catalog row a model the catalog lacks is priced at until its row lands: the newest row of its family (a new
+ * `claude-haiku-6` at Haiku 5.5's price), else the newest row of that family's tier, else its maker's dearest by
+ * output, so a budget errs high only when nothing closer is known. Null for a maker with no rows.
+ */
+export function estimatedPriceRow(model: string, maker: string | null = makerOfModel(model)): string | null {
+  const own = Object.keys(MODEL_CATALOG).filter((id) => MODEL_CATALOG[id]?.provider === maker);
+  if (own.length === 0) return null;
+  const words = nameWords(model);
+  const families = FAMILIES[maker ?? ""] ?? [];
+  const at = families.findIndex(([w]) => words.includes(w));
+  const family = families[at];
+  // A row of an earlier word is that family's (`gemini-3-flash-lite` is no `flash`). So a `*-sol-mini` row never
+  // prices a new `mini` model, which takes the small tier's row instead.
+  const earlier = families.slice(0, at).map(([w]) => w);
+  const ofFamily = (id: string) => {
+    const w = nameWords(id);
+    return w.includes(family?.[0] ?? "") && !earlier.some((e) => w.includes(e));
+  };
+  const byFamily = family && newest(own.filter(ofFamily));
+  const byTier = family?.[1] && newest(own.filter((id) => MODEL_CATALOG[id]?.tier === family[1]));
+  const prices = (id: string) => MODEL_CATALOG[id]?.prices.output ?? 0;
+  return byFamily || byTier || own.reduce((top, id) => (prices(id) > prices(top) ? id : top));
+}
+
+/**
+ * The catalog row a model's tokens are priced at: its own, else (a model newer than the catalog) `estimatedPriceRow`,
+ * `estimated`, so a person's AI limit still counts it; null for a name of no known maker.
+ */
+export function pricedModelOf(model: string | null | undefined): { id: string; estimated: boolean } | null {
+  const id = catalogModelOf(model);
+  if (id) return { id, estimated: false };
+  const row = model ? estimatedPriceRow(model) : null;
+  return row ? { id: row, estimated: true } : null;
 }
 
 /** A model's prices, or a throw: we never make a call we can't price. */
