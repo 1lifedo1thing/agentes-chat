@@ -1,3 +1,4 @@
+import { requireOptionalNativeModule } from "expo";
 import { Linking, Platform, Settings } from "react-native";
 import { router } from "@/ui/navigation";
 
@@ -149,8 +150,14 @@ let openingValues: Record<string, number | null> = {};
 // The system may keep a pressed row visible for the whole push. Time from the navigation request, including
 // routing and the screen's first task, separately from the list's own measurements. Never log a conversation id.
 let requested: { channelId: string; at: number; direct?: boolean } | null = null;
+const sampler =
+  PERF_BENCH && Platform.OS === "ios"
+    ? requireOptionalNativeModule<{ measureChatPush?: () => void }>("ChatEdge")
+    : null;
 export function noteChatPush(channelId: string) {
-  if (PERF_BENCH) requested = { channelId, at: now() };
+  if (!PERF_BENCH) return;
+  requested = { channelId, at: now() };
+  sampler?.measureChatPush?.();
 }
 
 export function noteDirectChatPush() {

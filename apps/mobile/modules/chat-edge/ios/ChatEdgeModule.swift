@@ -15,6 +15,15 @@ public class ChatEdgeModule: Module {
     }
 
     View(ChatScrollAnchor.self) {}
+
+    #if targetEnvironment(simulator)
+    Function("measureChatPush") {
+      let start = CACurrentMediaTime()
+      DispatchQueue.main.async {
+        ChatPushSampler(start: start).watch()
+      }
+    }
+    #endif
   }
 }
 

@@ -54,12 +54,14 @@ runs:
         }
         if [ -n "$COMPARE" ]; then
           [[ "$COMPARE" =~ ^[a-f0-9]{40}$ ]] && git merge-base --is-ancestor "$COMPARE" HEAD || exit 1
-          # Match the binary, packages, sample team and bundler. Vary only the screen code in this CI checkout.
+          # Keep the same binary, packages, sample team and clocks. In particular, time both slides using
+          # the same native sampler, even if the older screens predate it. Keep each version's navigation.
           before="$RUNNER_TEMP/before.app"
           ditto "$APP" "$before"
           git diff --quiet HEAD -- app src
           trap 'git restore --source=HEAD --staged --worktree -- app src' EXIT
           git restore --source="$COMPARE" --staged --worktree -- app src
+          git restore --source=HEAD --staged --worktree -- src/lib/perf-bench.ts
           bundle_simulator "$before"
           git restore --source=HEAD --staged --worktree -- app src
           trap - EXIT
