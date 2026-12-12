@@ -2,10 +2,12 @@ import { describe, expect, test } from "bun:test";
 import {
   BAR_ROW,
   BODY_BELOW_ROW,
+  FRONT_TILE,
   MEMBER_NAME_TOP,
   MEMBER_RIM,
   MEMBER_TILE,
   MEMBERS_SHOWN,
+  memberLayers,
   memberNameWidth,
   memberPosition,
   membersRow,
@@ -74,14 +76,39 @@ describe("a DM's agent when its body is tapped", () => {
 });
 
 describe("the name under iOS's bar", () => {
-  test("the glass overlaps both side faces and keeps the raised centre and a single face clear", () => {
+  test("only a trio brings the middle face over the name, preserving the two side slots and roster order", () => {
+    for (const roster of [[], ["A"], ["A", "B"]]) {
+      expect(memberLayers(roster)).toEqual({ back: roster, front: null });
+    }
+    for (const centre of ["person", "agent"]) {
+      const roster = ["left", centre, "right", "extra"];
+      const { back, front } = memberLayers(roster);
+      expect(back).toEqual(["left", null, "right"]);
+      expect(front).toBe(centre);
+      expect(roster).toEqual(["left", centre, "right", "extra"]);
+    }
+  });
+
+  test("the centre sits above the glass without obscuring the title or the two side faces", () => {
+    const width = membersWidth(3, MEMBER_TILE.ios);
+    const foreground = membersWidth(1, FRONT_TILE);
+    expect(foreground).toBe(BAR_ROW);
+    const left = (width - foreground) / 2;
+    expect(left - MEMBER_RIM).toBeGreaterThan(MEMBER_TILE.ios * 0.85);
+    const bottom = BAR_ROW - memberPosition(0, 1, FRONT_TILE).bottom;
+    expect(bottom - MEMBER_RIM - MEMBER_NAME_TOP).toBe(3);
+    expect(bottom - MEMBER_NAME_TOP).toBeLessThan((NAME_PILL.height - 20) / 2);
+  });
+
+  test("the glass overlaps the side faces and leaves a lone face clear", () => {
     const edge = nameTopOf(0, true);
     expect(edge).toBe(MEMBER_NAME_TOP);
     for (const count of [1, 2, 3]) {
       for (let index = 0; index < count; index++) {
+        if (count === 3 && index === 1) continue;
         const { bottom } = memberPosition(index, count, MEMBER_TILE.ios);
         const lowerEdge = BAR_ROW - bottom - MEMBER_RIM;
-        if (count === 1 || (count === 3 && index === 1)) expect(lowerEdge).toBeLessThan(edge);
+        if (count === 1) expect(lowerEdge).toBeLessThan(edge);
         else expect(lowerEdge - edge).toBe(3);
       }
     }

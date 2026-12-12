@@ -401,7 +401,7 @@ export const ChannelWho = memo(function ChannelWho({
   label,
   onPress,
 }: WhoHands & {
-  roster: RosterMember[] | undefined;
+  roster: (RosterMember | null)[] | undefined;
   group: { agentIds: string[]; count: number } | null;
   runs: LiveRun[];
   label: string;
