@@ -61,9 +61,13 @@ describe("an agent's row says what matters", () => {
   test("working: the item in this conversation first, else the agent's first", () => {
     const here = work("r:2", "nina", { channelId: "d2" });
     const elsewhere = work("r:3", "nina", { channelId: "c9" });
-    const state = indexAgentRows([elsewhere, here, work("r:4", "nina", { channelId: "d2" })], []);
+    const state = indexAgentRows(
+      [elsewhere, here, work("r:4", "nina", { channelId: "d2" }), work("r:5", "nina", { channelId: "c9" })],
+      [],
+    );
     expect(state("nina", "d2")).toEqual({ kind: "working", work: here });
     expect(state("nina", "d7")).toEqual({ kind: "working", work: elsewhere });
+    expect(state("nina", "c9")).toBe(state("nina", "d7"));
     expect(state("nina", "d2")).toBe(state("nina", "d2"));
   });
 

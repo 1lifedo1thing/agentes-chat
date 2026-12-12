@@ -45,15 +45,19 @@ export function indexAgentRows(
   for (const item of work) {
     const { agentId, channelId } = item;
     const fallback = first.get(agentId);
-    if (fallback && fallback.kind !== "working") continue;
-    const state = { kind: "working", work: item } as const;
-    if (!fallback) first.set(agentId, state);
+    // The first item already answers for its own channel and every channel without work.
+    // Only agents active in several conversations need a second index.
+    if (!fallback) {
+      first.set(agentId, { kind: "working", work: item });
+      continue;
+    }
+    if (fallback.kind !== "working" || fallback.work.channelId === channelId) continue;
     let here = channels.get(agentId);
     if (!here) {
       here = new Map();
       channels.set(agentId, here);
     }
-    if (!here.has(channelId)) here.set(channelId, state);
+    if (!here.has(channelId)) here.set(channelId, { kind: "working", work: item });
   }
   return (agentId: string, channelId: string): AgentRowState =>
     channels.get(agentId)?.get(channelId) ?? first.get(agentId) ?? null;
