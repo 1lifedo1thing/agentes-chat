@@ -689,6 +689,11 @@ function Chat({
   const showList = !loading && !(rows.length === 0 && runs.length === 0);
   // The list is mounted and has rows: what places it and listens to it starts with it (`listUp`).
   const listShows = showList && listUp;
+  // A cached page already has real rows to place. During the native push keep their edge mounted
+  // and let the list reveal itself on the UI thread. If it still isn't ready at rest, show the
+  // usual progress indicator. A fetch, an explicit destination and a preview keep that path from the start.
+  const [startsReady] = useState(() => sliding && fullPageReady && listShows && rowData.rowsComplete);
+  const cachedSlide = startsReady && !settled;
   // Who works here, and at rest who comes back when: the conversation's last line, under its last message and
   // scrolling with it (the list's footer, `WORK_FOOTER`), as a reply on its way. Pinned above the composer, it stayed
   // over the words being read and moved the conversation's end each time an agent started or finished. Above the
@@ -758,6 +763,7 @@ function Chat({
     asks,
     keyboardAt,
     settled,
+    cachedSlide,
     hasPin,
     headerHeight,
     lift,
@@ -776,7 +782,7 @@ function Chat({
   // by a band of the page's color. Over a background it fades into the background itself, never into a band of the
   // page's color. Under the list's floating day, which stays sharp over it: drawn by the list while it shows, here
   // while the list is away or its shape stands in for it (the skeleton draws over the list).
-  const skeleton = loading || (showList && !placed);
+  const skeleton = loading || (showList && !placed && !cachedSlide);
   const edgeInList = !loading && listUp && !skeleton;
   // A typing update leaves the native blur and wallpaper alone.
   const topEdge = useMemo(
@@ -842,6 +848,7 @@ function Chat({
           ) : null}
           <ChatHeader
             channelId={channelId}
+            sliding={sliding && !settled}
             threadId={threadId}
             codeId={codeId}
             title={title}

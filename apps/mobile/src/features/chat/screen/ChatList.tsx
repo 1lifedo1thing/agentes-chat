@@ -96,6 +96,9 @@ const TIME_LINE_AIR = 6;
  * end; Android's list stops at it (its stretch is drawn, never in the offset).
  */
 const PEEK = Platform.OS === "ios";
+// No observer of a cached page needs its placement during a push. The list paints itself, and the
+// screen reads its real placement when it lands, together with everything else that waited for the slide.
+const WAITING_FOR_SLIDE = createValueStore(false);
 /** The list shows by itself after this even if it never said it was placed (ms). */
 const SHOW_LIST_MS = 700;
 /**
@@ -129,6 +132,7 @@ export function useListPlacement({
   asks,
   keyboardAt,
   settled,
+  cachedSlide,
   hasPin,
   headerHeight,
   lift,
@@ -145,6 +149,7 @@ export function useListPlacement({
   asks: AskStore;
   keyboardAt: ReturnType<typeof useReanimatedKeyboardAnimation>;
   settled: boolean;
+  cachedSlide: boolean;
   hasPin: boolean;
   headerHeight: number;
   lift: number;
@@ -215,12 +220,12 @@ export function useListPlacement({
   // card already holds that room) and above the composer, which rides the keyboard less `lift` (its dock's offset).
   // Nothing is out of view before the list is placed at the end, so the line above the composer never flashes.
   const listFrame = useRef<ComponentRef<typeof View>>(null);
-  const listPlaced = useRef(false);
+  const [listPlaced] = useState(() => createValueStore(false));
   const askInsets = useCallback(() => {
-    if (!listPlaced.current) return null;
+    if (!listPlaced.get()) return null;
     const keyboard = composerLift(keyboardAt.height.get(), keyboardAt.progress.get(), lift);
     return { top: hasPin ? 0 : headerHeight, bottom: dock.get() + keyboard };
-  }, [hasPin, headerHeight, lift, dock, keyboardAt]);
+  }, [hasPin, headerHeight, lift, dock, keyboardAt, listPlaced]);
   // A row with no card yet is out of view unless it is on the screen (its card comes in a moment). The rows the list
   // reaches far past the screen mount a few per frame (`patches/@legendapp%2Flist@3.9.2.patch`): one of them still
   // waiting to mount is out of view, never taken for one about to show its card.
@@ -275,7 +280,7 @@ export function useListPlacement({
   // this content. Stacking a second fade on it made a ready conversation look empty halfway through the push.
   const revealDuration = useLatest(() => listRevealMs(movement, Platform.OS === "ios" && !settled));
   // Until then the conversation's skeleton stands where the messages will (`ChatSkeleton`), and leaves as they fade in.
-  const [placed, setPlaced] = useState(false);
+  const placed = useValueOf(cachedSlide ? WAITING_FOR_SLIDE : listPlaced);
   // Opening at the latest message (no "Novas" line to open at, no message asked for): set once the lists say so.
   const opensAtEnd = useRef(false);
   const revealing = useRef(false);
@@ -286,8 +291,7 @@ export function useListPlacement({
     const show = () => {
       const duration = revealDuration();
       listShown.value = duration ? withTiming(1, { duration }) : 1;
-      listPlaced.current = true;
-      setPlaced(true);
+      listPlaced.set(true);
       watchList();
       // Measuring builds only: how long it took to show, and a scripted scroll when a bench link asked (`perf-bench`).
       if (PERF_BENCH) chatShown(listRef.current);
@@ -318,7 +322,7 @@ export function useListPlacement({
         show();
       });
     });
-  }, [listShown, watchList, listRef, revealDuration]);
+  }, [listShown, listPlaced, watchList, listRef, revealDuration]);
   // Shown by `SHOW_LIST_MS` whatever happened (measuring builds say so: `perf-bench`).
   const revealLate = useCallback(() => {
     if (PERF_BENCH && !revealing.current) markChatOpening("revealLate");

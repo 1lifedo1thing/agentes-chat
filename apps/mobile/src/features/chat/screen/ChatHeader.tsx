@@ -199,6 +199,7 @@ export function useChatTitle({
  */
 export function ChatHeader({
   channelId,
+  sliding,
   threadId,
   title,
   subtitle,
@@ -228,6 +229,7 @@ export function ChatHeader({
   Pick<ChatRows, "lineBase" | "consultData"> &
   Pick<FollowEnd, "far" | "unseen"> & {
     channelId: string;
+    sliding: boolean;
     threadId: string | null;
     title: string;
     subtitle: string | undefined;
@@ -669,7 +671,9 @@ export function ChatHeader({
         />
       )}
       {namePill}
-      {dmComputer ? (
+      {/* Reading the computer adds another item to the native menu and rebuilds the bar.
+          A plain iPhone push can wait until the menu is interactive. */}
+      {dmComputer && !sliding ? (
         <DmComputerWords
           agentId={dmComputer.agentId}
           onWords={setComputerWords}
