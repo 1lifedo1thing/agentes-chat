@@ -778,7 +778,7 @@ export const ptBR = {
     },
     desktopOwner: {
       continue: "Continuar neste {{device}}",
-      text: "Você instalou o agentes.chat neste {{device}}: não precisa de senha.",
+      text: "Você instalou o agentes.chat neste {{device}}, então não precisa de senha.",
       gone: "O dono deste servidor apagou a conta, então Continuar neste {{device}} não consegue entrar com ninguém. Entre com o seu próprio e-mail.",
       none: "Não sobrou nenhuma conta no agentes.chat deste {{device}}. Crie o novo dono na janela que abriu.",
     },
@@ -3235,7 +3235,6 @@ export const ptBR = {
     working_other: "{{count}} agentes trabalhando",
   },
   channel: {
-    teamStalled: "Time parado",
     /** The channel settings' pages a row opens, for who manages it (ADR 0134): their titles and the rows' names. */
     settingsNav: {
       permissions: "Permissões",
@@ -11792,7 +11791,6 @@ export const ptBR = {
     },
     actions: {
       close: "Fechar",
-      closeHint: "resolvida",
       reopen: "Reabrir",
       archive: "Arquivar",
       unarchive: "Desarquivar",
@@ -19056,8 +19054,7 @@ export const ptBR = {
       seeRequest: "Ver no app",
       offline: "Este {{device}} está sem conexão agora.",
       outageTitle: "Este {{device}} perdeu a conexão {{ago}}",
-      toolsOff:
-        "Desligado neste {{device}}. Ligue em Configurações\u00a0›\u00a0Este {{device}}, em Pastas e ferramentas.",
+      toolsOff: "Desligado neste {{device}}.",
       noReport: "Este {{device}} ainda não informou o que libera. Atualize o app.",
       update: "Atualizar o app",
     },
@@ -21739,7 +21736,6 @@ export const ptBR = {
     },
     /** The words of each question an agent asked other agents (or work it handed them), by where it is. */
     consultGroup: {
-      progress: "{{done}} de {{total}}",
       working: "{{name}} está trabalhando",
       waitingApproval: "O {{name}} espera uma aprovação",
       waitingApproval_female: "A {{name}} espera uma aprovação",

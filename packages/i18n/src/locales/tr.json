@@ -738,7 +738,7 @@
     },
     "desktopOwner": {
       "continue": "Bu {{device}} üzerinde devam et",
-      "text": "agentes.chat'i bu {{device}} üzerinde kurdunuz: şifre gerekmez.",
+      "text": "agentes.chat'i bu {{device}} üzerinde kurdunuz, bu yüzden şifre gerekmez.",
       "gone": "Bu sunucunun sahibi hesabını sildi, bu yüzden Bu {{device}} üzerinde devam et kimsenin girişini yapamaz. Bunun yerine kendi e-postanızla giriş yapın.",
       "none": "Bu {{device}} üzerindeki agentes.chat'te hiç hesap kalmadı. Yeni sahibini açılan pencerede oluşturun."
     },
@@ -3073,7 +3073,6 @@
     "working_other": "{{count}} ajan çalışıyor"
   },
   "channel": {
-    "teamStalled": "Ekip durdu",
     "settingsNav": {
       "permissions": "İzinler",
       "members": "Üyeler"
@@ -11012,7 +11011,6 @@
     },
     "actions": {
       "close": "Kapat",
-      "closeHint": "çözüldü",
       "reopen": "Yeniden aç",
       "archive": "Arşivle",
       "unarchive": "Arşivden çıkar",
@@ -18154,7 +18152,7 @@
       "seeRequest": "Uygulamada gör",
       "offline": "Bu {{device}} şu an çevrimdışı.",
       "outageTitle": "Bu {{device}} bağlantısını kaybetti ({{ago}})",
-      "toolsOff": "Bu {{device}} üzerinde kapalı. Bu {{device}} ayarlarında, Klasörler ve araçlar altında açın.",
+      "toolsOff": "Bu {{device}} üzerinde kapatıldı.",
       "noReport": "Bu {{device}} neye izin verdiğini henüz bildirmedi. Uygulamayı güncelleyin.",
       "update": "Uygulamayı güncelle"
     },
@@ -20699,7 +20697,6 @@
       "again": "{{why}} Yeniden denemek için {{name}} ile konuş."
     },
     "consultGroup": {
-      "progress": "{{total}} içinden {{done}}",
       "working": "{{name}} çalışıyor",
       "waitingApproval": "{{name}} bir onay bekliyor",
       "waitingInput": "{{name}} bir yanıt bekliyor",

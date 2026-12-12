@@ -772,7 +772,7 @@
     },
     "desktopOwner": {
       "continue": "Kontynuuj tutaj ({{device}})",
-      "text": "agentes.chat zostało skonfigurowane na tym urządzeniu ({{device}}): hasło nie jest potrzebne.",
+      "text": "agentes.chat zostało skonfigurowane na tym urządzeniu ({{device}}), więc hasło nie jest potrzebne.",
       "gone": "Właściciel tego serwera usunął swoje konto, więc „Kontynuuj tutaj ({{device}})” nie może nikogo zalogować. Zaloguj się zamiast tego własnym e-mailem.",
       "none": "W agentes.chat na tym urządzeniu ({{device}}) nie zostało żadne konto. Utwórz nowego właściciela w oknie, które się otworzyło."
     },
@@ -3313,7 +3313,6 @@
     "working_other": "{{count}} agentów pracuje"
   },
   "channel": {
-    "teamStalled": "Zespół stoi",
     "settingsNav": {
       "permissions": "Uprawnienia",
       "members": "Członkowie"
@@ -11858,7 +11857,6 @@
     },
     "actions": {
       "close": "Zamknij",
-      "closeHint": "rozwiązany",
       "reopen": "Otwórz ponownie",
       "archive": "Archiwizuj",
       "unarchive": "Przywróć z archiwum",
@@ -19449,7 +19447,7 @@
       "seeRequest": "Zobacz w aplikacji",
       "offline": "Ten {{device}} jest teraz offline.",
       "outageTitle": "Ten {{device}} stracił połączenie {{ago}}",
-      "toolsOff": "Ten {{device}} ma to wyłączone. Włącz w ustawieniach tego urządzenia, w sekcji Foldery i narzędzia.",
+      "toolsOff": "Wyłączone na tym urządzeniu ({{device}}).",
       "noReport": "Ten {{device}} jeszcze nie zgłosił, na co pozwala. Zaktualizuj aplikację.",
       "update": "Zaktualizuj aplikację"
     },
@@ -22101,7 +22099,6 @@
       "again": "{{why}} Aby spróbować ponownie, porozmawiaj z {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} z {{total}}",
       "working": "{{name}} pracuje",
       "waitingApproval": "{{name}} czeka na zatwierdzenie",
       "waitingApproval_female": "{{name}} czeka na zatwierdzenie",

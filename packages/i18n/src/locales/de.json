@@ -738,9 +738,9 @@
     },
     "desktopOwner": {
       "continue": "Auf diesem {{device}} weitermachen",
-      "text": "Du hast agentes.chat auf diesem {{device}} eingerichtet: Kein Passwort nötig.",
+      "text": "Du hast agentes.chat auf diesem {{device}} eingerichtet, daher ist kein Passwort nötig.",
       "gone": "Der Inhaber dieses Servers hat sein Konto gelöscht, daher kann „Auf diesem {{device}} weitermachen“ niemanden anmelden. Melde dich stattdessen mit deiner eigenen E-Mail an.",
-      "none": "Im agentes.chat auf diesem {{device}} ist kein Konto mehr übrig. Lege seinen neuen Inhaber im Fenster an, das sich geöffnet hat."
+      "none": "In agentes.chat auf diesem {{device}} ist kein Konto mehr übrig. Lege seinen neuen Inhaber im Fenster an, das sich geöffnet hat."
     },
     "server": {
       "into": "Anmeldung bei <b>{{server}}</b>",
@@ -3079,7 +3079,6 @@
     "working_other": "{{count}} Agenten arbeiten"
   },
   "channel": {
-    "teamStalled": "Team steht still",
     "settingsNav": {
       "permissions": "Berechtigungen",
       "members": "Mitglieder"
@@ -11081,7 +11080,6 @@
     },
     "actions": {
       "close": "Schließen",
-      "closeHint": "erledigt",
       "reopen": "Wieder öffnen",
       "archive": "Archivieren",
       "unarchive": "Aus dem Archiv holen",
@@ -18232,7 +18230,7 @@
       "seeRequest": "In der App ansehen",
       "offline": "Dieser {{device}} ist gerade offline.",
       "outageTitle": "Dieser {{device}} hat {{ago}} die Verbindung verloren",
-      "toolsOff": "Auf diesem {{device}} aus. Schalte es in den Einstellungen für diesen {{device}} unter Ordner und Werkzeuge ein.",
+      "toolsOff": "Auf diesem {{device}} ausgeschaltet.",
       "noReport": "Dieser {{device}} hat noch nicht gemeldet, was er erlaubt. Aktualisiere die App.",
       "update": "App aktualisieren"
     },
@@ -20783,7 +20781,6 @@
       "again": "{{why}} Um es noch einmal zu versuchen, sprich mit {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} von {{total}}",
       "working": "{{name}} arbeitet",
       "waitingApproval": "{{name}} wartet auf eine Freigabe",
       "waitingInput": "{{name}} wartet auf eine Antwort",

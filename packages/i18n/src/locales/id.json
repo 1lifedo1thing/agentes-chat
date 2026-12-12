@@ -721,7 +721,7 @@
     },
     "desktopOwner": {
       "continue": "Lanjutkan di {{device}} ini",
-      "text": "Kamu memasang agentes.chat di {{device}} ini: tidak perlu kata sandi.",
+      "text": "Kamu memasang agentes.chat di {{device}} ini, jadi tidak perlu kata sandi.",
       "gone": "Pemilik server ini menghapus akunnya, jadi Lanjutkan di {{device}} ini tidak bisa memasukkan siapa pun. Masuk dengan emailmu sendiri.",
       "none": "Tidak ada akun yang tersisa di agentes.chat pada {{device}} ini. Buat pemilik barunya di jendela yang terbuka."
     },
@@ -2956,7 +2956,6 @@
     "working_other": "{{count}} agen bekerja"
   },
   "channel": {
-    "teamStalled": "Tim terhenti",
     "settingsNav": {
       "permissions": "Izin",
       "members": "Anggota"
@@ -10693,7 +10692,6 @@
     },
     "actions": {
       "close": "Tutup",
-      "closeHint": "beres",
       "reopen": "Buka lagi",
       "archive": "Arsipkan",
       "unarchive": "Batalkan arsip",
@@ -17635,7 +17633,7 @@
       "seeRequest": "Lihat di aplikasi",
       "offline": "{{device}} ini sedang offline.",
       "outageTitle": "{{device}} ini kehilangan koneksi {{ago}}",
-      "toolsOff": "Mati di {{device}} ini. Nyalakan di Pengaturan {{device}} ini, di bagian Folder dan alat.",
+      "toolsOff": "Dimatikan di {{device}} ini.",
       "noReport": "{{device}} ini belum melaporkan apa yang diizinkannya. Perbarui aplikasinya.",
       "update": "Perbarui aplikasi"
     },
@@ -20136,7 +20134,6 @@
       "again": "{{why}} Untuk mencoba lagi, bicaralah dengan {{name}}."
     },
     "consultGroup": {
-      "progress": "{{done}} dari {{total}}",
       "working": "{{name}} sedang bekerja",
       "waitingApproval": "{{name}} sedang menunggu persetujuan",
       "waitingInput": "{{name}} sedang menunggu jawaban",
