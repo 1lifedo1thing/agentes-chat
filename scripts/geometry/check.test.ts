@@ -164,8 +164,8 @@ describe("geometry check", () => {
     expect(fixture).toContain("good-menuitem--glyph");
     // A select's option with no description, among ones with it, takes their height.
     for (const twin of ["bad-menuitem--even", "good-menuitem--even"]) expect(fixture).toContain(twin);
-    // So does a search select's option, in its `.ac-tz__list`.
-    expect(fixture).toContain("good-menuitem--search");
+    // So does a search select's option, in its `.ac-tz__list`, with the select's search field over it or without.
+    for (const twin of ["good-menuitem--search", "good-menuitem--searchfield"]) expect(fixture).toContain(twin);
     // A chip field grown to a second line of tokens is still the stack's height on its first.
     expect(fixture).toContain("good-fieldwidth--grown");
     for (const rule of SELF_TESTED) {

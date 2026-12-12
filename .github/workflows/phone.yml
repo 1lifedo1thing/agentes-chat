@@ -1,4 +1,4 @@
-name: Phone pictures
+name: Phone screenshots
 
 # Pictures of the phone app's screens on Android emulators, in parts side by side, on a made-up workspace and no server
 # (apps/mobile/pictures, switched in by EXPO_PUBLIC_PICTURES when the JavaScript is bundled), compared with main's by
@@ -63,7 +63,7 @@ jobs:
   # The app the parts picture, made once: this commit's JavaScript on the made-up workspace in the native app, which is
   # built only when its fingerprint or its images change (about 25 minutes) and otherwise taken from the cache.
   app:
-    name: Phone app for the pictures
+    name: Phone app for the screenshots
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -191,7 +191,7 @@ jobs:
   # The shots in parts, each on an emulator of its own (scripts/catalog/phone.ts --shard): one device pictures about
   # 15 shots a minute in both looks, and every screen of the app is pictured. A part never fails for a broken shot.
   pictures:
-    name: Phone pictures (Android, part ${{ matrix.part }})
+    name: Phone screenshots (Android, part ${{ matrix.part }})
     needs: app
     if: ${{ !cancelled() && needs.app.result == 'success' }}
     runs-on: ubuntu-latest
@@ -342,7 +342,7 @@ jobs:
 
   # The parts as one run: compared with main, the manifest for the picture site, and the verdict.
   join:
-    name: Phone pictures (Android)
+    name: Phone screenshots (Android)
     needs: pictures
     if: ${{ !cancelled() && needs.pictures.result == 'success' }}
     runs-on: ubuntu-latest
