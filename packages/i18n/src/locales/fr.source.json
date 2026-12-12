@@ -1869,7 +1869,7 @@
     "value": "Open this server's owner link"
   },
   "auth.owner.noLinkLead": {
-    "value": "This page needs this server's owner link (it ends in #claim=…)."
+    "value": "It was shown when this server was set up."
   },
   "auth.owner.wrongLink": {
     "value": "This link isn't this server's."
@@ -4325,6 +4325,9 @@
   "onboarding.ask.prompt.json.cron": {
     "value": "Also give each routine's day and time as a 5-field cron, in my time zone."
   },
+  "onboarding.ask.prompt.json.limits": {
+    "value": "Keep it short: name up to {{name}} characters, role up to {{role}}, why up to {{why}}, up to {{tasks}} responsibilities of up to {{task}} characters each, and up to {{today}} first-day deliveries."
+  },
   "onboarding.ask.prompt.json.send": {
     "value": "4. Answer only with a JSON in this format, with no text before or after it:"
   },
@@ -5309,8 +5312,11 @@
   "install.page.whyTitle": {
     "value": "Why does my computer ask to confirm?"
   },
-  "install.page.whyText": {
-    "value": "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away."
+  "install.page.whyMac": {
+    "value": "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself."
+  },
+  "install.page.whyWindows": {
+    "value": "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself."
   },
   "install.page.openSource": {
     "value": "Open source"
@@ -5775,7 +5781,7 @@
     "value": "Routines and missions"
   },
   "noticePrefs.category.routines.help": {
-    "value": "When they stop, fail or wait for their computer"
+    "value": "When they stop, fail or wait for their computer, and widget alerts"
   },
   "noticePrefs.category.computers.title": {
     "value": "Computers"
@@ -6713,6 +6719,9 @@
   "surface.view.gone.title": {
     "value": "This link ran out"
   },
+  "surface.view.gone.lead": {
+    "value": "Ask for a new link in the chat."
+  },
   "surface.view.done.title": {
     "value": "This was already done here"
   },
@@ -6729,7 +6738,7 @@
     "value": "All tasks"
   },
   "surface.view.plan.lead": {
-    "value": "Choose a plan for {{org}}. You pay on our billing page and come back here."
+    "value": "You pay on our billing page, then come back here."
   },
   "surface.view.plan.choose": {
     "value": "Choose a plan"
@@ -6801,7 +6810,10 @@
     "value": "Sign in with your AI plan, or add an API key."
   },
   "surface.view.connectAi.forAgents": {
-    "value": "{{agents}} will think with it. Sign in with your AI plan, or add an API key."
+    "value": {
+      "one": "{{agents}} will think with it.",
+      "other": "{{agents}} will think with it."
+    }
   },
   "surface.view.connect.lead.personal": {
     "value": "Your own connection. Your agents use it when you ask them."
@@ -6877,6 +6889,9 @@
   },
   "surface.link.onlyIfAsked": {
     "value": "Link it only if this is you and you asked for it on {{surface}} just now."
+  },
+  "surface.link.askExpired": {
+    "value": "This request has expired (it lasts 10 minutes). Ask again on {{surface}}, or link here:"
   },
   "surface.link.shared": {
     "value": "This sender is already linked to another account. Both stay linked, and on {{surface}} you choose which one you talk to."
@@ -6990,7 +7005,7 @@
     "value": "Already unlinked"
   },
   "surface.undo.endedLead": {
-    "value": "{{display}} on {{surface}} was unlinked before. Nothing else to do."
+    "value": "{{display}} on {{surface}} can't reach your account."
   },
   "surface.undo.gone": {
     "value": "This undo link no longer works"
@@ -8290,6 +8305,9 @@
   },
   "receipts.why.account_missing": {
     "value": "the chosen account isn't on the computer anymore"
+  },
+  "receipts.why.plan_not_shared": {
+    "value": "its AI account doesn't answer the person who asked"
   },
   "receipts.why.provider_no_credit": {
     "value": "no credit left at {{provider}}"
@@ -11900,6 +11918,9 @@
   "agentActions.workspace.changed_drive_file_restore": {
     "value": "Restored the file <b>{{title}}</b>"
   },
+  "agentActions.workspace.changed_drive_file_share": {
+    "value": "Shared the file <b>{{title}}</b> here"
+  },
   "agentActions.workspace.changed_skill_admin_delete": {
     "value": "Deleted the skill <b>{{name}}</b>"
   },
@@ -12858,6 +12879,9 @@
   },
   "accountSwitch.signed_out": {
     "value": "Went on with the <to/> account because the <from/> account is signed out"
+  },
+  "accountSwitch.not_shared": {
+    "value": "Went on with the <to/> account because the <from/> account doesn't answer the person who asked"
   },
   "channelRefs.list": {
     "value": "Channels"
@@ -18239,6 +18263,9 @@
   "agentPage.activity.errors.account_missing": {
     "value": "The account chosen for this agent isn't on its computer anymore. Choose another one in the agent's settings, or add it again."
   },
+  "agentPage.activity.errors.plan_not_shared": {
+    "value": "The agent's AI account doesn't answer the person who asked. Choose another account in the agent's settings, or let this one answer them."
+  },
   "agentPage.activity.errors.windows_sandbox": {
     "value": "Codex couldn't start any isolation for its commands on this Windows computer. Choose Claude or an API key for this agent, or update the computer to Windows 11 24H2 or newer, with its latest updates."
   },
@@ -20056,6 +20083,9 @@
   },
   "newAgent.modelDesc.other": {
     "value": "US$ {{input}} / US$ {{output}} per million tokens"
+  },
+  "newAgent.modelDesc.estimated": {
+    "value": "Price estimated: up to US$ {{input}} / US$ {{output}} per million tokens"
   },
   "newAgent.modelDesc.free": {
     "value": "Free, with a daily limit"
@@ -30225,20 +30255,8 @@
   "composer.add.tipCommand": {
     "value": "command"
   },
-  "composer.add.attachText": {
-    "value": "From your computer, or drag it here"
-  },
-  "composer.add.emojiText": {
-    "value": "Or type : and the name"
-  },
   "composer.add.mention": {
     "value": "Call an agent"
-  },
-  "composer.add.mentionText": {
-    "value": "Or type @ and the name"
-  },
-  "composer.add.commandsText": {
-    "value": "Or type / at the start"
   },
   "composer.format.toolbar": {
     "value": "Formatting"
@@ -36357,7 +36375,7 @@
     "value": "Unlink the GitHub account?"
   },
   "githubApp.undo.lead": {
-    "value": "A GitHub account was just linked to your account. If that wasn't you, unlink it here. Every session of your account is signed out too."
+    "value": "A GitHub account was just linked to yours. If that wasn't you, unlink it. Every session is signed out too."
   },
   "githubApp.undo.button": {
     "value": "Unlink it"
@@ -36366,13 +36384,13 @@
     "value": "@{{login}} unlinked"
   },
   "githubApp.undo.doneLead": {
-    "value": "Its comments on GitHub no longer wake agents as you. Every session of your account was signed out, in case someone else had one. Sign in again."
+    "value": "It can no longer act as you on GitHub. Every session was signed out."
   },
   "githubApp.undo.ended": {
     "value": "Already unlinked"
   },
   "githubApp.undo.endedLead": {
-    "value": "@{{login}} was unlinked before. Every session of your account was signed out, in case someone else had one. Sign in again."
+    "value": "@{{login}} can't act as you on GitHub. Every session was signed out."
   },
   "githubApp.undo.gone": {
     "value": "This link no longer works"
@@ -43710,9 +43728,6 @@
   "errors.run.answerForbidden": {
     "value": "Only who asked, the agent's owner or an admin can do this."
   },
-  "errors.run.stopReasonForbidden": {
-    "value": "Only who stopped it can say why."
-  },
   "errors.artifact.fileTooLarge": {
     "value": "The file is over {{max}} MB, the limit per file."
   },
@@ -43844,6 +43859,15 @@
   },
   "errors.device.notHome": {
     "value": "Agents live on the workspace computer and use this one when they name it."
+  },
+  "errors.brain.invalidModel": {
+    "value": "This AI can't use that model. Choose another one from the list."
+  },
+  "errors.brain.invalidEffort": {
+    "value": "This model doesn't take that effort level. Choose another one."
+  },
+  "errors.brain.invalid": {
+    "value": "That AI choice isn't available. Choose again from the list."
   },
   "errors.machine.forbidden": {
     "value": "Only an admin, or whoever connected the computer, can do that."
@@ -47063,8 +47087,11 @@
   "connect.orgHelp": {
     "value": "Its agents will be able to use this computer, once someone picks it."
   },
-  "connect.noOrgs": {
-    "value": "You can't connect computers in any workspace. Ask an admin."
+  "connect.noOrgsTitle": {
+    "value": "You can't connect computers"
+  },
+  "connect.noOrgsAsk": {
+    "value": "Ask a workspace admin to connect it, or to let you."
   },
   "connect.confirm": {
     "value": "Connect"
@@ -47081,17 +47108,17 @@
   "connect.expired": {
     "value": "This code expired. Start again on the computer."
   },
-  "connect.missing": {
-    "value": "The code is missing. Open the link shown on the computer."
+  "connect.missingTitle": {
+    "value": "The code is missing"
+  },
+  "connect.missingText": {
+    "value": "Open the link shown on the computer."
   },
   "connect.doneTitle": {
     "value": "Computer connected"
   },
-  "connect.done": {
-    "value": "Done. You can go back to the computer."
-  },
-  "connect.doneText": {
-    "value": "{{name}} joined {{org}}. No agent uses it yet: pick it on an agent's page."
+  "connect.doneLine": {
+    "value": "{{name}} joined {{org}}. To use it, pick it on an agent's page."
   },
   "connect.openComputer": {
     "value": "See the computer"
@@ -47100,10 +47127,7 @@
     "value": "Reconnect {{name}}?"
   },
   "connect.reconnectLead": {
-    "value": "The agents that used this computer will use it again."
-  },
-  "connect.reconnectIn": {
-    "value": "In {{org}}, with the same name and permissions."
+    "value": "It goes back to {{org}} with the same name and permissions, and its agents use it again."
   },
   "connect.reconnectConfirm": {
     "value": "Reconnect"
@@ -47118,7 +47142,7 @@
     "value": "Not connected"
   },
   "connect.denied": {
-    "value": "The computer wasn't connected. If it wasn't you who opened it, nobody got access."
+    "value": "If it wasn't you who opened it, nobody got access."
   },
   "connect.home": {
     "value": "Go to agentes"
@@ -50744,23 +50768,38 @@
   "chat.speedFallback.action": {
     "value": "Open agent"
   },
-  "chat.standIn.needsComputer": {
-    "value": "Answered with {{via}}: {{plan}} needs a computer."
+  "chat.standIn.key.needsComputer": {
+    "value": "The {{plan}} account needs a computer, so I answered with the workspace's API key (billed by use)."
   },
-  "chat.standIn.away": {
-    "value": "Answered with {{via}}: the computer {{plan}} is on is away."
+  "chat.standIn.key.away": {
+    "value": "The computer the {{plan}} account is on is away, so I answered with the workspace's API key (billed by use)."
   },
-  "chat.standIn.notShared": {
-    "value": "Answered with {{via}}: {{plan}} serves only its owner."
+  "chat.standIn.key.notShared": {
+    "value": "The {{plan}} account serves only whoever connected it, so I answered with the workspace's API key (billed by use)."
   },
-  "chat.standIn.limit": {
-    "value": "Answered with {{via}}: {{plan}} reached its limit."
+  "chat.standIn.key.limit": {
+    "value": "The {{plan}} account reached its limit, so I answered with the workspace's API key (billed by use)."
   },
-  "chat.standIn.cant": {
-    "value": "Answered with {{via}}: {{plan}} can't think right now."
+  "chat.standIn.key.cant": {
+    "value": "The {{plan}} account can't think right now, so I answered with the workspace's API key (billed by use)."
   },
-  "chat.standIn.change": {
-    "value": "Change"
+  "chat.standIn.plan.needsComputer": {
+    "value": "The {{plan}} account needs a computer, so I answered with the {{via}} account."
+  },
+  "chat.standIn.plan.away": {
+    "value": "The computer the {{plan}} account is on is away, so I answered with the {{via}} account."
+  },
+  "chat.standIn.plan.notShared": {
+    "value": "The {{plan}} account serves only whoever connected it, so I answered with the {{via}} account."
+  },
+  "chat.standIn.plan.limit": {
+    "value": "The {{plan}} account reached its limit, so I answered with the {{via}} account."
+  },
+  "chat.standIn.plan.cant": {
+    "value": "The {{plan}} account can't think right now, so I answered with the {{via}} account."
+  },
+  "chat.standIn.accounts": {
+    "value": "See accounts"
   },
   "chat.noInternet.back": {
     "value": "Back online · {{time}}"
@@ -50776,12 +50815,6 @@
   },
   "chat.noInternet.undo": {
     "value": "Undo"
-  },
-  "chat.automatic": {
-    "value": "Automatic"
-  },
-  "chat.automaticTip": {
-    "value": "Written by agentes.chat, not by the agent's AI"
   },
   "chat.spilled.full": {
     "value": "Thought on {{to}}: {{from}} was full."
@@ -51127,6 +51160,15 @@
   },
   "chat.consultPair.labelMany": {
     "value": "{{from}}'s talks with {{to}}"
+  },
+  "chat.consultPair.exchangeQuestion": {
+    "value": "Question {{time}}"
+  },
+  "chat.consultPair.exchangeNote": {
+    "value": "Task {{time}}"
+  },
+  "chat.consultPair.exchangeOf": {
+    "value": "{{name}} · {{exchange}}"
   },
   "chat.consultPair.askedHere": {
     "value": "asked"
@@ -52578,6 +52620,9 @@
   },
   "chat.body.usage_wait_archived": {
     "value": "It won't run: the agent was archived."
+  },
+  "chat.body.usage_wait_failed": {
+    "value": "It stopped on an error and won't run when the limit is back."
   },
   "chat.body.usage_wait_closed_solved": {
     "value": "I didn't answer: {{name}} already took care of it."
@@ -54729,13 +54774,19 @@
     "value": "Delete workspace"
   },
   "emailUndo.title": {
-    "value": "Bring your email back"
+    "value": "Bring your email back?"
   },
   "emailUndo.lead": {
-    "value": "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change."
+    "value": "Every session is signed out and the password is cleared."
+  },
+  "emailUndo.moreAbout": {
+    "value": "What else changes"
+  },
+  "emailUndo.more": {
+    "value": "The address this link went to becomes your account's email again. AI apps are disconnected, and ways to sign in added since the change stop working."
   },
   "emailUndo.button": {
-    "value": "This wasn't me"
+    "value": "Bring it back"
   },
   "emailUndo.done": {
     "value": "Your email is back"
@@ -55014,10 +55065,37 @@
     "value": "This workspace has {{members}} of {{limit}} people."
   },
   "limits.members.fullOne": {
-    "value": "This workspace's agentes.chat plan fits 1 person."
+    "value": "This workspace has room for 1 person."
   },
   "limits.members.fullAdmin": {
-    "value": "To bring more people in, see the agentes.chat plan's options."
+    "value": "Upgrade the plan to bring more people in."
+  },
+  "limits.members.fullTeam": {
+    "value": "This workspace's plan was set up by the agentes.chat team. To bring more people in, chat with us."
+  },
+  "limits.members.upgrade": {
+    "value": "Upgrade plan"
+  },
+  "limits.members.approveUpgrade": {
+    "value": "To approve, upgrade the plan."
+  },
+  "limits.members.approveTeam": {
+    "value": "To approve, ask us for more room."
+  },
+  "limits.members.approveAskPayer": {
+    "value": "To approve, ask {{payer}}, who pays for this workspace."
+  },
+  "limits.members.approveAsk": {
+    "value": "To approve, ask whoever pays for this workspace."
+  },
+  "limits.members.approveMember": {
+    "value": "To approve, ask whoever runs the workspace to make room."
+  },
+  "limits.members.approvePhone": {
+    "value": "There's no room left on the plan, so this request can't be approved yet."
+  },
+  "limits.members.approvePhoneTeam": {
+    "value": "To approve, ask the agentes.chat team for more room."
   },
   "limits.members.fullMember": {
     "value": "Ask whoever runs the workspace to make room."
@@ -55048,6 +55126,9 @@
   },
   "limits.members.fullPhonePayer": {
     "value": "Every paid seat is taken."
+  },
+  "limits.members.fullPhoneTeam": {
+    "value": "This workspace's plan was set up by the agentes.chat team. To bring more people in, ask the team."
   },
   "limits.storage.meter": {
     "value": "You've used {{used}} of {{limit}}."
@@ -56381,15 +56462,6 @@
   },
   "taskManager.stopped.reason": {
     "value": "Reason: “{{reason}}”"
-  },
-  "taskManager.stopped.sayWhy": {
-    "value": "Add a reason"
-  },
-  "taskManager.stopped.whyPlaceholder": {
-    "value": "Want to say why? (optional)"
-  },
-  "taskManager.stopped.send": {
-    "value": "Send"
   },
   "taskManager.activity": {
     "value": "Last 30 min"

@@ -10,7 +10,7 @@ import {
   widgetCloses,
   widgetToken,
 } from "@agenteschat/client/lib/support-chat";
-import { Button, CloseButton, EmptyState, Icon, PixelSpinner } from "@agenteschat/ui";
+import { Button, type ButtonProps, CloseButton, EmptyState, Icon, PixelSpinner } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -23,6 +23,7 @@ import { useTheme } from "@/lib/theme";
 import { useOrg } from "./org-context";
 import { RowLabel } from "./SidebarLines";
 import { SidePanel } from "./SidePanel";
+import { SupportLine } from "./Standing";
 
 /**
  * The support chat where this server has one (`AuthConfig.supportChat`), open while the address says `?support=chat`.
@@ -55,6 +56,30 @@ export function SupportChatRow() {
         <RowLabel>{t("supportChat.open")}</RowLabel>
       </Link>
     </div>
+  );
+}
+
+/**
+ * "Chat with us" as a button beside words that send the person to us, opening the chat; `onOpen` first (a dialog it
+ * sits in closes). Where there is no chat here, how else to reach us.
+ */
+export function SupportChatButton({
+  onOpen,
+  ...button
+}: { onOpen?: () => void } & Omit<ButtonProps, "onClick" | "children">) {
+  const { t } = useTranslation();
+  const { chat, show } = useSupportChat();
+  if (!chat) return <SupportLine />;
+  return (
+    <Button
+      {...button}
+      onClick={() => {
+        onOpen?.();
+        show(true);
+      }}
+    >
+      {t("supportChat.open")}
+    </Button>
   );
 }
 

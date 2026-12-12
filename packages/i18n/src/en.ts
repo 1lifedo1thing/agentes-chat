@@ -832,7 +832,7 @@ export const en = {
       lead: "Create its owner account. You'll invite your team after.",
       create: "Create the owner account",
       noLink: "Open this server's owner link",
-      noLinkLead: "This page needs this server's owner link (it ends in #claim=…).",
+      noLinkLead: "It was shown when this server was set up.",
       wrongLink: "This link isn't this server's.",
       wrongLinkLead: "Open the newest owner link made for this server.",
       taken: "This server already has its owner.",
@@ -1917,6 +1917,9 @@ export const en = {
           personal:
             "I want to start using agentes.chat with an AI agent that takes a repetitive piece of work off my day, at work or outside it.",
           cron: "Also give each routine's day and time as a 5-field cron, in my time zone.",
+          /** The limits the answer is kept within (longer text is cut): characters, and how many items a list keeps. */
+          limits:
+            "Keep it short: name up to {{name}} characters, role up to {{role}}, why up to {{why}}, up to {{tasks}} responsibilities of up to {{task}} characters each, and up to {{today}} first-day deliveries.",
           send: "4. Answer only with a JSON in this format, with no text before or after it:",
           example:
             '{"about":"…","options":[{"name":"…","role":"…","why":"…","tasks":["…","…","…"],"apps":["…"],"routine":{"title":"…","schedule":"every Monday at 8:00","cron":"0 8 * * 1","prompt":"…"},"today":["…","…"],"instructions":"…"}]}',
@@ -2377,8 +2380,11 @@ export const en = {
       installOn: "Install on {{system}}",
       system: "System",
       whyTitle: "Why does my computer ask to confirm?",
-      whyText:
-        "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away.",
+      /** Under the question, for the system picked (none for Linux, which asks nothing of the kind). */
+      whyMac:
+        "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself.",
+      whyWindows:
+        "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself.",
       openSource: "Open source",
       onlyHere: "Published only here and in the project's releases",
       signedUpdates: "Signed updates",
@@ -2568,7 +2574,10 @@ export const en = {
       mentions: { title: "Mentions and direct messages", help: "When someone calls you or sends you a message" },
       threads: { title: "Threads you follow", help: "Replies in threads you wrote in or follow" },
       tasks: { title: "Tasks", help: "Tasks for you, comments and when one changes stage" },
-      routines: { title: "Routines and missions", help: "When they stop, fail or wait for their computer" },
+      routines: {
+        title: "Routines and missions",
+        help: "When they stop, fail or wait for their computer, and widget alerts",
+      },
       computers: { title: "Computers", help: "A computer joined or is ready" },
       reactions: { title: "Reactions", help: "When someone reacts to a message of yours" },
     },
@@ -2999,6 +3008,8 @@ export const en = {
       /** The link is past its time, its person lost what it shows, or it never was one. */
       gone: {
         title: "This link ran out",
+        /** Under the title of an ended page (ran out, closed): where a new one comes from. */
+        lead: "Ask for a new link in the chat.",
       },
       /** A page of this link already did what it is for: a key saved, an account connected, a request decided. */
       done: {
@@ -3023,7 +3034,7 @@ export const en = {
        * billing service's page, which sends the person back here once they paid. {{org}} is the workspace's name.
        */
       plan: {
-        lead: "Choose a plan for {{org}}. You pay on our billing page and come back here.",
+        lead: "You pay on our billing page, then come back here.",
         /** The button. Short: it is also the chat's button label. */
         choose: "Choose a plan",
         paid: {
@@ -3077,8 +3088,9 @@ export const en = {
       /** The page to connect an AI, opened from the outside chat. */
       connectAi: {
         lead: "Sign in with your AI plan, or add an API key.",
-        /** {{agents}} names the agents that think with it. */
-        forAgents: "{{agents}} will think with it. Sign in with your AI plan, or add an API key.",
+        /** {{agents}} names the agents that think with it ("Ada and Atlas"). */
+        forAgents_one: "{{agents}} will think with it.",
+        forAgents_other: "{{agents}} will think with it.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
@@ -3131,6 +3143,8 @@ export const en = {
       askedBy: "This sender asked to link your account",
       /** Under that sender, in place of `onlyYou`. */
       onlyIfAsked: "Link it only if this is you and you asked for it on {{surface}} just now.",
+      /** Over the code, when that request's email opened the dialog after the request ran out (it lasts 10 minutes). */
+      askExpired: "This request has expired (it lasts 10 minutes). Ask again on {{surface}}, or link here:",
       /** On the confirm step when the sender is linked to another account too. It never says which account. */
       shared:
         "This sender is already linked to another account. Both stay linked, and on {{surface}} you choose which one you talk to.",
@@ -3196,7 +3210,7 @@ export const en = {
       done: "{{surface}} unlinked",
       doneLead: "{{display}} can't reach your account anymore.",
       ended: "Already unlinked",
-      endedLead: "{{display}} on {{surface}} was unlinked before. Nothing else to do.",
+      endedLead: "{{display}} on {{surface}} can't reach your account.",
       gone: "This undo link no longer works",
       /** In place of the sender's name when the server has none. */
       sender: "That sender",
@@ -3748,6 +3762,7 @@ export const en = {
       empty_reply: "the AI ended without writing a reply",
       empty_reply_limit: "the AI hit its output limit before replying",
       account_missing: "the chosen account isn't on the computer anymore",
+      plan_not_shared: "its AI account doesn't answer the person who asked",
       provider_no_credit: "no credit left at {{provider}}",
       provider_invalid_key: "key refused by {{provider}}",
       credential_unreadable: "the saved key can't be opened",
@@ -5491,6 +5506,7 @@ export const en = {
       changed_drive_file_rename: "Renamed the file <b>{{title}}</b>",
       changed_drive_file_delete: "Deleted the file <b>{{title}}</b>",
       changed_drive_file_restore: "Restored the file <b>{{title}}</b>",
+      changed_drive_file_share: "Shared the file <b>{{title}}</b> here",
       changed_skill_admin_delete: "Deleted the skill <b>{{name}}</b>",
       changed_skill_admin_restore: "Restored the skill <b>{{name}}</b>",
       changed_skill_admin_lock: "Locked the skill <b>{{name}}</b>",
@@ -5921,6 +5937,7 @@ export const en = {
     extra: "Went on with the <to/> account because the <from/> account would go into paid extra usage",
     busy: "Went on with the <to/> account because the <from/> account was already answering as many conversations as it can at once",
     signed_out: "Went on with the <to/> account because the <from/> account is signed out",
+    not_shared: "Went on with the <to/> account because the <from/> account doesn't answer the person who asked",
   },
   channelRefs: {
     list: "Channels",
@@ -8274,6 +8291,9 @@ export const en = {
           "The {{brain}} program doesn't run on this computer's system yet. Choose another AI in the agent's settings.",
         account_missing:
           "The account chosen for this agent isn't on its computer anymore. Choose another one in the agent's settings, or add it again.",
+        /** Its AI account's "Answer everyone" leaves out the person behind the run, and no other account of the order takes them. */
+        plan_not_shared:
+          "The agent's AI account doesn't answer the person who asked. Choose another account in the agent's settings, or let this one answer them.",
         /** A Codex turn on a Windows computer where no sandbox could hold its commands (runner `windows_sandbox`). */
         windows_sandbox:
           "Codex couldn't start any isolation for its commands on this Windows computer. Choose Claude or an API key for this agent, or update the computer to Windows\u00a011\u00a024H2 or newer, with its latest updates.",
@@ -9091,6 +9111,8 @@ export const en = {
       opus: "Long, hard tasks",
       haiku: "Fast and cheap",
       other: "US$ {{input}} / US$ {{output}} per million tokens",
+      /** A model the workspace's key lists with no price here yet: budgets count it at its family's dearest rates. */
+      estimated: "Price estimated: up to US$ {{input}} / US$ {{output}} per million tokens",
       free: "Free, with a daily limit",
     },
     price: "US$ {{input}} / {{output}} per million tokens",
@@ -13383,11 +13405,7 @@ export const en = {
       tipEmoji: "emoji",
       tipAgent: "agent",
       tipCommand: "command",
-      attachText: "From your computer, or drag it here",
-      emojiText: "Or type : and the name",
       mention: "Call an agent",
-      mentionText: "Or type @ and the name",
-      commandsText: "Or type / at the start",
     },
     format: {
       toolbar: "Formatting",
@@ -16035,14 +16053,12 @@ export const en = {
     /** The page the "linked" email's "This wasn't me" opens (`/email-undo?kind=github`). Signed out: the login comes with the answer. */
     undo: {
       title: "Unlink the GitHub account?",
-      lead: "A GitHub account was just linked to your account. If that wasn't you, unlink it here. Every session of your account is signed out too.",
+      lead: "A GitHub account was just linked to yours. If that wasn't you, unlink it. Every session is signed out too.",
       button: "Unlink it",
       done: "@{{login}} unlinked",
-      doneLead:
-        "Its comments on GitHub no longer wake agents as you. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      doneLead: "It can no longer act as you on GitHub. Every session was signed out.",
       ended: "Already unlinked",
-      endedLead:
-        "@{{login}} was unlinked before. Every session of your account was signed out, in case someone else had one. Sign in again.",
+      endedLead: "@{{login}} can't act as you on GitHub. Every session was signed out.",
       gone: "This link no longer works",
       goneLead: "It was already used or ran out. Unlink GitHub from your account's sign-in methods instead.",
     },
@@ -18885,7 +18901,6 @@ export const en = {
       notRestartableVoice: "This answer had already started, so it can't start over. Record your message again.",
       cancelForbidden: "Only who asked, the agent's owner or an admin can stop it.",
       answerForbidden: "Only who asked, the agent's owner or an admin can do this.",
-      stopReasonForbidden: "Only who stopped it can say why.",
     },
     artifact: {
       fileTooLarge: "The file is over {{max}} MB, the limit per file.",
@@ -18948,6 +18963,12 @@ export const en = {
       tasksOwnerOnly: "Only the person who connected this computer can change how many tasks it runs at once.",
       tasksCloud: "The Cloud sizes this computer's room for tasks itself.",
       notHome: "Agents live on the workspace computer and use this one when they name it.",
+    },
+    /** An agent's AI choice the server refused: the model, the effort or the AI itself. */
+    brain: {
+      invalidModel: "This AI can't use that model. Choose another one from the list.",
+      invalidEffort: "This model doesn't take that effort level. Choose another one.",
+      invalid: "That AI choice isn't available. Choose again from the list.",
     },
     machine: {
       forbidden: "Only an admin, or whoever connected the computer, can do that.",
@@ -20411,25 +20432,26 @@ export const en = {
     near: "Near {{place}}",
     org: "Workspace",
     orgHelp: "Its agents will be able to use this computer, once someone picks it.",
-    noOrgs: "You can't connect computers in any workspace. Ask an admin.",
+    /** No workspace where this person may connect computers: the page says so in place of the form. */
+    noOrgsTitle: "You can't connect computers",
+    noOrgsAsk: "Ask a workspace admin to connect it, or to let you.",
     confirm: "Connect",
     deny: "It wasn't me",
     loading: "Looking up the computer…",
     expiredTitle: "Code expired",
     expired: "This code expired. Start again on the computer.",
-    missing: "The code is missing. Open the link shown on the computer.",
+    missingTitle: "The code is missing",
+    missingText: "Open the link shown on the computer.",
     doneTitle: "Computer connected",
-    done: "Done. You can go back to the computer.",
-    doneText: "{{name}} joined {{org}}. No agent uses it yet: pick it on an agent's page.",
+    doneLine: "{{name}} joined {{org}}. To use it, pick it on an agent's page.",
     openComputer: "See the computer",
     reconnectTitle: "Reconnect {{name}}?",
-    reconnectLead: "The agents that used this computer will use it again.",
-    reconnectIn: "In {{org}}, with the same name and permissions.",
+    reconnectLead: "It goes back to {{org}} with the same name and permissions, and its agents use it again.",
     reconnectConfirm: "Reconnect",
     reconnectDoneTitle: "Computer reconnected",
     reconnectDoneText: "{{name}} is back in {{org}}.",
     deniedTitle: "Not connected",
-    denied: "The computer wasn't connected. If it wasn't you who opened it, nobody got access.",
+    denied: "If it wasn't you who opened it, nobody got access.",
     home: "Go to agentes",
   },
   /** Integration apps (ADR 0251): programs an admin connects that post in channels as themselves, never as a person. */
@@ -21998,16 +22020,29 @@ export const en = {
       action: "Open agent",
     },
     /**
-     * Under the right hand's reply when another AI answered for its plan (`meta.noAi.standIn`): `via` is what answered
-     * (a key's or a plan's name, "Acme OpenAI"), `plan` the plan that couldn't ("Claude Max"). "Change" opens its page.
+     * Under the right hand's reply when its own plan couldn't answer and something that costs differently did
+     * (`meta.noAi.standIn`): `plan` is the account that couldn't ("Claude Max"). `key`: the workspace's API key
+     * answered, billed by use. `plan` group: another maker's plan answered, `via` its name ("ChatGPT Plus"). Another
+     * plan of the same maker answering says nothing. "See accounts" opens the workspace's AI accounts.
      */
     standIn: {
-      needsComputer: "Answered with {{via}}: {{plan}} needs a computer.",
-      away: "Answered with {{via}}: the computer {{plan}} is on is away.",
-      notShared: "Answered with {{via}}: {{plan}} serves only its owner.",
-      limit: "Answered with {{via}}: {{plan}} reached its limit.",
-      cant: "Answered with {{via}}: {{plan}} can't think right now.",
-      change: "Change",
+      key: {
+        needsComputer:
+          "The {{plan}} account needs a computer, so I answered with the workspace's API key (billed by use).",
+        away: "The computer the {{plan}} account is on is away, so I answered with the workspace's API key (billed by use).",
+        notShared:
+          "The {{plan}} account serves only whoever connected it, so I answered with the workspace's API key (billed by use).",
+        limit: "The {{plan}} account reached its limit, so I answered with the workspace's API key (billed by use).",
+        cant: "The {{plan}} account can't think right now, so I answered with the workspace's API key (billed by use).",
+      },
+      plan: {
+        needsComputer: "The {{plan}} account needs a computer, so I answered with the {{via}} account.",
+        away: "The computer the {{plan}} account is on is away, so I answered with the {{via}} account.",
+        notShared: "The {{plan}} account serves only whoever connected it, so I answered with the {{via}} account.",
+        limit: "The {{plan}} account reached its limit, so I answered with the {{via}} account.",
+        cant: "The {{plan}} account can't think right now, so I answered with the {{via}} account.",
+      },
+      accounts: "See accounts",
     },
     /** An agent's no-internet line (`bodyCode` `no_internet`) and its way out. */
     noInternet: {
@@ -22021,8 +22056,6 @@ export const en = {
       undo: "Undo",
     },
     /** Beside the time of a line the server wrote for an agent (`bodyCode`), not its AI, and its tip. */
-    automatic: "Automatic",
-    automaticTip: "Written by agentes.chat, not by the agent's AI",
     /**
      * Under a reply that thought on another computer because the agent's own was full or away (`meta.spilled`, ADR
      * 0233): `to` and `from` are computers' names, `itsComputer` stands in for an unknown `from`.
@@ -22218,6 +22251,12 @@ export const en = {
       someAnswered: "{{done}} of {{total}} answered",
       /** Its tip when several were asked: "Theo's talks with Atlas, Rio and Iris". */
       labelMany: "{{from}}'s talks with {{to}}",
+      /** A choice in the dialog of several exchanges between the same two agents, by when each began. */
+      exchangeQuestion: "Question {{time}}",
+      /** The same, for work handed off (`tell_agent`). */
+      exchangeNote: "Task {{time}}",
+      /** A choice of that dialog when it mixes agents: "Theo · Question 17:17". */
+      exchangeOf: "{{name}} · {{exchange}}",
       /** Between the two names on another agent's request in this agent's DM: "Atlas asked Ada · subject". */
       askedHere: "asked",
       /** After the second name on that row: the person it was for ("Atlas asked Ada for you"). */
@@ -22847,6 +22886,7 @@ export const en = {
       usage_credits_ended: "The {{plan}} credits ran out too.",
       usage_wait_canceled: "Canceled. It won't run when the limit is back.",
       usage_wait_archived: "It won't run: the agent was archived.",
+      usage_wait_failed: "It stopped on an error and won't run when the limit is back.",
       usage_wait_closed_solved: "I didn't answer: {{name}} already took care of it.",
       usage_wait_closed_withdrawn: "I didn't answer: {{name}} said it's no longer needed.",
       usage_wait_closed_task_canceled: "I didn't answer: {{name}} canceled the task.",
@@ -23973,9 +24013,12 @@ export const en = {
   },
   /** “This wasn't me”: the page the notice to an account's old address links to (`/email-undo?token=`). */
   emailUndo: {
-    title: "Bring your email back",
-    lead: "The address this link went to becomes your account's email again. This signs out every session, disconnects AI apps, and removes the password and any way to sign in added since the change.",
-    button: "This wasn't me",
+    title: "Bring your email back?",
+    /** Then an ⓘ named `moreAbout` that holds `more`: the rest of what the undo does. */
+    lead: "Every session is signed out and the password is cleared.",
+    moreAbout: "What else changes",
+    more: "The address this link went to becomes your account's email again. AI apps are disconnected, and ways to sign in added since the change stop working.",
+    button: "Bring it back",
     done: "Your email is back",
     /** `{{email}}`: the address the account has again. Then: Sign in. */
     doneLead: "{{email}} is your account's email again. To sign in, set a new password with “Forgot my password”.",
@@ -24131,8 +24174,32 @@ export const en = {
   limits: {
     members: {
       full: "This workspace has {{members}} of {{limit}} people.",
-      fullOne: "This workspace's agentes.chat plan fits 1 person.",
-      fullAdmin: "To bring more people in, see the agentes.chat plan's options.",
+      fullOne: "This workspace has room for 1 person.",
+      fullAdmin: "Upgrade the plan to bring more people in.",
+      /**
+       * To whoever manages billing when no one pays: a plan the agentes.chat team set up, which only the team changes.
+       * Followed by the "Chat with us" button that opens the support chat.
+       */
+      fullTeam: "This workspace's plan was set up by the agentes.chat team. To bring more people in, chat with us.",
+      /** The billing button beside a full workspace, to whoever pays for its plan. */
+      upgrade: "Upgrade plan",
+      /** On a request to join that can't be approved in a full workspace, to whoever manages billing and pays. */
+      approveUpgrade: "To approve, upgrade the plan.",
+      /** The same when no one pays (a plan the agentes.chat team set up). Followed by "Chat with us". */
+      approveTeam: "To approve, ask us for more room.",
+      /** The same when someone else pays: only the payer changes the plan. */
+      approveAskPayer: "To approve, ask {{payer}}, who pays for this workspace.",
+      /** The same when the payer's name can't be shown. */
+      approveAsk: "To approve, ask whoever pays for this workspace.",
+      /** The same, to anyone else. */
+      approveMember: "To approve, ask whoever runs the workspace to make room.",
+      /** The same on the phone, to whoever manages billing: no purchase and no way to one (App Store 3.1.1). */
+      approvePhone: "There's no room left on the plan, so this request can't be approved yet.",
+      /**
+       * The same on the phone when no one pays (a plan the agentes.chat team set up), and on the web where no support
+       * chat opens. No link.
+       */
+      approvePhoneTeam: "To approve, ask the agentes.chat team for more room.",
       fullMember: "Ask whoever runs the workspace to make room.",
       /** To whoever manages billing, below the plan's top. "Plan and billing" is the section in Settings. */
       fullAddSeat: "Every paid seat is taken. Add a seat in Plan and billing.",
@@ -24150,6 +24217,12 @@ export const en = {
       fullPhone: "Every paid seat is taken. Talk to whoever pays for this workspace.",
       /** On the phone, to the payer. */
       fullPhonePayer: "Every paid seat is taken.",
+      /**
+       * On the phone, when no one pays (a plan the agentes.chat team set up), and on the web where no support chat
+       * opens. No link.
+       */
+      fullPhoneTeam:
+        "This workspace's plan was set up by the agentes.chat team. To bring more people in, ask the team.",
     },
     storage: {
       meter: "You've used {{used}} of {{limit}}.",
@@ -24800,9 +24873,6 @@ export const en = {
       line: "You stopped {{agent}}",
       lineBy: "{{name}} stopped {{agent}}",
       reason: "Reason: “{{reason}}”",
-      sayWhy: "Add a reason",
-      whyPlaceholder: "Want to say why? (optional)",
-      send: "Send",
     },
     activity: "Last 30 min",
     failed: "Couldn't stop it. Try again.",
