@@ -4,6 +4,7 @@ import { Platform, Settings } from "react-native";
 import { englishAnswers, inEnglish } from "../../web/stories/english";
 import { createFakeApi, fakeLiveOf, seedState } from "../../web/test/fake-api";
 import { FakeSocket, fakeSockets } from "../../web/test/fake-socket";
+import { demoGallery } from "./gallery";
 import { DM_ADA_ID, demoAttachment, pageCards, timingDm, WORLDS, type World } from "./worlds";
 
 /** A shot's link carries `pictures=<world>/<shot id>`. */
@@ -49,7 +50,10 @@ export function current(): Built {
   englishAnswers(api);
   pageCards(api);
   world.prepare?.(api);
-  if (interactive) void demoAttachment(api);
+  if (interactive) {
+    void demoAttachment(api);
+    void demoGallery(api);
+  }
   const sockets = fakeSockets({ live: fakeLiveOf.get(api)?.server });
   built = { name, world, user: state.me?.user ?? null, api, sockets };
   return built;
