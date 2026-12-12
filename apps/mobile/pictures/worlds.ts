@@ -1223,9 +1223,6 @@ function memberApi(api: ApiClient) {
     });
   const list = api.routines.list.bind(api.routines);
   api.routines.list = async (orgId) => (await list(orgId)).map((r) => ({ ...r, canManage: false }));
-  // Walter connected the computer and the member is no admin: its page is the member's, not the admin's.
-  const machines = api.machines.list.bind(api.machines);
-  api.machines.list = async (orgId) => (await machines(orgId)).map((m) => ({ ...m, canManage: false }));
 }
 
 /** The work world's, the onboarding page locked: only who configures the workspace edits it. */
