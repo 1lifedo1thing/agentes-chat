@@ -9570,7 +9570,7 @@ export const ptBR = {
     /** Why an agent can or can't go with an invitation, on its row in the list. */
     agent: {
       byRole: "Pelo cargo {{role}}",
-      opens: "Restrito · você pode liberar",
+      opens: "Restrito · você libera",
       locked: "Restrito · só {{name}} libera",
       lockedNoOwner: "Restrito · só admins liberam",
       mailbox: "Lê o e-mail de {{names}}",
