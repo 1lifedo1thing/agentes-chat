@@ -4,7 +4,7 @@ import { holdChatsHome, openFromChatsHome } from "../../src/features/chats/home-
 function tab() {
   const actions: unknown[] = [];
   const state = {
-    type: "stack",
+    type: "stack" as string | undefined,
     key: "main",
     index: 0,
     routes: [{ name: "(tabs)" }],
@@ -34,6 +34,26 @@ describe("opening a conversation directly from Chats", () => {
       leave();
     }
     expect(openFromChatsHome("dm-ada")).toBe(false);
+  });
+
+  test("the first press can use the seeded stack, but a different navigator or missing target falls back", () => {
+    const { home, state, actions } = tab();
+    const leave = holdChatsHome(home);
+    try {
+      state.type = undefined;
+      expect(openFromChatsHome("first")).toBe(true);
+      state.type = "tab";
+      expect(openFromChatsHome("next")).toBe(false);
+      state.type = undefined;
+      state.routes = [{ name: "sheet" }];
+      expect(openFromChatsHome("next")).toBe(false);
+      state.routes = [{ name: "(tabs)" }];
+      state.key = "";
+      expect(openFromChatsHome("next")).toBe(false);
+      expect(actions).toHaveLength(1);
+    } finally {
+      leave();
+    }
   });
 
   test("a stale focus or a different layout hands the tap back to the link", () => {

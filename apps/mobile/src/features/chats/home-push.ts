@@ -45,9 +45,12 @@ export function openFromChatsHome(channelId: string, route?: (reason: string) =>
   }
   const stack = home.getParent()?.getParent();
   const state = stack?.getState();
+  // Expo Router seeds the initial route tree before it knows each navigator's type. The mounted
+  // stack already declares its routes and key. Its type can stay unset until the first navigation.
   if (
     !stack?.dispatchSync ||
-    state?.type !== "stack" ||
+    !state?.key ||
+    (state.type !== undefined && state.type !== "stack") ||
     state.index !== 0 ||
     state.routes.length !== 1 ||
     state.routes[0]?.name !== "(tabs)" ||
@@ -56,7 +59,7 @@ export function openFromChatsHome(channelId: string, route?: (reason: string) =>
     route?.(
       !stack?.dispatchSync
         ? "noDispatch"
-        : state?.type !== "stack"
+        : !state?.key || (state.type !== undefined && state.type !== "stack")
           ? "noStack"
           : state.index !== 0 || state.routes.length !== 1
             ? "anotherScreen"
