@@ -67,6 +67,8 @@
   line-height: 28px;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  /* A server's name as the title (one too old) breaks only when it is wider than the stack. */
+  overflow-wrap: anywhere;
   text-shadow: 0 1px 8px rgba(4, 32, 63, 0.5);
 }
 .cover__word span {

@@ -433,8 +433,8 @@ const another: Act = [words.otherServer, otherWorkspace];
 
 /**
  * Each time a server of the list opens, whether this app still speaks its app API (`GET /api/instance`, as when it was
- * added): if not, the first run's words over its page, which Rust keeps covered (`cover_hold`) until Show it
- * anyway or another server.
+ * added): if not, its name and why over its page, as the popover says it, which Rust keeps covered (`cover_hold`)
+ * until Show it anyway or another server.
  */
 async function checkVersion() {
   const server = await currentServer();
@@ -443,12 +443,10 @@ async function checkVersion() {
   tooOld = problem;
   showing("tooOld");
   void invoke("cover_hold").catch(() => {});
-  const host = serverName(server);
-  const connect = strings.connect;
-  title(fillIn(problem === "app-too-old" ? connect.appTooOld : connect.serverTooOld, { host }));
-  say("");
+  title(serverName(server));
+  say(problem === "app-too-old" ? strings.tray.appTooOldLine : strings.tray.serverTooOldLine);
   const updates: Act = [
-    connect.checkUpdates,
+    strings.connect.checkUpdates,
     () =>
       void invoke("layer_show", { route: { screen: "settings", section: "overview", focus: "updates" } }).catch(
         () => {},
