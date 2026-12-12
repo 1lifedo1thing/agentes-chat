@@ -78,9 +78,9 @@ describe("a pull to the left shows the times", () => {
     // A row that isn't a bubble or compact, or one of mine, mounts none of the pull's styles.
     expect(row).not.toContain("useGiveWay(");
     expect(row).not.toContain("useSwipeSlide(");
-    expect(lanes).toContain(
-      "return on ? <Sliding style={style}>{children}</Sliding> : <View style={style}>{children}</View>;",
-    );
+    expect(lanes).toContain("return on && slide ? (");
+    expect(lanes).toContain("const motion = usePullStyles(pull);");
+    expect(lanes).toContain("const shown = useContext(PullStyles)?.shown;");
   });
 
   test("the pull takes only a leftward drag, and lets go with a spring at the finger's speed", () => {

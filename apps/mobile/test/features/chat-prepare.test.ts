@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { BLOCKS_KEPT, BLOCKS_KEPT_CHARS, blocksOf } from "../../src/features/chat/logic";
 import { prepareOpenings, prepareRows } from "../../src/features/chat/row-text";
+import { openingRowSize, type Row } from "../../src/features/chat/screen/rows";
 import { message, translator } from "./fixtures";
 
 const reads = { t: await translator("pt-BR"), language: "pt-BR", myHandle: "ada", names: false };
@@ -9,6 +10,47 @@ const row = (i: number) => ({
   key: String(i),
   message: message({ id: String(i), body: `**row ${i}**` }),
   grouped: false,
+});
+
+describe("sizing the first viewport of a chat", () => {
+  const phone = { width: 390, height: 844 };
+  const history = (body: string) =>
+    Array.from({ length: 32 }, (_, i) => ({ ...row(i), message: message({ id: String(i), body }) }));
+  const small = history("ok");
+  const replies = history("A paragraph of an answer. ".repeat(8));
+
+  test("short messages, short chats and views without a measured size keep the usual allocation", () => {
+    expect(openingRowSize(small, phone, 1, null)).toBe(72);
+    expect(openingRowSize(replies.slice(-3), phone, 1, null)).toBe(72);
+    expect(openingRowSize(replies, null, 1, null)).toBe(72);
+    expect(openingRowSize([], phone, 1, null)).toBe(72);
+    expect(openingRowSize(replies, { ...phone, height: 0 }, 1, null)).toBe(72);
+  });
+
+  test("only the tail changes the opening, including explicit line breaks, text size and available width", () => {
+    const size = openingRowSize(replies, phone, 1, null);
+    expect(size).toBeGreaterThan(144);
+    expect(openingRowSize([...replies, ...small], phone, 1, null)).toBe(72);
+    expect(openingRowSize([...small, ...replies], phone, 1, null)).toBe(size);
+    expect(openingRowSize(history("one\ntwo\nthree\nfour"), phone, 1, null)).toBeGreaterThan(72);
+    expect(openingRowSize(replies, { ...phone, width: 720 }, 1, null)).toBeLessThan(size);
+    expect(openingRowSize(replies, phone, 1.3, null)).toBeGreaterThan(size);
+    expect(openingRowSize(replies, phone, 1, { fontSize: 12, lineHeight: 17 })).toBeLessThan(size);
+  });
+
+  test("huge replies and markers keep room for other rows, even with accessibility text", () => {
+    const old: Row = {
+      ...row(0),
+      get message(): never {
+        throw Error("read outside the viewport");
+      },
+    };
+    const big = history("x".repeat(100_000));
+    const size = openingRowSize([old, ...big], phone, 3, null);
+    expect(size).toBe(240);
+    expect(openingRowSize([...big, { kind: "unseen", key: "unread" }], phone, 1, null)).toBeLessThan(size);
+    expect(openingRowSize([old, ...small], { ...phone, height: 2000 }, 1, null)).toBe(72);
+  });
 });
 
 function idleQueue() {

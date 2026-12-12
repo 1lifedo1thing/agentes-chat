@@ -78,9 +78,8 @@ describe("swiping a message to answer it", () => {
     expect(system).toContain("<NativeLinkPreview previewActivationPath={undefined} onPreviewDidClose={onClosed}>");
     // A message taller than a third of the screen isn't lifted whole: the menu shows its start, measured as the finger
     // lands, in the system's own preview.
-    expect(menu).toContain(
-      "preview={armed && tall ? <MessagePreview message={context.message} width={previewWidth} /> : null}",
-    );
+    expect(menu).toContain("preview={armed && tall ? <MessagePreview message={context.message} /> : null}");
+    expect(shell).not.toContain("useWindowDimensions()");
     expect(menu).toContain("setTall(size.height > screen.height * TALL_SHARE)");
     expect(system).toContain(
       "<NativeLinkPreviewContent style={{ width, height }} preferredContentSize={{ width, height }}>",

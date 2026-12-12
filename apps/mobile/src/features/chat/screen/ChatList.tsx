@@ -75,7 +75,7 @@ import { ChatMessage, type RowHands } from "./ChatMessage";
 import { ENTER } from "./constants";
 import { createValueStore, useLatest, useValueOf, type ValueStore } from "./hooks";
 import { type ListBox, REACH_LAST, reachOf, whenIdle } from "./reach";
-import { DIVIDER_KEY, type Row, rowKey, rowType, STICKER_VIEW } from "./rows";
+import { DIVIDER_KEY, openingRowSize, type Row, rowKey, rowType, STICKER_VIEW } from "./rows";
 import type { ChatData } from "./useChatData";
 import type { ChatRows, useRowReceipts } from "./useChatRows";
 import type { ConversationActions } from "./useConversationActions";
@@ -750,7 +750,9 @@ export function ChatList({
     markChatOpening("list");
     setTimeout(() => markChatOpening("listTask"), 0);
   });
-  const { t, language } = useRowEnv();
+  const { t, language, fontScale } = useRowEnv();
+  const [estimatedItemSize] = useState(() => openingRowSize(shownRows, openingSize, fontScale, rowLook.text));
+  if (PERF_BENCH) noteChatOpeningValue("estimatedItemSize", estimatedItemSize);
   const c = useColors();
   // Once placed, the list draws a screen's height of rows past each edge of what shows (half again more ahead of the
   // scroll): a row mounts and measures itself out of sight, never under the person's eyes as they fling. While it
@@ -1085,7 +1087,7 @@ export function ChatList({
                                 renderItem={renderItem}
                                 // The list redraws mounted rows only when this changes (`rowsVersion`).
                                 extraData={rowsVersion}
-                                estimatedItemSize={72}
+                                estimatedItemSize={estimatedItemSize}
                                 // Start with the viewport we already measured. Placement still waits for onReady
                                 // and the read position, so the list never shows the estimated scroll offset.
                                 {...(openingSize ? { showImmediately: true, estimatedListSize: openingSize } : {})}
