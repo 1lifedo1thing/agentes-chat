@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { GroupedFooter, GroupedList, GroupedRow, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { useFailed } from "../routines/hooks";
-import { HeaderRoom } from "../settings/parts";
+import { Gap } from "../settings/parts";
 import { useDirectory, useOrgId } from "../shared/hooks";
 import { closeAgentChoose, openAgentChoose } from "./agent-choose";
 
@@ -81,8 +81,8 @@ export function ReportsToSection({ agentId }: { agentId: string }) {
   };
   return (
     <>
-      {/* The row's own label says it, with its ⓘ: the header's room without its words, never the same words twice. */}
-      <HeaderRoom />
+      {/* Its one row says its name: a headerless group's gap, as Settings' `loneGroup`, never the name twice. */}
+      <Gap />
       <GroupedList>
         <GroupedRow
           icon="members"
