@@ -278,7 +278,7 @@ export function TaskManagerPage({
         onOpenChange={(open) => setConfirm(open ? "bar" : null)}
         onStop={(runIds, reason) => stop(runIds, reason, barHelpers > 0)}
         trigger={
-          <Button size="sm" variant="ghost">
+          <Button size="sm" variant="ghost" wrap>
             <PixelStop size={12} />
             {t("taskManager.actions.stopAllOf", { name: nameOf(card) })}
           </Button>
