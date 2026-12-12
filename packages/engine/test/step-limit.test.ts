@@ -367,6 +367,8 @@ describe("a run at its step limit that still gets somewhere", () => {
         .orderBy(schema.agentRunSteps.seq)
     ).flatMap((s) => (s.data as { autoContinued?: unknown }).autoContinued ?? []);
   const wrapped = "Li quase todo o relatório. Faltam as últimas páginas.";
+  const why = "A pessoa pediu para publicar o relatório quando a leitura terminar.";
+  const publish = { chunks: [], toolUses: [{ name: "publish", input: { why } }] };
 
   test("it goes on by itself twice, each time with a fresh count and nothing posted, then wraps up with Continuar", async () => {
     f = await setup({
@@ -388,6 +390,29 @@ describe("a run at its step limit that still gets somewhere", () => {
     ]);
     const posted = await agentMessages(run?.id ?? "");
     expect(posted.map((m) => [m.body, m.meta.stepLimit])).toEqual([[wrapped, {}]]);
+  });
+
+  test("back from a wait on a person after going on once, its raised cap holds and it goes on again", async () => {
+    f = await setup({
+      toolSources: [reportTools()],
+      reply: (req, n) => (n === 12 ? publish : wrapsUp(req) ? { chunks: [wrapped] } : page(n)),
+    });
+    await ask("@dev lê o relatório e publica");
+    await drainOutbox(f.db, handlers(10));
+    const [waiting] = await runs();
+    expect(waiting).toMatchObject({ status: "waiting_approval", turns: 12 });
+
+    // Nobody decided: the request expires and a new claim picks the run up past its first cap of 10.
+    await expireApprovals(deps(), new Date(Date.now() + 2 * 86_400_000));
+    await drainOutbox(f.db, handlers(10));
+
+    expect(f.provider.calls.map((c) => c.request).findIndex(wrapsUp)).toBe(28);
+    const [run] = await runs();
+    expect(run).toMatchObject({ status: "done", turns: 29 });
+    expect(await autoContinued(run?.id ?? "")).toEqual([
+      { count: 1, turns: 8 },
+      { count: 2, turns: 18 },
+    ]);
   });
 
   test("going in circles, found stuck and still repeating near its cap, it wraps up with Continuar", async () => {
@@ -427,16 +452,10 @@ describe("a run at its step limit that still gets somewhere", () => {
 
   test("at its budget's pause line it never goes on by itself, even back from a wait with a short claim", async () => {
     const budget = 100_000_000_000;
-    const why = "A pessoa pediu para publicar o relatório quando a leitura terminar.";
     f = await setup({
       toolSources: [reportTools()],
       budgetNanoUsd: budget,
-      reply: (req, n) =>
-        n === 9
-          ? { chunks: [], toolUses: [{ name: "publish", input: { why } }] }
-          : wrapsUp(req)
-            ? { chunks: [wrapped] }
-            : page(n),
+      reply: (req, n) => (n === 9 ? publish : wrapsUp(req) ? { chunks: [wrapped] } : page(n)),
     });
     await ask("@dev lê o relatório e publica");
     await drainOutbox(f.db, handlers(12));
