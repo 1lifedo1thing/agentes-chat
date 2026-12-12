@@ -237,6 +237,13 @@ describe("the agents' pages on the phone's standards", () => {
     expect(roleWho).not.toContain("pickOne(");
   });
 
+  test("Reports to's one row says its name: the gap of a group without a header, as Settings' lone groups", () => {
+    const reports = src("agents/ReportsToSection.tsx");
+    expect(reports).toContain("<Gap />");
+    expect(reports).not.toContain("GroupedHeader");
+    expect(src("settings/parts.tsx")).not.toContain("HeaderRoom");
+  });
+
   test("states: the rows' shape while loading, a failed load with Try again, never a bare spinner or a blank page", () => {
     const steps = src("agents/setup/SetupStepScreen.tsx");
     expect(steps).not.toContain("ActivityIndicator");
