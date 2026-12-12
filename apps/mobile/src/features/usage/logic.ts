@@ -13,6 +13,9 @@ import { chartSlices, seriesTone } from "@agenteschat/ui/sky/chart";
 import type { TFunction } from "i18next";
 import { type AgentColor, isSafeId } from "../shared/logic";
 
+/** Give figures their own line when the chart's period picker also needs a line of its own. */
+export const compactUsage = (width: number, fontScale: number) => width < 360 * fontScale;
+
 /** Before the first request, keep a month's live work, spend or configured limits visible. */
 export const hasPeopleUsage = (
   rows: readonly Pick<PeopleUsage["people"][number], "runs" | "monthUsd" | "limitUsd" | "now">[],

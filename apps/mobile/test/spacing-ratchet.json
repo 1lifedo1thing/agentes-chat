@@ -245,7 +245,7 @@
   "src/features/team/TeamScreen.tsx": 3,
   "src/features/usage/AgentUsageScreen.tsx": 3,
   "src/features/usage/UsageAccountScreen.tsx": 1,
-  "src/features/usage/UsageScreen.tsx": 6,
+  "src/features/usage/UsageScreen.tsx": 4,
   "src/features/usage/parts.tsx": 4,
   "src/features/vault/VaultAccessScreen.tsx": 1,
   "src/features/vault/VaultConnectScreen.tsx": 1,
