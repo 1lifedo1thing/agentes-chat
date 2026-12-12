@@ -12376,11 +12376,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "ajan",
       "tipCommand": "komut",
-      "attachText": "Bilgisayarından seç ya da buraya sürükle",
-      "emojiText": "Ya da : ve adını yaz",
-      "mention": "Bir ajan çağır",
-      "mentionText": "Ya da @ ve adını yaz",
-      "commandsText": "Ya da başa / yaz"
+      "mention": "Bir ajan çağır"
     },
     "format": {
       "toolbar": "Biçimlendirme",

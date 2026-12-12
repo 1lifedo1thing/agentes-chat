@@ -13238,11 +13238,7 @@ export const ptBR = {
       tipEmoji: "emoji",
       tipAgent: "agente",
       tipCommand: "comando",
-      attachText: "Do computador, ou arraste para cá",
-      emojiText: "Ou digite : e o nome",
       mention: "Chamar um agente",
-      mentionText: "Ou digite @ e o nome",
-      commandsText: "Ou digite / no começo",
     },
     format: {
       toolbar: "Formatação",

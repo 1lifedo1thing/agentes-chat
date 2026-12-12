@@ -12515,11 +12515,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "agent",
       "tipCommand": "opdracht",
-      "attachText": "Van je computer, of sleep het hierheen",
-      "emojiText": "Of typ : en de naam",
-      "mention": "Een agent roepen",
-      "mentionText": "Of typ @ en de naam",
-      "commandsText": "Of typ / aan het begin"
+      "mention": "Een agent roepen"
     },
     "format": {
       "toolbar": "Opmaak",

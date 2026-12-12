@@ -11934,11 +11934,7 @@
       "tipEmoji": "絵文字",
       "tipAgent": "エージェント",
       "tipCommand": "コマンド",
-      "attachText": "パソコンから選ぶか、ここにドラッグ",
-      "emojiText": "または : と名前を入力",
-      "mention": "エージェントを呼ぶ",
-      "mentionText": "または @ と名前を入力",
-      "commandsText": "または先頭に / を入力"
+      "mention": "エージェントを呼ぶ"
     },
     "format": {
       "toolbar": "書式",

@@ -12853,11 +12853,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "agente",
       "tipCommand": "comando",
-      "attachText": "Desde tu ordenador, o arrástralo aquí",
-      "emojiText": "O escribe : y el nombre",
-      "mention": "Llamar a un agente",
-      "mentionText": "O escribe @ y el nombre",
-      "commandsText": "O escribe / al principio"
+      "mention": "Llamar a un agente"
     },
     "format": {
       "toolbar": "Formato",

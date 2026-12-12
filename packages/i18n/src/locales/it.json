@@ -12956,11 +12956,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "agente",
       "tipCommand": "comando",
-      "attachText": "Dal computer, o trascinalo qui",
-      "emojiText": "Oppure scrivi : e il nome",
-      "mention": "Chiama un agente",
-      "mentionText": "Oppure scrivi @ e il nome",
-      "commandsText": "Oppure scrivi / all'inizio"
+      "mention": "Chiama un agente"
     },
     "format": {
       "toolbar": "Formattazione",

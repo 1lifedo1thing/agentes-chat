@@ -12006,11 +12006,7 @@
       "tipEmoji": "表情",
       "tipAgent": "智能体",
       "tipCommand": "命令",
-      "attachText": "从电脑选择，或拖到这里",
-      "emojiText": "或输入 : 和名称",
-      "mention": "呼叫智能体",
-      "mentionText": "或输入 @ 和名称",
-      "commandsText": "或在开头输入 /"
+      "mention": "呼叫智能体"
     },
     "format": {
       "toolbar": "格式",

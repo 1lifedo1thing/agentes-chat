@@ -13383,11 +13383,7 @@
       "tipEmoji": "emoji",
       "tipAgent": "agent",
       "tipCommand": "polecenie",
-      "attachText": "Z komputera albo przeciągnij tutaj",
-      "emojiText": "Albo wpisz : i nazwę",
-      "mention": "Zawołaj agenta",
-      "mentionText": "Albo wpisz @ i nazwę",
-      "commandsText": "Albo wpisz / na początku"
+      "mention": "Zawołaj agenta"
     },
     "format": {
       "toolbar": "Formatowanie",

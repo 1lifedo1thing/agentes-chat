@@ -12447,11 +12447,7 @@
       "tipEmoji": "Emoji",
       "tipAgent": "Agent",
       "tipCommand": "Befehl",
-      "attachText": "Vom Computer oder hierher ziehen",
-      "emojiText": "Oder tippe : und den Namen",
-      "mention": "Einen Agenten rufen",
-      "mentionText": "Oder tippe @ und den Namen",
-      "commandsText": "Oder tippe / am Anfang"
+      "mention": "Einen Agenten rufen"
     },
     "format": {
       "toolbar": "Formatierung",
