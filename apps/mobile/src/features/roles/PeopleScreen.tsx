@@ -232,8 +232,8 @@ export function AddToRoleScreen({ roleId }: { roleId: string }) {
             label={p.name}
             sub={p.email}
             subLines={2}
-            media
             checked={picked.has(p.userId)}
+            many
             onPress={() => {
               tapHaptic();
               setPicked((now) => {

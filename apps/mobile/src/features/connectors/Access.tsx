@@ -199,6 +199,7 @@ function AgentRow({
       leading={<AgentFace agentId={agent.id} size={FACE} live={false} />}
       label={agent.name}
       {...(line ? { sub: line } : {})}
+      many
       {...row}
     />
   );
@@ -280,7 +281,6 @@ export function WhoScreen({ connectionId }: { connectionId: string }) {
 
 function WhoChoices({ item }: { item: ConnectedItem }) {
   const { t } = useTranslation();
-  const c = useColors();
   const who = useWhoAccess(item);
   if (who.loading) return <SkeletonList rows={2} />;
   if (who.list.length === 0) return <EmptyState size="inline" title={t("connectors.usedByNone")} />;
@@ -317,7 +317,6 @@ function WhoChoices({ item }: { item: ConnectedItem }) {
     <>
       <GroupedList>
         <GroupedRow
-          leading={<AgentFaces agents={who.list} ground={c.raised} />}
           label={t("connectorUse.everyone")}
           sub={t("connectorUse.who.allText", { count: who.list.length })}
           checked={all}
@@ -325,8 +324,6 @@ function WhoChoices({ item }: { item: ConnectedItem }) {
           onPress={() => void who.all()}
         />
         <GroupedRow
-          // The picked agents' faces while they are the choice; else an empty lead, its words in line with those above.
-          leading={!all && using.length > 0 ? <AgentFaces agents={using} ground={c.raised} /> : <View />}
           label={t("connectorUse.who.some")}
           sub={pickedText(t, all ? [] : using.map((a) => a.name))}
           checked={!all}

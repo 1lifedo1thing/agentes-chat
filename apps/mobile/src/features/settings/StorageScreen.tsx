@@ -35,13 +35,12 @@ import {
   useTheme,
   useToast,
 } from "@/ui";
-import { Note } from "../ai/parts";
 import { useOpenDm } from "../new/useOpenDm";
 import { LoadFailed } from "../shared/FirstUse";
 import { useColors, useDirectory, useEdition } from "../shared/hooks";
 import { successHaptic } from "../shared/parts";
 import { platformText, type S3Form, s3FormOf, s3Missing, storageKey, toS3Input } from "./logic";
-import { confirmAction, Gap, Meter, NEXT_FIELD, SettingsPage, useUnsavedGuard } from "./parts";
+import { confirmAction, Gap, Meter, NEXT_FIELD, ReadOnlyNote, SettingsPage, useUnsavedGuard } from "./parts";
 
 type Choice = "agentes" | "s3";
 
@@ -72,11 +71,7 @@ export function StorageScreen() {
   // With the bucket's six fields open, the bar over the keyboard walks them.
   return (
     <SettingsPage title={t("storage.title")} frozen={settingsFrozen(org, "storage")} toolbar={choice === "s3"}>
-      {!admin ? (
-        <View style={styles.note}>
-          <Note icon="lock">{t("settings.readOnly")}</Note>
-        </View>
-      ) : null}
+      {!admin ? <ReadOnlyNote /> : null}
       {admin && (storage.isLoading || (storage.data && !edition)) ? <SkeletonList rows={2} /> : null}
       {admin && storage.isError && !storage.data ? <LoadFailed onRetry={() => void storage.refetch()} /> : null}
       {config && edition ? (
@@ -441,7 +436,6 @@ function TestSteps({ result }: { result: StorageTestResult }) {
 }
 
 const styles = StyleSheet.create({
-  note: { paddingHorizontal: 4, paddingTop: 10 },
   input: { flex: 1, paddingVertical: 12, paddingHorizontal: 0 },
   progress: { gap: 8, paddingHorizontal: 14, paddingVertical: 14 },
   swatch: { width: 10, height: 10, borderRadius: 2 },

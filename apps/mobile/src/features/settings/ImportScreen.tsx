@@ -5,16 +5,16 @@ import { Directory, File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform } from "react-native";
 import { appHeaders, readCookie } from "@/lib/auth";
 import { useOrg } from "@/providers/org";
 import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { IMPORT_AGENTS_HREF } from "../agents/import";
-import { Note, openPage } from "../ai/parts";
+import { openPage } from "../ai/parts";
 import { successHaptic } from "../shared/parts";
 import { exportFileName } from "./logic";
-import { SettingsPage } from "./parts";
+import { ReadOnlyNote, SettingsPage } from "./parts";
 
 /**
  * Importar e exportar (who creates agents; the export, who manages them), as the web's, as far as a phone goes: this
@@ -62,9 +62,7 @@ export function ImportScreen() {
     <SettingsPage title={t("settings.section.import")}>
       <GroupedFooter>{t("settings.sectionText.import")}</GroupedFooter>
       {!allowed ? (
-        <View style={styles.note}>
-          <Note icon="lock">{t("settings.readOnly")}</Note>
-        </View>
+        <ReadOnlyNote />
       ) : (
         <>
           {mayExport ? (
@@ -105,7 +103,3 @@ export function ImportScreen() {
     </SettingsPage>
   );
 }
-
-const styles = StyleSheet.create({
-  note: { paddingHorizontal: 4, paddingTop: 10 },
-});

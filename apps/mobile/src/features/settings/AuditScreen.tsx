@@ -59,7 +59,7 @@ import { Face } from "../shared/Face";
 import { LoadFailed, useEmptyLook } from "../shared/FirstUse";
 import { useColors, useDirectory, useWhen } from "../shared/hooks";
 import { copyText, Tile } from "../shared/parts";
-import { Gap, SettingsPage } from "./parts";
+import { Gap, ReadOnlyNote, SettingsPage } from "./parts";
 
 /*
  * Configurações › Auditoria on the phone (admins), as the web's: the log by day, a sentence per row (who, what),
@@ -112,9 +112,7 @@ export function AuditScreen({ agentId: first = null }: { agentId?: string | null
     >
       <GroupedFooter>{t("settings.sectionText.audit")}</GroupedFooter>
       {!admin ? (
-        <View style={styles.note}>
-          <Note icon="lock">{t("settings.readOnly")}</Note>
-        </View>
+        <ReadOnlyNote />
       ) : (
         <>
           <Gap />

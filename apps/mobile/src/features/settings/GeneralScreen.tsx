@@ -37,7 +37,6 @@ import { router } from "@/ui/navigation";
 import { MemoryFix } from "../agents/AgentProfileScreen";
 import { WorkspaceApprovalsRow } from "../agents/ApprovalsLevelRow";
 import { useMemoryOriginText } from "../agents/useMemoryOriginText";
-import { Note } from "../ai/parts";
 import { ZoneList } from "../me/AccountPage";
 import { PHOTO_MAX_BASE64, photoContentType } from "../me/logic";
 import { useProblemReports } from "../report/ReportProblemButton";
@@ -50,7 +49,7 @@ import { SheetHostProvider, useSheet } from "../shared/SheetHost";
 import { overLimit, TextArea } from "../shared/TextArea";
 import { AccentRow } from "./AccentRow";
 import { missingIdeas, nameOnLeave, withIdea, zoneLabel } from "./logic";
-import { chooseAction, Gap, SettingsPage, Uploading } from "./parts";
+import { chooseAction, Gap, ReadOnlyNote, SettingsPage, Uploading } from "./parts";
 
 /** The workspace's logo at the top of Geral (`OrgAvatar`'s corners: one cut, the other three round). */
 const LOGO = 84;
@@ -415,11 +414,7 @@ export function GeneralScreen() {
       }
       frozen={settingsFrozen(org, "general")}
     >
-      {!editable ? (
-        <View style={styles.note}>
-          <Note icon="lock">{t("settings.readOnly")}</Note>
-        </View>
-      ) : null}
+      {!editable ? <ReadOnlyNote /> : null}
       {/* The form fills from the settings: until they come, the rows' shape (typing into an empty form would be lost). */}
       {!settings.data ? (
         settings.isError ? (
@@ -631,7 +626,6 @@ export function OrgZonePage() {
 }
 
 const styles = StyleSheet.create({
-  note: { paddingHorizontal: 4, paddingTop: 10 },
   logo: { alignItems: "center", gap: 8, paddingTop: 14, paddingBottom: 14 },
   logoBusy: {
     width: LOGO,

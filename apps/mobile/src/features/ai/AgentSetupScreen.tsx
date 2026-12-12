@@ -303,6 +303,7 @@ export function AgentSetupScreen({
                         : t("agentPage.work.brain.copy.allLine", { count: can.length })
                     }
                     checked={can.length > 0 && chosen.length === can.length}
+                    many
                     disabled={busy || can.length === 0}
                     onPress={() => setPicked(new Set(chosen.length === can.length ? [] : can))}
                   />
@@ -319,6 +320,7 @@ export function AgentSetupScreen({
                         label={a.name}
                         sub={setupResultLine(t, r, nowOf(a))}
                         checked={changes(r) && chosenSet.has(a.id)}
+                        many
                         disabled={busy || !changes(r)}
                         onPress={() => toggle(a.id)}
                       />

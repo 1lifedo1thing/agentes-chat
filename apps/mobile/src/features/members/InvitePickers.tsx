@@ -129,6 +129,7 @@ function CargoPick({ draft, change }: PickProps) {
                   labelLines={2}
                   sub={p.sub}
                   checked={p.on}
+                  many
                   disabled={p.disabled}
                   onPress={() => flip(p.id)}
                 />
@@ -181,6 +182,7 @@ function ChannelsPick({ draft, change }: PickProps) {
                 labelLines={0}
                 {...(p.sub ? { sub: p.sub } : {})}
                 checked={p.on}
+                many
                 disabled={p.fixed}
                 onPress={() => flip(p.channel.id)}
               />
@@ -246,7 +248,7 @@ function AgentsPick({ draft, change }: PickProps) {
       labelLines={2}
       {...(p.sub ? { sub: p.sub, subLines: 2 } : {})}
       checked={p.on}
-      faint={p.disabled}
+      many
       disabled={p.disabled}
       chevron={Boolean(p.opens)}
       onPress={() =>
@@ -280,7 +282,7 @@ function AgentsPick({ draft, change }: PickProps) {
                 label={rightShown.name}
                 sub={t("invites.agent.rightHand", agentGrammar(rightShown.name))}
                 checked
-                faint
+                many
                 disabled
               />
             ) : null}

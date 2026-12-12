@@ -31,6 +31,7 @@ import { DRAG_DISMISS, KeyboardBar, TOOLBAR_HEIGHT } from "@/ui/auth/AuthScaffol
 import { NavBarScrim, useScrolledBar } from "@/ui/navigation";
 import { usePane, useReadableSide } from "@/ui/pane";
 import { ToastKeyboardLift } from "@/ui/Toast";
+import { Note } from "../ai/parts";
 import { useColors, useNow, usePullRefresh } from "../shared/hooks";
 import { showActionSheet } from "../shared/PickerSheet";
 import { PushedLargeTitle } from "../shared/PushedLargeTitle";
@@ -305,6 +306,19 @@ export function ResendCode({
       loading={sending}
       onPress={onPress}
     />
+  );
+}
+
+/**
+ * What a member reads on a page only admins change: the lock and its line where the groups' footers start (on the
+ * page's edge it stood 12 left of every other line).
+ */
+export function ReadOnlyNote() {
+  const { t } = useTranslation();
+  return (
+    <Note icon="lock" inset>
+      {t("settings.readOnly")}
+    </Note>
   );
 }
 

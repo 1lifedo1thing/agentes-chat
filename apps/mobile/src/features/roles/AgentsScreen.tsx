@@ -149,6 +149,7 @@ function AgentRow({ role, agent, roles, locked }: { role: OrgRole; agent: Agent;
       subLines={2}
       media
       checked={agentTicked(role, agent)}
+      many
       faint={!mine}
       disabled={locked || widen.busy}
       onPress={tap}
@@ -272,6 +273,7 @@ export function AgentWhoScreen({ roleId, agentId }: { roleId: string; agentId: s
                       sub={count ? t("rolesPage.people", { count }) : t("mobile.roles.nobody")}
                       media
                       checked={roleIds.includes(r.id)}
+                      many
                       onPress={() => flipRole(r.id)}
                     />
                   );
