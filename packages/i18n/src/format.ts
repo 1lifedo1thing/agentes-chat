@@ -72,6 +72,10 @@ export const formatList = (
     ? new Intl.ListFormat(locale, { type, style: "long" }).format(items)
     : joinList(locale, items, type);
 
+/** "Sentry, Notion, Linear", "Sentry、Notion、Linear": no "and" before the last, for a list that goes on ("and more"). */
+export const openList = (locale: string, items: readonly string[]): string =>
+  items.join(LIST_WORDS[appLocale([locale], true) ?? "en"][0]);
+
 /**
  * `formatList` in pieces, so each item can be drawn on its own (an agent's face right before its name). Never
  * Intl.ListFormat directly where the phone runs the code: its Hermes has none, and `new` on it throws.

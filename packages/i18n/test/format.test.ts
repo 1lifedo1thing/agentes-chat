@@ -11,6 +11,7 @@ import {
   listParts,
   maskEmail,
   maskPhone,
+  openList,
   plural,
   relativeTime,
 } from "../src/format";
@@ -21,6 +22,9 @@ describe("Intl formatting", () => {
     expect(formatList("ja-JP", ["a", "b", "c"])).toBe("a、b、c");
     expect(formatList("en-US", ["Ada", "Atlas", "Theo"])).toBe("Ada, Atlas, and Theo");
     expect(formatList("pt-BR", ["Ada", "Theo"])).toBe("Ada e Theo");
+    // A list that goes on ("and more") has no "and" of its own.
+    expect(openList("en", ["Ada", "Atlas", "Theo"])).toBe("Ada, Atlas, Theo");
+    expect(openList("zh-Hans", ["Ada", "Theo"])).toBe("Ada、Theo");
   });
 
   test("without Intl.ListFormat (the phone's Hermes), each language's own list words, as Intl.ListFormat says them", () => {
