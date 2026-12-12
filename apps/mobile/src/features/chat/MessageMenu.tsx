@@ -6,7 +6,7 @@ import { type ReactNode, type RefObject, useCallback, useImperativeHandle, useMe
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useScreenReaderOn } from "@/lib/screen-reader";
 import { Text, useTheme, useToast } from "@/ui";
-import { type MenuItem, SystemMenu, SystemMenuActions, SystemMenuPreview } from "@/ui/SystemMenu";
+import { type MenuItem, SystemMenu, SystemMenuActions, SystemMenuPreview, useMenuClose } from "@/ui/SystemMenu";
 import { useColors, useOrgId } from "../shared/hooks";
 import { agentLook } from "../shared/logic";
 import { CHAT_TEXT_MAX_SCALE, nameInk, QUICK_REACTIONS } from "./logic";
@@ -18,9 +18,6 @@ import { type MessageAction, type MessageActionHands, type MessageActionsContext
 const noop = () => {};
 /** The system closes its menu by itself: what runs once it is gone runs now (`MessageMenuFor` waits for it). */
 const runNow = (then?: () => void) => then?.();
-/** The menu's close not heard (`onClosed`): what waits for it runs anyway after this long. */
-const CLOSE_FALLBACK_MS = 700;
-
 /** A message still on its way has no reactions: the server doesn't know it yet. */
 const NO_REACTIONS: readonly string[] = [];
 
@@ -61,23 +58,15 @@ export function MessageMenuFor({ context, children }: { context: MessageActionsC
   const armed = touched || reader;
   // "Select text" opens the words in this row's place once the menu is gone: the row drops its menu while its
   // words are selected, and its words take the focus, which the closing menu still holds.
-  const afterClose = useRef<(() => void) | null>(null);
-  const closed = useCallback(() => {
-    const run = afterClose.current;
-    afterClose.current = null;
-    run?.();
-  }, []);
+  const { after, closed } = useMenuClose();
   const menuContext = useMemo<MessageActionsContext>(() => {
     const select = context.onSelectText;
     if (!select) return context;
     return {
       ...context,
-      onSelectText: (m) => {
-        afterClose.current = () => select(m);
-        setTimeout(closed, CLOSE_FALLBACK_MS);
-      },
+      onSelectText: (m) => after(() => select(m)),
     };
-  }, [context, closed]);
+  }, [context, after]);
   // A message taller than a third of the screen isn't lifted whole: the menu shows its start (`MessagePreview`). Lifted
   // whole, a long one filled the screen and the menu sat over half of it. Measured as the finger rests, each time (its
   // words may have grown since).

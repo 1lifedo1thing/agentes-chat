@@ -1,6 +1,7 @@
 import { type ApiClient, type ArtifactDetail, isLiveFileKind, keys, useApi } from "@agenteschat/client";
 import { BoundedMap } from "@agenteschat/ui/bounded-map";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { requireOptionalNativeModule } from "expo";
 import { Directory, File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import * as MediaLibrary from "expo-media-library";
@@ -299,10 +300,24 @@ export async function pdfCopy(api: ApiClient, orgId: string, a: ArtifactDetail):
   return done.uri;
 }
 
+type LocalCopy = Awaited<ReturnType<typeof localCopy>>;
+
+/** Save a copy under its real name. The system asks where to put it and handles any name conflict. */
+export async function downloadFile(copy: LocalCopy): Promise<boolean> {
+  const picker = requireOptionalNativeModule<{ save(uri: string, mime: string): Promise<boolean> }>("FileExport");
+  if (picker) return picker.save(copy.uri, copy.source.mime);
+  // Older native builds can still save via the system share sheet. It doesn't report whether a file was saved.
+  await sendCopy(copy);
+  return false;
+}
+
 /** The system share sheet with the real file (Salvar imagem, Salvar em Arquivos, other apps). */
 export async function shareFile(api: ApiClient, orgId: string, a: ArtifactDetail): Promise<void> {
+  return sendCopy(await localCopy(api, orgId, a));
+}
+
+async function sendCopy({ uri, source }: LocalCopy) {
   if (!(await Sharing.isAvailableAsync())) throw new Error("sharing unavailable");
-  const { uri, source } = await localCopy(api, orgId, a);
   // On iOS the name already carries the extension; a MIME type there would add a second one.
   await Sharing.shareAsync(
     uri,

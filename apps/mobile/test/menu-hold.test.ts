@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, mock, test } from "bun:test";
-import { menuHold } from "../src/ui/menu-hold";
+import { menuClose, menuHold } from "../src/ui/menu-hold";
 
 const touch = (pageX = 10, pageY = 10, count = 1) => ({ nativeEvent: { pageX, pageY, touches: Array(count) } });
 
@@ -40,4 +40,22 @@ test("a tap, scroll, horizontal pull, second finger or cancellation never builds
     jest.advanceTimersByTime(500);
   }
   expect(prepare).not.toHaveBeenCalled();
+});
+
+test("a menu presents its picker once, after dismissal, even if the animation completion arrives late", () => {
+  const show = mock(() => {});
+  const menu = menuClose();
+  menu.after(show);
+  expect(show).not.toHaveBeenCalled();
+  menu.closed();
+  jest.runAllTimers();
+  expect(show).toHaveBeenCalledTimes(1);
+  menu.after(show);
+  jest.runAllTimers();
+  menu.closed();
+  expect(show).toHaveBeenCalledTimes(2);
+  menu.after(show);
+  menu.cancel();
+  jest.runAllTimers();
+  expect(show).toHaveBeenCalledTimes(2);
 });
