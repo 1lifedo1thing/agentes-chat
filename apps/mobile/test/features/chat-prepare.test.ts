@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
+import { keys } from "@agenteschat/client";
+import { QueryClient } from "@tanstack/react-query";
+import { createFrameClock } from "../../src/agent/clock";
 import { BLOCKS_KEPT, BLOCKS_KEPT_CHARS, blocksOf } from "../../src/features/chat/logic";
-import { idleModules } from "../../src/features/chat/prepare-screen";
+import { betweenGestures, idleModules, prepareRecent } from "../../src/features/chat/prepare-screen";
 import { prepareOpenings, prepareRows } from "../../src/features/chat/row-text";
 import {
   DIVIDER_KEY,
@@ -153,6 +156,93 @@ function idleQueue() {
 }
 
 describe("preparing messages during idle time", () => {
+  test("pick up late launch pages just once, without fetching anything or watching other workspaces", () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity, structuralSharing: false } } });
+    const { idle, flush, pending } = idleQueue();
+    const seen = new Set<string>();
+    const page = (org: string, channel: string, id: string) => {
+      qc.setQueryData(keys.messages(org, channel), [
+        {
+          ...message({ id }),
+          get body() {
+            seen.add(id);
+            return id;
+          },
+        },
+      ]);
+    };
+    page("home", "a", "cached");
+    const leave = prepareRecent(qc, "home", ["a", "b", "c", "d"], reads, idle);
+    expect(qc.getQueryCache().getAll()).toHaveLength(1);
+    flush();
+    expect([...seen]).toEqual(["cached"]);
+    page("elsewhere", "b", "other");
+    page("home", "a", "changed");
+    page("home", "z", "unrelated");
+    expect(pending.size).toBe(0);
+    page("home", "c", "third");
+    page("home", "b", "second");
+    expect(pending.size).toBe(1);
+    expect([...seen]).toEqual(["cached"]);
+    flush();
+    expect([...seen]).toEqual(["cached", "second", "third"]);
+    page("home", "d", "fourth");
+    leave();
+    page("home", "d", "changed-again");
+    expect(pending.size).toBe(0);
+    flush();
+    expect([...seen]).toEqual(["cached", "second", "third"]);
+    qc.clear();
+  });
+
+  test("a fling pauses the queue, the next idle turn resumes it and blur cancels either wait", () => {
+    const { idle, flush, pending } = idleQueue();
+    let tick: (() => void) | undefined;
+    const clock = createFrameClock(25, {
+      now: () => 0,
+      setInterval(fn) {
+        tick = fn;
+        return 1;
+      },
+      clearInterval() {
+        tick = undefined;
+      },
+    });
+    const schedule = betweenGestures(clock, idle);
+    let calls = 0;
+    const run = () => calls++;
+    schedule(run);
+    const stop = clock.holdIdle();
+    flush();
+    expect(pending.size).toBe(0);
+    expect(clock.running).toBe(false);
+    clock.setPaused(true);
+    stop();
+    expect(clock.running).toBe(false);
+    clock.setPaused(false);
+    tick?.();
+    expect(calls).toBe(0);
+    expect(clock.running).toBe(false);
+    expect(pending.size).toBe(1);
+    const landed = clock.hold();
+    flush();
+    landed();
+    tick?.();
+    flush();
+    expect(calls).toBe(1);
+
+    const release = clock.holdIdle();
+    const leave = schedule(run);
+    flush();
+    leave();
+    release();
+    expect(clock.running).toBe(false);
+    const cancelIdle = schedule(run);
+    cancelIdle();
+    flush();
+    expect(calls).toBe(1);
+  });
+
   test("an opening reads only a short tail of each cached page, newest first, skipping thread replies", () => {
     const touched = new Set<number>();
     const page = (start: number) =>

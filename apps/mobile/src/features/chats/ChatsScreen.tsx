@@ -1,12 +1,4 @@
-import {
-  keys,
-  type Message,
-  RECENT_PREFETCH,
-  useChannels,
-  useMuteChannel,
-  useRecents,
-  useSidebarView,
-} from "@agenteschat/client";
+import { keys, RECENT_PREFETCH, useChannels, useMuteChannel, useRecents, useSidebarView } from "@agenteschat/client";
 import { canTalk, listsAgent } from "@agenteschat/client/lib/audience";
 import { waitingComputerByAgent } from "@agenteschat/client/lib/machine-outages";
 import { isRightHand, rightHandOf } from "@agenteschat/client/lib/right-hand";
@@ -38,10 +30,9 @@ import {
 } from "@/ui";
 import { router } from "@/ui/navigation";
 import { useRowMenus } from "../channel-sectors/menus";
-import { prepareScreen } from "../chat/prepare-screen";
+import { betweenGestures, prepareRecent, prepareScreen } from "../chat/prepare-screen";
 import { useRowMyHandle, useRowNamesComputers } from "../chat/row-data";
 import { useRowEnv } from "../chat/row-env";
-import { prepareOpenings } from "../chat/row-text";
 import { whenIdle } from "../chat/screen/reach";
 import { SetupNotice } from "../computer/SetupWait";
 import { chatHref } from "../links/logic";
@@ -224,17 +215,11 @@ function HomeFocus({ onFresh, recent }: { onFresh: (keys: ReadonlySet<string>) =
   // first visible words while idle, without mounting a screen, starting requests or marking anything read.
   useEffect(() => {
     if (!focused || !recent) return;
-    const idle = (run: () => void) =>
-      whenIdle(() => {
-        if (!frameClock.idleHeld) run();
-      });
+    const idle = betweenGestures(frameClock, whenIdle);
     let cancelCode: (() => void) | undefined;
     let cancel = afterLaunch(() => {
       cancelCode = prepareScreen(idle);
-      cancel = idle(() => {
-        const pages = recent.split(" ").map((id) => qc.getQueryData<Message[]>(keys.messages(orgId, id)) ?? []);
-        cancel = prepareOpenings(pages, { t, language, myHandle, names }, idle);
-      });
+      cancel = prepareRecent(qc, orgId, recent.split(" "), { t, language, myHandle, names }, idle);
     });
     return () => {
       cancelCode?.();
