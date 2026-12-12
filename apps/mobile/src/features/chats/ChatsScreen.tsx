@@ -375,8 +375,7 @@ function Home() {
   );
   // What an agent's row or face says instead of its last message, for the agents never talked to as well (a pinned
   // one stands on the strip).
-  const withStarters = useMemo(() => [...list.rows, ...starters], [list.rows, starters]);
-  const agentStates = useAgentRowStates(withStarters, work, waiting.items, offline);
+  const agentStateOf = useAgentRowStates(work, waiting.items, offline);
   const pins = usePins();
   // Recentes: every conversation by its latest activity, the pinned ones in their place (the strip holds the pins);
   // with the strip turned off, Favoritos lead it, each with a small pin.
@@ -469,7 +468,7 @@ function Home() {
   // closed section.
   let live = 0;
   const strip = (pinsShown ? pinnedRows(pinned.rows, starters, pins.favorites) : []).map((r): PinnedItem => {
-    const facts = factsOf(r, agentStates.get(r.key));
+    const facts = factsOf(r, agentStateOf(r));
     const moves = !collapsed.includes("pinned") && facts.face === "run" && live < LIVE_ROWS;
     if (moves) live++;
     return { row: r, facts, live: moves };
@@ -525,7 +524,7 @@ function Home() {
               >
                 <HomeRow
                   row={r}
-                  facts={factsOf(r, agentStates.get(r.key))}
+                  facts={factsOf(r, agentStateOf(r))}
                   divider={!kept && i > 0}
                   live={!closed && live++ < LIVE_ROWS}
                   pinLabel={menus.pinLabelOf(r)}
@@ -587,7 +586,7 @@ function Home() {
               <LandRow key={r.key} land={load.landing} fresh={fresh.has(r.key)} index={2 + i} moves>
                 <HomeRow
                   row={r}
-                  facts={factsOf(r, agentStates.get(r.key))}
+                  facts={factsOf(r, agentStateOf(r))}
                   divider={i > 0}
                   live={!collapsed.includes("recent") && live++ < LIVE_ROWS}
                   pinLabel={menus.pinLabelOf(r)}
