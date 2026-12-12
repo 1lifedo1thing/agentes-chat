@@ -97,7 +97,9 @@ opening and repeat visits with repeat visits.
 Simulator binaries with the native sampler also log `chatSlide` for each push. `moving` is the first sample
 partway across the window and `landed` is the first sample at the destination, in milliseconds since the
 navigation request. `maxGap` measures the longest interval between samples during motion. A missing sample
-means the sampler missed that part of the transition. Leave it out of the comparison.
+means the sampler missed that part of the transition. Leave it out of the comparison. The picture build
+writes the JavaScript results together at the end of the walk. The workflow appends the native samples
+in order. Match them by opening number only if both counts agree.
 
 Compare `shown` with `moving` and `landed` for the same opening. A screen can start moving early and still arrive
 empty if `shown` comes after `landed`. JavaScript reports `shown` when the list is in position and requests its

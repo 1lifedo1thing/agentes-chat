@@ -135,23 +135,27 @@ jobs:
           mkdir -p "$RUNNER_TEMP/timing"
           measure_openings() {
             local log="$RUNNER_TEMP/timing/$3.log"
-            local target='[perf] tour.done' count=3 capture=''
+            local finish=tour.done count=3 capture='' report target
+            if [ "${4:-}" = record ]; then finish=tour.back2; count=2; fi
+            target="[perf] $finish "
             xcrun simctl install "$device" "$1"
+            report="$(xcrun simctl get_app_container "$device" "$bundle" data)/Library/Caches/chat-timing.log"
             xcrun simctl ui "$device" appearance "$2"
             xcrun simctl spawn "$device" log stream --style compact --level debug \
               --predicate 'eventMessage CONTAINS "[perf]"' > "$log" 2>&1 &
             stream=$!
             sleep 1
-            xcrun simctl launch "$device" "$bundle" -perfTour "$channel"
+            xcrun simctl launch "$device" "$bundle" -perfTour "$channel" -perfReport "$finish"
             if [ "${4:-}" = record ]; then
-              target='[perf] tour.back2 '
-              count=2
               xcrun simctl io "$device" recordVideo --codec=h264 "${log%.log}.mp4" &
               capture=$!
             fi
             deadline=$((SECONDS + 240))
-            until grep -Fq "$target" "$log" || [ "$SECONDS" -ge "$deadline" ]; do sleep 2; done
+            until grep -Fq "$target" "$report" 2>/dev/null || grep -Fq "$target" "$log" || [ "$SECONDS" -ge "$deadline" ]; do
+              sleep 2
+            done
             kill "$stream" 2> /dev/null || true
+            wait "$stream" 2> /dev/null || true
             if [ -n "$capture" ]; then
               kill -INT "$capture"
               for _ in {1..30}; do kill -0 "$capture" 2>/dev/null || break; sleep 1; done
@@ -160,10 +164,20 @@ jobs:
               test -s "${log%.log}.mp4"
             fi
             xcrun simctl terminate "$device" "$bundle" || true
+            # log stream sometimes drops whole bursts on a busy runner. Prefer the walk's own JS
+            # record when complete, retaining the native sampler's lines in their original order.
+            if grep -Fq "$target" "$report" 2>/dev/null; then
+              cp "$log" "$RUNNER_TEMP/$3.stream"
+              cp "$report" "$log"
+              grep -F '[perf] chatSlide ' "$RUNNER_TEMP/$3.stream" >> "$log" || true
+            fi
             xcrun simctl uninstall "$device" "$bundle"
             grep -F "$target" "$log"
             grep -F '[perf] chatPush ' "$log"
             test "$(grep -Fc '[perf] chatPush ' "$log")" -eq "$count"
+            if [ "$(grep -Fc '[perf] chatSlide ' "$log")" -ne "$count" ]; then
+              echo "::warning::Incomplete native slide samples for $3. Exclude this run from slide comparisons."
+            fi
           }
           if [ -n "${BEFORE_APP:-}" ]; then
             # Reverse the order for each theme. Neither version always pays for a freshly booted device.
