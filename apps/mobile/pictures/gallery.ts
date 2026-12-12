@@ -20,7 +20,7 @@ export async function demoGallery(api: ApiClient) {
     // The real network reads bytes(). The in-memory uploader also reads File.size.
     Object.assign(part, { size: new File(uri).size });
     const file = await api.artifacts.upload(ORG_ID, part, { channelId: DESIGN_ID });
-    rememberLocalCopy(file.id, uri);
+    rememberLocalCopy(ORG_ID, file.id, uri, file.version);
     attachments.push(file.id);
   }
   await api.chat.post(ORG_ID, DESIGN_ID, { body: "Ideas for the new cover", attachments });

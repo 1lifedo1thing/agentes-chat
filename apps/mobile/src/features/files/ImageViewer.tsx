@@ -38,7 +38,18 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import { haptics, Icon, type IconName, PressScale, padPastFold, SCREEN_X, Text, useFoldRoom, useTheme } from "@/ui";
+import {
+  Glass,
+  haptics,
+  Icon,
+  type IconName,
+  PressScale,
+  padPastFold,
+  SCREEN_X,
+  Text,
+  useFoldRoom,
+  useTheme,
+} from "@/ui";
 import { rippleOf } from "@/ui/ripple";
 import { useSettled } from "../chat/screen/opening";
 import { useMediaPins, useOpenFileTalk, useTalkFocus } from "../live-files/talk/hooks";
@@ -57,7 +68,7 @@ import { FileTalkLine, TALK_LINE_H } from "../live-files/talk/TalkLine";
 import { useDirectory, useMeId, useOrgId } from "../shared/hooks";
 import { goBack } from "../shared/parts";
 import { savedAt, useFileActions, useSavedWhen } from "./actions";
-import { decodeFileList, fileInfo, type MediaView, pageStep } from "./logic";
+import { decodeFileList, fileInfo, type MediaView, pagerLabelRoom, pageStep } from "./logic";
 import { pictureKey, standInOf, usePicture, useRemoteFile } from "./source";
 import { keptStill, ViewerVideo } from "./VideoPlayer";
 import type { VideoMoment } from "./video-controls";
@@ -451,6 +462,11 @@ function Page({
     onDeactivate: (e) => {
       "worklet";
       if (leaving.value) return;
+      if (e.canceled) {
+        pullX.value = withSpring(0, BACK_SPRING);
+        pullY.value = withSpring(0, BACK_SPRING);
+        return;
+      }
       const travel = from.value.y + e.translationY;
       if (pullCloses(travel, e.velocityY, screen.height)) {
         leaving.value = true;
@@ -739,8 +755,8 @@ export function PageVideo({
 /**
  * The viewer's bars over its pictures, the same wherever it opens (its screen, and the lightbox a message's pictures
  * open in): × with the name and its line on top (on Android Material's app bar: the back arrow, the name at its
- * start), ‹ › on the sides (gone while zoomed in, as the swipe is), and at the
- * bottom the file's conversation line (ADR 0208) over its actions, the file's only ones (no "…" repeating them). They
+ * start). On iOS, paging controls sit beside the actions, off the picture. Zoom keeps them out of the way.
+ * At the bottom the file's conversation line (ADR 0208) sits over its actions, never repeated in a menu. They
  * fade with a tap, and while a picture is pulled (`drag`). `onBars`: how tall the top and bottom bars are (a video's
  * controls sit just over the bottom one). `onTouch`: any touch on them (a playing video's controls rest with them, from
  * the last one). `onDrive`: "View in Drive" goes through it (the lightbox steps aside once the Drive is in front).
@@ -779,6 +795,8 @@ export function ViewerBars({
   const dir = useDirectory();
   const savedWhen = useSavedWhen();
   const insets = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
+  const { colors } = useTheme();
   // Folded like a book (ADR 0212), the bottom bar's line and actions keep to the half past the fold; the buttons at
   // the screen's edges stay where they are.
   const foldSide = useFoldRoom();
@@ -789,12 +807,61 @@ export function ViewerBars({
   const meId = useMeId() ?? "";
   // Who sees a private file, early on its one line (a narrow bar cuts the line's end): Compartilhar below changes it.
   const who = (detail && whoSees(t, detail, dir.nameOf, meId)) ?? "";
-  const place = count > 1 ? t("mobile.files.place", { index: index + 1, count }) : "";
+  const position = count > 1 ? t("mobile.files.place", { index: index + 1, count }) : "";
+  const pageButtons = !ANDROID && !zoomed && count > 1;
+  const totalActions = detail?.inDrive === false ? 3 : 4;
+  const fold: { paddingLeft?: number; paddingRight?: number } = foldSide ? padPastFold(foldSide, 0) : {};
+  const paddingLeft = Math.max(insets.left, fold.paddingLeft ?? 0);
+  const paddingRight = Math.max(insets.right, fold.paddingRight ?? 0);
+  const available = width - paddingLeft - paddingRight - 2 * SCREEN_X;
+  const labelRoom = pageButtons ? pagerLabelRoom(available, fontScale, position, totalActions) : 0;
+  const place = labelRoom ? "" : position;
   const sub = detail
     ? [place, who, author, savedWhen(savedAt(detail))].filter(Boolean).map(keepWhole).join(" · ")
     : keepWhole(place);
   const prev = pageStep(index, -1, count);
   const next = pageStep(index, 1, count);
+  const saving = actions.busy === "download";
+  const download = (
+    <Round
+      icon="download"
+      label={t("artifacts.download")}
+      busy={saving}
+      disabled={!detail || actions.busy !== null}
+      onPress={() => void actions.download()}
+      {...(ANDROID ? { plate: "transparent" } : {})}
+    />
+  );
+  const buttons = (
+    <>
+      {detail?.inDrive !== false ? (
+        <Action icon="person" label={t("share.button")} disabled={!detail} onPress={actions.shareSheet} />
+      ) : null}
+      <Action
+        icon="share"
+        label={t("mobile.files.sendCopy")}
+        busy={actions.busy === "share"}
+        disabled={!detail || actions.busy !== null}
+        onPress={actions.share}
+      />
+      <Action
+        icon="photos"
+        label={t("mobile.files.savePhotos")}
+        busy={actions.busy === "photos"}
+        disabled={!detail || actions.busy !== null}
+        onPress={actions.savePhotos}
+      />
+      <Action
+        icon="drive"
+        label={t("mobile.files.drive")}
+        disabled={!detail}
+        onPress={() => {
+          if (onDrive) onDrive(actions.drive);
+          else actions.drive();
+        }}
+      />
+    </>
+  );
   return (
     <>
       <Chrome
@@ -804,7 +871,10 @@ export function ViewerBars({
         style={
           ANDROID
             ? [styles.top, styles.appBar, { paddingTop: insets.top, minHeight: insets.top + APP_BAR }]
-            : [styles.top, { paddingTop: insets.top + 8 }]
+            : [
+                styles.top,
+                { paddingTop: insets.top + 8, paddingHorizontal: SCREEN_X + Math.max(insets.left, insets.right) },
+              ]
         }
         onHeight={(top) => onBars((b) => (b.top === top ? b : { ...b, top }))}
       >
@@ -832,6 +902,7 @@ export function ViewerBars({
                 </Text>
               ) : null}
             </View>
+            {download}
           </>
         ) : (
           <>
@@ -849,14 +920,12 @@ export function ViewerBars({
                 </Text>
               ) : null}
             </View>
-            {/* A space as wide as the ×, so the title stands in the screen's middle: the conversation's one way in is
-                its line at the bottom (ADR 0208). */}
-            <View pointerEvents="none" style={styles.round} />
+            {download}
           </>
         )}
       </Chrome>
 
-      {count > 1 ? (
+      {ANDROID && count > 1 ? (
         <Chrome
           visible={chrome && !zoomed}
           drag={drag}
@@ -880,40 +949,41 @@ export function ViewerBars({
         visible={chrome}
         drag={drag}
         onTouch={onTouch}
-        style={[styles.bottom, { paddingBottom: insets.bottom + 14 }, foldSide ? padPastFold(foldSide, 0) : {}]}
+        style={[styles.bottom, { paddingBottom: Math.max(12, insets.bottom), paddingLeft, paddingRight }]}
         onHeight={(bottom) => onBars((b) => (b.bottom === bottom ? b : { ...b, bottom }))}
       >
         <LinearGradient pointerEvents="none" colors={SHADE_UP} locations={SHADE_STOPS} style={styles.shadeBottom} />
         {/* The file's conversation over its actions, as under a live file: a tap pushes it over the viewer. */}
         {talkFile ? <FileTalkLine file={talkFile} bare onOpen={onLine} /> : null}
-        <View style={styles.actions}>
-          {detail?.inDrive !== false ? (
-            <Action icon="person" label={t("share.button")} disabled={!detail} onPress={actions.shareSheet} />
-          ) : null}
-          <Action
-            icon="share"
-            label={t("mobile.files.sendCopy")}
-            busy={actions.busy === "share"}
-            disabled={!detail}
-            onPress={actions.share}
-          />
-          <Action
-            icon="photos"
-            label={t("mobile.files.savePhotos")}
-            busy={actions.busy === "photos"}
-            disabled={!detail}
-            onPress={actions.savePhotos}
-          />
-          <Action
-            icon="drive"
-            label={t("mobile.files.drive")}
-            disabled={!detail}
-            onPress={() => {
-              if (onDrive) onDrive(actions.drive);
-              else actions.drive();
-            }}
-          />
-        </View>
+        {ANDROID ? (
+          <View style={styles.actions}>{buttons}</View>
+        ) : (
+          <View style={styles.tools}>
+            {pageButtons ? (
+              <Glass liquid interactive={false} style={styles.group}>
+                <Step icon="left" label={t("mobile.files.previous")} page={prev} onTurn={onTurn} />
+                {labelRoom ? (
+                  <Text
+                    variant="footnote"
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    style={[styles.counter, { color: colors.ink, width: labelRoom }]}
+                  >
+                    {position}
+                  </Text>
+                ) : null}
+                <Step icon="right" label={t("mobile.files.next")} page={next} onTurn={onTurn} />
+              </Glass>
+            ) : null}
+            <Glass
+              liquid
+              interactive={false}
+              style={[styles.group, styles.commands, { minWidth: totalActions * ROUND }]}
+            >
+              {buttons}
+            </Glass>
+          </View>
+        )}
       </Chrome>
     </>
   );
@@ -1017,26 +1087,60 @@ export function Round({
   label,
   onPress,
   disabled = false,
+  busy = false,
   plate = PLATE,
 }: {
   icon: IconName;
   label: string;
   onPress: () => void;
   disabled?: boolean;
+  busy?: boolean;
   plate?: string;
 }) {
   return (
     <PressScale
       to={0.9}
       onPress={onPress}
-      disabled={disabled}
+      disabled={disabled || busy}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled: disabled || busy, busy }}
       hitSlop={4}
-      style={[styles.round, { backgroundColor: plate }]}
+      style={[styles.round, { backgroundColor: plate }, disabled && !busy && styles.dimmed]}
       contentStyle={styles.center}
     >
-      <Icon name={icon} size={20} color={WHITE} />
+      {busy ? <ActivityIndicator color={WHITE} /> : <Icon name={icon} size={20} color={WHITE} />}
+    </PressScale>
+  );
+}
+
+/** Keep both hit targets in place when the first or last page is reached. */
+function Step({
+  icon,
+  label,
+  page,
+  onTurn,
+}: {
+  icon: "left" | "right";
+  label: string;
+  page: number | null;
+  onTurn: (page: number) => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <PressScale
+      to={0.88}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: page === null }}
+      disabled={page === null}
+      onPress={() => {
+        if (page !== null) onTurn(page);
+      }}
+      style={[styles.round, page === null && styles.dimmed]}
+      contentStyle={styles.center}
+    >
+      <Icon name={icon} size={18} color={colors.ink} weight="semibold" />
     </PressScale>
   );
 }
@@ -1054,6 +1158,7 @@ export function Action({
   busy?: boolean;
   disabled?: boolean;
 }) {
+  const { colors } = useTheme();
   return (
     <PressScale
       to={0.92}
@@ -1061,16 +1166,24 @@ export function Action({
       disabled={disabled || busy}
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ busy, disabled }}
-      style={styles.action}
-      contentStyle={styles.actionIn}
+      accessibilityState={{ busy, disabled: busy || disabled }}
+      style={[styles.action, disabled && !busy && styles.dimmed]}
+      contentStyle={ANDROID ? styles.actionIn : styles.center}
     >
-      <View style={[styles.circle, { backgroundColor: PLATE }]}>
-        {busy ? <ActivityIndicator color={WHITE} /> : <Icon name={icon} size={20} color={WHITE} />}
-      </View>
-      <Text variant="caption" style={[styles.bold, styles.actionLabel, { color: WHITE }]} numberOfLines={2}>
-        {label}
-      </Text>
+      {ANDROID ? (
+        <>
+          <View style={[styles.circle, { backgroundColor: PLATE }]}>
+            {busy ? <ActivityIndicator color={WHITE} /> : <Icon name={icon} size={20} color={WHITE} />}
+          </View>
+          <Text variant="caption" style={[styles.bold, styles.actionLabel, { color: WHITE }]} numberOfLines={2}>
+            {label}
+          </Text>
+        </>
+      ) : busy ? (
+        <ActivityIndicator color={colors.ink} />
+      ) : (
+        <Icon name={icon} size={22} color={colors.ink} />
+      )}
     </PressScale>
   );
 }
@@ -1094,7 +1207,7 @@ export const viewerStyles = StyleSheet.create({
   // A video's controls, over the picture, on the screen's sides.
   videoBar: { position: "absolute", left: 0, right: 0, paddingHorizontal: SCREEN_X },
   videoShade: { position: "absolute", left: 0, right: 0, top: -VIDEO_SHADE_PAST },
-  cantPlay: { gap: 10, paddingHorizontal: 32 },
+  cantPlay: { gap: 8, paddingHorizontal: 32 },
   cantPlayText: { textAlign: "center" },
   top: {
     position: "absolute",
@@ -1104,8 +1217,8 @@ export const viewerStyles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    paddingHorizontal: 14,
-    paddingBottom: 10,
+    paddingHorizontal: SCREEN_X,
+    paddingBottom: 8,
   },
   title: { flex: 1, minWidth: 0, alignItems: "center" },
   titleLine: { textAlign: "center" },
@@ -1123,11 +1236,24 @@ export const viewerStyles = StyleSheet.create({
   center: { alignItems: "center", justifyContent: "center" },
   sides: { position: "absolute", left: 0, right: 0, height: ROUND },
   side: { position: "absolute", top: 0 },
-  bottom: { position: "absolute", left: 0, right: 0, bottom: 0, paddingTop: 6 },
-  actions: { flexDirection: "row", gap: 8, paddingHorizontal: SCREEN_X, paddingTop: 10 },
+  bottom: { position: "absolute", left: 0, right: 0, bottom: 0, paddingTop: 4 },
+  tools: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingHorizontal: SCREEN_X,
+    paddingTop: 8,
+  },
+  group: { flexDirection: "row", alignItems: "center", height: 52, borderRadius: 26 },
+  commands: { flex: 1, maxWidth: 288, alignItems: "stretch" },
+  counter: { textAlign: "center", fontWeight: "600", fontVariant: ["tabular-nums"] },
+  dimmed: { opacity: 0.36 },
+  actions: { flexDirection: "row", gap: 8, paddingHorizontal: SCREEN_X, paddingTop: 8 },
   // Four actions share the row evenly, a long label on two lines under its circle (a 320-point screen included).
   action: { flex: 1 },
-  actionIn: { alignItems: "center", gap: 6 },
+  actionIn: { alignItems: "center", gap: 8 },
   actionLabel: { textAlign: "center" },
   circle: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" },
 });

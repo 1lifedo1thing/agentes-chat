@@ -372,6 +372,14 @@ export function pageStep(index: number, by: -1 | 1, count: number): number | nul
   return to >= 0 && to < count ? to : null;
 }
 
+/** The iOS viewer keeps the page count between the arrows if the translated text fits. Otherwise
+ * show it in the subtitle. Keep 44 points for every button, including both ends of the gallery. */
+export function pagerLabelRoom(width: number, scale: number, label: string, actions: number): number {
+  const space = width - 8 - (actions + 2) * 44;
+  const wanted = Math.ceil(Math.max(44, label.length * 8 * scale));
+  return label && space >= wanted ? wanted : 0;
+}
+
 /** `id@version` pairs for the picture viewer's route (`?files=a@2,b@1`), and back. */
 /** A picture or a video, when the place a viewer opened from knew which (`mediaViewOf`). */
 export type MediaView = "image" | "video";

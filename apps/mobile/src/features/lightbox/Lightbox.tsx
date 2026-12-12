@@ -4,11 +4,22 @@ import { Image } from "expo-image";
 import { useRootNavigationState } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import type { VideoThumbnail } from "expo-video";
-import { type MutableRefObject, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BackHandler, type LayoutChangeEvent, Platform, StyleSheet, useWindowDimensions, View } from "react-native";
+import {
+  type MutableRefObject,
+  type ReactNode,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { BackHandler, type LayoutChangeEvent, StyleSheet, useWindowDimensions, View } from "react-native";
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from "react-native-gesture-handler";
 import PagerView from "react-native-pager-view";
 import Animated, {
+  cancelAnimation,
   measure,
   ReduceMotion,
   type SharedValue,
@@ -107,12 +118,12 @@ export function Lightbox() {
   );
 }
 
-/** One spring for opening and closing: slow and settling without overshoot (lighter on Android's faster frames). */
-const SPRING = { mass: Platform.OS === "ios" ? 1.25 : 0.75, damping: 300, stiffness: 800, overshootClamping: true };
+/** A quick, nearly critically damped lift. Stop at the target so the crop never overshoots its tile. */
+const SPRING = { mass: 1, damping: 60, stiffness: 1100, overshootClamping: true };
 /** A pull let go short of closing springs back from the speed it was let go at. */
-const BACK_SPRING = { stiffness: 700, damping: 50, mass: 1 };
+const BACK_SPRING = { stiffness: 800, damping: 50, mass: 1, overshootClamping: true };
 /** Fading in and out with no tile to grow from or land in, or with reduced motion (an opacity change, kept then). */
-const FADE = { duration: 200, reduceMotion: ReduceMotion.Never };
+const FADE = { duration: 140, reduceMotion: ReduceMotion.Never };
 /** Stepping aside for a screen pushed from it, and coming back as the screen it opened over slides back in. */
 const ASIDE_OUT = { duration: 120, reduceMotion: ReduceMotion.Never };
 const ASIDE_IN = { duration: 220, reduceMotion: ReduceMotion.Never };
@@ -164,8 +175,8 @@ function measureIn(ref: ViewRef | null, host: ViewRef): Box | null {
 }
 
 /**
- * Opens: the tile measured, then the spring, two UI frames later (a first frame that arrives late would carry a
- * missed vsync's time and make the spring jump). A close asked for meanwhile wins.
+ * The first UI frame after layout has both the host and the tile in the same coordinate space.
+ * Measure and start on that frame's clock. A close asked for meanwhile wins.
  */
 function startOpening(
   ref: ViewRef | null,
@@ -177,13 +188,11 @@ function startOpening(
   animated: boolean,
 ) {
   "worklet";
-  const box = animated ? measureIn(ref, host) : null;
-  tiles.value = { [index]: box };
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      if (closing.value) return;
-      progress.value = box ? withSpring(1, SPRING) : withTiming(1, FADE);
-    });
+    if (closing.value) return;
+    const box = animated ? measureIn(ref, host) : null;
+    tiles.value = { [index]: box };
+    progress.value = box ? withSpring(1, SPRING) : withTiming(1, FADE);
   });
 }
 
@@ -242,7 +251,6 @@ function LightboxView({
   const pullX = useSharedValue(0);
   const pullY = useSharedValue(0);
   // The tiles' views, by page, looked up again as the person pages (a deck's card, a row that came into the list).
-  // biome-ignore lint/correctness/useExhaustiveDependencies: read again on each page
   const refs = useMemo(() => items.map((it) => tileOf(it.key)?.ref ?? null), [items, index]);
   const animated = !reduced;
 
@@ -256,8 +264,8 @@ function LightboxView({
     },
   );
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: opened once, from the tile it opened at
-  useEffect(() => {
+  // Start just once, from the original tile. Swiping to another item keeps the viewer open.
+  useLayoutEffect(() => {
     scheduleOnUI(
       startOpening,
       refs[open.index] ?? null,
@@ -433,35 +441,37 @@ function LightboxView({
         {items.map((it, i) => (
           <View key={it.key} style={viewerStyles.page} collapsable={false}>
             {Math.abs(i - index) <= 1 ? (
-              <Page
-                item={it}
-                pageIndex={i}
-                active={i === index && !aside}
-                screen={screen}
-                area={full}
-                paging={paging}
-                openProgress={openProgress}
-                closing={closing}
-                tileBoxes={tileBoxes}
-                tileRef={refs[i] ?? null}
-                hostRef={hostRef}
-                pullX={pullX}
-                pullY={pullY}
-                animated={animated}
-                draft={i === index ? draft : null}
-                pins={i === index && it.kind === "image" ? pins : NO_PINS}
-                videoClock={videoClock}
-                chrome={chrome}
-                restTick={restTick}
-                barsBottom={bars.bottom}
-                drag={drag}
-                onChrome={setChrome}
-                onHold={setHolding}
-                onTap={onTap}
-                onZoom={onZoom}
-                onPin={openPin}
-                onMark={markHere}
-              />
+              <PageSlot visible={i === index}>
+                <Page
+                  item={it}
+                  pageIndex={i}
+                  active={i === index && !aside}
+                  screen={screen}
+                  area={full}
+                  paging={paging}
+                  openProgress={openProgress}
+                  closing={closing}
+                  tileBoxes={tileBoxes}
+                  tileRef={refs[i] ?? null}
+                  hostRef={hostRef}
+                  pullX={pullX}
+                  pullY={pullY}
+                  animated={animated}
+                  draft={i === index ? draft : null}
+                  pins={i === index && it.kind === "image" ? pins : NO_PINS}
+                  videoClock={videoClock}
+                  chrome={chrome}
+                  restTick={restTick}
+                  barsBottom={bars.bottom}
+                  drag={drag}
+                  onChrome={setChrome}
+                  onHold={setHolding}
+                  onTap={onTap}
+                  onZoom={onZoom}
+                  onPin={openPin}
+                  onMark={markHere}
+                />
+              </PageSlot>
             ) : null}
           </View>
         ))}
@@ -484,6 +494,15 @@ function LightboxView({
     </Animated.View>
   );
 }
+
+/** Leave each native pager cell in place. The tapped photo mounts first, then its neighbours at
+ * lower priority. A page selected in the meantime never waits for the background render. */
+function PageSlot({ visible, children }: { visible: boolean; children: ReactNode }) {
+  const ready = useDeferredValue(true, visible);
+  return visible || ready ? children : null;
+}
+
+const STILL_FRAME = { ...restingFrame(AT_REST), growing: false, fades: false };
 
 /**
  * One page. The page in sight follows a pull of the finger (at 1×, and not while the pages slide); let go far or fast
@@ -613,27 +632,37 @@ function Page({
     takeReveal(file.id);
   }, [waiting, video, file.id]);
 
+  // Catch a returning picture where it is. The opening transform already interpolates towards
+  // the pulled placement, so even a quick pull during the lift follows the finger continuously.
+  const from = useSharedValue({ x: 0, y: 0 });
   const pull = usePanGesture({
     enabled: active && !zoomed && !paging,
     activeOffsetY: [-10, 10],
     failOffsetX: [-10, 10],
     maxPointers: 1,
+    onActivate: () => {
+      "worklet";
+      if (closing.value) return;
+      cancelAnimation(pullX);
+      cancelAnimation(pullY);
+      from.value = { x: pullX.value, y: pullY.value };
+    },
     onUpdate: (e) => {
       "worklet";
-      if (openProgress.value !== 1 || closing.value) return;
-      pullX.value = e.translationX;
-      pullY.value = e.translationY;
+      if (closing.value) return;
+      pullX.value = from.value.x + e.translationX;
+      pullY.value = from.value.y + e.translationY;
     },
     onDeactivate: (e) => {
       "worklet";
-      if (openProgress.value !== 1 || closing.value) return;
-      if (pullCloses(e.translationY, e.velocityY)) {
+      if (closing.value) return;
+      if (pullCloses(from.value.y + e.translationY, e.velocityY, e.canceled)) {
         // Closing from where it was let go: the pull stays, the spring carries it back into its tile.
         startClosing(tileRef, hostRef, tileBoxes, pageIndex, openProgress, closing, animated);
         return;
       }
-      pullX.value = withSpring(0, { ...BACK_SPRING, velocity: e.velocityX });
-      pullY.value = withSpring(0, { ...BACK_SPRING, velocity: e.velocityY });
+      pullX.value = withSpring(0, { ...BACK_SPRING, velocity: e.canceled ? 0 : e.velocityX });
+      pullY.value = withSpring(0, { ...BACK_SPRING, velocity: e.canceled ? 0 : e.velocityY });
     },
   });
   // A video's page: a tap goes to its player (`ViewerVideo`: the controls, then pause), else the bars come and go.
@@ -646,7 +675,7 @@ function Page({
     enabled: active && !paging,
     onDeactivate: (e) => {
       "worklet";
-      if (e.canceled || openProgress.value !== 1 || closing.value) return;
+      if (e.canceled || closing.value) return;
       scheduleOnRN(tappedVideo);
     },
   });
@@ -655,10 +684,11 @@ function Page({
 
   // Its frame this moment: growing or landing (the window crops it), or at rest or under the pull.
   const frame = useDerivedValue<Frame & { growing: boolean; fades: boolean }>(() => {
+    if (!active) return STILL_FRAME;
     const p = openProgress.value;
-    const placed: Placement = active ? pulledPlacement(pullX.value, pullY.value, screen, radius) : AT_REST;
+    const placed: Placement = pulledPlacement(pullX.value, pullY.value, screen, radius);
     const box = tileBoxes.value[pageIndex];
-    if (active && p < 1 && box && aspect) {
+    if (p < 1 && box && aspect) {
       return {
         ...frameAt(p, shownBox(box, aspect, contain), area, aspect, placed, radius),
         growing: true,

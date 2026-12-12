@@ -15,6 +15,7 @@ import {
   fileRoute,
   isMediaFile,
   mediaViewOf,
+  pagerLabelRoom,
   pageStep,
   resolveDownloadUrl,
   safeFileName,
@@ -338,7 +339,16 @@ describe("viewer", () => {
     expect(pageStep(0, 1, 1)).toBeNull();
   });
 
-  test("several pictures: 2 de 4 in the head, ‹ › on the sides (gone while zoomed) slide the pager as a swipe", () => {
+  test("the page count moves back to the title before a control would drop below its touch target", () => {
+    expect(pagerLabelRoom(358, 1, "2 de 4", 4)).toBe(48);
+    expect(pagerLabelRoom(320, 1, "2 de 4", 4)).toBe(48);
+    expect(pagerLabelRoom(319, 1, "2 de 4", 4)).toBe(0);
+    expect(pagerLabelRoom(288, 1, "2 de 4", 3)).toBe(48);
+    expect(pagerLabelRoom(358, 2, "12 of 100", 4)).toBe(0);
+    expect(pagerLabelRoom(358, 1, "", 4)).toBe(0);
+  });
+
+  test("several pictures: one count and two arrows, hidden while zoomed, that page like the swipe", () => {
     const viewer = src("features/files/ImageViewer.tsx");
     expect(viewer).toContain('count > 1 ? t("mobile.files.place", { index: index + 1, count }) : ""');
     expect(viewer).toContain("[place, who, author, savedWhen(savedAt(detail))].filter(Boolean)");
@@ -831,19 +841,18 @@ describe("a document's head", () => {
     expect(copy).toContain('else toast({ title: t("mobile.app.failed"), icon: "x" });');
   });
 
-  test("a picture's head: × on the left, the name and its line centred beside it, a space as wide on the right", () => {
+  test("a picture's name and its line are centered between Close and Download", () => {
     const viewer = readFileSync(join(import.meta.dir, "../../src/features/files/ImageViewer.tsx"), "utf8");
-    const bar = viewer.slice(
-      viewer.indexOf("[styles.top, { paddingTop: insets.top + 8 }]"),
-      viewer.indexOf("</Chrome>"),
-    );
+    const bar = viewer.slice(viewer.indexOf("paddingTop: insets.top + 8"), viewer.indexOf("</Chrome>"));
     // iOS's head (Android's is Material's app bar, below).
     const top = bar.slice(bar.indexOf(") : ("));
     expect(top.indexOf('icon="x"')).toBeGreaterThan(-1);
     expect(top.indexOf('icon="x"')).toBeLessThan(top.indexOf("{info?.name"));
     // One line each, a long name shortened in its middle so the kind of file stays.
     expect(top).toContain('numberOfLines={1} ellipsizeMode="middle"');
-    expect(top.indexOf("{info?.name")).toBeLessThan(top.indexOf('<View pointerEvents="none" style={styles.round} />'));
+    expect(top.indexOf("{info?.name")).toBeLessThan(top.indexOf("{download}"));
+    expect(viewer).toContain('label={t("artifacts.download")}');
+    expect(viewer).toContain("onPress={() => void actions.download()}");
     expect(viewer).toContain('title: { flex: 1, minWidth: 0, alignItems: "center" },');
     expect(viewer).not.toContain('flexBasis: "100%"');
   });
