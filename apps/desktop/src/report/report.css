@@ -31,9 +31,6 @@
 .dk-report__error {
   color: #b42a20;
 }
-.dk-report__help:empty {
-  display: none;
-}
 .dk-report__notes {
   margin: 0;
   padding: 12px;
