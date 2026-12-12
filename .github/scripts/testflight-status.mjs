@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 
 const { ASC_API_KEY_ID: kid, ASC_API_ISSUER_ID: iss, IOS_BUILD_NUMBER: number, RUNNER_TEMP } = process.env;
-const key = readFileSync(`${RUNNER_TEMP}/AuthKey.p8`);
+if (!number || !/^[1-9]\d{0,9}$/.test(number)) throw new Error("Expected a numeric TestFlight build number");
+const key = process.env.ASC_API_KEY_P8 || readFileSync(`${RUNNER_TEMP}/AuthKey.p8`);
+const once = process.argv.includes("--once");
 const encode = (data) => Buffer.from(JSON.stringify(data)).toString("base64url");
 
 async function read(path) {
@@ -26,29 +28,57 @@ async function read(path) {
 async function report() {
   const { data } = await read("/v1/apps?filter[bundleId]=chat.agentes.app");
   if (data.length !== 1) throw new Error("Could not identify the iOS app");
-  const path = `/v1/builds?filter[app]=${data[0].id}&filter[version]=${number}&include=buildBetaDetail`;
+  const app = data[0].id;
+  const path = `/v1/builds?filter[app]=${app}&filter[version]=${number}&filter[buildAudienceType]=INTERNAL_ONLY&include=buildBetaDetail`;
   const end = Date.now() + 10 * 60 * 1000;
   let last;
   while (Date.now() < end) {
-    const { data: builds, included } = await read(path);
-    const build = builds[0]?.attributes;
+    const result = await read(path);
+    let build = result.data[0]?.attributes;
+    let included = result.included;
+    let uploadState;
+    if (!build) {
+      // An upload is visible before the TestFlight build. The upload also links to the exact build Apple created.
+      const uploads = await read(
+        `/v1/apps/${app}/buildUploads?filter[cfBundleVersion]=${number}&filter[platform]=IOS&include=build`,
+      );
+      const upload = uploads.data[0];
+      uploadState = upload?.attributes.state?.state;
+      const id = upload?.relationships?.build?.data?.id;
+      if (id) {
+        const detail = await read(`/v1/builds/${id}?include=buildBetaDetail`);
+        build = detail.data.attributes;
+        included = detail.included;
+      }
+    }
     const internal = included?.find((item) => item.type === "buildBetaDetails")?.attributes.internalBuildState;
-    const state = [build?.buildAudienceType, build?.processingState, internal].filter(Boolean).join(" / ") || "Waiting";
+    const state = build
+      ? [build.buildAudienceType, build.processingState, internal].filter(Boolean).join(" / ")
+      : uploadState
+        ? `Upload ${uploadState}`
+        : "Waiting";
     if (state !== last) console.log(`Build ${number}: ${state}`);
     last = state;
     if (build?.buildAudienceType && build.buildAudienceType !== "INTERNAL_ONLY") {
       throw new Error("Apple did not confirm the internal audience");
     }
-    if (internal === "IN_BETA_TESTING" && build?.processingState === "VALID") return;
     if (
+      build?.buildAudienceType === "INTERNAL_ONLY" &&
+      internal === "IN_BETA_TESTING" &&
+      build.processingState === "VALID"
+    )
+      return;
+    if (
+      uploadState === "FAILED" ||
       ["INVALID", "FAILED"].includes(build?.processingState) ||
       (internal && !["PROCESSING", "READY_FOR_BETA_TESTING"].includes(internal))
     ) {
       throw new Error(`Build ${number}: ${state}`);
     }
+    if (once) break;
     await wait(30000);
   }
-  console.warn(`::warning::Upload complete. Internal testing not yet confirmed for build ${number} (${last}).`);
+  console.warn(`::warning::Internal testing not yet confirmed for build ${number} (${last}).`);
 }
 
 await report();

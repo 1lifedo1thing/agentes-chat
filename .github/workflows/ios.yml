@@ -30,6 +30,10 @@ on:
         description: "TestFlight Internal Only (upload to the team only, keep the current version)"
         type: boolean
         default: false
+      status_build:
+        description: "Check an existing internal TestFlight build number only. Skips building and uploading."
+        type: string
+        required: false
       release:
         description: "fix = 0.0.x, feature = 0.x.0, major = x.0.0; none = build the current version (a branch always does)"
         type: choice
@@ -65,7 +69,7 @@ permissions:
 
 concurrency:
   # Pictures and builds don't cancel each other.
-  group: ios-${{ github.ref }}${{ inputs.screens && '-screens' || '' }}${{ inputs.watch && '-watch' || '' }}
+  group: ios-${{ github.ref }}${{ inputs.screens && '-screens' || '' }}${{ inputs.watch && '-watch' || '' }}${{ inputs.status_build && '-status' || '' }}
   cancel-in-progress: true
 
 defaults:
@@ -73,11 +77,31 @@ defaults:
     shell: bash
 
 jobs:
+  status:
+    if: ${{ inputs.status_build }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Check internal TestFlight build
+        env:
+          IOS_BUILD_NUMBER: ${{ inputs.status_build }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+        run: node .github/scripts/testflight-status.mjs --once
+
   # Before any build, so a failed bump costs no build minutes. On main with `release` = fix/feature/major the version
   # goes up (apps/mobile/versions.json's ios, the other store's untouched), committed and tagged ios-v<version>
   # on main, as the desktop app's (desktop.yml); elsewhere, with none, or a build kept as an artifact (no upload), the build carries the current version.
   version:
-    if: ${{ !inputs.screens && !inputs.watch }}
+    if: ${{ !inputs.screens && !inputs.watch && !inputs.status_build }}
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
@@ -329,7 +353,7 @@ jobs:
   # preview link is opened at launch (`-perfOpen`, src/lib/perf-bench.ts) and walks itself, saying each step in the
   # device log; a picture is taken after each. The pictures are the run's artifact.
   screens:
-    if: ${{ inputs.screens }}
+    if: ${{ inputs.screens && !inputs.status_build }}
     runs-on: ${{ vars.CI_RUNNER_MACOS || 'xcode-27' }}
     # Each picture waits for the Simulator (20 to 60 s on this runner), and the walk for it.
     timeout-minutes: 120
@@ -481,7 +505,7 @@ jobs:
   # large and a small watch. Only the watch's two targets build (no CocoaPods: they use none). The pictures are the
   # run's artifact.
   watch:
-    if: ${{ inputs.watch }}
+    if: ${{ inputs.watch && !inputs.status_build }}
     runs-on: ${{ vars.CI_RUNNER_MACOS || 'xcode-27' }}
     timeout-minutes: 60
     permissions:
