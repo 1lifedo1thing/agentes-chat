@@ -784,7 +784,7 @@ a.mi-ref:hover code {
   text-decoration: none;
 }
 a.mi-pr:hover {
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--tray-hover, color-mix(in srgb, var(--ink) 10%, transparent));
 }
 .mi-session__more {
   display: flex;

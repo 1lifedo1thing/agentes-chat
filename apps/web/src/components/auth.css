@@ -207,7 +207,7 @@
     transform 0.25s var(--out);
 }
 .auth__fix:hover {
-  background: var(--plate);
+  background: var(--tray-hover, var(--plate));
 }
 .auth__quiet {
   align-self: center;

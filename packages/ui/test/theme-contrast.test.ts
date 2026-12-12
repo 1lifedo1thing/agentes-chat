@@ -154,7 +154,7 @@ describe.each(["light", "dark"] as const)("the %s theme", (theme) => {
 
     test("a field's edge keeps 3:1 against its own face and the surface around it", () => {
       const edge = over(token("field-line"), ground("field-bg"), vars);
-      const pairs = ["field-bg", "bg", "pane", "raised", "glass-solid"].map(
+      const pairs = ["field-bg", "bg", "pane", "raised", "raised-2", "glass-solid"].map(
         (bg): Pair => [`field edge on ${bg}`, edge, ground(bg)],
       );
       expect(short(pairs, 3)).toEqual([]);
@@ -170,5 +170,36 @@ describe.each(["light", "dark"] as const)("the %s theme", (theme) => {
       const pairs = TRAY_GROUNDS.map((bg, i): Pair => [`tray on ${bg}`, trays[i] ?? "", ground(bg)]);
       expect(short(pairs, 1.2)).toEqual([]);
     });
+
+    // A hover lights up: over a tray (a chip, a clear button, a [[link]]) it is one more step of ink, never the
+    // surface's own hover plate, which is darker than the tray here; a field's hover edge is a step past its rest.
+    test("a hover is a visible step off its rest, over a tray and on a field's edge", () => {
+      const pairs = TRAY_GROUNDS.map(
+        (bg, i): Pair => [`tray hover on ${bg}`, over("var(--tray-hover)", ground(bg), vars), trays[i] ?? ""],
+      );
+      const face = ground("field-bg");
+      pairs.push([
+        "field hover edge",
+        over(token("field-line-hover"), face, vars),
+        over(token("field-line"), face, vars),
+      ]);
+      expect(short(pairs, 1.3)).toEqual([]);
+    });
   }
+});
+
+/** A hover or a highlight painted with the sunken tone sinks below its surface in dark: the kit's go through the tray. */
+test("no hover or highlight in the kit paints the bare sunken tone", () => {
+  const css = (sheets[1] ?? "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const holes = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, selector = ""]) =>
+      /:hover|:focus-visible|:focus-within|\[data-highlighted\]|\[data-active\]/.test(selector),
+    )
+    .filter(([, , body = ""]) =>
+      [...body.matchAll(/background(?:-color)?\s*:\s*([^;]+)/g)].some(
+        ([, value = ""]) => /--(surface-)?sunken\b/.test(value) && !value.includes("--tray"),
+      ),
+    )
+    .map(([, selector = ""]) => selector.trim().replace(/\s+/g, " "));
+  expect(holes).toEqual([]);
 });

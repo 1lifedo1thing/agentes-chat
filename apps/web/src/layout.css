@@ -6693,7 +6693,7 @@ html:not([data-pointer]) .avatar-builder__swatch:focus-visible {
   cursor: pointer;
 }
 .wiki-link:hover {
-  background: var(--plate);
+  background: var(--tray-hover, var(--plate));
 }
 .wiki-link--missing {
   /* No chip behind it, so no chip's side padding: its words line up with the text around them. */
