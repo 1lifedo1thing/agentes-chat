@@ -9,12 +9,12 @@ import type { Expression } from "@agenteschat/ui/agent/engine";
 export const MEMBERS_SHOWN = 3;
 
 /** A member's tile in a channel's header: on iOS's bar over the name, on Android's before "⋮" (its 48 row). */
-export const MEMBER_TILE = { ios: 38, android: 30 } as const;
+export const MEMBER_TILE = { ios: 36, android: 30 } as const;
 
 /** A narrow outline in the page color separates the portraits, including over a wallpaper. */
 export const MEMBER_RIM = 2;
 /** Leave the middle of each face and its initials visible, including the two behind the centre portrait. */
-const memberStep = (tile: number) => tile - Math.round(tile / 6);
+const memberStep = (tile: number) => tile - 1;
 
 /** Who a channel's header shows: the first `shown`, in the roster's order. */
 export function membersRow<T>(roster: readonly T[], shown = MEMBERS_SHOWN): T[] {
@@ -29,7 +29,7 @@ export function membersWidth(faces: number, tile: number): number {
 /** A shallow arc of portraits. Keep the pixels upright and move the middle portrait a little higher and forward. */
 export function memberPosition(index: number, count: number, tile: number) {
   const center = count === 3 && index === 1;
-  return { left: index * memberStep(tile), bottom: center ? 2 : 0, zIndex: center ? 1 : 0 };
+  return { left: index * memberStep(tile), bottom: center ? 4 : 0, zIndex: center ? 1 : 0 };
 }
 
 /** The faces an agent makes, one per tap, when its body in its DM's header is tapped. */

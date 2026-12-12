@@ -49,7 +49,7 @@ describe("a channel's members in its header", () => {
           const prev = positions[i - 1];
           if (!prev) continue;
           expect(pos.left - prev.left).toBeLessThan(tile);
-          expect(pos.left - prev.left - MEMBER_RIM).toBeGreaterThanOrEqual(tile * 0.75);
+          expect(pos.left - prev.left - MEMBER_RIM).toBeGreaterThanOrEqual(tile * 0.9);
         }
       }
       const center = memberPosition(1, 3, tile);
