@@ -67,7 +67,7 @@ export function ChatTargets({
   return (
     <>
       <Recipients
-        key={`agents:${typed}`}
+        query={typed}
         title={t("mobile.find.agents")}
         rows={agents}
         renderRow={(a) => {
@@ -89,7 +89,7 @@ export function ChatTargets({
         }}
       />
       <Recipients
-        key={`people:${typed}`}
+        query={typed}
         title={t("mobile.new.people")}
         rows={found.people}
         renderRow={(p) => (
@@ -119,19 +119,27 @@ export function ChatTargets({
 
 /** Independent limits let a person reach the other group without paging through the whole workspace. */
 function Recipients<T>({
+  query,
   title,
   rows,
   renderRow,
   children,
 }: {
+  query: string;
   title: string;
   rows: readonly T[];
   renderRow: (row: T) => ReactNode;
   children?: ReactNode;
 }) {
   const { t } = useTranslation();
-  const [pages, setPages] = useState(1);
+  // Reset only the page limit. Keying the whole group by query remounts every matching face on each keystroke.
+  const [expanded, setExpanded] = useState<{ query: string; pages: number } | null>(null);
+  if (expanded && expanded.query !== query) {
+    setExpanded(null);
+    return null;
+  }
   if (!rows.length && !children) return null;
+  const pages = expanded?.pages ?? 1;
   const { shown, remaining } = recipientPage(rows, pages);
   return (
     <View>
@@ -143,7 +151,7 @@ function Recipients<T>({
             label={t("mobile.activity.more")}
             value={String(remaining)}
             accent
-            onPress={() => setPages((n) => n + 1)}
+            onPress={() => setExpanded({ query, pages: pages + 1 })}
           />
         ) : null}
         {children}
