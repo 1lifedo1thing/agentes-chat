@@ -26,6 +26,15 @@ describe("a short conversation above the composer", () => {
     expect(clampedOpeningEnd({ ...clamped, scroll: 92, distanceFromEnd: 0 }, 106, 0)).toBe(false);
     expect(clampedOpeningEnd(clamped, 56, 0)).toBe(false);
   });
+  test("restores a lost composer inset even when the messages alone exceed the viewport", () => {
+    // On Android 15, 781.5 dp of messages in 760 dp of space briefly stopped at 21.5 instead of 127.5.
+    const clipped = { scroll: 21.5, distanceFromEnd: 106, isFollowingEnd: true };
+    expect(clampedOpeningEnd(clipped, 106, 0)).toBe(true);
+    expect(clampedOpeningEnd({ ...clipped, distanceFromEnd: 105.75 }, 106, 0)).toBe(true);
+    expect(clampedOpeningEnd({ ...clipped, distanceFromEnd: 20 }, 106, 0)).toBe(false);
+    expect(clampedOpeningEnd({ ...clipped, isFollowingEnd: false }, 106, 0)).toBe(false);
+    expect(clampedOpeningEnd(clipped, 106, 1)).toBe(false);
+  });
   test("leaves intentional scrolls, jumps and reading positions alone", () => {
     expect(clampedOpeningEnd(clamped, 106, 1)).toBe(false);
     expect(clampedOpeningEnd({ ...clamped, isFollowingEnd: false }, 106, 0)).toBe(false);

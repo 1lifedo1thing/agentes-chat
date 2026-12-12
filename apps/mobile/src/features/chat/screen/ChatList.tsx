@@ -269,8 +269,10 @@ export function useListPlacement({
       if (
         Platform.OS === "android" &&
         aimed.current === 0 &&
-        nativeEvent.contentOffset.y === 0 &&
-        nativeEvent.contentSize.height <= nativeEvent.layoutMeasurement.height
+        Math.abs(
+          nativeEvent.contentOffset.y -
+            Math.max(0, nativeEvent.contentSize.height - nativeEvent.layoutMeasurement.height),
+        ) < 1
       )
         afterLayout(aimed, restoreOpeningEnd);
       watchList();
@@ -400,8 +402,11 @@ export function useListPlacement({
     if (PERF_BENCH) markChatOpening("ready");
     checkInitialLine.current?.();
     checkInitialLine.current = null;
+    // On a cold Android link the fallback can reveal the list before it starts following the end.
+    // Recheck the inset now that its first scroll and the list's own placement have both run.
+    if (Platform.OS === "android" && listPlaced.get() && aimed.current === 0) afterLayout(aimed, restoreOpeningEnd);
     revealOpened();
-  }, [revealOpened]);
+  }, [aimed, listPlaced, restoreOpeningEnd, revealOpened]);
   useEffect(() => {
     if (!rowsComplete) return;
     if (PERF_BENCH) markChatOpening("rowsComplete");
