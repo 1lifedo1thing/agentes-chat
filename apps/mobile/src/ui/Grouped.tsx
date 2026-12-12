@@ -676,8 +676,10 @@ function Row({
   const chevron = opensScreen && selected === undefined;
   // A value's quiet color: the system's secondary label on iOS, the secondary ink on Android (Material's, at 4.5:1).
   const quiet = ANDROID ? c.muted : c.label2;
-  // Off, the row's marks fade and its words go faint, never fainter: what says why it is off stays readable.
+  // Off, the row's marks fade and its words go faint, never fainter: what says why it is off stays readable. The lines
+  // under the label go faint with it: Android draws them darker than faint, which put them over their own label.
   const dim = disabled ? styles.off : null;
+  const underTone = disabled ? "faint" : small.tone;
   const tone = disabled
     ? c.faint
     : danger
@@ -890,14 +892,14 @@ function Row({
   const under = (
     <>
       {summary ? (
-        <Text variant={SMALL_TEXT.variant} numberOfLines={1} style={{ color: valueColor }}>
+        <Text variant={SMALL_TEXT.variant} numberOfLines={1} style={{ color: disabled ? c.faint : valueColor }}>
           {summary}
         </Text>
       ) : null}
       {sub ? (
         <Text
           variant={small.variant}
-          tone={small.tone}
+          tone={underTone}
           numberOfLines={subLines}
           {...(subLines !== 1 ? { onTextLayout: linesOf("sub") } : {})}
           style={subTone === "amber" ? { color: c.amberInk } : null}
@@ -918,7 +920,7 @@ function Row({
         below
       )}
       {belowText ? (
-        <Text variant={small.variant} tone={small.tone} numberOfLines={2}>
+        <Text variant={small.variant} tone={underTone} numberOfLines={2}>
           {belowText}
         </Text>
       ) : null}
@@ -974,7 +976,7 @@ function Row({
       {/* iOS's marks at the end. Android's list has none: the value is the summary, a choice its radio, and a row that
           opens a screen says so by opening it. */}
       {menu && !ANDROID ? (
-        <View style={onLine(ROW_MARK.menu)}>
+        <View style={[onLine(ROW_MARK.menu), dim]}>
           <MenuMark />
         </View>
       ) : null}
@@ -989,7 +991,7 @@ function Row({
         </View>
       ) : null}
       {chevron && !ANDROID ? (
-        <View style={onLine(ROW_MARK.disclosure)}>
+        <View style={[onLine(ROW_MARK.disclosure), dim]}>
           <Disclosure />
         </View>
       ) : null}
@@ -999,13 +1001,16 @@ function Row({
         // row keeps its height.
         <Pressable
           onPress={remove.onPress}
+          disabled={disabled}
           unstable_pressDelay={PRESS_DELAY}
           android_ripple={rippleOf(c.ripple, ICON_RIPPLE)}
           accessibilityRole="button"
           accessibilityLabel={remove.label}
           style={({ pressed }) => [styles.button, styles.remove, buttonOnLine, pressed ? pressedFill : null]}
         >
-          <Icon name="x" size={REMOVE_GLYPH} color={ANDROID ? c.muted : c.faint} />
+          <View style={dim}>
+            <Icon name="x" size={REMOVE_GLYPH} color={ANDROID ? c.muted : c.faint} />
+          </View>
         </Pressable>
       ) : null}
       {buttons?.length ? (
@@ -1014,13 +1019,16 @@ function Row({
             <Pressable
               key={b.label}
               onPress={b.onPress}
-              disabled={b.disabled}
+              disabled={disabled || b.disabled}
               unstable_pressDelay={PRESS_DELAY}
               android_ripple={rippleOf(c.ripple, ICON_RIPPLE)}
               accessibilityRole="button"
               accessibilityLabel={b.label}
-              accessibilityState={{ disabled: Boolean(b.disabled) }}
-              style={({ pressed }) => [styles.button, b.disabled ? styles.buttonOff : pressed ? pressedFill : null]}
+              accessibilityState={{ disabled: disabled || Boolean(b.disabled) }}
+              style={({ pressed }) => [
+                styles.button,
+                disabled || b.disabled ? styles.buttonOff : pressed ? pressedFill : null,
+              ]}
             >
               <Icon name={b.icon} size={BUTTON_GLYPH} color={ANDROID ? c.muted : c.ink2} />
             </Pressable>
@@ -1036,7 +1044,7 @@ function Row({
           // well; as the finger lands, what an action will need starts to load (`onOpen`). A row that is off takes no
           // touch there.
           <View
-            style={[styles.menu, m3.menu, buttonOnLine]}
+            style={[styles.menu, m3.menu, buttonOnLine, dim]}
             pointerEvents={disabled ? "none" : "auto"}
             onStartShouldSetResponder={() => true}
             {...(actions.onOpen ? { onTouchStart: actions.onOpen } : {})}
@@ -1047,7 +1055,7 @@ function Row({
       ) : null}
       {/* After the row's own buttons: the mark says what a tap on the rest of the row opens. */}
       {more ? (
-        <View style={onLine(MORE_GLYPH)}>
+        <View style={[onLine(MORE_GLYPH), dim]}>
           <Icon name="more" size={MORE_GLYPH} color={quiet} />
         </View>
       ) : moreRoom ? (
@@ -1055,13 +1063,16 @@ function Row({
       ) : null}
     </>
   );
-  // VoiceOver reads the row as one: its ×, its buttons and its menu's actions are its actions.
-  const a11y = [
-    ...(remove ? [{ name: "delete", label: remove.label, run: remove.onPress }] : []),
-    ...(action && !disabled ? [{ name: "action", label: action.said ?? action.label, run: action.onPress }] : []),
-    ...(buttons ?? []).filter((b) => !b.disabled).map((b) => ({ name: b.label, label: b.label, run: b.onPress })),
-    ...(actions?.items ?? []).map((a) => ({ name: a.label, label: a.label, run: a.onPress })),
-  ];
+  // VoiceOver reads the row as one: its ×, its buttons and its menu's actions are its actions (none while it is off,
+  // as none of them takes a touch then).
+  const a11y = disabled
+    ? []
+    : [
+        ...(remove ? [{ name: "delete", label: remove.label, run: remove.onPress }] : []),
+        ...(action ? [{ name: "action", label: action.said ?? action.label, run: action.onPress }] : []),
+        ...(buttons ?? []).filter((b) => !b.disabled).map((b) => ({ name: b.label, label: b.label, run: b.onPress })),
+        ...(actions?.items ?? []).map((a) => ({ name: a.label, label: a.label, run: a.onPress })),
+      ];
   const row = (
     <RowPressable
       onPress={press}
