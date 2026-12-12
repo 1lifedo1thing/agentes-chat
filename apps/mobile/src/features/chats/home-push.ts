@@ -38,8 +38,11 @@ export function holdChatsHome(navigation: Navigator) {
  * queue, another React commit and an effect before it reached this stack. Check the active route again
  * at press time. The caller keeps the link for any other layout, a sheet, a thread or a native preview.
  */
-export function openFromChatsHome(channelId: string): boolean {
-  if (!home?.isFocused() || !isSafeId(channelId)) return false;
+export function openFromChatsHome(channelId: string, route?: (reason: string) => void): boolean {
+  if (!home?.isFocused() || !isSafeId(channelId)) {
+    route?.(!home ? "noHome" : "notAtHome");
+    return false;
+  }
   const stack = home.getParent()?.getParent();
   const state = stack?.getState();
   if (
@@ -49,8 +52,19 @@ export function openFromChatsHome(channelId: string): boolean {
     state.routes.length !== 1 ||
     state.routes[0]?.name !== "(tabs)" ||
     !state.routeNames.includes(CHAT)
-  )
+  ) {
+    route?.(
+      !stack?.dispatchSync
+        ? "noDispatch"
+        : state?.type !== "stack"
+          ? "noStack"
+          : state.index !== 0 || state.routes.length !== 1
+            ? "anotherScreen"
+            : "otherStack",
+    );
     return false;
+  }
+  route?.("direct");
   stack.dispatchSync({ type: "NAVIGATE", target: state.key, payload: { name: CHAT, params: { channelId } } });
   return true;
 }

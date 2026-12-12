@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { slideListeners } from "@/agent/live";
-import { noteChatPush, noteDirectChatPush, PERF_BENCH } from "@/lib/perf-bench";
+import { noteChatPush, noteChatRoute, PERF_BENCH } from "@/lib/perf-bench";
 import { sectionSheetUp } from "../dock/sheets";
 import { openFromChatsHome } from "./home-push";
 
@@ -15,9 +15,11 @@ export function startChatPush(channelId: string) {
 /** A tap on an existing DM or channel, including the same action on a measuring walk. */
 export function openChatRow(channelId: string, followLink: () => void) {
   startChatPush(channelId);
-  if (Platform.OS === "ios" && !sectionSheetUp() && openFromChatsHome(channelId)) {
-    if (PERF_BENCH) noteDirectChatPush();
+  if (
+    Platform.OS === "ios" &&
+    !sectionSheetUp() &&
+    openFromChatsHome(channelId, PERF_BENCH ? noteChatRoute : undefined)
+  )
     return;
-  }
   followLink();
 }

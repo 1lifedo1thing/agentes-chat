@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { BLOCKS_KEPT, BLOCKS_KEPT_CHARS, blocksOf } from "../../src/features/chat/logic";
+import { idleModules } from "../../src/features/chat/prepare-screen";
 import { prepareOpenings, prepareRows } from "../../src/features/chat/row-text";
 import {
   DIVIDER_KEY,
@@ -10,6 +11,36 @@ import {
   unreadKey,
 } from "../../src/features/chat/screen/rows";
 import { message, translator } from "./fixtures";
+
+test("screen code is evaluated once across idle turns, never while away from the list", () => {
+  const waiting = new Set<() => void>();
+  const ran: number[] = [];
+  const warm = idleModules([() => ran.push(1), () => ran.push(2), () => ran.push(3)]);
+  const idle = (fn: () => void) => {
+    waiting.add(fn);
+    return () => waiting.delete(fn);
+  };
+  function turn() {
+    for (const fn of [...waiting]) {
+      waiting.delete(fn);
+      fn();
+    }
+  }
+  const leave = warm(idle);
+  expect(ran).toEqual([]);
+  turn();
+  expect(ran).toEqual([1]);
+  leave();
+  turn();
+  expect(ran).toEqual([1]);
+  warm(idle);
+  turn();
+  expect(ran).toEqual([1, 2]);
+  turn();
+  warm(idle);
+  expect(ran).toEqual([1, 2, 3]);
+  expect(waiting.size).toBe(0);
+});
 
 const reads = { t: await translator("pt-BR"), language: "pt-BR", myHandle: "ada", names: false };
 const row = (i: number) => ({

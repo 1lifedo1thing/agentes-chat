@@ -209,6 +209,7 @@ export const ConversationItem = memo(function ConversationItem({
         <ListRow
           onPress={press}
           onTouchStart={warm}
+          {...(Platform.OS === "ios" ? { unstable_pressDelay: 40 } : {})}
           {...hold}
           accessibilityRole="button"
           accessibilityLabel={a11y}

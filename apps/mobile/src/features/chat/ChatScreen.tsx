@@ -9,6 +9,7 @@ import {
   startTransition,
   useCallback,
   useContext,
+  useDeferredValue,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -125,6 +126,7 @@ export function ChatScreen({
   handoffId,
   focusId,
   openAtEnd = false,
+  pushed = false,
 }: {
   channelId: string;
   threadId?: string | null;
@@ -133,6 +135,8 @@ export function ChatScreen({
   focusId?: string | null;
   /** Open at the latest message, never at the "Novas" line or an unread thread's root (a tapped push). */
   openAtEnd?: boolean;
+  /** A full-screen iPhone push, excluding native previews and in-place launches. */
+  pushed?: boolean;
 }) {
   // Measuring builds only: the screen's first render starts the opening's moments, and its first commit is one of them,
   // as are the end of the task that made it (its views handed to the system: the push can start) and the next frame.
@@ -149,6 +153,12 @@ export function ChatScreen({
   );
   // A thread's screen: its message stays marked in the conversation under it, and its first rows fade in, in turn.
   useMarkThreadOpen(threadId ?? null);
+  // Let UIKit take the native bar and start moving on tap. React can prepare the body immediately
+  // afterwards, interruptibly, without waiting for a JS frame or a timer. Keep explicit destinations
+  // together with their placement logic. A split, a preview or a swap in place doesn't need this turn.
+  const [sliding] = useState(() => pushed && !threadId && !handoffId && !focusId && !handed && !openAtEnd);
+  const showBody = useDeferredValue(true, !sliding);
+  if (!showBody) return null;
   // Its rows read the agents' questions once for the conversation (`ConversationRowData`), its sheets included.
   return (
     <ThreadLanding on={Boolean(threadId)}>
@@ -157,6 +167,7 @@ export function ChatScreen({
           <FocusLive>
             <OpenHandoffProvider handoffId={handoffId ?? null}>
               <Chat
+                sliding={sliding}
                 channelId={channelId}
                 threadId={threadId ?? null}
                 focusId={focusId ?? handed}
@@ -172,12 +183,14 @@ export function ChatScreen({
 }
 
 function Chat({
+  sliding,
   channelId,
   threadId,
   focusId,
   quietFocus,
   openAtEnd,
 }: {
+  sliding: boolean;
   channelId: string;
   threadId: string | null;
   focusId: string | null;
@@ -282,10 +295,14 @@ function Chat({
   // Keep row measurement off the task that hands the screen to UIKit. When messages are already here, React
   // can start preparing them at lower priority after that commit. The window fits a full-screen iPhone push.
   // A real layout arriving first takes precedence and also handles previews and split panes.
-  const [{ listUp, size: openingSize }, askListUp] = useReducer(firstListFrame, {
-    listUp: LIST_WITH_SCREEN,
-    size: null,
-  });
+  const [{ listUp, size: openingSize }, askListUp] = useReducer(
+    firstListFrame,
+    sliding && !peeking && pane === null,
+    (bodyAfterPush) => ({
+      listUp: LIST_WITH_SCREEN || bodyAfterPush,
+      size: bodyAfterPush ? windowSize() : null,
+    }),
+  );
   if (PERF_BENCH && listUp) markChatOpening("listUp");
   const fullPageReady = !peeking && pane === null && Boolean((isThread ? threadMessages.data : top.data)?.length);
   useEffect(() => {

@@ -149,7 +149,7 @@ let openingValues: Record<string, number | null> = {};
 
 // The system may keep a pressed row visible for the whole push. Time from the navigation request, including
 // routing and the screen's first task, separately from the list's own measurements. Never log a conversation id.
-let requested: { channelId: string; at: number; direct?: boolean } | null = null;
+let requested: { channelId: string; at: number; route?: string } | null = null;
 const sampler =
   PERF_BENCH && Platform.OS === "ios"
     ? requireOptionalNativeModule<{ measureChatPush?: () => void }>("ChatEdge")
@@ -160,8 +160,8 @@ export function noteChatPush(channelId: string) {
   sampler?.measureChatPush?.();
 }
 
-export function noteDirectChatPush() {
-  if (PERF_BENCH && requested) requested.direct = true;
+export function noteChatRoute(route: string) {
+  if (PERF_BENCH && requested) requested.route = route;
 }
 
 /** The conversation's screen drew for the first time: a new opening's moments start here. */
@@ -173,7 +173,8 @@ export function noteChatScreen(channelId: string) {
   openingValues = {};
   if (requested?.channelId === channelId && screen - requested.at < 5000) {
     openingStages.request = requested.at;
-    openingValues.direct = requested.direct ? 1 : 0;
+    openingValues.direct = requested.route === "direct" ? 1 : 0;
+    if (requested.route) openingValues[requested.route] = 1;
   }
   requested = null;
 }

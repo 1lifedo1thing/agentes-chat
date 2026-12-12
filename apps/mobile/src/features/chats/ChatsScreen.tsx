@@ -38,6 +38,7 @@ import {
 } from "@/ui";
 import { router } from "@/ui/navigation";
 import { useRowMenus } from "../channel-sectors/menus";
+import { prepareScreen } from "../chat/prepare-screen";
 import { useRowMyHandle, useRowNamesComputers } from "../chat/row-data";
 import { useRowEnv } from "../chat/row-env";
 import { prepareOpenings } from "../chat/row-text";
@@ -227,13 +228,18 @@ function HomeFocus({ onFresh, recent }: { onFresh: (keys: ReadonlySet<string>) =
       whenIdle(() => {
         if (!frameClock.idleHeld) run();
       });
+    let cancelCode: (() => void) | undefined;
     let cancel = afterLaunch(() => {
+      cancelCode = prepareScreen(idle);
       cancel = idle(() => {
         const pages = recent.split(" ").map((id) => qc.getQueryData<Message[]>(keys.messages(orgId, id)) ?? []);
         cancel = prepareOpenings(pages, { t, language, myHandle, names }, idle);
       });
     });
-    return () => cancel();
+    return () => {
+      cancelCode?.();
+      cancel();
+    };
   }, [focused, recent, orgId, qc, t, language, myHandle, names]);
   // What the person chose to open when the app starts goes over Conversas, once (ADR 0108).
   useOpenStart(focused);
