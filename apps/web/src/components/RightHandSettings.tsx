@@ -161,7 +161,7 @@ const planKind = (kind: string | undefined): PlanKind | null => (kind && kind !=
  * "Sua IA" (ADR 0137 §11): one line that opens, with what answers the viewer in their own DM with the right hand under
  * its name (the maker's mark, its name, what it is to them: Claude · seu plano), or that nothing does yet. Its dialog
  * holds the choice: their own plan (connecting one, or another) or the workspace's AI. The DM's header opens the same
- * dialog from the model, while the side panel and settings show the account and whose it is.
+ * dialog from the model. Settings shows the account and whose it is.
  */
 export function RightHandMinePicker({ agent, header = false }: { agent: Agent; header?: boolean }) {
   const { t } = useTranslation();
@@ -422,15 +422,6 @@ function RightHandPowersRow() {
       </Dialog>
     </>
   );
-}
-
-/** "Sua IA"'s explanation, the ⓘ of the section the status stands in. */
-export function useRightHandMineHint(agent: Agent) {
-  const { t } = useTranslation();
-  return {
-    name: t("common.about", { label: t("rightHand.settings.mine") }),
-    text: t("rightHand.settings.mineHelp", agentGrammar(agent.name)),
-  };
 }
 
 function RightHandForm({ agent }: { agent: Agent }) {
