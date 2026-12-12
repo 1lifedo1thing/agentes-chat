@@ -167,7 +167,10 @@ export function RoleChannelsScreen({ roleId }: { roleId: string }) {
         <>
           {groups.map((g) => (
             <View key={g.id ?? "none"}>
-              <GroupedHeader>{g.name ?? t("mobile.roles.channels.ungrouped")}</GroupedHeader>
+              {/* Channels in no category, alone: the page's header above already names the list. */}
+              {groups.length === 1 && !g.id ? null : (
+                <GroupedHeader>{g.name ?? t("mobile.roles.channels.ungrouped")}</GroupedHeader>
+              )}
               <GroupedList>
                 {g.channels.map((c) => {
                   const fixed = isGeneral(c) || !managesChannel(c, viewer.userId, org);
