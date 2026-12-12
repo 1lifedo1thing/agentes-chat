@@ -66,7 +66,7 @@ import { JumpToMessageContext } from "../WorkLine";
 import { ChatMessage, type RowHands } from "./ChatMessage";
 import { ENTER } from "./constants";
 import { createValueStore, useLatest, useValueOf, type ValueStore } from "./hooks";
-import { type ListBox, REACH_LAST, reachOf, whenIdle } from "./reach";
+import { type ListBox, placingEnd, REACH_LAST, reachOf, whenIdle } from "./reach";
 import {
   DIVIDER_KEY,
   dividerInPlace,
@@ -649,6 +649,7 @@ export function ChatList({
   dragging,
   takeOver,
   movement,
+  glide,
   releaseAtEnd,
   openPinsHere,
   goToPinHere,
@@ -720,6 +721,7 @@ export function ChatList({
     | "isFresh"
     | "dragging"
     | "movement"
+    | "glide"
     | "releaseAtEnd"
     | "openedMessages"
     | "timePull"
@@ -792,6 +794,11 @@ export function ChatList({
   // The list's reach once it shows and the push has ended: one step per idle moment up to a screen's height
   // (`reachOf`). A drag before it is there takes it there at once (`onDragStart`), so a fling never outruns the rows.
   const [reachStep, setReachStep] = useState(0);
+  // A full-screen iPhone opening at its end can measure more rows just after the push.
+  // Keep the last bubble still as those estimates become real sizes. Only remember its key.
+  const last = shownRows.at(-1)?.key;
+  const [firstEnd] = useState(() => (openingSize && !openingLine && !settled ? last : undefined));
+  const placing = placingEnd(reachStep, firstEnd, last, glide);
   useEffect(() => {
     if (!placed || !settled || reachStep >= REACH_LAST) return;
     return whenIdle(() => setReachStep((step) => Math.min(REACH_LAST, step + 1)));
@@ -1124,7 +1131,7 @@ export function ChatList({
                                 // whose size the list follows too) keep the end in view, but only while the
                                 // person is near it, and never while newer messages wait to load under one
                                 // opened far up (`gap`).
-                                maintainScrollAtEnd={followAtEnd(movement, readHold, gap)}
+                                maintainScrollAtEnd={followAtEnd(movement, readHold, gap, placing)}
                                 maintainScrollAtEndThreshold={STICK_TO_END_THRESHOLD}
                                 // Older pages above and rows changing size keep what is on screen still.
                                 maintainVisibleContentPosition

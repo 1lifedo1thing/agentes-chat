@@ -21,6 +21,12 @@ export const reachOf = (step: number, windowHeight: number) =>
       ? Math.max(OPEN_DRAW_DISTANCE, Math.round(windowHeight / 2))
       : Math.round(windowHeight);
 
+/** Only the unchanged tail of the opening page needs silent corrections. A drag takes the
+ * reach to its last step, and a send or the jump button starts its own glide immediately. */
+export function placingEnd(step: number, first: string | undefined, last: string | undefined, glide: number) {
+  return step < REACH_LAST && first !== undefined && first === last && glide === 0;
+}
+
 /** The room the list will fill. A pinned card or a preview can take some of it, so those measure for themselves. */
 export interface ListBox {
   width: number;

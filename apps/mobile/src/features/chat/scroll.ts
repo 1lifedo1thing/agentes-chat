@@ -27,8 +27,17 @@ export const scrollMotion = (reduced: boolean) => (reduced ? INSTANT : GLIDE);
 export const listRevealMs = (motion: ReturnType<typeof scrollMotion>, sliding: boolean) =>
   motion.animated && !sliding ? 80 : 0;
 
-export const followAtEnd = (motion: ReturnType<typeof scrollMotion>, reading: boolean, gap: boolean) =>
-  reading || gap ? false : motion;
+/** While the first rows are being measured, an estimated height changing above the viewport
+ * is a layout correction. Animating it can pull the entire conversation down and then back up. */
+export function followAtEnd(
+  motion: ReturnType<typeof scrollMotion>,
+  reading: boolean,
+  gap: boolean,
+  placingEnd = false,
+) {
+  if (reading || gap) return false;
+  return placingEnd ? INSTANT : motion;
+}
 
 /** A layout correction queued before a drag or a new destination must never take the list back from the reader. */
 export function afterLayout(

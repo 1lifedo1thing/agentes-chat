@@ -929,6 +929,7 @@ function Chat({
                     dragging={dragging}
                     takeOver={takeOver}
                     movement={movement}
+                    glide={follow.glide}
                     releaseAtEnd={releaseAtEnd}
                     openPinsHere={openPinsHere}
                     goToPinHere={goToPinHere}

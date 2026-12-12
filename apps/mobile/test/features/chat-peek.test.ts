@@ -154,7 +154,7 @@ describe("the peek's wiring", () => {
     expect(list).toContain("refScrollView={listScroll}");
     expect(list).toContain("contentInsetEndAdjustment={listEnd}");
     expect(list).toContain('keyboardLiftBehavior="whenAtEnd"');
-    expect(list).toContain("maintainScrollAtEnd={followAtEnd(movement, readHold, gap)}");
+    expect(list).toContain("maintainScrollAtEnd={followAtEnd(movement, readHold, gap, placing)}");
     expect(chat).toContain("const listScroll = useAnimatedRef<Animated.ScrollView>();");
     // Listened to once the push has ended, as the face mounts.
     expect(chat).toContain("const pull = usePullPastEnd(listScroll, peekAgentId !== null && settled);");

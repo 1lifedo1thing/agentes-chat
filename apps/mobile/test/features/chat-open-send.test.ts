@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { openingDockHeight, rememberDockHeight } from "../../src/features/chat/dock-height";
+import { placingEnd, REACH_LAST } from "../../src/features/chat/screen/reach";
 import { followAtEnd, listRevealMs, scrollMotion } from "../../src/features/chat/scroll";
 import { chatScreenSource } from "./chat-screen-source";
 
@@ -55,6 +56,25 @@ test("sending and following the end share the motion setting and never pull a re
     expect(followAtEnd(movement, false, true)).toBe(false);
     expect(followAtEnd(movement, true, true)).toBe(false);
   }
+});
+
+test("measuring the opening page keeps the tail still without interrupting sends or following an unread line", () => {
+  const movement = scrollMotion(false);
+  for (const step of [0, REACH_LAST - 1]) {
+    const measuring = placingEnd(step, "last", "last", 0);
+    expect(measuring).toBe(true);
+    expect(followAtEnd(movement, false, false, measuring)).toBe(scrollMotion(true));
+    expect(followAtEnd(movement, true, false, measuring)).toBe(false);
+    expect(followAtEnd(movement, false, true, measuring)).toBe(false);
+    expect(placingEnd(step, undefined, undefined, 0)).toBe(false);
+    expect(placingEnd(step, undefined, "last", 0)).toBe(false);
+    expect(placingEnd(step, "last", "next", 0)).toBe(false);
+    expect(placingEnd(step, "last", "last", 1)).toBe(false);
+  }
+  const placed = placingEnd(REACH_LAST, "last", "last", 0);
+  expect(placed).toBe(false);
+  expect(followAtEnd(movement, false, false, placed)).toBe(movement);
+  expect(followAtEnd(scrollMotion(true), false, false, placed)).toBe(scrollMotion(true));
 });
 
 test("a message sent slides up into view in one motion and is there at once, whole", () => {
