@@ -3024,15 +3024,27 @@
     },
     /**
      * Rule 8: an icon button in a header (a `header`, the sidebar's top, a dialog's or a details' head) shows its plate
-     * under the pointer, held down and while it is on (`aria-pressed`), as every icon button does: a painted box, or a
-     * painted `::before` or `::after` (a glyph's), never only its icon's colour.
+     * under the pointer and held down, and a toggle (`aria-pressed`) keeps it while on: each looked at off and on,
+     * whichever the screen caught. A plate is a painted box, or a painted `::before` or `::after` over the whole box (a
+     * glyph's), never only the icon's colour. A channel header's button keeps its plate while what it opens is open
+     * (`aria-expanded`) too: only there, as the kit's ⋯ in a dialog's head shows none. Not looked at: a bar that is no
+     * `header`. A hover plate kept under `@media (hover: hover)` reads as missing where the page has no hover (a phone's
+     * width): keep a header's out of it.
      */
     headplate(out) {
       pointerSheets();
+      // A status dot or a faded plate is no plate.
       const plated = (el) =>
         [null, "::before", "::after"].some((at) => {
           const s = getComputedStyle(el, at);
-          return (!at || s.content !== "none") && (painted(s.backgroundColor) || s.backgroundImage !== "none");
+          const whole =
+            !at ||
+            (s.content !== "none" &&
+              +s.opacity > 0 &&
+              s.visibility !== "hidden" &&
+              parseFloat(s.width) >= el.clientWidth - 1 &&
+              parseFloat(s.height) >= el.clientHeight - 1);
+          return whole && (painted(s.backgroundColor) || s.backgroundImage !== "none");
         });
       const buttons = ":is(.ac-btn--icon,.ac-btn--glyph):not(:disabled,[aria-disabled=true])";
       for (const btn of document.querySelectorAll(buttons)) {
@@ -3041,24 +3053,34 @@
         // The pointer is over the button and every box around it. Each one's class comes back as it was.
         const chain = [];
         for (let p = btn; p; p = p.parentElement) chain.push([p, p.getAttribute("class")]);
-        const point = (cls) => {
-          for (const [p] of chain) p.classList.add(cls);
-        };
         const missed = [];
-        point(HOVER);
-        if (!plated(btn)) missed.push("hover");
-        point(ACTIVE);
-        if (!plated(btn)) missed.push("press");
-        for (const [p, cls] of chain) {
-          if (cls === null) p.removeAttribute("class");
-          else p.setAttribute("class", cls);
+        const point = (state) => {
+          for (const [cls, how] of [
+            [HOVER, "hover"],
+            [ACTIVE, "press"],
+          ]) {
+            for (const [p] of chain) p.classList.add(cls);
+            if (!plated(btn)) missed.push(state ? `${state}+${how}` : how);
+          }
+          for (const [p, cls] of chain) {
+            if (cls === null) p.removeAttribute("class");
+            else p.setAttribute("class", cls);
+          }
+        };
+        const toggles = [
+          ["aria-pressed", "on"],
+          ["aria-expanded", "open"],
+        ].filter(([attr]) => btn.hasAttribute(attr) && (attr === "aria-pressed" || btn.matches(".channel__icon")));
+        const was = toggles.map(([attr]) => [attr, btn.getAttribute(attr)]);
+        for (const [attr] of toggles) btn.setAttribute(attr, "false");
+        point("");
+        for (const [attr, state] of toggles) {
+          btn.setAttribute(attr, "true");
+          if (!plated(btn)) missed.push(state);
+          point(state);
+          btn.setAttribute(attr, "false");
         }
-        const pressed = btn.getAttribute("aria-pressed");
-        if (pressed !== null) {
-          btn.setAttribute("aria-pressed", "true");
-          if (!plated(btn)) missed.push("on");
-          btn.setAttribute("aria-pressed", pressed);
-        }
+        for (const [attr, value] of was) btn.setAttribute(attr, value);
         if (missed.length)
           out.push({ rule: "headplate", node: btn, el: sig(btn), box: sig(head), side: missed.join(" ") });
       }
