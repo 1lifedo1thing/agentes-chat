@@ -555,6 +555,7 @@ const styles = StyleSheet.create({
   },
   // What isn't a grouped list (the headers, the own app's fields, what went wrong) keeps the lists' rhythm.
   block: { paddingTop: 16 },
-  more: { alignItems: "flex-start", paddingTop: 8 },
+  // Its words where the groups' headers and footers start, 16 in from the cards.
+  more: { alignItems: "flex-start", paddingTop: 8, paddingHorizontal: 16 },
   guide: { gap: 8, paddingHorizontal: 16 },
 });

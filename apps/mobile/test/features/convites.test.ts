@@ -533,8 +533,13 @@ describe("Convidar pessoas on the phone", () => {
     expect(invite).toContain("const renewing = plain && !shown && (renew.isIdle || renew.isPending);");
     expect(invite).toContain('const ADDRESS_PENDING = "…\\n\\u00a0\\n\\u00a0";');
     // A long host wraps the address whole, never cut, here and on Editar link.
-    expect(invite).toContain("label={shown?.url ?? ADDRESS_PENDING} labelLines={0}");
-    expect(src("features/members/InviteEdit.tsx")).toContain('<GroupedRow icon="link" label={url} labelLines={0} />');
+    // Broken after its slashes, never at a hyphen.
+    expect(invite).toMatch(
+      /label=\{shown \? breaksAfterSlashes\(heldWhole\(shown\.url\)\) : ADDRESS_PENDING\}\s*labelLines=\{0\}/,
+    );
+    expect(src("features/members/InviteEdit.tsx")).toContain(
+      '<GroupedRow icon="link" label={breaksAfterSlashes(heldWhole(url))} labelLines={0} />',
+    );
     // Never "Crie o link para copiar." while no Criar link row is there.
     expect(invite).toMatch(/: renewing\s*\? "\\u00a0"\s*: t\("invites\.linkEmpty"\)/);
     // Opening renews the workspace's link to 30 days: only the defaults renew it, an empty body returns it as it is.

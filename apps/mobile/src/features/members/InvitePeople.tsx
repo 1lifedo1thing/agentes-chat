@@ -13,7 +13,7 @@ import {
   useWorkspaceLimits,
 } from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate } from "@agenteschat/client/lib/format";
+import { formatShortDate, heldWhole } from "@agenteschat/client/lib/format";
 import { useHeldWhile } from "@agenteschat/client/lib/hold";
 import {
   INVITE_LINK_DEFAULTS,
@@ -31,6 +31,7 @@ import { overLimitText } from "@agenteschat/client/lib/message-length";
 import { aiStateOf, onlyOwnerReplies } from "@agenteschat/client/lib/no-ai";
 import { can } from "@agenteschat/client/lib/permissions";
 import { playSound } from "@agenteschat/client/lib/sounds";
+import { breaksAfterSlashes } from "@agenteschat/client/lib/text";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { useLocalSearchParams, usePreventRemove } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -513,7 +514,14 @@ function LinkMode({
       <GroupedList>
         {shown || renewing
           ? [
-              <GroupedRow key="url" icon="link" label={shown?.url ?? ADDRESS_PENDING} labelLines={0} faint={!shown} />,
+              // Broken after its slashes, never at a hyphen.
+              <GroupedRow
+                key="url"
+                icon="link"
+                label={shown ? breaksAfterSlashes(heldWhole(shown.url)) : ADDRESS_PENDING}
+                labelLines={0}
+                faint={!shown}
+              />,
               <GroupedRow
                 key="copy"
                 icon={copied ? "check" : "copy"}
