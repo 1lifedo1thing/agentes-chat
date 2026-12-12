@@ -11,7 +11,7 @@ import { PEEK_AT } from "@/features/chat/peek";
 import { DockBox } from "@/features/chat/screen/ChatDock";
 import { MenuBar } from "@/features/chat/screen/ChatHeader";
 import { DOCK_SIDE } from "@/features/chat/screen/constants";
-import { MemberButton, MemberPortraits } from "@/features/chat/screen/HeaderWho";
+import { MemberButton, MemberPhoto, MemberPortraits } from "@/features/chat/screen/HeaderWho";
 import { ChannelName } from "@/features/chat/screen/pills";
 import {
   FRONT_TILE,
@@ -22,7 +22,7 @@ import {
   TOP_EDGE_REACH,
 } from "@/features/chat/screen/who-logic";
 import { useTour } from "@/features/preview/tour";
-import { AgentTile } from "@/features/shared/Face";
+import { AgentPortrait } from "@/features/shared/Face";
 import { PushedHeader } from "@/features/shared/parts";
 import { SheetHostProvider } from "@/features/shared/SheetHost";
 import { Composer, PersonAvatar, SCREEN_X, Text } from "@/ui";
@@ -80,9 +80,11 @@ function HeaderPreview() {
   const { back, front } = memberLayers(agentInFront ? ["João", "agent", "Maria"] : ["João", "Maria", "agent"]);
   const portrait = (name: string, tile: number) =>
     name === "agent" ? (
-      <AgentTile key={name} size={tile} radius={Math.round(tile * 0.3)} agentId="preview-agent" />
+      <AgentPortrait key={name} size={tile} agentId="preview-agent" />
     ) : (
-      <PersonAvatar key={name} size={tile} radius={Math.round(tile * 0.3)} name={name} />
+      <MemberPhoto key={name} tile={tile}>
+        <PersonAvatar size={tile} radius={Math.round(tile * 0.3)} name={name} />
+      </MemberPhoto>
     );
   const members = (
     <MemberPortraits tile={size}>{back.map((name) => (name ? portrait(name, size) : null))}</MemberPortraits>
