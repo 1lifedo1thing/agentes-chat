@@ -17,6 +17,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AgentAvatar } from "@/agent/AgentAvatar";
 import { checkScanAccess, type ScanAccess, scanAddressRoute } from "@/features/auth/scan-access";
+import { Quiet } from "@/features/auth/sign-in-parts";
 import { ALLOW_HTTP } from "@/lib/server";
 import { AuthScaffold } from "@/ui/auth/AuthScaffold";
 import { Button } from "@/ui/Button";
@@ -112,15 +113,19 @@ export default function Scan() {
       setAccess("loading");
       check(access === "allow" ? Camera.requestCameraPermissionsAsync : Camera.getCameraPermissionsAsync);
     };
+    const denied = access === "settings";
     return (
-      <AuthScaffold title={t("mobile.auth.scan.cameraTitle")} subtitle={t("mobile.auth.scan.cameraText")}>
+      <AuthScaffold
+        title={denied ? t("mobile.auth.scan.deniedTitle") : t("mobile.auth.scan.cameraTitle")}
+        subtitle={denied ? t("mobile.auth.scan.deniedText") : t("mobile.auth.scan.cameraText")}
+      >
         <Button
           variant="primary"
           wide
           label={access === "retry" ? t("mobile.common.retry") : t(`mobile.auth.scan.${access}`)}
           onPress={act}
         />
-        <Button variant="ghost" wide label={t("mobile.auth.scan.typeAddress")} onPress={typeAddress} />
+        <Quiet label={t("mobile.auth.scan.typeAddress")} onPress={typeAddress} />
       </AuthScaffold>
     );
   }

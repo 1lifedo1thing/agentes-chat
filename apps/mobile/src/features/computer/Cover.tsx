@@ -64,7 +64,7 @@ export function Cover({
   /** Dimmed, not covered: the picture under it stays in sight (a switch between watching and control, a question). */
   clear?: boolean;
 }) {
-  const { colors: c, shadows } = useTheme();
+  const { colors: c, shadows, scheme } = useTheme();
   const last = useContext(LastPictureContext);
   const [stageWidth, setStageWidth] = useState(0);
   // Keep the same reading width as type grows, up to the available space inside the cover.
@@ -112,6 +112,8 @@ export function Cover({
         !fill && coverFrame(stageWidth),
         !fill && Boolean(action) && styles.aboveDock,
         { backgroundColor: sky ? c.sunken : SCREEN_OFF },
+        // The switched-off glass is nearly the dark page's own color: its edge drawn, so the screen keeps its shape.
+        !fill && !sky && scheme === "dark" ? { borderWidth: 1, borderColor: c.line2 } : null,
       ]}
     >
       {last ? (

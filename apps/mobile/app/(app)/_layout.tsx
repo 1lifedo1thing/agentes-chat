@@ -187,6 +187,7 @@ function AppSheets() {
       <Sheet.Screen name="arrival-photo" options={auto} />
       <Sheet.Screen name="arrival-permissions" options={auto} />
       <Sheet.Screen name="arrival-tour" options={auto} />
+      {/* Sized to its form, its button in sight: at half the screen its last choice and its button were under the edge. */}
       <Sheet.Screen name="wiki-new" options={auto} />
       <Sheet.Screen name="new-channel" options={o.newChannel} />
       <Sheet.Screen name="new-chat" options={full} />

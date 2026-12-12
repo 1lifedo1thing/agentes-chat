@@ -442,9 +442,9 @@ describe("grouped text at accessibility sizes", () => {
   });
 
   test("allows room for names and summaries, preserving unlimited lines and longer requested limits", () => {
-    expect(listTextLayout("android", 1)).toMatchObject({ labelLines: 1, subLines: 1 });
+    expect(listTextLayout("android", 1)).toMatchObject({ labelLines: 1, subLines: 1, summaryLines: 2 });
     for (const system of ["android", "ios"] as const) {
-      expect(listTextLayout(system, 2)).toMatchObject({ labelLines: 3, subLines: 3, stacked: true });
+      expect(listTextLayout(system, 2)).toMatchObject({ labelLines: 3, subLines: 3, summaryLines: 3, stacked: true });
       expect(listTextLayout(system, 3, 0, 5)).toMatchObject({ labelLines: 0, subLines: 5 });
     }
   });

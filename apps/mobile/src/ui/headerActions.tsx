@@ -393,37 +393,44 @@ export function useHeaderActionOptions({
               </HeaderCapsule>
             )
           : undefined;
-      // Native buttons on the left: their words (`text`) or their icons, in the bar's leading place.
+      // Native buttons on the left: their words (`text`) or their icons, in the bar's leading place. That is Material 3's
+      // navigation icon's, where the system's back stands (its 48 target 4 from the edge, in the ink): the bar holds a
+      // view 16 in, so they are pulled 12 back to it, and a text button's words then start on the title's 16. That view
+      // takes touches past its box too (patches/react-native-screens: it no longer clips its children), so the whole 48
+      // answers the finger.
       options.headerLeft = lefts.length
         ? () => (
-            <HeaderCapsule>
-              {lefts.map((a, i) =>
-                a.text ? (
-                  <BarTextButton
-                    key={`${a.icon}:${a.label}`}
-                    label={a.label}
-                    accessibilityLabel={a.accessibilityLabel ?? a.label}
-                    disabled={a.disabled ?? false}
-                    onPress={pressLeft(i)}
-                  />
-                ) : (
-                  <IconButton
-                    key={`${a.icon}:${a.label}`}
-                    icon={a.icon}
-                    label={a.accessibilityLabel ?? a.label}
-                    disabled={a.disabled ?? false}
-                    onPress={pressLeft(i)}
-                  />
-                ),
-              )}
-            </HeaderCapsule>
+            <View style={styles.navigation}>
+              <HeaderCapsule>
+                {lefts.map((a, i) =>
+                  a.text ? (
+                    <BarTextButton
+                      key={`${a.icon}:${a.label}`}
+                      label={a.label}
+                      accessibilityLabel={a.accessibilityLabel ?? a.label}
+                      disabled={a.disabled ?? false}
+                      onPress={pressLeft(i)}
+                    />
+                  ) : (
+                    <IconButton
+                      key={`${a.icon}:${a.label}`}
+                      icon={a.icon}
+                      mark={<Icon name={a.icon} size={24} color={colors.ink} />}
+                      label={a.accessibilityLabel ?? a.label}
+                      disabled={a.disabled ?? false}
+                      onPress={pressLeft(i)}
+                    />
+                  ),
+                )}
+              </HeaderCapsule>
+            </View>
           )
         : hasLeft
           ? () => <HeaderSlot slot={leftSlot} />
           : undefined;
     }
     return options;
-  }, [signature, hasLeft, leftSlot, hasLead, leadSlot]);
+  }, [signature, hasLeft, leftSlot, hasLead, leadSlot, colors.ink]);
 }
 
 /** A menu row's icon: Material 3's list item leading icon (ListTokens.ItemLeadingIconSize). */
@@ -628,6 +635,8 @@ export function BadgedBarButton({
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center" },
+  // The toolbar holds a view 16 in; Material 3's navigation icon stands 4 in.
+  navigation: { marginStart: -12 },
   // Its 48 target around the 40 pill (`TEXT_BUTTON_H`), as an icon button's: 4 above and below.
   textTarget: { paddingVertical: 4 },
   textButton: {

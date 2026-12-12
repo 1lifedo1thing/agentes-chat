@@ -4,7 +4,7 @@ import type { StickerLook, StickerMood } from "@agenteschat/ui/agent/stickers";
 import { useTranslation } from "react-i18next";
 import { useOrgMaybe } from "@/providers/org";
 import { Button, EmptyState, type EmptyStateProps, type IconName } from "@/ui";
-import { type EmptyPlace, firstUseCopy } from "./first-use";
+import { type EmptyPlace, firstUseCopy, loadFailure } from "./first-use";
 import { useDirectory } from "./hooks";
 import { agentLook } from "./logic";
 
@@ -15,22 +15,16 @@ export function useEmptyLook(): StickerLook | true {
 }
 
 /** A failed page gets its own space and one retry. A row among other useful results stays compact. */
-export function LoadFailed({ onRetry, size = "inline" }: { onRetry: () => void; size?: "inline" | "panel" | "page" }) {
+export function LoadFailed({ onRetry, size }: { onRetry: () => void; size?: EmptyStateProps["size"] }) {
   const { t } = useTranslation();
+  const failure = loadFailure(size);
   return (
     <EmptyState
-      size={size}
+      size={failure.size}
       icon="cloud"
-      title={t("mobile.common.loadFailed")}
-      action={
-        <Button
-          variant={size === "inline" ? "secondary" : "primary"}
-          size="sm"
-          wrap
-          label={t("mobile.common.retry")}
-          onPress={onRetry}
-        />
-      }
+      title={t(failure.title)}
+      {...(failure.subtitle ? { subtitle: t(failure.subtitle) } : {})}
+      action={<Button variant={failure.variant} size="sm" wrap label={t("mobile.common.retry")} onPress={onRetry} />}
     />
   );
 }

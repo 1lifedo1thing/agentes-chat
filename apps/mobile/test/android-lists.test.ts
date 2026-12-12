@@ -123,9 +123,13 @@ describe("Android's grouped lists are Material 3's lists", () => {
 
   test("what a row is set to is its summary under the label, in the secondary ink, as a setting's", () => {
     // A figure (a count, a share used) stays at the row's end, Material's trailing supporting text.
+    // A long value (a person's whole name) wraps onto a second line rather than being cut, and counts as the lines it
+    // takes: a row whose value wraps stands its lead on the label's line, as one whose label wraps.
     expect(grouped).toMatch(
-      /\{summary \? \(\s*<Text\s+variant=\{SMALL_TEXT\.variant\}\s+numberOfLines=\{summaryLines\}\s+style=\{\{ color: disabled \? c\.faint : valueColor \}\}\s*>/,
+      /\{summary \? \(\s*(?:\/\/[^\n]*\n\s*)?<Text\s+variant=\{SMALL_TEXT\.variant\}\s+numberOfLines=\{summaryLines\}\s+onTextLayout=\{linesOf\("summary"\)\}\s+style=\{\{ color: disabled \? c\.faint : valueColor \}\}\s*>/,
     );
+    expect(grouped).toContain("(summary ? laid.summary : 0) +");
+    expect(grouped).toContain("const underLines = (summary ? laid.summary : 0) + (sub ? 1 : 0)");
     expect(grouped).toContain("{summary ? null : valueLeading || valueNote ? (");
     expect(grouped).toMatch(
       /const valueColor =\s+valueTone === "ok"\s+\? c\.ok\s+: valueTone === "danger"\s+\? c\.danger\s+: valueTone === "amber"\s+\? c\.amberInk\s+: valueTone === "ink"\s+\? c\.ink2\s+: quiet;/,

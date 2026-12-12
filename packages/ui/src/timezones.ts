@@ -163,7 +163,7 @@ export function zoneOptions(
   zones = allZones(),
 ): { suggested: ZoneOption[]; rest: ZoneOption[] } {
   const seen = new Set<string>();
-  // Two ids a person can't tell apart (the phone's "Etc/UTC" and "UTC") are one suggestion: the first one asked for.
+  // Different identifiers with the same displayed name and offset need only one suggestion.
   const shown = new Set<string>();
   const top: ZoneOption[] = [];
   for (const raw of suggested) {

@@ -98,7 +98,7 @@ export function listTextLayout(os: OS, fontScale: number, labelLines = 1, subLin
     // A switch's label must tell the whole effect of changing the setting, even beside a hint.
     labelLines: expanded && hasSwitch ? 0 : lines(labelLines),
     subLines: lines(subLines),
-    summaryLines: lines(1),
+    summaryLines: lines(2),
   };
 }
 

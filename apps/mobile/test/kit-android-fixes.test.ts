@@ -69,6 +69,12 @@ describe("the kit on Android and iOS alike", () => {
     expect(button).toContain(
       "ripple={{ color: textColor === colors.ink ? colors.ripple : withAlpha(textColor, RIPPLE_ALPHA) }}",
     );
+    // No offscreen layer to dim a disabled control.
+    for (const file of ["ui/Button.tsx", "ui/HoldButton.tsx"])
+      expect({ file, offscreen: src(file).includes("needsOffscreenAlphaCompositing") }).toEqual({
+        file,
+        offscreen: false,
+      });
     // A text button's 12 at its sides, pulled back outside so its words stay where the text above starts.
     expect(button).toContain("const TEXT_PAD = 12;");
     expect(button).toContain("pullBack ? { marginHorizontal: -TEXT_PAD } : null,");
@@ -96,6 +102,16 @@ describe("the kit on Android and iOS alike", () => {
     expect(src("ui/index.ts")).toContain(
       'export { ICON_BUTTON_SIZE, IconButton, type IconButtonProps } from "./IconButton";',
     );
+  });
+
+  test("a leading bar button on Android stands where the system's back does, and its whole 48 takes the finger", () => {
+    const bar = src("ui/headerActions.tsx");
+    expect(bar).toContain("navigation: { marginStart: -12 },");
+    // Pulled 12 out of the bar's leading view: React Native drops a touch outside a group that clips its children, so
+    // the view the native header holds it in must not.
+    const screens = src("../../../patches/react-native-screens@4.30.0.patch");
+    const subview = body(screens, "rnscreens/ScreenStackHeaderSubview.kt b/", "diff --git");
+    expect(subview).toContain("+        clipChildren = false");
   });
 
   test("the formatting bar's outline isn't cut along its top by its scroll view; the bar stays where it was", () => {

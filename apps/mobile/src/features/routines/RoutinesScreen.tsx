@@ -272,7 +272,7 @@ const RoutineRow = memo(function RoutineRow({
   const next = nextText(r, new Date(now));
   // The chart has a fixed width. Give it its own line before a larger title starts wrapping mid-word.
   const stacked = useFontScale() > CHROME_MAX_SCALE;
-  const runs = <RoutineRunBars routine={r} running={isRunning(r)} toRoutine />;
+  const runs = <RoutineRunBars routine={r} running={isRunning(r)} toRoutine slots={ROW_SLOTS} />;
   return (
     <GroupedRow
       icon={needsLook ? "wait" : whenIcon(r)}
@@ -289,6 +289,9 @@ const RoutineRow = memo(function RoutineRow({
     />
   );
 });
+
+/** A row's strip: its last seven runs, half the routine's own, so its name and schedule keep the row's width. */
+const ROW_SLOTS = 7;
 
 const styles = StyleSheet.create({
   runs: { alignSelf: "flex-start", paddingVertical: 12 },

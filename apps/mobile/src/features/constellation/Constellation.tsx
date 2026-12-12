@@ -13,14 +13,16 @@ import {
 } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useLivePaused } from "@/agent/live";
 import { Dither } from "@/sky/Dither";
 import { haptics, Icon, Text } from "@/ui";
-import { useReducedMotion } from "@/ui/theme";
+import { useReducedMotion, useTheme } from "@/ui/theme";
 import { Face } from "../shared/Face";
 import { useDirectory } from "../shared/hooks";
 import { agentLook } from "../shared/logic";
 import {
+  type Box,
   fitStars,
   LABEL_WIDTH,
   namedStars,
@@ -30,6 +32,7 @@ import {
   ringAround,
   STAR_FACE,
   type Star,
+  type StarLabel,
   type StarLink,
   type StarMap,
   spriteOf,
@@ -102,7 +105,7 @@ function StarSpot({
 }: {
   star: Star;
   at: Point;
-  named: number | undefined;
+  named: StarLabel | undefined;
   selected: boolean;
   onPress: ((id: string) => void) | undefined;
 }) {
@@ -119,7 +122,11 @@ function StarSpot({
       {agent ? <Face who={{ type: "agent", id: star.id }} size={STAR_FACE} /> : null}
       {named !== undefined ? (
         <View
-          style={[styles.name, named > 0 ? { top: SPOT / 2 + named } : { bottom: SPOT / 2 - named }]}
+          style={[
+            styles.name,
+            { left: (SPOT - LABEL_WIDTH) / 2 + named.dx },
+            named.offset > 0 ? { top: SPOT / 2 + named.offset } : { bottom: SPOT / 2 - named.offset },
+          ]}
           pointerEvents="none"
         >
           <RNText
@@ -173,7 +180,18 @@ export function Constellation({ map, selected, height, onSelect, explore = true,
   const side = worldSide(map.stars.length);
   const worldW = still ? width : side;
   const worldH = still ? height : side;
-  const named = useMemo(() => namedStars(map, at, selected, worldH), [map, at, selected, worldH]);
+  // Where an explored world rests (its offset and zoom) once a star is brought to the middle or a drag ends: names follow
+  // what the window shows then, none cut by its edge.
+  const [rest, setRest] = useState<{ x: number; y: number; k: number } | null>(null);
+  const named = useMemo(() => {
+    const view: Box | undefined =
+      !still && rest && width
+        ? { x0: -rest.x / rest.k, y0: -rest.y / rest.k, x1: (width - rest.x) / rest.k, y1: (height - rest.y) / rest.k }
+        : width
+          ? { x0: 0, y0: 0, x1: worldW, y1: worldH }
+          : undefined;
+    return namedStars(map, at, selected, view);
+  }, [map, at, selected, still, rest, width, height, worldW, worldH]);
   const recent = useMemo(() => map.links.filter((l) => l.recent), [map]);
   const x = useSharedValue(0);
   const y = useSharedValue(0);
@@ -203,6 +221,7 @@ export function Constellation({ map, selected, height, onSelect, explore = true,
     const toY = height / 2 - p.y * zoom.get();
     x.set(placed.current ? withTiming(toX, FOCUS) : toX);
     y.set(placed.current ? withTiming(toY, FOCUS) : toY);
+    setRest({ x: toX, y: toY, k: zoom.get() });
     placed.current = true;
   }, [selected, at, width, height, side, x, y, zoom, still]);
 
@@ -278,15 +297,18 @@ export function Constellation({ map, selected, height, onSelect, explore = true,
       .onChange((e) => {
         x.set((v) => v + e.changeX);
         y.set((v) => v + e.changeY);
-      });
-    const pinch = Gesture.Pinch().onChange((e) => {
-      const now = zoom.get();
-      const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, now * e.scaleChange));
-      const ratio = next / now;
-      x.set(e.focalX - (e.focalX - x.get()) * ratio);
-      y.set(e.focalY - (e.focalY - y.get()) * ratio);
-      zoom.set(next);
-    });
+      })
+      .onEnd(() => scheduleOnRN(setRest, { x: x.get(), y: y.get(), k: zoom.get() }));
+    const pinch = Gesture.Pinch()
+      .onChange((e) => {
+        const now = zoom.get();
+        const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, now * e.scaleChange));
+        const ratio = next / now;
+        x.set(e.focalX - (e.focalX - x.get()) * ratio);
+        y.set(e.focalY - (e.focalY - y.get()) * ratio);
+        zoom.set(next);
+      })
+      .onEnd(() => scheduleOnRN(setRest, { x: x.get(), y: y.get(), k: zoom.get() }));
     return Gesture.Simultaneous(pan, pinch);
   }, [x, y, zoom]);
 
@@ -372,8 +394,10 @@ export function StarCard({
   style?: StyleProp<ViewStyle>;
 }) {
   const { t } = useTranslation();
+  const edge = useNightEdge();
   return (
-    <View style={[styles.card, style]} accessibilityLabel={accessibilityLabel}>
+    <View style={[styles.card, edge, style]} accessibilityLabel={accessibilityLabel}>
+      {/* Its name over the sky, never on it: a star dragged or laid out near the top passes under the name's band. */}
       {label ? (
         <View style={styles.cardHead} pointerEvents="none">
           <Icon name="sparkle" size={16} color="#ffffff" />
@@ -390,7 +414,7 @@ export function StarCard({
       <Constellation
         map={map}
         selected={selected}
-        height={label ? height - 44 : height}
+        height={label ? height - HEAD : height}
         onSelect={onSelect}
         explore={explore}
         {...(assemble ? { assemble } : {})}
@@ -417,14 +441,23 @@ export function StarCard({
 
 /** A small sky to look at, over a page or a memory. */
 export function StarStrip({ map, selected }: { map: StarMap; selected: string }) {
+  const edge = useNightEdge();
   return (
-    <View style={styles.strip}>
+    <View style={[styles.strip, edge]}>
       <Constellation map={map} selected={selected} height={170} />
     </View>
   );
 }
 
 const SPOT = 44;
+/** The card's name band over its sky. */
+const HEAD = 44;
+
+/** In dark the night is nearly the page's own color: its edge drawn, so the card keeps its shape. */
+function useNightEdge() {
+  const { colors, scheme } = useTheme();
+  return scheme === "dark" ? { borderWidth: 1, borderColor: colors.line2 } : null;
+}
 
 const styles = StyleSheet.create({
   window: { overflow: "hidden", backgroundColor: NIGHT },
@@ -433,7 +466,6 @@ const styles = StyleSheet.create({
   name: {
     position: "absolute",
     width: LABEL_WIDTH,
-    left: (SPOT - LABEL_WIDTH) / 2,
     alignItems: "center",
   },
   nameText: {
@@ -452,7 +484,7 @@ const styles = StyleSheet.create({
   pulse: { position: "absolute", left: 0, top: 0, width: 4, height: 4, backgroundColor: "#cfe0ff" },
   card: { marginHorizontal: 16, marginTop: 12, borderRadius: 20, overflow: "hidden", backgroundColor: NIGHT },
   cardHead: {
-    minHeight: 44,
+    minHeight: HEAD,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,

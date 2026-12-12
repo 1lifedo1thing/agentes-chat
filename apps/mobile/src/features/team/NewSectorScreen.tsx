@@ -43,6 +43,7 @@ export function NewSectorScreen({ channelId }: { channelId?: string }) {
     <SettingsPage
       title={t("agentGroups.newGroup")}
       {...(channelId ? { subtitle: `#${channelName ?? ""}` } : {})}
+      // The bar's word short ("Create"): "Create department" squeezed the title into "New departme…".
       action={{ label: t("mobile.new.create"), onPress: save, disabled: action.isPending || !name.trim() }}
     >
       <Gap />

@@ -7,7 +7,7 @@ import {
 } from "@agenteschat/client";
 import { whoSees } from "@agenteschat/client/lib/drive";
 import { Image } from "expo-image";
-import { memo, useState } from "react";
+import { memo, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Platform, Text as RNText, StyleSheet, View } from "react-native";
 import {
@@ -147,7 +147,7 @@ export const DriveCard = memo(function DriveCard({
           </View>
         )}
       </View>
-      <Text variant="subhead" numberOfLines={wide ? 3 : 1} style={styles.name}>
+      <Text variant="subhead" numberOfLines={wide ? 3 : 2} style={styles.name}>
         {a.title}
       </Text>
       <View style={styles.by}>
@@ -280,12 +280,23 @@ function Placeholder() {
   );
 }
 
+/**
+ * Crop a text preview inside its padding, above the separate kind strip.
+ */
+function Above({ children }: { children: ReactNode }) {
+  return (
+    <View style={[styles.above, styles.abovePad]}>
+      <View style={[styles.clip, styles.lines]}>{children}</View>
+    </View>
+  );
+}
+
 function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: "image" } | { kind: "live" }> }) {
   const { colors: c, fonts } = useTheme();
   switch (p.kind) {
     case "document":
       return (
-        <View style={styles.pad}>
+        <Above>
           <RNText
             numberOfLines={2}
             maxFontSizeMultiplier={1}
@@ -305,7 +316,7 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
               {l}
             </RNText>
           ))}
-        </View>
+        </Above>
       );
     case "table": {
       const cols = Math.max(1, p.columns.length);
@@ -318,17 +329,19 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
             head && { backgroundColor: c.sunken },
           ]}
         >
-          <RNText
-            numberOfLines={1}
-            maxFontSizeMultiplier={1}
-            style={[styles.cellText, { color: head ? c.ink2 : c.muted }, head && styles.bold, CROP]}
-          >
-            {text}
-          </RNText>
+          <View style={styles.cellClip}>
+            <RNText
+              numberOfLines={1}
+              maxFontSizeMultiplier={1}
+              style={[styles.cellText, { color: head ? c.ink2 : c.muted }, head && styles.bold, CROP]}
+            >
+              {text}
+            </RNText>
+          </View>
         </View>
       );
       return (
-        <View style={styles.table}>
+        <View style={[styles.above, styles.table]}>
           {p.columns.map((h, j) => cell(h, true, `h${j}`))}
           {p.rows.flatMap((r, i) => r.map((v, j) => cell(v, false, `${i}:${j}`)))}
         </View>
@@ -336,7 +349,7 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
     }
     case "diff":
       return (
-        <View style={styles.pad}>
+        <Above>
           {p.lines.map((l, i) => (
             <RNText
               // biome-ignore lint/suspicious/noArrayIndexKey: a static preview
@@ -353,7 +366,7 @@ function ContentPreview({ preview: p }: { preview: Exclude<CardPreview, { kind: 
               {l.text}
             </RNText>
           ))}
-        </View>
+        </Above>
       );
     case "file":
       return (
@@ -379,6 +392,13 @@ const styles = StyleSheet.create({
   },
   crop: { flex: 1, overflow: "hidden" },
   pad: { padding: 12, gap: 4 },
+  // The kind strip has its own row outside the preview.
+  above: { flex: 1, overflow: "hidden" },
+  abovePad: { padding: 12 },
+  clip: { flex: 1, overflow: "hidden" },
+  // A cell's words cropped inside its padding, not at its line.
+  cellClip: { overflow: "hidden" },
+  lines: { gap: 4 },
   line: { height: 5, borderRadius: 2, marginBottom: 2 },
   // The built-in display font is its Light face already; Android finds a built-in font by its file name, and a weight
   // would make it look for (or fake) another face.
