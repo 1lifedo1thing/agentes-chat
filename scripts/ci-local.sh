@@ -58,7 +58,8 @@ step "test web and design system" "GEOMETRY_OUT=$geometry bun test --parallel=$w
 step "geometry" "bun run check:geometry $geometry --text-size xs,xl"
 rm -rf "$geometry"
 step "test new event dialog alone" "RUN_NEW_EVENT=1 bun test --timeout 20000 apps/web/test/new-event.test.tsx"
-step "test phone and desktop apps" "bun test apps/mobile/test apps/desktop/test"
+# As in test-apps, the desktop reach picker waits for several two-second polls.
+step "test phone and desktop apps" "bun test --timeout 20000 apps/web/test/text-pin-ratchet.test.ts apps/mobile/test apps/desktop/test"
 # This branch's own history: other local branches' commits are theirs to scan.
 step "secret scan" "gitleaks git --config .gitleaks.toml --log-opts=HEAD --no-banner --redact --exit-code 1 ."
 step "boundaries" "bun run check:boundaries"
