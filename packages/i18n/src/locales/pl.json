@@ -12855,9 +12855,9 @@
     "via": {
       "label": "Gdzie płacisz za Jeva",
       "typesafe": "TypeSafe",
-      "typesafeText": "Przedpłacone środki w TypeSafe.",
+      "typesafeText": "Przedpłacone środki.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Ta sama cena, przez OpenRouter.",
+      "openrouterText": "Ta sama cena.",
       "connected": "Klucz już połączony"
     },
     "openRouter": {

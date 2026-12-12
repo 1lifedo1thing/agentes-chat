@@ -29152,13 +29152,13 @@
     "value": "TypeSafe"
   },
   "jev.via.typesafeText": {
-    "value": "Prepaid credit at TypeSafe."
+    "value": "Prepaid credit."
   },
   "jev.via.openrouter": {
     "value": "OpenRouter"
   },
   "jev.via.openrouterText": {
-    "value": "Same price, through OpenRouter."
+    "value": "Same price."
   },
   "jev.via.connected": {
     "value": "Key already connected"

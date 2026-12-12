@@ -12647,9 +12647,9 @@ export const ptBR = {
     via: {
       label: "Onde você paga o Jev",
       typesafe: "TypeSafe",
-      typesafeText: "Crédito pré-pago na TypeSafe.",
+      typesafeText: "Crédito pré-pago.",
       openrouter: "OpenRouter",
-      openrouterText: "Mesmo preço, pelo OpenRouter.",
+      openrouterText: "Mesmo preço.",
       connected: "Chave já conectada",
     },
     /** Jev through OpenRouter: its steps, the workspace's own key, and the key's lines once saved. */

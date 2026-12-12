@@ -12443,9 +12443,9 @@
     "via": {
       "label": "Dove paghi Jev",
       "typesafe": "TypeSafe",
-      "typesafeText": "Credito prepagato su TypeSafe.",
+      "typesafeText": "Credito prepagato.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Stesso prezzo, tramite OpenRouter.",
+      "openrouterText": "Stesso prezzo.",
       "connected": "Chiave già collegata"
     },
     "openRouter": {

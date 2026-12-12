@@ -11478,9 +11478,9 @@
     "via": {
       "label": "Jev 결제처",
       "typesafe": "TypeSafe",
-      "typesafeText": "TypeSafe 선불 크레딧.",
+      "typesafeText": "선불 크레딧.",
       "openrouter": "OpenRouter",
-      "openrouterText": "같은 가격, OpenRouter를 통해.",
+      "openrouterText": "같은 가격.",
       "connected": "키가 이미 연결됨"
     },
     "openRouter": {

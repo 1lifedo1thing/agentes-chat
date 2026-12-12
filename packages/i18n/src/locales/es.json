@@ -12365,9 +12365,9 @@
     "via": {
       "label": "Dónde pagas Jev",
       "typesafe": "TypeSafe",
-      "typesafeText": "Crédito prepago en TypeSafe.",
+      "typesafeText": "Crédito prepago.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Mismo precio, a través de OpenRouter.",
+      "openrouterText": "Mismo precio.",
       "connected": "Clave ya conectada"
     },
     "openRouter": {

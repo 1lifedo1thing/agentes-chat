@@ -12019,9 +12019,9 @@
     "via": {
       "label": "Waar je voor Jev betaalt",
       "typesafe": "TypeSafe",
-      "typesafeText": "Prepaid tegoed bij TypeSafe.",
+      "typesafeText": "Prepaid tegoed.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Zelfde prijs, via OpenRouter.",
+      "openrouterText": "Zelfde prijs.",
       "connected": "Sleutel al gekoppeld"
     },
     "openRouter": {

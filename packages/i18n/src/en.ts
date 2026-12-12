@@ -12847,9 +12847,9 @@ export const en = {
     via: {
       label: "Where you pay for Jev",
       typesafe: "TypeSafe",
-      typesafeText: "Prepaid credit at TypeSafe.",
+      typesafeText: "Prepaid credit.",
       openrouter: "OpenRouter",
-      openrouterText: "Same price, through OpenRouter.",
+      openrouterText: "Same price.",
       connected: "Key already connected",
     },
     /** Jev through OpenRouter: its steps, the workspace's own key, and the key's lines once saved. */

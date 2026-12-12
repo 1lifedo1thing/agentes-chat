@@ -11978,9 +11978,9 @@
     "via": {
       "label": "Wo du für Jev bezahlst",
       "typesafe": "TypeSafe",
-      "typesafeText": "Prepaid-Guthaben bei TypeSafe.",
+      "typesafeText": "Prepaid-Guthaben.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Gleicher Preis, über OpenRouter.",
+      "openrouterText": "Gleicher Preis.",
       "connected": "Schlüssel schon verbunden"
     },
     "openRouter": {

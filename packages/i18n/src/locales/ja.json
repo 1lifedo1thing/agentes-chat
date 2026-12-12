@@ -11484,9 +11484,9 @@
     "via": {
       "label": "Jevの支払い先",
       "typesafe": "TypeSafe",
-      "typesafeText": "TypeSafeの前払いクレジット。",
+      "typesafeText": "前払いクレジット。",
       "openrouter": "OpenRouter",
-      "openrouterText": "同じ料金で、OpenRouter経由。",
+      "openrouterText": "同じ料金。",
       "connected": "キーは接続済み"
     },
     "openRouter": {

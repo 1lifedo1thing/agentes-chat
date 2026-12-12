@@ -12822,9 +12822,9 @@
     "via": {
       "label": "Где вы платите за Jev",
       "typesafe": "TypeSafe",
-      "typesafeText": "Предоплаченный баланс в TypeSafe.",
+      "typesafeText": "Предоплаченный баланс.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Та же цена, через OpenRouter.",
+      "openrouterText": "Та же цена.",
       "connected": "Ключ уже подключён"
     },
     "openRouter": {

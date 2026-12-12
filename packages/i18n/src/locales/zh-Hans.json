@@ -11527,9 +11527,9 @@
     "via": {
       "label": "Jev 的付费方式",
       "typesafe": "TypeSafe",
-      "typesafeText": "TypeSafe 预付费额度。",
+      "typesafeText": "预付费额度。",
       "openrouter": "OpenRouter",
-      "openrouterText": "价格相同，通过 OpenRouter。",
+      "openrouterText": "价格相同。",
       "connected": "密钥已连接"
     },
     "openRouter": {

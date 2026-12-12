@@ -11909,9 +11909,9 @@
     "via": {
       "label": "Jev için nereden ödersiniz",
       "typesafe": "TypeSafe",
-      "typesafeText": "TypeSafe'te ön ödemeli kredi.",
+      "typesafeText": "Ön ödemeli kredi.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Aynı fiyat, OpenRouter üzerinden.",
+      "openrouterText": "Aynı fiyat.",
       "connected": "Anahtar zaten bağlı"
     },
     "openRouter": {

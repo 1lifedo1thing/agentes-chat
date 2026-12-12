@@ -11540,9 +11540,9 @@
     "via": {
       "label": "Tempat kamu membayar Jev",
       "typesafe": "TypeSafe",
-      "typesafeText": "Saldo prabayar di TypeSafe.",
+      "typesafeText": "Saldo prabayar.",
       "openrouter": "OpenRouter",
-      "openrouterText": "Harga sama, lewat OpenRouter.",
+      "openrouterText": "Harga sama.",
       "connected": "Kunci sudah terhubung"
     },
     "openRouter": {
