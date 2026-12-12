@@ -544,7 +544,7 @@ export function HandedWorkLines({
         return (
           <AgentTalkCard
             key={id}
-            askers={[askerId]}
+            askers={[...new Set(row.works.map((w) => w.handedBy?.agentId ?? askerId))]}
             asked={row.works.map((w) => w.agentId)}
             foot={talkCardFailedFoot(t)}
             hint={row.text}
