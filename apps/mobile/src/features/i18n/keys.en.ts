@@ -2538,7 +2538,7 @@ export const featureKeysEn = {
       toolsAsk_one: "{{count}} needs approval",
       toolsAsk_other: "{{count}} need approval",
       toolsAskNone: "none needs approval",
-      toolsLater: "once connected",
+      toolsLater: "Shown once connected",
       who: "Who connects",
       whoAdmins: "{{org}} admins",
       whoRuns: "Who runs the workspace",

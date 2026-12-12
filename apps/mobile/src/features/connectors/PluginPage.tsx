@@ -185,7 +185,11 @@ function Page({ plugin, g }: { plugin: PluginTile; g: ReturnType<typeof useGalle
         </View>
 
         {/* The facts, sliding sideways: how it connects, who has it (the agent picked alone), what asks. */}
-        <SideScroll fade={c.grouped} style={[styles.facts, { borderColor: c.separator }]}>
+        <SideScroll
+          fade={c.grouped}
+          style={[styles.facts, { borderColor: c.separator }]}
+          contentContainerStyle={styles.factRow}
+        >
           <Fact label={t("connectors.store.howLabel")} icon="plug" sub={t(`plugins.${words}.how`)} />
           <Fact label={t("connectors.who")} icon="agent" sub={t("plugins.whoOne")} divider />
           <Fact label={t("connectors.store.asksLabel")} icon="shield" sub={t(`plugins.${words}.asks`)} divider />
@@ -262,11 +266,12 @@ const styles = StyleSheet.create({
   bold: { fontWeight: "600", flexShrink: 1 },
   facts: {
     flexGrow: 0,
-    marginLeft: 16,
+    marginHorizontal: 16,
     paddingVertical: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
+  factRow: { flexGrow: 1 },
   // The grouped lists at the screen's sides, under the strip.
   groups: { paddingHorizontal: 16, paddingTop: 8 },
 });

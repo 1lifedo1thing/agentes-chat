@@ -187,7 +187,7 @@ describe("docked bars are Material 3's bottom bar on Android", () => {
     expect(page).toContain(
       "const footerBottom = ANDROID ? insets.bottom + FOOTER_GAP : Math.max(insets.bottom, FOOTER_GAP);",
     );
-    expect(page).toContain("backgroundColor: ANDROID ? c.chrome : c.grouped");
+    expect(page).toContain("{ paddingBottom: footerBottom, backgroundColor: c.grouped }");
     expect(flat(src("features/chat/ConsultationScreen.tsx"))).toContain(
       "? { paddingTop: 12, paddingBottom: insets.bottom + 12, backgroundColor: c.chrome }",
     );

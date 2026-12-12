@@ -2385,7 +2385,7 @@ export const featureKeysPtBR = {
       toolsAsk_one: "{{count}} pede aprovação",
       toolsAsk_other: "{{count}} pedem aprovação",
       toolsAskNone: "nenhuma pede aprovação",
-      toolsLater: "depois de conectar",
+      toolsLater: "Aparecem depois de conectar",
       who: "Quem conecta",
       whoAdmins: "Admins da {{org}}",
       whoRuns: "Quem cuida do workspace",

@@ -48,8 +48,11 @@ import {
 const SKY = 300;
 /** The service's mark over its art. */
 const MARK = 100;
-/** One column of the facts that slide sideways. */
-const FACT = 108;
+/**
+ * The narrowest a column of the facts gets: they share the page's width, so four fit on a phone, and slide sideways
+ * only when that would be narrower (a large text size).
+ */
+export const FACT_MIN = 84;
 /** The height of a fact's icon or number at the default text size; it grows with the text. */
 const FACT_VALUE = 26;
 
@@ -252,9 +255,13 @@ function Page({ def, g }: { def: ConnectorDef; g: ReturnType<typeof useGallery> 
           </View>
         </View>
 
-        {/* The facts, sliding sideways (a fade at the edge where more of them waits): what it is, what it brings,
-            who connects it, how one signs in. */}
-        <SideScroll fade={c.grouped} style={[styles.facts, { borderColor: c.separator }]}>
+        {/* The facts, side by side across the page (sliding sideways, with a fade at the edge where more waits, only
+            when they don't fit): what it is, what it brings, who connects it, how one signs in. */}
+        <SideScroll
+          fade={c.grouped}
+          style={[styles.facts, { borderColor: c.separator }]}
+          contentContainerStyle={styles.factRow}
+        >
           <Fact
             label={t("mobile.connectors.page.category")}
             icon={categoryIcon(def.category) as IconName}
@@ -357,7 +364,7 @@ export function Fact({
       accessible
       accessibilityLabel={[label, value, sub].filter(Boolean).join(", ")}
     >
-      <Text variant="caption" tone="faint" numberOfLines={1}>
+      <Text variant="caption" tone="faint" style={styles.center}>
         {label}
       </Text>
       <View style={[styles.factValue, { height: valueHeight }]}>
@@ -369,7 +376,8 @@ export function Fact({
           <Icon name={icon} size={22} color={c.muted} />
         ) : null}
       </View>
-      <Text variant="caption" tone="faint" numberOfLines={1}>
+      {/* Its words wrap, never cut: "With a bot of yo…" lost what the fact says. */}
+      <Text variant="caption" tone="faint" style={styles.center}>
         {sub}
       </Text>
     </View>
@@ -394,12 +402,14 @@ const styles = StyleSheet.create({
   bold: { fontWeight: "600" },
   facts: {
     flexGrow: 0,
-    marginLeft: 16,
+    marginHorizontal: 16,
     paddingVertical: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  fact: { width: FACT, alignItems: "center", gap: 3, paddingHorizontal: 4 },
+  // At least the page's width, the columns sharing it.
+  factRow: { flexGrow: 1 },
+  fact: { flexGrow: 1, flexBasis: 0, minWidth: FACT_MIN, alignItems: "center", gap: 4, paddingHorizontal: 4 },
   factLine: { borderLeftWidth: StyleSheet.hairlineWidth },
   factValue: { alignItems: "center", justifyContent: "center" },
   // The grouped lists at the screen's sides, under the strip.
