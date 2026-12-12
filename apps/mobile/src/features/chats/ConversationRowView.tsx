@@ -19,7 +19,7 @@ import { ChannelTile, PickMark } from "../shared/parts";
 import { StatusWord } from "../shared/StatusBadge";
 import type { ConversationRow } from "./logic";
 import type { AgentRowState } from "./now";
-import { openChatRow, startChatPush } from "./push";
+import { chatPress, openChatRow, startChatPush } from "./push";
 import type { RowFacts } from "./rowFacts";
 import { chatOfRow, useChatOpener, useIsChosen } from "./split";
 import { useRowFacts } from "./useRows";
@@ -209,7 +209,7 @@ export const ConversationItem = memo(function ConversationItem({
         <ListRow
           onPress={press}
           onTouchStart={warm}
-          {...(Platform.OS === "ios" ? { unstable_pressDelay: 40 } : {})}
+          {...chatPress}
           {...hold}
           accessibilityRole="button"
           accessibilityLabel={a11y}

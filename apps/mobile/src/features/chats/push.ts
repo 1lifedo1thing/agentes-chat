@@ -4,6 +4,9 @@ import { noteChatPush, noteChatRoute, PERF_BENCH } from "@/lib/perf-bench";
 import { sectionSheetUp } from "../dock/sheets";
 import { openFromChatsHome } from "./home-push";
 
+/** Show an accepted iPhone touch promptly while letting a scroll take the row first. */
+export const chatPress = Platform.OS === "ios" ? { unstable_pressDelay: 40 } : {};
+
 /** A confirmed tap, after a scroll or a long press has had its chance. Native transitionStart reaches JS
  * after the screen has been built, too late to keep avatar work out of that first render. Reuse the stack's
  * hold, including its timeout for a cancelled navigation. */
