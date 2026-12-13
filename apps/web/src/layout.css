@@ -14592,6 +14592,17 @@ html:not([data-pointer]) .store-open:focus-visible {
 .store-role:hover .store-role__chev {
   color: var(--ink);
 }
+/* Narrow (three side by side in the app store's dialog), a feature's words stand under its logo instead of running
+   under it, and its chevron stays at the end of their line. */
+.store-role {
+  container: store-role / inline-size;
+}
+@container store-role (max-width: 279px) {
+  .store-role__text {
+    flex-basis: 0;
+    margin-top: calc(var(--space-8) * 2);
+  }
+}
 .store-sec {
   display: flex;
   flex-direction: column;

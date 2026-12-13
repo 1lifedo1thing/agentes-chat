@@ -726,6 +726,14 @@
   .nac__body {
     padding-inline: 14px;
   }
+  /* The steps' sky beside its fields is under 480px wide in the dialog: the agent and its bubble stand stacked at
+     its foot, the bubble under the agent and never moved up over it. */
+  .nac__keys:not([data-steps]) .nac__grid--steps .nac__cover {
+    justify-content: flex-end;
+  }
+  .nac__keys:not([data-steps]) .nac__grid--steps :is(.nac__bubble, .nac__cover[data-look] .nac__hero) {
+    bottom: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nac__bubble {
