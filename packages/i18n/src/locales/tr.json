@@ -18743,8 +18743,8 @@
       "xcodeCommandLineTools": "Mac hâlâ Command Line Tools'u kullanıyor. Bunu Terminal'de çalıştırın, Mac'in parolasını soracak.",
       "xcodeLicense": "{{mac}} üzerindeki Xcode, lisansının kabul edilmesini bekliyor. Bunu Terminal'de çalıştırın, Mac'in parolasını soracak.",
       "xcodeFix": {
-        "commandLineTools": "Mac hâlâ Command Line Tools kullanıyor. Düzeltmek Mac'in parolasını ister, o Mac'te açılan bir pencerede.",
-        "license": "{{mac}} üzerindeki Xcode lisansının kabul edilmesini bekliyor. Düzeltmek Mac'in parolasını ister, o Mac'te açılan bir pencerede.",
+        "commandLineTools": "Mac hâlâ Command Line Tools kullanıyor.",
+        "license": "{{mac}} üzerindeki Xcode lisansının kabul edilmesini bekliyor.",
         "fix": "Benim için düzelt",
         "update": "Benim için güncelle",
         "terminal": "Terminal'i tercih ederim",

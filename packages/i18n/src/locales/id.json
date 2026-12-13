@@ -18230,8 +18230,8 @@
       "xcodeCommandLineTools": "Mac masih memakai Command Line Tools. Jalankan ini di Terminal, nanti diminta kata sandi Mac.",
       "xcodeLicense": "Xcode di {{mac}} menunggu lisensinya disetujui. Jalankan ini di Terminal, nanti diminta kata sandi Mac.",
       "xcodeFix": {
-        "commandLineTools": "Mac masih memakai Command Line Tools. Memperbaikinya meminta kata sandi Mac, di jendela yang terbuka di Mac itu.",
-        "license": "Xcode di {{mac}} menunggu lisensinya diterima. Memperbaikinya meminta kata sandi Mac, di jendela yang terbuka di Mac itu.",
+        "commandLineTools": "Mac masih memakai Command Line Tools.",
+        "license": "Xcode di {{mac}} menunggu lisensinya diterima.",
         "fix": "Perbaiki untuk saya",
         "update": "Perbarui untuk saya",
         "terminal": "Saya pakai Terminal saja",

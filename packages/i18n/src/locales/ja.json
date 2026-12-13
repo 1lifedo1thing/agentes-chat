@@ -18170,8 +18170,8 @@
       "xcodeCommandLineTools": "MacはまだCommand Line Toolsを使っています。ターミナルでこれを実行してください。Macのパスワードを求められます。",
       "xcodeLicense": "{{mac}}のXcodeはライセンスへの同意を待っています。ターミナルでこれを実行してください。Macのパスワードを求められます。",
       "xcodeFix": {
-        "commandLineTools": "MacはまだCommand Line Toolsを使っています。修正にはMacのパスワードが必要で、そのMacにウインドウが開きます。",
-        "license": "{{mac}}のXcodeはライセンスへの同意を待っています。修正にはMacのパスワードが必要で、そのMacにウインドウが開きます。",
+        "commandLineTools": "MacはまだCommand Line Toolsを使っています。",
+        "license": "{{mac}}のXcodeはライセンスへの同意を待っています。",
         "fix": "修正してもらう",
         "update": "アップデートしてもらう",
         "terminal": "ターミナルで実行する",

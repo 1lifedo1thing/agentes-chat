@@ -18886,8 +18886,8 @@
       "xcodeCommandLineTools": "De Mac gebruikt nog de Command Line Tools. Voer dit uit in Terminal, het vraagt om het wachtwoord van de Mac.",
       "xcodeLicense": "Xcode op {{mac}} wacht tot de licentie is geaccepteerd. Voer dit uit in Terminal, het vraagt om het wachtwoord van de Mac.",
       "xcodeFix": {
-        "commandLineTools": "De Mac gebruikt nog de Command Line Tools. Herstellen vraagt het wachtwoord van de Mac, in een venster dat op die Mac opent.",
-        "license": "Xcode op {{mac}} wacht tot de licentie is geaccepteerd. Herstellen vraagt het wachtwoord van de Mac, in een venster dat op die Mac opent.",
+        "commandLineTools": "De Mac gebruikt nog de Command Line Tools.",
+        "license": "Xcode op {{mac}} wacht tot de licentie is geaccepteerd.",
         "fix": "Herstel het voor me",
         "update": "Werk het voor me bij",
         "terminal": "Liever via Terminal",

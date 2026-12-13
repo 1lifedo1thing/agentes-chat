@@ -377,6 +377,15 @@
   "tray.pausedBody": {
     "value": "No agent, from any workspace, starts anything new on this {{device}}."
   },
+  "tray.pausedSomeUntil": {
+    "value": "{{orgs}} paused until {{time}}"
+  },
+  "tray.pausedSomeUntilResume": {
+    "value": "{{orgs}} paused until you resume"
+  },
+  "tray.pausedOthersBody": {
+    "value": "The other workspaces' agents keep working."
+  },
   "tray.alsoWorksFor": {
     "value": "Also works for {{orgs}}"
   },
@@ -2555,6 +2564,12 @@
   "settings.essentials.allOn": {
     "value": "All on"
   },
+  "settings.essentials.restOn": {
+    "value": "Everything else"
+  },
+  "settings.essentials.everythingOn": {
+    "value": "Everything"
+  },
   "settings.essentials.turnOn": {
     "value": "Turn on"
   },
@@ -2829,16 +2844,16 @@
     "value": "This workspace is on the private network"
   },
   "cover.privateLine": {
-    "value": "Tailscale is off on this {{device}}. Turn it on and the workspace opens by itself."
+    "value": "Tailscale is off on this {{device}}."
   },
   "cover.privateMissing": {
-    "value": "Tailscale isn't on this {{device}} yet. Get it, sign in, and the workspace opens by itself."
+    "value": "Tailscale isn't on this {{device}} yet."
   },
   "cover.privateTray": {
     "value": "Tailscale is off on this {{device}}. Turn it on from its icon in the taskbar."
   },
   "cover.privateElsewhere": {
-    "value": "Tailscale is off on this {{device}}. Turn it on and the workspace opens by itself."
+    "value": "Tailscale is off on this {{device}}. Turn it on."
   },
   "cover.useOther": {
     "value": "Use another workspace"
@@ -2853,10 +2868,10 @@
     "value": "Send a report to agentes.chat"
   },
   "report.noteLabel": {
-    "value": "What happened? (optional)"
+    "value": "What happened?"
   },
   "report.emailLabel": {
-    "value": "Email for a reply (optional)"
+    "value": "Email for a reply"
   },
   "report.showAll": {
     "value": "See everything that's sent"

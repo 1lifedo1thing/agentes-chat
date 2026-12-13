@@ -20024,8 +20024,8 @@
       "xcodeCommandLineTools": "Mac nadal używa Command Line Tools. Uruchom to w Terminalu, poprosi o hasło do Maca.",
       "xcodeLicense": "Xcode na {{mac}} czeka na zaakceptowanie licencji. Uruchom to w Terminalu, poprosi o hasło do Maca.",
       "xcodeFix": {
-        "commandLineTools": "Mac nadal używa Command Line Tools. Naprawa poprosi o hasło Maca, w oknie, które otworzy się na tym Macu.",
-        "license": "Xcode na {{mac}} czeka na akceptację licencji. Naprawa poprosi o hasło Maca, w oknie, które otworzy się na tym Macu.",
+        "commandLineTools": "Mac nadal używa Command Line Tools.",
+        "license": "Xcode na {{mac}} czeka na akceptację licencji.",
         "fix": "Napraw za mnie",
         "update": "Zaktualizuj za mnie",
         "terminal": "Wolę Terminal",

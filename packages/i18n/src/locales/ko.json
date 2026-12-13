@@ -18162,8 +18162,8 @@
       "xcodeCommandLineTools": "Mac은 아직 Command Line Tools를 쓰고 있어요. 터미널에서 이것을 실행하세요. Mac 암호를 물어봐요.",
       "xcodeLicense": "{{mac}}의 Xcode가 라이선스 동의를 기다리고 있어요. 터미널에서 이것을 실행하세요. Mac 암호를 물어봐요.",
       "xcodeFix": {
-        "commandLineTools": "Mac은 아직 Command Line Tools를 사용하고 있어요. 고치려면 Mac 암호가 필요하며, 그 Mac에서 창이 열려요.",
-        "license": "{{mac}}의 Xcode가 라이선스 동의를 기다리고 있어요. 고치려면 Mac 암호가 필요하며, 그 Mac에서 창이 열려요.",
+        "commandLineTools": "Mac은 아직 Command Line Tools를 사용하고 있어요.",
+        "license": "{{mac}}의 Xcode가 라이선스 동의를 기다리고 있어요.",
         "fix": "대신 고쳐 주기",
         "update": "대신 업데이트하기",
         "terminal": "터미널에서 실행할게요",

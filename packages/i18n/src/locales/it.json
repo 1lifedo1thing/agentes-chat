@@ -19433,8 +19433,8 @@
       "xcodeCommandLineTools": "Il Mac usa ancora i Command Line Tools. Esegui questo nel Terminale, ti chiederà la password del Mac.",
       "xcodeLicense": "Xcode su {{mac}} aspetta che la sua licenza venga accettata. Esegui questo nel Terminale, ti chiederà la password del Mac.",
       "xcodeFix": {
-        "commandLineTools": "Il Mac usa ancora i Command Line Tools. La correzione chiede la password del Mac, in una finestra che si apre su quel Mac.",
-        "license": "Xcode su {{mac}} aspetta che la sua licenza venga accettata. La correzione chiede la password del Mac, in una finestra che si apre su quel Mac.",
+        "commandLineTools": "Il Mac usa ancora i Command Line Tools.",
+        "license": "Xcode su {{mac}} aspetta che la sua licenza venga accettata.",
         "fix": "Correggi per me",
         "update": "Aggiorna per me",
         "terminal": "Preferisco il Terminale",

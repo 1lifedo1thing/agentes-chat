@@ -46008,10 +46008,10 @@
     "value": "Xcode on {{mac}} waits for its license to be accepted. Run this in Terminal, it asks for the Mac's password."
   },
   "devices.iphone.xcodeFix.commandLineTools": {
-    "value": "The Mac still uses the Command Line Tools. Fixing it asks for the Mac's password, in a window that opens on that Mac."
+    "value": "The Mac still uses the Command Line Tools."
   },
   "devices.iphone.xcodeFix.license": {
-    "value": "Xcode on {{mac}} waits for its license to be accepted. Fixing it asks for the Mac's password, in a window that opens on that Mac."
+    "value": "Xcode on {{mac}} waits for its license to be accepted."
   },
   "devices.iphone.xcodeFix.fix": {
     "value": "Fix it for me"

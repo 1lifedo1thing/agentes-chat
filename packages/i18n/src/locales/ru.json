@@ -19967,8 +19967,8 @@
       "xcodeCommandLineTools": "Mac всё ещё использует Command Line Tools. Выполните это в Терминале, он попросит пароль Mac.",
       "xcodeLicense": "Xcode на {{mac}} ждёт, пока примут его лицензию. Выполните это в Терминале, он попросит пароль Mac.",
       "xcodeFix": {
-        "commandLineTools": "Mac всё ещё использует Command Line Tools. Для исправления нужен пароль Mac, окно откроется на этом Mac.",
-        "license": "Xcode на {{mac}} ждёт принятия лицензии. Для исправления нужен пароль Mac, окно откроется на этом Mac.",
+        "commandLineTools": "Mac всё ещё использует Command Line Tools.",
+        "license": "Xcode на {{mac}} ждёт принятия лицензии.",
         "fix": "Исправить за меня",
         "update": "Обновить за меня",
         "terminal": "Лучше в Терминале",

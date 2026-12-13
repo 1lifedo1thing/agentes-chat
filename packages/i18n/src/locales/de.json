@@ -18820,8 +18820,8 @@
       "xcodeCommandLineTools": "Der Mac nutzt noch die Command Line Tools. Führe das hier im Terminal aus, es fragt nach dem Passwort des Macs.",
       "xcodeLicense": "Xcode auf {{mac}} wartet darauf, dass seine Lizenz akzeptiert wird. Führe das hier im Terminal aus, es fragt nach dem Passwort des Macs.",
       "xcodeFix": {
-        "commandLineTools": "Der Mac nutzt noch die Command Line Tools. Das Beheben fragt nach dem Passwort des Macs, in einem Fenster, das sich auf diesem Mac öffnet.",
-        "license": "Xcode auf {{mac}} wartet darauf, dass seine Lizenz akzeptiert wird. Das Beheben fragt nach dem Passwort des Macs, in einem Fenster, das sich auf diesem Mac öffnet.",
+        "commandLineTools": "Der Mac nutzt noch die Command Line Tools.",
+        "license": "Xcode auf {{mac}} wartet darauf, dass seine Lizenz akzeptiert wird.",
         "fix": "Für mich beheben",
         "update": "Für mich aktualisieren",
         "terminal": "Lieber im Terminal",

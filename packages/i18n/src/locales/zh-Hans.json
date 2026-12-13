@@ -18240,8 +18240,8 @@
       "xcodeCommandLineTools": "这台 Mac 仍在使用 Command Line Tools。在终端中运行下面的命令，它会要求输入 Mac 的密码。",
       "xcodeLicense": "{{mac}} 上的 Xcode 正在等待接受其许可协议。在终端中运行下面的命令，它会要求输入 Mac 的密码。",
       "xcodeFix": {
-        "commandLineTools": "这台 Mac 仍在使用 Command Line Tools。修复需要输入 Mac 的密码，窗口会在那台 Mac 上打开。",
-        "license": "{{mac}} 上的 Xcode 正等待接受许可协议。修复需要输入 Mac 的密码，窗口会在那台 Mac 上打开。",
+        "commandLineTools": "这台 Mac 仍在使用 Command Line Tools。",
+        "license": "{{mac}} 上的 Xcode 正等待接受许可协议。",
         "fix": "帮我修复",
         "update": "帮我更新",
         "terminal": "我想用终端",
