@@ -645,7 +645,7 @@ export const ptBR: Words = {
         { b: display },
         ` no ${surface} pediu para criar uma conta do agentes.chat com este endereço. Se é você, digite este código na conversa de lá.`,
       ],
-      small: "Vale por 10 minutos. Se não foi você, ignore este e-mail.",
+      small: "Vale por 10 minutos. Não passe para ninguém. Se não foi você, ignore este e-mail.",
       why: (surface) =>
         `Você recebeu este e-mail porque alguém no ${surface} digitou este endereço para criar uma conta do agentes.chat.`,
     },
@@ -655,7 +655,7 @@ export const ptBR: Words = {
         { b: display },
         ` no ${surface} pediu para falar com seu assistente como você. Se é você, digite este código na conversa de lá.`,
       ],
-      small: "Vale por 10 minutos. Se não foi você, ignore este e-mail.",
+      small: "Vale por 10 minutos. Não passe para ninguém. Se não foi você, ignore este e-mail.",
       why: (surface) =>
         `Você recebeu este e-mail porque alguém no ${surface} pediu para vincular sua conta do agentes.chat.`,
     },

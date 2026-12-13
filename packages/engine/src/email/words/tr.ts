@@ -655,7 +655,7 @@ export const words: EmailWords = {
         { b: display },
         ` (${surface}) bu adresle bir agentes.chat hesabı oluşturmak istedi. Bu sensen kodu oradaki sohbete yaz.`,
       ],
-      small: "10 dakika geçerli. Sen değilsen bu e-postayı yok say.",
+      small: "10 dakika geçerli. Kimseyle paylaşma. Sen değilsen bu e-postayı yok say.",
       why: (surface) =>
         `Bu e-postayı, biri ${surface} üzerinden agentes.chat hesabı oluşturmak için bu adresi yazdığı için aldın.`,
     },
@@ -665,7 +665,7 @@ export const words: EmailWords = {
         { b: display },
         ` (${surface}) senin adına asistanınla konuşmak istedi. Bu sensen kodu oradaki sohbete yaz.`,
       ],
-      small: "10 dakika geçerli. Sen değilsen bu e-postayı yok say.",
+      small: "10 dakika geçerli. Kimseyle paylaşma. Sen değilsen bu e-postayı yok say.",
       why: (surface) => `Bu e-postayı, biri ${surface} üzerinden agentes.chat hesabını bağlamak istediği için aldın.`,
     },
     unavailable: {

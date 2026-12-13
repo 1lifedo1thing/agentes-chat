@@ -620,7 +620,7 @@ export const words: EmailWords = {
         { b: display },
         `(${surface})이(가) 이 주소로 agentes.chat 계정을 만들어 달라고 요청했습니다. 본인이라면 그곳 채팅에 이 코드를 입력하세요.`,
       ],
-      small: "10분 동안 유효합니다. 본인이 아니라면 이 이메일을 무시하세요.",
+      small: "10분 동안 유효합니다. 누구에게도 알려 주지 마세요. 본인이 아니라면 이 이메일을 무시하세요.",
       why: (surface) => `${surface}에서 누군가 agentes.chat 계정을 만들려고 이 주소를 입력해서 이 이메일을 보냅니다.`,
     },
     codeAccount: {
@@ -629,7 +629,7 @@ export const words: EmailWords = {
         { b: display },
         `(${surface})이(가) 본인 이름으로 어시스턴트와 대화할 수 있게 해 달라고 요청했습니다. 본인이라면 그곳 채팅에 이 코드를 입력하세요.`,
       ],
-      small: "10분 동안 유효합니다. 본인이 아니라면 이 이메일을 무시하세요.",
+      small: "10분 동안 유효합니다. 누구에게도 알려 주지 마세요. 본인이 아니라면 이 이메일을 무시하세요.",
       why: (surface) => `${surface}에서 누군가 agentes.chat 계정 연결을 요청해서 이 이메일을 보냅니다.`,
     },
     unavailable: {

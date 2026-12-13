@@ -629,7 +629,7 @@ export const words: EmailWords = {
         { b: display },
         ` di ${surface} meminta membuat akun agentes.chat dengan alamat ini. Kalau itu kamu, ketik kode ini di chat sana.`,
       ],
-      small: "Berlaku 10 menit. Kalau bukan kamu, abaikan email ini.",
+      small: "Berlaku 10 menit. Jangan berikan ke siapa pun. Kalau bukan kamu, abaikan email ini.",
       why: (surface) =>
         `Kamu menerima email ini karena seseorang di ${surface} mengetik alamat ini untuk membuat akun agentes.chat.`,
     },
@@ -639,7 +639,7 @@ export const words: EmailWords = {
         { b: display },
         ` di ${surface} meminta bicara dengan asistenmu atas namamu. Kalau itu kamu, ketik kode ini di chat sana.`,
       ],
-      small: "Berlaku 10 menit. Kalau bukan kamu, abaikan email ini.",
+      small: "Berlaku 10 menit. Jangan berikan ke siapa pun. Kalau bukan kamu, abaikan email ini.",
       why: (surface) =>
         `Kamu menerima email ini karena seseorang di ${surface} meminta menautkan akun agentes.chat kamu.`,
     },

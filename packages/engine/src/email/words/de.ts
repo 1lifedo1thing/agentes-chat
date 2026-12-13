@@ -687,7 +687,7 @@ export const words: EmailWords = {
         { b: display },
         ` auf ${surface} möchte mit dieser Adresse ein agentes.chat-Konto erstellen. Wenn du das bist, gib diesen Code dort im Chat ein.`,
       ],
-      small: "Er gilt 10 Minuten lang. Wenn du das nicht warst, ignoriere diese E-Mail.",
+      small: "Er gilt 10 Minuten lang. Gib ihn niemandem. Wenn du das nicht warst, ignoriere diese E-Mail.",
       why: (surface) =>
         `Du erhältst diese E-Mail, weil jemand auf ${surface} diese Adresse eingegeben hat, um ein agentes.chat-Konto zu erstellen.`,
     },
@@ -697,7 +697,7 @@ export const words: EmailWords = {
         { b: display },
         ` auf ${surface} möchte in deinem Namen mit deinem Assistenten sprechen. Wenn du das bist, gib diesen Code im Chat dort ein.`,
       ],
-      small: "Er gilt 10 Minuten lang. Wenn du das nicht warst, ignoriere diese E-Mail.",
+      small: "Er gilt 10 Minuten lang. Gib ihn niemandem. Wenn du das nicht warst, ignoriere diese E-Mail.",
       why: (surface) =>
         `Du erhältst diese E-Mail, weil jemand auf ${surface} darum gebeten hat, dein agentes.chat-Konto zu verknüpfen.`,
     },

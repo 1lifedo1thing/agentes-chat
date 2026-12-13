@@ -670,7 +670,7 @@ export const words: EmailWords = {
         { b: display },
         ` op ${surface} vroeg om een agentes.chat-account te maken met dit adres. Ben jij dat? Typ deze code dan daar in de chat.`,
       ],
-      small: "Hij werkt 10 minuten. Was jij het niet? Negeer deze e-mail.",
+      small: "Hij werkt 10 minuten. Geef hem aan niemand. Was jij het niet? Negeer deze e-mail.",
       why: (surface) =>
         `Je krijgt deze e-mail omdat iemand op ${surface} dit adres heeft ingevuld om een agentes.chat-account te maken.`,
     },
@@ -680,7 +680,7 @@ export const words: EmailWords = {
         { b: display },
         ` op ${surface} vroeg om namens jou met je assistent te praten. Ben jij dat? Typ deze code dan daar in de chat.`,
       ],
-      small: "Hij werkt 10 minuten. Was jij het niet? Negeer deze e-mail.",
+      small: "Hij werkt 10 minuten. Geef hem aan niemand. Was jij het niet? Negeer deze e-mail.",
       why: (surface) =>
         `Je krijgt deze e-mail omdat iemand op ${surface} vroeg om je agentes.chat-account te koppelen.`,
     },

@@ -739,7 +739,7 @@ export const words: EmailWords = {
         { b: display },
         ` w ${surface} prosi o utworzenie konta agentes.chat z tym adresem. Jeśli to Ty, wpisz ten kod w tamtym czacie.`,
       ],
-      small: "Działa przez 10 minut. Jeśli to nie Ty, zignoruj tego e-maila.",
+      small: "Działa przez 10 minut. Nie podawaj go nikomu. Jeśli to nie Ty, zignoruj tego e-maila.",
       why: (surface) =>
         `Ten e-mail trafił do Ciebie, bo ktoś w ${surface} wpisał ten adres, aby utworzyć konto agentes.chat.`,
     },
@@ -749,7 +749,7 @@ export const words: EmailWords = {
         { b: display },
         ` w ${surface} prosi o rozmowę z Twoim asystentem w Twoim imieniu. Jeśli to Ty, wpisz ten kod w tamtym czacie.`,
       ],
-      small: "Działa przez 10 minut. Jeśli to nie Ty, zignoruj tego e-maila.",
+      small: "Działa przez 10 minut. Nie podawaj go nikomu. Jeśli to nie Ty, zignoruj tego e-maila.",
       why: (surface) =>
         `Ten e-mail trafił do Ciebie, bo ktoś w ${surface} poprosił o połączenie Twojego konta agentes.chat.`,
     },

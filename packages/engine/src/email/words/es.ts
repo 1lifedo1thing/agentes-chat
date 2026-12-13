@@ -665,7 +665,7 @@ export const words: EmailWords = {
         { b: display },
         ` en ${surface} pidió crear una cuenta de agentes.chat con esta dirección. Si eres tú, escribe este código en el chat de allí.`,
       ],
-      small: "Es válido por 10 minutos. Si no fuiste tú, ignora este correo.",
+      small: "Es válido por 10 minutos. No se lo des a nadie. Si no fuiste tú, ignora este correo.",
       why: (surface) =>
         `Recibiste este correo porque alguien en ${surface} escribió esta dirección para crear una cuenta de agentes.chat.`,
     },
@@ -675,7 +675,7 @@ export const words: EmailWords = {
         { b: display },
         ` en ${surface} pidió hablar con tu asistente en tu nombre. Si eres tú, escribe este código en el chat de allí.`,
       ],
-      small: "Es válido por 10 minutos. Si no fuiste tú, ignora este correo.",
+      small: "Es válido por 10 minutos. No se lo des a nadie. Si no fuiste tú, ignora este correo.",
       why: (surface) => `Recibiste este correo porque alguien en ${surface} pidió vincular tu cuenta de agentes.chat.`,
     },
     unavailable: {

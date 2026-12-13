@@ -726,7 +726,7 @@ export const en = {
         { b: display },
         ` on ${surface} asked to create an agentes.chat account with this address. If that's you, type this code in the chat there.`,
       ],
-      small: "It works for 10 minutes. If it wasn't you, ignore this email.",
+      small: "It works for 10 minutes. Don't give it to anyone. If it wasn't you, ignore this email.",
       why: (surface: string) =>
         `You got this email because someone on ${surface} typed this address to create an agentes.chat account.`,
     },
@@ -737,7 +737,7 @@ export const en = {
         { b: display },
         ` on ${surface} asked to talk to your assistant as you. If that's you, type this code in the chat there.`,
       ],
-      small: "It works for 10 minutes. If it wasn't you, ignore this email.",
+      small: "It works for 10 minutes. Don't give it to anyone. If it wasn't you, ignore this email.",
       why: (surface: string) =>
         `You got this email because someone on ${surface} asked to link your agentes.chat account.`,
     },
