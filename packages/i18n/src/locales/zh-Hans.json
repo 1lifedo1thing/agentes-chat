@@ -232,7 +232,6 @@
       "title": "谁可以{{short}}",
       "everyoneDesc": "工作区中的每个人",
       "some": "仅部分角色",
-      "owners": "所有者始终可以。",
       "losing": "将不再可以：",
       "gaining": "将可以：",
       "everyoneGains": "所有人都将可以。",
@@ -11227,7 +11226,6 @@
   "jev": {
     "title": "Jev",
     "about": "TypeSafe 推出的快速模型，专为快速决策而生。agentes.chat 会问它一些小问题，比如该由谁来回复。费用直接付给 TypeSafe，或以同样的价格通过 OpenRouter 支付。",
-    "lead": "帮你的智能体像团队一样协作。",
     "how": "Jev 如何工作",
     "why": {
       "route": "决定谁来回复",
@@ -13852,7 +13850,6 @@
       "open": "连接存储",
       "edit": "编辑连接",
       "pickTitle": "你的存储在哪里？",
-      "pickText": "选择服务。我们会告诉你在那边点哪里、在这里粘贴什么。",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -14262,7 +14259,6 @@
     "searchPlaceholder": "按名称或功能搜索",
     "empty": "没有与“{{q}}”匹配的连接器",
     "emptyText": "你可以通过地址连接任意服务。",
-    "none": "智能体会在你的工具里工作，只使用你允许的权限。",
     "noneTitle": "连接团队的应用",
     "noneTitlePersonal": "连接你的应用",
     "connectedFilter": "已连接",
@@ -19418,7 +19414,6 @@
       "channels": "侧边栏中的频道和成员",
       "roles": "邀请成员，并用角色决定每个人能做什么",
       "admin": "代他人审批和审计日志，回到设置中",
-      "stays": "你的智能体、对话、例行任务和文件都保持不变。",
       "name": "工作区名称",
       "confirm": "切换为团队",
       "done": "{{name}} 现在是团队工作区。"
@@ -19431,7 +19426,6 @@
       "settings": "设置变短，其余的在“高级”里",
       "bubbles": "对话以气泡形式打开",
       "others_other": "这里的其他 {{count}} 人看到的也会是这样",
-      "stays": "什么都不会丢失：智能体、对话、例行任务、文件和每个人的访问权限都保持不变。",
       "confirm": "切换为个人",
       "done": "这个工作区现在是个人工作区。"
     },

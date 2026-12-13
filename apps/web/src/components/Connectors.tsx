@@ -761,7 +761,7 @@ export function ConnectorsSection({
                 )
               }
             >
-              {t(personal ? "connectors.personal.emptyText" : admin ? "connectors.none" : "access.noConnectorsViewer")}
+              {personal ? t("connectors.personal.emptyText") : admin ? null : t("access.noConnectorsViewer")}
             </EmptyState>
           ) : (
             mayAdd && <StoreBand entries={entries} onOpen={() => openStore()} />

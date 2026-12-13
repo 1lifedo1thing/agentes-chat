@@ -258,7 +258,6 @@
       "title": "Qui peut {{short}}",
       "everyoneDesc": "Chaque personne de l'espace de travail",
       "some": "Seulement certains rôles",
-      "owners": "Les propriétaires peuvent toujours.",
       "losing": "Ne peuvent plus :",
       "gaining": "Pourront :",
       "everyoneGains": "Tout le monde pourra.",
@@ -12085,7 +12084,6 @@
   "jev": {
     "title": "Jev",
     "about": "Un modèle rapide de TypeSafe, conçu pour les décisions rapides. agentes.chat lui pose de petites questions, comme qui doit répondre. Vous payez TypeSafe directement, ou via OpenRouter au même prix.",
-    "lead": "Aide vos agents à travailler en équipe.",
     "how": "Comment fonctionne Jev",
     "why": {
       "route": "Choisit qui répond",
@@ -14891,7 +14889,6 @@
       "open": "Connecter un stockage",
       "edit": "Modifier la connexion",
       "pickTitle": "Où est votre stockage ?",
-      "pickText": "Choisissez le service. On vous montre où cliquer là-bas et quoi coller ici.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -15321,7 +15318,6 @@
     "searchPlaceholder": "Rechercher par nom ou par fonction",
     "empty": "Aucun connecteur ne correspond à « {{q}} »",
     "emptyText": "Vous pouvez connecter n'importe quel service via son adresse.",
-    "none": "Les agents travaillent alors dans vos outils, avec seulement l'accès que vous autorisez.",
     "noneTitle": "Connectez les applications de votre équipe",
     "noneTitlePersonal": "Connectez vos applications",
     "connectedFilter": "Connectés",
@@ -20631,7 +20627,6 @@
       "channels": "Les canaux et les personnes dans la barre latérale",
       "roles": "Inviter des personnes, avec des rôles pour ce que chacune peut faire",
       "admin": "Approuver pour les autres et le journal d'audit, de retour dans les Paramètres",
-      "stays": "Vos agents, conversations, routines et fichiers restent tels quels.",
       "name": "Nom de l'espace de travail",
       "confirm": "Passer en équipe",
       "done": "{{name}} est maintenant un espace de travail d'équipe."
@@ -20646,7 +20641,6 @@
       "others_one": "L'autre personne ici le voit aussi ainsi",
       "others_many": "Les {{count}} autres personnes ici le voient aussi ainsi",
       "others_other": "Les {{count}} autres personnes ici le voient aussi ainsi",
-      "stays": "Rien ne se perd : agents, conversations, routines, fichiers et l'accès de chacun restent tels quels.",
       "confirm": "Passer en personnel",
       "done": "Cet espace de travail est maintenant personnel."
     },

@@ -245,7 +245,6 @@
       "title": "Wie mag {{short}}",
       "everyoneDesc": "Elke persoon in de werkruimte",
       "some": "Alleen sommige rollen",
-      "owners": "Eigenaren mogen het altijd.",
       "losing": "Verliezen het:",
       "gaining": "Krijgen het:",
       "everyoneGains": "Iedereen krijgt het.",
@@ -11702,7 +11701,6 @@
   "jev": {
     "title": "Jev",
     "about": "Een snel model van TypeSafe, gemaakt voor snelle beslissingen. agentes.chat stelt het kleine vragen, zoals wie moet antwoorden. Je betaalt TypeSafe rechtstreeks, of via OpenRouter voor dezelfde prijs.",
-    "lead": "Helpt je agents samen te werken als team.",
     "how": "Hoe Jev werkt",
     "why": {
       "route": "Kiest wie antwoordt",
@@ -14432,7 +14430,6 @@
       "open": "Opslag koppelen",
       "edit": "Koppeling bewerken",
       "pickTitle": "Waar staat je opslag?",
-      "pickText": "Kies de dienst. We laten zien waar je daar klikt en wat je hier plakt.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -14850,7 +14847,6 @@
     "searchPlaceholder": "Zoek op naam of op wat het doet",
     "empty": "Geen connector gevonden voor “{{q}}”",
     "emptyText": "Je kunt elke dienst koppelen via zijn adres.",
-    "none": "Agents gaan in je tools werken, met alleen de toegang die jij geeft.",
     "noneTitle": "Verbind de apps van je team",
     "noneTitlePersonal": "Verbind je apps",
     "connectedFilter": "Gekoppeld",
@@ -20084,7 +20080,6 @@
       "channels": "Kanalen en mensen in de zijbalk",
       "roles": "Mensen uitnodigen, met rollen voor wat ieder mag doen",
       "admin": "Goedkeuren voor anderen en het auditlog, terug in Instellingen",
-      "stays": "Je agents, gesprekken, routines en bestanden blijven zoals ze zijn.",
       "name": "Naam van de werkruimte",
       "confirm": "Naar team wisselen",
       "done": "{{name}} is nu een teamwerkruimte."
@@ -20098,7 +20093,6 @@
       "bubbles": "Gesprekken openen als ballonnen",
       "others_one": "De andere persoon hier ziet het ook zo",
       "others_other": "De {{count}} andere mensen hier zien het ook zo",
-      "stays": "Er gaat niets verloren: agents, gesprekken, routines, bestanden en ieders toegang blijven zoals ze zijn.",
       "confirm": "Naar persoonlijk wisselen",
       "done": "Deze werkruimte is nu persoonlijk."
     },

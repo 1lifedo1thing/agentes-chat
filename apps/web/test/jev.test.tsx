@@ -73,7 +73,6 @@ const STATES: {
     buttons: [["Configurar o Jev", "Set up Jev"]],
     links: [],
     text: [
-      ["Ajuda os agentes a trabalhar em equipe.", "Helps your agents work as a team."],
       ["Escolhe quem responde Mesmo sem @menção.", "Picks who answers Even without an @mention."],
       [
         "Organiza a memória Percebe repetições ditas de outro jeito.",
@@ -165,12 +164,12 @@ describe("Jev's key in Configurações › IA e uso", () => {
   test("its state sits on its name's first line, however many lines its name and line take", async () => {
     await open({ aiStatus: routed("rules"), jev: OFF });
     const head = card().querySelector(".jev__head") as HTMLElement;
-    // A MediaRow: its logo, its name and its state on one line, what it does under them at the row's width.
+    // A MediaRow: its logo, its name and its state on one line, nothing under them.
     expect(head.classList.contains("ac-mediarow")).toBe(true);
     expect(head.querySelector(":scope > .ac-mediarow__face > .ac-brand--sm")).toBeTruthy();
     expect(head.querySelector(":scope > .ac-mediarow__head .jev__title")).toBeTruthy();
     expect(head.querySelector(":scope > .ac-mediarow__end > .ac-chip")).toBeTruthy();
-    expect(head.querySelector(":scope > .ac-mediarow__body")?.textContent).toBeTruthy();
+    expect(head.querySelector(":scope > .ac-mediarow__body")).toBeNull();
     const layout = (await Bun.file(new URL("../src/layout.css", import.meta.url).pathname).text()).replace(
       /\/\*[\s\S]*?\*\//g,
       "",
@@ -188,7 +187,7 @@ describe("Jev's key in Configurações › IA e uso", () => {
     expect(section.textContent).toContain("Os agentes respondem a menções, respostas e continuações.");
     expect(card().querySelector(".ac-brand")?.getAttribute("data-mark")).toBe("typesafe");
     expect(card().querySelector(".ac-chip")?.textContent).toBe("Desligado");
-    expect(card().textContent).toContain("Ajuda os agentes a trabalhar em equipe.");
+    expect(card().textContent).not.toContain("Ajuda os agentes a trabalhar em equipe.");
     for (const why of [
       "Escolhe quem responde Mesmo sem @menção.",
       "Organiza a memória Percebe repetições ditas de outro jeito.",

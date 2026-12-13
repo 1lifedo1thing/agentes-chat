@@ -245,7 +245,6 @@
       "title": "Wer darf {{short}}",
       "everyoneDesc": "Jede Person im Workspace",
       "some": "Nur einige Rollen",
-      "owners": "Inhaber dürfen es immer.",
       "losing": "Verlieren es:",
       "gaining": "Bekommen es:",
       "everyoneGains": "Alle bekommen es.",
@@ -11661,7 +11660,6 @@
   "jev": {
     "title": "Jev",
     "about": "Ein schnelles Modell von TypeSafe, gemacht für schnelle Entscheidungen. agentes.chat stellt ihm kleine Fragen, etwa wer antworten soll. Du bezahlst TypeSafe direkt oder über OpenRouter zum selben Preis.",
-    "lead": "Hilft deinen Agenten, als Team zu arbeiten.",
     "how": "So funktioniert Jev",
     "why": {
       "route": "Wählt, wer antwortet",
@@ -14363,7 +14361,6 @@
       "open": "Speicher verbinden",
       "edit": "Verbindung bearbeiten",
       "pickTitle": "Wo liegt dein Speicher?",
-      "pickText": "Wähle den Dienst. Wir zeigen dir, wo du dort klickst und was du hier einfügst.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -14785,7 +14782,6 @@
     "searchPlaceholder": "Nach Name oder Funktion suchen",
     "empty": "Kein Konnektor passt zu „{{q}}“",
     "emptyText": "Du kannst jeden Dienst über seine Adresse verbinden.",
-    "none": "Agenten arbeiten dann in deinen Tools, nur mit dem Zugriff, den du erlaubst.",
     "noneTitle": "Verbinde die Apps deines Teams",
     "noneTitlePersonal": "Verbinde deine Apps",
     "connectedFilter": "Verbunden",
@@ -20019,7 +20015,6 @@
       "channels": "Kanäle und Personen in der Seitenleiste",
       "roles": "Personen einladen, mit Rollen dafür, was jede tun kann",
       "admin": "Freigaben für andere und das Audit-Log, wieder in den Einstellungen",
-      "stays": "Deine Agenten, Unterhaltungen, Routinen und Dateien bleiben, wie sie sind.",
       "name": "Name des Workspace",
       "confirm": "Zu Team wechseln",
       "done": "{{name}} ist jetzt ein Team-Workspace."
@@ -20033,7 +20028,6 @@
       "bubbles": "Unterhaltungen öffnen sich als Blasen",
       "others_one": "Die andere Person hier sieht es auch so",
       "others_other": "Die {{count}} anderen Personen hier sehen es auch so",
-      "stays": "Nichts geht verloren: Agenten, Unterhaltungen, Routinen, Dateien und die Zugänge aller bleiben, wie sie sind.",
       "confirm": "Zu persönlich wechseln",
       "done": "Dieser Workspace ist jetzt persönlich."
     },

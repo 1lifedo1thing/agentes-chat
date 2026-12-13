@@ -510,7 +510,6 @@ function JevCard({ routing }: { routing?: AiRouting["by"] }) {
               {t(`jev.state.${chip.word}`)}
             </Chip>
           </span>
-          <span className="ac-mediarow__body small muted">{t("jev.lead")}</span>
         </div>
         {view.source === null ? (
           <div className="ac-list__row jev__body">

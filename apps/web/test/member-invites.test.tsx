@@ -735,7 +735,7 @@ describe("People › Convites", () => {
     await click(screen().getByRole("menuitem", { name: "Editar" }));
     await settle(4);
     const edit = screen().getByRole("dialog", { name: "Convite de rafael@acme.com" });
-    expect(edit.textContent).toContain("Muda o que a pessoa recebe ao entrar. O link continua o mesmo.");
+    expect(edit.querySelector(".ac-dialog__desc")).toBeNull();
     // Exactly what it gives: Max, the cargo's agent it left out, stays out.
     expect([...edit.querySelectorAll("#edit-invitation-agents")].length).toBe(1);
     expect(

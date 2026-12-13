@@ -271,7 +271,6 @@ export const ptBR = {
       title: "Quem pode {{short}}",
       everyoneDesc: "Toda pessoa do workspace",
       some: "Só alguns cargos",
-      owners: "Donos sempre podem.",
       losing: "Deixam de poder:",
       gaining: "Passam a poder:",
       everyoneGains: "Todo mundo passa a poder.",
@@ -12335,7 +12334,6 @@ export const ptBR = {
     title: "Jev",
     about:
       "Um modelo rápido da TypeSafe, feito para decisões rápidas. O agentes.chat faz perguntas pequenas a ele, como quem deve responder. Você paga direto à TypeSafe ou pelo OpenRouter, pelo mesmo preço.",
-    lead: "Ajuda os agentes a trabalhar em equipe.",
     how: "Como o Jev funciona",
     why: {
       route: "Escolhe quem responde",
@@ -15284,7 +15282,6 @@ export const ptBR = {
       open: "Conectar um armazenamento",
       edit: "Editar conexão",
       pickTitle: "Onde fica o seu armazenamento?",
-      pickText: "Escolha o serviço. A gente mostra onde clicar lá e o que colar aqui.",
       provider: {
         r2: "Cloudflare R2",
         s3: "Amazon S3",
@@ -15771,7 +15768,6 @@ export const ptBR = {
     searchPlaceholder: "Buscar por nome ou o que faz",
     empty: "Nenhum conector com “{{q}}”",
     emptyText: "Você pode conectar qualquer serviço pelo endereço dele.",
-    none: "Os agentes passam a trabalhar nas suas ferramentas, só com o acesso que você liberar.",
     noneTitle: "Conecte os apps do seu time",
     noneTitlePersonal: "Conecte os seus apps",
     connectedFilter: "Conectados",
@@ -20862,7 +20858,6 @@ export const ptBR = {
       channels: "Canais e pessoas na barra lateral",
       roles: "Convidar pessoas, com cargos para o que cada uma pode fazer",
       admin: "Aprovar pelos outros e a auditoria, de volta nas Configurações",
-      stays: "Seus agentes, conversas, rotinas e arquivos continuam como estão.",
       name: "Nome do workspace",
       confirm: "Mudar para time",
       done: "{{name}} agora é um workspace de time.",
@@ -20876,7 +20871,6 @@ export const ptBR = {
       bubbles: "As conversas abrem em balões",
       others_one: "A outra pessoa daqui também vê assim",
       others_other: "As outras {{count}} pessoas daqui também veem assim",
-      stays: "Nada se perde: agentes, conversas, rotinas, arquivos e o acesso de cada um continuam como estão.",
       confirm: "Mudar para pessoal",
       done: "Este workspace agora é pessoal.",
     },

@@ -437,7 +437,6 @@ function ConnectDialog({
         open={open}
         onOpenChange={onOpenChange}
         title={t("storage.connect.pickTitle")}
-        description={t("storage.connect.pickText")}
         closeLabel={t("common.close")}
       >
         <DialogBody>

@@ -641,9 +641,6 @@
   "rolesPage.who.some": {
     "value": "Only some roles"
   },
-  "rolesPage.who.owners": {
-    "value": "Owners always can."
-  },
   "rolesPage.who.losing": {
     "value": "Losing it:"
   },
@@ -28317,9 +28314,6 @@
   "jev.about": {
     "value": "A fast model by TypeSafe, made for quick decisions. agentes.chat asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price."
   },
-  "jev.lead": {
-    "value": "Helps your agents work as a team."
-  },
   "jev.how": {
     "value": "How Jev works"
   },
@@ -35030,9 +35024,6 @@
   "storage.connect.pickTitle": {
     "value": "Where is your storage?"
   },
-  "storage.connect.pickText": {
-    "value": "Pick the service. We'll show where to click there and what to paste here."
-  },
   "storage.connect.provider.r2": {
     "value": "Cloudflare R2"
   },
@@ -36092,9 +36083,6 @@
   },
   "connectors.emptyText": {
     "value": "You can connect any service by its address."
-  },
-  "connectors.none": {
-    "value": "Agents start working in your tools, with only the access you allow."
   },
   "connectors.noneTitle": {
     "value": "Connect your team's apps"
@@ -49016,9 +49004,6 @@
   "personalMode.toTeam.admin": {
     "value": "Approving for others and the audit log, back in Settings"
   },
-  "personalMode.toTeam.stays": {
-    "value": "Your agents, conversations, routines and files stay as they are."
-  },
   "personalMode.toTeam.name": {
     "value": "Workspace name"
   },
@@ -49051,9 +49036,6 @@
       "one": "The other person here sees it this way too",
       "other": "The {{count}} other people here see it this way too"
     }
-  },
-  "personalMode.toPersonal.stays": {
-    "value": "Nothing is lost: agents, conversations, routines, files and everyone's access stay as they are."
   },
   "personalMode.toPersonal.confirm": {
     "value": "Switch to personal"

@@ -245,7 +245,6 @@
       "title": "{{short}} iznine kim sahip",
       "everyoneDesc": "Çalışma alanındaki her kişi",
       "some": "Yalnızca bazı roller",
-      "owners": "Sahipler her zaman yapabilir.",
       "losing": "Artık yapamayacaklar:",
       "gaining": "Artık yapabilecekler:",
       "everyoneGains": "Herkes yapabilecek.",
@@ -11595,7 +11594,6 @@
   "jev": {
     "title": "Jev",
     "about": "TypeSafe'in hızlı kararlar için yaptığı hızlı bir model. agentes.chat ona kimin yanıt vereceği gibi küçük sorular sorar. Ücreti doğrudan TypeSafe'e ya da aynı fiyatla OpenRouter üzerinden ödersiniz.",
-    "lead": "Ajanlarınızın ekip olarak çalışmasına yardım eder.",
     "how": "Jev nasıl çalışır",
     "why": {
       "route": "Kimin yanıt vereceğini seçer",
@@ -14292,7 +14290,6 @@
       "open": "Depolama bağla",
       "edit": "Bağlantıyı düzenle",
       "pickTitle": "Depolama alanınız nerede?",
-      "pickText": "Hizmeti seçin. Orada nereye tıklayacağınızı ve buraya ne yapıştıracağınızı gösterelim.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -14710,7 +14707,6 @@
     "searchPlaceholder": "Ada veya ne yaptığına göre arayın",
     "empty": "“{{q}}” ile eşleşen bağlayıcı yok",
     "emptyText": "Herhangi bir hizmeti adresiyle bağlayabilirsiniz.",
-    "none": "Ajanlar, yalnızca izin verdiğiniz erişimle araçlarınızda çalışmaya başlar.",
     "noneTitle": "Ekibinizin uygulamalarını bağlayın",
     "noneTitlePersonal": "Uygulamalarınızı bağlayın",
     "connectedFilter": "Bağlı",
@@ -19944,7 +19940,6 @@
       "channels": "Kenar çubuğunda kanallar ve kişiler",
       "roles": "Kişi davet etme ve herkesin neler yapabileceğini belirleyen roller",
       "admin": "Başkaları adına onay ve denetim kaydı, yeniden Ayarlar'da",
-      "stays": "Ajanlarınız, sohbetleriniz, rutinleriniz ve dosyalarınız olduğu gibi kalır.",
       "name": "Çalışma alanı adı",
       "confirm": "Ekibe geç",
       "done": "{{name}} artık bir ekip çalışma alanı."
@@ -19958,7 +19953,6 @@
       "bubbles": "Sohbetler baloncuk olarak açılır",
       "others_one": "Buradaki diğer kişi de böyle görür",
       "others_other": "Buradaki diğer {{count}} kişi de böyle görür",
-      "stays": "Hiçbir şey kaybolmaz: ajanlar, sohbetler, rutinler, dosyalar ve herkesin erişimi olduğu gibi kalır.",
       "confirm": "Kişisele geç",
       "done": "Bu çalışma alanı artık kişisel."
     },

@@ -258,7 +258,6 @@
       "title": "Chi può {{short}}",
       "everyoneDesc": "Ogni persona dello spazio di lavoro",
       "some": "Solo alcuni ruoli",
-      "owners": "I proprietari possono sempre.",
       "losing": "Non potranno più:",
       "gaining": "Potranno:",
       "everyoneGains": "Tutti potranno.",
@@ -12111,7 +12110,6 @@
   "jev": {
     "title": "Jev",
     "about": "Un modello veloce di TypeSafe, pensato per decisioni rapide. agentes.chat gli fa piccole domande, come chi deve rispondere. Paghi TypeSafe direttamente, oppure tramite OpenRouter allo stesso prezzo.",
-    "lead": "Aiuta i tuoi agenti a lavorare in team.",
     "how": "Come funziona Jev",
     "why": {
       "route": "Sceglie chi risponde",
@@ -14917,7 +14915,6 @@
       "open": "Collega un'archiviazione",
       "edit": "Modifica connessione",
       "pickTitle": "Dov'è la tua archiviazione?",
-      "pickText": "Scegli il servizio. Ti mostriamo dove cliccare lì e cosa incollare qui.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -15343,7 +15340,6 @@
     "searchPlaceholder": "Cerca per nome o per funzione",
     "empty": "Nessun connettore corrisponde a “{{q}}”",
     "emptyText": "Puoi collegare qualsiasi servizio tramite il suo indirizzo.",
-    "none": "Gli agenti iniziano a lavorare nei tuoi strumenti, solo con l'accesso che concedi.",
     "noneTitle": "Collega le app del tuo team",
     "noneTitlePersonal": "Collega le tue app",
     "connectedFilter": "Collegati",
@@ -20653,7 +20649,6 @@
       "channels": "Canali e persone nella barra laterale",
       "roles": "Invitare persone, con ruoli per ciò che ognuna può fare",
       "admin": "Approvare per gli altri e il registro attività, di nuovo nelle Impostazioni",
-      "stays": "I tuoi agenti, le conversazioni, le routine e i file restano come sono.",
       "name": "Nome dello spazio di lavoro",
       "confirm": "Passa a team",
       "done": "{{name}} ora è uno spazio di lavoro di team."
@@ -20668,7 +20663,6 @@
       "others_one": "Anche l'altra persona qui lo vede così",
       "others_many": "Anche le altre {{count}} persone qui lo vedono così",
       "others_other": "Anche le altre {{count}} persone qui lo vedono così",
-      "stays": "Non si perde nulla: agenti, conversazioni, routine, file e l'accesso di ognuno restano come sono.",
       "confirm": "Passa a personale",
       "done": "Questo spazio di lavoro ora è personale."
     },

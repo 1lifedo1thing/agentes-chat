@@ -271,7 +271,6 @@
       "title": "Kto ma uprawnienie: {{short}}",
       "everyoneDesc": "Każda osoba w przestrzeni roboczej",
       "some": "Tylko niektóre role",
-      "owners": "Właściciele zawsze mogą.",
       "losing": "Tracą to:",
       "gaining": "Dostają to:",
       "everyoneGains": "Wszyscy to dostają.",
@@ -12510,7 +12509,6 @@
   "jev": {
     "title": "Jev",
     "about": "Szybki model od TypeSafe, stworzony do szybkich decyzji. agentes.chat zadaje mu drobne pytania, na przykład kto ma odpowiedzieć. Płacisz bezpośrednio TypeSafe albo przez OpenRouter w tej samej cenie.",
-    "lead": "Pomaga twoim agentom działać jak zespół.",
     "how": "Jak działa Jev",
     "why": {
       "route": "Wybiera, kto odpowiada",
@@ -15444,7 +15442,6 @@
       "open": "Podłącz miejsce na dane",
       "edit": "Edytuj połączenie",
       "pickTitle": "Gdzie jest twoje miejsce na dane?",
-      "pickText": "Wybierz usługę. Pokażemy, gdzie tam kliknąć i co tu wkleić.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -15878,7 +15875,6 @@
     "searchPlaceholder": "Szukaj po nazwie lub po tym, co robi",
     "empty": "Żaden konektor nie pasuje do „{{q}}”",
     "emptyText": "Możesz połączyć dowolną usługę po jej adresie.",
-    "none": "Agenci zaczną pracować w twoich narzędziach, tylko z dostępem, na który pozwolisz.",
     "noneTitle": "Połącz aplikacje swojego zespołu",
     "noneTitlePersonal": "Połącz swoje aplikacje",
     "connectedFilter": "Połączone",
@@ -21269,7 +21265,6 @@
       "channels": "Kanały i osoby na pasku bocznym",
       "roles": "Zapraszanie osób, z rolami określającymi, co każda może robić",
       "admin": "Zatwierdzanie za innych i dziennik audytu, z powrotem w Ustawieniach",
-      "stays": "Twoi agenci, rozmowy, rutyny i pliki zostają bez zmian.",
       "name": "Nazwa przestrzeni roboczej",
       "confirm": "Przełącz na zespół",
       "done": "{{name}} to teraz przestrzeń zespołu."
@@ -21285,7 +21280,6 @@
       "others_few": "Pozostałe {{count}} osoby tutaj też tak to zobaczą",
       "others_many": "Pozostałych {{count}} osób tutaj też tak to zobaczy",
       "others_other": "Pozostałe {{count}} osoby tutaj też tak to zobaczą",
-      "stays": "Nic nie ginie: agenci, rozmowy, rutyny, pliki i dostęp każdej osoby zostają bez zmian.",
       "confirm": "Przełącz na osobistą",
       "done": "Ta przestrzeń robocza jest teraz osobista."
     },

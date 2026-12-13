@@ -258,7 +258,6 @@
       "title": "Quién puede {{short}}",
       "everyoneDesc": "Cada persona del espacio de trabajo",
       "some": "Solo algunos roles",
-      "owners": "Los propietarios siempre pueden.",
       "losing": "Dejan de poder:",
       "gaining": "Pasan a poder:",
       "everyoneGains": "Todos pasan a poder.",
@@ -12035,7 +12034,6 @@
   "jev": {
     "title": "Jev",
     "about": "Un modelo rápido de TypeSafe, hecho para decisiones rápidas. agentes.chat le hace preguntas pequeñas, como quién debe responder. Le pagas directamente a TypeSafe, o a través de OpenRouter al mismo precio.",
-    "lead": "Ayuda a tus agentes a trabajar en equipo.",
     "how": "Cómo funciona Jev",
     "why": {
       "route": "Elige quién responde",
@@ -14815,7 +14813,6 @@
       "open": "Conectar almacenamiento",
       "edit": "Editar conexión",
       "pickTitle": "¿Dónde está tu almacenamiento?",
-      "pickText": "Elige el servicio. Te mostramos dónde hacer clic allí y qué pegar aquí.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -15245,7 +15242,6 @@
     "searchPlaceholder": "Busca por nombre o por lo que hace",
     "empty": "Ningún conector coincide con “{{q}}”",
     "emptyText": "Puedes conectar cualquier servicio por su dirección.",
-    "none": "Los agentes empiezan a trabajar en tus herramientas, solo con el acceso que permitas.",
     "noneTitle": "Conecta las apps de tu equipo",
     "noneTitlePersonal": "Conecta tus apps",
     "connectedFilter": "Conectados",
@@ -20555,7 +20551,6 @@
       "channels": "Canales y personas en la barra lateral",
       "roles": "Invitar personas, con roles para lo que cada una puede hacer",
       "admin": "Aprobar por otros y el registro de auditoría, de vuelta en Configuración",
-      "stays": "Tus agentes, conversaciones, rutinas y archivos siguen como están.",
       "name": "Nombre del espacio de trabajo",
       "confirm": "Cambiar a equipo",
       "done": "{{name}} ahora es un espacio de trabajo de equipo."
@@ -20570,7 +20565,6 @@
       "others_one": "La otra persona de aquí también lo ve así",
       "others_many": "Las otras {{count}} personas de aquí también lo ven así",
       "others_other": "Las otras {{count}} personas de aquí también lo ven así",
-      "stays": "No se pierde nada: agentes, conversaciones, rutinas, archivos y el acceso de cada uno siguen como están.",
       "confirm": "Cambiar a personal",
       "done": "Este espacio de trabajo ahora es personal."
     },
