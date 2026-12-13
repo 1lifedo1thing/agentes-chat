@@ -138,7 +138,15 @@ function busy() {
       {
         agentId: ADA_ID,
         presence: "busy",
-        status: { by: "self", text: "Revisando o PR #12", kind: null, subject: null, emoji: null, icon: "gitPull", until: null },
+        status: {
+          by: "self",
+          text: "Revisando o PR #12",
+          kind: null,
+          subject: null,
+          emoji: null,
+          icon: "gitPull",
+          until: null,
+        },
         activeAt: ago(0),
       },
       { agentId: ATLAS_ID, presence: "online", status: null, activeAt: ago(3) },
