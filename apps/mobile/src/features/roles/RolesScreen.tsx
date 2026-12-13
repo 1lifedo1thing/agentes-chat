@@ -137,17 +137,24 @@ export function RolesScreen() {
   };
 
   return (
-    <SettingsPage title={title} locked={reorder.isPending}>
-      {manages ? (
-        <GroupedList>
-          <GroupedRow
-            icon="plus"
-            label={t("rolesPage.create")}
-            disabled={full || ordering}
-            onPress={() => router.push(rolesHref.create)}
-          />
-        </GroupedList>
-      ) : null}
+    <SettingsPage
+      title={title}
+      locked={reorder.isPending}
+      // Creating lives in the bar, as every list's "+".
+      {...(manages
+        ? {
+            actions: [
+              {
+                icon: "plus" as const,
+                sf: "plus" as const,
+                label: t("rolesPage.create"),
+                disabled: full || ordering,
+                onPress: () => router.push(rolesHref.create),
+              },
+            ],
+          }
+        : {})}
+    >
       {full && manages ? <GroupedFooter>{t("mobile.roles.tooMany")}</GroupedFooter> : null}
       {list.length > ROLES_SEARCH_FROM && !ordering ? (
         <View style={styles.search}>
