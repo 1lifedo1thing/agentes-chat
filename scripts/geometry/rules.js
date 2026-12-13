@@ -3365,6 +3365,25 @@
      * its scroll (`useScrollEdges`' `data-fade-*`, `useScrollSides`' `data-more`) is measured with the flags that script
      * would set there.
      */
+    /**
+     * Every card in a message has the message cards' corners (`--msg-card-r`, tokens.css): one in the kit's frame
+     * (`.ac-msgcard`), and anything else under the words with a face of its own and rounded corners. The words' bubble,
+     * media, event lines and buttons are no cards.
+     */
+    msgcard(out) {
+      const NOT_CARD =
+        ".ac-msg__text,.ac-msg__head,.ac-msg-media,.ac-eventpill,.ac-msg__actions,.ac-btn,.is-full,.is-surface,img,video,canvas,svg";
+      const CORNERS = ["TopLeft", "TopRight", "BottomRight", "BottomLeft"];
+      for (const el of new Set(document.querySelectorAll(".ac-msg__body > *, .ac-msg__body .ac-msgcard"))) {
+        if (!seen(el) || el.matches(NOT_CARD)) continue;
+        const s = style(el);
+        const want = parseFloat(s.getPropertyValue("--msg-card-r"));
+        if (!(want > 0)) continue;
+        const px = Math.max(...CORNERS.map((c) => parseFloat(s[`border${c}Radius`]) || 0));
+        if (!el.matches(".ac-msgcard") && (!hasSurface(s) || !(px > 0))) continue;
+        if (Math.abs(px - want) > 0.5) out.push({ rule: "msgcard", node: el, el: sig(el), px, want });
+      }
+    },
     stripcut(out) {
       for (const strip of document.body.querySelectorAll('[role="tablist"],nav')) {
         const ss = style(strip);

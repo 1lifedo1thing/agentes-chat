@@ -6171,7 +6171,6 @@
     "said": "<b>{{name}}:</b> „{{text}}”",
     "askPlain": "Potrzebuję twojej zgody, żeby kontynuować:",
     "askPlainOther": "Potrzebuję zgody, żeby kontynuować:",
-    "seeEmail": "Zobacz e-mail",
     "seeDetails": "Zobacz szczegóły",
     "notNow": "Nie teraz",
     "askMany_one": "Potrzebuję twojej zgody, żeby to kontynuować:",
@@ -6182,6 +6181,10 @@
     "askManyOther_few": "Potrzebuję zgody na te {{count}}, żeby kontynuować:",
     "askManyOther_many": "Potrzebuję zgody na tych {{count}}, żeby kontynuować:",
     "askManyOther_other": "Potrzebuję zgody na te {{count}}, żeby kontynuować:",
+    "groupHead_one": "{{name}} prosi o {{count}} zatwierdzenie",
+    "groupHead_few": "{{name}} prosi o {{count}} zatwierdzenia",
+    "groupHead_many": "{{name}} prosi o {{count}} zatwierdzeń",
+    "groupHead_other": "{{name}} prosi o {{count}} zatwierdzenia",
     "all": {
       "approve": "Zatwierdź wszystko",
       "refuse": "Odrzuć wszystko",
@@ -6191,14 +6194,6 @@
       "waitingCount_few": "Czekają {{count}}",
       "waitingCount_many": "Czeka {{count}}",
       "waitingCount_other": "Czeka {{count}}"
-    },
-    "run": {
-      "head_one": "{{count}} prośba od {{name}}: {{what}}",
-      "head_few": "{{count}} prośby od {{name}}: {{what}}",
-      "head_many": "{{count}} próśb od {{name}}: {{what}}",
-      "head_other": "{{count}} prośby od {{name}}: {{what}}",
-      "approve": "Zatwierdź wszystkie",
-      "show": "Zobacz każdą"
     },
     "always": {
       "button": "Zawsze zatwierdzaj",
@@ -6301,8 +6296,6 @@
       "revert": "Można cofnąć przez revert",
       "unsent": "Zostaje w wersjach roboczych: nic nie zostanie wysłane"
     },
-    "seeAll": "Zobacz wszystko",
-    "seeRequest": "Zobacz całą prośbę",
     "seeWholeText": "Zobacz cały tekst",
     "requestDetails": "Szczegóły prośby",
     "validUntil": "Ważna do {{when}}",

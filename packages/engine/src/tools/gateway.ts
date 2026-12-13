@@ -1925,7 +1925,8 @@ export function createToolGateway(deps: {
       if (ctx.askOnly && (!approves || ahead)) {
         return finish(
           {
-            content: "This run is waiting for a person: only another action that needs approval may be asked now. End your turn.",
+            content:
+              "This run is waiting for a person: only another action that needs approval may be asked now. End your turn.",
             isError: true,
             data: { code: "bridge.run_waiting" },
           },

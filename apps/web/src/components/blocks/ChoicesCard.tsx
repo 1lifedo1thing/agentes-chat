@@ -51,7 +51,7 @@ export function ChoicesCard({ id, version }: { id: string; version?: number }) {
   const a = artifact.data;
   if (a?.content.kind !== "choices" || !query.data) {
     return (
-      <div className="live-block live-block--loading" aria-busy="true">
+      <div className="live-block ac-msgcard live-block--loading" aria-busy="true">
         <Spinner />
         <span>{t("blocks.building")}</span>
       </div>

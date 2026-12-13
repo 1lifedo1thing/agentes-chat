@@ -5774,13 +5774,14 @@
     "said": "<b>{{name}}:</b> „{{text}}“",
     "askPlain": "Ich brauche dein OK, um weiterzumachen:",
     "askPlainOther": "Ich brauche ein OK, um weiterzumachen:",
-    "seeEmail": "E-Mail ansehen",
     "seeDetails": "Details ansehen",
     "notNow": "Nicht jetzt",
     "askMany_one": "Ich brauche dein OK, damit das weitergeht:",
     "askMany_other": "Ich brauche dein OK, damit diese {{count}} weitergehen:",
     "askManyOther_one": "Ich brauche ein OK, damit das weitergeht:",
     "askManyOther_other": "Ich brauche ein OK, damit diese {{count}} weitergehen:",
+    "groupHead_one": "{{name}} bittet um {{count}} Freigabe",
+    "groupHead_other": "{{name}} bittet um {{count}} Freigaben",
     "all": {
       "approve": "Alle freigeben",
       "refuse": "Alle ablehnen",
@@ -5788,12 +5789,6 @@
       "partialAdmin": "einen Admin",
       "waitingCount_one": "{{count}} wartet",
       "waitingCount_other": "{{count}} warten"
-    },
-    "run": {
-      "head_one": "{{count}} Anfrage von {{name}}: {{what}}",
-      "head_other": "{{count}} Anfragen von {{name}}: {{what}}",
-      "approve": "Alle freigeben",
-      "show": "Einzeln ansehen"
     },
     "always": {
       "button": "Immer freigeben",
@@ -5895,8 +5890,6 @@
       "revert": "Mit einem Revert rückgängig zu machen",
       "unsent": "Bleibt in den Entwürfen: Es wird nichts gesendet"
     },
-    "seeAll": "Alles ansehen",
-    "seeRequest": "Ganze Anfrage ansehen",
     "seeWholeText": "Ganzen Text ansehen",
     "requestDetails": "Details der Anfrage",
     "validUntil": "Gültig bis {{when}}",

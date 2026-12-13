@@ -5951,7 +5951,6 @@
     "said": "<b>{{name}} :</b> « {{text}} »",
     "askPlain": "J'ai besoin de votre accord pour continuer :",
     "askPlainOther": "J'ai besoin d'un accord pour continuer :",
-    "seeEmail": "Voir l'e-mail",
     "seeDetails": "Voir les détails",
     "notNow": "Pas maintenant",
     "askMany_one": "J'ai besoin de votre accord pour continuer ceci :",
@@ -5960,6 +5959,9 @@
     "askManyOther_one": "J'ai besoin d'un accord pour continuer ceci :",
     "askManyOther_many": "J'ai besoin d'un accord pour continuer ces {{count}} actions :",
     "askManyOther_other": "J'ai besoin d'un accord pour continuer ces {{count}} actions :",
+    "groupHead_one": "{{name}} demande {{count}} validation",
+    "groupHead_many": "{{name}} demande {{count}} validations",
+    "groupHead_other": "{{name}} demande {{count}} validations",
     "all": {
       "approve": "Tout approuver",
       "refuse": "Tout refuser",
@@ -5968,13 +5970,6 @@
       "waitingCount_one": "{{count}} en attente",
       "waitingCount_many": "{{count}} en attente",
       "waitingCount_other": "{{count}} en attente"
-    },
-    "run": {
-      "head_one": "{{count}} demande de {{name}} pour {{what}}",
-      "head_many": "{{count}} demandes de {{name}} pour {{what}}",
-      "head_other": "{{count}} demandes de {{name}} pour {{what}}",
-      "approve": "Tout approuver",
-      "show": "Voir chacune"
     },
     "always": {
       "button": "Toujours approuver",
@@ -6077,8 +6072,6 @@
       "revert": "Annulable avec un revert",
       "unsent": "Reste dans les brouillons : rien n'est envoyé"
     },
-    "seeAll": "Tout voir",
-    "seeRequest": "Voir toute la demande",
     "seeWholeText": "Voir tout le texte",
     "requestDetails": "Détails de la demande",
     "validUntil": "Valable jusqu'à {{when}}",

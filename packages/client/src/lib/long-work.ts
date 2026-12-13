@@ -131,13 +131,13 @@ export function workLine(t: TFunction, w: WorkView, c: WorkLineContext): WorkLin
     };
   const wait = w.state ? waits[w.state] : undefined;
   if (wait) return { ...base, tone: "waiting", text: say(wait), result: null };
-  const next = w.nextUpdateAt ? Date.parse(w.nextUpdateAt) - now.getTime() : null;
-  const parts = [say("work.line.working", { duration: workDuration(t, now.getTime() - since) })];
-  if (next !== null)
-    parts.push(
-      next > 60_000 ? say("work.line.next", { minutes: Math.round(next / 60_000) }) : say("work.line.nextSoon"),
-    );
-  return { ...base, tone: "working", text: parts.join(" · "), result: null };
+  // How long it has been at it, alone: when it says more next is its own cadence, nothing a person needs at a glance.
+  return {
+    ...base,
+    tone: "working",
+    text: say("work.line.working", { duration: workDuration(t, now.getTime() - since) }),
+    result: null,
+  };
 }
 
 /**

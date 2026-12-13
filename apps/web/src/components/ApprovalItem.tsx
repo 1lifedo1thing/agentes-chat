@@ -155,7 +155,14 @@ export function ApprovalMore({
       <span ref={spot} className="ap-more ac-acts">
         {offered && (
           <Tip tip={approveAlwaysHint(t, approval, g.name)} look="ac-hint__bubble ac-glass" align="center" button>
-            <Button size="sm" variant="ghost" icon="check" disabled={busy} loading={decide.isPending} onClick={approveAlways}>
+            <Button
+              size="sm"
+              variant="ghost"
+              icon="check"
+              disabled={busy}
+              loading={decide.isPending}
+              onClick={approveAlways}
+            >
               {approveAlwaysLabel(t, approval)}
             </Button>
           </Tip>

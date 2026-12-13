@@ -5541,22 +5541,17 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "계속하려면 확인이 필요해요:",
     "askPlainOther": "계속하려면 확인이 필요해요:",
-    "seeEmail": "이메일 보기",
     "seeDetails": "자세히 보기",
     "notNow": "나중에",
     "askMany_other": "계속하려면 이 {{count}}개에 대한 확인이 필요해요:",
     "askManyOther_other": "계속하려면 이 {{count}}개에 대한 확인이 필요해요:",
+    "groupHead_other": "{{name}}의 승인 요청 {{count}}건",
     "all": {
       "approve": "모두 승인",
       "refuse": "모두 거절",
       "partial": "{{count}}개 중 {{mine}}개를 결정할 수 있어요. 모두 승인은 그 항목에만 적용돼요. 나머지는 {{who}}을(를) 기다려요.",
       "partialAdmin": "관리자",
       "waitingCount_other": "{{count}}개 대기 중"
-    },
-    "run": {
-      "head_other": "{{name}}의 {{what}} 요청 {{count}}건",
-      "approve": "모두 승인",
-      "show": "하나씩 보기"
     },
     "always": {
       "button": "항상 승인",
@@ -5658,8 +5653,6 @@
       "revert": "revert로 되돌릴 수 있어요",
       "unsent": "임시 보관함에 남아요: 아무것도 보내지 않아요"
     },
-    "seeAll": "모두 보기",
-    "seeRequest": "요청 전체 보기",
     "seeWholeText": "텍스트 전체 보기",
     "requestDetails": "요청 세부 정보",
     "validUntil": "{{when}}까지 유효",

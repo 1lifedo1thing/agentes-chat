@@ -5770,13 +5770,14 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Ik heb je akkoord nodig om door te gaan:",
     "askPlainOther": "Ik heb een akkoord nodig om door te gaan:",
-    "seeEmail": "E-mail bekijken",
     "seeDetails": "Details bekijken",
     "notNow": "Niet nu",
     "askMany_one": "Ik heb je akkoord nodig om hiermee door te gaan:",
     "askMany_other": "Ik heb je akkoord nodig om met deze {{count}} door te gaan:",
     "askManyOther_one": "Ik heb een akkoord nodig om hiermee door te gaan:",
     "askManyOther_other": "Ik heb een akkoord nodig om met deze {{count}} door te gaan:",
+    "groupHead_one": "{{name}} vraagt om {{count}} goedkeuring",
+    "groupHead_other": "{{name}} vraagt om {{count}} goedkeuringen",
     "all": {
       "approve": "Alles goedkeuren",
       "refuse": "Alles weigeren",
@@ -5784,12 +5785,6 @@
       "partialAdmin": "een beheerder",
       "waitingCount_one": "{{count}} wachtend",
       "waitingCount_other": "{{count}} wachtend"
-    },
-    "run": {
-      "head_one": "{{count}} verzoek van {{name}} om {{what}}",
-      "head_other": "{{count}} verzoeken van {{name}} om {{what}}",
-      "approve": "Alles goedkeuren",
-      "show": "Elk bekijken"
     },
     "always": {
       "button": "Altijd goedkeuren",
@@ -5892,8 +5887,6 @@
       "revert": "Kan ongedaan worden gemaakt met een revert",
       "unsent": "Blijft bij de concepten: er wordt niets verstuurd"
     },
-    "seeAll": "Alles bekijken",
-    "seeRequest": "Hele verzoek bekijken",
     "seeWholeText": "Hele tekst bekijken",
     "requestDetails": "Details van het verzoek",
     "validUntil": "Geldig tot {{when}}",

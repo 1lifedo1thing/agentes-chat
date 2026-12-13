@@ -6169,7 +6169,6 @@
     "said": "<b>{{name}}:</b> «{{text}}»",
     "askPlain": "Чтобы продолжить, мне нужно ваше одобрение:",
     "askPlainOther": "Чтобы продолжить, мне нужно одобрение:",
-    "seeEmail": "Посмотреть письмо",
     "seeDetails": "Подробнее",
     "notNow": "Не сейчас",
     "askMany_one": "Чтобы продолжить, мне нужно ваше одобрение на {{count}} действие:",
@@ -6180,6 +6179,10 @@
     "askManyOther_few": "Чтобы продолжить, мне нужно одобрение на эти {{count}} действия:",
     "askManyOther_many": "Чтобы продолжить, мне нужно одобрение на эти {{count}} действий:",
     "askManyOther_other": "Чтобы продолжить, мне нужно одобрение на эти {{count}} действия:",
+    "groupHead_one": "{{name}} просит {{count}} одобрение",
+    "groupHead_few": "{{name}} просит {{count}} одобрения",
+    "groupHead_many": "{{name}} просит {{count}} одобрений",
+    "groupHead_other": "{{name}} просит {{count}} одобрения",
     "all": {
       "approve": "Одобрить все",
       "refuse": "Отклонить все",
@@ -6189,14 +6192,6 @@
       "waitingCount_few": "{{count}} ждут",
       "waitingCount_many": "{{count}} ждут",
       "waitingCount_other": "{{count}} ждут"
-    },
-    "run": {
-      "head_one": "{{count}} запрос от {{name}}: {{what}}",
-      "head_few": "{{count}} запроса от {{name}}: {{what}}",
-      "head_many": "{{count}} запросов от {{name}}: {{what}}",
-      "head_other": "{{count}} запроса от {{name}}: {{what}}",
-      "approve": "Одобрить все",
-      "show": "Посмотреть каждый"
     },
     "always": {
       "button": "Одобрять всегда",
@@ -6298,8 +6293,6 @@
       "revert": "Можно отменить через revert",
       "unsent": "Остаётся в черновиках: ничего не отправляется"
     },
-    "seeAll": "Показать всё",
-    "seeRequest": "Показать весь запрос",
     "seeWholeText": "Показать весь текст",
     "requestDetails": "Подробности запроса",
     "validUntil": "Действует до {{when}}",

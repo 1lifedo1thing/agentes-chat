@@ -313,7 +313,7 @@ function WorkCard({
   return (
     <div className="work-slot">
       <div
-        className="work-card"
+        className="work-card ac-msgcard"
         data-tone={tone}
         role="status"
         style={color ? ({ "--work-tone": agentGradient(color)[1] } as CSSProperties) : undefined}

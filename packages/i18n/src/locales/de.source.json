@@ -14116,9 +14116,6 @@
   "approval.askPlainOther": {
     "value": "I need an OK to go on:"
   },
-  "approval.seeEmail": {
-    "value": "See the email"
-  },
   "approval.seeDetails": {
     "value": "See details"
   },
@@ -14135,6 +14132,12 @@
     "value": {
       "one": "I need an OK for this to go on:",
       "other": "I need an OK for these {{count}} to go on:"
+    }
+  },
+  "approval.groupHead": {
+    "value": {
+      "one": "{{name}} asks for {{count}} approval",
+      "other": "{{name}} asks for {{count}} approvals"
     }
   },
   "approval.all.approve": {
@@ -14154,18 +14157,6 @@
       "one": "{{count}} waiting",
       "other": "{{count}} waiting"
     }
-  },
-  "approval.run.head": {
-    "value": {
-      "one": "{{count}} request from {{name}} to {{what}}",
-      "other": "{{count}} requests from {{name}} to {{what}}"
-    }
-  },
-  "approval.run.approve": {
-    "value": "Approve all"
-  },
-  "approval.run.show": {
-    "value": "See each one"
   },
   "approval.always.button": {
     "value": "Always approve"
@@ -14430,12 +14421,6 @@
   },
   "approval.warning.unsent": {
     "value": "Stays in drafts: nothing is sent"
-  },
-  "approval.seeAll": {
-    "value": "See all"
-  },
-  "approval.seeRequest": {
-    "value": "See the whole request"
   },
   "approval.seeWholeText": {
     "value": "See the whole text"

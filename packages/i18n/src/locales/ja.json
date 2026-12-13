@@ -5543,22 +5543,17 @@
     "said": "<b>{{name}}:</b>「{{text}}」",
     "askPlain": "続けるにはあなたの承認が必要です:",
     "askPlainOther": "続けるには承認が必要です:",
-    "seeEmail": "メールを見る",
     "seeDetails": "詳細を見る",
     "notNow": "今はしない",
     "askMany_other": "続けるには、この{{count}}件についてあなたの承認が必要です:",
     "askManyOther_other": "続けるには、この{{count}}件について承認が必要です:",
+    "groupHead_other": "{{name}}から{{count}}件の承認依頼",
     "all": {
       "approve": "すべて承認",
       "refuse": "すべて却下",
       "partial": "{{count}}件中{{mine}}件はあなたが判断できます。「すべて承認」はその分だけが対象です。残りは{{who}}の対応待ちです。",
       "partialAdmin": "管理者",
       "waitingCount_other": "{{count}}件待機中"
-    },
-    "run": {
-      "head_other": "{{name}} から {{what}} の依頼が {{count}} 件",
-      "approve": "すべて承認",
-      "show": "1 件ずつ見る"
     },
     "always": {
       "button": "常に承認",
@@ -5660,8 +5655,6 @@
       "revert": "revertで取り消せます",
       "unsent": "下書きに残ります: 何も送信されません"
     },
-    "seeAll": "すべて表示",
-    "seeRequest": "依頼全体を表示",
     "seeWholeText": "テキスト全体を表示",
     "requestDetails": "依頼の詳細",
     "validUntil": "{{when}}まで有効",

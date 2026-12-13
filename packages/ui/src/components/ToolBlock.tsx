@@ -88,6 +88,8 @@ export function ToolBlock({
   const [shown, setShown] = useState(defaultOpen);
   const id = useId();
   const only = one ? items.find((i) => i.kind === "line") : undefined;
+  // Closed, it is a quiet line under the words; open, a card in the message's one frame.
+  const [lineOpen, setLineOpen] = useState(only?.kind === "line" && only.line.defaultOpen === true);
   if (only?.kind === "line") {
     const notes = items.flatMap((i) => (i.kind === "note" ? [i] : []));
     const detail =
@@ -104,15 +106,26 @@ export function ToolBlock({
         only.line.detail
       );
     return (
-      <section ref={box} className={cx("ac-tools ac-tools--one", className)} aria-label={label}>
+      <section
+        ref={box}
+        className={cx("ac-tools ac-tools--one", lineOpen && "ac-msgcard", className)}
+        aria-label={label}
+      >
         <ol className="ac-tools__lines" aria-live="polite">
-          <Line line={{ ...only.line, detail }} color={color} onToggle={onToggle} />
+          <Line
+            line={{ ...only.line, detail }}
+            color={color}
+            onToggle={(next) => {
+              setLineOpen(next);
+              onToggle?.(next);
+            }}
+          />
         </ol>
       </section>
     );
   }
   return (
-    <section ref={box} className={cx("ac-tools", className)} aria-label={label}>
+    <section ref={box} className={cx("ac-tools", open && "ac-msgcard", className)} aria-label={label}>
       <button
         type="button"
         className="ac-tools__head"
@@ -171,8 +184,12 @@ function Line({
   const [open, setOpen] = useState(line.defaultOpen === true);
   // Open while it runs (its code), it folds when the call ends; a click opens it again.
   const running = useRef(line.state === "run");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only the call ending folds it, not a new callback
   useEffect(() => {
-    if (running.current && line.state !== "run") setOpen(false);
+    if (running.current && line.state !== "run" && open) {
+      setOpen(false);
+      onToggle?.(false);
+    }
     running.current = line.state === "run";
   }, [line.state]);
   const id = useId();
