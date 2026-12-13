@@ -11,7 +11,7 @@ import {
   supervisors,
 } from "@agenteschat/client/lib/team-views";
 import { excerpt } from "@agenteschat/client/lib/text";
-import { Button, EmptyState, Icon, RoleMark } from "@agenteschat/ui";
+import { Button, EmptyState, Icon, InfoHint, RoleMark } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type DragEvent, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -299,6 +299,13 @@ export function TeamMap({ team }: { team: Team }) {
             <path key={l.key} d={l.d} data-kind={l.kind} />
           ))}
         </svg>
+        {lines.some((l) => l.kind === "ask") && (
+          <span className="team-map__legend">
+            <InfoHint name={t("common.about", { label: t("team.view.map") })} side="left">
+              {t("team.map.asked")}
+            </InfoHint>
+          </span>
+        )}
         {owners.length > 0 && (
           <div className="team-map__people">
             {owners.map((id) => {

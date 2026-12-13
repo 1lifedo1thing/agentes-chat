@@ -115,6 +115,7 @@ import type {
   TalkAsk,
   TaskManagerView,
   TaskSteps,
+  TeamConsultation,
   TeamProposalCard,
   TeamTemplate,
   UnreadTask,
@@ -408,6 +409,8 @@ export interface FakeState {
   };
   /** Another workspace's agents, by its id (default: `agents`, whatever the workspace). */
   agentsOf?: Record<string, Agent[]>;
+  /** The team screen's last day of consultations (default: none). */
+  consultations?: TeamConsultation[];
   /** Overrides `account.signInOptions` (default: no account, sign-up allowed). */
   signInOptions?: SignInOptions;
   /** The server `account.phoneSignIn` names (default: https://app.agentes.chat). */
@@ -3157,7 +3160,7 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         people: state.members
           .filter((m) => state.agents.some((a) => a.ownerUserId === m.userId))
           .map((m) => ({ id: m.userId, name: m.name, image: m.image ?? null })),
-        consultations: [],
+        consultations: state.consultations ?? [],
       }),
       list: async (orgId) =>
         (state.agentsOf?.[orgId] ?? state.agents).map((a) => {

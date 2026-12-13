@@ -2850,7 +2850,8 @@
       "emptyViewer": "Ajanları yöneten kişi onları kanallara ekler ve harita burada görünür.",
       "others": "Diğer kanallar",
       "band": "Yöneticiler",
-      "reportsTo": "{{name}} adlı ajana rapor verir"
+      "reportsTo": "{{name}} adlı ajana rapor verir",
+      "asked": "Kesikli çizgiler: son bir gün içinde birbirine soru soran ajanlar."
     },
     "sectors": {
       "ask": "{{name}} ile konuşun",

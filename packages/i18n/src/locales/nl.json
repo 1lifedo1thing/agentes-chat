@@ -2853,7 +2853,8 @@
       "emptyViewer": "Wie de agents beheert, voegt ze toe aan kanalen, en de kaart verschijnt hier.",
       "others": "Andere kanalen",
       "band": "Supervisors",
-      "reportsTo": "Rapporteert aan {{name}}"
+      "reportsTo": "Rapporteert aan {{name}}",
+      "asked": "Stippellijnen: agents die elkaar de afgelopen dag iets hebben gevraagd."
     },
     "sectors": {
       "ask": "Praat met {{name}}",

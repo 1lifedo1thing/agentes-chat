@@ -3237,6 +3237,8 @@ export const en = {
       others: "Other channels",
       band: "Supervisors",
       reportsTo: "Reports to {{name}}",
+      /** The ⓘ on the map while dashed lines show: what they mean. */
+      asked: "Dashed lines: agents that asked each other in the last day.",
     },
     sectors: {
       ask: "Talk to {{name}}",

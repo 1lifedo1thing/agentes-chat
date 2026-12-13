@@ -2961,7 +2961,8 @@
       "emptyViewer": "Les personnes qui gèrent les agents les ajoutent aux canaux, et la carte apparaît ici.",
       "others": "Autres canaux",
       "band": "Superviseurs",
-      "reportsTo": "Rend compte à {{name}}"
+      "reportsTo": "Rend compte à {{name}}",
+      "asked": "Lignes en pointillés : agents qui se sont consultés au cours du dernier jour."
     },
     "sectors": {
       "ask": "Parler à {{name}}",

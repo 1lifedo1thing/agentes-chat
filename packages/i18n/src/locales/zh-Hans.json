@@ -2745,7 +2745,8 @@
       "emptyViewer": "管理智能体的成员把它们加入频道后，地图会显示在这里。",
       "others": "其他频道",
       "band": "主管",
-      "reportsTo": "向 {{name}} 汇报"
+      "reportsTo": "向 {{name}} 汇报",
+      "asked": "虚线：过去一天内互相询问过的智能体。"
     },
     "sectors": {
       "ask": "和 {{name}} 对话",

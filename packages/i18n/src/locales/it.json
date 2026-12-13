@@ -2957,7 +2957,8 @@
       "emptyViewer": "Chi gestisce gli agenti li aggiunge ai canali, e la mappa compare qui.",
       "others": "Altri canali",
       "band": "Supervisori",
-      "reportsTo": "Risponde a {{name}}"
+      "reportsTo": "Risponde a {{name}}",
+      "asked": "Linee tratteggiate: agenti che si sono consultati nell'ultimo giorno."
     },
     "sectors": {
       "ask": "Parla con {{name}}",

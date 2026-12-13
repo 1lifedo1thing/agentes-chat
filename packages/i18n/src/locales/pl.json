@@ -3066,7 +3066,8 @@
       "emptyViewer": "Osoba zarządzająca agentami dodaje ich do kanałów, a mapa pojawi się tutaj.",
       "others": "Inne kanały",
       "band": "Przełożeni",
-      "reportsTo": "Podlega: {{name}}"
+      "reportsTo": "Podlega: {{name}}",
+      "asked": "Linie przerywane: agenci, którzy pytali się nawzajem w ciągu ostatniego dnia."
     },
     "sectors": {
       "ask": "Porozmawiaj z {{name}}",

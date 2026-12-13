@@ -2745,7 +2745,8 @@
       "emptyViewer": "에이전트 관리자가 채널에 추가하면 여기에 지도가 표시돼요.",
       "others": "다른 채널",
       "band": "감독",
-      "reportsTo": "{{name}}에게 보고"
+      "reportsTo": "{{name}}에게 보고",
+      "asked": "점선: 지난 하루 동안 서로 물어본 에이전트."
     },
     "sectors": {
       "ask": "{{name}}과(와) 대화",

@@ -6986,6 +6986,9 @@
   "team.map.reportsTo": {
     "value": "Reports to {{name}}"
   },
+  "team.map.asked": {
+    "value": "Dashed lines: agents that asked each other in the last day."
+  },
   "team.sectors.ask": {
     "value": "Talk to {{name}}"
   },
@@ -19622,33 +19625,6 @@
   },
   "newAgent.editSection": {
     "value": "Edit {{section}}"
-  },
-  "newAgent.hints.role": {
-    "value": "Pick a starting point"
-  },
-  "newAgent.hints.identity": {
-    "value": "Called @{{handle}}"
-  },
-  "newAgent.hints.instructions": {
-    "value": "continues from here"
-  },
-  "newAgent.hints.tools": {
-    "value": {
-      "one": "{{count}} app granted",
-      "other": "{{count}} apps granted"
-    }
-  },
-  "newAgent.hints.noTools": {
-    "value": "No apps: just talks"
-  },
-  "newAgent.hints.where": {
-    "value": {
-      "one": "Joins {{count}} channel",
-      "other": "Joins {{count}} channels"
-    }
-  },
-  "newAgent.hints.review": {
-    "value": "You can change everything later on the profile"
   },
   "newAgent.noChannelsYet": {
     "value": "No channels yet"

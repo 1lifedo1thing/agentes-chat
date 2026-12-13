@@ -2745,7 +2745,8 @@
       "emptyViewer": "Orang yang mengelola agen menambahkannya ke kanal, lalu peta muncul di sini.",
       "others": "Kanal lain",
       "band": "Supervisor",
-      "reportsTo": "Melapor ke {{name}}"
+      "reportsTo": "Melapor ke {{name}}",
+      "asked": "Garis putus-putus: agen yang saling bertanya dalam sehari terakhir."
     },
     "sectors": {
       "ask": "Bicara dengan {{name}}",

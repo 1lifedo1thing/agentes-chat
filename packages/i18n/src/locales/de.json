@@ -2856,7 +2856,8 @@
       "emptyViewer": "Wer die Agenten verwaltet, fügt sie zu Kanälen hinzu, und die Karte erscheint hier.",
       "others": "Andere Kanäle",
       "band": "Supervisoren",
-      "reportsTo": "Berichtet an {{name}}"
+      "reportsTo": "Berichtet an {{name}}",
+      "asked": "Gestrichelte Linien: Agenten, die sich am letzten Tag gegenseitig gefragt haben."
     },
     "sectors": {
       "ask": "Mit {{name}} sprechen",
