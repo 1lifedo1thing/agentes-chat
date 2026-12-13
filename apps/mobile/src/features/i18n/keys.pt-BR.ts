@@ -276,10 +276,8 @@ export const featureKeysPtBR = {
     unreadLabel_one: "{{count}} não lida",
     unreadLabel_other: "{{count}} não lidas",
     newChannel: "Novo canal",
-    newChannelHint: "Para um time ou assunto",
     channelPlaceholder: "Nome do canal, ex.: marketing",
     createChannel: "Criar canal",
-    newChannelHintPersonal: "Para um assunto, com vários agentes",
     channelPlaceholderPersonal: "Nome, ex.: viagem",
     createChannelPersonal: "Criar conversa em grupo",
     waitIn: "em {{where}}",
@@ -320,12 +318,8 @@ export const featureKeysPtBR = {
     people: "Pessoas",
     search: "Pessoa ou agente",
     create: "Criar",
-    agentHint: "Nome e o que ele faz",
-    taskHint: "Com responsável e prazo",
     routineHint: "Um agente faz sozinho, no horário",
     wikiPage: "Página na wiki",
-    wikiHint: "Para a equipe e os agentes lerem",
-    wikiHintPersonal: "Para os seus agentes lerem",
     inviteHint: "Por e-mail ou link",
     agent: {
       question: "O que esse agente vai fazer?",
@@ -2184,7 +2178,6 @@ export const featureKeysPtBR = {
       step5Text:
         "Ajustes\u00a0›\u00a0Geral\u00a0›\u00a0VPN e Gerenciamento de Dispositivos. Toque no nome do desenvolvedor e em Confiar.",
       waiting: "Esperando o {{host}} ver o iPhone",
-      footer: "Seu Mac faz o resto e renova o app de testes a cada 7 dias enquanto estiver ligado.",
       tooOld:
         "Este iPhone usa o iOS {{version}}, e os agentes precisam do iOS 17 ou mais novo. Atualize se ele aceitar, ou use um iPhone mais novo.",
       xcodeOld:

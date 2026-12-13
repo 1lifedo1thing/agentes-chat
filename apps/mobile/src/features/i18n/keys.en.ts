@@ -282,11 +282,9 @@ export const featureKeysEn = {
     unreadLabel_one: "{{count}} unread",
     unreadLabel_other: "{{count}} unread",
     newChannel: "New channel",
-    newChannelHint: "For a team or a topic",
     channelPlaceholder: "Channel name, e.g. marketing",
     createChannel: "Create channel",
     /** A personal workspace's channels are its group conversations (ADR 0159). */
-    newChannelHintPersonal: "For one subject, with several agents",
     channelPlaceholderPersonal: "Name, e.g. travel",
     createChannelPersonal: "Create group conversation",
     waitIn: "in {{where}}",
@@ -327,13 +325,9 @@ export const featureKeysEn = {
     to: "To:",
     people: "People",
     search: "Person or agent",
-    agentHint: "A name and what it does",
     create: "Create",
-    taskHint: "With an assignee and a due date",
     routineHint: "An agent does it on its own, on schedule",
     wikiPage: "Wiki page",
-    wikiHint: "For the team and the agents to read",
-    wikiHintPersonal: "For your agents to read",
     inviteHint: "By email or link",
     agent: {
       question: "What will it do?",
@@ -2304,7 +2298,6 @@ export const featureKeysEn = {
       step5Text:
         "Settings\u00a0›\u00a0General\u00a0›\u00a0VPN & Device Management. Tap the developer's name, then Trust.",
       waiting: "Waiting for {{host}} to see it",
-      footer: "Your Mac does the rest, and renews the test helper every 7 days while it's on.",
       /** An iPhone below iOS 17: the guide ends here. */
       tooOld:
         "This iPhone runs iOS {{version}}, and agents need iOS 17 or newer. Update it if it can, or use a newer iPhone.",

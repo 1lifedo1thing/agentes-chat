@@ -220,7 +220,7 @@ export function IphoneSetupScreen({ machineId }: { machineId?: string }) {
                     phone={phone}
                     refused={reason === "ui_not_authorized"}
                   />
-                ) : step <= 3 ? (
+                ) : step === 3 ? (
                   <StepText>{t("mobile.devices.iphone.step4Text")}</StepText>
                 ) : null}
               </Step>
@@ -231,14 +231,14 @@ export function IphoneSetupScreen({ machineId }: { machineId?: string }) {
                 hint={t("mobile.devices.iphone.step5Hint", { host: hostName })}
                 state={state(4)}
               >
-                <StepText>{t("mobile.devices.iphone.step5Text")}</StepText>
+                {/* Only the step in hand says how: the others keep to their titles. */}
+                {step === 4 ? <StepText>{t("mobile.devices.iphone.step5Text")}</StepText> : null}
                 {step === 4 && reason && !IPHONE_STEP_REASONS.has(reason) ? (
                   <Note icon="info">{note(reason)}</Note>
                 ) : null}
               </Step>
             </StepsCard>
           </View>
-          <GroupedFooter>{t("mobile.devices.iphone.footer")}</GroupedFooter>
         </>
       ) : null}
     </SettingsPage>

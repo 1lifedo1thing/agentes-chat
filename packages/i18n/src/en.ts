@@ -26638,10 +26638,6 @@ export const en = {
       slides: "Presentation",
       canvas: "Canvas",
       document: "Document",
-      /** One quiet line under each in the New menu. */
-      spreadsheetHint: "Numbers and formulas, as a team",
-      slidesHint: "Slides to show",
-      canvasHint: "Images, notes and loose ideas",
       /** The name a new file starts with, selected so the person types its own. */
       untitled: {
         spreadsheet: "Untitled spreadsheet",

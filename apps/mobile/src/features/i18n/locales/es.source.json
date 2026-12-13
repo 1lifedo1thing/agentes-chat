@@ -590,17 +590,11 @@
   "chats.newChannel": {
     "value": "New channel"
   },
-  "chats.newChannelHint": {
-    "value": "For a team or a topic"
-  },
   "chats.channelPlaceholder": {
     "value": "Channel name, e.g. marketing"
   },
   "chats.createChannel": {
     "value": "Create channel"
-  },
-  "chats.newChannelHintPersonal": {
-    "value": "For one subject, with several agents"
   },
   "chats.channelPlaceholderPersonal": {
     "value": "Name, e.g. travel"
@@ -680,26 +674,14 @@
   "new.search": {
     "value": "Person or agent"
   },
-  "new.agentHint": {
-    "value": "A name and what it does"
-  },
   "new.create": {
     "value": "Create"
-  },
-  "new.taskHint": {
-    "value": "With an assignee and a due date"
   },
   "new.routineHint": {
     "value": "An agent does it on its own, on schedule"
   },
   "new.wikiPage": {
     "value": "Wiki page"
-  },
-  "new.wikiHint": {
-    "value": "For the team and the agents to read"
-  },
-  "new.wikiHintPersonal": {
-    "value": "For your agents to read"
   },
   "new.inviteHint": {
     "value": "By email or link"
@@ -5133,9 +5115,6 @@
   },
   "devices.iphone.waiting": {
     "value": "Waiting for {{host}} to see it"
-  },
-  "devices.iphone.footer": {
-    "value": "Your Mac does the rest, and renews the test helper every 7 days while it's on."
   },
   "devices.iphone.tooOld": {
     "value": "This iPhone runs iOS {{version}}, and agents need iOS 17 or newer. Update it if it can, or use a newer iPhone."

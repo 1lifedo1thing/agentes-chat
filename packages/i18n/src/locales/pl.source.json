@@ -60082,15 +60082,6 @@
   "live.kinds.document": {
     "value": "Document"
   },
-  "live.kinds.spreadsheetHint": {
-    "value": "Numbers and formulas, as a team"
-  },
-  "live.kinds.slidesHint": {
-    "value": "Slides to show"
-  },
-  "live.kinds.canvasHint": {
-    "value": "Images, notes and loose ideas"
-  },
   "live.kinds.untitled.spreadsheet": {
     "value": "Untitled spreadsheet"
   },
