@@ -81,7 +81,9 @@ import {
   prefersReducedMotion,
   Refreshing,
   Spinner,
+  TOUCH,
   useAutoGrow,
+  useMatchMedia,
 } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
@@ -673,7 +675,8 @@ function ItemFace({
 
 /**
  * One item in the inbox's list: who, what they want in one line, what it is about under it, and when it came (never
- * the time left to decide, ADR 0273). No buttons: a click opens it beside the list, where it is answered.
+ * the time left to decide, ADR 0273). No buttons: a click opens it beside the list, where it is answered. `clock`:
+ * its group's heading says its day ("Yesterday"), so the time alone.
  */
 function InboxRow({
   n,
@@ -681,12 +684,14 @@ function InboxRow({
   h,
   dir,
   channelName,
+  clock = false,
 }: {
   n: AppNotification;
   s: RowState;
   h: RowHandlers;
   dir: Dir;
   channelName: (id: string) => string;
+  clock?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const unread = n.readAt === null;
@@ -744,7 +749,9 @@ function InboxRow({
         {sub && <span className="ib-row__sub">{plainLine(sub)}</span>}
       </span>
       {/* When it came, never the time left on a request (ADR 0273). */}
-      <span className="ib-row__end">{whenText(t, i18n.language, n.updatedAt)}</span>
+      <span className="ib-row__end">
+        {clock ? formatTime(i18n.language, n.updatedAt) : whenText(t, i18n.language, n.updatedAt)}
+      </span>
     </button>
   );
 }
@@ -1221,8 +1228,6 @@ function useArrivals(items: AppNotification[], filter: NotificationFilter, ready
 /** The inbox's filters: the notifications' own, and the requests already decided (the approvals' history). */
 export type InboxFilter = NotificationFilter | "requests";
 const INBOX_FILTERS: readonly InboxFilter[] = [...NOTIFICATION_FILTERS, "requests", "done"];
-export const isInboxFilter = (value: unknown): value is InboxFilter =>
-  typeof value === "string" && (INBOX_FILTERS as readonly string[]).includes(value);
 
 /**
  * The inbox: one list of everything that involves me (what waits on me on top, the rest by day) and the open item
@@ -1493,6 +1498,7 @@ export function NotificationsPage({
     );
   };
 
+  const keys = !useMatchMedia(TOUCH);
   const readAll = () => {
     const count = counts?.unread ?? 0;
     if (!count) return;
@@ -1685,7 +1691,7 @@ export function NotificationsPage({
           className="ib-head"
           title={title}
           meta={meta}
-          // In sight while something is unread: the menu keeps it too, with the other whole-list actions.
+          // Mark all as read lives here alone, in sight while something is unread (the filter menu has no copy).
           actions={
             !requestsView &&
             !doneView &&
@@ -1742,16 +1748,10 @@ export function NotificationsPage({
                     ),
                 }))}
               />
+              {/* Mark all as read is the header's own button, in sight while something is unread. */}
               {!requestsView && (
                 <>
                   <MenuSeparator />
-                  <MenuItem
-                    icon="check"
-                    disabled={doneView || !counts?.unread || action.isPending || bulk}
-                    onSelect={readAll}
-                  >
-                    {t("notifications.readAll")}
-                  </MenuItem>
                   <MenuItem
                     icon="archive"
                     disabled={!canClearAll(listFilter, counts, items) || action.isPending || bulk}
@@ -1759,6 +1759,11 @@ export function NotificationsPage({
                   >
                     {t("notifications.doneAll")}
                   </MenuItem>
+                </>
+              )}
+              {/* The keys, where there is a keyboard: a finger has none to learn. */}
+              {!requestsView && keys && (
+                <>
                   <MenuSeparator />
                   <MenuHeading>{t("notifications.keys.title")}</MenuHeading>
                   <MenuItem hint="J · K" disabled={items.length === 0} onSelect={() => menuPress("j")}>
@@ -1791,7 +1796,13 @@ export function NotificationsPage({
                   <GroupHeading title={t(`approvals.groups.${day}`)} />
                   <div className="ap-list__rows">
                     {rows.map((a) => (
-                      <ApprovalRow key={a.id} approval={a} selected={req === a.id} onOpen={() => setReq(a.id)} />
+                      <ApprovalRow
+                        key={a.id}
+                        approval={a}
+                        selected={req === a.id}
+                        onOpen={() => setReq(a.id)}
+                        clock={day !== "earlier"}
+                      />
                     ))}
                   </div>
                 </section>
@@ -1833,7 +1844,8 @@ export function NotificationsPage({
             )}
             {waiting.length > 0 && (
               <section className="ib-group nt-wait" aria-label={t("notifications.wait.title")}>
-                <GroupHeading title={t("notifications.wait.title")} count={waiting.length} />
+                {/* Its filter on, the header and the filter's own name say it already. */}
+                {filter !== "waiting" && <GroupHeading title={t("notifications.wait.title")} count={waiting.length} />}
                 <ApproveAllByAgent list={approvals.data ?? []} />
                 {waiting.map((n) => (
                   <InboxRow key={n.id} n={n} s={stateOf(n)} h={handlers} dir={dir} channelName={channelName} />
@@ -1849,7 +1861,15 @@ export function NotificationsPage({
                     count={unread ? t("notifications.dayUnread", { count: unread }) : undefined}
                   />
                   {rows.map((n) => (
-                    <InboxRow key={n.id} n={n} s={stateOf(n)} h={handlers} dir={dir} channelName={channelName} />
+                    <InboxRow
+                      key={n.id}
+                      n={n}
+                      s={stateOf(n)}
+                      h={handlers}
+                      dir={dir}
+                      channelName={channelName}
+                      clock={day === "yesterday"}
+                    />
                   ))}
                 </section>
               );
