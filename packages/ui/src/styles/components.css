@@ -3498,6 +3498,9 @@ html:not([data-pointer]) .ac-tab:focus-visible {
 .ac-dialog--lg {
   --ac-dialog-width: var(--dialog-lg);
 }
+.ac-dialog--xl {
+  --ac-dialog-width: var(--dialog-xl);
+}
 .ac-dialog--full {
   --ac-dialog-width: 100vw;
   width: calc(100% - 48px);
