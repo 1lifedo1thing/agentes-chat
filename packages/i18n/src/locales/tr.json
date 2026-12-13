@@ -20420,8 +20420,6 @@
     },
     "line": {
       "working": "Arka planda · {{duration}}",
-      "next": "sonraki güncelleme yaklaşık {{minutes}} dk içinde",
-      "nextSoon": "sonraki güncelleme her an gelebilir",
       "queued": "Sırada · {{agent}} ajanının diğer işlerinden biri bitince başlar (sırada {{position}}.)",
       "waitingApprovalYou": "Onayınız bekleniyor",
       "waitingApproval": "Onay bekleniyor",

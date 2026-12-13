@@ -21054,8 +21054,6 @@
     },
     "line": {
       "working": "En segundo plano · {{duration}}",
-      "next": "próxima actualización en unos {{minutes}} min",
-      "nextSoon": "próxima actualización en cualquier momento",
       "queued": "En cola · empieza cuando termine otro de los trabajos de {{agent}} (n.º {{position}} en la cola)",
       "waitingApprovalYou": "Esperando tu aprobación",
       "waitingApproval": "Esperando aprobación",

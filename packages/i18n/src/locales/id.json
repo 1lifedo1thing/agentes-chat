@@ -19872,8 +19872,6 @@
     },
     "line": {
       "working": "Di latar belakang · {{duration}}",
-      "next": "kabar berikutnya sekitar {{minutes}} mnt lagi",
-      "nextSoon": "kabar berikutnya sebentar lagi",
       "queued": "Dalam antrean · mulai saat salah satu pekerjaan lain {{agent}} selesai (antrean ke-{{position}})",
       "waitingApprovalYou": "Menunggu persetujuanmu",
       "waitingApproval": "Menunggu persetujuan",

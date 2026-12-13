@@ -19812,8 +19812,6 @@
     },
     "line": {
       "working": "バックグラウンドで作業中 · {{duration}}",
-      "next": "次の更新まで約{{minutes}}分",
-      "nextSoon": "まもなく次の更新",
       "queued": "順番待ち · {{agent}}のほかの作業が終わりしだい開始（{{position}}番目）",
       "waitingApprovalYou": "あなたの承認待ち",
       "waitingApproval": "承認待ち",

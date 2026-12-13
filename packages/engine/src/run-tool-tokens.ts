@@ -23,8 +23,9 @@ export interface BridgeIdentity {
   machineId: string;
   taskId?: string;
   /**
-   * The run already waits on a card its computer brain's call posted, in the same turn: only another call that asks a
-   * person may still be made, and it joins that card (`joinsPause` in `suspendRunForTool`). Anything else is refused.
+   * The run already waits on a card its computer brain's call posted, in the same turn: only another call that needs an
+   * approval may still be made, and it joins that card (`joinsPause` in `suspendRunForTool`). Anything else, a question
+   * or a secret's ask included, is refused.
    */
   askOnly?: true;
 }
@@ -122,7 +123,7 @@ export async function verifyRunToolToken(
       agentId: agentRuns.agentId,
       waitingMachineId: agentRuns.waitingMachineId,
       // Mirrors `joinsPause` (run-tools `suspendRunForTool`): parked on a bridged call, not on its computer.
-      joinable: sql<boolean>`(${agentRuns.transcript}->'waitingForBrain' is null and coalesce(jsonb_path_exists(${agentRuns.transcript}, '$.pending.calls[*] ? (@.bridged == true)'), false))`,
+      joinable: sql<boolean>`(coalesce(jsonb_typeof(${agentRuns.transcript}->'waitingForBrain'), 'null') = 'null' and coalesce(jsonb_path_exists(${agentRuns.transcript}, '$.pending.calls[*] ? (@.bridged == true)'), false))`,
     })
     .from(agentRuns)
     .where(eq(agentRuns.id, row.runId));

@@ -422,7 +422,7 @@ describe("an approval card's layout", () => {
 
   test("several requests on one card: who asks and how many, one line each, no runs folded into one", () => {
     const group = fn("ApprovalGroupAsk");
-    expect(group).toContain('t("approval.groupHead", { count: items.length');
+    expect(group).toContain('t("approval.groupHead", { count: waiting.length');
     for (const gone of ["approvalRuns(items)", 't("approval.run.head"', 't("approval.run.show")'])
       expect([gone, group.includes(gone)]).toEqual([gone, false]);
   });

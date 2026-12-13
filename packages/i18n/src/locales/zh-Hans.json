@@ -19876,8 +19876,6 @@
     },
     "line": {
       "working": "后台进行中 · {{duration}}",
-      "next": "大约 {{minutes}} 分钟后更新",
-      "nextSoon": "随时会有更新",
       "queued": "排队中 · {{agent}} 的其他工作结束后开始（第 {{position}} 位）",
       "waitingApprovalYou": "等待你审批",
       "waitingApproval": "等待审批",

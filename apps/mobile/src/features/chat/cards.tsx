@@ -249,7 +249,7 @@ function ApprovalGroupAsk({ items }: { items: Approval[] }) {
       waitsFor={ids.length > 0 ? "you" : owner ? t("ask.waitingFor", { name: owner }) : null}
       mine={ids.length > 0}
       lead=""
-      heading={{ title: t("approval.groupHead", { count: items.length, name: name || t("channel.unknownAgent") }) }}
+      heading={{ title: t("approval.groupHead", { count: waiting.length, name: name || t("channel.unknownAgent") }) }}
       body={
         <>
           <View style={styles.items}>

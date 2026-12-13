@@ -21149,8 +21149,6 @@
     },
     "line": {
       "working": "In background · {{duration}}",
-      "next": "prossimo aggiornamento tra circa {{minutes}} min",
-      "nextSoon": "prossimo aggiornamento a momenti",
       "queued": "In coda · parte quando finisce uno degli altri lavori di {{agent}} (#{{position}} in coda)",
       "waitingApprovalYou": "In attesa della tua approvazione",
       "waitingApproval": "In attesa di approvazione",

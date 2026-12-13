@@ -253,7 +253,7 @@ describe("the approval card in a conversation", () => {
     const cards = src("chat/cards.tsx");
     expect(cards).not.toContain("ACT_LINE");
     const group = fn(cards, "ApprovalGroupAsk");
-    expect(group).toContain('heading={{ title: t("approval.groupHead", { count: items.length');
+    expect(group).toContain('heading={{ title: t("approval.groupHead", { count: waiting.length');
     // No runs folded into one, and no request's own buttons on the card: its sheet holds them.
     for (const gone of ["approvalRuns", "runKeys", "approval.run."])
       expect([gone, cards.includes(gone)]).toEqual([gone, false]);

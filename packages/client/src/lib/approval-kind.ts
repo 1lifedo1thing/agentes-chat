@@ -1,5 +1,6 @@
 import type { Approval, ApprovalEmail } from "../api/types";
 import { serviceKey } from "./activity";
+import { escapeRegExp } from "./format";
 import type { Words } from "./routine-view";
 
 /**
@@ -63,7 +64,7 @@ export function ownToolName(approval: Pick<Approval, "tool"> & Partial<Pick<Appr
   const label = approval.title?.split(": ")[0] ?? "";
   const prefix =
     approval.connector && !approval.connector.startsWith("custom")
-      ? approval.connector
+      ? escapeRegExp(approval.connector)
       : [prefixOf(label), prefixOf(serviceKey(label))].filter(Boolean).join("|");
   return prefix ? approval.tool.replace(new RegExp(`^(?:(?:${prefix})(?:_\\d+)?_)+`, "i"), "") : approval.tool;
 }

@@ -50141,12 +50141,6 @@
   "work.line.working": {
     "value": "In the background · {{duration}}"
   },
-  "work.line.next": {
-    "value": "next update in about {{minutes}} min"
-  },
-  "work.line.nextSoon": {
-    "value": "next update any moment now"
-  },
   "work.line.queued": {
     "value": "In line · starts when one of {{agent}}'s other jobs ends (#{{position}} in line)"
   },

@@ -3359,13 +3359,6 @@
       }
     },
     /**
-     * A strip of tabs or sections (a tab list, a nav) wider than its box shows that it goes on where it cuts a word: it
-     * fades on that side. A word cut at its edge with no fade, or under something pinned to its end (which the strip's
-     * fade never reaches), reads as broken. A captured screen ran no script, so a strip whose script keeps its fade from
-     * its scroll (`useScrollEdges`' `data-fade-*`, `useScrollSides`' `data-more`) is measured with the flags that script
-     * would set there.
-     */
-    /**
      * Every card in a message has the message cards' corners (`--msg-card-r`, tokens.css): one in the kit's frame
      * (`.ac-msgcard`), and anything else under the words with a face of its own and rounded corners. The words' bubble,
      * media, event lines and buttons are no cards.
@@ -3384,6 +3377,13 @@
         if (Math.abs(px - want) > 0.5) out.push({ rule: "msgcard", node: el, el: sig(el), px, want });
       }
     },
+    /**
+     * A strip of tabs or sections (a tab list, a nav) wider than its box shows that it goes on where it cuts a word: it
+     * fades on that side. A word cut at its edge with no fade, or under something pinned to its end (which the strip's
+     * fade never reaches), reads as broken. A captured screen ran no script, so a strip whose script keeps its fade from
+     * its scroll (`useScrollEdges`' `data-fade-*`, `useScrollSides`' `data-more`) is measured with the flags that script
+     * would set there.
+     */
     stripcut(out) {
       for (const strip of document.body.querySelectorAll('[role="tablist"],nav')) {
         const ss = style(strip);

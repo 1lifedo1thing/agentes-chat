@@ -1530,8 +1530,9 @@ html:not([data-pointer]) .member-row--add:focus-visible {
 .artifact-card--missing {
   display: block;
   padding: 10px 14px;
-  border-radius: 16px 16px 16px 4px;
-  box-shadow: 0 0 0 1px var(--line2);
+  border-radius: var(--msg-card-r);
+  border-start-start-radius: var(--msg-card-cut);
+  box-shadow: var(--msg-card-edge);
 }
 .artifact-tile {
   /* Three to a row in a message's 640px. */
@@ -14406,12 +14407,6 @@ html:not([data-pointer]) .rh-set__face-edit:focus-visible {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-}
-.work-card__next {
-  margin: 0;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--faint);
 }
 
 /*

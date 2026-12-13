@@ -622,6 +622,6 @@ describe("the session panel", () => {
     expect(show.mock.calls).toEqual([[]]);
     // Where it is, in the line's tip: never spelled out on it.
     expect(line.querySelector(".ac-tools__target")).toBeNull();
-    expect(line.getAttribute("title")).toBe("example.com");
+    expect(line.getAttribute("aria-description")).toBe("example.com");
   });
 });

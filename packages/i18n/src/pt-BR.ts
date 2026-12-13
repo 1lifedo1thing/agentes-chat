@@ -21347,8 +21347,6 @@ export const ptBR = {
     },
     line: {
       working: "Em segundo plano · {{duration}}",
-      next: "próximo update em ~{{minutes}} min",
-      nextSoon: "próximo update a qualquer momento",
       queued: "Na fila · começa quando um dos trabalhos de {{agent}} terminar ({{position}}º na fila)",
       waitingApprovalYou: "Aguardando sua aprovação",
       waitingApproval: "Aguardando aprovação",

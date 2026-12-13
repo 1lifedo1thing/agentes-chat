@@ -456,7 +456,7 @@ export function ApprovalGroupAsk({
       mine={mine}
       waitingFor={waits ? t("ask.waitingFor", { name: waits }) : t("approval.waitingAdmin")}
       heading={{
-        title: t("approval.groupHead", { count: items.length, name: agent?.name ?? t("channel.unknownAgent") }),
+        title: t("approval.groupHead", { count: waiting.length, name: agent?.name ?? t("channel.unknownAgent") }),
       }}
       body={
         <>
@@ -483,7 +483,7 @@ export function ApprovalGroupAsk({
           <RefuseBox approval={solo} agent={agent} onCancel={() => setRefusing(false)} />
         ) : solo ? (
           <>
-            <ApproveButton approval={solo} />
+            <SoloApprove approval={solo} />
             <Button size="sm" onClick={() => setRefusing(true)}>
               {t("approval.refuse")}
             </Button>
@@ -502,6 +502,11 @@ export function ApprovalGroupAsk({
  * One request on a shared card, one line: its title and where it acts (a connector's mark at the text's size), and
  * "Detalhes" opening what it will do with its own decision. Decided, the same line with how it ended.
  */
+/** The last one left on a group card: its button says what approving risks, as on a card of one. */
+function SoloApprove({ approval }: { approval: Approval }) {
+  return <ApproveButton approval={approval} tip={useApprovalGlance(approval).risk} />;
+}
+
 function GroupItem({
   approval,
   always,

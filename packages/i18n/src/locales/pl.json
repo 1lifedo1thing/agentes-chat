@@ -21784,8 +21784,6 @@
     },
     "line": {
       "working": "W tle · {{duration}}",
-      "next": "następna aktualizacja za około {{minutes}} min",
-      "nextSoon": "następna aktualizacja lada chwila",
       "queued": "W kolejce · zacznie się, gdy skończy się jedna z pozostałych prac agenta {{agent}} (miejsce {{position}} w kolejce)",
       "waitingApprovalYou": "Czeka na twoje zatwierdzenie",
       "waitingApproval": "Czeka na zatwierdzenie",

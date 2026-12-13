@@ -47,8 +47,8 @@ export interface ToolContext {
    */
   bridge?: { machineId: string; taskId?: string };
   /**
-   * The run waits on a card its computer brain's call posted this turn (`BridgeIdentity.askOnly`): a call that asks a
-   * person joins that card, any other is refused, never run.
+   * The run waits on a card its computer brain's call posted this turn (`BridgeIdentity.askOnly`): a call that needs an
+   * approval joins that card, any other (a question or a secret's ask included) is refused, never run.
    */
   askOnly?: boolean;
   /**

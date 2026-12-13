@@ -20563,8 +20563,6 @@
     },
     "line": {
       "working": "Op de achtergrond · {{duration}}",
-      "next": "volgende update over ongeveer {{minutes}} min",
-      "nextSoon": "volgende update elk moment",
       "queued": "In de rij · begint als een van de andere klussen van {{agent}} klaar is (#{{position}} in de rij)",
       "waitingApprovalYou": "Wacht op jouw goedkeuring",
       "waitingApproval": "Wacht op goedkeuring",

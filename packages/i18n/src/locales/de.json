@@ -20503,8 +20503,6 @@
     },
     "line": {
       "working": "Im Hintergrund · {{duration}}",
-      "next": "nächstes Update in etwa {{minutes}} Min.",
-      "nextSoon": "nächstes Update jeden Moment",
       "queued": "In der Warteschlange · startet, wenn eine der anderen Arbeiten von {{agent}} endet (Platz {{position}})",
       "waitingApprovalYou": "Wartet auf deine Freigabe",
       "waitingApproval": "Wartet auf Freigabe",

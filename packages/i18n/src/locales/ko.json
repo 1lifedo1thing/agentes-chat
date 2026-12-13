@@ -19804,8 +19804,6 @@
     },
     "line": {
       "working": "백그라운드 · {{duration}}",
-      "next": "약 {{minutes}}분 후 다음 업데이트",
-      "nextSoon": "곧 다음 업데이트",
       "queued": "대기 중 · {{agent}}의 다른 작업이 끝나면 시작해요(대기 {{position}}번째)",
       "waitingApprovalYou": "내 승인 대기 중",
       "waitingApproval": "승인 대기 중",

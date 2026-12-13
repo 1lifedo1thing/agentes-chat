@@ -4,6 +4,7 @@ import { useMorph } from "../motion";
 import type { AgentColor } from "./AgentLook";
 import { PixelDone, PixelFail, PixelStop } from "./PixelMarks";
 import { PixelSpinner } from "./PixelSpinner";
+import { Tip } from "./Tip";
 
 /** A line's state: working on it, done, it failed, or the run was stopped during it. */
 export type ToolBlockState = "run" | "done" | "fail" | "stop";
@@ -195,16 +196,15 @@ function Line({
   }, [line.state]);
   const id = useId();
   const opens = Boolean(line.detail);
-  // What it came to and how long it took, in the line's tip: at a glance a line says what it did and how it ended.
-  const tip = [line.meta, line.time].filter(Boolean).join(" · ") || undefined;
   const body = (
     <>
       <span className="ac-tools__logo">{line.logo}</span>
       <span className="ac-tools__label">
-        {line.count && (
+        {(line.meta || line.count) && (
           // First, as it floats to the end of the words' first line: the words wrap under it, on the card's width.
           <span className="ac-tools__meta">
-            <span className="ac-tools__time">{line.count}</span>
+            {line.meta && <span className="ac-tools__time">{line.meta}</span>}
+            {line.count && <span className="ac-tools__time">{line.count}</span>}
           </span>
         )}
         <b className={line.state === "run" ? "ac-tools__shimmer" : undefined}>{line.label}</b>
@@ -237,24 +237,28 @@ function Line({
   );
   return (
     <li className="ac-tools__line" data-s={line.state}>
+      {/* How long it took is no glance fact: the kit's tip says it (hover, the keys' focus, a tap or a long press). */}
       {opens ? (
-        <button
-          type="button"
-          className="ac-tools__row"
-          title={tip}
-          aria-expanded={open}
-          aria-controls={open ? id : undefined}
-          onClick={() => {
-            setOpen(!open);
-            onToggle?.(!open);
-          }}
-        >
+        <Tip button look="ac-msg__tip" tip={line.time}>
+          <button
+            type="button"
+            className="ac-tools__row"
+            aria-expanded={open}
+            aria-controls={open ? id : undefined}
+            onClick={() => {
+              setOpen(!open);
+              onToggle?.(!open);
+            }}
+          >
+            {body}
+          </button>
+        </Tip>
+      ) : line.time ? (
+        <Tip look="ac-msg__tip" tip={line.time} className="ac-tools__row" tabIndex={0} aria-description={line.time}>
           {body}
-        </button>
+        </Tip>
       ) : (
-        <p className="ac-tools__row" title={tip}>
-          {body}
-        </p>
+        <p className="ac-tools__row">{body}</p>
       )}
       {line.why && <p className="ac-tools__why">{line.why}</p>}
       {open && opens && (
@@ -281,7 +285,7 @@ export function ToolLink({
 }: {
   logo: ReactNode;
   label: string;
-  /** What it acted on (an address): in the line's tip, never spelled out on it. */
+  /** What it acted on (an address): in the line's tip (the kit's `Tip`), never spelled out on it. */
   target?: string | null;
   /** "Ver na Tela". */
   action: string;
@@ -292,16 +296,18 @@ export function ToolLink({
     <section className={cx("ac-tools ac-tools--one", className)} aria-label={target ? `${label} ${target}` : label}>
       <ol className="ac-tools__lines">
         <li className="ac-tools__line">
-          <button type="button" className="ac-tools__row" onClick={onClick} title={target ?? undefined}>
-            <span className="ac-tools__logo">{logo}</span>
-            <span className="ac-tools__label">
-              <span className="ac-tools__meta">
-                <span className="ac-tools__time">{action}</span>
+          <Tip button look="ac-msg__tip" tip={target ?? undefined}>
+            <button type="button" className="ac-tools__row" onClick={onClick}>
+              <span className="ac-tools__logo">{logo}</span>
+              <span className="ac-tools__label">
+                <span className="ac-tools__meta">
+                  <span className="ac-tools__time">{action}</span>
+                </span>
+                <b>{label}</b>
               </span>
-              <b>{label}</b>
-            </span>
-            <Chevron className="ac-tools__linechev" />
-          </button>
+              <Chevron className="ac-tools__linechev" />
+            </button>
+          </Tip>
         </li>
       </ol>
     </section>
