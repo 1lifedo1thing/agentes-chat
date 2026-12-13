@@ -15,7 +15,7 @@ import { useTheme } from "@/ui/theme";
 import { openPage } from "../ai/parts";
 import { whereAction } from "./where";
 
-/** One option: its name, the Cloud's "Recommended", and its one line. No radio dot, no list of points. */
+/** One option: its name and pill (what it costs shows: the Cloud's plan, the own server free), and its one line. No radio dot. */
 function Option({ hosting, on, onPress }: { hosting: Hosting; on: boolean; onPress: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -41,17 +41,16 @@ function Option({ hosting, on, onPress }: { hosting: Hosting; on: boolean; onPre
         <Text variant="callout" style={styles.optionName}>
           {t(`hosting.${hosting}.name`)}
         </Text>
-        {cloud ? (
-          <View style={[styles.pill, { backgroundColor: colors.agentSoft }]}>
-            <Text variant="caption" style={[styles.pillText, { color: colors.agent }]}>
-              {t("hosting.recommended")}
-            </Text>
-          </View>
-        ) : null}
+        <View style={[styles.pill, { backgroundColor: cloud ? colors.agentSoft : colors.chip }]}>
+          <Text variant="caption" style={[styles.pillText, { color: cloud ? colors.agent : colors.muted }]}>
+            {t(cloud ? "hosting.recommended" : "hosting.free")}
+          </Text>
+        </View>
       </View>
       <Text variant="footnote" tone="muted">
         {t(`hosting.${hosting}.short`)}
       </Text>
+      {cloud ? <Text variant="caption">{t("hosting.cloud.price")}</Text> : null}
     </Pressable>
   );
 }

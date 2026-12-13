@@ -1277,21 +1277,10 @@ function GrantSection({ machine: m }: { machine: Machine }) {
   // In system mode the runner's settings are root's (ADR 0057): allowing takes the computer's administrator.
   const system = m.mode === "system";
   const app = allowsInApp(m.os);
-  // How allowing works there, behind the header's ⓘ: the folded command under it is the way to do it.
-  const how =
-    m.canManage && !m.folderPick
-      ? {
-          name: t("common.about", { label: t("machines.access.grantTitle") }),
-          text: app
-            ? t("machines.access.grantText", { device: t(`machines.thisMac.device.${computerKind(m.os)}`) })
-            : system
-              ? t("machines.access.grantTextAdmin")
-              : t("machines.access.grantTextTerminal"),
-        }
-      : null;
+  const grant = grantCommand(m, t("machines.access.pathPlaceholder"), t("machines.access.agentPlaceholder"));
   return (
     <>
-      <GroupedHeader {...(how ? { hint: how } : {})}>{t("machines.access.grantTitle")}</GroupedHeader>
+      <GroupedHeader>{t("machines.access.grantTitle")}</GroupedHeader>
       {m.canManage && m.folderPick ? (
         <>
           <GroupedFooter>
@@ -1319,11 +1308,22 @@ function GrantSection({ machine: m }: { machine: Machine }) {
             }
           />
         </>
+      ) : m.canManage && app ? (
+        // The app's path is the way, said in one line; the command folds under it for a computer without the app.
+        <>
+          <GroupedFooter>
+            {t("machines.access.grantText", { device: t(`machines.thisMac.device.${computerKind(m.os)}`) })}
+          </GroupedFooter>
+          <TerminalFallback command={grant} label={t("machines.access.grantTerminalMore")} />
+        </>
       ) : m.canManage ? (
-        <TerminalFallback
-          command={grantCommand(m, t("machines.access.pathPlaceholder"), t("machines.access.agentPlaceholder"))}
-          label={t("machines.access.grantTerminalMore")}
-        />
+        // No app there: the command is the way, shown open.
+        <>
+          <GroupedFooter>
+            {system ? t("machines.access.grantTextAdmin") : t("machines.access.grantTextTerminal")}
+          </GroupedFooter>
+          <CommandBlock command={grant} />
+        </>
       ) : (
         <GroupedFooter>
           {m.pairedBy
