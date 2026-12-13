@@ -928,7 +928,7 @@ describe("Drive", () => {
     // Who sees it, in its where's place: it opens Compartilhar.
     await click(within(privateSection).getByRole("button", { name: "Só você e Atlas" }));
     await settle(4);
-    expect(screen().getByRole("dialog", { name: "Compartilhar Rascunho da proposta" })).toBeTruthy();
+    expect(screen().getByRole("dialog", { name: "Compartilhar “Rascunho da proposta”" })).toBeTruthy();
     await keyDown("Escape");
     await settle(2);
 
@@ -986,7 +986,7 @@ describe("Drive", () => {
     expect(who.classList).toContain("ac-link--wrap");
     await click(who);
     await settle(4);
-    expect(screen().getByRole("dialog", { name: "Compartilhar Orçamento do trimestre" })).toBeTruthy();
+    expect(screen().getByRole("dialog", { name: "Compartilhar “Orçamento do trimestre”" })).toBeTruthy();
     await keyDown("Escape");
     await settle(2);
     // The place opens the channel, the viewer closing behind it.
