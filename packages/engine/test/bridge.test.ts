@@ -213,7 +213,7 @@ describe("runner MCP bridge (ADR 0032)", () => {
     }
     const asked = await f.db.select().from(schema.approvals).where(eq(schema.approvals.runId, run.id));
     expect(asked).toHaveLength(3);
-    expect(new Set(asked.map((a) => a.messageId))).toEqual(new Set([approval?.messageId]));
+    expect(new Set(asked.map((a) => a.messageId))).toEqual(new Set([approval?.messageId ?? null]));
     expect(gh.executed).toHaveLength(1);
   });
 

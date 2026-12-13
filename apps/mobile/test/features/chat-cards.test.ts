@@ -289,6 +289,7 @@ describe("a shared approval card with actions approved ahead", () => {
     // Each item of a shared card is drawn by its own component, and opens its sheet, which says it.
     const start = cards.indexOf("function ApprovalGroupItem(");
     const group = cards.slice(start, cards.indexOf("\nfunction ", start + 1));
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: the component's own template, read as source text
     expect(group).toContain("router.push(`/approval/${a.id}`)");
     expect(source("../approvals/ApprovalSheet.tsx")).toContain("{pending ? <ApprovalAheadLine approval={a} /> : null}");
     // Decided, it says how it ended as the card of one request does: when it runs, and Cancel while it can be.

@@ -106,7 +106,9 @@ export function approvalAction(
 }
 
 /** Production, can't be undone, or leaves the company: approving takes a hold. A draft stays in the mailbox. */
-export function approvalRisk(a: Pick<Approval, "tool" | "scope"> & CalledTool): "high" | "normal" {
+export function approvalRisk(
+  a: Pick<Approval, "tool" | "scope"> & CalledTool & Partial<Pick<Approval, "title">>,
+): "high" | "normal" {
   return HIGH_RISK.has(approvalAction(a)) && !driveTrash(a) ? "high" : "normal";
 }
 
