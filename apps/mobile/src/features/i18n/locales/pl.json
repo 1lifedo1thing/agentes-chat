@@ -2079,7 +2079,6 @@
   },
   "computer": {
     "pick": "Wybierz komputer",
-    "pickHelp": "Wybierz jeden z włączonych komputerów.",
     "noScreenHelp": "Zezwól na ekran lub przeglądarkę w Dostępie.",
     "openAccess": "Otwórz Dostęp"
   },

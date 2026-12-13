@@ -1779,7 +1779,6 @@
   },
   "computer": {
     "pick": "选择电脑",
-    "pickHelp": "从开机的电脑中选择一台。",
     "noScreenHelp": "请在“权限”中允许屏幕或浏览器。",
     "openAccess": "打开权限"
   },

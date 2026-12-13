@@ -4579,9 +4579,6 @@
   "computer.pick": {
     "value": "Choose a computer"
   },
-  "computer.pickHelp": {
-    "value": "Pick one of the computers that are on."
-  },
   "computer.noScreenHelp": {
     "value": "Allow its screen or browser in Access."
   },

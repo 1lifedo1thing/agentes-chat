@@ -1879,7 +1879,6 @@
   },
   "computer": {
     "pick": "Computer kiezen",
-    "pickHelp": "Kies een van de computers die aan staan.",
     "noScreenHelp": "Sta het scherm of de browser toe bij Toegang.",
     "openAccess": "Toegang openen"
   },

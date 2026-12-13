@@ -1779,7 +1779,6 @@
   },
   "computer": {
     "pick": "Pilih komputer",
-    "pickHelp": "Pilih salah satu komputer yang menyala.",
     "noScreenHelp": "Izinkan layar atau browsernya di Akses.",
     "openAccess": "Buka Akses"
   },

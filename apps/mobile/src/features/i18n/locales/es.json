@@ -1975,7 +1975,6 @@
   },
   "computer": {
     "pick": "Elegir computadora",
-    "pickHelp": "Elige una de las computadoras encendidas.",
     "noScreenHelp": "Permite su pantalla o navegador en Acceso.",
     "openAccess": "Abrir Acceso"
   },

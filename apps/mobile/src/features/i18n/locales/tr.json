@@ -1879,7 +1879,6 @@
   },
   "computer": {
     "pick": "Bilgisayar seç",
-    "pickHelp": "Açık bilgisayarlardan birini seçin.",
     "noScreenHelp": "Ekranına veya tarayıcısına Erişim'den izin verin.",
     "openAccess": "Erişim'i aç"
   },

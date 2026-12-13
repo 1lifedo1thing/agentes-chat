@@ -1879,7 +1879,6 @@
   },
   "computer": {
     "pick": "Computer wählen",
-    "pickHelp": "Wähle einen der eingeschalteten Computer.",
     "noScreenHelp": "Erlaube Bildschirm oder Browser unter Zugriff.",
     "openAccess": "Zugriff öffnen"
   },

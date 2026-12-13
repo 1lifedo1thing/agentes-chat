@@ -2090,7 +2090,6 @@ export const featureKeysEn = {
   computer: {
     /** The capsule's word on an agent's screen with no computer: the system's list of computers opens. */
     pick: "Choose a computer",
-    pickHelp: "Pick one of the computers that are on.",
     /** An agent with no screen, for who manages it: where its screen or browser is allowed, and the way there. */
     noScreenHelp: "Allow its screen or browser in Access.",
     openAccess: "Open Access",
