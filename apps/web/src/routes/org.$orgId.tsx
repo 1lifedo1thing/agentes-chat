@@ -168,8 +168,8 @@ function OrgLayout() {
 
   return (
     <OrgProvider org={membership} me={me}>
-      <RoutePlaceTracker membershipId={membership.id} />
       <RealtimeProvider orgId={membership.id}>
+        <RoutePlaceTracker membershipId={membership.id} />
         <CallProvider orgId={membership.id}>
           <HeaderSearchProvider>
             <ArtifactViewerProvider>

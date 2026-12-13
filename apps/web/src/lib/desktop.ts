@@ -571,15 +571,20 @@ export function useDocumentTitle(title: string | undefined) {
     return () => {
       if (activeTitleOwner !== owner) return;
       activeTitleOwner = 0;
-      if (restoreQueued) return;
-      restoreQueued = true;
-      queueMicrotask(() => {
+      const restore = () => {
         restoreQueued = false;
         if (activeTitleOwner !== 0 || fallbackTitle === null) return;
-        const restore = fallbackTitle;
+        const prev = fallbackTitle;
         fallbackTitle = null;
-        if (document.title !== restore) document.title = restore;
-      });
+        if (document.title !== prev) document.title = prev;
+      };
+      if (!inDesktopApp()) {
+        restore();
+        return;
+      }
+      if (restoreQueued) return;
+      restoreQueued = true;
+      queueMicrotask(restore);
     };
   }, [title]);
 }

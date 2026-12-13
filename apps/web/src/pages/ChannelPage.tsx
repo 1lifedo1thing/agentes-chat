@@ -1819,14 +1819,17 @@ function ChannelView({
   useEffect(() => () => cancelAnimationFrame(farFrame.current), []);
   const datePill = useRef<DatePillHandle>(null);
   // "Última mensagem lida" with something unread: it opens at the "Novas" line, kept as it was on opening because
-  // reading moves it. Threads open at their end.
+  // reading moves it. Threads open at their end. Re-evaluated when a pooled `<Activity>` conversation re-activates.
   const dmRead = useDms(org.id).data?.find((d) => d.channelId === channel.id);
-  const [readFrom] = useState(() => {
+  const computeReadFrom = () => {
     const unread = channel.unreadCount ?? dmRead?.unread ?? 0;
     return !thread && !focusMessageId && !adjustThreadId && opensAtLastRead(org.chatPrefs, unread)
       ? { at: channel.lastReadAt ?? dmRead?.lastReadAt }
       : null;
-  });
+  };
+  const [readFrom, setReadFrom] = useState(computeReadFrom);
+  const computeReadFromRef = useRef(computeReadFrom);
+  computeReadFromRef.current = computeReadFrom;
   // Otherwise every conversation opens at its last message (coming back to one included).
   // Opened at a message: not pinned to the bottom until the person scrolls down.
   const [opensAtEnd] = useState(() => !focusMessageId && !readFrom);
@@ -2894,9 +2897,21 @@ function ChannelView({
   }, [unseenFrom]);
   // Opening at the last read message: the line goes before the first unread one, once the messages are in.
   const atReadDone = useRef(!readFrom);
+  const activityWasHidden = useRef(false);
+  useLayoutEffect(() => {
+    if (activityWasHidden.current) {
+      activityWasHidden.current = false;
+      const next = computeReadFromRef.current();
+      atReadDone.current = !next;
+      setReadFrom(next);
+    }
+    return () => {
+      activityWasHidden.current = true;
+    };
+  }, []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, when the page with them arrives
   useLayoutEffect(() => {
-    if (atReadDone.current || !serverRead) return;
+    if (atReadDone.current || !readFrom || !serverRead) return;
     const items = timeline.flatMap((i) => (i.kind === "message" ? [i] : []));
     const id = firstUnreadId(
       items.map((i) => i.message),
@@ -2916,7 +2931,7 @@ function ChannelView({
     landingAtRead.current = true;
     catchUp.current = true;
     markUnseen(key);
-  }, [serverRead, messages.isFetching]);
+  }, [serverRead, messages.isFetching, readFrom]);
   // The latest page read whole (back in the conversation, a while away, a change to its threads) can start past the
   // message the older pages lead into: what came between them shows in neither. Read up there, they stay, apart, as
   // the page around a message does (the round button, newer pages as the person scrolls down); else they leave, as in

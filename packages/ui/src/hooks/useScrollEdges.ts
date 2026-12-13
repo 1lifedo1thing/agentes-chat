@@ -102,9 +102,7 @@ export function useScrollEdges(
     const el = ref.current;
     if (!el) return;
     const entry: Entry = { el, axis };
-    const startKey = axis === "x" ? "fadeStart" : "fadeTop";
-    if (el.dataset[startKey] === undefined) applyEdges([entry]);
-    else scheduleEdges(el, axis);
+    applyEdges([entry]);
 
     const ro = getResizeObserver();
     const watched = new Set<Element>();
