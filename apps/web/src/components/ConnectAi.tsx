@@ -601,7 +601,6 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
         locked={!mayAddKey}
         saved={keySaved}
         savedNote={savedLine || undefined}
-        {...(keyAgent ? { forLine: t("connectAi.key.forAgent", { agent: keyAgent.name }) } : {})}
         refused={refused}
         saving={add.isPending}
         onSave={saveKey}

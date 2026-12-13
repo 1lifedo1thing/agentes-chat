@@ -2661,10 +2661,6 @@
         "paidNoSession": "Paiement reçu. Vous pouvez revenir à la conversation."
       },
       "secret": {
-        "lead": {
-          "vault": "Il va directement dans le Vault, jamais par le chat. Les agents l'utilisent sans le voir.",
-          "request": "{{agent}} l'a demandé. Il va directement sur son ordinateur, jamais par le chat."
-        },
         "usedBy": "Utilisé par {{agents}}",
         "replaces": "Ceci remplace celui déjà dans le Vault. Qui peut l'utiliser ne change pas.",
         "scope": {
@@ -2685,17 +2681,7 @@
       "connected": {
         "lead": "Tu peux revenir à la conversation."
       },
-      "connectAi": {
-        "lead": "Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
-        "forAgents_one": "{{agents}} pensera avec.",
-        "forAgents_many": "{{agents}} penseront avec.",
-        "forAgents_other": "{{agents}} penseront avec."
-      },
       "connect": {
-        "lead": {
-          "personal": "Ta propre connexion. Tes agents l'utilisent quand tu le leur demandes.",
-          "team": "Pour toute l'équipe. Les agents l'utilisent selon leurs permissions."
-        },
         "signIn": "Se connecter à {{name}}",
         "failed": "La connexion à {{name}} n'a pas abouti. Réessaie.",
         "notYet": "{{name}} n'est pas encore connecté. Réessaie.",
@@ -4255,11 +4241,8 @@
     "key": {
       "title": "Clé API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter et d'autres",
-      "sub": "Vous payez à l'usage, directement au fournisseur.",
       "create": "Créer votre clé API {{provider}}",
       "paste": "Collez-la ici",
-      "forAll": "Tous les agents sans abonnement réfléchissent avec elle.",
-      "forAgent": "{{agent}} pensera avec elle.",
       "saved": "Enregistrée. Tous les agents sans abonnement réfléchissent avec elle.",
       "savedFor": "Enregistrée. {{agent}} pense maintenant avec {{label}}.",
       "savedAll": "Enregistrée. Les agents sans IA à eux pensent avec elle.",

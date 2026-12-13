@@ -2660,10 +2660,6 @@
         "paidNoSession": "Pagamento ricevuto. Puoi tornare alla chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Va dritto nel Vault, mai nella chat. Gli agenti lo usano senza vederlo.",
-          "request": "L'ha chiesto {{agent}}. Va dritto al suo computer, mai nella chat."
-        },
         "usedBy": "Usato da {{agents}}",
         "replaces": "Sostituisce quello già nel Vault. Chi può usarlo resta uguale.",
         "scope": {
@@ -2684,17 +2680,7 @@
       "connected": {
         "lead": "Ora puoi tornare alla chat."
       },
-      "connectAi": {
-        "lead": "Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "forAgents_one": "{{agents}} ci penserà.",
-        "forAgents_many": "{{agents}} ci penseranno.",
-        "forAgents_other": "{{agents}} ci penseranno."
-      },
       "connect": {
-        "lead": {
-          "personal": "La tua connessione. I tuoi agenti la usano quando glielo chiedi.",
-          "team": "Per tutto il team. Gli agenti la usano nei limiti dei loro permessi."
-        },
         "signIn": "Accedi a {{name}}",
         "failed": "L'accesso a {{name}} non è andato a buon fine. Riprova.",
         "notYet": "{{name}} non è ancora collegato. Riprova.",
@@ -4264,11 +4250,8 @@
     "key": {
       "title": "Chiave API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter e altri",
-      "sub": "Paghi a consumo, direttamente al fornitore.",
       "create": "Crea la tua chiave API di {{provider}}",
       "paste": "Incollala qui",
-      "forAll": "Ogni agente senza un piano ragiona con questa.",
-      "forAgent": "{{agent}} penserà con questa.",
       "saved": "Salvata. Ogni agente senza un piano ragiona con questa.",
       "savedFor": "Salvata. {{agent}} ora pensa con {{label}}.",
       "savedAll": "Salvata. Gli agenti senza una propria IA pensano con questa.",

@@ -1124,7 +1124,6 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
           <KeyPanel
             draft={keyDraft}
             onDraft={setKeyDraft}
-            forLine={t("connectAi.key.forAgent", { agent: agent.name })}
             refused={keyRefused}
             saving={addKey.isPending || busy}
             onSave={saveKey}

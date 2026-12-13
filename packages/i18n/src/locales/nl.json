@@ -2572,10 +2572,6 @@
         "paidNoSession": "Betaling ontvangen. Je kunt terug naar de chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Het gaat rechtstreeks naar de Vault, nooit via de chat. Agents gebruiken het zonder het te zien.",
-          "request": "{{agent}} vroeg erom. Het gaat rechtstreeks naar zijn computer, nooit via de chat."
-        },
         "usedBy": "Gebruikt door {{agents}}",
         "replaces": "Dit vervangt de waarde die al in de Vault staat. Wie hem mag gebruiken, blijft hetzelfde.",
         "scope": {
@@ -2596,16 +2592,7 @@
       "connected": {
         "lead": "Je kunt nu terug naar de chat."
       },
-      "connectAi": {
-        "lead": "Log in met je AI-abonnement of voeg een API-sleutel toe.",
-        "forAgents_one": "{{agents}} denkt ermee.",
-        "forAgents_other": "{{agents}} denken ermee."
-      },
       "connect": {
-        "lead": {
-          "personal": "Je eigen koppeling. Je agents gebruiken hem als je erom vraagt.",
-          "team": "Voor het hele team. Agents gebruiken hem binnen hun rechten."
-        },
         "signIn": "Inloggen bij {{name}}",
         "failed": "Het inloggen bij {{name}} is niet afgerond. Probeer het opnieuw.",
         "notYet": "{{name}} is nog niet gekoppeld. Probeer het opnieuw.",
@@ -4100,11 +4087,8 @@
     "key": {
       "title": "API-sleutel",
       "makers": "Claude, OpenAI, Gemini, OpenRouter en anderen",
-      "sub": "Je betaalt per gebruik, rechtstreeks aan de aanbieder.",
       "create": "Maak je {{provider}}-API-sleutel aan",
       "paste": "Plak hem hier",
-      "forAll": "Elke agent zonder abonnement denkt ermee.",
-      "forAgent": "{{agent}} denkt er straks mee.",
       "saved": "Opgeslagen. Elke agent zonder abonnement denkt ermee.",
       "savedFor": "Opgeslagen. {{agent}} denkt nu met {{label}}.",
       "savedAll": "Opgeslagen. Agents zonder eigen AI denken ermee.",

@@ -2484,10 +2484,6 @@
         "paidNoSession": "已收到付款。现在可以回到聊天了。"
       },
       "secret": {
-        "lead": {
-          "vault": "直接保存到 Vault，不经过聊天。智能体使用它但看不到它。",
-          "request": "{{agent}} 请求了它。直接发送到它的电脑，不经过聊天。"
-        },
         "usedBy": "使用者：{{agents}}",
         "replaces": "这会替换 Vault 中已有的值。谁可以使用它保持不变。",
         "scope": {
@@ -2508,15 +2504,7 @@
       "connected": {
         "lead": "现在可以回到聊天了。"
       },
-      "connectAi": {
-        "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。",
-        "forAgents_other": "{{agents}} 会用它思考。"
-      },
       "connect": {
-        "lead": {
-          "personal": "你自己的连接。你让代理使用时，它们才会用。",
-          "team": "供整个团队使用。代理在各自的权限内使用。"
-        },
         "signIn": "登录 {{name}}",
         "failed": "{{name}} 的登录没有完成。请再试一次。",
         "notYet": "{{name}} 还没有连接。请再试一次。",
@@ -3918,11 +3906,8 @@
     "key": {
       "title": "API 密钥",
       "makers": "Claude、OpenAI、Gemini、OpenRouter 等",
-      "sub": "按用量付费，直接付给服务商。",
       "create": "创建你的 {{provider}} API 密钥",
       "paste": "粘贴到这里",
-      "forAll": "所有没有套餐的智能体都用它来思考。",
-      "forAgent": "{{agent}} 将用它思考。",
       "saved": "已保存。所有没有套餐的智能体都用它来思考。",
       "savedFor": "已保存。{{agent}} 现在用 {{label}} 思考。",
       "savedAll": "已保存。没有自己 AI 的智能体用它思考。",

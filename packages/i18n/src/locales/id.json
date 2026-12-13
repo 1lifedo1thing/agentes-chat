@@ -2484,10 +2484,6 @@
         "paidNoSession": "Pembayaran diterima. Kamu bisa kembali ke chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Langsung masuk ke Vault, tidak pernah lewat obrolan. Agen memakainya tanpa melihatnya.",
-          "request": "{{agent}} memintanya. Langsung ke komputernya, tidak pernah lewat obrolan."
-        },
         "usedBy": "Dipakai oleh {{agents}}",
         "replaces": "Ini menggantikan yang sudah ada di Vault. Siapa yang boleh memakainya tetap sama.",
         "scope": {
@@ -2508,15 +2504,7 @@
       "connected": {
         "lead": "Kamu bisa kembali ke chat sekarang."
       },
-      "connectAi": {
-        "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API.",
-        "forAgents_other": "{{agents}} akan berpikir dengannya."
-      },
       "connect": {
-        "lead": {
-          "personal": "Koneksimu sendiri. Agenmu memakainya saat kamu minta.",
-          "team": "Untuk seluruh tim. Agen memakainya sesuai izin mereka."
-        },
         "signIn": "Masuk ke {{name}}",
         "failed": "Proses masuk ke {{name}} tidak selesai. Coba lagi.",
         "notYet": "{{name}} belum terhubung. Coba lagi.",
@@ -3933,11 +3921,8 @@
     "key": {
       "title": "Kunci API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter, dan lainnya",
-      "sub": "Kamu bayar per pemakaian, langsung ke penyedianya.",
       "create": "Buat kunci API {{provider}}-mu",
       "paste": "Tempel di sini",
-      "forAll": "Semua agen tanpa paket berpikir dengan kunci ini.",
-      "forAgent": "{{agent}} akan berpikir dengannya.",
       "saved": "Tersimpan. Semua agen tanpa paket berpikir dengan kunci ini.",
       "savedFor": "Tersimpan. {{agent}} sekarang berpikir dengan {{label}}.",
       "savedAll": "Tersimpan. Agen tanpa AI sendiri berpikir dengannya.",

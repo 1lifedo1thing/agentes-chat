@@ -1942,7 +1942,6 @@ export function KeyPanel({
   locked,
   saved,
   savedNote,
-  forLine,
   refused,
   saving,
   onSave,
@@ -1958,8 +1957,6 @@ export function KeyPanel({
   saved?: boolean;
   /** What the save came to, as its own line, in place of the usual one (whom it thinks for, a check that got no answer). */
   savedNote?: ReactNode;
-  /** Before saving, whom the key will think for, in place of the usual line (the one agent it goes on). */
-  forLine?: string;
   /** The provider refused the key on its test call: nothing was kept. */
   refused?: ReturnType<typeof keyRefusal>;
   saving?: boolean;
@@ -1980,11 +1977,6 @@ export function KeyPanel({
   const pick = (next: ProviderId) => onDraft({ provider: next, apiKey });
   return (
     <Card as="section" className="ai-panel" aria-label={t("connectAi.key.title")}>
-      {keyOf && (
-        <p className="small muted" style={{ margin: 0 }}>
-          {t("connectAi.key.sub")}
-        </p>
-      )}
       {locked ? (
         <SettingNote icon="lock">{t("connectAi.keyLocked")}</SettingNote>
       ) : saved ? (
@@ -2052,7 +2044,6 @@ export function KeyPanel({
             )}
             {refused && <KeyRefused refusal={refused} />}
           </Step>
-          <SettingNote icon="agent">{forLine ?? t("connectAi.key.forAll")}</SettingNote>
         </>
       ) : null}
     </Card>

@@ -2891,11 +2891,6 @@ export const en = {
        * to the computer of the agent that asked for it, never through the chat.
        */
       secret: {
-        lead: {
-          vault: "It goes straight into the Vault, never through the chat. Agents use it without seeing it.",
-          /** {{agent}} is the agent that asked for it. */
-          request: "{{agent}} asked for it. It goes straight to its computer, never through the chat.",
-        },
         /** {{agents}} names the agents that may use it. */
         usedBy: "Used by {{agents}}",
         /** Saving replaces a value already in the Vault under the same name, or the same login. */
@@ -2922,19 +2917,8 @@ export const en = {
       connected: {
         lead: "You can go back to the chat now.",
       },
-      /** The page to connect an AI, opened from the outside chat. */
-      connectAi: {
-        lead: "Sign in with your AI plan, or add an API key.",
-        /** {{agents}} names the agents that think with it ("Ada and Atlas"). */
-        forAgents_one: "{{agents}} will think with it.",
-        forAgents_other: "{{agents}} will think with it.",
-      },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
-        lead: {
-          personal: "Your own connection. Your agents use it when you ask them.",
-          team: "For the whole team. Agents use it within their permissions.",
-        },
         signIn: "Sign in to {{name}}",
         failed: "The sign-in to {{name}} didn't finish. Try again.",
         notYet: "{{name}} isn't connected yet. Try again.",
@@ -4680,12 +4664,8 @@ export const en = {
     key: {
       title: "API key",
       makers: "Claude, OpenAI, Gemini, OpenRouter and others",
-      sub: "You pay per use, straight to the provider.",
       create: "Create your {{provider}} API key",
       paste: "Paste it here",
-      forAll: "Every agent without a plan thinks with it.",
-      /** Before saving, opened for one agent: the key goes on that agent. */
-      forAgent: "{{agent}} will think with it.",
       saved: "Saved. Every agent without a plan thinks with it.",
       /** Saved and put on the one agent the dialog was opened for. */
       savedFor: "Saved. {{agent}} now thinks with {{label}}.",

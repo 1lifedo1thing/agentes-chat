@@ -6342,15 +6342,6 @@
   "surface.view.connected.lead": {
     "value": "You can go back to the chat now."
   },
-  "surface.view.connectAi.lead": {
-    "value": "Sign in with your AI plan, or add an API key."
-  },
-  "surface.view.connectAi.forAgents": {
-    "value": {
-      "one": "{{agents}} will think with it.",
-      "other": "{{agents}} will think with it."
-    }
-  },
   "surface.view.connect.lead.personal": {
     "value": "Your own connection. Your agents use it when you ask them."
   },
@@ -10007,20 +9998,11 @@
   "connectAi.key.makers": {
     "value": "Claude, OpenAI, Gemini, OpenRouter and others"
   },
-  "connectAi.key.sub": {
-    "value": "You pay per use, straight to the provider."
-  },
   "connectAi.key.create": {
     "value": "Create your {{provider}} API key"
   },
   "connectAi.key.paste": {
     "value": "Paste it here"
-  },
-  "connectAi.key.forAll": {
-    "value": "Every agent without a plan thinks with it."
-  },
-  "connectAi.key.forAgent": {
-    "value": "{{agent}} will think with it."
   },
   "connectAi.key.saved": {
     "value": "Saved. Every agent without a plan thinks with it."

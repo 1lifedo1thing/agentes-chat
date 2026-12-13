@@ -2575,10 +2575,6 @@
         "paidNoSession": "Zahlung erhalten. Du kannst jetzt zurück zum Chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Es geht direkt in den Vault, nie durch den Chat. Agenten nutzen es, ohne es zu sehen.",
-          "request": "{{agent}} hat danach gefragt. Es geht direkt auf seinen Computer, nie durch den Chat."
-        },
         "usedBy": "Genutzt von {{agents}}",
         "replaces": "Das ersetzt den Wert, der schon im Vault ist. Wer ihn nutzen darf, bleibt gleich.",
         "scope": {
@@ -2599,16 +2595,7 @@
       "connected": {
         "lead": "Du kannst jetzt zurück zum Chat."
       },
-      "connectAi": {
-        "lead": "Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu.",
-        "forAgents_one": "{{agents}} denkt damit.",
-        "forAgents_other": "{{agents}} denken damit."
-      },
       "connect": {
-        "lead": {
-          "personal": "Deine eigene Verbindung. Deine Agenten nutzen sie, wenn du sie darum bittest.",
-          "team": "Für das ganze Team. Agenten nutzen sie im Rahmen ihrer Rechte."
-        },
         "signIn": "Bei {{name}} anmelden",
         "failed": "Die Anmeldung bei {{name}} wurde nicht abgeschlossen. Versuch es noch einmal.",
         "notYet": "{{name}} ist noch nicht verbunden. Versuch es noch einmal.",
@@ -4103,11 +4090,8 @@
     "key": {
       "title": "API-Schlüssel",
       "makers": "Claude, OpenAI, Gemini, OpenRouter und andere",
-      "sub": "Du zahlst pro Nutzung, direkt an den Anbieter.",
       "create": "Deinen {{provider}}-API-Schlüssel erstellen",
       "paste": "Hier einfügen",
-      "forAll": "Jeder Agent ohne Abo denkt damit.",
-      "forAgent": "{{agent}} denkt dann damit.",
       "saved": "Gespeichert. Jeder Agent ohne Abo denkt damit.",
       "savedFor": "Gespeichert. {{agent}} denkt jetzt mit {{label}}.",
       "savedAll": "Gespeichert. Agenten ohne eigene KI denken damit.",

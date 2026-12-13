@@ -2484,10 +2484,6 @@
         "paidNoSession": "결제가 완료됐어요. 이제 채팅으로 돌아가도 됩니다."
       },
       "secret": {
-        "lead": {
-          "vault": "대화를 거치지 않고 Vault에 바로 저장돼요. 에이전트는 값을 보지 않고 사용해요.",
-          "request": "{{agent}}이(가) 요청했어요. 대화를 거치지 않고 그 컴퓨터로 바로 가요."
-        },
         "usedBy": "사용: {{agents}}",
         "replaces": "Vault에 이미 있는 값을 바꿉니다. 사용할 수 있는 대상은 그대로입니다.",
         "scope": {
@@ -2508,15 +2504,7 @@
       "connected": {
         "lead": "이제 채팅으로 돌아가도 돼요."
       },
-      "connectAi": {
-        "lead": "AI 플랜으로 로그인하거나 API 키를 추가하세요.",
-        "forAgents_other": "{{agents}}이(가) 이걸로 생각해요."
-      },
       "connect": {
-        "lead": {
-          "personal": "나만의 연결이에요. 요청하면 내 에이전트가 사용해요.",
-          "team": "팀 전체용이에요. 에이전트는 권한 안에서 사용해요."
-        },
         "signIn": "{{name}}에 로그인",
         "failed": "{{name}} 로그인이 끝나지 않았어요. 다시 시도하세요.",
         "notYet": "{{name}}이(가) 아직 연결되지 않았어요. 다시 시도하세요.",
@@ -3916,11 +3904,8 @@
     "key": {
       "title": "API 키",
       "makers": "Claude, OpenAI, Gemini, OpenRouter 등",
-      "sub": "사용한 만큼 제공업체에 직접 결제해요.",
       "create": "{{provider}} API 키 만들기",
       "paste": "여기에 붙여넣기",
-      "forAll": "요금제가 없는 모든 에이전트가 이 키로 생각해요.",
-      "forAgent": "{{agent}}이(가) 이 키로 생각합니다.",
       "saved": "저장했어요. 요금제가 없는 모든 에이전트가 이 키로 생각해요.",
       "savedFor": "저장했습니다. {{agent}}이(가) 이제 {{label}}(으)로 생각합니다.",
       "savedAll": "저장했습니다. 자체 AI가 없는 에이전트는 이 키로 생각합니다.",

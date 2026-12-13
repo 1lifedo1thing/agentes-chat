@@ -2749,10 +2749,6 @@
         "paidNoSession": "Płatność otrzymana. Możesz wrócić do czatu."
       },
       "secret": {
-        "lead": {
-          "vault": "Trafia prosto do Vault, nigdy przez czat. Agenci używają tego, nie widząc wartości.",
-          "request": "Poprosił o to {{agent}}. Trafia prosto na jego komputer, nigdy przez czat."
-        },
         "usedBy": "Używa: {{agents}}",
         "replaces": "To zastąpi wartość, która jest już w Vault. Kto może jej używać, się nie zmienia.",
         "scope": {
@@ -2773,18 +2769,7 @@
       "connected": {
         "lead": "Możesz już wrócić do czatu."
       },
-      "connectAi": {
-        "lead": "Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "forAgents_one": "{{agents}} będzie z nim myśleć.",
-        "forAgents_few": "{{agents}} będą z nim myśleć.",
-        "forAgents_many": "{{agents}} będą z nim myśleć.",
-        "forAgents_other": "{{agents}} będą z nim myśleć."
-      },
       "connect": {
-        "lead": {
-          "personal": "Twoje własne połączenie. Twoi agenci używają go, gdy ich poprosisz.",
-          "team": "Dla całego zespołu. Agenci używają go w ramach swoich uprawnień."
-        },
         "signIn": "Zaloguj się do {{name}}",
         "failed": "Logowanie do {{name}} się nie skończyło. Spróbuj ponownie.",
         "notYet": "{{name}} nie jest jeszcze połączone. Spróbuj ponownie.",
@@ -4422,11 +4407,8 @@
     "key": {
       "title": "Klucz API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter i inne",
-      "sub": "Płacisz za użycie, bezpośrednio dostawcy.",
       "create": "Utwórz klucz API {{provider}}",
       "paste": "Wklej go tutaj",
-      "forAll": "Myślą z nim wszyscy agenci bez planu.",
-      "forAgent": "{{agent}} będzie z nim myśleć.",
       "saved": "Zapisano. Myślą z nim wszyscy agenci bez planu.",
       "savedFor": "Zapisano. {{agent}} myśli teraz z {{label}}.",
       "savedAll": "Zapisano. Agenci bez własnej AI myślą z nim.",

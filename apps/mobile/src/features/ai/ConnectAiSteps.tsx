@@ -287,8 +287,6 @@ export interface ConnectAiFlowProps {
   onSaveKey?: () => void;
   /** An endpoint ("Outro provedor") was saved on the key page, with its models' tests. */
   onEndpointSaved?: (key: Credential) => Promise<void>;
-  /** Before saving, whom the key will think for, in place of the usual line. */
-  keyForLine?: string;
   /** The person came because the computer just got ready: said first, once it is. */
   justReady?: boolean;
   /** Self-host with no computer for the agent: where one is connected. */
@@ -1681,7 +1679,6 @@ function KeyPage({
   keySaved,
   onSaveKey,
   onEndpointSaved,
-  keyForLine,
   onMakers,
 }: ConnectAiFlowProps & { onMakers: () => void }) {
   const { t } = useTranslation();
@@ -1740,7 +1737,6 @@ function KeyPage({
           />
         </GroupedList>
       </Locked>
-      <GroupedFooter>{t("connectAi.key.sub")}</GroupedFooter>
       {custom ? (
         <View style={styles.keySteps}>
           <EndpointForm
@@ -1823,11 +1819,7 @@ function KeyPage({
             <Note icon="x" live inset>
               {t("mobile.ai.failed")}
             </Note>
-          ) : (
-            <Note icon="info" inset>
-              {keyForLine ?? t("connectAi.key.forAll")}
-            </Note>
-          )}
+          ) : null}
           <View style={styles.save}>
             <Button
               variant="primary"
