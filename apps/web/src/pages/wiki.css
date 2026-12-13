@@ -804,6 +804,9 @@ html:not([data-pointer]) .wiki-minigraph:focus-visible {
   color: var(--muted);
   font-size: 13px;
 }
+.wiki-meta__hintline {
+  display: block;
+}
 /* "editou ontem": opens the history. */
 .wiki-meta__when {
   padding: 0;

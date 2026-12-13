@@ -341,7 +341,8 @@ function PageMeta({
         />
       ) : (
         <InfoHint icon={accessIcon} name={t("wiki.access.label", { who: access.label })}>
-          {accessTitle}
+          <span className="wiki-meta__hintline">{access.label}</span>
+          <span className="wiki-meta__hintline">{accessTitle}</span>
         </InfoHint>
       )}
       {reads && reads.total > 0 && (
