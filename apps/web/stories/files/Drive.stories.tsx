@@ -30,6 +30,12 @@ export default meta;
 
 const drive = `/org/${ORG_ID}/drive`;
 const page = () => within(document.body);
+/** Share and Trash: in the Drive header's more menu. */
+const fromHeadMenu = async (item: string) => {
+  const head = document.querySelector(".ac-pagehead") as HTMLElement;
+  await userEvent.click(await within(head).findByRole("button", { name: "More options" }, { timeout: 5000 }));
+  await press(item, "menuitem");
+};
 
 /** Everything the agents and people made, as cards. */
 export const Grid: StoryObj = screen(drive, {});
@@ -120,7 +126,7 @@ export const PrivateFilesList: StoryObj = {
   tags: ["long-text"],
 };
 
-/** A private file in the viewer: where it was sent and who sees it, both a long channel's name, wrap in its head. */
+/** A private file in the viewer: where it was sent, a long channel's name, wraps in its head; who sees it is its lock. */
 export const PrivateFileViewer: StoryObj = {
   ...screen(drive, {
     ...privateFiles,
@@ -128,7 +134,7 @@ export const PrivateFileViewer: StoryObj = {
       await privateFiles.play();
       await press("Quarter budget");
       const viewer = await dialogOpen();
-      await waitFor(() => expect(viewer.querySelector(".artifact-sheet__byline .ac-link--wrap")).not.toBeNull(), {
+      await waitFor(() => expect(viewer.querySelector(".artifact-sheet__byline .artifact-sheet__lock")).not.toBeNull(), {
         timeout: 5000,
       });
     },
@@ -192,7 +198,7 @@ export const Trash: StoryObj = screen(drive, {
     if (file) await api.artifacts.remove(ORG_ID, file.id);
   },
   play: async () => {
-    await press("Trash");
+    await fromHeadMenu("Trash");
     await page().findByRole("button", { name: "Back to Drive" }, { timeout: 5000 });
   },
 });
@@ -262,7 +268,7 @@ export const FileCardMenu: StoryObj = screen(`/org/${ORG_ID}/c/${ENG_ID}`, {
 });
 
 const showSharing = async () => {
-  await press("Share");
+  await fromHeadMenu("Share");
   return within(await dialogOpen("Share “Drive”"));
 };
 
