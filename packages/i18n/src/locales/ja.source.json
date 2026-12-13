@@ -48533,9 +48533,6 @@
   "settings.account.chat.wallpaper.rowHelp": {
     "value": "Behind every conversation, only for you, unless a conversation has its own from its menu."
   },
-  "settings.account.chat.wallpaper.rowSub": {
-    "value": "Only for you, in every conversation"
-  },
   "settings.account.chat.wallpaper.onlyHere": {
     "value": "Only in {{name}}, only for you"
   },

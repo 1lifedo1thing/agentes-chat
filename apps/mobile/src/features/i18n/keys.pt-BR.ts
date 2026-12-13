@@ -1162,9 +1162,6 @@ export const featureKeysPtBR = {
     field: "Campo do {{name}}",
     fieldHint: "Para falar com {{name}} sob o título",
     parts: "O que aparece",
-    widgetsHint: "Os widgets dos seus agentes",
-    always: "Sempre",
-    hint: "Arraste pela alça para mudar a ordem. Vale para este celular.",
     reset: "Voltar ao padrão",
     /** What VoiceOver says a row's handle does. */
     move: "Mover {{name}}",

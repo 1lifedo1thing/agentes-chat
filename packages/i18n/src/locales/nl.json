@@ -19897,7 +19897,6 @@
           "title": "Achtergrond",
           "help": "Verandert alleen voor jou, op al je apparaten",
           "rowHelp": "Achter elk gesprek, alleen voor jou, tenzij een gesprek via zijn menu een eigen achtergrond heeft.",
-          "rowSub": "Alleen voor jou, in elk gesprek",
           "onlyHere": "Alleen in {{name}}, alleen voor jou",
           "none": "Geen achtergrond",
           "sameAsOthers": "Zoals de andere gesprekken",

@@ -2660,15 +2660,6 @@
   "homeLayout.parts": {
     "value": "What shows"
   },
-  "homeLayout.widgetsHint": {
-    "value": "Your agents' widgets"
-  },
-  "homeLayout.always": {
-    "value": "Always"
-  },
-  "homeLayout.hint": {
-    "value": "Drag a handle to change the order. Applies to this phone."
-  },
   "homeLayout.reset": {
     "value": "Back to default"
   },

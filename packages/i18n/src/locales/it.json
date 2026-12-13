@@ -20464,7 +20464,6 @@
           "title": "Sfondo",
           "help": "Cambia solo per te, su tutti i tuoi dispositivi",
           "rowHelp": "Dietro ogni conversazione, solo per te, a meno che una conversazione ne abbia uno suo dal proprio menu.",
-          "rowSub": "Solo per te, in ogni conversazione",
           "onlyHere": "Solo in {{name}}, solo per te",
           "none": "Nessuno sfondo",
           "sameAsOthers": "Come le altre conversazioni",

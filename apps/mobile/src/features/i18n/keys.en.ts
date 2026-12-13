@@ -1206,9 +1206,6 @@ export const featureKeysEn = {
     field: "{{name}}'s field",
     fieldHint: "To talk to {{name}} under the title",
     parts: "What shows",
-    widgetsHint: "Your agents' widgets",
-    always: "Always",
-    hint: "Drag a handle to change the order. Applies to this phone.",
     reset: "Back to default",
     /** What VoiceOver says a row's handle does. */
     move: "Move {{name}}",
