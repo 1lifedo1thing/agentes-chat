@@ -3018,6 +3018,13 @@
       "when": 1797133537127,
       "tag": "0435_mcp_initial_agents",
       "breakpoints": true
+    },
+    {
+      "idx": 436,
+      "version": "7",
+      "when": 1797161658717,
+      "tag": "0436_drop_schema_leftovers",
+      "breakpoints": true
     }
   ]
 }
