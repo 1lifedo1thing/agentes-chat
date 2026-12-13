@@ -656,7 +656,6 @@
       "expiredLeadAsk": "请向邀请你的人索取新邀请。",
       "otherEmail": "使用其他邮箱",
       "forgot": "我会给你发一个设置新密码的链接。",
-      "forgotLead": "请确认邮箱：",
       "sendLink": "发送链接",
       "back": "返回",
       "sent": "好了，链接已发送到 {{email}}。",

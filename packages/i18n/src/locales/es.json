@@ -690,7 +690,6 @@
       "expiredLeadAsk": "Pídele una nueva a quien te invitó.",
       "otherEmail": "Usar otro correo",
       "forgot": "Te envío un enlace para crear una nueva contraseña.",
-      "forgotLead": "Revisa el correo:",
       "sendLink": "Enviar enlace",
       "back": "Volver",
       "sent": "Listo. Envié el enlace a {{email}}.",

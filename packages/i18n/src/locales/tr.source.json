@@ -1619,9 +1619,6 @@
   "auth.flow.forgot": {
     "value": "I'll send you a link to create a new password."
   },
-  "auth.flow.forgotLead": {
-    "value": "Check the email:"
-  },
   "auth.flow.sendLink": {
     "value": "Send link"
   },

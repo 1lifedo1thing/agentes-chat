@@ -673,7 +673,6 @@
       "expiredLeadAsk": "Bitte die Person, die dich eingeladen hat, um eine neue.",
       "otherEmail": "Andere E-Mail verwenden",
       "forgot": "Ich schicke dir einen Link, um ein neues Passwort zu erstellen.",
-      "forgotLead": "Prüf die E-Mail:",
       "sendLink": "Link senden",
       "back": "Zurück",
       "sent": "Erledigt. Ich habe den Link an {{email}} gesendet.",

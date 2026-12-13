@@ -719,7 +719,6 @@ export const en = {
       expiredLeadAsk: "Ask whoever invited you for a new one.",
       otherEmail: "Use another email",
       forgot: "I'll send you a link to create a new password.",
-      forgotLead: "Check the email:",
       sendLink: "Send link",
       back: "Back",
       sent: "Done. I sent the link to {{email}}.",
