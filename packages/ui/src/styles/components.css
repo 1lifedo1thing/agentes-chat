@@ -4112,7 +4112,8 @@ html:not([data-pointer]) .ac-dialog__navitem:focus-visible {
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
-.ac-planmeter--compact .ac-meter {
+.ac-planmeter--compact .ac-meter,
+.ac-meter--sm {
   height: 4px;
 }
 .ac-planmeter--compact .ac-planmeter__state {

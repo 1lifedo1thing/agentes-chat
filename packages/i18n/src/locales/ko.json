@@ -11555,6 +11555,7 @@
       "updated": "{{ago}} 업데이트됨",
       "ago": "{{ago}} 업데이트됨",
       "stale": "오래된 수치, {{ago}} 업데이트됨",
+      "lastRead": "{{windows}}: 마지막 확인 {{ago}}",
       "notShared": "{{maker}}은(는) 여기에 사용량을 공유하지 않아요.",
       "geminiNotShared": "Google은 여기에 사용량을 공유하지 않아요. Antigravity 앱에서 확인하세요.",
       "offer": {
@@ -19423,6 +19424,7 @@
     "situation": "지금 상황",
     "state": {
       "short": "부족해질 거예요",
+      "at": "한도에 도달했어요",
       "ok": "괜찮아요"
     },
     "verdict": {
@@ -19456,13 +19458,19 @@
       "limit": "한도",
       "budget": "예산",
       "budgetMoney": "예산 · {{amount}}",
-      "now": "지금 · {{value}}"
+      "now": "지금 · {{value}}",
+      "renews": "{{when}} 갱신"
     },
     "others": "다른 계정",
+    "parts": "지금까지 사용한 에이전트",
+    "otherAgents": "다른 에이전트",
+    "idle": "지금은 에이전트 없음",
     "usedBy": "{{names}} 사용 중",
     "api": "API 키",
     "apiShare": "예산의 {{percent}}",
     "apiSpent": "{{budget}} 중 {{spent}}",
+    "apiPace": "월말에 약 {{value}}",
+    "apiPaceShort": "{{day}} 중에 예산 초과",
     "total": {
       "month": "토큰 ({{month}})",
       "last7": "토큰 (최근 7일)",

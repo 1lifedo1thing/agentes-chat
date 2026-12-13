@@ -35,3 +35,4 @@ export const Segments: Story = {
     ],
   },
 };
+export const Small: Story = { name: "Small, in a row of plan meters", args: { value: 2.74, max: 100, size: "sm" } };

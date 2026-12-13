@@ -12794,6 +12794,7 @@ export const ptBR = {
       updated: "Atualizado {{ago}}",
       ago: "atualizado {{ago}}",
       stale: "números antigos, atualizados {{ago}}",
+      lastRead: "{{windows}}: última leitura {{ago}}",
       notShared: "{{maker}} não mostra o uso por aqui.",
       geminiNotShared: "O Google não mostra o uso por aqui. Veja no app do Antigravity.",
       offer: {
@@ -20958,7 +20959,7 @@ export const ptBR = {
   usageOverview: {
     title: "Quanto foi usado",
     situation: "Situação",
-    state: { short: "Vai faltar", ok: "Tudo certo" },
+    state: { short: "Vai faltar", at: "No limite", ok: "Tudo certo" },
     verdict: {
       planShort: "{{name}} chega ao limite {{day}}, por volta das {{time}}.",
       planAt: "{{name}} está no limite até renovar, {{renew}}.",
@@ -20987,12 +20988,23 @@ export const ptBR = {
       budget: "orçamento",
       budgetMoney: "orçamento · {{amount}}",
       now: "agora · {{value}}",
+      /** At the limit, the chart's end: when it renews. */
+      renews: "renova {{when}}",
     },
     others: "Outras contas",
+    /** Who used a window so far, under the chart and an account's bar. */
+    parts: "Quem usou até agora",
+    /** The part of agents the viewer may not see. */
+    otherAgents: "outros agentes",
+    /** The heading over the accounts no agent thinks with now. */
+    idle: "Sem agentes agora",
     usedBy: "usada por {{names}}",
     api: "Chave de API",
     apiShare: "{{percent}} do orçamento",
     apiSpent: "{{spent}} de {{budget}}",
+    /** The API's month at this pace, after what it spent. */
+    apiPace: "~{{value}} no fim do mês",
+    apiPaceShort: "passa do orçamento {{day}}",
     total: {
       month: "tokens em {{month}}",
       last7: "tokens nos últimos 7 dias",

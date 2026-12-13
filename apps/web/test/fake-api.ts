@@ -330,6 +330,10 @@ export function fakeUsageOverview(money: boolean, period: UsageOverview["period"
         { agentId: ADA_ID, name: "Ada" },
         { agentId: ATLAS_ID, name: "Atlas" },
       ],
+      parts: [
+        { agentId: ADA_ID, name: "Ada", percent: 30 },
+        { agentId: ATLAS_ID, name: "Atlas", percent: 11 },
+      ],
     },
     accounts: [],
     api: null,

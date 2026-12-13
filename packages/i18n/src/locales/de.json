@@ -12054,6 +12054,7 @@
       "updated": "Aktualisiert {{ago}}",
       "ago": "aktualisiert {{ago}}",
       "stale": "alte Zahlen, aktualisiert {{ago}}",
+      "lastRead": "{{windows}}: zuletzt gelesen {{ago}}",
       "notShared": "{{maker}} teilt die Nutzung hier nicht.",
       "geminiNotShared": "Google teilt die Nutzung hier nicht. Du siehst sie in der Antigravity-App.",
       "offer": {
@@ -20108,6 +20109,7 @@
     "situation": "Stand der Dinge",
     "state": {
       "short": "Reicht nicht",
+      "at": "Am Limit",
       "ok": "Alles in Ordnung"
     },
     "verdict": {
@@ -20142,13 +20144,19 @@
       "limit": "Limit",
       "budget": "Budget",
       "budgetMoney": "Budget · {{amount}}",
-      "now": "jetzt · {{value}}"
+      "now": "jetzt · {{value}}",
+      "renews": "erneuert sich {{when}}"
     },
     "others": "Weitere Konten",
+    "parts": "Wer es bisher genutzt hat",
+    "otherAgents": "andere Agenten",
+    "idle": "Derzeit ohne Agenten",
     "usedBy": "genutzt von {{names}}",
     "api": "API-Schlüssel",
     "apiShare": "{{percent}} des Budgets",
     "apiSpent": "{{spent}} von {{budget}}",
+    "apiPace": "~{{value}} am Monatsende",
+    "apiPaceShort": "überschreitet das Budget {{day}}",
     "total": {
       "month": "Tokens im {{month}}",
       "last7": "Tokens in den letzten 7 Tagen",
