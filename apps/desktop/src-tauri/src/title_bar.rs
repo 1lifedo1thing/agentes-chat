@@ -28,6 +28,10 @@ pub const OWN_BAR: bool = cfg!(target_os = "windows");
 /// The main window's web views that draw the bar, in the order they stack: the site, its cover, the app layer.
 pub const VIEWS: [&str; 3] = [main_window::LABEL, cover::LABEL, app_layer::LABEL];
 
+/// The kit's window buttons (`.ac-winbtn`), in points at any zoom: each 46 wide and as tall as the bar.
+const BUTTON_WIDTH: f64 = 46.0;
+const BUTTON_HEIGHT: f64 = 48.0;
+
 /// How the window is, as its pages are told.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Look {
@@ -62,6 +66,12 @@ struct State {
 
 fn lock(app: &AppHandle) -> MutexGuard<'_, State> {
     app.state::<Frame>().inner().0.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// The window shows the system's title bar now (the pages draw no buttons).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+pub fn system_bar(app: &AppHandle) -> bool {
+    OWN_BAR && lock(app).system_bar
 }
 
 /// Tells each web view how the window is now, when that changed since it was last told.
@@ -134,6 +144,8 @@ fn set_system_bar(app: &AppHandle, on: bool, why: &str) {
     if let Some(window) = app.get_window(main_window::LABEL) {
         let _ = window.set_decorations(on);
     }
+    #[cfg(target_os = "windows")]
+    crate::snap::place(app);
     tell(app);
 }
 
@@ -144,6 +156,17 @@ pub fn toggle_maximize(window: &tauri::Window) -> tauri::Result<()> {
     } else {
         window.maximize()
     }
+}
+
+/// Where the maximize button is (`x`, `y`, `width`, `height`), in pixels of the window's inside `width` pixels wide at
+/// `scale`: second from the right, flush with the top. None when the window is too narrow to hold the three buttons
+/// (minimized, it is 0 wide).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+pub fn maximize_button(width: u32, scale: f64) -> Option<(i32, i32, i32, i32)> {
+    let button = (BUTTON_WIDTH * scale).round() as i32;
+    let height = (BUTTON_HEIGHT * scale).round() as i32;
+    let width = i32::try_from(width).ok()?;
+    (button > 0 && width >= 3 * button).then(|| (width - 2 * button, 0, button, height))
 }
 
 /// The window's own buttons, from the pages that draw them (the site, its cover, the app layer): only the main window,
@@ -177,6 +200,17 @@ mod tests {
         assert!(script.contains("'data-window-inactive',false"));
         assert!(script.contains("'data-system-bar',true"));
         assert_ne!(Look::default().script(), script);
+    }
+
+    #[test]
+    fn the_maximize_button_is_second_from_the_right_at_any_scale() {
+        assert_eq!(maximize_button(1240, 1.0), Some((1148, 0, 46, 48)));
+        assert_eq!(maximize_button(2480, 2.0), Some((2296, 0, 92, 96)));
+        // 150%: 46 points are 69 pixels.
+        assert_eq!(maximize_button(1500, 1.5), Some((1362, 0, 69, 72)));
+        assert_eq!(maximize_button(0, 1.0), None);
+        assert_eq!(maximize_button(137, 1.0), None);
+        assert_eq!(maximize_button(138, 1.0), Some((46, 0, 46, 48)));
     }
 
     #[test]

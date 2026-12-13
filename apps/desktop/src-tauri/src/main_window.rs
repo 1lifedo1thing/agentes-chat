@@ -456,6 +456,7 @@ fn build(app: &AppHandle, page: Option<Url>) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     if let Ok(hwnd) = built.hwnd() {
         crate::seen::follow(app, hwnd.0 as isize);
+        crate::snap::attach(app, hwnd.0 as isize);
     }
     // A new window starts with the bundle's icon on Windows and Linux: the person's pick (ADR 0179).
     crate::app_icon::show(app);
@@ -641,7 +642,8 @@ pub fn in_full_screen(window: &tauri::Window) -> bool {
 /// a new title, focus, the cover going): now, on the next turn of the main loop, and once more a moment after the
 /// last call (a new title's layout pass can come after both). Nothing in full screen (no buttons). A live resize
 /// calls this for every frame: while a placement waits for the main thread, more calls add nothing, and one timer
-/// thread, pushed back by each call, does the later one.
+/// thread, pushed back by each call, does the later one. On Windows, where the pages draw the buttons, the window that
+/// answers for the maximize button goes back over it and over the web views (snap.rs).
 pub fn keep_lights(app: &AppHandle) {
     #[cfg(target_os = "macos")]
     {
@@ -659,7 +661,10 @@ pub fn keep_lights(app: &AppHandle) {
         }
         lights_later(app);
     }
-    #[cfg(not(target_os = "macos"))]
+    // Windows: the window over the page's maximize button follows it, above the web views (snap.rs).
+    #[cfg(target_os = "windows")]
+    crate::snap::place(app);
+    #[cfg(target_os = "linux")]
     let _ = app;
 }
 
