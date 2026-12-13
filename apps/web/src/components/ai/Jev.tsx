@@ -249,7 +249,7 @@ export function WhoPicksSection() {
       {line && status.data?.reflection === false && cloud === false && (
         <p className="who-line">{t("routing.reflectionOff")}</p>
       )}
-      {jev.data && <JevCard routing={status.data?.routing?.by} />}
+      {jev.data && <JevCard />}
     </Card>
   );
 }
@@ -265,11 +265,11 @@ const CHIP: Record<
 };
 
 /**
- * Jev's key: why it helps and the steps while there's none; the key's last 4, this month's use and its state once set.
+ * Jev's key: Set up Jev and its steps while there's none; the key's last 4, this month's use and its state once set.
  * Setting it up (or replacing it) asks where Jev is paid: TypeSafe, or OpenRouter, where an OpenRouter key the
  * workspace already has turns it on with one press.
  */
-function JevCard({ routing }: { routing?: AiRouting["by"] }) {
+function JevCard() {
   const { t, i18n } = useTranslation();
   const { org } = useOrg();
   // Read here rather than handed down: a save or a removal shows its key at once, so focus lands on what stays.
@@ -513,7 +513,6 @@ function JevCard({ routing }: { routing?: AiRouting["by"] }) {
         </div>
         {view.source === null ? (
           <div className="ac-list__row jev__body">
-            <JevWhy routing={routing} />
             {steps ? (
               chooser(false)
             ) : (
