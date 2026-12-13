@@ -1655,8 +1655,6 @@
     },
     "sheet": {
       "title": "Ganti komputer",
-      "descOne": "Pilih tempat {{names}} bekerja mulai sekarang.",
-      "descMany": "Pilih tempat {{names}} bekerja mulai sekarang.",
       "where": "Ke mana",
       "who": "Siapa yang pindah",
       "hint": "Tugas yang sudah mengubah file di {{computer}} akan menunggunya.",

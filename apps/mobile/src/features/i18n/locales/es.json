@@ -1847,8 +1847,6 @@
     },
     "sheet": {
       "title": "Cambiar la computadora",
-      "descOne": "Elige dónde trabaja {{names}} de ahora en adelante.",
-      "descMany": "Elige dónde trabajan {{names}} de ahora en adelante.",
       "where": "A dónde",
       "who": "Quién cambia",
       "hint": "Las tareas que ya cambiaron archivos en {{computer}} la esperan.",

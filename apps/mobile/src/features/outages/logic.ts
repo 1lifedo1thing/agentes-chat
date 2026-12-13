@@ -138,16 +138,6 @@ export function waitingText(t: TFunction, a: Pick<OutageAgentLike, "waiting">): 
   return p ? t(`mobile.outage.waiting.${p.kind}`, { count: p.count }) : t("mobile.outage.waiting.none");
 }
 
-/** The sheet's line under its title: who passes to work where. */
-export function sheetDesc(t: TFunction, o: OutageLike, agentIds: ReadonlySet<string>) {
-  const names = o.agents.filter((a) => agentIds.has(a.agentId)).map((a) => a.name);
-  const shown = names.length > 0 ? names : o.agents.map((a) => a.name);
-  return t(shown.length === 1 ? "mobile.outage.sheet.descOne" : "mobile.outage.sheet.descMany", {
-    computer: o.name,
-    names: namesText(t, shown),
-  });
-}
-
 /** The icon of a target or a computer, by its platform. */
 export function computerIcon(platform: string | null | undefined) {
   const kind = computerKind(platform);

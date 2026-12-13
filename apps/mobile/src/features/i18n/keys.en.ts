@@ -1961,8 +1961,6 @@ export const featureKeysEn = {
     },
     sheet: {
       title: "Switch the computer",
-      descOne: "Choose where {{names}} works from now on.",
-      descMany: "Choose where {{names}} work from now on.",
       where: "Where to",
       who: "Who switches",
       hint: "Tasks that already changed files on {{computer}} wait for it.",

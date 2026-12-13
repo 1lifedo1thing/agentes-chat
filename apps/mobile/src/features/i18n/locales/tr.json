@@ -1753,8 +1753,6 @@
     },
     "sheet": {
       "title": "Bilgisayarı değiştirin",
-      "descOne": "{{names}} bundan sonra nerede çalışsın, seçin.",
-      "descMany": "{{names}} bundan sonra nerede çalışsın, seçin.",
       "where": "Nereye",
       "who": "Kimler geçsin",
       "hint": "{{computer}} üzerinde dosya değiştirmiş görevler onu bekler.",

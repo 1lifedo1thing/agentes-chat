@@ -10,7 +10,6 @@ import {
   moveToast,
   namesText,
   noticeText,
-  sheetDesc,
   targetText,
   waitCardText,
   waitingText,
@@ -101,13 +100,10 @@ describe("Computador desconectado (phone)", () => {
     expect(card?.title).toBe("Acme's computer: Restarting… back in a few minutes");
   });
 
-  test("the sheet: who waits for what, the targets' lines, the line under the title (who, not the computer again)", async () => {
+  test("the sheet: who waits for what, the targets' lines", async () => {
     const t = await translator("pt-BR");
     expect(waitingText(t, air.agents[0] as MachineOutage["agents"][number])).toBe("2 rotinas esperando");
     expect(waitingText(t, air.agents[1] as MachineOutage["agents"][number])).toBe("1 conversa esperando");
-    expect(sheetDesc(t, air, new Set(["ada", "theo"]))).toBe("Escolha onde Ada e Theo passam a trabalhar.");
-    expect(sheetDesc(t, air, new Set(["ada"]))).toBe("Escolha onde Ada passa a trabalhar.");
-    expect(sheetDesc(await translator("en"), air, new Set(["ada"]))).toBe("Choose where Ada works from now on.");
     const [on, off, ...rest] = targetOptions(air, [office, pro], ["ada"]);
     expect(rest).toEqual([]);
     expect(on && targetText(t, on)).toEqual({

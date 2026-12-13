@@ -1949,8 +1949,6 @@
     },
     "sheet": {
       "title": "Zmień komputer",
-      "descOne": "Wybierz, gdzie od teraz pracuje {{names}}.",
-      "descMany": "Wybierz, gdzie od teraz pracują {{names}}.",
       "where": "Dokąd",
       "who": "Kto się przenosi",
       "hint": "Zadania, które już zmieniły pliki na {{computer}}, czekają na niego.",

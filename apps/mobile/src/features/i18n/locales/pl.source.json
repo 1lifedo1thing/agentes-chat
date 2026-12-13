@@ -4282,12 +4282,6 @@
   "outage.sheet.title": {
     "value": "Switch the computer"
   },
-  "outage.sheet.descOne": {
-    "value": "Choose where {{names}} works from now on."
-  },
-  "outage.sheet.descMany": {
-    "value": "Choose where {{names}} work from now on."
-  },
   "outage.sheet.where": {
     "value": "Where to"
   },

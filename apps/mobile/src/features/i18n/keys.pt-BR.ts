@@ -1848,8 +1848,6 @@ export const featureKeysPtBR = {
     },
     sheet: {
       title: "Trocar o computador",
-      descOne: "Escolha onde {{names}} passa a trabalhar.",
-      descMany: "Escolha onde {{names}} passam a trabalhar.",
       where: "Para onde",
       who: "Quem troca",
       hint: "Tarefas que já mexeram em arquivos no {{computer}} esperam por ele.",

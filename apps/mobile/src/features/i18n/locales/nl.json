@@ -1753,8 +1753,6 @@
     },
     "sheet": {
       "title": "Van computer wisselen",
-      "descOne": "Kies waar {{names}} vanaf nu werkt.",
-      "descMany": "Kies waar {{names}} vanaf nu werken.",
       "where": "Waarheen",
       "who": "Wie wisselt",
       "hint": "Taken die al bestanden op {{computer}} hebben gewijzigd, wachten erop.",

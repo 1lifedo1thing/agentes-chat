@@ -1655,8 +1655,6 @@
     },
     "sheet": {
       "title": "切换电脑",
-      "descOne": "选择 {{names}} 今后在哪里工作。",
-      "descMany": "选择 {{names}} 今后在哪里工作。",
       "where": "切换到",
       "who": "切换哪些智能体",
       "hint": "已在 {{computer}} 上更改过文件的任务会等它恢复。",

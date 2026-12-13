@@ -1847,8 +1847,6 @@
     },
     "sheet": {
       "title": "Changer d'ordinateur",
-      "descOne": "Choisissez où {{names}} travaille désormais.",
-      "descMany": "Choisissez où {{names}} travaillent désormais.",
       "where": "Vers où",
       "who": "Qui change",
       "hint": "Les tâches qui ont déjà modifié des fichiers sur {{computer}} l'attendent.",

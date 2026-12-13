@@ -1753,8 +1753,6 @@
     },
     "sheet": {
       "title": "Computer wechseln",
-      "descOne": "Wähle, wo {{names}} ab jetzt arbeitet.",
-      "descMany": "Wähle, wo {{names}} ab jetzt arbeiten.",
       "where": "Wohin",
       "who": "Wer wechselt",
       "hint": "Aufgaben, die schon Dateien auf {{computer}} geändert haben, warten auf ihn.",
