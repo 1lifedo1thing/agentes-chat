@@ -225,7 +225,7 @@ export function Box({
       </header>
       {/* Only the answer scrolls, inside the box: the header and the footer stay. */}
       {children && <DialogBody className="onbx__body">{children}</DialogBody>}
-      <DialogFooter note={footNote}>
+      <DialogFooter className="onbx__foot" note={footNote}>
         {acts}
         {phone && wayOut}
       </DialogFooter>

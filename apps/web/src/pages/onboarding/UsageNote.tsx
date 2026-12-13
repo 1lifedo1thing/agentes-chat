@@ -22,7 +22,7 @@ export function UsageNote({ as = "line" }: { as?: "line" | "note" }) {
         {t("onboarding.flow.usage.ask")}{" "}
         {privacyUrl ? (
           // Beside the onboarding, which keeps its answers.
-          <a className="ac-link" href={privacyUrl} target="_blank" rel="noreferrer">
+          <a className="ac-link onb-usage__privacy" href={privacyUrl} target="_blank" rel="noreferrer">
             {t("auth.privacy")}
           </a>
         ) : null}
