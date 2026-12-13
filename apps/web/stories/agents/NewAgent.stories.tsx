@@ -111,7 +111,16 @@ const noAi = (state: FakeState) => {
 /** Its first step, how to start: New agent first and picked, the team's templates under it (ADR 0164). */
 export const Dialog: StoryObj = screen(`/org/${ORG_ID}/team`, { play: async () => void (await openDialog()) });
 
-/** The second step: QA's AI and apps beside its cover, the agent introducing itself in its bubble. */
+/** A starting point pointed at on the first step: the stage beside the list shows it before it is picked. */
+export const DialogPeek: StoryObj = screen(`/org/${ORG_ID}/team`, {
+  play: async () => {
+    const dialog = await openDialog();
+    await userEvent.hover(await within(dialog).findByRole("option", { name: /^Iris/ }, { timeout: 5000 }));
+    await pause(300);
+  },
+});
+
+/** The second step: QA's AI and apps beside its stage, the agent introducing itself in its bubble over its badge. */
 export const DialogSetup: StoryObj = screen(`/org/${ORG_ID}/team`, {
   play: async () => void (await dialogAt(/^Iris/)),
 });
@@ -122,12 +131,21 @@ export const DialogSetupNoAi: StoryObj = screen(`/org/${ORG_ID}/team`, {
   play: async () => void (await dialogAt(/^Iris/)),
 });
 
-/** The third step, QA's card: its agent wears the headset on the cover, whose glow is light in either theme. */
+/** The third step, QA's fields beside its stage: its agent in the headset, the sky's glow light in either theme. */
 export const DialogQa: StoryObj = screen(`/org/${ORG_ID}/team`, {
   play: async () => void (await dialogAt(/^Iris/, 1)),
 });
 
-/** New agent's card: what it will do comes first, its name and role after. */
+/** The third step with its look open: the fields give way to what it wears, the agent larger on its stage. */
+export const DialogLook: StoryObj = screen(`/org/${ORG_ID}/team`, {
+  play: async () => {
+    const dialog = await dialogAt(/^Iris/, 1);
+    await userEvent.click(await within(dialog).findByRole("button", { name: "Look" }, { timeout: 5000 }));
+    await pause(400);
+  },
+});
+
+/** New agent's last step: what it will do first (the cursor is there), then its name and role, with names to try. */
 export const DialogFromScratch: StoryObj = screen(`/org/${ORG_ID}/team`, {
   play: async () => void (await dialogAt(/^New agent/, 1)),
 });
@@ -158,7 +176,7 @@ export const ImportDialog: StoryObj = screen(`/org/${ORG_ID}/team`, {
   },
 });
 
-/** The longest name the card takes (40 characters): it stays inside the bubble, the rest scrolled in its field. */
+/** The longest name the card takes (40 characters): it wraps in its field and on the agent's badge, never cut. */
 export const DialogLongName: StoryObj = screen(`/org/${ORG_ID}/team`, {
   play: async () => {
     const dialog = await dialogAt(/^New agent/, 1);

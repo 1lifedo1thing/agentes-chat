@@ -170,15 +170,25 @@ flow's first screen. The row that brought agents from another app is gone from t
 ## Addendum of 2026-12-13: three steps, New agent first
 
 The card held every choice at once, which asked too much of someone making their first agent, and its role could not
-be changed there. The dialog now takes three steps, the same at every width, and the phone's screens follow:
+be changed there. The dialog now takes three steps, the same at every width, each beside the agent on its stage, and
+the phone's screens follow:
 
 1. **How to start.** "New agent" (from scratch, picked when the dialog opens) leads the list, its first and largest
    row across the whole width, then "Or start from a template" over a personal workspace's starters or a team's roles.
-   A click or a tap on a row, or Continue, goes on with it. The import stays at the footer's start.
-2. **AI and apps.** Beside the agent in its sky, introducing itself in words (before it has a name, "Hi, I'm your new
-   agent."): who thinks, the apps it uses at their levels, its skills and where it works. On the web, with nothing to
-   think with yet, the step says the agent sleeps until it has an AI and offers Connect an AI there.
-3. **Make it yours.** The card: its name and what it does in the bubble, its look, its role and how it works.
+   A click or a tap on a row, or Continue, goes on with it, and the row pointed at stands on the stage before it is
+   picked. The import stays at the footer's start.
+2. **AI and apps.** Beside the agent introducing itself in words (before it has a name, "Hi, I'm your new agent."):
+   who thinks, the apps it uses at their levels, its skills and where it works. On the web, with nothing to think with
+   yet, the step says the agent sleeps until it has an AI and offers Connect an AI there.
+3. **Make it yours.** Its name (its @ under it), its role, what it does and how it works in plain fields, and its
+   look. From scratch, what it does comes first, with names that fit it offered under its name.
+
+**The stage** is the agent's sky, the column's height: the agent in the middle on its shadow, what it does in its own
+voice in a bubble over it, and a badge under it with its name, its role and @, and the marks of its AI and its apps. It
+says the fields back as they are typed, a picture only (hidden from screen readers, every word is in a field). While
+nothing can think for the agent its sky is night, the agent asleep and its AI's place on the badge empty; an AI
+connected meanwhile brings the dawn. Where two columns don't fit the stage stands over the step's fields, and the first
+step is the list alone.
 
 The dialog is titled "Create agent" on every step, the step under the title ("Step 2 of 3 · AI and apps", the dialog's
 live subtitle). The footer holds Cancel on the first step and Back after it, then Continue, and Create on the last.

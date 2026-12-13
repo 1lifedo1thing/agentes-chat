@@ -183,10 +183,18 @@ describe("a personal workspace's sidebar", () => {
     // Nothing of the card yet; the import at the footer's start, always in sight there.
     expect(within(dialog).queryByRole("textbox", { name: "Nome" })).toBeNull();
     expect(within(dialog).getByRole("button", { name: /Trazer agentes de outro app/ })).toBeTruthy();
-    // A starting point picked goes on to its AI and apps, beside Clara on her sky, introducing herself in words.
+    // Beside the list, the agent on its stage, a picture only: the one picked, else a starting point pointed at.
+    const stage = dialog.querySelector(".nac-stage") as HTMLElement;
+    expect(stage.querySelector(".nac-stage__scene")?.getAttribute("aria-hidden")).toBe("true");
+    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Novo agente");
+    await act(async () => fireEvent.pointerEnter(within(dialog).getByRole("option", { name: /Clara/ })));
+    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Clara");
+    await act(async () => fireEvent.pointerLeave(within(dialog).getByRole("listbox")));
+    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Novo agente");
+    // A starting point picked goes on to its AI and apps, beside Clara on her stage, introducing herself in words.
     await click(within(dialog).getByRole("option", { name: /Clara/ }));
     expect(stepOf(dialog)).toBe("Passo 2 de 3 · IA e apps");
-    const said = dialog.querySelector(".nac__bubble")?.textContent ?? "";
+    const said = dialog.querySelector(".nac-stage__bubble")?.textContent ?? "";
     expect(said).toContain("Oi, eu sou a");
     expect(said).toContain("Clara");
     expect(within(dialog).queryByRole("textbox", { name: "Nome" })).toBeNull();
@@ -203,9 +211,11 @@ describe("a personal workspace's sidebar", () => {
     // One line that wraps: a line break typed is a space.
     await act(async () => fireEvent.change(role, { target: { value: "Secretária\nda casa" } }));
     expect(role.value).toBe("Secretária da casa");
-    expect(dialog.querySelector(".nac__handle")?.textContent).toBe("No chat: @clara · Secretária da casa");
+    // Her @ under her name; her badge on the stage says her role and her @ back.
+    expect(dialog.querySelector(".nac__handle")?.textContent).toBe("No chat: @clara");
+    expect(dialog.querySelector(".nac-stage__role")?.textContent).toBe("Secretária da casa · @clara");
     // How she works: her own instructions, editable in place; the first tasks stay in the chat.
-    const how = within(dialog).getByRole("textbox", { name: "Instruções" }) as HTMLTextAreaElement;
+    const how = within(dialog).getByRole("textbox", { name: "Como a Clara trabalha" }) as HTMLTextAreaElement;
     expect(how.value).toContain("Confere a agenda toda manhã");
     expect(dialog.textContent).not.toContain("Para começar, peça");
     await click(within(dialog).getByRole("button", { name: /Criar Clara/ }));
@@ -266,8 +276,7 @@ describe("a personal workspace's sidebar", () => {
     const dialog = await openNewAgent();
     await click(within(dialog).getByRole("option", { name: /Clara/ }));
     await continueIn(dialog);
-    expect(within(dialog).getByRole("region", { name: "Como a Clara trabalha" })).toBeTruthy();
-    const how = within(dialog).getByRole("textbox", { name: "Instruções" }) as HTMLTextAreaElement;
+    const how = within(dialog).getByRole("textbox", { name: "Como a Clara trabalha" }) as HTMLTextAreaElement;
     await act(async () => fireEvent.change(how, { target: { value: "Só lembra, nunca marca." } }));
     await click(within(dialog).getByRole("button", { name: "O que evitar" }));
     expect(how.value).toBe("Só lembra, nunca marca.\nEvite: ");
@@ -333,7 +342,7 @@ describe("a personal workspace's sidebar", () => {
     const nameField = within(dialog).getByRole("textbox", { name: "Nome" }) as HTMLTextAreaElement;
     expect(nameField.value).toBe("Gabi");
     await act(async () => fireEvent.change(nameField, { target: { value: "Gabriela" } }));
-    const how = within(dialog).getByRole("textbox", { name: "Instruções" }) as HTMLTextAreaElement;
+    const how = within(dialog).getByRole("textbox", { name: /^Como .+ trabalha$/ }) as HTMLTextAreaElement;
     await act(async () => fireEvent.change(how, { target: { value: "Só perguntas." } }));
     // Back twice: the list, with the pick and the edits kept.
     await click(within(dialog).getByRole("button", { name: "Voltar" }));
@@ -343,7 +352,7 @@ describe("a personal workspace's sidebar", () => {
     expect(row.getAttribute("aria-selected")).toBe("true");
     await click(row);
     await continueIn(dialog);
-    expect((within(dialog).getByRole("textbox", { name: "Instruções" }) as HTMLTextAreaElement).value).toBe(
+    expect((within(dialog).getByRole("textbox", { name: /^Como .+ trabalha$/ }) as HTMLTextAreaElement).value).toBe(
       "Só perguntas.",
     );
     // Create beside Back, without the ↵ a phone has no key for.
@@ -394,7 +403,7 @@ describe("a personal workspace's sidebar", () => {
     expect(window.location.search).toBe("");
     expect(sessionStorage.getItem("agentes:new-agent")).toBeNull();
     await continueIn(dialog);
-    expect((within(dialog).getByRole("textbox", { name: "Instruções" }) as HTMLTextAreaElement).value).toBe(
+    expect((within(dialog).getByRole("textbox", { name: /^Como .+ trabalha$/ }) as HTMLTextAreaElement).value).toBe(
       "Só perguntas, nunca respostas.",
     );
     await click(within(dialog).getByRole("button", { name: "Voltar" }));
@@ -408,13 +417,14 @@ describe("a personal workspace's sidebar", () => {
     const dialog = await openNewAgent();
     await click(within(dialog).getByRole("option", { name: /Novo agente/ }));
     // Beside its AI and apps it says who it is before it has a name.
-    expect(dialog.querySelector(".nac__bubble")?.textContent).toBe("Oi, sou o seu novo agente.");
+    expect(dialog.querySelector(".nac-stage__bubble")?.textContent).toBe("Oi, sou o seu novo agente.");
     await continueIn(dialog);
     const create = within(dialog).getByRole("button", { name: /Criar agente/ }) as HTMLButtonElement;
     expect(create.disabled).toBe(true);
-    // Its words come first.
+    // Its words come first, the first field and the cursor there.
     const what = within(dialog).getByRole("textbox", { name: "O que faz" });
     expect(document.activeElement).toBe(what);
+    expect(within(dialog).getAllByRole("textbox")[0]).toBe(what);
     await act(async () => fireEvent.change(what, { target: { value: "Cuidar da agenda do consultório" } }));
     await settle(2);
     // An agenda's names; one of them picked becomes its name.
