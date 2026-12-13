@@ -35,6 +35,7 @@ export function ApprovalsLevelCard() {
       <ApprovalsLevelDialog
         open={open}
         onOpenChange={setOpen}
+        agentName={agent.name}
         value={level}
         saving={update.isPending}
         onChoose={(next) => {

@@ -24,11 +24,13 @@ import { useToast } from "@/lib/toast";
 /**
  * The three approvals levels in a dialog (ADR 0173): an agent's page, Settings' workspace row and an approval's
  * "Mudar quando perguntar" all choose here. A choice saves at once; `children` go under the choices. With no `value`
- * none is chosen, so every one of them saves.
+ * none is chosen, so every one of them saves. `agentName`: the agent a choice changes, after the title; the workspace's
+ * dialog has none.
  */
 export function ApprovalsLevelDialog({
   open,
   onOpenChange,
+  agentName,
   value,
   saving,
   onChoose,
@@ -36,6 +38,7 @@ export function ApprovalsLevelDialog({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  agentName?: string;
   value: ApprovalsLevel | null;
   saving: boolean;
   onChoose: (level: ApprovalsLevel) => void;
@@ -44,7 +47,13 @@ export function ApprovalsLevelDialog({
   const { t } = useTranslation();
   const title = t("approvalsLevel.title");
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={title} closeLabel={t("common.close")} size="sm">
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={agentName ? `${title} · ${agentName}` : title}
+      closeLabel={t("common.close")}
+      size="sm"
+    >
       <DialogBody>
         <OptionList<ApprovalsLevel | "">
           aria-label={title}
@@ -106,6 +115,7 @@ export function useWhenAsksChoice(approval: Approval | undefined, agent: Agent |
       <ApprovalsLevelDialog
         open={open}
         onOpenChange={setOpen}
+        agentName={agent.name}
         // For every agent, the agent's own level is no answer: each choice, its level too, sets the workspace's.
         value={
           (change.isPending ? change.variables?.level : undefined) ?? (everyAgent ? null : approvalsLevelOf(agent))

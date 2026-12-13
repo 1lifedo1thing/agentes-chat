@@ -38,7 +38,7 @@ export function ApprovalsLevelRow({ agent }: { agent: Agent }) {
   const title = t("approvalsLevel.title");
   const choose = async () => {
     const picked = await pickOne({
-      title,
+      title: `${title} · ${agent.name}`,
       value: level,
       options,
     });
