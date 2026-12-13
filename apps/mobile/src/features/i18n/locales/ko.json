@@ -1642,7 +1642,6 @@
     "back": "{{computer}}이(가) 다시 연결됐어요",
     "whoOne": "{{name}}이(가) 기다리고 있어요",
     "whoMany": "{{names}}이(가) 기다리고 있어요",
-    "tasks_other": "작업 {{count}}개",
     "switch": "컴퓨터 전환",
     "dismiss": "알림 닫기",
     "rowWaiting": "{{computer}} 대기 중",

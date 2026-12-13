@@ -1736,8 +1736,6 @@
     "back": "{{computer}} geri geldi",
     "whoOne": "{{name}} onu bekliyor",
     "whoMany": "{{names}} onu bekliyor",
-    "tasks_one": "{{count}} görev",
-    "tasks_other": "{{count}} görev",
     "switch": "Bilgisayarı değiştir",
     "dismiss": "Uyarıyı kapat",
     "rowWaiting": "{{computer}} bekleniyor",

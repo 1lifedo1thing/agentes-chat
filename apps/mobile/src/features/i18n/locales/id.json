@@ -1642,7 +1642,6 @@
     "back": "{{computer}} sudah kembali",
     "whoOne": "{{name}} sedang menunggunya",
     "whoMany": "{{names}} sedang menunggunya",
-    "tasks_other": "{{count}} tugas",
     "switch": "Ganti komputer",
     "dismiss": "Tutup pemberitahuan",
     "rowWaiting": "Menunggu {{computer}}",

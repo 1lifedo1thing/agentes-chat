@@ -4240,12 +4240,6 @@
   "outage.whoMany": {
     "value": "{{names}} are waiting for it"
   },
-  "outage.tasks": {
-    "value": {
-      "one": "{{count}} task",
-      "other": "{{count}} tasks"
-    }
-  },
   "outage.switch": {
     "value": "Switch computer"
   },

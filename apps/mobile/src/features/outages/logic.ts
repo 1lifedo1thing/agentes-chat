@@ -93,7 +93,8 @@ export function namesText(t: TFunction, names: readonly string[]): string {
 }
 
 /**
- * The notice: "O MacBook Air desconectou" and "Ada e Theo esperam por ele · 3 tarefas". On the Cloud the
+ * The notice: "O MacBook Air desconectou" and "Ada e Theo esperam por ele" (how many tasks wait is the sheet's to
+ * say, per agent). On the Cloud the
  * workspace's computer isn't answering, and it is being looked after: nothing to do there.
  */
 export function noticeText(t: TFunction, o: OutageLike, cloud = false) {
@@ -104,13 +105,7 @@ export function noticeText(t: TFunction, o: OutageLike, cloud = false) {
       ? t("mobile.outage.whoOne", { name: names[0] })
       : t("mobile.outage.whoMany", { names: namesText(t, names) });
   const away = maintenanceOf(o);
-  const sub = [
-    cloud && !away ? t("mobile.outage.cloudSub") : null,
-    who,
-    n.tasks > 0 ? t("mobile.outage.tasks", { count: n.tasks }) : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const sub = [cloud && !away ? t("mobile.outage.cloudSub") : null, who].filter(Boolean).join(" · ");
   return {
     title: away
       ? maintenanceLine(t, away)

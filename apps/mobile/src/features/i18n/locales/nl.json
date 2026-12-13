@@ -1736,8 +1736,6 @@
     "back": "{{computer}} is terug",
     "whoOne": "{{name}} wacht erop",
     "whoMany": "{{names}} wachten erop",
-    "tasks_one": "{{count}} taak",
-    "tasks_other": "{{count}} taken",
     "switch": "Andere computer",
     "dismiss": "Melding sluiten",
     "rowWaiting": "Wacht op {{computer}}",

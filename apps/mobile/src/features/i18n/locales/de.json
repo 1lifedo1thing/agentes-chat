@@ -1736,8 +1736,6 @@
     "back": "{{computer}} ist wieder da",
     "whoOne": "{{name}} wartet darauf",
     "whoMany": "{{names}} warten darauf",
-    "tasks_one": "{{count}} Aufgabe",
-    "tasks_other": "{{count}} Aufgaben",
     "switch": "Computer wechseln",
     "dismiss": "Hinweis schließen",
     "rowWaiting": "Wartet auf {{computer}}",

@@ -1642,7 +1642,6 @@
     "back": "{{computer}}が復帰しました",
     "whoOne": "{{name}}が復帰を待っています",
     "whoMany": "{{names}}が復帰を待っています",
-    "tasks_other": "{{count}}件のタスク",
     "switch": "コンピューターを切り替え",
     "dismiss": "お知らせを閉じる",
     "rowWaiting": "{{computer}}を待っています",

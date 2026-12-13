@@ -1642,7 +1642,6 @@
     "back": "{{computer}} 已恢复",
     "whoOne": "{{name}} 正在等它",
     "whoMany": "{{names}} 正在等它",
-    "tasks_other": "{{count}} 个任务",
     "switch": "切换电脑",
     "dismiss": "关闭提示",
     "rowWaiting": "正在等待 {{computer}}",

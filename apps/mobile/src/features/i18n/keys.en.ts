@@ -1944,8 +1944,6 @@ export const featureKeysEn = {
     back: "{{computer}} is back",
     whoOne: "{{name}} is waiting for it",
     whoMany: "{{names}} are waiting for it",
-    tasks_one: "{{count}} task",
-    tasks_other: "{{count}} tasks",
     switch: "Switch computer",
     dismiss: "Close notice",
     rowWaiting: "Waiting for {{computer}}",

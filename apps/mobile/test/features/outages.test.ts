@@ -52,25 +52,25 @@ describe("Computador desconectado (phone)", () => {
     expect(noticeText(t, air)).toEqual({
       title: "O MacBook Air desconectou",
       a11y: "Computador desconectado",
-      sub: "Ada e Theo esperam por ele · 3 tarefas",
+      sub: "Ada e Theo esperam por ele",
     });
     // The Cloud's one computer isn't answering, and it is being looked after.
     expect(noticeText(t, { ...air, name: "Computador da Acme" }, true)).toEqual({
       title: "O Computador da Acme não está respondendo",
       a11y: "Computador sem resposta",
-      sub: "Já estamos cuidando · Ada e Theo esperam por ele · 3 tarefas",
+      sub: "Já estamos cuidando · Ada e Theo esperam por ele",
     });
     const one = { ...air, waitingRuns: 1, agents: [air.agents[0]] } as MachineOutage;
-    expect(noticeText(t, one).sub).toBe("Ada espera por ele · 1 tarefa");
+    expect(noticeText(t, one).sub).toBe("Ada espera por ele");
     expect(namesText(t, ["Ada", "Theo", "Atlas", "Lisa"])).toBe("Ada, Theo e mais 2");
     const en = await translator("en");
     expect(noticeText(en, air)).toEqual({
       title: "MacBook Air disconnected",
       a11y: "Computer disconnected",
-      sub: "Ada and Theo are waiting for it · 3 tasks",
+      sub: "Ada and Theo are waiting for it",
     });
     expect(noticeText(en, { ...air, name: "Acme's computer" }, true).sub).toBe(
-      "We're on it · Ada and Theo are waiting for it · 3 tasks",
+      "We're on it · Ada and Theo are waiting for it",
     );
     // Moving to another server: said so, never that it isn't answering.
     const moving = noticeText(
@@ -84,7 +84,7 @@ describe("Computador desconectado (phone)", () => {
       true,
     );
     expect(moving.title).toBe("Mudando de servidor… volta em alguns minutos");
-    expect(moving.sub).toBe("Ada e Theo esperam por ele · 3 tarefas");
+    expect(moving.sub).toBe("Ada e Theo esperam por ele");
     const card = waitCardText(
       en,
       {

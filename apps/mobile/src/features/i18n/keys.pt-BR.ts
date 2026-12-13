@@ -1831,8 +1831,6 @@ export const featureKeysPtBR = {
     back: "O {{computer}} voltou",
     whoOne: "{{name}} espera por ele",
     whoMany: "{{names}} esperam por ele",
-    tasks_one: "{{count}} tarefa",
-    tasks_other: "{{count}} tarefas",
     switch: "Trocar computador",
     dismiss: "Fechar aviso",
     rowWaiting: "Esperando o {{computer}}",
