@@ -19,13 +19,13 @@ const files = ["Summer reel.mp4", "Production calendar.xlsx", "Color palette.png
   preview: false,
   media: null,
 }));
-function story(available: boolean): StoryObj {
+function story(available: boolean, expiresAt: string | null = "2030-04-05T15:00:00.000Z"): StoryObj {
   return {
     render: (_args, { loaded }) => (
       <I18nextProvider i18n={loaded.i18n}>
         <PublicDriveListing
           api="/api/public-drive/example"
-          data={available ? { single: false, files, expiresAt: "2030-04-05T15:00:00.000Z" } : null}
+          data={available ? { single: false, files, expiresAt } : null}
         />
       </I18nextProvider>
     ),
@@ -33,4 +33,5 @@ function story(available: boolean): StoryObj {
 }
 
 export const SharedFiles = story(true);
+export const UntilRevoked = story(true, null);
 export const Unavailable = story(false);

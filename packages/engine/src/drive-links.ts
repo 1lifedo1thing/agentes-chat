@@ -1,5 +1,6 @@
-import { and, type Database, eq, gt, inArray, isNull, not, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, gt, inArray, isNull, not, or, schema, sql } from "@agenteschat/db";
 import { SheetEngine, spreadsheetToData } from "@agenteschat/live";
+import type { DriveLinkMinutes } from "@agenteschat/tokens/files";
 import {
   type ArtifactActor,
   type ArtifactDeps,
@@ -45,15 +46,23 @@ const targetOf = (a: DriveLinkTarget) =>
 const shared = and(isNull(artifacts.channelId), eq(artifacts.share, "everyone"));
 const active = (orgId: string) =>
   and(eq(artifacts.orgId, orgId), eq(artifacts.inDrive, true), isNull(artifacts.deletedAt));
+const unexpired = () => or(isNull(links.expiresAt), gt(links.expiresAt, new Date()));
 
 /** A manager can copy the same opaque address again. Even a file address carries no name, id or version. */
 function linkView(deps: PublicLinkDeps, row: Link) {
   const token = driveLinkToken(deps.secret, row.id);
   if (sha256(token) !== row.tokenHash) return null;
-  return { id: row.id, url: `${deps.publicUrl.replace(/\/$/, "")}/s/${token}`, expiresAt: row.expiresAt.toISOString() };
+  const origin = deps.publicUrl.replace(/\/$/, "");
+  return {
+    id: row.id,
+    url: `${origin}/s/${token}`,
+    viewUrl: `${origin}/api/public-drive/${token}/view`,
+    expiresAt: row.expiresAt?.toISOString() ?? null,
+  };
 }
 
-const linkExpiry = (minutes: number) => {
+const linkExpiry = (minutes: DriveLinkMinutes) => {
+  if (minutes === "never") return null;
   if (!Number.isInteger(minutes) || minutes < 1 || minutes > DRIVE_LINK_MAX_MINUTES)
     throw new ValidationError("Choose between one minute and seven days");
   return new Date(Date.now() + minutes * 60_000);
@@ -137,7 +146,7 @@ async function inspect(deps: PublicLinkDeps, userId: string, orgId: string, targ
   const [existing] = await deps.db
     .select()
     .from(links)
-    .where(and(eq(links.orgId, orgId), targetOf(target), gt(links.expiresAt, new Date())));
+    .where(and(eq(links.orgId, orgId), targetOf(target), unexpired()));
   const link = existing ? linkView(deps, existing) : null;
   const snapshot = sha256(
     JSON.stringify([orgId, target.artifactId ?? null, target.folderId ?? null, selection, link?.id, link?.expiresAt]),
@@ -169,7 +178,7 @@ export async function createDriveLink(
   deps: PublicLinkDeps,
   userId: string,
   orgId: string,
-  input: DriveLinkTarget & { minutes: number; snapshot: string },
+  input: DriveLinkTarget & { minutes: DriveLinkMinutes; snapshot: string },
   agent?: Agent,
 ) {
   const expiresAt = linkExpiry(input.minutes);
@@ -227,7 +236,14 @@ export async function createDriveLink(
     });
     const view = linkView(deps, link);
     if (!view) throw new Error("Cannot recover the newly created link");
-    return view;
+    // Use the same pinned version and media allowlist the recipient will see, even after another upload.
+    if (agent && link.artifactId) {
+      const { rows } = await resolve(current, driveLinkToken(deps.secret, id));
+      const row = rows[0];
+      if (!row) throw missing();
+      return { ...view, directUrl: new URL(directName(media(row)), view.viewUrl).href };
+    }
+    return { ...view, directUrl: undefined };
   });
 }
 
@@ -237,11 +253,11 @@ export async function changeDriveLink(
   userId: string,
   orgId: string,
   id: string,
-  minutes: number | null,
+  minutes: DriveLinkMinutes | null,
 ) {
   return deps.db.transaction(async (tx) => {
     const db = tx as unknown as Database;
-    const where = and(eq(links.orgId, orgId), eq(links.id, id), gt(links.expiresAt, new Date()));
+    const where = and(eq(links.orgId, orgId), eq(links.id, id), unexpired());
     const [link] = await tx.select().from(links).where(where).for("update");
     if (!link) throw missing();
     await authorize({ ...deps, db }, userId, orgId, link);
@@ -266,20 +282,21 @@ export async function changeDriveLink(
 }
 
 /** Direct media only. All active content and other uploads remain attachments. */
-const DIRECT_MEDIA = new Set([
-  "image/png",
-  "image/jpeg",
-  "image/gif",
-  "image/webp",
-  "image/avif",
-  "video/mp4",
-  "video/webm",
-  "video/quicktime",
-  "audio/mpeg",
-  "audio/wav",
-  "audio/mp4",
-  "audio/ogg",
+const DIRECT_MEDIA = new Map([
+  ["image/png", "png"],
+  ["image/jpeg", "jpg"],
+  ["image/gif", "gif"],
+  ["image/webp", "webp"],
+  ["image/avif", "avif"],
+  ["video/mp4", "mp4"],
+  ["video/webm", "webm"],
+  ["video/quicktime", "mov"],
+  ["audio/mpeg", "mp3"],
+  ["audio/wav", "wav"],
+  ["audio/mp4", "m4a"],
+  ["audio/ogg", "ogg"],
 ]);
+const directName = (type: string | null) => (type ? `file.${DIRECT_MEDIA.get(type)}` : "file");
 const itemKey = (id: string) => Buffer.from(id.replaceAll("-", ""), "hex").toString("base64url");
 
 /** Recheck the author, their access, the link lifetime and each file at every request, including range requests. */
@@ -288,7 +305,7 @@ async function resolve(deps: PublicLinkDeps, token: string, key?: string) {
   const [link] = await deps.db
     .select()
     .from(links)
-    .where(and(eq(links.tokenHash, sha256(token)), gt(links.expiresAt, new Date())));
+    .where(and(eq(links.tokenHash, sha256(token)), unexpired()));
   if (!link || driveLinkToken(deps.secret, link.id) !== token) throw missing();
   const { orgId, createdBy } = link;
   await authorize(deps, createdBy, orgId, link);
@@ -343,7 +360,7 @@ export async function openPublicDrive(deps: PublicLinkDeps, token: string) {
   const { link, rows } = await resolve(deps, token);
   return {
     single: !!link.artifactId,
-    expiresAt: link.expiresAt.toISOString(),
+    expiresAt: link.expiresAt?.toISOString() ?? null,
     files: rows.map((r) => ({
       key: itemKey(r.id),
       title: r.title,
@@ -357,13 +374,19 @@ export async function openPublicDrive(deps: PublicLinkDeps, token: string) {
   };
 }
 
-export async function publicDriveContent(deps: PublicLinkDeps, token: string, key?: string) {
-  const { link, rows } = await resolve(deps, token, key);
+export async function publicDriveContent(
+  deps: PublicLinkDeps,
+  token: string,
+  target?: { key: string } | { filename: string },
+) {
+  const { link, rows } = await resolve(deps, token, target && "key" in target ? target.key : undefined);
   const row = rows[0];
   if (!row) throw missing();
   const inline = media(row);
-  // The short address itself returns media bytes for third parties, the viewer for everything else.
-  if (!key && (!link.artifactId || !inline)) return null;
+  // An explicit file address never renders HTML or picks the first item of a collection.
+  if (target && "filename" in target && (!link.artifactId || target.filename !== directName(inline))) throw missing();
+  // Keep existing short addresses working for media consumers and the viewer.
+  if (!target && (!link.artifactId || !inline)) return null;
   const { createdBy, orgId } = link;
   const stored = await storedArtifactFile(deps, createdBy, orgId, row.artifactId, row.version);
   if (stored) return { stored, inline };

@@ -4817,7 +4817,9 @@ export interface RecentPlace {
 export interface DriveLink {
   id: string;
   url: string;
-  expiresAt: string;
+  /** Dedicated signed-out viewer. Older servers only provide the short address. */
+  viewUrl?: string;
+  expiresAt: string | null;
 }
 export type DriveLinkTarget = { artifactId?: string; folderId?: string };
 export interface DriveLinkInspection {

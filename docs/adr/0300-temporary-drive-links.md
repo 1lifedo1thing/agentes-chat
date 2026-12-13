@@ -1,6 +1,6 @@
 # 0300. Temporary public Drive links
 
-- Status: Proposed
+- Status: Superseded by [0302](0302-public-drive-access.md)
 - Date: 2026-12-12
 - Extends ADRs 0111, 0157, 0196 and 0202
 

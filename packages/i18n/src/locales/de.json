@@ -14225,7 +14225,7 @@
     "selected_one": "{{count}} ausgewählt",
     "selected_other": "{{count}} ausgewählt",
     "clearSelection": "Auswahl aufheben",
-    "copyLinks": "Links kopieren",
+    "copyLinks": "Interne Links kopieren",
     "linksCopied_one": "Link kopiert.",
     "linksCopied_other": "{{count}} Links kopiert.",
     "moveToTrash": "In den Papierkorb",
@@ -21552,7 +21552,7 @@
     },
     "request_public_link": {
       "label": "Öffentlichen Link anfordern",
-      "description": "Bittet dich um Bestätigung für einen temporären öffentlichen Link zu einer Drive-Datei, einem Ordner oder der gemeinsamen Ablage."
+      "description": "Bittet dich um Bestätigung für einen öffentlichen Link zu einer Drive-Datei, einem Ordner oder der gemeinsamen Ablage."
     },
     "list_issues": {
       "label": "Aufgaben ansehen",
@@ -23683,20 +23683,21 @@
     "closed": "Dieses Paket wurde bereits bestätigt oder verworfen."
   },
   "publicLink": {
-    "title": "Temporärer öffentlicher Link",
+    "title": "Öffentlicher Link",
     "copy": "Öffentlichen Link kopieren",
+    "copied": "Öffentlicher Link kopiert",
+    "manualCopy": "Kopiere den ausgewählten Link manuell.",
     "workspace": "Internen Link kopieren",
     "create": "Öffentlichen Link erstellen",
-    "change": "Laufzeit ändern",
+    "createDay": "Link für 24 Std. erstellen",
+    "renew": "Um 24 Std. verlängern",
     "changed": "Laufzeit aktualisiert",
     "revoke": "Link widerrufen",
     "revoked": "Link widerrufen",
     "created": "Öffentlicher Link erstellt",
     "expiry": "Gültig bis {{when}}",
-    "duration": "Laufzeit ab jetzt",
-    "hour": "1 Stunde",
+    "never": "Ohne Ablaufdatum",
     "day": "24 Stunden",
-    "week": "7 Tage",
     "file": "Alle mit dem Link können diese Version ohne Anmeldung ansehen und herunterladen.",
     "files": "Alle mit dem Link können die gespeicherten Versionen ohne Anmeldung ansehen und herunterladen. Private Dateien, Gespräche und spätere Uploads bleiben ausgeschlossen.",
     "countLabel": "Zu teilende Dateien · {{total}}",
@@ -23710,6 +23711,7 @@
     "unavailableText": "Der Link ist möglicherweise abgelaufen oder wurde widerrufen. Bitte um einen neuen Link.",
     "noPreview": "Lade die Datei herunter, um sie auf deinem Gerät zu öffnen.",
     "permission": "Alle können „{{name}}“ für {{minutes}} Min. ohne Anmeldung öffnen. Enthaltene Dateien · {{total}}",
+    "permissionPeriod": "{{duration}} · Alle können „{{name}}“ ohne Anmeldung öffnen. Enthaltene Dateien · {{total}}",
     "replace": "Der aktuelle Link wird ersetzt."
   },
   "share": {

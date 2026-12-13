@@ -248,7 +248,7 @@ export const BUILTIN_TOOL_INFO: Record<string, { label: string; description: str
   create_artifact: { label: "Create file", description: "Creates a document, table, diff, diagram or page." },
   request_public_link: {
     label: "Request a public link",
-    description: "Asks for confirmation before publishing a temporary Drive link.",
+    description: "Asks for confirmation before publishing a read-only Drive link.",
   },
   update_artifact: { label: "Update file", description: "Saves a new version of a file, or renames it." },
   move_files: { label: "Move files", description: "Puts Drive files in a folder, without posting them." },

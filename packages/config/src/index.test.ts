@@ -44,6 +44,21 @@ describe("loadConfig", () => {
     expect(config.EMAIL_FROM).toBeUndefined();
   });
 
+  test("a public Drive host is a web origin and does not change the app's trusted origins", () => {
+    const config = loadConfig({ ...valid, DRIVE_PUBLIC_URL: "https://files.example.com/" });
+    expect(config.DRIVE_PUBLIC_URL).toBe("https://files.example.com");
+    expect(config.PUBLIC_URL).toBe("http://localhost:3000");
+    expect(config.EXTRA_TRUSTED_ORIGINS).toBeUndefined();
+    expect(loadConfig(valid).DRIVE_PUBLIC_URL).toBeUndefined();
+    for (const url of [
+      "https://example.com/app",
+      "https://name@example.com",
+      "https://example.com?x",
+      "ftp://example.com",
+    ])
+      expect(() => loadConfig({ ...valid, DRIVE_PUBLIC_URL: url })).toThrow(/DRIVE_PUBLIC_URL/);
+  });
+
   test("OUTBOUND_ALLOW_HOSTS and OUTBOUND_ALLOW_CIDRS are lists of names and ranges", () => {
     const unset = loadConfig(valid);
     expect(unset.OUTBOUND_ALLOW_HOSTS).toEqual([]);

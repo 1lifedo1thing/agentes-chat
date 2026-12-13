@@ -1,4 +1,5 @@
 import type { PackageCard } from "@agenteschat/tokens/agent-package";
+import { DRIVE_LINK_DEFAULT_MINUTES, type DriveLinkMinutes } from "@agenteschat/tokens/files";
 import { BoundedMap } from "@agenteschat/ui/bounded-map";
 import {
   hashKey,
@@ -6404,9 +6405,14 @@ export function useSetArtifactAccess(orgId: string) {
 }
 
 /** The link is a credential. Only keep it while the sharing control is open, never in the offline snapshot. */
-export function useDriveLink(orgId: string, target: DriveLinkTarget) {
+export function useDriveLink(
+  orgId: string,
+  target: DriveLinkTarget,
+  callbacks: { onSuccess: (event: "created" | "changed" | "revoked") => void; onError: (error: unknown) => void },
+) {
   const api = useApi();
   const qc = useQueryClient();
+  const [draftNeverExpires, setDraftNeverExpires] = useState(false);
   const queryKey = [...keys.artifacts(orgId), "public-link", target] as const;
   const inspection = useQuery({
     queryKey,
@@ -6416,14 +6422,15 @@ export function useDriveLink(orgId: string, target: DriveLinkTarget) {
     retry: false,
     refetchInterval: ({ state }) => {
       const link = state.data?.link;
-      return link ? Math.max(1000, Math.min(60_000, Date.parse(link.expiresAt) - Date.now())) : false;
+      if (!link) return false;
+      return link.expiresAt ? Math.max(1000, Math.min(60_000, Date.parse(link.expiresAt) - Date.now())) : 60_000;
     },
   });
   const change = useMutation({
     mutationFn: (
       action:
-        | { kind: "publish"; minutes: number; snapshot: string }
-        | { kind: "change"; id: string; minutes: number }
+        | { kind: "publish"; minutes: DriveLinkMinutes; snapshot: string }
+        | { kind: "change"; id: string; minutes: DriveLinkMinutes }
         | { kind: "revoke"; id: string },
     ) => {
       switch (action.kind) {
@@ -6437,9 +6444,40 @@ export function useDriveLink(orgId: string, target: DriveLinkTarget) {
     },
     gcTime: 0,
     meta: { silent: true },
+    onSuccess: (_, action) => {
+      setDraftNeverExpires(false);
+      callbacks.onSuccess(action.kind === "publish" ? "created" : action.kind === "change" ? "changed" : "revoked");
+    },
+    onError: callbacks.onError,
     onSettled: () => qc.invalidateQueries({ queryKey }),
   });
-  return { inspection, change };
+  const link = inspection.data?.link;
+  const neverExpires = link ? link.expiresAt === null : draftNeverExpires;
+  // Before creation the switch only edits a draft. After publication it keeps the address and its saved version.
+  const setNeverExpires = (value: boolean) => {
+    if (!link) setDraftNeverExpires(value);
+    else change.mutate({ kind: "change", id: link.id, minutes: value ? "never" : DRIVE_LINK_DEFAULT_MINUTES });
+  };
+  const publish = () => {
+    if (inspection.data && !link)
+      change.mutate({
+        kind: "publish",
+        minutes: neverExpires ? "never" : DRIVE_LINK_DEFAULT_MINUTES,
+        snapshot: inspection.data.snapshot,
+      });
+  };
+  return {
+    inspection,
+    publicUrl: link?.viewUrl ?? link?.url ?? "",
+    pending: change.isPending ? change.variables.kind : null,
+    neverExpires,
+    setNeverExpires,
+    publish,
+    renew: () => setNeverExpires(false),
+    revoke: () => {
+      if (link) change.mutate({ kind: "revoke", id: link.id });
+    },
+  };
 }
 
 /** Uploads a file to the Drive, or a new version of `artifactId`. Errors are shown by the caller. */

@@ -117,6 +117,18 @@ export const envVars = {
     section: "Server",
     example: "https://chat.example.com",
   },
+  DRIVE_PUBLIC_URL: {
+    schema: z
+      .string()
+      .trim()
+      .transform((url) => url.replace(/\/+$/, ""))
+      .refine(isOrigin, "must be an http or https origin such as https://files.example.com, with no path")
+      .optional(),
+    description:
+      "Optional origin for anonymous Drive links, including direct file URLs for agents. Point this host at the same server's /api/public-drive/, /s/ and /assets/ without a sign-in gate. It grants no app access. Unset: use the workspace's registered host or PUBLIC_URL.",
+    section: "Server",
+    example: "https://files.example.com",
+  },
   EXTRA_TRUSTED_ORIGINS: {
     schema: z
       .string()

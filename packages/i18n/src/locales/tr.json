@@ -14152,7 +14152,7 @@
     "selected_one": "{{count}} seçildi",
     "selected_other": "{{count}} seçildi",
     "clearSelection": "Seçimi temizle",
-    "copyLinks": "Bağlantıları kopyala",
+    "copyLinks": "Dahili bağlantıları kopyala",
     "linksCopied_one": "Bağlantı kopyalandı.",
     "linksCopied_other": "{{count}} bağlantı kopyalandı.",
     "moveToTrash": "Çöp kutusuna taşı",
@@ -21469,7 +21469,7 @@
     },
     "request_public_link": {
       "label": "Herkese açık bağlantı iste",
-      "description": "Drive’daki bir dosya, klasör veya ortak Drive için geçici bir herkese açık bağlantıyı onaylamanızı ister."
+      "description": "Drive’daki bir dosya, klasör veya ortak Drive için herkese açık bağlantıyı onaylamanızı ister."
     },
     "list_issues": {
       "label": "Görevleri gör",
@@ -23600,20 +23600,21 @@
     "closed": "Bu paket zaten onaylandı veya reddedildi."
   },
   "publicLink": {
-    "title": "Herkese açık geçici bağlantı",
+    "title": "Herkese açık bağlantı",
     "copy": "Açık bağlantıyı kopyala",
+    "copied": "Herkese açık bağlantı kopyalandı",
+    "manualCopy": "Seçili bağlantıyı elle kopyalayın.",
     "workspace": "Dahili bağlantıyı kopyala",
     "create": "Açık bağlantı oluştur",
-    "change": "Süreyi değiştir",
+    "createDay": "24 saatlik bağlantı oluştur",
+    "renew": "24 saatliğine yenile",
     "changed": "Bağlantı süresi güncellendi",
     "revoke": "Bağlantıyı iptal et",
     "revoked": "Bağlantı iptal edildi",
     "created": "Açık bağlantı oluşturuldu",
     "expiry": "Bitiş zamanı {{when}}",
-    "duration": "Şu andan itibaren süre",
-    "hour": "1 saat",
+    "never": "Süresiz",
     "day": "24 saat",
-    "week": "7 gün",
     "file": "Bağlantıya sahip herkes oturum açmadan bu sürümü görüntüleyebilir ve indirebilir.",
     "files": "Bağlantıya sahip herkes oturum açmadan kayıtlı sürümleri görüntüleyebilir ve indirebilir. Özel dosyalar, konuşmalar ve sonraki yüklemeler dahil edilmez.",
     "countLabel": "Paylaşılacak dosyalar · {{total}}",
@@ -23627,6 +23628,7 @@
     "unavailableText": "Süresi dolmuş veya iptal edilmiş olabilir. Yeni bir bağlantı isteyin.",
     "noPreview": "Cihazınızda açmak için dosyayı indirin.",
     "permission": "Herkes “{{name}}” öğesini {{minutes}} dk. boyunca oturum açmadan açabilir. Dahil edilen dosyalar · {{total}}",
+    "permissionPeriod": "{{duration}} · Herkes “{{name}}” öğesini oturum açmadan açabilir. Dahil edilen dosyalar · {{total}}",
     "replace": "Mevcut bağlantı değiştirilecek."
   },
   "share": {
