@@ -2980,7 +2980,6 @@
     "deleteTitle": "#{{channel}} を完全に削除しますか？",
     "deleteGoes": "すぐに消えるもの: メッセージ、スレッド、ファイル、ピン留め、エージェントがこのチャンネルから覚えたこと、ここに投稿するルーティン。",
     "deleteIssues": "このチャンネルのメンバーと管理者しか見られなかったため、タスクも削除されます。",
-    "deleteOrArchive": "会話を残したい場合は、削除せずにアーカイブしてください。",
     "deleteTypeName": "確認のため {{channel}} と入力してください",
     "deleteDone": "#{{channel}} を削除しました。",
     "memberCount_other": "メンバー{{count}}人",

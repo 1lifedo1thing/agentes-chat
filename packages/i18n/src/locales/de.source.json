@@ -7598,9 +7598,6 @@
   "channel.deleteIssues": {
     "value": "Its tasks go too, as only the channel's members and administrators could see them."
   },
-  "channel.deleteOrArchive": {
-    "value": "To keep the conversation, archive the channel instead."
-  },
   "channel.deleteTypeName": {
     "value": "Type {{channel}} to confirm"
   },
