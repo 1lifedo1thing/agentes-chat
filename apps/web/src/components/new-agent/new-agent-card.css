@@ -149,8 +149,10 @@
   gap: var(--space-4);
   min-height: 0;
   overflow: auto;
-  margin: 0 calc(-1 * var(--space-1));
-  padding: var(--space-1) var(--space-1) var(--space-3);
+  /* Room at its sides for what reaches past the column's edge, so it never scrolls sideways: a section's add button,
+     whose words end on the edge (its plate and ring past it), and every field's ring. */
+  margin: 0 calc(-1 * var(--space-4));
+  padding: var(--space-1) var(--space-4) var(--space-3);
 }
 .nac__form:focus {
   outline: none;
@@ -744,11 +746,11 @@
 .nac__head > .nac__label {
   min-width: 0;
 }
-/* The ghost's words on the body's edge, and no taller than the label's line. */
+/* The ghost's words on the body's edge (its plate's padding past it), and no taller than the label's line. */
 .nac__plus.ac-btn {
   flex: none;
-  margin-block: -8px;
-  margin-inline-end: -10px;
+  margin-block: calc(-1 * var(--space-2));
+  margin-inline-end: calc(-1 * var(--space-3));
 }
 .nac__chips {
   display: flex;
