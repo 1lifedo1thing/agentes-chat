@@ -1380,7 +1380,6 @@
       "description": "Beschreibung (optional)",
       "who": "Wer sie erledigt",
       "agentStarts": "Der Agent startet, sobald du die Aufgabe erstellst.",
-      "details": "Details",
       "due": "Fällig",
       "dueChoice": {
         "none": "Keins",

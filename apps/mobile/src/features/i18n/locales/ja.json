@@ -1297,7 +1297,6 @@
       "description": "説明（任意）",
       "who": "担当者",
       "agentStarts": "タスクを作成するとすぐに、エージェントが作業を始めます。",
-      "details": "詳細",
       "due": "期限",
       "dueChoice": {
         "none": "なし",

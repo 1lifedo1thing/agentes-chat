@@ -1527,7 +1527,6 @@ export const featureKeysEn = {
       description: "Description (optional)",
       who: "Who does it",
       agentStarts: "The agent starts as soon as you create the task.",
-      details: "Details",
       due: "Due",
       dueChoice: { none: "None", today: "Today", tomorrow: "Tomorrow", friday: "Friday", nextWeek: "In a week" },
       created: "Task #{{number}} created",

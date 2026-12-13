@@ -1455,7 +1455,6 @@ export const featureKeysPtBR = {
       description: "Descrição (opcional)",
       who: "Quem faz",
       agentStarts: "O agente começa assim que você criar a tarefa.",
-      details: "Detalhes",
       due: "Prazo",
       dueChoice: { none: "Nenhum", today: "Hoje", tomorrow: "Amanhã", friday: "Sexta", nextWeek: "Em uma semana" },
       created: "Tarefa #{{number}} criada",

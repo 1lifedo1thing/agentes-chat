@@ -1297,7 +1297,6 @@
       "description": "설명 (선택 사항)",
       "who": "담당자",
       "agentStarts": "작업을 만들면 에이전트가 바로 시작해요.",
-      "details": "세부 정보",
       "due": "마감일",
       "dueChoice": {
         "none": "없음",

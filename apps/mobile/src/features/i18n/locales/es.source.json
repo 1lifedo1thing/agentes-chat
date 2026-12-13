@@ -3395,9 +3395,6 @@
   "issues.form.agentStarts": {
     "value": "The agent starts as soon as you create the task."
   },
-  "issues.form.details": {
-    "value": "Details"
-  },
   "issues.form.due": {
     "value": "Due"
   },

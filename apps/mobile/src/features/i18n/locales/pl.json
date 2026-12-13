@@ -1546,7 +1546,6 @@
       "description": "Opis (opcjonalnie)",
       "who": "Kto to robi",
       "agentStarts": "Agent zacznie, gdy tylko utworzysz zadanie.",
-      "details": "Szczegóły",
       "due": "Termin",
       "dueChoice": {
         "none": "Brak",

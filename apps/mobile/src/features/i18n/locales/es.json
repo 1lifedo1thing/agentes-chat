@@ -1460,7 +1460,6 @@
       "description": "Descripción (opcional)",
       "who": "Quién la hace",
       "agentStarts": "El agente empieza en cuanto creas la tarea.",
-      "details": "Detalles",
       "due": "Vence",
       "dueChoice": {
         "none": "Ninguno",

@@ -1460,7 +1460,6 @@
       "description": "Description (facultative)",
       "who": "Qui s'en charge",
       "agentStarts": "L'agent commence dès que vous créez la tâche.",
-      "details": "Détails",
       "due": "Échéance",
       "dueChoice": {
         "none": "Aucune",

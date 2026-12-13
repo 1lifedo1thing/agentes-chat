@@ -1380,7 +1380,6 @@
       "description": "Beschrijving (optioneel)",
       "who": "Wie doet het",
       "agentStarts": "De agent begint zodra je de taak aanmaakt.",
-      "details": "Details",
       "due": "Deadline",
       "dueChoice": {
         "none": "Geen",

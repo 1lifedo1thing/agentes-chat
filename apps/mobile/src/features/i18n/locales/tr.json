@@ -1380,7 +1380,6 @@
       "description": "Açıklama (isteğe bağlı)",
       "who": "Kim yapacak",
       "agentStarts": "Görevi oluşturduğunuz anda ajan başlar.",
-      "details": "Ayrıntılar",
       "due": "Son tarih",
       "dueChoice": {
         "none": "Yok",

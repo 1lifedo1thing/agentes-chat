@@ -1297,7 +1297,6 @@
       "description": "Deskripsi (opsional)",
       "who": "Siapa yang mengerjakan",
       "agentStarts": "Agen mulai begitu kamu membuat tugasnya.",
-      "details": "Detail",
       "due": "Tenggat",
       "dueChoice": {
         "none": "Tidak ada",
