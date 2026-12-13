@@ -49,7 +49,7 @@ import { useComputerEdition, WorkspaceComputerCard } from "@/components/Workspac
 import { useToast } from "@/lib/toast";
 import { ConnectDialog, type ConnectStart } from "./ConnectDialog";
 import { JoinRequestDialog, RemoveDeviceDialog, RenameDeviceDialog } from "./dialogs";
-import { DevicePortrait, OwnerLine, ownerOf, StatusPill, WhoLine } from "./parts";
+import { DeviceAccess, DevicePortrait, ownerOf, StatusPill } from "./parts";
 import {
   useDenyRequest,
   useDevices,
@@ -253,7 +253,8 @@ function JoinRow({ request: r, onLetJoin }: { request: DeviceJoinRequest; onLetJ
 }
 
 /**
- * One row: portrait, name over what it is, the state over its detail, whose it is over who can use it, and its menu.
+ * One row: portrait, name over what it is, the state over its detail, who can use it (an icon, its hint says whose it is
+ * too), and its menu.
  * A phone under its host is indented and drawn from it.
  */
 export function DeviceRowView({
@@ -353,8 +354,11 @@ export function DeviceRowView({
         )}
       </span>
       <span className="dv-row__people">
-        <OwnerLine device={{ ownerUserId: row.kind === "computer" ? ownerOf(row.device) : d.ownerUserId }} />
-        <WhoLine device={d} host={host} />
+        <DeviceAccess
+          device={d}
+          ownerUserId={row.kind === "computer" ? ownerOf(row.device) : d.ownerUserId}
+          host={host}
+        />
       </span>
       <span className="dv-row__end">
         {!managed && (d.mayManage || canStop || powers) && (
