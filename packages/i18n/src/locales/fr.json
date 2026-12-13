@@ -13627,7 +13627,6 @@
     "edit": "Modifier",
     "editorLabel": "Texte de {{title}}",
     "rename": "Renommer",
-    "renameHelp": "Les liens vers elle suivent le nouveau nom.",
     "renamed": "Page renommée.",
     "aside": "À propos de la page",
     "outline": "Sur cette page",
@@ -13653,7 +13652,6 @@
       "folderPlaceholder": "Processus",
       "title": "Titre",
       "folder": "Dossier (facultatif)",
-      "folderHelp": "Utilisez / pour les sous-dossiers : Processus/Ventes.",
       "required": "Donnez un titre à la page."
     },
     "editor": {

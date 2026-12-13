@@ -13657,7 +13657,6 @@
     "edit": "Modifica",
     "editorLabel": "Testo di {{title}}",
     "rename": "Rinomina",
-    "renameHelp": "I link che puntano qui seguono il nuovo nome.",
     "renamed": "Pagina rinominata.",
     "aside": "Informazioni sulla pagina",
     "outline": "In questa pagina",
@@ -13683,7 +13682,6 @@
       "folderPlaceholder": "Processi",
       "title": "Titolo",
       "folder": "Cartella (facoltativa)",
-      "folderHelp": "Usa / per le sottocartelle: Processi/Vendite.",
       "required": "Dai un titolo alla pagina."
     },
     "editor": {

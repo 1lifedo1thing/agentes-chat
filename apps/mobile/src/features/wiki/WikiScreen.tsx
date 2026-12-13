@@ -31,7 +31,6 @@ import {
   EmptyState,
   Filters,
   GroupedField,
-  GroupedFooter,
   GroupedHeader,
   GroupedList,
   type HeaderAction,
@@ -52,6 +51,7 @@ import {
   Text,
   useFieldText,
   useFoldRoom,
+  useInfoHint,
   useLargeTitleScroll,
   usePulse,
   useReducedMotion,
@@ -59,7 +59,6 @@ import {
 } from "@/ui";
 import { FadingHeaderTitle } from "@/ui/cover";
 import { router } from "@/ui/navigation";
-import { Note } from "../ai/parts";
 import { Constellation, StarCard } from "../constellation/Constellation";
 import { aroundStar, linkCount, linksOutOf, mostLinked, pagesMap, strongest } from "../constellation/logic";
 import { chatHref } from "../links/logic";
@@ -876,24 +875,15 @@ export function WikiPageScreen({ slug }: { slug: string }) {
               <Text variant="display2" accessibilityRole="header" style={styles.title}>
                 {p.title}
               </Text>
-              <Text variant="footnote" tone="muted" style={styles.byline}>
-                {by}
-              </Text>
-              {p.audience || p.agentIds ? (
-                <View style={styles.note}>
-                  <Note icon="eye">{p.audience ? t("wiki.restrictedHint") : t("wiki.audienceAgentsOnlyHint")}</Note>
-                </View>
-              ) : null}
-              {p.canEdit === false ? (
-                <View style={styles.note}>
-                  <Note icon="eye">{t("wiki.readOnlyHint")}</Note>
-                </View>
-              ) : null}
-              {p.locked ? (
-                <View style={styles.note}>
-                  <Note icon="lock">{t("wiki.lockedHint")}</Note>
-                </View>
-              ) : null}
+              <PageByline
+                by={by}
+                facts={[
+                  p.audience ? t("wiki.restrictedHint") : p.agentIds ? t("wiki.audienceAgentsOnlyHint") : null,
+                  p.canEdit === false ? t("wiki.readOnlyHint") : null,
+                  p.locked ? t("wiki.lockedHint") : null,
+                ].filter((f): f is string => f !== null)}
+                icon={p.locked || p.canEdit === false ? "lock" : "eye"}
+              />
               <View style={styles.body}>
                 {body.trim() ? (
                   <WikiDoc
@@ -1218,15 +1208,30 @@ export function WikiMoveScreen({ slug }: { slug: string }) {
           />
         </GroupedField>
       </GroupedList>
-      <GroupedFooter>{t("wiki.renameHelp")}</GroupedFooter>
       {folders.length > 0 ? (
         <>
           <GroupedHeader>{t("wiki.folders")}</GroupedHeader>
           <FolderChips folders={folders} value={nextFolder} onPick={setFolder} />
         </>
       ) : null}
-      <GroupedFooter>{t("wiki.form.folderHelp")}</GroupedFooter>
     </SettingsPage>
+  );
+}
+
+/** Who wrote it and when, then one mark for who sees or edits the page: a tap says it, under the line. */
+function PageByline({ by, facts, icon }: { by: string; facts: string[]; icon: IconName }) {
+  const { t } = useTranslation();
+  const hint = useInfoHint({ name: t("whoSees.label"), text: facts.join(" "), icon, size: 14 });
+  return (
+    <View style={styles.byline}>
+      <View style={styles.bylineRow}>
+        <Text variant="footnote" tone="muted" style={styles.grow}>
+          {by}
+        </Text>
+        {facts.length > 0 ? hint.button : null}
+      </View>
+      {facts.length > 0 ? hint.text : null}
+    </View>
   );
 }
 
@@ -1268,6 +1273,7 @@ const styles = StyleSheet.create({
   // Folder 4 over the title, the title 8 over who wrote it (the 8 rhythm, tighter inside one heading group).
   title: { marginTop: 4 },
   byline: { marginTop: 8 },
+  bylineRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   band: { height: 96, marginHorizontal: 16, marginTop: 8, borderRadius: 20, overflow: "hidden" },
   bandFace: { position: "absolute", left: 16, bottom: 12 },
   around: { marginHorizontal: 16, borderRadius: 20, overflow: "hidden" },
@@ -1285,7 +1291,6 @@ const styles = StyleSheet.create({
   },
   page: { paddingHorizontal: SCREEN_X, paddingTop: 16 },
   // The note's own 4 at its sides cancelled: its mark on the title's and byline's edge.
-  note: { paddingTop: 8, marginHorizontal: -4 },
   body: { paddingTop: 24 },
   diffWrap: { paddingHorizontal: SCREEN_X, paddingBottom: 12, gap: 8 },
   // A page's skeleton: the title's 28-point line, the byline's, then the text's lines on the body's rhythm.

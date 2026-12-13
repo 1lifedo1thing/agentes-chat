@@ -14080,7 +14080,6 @@
     "edit": "Edytuj",
     "editorLabel": "Tekst: {{title}}",
     "rename": "Zmień nazwę",
-    "renameHelp": "Linki do niej przejdą na nową nazwę.",
     "renamed": "Nazwa strony zmieniona.",
     "aside": "O stronie",
     "outline": "Na tej stronie",
@@ -14106,7 +14105,6 @@
       "folderPlaceholder": "Procesy",
       "title": "Tytuł",
       "folder": "Folder (opcjonalnie)",
-      "folderHelp": "Użyj / dla podfolderów: Procesy/Sprzedaż.",
       "required": "Nadaj stronie tytuł."
     },
     "editor": {

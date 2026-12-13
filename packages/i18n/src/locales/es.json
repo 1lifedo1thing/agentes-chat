@@ -13552,7 +13552,6 @@
     "edit": "Editar",
     "editorLabel": "Texto de {{title}}",
     "rename": "Renombrar",
-    "renameHelp": "Los enlaces a ella siguen el nuevo nombre.",
     "renamed": "Página renombrada.",
     "aside": "Sobre la página",
     "outline": "En esta página",
@@ -13578,7 +13577,6 @@
       "folderPlaceholder": "Procesos",
       "title": "Título",
       "folder": "Carpeta (opcional)",
-      "folderHelp": "Usa / para subcarpetas: Procesos/Ventas.",
       "required": "Ponle un título a la página."
     },
     "editor": {

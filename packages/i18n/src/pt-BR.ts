@@ -14048,7 +14048,6 @@ export const ptBR = {
     edit: "Editar",
     editorLabel: "Texto de {{title}}",
     rename: "Renomear",
-    renameHelp: "Os links para ela acompanham o novo nome.",
     renamed: "Página renomeada.",
     aside: "Sobre a página",
     outline: "Nesta página",
@@ -14074,7 +14073,6 @@ export const ptBR = {
       folderPlaceholder: "Processos",
       title: "Título",
       folder: "Pasta (opcional)",
-      folderHelp: "Use / para subpastas: Processos/Vendas.",
       required: "Dê um título para a página.",
     },
     editor: {

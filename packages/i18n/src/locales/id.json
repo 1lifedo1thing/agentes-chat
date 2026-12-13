@@ -12698,7 +12698,6 @@
     "edit": "Ubah",
     "editorLabel": "Teks {{title}}",
     "rename": "Ganti nama",
-    "renameHelp": "Tautan ke halaman ini mengikuti nama baru.",
     "renamed": "Nama halaman diganti.",
     "aside": "Tentang halaman ini",
     "outline": "Di halaman ini",
@@ -12724,7 +12723,6 @@
       "folderPlaceholder": "Proses",
       "title": "Judul",
       "folder": "Folder (opsional)",
-      "folderHelp": "Pakai / untuk subfolder: Proses/Penjualan.",
       "required": "Beri judul halaman ini."
     },
     "editor": {

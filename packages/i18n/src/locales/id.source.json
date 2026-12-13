@@ -31907,9 +31907,6 @@
   "wiki.rename": {
     "value": "Rename"
   },
-  "wiki.renameHelp": {
-    "value": "Links to it follow the new name."
-  },
   "wiki.renamed": {
     "value": "Page renamed."
   },
@@ -31981,9 +31978,6 @@
   },
   "wiki.form.folder": {
     "value": "Folder (optional)"
-  },
-  "wiki.form.folderHelp": {
-    "value": "Use / for subfolders: Processes/Sales."
   },
   "wiki.form.required": {
     "value": "Give the page a title."

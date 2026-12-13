@@ -12633,7 +12633,6 @@
     "edit": "편집",
     "editorLabel": "{{title}}의 본문",
     "rename": "이름 변경",
-    "renameHelp": "이 페이지로 연결된 링크는 새 이름을 따라가요.",
     "renamed": "페이지 이름을 바꿨어요.",
     "aside": "페이지 정보",
     "outline": "이 페이지의 내용",
@@ -12659,7 +12658,6 @@
       "folderPlaceholder": "프로세스",
       "title": "제목",
       "folder": "폴더(선택 사항)",
-      "folderHelp": "하위 폴더는 /로 구분하세요: 프로세스/영업",
       "required": "페이지 제목을 입력하세요."
     },
     "editor": {

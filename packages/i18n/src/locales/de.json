@@ -13150,7 +13150,6 @@
     "edit": "Bearbeiten",
     "editorLabel": "Text von {{title}}",
     "rename": "Umbenennen",
-    "renameHelp": "Links darauf folgen dem neuen Namen.",
     "renamed": "Seite umbenannt.",
     "aside": "Über die Seite",
     "outline": "Auf dieser Seite",
@@ -13176,7 +13175,6 @@
       "folderPlaceholder": "Prozesse",
       "title": "Titel",
       "folder": "Ordner (optional)",
-      "folderHelp": "Nutze / für Unterordner: Prozesse/Vertrieb.",
       "required": "Gib der Seite einen Titel."
     },
     "editor": {

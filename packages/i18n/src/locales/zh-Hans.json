@@ -12712,7 +12712,6 @@
     "edit": "编辑",
     "editorLabel": "{{title}} 的正文",
     "rename": "重命名",
-    "renameHelp": "指向它的链接会跟随新名称。",
     "renamed": "页面已重命名。",
     "aside": "关于此页面",
     "outline": "本页内容",
@@ -12738,7 +12737,6 @@
       "folderPlaceholder": "流程",
       "title": "标题",
       "folder": "文件夹（可选）",
-      "folderHelp": "用 / 表示子文件夹：流程/销售。",
       "required": "请给页面起个标题。"
     },
     "editor": {
