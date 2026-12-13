@@ -3142,10 +3142,8 @@
         "action": "连接"
       },
       "again": {
-        "question": "要和我一起组建团队吗？",
         "action": "组建团队",
         "message": "帮我组建团队。",
-        "questionPersonal": "要和我一起再准备一些智能体吗？",
         "actionPersonal": "准备智能体",
         "messagePersonal": "帮我准备我的智能体。"
       },

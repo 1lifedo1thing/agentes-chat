@@ -3414,10 +3414,8 @@
         "action": "Conectar"
       },
       "again": {
-        "question": "¿Quieres armar el equipo conmigo?",
         "action": "Armar el equipo",
         "message": "Ayúdame a armar el equipo.",
-        "questionPersonal": "¿Quieres armar más agentes conmigo?",
         "actionPersonal": "Armar agentes",
         "messagePersonal": "Ayúdame a armar mis agentes."
       },

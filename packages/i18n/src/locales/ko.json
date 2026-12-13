@@ -3143,10 +3143,8 @@
         "action": "연결"
       },
       "again": {
-        "question": "저와 함께 팀을 꾸릴까요?",
         "action": "팀 꾸리기",
         "message": "팀 꾸리는 걸 도와줘요.",
-        "questionPersonal": "저와 함께 에이전트를 더 준비할까요?",
         "actionPersonal": "에이전트 준비하기",
         "messagePersonal": "내 에이전트 준비하는 걸 도와줘요."
       },

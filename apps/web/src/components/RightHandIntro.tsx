@@ -143,8 +143,7 @@ export function RightHandIntro({ agent, channelId }: { agent: Agent; channelId: 
         checklist,
         welcomed,
       }) && (
-        <p className="rh-intro__again small muted">
-          {t(modeKey(org, "rightHand.intro.again.question"))}{" "}
+        <p className="rh-intro__again small">
           <TextAction onClick={() => actions?.resend(t(modeKey(org, "rightHand.intro.again.message")))}>
             {t(modeKey(org, "rightHand.intro.again.action"))}
           </TextAction>

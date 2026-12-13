@@ -3143,10 +3143,8 @@
         "action": "Hubungkan"
       },
       "again": {
-        "question": "Mau menyusun tim bersama saya?",
         "action": "Susun tim",
         "message": "Bantu saya menyusun tim.",
-        "questionPersonal": "Mau menyiapkan lebih banyak agen bersama saya?",
         "actionPersonal": "Siapkan agen",
         "messagePersonal": "Bantu saya menyiapkan agen-agen saya."
       },

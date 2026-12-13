@@ -3556,10 +3556,8 @@
         "action": "Podłącz"
       },
       "again": {
-        "question": "Chcesz zbudować zespół ze mną?",
         "action": "Zbuduj zespół",
         "message": "Pomóż mi zbudować zespół.",
-        "questionPersonal": "Chcesz skonfigurować ze mną więcej agentów?",
         "actionPersonal": "Skonfiguruj agentów",
         "messagePersonal": "Pomóż mi skonfigurować moich agentów."
       },

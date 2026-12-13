@@ -8051,17 +8051,11 @@
   "rightHand.intro.connect.action": {
     "value": "Connect"
   },
-  "rightHand.intro.again.question": {
-    "value": "Want to build the team with me?"
-  },
   "rightHand.intro.again.action": {
     "value": "Build the team"
   },
   "rightHand.intro.again.message": {
     "value": "Help me build the team."
-  },
-  "rightHand.intro.again.questionPersonal": {
-    "value": "Want to set up more agents with me?"
   },
   "rightHand.intro.again.actionPersonal": {
     "value": "Set up agents"

@@ -3143,10 +3143,8 @@
         "action": "接続"
       },
       "again": {
-        "question": "一緒にチームを作りますか？",
         "action": "チームを作る",
         "message": "チーム作りを手伝ってください。",
-        "questionPersonal": "一緒にもっとエージェントを用意しますか？",
         "actionPersonal": "エージェントを用意する",
         "messagePersonal": "私のエージェントの準備を手伝ってください。"
       },

@@ -3413,10 +3413,8 @@
         "action": "Collega"
       },
       "again": {
-        "question": "Vuoi costruire il team con me?",
         "action": "Costruisci il team",
         "message": "Aiutami a costruire il team.",
-        "questionPersonal": "Vuoi preparare altri agenti con me?",
         "actionPersonal": "Prepara gli agenti",
         "messagePersonal": "Aiutami a preparare i miei agenti."
       },

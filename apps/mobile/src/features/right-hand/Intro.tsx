@@ -174,11 +174,7 @@ export function RightHandIntro({ agent, channelId, waveFrom }: { agent: Agent; c
           checklist,
           welcomed,
         }) ? (
-          // The question, then its answer as a button that reads as one (bare words under it read as more text).
           <View style={styles.again}>
-            <Text variant="small" tone="muted">
-              {t(modeKey(org, "rightHand.intro.again.question"))}
-            </Text>
             <Button
               variant="secondary"
               size="card"

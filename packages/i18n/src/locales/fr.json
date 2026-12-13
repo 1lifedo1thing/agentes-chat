@@ -3421,10 +3421,8 @@
         "action": "Connecter"
       },
       "again": {
-        "question": "Vous voulez monter l'équipe avec moi ?",
         "action": "Monter l'équipe",
         "message": "Aidez-moi à monter l'équipe.",
-        "questionPersonal": "Vous voulez mettre en place d'autres agents avec moi ?",
         "actionPersonal": "Mettre en place des agents",
         "messagePersonal": "Aidez-moi à mettre en place mes agents."
       },

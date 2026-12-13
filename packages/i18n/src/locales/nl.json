@@ -3281,10 +3281,8 @@
         "action": "Koppelen"
       },
       "again": {
-        "question": "Wil je het team met mij samenstellen?",
         "action": "Team samenstellen",
         "message": "Help me het team samen te stellen.",
-        "questionPersonal": "Wil je samen met mij meer agents inrichten?",
         "actionPersonal": "Agents inrichten",
         "messagePersonal": "Help me mijn agents in te richten."
       },
