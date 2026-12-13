@@ -8040,9 +8040,7 @@
       },
       "identity": {
         "name": "Identità",
-        "title": "Chi è",
-        "lead": "Come il team lo chiama e lo riconosce in chat.",
-        "leadPersonal": "Come lo chiami e lo riconosci in chat."
+        "title": "Chi è"
       },
       "instructions": {
         "name": "Istruzioni",
@@ -8053,22 +8051,16 @@
       "tools": {
         "name": "Strumenti e accessi",
         "title": "Strumenti e accessi",
-        "lead": "Scegli fin dove può spingersi {{name}} in ogni app.",
-        "lead_female": "Scegli fin dove può spingersi {{name}} in ogni app.",
         "leadNoAccess": "{{name}} parte senza accesso alle app dello spazio di lavoro.",
         "leadNoAccess_female": "{{name}} parte senza accesso alle app dello spazio di lavoro."
       },
       "where": {
         "name": "Dove e con chi",
-        "title": "Dove lavora e con chi",
-        "lead": "{{name}} entra nei canali che selezioni e ha un responsabile nel team.",
-        "lead_female": "{{name}} entra nei canali che selezioni e ha un responsabile nel team.",
-        "leadPersonal": "{{name}} parla con te nella sua chat ed entra nelle chat di gruppo che selezioni."
+        "title": "Dove lavora e con chi"
       },
       "model": {
         "name": "Modello e budget",
-        "title": "Modello e budget",
-        "lead": "Chi pensa dietro di lui e quanto può spendere al mese."
+        "title": "Modello e budget"
       },
       "review": {
         "name": "Rivedi e crea",
@@ -8232,7 +8224,6 @@
       "customers": "Clienti",
       "operations": "Operazioni"
     },
-    "startsAs": "Parte come {{name}}",
     "name": "Nome",
     "namePlaceholder": "Es. Iris",
     "handle": "In chat",
@@ -8280,9 +8271,6 @@
     "all": "Tutte:",
     "connectorsLabel": "Connettori e livelli",
     "connectOther": "Collega un'altra app",
-    "approvalsNote": "Merge, deploy e rollback chiedono l'approvazione in chat, a meno che l'agente non chieda mai.",
-    "approverOwner": "L'approvazione spetta a {{name}}.",
-    "approverAdmins": "L'approvazione spetta a un admin.",
     "skillsTitle": "Skill dello spazio di lavoro",
     "skillsHelp": "Manuali che {{name}} apre quando servono.",
     "skillsHelp_female": "Manuali che {{name}} apre quando servono.",
@@ -8352,24 +8340,10 @@
     "onlyContext": "Solo il contesto dello spazio di lavoro",
     "noChannelsReview": "Nessun canale: chiamalo con @ o con un messaggio diretto",
     "editSection": "Modifica {{section}}",
-    "hints": {
-      "role": "Scegli un punto di partenza",
-      "identity": "Si chiama @{{handle}}",
-      "instructions": "si continua da qui",
-      "tools_one": "{{count}} app concessa",
-      "tools_many": "{{count}} app concesse",
-      "tools_other": "{{count}} app concesse",
-      "noTools": "Nessuna app: parla e basta",
-      "where_one": "Entra in {{count}} canale",
-      "where_many": "Entra in {{count}} canali",
-      "where_other": "Entra in {{count}} canali",
-      "review": "Puoi cambiare tutto più tardi nel profilo"
-    },
     "noChannelsYet": "Ancora nessun canale",
     "preview": {
       "label": "Anteprima dell'agente",
       "title": "Anteprima",
-      "draft": "Bozza",
       "show": "Mostra dettagli",
       "hide": "Nascondi dettagli",
       "uses": "Può usare",

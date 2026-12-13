@@ -7467,9 +7467,7 @@
       },
       "identity": {
         "name": "Identitas",
-        "title": "Siapa dia",
-        "lead": "Cara tim memanggil dan mengenalinya di chat.",
-        "leadPersonal": "Cara kamu memanggil dan mengenalinya di chat."
+        "title": "Siapa dia"
       },
       "instructions": {
         "name": "Instruksi",
@@ -7480,22 +7478,16 @@
       "tools": {
         "name": "Alat dan akses",
         "title": "Alat dan akses",
-        "lead": "Pilih seberapa jauh {{name}} bisa bertindak di tiap aplikasi.",
-        "lead_female": "Pilih seberapa jauh {{name}} bisa bertindak di tiap aplikasi.",
         "leadNoAccess": "{{name}} mulai tanpa akses ke aplikasi ruang kerja.",
         "leadNoAccess_female": "{{name}} mulai tanpa akses ke aplikasi ruang kerja."
       },
       "where": {
         "name": "Di mana dan dengan siapa",
-        "title": "Di mana ia bekerja dan dengan siapa",
-        "lead": "{{name}} bergabung ke kanal yang kamu centang dan punya pemilik di tim.",
-        "lead_female": "{{name}} bergabung ke kanal yang kamu centang dan punya pemilik di tim.",
-        "leadPersonal": "{{name}} bicara denganmu di chat-nya sendiri dan bergabung ke percakapan grup yang kamu centang."
+        "title": "Di mana ia bekerja dan dengan siapa"
       },
       "model": {
         "name": "Model dan anggaran",
-        "title": "Model dan anggaran",
-        "lead": "Siapa yang berpikir di baliknya dan berapa yang boleh dihabiskan per bulan."
+        "title": "Model dan anggaran"
       },
       "review": {
         "name": "Tinjau dan buat",
@@ -7659,7 +7651,6 @@
       "customers": "Pelanggan",
       "operations": "Operasional"
     },
-    "startsAs": "Mulai sebagai {{name}}",
     "name": "Nama",
     "namePlaceholder": "Misalnya, Iris",
     "handle": "Di chat",
@@ -7703,9 +7694,6 @@
     "all": "Semua:",
     "connectorsLabel": "Konektor dan level",
     "connectOther": "Hubungkan aplikasi lain",
-    "approvalsNote": "Merge, deploy, dan rollback meminta persetujuan di chat, kecuali agen diatur untuk tidak pernah bertanya.",
-    "approverOwner": "{{name}} yang menyetujui.",
-    "approverAdmins": "Admin yang menyetujui.",
     "skillsTitle": "Skill ruang kerja",
     "skillsHelp": "Panduan yang dibuka {{name}} saat dibutuhkan.",
     "skillsHelp_female": "Panduan yang dibuka {{name}} saat dibutuhkan.",
@@ -7775,20 +7763,10 @@
     "onlyContext": "Hanya konteks ruang kerja",
     "noChannelsReview": "Tanpa kanal: panggil lewat @ atau pesan langsung",
     "editSection": "Ubah {{section}}",
-    "hints": {
-      "role": "Pilih titik awal",
-      "identity": "Dipanggil @{{handle}}",
-      "instructions": "berlanjut dari sini",
-      "tools_other": "{{count}} aplikasi diizinkan",
-      "noTools": "Tanpa aplikasi: hanya mengobrol",
-      "where_other": "Bergabung ke {{count}} kanal",
-      "review": "Kamu bisa mengubah semuanya nanti di profil"
-    },
     "noChannelsYet": "Belum ada kanal",
     "preview": {
       "label": "Pratinjau agen",
       "title": "Pratinjau",
-      "draft": "Draf",
       "show": "Tampilkan detail",
       "hide": "Sembunyikan detail",
       "uses": "Bisa memakai",

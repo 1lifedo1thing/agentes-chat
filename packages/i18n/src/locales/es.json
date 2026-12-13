@@ -7983,9 +7983,7 @@
       },
       "identity": {
         "name": "Identidad",
-        "title": "Quién es",
-        "lead": "Cómo lo llama y lo reconoce el equipo en el chat.",
-        "leadPersonal": "Cómo lo llamas y lo reconoces en el chat."
+        "title": "Quién es"
       },
       "instructions": {
         "name": "Instrucciones",
@@ -7995,19 +7993,15 @@
       "tools": {
         "name": "Herramientas y acceso",
         "title": "Herramientas y acceso",
-        "lead": "Elige hasta dónde puede llegar {{name}} en cada app.",
         "leadNoAccess": "{{name}} empieza sin acceso a las apps del espacio de trabajo."
       },
       "where": {
         "name": "Dónde y con quién",
-        "title": "Dónde trabaja y con quién",
-        "lead": "{{name}} entra en los canales que marques y tiene un responsable en el equipo.",
-        "leadPersonal": "{{name}} habla contigo en su propio chat y entra en las conversaciones en grupo que marques."
+        "title": "Dónde trabaja y con quién"
       },
       "model": {
         "name": "Modelo y presupuesto",
-        "title": "Modelo y presupuesto",
-        "lead": "Quién piensa detrás y cuánto puede gastar por mes."
+        "title": "Modelo y presupuesto"
       },
       "review": {
         "name": "Revisar y crear",
@@ -8170,7 +8164,6 @@
       "customers": "Clientes",
       "operations": "Operaciones"
     },
-    "startsAs": "Empieza como {{name}}",
     "name": "Nombre",
     "namePlaceholder": "Ej.: Iris",
     "handle": "En el chat",
@@ -8217,9 +8210,6 @@
     "all": "Todas:",
     "connectorsLabel": "Conectores y niveles",
     "connectOther": "Conectar otra app",
-    "approvalsNote": "Merge, deploy y rollback piden aprobación en el chat, salvo que el agente no pregunte nunca.",
-    "approverOwner": "Aprueba {{name}}.",
-    "approverAdmins": "Aprueba un admin.",
     "skillsTitle": "Habilidades del espacio de trabajo",
     "skillsHelp": "Manuales que {{name}} abre cuando los necesita.",
     "importCard": "De otra app",
@@ -8285,24 +8275,10 @@
     "onlyContext": "Solo el contexto del espacio de trabajo",
     "noChannelsReview": "Sin canales: llámalo con @ o por mensaje directo",
     "editSection": "Editar {{section}}",
-    "hints": {
-      "role": "Elige un punto de partida",
-      "identity": "Se llama @{{handle}}",
-      "instructions": "sigue desde aquí",
-      "tools_one": "{{count}} app con acceso",
-      "tools_many": "{{count}} apps con acceso",
-      "tools_other": "{{count}} apps con acceso",
-      "noTools": "Sin apps: solo conversa",
-      "where_one": "Entra en {{count}} canal",
-      "where_many": "Entra en {{count}} canales",
-      "where_other": "Entra en {{count}} canales",
-      "review": "Puedes cambiar todo después en el perfil"
-    },
     "noChannelsYet": "Aún no hay canales",
     "preview": {
       "label": "Vista previa del agente",
       "title": "Vista previa",
-      "draft": "Borrador",
       "show": "Mostrar detalles",
       "hide": "Ocultar detalles",
       "uses": "Puede usar",

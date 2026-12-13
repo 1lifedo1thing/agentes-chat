@@ -7442,9 +7442,7 @@
       },
       "identity": {
         "name": "アイデンティティ",
-        "title": "どんなエージェントか",
-        "lead": "チャットでチームがどう呼び、どう見分けるか。",
-        "leadPersonal": "チャットであなたがどう呼び、どう見分けるか。"
+        "title": "どんなエージェントか"
       },
       "instructions": {
         "name": "指示",
@@ -7454,19 +7452,15 @@
       "tools": {
         "name": "ツールとアクセス",
         "title": "ツールとアクセス",
-        "lead": "各アプリで{{name}}がどこまでできるかを選びます。",
         "leadNoAccess": "{{name}}は、ワークスペースのアプリにアクセスできない状態で始まります。"
       },
       "where": {
         "name": "場所と担当者",
-        "title": "どこで誰と働くか",
-        "lead": "{{name}}はチェックしたチャンネルに参加し、チーム内にオーナーを持ちます。",
-        "leadPersonal": "{{name}}は専用のチャットであなたと話し、チェックしたグループの会話に参加します。"
+        "title": "どこで誰と働くか"
       },
       "model": {
         "name": "モデルと予算",
-        "title": "モデルと予算",
-        "lead": "どのAIが考えるか、1か月にいくらまで使えるか。"
+        "title": "モデルと予算"
       },
       "review": {
         "name": "確認して作成",
@@ -7629,7 +7623,6 @@
       "customers": "顧客",
       "operations": "オペレーション"
     },
-    "startsAs": "{{name}}として開始",
     "name": "名前",
     "namePlaceholder": "例: Iris",
     "handle": "チャットでの名前",
@@ -7672,9 +7665,6 @@
     "all": "すべて:",
     "connectorsLabel": "コネクタとレベル",
     "connectOther": "別のアプリを接続",
-    "approvalsNote": "マージ、デプロイ、ロールバックは、エージェントが「確認しない」に設定されている場合を除き、チャットで承認を求めます。",
-    "approverOwner": "{{name}}が承認します。",
-    "approverAdmins": "管理者が承認します。",
     "skillsTitle": "ワークスペースのスキル",
     "skillsHelp": "{{name}}が必要に応じて開くマニュアルです。",
     "importCard": "ほかのアプリから",
@@ -7740,20 +7730,10 @@
     "onlyContext": "ワークスペースのコンテキストのみ",
     "noChannelsReview": "チャンネルなし: @またはダイレクトメッセージで呼びます",
     "editSection": "{{section}}を編集",
-    "hints": {
-      "role": "出発点を選ぶ",
-      "identity": "呼び名は@{{handle}}",
-      "instructions": "ここから続けます",
-      "tools_other": "{{count}}個のアプリを許可",
-      "noTools": "アプリなし: 会話のみ",
-      "where_other": "{{count}}個のチャンネルに参加",
-      "review": "あとでプロフィールからすべて変更できます"
-    },
     "noChannelsYet": "まだチャンネルがありません",
     "preview": {
       "label": "エージェントのプレビュー",
       "title": "プレビュー",
-      "draft": "下書き",
       "show": "詳細を表示",
       "hide": "詳細を隠す",
       "uses": "使えるもの",

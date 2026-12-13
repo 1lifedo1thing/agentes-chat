@@ -305,11 +305,9 @@
   .wiki-editor__text {
     font-size: 16px;
   }
-  /* No keyboard hints on a touch screen or at phone width (the kit's own: components.css). A hint whose words only
-     follow its keys goes with them. */
+  /* No keyboard hints on a touch screen or at phone width (the kit's own: components.css). */
   .sidebar__goto-keys,
-  .wiki-suggest .ac-kbd,
-  .newag__hint:has(> .ac-kbd) {
+  .wiki-suggest .ac-kbd {
     display: none;
   }
 }

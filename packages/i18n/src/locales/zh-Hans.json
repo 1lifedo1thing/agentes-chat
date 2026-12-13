@@ -7478,9 +7478,7 @@
       },
       "identity": {
         "name": "身份",
-        "title": "它是谁",
-        "lead": "团队在聊天中如何称呼和认出它。",
-        "leadPersonal": "你在聊天中如何称呼和认出它。"
+        "title": "它是谁"
       },
       "instructions": {
         "name": "指令",
@@ -7490,19 +7488,15 @@
       "tools": {
         "name": "工具和访问权限",
         "title": "工具和访问权限",
-        "lead": "选择 {{name}} 在每个应用中能做到什么程度。",
         "leadNoAccess": "{{name}} 开始时没有工作区应用的访问权限。"
       },
       "where": {
         "name": "在哪里，和谁",
-        "title": "在哪里工作，和谁一起",
-        "lead": "{{name}} 会加入你勾选的频道，并在团队中有一位负责人。",
-        "leadPersonal": "{{name}} 会在专属聊天里和你交流，并加入你勾选的群聊。"
+        "title": "在哪里工作，和谁一起"
       },
       "model": {
         "name": "模型和预算",
-        "title": "模型和预算",
-        "lead": "由谁在背后思考，以及每月能花多少。"
+        "title": "模型和预算"
       },
       "review": {
         "name": "检查并创建",
@@ -7665,7 +7659,6 @@
       "customers": "客户",
       "operations": "运营"
     },
-    "startsAs": "以 {{name}} 为起点",
     "name": "名称",
     "namePlaceholder": "例如：Iris",
     "handle": "在聊天中",
@@ -7708,9 +7701,6 @@
     "all": "全部：",
     "connectorsLabel": "连接器和权限级别",
     "connectOther": "连接其他应用",
-    "approvalsNote": "合并、部署和回滚会在聊天中请求审批，除非智能体设为“从不询问”。",
-    "approverOwner": "由 {{name}} 审批。",
-    "approverAdmins": "由管理员审批。",
     "skillsTitle": "工作区的技能",
     "skillsHelp": "{{name}} 需要时会查阅的手册。",
     "importCard": "来自其他应用",
@@ -7776,20 +7766,10 @@
     "onlyContext": "只有工作区的背景信息",
     "noChannelsReview": "没有频道：通过 @ 或私信叫它",
     "editSection": "编辑{{section}}",
-    "hints": {
-      "role": "选一个起点",
-      "identity": "称为 @{{handle}}",
-      "instructions": "从这里继续",
-      "tools_other": "已授权 {{count}} 个应用",
-      "noTools": "没有应用：只聊天",
-      "where_other": "加入 {{count}} 个频道",
-      "review": "之后都可以在个人资料中修改"
-    },
     "noChannelsYet": "还没有频道",
     "preview": {
       "label": "智能体预览",
       "title": "预览",
-      "draft": "草稿",
       "show": "显示详情",
       "hide": "隐藏详情",
       "uses": "可以使用",

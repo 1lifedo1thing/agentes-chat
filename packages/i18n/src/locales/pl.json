@@ -8317,9 +8317,7 @@
       },
       "identity": {
         "name": "Tożsamość",
-        "title": "Kim jest",
-        "lead": "Jak zespół go woła i rozpoznaje na czacie.",
-        "leadPersonal": "Jak go wołasz i rozpoznajesz na czacie."
+        "title": "Kim jest"
       },
       "instructions": {
         "name": "Instrukcje",
@@ -8329,19 +8327,15 @@
       "tools": {
         "name": "Narzędzia i dostęp",
         "title": "Narzędzia i dostęp",
-        "lead": "Wybierz, jak daleko {{name}} może sięgać w każdej aplikacji.",
         "leadNoAccess": "{{name}} zaczyna bez dostępu do aplikacji przestrzeni roboczej."
       },
       "where": {
         "name": "Gdzie i z kim",
-        "title": "Gdzie pracuje i z kim",
-        "lead": "{{name}} dołączy do zaznaczonych kanałów i będzie mieć opiekuna w zespole.",
-        "leadPersonal": "{{name}} rozmawia z tobą na własnym czacie i dołącza do rozmów grupowych, które zaznaczysz."
+        "title": "Gdzie pracuje i z kim"
       },
       "model": {
         "name": "Model i budżet",
-        "title": "Model i budżet",
-        "lead": "Kto za nim myśli i ile może wydać miesięcznie."
+        "title": "Model i budżet"
       },
       "review": {
         "name": "Sprawdź i utwórz",
@@ -8504,7 +8498,6 @@
       "customers": "Klienci",
       "operations": "Operacje"
     },
-    "startsAs": "Zaczyna jako {{name}}",
     "name": "Imię",
     "namePlaceholder": "Np. Iris",
     "handle": "Na czacie",
@@ -8553,9 +8546,6 @@
     "all": "Wszystkie:",
     "connectorsLabel": "Konektory i poziomy",
     "connectOther": "Podłącz inną aplikację",
-    "approvalsNote": "Merge, wdrożenie i rollback wymagają zatwierdzenia na czacie, chyba że agent nigdy nie pyta.",
-    "approverOwner": "Zatwierdza {{name}}.",
-    "approverAdmins": "Zatwierdza administrator.",
     "skillsTitle": "Umiejętności przestrzeni roboczej",
     "skillsHelp": "Instrukcje, które {{name}} otwiera, gdy ich potrzebuje.",
     "importCard": "Z innej aplikacji",
@@ -8621,26 +8611,10 @@
     "onlyContext": "Tylko kontekst przestrzeni roboczej",
     "noChannelsReview": "Brak kanałów: wołaj go przez @ lub wiadomością bezpośrednią",
     "editSection": "Edytuj: {{section}}",
-    "hints": {
-      "role": "Wybierz punkt wyjścia",
-      "identity": "Wołany jako @{{handle}}",
-      "instructions": "ciąg dalszy tutaj",
-      "tools_one": "Dostęp do {{count}} aplikacji",
-      "tools_few": "Dostęp do {{count}} aplikacji",
-      "tools_many": "Dostęp do {{count}} aplikacji",
-      "tools_other": "Dostęp do {{count}} aplikacji",
-      "noTools": "Brak aplikacji: tylko rozmawia",
-      "where_one": "Dołącza do {{count}} kanału",
-      "where_few": "Dołącza do {{count}} kanałów",
-      "where_many": "Dołącza do {{count}} kanałów",
-      "where_other": "Dołącza do {{count}} kanału",
-      "review": "Wszystko możesz później zmienić w profilu"
-    },
     "noChannelsYet": "Na razie brak kanałów",
     "preview": {
       "label": "Podgląd agenta",
       "title": "Podgląd",
-      "draft": "Wersja robocza",
       "show": "Pokaż szczegóły",
       "hide": "Ukryj szczegóły",
       "uses": "Może używać",

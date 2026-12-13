@@ -7749,9 +7749,7 @@
       },
       "identity": {
         "name": "Identität",
-        "title": "Wer er ist",
-        "lead": "Wie das Team ihn im Chat ruft und erkennt.",
-        "leadPersonal": "Wie du ihn im Chat rufst und erkennst."
+        "title": "Wer er ist"
       },
       "instructions": {
         "name": "Anweisungen",
@@ -7762,22 +7760,16 @@
       "tools": {
         "name": "Tools und Zugriff",
         "title": "Tools und Zugriff",
-        "lead": "Wähle, wie weit {{name}} in jeder App gehen darf.",
-        "lead_female": "Wähle, wie weit {{name}} in jeder App gehen darf.",
         "leadNoAccess": "{{name}} startet ohne Zugriff auf die Apps des Workspace.",
         "leadNoAccess_female": "{{name}} startet ohne Zugriff auf die Apps des Workspace."
       },
       "where": {
         "name": "Wo und mit wem",
-        "title": "Wo er arbeitet und mit wem",
-        "lead": "{{name}} tritt den Kanälen bei, die du auswählst, und hat einen Inhaber im Team.",
-        "lead_female": "{{name}} tritt den Kanälen bei, die du auswählst, und hat einen Inhaber im Team.",
-        "leadPersonal": "{{name}} spricht mit dir in einem eigenen Chat und tritt den Gruppenchats bei, die du auswählst."
+        "title": "Wo er arbeitet und mit wem"
       },
       "model": {
         "name": "Modell und Budget",
-        "title": "Modell und Budget",
-        "lead": "Wer hinter ihm denkt und wie viel er pro Monat ausgeben darf."
+        "title": "Modell und Budget"
       },
       "review": {
         "name": "Prüfen und erstellen",
@@ -7941,7 +7933,6 @@
       "customers": "Kunden",
       "operations": "Betrieb"
     },
-    "startsAs": "Startet als {{name}}",
     "name": "Name",
     "namePlaceholder": "Z. B. Iris",
     "handle": "Im Chat",
@@ -7987,9 +7978,6 @@
     "all": "Alle:",
     "connectorsLabel": "Konnektoren und Stufen",
     "connectOther": "Weitere App verbinden",
-    "approvalsNote": "Merge, Deploy und Rollback fragen im Chat nach Freigabe, außer der Agent fragt nie.",
-    "approverOwner": "{{name}} gibt frei.",
-    "approverAdmins": "Ein Admin gibt frei.",
     "skillsTitle": "Skills des Workspace",
     "skillsHelp": "Handbücher, die {{name}} bei Bedarf öffnet.",
     "skillsHelp_female": "Handbücher, die {{name}} bei Bedarf öffnet.",
@@ -8059,22 +8047,10 @@
     "onlyContext": "Nur der Kontext des Workspace",
     "noChannelsReview": "Keine Kanäle: per @ oder Direktnachricht rufen",
     "editSection": "{{section}} bearbeiten",
-    "hints": {
-      "role": "Wähle einen Ausgangspunkt",
-      "identity": "Heißt @{{handle}}",
-      "instructions": "geht hier weiter",
-      "tools_one": "{{count}} App freigegeben",
-      "tools_other": "{{count}} Apps freigegeben",
-      "noTools": "Keine Apps: redet nur",
-      "where_one": "Tritt {{count}} Kanal bei",
-      "where_other": "Tritt {{count}} Kanälen bei",
-      "review": "Du kannst später alles im Profil ändern"
-    },
     "noChannelsYet": "Noch keine Kanäle",
     "preview": {
       "label": "Vorschau des Agenten",
       "title": "Vorschau",
-      "draft": "Entwurf",
       "show": "Details anzeigen",
       "hide": "Details ausblenden",
       "uses": "Darf nutzen",

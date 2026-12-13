@@ -7783,9 +7783,7 @@
       },
       "identity": {
         "name": "Identiteit",
-        "title": "Wie hij is",
-        "lead": "Hoe het team hem noemt en herkent in de chat.",
-        "leadPersonal": "Hoe je hem noemt en herkent in de chat."
+        "title": "Wie hij is"
       },
       "instructions": {
         "name": "Instructies",
@@ -7796,22 +7794,16 @@
       "tools": {
         "name": "Tools en toegang",
         "title": "Tools en toegang",
-        "lead": "Kies hoe ver {{name}} mag gaan in elke app.",
-        "lead_female": "Kies hoe ver {{name}} mag gaan in elke app.",
         "leadNoAccess": "{{name}} begint zonder toegang tot de apps van de werkruimte.",
         "leadNoAccess_female": "{{name}} begint zonder toegang tot de apps van de werkruimte."
       },
       "where": {
         "name": "Waar en met wie",
-        "title": "Waar hij werkt en met wie",
-        "lead": "{{name}} komt in de kanalen die je aanvinkt en heeft een eigenaar in het team.",
-        "lead_female": "{{name}} komt in de kanalen die je aanvinkt en heeft een eigenaar in het team.",
-        "leadPersonal": "{{name}} praat met je in een eigen chat en doet mee in de groepsgesprekken die je aanvinkt."
+        "title": "Waar hij werkt en met wie"
       },
       "model": {
         "name": "Model en budget",
-        "title": "Model en budget",
-        "lead": "Wie erachter denkt en hoeveel hij per maand mag uitgeven."
+        "title": "Model en budget"
       },
       "review": {
         "name": "Controleren en maken",
@@ -7975,7 +7967,6 @@
       "customers": "Klanten",
       "operations": "Operatie"
     },
-    "startsAs": "Start als {{name}}",
     "name": "Naam",
     "namePlaceholder": "Bijv. Iris",
     "handle": "In de chat",
@@ -8021,9 +8012,6 @@
     "all": "Alle:",
     "connectorsLabel": "Connectors en niveaus",
     "connectOther": "Een andere app koppelen",
-    "approvalsNote": "Merge, deploy en rollback vragen om goedkeuring in de chat, tenzij de agent nooit vraagt.",
-    "approverOwner": "{{name}} keurt goed.",
-    "approverAdmins": "Een beheerder keurt goed.",
     "skillsTitle": "Skills van de werkruimte",
     "skillsHelp": "Handleidingen die {{name}} opent als het nodig is.",
     "skillsHelp_female": "Handleidingen die {{name}} opent als het nodig is.",
@@ -8093,22 +8081,10 @@
     "onlyContext": "Alleen de context van de werkruimte",
     "noChannelsReview": "Geen kanalen: roep hem aan met @ of een direct bericht",
     "editSection": "{{section}} bewerken",
-    "hints": {
-      "role": "Kies een startpunt",
-      "identity": "Heet @{{handle}}",
-      "instructions": "gaat hier verder",
-      "tools_one": "{{count}} app toegestaan",
-      "tools_other": "{{count}} apps toegestaan",
-      "noTools": "Geen apps: praat alleen",
-      "where_one": "Komt in {{count}} kanaal",
-      "where_other": "Komt in {{count}} kanalen",
-      "review": "Je kunt later alles wijzigen op het profiel"
-    },
     "noChannelsYet": "Nog geen kanalen",
     "preview": {
       "label": "Voorbeeld van de agent",
       "title": "Voorbeeld",
-      "draft": "Concept",
       "show": "Details tonen",
       "hide": "Details verbergen",
       "uses": "Mag gebruiken",

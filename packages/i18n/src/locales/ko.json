@@ -7440,9 +7440,7 @@
       },
       "identity": {
         "name": "정체성",
-        "title": "누구인가요",
-        "lead": "팀이 채팅에서 이 에이전트를 부르고 알아보는 방법이에요.",
-        "leadPersonal": "채팅에서 이 에이전트를 부르고 알아보는 방법이에요."
+        "title": "누구인가요"
       },
       "instructions": {
         "name": "지침",
@@ -7452,19 +7450,15 @@
       "tools": {
         "name": "도구 및 접근 권한",
         "title": "도구 및 접근 권한",
-        "lead": "각 앱에서 {{name}}이(가) 어디까지 할 수 있는지 고르세요.",
         "leadNoAccess": "{{name}}은(는) 워크스페이스 앱에 대한 접근 권한 없이 시작해요."
       },
       "where": {
         "name": "위치와 함께할 사람",
-        "title": "어디서 누구와 일할까요",
-        "lead": "{{name}}은(는) 선택한 채널에 참여하고 팀 안에 소유자가 있어요.",
-        "leadPersonal": "{{name}}은(는) 전용 채팅에서 나와 대화하고, 선택한 그룹 대화에도 참여해요."
+        "title": "어디서 누구와 일할까요"
       },
       "model": {
         "name": "모델 및 예산",
-        "title": "모델 및 예산",
-        "lead": "뒤에서 누가 생각하고, 한 달에 얼마까지 쓸 수 있는지 정해요."
+        "title": "모델 및 예산"
       },
       "review": {
         "name": "검토 후 만들기",
@@ -7627,7 +7621,6 @@
       "customers": "고객",
       "operations": "운영"
     },
-    "startsAs": "{{name}}(으)로 시작",
     "name": "이름",
     "namePlaceholder": "예: Iris",
     "handle": "채팅에서",
@@ -7670,9 +7663,6 @@
     "all": "전체:",
     "connectorsLabel": "커넥터와 수준",
     "connectOther": "다른 앱 연결",
-    "approvalsNote": "머지, 배포, 롤백은 에이전트가 묻지 않기로 설정되어 있지 않다면 채팅에서 승인을 요청해요.",
-    "approverOwner": "{{name}} 님이 승인해요.",
-    "approverAdmins": "관리자가 승인해요.",
     "skillsTitle": "워크스페이스 스킬",
     "skillsHelp": "{{name}}이(가) 필요할 때 여는 설명서예요.",
     "importCard": "다른 앱에서",
@@ -7737,20 +7727,10 @@
     "onlyContext": "워크스페이스 컨텍스트만",
     "noChannelsReview": "채널 없음: @나 다이렉트 메시지로 불러요",
     "editSection": "{{section}} 수정",
-    "hints": {
-      "role": "시작점 고르기",
-      "identity": "@{{handle}}(으)로 불러요",
-      "instructions": "여기서 계속돼요",
-      "tools_other": "앱 {{count}}개 허용됨",
-      "noTools": "앱 없음: 대화만 해요",
-      "where_other": "채널 {{count}}개에 참여",
-      "review": "나중에 프로필에서 모두 바꿀 수 있어요"
-    },
     "noChannelsYet": "아직 채널이 없어요",
     "preview": {
       "label": "에이전트 미리 보기",
       "title": "미리 보기",
-      "draft": "초안",
       "show": "자세히 보기",
       "hide": "간단히 보기",
       "uses": "사용 가능",

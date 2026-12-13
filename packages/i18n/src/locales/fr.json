@@ -8034,9 +8034,7 @@
       },
       "identity": {
         "name": "Identité",
-        "title": "Qui il est",
-        "lead": "Comment l'équipe l'appelle et le reconnaît dans la discussion.",
-        "leadPersonal": "Comment vous l'appelez et le reconnaissez dans la discussion."
+        "title": "Qui il est"
       },
       "instructions": {
         "name": "Instructions",
@@ -8046,19 +8044,15 @@
       "tools": {
         "name": "Outils et accès",
         "title": "Outils et accès",
-        "lead": "Choisissez jusqu'où {{name}} peut aller dans chaque app.",
         "leadNoAccess": "{{name}} démarre sans accès aux apps de l'espace de travail."
       },
       "where": {
         "name": "Où et avec qui",
-        "title": "Où il travaille et avec qui",
-        "lead": "{{name}} rejoint les canaux que vous cochez et a un responsable dans l'équipe.",
-        "leadPersonal": "{{name}} vous parle dans sa propre discussion et rejoint les discussions de groupe que vous cochez."
+        "title": "Où il travaille et avec qui"
       },
       "model": {
         "name": "Modèle et budget",
-        "title": "Modèle et budget",
-        "lead": "Qui réfléchit pour lui et combien il peut dépenser par mois."
+        "title": "Modèle et budget"
       },
       "review": {
         "name": "Vérifier et créer",
@@ -8221,7 +8215,6 @@
       "customers": "Clients",
       "operations": "Opérations"
     },
-    "startsAs": "Démarre comme {{name}}",
     "name": "Nom",
     "namePlaceholder": "Par ex. Iris",
     "handle": "Dans la discussion",
@@ -8268,9 +8261,6 @@
     "all": "Tous :",
     "connectorsLabel": "Connecteurs et niveaux",
     "connectOther": "Connecter une autre app",
-    "approvalsNote": "Le merge, le déploiement et le rollback demandent une approbation dans la discussion, sauf si l'agent ne demande jamais.",
-    "approverOwner": "{{name}} approuve.",
-    "approverAdmins": "Un admin approuve.",
     "skillsTitle": "Compétences de l'espace de travail",
     "skillsHelp": "Les manuels que {{name}} ouvre au besoin.",
     "importCard": "D'une autre application",
@@ -8336,24 +8326,10 @@
     "onlyContext": "Uniquement le contexte de l'espace de travail",
     "noChannelsReview": "Aucun canal : appelez-le par @ ou par message direct",
     "editSection": "Modifier {{section}}",
-    "hints": {
-      "role": "Choisissez un point de départ",
-      "identity": "Appelé @{{handle}}",
-      "instructions": "reprend à partir d'ici",
-      "tools_one": "{{count}} app accordée",
-      "tools_many": "{{count}} apps accordées",
-      "tools_other": "{{count}} apps accordées",
-      "noTools": "Aucune app : discute seulement",
-      "where_one": "Rejoint {{count}} canal",
-      "where_many": "Rejoint {{count}} canaux",
-      "where_other": "Rejoint {{count}} canaux",
-      "review": "Vous pourrez tout changer plus tard sur le profil"
-    },
     "noChannelsYet": "Pas encore de canaux",
     "preview": {
       "label": "Aperçu de l'agent",
       "title": "Aperçu",
-      "draft": "Brouillon",
       "show": "Afficher les détails",
       "hide": "Masquer les détails",
       "uses": "Peut utiliser",

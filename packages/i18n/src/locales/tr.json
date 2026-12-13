@@ -7706,9 +7706,7 @@
       },
       "identity": {
         "name": "Kimlik",
-        "title": "Kim olduğu",
-        "lead": "Ekibin sohbette ona nasıl seslendiği ve onu nasıl tanıdığı.",
-        "leadPersonal": "Sohbette ona nasıl seslendiğiniz ve onu nasıl tanıdığınız."
+        "title": "Kim olduğu"
       },
       "instructions": {
         "name": "Talimatlar",
@@ -7718,19 +7716,15 @@
       "tools": {
         "name": "Araçlar ve erişim",
         "title": "Araçlar ve erişim",
-        "lead": "{{name}} için her uygulamada ne kadar ileri gidebileceğini seçin.",
         "leadNoAccess": "{{name}}, çalışma alanının uygulamalarına erişimi olmadan başlar."
       },
       "where": {
         "name": "Nerede ve kimle",
-        "title": "Nerede ve kimle çalışacak",
-        "lead": "{{name}}, işaretlediğiniz kanallara katılır ve ekipte bir sahibi olur.",
-        "leadPersonal": "{{name}}, sizinle kendi sohbetinde konuşur ve işaretlediğiniz grup sohbetlerine katılır."
+        "title": "Nerede ve kimle çalışacak"
       },
       "model": {
         "name": "Model ve bütçe",
-        "title": "Model ve bütçe",
-        "lead": "Arkasında kimin düşündüğü ve ayda ne kadar harcayabileceği."
+        "title": "Model ve bütçe"
       },
       "review": {
         "name": "Gözden geçir ve oluştur",
@@ -7893,7 +7887,6 @@
       "customers": "Müşteriler",
       "operations": "Operasyon"
     },
-    "startsAs": "{{name}} olarak başlar",
     "name": "Ad",
     "namePlaceholder": "Örn. Iris",
     "handle": "Sohbette",
@@ -7938,9 +7931,6 @@
     "all": "Tümü:",
     "connectorsLabel": "Bağlayıcılar ve seviyeler",
     "connectOther": "Başka bir uygulama bağla",
-    "approvalsNote": "Birleştirme, dağıtım ve geri alma, ajan hiç sormayacak şekilde ayarlanmadıkça sohbette onay ister.",
-    "approverOwner": "{{name}} onaylar.",
-    "approverAdmins": "Bir yönetici onaylar.",
     "skillsTitle": "Çalışma alanının becerileri",
     "skillsHelp": "{{name}} kişisinin gerektiğinde açtığı kılavuzlar.",
     "importCard": "Başka bir uygulamadan",
@@ -8006,22 +7996,10 @@
     "onlyContext": "Yalnızca çalışma alanı bağlamı",
     "noChannelsReview": "Kanal yok: @ ile veya doğrudan mesajla çağırın",
     "editSection": "Düzenle: {{section}}",
-    "hints": {
-      "role": "Bir başlangıç noktası seçin",
-      "identity": "Adı: @{{handle}}",
-      "instructions": "buradan devam eder",
-      "tools_one": "{{count}} uygulamaya izin verildi",
-      "tools_other": "{{count}} uygulamaya izin verildi",
-      "noTools": "Uygulama yok: yalnızca konuşur",
-      "where_one": "{{count}} kanala katılır",
-      "where_other": "{{count}} kanala katılır",
-      "review": "Her şeyi daha sonra profilden değiştirebilirsiniz"
-    },
     "noChannelsYet": "Henüz kanal yok",
     "preview": {
       "label": "Ajan önizlemesi",
       "title": "Önizleme",
-      "draft": "Taslak",
       "show": "Ayrıntıları göster",
       "hide": "Ayrıntıları gizle",
       "uses": "Kullanabilir",

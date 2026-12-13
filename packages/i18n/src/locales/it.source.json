@@ -19031,12 +19031,6 @@
   "newAgent.steps.identity.title": {
     "value": "Who it is"
   },
-  "newAgent.steps.identity.lead": {
-    "value": "How the team calls and recognizes it in chat."
-  },
-  "newAgent.steps.identity.leadPersonal": {
-    "value": "How you call and recognize it in chat."
-  },
   "newAgent.steps.instructions.name": {
     "value": "Instructions"
   },
@@ -19052,9 +19046,6 @@
   "newAgent.steps.tools.title": {
     "value": "Tools and access"
   },
-  "newAgent.steps.tools.lead": {
-    "value": "Choose how far {{name}} can go in each app."
-  },
   "newAgent.steps.tools.leadNoAccess": {
     "value": "{{name}} starts without access to the workspace's apps."
   },
@@ -19064,20 +19055,11 @@
   "newAgent.steps.where.title": {
     "value": "Where it works and with whom"
   },
-  "newAgent.steps.where.lead": {
-    "value": "{{name}} joins the channels you check and has an owner on the team."
-  },
-  "newAgent.steps.where.leadPersonal": {
-    "value": "{{name}} talks to you in its own chat and joins the group conversations you check."
-  },
   "newAgent.steps.model.name": {
     "value": "Model and budget"
   },
   "newAgent.steps.model.title": {
     "value": "Model and budget"
-  },
-  "newAgent.steps.model.lead": {
-    "value": "Who thinks behind it and how much it can spend per month."
   },
   "newAgent.steps.review.name": {
     "value": "Review and create"
@@ -19379,9 +19361,6 @@
   "newAgent.roleGroups.operations": {
     "value": "Operations"
   },
-  "newAgent.startsAs": {
-    "value": "Starts as {{name}}"
-  },
   "newAgent.name": {
     "value": "Name"
   },
@@ -19483,15 +19462,6 @@
   },
   "newAgent.connectOther": {
     "value": "Connect another app"
-  },
-  "newAgent.approvalsNote": {
-    "value": "Merge, deploy and rollback ask for approval in chat, unless the agent never asks."
-  },
-  "newAgent.approverOwner": {
-    "value": "{{name}} approves."
-  },
-  "newAgent.approverAdmins": {
-    "value": "An admin approves."
   },
   "newAgent.skillsTitle": {
     "value": "Workspace skills"
@@ -19706,9 +19676,6 @@
   },
   "newAgent.preview.title": {
     "value": "Preview"
-  },
-  "newAgent.preview.draft": {
-    "value": "Draft"
   },
   "newAgent.preview.show": {
     "value": "Show details"
