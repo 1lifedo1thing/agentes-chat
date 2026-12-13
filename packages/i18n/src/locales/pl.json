@@ -17448,6 +17448,7 @@
       "read_file": "Przeczytaj plik",
       "write_file": "Zapisz plik",
       "list_files": "Wyświetl pliki",
+      "search_files": "Przeszukaj pliki",
       "run_code": "Uruchom kod",
       "run_skill_script": "Uruchom skrypt umiejętności",
       "start_task": "Rozpocznij zadanie na komputerze",
@@ -23074,6 +23075,10 @@
     "list_files": {
       "label": "Wylistuj środowisko",
       "description": "Wyświetla pliki w środowisku kodu."
+    },
+    "search_files": {
+      "label": "Przeszukaj środowisko",
+      "description": "Znajduje tekst w plikach środowiska kodu."
     },
     "export_file": {
       "label": "Zapisz na Drive",
