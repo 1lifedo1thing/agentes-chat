@@ -433,11 +433,14 @@ function ConsentForm({
  * a verified app its brand.
  */
 function ConsentBand({ client, allowed }: { client: AppConsent["request"]["client"]; allowed: boolean }) {
-  const day = useDawn(allowed);
+  // The "Done" card mounts its own band: it starts at night for one frame, so the dawn plays rather than jumps.
+  const [lit, setLit] = useState(false);
+  useEffect(() => setLit(allowed), [allowed]);
+  const day = useDawn(lit);
   return (
     <div className="consent__band">
-      <TeamScene agents={CONSENT_TEAM} asleep={!allowed} day={day} expression={allowed ? "happy" : undefined}>
-        <Trail from={0} state={allowed ? "done" : "walk"} />
+      <TeamScene agents={CONSENT_TEAM} asleep={!lit} day={day} expression={lit ? "happy" : undefined}>
+        <Trail from={0} state={lit ? "done" : "walk"} />
         <span className="team-scene__mark">
           <AppMark app={{ ...client, name: shownName(client) ?? "" }} size="tile" />
         </span>
