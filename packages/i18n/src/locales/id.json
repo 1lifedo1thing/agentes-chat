@@ -22989,6 +22989,7 @@
     "onlySender": "Hanya pengirim yang bisa memutuskan.",
     "scripts": "Skrip yang disertakan · {{total}}. Skrip tidak dijalankan saat penginstalan.",
     "columns": "Kolom",
+    "daily": "Setiap hari",
     "invalid": "Paket ini tidak dapat diinstal",
     "manifest": "Periksa manifest.json di folder utama paket. Gunakan versi 1 dan sertakan minimal satu agen.",
     "archive": "Kirim file ZIP yang valid dengan ekstensi .agentes.",

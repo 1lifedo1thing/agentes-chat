@@ -57534,6 +57534,9 @@
   "agentPackage.columns": {
     "value": "Columns"
   },
+  "agentPackage.daily": {
+    "value": "Every day"
+  },
   "agentPackage.invalid": {
     "value": "This package can’t be installed"
   },

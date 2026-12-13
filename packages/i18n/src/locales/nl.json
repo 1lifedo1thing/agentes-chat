@@ -23807,6 +23807,7 @@
     "onlySender": "Alleen de afzender kan beslissen.",
     "scripts": "Inbegrepen scripts · {{total}}. Ze worden niet uitgevoerd tijdens de installatie.",
     "columns": "Kolommen",
+    "daily": "Elke dag",
     "invalid": "Dit pakket kan niet worden geïnstalleerd",
     "manifest": "Controleer manifest.json in de hoofdmap van het pakket. Gebruik versie 1 en voeg ten minste één agent toe.",
     "archive": "Stuur een geldig ZIP-bestand met de extensie .agentes.",

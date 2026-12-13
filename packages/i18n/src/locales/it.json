@@ -24444,6 +24444,7 @@
     "onlySender": "Solo chi ha inviato il pacchetto può decidere.",
     "scripts": "Script inclusi · {{total}}. Non vengono eseguiti durante l’installazione.",
     "columns": "Colonne",
+    "daily": "Ogni giorno",
     "invalid": "Impossibile installare questo pacchetto",
     "manifest": "Controlla manifest.json nella cartella principale del pacchetto. Usa la versione 1 e includi almeno un agente.",
     "archive": "Invia un file ZIP valido con estensione .agentes.",

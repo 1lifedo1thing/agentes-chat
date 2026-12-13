@@ -25095,6 +25095,7 @@
     "onlySender": "Decyzję może podjąć tylko nadawca.",
     "scripts": "Dołączone skrypty · {{total}}. Instalacja ich nie uruchamia.",
     "columns": "Kolumny",
+    "daily": "Codziennie",
     "invalid": "Nie można zainstalować tego pakietu",
     "manifest": "Sprawdź plik manifest.json w katalogu głównym pakietu. Użyj wersji 1 i dodaj przynajmniej jednego agenta.",
     "archive": "Wyślij prawidłowy plik ZIP z rozszerzeniem .agentes.",

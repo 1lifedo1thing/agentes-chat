@@ -23626,6 +23626,7 @@
     "onlySender": "Nur die Person, die das Paket gesendet hat, kann entscheiden.",
     "scripts": "Enthaltene Skripte · {{total}}. Sie werden bei der Installation nicht ausgeführt.",
     "columns": "Spalten",
+    "daily": "Jeden Tag",
     "invalid": "Dieses Paket lässt sich nicht installieren",
     "manifest": "Prüfe die Datei manifest.json im Stammverzeichnis des Pakets. Verwende Version 1 mit mindestens einem Agenten.",
     "archive": "Sende eine gültige ZIP-Datei mit der Endung .agentes.",

@@ -1210,6 +1210,14 @@ export function packageSections(t: TFunction, locale: string, data: PackageDetai
         text: task.description,
       });
   }
-  for (const r of data.routines) rows.push({ title: `${r.name} · @${r.agent}`, text: r.prompt });
+  // When each routine runs on its own, first: what installing it agrees to. Local wall time in the named zone.
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  const days = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  for (const r of data.routines) {
+    const day = r.weekdays.length
+      ? r.weekdays.map((code) => weekday.format(new Date(Date.UTC(2024, 0, 1 + days.indexOf(code))))).join(", ")
+      : t("agentPackage.daily");
+    rows.push({ title: `${r.name} · @${r.agent}`, text: `${day} ${r.time} (${r.timezone})\n\n${r.prompt}` });
+  }
   return rows;
 }

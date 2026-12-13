@@ -23068,6 +23068,7 @@
     "onlySender": "只有发送者可以决定。",
     "scripts": "包含脚本 · {{total}} 个。安装时不会运行这些脚本。",
     "columns": "看板列",
+    "daily": "每天",
     "invalid": "无法安装此包",
     "manifest": "请检查包根目录下的 manifest.json。请使用版本 1，并至少包含一个智能体。",
     "archive": "请发送扩展名为 .agentes 的有效 ZIP 文件。",

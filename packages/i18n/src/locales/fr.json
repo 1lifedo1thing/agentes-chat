@@ -24424,6 +24424,7 @@
     "onlySender": "Seule la personne qui a envoyé ce pack peut décider.",
     "scripts": "Scripts inclus · {{total}}. L’installation ne les exécute pas.",
     "columns": "Colonnes",
+    "daily": "Tous les jours",
     "invalid": "Impossible d’installer ce pack",
     "manifest": "Vérifiez manifest.json à la racine du pack. Utilisez la version 1 avec au moins un agent.",
     "archive": "Envoyez un fichier ZIP valide avec l’extension .agentes.",

@@ -24927,6 +24927,7 @@ export const ptBR = {
     onlySender: "Só quem enviou o pacote pode decidir.",
     scripts: "Scripts incluídos · {{total}}. A instalação não os executa.",
     columns: "Colunas",
+    daily: "Todos os dias",
     invalid: "Não é possível instalar este pacote",
     manifest: "Confira o manifest.json na raiz do pacote. Use a versão 1 e inclua pelo menos um agente.",
     archive: "Envie um arquivo ZIP válido com a extensão .agentes.",

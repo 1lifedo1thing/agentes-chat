@@ -24272,6 +24272,7 @@
     "onlySender": "Solo quien envió el paquete puede decidir.",
     "scripts": "Scripts incluidos · {{total}}. No se ejecutan durante la instalación.",
     "columns": "Columnas",
+    "daily": "Todos los días",
     "invalid": "No se puede instalar este paquete",
     "manifest": "Revisa el archivo manifest.json en la raíz del paquete. Usa la versión 1 e incluye al menos un agente.",
     "archive": "Envía un archivo ZIP válido con la extensión .agentes.",

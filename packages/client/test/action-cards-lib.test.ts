@@ -33,6 +33,7 @@ import {
   type OpenPageCard,
   openPageWords,
   packageFan,
+  packageSections,
   proposalLines,
   proposalStatus,
   type RuleChoiceCard,
@@ -857,13 +858,13 @@ describe("an Open card's words (`offer_open_page`)", () => {
       "Open “Vault”",
     );
     // A name that is itself a verb reads as the screen it is, never as a click that deletes.
-    expect(
-      openPageWords(en, open("delete_workspace", why), offer, { screen: "Delete workspace" }).button,
-    ).toBe("Open “Delete workspace”");
+    expect(openPageWords(en, open("delete_workspace", why), offer, { screen: "Delete workspace" }).button).toBe(
+      "Open “Delete workspace”",
+    );
     // On the phone, a screen only the website has.
-    expect(
-      openPageWords(pt, open("billing", why), offer, { screen: "Plano e cobrança", web: true }).button,
-    ).toBe("Abrir “Plano e cobrança” no site");
+    expect(openPageWords(pt, open("billing", why), offer, { screen: "Plano e cobrança", web: true }).button).toBe(
+      "Abrir “Plano e cobrança” no site",
+    );
     // An agent's page by its name, in its gender; a channel by its own.
     const agent = open("agent", why, { agentId: "a" });
     expect(openPageWords(pt, agent, offer, { screen: "Ada" }).button).toBe("Abrir a página da Ada");
@@ -902,4 +903,32 @@ test("a package keeps a pair in place and cycles a larger team's portraits throu
     }
     expect(current).toBe(0);
   }
+});
+
+describe("an agent package's review", () => {
+  const i18n = i18next.createInstance();
+  void i18n.init({ lng: "en", resources, initAsync: false });
+  const en = i18n.getFixedT("en") as unknown as TFunction;
+  test("each routine says when it runs on its own before what it does", () => {
+    const rows = packageSections(en, "en", {
+      agents: [],
+      skills: [],
+      wiki: [],
+      routines: [
+        {
+          name: "Digest",
+          agent: "ada",
+          prompt: "Sum up the week.",
+          time: "09:00",
+          timezone: "UTC",
+          weekdays: ["MO", "FR"],
+        },
+        { name: "Check", agent: "ada", prompt: "Look at the queue.", time: "18:30", timezone: "UTC", weekdays: [] },
+      ],
+    });
+    expect(rows).toEqual([
+      { title: "Digest · @ada", text: "Mon, Fri 09:00 (UTC)\n\nSum up the week." },
+      { title: "Check · @ada", text: "Every day 18:30 (UTC)\n\nLook at the queue." },
+    ]);
+  });
 });

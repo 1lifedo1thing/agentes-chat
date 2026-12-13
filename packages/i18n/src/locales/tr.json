@@ -23543,6 +23543,7 @@
     "onlySender": "Yalnızca paketi gönderen kişi karar verebilir.",
     "scripts": "Dahil edilen betikler · {{total}}. Yükleme sırasında çalıştırılmazlar.",
     "columns": "Sütunlar",
+    "daily": "Her gün",
     "invalid": "Bu paket yüklenemiyor",
     "manifest": "Paketin kökündeki manifest.json dosyasını kontrol edin. Sürüm 1’i kullanın ve en az bir ajan ekleyin.",
     "archive": ".agentes uzantılı geçerli bir ZIP dosyası gönderin.",

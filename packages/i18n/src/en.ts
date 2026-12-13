@@ -25436,6 +25436,8 @@ export const en = {
     onlySender: "Only the sender can decide.",
     scripts: "Scripts included · {{total}}. Installation does not run them.",
     columns: "Columns",
+    /** A routine's days in the package's review when it runs on all of them. */
+    daily: "Every day",
     invalid: "This package can’t be installed",
     manifest: "Check manifest.json at the root of the package. Use version 1 and at least one agent.",
     archive: "Send a valid ZIP file with the .agentes extension.",
