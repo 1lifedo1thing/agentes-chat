@@ -388,7 +388,7 @@ describe("the app store: a dialog", () => {
       screen()
         .queryAllByRole("dialog")
         .map((d) => d.className),
-    ).toEqual(["ac-dialog ac-dialog--lg app-store"]);
+    ).toEqual(["ac-dialog ac-dialog--xl app-store"]);
     const starts = ["customConnectors.connect", "connectors.startOAuth", "connectors.connectWithKey"];
     expect(state.calls.filter((c) => starts.includes(c.method))).toEqual([]);
   });

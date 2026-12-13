@@ -186,7 +186,7 @@ export function AppStore({ request, onClose }: { request: AppStoreRequest; onClo
         onOpenChange={(o) => !o && setShown(false)}
         title={t("appStore.title")}
         closeLabel={t("common.close")}
-        size="lg"
+        size="xl"
         className="app-store"
         actions={
           <Button asChild size="sm" variant="ghost" icon="settings">
