@@ -12,13 +12,21 @@ Everything it keeps is in Postgres, except uploaded files, which the compose fil
 `PUBLIC_URL` must be the exact address people open, scheme, host and port included
 (`https://agentes.tail1234.ts.net`, `https://chat.example.com`, or `http://localhost:3000` on your
 own machine). The setup writes it for you. Sign-in cookies, the only browser origin allowed to change
-anything, and every link the app sends come from it. Opened at any other address, sign-in fails with
+anything, and the default address for links come from it. Opened at any other address, sign-in fails with
 "Invalid origin" and saving fails with `bad_origin`. To reach the same instance at more than one
 address (the machine's LAN IP and a tunnel hostname, say), list the others in
 `EXTRA_TRUSTED_ORIGINS`, comma-separated; `PUBLIC_URL` stays trusted either way. With the operator
 API on (below), a browser that opens the app at a hostname that is neither of these nor a host registered
 through that API sees only an "address isn't set up yet" page, so a proxy in front must pass the
 browser's `Host` through unchanged.
+
+**Public Drive links.** Visitors need the link and network access to the server. For a workspace on a
+private network or behind a sign-in proxy, you can set `DRIVE_PUBLIC_URL=https://files.example.com`.
+Point that hostname at the same server. Forward only GET and HEAD for `/api/public-drive/`, `/s/` and
+`/assets/` without a sign-in prompt, preserving range requests. Keep link paths out of proxy logs and
+caches. The hostname needs no entry in `EXTRA_TRUSTED_ORIGINS`. Setting the URL alone does not make
+a private host reachable. Share a test file and open the copied address from a signed-out browser on
+the recipient's network.
 
 The server needs no model key of its own. Each organization adds its own keys (Claude, OpenAI,
 Gemini, DeepSeek, Kimi, Z.ai, MiniMax, Command Code or OpenRouter) in **Settings → AI and usage**. Keys are stored encrypted with a key derived from `AGENTES_SECRET` and are
@@ -931,6 +939,7 @@ ones a self-hosted instance usually touches:
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `PUBLIC_URL` | `http://localhost:3000` | The exact address people open. |
+| `DRIVE_PUBLIC_URL` | | Optional public origin for the Drive viewer and direct file links, such as `https://files.example.com`. |
 | `EXTRA_TRUSTED_ORIGINS` | | Other addresses this instance is opened at, comma-separated, each an origin such as `http://192.168.0.10:3000` or `https://agentes.tail1234.ts.net`. Sign-in and saving work from them too; `PUBLIC_URL` is always trusted. |
 | `AGENTES_SECRET` | required | Master secret, at least 32 characters. Never change it on an instance in use. |
 | `POSTGRES_PASSWORD` | required | Database password. Read by the compose file only. |

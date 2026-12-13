@@ -31,7 +31,7 @@ export function createDriveLinkToolSource(deps: PublicLinkDeps): ToolSource {
   const tool: ToolDefinition = {
     name: "request_public_link",
     description:
-      "Ask the person for a temporary public, read-only Drive URL. Anyone with it can open it without signing in. For Instagram and other connectors that need a direct media URL, use file_id (PNG, JPEG, MP4 and other media stream directly). Other files open in a viewer. Only when requested, an administrator may instead share a folder or the shared Drive's current workspace-wide files. A new URL replaces any existing link for this target.",
+      "Ask the person for a public, read-only Drive URL. Anyone with it can open it without signing in. Use file_id for a direct file URL (e.g. a .jpg for a connector) and a separate viewer URL. Give the direct URL when asked for the file itself. Only when requested, an administrator may instead share a folder or the shared Drive's current workspace-wide files. A new URL replaces any existing link for this target.",
     scope: "drive:write",
     sensitive: true,
     external: true,
@@ -104,8 +104,13 @@ export function createDriveLinkToolSource(deps: PublicLinkDeps): ToolSource {
           actor(ctx),
         );
         return {
-          content: `Public link: ${link.url}\nExpires: ${link.expiresAt}. Anyone with it can open the saved content without signing in. The person can revoke it in Share.`,
-          data: { url: link.url, expiresAt: link.expiresAt },
+          content: `Public viewer: ${link.viewUrl}\n${link.directUrl ? `Direct file URL: ${link.directUrl}\n` : ""}Expires: ${link.expiresAt}. Anyone with the link can open the saved content without signing in. The person can revoke it in Share.`,
+          data: {
+            url: link.directUrl ?? link.viewUrl,
+            viewUrl: link.viewUrl,
+            directUrl: link.directUrl,
+            expiresAt: link.expiresAt,
+          },
         };
       } catch {
         return {

@@ -40,7 +40,7 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
   const { t, i18n } = useTranslation();
   const [duration, setDuration] = useState("60");
   const toast = useToast();
-  const { inspection, change } = useDriveLink(useOrgId(), target);
+  const { inspection, change, publicUrl } = useDriveLink(useOrgId(), target);
   const data = inspection.data;
   const link = data?.link;
   if (inspection.isError)
@@ -79,18 +79,18 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
             {/* Selectable text on Android can wrap at the slash even with a one-line limit. Copy the full URL below. */}
             <Text
               variant="subhead"
-              accessibilityLabel={link.url}
+              accessibilityLabel={publicUrl}
               numberOfLines={1}
               ellipsizeMode="middle"
               style={styles.url}
             >
-              {link.url}
+              {publicUrl}
             </Text>
             <IconButton
               icon="copy"
               label={t("publicLink.copy")}
               onPress={async () => {
-                const ok = await copyText(link.url, {
+                const ok = await copyText(publicUrl, {
                   confirm: () => toast({ title: t("share.copied"), icon: "link" }),
                 });
                 if (ok) successHaptic();

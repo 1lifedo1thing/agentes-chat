@@ -158,7 +158,7 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     await click(button("Criar link público"));
     await settle(5);
     await click(button("Copiar link público"));
-    expect(copied[0]).toMatch(/^https:\/\/example\.com\/s\/[A-Za-z0-9_-]{22}$/);
+    expect(copied[0]).toMatch(/^https:\/\/example\.com\/api\/public-drive\/[A-Za-z0-9_-]{22}\/view$/);
     const address = within(dialog).getByRole("textbox", { name: "Link público temporário" });
     expect(address).toHaveProperty("readOnly", true);
     expect(address).toHaveProperty("value", copied[0]);

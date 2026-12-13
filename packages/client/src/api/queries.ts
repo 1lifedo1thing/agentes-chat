@@ -6439,7 +6439,8 @@ export function useDriveLink(orgId: string, target: DriveLinkTarget) {
     meta: { silent: true },
     onSettled: () => qc.invalidateQueries({ queryKey }),
   });
-  return { inspection, change };
+  const link = inspection.data?.link;
+  return { inspection, change, publicUrl: link?.viewUrl ?? link?.url ?? "" };
 }
 
 /** Uploads a file to the Drive, or a new version of `artifactId`. Errors are shown by the caller. */

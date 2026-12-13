@@ -50,7 +50,13 @@ const active = (orgId: string) =>
 function linkView(deps: PublicLinkDeps, row: Link) {
   const token = driveLinkToken(deps.secret, row.id);
   if (sha256(token) !== row.tokenHash) return null;
-  return { id: row.id, url: `${deps.publicUrl.replace(/\/$/, "")}/s/${token}`, expiresAt: row.expiresAt.toISOString() };
+  const origin = deps.publicUrl.replace(/\/$/, "");
+  return {
+    id: row.id,
+    url: `${origin}/s/${token}`,
+    viewUrl: `${origin}/api/public-drive/${token}/view`,
+    expiresAt: row.expiresAt.toISOString(),
+  };
 }
 
 const linkExpiry = (minutes: number) => {
@@ -227,7 +233,14 @@ export async function createDriveLink(
     });
     const view = linkView(deps, link);
     if (!view) throw new Error("Cannot recover the newly created link");
-    return view;
+    // Use the same pinned version and media allowlist the recipient will see, even after another upload.
+    if (agent && link.artifactId) {
+      const { rows } = await resolve(current, driveLinkToken(deps.secret, id));
+      const row = rows[0];
+      if (!row) throw missing();
+      return { ...view, directUrl: new URL(directName(media(row)), view.viewUrl).href };
+    }
+    return { ...view, directUrl: undefined };
   });
 }
 
@@ -266,20 +279,21 @@ export async function changeDriveLink(
 }
 
 /** Direct media only. All active content and other uploads remain attachments. */
-const DIRECT_MEDIA = new Set([
-  "image/png",
-  "image/jpeg",
-  "image/gif",
-  "image/webp",
-  "image/avif",
-  "video/mp4",
-  "video/webm",
-  "video/quicktime",
-  "audio/mpeg",
-  "audio/wav",
-  "audio/mp4",
-  "audio/ogg",
+const DIRECT_MEDIA = new Map([
+  ["image/png", "png"],
+  ["image/jpeg", "jpg"],
+  ["image/gif", "gif"],
+  ["image/webp", "webp"],
+  ["image/avif", "avif"],
+  ["video/mp4", "mp4"],
+  ["video/webm", "webm"],
+  ["video/quicktime", "mov"],
+  ["audio/mpeg", "mp3"],
+  ["audio/wav", "wav"],
+  ["audio/mp4", "m4a"],
+  ["audio/ogg", "ogg"],
 ]);
+const directName = (type: string | null) => (type ? `file.${DIRECT_MEDIA.get(type)}` : "file");
 const itemKey = (id: string) => Buffer.from(id.replaceAll("-", ""), "hex").toString("base64url");
 
 /** Recheck the author, their access, the link lifetime and each file at every request, including range requests. */
@@ -357,13 +371,19 @@ export async function openPublicDrive(deps: PublicLinkDeps, token: string) {
   };
 }
 
-export async function publicDriveContent(deps: PublicLinkDeps, token: string, key?: string) {
-  const { link, rows } = await resolve(deps, token, key);
+export async function publicDriveContent(
+  deps: PublicLinkDeps,
+  token: string,
+  target?: { key: string } | { filename: string },
+) {
+  const { link, rows } = await resolve(deps, token, target && "key" in target ? target.key : undefined);
   const row = rows[0];
   if (!row) throw missing();
   const inline = media(row);
-  // The short address itself returns media bytes for third parties, the viewer for everything else.
-  if (!key && (!link.artifactId || !inline)) return null;
+  // An explicit file address never renders HTML or picks the first item of a collection.
+  if (target && "filename" in target && (!link.artifactId || target.filename !== directName(inline))) throw missing();
+  // Keep existing short addresses working for media consumers and the viewer.
+  if (!target && (!link.artifactId || !inline)) return null;
   const { createdBy, orgId } = link;
   const stored = await storedArtifactFile(deps, createdBy, orgId, row.artifactId, row.version);
   if (stored) return { stored, inline };

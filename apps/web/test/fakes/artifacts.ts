@@ -329,6 +329,7 @@ export function createMockArtifacts(
       const link = {
         id: mockId("link"),
         url: "https://example.com/s/JDPd72S0FEKc24oiE9Rf4w",
+        viewUrl: "https://example.com/api/public-drive/JDPd72S0FEKc24oiE9Rf4w/view",
         expiresAt: new Date(Date.now() + input.minutes * 60_000).toISOString(),
       };
       published.set(scope(orgId, input), link);

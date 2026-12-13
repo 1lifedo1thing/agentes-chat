@@ -14,7 +14,7 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
   const { org } = useOrg();
   const toast = useToast();
   const [duration, setDuration] = useState("60");
-  const { inspection, change } = useDriveLink(org.id, target);
+  const { inspection, change, publicUrl } = useDriveLink(org.id, target);
   const data = inspection.data;
   const link = data?.link;
   const pending = change.isPending;
@@ -59,7 +59,7 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
                 <Input
                   dir="ltr"
                   readOnly
-                  value={link.url}
+                  value={publicUrl}
                   aria-label={t("publicLink.title")}
                   onFocus={(event) => event.currentTarget.select()}
                 />
@@ -68,7 +68,7 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
                   icon="copy"
                   aria-label={t("publicLink.copy")}
                   title={t("publicLink.copy")}
-                  onClick={() => void copyText(link.url, () => toast.show(t("share.copied")))}
+                  onClick={() => void copyText(publicUrl, () => toast.show(t("share.copied")))}
                 />
               </div>
               <div className="public-link__heading">
