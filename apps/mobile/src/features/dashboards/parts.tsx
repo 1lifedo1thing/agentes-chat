@@ -454,12 +454,9 @@ export function SizeFootprint({ size }: { size: WidgetSize }) {
 export function AudienceFields({
   draft,
   onChange,
-  members,
 }: {
   draft: AudienceDraft;
   onChange: (draft: AudienceDraft) => void;
-  /** People in the workspace now (the workspace option's hint). */
-  members: number;
 }) {
   const { t } = useTranslation();
   const roles = useCustomRoles();
@@ -514,13 +511,16 @@ export function AudienceFields({
   const seers = roleNamesOf(draft.roleIds, roles);
   return (
     <>
-      <GroupedHeader>{t("dashboards.audience.label")}</GroupedHeader>
+      {/* What showing it exposes, behind the header's ⓘ: a footer under the choices said it to every reader. */}
+      <GroupedHeader
+        hint={{ name: t("common.about", { label: t("dashboards.audience.label") }), text: t("widgets.exposure") }}
+      >
+        {t("dashboards.audience.label")}
+      </GroupedHeader>
       <GroupedList>
         <GroupedRow
           icon="globe"
           label={t("dashboards.audience.workspace")}
-          sub={t("dashboards.audience.workspaceHint", { count: members })}
-          subLines={2}
           checked={draft.audience === "workspace"}
           onPress={() => pick("workspace")}
         />
@@ -558,13 +558,6 @@ export function AudienceFields({
           </>
         )
       ) : null}
-      {/* What showing it exposes, under who sees it (under who edits it read as about editing). A footer like the
-          others, from the section's edge: an icon before it set it in from them. */}
-      <GroupedFooter
-        hint={{ name: t("common.about", { label: t("dashboards.audience.label") }), text: t("widgets.exposure") }}
-      >
-        {t("widgets.exposureShort")}
-      </GroupedFooter>
       {draft.audience === "private" ? null : (
         <>
           <GroupedHeader>{t("dashboards.edit.label")}</GroupedHeader>
