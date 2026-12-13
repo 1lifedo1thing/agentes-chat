@@ -2122,6 +2122,8 @@ export const ptBR = {
     copyId: "Copiar ID",
     idCopied: "ID copiado.",
     editAgent: "Editar agente",
+    archiveAgent: "Arquivar agente",
+    deleteAgent: "Apagar agente",
     openPage: "Abrir em página inteira",
     moveUp: "Mover para cima",
     moveDown: "Mover para baixo",

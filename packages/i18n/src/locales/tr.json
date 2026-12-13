@@ -1970,6 +1970,8 @@
     "copyId": "ID’yi kopyala",
     "idCopied": "ID kopyalandı.",
     "editAgent": "Ajanı düzenle",
+    "archiveAgent": "Ajanı arşivle",
+    "deleteAgent": "Ajanı sil",
     "openPage": "Tam sayfa aç",
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",

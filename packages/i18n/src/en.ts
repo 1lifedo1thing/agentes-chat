@@ -2207,6 +2207,8 @@ export const en = {
     copyId: "Copy ID",
     idCopied: "ID copied.",
     editAgent: "Edit agent",
+    archiveAgent: "Archive agent",
+    deleteAgent: "Delete agent",
     openPage: "Open full page",
     moveUp: "Move up",
     moveDown: "Move down",

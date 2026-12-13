@@ -1973,6 +1973,8 @@
     "copyId": "ID kopiëren",
     "idCopied": "ID gekopieerd.",
     "editAgent": "Agent bewerken",
+    "archiveAgent": "Agent archiveren",
+    "deleteAgent": "Agent verwijderen",
     "openPage": "Volledige pagina openen",
     "moveUp": "Omhoog",
     "moveDown": "Omlaag",

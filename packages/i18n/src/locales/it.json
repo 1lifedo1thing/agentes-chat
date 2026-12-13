@@ -2043,6 +2043,8 @@
     "copyId": "Copia ID",
     "idCopied": "ID copiato.",
     "editAgent": "Modifica agente",
+    "archiveAgent": "Archivia agente",
+    "deleteAgent": "Elimina agente",
     "openPage": "Apri pagina intera",
     "moveUp": "Sposta su",
     "moveDown": "Sposta giù",

@@ -1899,6 +1899,8 @@
     "copyId": "ID 복사",
     "idCopied": "ID를 복사했어요.",
     "editAgent": "에이전트 편집",
+    "archiveAgent": "에이전트 보관",
+    "deleteAgent": "에이전트 삭제",
     "openPage": "전체 페이지 열기",
     "moveUp": "위로 이동",
     "moveDown": "아래로 이동",

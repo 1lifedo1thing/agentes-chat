@@ -2046,6 +2046,8 @@
     "copyId": "Copier l’ID",
     "idCopied": "ID copié.",
     "editAgent": "Modifier l'agent",
+    "archiveAgent": "Archiver l'agent",
+    "deleteAgent": "Supprimer l'agent",
     "openPage": "Ouvrir la page complète",
     "moveUp": "Monter",
     "moveDown": "Descendre",

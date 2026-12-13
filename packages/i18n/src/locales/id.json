@@ -1899,6 +1899,8 @@
     "copyId": "Salin ID",
     "idCopied": "ID disalin.",
     "editAgent": "Ubah agen",
+    "archiveAgent": "Arsipkan agen",
+    "deleteAgent": "Hapus agen",
     "openPage": "Buka halaman penuh",
     "moveUp": "Pindah ke atas",
     "moveDown": "Pindah ke bawah",

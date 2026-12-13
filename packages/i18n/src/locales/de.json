@@ -1976,6 +1976,8 @@
     "copyId": "ID kopieren",
     "idCopied": "ID kopiert.",
     "editAgent": "Agent bearbeiten",
+    "archiveAgent": "Agent archivieren",
+    "deleteAgent": "Agent löschen",
     "openPage": "Ganze Seite öffnen",
     "moveUp": "Nach oben",
     "moveDown": "Nach unten",

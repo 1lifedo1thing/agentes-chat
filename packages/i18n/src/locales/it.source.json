@@ -4838,6 +4838,12 @@
   "contextMenu.editAgent": {
     "value": "Edit agent"
   },
+  "contextMenu.archiveAgent": {
+    "value": "Archive agent"
+  },
+  "contextMenu.deleteAgent": {
+    "value": "Delete agent"
+  },
   "contextMenu.openPage": {
     "value": "Open full page"
   },
