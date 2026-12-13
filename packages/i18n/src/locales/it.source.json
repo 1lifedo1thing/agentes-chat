@@ -48971,9 +48971,6 @@
   "settings.usageAgentLine": {
     "value": "{{spent}} of {{budget}}"
   },
-  "settings.usageAgentLineDefault": {
-    "value": "{{spent}} of {{budget}} (workspace default)"
-  },
   "settings.usageAgentMeter": {
     "value": "{{name}}'s budget used"
   },

@@ -21193,7 +21193,6 @@
     "platformAvailable": "Также доступен ключ Claude этого сервера.",
     "usageTitle": "Расходы на API по видам",
     "usageAgentLine": "{{spent}} из {{budget}}",
-    "usageAgentLineDefault": "{{spent}} из {{budget}} (по умолчанию для рабочего пространства)",
     "usageAgentMeter": "Использованный бюджет {{name}}",
     "defaultBudgetTitle": "Бюджет агентов по умолчанию",
     "defaultBudgetSaved": "Бюджет по умолчанию сохранён.",

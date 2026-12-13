@@ -21251,7 +21251,6 @@
     "platformAvailable": "Dostępny jest też klucz Claude tego serwera.",
     "usageTitle": "Wydatki na API według rodzaju",
     "usageAgentLine": "{{spent}} z {{budget}}",
-    "usageAgentLineDefault": "{{spent}} z {{budget}} (domyślny w przestrzeni roboczej)",
     "usageAgentMeter": "Wykorzystany budżet: {{name}}",
     "defaultBudgetTitle": "Domyślny budżet agenta",
     "defaultBudgetSaved": "Domyślny budżet zapisany.",

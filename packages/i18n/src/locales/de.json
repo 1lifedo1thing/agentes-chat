@@ -19996,7 +19996,6 @@
     "platformAvailable": "Der Claude-Schlüssel dieses Servers ist auch verfügbar.",
     "usageTitle": "API-Ausgaben nach Art",
     "usageAgentLine": "{{spent}} von {{budget}}",
-    "usageAgentLineDefault": "{{spent}} von {{budget}} (Workspace-Standard)",
     "usageAgentMeter": "Verbrauchtes Budget von {{name}}",
     "defaultBudgetTitle": "Standardbudget für Agenten",
     "defaultBudgetSaved": "Standardbudget gespeichert.",

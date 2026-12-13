@@ -19321,7 +19321,6 @@
     "platformAvailable": "このサーバーのClaudeキーも利用できます。",
     "usageTitle": "種類別のAPI支出",
     "usageAgentLine": "{{spent}} / {{budget}}",
-    "usageAgentLineDefault": "{{spent}} / {{budget}}（ワークスペースのデフォルト）",
     "usageAgentMeter": "{{name}}の予算使用量",
     "defaultBudgetTitle": "エージェントのデフォルト予算",
     "defaultBudgetSaved": "デフォルト予算を保存しました。",

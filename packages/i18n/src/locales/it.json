@@ -20634,7 +20634,6 @@
     "platformAvailable": "È disponibile anche la chiave Claude di questo server.",
     "usageTitle": "Spesa API per tipo",
     "usageAgentLine": "{{spent}} di {{budget}}",
-    "usageAgentLineDefault": "{{spent}} di {{budget}} (predefinito dello spazio di lavoro)",
     "usageAgentMeter": "Budget usato da {{name}}",
     "defaultBudgetTitle": "Budget predefinito degli agenti",
     "defaultBudgetSaved": "Budget predefinito salvato.",

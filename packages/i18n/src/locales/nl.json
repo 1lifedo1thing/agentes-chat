@@ -20062,7 +20062,6 @@
     "platformAvailable": "De Claude-sleutel van deze server is ook beschikbaar.",
     "usageTitle": "API-uitgaven per soort",
     "usageAgentLine": "{{spent}} van {{budget}}",
-    "usageAgentLineDefault": "{{spent}} van {{budget}} (standaard van de werkruimte)",
     "usageAgentMeter": "Gebruikt budget van {{name}}",
     "defaultBudgetTitle": "Standaardbudget per agent",
     "defaultBudgetSaved": "Standaardbudget opgeslagen.",

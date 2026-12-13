@@ -20610,7 +20610,6 @@
     "platformAvailable": "La clé Claude de ce serveur est aussi disponible.",
     "usageTitle": "Dépenses d'API par type",
     "usageAgentLine": "{{spent}} sur {{budget}}",
-    "usageAgentLineDefault": "{{spent}} sur {{budget}} (par défaut de l'espace de travail)",
     "usageAgentMeter": "Budget utilisé par {{name}}",
     "defaultBudgetTitle": "Budget par défaut des agents",
     "defaultBudgetSaved": "Budget par défaut enregistré.",

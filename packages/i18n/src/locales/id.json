@@ -19381,7 +19381,6 @@
     "platformAvailable": "Kunci Claude server ini juga tersedia.",
     "usageTitle": "Pengeluaran API per jenis",
     "usageAgentLine": "{{spent}} dari {{budget}}",
-    "usageAgentLineDefault": "{{spent}} dari {{budget}} (default ruang kerja)",
     "usageAgentMeter": "Anggaran {{name}} yang terpakai",
     "defaultBudgetTitle": "Anggaran default agen",
     "defaultBudgetSaved": "Anggaran default disimpan.",

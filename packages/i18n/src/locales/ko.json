@@ -19313,7 +19313,6 @@
     "platformAvailable": "이 서버의 Claude 키도 사용할 수 있어요.",
     "usageTitle": "유형별 API 지출",
     "usageAgentLine": "{{budget}} 중 {{spent}}",
-    "usageAgentLineDefault": "{{budget}} 중 {{spent}}(워크스페이스 기본값)",
     "usageAgentMeter": "{{name}}의 예산 사용량",
     "defaultBudgetTitle": "에이전트 기본 예산",
     "defaultBudgetSaved": "기본 예산을 저장했어요.",

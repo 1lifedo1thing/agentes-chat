@@ -20533,7 +20533,6 @@
     "platformAvailable": "La clave de Claude de este servidor también está disponible.",
     "usageTitle": "Gasto de API por tipo",
     "usageAgentLine": "{{spent}} de {{budget}}",
-    "usageAgentLineDefault": "{{spent}} de {{budget}} (predeterminado del espacio de trabajo)",
     "usageAgentMeter": "Presupuesto usado de {{name}}",
     "defaultBudgetTitle": "Presupuesto predeterminado por agente",
     "defaultBudgetSaved": "Presupuesto predeterminado guardado.",

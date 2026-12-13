@@ -19919,7 +19919,6 @@
     "platformAvailable": "Bu sunucunun Claude anahtarı da kullanılabilir.",
     "usageTitle": "Türe göre API harcaması",
     "usageAgentLine": "{{spent}} / {{budget}}",
-    "usageAgentLineDefault": "{{spent}} / {{budget}} (çalışma alanı varsayılanı)",
     "usageAgentMeter": "{{name}} ajanının kullanılan bütçesi",
     "defaultBudgetTitle": "Varsayılan ajan bütçesi",
     "defaultBudgetSaved": "Varsayılan bütçe kaydedildi.",

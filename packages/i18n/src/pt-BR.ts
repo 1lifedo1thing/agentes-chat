@@ -20855,7 +20855,6 @@ export const ptBR = {
     platformAvailable: "A chave do Claude deste servidor também está disponível.",
     usageTitle: "Gastos da API por tipo",
     usageAgentLine: "{{spent}} de {{budget}}",
-    usageAgentLineDefault: "{{spent}} de {{budget}} (padrão do workspace)",
     usageAgentMeter: "Orçamento usado de {{name}}",
     defaultBudgetTitle: "Orçamento padrão dos agentes",
     defaultBudgetSaved: "Orçamento padrão salvo.",

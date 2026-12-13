@@ -19391,7 +19391,6 @@
     "platformAvailable": "也可以使用此服务器的 Claude 密钥。",
     "usageTitle": "按类型划分的 API 花费",
     "usageAgentLine": "{{spent}} / {{budget}}",
-    "usageAgentLineDefault": "{{spent}} / {{budget}}（工作区默认）",
     "usageAgentMeter": "{{name}} 已用预算",
     "defaultBudgetTitle": "智能体默认预算",
     "defaultBudgetSaved": "默认预算已保存。",
