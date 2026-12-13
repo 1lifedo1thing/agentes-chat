@@ -600,7 +600,6 @@
     },
     "flow": {
       "email": "Hoi. Wat is je e-mailadres?",
-      "emailLead": "Werkt om in te loggen of een account te maken.",
       "toAsk": "Om te vragen of je bij {{org}} mag.",
       "toJoin": "Om lid te worden van {{org}}.",
       "toConnectAi": "Om je AI te koppelen.",
@@ -611,10 +610,8 @@
       "continue": "Doorgaan",
       "change": "Wijzigen",
       "password": "Fijn je weer te zien.",
-      "passwordLead": "Nu je wachtwoord.",
       "wrong": "Dat wachtwoord klopt niet.",
       "social": "Je logt in met {{providers}}.",
-      "socialLead": "Dit account heeft geen wachtwoord. Ga hier verder.",
       "createPassword": "Ik maak liever een wachtwoord",
       "name": "Leuk je te ontmoeten. Dit e-mailadres is nieuw hier.",
       "nameLead": "Hoe noemt je team je?",

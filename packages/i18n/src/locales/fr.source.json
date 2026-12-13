@@ -1406,9 +1406,6 @@
   "auth.flow.email": {
     "value": "Hi. What's your email?"
   },
-  "auth.flow.emailLead": {
-    "value": "It works to sign in or to create an account."
-  },
   "auth.flow.toAsk": {
     "value": "To ask to join {{org}}."
   },
@@ -1439,17 +1436,11 @@
   "auth.flow.password": {
     "value": "Good to see you again."
   },
-  "auth.flow.passwordLead": {
-    "value": "Now your password."
-  },
   "auth.flow.wrong": {
     "value": "That password didn't match."
   },
   "auth.flow.social": {
     "value": "You sign in with {{providers}}."
-  },
-  "auth.flow.socialLead": {
-    "value": "This account has no password. Continue here."
   },
   "auth.flow.createPassword": {
     "value": "I'd rather create a password"

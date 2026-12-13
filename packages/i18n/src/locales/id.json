@@ -584,7 +584,6 @@
     },
     "flow": {
       "email": "Hai. Apa emailmu?",
-      "emailLead": "Bisa untuk masuk atau membuat akun.",
       "toAsk": "Untuk meminta bergabung ke {{org}}.",
       "toJoin": "Untuk bergabung ke {{org}}.",
       "toConnectAi": "Untuk menghubungkan AI-mu.",
@@ -595,10 +594,8 @@
       "continue": "Lanjutkan",
       "change": "Ubah",
       "password": "Senang bertemu lagi.",
-      "passwordLead": "Sekarang kata sandimu.",
       "wrong": "Kata sandi itu tidak cocok.",
       "social": "Kamu masuk dengan {{providers}}.",
-      "socialLead": "Akun ini tidak punya kata sandi. Lanjutkan di sini.",
       "createPassword": "Aku lebih suka membuat kata sandi",
       "name": "Senang berkenalan. Email ini baru di sini.",
       "nameLead": "Tim kamu memanggilmu apa?",

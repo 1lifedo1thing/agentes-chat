@@ -632,7 +632,6 @@
     },
     "flow": {
       "email": "Cześć. Jaki masz e-mail?",
-      "emailLead": "Posłuży do logowania albo do utworzenia konta.",
       "toAsk": "Żeby poprosić o dołączenie do {{org}}.",
       "toJoin": "Żeby dołączyć do {{org}}.",
       "toConnectAi": "Żeby połączyć twoje AI.",
@@ -643,10 +642,8 @@
       "continue": "Kontynuuj",
       "change": "Zmień",
       "password": "Miło cię znowu widzieć.",
-      "passwordLead": "Teraz twoje hasło.",
       "wrong": "To hasło się nie zgadza.",
       "social": "Logujesz się przez {{providers}}.",
-      "socialLead": "To konto nie ma hasła. Kontynuuj tutaj.",
       "createPassword": "Wolę utworzyć hasło",
       "name": "Miło cię poznać. Ten e-mail jest tu nowy.",
       "nameLead": "Jak mówi do ciebie twój zespół?",

@@ -616,7 +616,6 @@
     },
     "flow": {
       "email": "Bonjour. Quel est votre e-mail ?",
-      "emailLead": "Il sert à vous connecter ou à créer un compte.",
       "toAsk": "Pour demander à rejoindre {{org}}.",
       "toJoin": "Pour rejoindre {{org}}.",
       "toConnectAi": "Pour connecter votre IA.",
@@ -627,10 +626,8 @@
       "continue": "Continuer",
       "change": "Modifier",
       "password": "Ravi de vous revoir.",
-      "passwordLead": "Maintenant, votre mot de passe.",
       "wrong": "Ce mot de passe ne correspond pas.",
       "social": "Vous vous connectez avec {{providers}}.",
-      "socialLead": "Ce compte n'a pas de mot de passe. Continuez ici.",
       "createPassword": "Je préfère créer un mot de passe",
       "name": "Enchanté. Cet e-mail est nouveau ici.",
       "nameLead": "Comment votre équipe vous appelle-t-elle ?",

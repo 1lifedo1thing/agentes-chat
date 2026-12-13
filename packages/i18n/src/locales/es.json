@@ -616,7 +616,6 @@
     },
     "flow": {
       "email": "Hola. ¿Cuál es tu correo?",
-      "emailLead": "Sirve para iniciar sesión o para crear una cuenta.",
       "toAsk": "Para pedir unirte a {{org}}.",
       "toJoin": "Para unirte a {{org}}.",
       "toConnectAi": "Para conectar tu IA.",
@@ -627,10 +626,8 @@
       "continue": "Continuar",
       "change": "Cambiar",
       "password": "Qué bueno verte de nuevo.",
-      "passwordLead": "Ahora tu contraseña.",
       "wrong": "Esa contraseña no coincide.",
       "social": "Inicias sesión con {{providers}}.",
-      "socialLead": "Esta cuenta no tiene contraseña. Continúa aquí.",
       "createPassword": "Prefiero crear una contraseña",
       "name": "Mucho gusto. Este correo es nuevo aquí.",
       "nameLead": "¿Cómo te llama tu equipo?",

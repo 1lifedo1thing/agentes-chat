@@ -600,7 +600,6 @@
     },
     "flow": {
       "email": "Merhaba. E-postanız nedir?",
-      "emailLead": "Hem giriş yapmak hem de hesap oluşturmak için geçerli.",
       "toAsk": "{{org}} çalışma alanına katılmak istemek için.",
       "toJoin": "{{org}} çalışma alanına katılmak için.",
       "toConnectAi": "Yapay zekanızı bağlamak için.",
@@ -611,10 +610,8 @@
       "continue": "Devam",
       "change": "Değiştir",
       "password": "Sizi yeniden görmek güzel.",
-      "passwordLead": "Şimdi şifreniz.",
       "wrong": "Bu şifre eşleşmedi.",
       "social": "{{providers}} ile giriş yapıyorsunuz.",
-      "socialLead": "Bu hesabın şifresi yok. Buradan devam edin.",
       "createPassword": "Bir şifre oluşturmayı tercih ederim",
       "name": "Tanıştığımıza memnun oldum. Bu e-posta burada yeni.",
       "nameLead": "Ekibiniz size nasıl hitap ediyor?",

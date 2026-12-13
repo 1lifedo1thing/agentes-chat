@@ -174,10 +174,10 @@ describe("Tem um código? (a sign-in another device of the person's shows)", () 
     expect(heading()).toBe("Digite o código");
   });
 
-  test("a server with no owner key keeps the general line and the quiet link", async () => {
+  test("a server with no owner key: no line under the question, and the quiet link", async () => {
     const { api } = authApi(ACCOUNT);
     await renderApp("/login", { api });
-    expect(lead()).toBe("Vale para entrar ou para criar uma conta.");
+    expect(lead()).toBeNull();
     expect(screen().getByRole("button", { name: "Tem um código?" }).classList.contains("auth__quiet")).toBe(true);
   });
 
@@ -408,7 +408,7 @@ describe("Entrar (e-mail primeiro)", () => {
     }
   });
 
-  test("every sign-in says which server it goes to, and Trocar picks another: the Cloud or one's own", async () => {
+  test("the cloud beside the language picks another server: the Cloud or one's own", async () => {
     const asked: string[] = [];
     const fetchSpy = spyOn(globalThis, "fetch").mockImplementation((async (url: string) => {
       asked.push(String(url));
@@ -423,9 +423,10 @@ describe("Entrar (e-mail primeiro)", () => {
     try {
       await renderApp("/login", { api: authApi(ACCOUNT).api, auth: createFakeAuth().auth });
       await settle(4);
-      const line = document.querySelector(".auth__place") as HTMLElement;
-      expect(line.textContent).toContain("Entrando no agentes.chat Cloud");
-      await act(async () => fireEvent.click(within(line).getByRole("button", { name: "Trocar de servidor" })));
+      // The web's Cloud: no line, only the cloud beside the language.
+      expect(document.querySelector(".auth__place")).toBeNull();
+      const corner = document.querySelector(".auth__lang") as HTMLElement;
+      await act(async () => fireEvent.click(within(corner).getByRole("button", { name: "Trocar de servidor" })));
       await settle(2);
       const where = () => screen().getByRole("dialog", { name: "Onde fica o seu workspace?" });
       let sheet = where();
@@ -637,14 +638,14 @@ describe("Entrar a caminho de algum lugar: a página diz para onde", () => {
     expect(lead()).toBe("Para conectar um app ao agentes.chat.");
   });
 
-  test("a link that no longer works, an unknown one, or anywhere else: the general line", async () => {
+  test("a link that no longer works, an unknown one, or anywhere else: no line under the question", async () => {
     const { api } = authApi(ACCOUNT, {
       state: seedState({ me: null, previews: { off: { ...LINK, closed: true } } }),
     });
     // The ready email's button to the workspace itself included: it leads nowhere in particular.
     for (const redirect of ["/invite/off", "/invite/nope", `/org/${ORG_ID}/drive`, `/org/${ORG_ID}`]) {
       await renderApp(at(redirect), { api, auth: createFakeAuth().auth });
-      expect(lead()).toBe("Vale para entrar ou para criar uma conta.");
+      expect(lead()).toBeNull();
       cleanup();
     }
   });

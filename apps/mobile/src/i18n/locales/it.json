@@ -27,7 +27,6 @@
     },
     "flow": {
       "email": "Qual è la tua email?",
-      "emailLead": "Per accedere o creare il tuo account.",
       "ownerElsewhere": "Hai installato questo server sul tuo computer? Apri lì agentes.chat, vai su Il tuo account › Apri su un altro dispositivo › Telefono e scansiona il codice.",
       "noPasswordScan": "Su un dispositivo dove hai già fatto l'accesso, apri Il tuo account › Apri su un altro dispositivo › Telefono e scansiona il codice.",
       "emailUp": "Crea il tuo account",

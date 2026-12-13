@@ -47,7 +47,7 @@ describe("the sign-in page", () => {
     expect(agentVar()).toBe(accentPalette(NORTHWIND.accent).light.agent);
     // On a Cloud server too: no line naming the product's service, no way to its chooser.
     await settle(4);
-    expect(document.querySelector(".auth__place")).toBeNull();
+    expect(document.querySelector(".auth__place, .auth__place-corner")).toBeNull();
   });
 
   test("on a registered host whose logo has light ink: the lockup says so, for its plate", async () => {
@@ -85,7 +85,7 @@ describe("the sign-in page", () => {
     expect(screen().getByRole("button", { name: /Continuar com GitHub/ })).toBeTruthy();
     expect(agentVar()).toBe("");
     await settle(4);
-    expect(document.querySelector(".auth__place")?.textContent).toContain("Entrando no agentes.chat Cloud");
+    expect(document.querySelector(".auth__place-corner")?.getAttribute("aria-label")).toBe("Trocar de servidor");
   });
 });
 

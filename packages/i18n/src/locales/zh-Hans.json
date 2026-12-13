@@ -584,7 +584,6 @@
     },
     "flow": {
       "email": "你好，你的邮箱是？",
-      "emailLead": "可以用来登录或创建账号。",
       "toAsk": "用于申请加入 {{org}}。",
       "toJoin": "用于加入 {{org}}。",
       "toConnectAi": "用于连接你的 AI。",
@@ -595,10 +594,8 @@
       "continue": "继续",
       "change": "更改",
       "password": "欢迎回来。",
-      "passwordLead": "请输入密码。",
       "wrong": "密码不对。",
       "social": "你通过 {{providers}} 登录。",
-      "socialLead": "这个账号没有密码。请在这里继续。",
       "createPassword": "我想设置一个密码",
       "name": "很高兴认识你。这个邮箱是新的。",
       "nameLead": "团队里大家怎么称呼你？",

@@ -633,7 +633,6 @@ export const ptBR = {
     },
     flow: {
       email: "Oi. Qual é o seu e-mail?",
-      emailLead: "Vale para entrar ou para criar uma conta.",
       toAsk: "Para pedir para entrar na {{org}}.",
       toJoin: "Para entrar na {{org}}.",
       toConnectAi: "Para conectar sua IA.",
@@ -644,10 +643,8 @@ export const ptBR = {
       continue: "Continuar",
       change: "Trocar",
       password: "Bom te ver de novo.",
-      passwordLead: "Agora a sua senha.",
       wrong: "Essa senha não bateu.",
       social: "Você entra com {{providers}}.",
-      socialLead: "Essa conta não tem senha. Continue por aqui.",
       createPassword: "Prefiro criar uma senha",
       name: "Prazer. Esse e-mail é novo por aqui.",
       nameLead: "Como o time te chama?",

@@ -600,7 +600,6 @@
     },
     "flow": {
       "email": "Hallo. Wie lautet deine E-Mail?",
-      "emailLead": "Damit meldest du dich an oder erstellst ein Konto.",
       "toAsk": "Um den Beitritt zu {{org}} anzufragen.",
       "toJoin": "Um {{org}} beizutreten.",
       "toConnectAi": "Um deine KI zu verbinden.",
@@ -611,10 +610,8 @@
       "continue": "Weiter",
       "change": "Ändern",
       "password": "Schön, dich wiederzusehen.",
-      "passwordLead": "Jetzt dein Passwort.",
       "wrong": "Das Passwort passt nicht.",
       "social": "Du meldest dich mit {{providers}} an.",
-      "socialLead": "Dieses Konto hat kein Passwort. Mach hier weiter.",
       "createPassword": "Ich erstelle lieber ein Passwort",
       "name": "Schön, dich kennenzulernen. Diese E-Mail ist neu hier.",
       "nameLead": "Wie nennt dich dein Team?",

@@ -584,7 +584,6 @@
     },
     "flow": {
       "email": "안녕하세요. 이메일이 무엇인가요?",
-      "emailLead": "로그인하거나 계정을 만들 때 모두 쓸 수 있어요.",
       "toAsk": "{{org}}에 참여를 요청하려면.",
       "toJoin": "{{org}}에 참여하려면.",
       "toConnectAi": "AI를 연결하려면.",
@@ -595,10 +594,8 @@
       "continue": "계속",
       "change": "변경",
       "password": "다시 만나서 반가워요.",
-      "passwordLead": "이제 비밀번호를 입력하세요.",
       "wrong": "비밀번호가 맞지 않아요.",
       "social": "{{providers}}(으)로 로그인하는 계정이에요.",
-      "socialLead": "이 계정에는 비밀번호가 없어요. 여기서 계속하세요.",
       "createPassword": "비밀번호를 만들게요",
       "name": "반가워요. 처음 보는 이메일이에요.",
       "nameLead": "팀에서 뭐라고 부르나요?",
