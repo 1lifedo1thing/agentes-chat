@@ -105,13 +105,10 @@ const privateFiles = {
   },
 };
 
-/**
- * Files only some people see, in Private: what it means behind its ⓘ, and who sees each file after a lock, which opens
- * Share.
- */
+/** Files only some people see, in Private: what it means behind its ⓘ, and a lock on each whose hint says who sees it. */
 export const PrivateFiles: StoryObj = { ...screen(drive, privateFiles), tags: ["long-text"] };
 
-/** The same in the list: who sees each in Where, and on the line under its name where Where folds away. */
+/** The same in the list: the lock in Where, and on the line under its name where Where folds away. */
 export const PrivateFilesList: StoryObj = {
   ...screen(drive, {
     ...privateFiles,

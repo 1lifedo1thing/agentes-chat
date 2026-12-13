@@ -3140,7 +3140,7 @@ html:not([data-pointer]) .table-card__more:focus-visible {
   --code-function: #79b8ff;
 }
 
-/* ── Drive: pages/drive.css. The previews (the agent's Arquivos tab), the kind tag and the selection bar
+/* ── Drive: pages/drive.css. The previews (the agent's Arquivos tab) and the selection bar
  * (Threads too) stay here. ── */
 .drive {
   max-width: none;
@@ -3149,33 +3149,6 @@ html:not([data-pointer]) .table-card__more:focus-visible {
   align-items: start;
   gap: 0 20px;
   padding-bottom: 96px;
-}
-.drive-card__kind {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  z-index: var(--z-lifted);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  max-width: calc(100% - 64px);
-  padding: 0 9px 0 7px;
-  border-radius: var(--radius-full);
-  /* Solid, not glass: one per card, and a blur on each would cost on every scroll frame. */
-  background: var(--glass-solid);
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 2px 6px -2px rgba(0, 0, 0, 0.15);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink2);
-  pointer-events: none;
-}
-.drive-card__kind > span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 /* Previews: scale with their box (container units). */
 .drive-pv {
@@ -3531,14 +3504,6 @@ html:not([data-pointer]) .table-card__more:focus-visible {
   .drive {
     padding-left: 16px;
     padding-right: 16px;
-  }
-  .drive-card__kind {
-    top: 11px;
-    right: 11px;
-    padding: 0 6px;
-  }
-  .drive-card__kind > span {
-    display: none;
   }
 }
 .actor-label {
@@ -7730,6 +7695,10 @@ html:not([data-pointer]) .run-continue:focus-visible {
 .artifact-sheet__byline {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+/* A private file's lock after the line's last fact: its glyph 4 from the words (its target reaches 5 past it). */
+.artifact-sheet__lock {
+  margin-inline-start: -1px;
 }
 .artifact-card--removed {
   display: inline-flex;

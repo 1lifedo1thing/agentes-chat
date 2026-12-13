@@ -156,18 +156,14 @@ export const DriveCard = memo(function DriveCard({
         <Text variant="footnote" tone="faint" numberOfLines={wide ? 2 : 1} style={styles.grow}>
           {author ? t("mobile.drive.by", { name: author, when: when.short(a.updatedAt) }) : when.short(a.updatedAt)}
         </Text>
-        <PresentFaces present={present} ring={c.bg} />
-      </View>
-      {who ? (
-        <View style={styles.who}>
+        {/* A private file: a lock; who sees it is in its label and in the file's details. */}
+        {who ? (
           <View style={styles.lock}>
             <LineIcon name="lock" size={12} color={c.faint} variant="footnote" />
           </View>
-          <Text variant="footnote" tone="faint" style={styles.grow}>
-            {who}
-          </Text>
-        </View>
-      ) : null}
+        ) : null}
+        <PresentFaces present={present} ring={c.bg} />
+      </View>
     </PressScale>
   );
 });
@@ -464,8 +460,6 @@ const styles = StyleSheet.create({
   kindText: { ...systemText("caption", weights.medium), flexShrink: 1 },
   name: { fontWeight: "600", marginTop: 8 },
   by: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
-  // The lock in the face's column, its words under the maker's: 14 + 8 = the face's 16 + 6.
-  who: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginTop: 4 },
   lock: { width: 14, alignItems: "center" },
   grow: { flex: 1, minWidth: 0 },
   waiting: { alignItems: "center", justifyContent: "center" },
