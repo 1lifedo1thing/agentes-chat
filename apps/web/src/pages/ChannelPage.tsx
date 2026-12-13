@@ -851,7 +851,6 @@ export function ChannelPage({
       <main className="shell__main">
         <div className="page page--mid">
           <EmptyState
-            size="page"
             icon="channel"
             size="page"
             actions={

@@ -79,7 +79,6 @@ export function ThreadPage({
     const body = gone ? (
       <div className="page page--mid">
         <EmptyState
-          size="page"
           icon="thread"
           size={onClose ? "panel" : "page"}
           title={t("threads.view.notFoundTitle")}

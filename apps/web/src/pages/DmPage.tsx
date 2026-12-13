@@ -83,7 +83,6 @@ export function DmPage({ target, focusMessageId }: { target: DmTarget; focusMess
             <NoDmNote agent={agent} />
           ) : isGone(dm.error) ? (
             <EmptyState
-              size="page"
               icon={toAgent ? "agent" : "person"}
               size="page"
               actions={
