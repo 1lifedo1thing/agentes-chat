@@ -26,12 +26,7 @@ import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useEmojiLabels } from "@/components/Reactions";
-import {
-  availabilityOf,
-  type PersonPresence,
-  STATUS_EMOJI,
-  usePersonPresence,
-} from "@/hooks/usePresence";
+import { availabilityOf, type PersonPresence, STATUS_EMOJI, usePersonPresence } from "@/hooks/usePresence";
 import { useToast } from "@/lib/toast";
 import "./presence.css";
 

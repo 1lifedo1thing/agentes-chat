@@ -133,7 +133,12 @@ describe("Definir status", () => {
     const { state } = await go(`c/${ENG_ID}`);
     const dialog = await openDialog();
     await click(within(dialog).getByRole("radio", { name: /^Oculto/ }));
-    expect(within(dialog).getByRole("radio", { name: /^Oculto/ }).closest("label")?.getAttribute("title")).toBeTruthy();
+    expect(
+      within(dialog)
+        .getByRole("radio", { name: /^Oculto/ })
+        .closest("label")
+        ?.getAttribute("title"),
+    ).toBeTruthy();
     await click(within(dialog).getByRole("button", { name: "Salvar" }));
     await settle(4);
     expect(setStatusCalls(state)).toEqual([[ORG_ID, { availability: "hidden", status: null }]]);

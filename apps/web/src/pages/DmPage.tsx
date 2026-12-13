@@ -123,7 +123,8 @@ export function DmPage({ target, focusMessageId }: { target: DmTarget; focusMess
   // A phone's line says only what it is, as the phone app's bar does (`.channel__topic-tail` goes there): whose stays
   // in the tip and on its page. Every language starts the line with what it is; one that doesn't shows it whole.
   const lineHead = rightHand ? t("rightHand.label") : role;
-  const lineTail = agentLine?.startsWith(lineHead) && agentLine !== lineHead ? agentLine.slice(lineHead.length) : undefined;
+  const lineTail =
+    agentLine?.startsWith(lineHead) && agentLine !== lineHead ? agentLine.slice(lineHead.length) : undefined;
   const header = ({
     onSearch,
     side,

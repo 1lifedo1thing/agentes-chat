@@ -702,15 +702,7 @@ function NoComments({
  * The bar over a video's or a PDF's stage, the picture's own (ImageZoom's): what a press does, then its tools. Under a
  * page (`flow`) it stands below the frame, never over what the page draws.
  */
-function StageBar({
-  tools,
-  top = false,
-  flow = false,
-}: {
-  tools: ReactNode;
-  top?: boolean;
-  flow?: boolean;
-}) {
+function StageBar({ tools, top = false, flow = false }: { tools: ReactNode; top?: boolean; flow?: boolean }) {
   const { t } = useTranslation();
   return (
     <div className={cx("izoom__bar mf-bar", top && "mf-bar--top", flow && "mf-bar--flow")}>

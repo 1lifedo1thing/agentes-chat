@@ -40,9 +40,7 @@ export function MessageFileCards({ refs: all }: { refs: ArtifactRef[] }) {
           )}
         </div>
       </ImageSet>
-      {shown.map((r) =>
-        r.deleted ? null : <ChatCommentsLine key={`talk:${r.id}`} artifactId={r.id} />,
-      )}
+      {shown.map((r) => (r.deleted ? null : <ChatCommentsLine key={`talk:${r.id}`} artifactId={r.id} />))}
     </>
   );
 }

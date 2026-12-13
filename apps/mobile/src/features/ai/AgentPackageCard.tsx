@@ -10,18 +10,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { AgentAvatar } from "@/agent/AgentAvatar";
-import {
-  Button,
-  IconButton,
-  Locked,
-  PressScale,
-  SheetBar,
-  SheetScreen,
-  SkeletonList,
-  Sky,
-  Text,
-  useTheme,
-} from "@/ui";
+import { Button, IconButton, Locked, PressScale, SheetBar, SheetScreen, SkeletonList, Sky, Text, useTheme } from "@/ui";
 import { AskDone, AskWaiting } from "../chat/asks";
 import { ConnectorIcon } from "../connectors/ConnectorIcon";
 import { openConnectForm, openConnection, openWho } from "../connectors/connect";

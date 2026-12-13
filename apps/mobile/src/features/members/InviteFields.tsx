@@ -80,12 +80,7 @@ export function useStartFields(
   // A personal workspace with no group conversation besides #general has nothing to pick (ADR 0159).
   const noChannels = personal && !channels.some((ch) => ch.id !== general?.id);
   const fields: ReactElement[] = [
-    <GroupedField
-      key="cargo"
-      stacked
-      label={roleLabel}
-      {...(open("cargo") ? { onPress: open("cargo") } : {})}
-    >
+    <GroupedField key="cargo" stacked label={roleLabel} {...(open("cargo") ? { onPress: open("cargo") } : {})}>
       <View style={styles.cargos}>
         {personal ? (
           <Text variant="callout">{cargoWords(t, roles, d.roleIds, true)}</Text>

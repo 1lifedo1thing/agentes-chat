@@ -181,7 +181,8 @@ export function ConsultationDialog({
     <span className="ac-iconline">
       <Icon name="lock" size={16} />
       <span>
-        <b>{t("chat.consultPanel.readOnly")}</b> {t("chat.consultPanel.steer", { name: from.name, context: from.context })}
+        <b>{t("chat.consultPanel.readOnly")}</b>{" "}
+        {t("chat.consultPanel.steer", { name: from.name, context: from.context })}
       </span>
     </span>
   );
