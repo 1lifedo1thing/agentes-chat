@@ -6032,7 +6032,7 @@ html:not([data-pointer]) .tr-subj__h:focus-visible {
  * message the person is taken to (`highlightMessage`) keeps the place though never drawn: the list lands there before
  * any row around it is drawn, and with no row on screen to hold it, those drawn above would push it away for a frame.
  */
-:where(.channel__messages[data-anchor-drawn]) .ac-msg:not([data-sized], .ac-msg--focus) {
+:where(.channel__messages[data-anchor-drawn]) [data-message-id]:not([data-sized], [data-message-focus]) {
   overflow-anchor: none;
 }
 /* A shift held back while a touch scroll runs (`listMover`, chat/anchor.ts): writing scrollTop would stop it. */
@@ -6199,11 +6199,6 @@ html:not([data-pointer]) .tr-subj__h:focus-visible {
 }
 .msg-head .msg-head__tile {
   border-radius: 30%;
-}
-/* Under a bubble's name it stands 6 off it, as on the phone: its tile starts at its top, with none of the room a line
-   of text keeps over its letters. */
-.ac-msg__bubble-head + .msg-head {
-  margin-top: 6px;
 }
 .msg-head__words {
   flex: 1;
@@ -7039,12 +7034,12 @@ html:not([data-pointer]) .msg-quote:focus-visible {
 }
 /* `?m=`: the linked message gets a soft plate that fades into the row's own color. */
 @media (prefers-reduced-motion: reduce) {
-  .channel__messages .ac-msg--focus {
+  .channel__messages [data-message-focus] {
     background: var(--plate);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .channel__messages .ac-msg--focus {
+  .channel__messages [data-message-focus] {
     animation: msg-focus 2.4s var(--out) forwards;
   }
 }

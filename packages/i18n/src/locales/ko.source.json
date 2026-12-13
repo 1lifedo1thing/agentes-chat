@@ -48495,7 +48495,7 @@
     "value": "My messages in DMs"
   },
   "settings.account.chat.toneDmsHelp": {
-    "value": "In the color of the agent you're talking to"
+    "value": "Neutral or in the agent’s color"
   },
   "settings.account.chat.toneChannels": {
     "value": "My messages in channels"
@@ -48504,7 +48504,10 @@
     "value": "My messages in groups"
   },
   "settings.account.chat.toneChannelsHelp": {
-    "value": "In blue"
+    "value": "Neutral or blue"
+  },
+  "settings.account.chat.toneInk": {
+    "value": "Neutral"
   },
   "settings.account.chat.toneLight": {
     "value": "Light"
@@ -50941,8 +50944,8 @@
   },
   "chat.notice.joinedBy": {
     "value": {
-      "one": "{{who}} joined the channel · added by {{by}}",
-      "other": "{{who}} joined the channel · added by {{by}}"
+      "one": "{{by}} added {{who}} to the channel",
+      "other": "{{by}} added {{who}} to the channel"
     }
   },
   "chat.notice.left": {

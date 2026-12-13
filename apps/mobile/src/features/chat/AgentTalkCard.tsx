@@ -1,7 +1,6 @@
 import { namesText } from "@agenteschat/client/lib/format";
 import { type TalkCardFoot, talkSideParts } from "@agenteschat/client/lib/talk-line";
 import { gradientOf } from "@agenteschat/ui/agent/engine";
-import { WALLPAPER_LIFT } from "@agenteschat/ui/sky/wallpaper";
 import { type ReactNode, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -11,7 +10,7 @@ import { weightOn, weights } from "@/ui/type-scale";
 import { BubblePartContext } from "../shared/bubble-part";
 import { AgentFace } from "../shared/Face";
 import { agentLook } from "../shared/logic";
-import { bubbleFace } from "./logic";
+import { incomingFill } from "./logic";
 import { liftedEdge, plateInset, RowPartContext, useMessageCardFrame, useQuietInset, useRowLook } from "./look";
 import { useRowDirectory } from "./row-data";
 
@@ -66,9 +65,9 @@ export function AgentTalkCard({
   // In bubbles, a bubble of the agents' side (lifted off a background as theirs are); elsewhere a card in a message.
   const part = useMemo(() => {
     if (!bubbled) return null;
-    const fill = lifted ? WALLPAPER_LIFT[scheme === "dark" ? "dark" : "light"] : c.bubble;
-    return { fill, face: bubbleFace(fill, scheme === "dark"), edge: lifted ? liftedEdge(scheme) : null };
-  }, [bubbled, lifted, scheme, c.bubble]);
+    const fill = incomingFill(c, scheme, lifted);
+    return { fill, edge: lifted ? liftedEdge(scheme) : null };
+  }, [bubbled, lifted, scheme, c]);
   return (
     <View style={[inBody ? null : plateInset(look, quiet), styles.column]}>
       <BubblePartContext.Provider value={part}>

@@ -198,11 +198,37 @@ export const LookBubbles: Story = {
   render: (args) => (
     <>
       <Message {...args} />
-      <Message {...args} agent avatar={ada} author="Ada" nameColor={["#5b3fd0", "#b9a8ff"]}>
+      <Message {...args} agent avatar={ada} author="Ada">
         <MessageText>Renewal is at 94%.</MessageText>
       </Message>
       <Message {...args} own time="9:45 AM">
         <MessageText>Thanks, Ada.</MessageText>
+      </Message>
+    </>
+  ),
+};
+export const GroupedBubbles: Story = {
+  name: "Look: grouped bubbles in a channel",
+  decorators: [inLook(look("bubbles", { tone: "ink" }))],
+  render: (args) => (
+    <>
+      <Message {...args} run="start">
+        <MessageText>How did the invitation turn out?</MessageText>
+      </Message>
+      <Message {...args} grouped run="end">
+        <MessageText>I’d love to see the blue version.</MessageText>
+      </Message>
+      <Message {...args} own run="start">
+        <MessageText>It’s ready!</MessageText>
+      </Message>
+      <Message {...args} own grouped run="mid">
+        <MessageText>I just sent the file.</MessageText>
+      </Message>
+      <Message {...args} own grouped run="end">
+        <MessageText>Ada, can you share it here?</MessageText>
+      </Message>
+      <Message {...args} agent avatar={ada} author="Ada" time="9:45 AM">
+        <MessageText>I made the date bigger and kept the title on one line.</MessageText>
       </Message>
     </>
   ),

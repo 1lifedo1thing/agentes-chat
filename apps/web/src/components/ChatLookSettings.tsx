@@ -69,7 +69,7 @@ function Choice({
 
 /**
  * Sua conta › Conversa: how conversations look to me, on every device. Channels and DMs each have their own style (a
- * DM has two speakers, so bubbles say who spoke), Bolhas its Clara or Forte, the size of the words in all of them, and
+ * DM has two speakers, so bubbles say who spoke), Bolhas its tone, the size of the words in all of them, and
  * where a conversation opens.
  */
 export function ChatLookSettings() {
@@ -82,8 +82,7 @@ export function ChatLookSettings() {
   const wallpaperName = useWallpaperName();
   const dm = kind === "dms";
   const prefs = org.chatPrefs;
-  // What shows checked is what the conversations use: in a personal workspace, bubbles for channels too (ADR 0159).
-  const { style, tone } = chatLookOf(prefs, dm, isPersonal(org));
+  const { style, tone } = chatLookOf(prefs, dm);
   const textSize = textSizeOf(prefs);
   const openAt = openAtOf(prefs);
   const listStyle = listStyleOf(prefs);
@@ -173,6 +172,7 @@ export function ChatLookSettings() {
               value={tone}
               onValueChange={(v) => save(dm ? { dmTone: v as ChatTone } : { channelTone: v as ChatTone })}
               options={[
+                { value: "ink", label: t("settings.account.chat.toneInk") },
                 { value: "light", label: t("settings.account.chat.toneLight") },
                 { value: "strong", label: t("settings.account.chat.toneStrong") },
               ]}
