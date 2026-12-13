@@ -159,10 +159,8 @@ export function HereSetup({
                   <Icon name="check" size={16} />
                 ) : state === "failed" ? (
                   <Icon name="close" size={16} />
-                ) : state === "warn" ? (
-                  <Icon name="alert" size={16} />
                 ) : (
-                  <span className="dk-fr__stepdot" />
+                  <Icon name="alert" size={16} />
                 )}
               </span>
               <span className="dk-fr__steptext">
@@ -171,9 +169,7 @@ export function HereSetup({
                     {t(`desktop.here.step.${step}`)}
                   </b>
                   {/* The marks are drawn: screen readers hear the state as words. The time is silent. */}
-                  {state !== "todo" && (
-                    <span className="ac-visually-hidden">{t(`desktop.here.stepState.${state}`)}</span>
-                  )}
+                  <span className="ac-visually-hidden">{t(`desktop.here.stepState.${state}`)}</span>
                   {state === "active" && !reachActive && clock.time && (
                     <span className="dk-fr__steptime" aria-hidden="true">
                       {elapsedClock(now - activeAt)}
