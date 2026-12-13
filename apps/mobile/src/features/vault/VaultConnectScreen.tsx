@@ -11,15 +11,7 @@ import { vaultConnectRefusal } from "@agenteschat/client/lib/errors";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
-import {
-  GroupedField,
-  GroupedHeader,
-  GroupedList,
-  GroupedRow,
-  SkeletonList,
-  Text,
-  useToast,
-} from "@/ui";
+import { GroupedField, GroupedHeader, GroupedList, GroupedRow, SkeletonList, Text, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { Note, openPage } from "../ai/parts";
 import { NEXT_FIELD, SettingsPage } from "../settings/parts";
@@ -245,11 +237,7 @@ function ConnectForm({
         ) : null}
       </GroupedList>
 
-      {connection ? null : (
-        <>
-          <ScopeRows scope={scope} onChange={setChosen} canTeam={canTeam} />
-        </>
-      )}
+      {connection ? null : <ScopeRows scope={scope} onChange={setChosen} canTeam={canTeam} />}
       {busy ? (
         <View style={styles.note}>
           <Note icon="clock" live>

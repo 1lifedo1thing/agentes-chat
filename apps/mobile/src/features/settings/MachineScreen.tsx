@@ -754,7 +754,10 @@ function FoldersSection({ machine: m }: { machine: Machine }) {
             <GroupedRow
               icon="lock"
               label={t("machines.access.ownFolder")}
-              hint={{ name: t("common.about", { label: t("machines.access.ownFolder") }), text: t("machines.access.ownFolderText") }}
+              hint={{
+                name: t("common.about", { label: t("machines.access.ownFolder") }),
+                text: t("machines.access.ownFolderText"),
+              }}
             />
             {shared ? (
               // What it is, behind its ⓘ: the row keeps to its name and its path.
@@ -1317,12 +1320,10 @@ function GrantSection({ machine: m }: { machine: Machine }) {
           />
         </>
       ) : m.canManage ? (
-        <>
-          <TerminalFallback
-            command={grantCommand(m, t("machines.access.pathPlaceholder"), t("machines.access.agentPlaceholder"))}
-            label={t("machines.access.grantTerminalMore")}
-          />
-        </>
+        <TerminalFallback
+          command={grantCommand(m, t("machines.access.pathPlaceholder"), t("machines.access.agentPlaceholder"))}
+          label={t("machines.access.grantTerminalMore")}
+        />
       ) : (
         <GroupedFooter>
           {m.pairedBy

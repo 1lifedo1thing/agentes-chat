@@ -448,7 +448,12 @@ function Gallery() {
               {/* Personal's rule behind the header's ⓘ: the list itself is what the person came for. */}
               <GroupedHeader
                 {...(personal
-                  ? { hint: { name: t("common.about", { label: t("mobile.connectors.connected") }), text: t("connectors.personal.note") } }
+                  ? {
+                      hint: {
+                        name: t("common.about", { label: t("mobile.connectors.connected") }),
+                        text: t("connectors.personal.note"),
+                      },
+                    }
                   : {})}
               >
                 {`${t("mobile.connectors.connected")} · ${connectedCount}`}

@@ -122,7 +122,9 @@ export function IntegrationsScreen() {
             </GroupedList>
           </>
         ) : null}
-        <GroupedHeader hint={{ name: t("common.about", { label: t("integrations.api") }), text: t("integrations.apiHelp") }}>
+        <GroupedHeader
+          hint={{ name: t("common.about", { label: t("integrations.api") }), text: t("integrations.apiHelp") }}
+        >
           {t("integrations.api")}
         </GroupedHeader>
         <CommandBlock command={addresses.api} copiedTitle={t("integrations.apiCopied")} />

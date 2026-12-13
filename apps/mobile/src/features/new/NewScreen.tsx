@@ -1,5 +1,5 @@
 import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { useTrueSheetNavigation } from "@lodev09/react-native-true-sheet/navigation/expo-router";
 import { useIsFocused } from "expo-router";
 import { useEffect, useRef, useState } from "react";

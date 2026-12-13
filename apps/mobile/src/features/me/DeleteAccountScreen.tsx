@@ -258,7 +258,13 @@ export function DeleteAccountScreen() {
           <>
             {/* One step at a time: the code goes first, the hold comes once there is a code to type. */}
             {proof === "code" && !sent ? (
-              <Button variant="primary" wide label={t("proof.send")} loading={sending} onPress={() => void sendCode()} />
+              <Button
+                variant="primary"
+                wide
+                label={t("proof.send")}
+                loading={sending}
+                onPress={() => void sendCode()}
+              />
             ) : null}
             {proof === "code" && sent ? (
               <View style={styles.proof}>

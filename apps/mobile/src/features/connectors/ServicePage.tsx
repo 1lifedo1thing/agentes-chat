@@ -8,17 +8,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import {
-  Button,
-  EmptyState,
-  GroupedHeader,
-  GroupedList,
-  GroupedRow,
-  Icon,
-  SkeletonList,
-  Text,
-  useTheme,
-} from "@/ui";
+import { Button, EmptyState, GroupedHeader, GroupedList, GroupedRow, Icon, SkeletonList, Text, useTheme } from "@/ui";
 import { CoverBarBackdrop, CoverParallax, useCoverScroll } from "@/ui/cover";
 import { AgentFace } from "../shared/Face";
 import { LoadFailed } from "../shared/FirstUse";
@@ -29,13 +19,7 @@ import { BrandArt } from "./BrandArt";
 import { ConnectorIcon } from "./ConnectorIcon";
 import { useGallery } from "./ConnectorsScreen";
 import { openConnectForm, openConnection, useConnectNow } from "./connect";
-import {
-  capabilityLines,
-  connectChoices,
-  connectionOf,
-  galleryTiles,
-  serviceFacts,
-} from "./logic";
+import { capabilityLines, connectChoices, connectionOf, galleryTiles, serviceFacts } from "./logic";
 
 /** The page's brand art, behind the bar and the mark, going into the page under it. */
 const SKY = 300;

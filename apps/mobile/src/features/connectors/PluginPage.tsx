@@ -212,11 +212,7 @@ function Page({ plugin, g }: { plugin: PluginTile; g: ReturnType<typeof useGalle
               </GroupedHeader>
               <GroupedList>
                 {caps.map((l) => (
-                  <GroupedRow
-                    key={l.text}
-                    label={l.text}
-                    labelLines={0}
-                  />
+                  <GroupedRow key={l.text} label={l.text} labelLines={0} />
                 ))}
               </GroupedList>
             </>

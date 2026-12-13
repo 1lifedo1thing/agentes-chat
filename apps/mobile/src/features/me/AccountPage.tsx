@@ -254,7 +254,12 @@ export function AccountPage() {
       <View style={styles.gapBig} />
       <GroupedList>
         {/* Plain red words at the page's foot, as every destructive row of the settings; its page says what goes. */}
-        <GroupedRow label={t("mobile.me.deleteAccount")} danger centered onPress={() => router.push("/account-delete")} />
+        <GroupedRow
+          label={t("mobile.me.deleteAccount")}
+          danger
+          centered
+          onPress={() => router.push("/account-delete")}
+        />
       </GroupedList>
     </Page>
   );
