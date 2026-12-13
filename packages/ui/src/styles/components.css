@@ -14557,60 +14557,40 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 }
 
 /*
- * ── Fact strip: short facts in a row that wraps, icon + label over a one-line value, split by hairlines ──
+ * ── Fact strip: short facts in a row that wraps, each one line (icon, quiet label, value), split by hairlines ──
  * Each fact is as wide as its words: one that doesn't fit moves whole to the next line, and only a fact wider than the
  * whole strip wraps its own words. Every fact has the hairline before it: the strip starts that far to the left and
- * clips its first pixel, so a line never starts with one.
+ * clips its first pixel, so a line never starts with one. A bare icon, no frame: a framed tile and a label over the
+ * value made three short facts as tall as a form.
  */
 .ac-facts {
   display: flex;
   flex-wrap: wrap;
-  row-gap: 12px;
+  row-gap: 8px;
   margin: 0 0 0 -17px;
   clip-path: inset(0 0 0 1px);
 }
 .ac-facts__item {
   flex: 0 1 auto;
   display: grid;
-  grid-template-columns: 32px minmax(0, max-content);
-  grid-template-rows: auto auto;
-  column-gap: 10px;
-  align-items: center;
+  grid-template-columns: 16px max-content minmax(0, max-content);
+  column-gap: 6px;
+  align-items: baseline;
   min-width: 0;
   max-width: 100%;
   padding: 0 16px;
   border-left: 1px solid var(--line);
 }
-/* The icon in a pixel frame as tall as label and value: a 16×16 grid of 2px cells, one cell thick, the corners
-   stepped in by one cell. The frame is a mask over the icon's own colour at 45%, so a neutral fact's frame shows as
-   plainly as a toned one's (a hairline's grey all but vanishes beside them). */
 .ac-facts__icon {
-  position: relative;
-  grid-row: 1 / span 2;
-  /* At the label's top: a value that wraps grows down from it, the frame stays beside label and first line. */
+  display: inline-flex;
   align-self: start;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
+  /* On the 18px line's capitals. */
+  padding-top: 1px;
   color: var(--muted);
 }
-.ac-facts__icon::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, currentColor 45%, transparent);
-  -webkit-mask: var(--fact-frame-mask) center / 32px 32px no-repeat;
-  mask: var(--fact-frame-mask) center / 32px 32px no-repeat;
-  --fact-frame-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 15h12v1H2zM0 2h1v12H0zM15 2h1v12h-1zM1 1h1v1H1zM14 1h1v1h-1zM1 14h1v1H1zM14 14h1v1h-1z'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-.ac-facts__icon > * {
-  position: relative;
-}
 .ac-facts__label {
-  font-size: 11.5px;
-  line-height: 15px;
+  font-size: 13.5px;
+  line-height: 18px;
   color: var(--faint);
 }
 .ac-facts__value {
