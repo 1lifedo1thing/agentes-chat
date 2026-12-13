@@ -10079,7 +10079,8 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   flex: none;
   width: 76px;
   height: 76px;
-  margin-top: -38px;
+  /* Its foot level with a one-line name and handle's (the name, its padding, the handle line). */
+  margin-top: calc(-1 * var(--space-4));
   /* The avatar's own tile (radius 30%) is the face: the ring follows it. */
   border-radius: 30%;
   box-shadow: 0 0 0 6px var(--bg);
