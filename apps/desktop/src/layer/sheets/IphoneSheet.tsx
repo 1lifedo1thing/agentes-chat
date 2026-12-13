@@ -566,7 +566,6 @@ export function IphoneSheet({ onClose }: { onClose: () => void }) {
       screen="iphone"
       size={qr ? "lg" : undefined}
       title={t("devices.iphone.title")}
-      lead={t("desktop.iphone.lead")}
       help={
         <span className="dk-ip__tip ac-hintline">
           <span>{t("desktop.iphone.tip")}</span>
@@ -634,7 +633,7 @@ export function IphoneSheet({ onClose }: { onClose: () => void }) {
                         </span>
                       )}
                     </span>
-                    {(step === current || (step === "helper" && state === "todo")) && (
+                    {step === current && (
                       <span className="dk-fr__stepline" role={step === current ? "status" : undefined}>
                         {line(step)}
                         {step === current && step !== "developerMode" && (stalled || (looking && plugged)) && (

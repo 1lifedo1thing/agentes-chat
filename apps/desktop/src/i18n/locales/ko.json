@@ -628,14 +628,12 @@
     },
     "prepare": {
       "title": "macOS가 세 가지를 한 번만 물어봐요",
-      "lead": "이게 없으면 에이전트가 일하다가 멈춰서 물어봐요.",
       "notifications": "알림",
       "notificationsDesc": "에이전트가 나를 필요로 할 때.",
       "screenDesc": "에이전트가 화면에서 하는 일을 볼 수 있도록.",
       "diskDesc": "허용한 폴더를 macOS가 다시 묻지 않고 열 수 있도록.",
       "waitList": "열린 시스템 설정에서 목록의 agentes.chat을 켜세요.",
       "waitNotifications": "열린 시스템 설정에서 agentes.chat의 알림을 허용하세요.",
-      "help": "업데이트로 하나가 꺼지면 바로 알려 드릴게요.",
       "later": "나중에 하기"
     }
   },
@@ -1069,7 +1067,6 @@
     }
   },
   "iphone": {
-    "lead": "설정은 이 {{device}}가 해요. 단계에서 요청할 때만 iPhone을 탭하면 돼요.",
     "account": "Xcode의 Apple 계정",
     "checking": "이 {{device}}를 확인하는 중…",
     "checkingStall": "이 {{device}}이(가) 아직 응답하지 않아요. 메뉴 막대 아이콘에서 agentes.chat을 종료하고 다시 여세요.",

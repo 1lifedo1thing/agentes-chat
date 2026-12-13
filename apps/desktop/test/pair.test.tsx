@@ -273,9 +273,7 @@ describe("pairing from the app", () => {
       await act(async () => host.showLayer({ screen: "prepare", org: "Estúdio Norte", server: FAKE_SERVER }));
       await until(() => el.querySelector("h1")?.textContent === "macOS asks three things, once");
       expect(el.querySelector(".dk-sh__step")?.textContent).toBe("This Mac · 2 of 2");
-      expect(el.querySelector(".dk-sh__lead")?.textContent).toBe(
-        "Without them, agents stop in the middle of their work to ask.",
-      );
+      expect(el.querySelector(".dk-sh__lead")).toBeNull();
       // Kept from the start: macOS quitting the app now brings it back here.
       await until(() => host.mac.setup?.step === "prepare");
       expect(host.mac.setup).toMatchObject({ step: "prepare", org: "Estúdio Norte", server: FAKE_SERVER });
@@ -290,17 +288,17 @@ describe("pairing from the app", () => {
         "Screen Recording",
         "Full Disk Access",
       ]);
-      expect([...el.querySelectorAll(".dk-crow__text small")].map((n) => n.textContent)).toEqual([
-        "When an agent needs you.",
-        "So agents can see what they do on the screen.",
-        "To open the folders you allow without macOS asking again.",
+      // Why each is asked, behind its ⓘ: no line under the names.
+      expect(el.querySelector(".dk-crow__text small")).toBeNull();
+      expect([...el.querySelectorAll(".dk-crow button.ac-hint")].map((b) => b.getAttribute("aria-label"))).toEqual([
+        "About Notifications",
+        "About Screen Recording",
+        "About Full Disk Access",
       ]);
       expect(end("Notifications")).toBe("Allow");
       expect(end("Full Disk Access")).toBe("Allow");
       expect(el.querySelector(".dk-sh__wait")).toBeNull();
-      expect(el.querySelector(".dk-sh__help")?.textContent).toBe(
-        "If an update turns one off, we'll tell you right away.",
-      );
+      expect(el.querySelector(".dk-sh__help")).toBeNull();
       expect(button(el, "Do it later")).toBeTruthy();
       // The rows' glyphs in the sheets' picture column, no tile; each Allow bordered: Continue is the one primary.
       expect(el.querySelectorAll(".dk-sh__rows > .dk-crow > .dk-sh__icon").length).toBe(3);
@@ -411,10 +409,8 @@ describe("pairing from the app", () => {
       async (el) => {
         await until(() => rowOf(el, "Full Disk Access")?.querySelector(".dk-sh__wait"));
         expect(el.querySelectorAll(".dk-sh__wait").length).toBe(1);
-        // Not taken effect yet: the usual help line.
-        expect(el.querySelector(".dk-sh__help")?.textContent).toBe(
-          "If an update turns one off, we'll tell you right away.",
-        );
+        // Not taken effect yet: no footer note.
+        expect(el.querySelector(".dk-sh__help")).toBeNull();
       },
       {
         host: (host) => {

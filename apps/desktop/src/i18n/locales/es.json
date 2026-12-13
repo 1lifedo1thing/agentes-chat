@@ -634,14 +634,12 @@
     },
     "prepare": {
       "title": "macOS pide tres cosas, una sola vez",
-      "lead": "Sin ellas, los agentes se detienen a mitad del trabajo para pedirlas.",
       "notifications": "Notificaciones",
       "notificationsDesc": "Cuando un agente te necesita.",
       "screenDesc": "Para que los agentes vean lo que hacen en la pantalla.",
       "diskDesc": "Para abrir las carpetas que permitas sin que macOS vuelva a preguntar.",
       "waitList": "En los Ajustes del Sistema que se abrieron, activa agentes.chat en la lista.",
       "waitNotifications": "En los Ajustes del Sistema que se abrieron, permite las notificaciones de agentes.chat.",
-      "help": "Si una actualización desactiva alguno, te avisamos enseguida.",
       "later": "Hacerlo después"
     }
   },
@@ -1079,7 +1077,6 @@
     }
   },
   "iphone": {
-    "lead": "Esta {{device}} hace la configuración. Solo tocas el iPhone cuando un paso lo pide.",
     "account": "Cuenta de Apple en Xcode",
     "checking": "Revisando esta {{device}}…",
     "checkingStall": "Esta {{device}} aún no responde. Cierra agentes.chat desde su ícono en la barra de menús y vuelve a abrirlo.",

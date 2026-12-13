@@ -1595,9 +1595,6 @@
   "sheets.prepare.title": {
     "value": "macOS asks three things, once"
   },
-  "sheets.prepare.lead": {
-    "value": "Without them, agents stop in the middle of their work to ask."
-  },
   "sheets.prepare.notifications": {
     "value": "Notifications"
   },
@@ -1615,9 +1612,6 @@
   },
   "sheets.prepare.waitNotifications": {
     "value": "In the System Settings that opened, allow notifications for agentes.chat."
-  },
-  "sheets.prepare.help": {
-    "value": "If an update turns one off, we'll tell you right away."
   },
   "sheets.prepare.later": {
     "value": "Do it later"
@@ -2722,9 +2716,6 @@
   },
   "settings.app.otherServer": {
     "value": "Another server"
-  },
-  "iphone.lead": {
-    "value": "This {{device}} does the setup. You only tap on the iPhone when a step asks."
   },
   "iphone.account": {
     "value": "Apple Account in Xcode"

@@ -628,14 +628,12 @@
     },
     "prepare": {
       "title": "macOSが3つのことを一度だけ確認します",
-      "lead": "これがないと、エージェントは作業の途中で止まって確認します。",
       "notifications": "通知",
       "notificationsDesc": "エージェントがあなたを必要としたとき。",
       "screenDesc": "エージェントが画面上で何をしているか見られるように。",
       "diskDesc": "許可したフォルダを、macOSに何度も確認されずに開けるように。",
       "waitList": "開いたシステム設定で、リストのagentes.chatをオンにしてください。",
       "waitNotifications": "開いたシステム設定で、agentes.chatの通知を許可してください。",
-      "help": "アップデートでどれかがオフになったら、すぐにお知らせします。",
       "later": "あとで行う"
     }
   },
@@ -1069,7 +1067,6 @@
     }
   },
   "iphone": {
-    "lead": "設定はこの{{device}}が行います。iPhoneをタップするのは、手順に求められたときだけです。",
     "account": "XcodeのAppleアカウント",
     "checking": "この{{device}}を確認しています…",
     "checkingStall": "この{{device}}がまだ応答しません。メニューバーのアイコンからagentes.chatを終了して、もう一度開いてください。",

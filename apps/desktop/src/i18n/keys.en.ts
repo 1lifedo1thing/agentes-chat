@@ -733,7 +733,6 @@ export const desktopEn = {
     /** Right after, on a Mac: the three permissions agents need, one row each. */
     prepare: {
       title: "macOS asks three things, once",
-      lead: "Without them, agents stop in the middle of their work to ask.",
       /** macOS's notifications, as a row's title. */
       notifications: "Notifications",
       notificationsDesc: "When an agent needs you.",
@@ -742,7 +741,6 @@ export const desktopEn = {
       /** Under the row the person is turning on in System Settings, while the app waits for it. */
       waitList: "In the System Settings that opened, turn on agentes.chat in the list.",
       waitNotifications: "In the System Settings that opened, allow notifications for agentes.chat.",
-      help: "If an update turns one off, we'll tell you right away.",
       later: "Do it later",
     },
   },
@@ -1226,7 +1224,6 @@ export const desktopEn = {
     },
   },
   iphone: {
-    lead: "This {{device}} does the setup. You only tap on the iPhone when a step asks.",
     account: "Apple Account in Xcode",
     checking: "Looking at this {{device}}…",
     /** The app's own helper on this computer didn't answer for a while. */

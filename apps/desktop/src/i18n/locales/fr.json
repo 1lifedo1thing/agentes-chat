@@ -634,14 +634,12 @@
     },
     "prepare": {
       "title": "macOS demande trois choses, une seule fois",
-      "lead": "Sans elles, les agents s'arrêtent en plein travail pour demander.",
       "notifications": "Notifications",
       "notificationsDesc": "Quand un agent a besoin de vous.",
       "screenDesc": "Pour que les agents voient ce qu'ils font à l'écran.",
       "diskDesc": "Pour ouvrir les dossiers que vous autorisez sans que macOS redemande.",
       "waitList": "Dans les Réglages Système qui se sont ouverts, activez agentes.chat dans la liste.",
       "waitNotifications": "Dans les Réglages Système qui se sont ouverts, autorisez les notifications d'agentes.chat.",
-      "help": "Si une mise à jour en désactive une, nous vous le dirons tout de suite.",
       "later": "Plus tard"
     }
   },
@@ -1079,7 +1077,6 @@
     }
   },
   "iphone": {
-    "lead": "Ce {{device}} s'occupe de la configuration. Vous touchez l'iPhone seulement quand une étape le demande.",
     "account": "Compte Apple dans Xcode",
     "checking": "Vérification de ce {{device}}…",
     "checkingStall": "Ce {{device}} ne répond pas encore. Quittez agentes.chat depuis son icône dans la barre des menus et rouvrez-le.",

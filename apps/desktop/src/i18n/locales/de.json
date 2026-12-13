@@ -631,14 +631,12 @@
     },
     "prepare": {
       "title": "macOS fragt drei Dinge, nur einmal",
-      "lead": "Ohne sie halten Agenten mitten in der Arbeit an, um zu fragen.",
       "notifications": "Mitteilungen",
       "notificationsDesc": "Wenn ein Agent dich braucht.",
       "screenDesc": "Damit Agenten sehen, was sie auf dem Bildschirm tun.",
       "diskDesc": "Um die Ordner, die du erlaubst, zu öffnen, ohne dass macOS noch einmal fragt.",
       "waitList": "Schalte in den Systemeinstellungen, die sich geöffnet haben, agentes.chat in der Liste ein.",
       "waitNotifications": "Erlaube in den Systemeinstellungen, die sich geöffnet haben, Mitteilungen für agentes.chat.",
-      "help": "Wenn ein Update eine davon ausschaltet, sagen wir es dir sofort.",
       "later": "Später erledigen"
     }
   },
@@ -1074,7 +1072,6 @@
     }
   },
   "iphone": {
-    "lead": "Dieser {{device}} übernimmt die Einrichtung. Du tippst nur auf dem iPhone, wenn ein Schritt es verlangt.",
     "account": "Apple Account in Xcode",
     "checking": "Dieser {{device}} wird geprüft…",
     "checkingStall": "Dieser {{device}} antwortet noch nicht. Beende agentes.chat über sein Symbol in der Menüleiste und öffne es wieder.",

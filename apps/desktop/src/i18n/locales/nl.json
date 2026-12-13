@@ -631,14 +631,12 @@
     },
     "prepare": {
       "title": "macOS vraagt drie dingen, één keer",
-      "lead": "Zonder deze stoppen agents midden in hun werk om het te vragen.",
       "notifications": "Meldingen",
       "notificationsDesc": "Als een agent je nodig heeft.",
       "screenDesc": "Zodat agents kunnen zien wat ze op het scherm doen.",
       "diskDesc": "Om de mappen die je toestaat te openen zonder dat macOS opnieuw vraagt.",
       "waitList": "Zet in de Systeeminstellingen die opengingen agentes.chat aan in de lijst.",
       "waitNotifications": "Sta in de Systeeminstellingen die opengingen meldingen voor agentes.chat toe.",
-      "help": "Zet een update er een uit, dan zeggen we het je meteen.",
       "later": "Later doen"
     }
   },
@@ -1074,7 +1072,6 @@
     }
   },
   "iphone": {
-    "lead": "Deze {{device}} doet de instelling. Je tikt alleen op de iPhone als een stap erom vraagt.",
     "account": "Apple Account in Xcode",
     "checking": "Deze {{device}} wordt bekeken…",
     "checkingStall": "Deze {{device}} reageert nog niet. Stop agentes.chat via het symbool in de menubalk en open het opnieuw.",

@@ -631,14 +631,12 @@
     },
     "prepare": {
       "title": "macOS bir kez üç şey soruyor",
-      "lead": "Bunlar olmadan ajanlar sormak için işlerinin ortasında durur.",
       "notifications": "Bildirimler",
       "notificationsDesc": "Bir ajanın size ihtiyacı olduğunda.",
       "screenDesc": "Ajanlar ekranda ne yaptıklarını görebilsin diye.",
       "diskDesc": "İzin verdiğiniz klasörleri macOS yeniden sormadan açmak için.",
       "waitList": "Açılan Sistem Ayarları'nda listedeki agentes.chat'i açın.",
       "waitNotifications": "Açılan Sistem Ayarları'nda agentes.chat bildirimlerine izin verin.",
-      "help": "Bir güncelleme bunlardan birini kapatırsa hemen söyleriz.",
       "later": "Sonra yap"
     }
   },
@@ -1074,7 +1072,6 @@
     }
   },
   "iphone": {
-    "lead": "Kurulumu bu {{device}} yapar. iPhone'a yalnızca bir adım istediğinde dokunursunuz.",
     "account": "Xcode'daki Apple Hesabı",
     "checking": "Bu {{device}} kontrol ediliyor…",
     "checkingStall": "Bu {{device}} henüz yanıt vermiyor. Menü çubuğundaki simgesinden agentes.chat'ten çıkın ve yeniden açın.",

@@ -628,14 +628,12 @@
     },
     "prepare": {
       "title": "macOS 会询问三件事，只问一次",
-      "lead": "没有它们，智能体会在工作中途停下来询问。",
       "notifications": "通知",
       "notificationsDesc": "当智能体需要你时。",
       "screenDesc": "让智能体能看到自己在屏幕上做的事。",
       "diskDesc": "打开你允许的文件夹时，macOS 不会再次询问。",
       "waitList": "在打开的系统设置中，在列表里开启 agentes.chat。",
       "waitNotifications": "在打开的系统设置中，允许 agentes.chat 的通知。",
-      "help": "如果更新关掉了其中一项，我们会马上告诉你。",
       "later": "以后再说"
     }
   },
@@ -1069,7 +1067,6 @@
     }
   },
   "iphone": {
-    "lead": "这台 {{device}} 会完成设置。只有步骤提示时，你才需要在 iPhone 上点按。",
     "account": "Xcode 中的 Apple 账户",
     "checking": "正在检查这台 {{device}}…",
     "checkingStall": "这台 {{device}} 还没有响应。请从菜单栏图标退出 agentes.chat，然后重新打开。",

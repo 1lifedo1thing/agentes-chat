@@ -628,14 +628,12 @@
     },
     "prepare": {
       "title": "macOS menanyakan tiga hal, sekali saja",
-      "lead": "Tanpa ini, agen berhenti di tengah pekerjaan untuk bertanya.",
       "notifications": "Notifikasi",
       "notificationsDesc": "Saat agen butuh kamu.",
       "screenDesc": "Supaya agen bisa melihat apa yang mereka lakukan di layar.",
       "diskDesc": "Untuk membuka folder yang kamu izinkan tanpa macOS bertanya lagi.",
       "waitList": "Di Pengaturan Sistem yang terbuka, nyalakan agentes.chat di daftar.",
       "waitNotifications": "Di Pengaturan Sistem yang terbuka, izinkan notifikasi untuk agentes.chat.",
-      "help": "Kalau pembaruan mematikan salah satunya, kami langsung memberitahumu.",
       "later": "Nanti saja"
     }
   },
@@ -1069,7 +1067,6 @@
     }
   },
   "iphone": {
-    "lead": "{{device}} ini yang mengurus penyiapannya. Kamu hanya mengetuk iPhone saat sebuah langkah memintanya.",
     "account": "Akun Apple di Xcode",
     "checking": "Memeriksa {{device}} ini…",
     "checkingStall": "{{device}} ini belum merespons. Keluar dari agentes.chat lewat ikonnya di bar menu, lalu buka lagi.",

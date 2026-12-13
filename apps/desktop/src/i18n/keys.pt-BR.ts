@@ -667,14 +667,12 @@ export const desktopPtBR = {
     },
     prepare: {
       title: "O macOS pergunta três coisas, uma vez",
-      lead: "Sem elas, os agentes param no meio do trabalho para pedir.",
       notifications: "Avisos",
       notificationsDesc: "Quando um agente precisar de você.",
       screenDesc: "Para os agentes verem o que fazem na tela.",
       diskDesc: "Para abrir as pastas que você liberar sem o macOS pedir de novo.",
       waitList: "Nos Ajustes que abriram, ligue o agentes.chat na lista.",
       waitNotifications: "Nos Ajustes que abriram, permita os avisos do agentes.chat.",
-      help: "Se uma atualização desligar alguma, a gente avisa na hora.",
       later: "Fazer depois",
     },
   },
@@ -1124,7 +1122,6 @@ export const desktopPtBR = {
     },
   },
   iphone: {
-    lead: "Este {{device}} faz a configuração. Você só toca no iPhone quando um passo pedir.",
     account: "Conta Apple no Xcode",
     checking: "Olhando este {{device}}…",
     checkingStall:
