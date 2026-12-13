@@ -2084,10 +2084,7 @@
       "system": "Système",
       "whyTitle": "Pourquoi mon ordinateur demande-t-il de confirmer ?",
       "whyMac": "La version Mac n'est pas encore notariée par Apple, donc macOS demande une fois avant de l'ouvrir. Ensuite, elle s'ouvre directement et se met à jour toute seule.",
-      "whyWindows": "Le programme d'installation Windows ne porte pas encore de certificat Microsoft, donc Windows demande une fois avant de le lancer. Ensuite, l'app s'ouvre directement et se met à jour toute seule.",
-      "openSource": "Code source ouvert",
-      "onlyHere": "Publiée uniquement ici et dans les versions publiées du projet",
-      "signedUpdates": "Mises à jour signées"
+      "whyWindows": "Le programme d'installation Windows ne porte pas encore de certificat Microsoft, donc Windows demande une fois avant de le lancer. Ensuite, l'app s'ouvre directement et se met à jour toute seule."
     },
     "scene": {
       "finder": "Finder",

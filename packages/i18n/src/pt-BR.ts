@@ -2165,9 +2165,6 @@ export const ptBR = {
         "A versão para Mac ainda não é notarizada pela Apple, então o macOS pergunta uma vez antes de abrir. Depois disso, ele abre direto e se atualiza sozinho.",
       whyWindows:
         "O instalador do Windows ainda não tem o certificado da Microsoft, então o Windows pergunta uma vez antes de rodar. Depois disso, ele abre direto e se atualiza sozinho.",
-      openSource: "Código aberto",
-      onlyHere: "Publicado só aqui e nas releases do projeto",
-      signedUpdates: "Atualizações assinadas",
     },
     /** As palavras do próprio sistema nos desenhos: como o macOS, o Windows e o Ubuntu mostram em português. */
     scene: {

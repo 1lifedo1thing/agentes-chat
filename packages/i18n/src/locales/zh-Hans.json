@@ -1939,10 +1939,7 @@
       "system": "系统",
       "whyTitle": "为什么我的电脑要求确认？",
       "whyMac": "Mac 版本还没有经过 Apple 公证，所以 macOS 在打开前会询问一次。之后它会直接打开，并自动更新。",
-      "whyWindows": "Windows 安装程序还没有 Microsoft 证书，所以 Windows 在运行前会询问一次。之后应用会直接打开，并自动更新。",
-      "openSource": "开源",
-      "onlyHere": "只在这里和项目的发布页发布",
-      "signedUpdates": "签名更新"
+      "whyWindows": "Windows 安装程序还没有 Microsoft 证书，所以 Windows 在运行前会询问一次。之后应用会直接打开，并自动更新。"
     },
     "scene": {
       "finder": "访达",

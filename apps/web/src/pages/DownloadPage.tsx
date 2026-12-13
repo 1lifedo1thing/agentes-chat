@@ -107,20 +107,6 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
           <section className="dlp__why" aria-labelledby="dlp-why">
             <h2 id="dlp-why">{t("install.page.whyTitle")}</h2>
             <p>{t(system === "mac" ? "install.page.whyMac" : "install.page.whyWindows")}</p>
-            <ul className="dlp__marks">
-              <li className="ac-iconline">
-                <Icon name="check" size={16} />
-                {t("install.page.openSource")}
-              </li>
-              <li className="ac-iconline">
-                <Icon name="check" size={16} />
-                {t("install.page.onlyHere")}
-              </li>
-              <li className="ac-iconline">
-                <Icon name="check" size={16} />
-                {t("install.page.signedUpdates")}
-              </li>
-            </ul>
           </section>
         )}
 
@@ -141,7 +127,10 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
               }))}
             />
           </div>
-          <InstallSteps key={`${system}-${arm}`} build={{ system, arm }} release={release} />
+          {/* No build for this system: the hero says so, and there is nothing to install. */}
+          {(release || build.isPending) && (
+            <InstallSteps key={`${system}-${arm}`} build={{ system, arm }} release={release} />
+          )}
         </section>
 
         <section className="dlp__why dlp__phone" aria-labelledby="dlp-phone">

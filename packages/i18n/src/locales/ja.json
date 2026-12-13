@@ -1939,10 +1939,7 @@
       "system": "システム",
       "whyTitle": "コンピューターが確認を求めるのはなぜですか？",
       "whyMac": "Mac版はまだAppleの公証を受けていないため、開く前にmacOSが一度だけ確認を求めます。その後はすぐに開き、自動でアップデートされます。",
-      "whyWindows": "WindowsのインストーラーにはまだMicrosoftの証明書がないため、実行する前にWindowsが一度だけ確認を求めます。その後はすぐに開き、自動でアップデートされます。",
-      "openSource": "オープンソース",
-      "onlyHere": "公開はここと、プロジェクトのリリースだけです",
-      "signedUpdates": "署名付きのアップデート"
+      "whyWindows": "WindowsのインストーラーにはまだMicrosoftの証明書がないため、実行する前にWindowsが一度だけ確認を求めます。その後はすぐに開き、自動でアップデートされます。"
     },
     "scene": {
       "finder": "Finder",

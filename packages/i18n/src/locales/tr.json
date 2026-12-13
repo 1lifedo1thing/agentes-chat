@@ -2010,10 +2010,7 @@
       "system": "Sistem",
       "whyTitle": "Bilgisayarım neden onay istiyor?",
       "whyMac": "Mac sürümü henüz Apple tarafından onaylanmadı (notarize edilmedi), bu yüzden macOS açmadan önce bir kez sorar. Sonrasında doğrudan açılır ve kendini günceller.",
-      "whyWindows": "Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor, bu yüzden Windows çalıştırmadan önce bir kez sorar. Sonrasında uygulama doğrudan açılır ve kendini günceller.",
-      "openSource": "Açık kaynak",
-      "onlyHere": "Yalnızca burada ve projenin sürümlerinde yayımlanır",
-      "signedUpdates": "İmzalı güncellemeler"
+      "whyWindows": "Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor, bu yüzden Windows çalıştırmadan önce bir kez sorar. Sonrasında uygulama doğrudan açılır ve kendini günceller."
     },
     "scene": {
       "finder": "Finder",

@@ -2083,10 +2083,7 @@
       "system": "Sistema",
       "whyTitle": "Perché il mio computer chiede di confermare?",
       "whyMac": "La versione per Mac non è ancora autenticata da Apple, quindi macOS chiede una volta prima di aprirla. Dopo, si apre subito e si aggiorna da sola.",
-      "whyWindows": "Il programma di installazione per Windows non ha ancora un certificato Microsoft, quindi Windows chiede una volta prima di avviarlo. Dopo, l'app si apre subito e si aggiorna da sola.",
-      "openSource": "Codice aperto",
-      "onlyHere": "Pubblicata solo qui e nelle release del progetto",
-      "signedUpdates": "Aggiornamenti firmati"
+      "whyWindows": "Il programma di installazione per Windows non ha ancora un certificato Microsoft, quindi Windows chiede una volta prima di avviarlo. Dopo, l'app si apre subito e si aggiorna da sola."
     },
     "scene": {
       "finder": "Finder",

@@ -2156,10 +2156,7 @@
       "system": "System",
       "whyTitle": "Dlaczego komputer prosi o potwierdzenie?",
       "whyMac": "Wersja na Maca nie jest jeszcze notaryzowana przez Apple, więc macOS raz pyta, zanim ją otworzy. Potem otwiera się od razu i sama się aktualizuje.",
-      "whyWindows": "Instalator na Windows nie ma jeszcze certyfikatu Microsoft, więc Windows raz pyta, zanim go uruchomi. Potem aplikacja otwiera się od razu i sama się aktualizuje.",
-      "openSource": "Otwarty kod źródłowy",
-      "onlyHere": "Publikowana tylko tutaj i w wydaniach projektu",
-      "signedUpdates": "Podpisane aktualizacje"
+      "whyWindows": "Instalator na Windows nie ma jeszcze certyfikatu Microsoft, więc Windows raz pyta, zanim go uruchomi. Potem aplikacja otwiera się od razu i sama się aktualizuje."
     },
     "scene": {
       "finder": "Finder",

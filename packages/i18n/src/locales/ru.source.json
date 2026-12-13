@@ -4932,15 +4932,6 @@
   "install.page.whyWindows": {
     "value": "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself."
   },
-  "install.page.openSource": {
-    "value": "Open source"
-  },
-  "install.page.onlyHere": {
-    "value": "Published only here and in the project's releases"
-  },
-  "install.page.signedUpdates": {
-    "value": "Signed updates"
-  },
   "install.scene.finder": {
     "value": "Finder"
   },

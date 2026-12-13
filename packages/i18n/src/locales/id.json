@@ -1939,10 +1939,7 @@
       "system": "Sistem",
       "whyTitle": "Kenapa komputerku meminta konfirmasi?",
       "whyMac": "Versi Mac belum dinotarisasi oleh Apple, jadi macOS bertanya sekali sebelum membukanya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
-      "whyWindows": "Penginstal Windows belum membawa sertifikat Microsoft, jadi Windows bertanya sekali sebelum menjalankannya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
-      "openSource": "Sumber terbuka",
-      "onlyHere": "Hanya diterbitkan di sini dan di rilis proyek",
-      "signedUpdates": "Pembaruan bertanda tangan"
+      "whyWindows": "Penginstal Windows belum membawa sertifikat Microsoft, jadi Windows bertanya sekali sebelum menjalankannya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri."
     },
     "scene": {
       "finder": "Finder",

@@ -2083,10 +2083,7 @@
       "system": "Sistema",
       "whyTitle": "¿Por qué mi computadora pide confirmación?",
       "whyMac": "La versión para Mac todavía no está notarizada por Apple, así que macOS pregunta una vez antes de abrirla. Después, se abre directamente y se actualiza sola.",
-      "whyWindows": "El instalador de Windows todavía no lleva un certificado de Microsoft, así que Windows pregunta una vez antes de ejecutarlo. Después, la app se abre directamente y se actualiza sola.",
-      "openSource": "Código abierto",
-      "onlyHere": "Publicada solo aquí y en los lanzamientos del proyecto",
-      "signedUpdates": "Actualizaciones firmadas"
+      "whyWindows": "El instalador de Windows todavía no lleva un certificado de Microsoft, así que Windows pregunta una vez antes de ejecutarlo. Después, la app se abre directamente y se actualiza sola."
     },
     "scene": {
       "finder": "Finder",

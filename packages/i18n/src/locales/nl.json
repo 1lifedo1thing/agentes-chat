@@ -2011,10 +2011,7 @@
       "system": "Systeem",
       "whyTitle": "Waarom vraagt mijn computer om een bevestiging?",
       "whyMac": "De Mac-versie is nog niet door Apple genotariseerd, dus macOS vraagt één keer om bevestiging voordat hij opent. Daarna opent hij meteen en werkt hij zichzelf bij.",
-      "whyWindows": "Het Windows-installatieprogramma heeft nog geen Microsoft-certificaat, dus Windows vraagt één keer om bevestiging voordat het start. Daarna opent de app meteen en werkt hij zichzelf bij.",
-      "openSource": "Opensource",
-      "onlyHere": "Alleen hier en in de releases van het project gepubliceerd",
-      "signedUpdates": "Ondertekende updates"
+      "whyWindows": "Het Windows-installatieprogramma heeft nog geen Microsoft-certificaat, dus Windows vraagt één keer om bevestiging voordat het start. Daarna opent de app meteen en werkt hij zichzelf bij."
     },
     "scene": {
       "finder": "Finder",

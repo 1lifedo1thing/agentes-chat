@@ -2014,10 +2014,7 @@
       "system": "System",
       "whyTitle": "Warum bittet mein Computer um eine Bestätigung?",
       "whyMac": "Die Mac-Version ist noch nicht von Apple notarisiert, deshalb fragt macOS einmal nach, bevor sie sich öffnet. Danach öffnet sie sich sofort und aktualisiert sich selbst.",
-      "whyWindows": "Das Windows-Installationsprogramm trägt noch kein Microsoft-Zertifikat, deshalb fragt Windows einmal nach, bevor es startet. Danach öffnet sich die App sofort und aktualisiert sich selbst.",
-      "openSource": "Open Source",
-      "onlyHere": "Nur hier und in den Releases des Projekts veröffentlicht",
-      "signedUpdates": "Signierte Updates"
+      "whyWindows": "Das Windows-Installationsprogramm trägt noch kein Microsoft-Zertifikat, deshalb fragt Windows einmal nach, bevor es startet. Danach öffnet sich die App sofort und aktualisiert sich selbst."
     },
     "scene": {
       "finder": "Finder",

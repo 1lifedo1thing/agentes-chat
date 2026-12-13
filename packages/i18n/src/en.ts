@@ -2251,9 +2251,6 @@ export const en = {
         "The Mac version isn't notarized by Apple yet, so macOS asks once before it opens. After that it opens straight away and updates itself.",
       whyWindows:
         "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself.",
-      openSource: "Open source",
-      onlyHere: "Published only here and in the project's releases",
-      signedUpdates: "Signed updates",
     },
     /** The system's own words in the drawings: as the system shows them in this language. */
     scene: {

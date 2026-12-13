@@ -1939,10 +1939,7 @@
       "system": "시스템",
       "whyTitle": "컴퓨터가 왜 확인을 요청하나요?",
       "whyMac": "Mac 버전은 아직 Apple의 공증을 받지 않아서, 열기 전에 macOS가 한 번 확인을 요청해요. 그다음부터는 바로 열리고 스스로 업데이트돼요.",
-      "whyWindows": "Windows 설치 프로그램에는 아직 Microsoft 인증서가 없어서, 실행하기 전에 Windows가 한 번 확인을 요청해요. 그다음부터는 바로 열리고 스스로 업데이트돼요.",
-      "openSource": "오픈 소스",
-      "onlyHere": "여기와 프로젝트 릴리스에만 게시돼요",
-      "signedUpdates": "서명된 업데이트"
+      "whyWindows": "Windows 설치 프로그램에는 아직 Microsoft 인증서가 없어서, 실행하기 전에 Windows가 한 번 확인을 요청해요. 그다음부터는 바로 열리고 스스로 업데이트돼요."
     },
     "scene": {
       "finder": "Finder",
