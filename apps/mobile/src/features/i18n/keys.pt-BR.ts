@@ -1312,10 +1312,6 @@ export const featureKeysPtBR = {
   },
   delete: {
     introGrace: "Você tem 7 dias para mudar de ideia.",
-    goes: {
-      account: "Sua conta, seus acessos e suas sessões somem.",
-      phones: "Este celular e os outros param de receber avisos.",
-    },
     addPasswordFirst: "Adicione uma senha à sua conta no site antes, e digite ela aqui.",
     addPasswordWeb: "Adicionar senha no site",
     onThisComputer: "Apague pelo app do agentes.chat no computador onde este servidor roda.",

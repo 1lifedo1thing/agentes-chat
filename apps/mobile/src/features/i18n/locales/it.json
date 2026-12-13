@@ -1317,10 +1317,6 @@
   },
   "delete": {
     "introGrace": "Hai 7 giorni per cambiare idea.",
-    "goes": {
-      "account": "Il tuo account, i tuoi accessi e le tue sessioni spariscono.",
-      "phones": "Questo telefono e gli altri smettono di ricevere avvisi."
-    },
     "addPasswordFirst": "Prima aggiungi una password al tuo account sul sito, poi scrivila qui.",
     "addPasswordWeb": "Aggiungi una password sul sito",
     "onThisComputer": "Eliminalo nell'app agentes.chat sul computer su cui gira questo server.",

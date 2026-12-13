@@ -3038,12 +3038,6 @@
   "delete.introGrace": {
     "value": "You have 7 days to change your mind."
   },
-  "delete.goes.account": {
-    "value": "Your account, your access and your sessions are gone."
-  },
-  "delete.goes.phones": {
-    "value": "This phone and the others stop getting alerts."
-  },
   "delete.addPasswordFirst": {
     "value": "Add a password to your account on the website first, then type it here."
   },

@@ -1238,10 +1238,6 @@
   },
   "delete": {
     "introGrace": "Je hebt 7 dagen om van gedachten te veranderen.",
-    "goes": {
-      "account": "Je account, je toegang en je sessies verdwijnen.",
-      "phones": "Deze telefoon en de andere krijgen geen meldingen meer."
-    },
     "addPasswordFirst": "Voeg eerst op de website een wachtwoord toe aan je account en typ het dan hier.",
     "addPasswordWeb": "Een wachtwoord toevoegen op de website",
     "onThisComputer": "Verwijder het in de agentes.chat-app op de computer waarop deze server draait.",

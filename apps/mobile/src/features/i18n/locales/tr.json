@@ -1238,10 +1238,6 @@
   },
   "delete": {
     "introGrace": "Fikrinizi değiştirmek için 7 gününüz var.",
-    "goes": {
-      "account": "Hesabınız, erişimleriniz ve oturumlarınız silinir.",
-      "phones": "Bu telefon ve diğerleri artık uyarı almaz."
-    },
     "addPasswordFirst": "Önce web sitesinden hesabınıza bir şifre ekleyin, sonra buraya yazın.",
     "addPasswordWeb": "Web sitesinde şifre ekle",
     "onThisComputer": "Bu sunucuyu çalıştıran bilgisayardaki agentes.chat uygulamasından silin.",

@@ -1368,10 +1368,6 @@ export const featureKeysEn = {
   },
   delete: {
     introGrace: "You have 7 days to change your mind.",
-    goes: {
-      account: "Your account, your access and your sessions are gone.",
-      phones: "This phone and the others stop getting alerts.",
-    },
     /** No password, and no way to sign in again here: the website adds one. */
     addPasswordFirst: "Add a password to your account on the website first, then type it here.",
     addPasswordWeb: "Add a password on the website",

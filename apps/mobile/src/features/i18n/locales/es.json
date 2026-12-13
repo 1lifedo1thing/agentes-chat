@@ -1317,10 +1317,6 @@
   },
   "delete": {
     "introGrace": "Tienes 7 días para cambiar de opinión.",
-    "goes": {
-      "account": "Tu cuenta, tu acceso y tus sesiones desaparecen.",
-      "phones": "Este teléfono y los demás dejan de recibir alertas."
-    },
     "addPasswordFirst": "Primero agrega una contraseña a tu cuenta en el sitio web y después escríbela aquí.",
     "addPasswordWeb": "Agregar una contraseña en el sitio web",
     "onThisComputer": "Bórralo en la app de agentes.chat en la computadora donde corre este servidor.",

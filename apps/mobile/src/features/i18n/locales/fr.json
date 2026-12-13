@@ -1317,10 +1317,6 @@
   },
   "delete": {
     "introGrace": "Vous avez 7 jours pour changer d'avis.",
-    "goes": {
-      "account": "Votre compte, vos accès et vos sessions disparaissent.",
-      "phones": "Ce téléphone et les autres ne reçoivent plus d'alertes."
-    },
     "addPasswordFirst": "Ajoutez d'abord un mot de passe à votre compte sur le site, puis saisissez-le ici.",
     "addPasswordWeb": "Ajouter un mot de passe sur le site",
     "onThisComputer": "Supprimez-le dans l'app agentes.chat sur l'ordinateur où tourne ce serveur.",

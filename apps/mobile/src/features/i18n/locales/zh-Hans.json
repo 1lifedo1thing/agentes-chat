@@ -1156,10 +1156,6 @@
   },
   "delete": {
     "introGrace": "你有 7 天时间改变主意。",
-    "goes": {
-      "account": "你的账号、访问权限和会话都将被删除。",
-      "phones": "这台手机和其他手机将不再收到提醒。"
-    },
     "addPasswordFirst": "请先在网站上为你的账号添加密码，然后在这里输入。",
     "addPasswordWeb": "在网站上添加密码",
     "onThisComputer": "请在运行此服务器的电脑上的 agentes.chat 应用中删除。",

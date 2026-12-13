@@ -1156,10 +1156,6 @@
   },
   "delete": {
     "introGrace": "Kamu punya 7 hari untuk berubah pikiran.",
-    "goes": {
-      "account": "Akunmu, aksesmu, dan sesimu akan hilang.",
-      "phones": "Ponsel ini dan ponsel lainnya berhenti menerima peringatan."
-    },
     "addPasswordFirst": "Tambahkan kata sandi ke akunmu di situs web dulu, lalu ketik di sini.",
     "addPasswordWeb": "Tambahkan kata sandi di situs web",
     "onThisComputer": "Hapus di aplikasi agentes.chat di komputer yang menjalankan server ini.",
