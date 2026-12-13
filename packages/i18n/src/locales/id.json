@@ -25439,7 +25439,6 @@
     "ring": {
       "title": "{{name}} menelepon",
       "place": "Panggilan suara di {{place}}",
-      "placeDm": "Panggilan suara",
       "decline": "Tolak",
       "reply": "Balas",
       "answer": "Angkat"

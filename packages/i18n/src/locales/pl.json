@@ -27655,7 +27655,6 @@
     "ring": {
       "title": "{{name}} dzwoni",
       "place": "Rozmowa głosowa w: {{place}}",
-      "placeDm": "Rozmowa głosowa",
       "decline": "Odrzuć",
       "reply": "Odpisz",
       "answer": "Odbierz"

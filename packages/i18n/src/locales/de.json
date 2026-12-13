@@ -26111,7 +26111,6 @@
     "ring": {
       "title": "{{name}} ruft an",
       "place": "Sprachanruf in {{place}}",
-      "placeDm": "Sprachanruf",
       "decline": "Ablehnen",
       "reply": "Antworten",
       "answer": "Annehmen"

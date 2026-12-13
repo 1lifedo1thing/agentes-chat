@@ -26956,7 +26956,6 @@
     "ring": {
       "title": "{{name}} ti sta chiamando",
       "place": "Chiamata vocale in {{place}}",
-      "placeDm": "Chiamata vocale",
       "decline": "Rifiuta",
       "reply": "Rispondi",
       "answer": "Accetta"

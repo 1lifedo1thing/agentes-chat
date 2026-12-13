@@ -26026,7 +26026,6 @@
     "ring": {
       "title": "{{name}} arıyor",
       "place": "{{place}} içinde sesli arama",
-      "placeDm": "Sesli arama",
       "decline": "Reddet",
       "reply": "Yanıtla",
       "answer": "Cevapla"

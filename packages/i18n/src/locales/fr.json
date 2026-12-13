@@ -26936,7 +26936,6 @@
     "ring": {
       "title": "{{name}} vous appelle",
       "place": "Appel vocal dans {{place}}",
-      "placeDm": "Appel vocal",
       "decline": "Refuser",
       "reply": "Répondre",
       "answer": "Décrocher"

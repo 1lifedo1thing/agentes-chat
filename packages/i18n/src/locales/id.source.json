@@ -63586,9 +63586,6 @@
   "call.ring.place": {
     "value": "Voice call in {{place}}"
   },
-  "call.ring.placeDm": {
-    "value": "Voice call"
-  },
   "call.ring.decline": {
     "value": "Decline"
   },

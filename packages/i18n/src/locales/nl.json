@@ -26292,7 +26292,6 @@
     "ring": {
       "title": "{{name}} belt",
       "place": "Spraakgesprek in {{place}}",
-      "placeDm": "Spraakgesprek",
       "decline": "Weigeren",
       "reply": "Antwoorden",
       "answer": "Opnemen"

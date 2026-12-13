@@ -25332,7 +25332,6 @@
     "ring": {
       "title": "{{name}}から着信",
       "place": "{{place}}の音声通話",
-      "placeDm": "音声通話",
       "decline": "拒否",
       "reply": "返信",
       "answer": "応答"

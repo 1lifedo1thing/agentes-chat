@@ -26783,7 +26783,6 @@
     "ring": {
       "title": "{{name}} te está llamando",
       "place": "Llamada de voz en {{place}}",
-      "placeDm": "Llamada de voz",
       "decline": "Rechazar",
       "reply": "Responder",
       "answer": "Contestar"

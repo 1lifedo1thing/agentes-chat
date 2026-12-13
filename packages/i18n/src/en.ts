@@ -28083,7 +28083,6 @@ export const en = {
     ring: {
       title: "{{name}} is calling",
       place: "Voice call in {{place}}",
-      placeDm: "Voice call",
       decline: "Decline",
       reply: "Reply",
       answer: "Answer",

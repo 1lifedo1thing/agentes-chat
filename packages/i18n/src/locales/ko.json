@@ -25324,7 +25324,6 @@
     "ring": {
       "title": "{{name}}의 전화",
       "place": "{{place}} 음성 통화",
-      "placeDm": "음성 통화",
       "decline": "거절",
       "reply": "답장",
       "answer": "받기"

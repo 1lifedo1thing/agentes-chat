@@ -27445,7 +27445,6 @@ export const ptBR = {
     ring: {
       title: "{{name}} está ligando",
       place: "Chamada de voz em {{place}}",
-      placeDm: "Chamada de voz",
       decline: "Recusar",
       reply: "Responder",
       answer: "Atender",
