@@ -254,3 +254,6 @@ Short records of decisions that shape the backend. One file per decision, number
 | [0300](0300-temporary-drive-links.md) | Expiring public short links for a saved Drive file or collection (superseded by 0302) |
 | [0301](0301-agent-packages.md) | Lodi reviews and installs a declarative .agentes package with a single decision by the sender (proposed) |
 | [0302](0302-public-drive-access.md) | Public Drive viewer and direct file URLs, valid for 24 hours by default or until revoked |
+| [0303](0303-personal-browser-devices.md) | A personal Chromium browser profile as a device, paired by its owner and shared with selected agents in direct conversations (proposed) |
+| [0304](0304-browser-autonomy.md) | Autonomous work in a shared tab and local review of critical actions (proposed) |
+| [0305](0305-browser-tab-groups.md) | Native Chromium groups and toolbar indicators for an agent's tabs (proposed) |
