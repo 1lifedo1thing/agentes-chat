@@ -203,6 +203,9 @@ function UsageState({ usage, signedOut }: { usage: PlanUsage | null; signedOut: 
   );
 }
 
+/** At most this many faces on an account's row and its Agentes row, then their count. */
+const AGENT_FACES = 4;
+
 /** The faces of the agents an account thinks for, their names on hover. Nothing when none does. */
 function AccountAgents({ logins }: { logins: readonly AiHubAccount[] }) {
   const { t } = useTranslation();
@@ -214,9 +217,10 @@ function AccountAgents({ logins }: { logins: readonly AiHubAccount[] }) {
   const who = joinNames(names, t);
   return (
     <AvatarStack className="aa-agents" title={who} aria-label={who}>
-      {ids.slice(0, 4).map((id) => (
+      {ids.slice(0, AGENT_FACES).map((id) => (
         <AgentAvatar key={id} agentId={id} name={dir.agentById.get(id)?.name ?? ""} size="xs" />
       ))}
+      {ids.length > AGENT_FACES && <span className="ac-avatar-stack__more">+{ids.length - AGENT_FACES}</span>}
     </AvatarStack>
   );
 }
@@ -482,8 +486,6 @@ const MODES: readonly AccountAudienceMode[] = ["owner", "admins", "roles", "peop
 const PERMISSIONS: readonly Permission[] = ["manage", "use", "reply"];
 /** The detail's pages: its rows open each one in the same dialog, ‹ and Esc going back. */
 type Page = "main" | "agents" | "usage" | Permission;
-/** At most this many faces on the Agentes row, then their count. */
-const AGENT_FACES = 4;
 
 /**
  * An account opened, as a channel's settings (ADR 0059, addendum 2026-12-08): its limits, then a row each for its
