@@ -1817,10 +1817,6 @@
         "setup": "Configuration de l'espace de travail",
         "desktop": "Écran de l'ordinateur"
       },
-      "asksYou": "Fusionner et publier demandent votre approbation, sauf si l'agent ne demande jamais.",
-      "asksOwner": "Fusionner et publier demandent l'approbation de {{name}}, sauf si l'agent ne demande jamais.",
-      "asksOwnerRole": "Fusionner et publier demandent l'approbation d'une personne ayant le rôle {{role}}, sauf si l'agent ne demande jamais.",
-      "asksAdmins": "Fusionner et publier demandent l'approbation d'un admin, sauf si l'agent ne demande jamais.",
       "empty": "Pour l'instant, seulement la conversation."
     }
   },

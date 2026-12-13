@@ -1821,10 +1821,7 @@ export const featureKeysPtBR = {
         setup: "Configurar o workspace",
         desktop: "Tela do computador",
       },
-      asksYou: "Merge e publicar pedem sua aprovação, a não ser que o agente nunca pergunte.",
-      asksOwner: "Merge e publicar pedem a aprovação de {{name}}, a não ser que o agente nunca pergunte.",
-      asksOwnerRole: "Merge e publicar pedem a aprovação de quem tem {{role}}, a não ser que o agente nunca pergunte.",
-      asksAdmins: "Merge e publicar pedem a aprovação de quem administra, a não ser que o agente nunca pergunte.",
+
       empty: "Por enquanto, só conversa.",
     },
   },

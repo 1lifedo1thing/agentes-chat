@@ -1817,10 +1817,6 @@
         "setup": "Configuración del espacio de trabajo",
         "desktop": "Pantalla de la computadora"
       },
-      "asksYou": "Hacer merge y publicar piden tu aprobación, salvo que el agente no pregunte nunca.",
-      "asksOwner": "Hacer merge y publicar piden la aprobación de {{name}}, salvo que el agente no pregunte nunca.",
-      "asksOwnerRole": "Hacer merge y publicar piden la aprobación de quien tenga el rol {{role}}, salvo que el agente no pregunte nunca.",
-      "asksAdmins": "Hacer merge y publicar piden la aprobación de un admin, salvo que el agente no pregunte nunca.",
       "empty": "Por ahora, solo conversación."
     }
   },
