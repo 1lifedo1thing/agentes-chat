@@ -69,6 +69,41 @@ function team(state: FakeState, people: readonly (readonly [string, string])[]) 
   return Object.fromEntries(state.agents.map((a) => [a.name, { agentId: a.id, name: a.name }]));
 }
 
+/**
+ * The workspace's API card with an agent past its budget, one near it and two well under, biggest first as the server
+ * sends them: each row's percent takes its tone and every bar its agent's colour.
+ */
+export function apiBudgets(state: FakeState) {
+  const who = team(state, [
+    ["Ada", "violet"],
+    ["Atlas", "sky"],
+    ["Bea", "rose"],
+    ["Caio", "teal"],
+  ]);
+  const row = (name: string, spent: number, budget: number, tokens: number, money: boolean) => {
+    const agent = who[name];
+    if (!agent) throw new Error(`Expected ${name} in the team`);
+    return {
+      ...agent,
+      tokens,
+      budgetPercent: Math.round((spent / budget) * 1000) / 10,
+      ...(money ? { costUsd: spent, budgetUsd: budget } : {}),
+    };
+  };
+  state.planUsage = (money) => ({
+    month: new Date().toISOString().slice(0, 7),
+    money,
+    accounts: [],
+    api: [
+      row("Ada", 52, 50, 4_800_000, money),
+      row("Atlas", 84.2, 100, 6_100_000, money),
+      row("Bea", 20.5, 50, 1_900_000, money),
+      row("Caio", 0.6, 20, 90_000, money),
+    ],
+  });
+  return state;
+}
+
 let machines = 0;
 /** A plan account as the overview lists it: someone else's unless said, on its own computer unless said. */
 function info(over: Partial<PlanAccountInfo> & Pick<PlanAccountInfo, "kind">): PlanAccountInfo {

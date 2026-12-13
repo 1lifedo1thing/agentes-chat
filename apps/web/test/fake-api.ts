@@ -79,6 +79,7 @@ import type {
   MySuggestion,
   NewAgentSetup,
   NotebookPage,
+  OrgPlanUsage,
   OrgRole,
   OrgSettings,
   OrgStanding,
@@ -516,6 +517,8 @@ export interface FakeState {
   composioUsage?: ComposioUsage;
   /** IA e uso › Uso (`GET …/usage/overview`, ADR 0296); default: `fakeUsageOverview`. */
   usageOverview?: (money: boolean, period: UsageOverview["period"]) => UsageOverview;
+  /** IA e uso › Uso's plans and API per agent (`GET …/plan-usage`); default: one plan account and Atlas at 23%. */
+  planUsage?: (money: boolean) => OrgPlanUsage;
   /** What the organization's GitHub reaches (`githubApp.repositories`); unset = not connected. */
   githubRepos?: GitHubRepositories;
   /** The GitHub connection whose token GitHub no longer takes (its id): skills from private links say so. */
@@ -2973,20 +2976,21 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         log("orgs.actOnTeamWeek", orgId, messageId, act);
       },
       usageOverview: async (_orgId, period = "month") => (state.usageOverview ?? fakeUsageOverview)(seesCost(), period),
-      planUsage: async () => ({
-        month: new Date().toISOString().slice(0, 7),
-        money: seesCost(),
-        accounts: [fakePlanAccount(seesCost())],
-        api: [
-          {
-            agentId: ATLAS_ID,
-            name: "Atlas",
-            tokens: 1_100_000,
-            budgetPercent: 23,
-            ...(seesCost() ? { costUsd: 11.5, budgetUsd: 50, budgetIsDefault: true } : {}),
-          },
-        ],
-      }),
+      planUsage: async () =>
+        state.planUsage?.(seesCost()) ?? {
+          month: new Date().toISOString().slice(0, 7),
+          money: seesCost(),
+          accounts: [fakePlanAccount(seesCost())],
+          api: [
+            {
+              agentId: ATLAS_ID,
+              name: "Atlas",
+              tokens: 1_100_000,
+              budgetPercent: 23,
+              ...(seesCost() ? { costUsd: 11.5, budgetUsd: 50, budgetIsDefault: true } : {}),
+            },
+          ],
+        },
       audit: async (_orgId, query = {}) => {
         const rows = (state.audit ?? []).filter(
           (r) =>
