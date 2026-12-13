@@ -66,7 +66,15 @@ export function ImportScreen() {
         <>
           {mayExport ? (
             <>
-              <GroupedHeader>{t("settings.import.exportTitle")}</GroupedHeader>
+              {/* What the export never holds, behind the header's ⓘ, as the web's line under it. */}
+              <GroupedHeader
+                hint={{
+                  name: t("common.about", { label: t("settings.import.exportTitle") }),
+                  text: t("settings.import.neverLine"),
+                }}
+              >
+                {t("settings.import.exportTitle")}
+              </GroupedHeader>
               <GroupedList>
                 <GroupedRow
                   icon="down"

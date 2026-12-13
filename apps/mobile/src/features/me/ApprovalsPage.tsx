@@ -85,9 +85,12 @@ export function ApprovalsPage() {
               which always shows. */}
           {solo && !cover ? null : (
             <>
-              {/* What always stays the person's, behind the header's ⓘ. */}
+              {/* What the cover decides and what always stays the person's, behind the header's ⓘ. */}
               <GroupedHeader
-                hint={{ name: t("common.about", { label: t("approvalCover.title") }), text: t("approvalCover.lock") }}
+                hint={{
+                  name: t("common.about", { label: t("approvalCover.title") }),
+                  text: t("common.joinSentences", { a: t("approvalCover.subtitle"), b: t("approvalCover.lock") }),
+                }}
               >
                 {t("approvalCover.title")}
               </GroupedHeader>
