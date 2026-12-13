@@ -7987,7 +7987,7 @@
     "worksIn": "Bekerja di",
     "how": "Cara kerja {{name}}",
     "howBlank": "Cara kerjanya",
-    "instructionsPlaceholder": "Apa yang ia lakukan, apa yang ia hindari, kepada siapa ia minta bantuan",
+    "instructionsPlaceholder": "Aturan, apa yang ia hindari, kepada siapa ia minta bantuan",
     "picker": {
       "title": "Aplikasi {{name}}",
       "titleBlank": "Aplikasi agen",

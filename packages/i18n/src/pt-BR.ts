@@ -8982,7 +8982,7 @@ export const ptBR = {
     how: "Como o {{name}} trabalha",
     how_female: "Como a {{name}} trabalha",
     howBlank: "Como ele trabalha",
-    instructionsPlaceholder: "O que ele faz, o que evita, a quem pede ajuda",
+    instructionsPlaceholder: "Regras, o que evita, a quem pede ajuda",
     /** "Outro app": the catalog as rows, its starting point's apps first. */
     picker: {
       title: "Apps do {{name}}",

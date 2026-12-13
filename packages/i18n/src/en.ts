@@ -9220,7 +9220,7 @@ export const en = {
     /** Its instructions, edited on the card. */
     how: "How {{name}} works",
     howBlank: "How it works",
-    instructionsPlaceholder: "What it does, what it avoids, who it asks for help",
+    instructionsPlaceholder: "Rules, what it avoids, who it asks for help",
     /** "Another app": the catalog as rows, its starting point's apps first. */
     picker: {
       title: "{{name}}'s apps",

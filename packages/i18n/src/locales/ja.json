@@ -7952,7 +7952,7 @@
     "worksIn": "働く場所",
     "how": "{{name}} の働き方",
     "howBlank": "働き方",
-    "instructionsPlaceholder": "すること、避けること、誰に助けを求めるか",
+    "instructionsPlaceholder": "ルール、避けること、誰に助けを求めるか",
     "picker": {
       "title": "{{name}} のアプリ",
       "titleBlank": "エージェントのアプリ",

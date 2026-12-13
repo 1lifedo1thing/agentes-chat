@@ -20161,7 +20161,7 @@
     "value": "How it works"
   },
   "newAgentCard.instructionsPlaceholder": {
-    "value": "What it does, what it avoids, who it asks for help"
+    "value": "Rules, what it avoids, who it asks for help"
   },
   "newAgentCard.picker.title": {
     "value": "{{name}}'s apps"

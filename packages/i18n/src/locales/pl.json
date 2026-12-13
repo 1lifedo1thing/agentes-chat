@@ -8844,7 +8844,7 @@
     "worksIn": "Pracuje w",
     "how": "Jak pracuje {{name}}",
     "howBlank": "Jak pracuje",
-    "instructionsPlaceholder": "Co robi, czego unika, kogo prosi o pomoc",
+    "instructionsPlaceholder": "Zasady, czego unika, kogo prosi o pomoc",
     "picker": {
       "title": "Aplikacje: {{name}}",
       "titleBlank": "Aplikacje agenta",

@@ -7989,7 +7989,7 @@
     "worksIn": "工作在",
     "how": "{{name}} 的工作方式",
     "howBlank": "工作方式",
-    "instructionsPlaceholder": "它做什么、避免什么、向谁求助",
+    "instructionsPlaceholder": "规则、避免什么、向谁求助",
     "picker": {
       "title": "{{name}} 的应用",
       "titleBlank": "智能体的应用",

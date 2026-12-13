@@ -7949,7 +7949,7 @@
     "worksIn": "일하는 곳",
     "how": "{{name}}의 일하는 방식",
     "howBlank": "일하는 방식",
-    "instructionsPlaceholder": "하는 일, 피하는 일, 도움을 청할 사람",
+    "instructionsPlaceholder": "규칙, 피하는 일, 도움을 청할 사람",
     "picker": {
       "title": "{{name}}의 앱",
       "titleBlank": "에이전트의 앱",

@@ -8274,7 +8274,7 @@
     "worksIn": "Arbeitet in",
     "how": "Wie {{name}} arbeitet",
     "howBlank": "Wie er arbeitet",
-    "instructionsPlaceholder": "Was er tut, was er vermeidet, wen er um Hilfe bittet",
+    "instructionsPlaceholder": "Regeln, was er vermeidet, wen er um Hilfe bittet",
     "picker": {
       "title": "Apps von {{name}}",
       "titleBlank": "Apps des Agenten",

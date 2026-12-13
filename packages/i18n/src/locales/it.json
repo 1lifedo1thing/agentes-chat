@@ -8573,7 +8573,7 @@
     "worksIn": "Lavora in",
     "how": "Come lavora {{name}}",
     "howBlank": "Come lavora",
-    "instructionsPlaceholder": "Cosa fa, cosa evita, a chi chiede aiuto",
+    "instructionsPlaceholder": "Regole, cosa evita, a chi chiede aiuto",
     "picker": {
       "title": "App di {{name}}",
       "titleBlank": "App dell'agente",

@@ -8309,7 +8309,7 @@
     "worksIn": "Werkt in",
     "how": "Hoe {{name}} werkt",
     "howBlank": "Hoe hij werkt",
-    "instructionsPlaceholder": "Wat hij doet, wat hij vermijdt, wie hij om hulp vraagt",
+    "instructionsPlaceholder": "Regels, wat hij vermijdt, wie hij om hulp vraagt",
     "picker": {
       "title": "Apps van {{name}}",
       "titleBlank": "Apps van de agent",

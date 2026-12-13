@@ -8557,7 +8557,7 @@
     "worksIn": "Travaille dans",
     "how": "Comment {{name}} travaille",
     "howBlank": "Comment il travaille",
-    "instructionsPlaceholder": "Ce qu'il fait, ce qu'il évite, à qui il demande de l'aide",
+    "instructionsPlaceholder": "Règles, ce qu'il évite, à qui il demande de l'aide",
     "picker": {
       "title": "Apps de {{name}}",
       "titleBlank": "Apps de l'agent",
