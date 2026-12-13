@@ -39,6 +39,7 @@ import {
   Dialog,
   DialogBody,
   DialogFooter,
+  Disclosure,
   Field,
   Icon,
   LimitLine,
@@ -522,6 +523,14 @@ export function NewAgentDialog({
 
   const instructionsLimit = useTextLimit(FIELD_LIMITS.instructions);
   const tooLong = overLimit(draft.instructions, instructionsLimit);
+  // How it works, a fold on the steps' card: closed on every starting point's card, open while its words are too long,
+  // so what holds Create back is in sight.
+  const [howOpen, setHowOpen] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new starting point's card starts with it closed
+  useEffect(() => setHowOpen(false), [sel]);
+  useEffect(() => {
+    if (tooLong) setHowOpen(true);
+  }, [tooLong]);
   const ready =
     name !== "" && handle !== "" && (sel !== "zero" || draft.what.trim() !== "") && !tooLong && roleShown.length <= 200;
   const react = () => playAgentReaction(REACTION, "up");
@@ -755,7 +764,8 @@ export function NewAgentDialog({
       const next = picks[Math.max(0, Math.min(picks.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))] ?? sel;
       pick(next);
       list.current?.querySelector<HTMLElement>(`[data-pick="${next}"]`)?.focus();
-    } else if (e.key === "Enter" && !e.shiftKey && !target.matches("button")) {
+    } else if (e.key === "Enter" && !e.shiftKey && !target.matches("button, summary")) {
+      // A button's Enter is its own, and a fold's head opens it.
       // In its instructions Enter is a new line; ⌘ or Ctrl with it still creates.
       if (target === howInput.current && !e.metaKey && !e.ctrlKey) return;
       // A list of the AI's own (its search) keeps its Enter.
@@ -1461,25 +1471,31 @@ export function NewAgentDialog({
       />
     </Field>
   );
+  // How it works, folded (ADR 0164, addendum of 2026-12-13): what it does already says the job, and from scratch,
+  // with nothing written here, it is what the agent works by. A starting point's instructions wait inside, with the
+  // helpers that add a line.
   const howField = (
-    <Field label={howLabel}>
-      <Textarea
-        ref={howInput}
-        rows={5}
-        autoGrow
-        value={draft.instructions}
-        limit={instructionsLimit}
-        placeholder={t("newAgentCard.instructionsPlaceholder")}
-        onChange={(e) => update({ instructions: e.target.value })}
-      />
-      <span className="nac__tips">
-        {TIPS.map((tip) => (
-          <Button key={tip} size="sm" variant="ghost" icon="plus" onClick={() => addTip(tip)}>
-            {t(`newAgent.tips.${tip}.title`)}
-          </Button>
-        ))}
-      </span>
-    </Field>
+    <Disclosure summary={howLabel} open={howOpen} onOpenChange={setHowOpen} className="nac__fold">
+      <div className="nac__how-field">
+        <Textarea
+          ref={howInput}
+          rows={5}
+          autoGrow
+          value={draft.instructions}
+          limit={instructionsLimit}
+          aria-label={howLabel}
+          placeholder={t("newAgentCard.instructionsPlaceholder")}
+          onChange={(e) => update({ instructions: e.target.value })}
+        />
+        <span className="nac__tips">
+          {TIPS.map((tip) => (
+            <Button key={tip} size="sm" variant="ghost" icon="plus" onClick={() => addTip(tip)}>
+              {t(`newAgent.tips.${tip}.title`)}
+            </Button>
+          ))}
+        </span>
+      </div>
+    </Disclosure>
   );
   // How it starts: a new agent of one's own, the first and largest choice, then the ready-made starting points.
   const startList = (

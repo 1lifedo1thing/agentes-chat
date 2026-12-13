@@ -68,6 +68,14 @@ const openNewAgent = async () => {
   return newAgent();
 };
 const continueIn = (dialog: HTMLElement) => click(within(dialog).getByRole("button", { name: /^Continuar/ }));
+/** How it works on the card: a fold under the other fields, closed until its head is clicked; its field. */
+const openHow = async (dialog: HTMLElement, label: string) => {
+  const fold = [...dialog.querySelectorAll<HTMLDetailsElement>("details.nac__fold")];
+  expect(fold.map((d) => [d.querySelector("summary")?.textContent, d.open])).toEqual([[label, false]]);
+  await click(fold[0]?.querySelector("summary") as HTMLElement);
+  expect(fold[0]?.open).toBe(true);
+  return within(fold[0] as HTMLElement).getByRole("textbox", { name: label }) as HTMLTextAreaElement;
+};
 
 describe("a personal workspace's sidebar", () => {
   test("me on top, no bell beside me (the inbox is a row, ADR 0218), and no foot", async () => {
@@ -222,8 +230,9 @@ describe("a personal workspace's sidebar", () => {
     // Her @ under her name; her badge on the stage says her role and her @ back.
     expect(dialog.querySelector(".nac__handle")?.textContent).toBe("No chat: @clara");
     expect(dialog.querySelector(".nac-stage__role")?.textContent).toBe("Secretária da casa · @clara");
-    // How she works: her own instructions, editable in place; the first tasks stay in the chat.
-    const how = within(dialog).getByRole("textbox", { name: "Como a Clara trabalha" }) as HTMLTextAreaElement;
+    // How she works: her own instructions in a fold, closed (what she does says the job), editable in place once
+    // opened; the first tasks stay in the chat.
+    const how = await openHow(dialog, "Como a Clara trabalha");
     expect(how.value).toContain("Confere a agenda toda manhã");
     expect(dialog.textContent).not.toContain("Para começar, peça");
     await click(within(dialog).getByRole("button", { name: /Criar Clara/ }));
@@ -284,7 +293,7 @@ describe("a personal workspace's sidebar", () => {
     const dialog = await openNewAgent();
     await click(within(dialog).getByRole("option", { name: /Clara/ }));
     await continueIn(dialog);
-    const how = within(dialog).getByRole("textbox", { name: "Como a Clara trabalha" }) as HTMLTextAreaElement;
+    const how = await openHow(dialog, "Como a Clara trabalha");
     await act(async () => fireEvent.change(how, { target: { value: "Só lembra, nunca marca." } }));
     await click(within(dialog).getByRole("button", { name: "O que evitar" }));
     expect(how.value).toBe("Só lembra, nunca marca.\nEvite: ");
@@ -441,6 +450,10 @@ describe("a personal workspace's sidebar", () => {
     expect((within(dialog).getByRole("textbox", { name: "Nome" }) as HTMLInputElement).value).toBe("Lia");
     // No role of its starting point: one may be written, or none.
     expect((within(dialog).getByRole("textbox", { name: "Função" }) as HTMLTextAreaElement).value).toBe("");
+    // What it does is the one text asked: how it works is a fold left closed, and what it does stands for it.
+    const fold = dialog.querySelector("details.nac__fold") as HTMLDetailsElement;
+    expect([fold.querySelector("summary")?.textContent, fold.open]).toEqual(["Como a Lia trabalha", false]);
+    expect(dialog.querySelector(".nac__form")?.lastElementChild).toBe(fold);
     await click(within(dialog).getByRole("button", { name: /Criar Lia/ }));
     const input = state.calls.find((c) => c.method === "agents.create")?.args[1] as {
       role: string;

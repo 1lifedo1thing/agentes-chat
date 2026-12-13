@@ -54,7 +54,7 @@
   "apps/web/src/components/lodi-cursor/lodi-cursor.css": 1,
   "apps/web/src/components/members/members.css": 7,
   "apps/web/src/components/missions/missions.css": 103,
-  "apps/web/src/components/new-agent/new-agent-card.css": 36,
+  "apps/web/src/components/new-agent/new-agent-card.css": 34,
   "apps/web/src/components/notice-island.css": 14,
   "apps/web/src/components/people-usage.css": 19,
   "apps/web/src/components/plan-usage.css": 6,

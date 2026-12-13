@@ -184,8 +184,12 @@ the phone's screens follow:
 2. **AI and apps.** Beside the agent introducing itself in words (before it has a name, "Hi, I'm your new agent."):
    who thinks, the apps it uses at their levels, its skills and where it works. On the web, with nothing to think with
    yet, the step says the agent sleeps until it has an AI and offers Connect an AI there.
-3. **Make it yours.** Its name (its @ under it), its role, what it does and how it works in plain fields, and its
-   look. From scratch, what it does comes first, with names that fit it offered under its name.
+3. **Make it yours.** Its name (its @ under it), its role and what it does in plain fields, and its look. From
+   scratch, what it does comes first, with names that fit it offered under its name. How it works, its instructions,
+   is a fold under them, closed on every card: what it does already says the job (from scratch, with nothing written
+   in the fold, it is what the agent works by), and a template's instructions wait inside it with the helpers that add
+   a line (what to do, what to avoid, whom to ask for help). It opens by itself while its words are too long. On the
+   phone it is a button under the role that brings the field in.
 
 **The stage** is the agent's sky, the column's height: the agent in the middle on its shadow, what it does in its own
 voice in a bubble over it, and its nameplate under it, drawn as a game draws one (pixel corners, the house's cut corner
