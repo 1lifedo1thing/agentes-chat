@@ -12868,7 +12868,6 @@
     "deleteTitle": "Pindahkan {{title}} ke sampah?",
     "deleteText": "Halaman masuk ke sampah wiki selama 30 hari, dan bisa dipulihkan dari sana. Sementara itu, tautan ke halaman ini menjadi “halaman untuk dibuat”.",
     "deleted": "{{title}} dipindahkan ke sampah.",
-    "noBacklinksHint": "Belum ada halaman yang menautkan ke sini.",
     "allVersions": "Lihat semua {{count}} versi",
     "historyText": "Setiap simpanan adalah versi, lengkap dengan siapa yang membuatnya dan siapa yang memintanya.",
     "pickVersion": "Pilih versi untuk melihat apa yang berubah.",

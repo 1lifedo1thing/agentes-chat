@@ -13847,7 +13847,6 @@
     "deleteTitle": "Spostare {{title}} nel cestino?",
     "deleteText": "Va nel cestino del wiki per 30 giorni, e puoi ripristinarla da lì. Intanto i link a questa pagina diventano “pagina da creare”.",
     "deleted": "{{title}} spostata nel cestino.",
-    "noBacklinksHint": "Ancora nessuna pagina punta qui.",
     "allVersions": "Vedi tutte le {{count}} versioni",
     "historyText": "Ogni salvataggio è una versione, con chi l'ha fatta e chi l'ha chiesta.",
     "pickVersion": "Scegli una versione per vedere cosa è cambiato.",

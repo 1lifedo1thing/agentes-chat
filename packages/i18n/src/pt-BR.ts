@@ -14232,7 +14232,6 @@ export const ptBR = {
     deleteText:
       "Vai para a Lixeira da wiki por 30 dias, e dá para restaurar de lá. Enquanto isso, os links para ela viram “página para criar”.",
     deleted: "{{title}} foi para a lixeira.",
-    noBacklinksHint: "Nenhuma página aponta para esta ainda.",
     allVersions: "Ver as {{count}} versões",
     historyText: "Cada salvamento vira uma versão, com quem fez e a pedido de quem.",
     pickVersion: "Escolha uma versão para ver o que mudou.",

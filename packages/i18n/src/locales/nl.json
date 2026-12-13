@@ -13406,7 +13406,6 @@
     "deleteTitle": "{{title}} naar de prullenbak verplaatsen?",
     "deleteText": "Hij gaat 30 dagen naar de prullenbak van de wiki, en je kunt hem daar terugzetten. Intussen worden links ernaar “pagina om te maken”.",
     "deleted": "{{title}} is naar de prullenbak verplaatst.",
-    "noBacklinksHint": "Nog geen pagina linkt hierheen.",
     "allVersions": "Alle {{count}} versies bekijken",
     "historyText": "Elke keer opslaan is een versie, met wie hem maakte en wie erom vroeg.",
     "pickVersion": "Kies een versie om te zien wat er veranderde.",

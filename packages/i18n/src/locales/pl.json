@@ -14302,7 +14302,6 @@
     "deleteTitle": "Przenieść {{title}} do kosza?",
     "deleteText": "Trafia do kosza wiki na 30 dni i można ją stamtąd przywrócić. W tym czasie linki do niej stają się „stroną do utworzenia”.",
     "deleted": "{{title}} przeniesiono do kosza.",
-    "noBacklinksHint": "Żadna strona jeszcze tu nie linkuje.",
     "allVersions": "Zobacz wszystkie wersje ({{count}})",
     "historyText": "Każde zapisanie to wersja, z informacją, kto ją zrobił i kto o nią prosił.",
     "pickVersion": "Wybierz wersję, aby zobaczyć, co się zmieniło.",

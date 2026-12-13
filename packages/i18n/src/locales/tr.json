@@ -13267,7 +13267,6 @@
     "deleteTitle": "{{title}} çöp kutusuna taşınsın mı?",
     "deleteText": "30 gün boyunca wiki'nin çöp kutusuna gider ve oradan geri yükleyebilirsin. Bu arada ona giden bağlantılar “oluşturulacak sayfa” olur.",
     "deleted": "{{title}} çöp kutusuna taşındı.",
-    "noBacklinksHint": "Henüz buraya bağlantı veren bir sayfa yok.",
     "allVersions": "{{count}} sürümün tümünü gör",
     "historyText": "Her kayıt bir sürümdür, kimin yaptığı ve kimin istediğiyle birlikte.",
     "pickVersion": "Neyin değiştiğini görmek için bir sürüm seçin.",

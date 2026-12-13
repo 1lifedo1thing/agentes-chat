@@ -13338,7 +13338,6 @@
     "deleteTitle": "{{title}} in den Papierkorb verschieben?",
     "deleteText": "Sie kommt 30 Tage in den Papierkorb des Wikis und lässt sich dort wiederherstellen. Solange werden Links darauf zu „Seite erstellen“.",
     "deleted": "{{title}} in den Papierkorb verschoben.",
-    "noBacklinksHint": "Noch verlinkt keine Seite hierher.",
     "allVersions": "Alle {{count}} Versionen ansehen",
     "historyText": "Jedes Speichern ist eine Version, mit wer sie erstellt und wer darum gebeten hat.",
     "pickVersion": "Wähle eine Version, um zu sehen, was sich geändert hat.",

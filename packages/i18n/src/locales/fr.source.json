@@ -32431,9 +32431,6 @@
   "wiki.deleted": {
     "value": "{{title}} moved to the trash."
   },
-  "wiki.noBacklinksHint": {
-    "value": "No page links here yet."
-  },
   "wiki.allVersions": {
     "value": "See all {{count}} versions"
   },

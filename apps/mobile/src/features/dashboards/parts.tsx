@@ -146,16 +146,17 @@ export function BoardThumb({ thumbs }: { thumbs: DashboardSummary["thumbs"] }) {
 
 /**
  * "Created by Theo · 4 widgets", "Created by you · 1 widget"; with `count` false only who made it (a board's bar,
- * where its meta line already counts the widgets).
+ * where its meta line already counts the widgets). A board only you see leaves out who made it, as the web's.
  */
 export function useBoardByline() {
   const { t } = useTranslation();
-  return (board: Pick<DashboardSummary, "owner" | "mine" | "widgetCount">, count = true) => {
-    const by = board.owner
-      ? board.owner.kind === "person" && board.mine
-        ? t("dashboards.meta.byYou")
-        : t("dashboards.meta.by", { name: board.owner.name })
-      : null;
+  return (board: Pick<DashboardSummary, "owner" | "mine" | "widgetCount" | "audience">, count = true) => {
+    const by =
+      board.owner && board.audience !== "private"
+        ? board.owner.kind === "person" && board.mine
+          ? t("dashboards.meta.byYou")
+          : t("dashboards.meta.by", { name: board.owner.name })
+        : null;
     const widgets = count ? t("dashboards.meta.widgets", { count: board.widgetCount }) : null;
     return [by, widgets].filter(Boolean).join(" · ");
   };

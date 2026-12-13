@@ -13742,7 +13742,6 @@
     "deleteTitle": "¿Mover {{title}} a la papelera?",
     "deleteText": "Va a la papelera de la wiki durante 30 días, y puedes restaurarla desde allí. Mientras tanto, los enlaces a ella pasan a “página por crear”.",
     "deleted": "{{title}} se movió a la papelera.",
-    "noBacklinksHint": "Ninguna página enlaza aquí todavía.",
     "allVersions": "Ver las {{count}} versiones",
     "historyText": "Cada vez que se guarda es una versión, con quién la hizo y quién la pidió.",
     "pickVersion": "Elige una versión para ver qué cambió.",
