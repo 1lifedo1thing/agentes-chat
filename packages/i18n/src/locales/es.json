@@ -5595,7 +5595,6 @@
     "new": {
       "open": "Nuevo elemento",
       "title": "Nuevo elemento",
-      "text": "Los agentes lo usan sin ver contraseñas ni claves.",
       "what": "¿Qué quieres guardar?",
       "who": "Quién puede usarlo",
       "teamLocked": "Solo quienes administran el Vault pueden guardar elementos del equipo. Este queda como tuyo.",
@@ -17025,7 +17024,6 @@
     "toolsTitle": "Qué hace {{name}}",
     "whoTitle": "Quién puede usar {{name}}",
     "oauthHelp": "Autorizas en la página de {{name}} y vuelves aquí.",
-    "urlHelp": "La dirección https del servidor.",
     "name": "Nombre",
     "namePlaceholder": "Ej.: Soporte",
     "continueIn": "Continuar en {{name}}",
@@ -17147,7 +17145,6 @@
       "undo": "Deshacer",
       "refused": "El servidor no aceptó estos encabezados. Revisa sus valores, o conéctalo con una clave de API."
     },
-    "nothingYet": "Los agentes no reciben nada hasta que elijas quién lo usa.",
     "replace": "Reemplaza el inicio de sesión actual. Quién lo usa sigue igual.",
     "replaceUnchecked": "Inicia sesión en la misma cuenta que antes. No podemos comprobar cuál es, y quién la usa sigue igual.",
     "newAccountUnchecked": "Inicia sesión en una cuenta que todavía no esté conectada, no podemos comprobarlo.",

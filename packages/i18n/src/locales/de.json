@@ -5428,7 +5428,6 @@
     "new": {
       "open": "Neuer Eintrag",
       "title": "Neuer Eintrag",
-      "text": "Agenten verwenden ihn, ohne Passwörter oder Schlüssel zu sehen.",
       "what": "Was möchtest du speichern?",
       "who": "Wer ihn verwenden kann",
       "teamLocked": "Nur wer den Vault verwaltet, kann Team-Einträge speichern. Dieser bleibt deiner.",
@@ -16545,7 +16544,6 @@
     "toolsTitle": "Was {{name}} macht",
     "whoTitle": "Wer {{name}} nutzen darf",
     "oauthHelp": "Du autorisierst auf der Seite von {{name}} und kommst hierher zurück.",
-    "urlHelp": "Die https-Adresse des Servers.",
     "name": "Name",
     "namePlaceholder": "Z. B. Support",
     "continueIn": "Weiter bei {{name}}",
@@ -16667,7 +16665,6 @@
       "undo": "Rückgängig",
       "refused": "Der Server hat diese Header nicht akzeptiert. Prüf ihre Werte oder verbinde ihn mit einem API-Schlüssel."
     },
-    "nothingYet": "Agenten bekommen nichts, bis du wählst, wer es nutzt.",
     "replace": "Ersetzt die aktuelle Anmeldung. Wer sie nutzt, bleibt gleich.",
     "replaceUnchecked": "Melde dich beim selben Konto wie vorher an. Wir können nicht prüfen, welches es ist, und wer es nutzt, bleibt gleich.",
     "newAccountUnchecked": "Melde dich bei einem Konto an, das noch nicht verbunden ist, wir können das nicht prüfen.",

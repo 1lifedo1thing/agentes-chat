@@ -781,7 +781,7 @@ function ConnectStep({
   const description = asked
     ? t("connectorUse.asksKey", { host })
     : askUrl
-      ? t("connectorUse.byAddress.text")
+      ? undefined
       : def && viaComposio
         ? `${connectorDescription(t, def)} ${composioConnectText(t, def)}`
         : def
@@ -817,7 +817,7 @@ function ConnectStep({
           {/* X wants the account owner's express consent before agents post for them: connecting after this is it. */}
           {def?.id === "x" && <p className="cflow__said small">{t("connectFlow.x.consent")}</p>}
           {askUrl && (
-            <Field label={t("connectors.serverUrl")} id="cflow-url" example={t("connectFlow.urlHelp")} error={urlError}>
+            <Field label={t("connectors.serverUrl")} id="cflow-url" error={urlError}>
               <Input
                 value={url}
                 autoFocus

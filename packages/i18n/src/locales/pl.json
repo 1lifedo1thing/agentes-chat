@@ -5794,7 +5794,6 @@
     "new": {
       "open": "Nowy element",
       "title": "Nowy element",
-      "text": "Agenci używają tego, nie widząc haseł ani kluczy.",
       "what": "Co chcesz zapisać?",
       "who": "Kto może tego używać",
       "teamLocked": "Elementy zespołu mogą zapisywać tylko zarządzający Vault. Ten zostaje twój.",
@@ -17678,7 +17677,6 @@
     "toolsTitle": "Co robi {{name}}",
     "whoTitle": "Kto może używać {{name}}",
     "oauthHelp": "Autoryzujesz na stronie {{name}} i wracasz tutaj.",
-    "urlHelp": "Adres https serwera.",
     "name": "Nazwa",
     "namePlaceholder": "Np. Wsparcie",
     "continueIn": "Kontynuuj w {{name}}",
@@ -17804,7 +17802,6 @@
       "undo": "Cofnij",
       "refused": "Serwer nie przyjął tych nagłówków. Sprawdź ich wartości albo połącz go kluczem API."
     },
-    "nothingYet": "Agenci nic nie dostaną, dopóki nie wybierzesz, kto z tego korzysta.",
     "replace": "Zastępuje obecne logowanie. Kto z niego korzysta, pozostaje bez zmian.",
     "replaceUnchecked": "Zaloguj się na to samo konto co wcześniej. Nie możemy sprawdzić, które to konto, a kto z niego korzysta, pozostaje bez zmian.",
     "newAccountUnchecked": "Zaloguj się na konto, które nie jest jeszcze połączone, bo nie możemy tego sprawdzić.",

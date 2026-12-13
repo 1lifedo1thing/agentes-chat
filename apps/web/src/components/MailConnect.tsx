@@ -219,7 +219,7 @@ function OAuthStep({ provider, onClose }: { provider: "gmail" | "outlook"; onClo
         </p>
         <MailForWhom />
       </DialogBody>
-      <DialogFooter bar note={t("connectFlow.nothingYet")}>
+      <DialogFooter bar>
         <Button onClick={onClose}>{t("common.cancel")}</Button>
         <Button
           variant="primary"
@@ -468,7 +468,7 @@ export function ImapStep({
           )}
         </DialogBody>
       </Locked>
-      <DialogFooter bar note={t("connectFlow.nothingYet")} busyNote={testing}>
+      <DialogFooter bar busyNote={testing}>
         <Button type="button" onClick={onClose}>
           {t("common.cancel")}
         </Button>

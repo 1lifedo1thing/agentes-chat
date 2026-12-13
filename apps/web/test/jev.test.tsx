@@ -218,9 +218,8 @@ describe("Jev's key in Configurações › IA e uso", () => {
     );
     expect(field().type).toBe("password");
     expect(field().getAttribute("placeholder")).toBe("A sua chave da TypeSafe");
-    expect(document.getElementById(field().getAttribute("aria-describedby") ?? "")?.textContent).toBe(
-      "Cifrada neste servidor. Nunca mais aparece.",
-    );
+    // No reassurance under the field: it describes nothing until it has an error.
+    expect(field().hasAttribute("aria-describedby")).toBe(false);
     const save = () => within(card()).getByRole("button", { name: "Salvar chave" });
     await type(field(), "ts_1234");
     expect(save().hasAttribute("disabled")).toBe(true);

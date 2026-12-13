@@ -13288,9 +13288,6 @@
   "vault.new.title": {
     "value": "New item"
   },
-  "vault.new.text": {
-    "value": "Agents use it without seeing passwords or keys."
-  },
   "vault.new.what": {
     "value": "What do you want to save?"
   },
@@ -40431,9 +40428,6 @@
   "connectFlow.oauthHelp": {
     "value": "You authorize on {{name}}'s page and come back here."
   },
-  "connectFlow.urlHelp": {
-    "value": "The server's https address."
-  },
   "connectFlow.name": {
     "value": "Name"
   },
@@ -40730,9 +40724,6 @@
   },
   "connectFlow.headers.refused": {
     "value": "The server didn't accept these headers. Check their values, or connect with an API key."
-  },
-  "connectFlow.nothingYet": {
-    "value": "Agents get nothing until you choose who uses it."
   },
   "connectFlow.replace": {
     "value": "Replaces the current sign-in. Who uses it stays the same."

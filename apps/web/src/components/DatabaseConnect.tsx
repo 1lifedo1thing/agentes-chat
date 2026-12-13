@@ -364,7 +364,7 @@ function ConnectStep({
           {error && <Alert>{codeAndBold(t(`database.error.${error}`))}</Alert>}
         </DialogBody>
       </Locked>
-      <DialogFooter bar note={t("connectFlow.nothingYet")} busyNote={testing}>
+      <DialogFooter bar busyNote={testing}>
         <Button type="button" onClick={onClose}>
           {t("common.cancel")}
         </Button>

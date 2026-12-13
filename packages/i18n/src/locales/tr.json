@@ -5399,7 +5399,6 @@
     "new": {
       "open": "Yeni öğe",
       "title": "Yeni öğe",
-      "text": "Ajanlar şifre ya da anahtar görmeden kullanır.",
       "what": "Ne kaydetmek istiyorsunuz?",
       "who": "Kim kullanabilir",
       "teamLocked": "Ekip öğelerini yalnızca Vault'u yönetenler kaydedebilir. Bu öğe size ait kalır.",
@@ -16470,7 +16469,6 @@
     "toolsTitle": "{{name}} ne yapar",
     "whoTitle": "{{name}} kimler kullanabilir",
     "oauthHelp": "{{name}} sayfasında yetki verip buraya dönersiniz.",
-    "urlHelp": "Sunucunun https adresi.",
     "name": "Ad",
     "namePlaceholder": "Örn. Destek",
     "continueIn": "{{name}} ile devam et",
@@ -16592,7 +16590,6 @@
       "undo": "Geri al",
       "refused": "Sunucu bu başlıkları kabul etmedi. Değerlerini kontrol edin ya da API anahtarıyla bağlayın."
     },
-    "nothingYet": "Kimin kullanacağını seçene kadar ajanlar hiçbir şey almaz.",
     "replace": "Mevcut girişin yerini alır. Kimin kullandığı aynı kalır.",
     "replaceUnchecked": "Öncekiyle aynı hesaba giriş yapın. Hangisi olduğunu kontrol edemiyoruz ve kimin kullandığı aynı kalır.",
     "newAccountUnchecked": "Henüz bağlı olmayan bir hesaba giriş yapın, bunu kontrol edemiyoruz.",

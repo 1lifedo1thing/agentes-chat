@@ -5231,7 +5231,6 @@
     "new": {
       "open": "Item baru",
       "title": "Item baru",
-      "text": "Agen menggunakannya tanpa melihat kata sandi atau kunci.",
       "what": "Apa yang ingin kamu simpan?",
       "who": "Siapa yang bisa menggunakannya",
       "teamLocked": "Hanya pengelola Vault yang bisa menyimpan item tim. Item ini tetap milikmu.",
@@ -15991,7 +15990,6 @@
     "toolsTitle": "Apa yang dilakukan {{name}}",
     "whoTitle": "Siapa yang bisa memakai {{name}}",
     "oauthHelp": "Kamu memberi izin di halaman {{name}} lalu kembali ke sini.",
-    "urlHelp": "Alamat https server.",
     "name": "Nama",
     "namePlaceholder": "Mis. Dukungan",
     "continueIn": "Lanjutkan di {{name}}",
@@ -16111,7 +16109,6 @@
       "undo": "Urungkan",
       "refused": "Server tidak menerima header ini. Periksa nilainya, atau hubungkan dengan kunci API."
     },
-    "nothingYet": "Agen belum mendapat apa pun sampai kamu memilih siapa yang memakainya.",
     "replace": "Menggantikan sesi masuk saat ini. Siapa yang memakainya tetap sama.",
     "replaceUnchecked": "Masuk ke akun yang sama seperti sebelumnya. Kami tidak bisa memeriksa akun yang mana, dan siapa yang memakainya tetap sama.",
     "newAccountUnchecked": "Masuk ke akun yang belum terhubung, kami tidak bisa memeriksanya.",

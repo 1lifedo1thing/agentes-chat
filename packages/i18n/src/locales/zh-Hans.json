@@ -5213,7 +5213,6 @@
     "new": {
       "open": "新建项目",
       "title": "新建项目",
-      "text": "智能体使用时看不到密码或密钥。",
       "what": "你想保存什么？",
       "who": "谁可以使用",
       "teamLocked": "只有管理 Vault 的人才能保存团队项目。此项将保留为你的个人项目。",
@@ -16002,7 +16001,6 @@
     "toolsTitle": "{{name}} 能做什么",
     "whoTitle": "谁可以使用 {{name}}",
     "oauthHelp": "你在 {{name}} 的页面上授权，然后回到这里。",
-    "urlHelp": "服务器的 https 地址。",
     "name": "名称",
     "namePlaceholder": "例如：客服",
     "continueIn": "在 {{name}} 上继续",
@@ -16122,7 +16120,6 @@
       "undo": "撤销",
       "refused": "服务器没有接受这些标头。请检查它们的值，或用 API 密钥连接。"
     },
-    "nothingYet": "在你选择谁使用之前，智能体什么也拿不到。",
     "replace": "替换当前的登录，使用者保持不变。",
     "replaceUnchecked": "请登录与之前相同的账号。我们无法核实是哪个账号，使用者保持不变。",
     "newAccountUnchecked": "请登录一个尚未连接的账号，我们无法核实。",

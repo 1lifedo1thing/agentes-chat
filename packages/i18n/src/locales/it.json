@@ -5608,7 +5608,6 @@
     "new": {
       "open": "Nuovo elemento",
       "title": "Nuovo elemento",
-      "text": "Gli agenti lo usano senza vedere password o chiavi.",
       "what": "Cosa vuoi salvare?",
       "who": "Chi può usarlo",
       "teamLocked": "Solo chi gestisce il Vault può salvare elementi del team. Questo resta tuo.",
@@ -17123,7 +17122,6 @@
     "toolsTitle": "Cosa fa {{name}}",
     "whoTitle": "Chi può usare {{name}}",
     "oauthHelp": "Autorizzi nella pagina di {{name}} e torni qui.",
-    "urlHelp": "L'indirizzo https del server.",
     "name": "Nome",
     "namePlaceholder": "Es. Assistenza",
     "continueIn": "Continua su {{name}}",
@@ -17245,7 +17243,6 @@
       "undo": "Annulla",
       "refused": "Il server non ha accettato queste intestazioni. Controlla i valori, oppure collegalo con una chiave API."
     },
-    "nothingYet": "Gli agenti non ricevono nulla finché non scegli chi lo usa.",
     "replace": "Sostituisce l'accesso attuale. Chi lo usa resta invariato.",
     "replaceUnchecked": "Accedi allo stesso account di prima. Non possiamo verificare quale sia, e chi lo usa resta invariato.",
     "newAccountUnchecked": "Accedi a un account non ancora collegato, non possiamo verificarlo.",

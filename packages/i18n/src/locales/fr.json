@@ -5602,7 +5602,6 @@
     "new": {
       "open": "Nouvel élément",
       "title": "Nouvel élément",
-      "text": "Les agents l'utilisent sans voir de mots de passe ni de clés.",
       "what": "Que voulez-vous enregistrer ?",
       "who": "Qui peut l'utiliser",
       "teamLocked": "Seules les personnes qui gèrent le Vault peuvent enregistrer des éléments de l'équipe. Celui-ci reste à vous.",
@@ -17101,7 +17100,6 @@
     "toolsTitle": "Ce que fait {{name}}",
     "whoTitle": "Qui peut utiliser {{name}}",
     "oauthHelp": "Vous autorisez l'accès sur la page de {{name}} puis revenez ici.",
-    "urlHelp": "L'adresse https du serveur.",
     "name": "Nom",
     "namePlaceholder": "Ex. : Support client",
     "continueIn": "Continuer sur {{name}}",
@@ -17223,7 +17221,6 @@
       "undo": "Annuler",
       "refused": "Le serveur n'a pas accepté ces en-têtes. Vérifiez leurs valeurs, ou connectez-le avec une clé API."
     },
-    "nothingYet": "Les agents n'ont rien tant que vous n'avez pas choisi qui l'utilise.",
     "replace": "Remplace la connexion actuelle. Ceux qui l'utilisent restent les mêmes.",
     "replaceUnchecked": "Connectez-vous au même compte qu'avant. Nous ne pouvons pas vérifier lequel c'est, et ceux qui l'utilisent restent les mêmes.",
     "newAccountUnchecked": "Connectez-vous à un compte qui n'est pas encore connecté, nous ne pouvons pas le vérifier.",

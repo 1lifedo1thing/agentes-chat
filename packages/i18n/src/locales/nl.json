@@ -5425,7 +5425,6 @@
     "new": {
       "open": "Nieuw item",
       "title": "Nieuw item",
-      "text": "Agenten gebruiken het zonder wachtwoorden of sleutels te zien.",
       "what": "Wat wil je opslaan?",
       "who": "Wie het mag gebruiken",
       "teamLocked": "Alleen wie de Vault beheert, kan items van het team opslaan. Dit item blijft van jou.",
@@ -16610,7 +16609,6 @@
     "toolsTitle": "Wat {{name}} doet",
     "whoTitle": "Wie {{name}} mag gebruiken",
     "oauthHelp": "Je geeft toestemming op de pagina van {{name}} en komt hier terug.",
-    "urlHelp": "Het https-adres van de server.",
     "name": "Naam",
     "namePlaceholder": "Bijv. Support",
     "continueIn": "Verder op {{name}}",
@@ -16732,7 +16730,6 @@
       "undo": "Ongedaan maken",
       "refused": "De server accepteerde deze headers niet. Controleer de waarden, of koppel met een API-sleutel."
     },
-    "nothingYet": "Agents krijgen niets tot je kiest wie het gebruikt.",
     "replace": "Vervangt de huidige login. Wie het gebruikt, blijft hetzelfde.",
     "replaceUnchecked": "Log in met hetzelfde account als eerst. We kunnen niet controleren welk het is, en wie het gebruikt, blijft hetzelfde.",
     "newAccountUnchecked": "Log in met een account dat nog niet gekoppeld is, wij kunnen dat niet controleren.",
