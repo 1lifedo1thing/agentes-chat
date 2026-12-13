@@ -316,7 +316,7 @@ export function CommandMenu() {
         group: t("palette.actions"),
         label: t("appStore.title"),
         keywords: t("palette.appsKeywords"),
-        mark: <Icon name="plug" size={16} />,
+        mark: <Icon name="apps" size={16} />,
         onSelect: () => appStore(),
       });
     // Things to do, not places: the workspace's invite dialog (ADR 0090).

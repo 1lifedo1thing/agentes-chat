@@ -1044,7 +1044,7 @@ function AppStoreRow() {
   const { t } = useTranslation();
   return (
     <AppStoreLink className="sidebar__item">
-      <Icon name="plug" />
+      <Icon name="apps" />
       <RowLabel>{t("shell.appStore")}</RowLabel>
     </AppStoreLink>
   );
@@ -1058,7 +1058,7 @@ function AppStoreTile() {
   const { t } = useTranslation();
   return (
     <AppStoreLink className="sidebar__tile sidebar__store" aria-label={t("shell.appStore")}>
-      <Icon name="plug" />
+      <Icon name="apps" />
     </AppStoreLink>
   );
 }

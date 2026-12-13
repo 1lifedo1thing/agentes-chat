@@ -4,6 +4,7 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 setupDom();
 
 import { ApiError } from "@agenteschat/client";
+import { icons } from "@agenteschat/ui";
 import { act, cleanup, createEvent, fireEvent, within } from "@testing-library/react";
 import { createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
@@ -127,10 +128,11 @@ describe("the tools on top", () => {
     const column = within(nav()).getByRole("toolbar", { name: "Ferramentas" });
     const store = within(column).getByRole("link", { name: "Loja de apps" });
     // ADR 0016, addendum of 2026-12-13: in a team's sidebar, the tile after the tools in sight and right above More,
-    // which keeps the tool it opened under it (ADR 0260).
+    // which keeps the tool it opened under it (ADR 0260). Its icon is the store's (three apps and a plus), not a plug.
     expect(store.previousElementSibling?.getAttribute("aria-label")).toBe("Equipe");
     expect(store.nextElementSibling).toBe(within(column).getByRole("button", { name: "Mais" }));
     expect(store.nextElementSibling?.nextElementSibling?.className).toBe("sidebar__more-active");
+    expect(store.querySelector("path")?.getAttribute("d")).toBe(icons.apps[3]?.[1].d);
     expect(store.querySelector(".sidebar__item-label")).toBeNull();
     // The list beside the column has the inbox alone at its head.
     const list = nav().querySelector(".sidebar__main") as HTMLElement;
