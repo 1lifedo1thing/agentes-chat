@@ -134,9 +134,12 @@ export const PrivateFileViewer: StoryObj = {
       await privateFiles.play();
       await press("Quarter budget");
       const viewer = await dialogOpen();
-      await waitFor(() => expect(viewer.querySelector(".artifact-sheet__byline .artifact-sheet__lock")).not.toBeNull(), {
-        timeout: 5000,
-      });
+      await waitFor(
+        () => expect(viewer.querySelector(".artifact-sheet__byline .artifact-sheet__lock")).not.toBeNull(),
+        {
+          timeout: 5000,
+        },
+      );
     },
   }),
   tags: ["long-text"],
