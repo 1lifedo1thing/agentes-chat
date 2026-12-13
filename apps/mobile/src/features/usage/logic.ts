@@ -9,7 +9,7 @@ import {
 } from "@agenteschat/client/lib/format";
 import { personAmount } from "@agenteschat/client/lib/person-usage";
 import { burnValue, type OverviewDay } from "@agenteschat/client/lib/usage-overview";
-import { chartSlices, seriesTone } from "@agenteschat/ui/sky/chart";
+import { colorTones } from "@agenteschat/ui/sky/chart";
 import type { TFunction } from "i18next";
 import { type AgentColor, isSafeId } from "../shared/logic";
 
@@ -49,17 +49,8 @@ export const visiblePerson = (id: string, me: string | null, money: boolean) =>
 export type UsageDay = Pick<OverviewDay, "date" | "total" | "parts" | "ahead" | "today">;
 export type UsageSeries = { key: string; name: string; color: string };
 
-/** Agents often share the default blue. Use separate chart shades within each agent color. */
-export function agentTones(colors: AgentColor[], dark: boolean) {
-  const groups = new Map<AgentColor, { count: number; next: number; shades: string[] }>();
-  const series = colors.map((color) => {
-    const group = groups.get(color) ?? { count: 0, next: 0, shades: chartSlices(color, dark) };
-    group.count++;
-    groups.set(color, group);
-    return group;
-  });
-  return series.map((group) => seriesTone(group.shades, group.next++, group.count));
-}
+/** Agents often share the default blue. Use separate chart shades within each agent color (the kit's `colorTones`). */
+export const agentTones = (colors: AgentColor[], dark: boolean) => colorTones(colors, dark);
 
 /** A person's report is sparse. Keep unused days in place and only dot the days still to come, in UTC. */
 export function monthDays(month: string, through: string, amounts: Map<string, Record<string, number>>): UsageDay[] {

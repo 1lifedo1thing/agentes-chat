@@ -20789,7 +20789,8 @@
       "budget": "budget",
       "budgetMoney": "budget · {{amount}}",
       "now": "ora · {{value}}",
-      "renews": "si rinnova {{when}}"
+      "renews": "si rinnova {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Altri account",
     "parts": "Chi l'ha usato finora",

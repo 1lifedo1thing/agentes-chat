@@ -49319,6 +49319,9 @@
   "usageOverview.chart.renews": {
     "value": "renews {{when}}"
   },
+  "usageOverview.chart.added": {
+    "value": "{{when}}: +{{value}}"
+  },
   "usageOverview.others": {
     "value": "Other accounts"
   },

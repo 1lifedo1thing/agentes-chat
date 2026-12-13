@@ -19530,7 +19530,8 @@
       "budget": "anggaran",
       "budgetMoney": "anggaran · {{amount}}",
       "now": "sekarang · {{value}}",
-      "renews": "diperbarui {{when}}"
+      "renews": "diperbarui {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Akun lain",
     "parts": "Yang memakainya sejauh ini",

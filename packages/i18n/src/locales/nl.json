@@ -20214,7 +20214,8 @@
       "budget": "budget",
       "budgetMoney": "budget · {{amount}}",
       "now": "nu · {{value}}",
-      "renews": "vernieuwt {{when}}"
+      "renews": "vernieuwt {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Andere accounts",
     "parts": "Wie het tot nu toe gebruikte",

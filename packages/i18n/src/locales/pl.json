@@ -21409,7 +21409,8 @@
       "budget": "budżet",
       "budgetMoney": "budżet · {{amount}}",
       "now": "teraz · {{value}}",
-      "renews": "odnawia się {{when}}"
+      "renews": "odnawia się {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Inne konta",
     "parts": "Kto dotąd z niego korzystał",

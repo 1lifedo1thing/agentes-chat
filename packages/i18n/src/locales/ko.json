@@ -19462,7 +19462,8 @@
       "budget": "예산",
       "budgetMoney": "예산 · {{amount}}",
       "now": "지금 · {{value}}",
-      "renews": "{{when}} 갱신"
+      "renews": "{{when}} 갱신",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "다른 계정",
     "parts": "지금까지 사용한 에이전트",

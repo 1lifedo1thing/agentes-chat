@@ -21351,7 +21351,8 @@
       "budget": "бюджет",
       "budgetMoney": "бюджет · {{amount}}",
       "now": "сейчас · {{value}}",
-      "renews": "обновится {{when}}"
+      "renews": "обновится {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Другие аккаунты",
     "parts": "Кто пользовался до сих пор",

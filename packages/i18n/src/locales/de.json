@@ -20148,7 +20148,8 @@
       "budget": "Budget",
       "budgetMoney": "Budget · {{amount}}",
       "now": "jetzt · {{value}}",
-      "renews": "erneuert sich {{when}}"
+      "renews": "erneuert sich {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Weitere Konten",
     "parts": "Wer es bisher genutzt hat",

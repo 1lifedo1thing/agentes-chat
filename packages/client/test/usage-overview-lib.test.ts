@@ -7,7 +7,9 @@ import {
   accountSubline,
   apiPace,
   barParts,
+  barWords,
   burnAxis,
+  burnBars,
   burnLabels,
   cacheShare,
   costLine,
@@ -337,6 +339,108 @@ describe("the chart's time", () => {
     });
     expect(plan.labels.map((l) => l.label.split(" ")[0])).toEqual(["19", "26", "3", "10", "17"]);
     expect(plan.labels[2]?.label).not.toBe("3");
+  });
+});
+
+describe("the chart's bars", () => {
+  const parts = [
+    { agentId: "clara", name: "Clara", percent: 23 },
+    { agentId: "mel", name: "Mel", percent: 13 },
+    { agentId: "rosa", name: "Rosa", percent: 8.4 },
+    { agentId: "lia", name: "Lia", percent: 6.3 },
+  ];
+  const week = {
+    kind: "plan" as const,
+    start: new Date(2026, 11, 9, 16, 0).toISOString(),
+    end: new Date(2026, 11, 16, 16, 0).toISOString(),
+    parts,
+  };
+  const step = (at: Date, agents: Record<string, number>, others?: number) => ({
+    at: at.toISOString(),
+    agents,
+    ...(others ? { others } : {}),
+  });
+
+  test("a week: a bar a day up to now, each agent in the order of who used most, the others on top", () => {
+    const sunday = new Date(2026, 11, 13, 12, 0).getTime();
+    const bars = burnBars(
+      {
+        ...week,
+        steps: [
+          // An hour that began before the window did counts in its first day.
+          step(new Date(2026, 11, 9, 15, 0), { mel: 0.1 }),
+          step(new Date(2026, 11, 12, 10, 0), { mel: 4, clara: 9 }),
+          step(new Date(2026, 11, 12, 23, 0), { rosa: 3 }, 1.5),
+          step(new Date(2026, 11, 13, 9, 0), { lia: 6.3, clara: 14 }),
+        ],
+      },
+      sunday,
+    );
+    // Wednesday's evening to Sunday: five days so far, none past now.
+    expect(bars.map((b) => new Date(b.from).getDate())).toEqual([9, 10, 11, 12, 13]);
+    expect(bars.map((b) => b.total)).toEqual([0.1, 0, 0, 17.5, 20.3]);
+    expect(bars[3]?.parts.map((p) => [p.name, p.percent])).toEqual([
+      ["Clara", 9],
+      ["Mel", 4],
+      ["Rosa", 3],
+    ]);
+    expect(bars[3]?.others).toBe(1.5);
+    expect(bars.map((b) => b.now)).toEqual([false, false, false, false, true]);
+    expect(bars.every((b) => b.span === "day")).toBe(true);
+    // An older server sends no steps: no bars.
+    expect(burnBars(week, sunday)).toEqual([]);
+  });
+
+  test("a month: a bar a week, between the chart's lines", () => {
+    const api = {
+      kind: "api" as const,
+      start: "2026-12-01T00:00:00.000Z",
+      end: "2027-01-01T00:00:00.000Z",
+      parts,
+      steps: [
+        step(new Date("2026-12-02T00:00:00Z"), { clara: 2 }),
+        step(new Date("2026-12-07T00:00:00Z"), { mel: 1 }),
+        step(new Date("2026-12-08T00:00:00Z"), { clara: 3 }),
+      ],
+    };
+    const bars = burnBars(api, Date.parse("2026-12-13T12:00:00Z"));
+    expect(bars.map((b) => [new Date(b.from).toISOString().slice(0, 10), b.total, b.now, b.span])).toEqual([
+      ["2026-12-01", 3, false, "week"],
+      ["2026-12-08", 3, true, "week"],
+    ]);
+  });
+
+  test("a bar's tip: its day or its week and what it added, its biggest three, the rest folded", () => {
+    const bar = {
+      from: new Date(2026, 11, 12).getTime(),
+      to: new Date(2026, 11, 13).getTime(),
+      span: "day" as const,
+      parts: [
+        { agentId: "clara", name: "Clara", percent: 9 },
+        { agentId: "mel", name: "Mel", percent: 4 },
+        { agentId: "rosa", name: "Rosa", percent: 3 },
+        { agentId: "lia", name: "Lia", percent: 0.4 },
+      ],
+      others: 1.5,
+      total: 17.9,
+      now: false,
+    };
+    const words = barWords(pt, "pt-BR", { kind: "plan" }, bar);
+    expect(words.head).toBe("sábado: +18%");
+    expect(words.parts.map((p) => p.text)).toEqual(["Clara 9%", "Mel 4%", "Rosa 3%"]);
+    expect(words.rest).toBe("+1 agente · 1,9%");
+    expect(barWords(en, "en", { kind: "plan" }, { ...bar, parts: bar.parts.slice(0, 1), others: 0, total: 9 })).toEqual(
+      { head: "Saturday: +9%", parts: [{ agentId: "clara", text: "Clara 9%" }], rest: null },
+    );
+    // A week on the API with money: its dates, and dollars.
+    const api = { kind: "api" as const, budgetUsd: 400 };
+    const month = barWords(pt, "pt-BR", api, {
+      ...bar,
+      from: Date.parse("2026-12-01T00:00:00Z"),
+      to: Date.parse("2026-12-08T00:00:00Z"),
+      span: "week",
+    });
+    expect(plain(month.head)).toBe("1 – 7 de dez.: +US$ 71,60");
   });
 });
 

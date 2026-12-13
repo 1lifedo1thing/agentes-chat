@@ -19540,7 +19540,8 @@
       "budget": "预算",
       "budgetMoney": "预算 · {{amount}}",
       "now": "现在 · {{value}}",
-      "renews": "{{when}}重置"
+      "renews": "{{when}}重置",
+      "added": "{{when}}：+{{value}}"
     },
     "others": "其他账号",
     "parts": "目前为止谁在用",

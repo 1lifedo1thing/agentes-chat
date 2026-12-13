@@ -19470,7 +19470,8 @@
       "budget": "予算",
       "budgetMoney": "予算 · {{amount}}",
       "now": "現在 · {{value}}",
-      "renews": "{{when}}にリセット"
+      "renews": "{{when}}にリセット",
+      "added": "{{when}}：+{{value}}"
     },
     "others": "その他のアカウント",
     "parts": "これまでに使ったエージェント",

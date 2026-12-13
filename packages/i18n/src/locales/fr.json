@@ -20765,7 +20765,8 @@
       "budget": "budget",
       "budgetMoney": "budget · {{amount}}",
       "now": "maintenant · {{value}}",
-      "renews": "se renouvelle {{when}}"
+      "renews": "se renouvelle {{when}}",
+      "added": "{{when}} : +{{value}}"
     },
     "others": "Autres comptes",
     "parts": "Qui l'a utilisé jusqu'ici",

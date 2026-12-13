@@ -20993,6 +20993,8 @@ export const ptBR = {
       now: "agora · {{value}}",
       /** At the limit, the chart's end: when it renews. */
       renews: "renova {{when}}",
+      /** What a bar of the chart added: its day or week, and how much of the limit it used. */
+      added: "{{when}}: +{{value}}",
     },
     others: "Outras contas",
     /** Who used a window so far, under the chart and an account's bar. */
