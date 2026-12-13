@@ -298,11 +298,16 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   color: var(--ink2);
 }
 .drive-row__who span,
-.drive-row__where,
 .drive-row__when {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Where it is, or who sees a private file: meaning, so it wraps (a long channel's name breaks where it must) instead
+   of a cut that not even a "…" marked on the link. */
+.drive-row__where {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .drive-row__where,
 .drive-row__when {

@@ -260,12 +260,12 @@ export function WorkCard({
       <section className="agp-workcard agp-ficha__card" aria-label={t("agentPage.work.cell.label", g)}>
         {before}
         {/* The Cloud's agents all work on the workspace's own computer, whose state the page's computer entry says:
-              nothing to pick, so no cell. */}
+              nothing to pick, so no cell. "Works on" with no computer too: the entry above is the "Computer". */}
         {!member && edition === "selfhost" && (
           <Cell
             row
             icon={<Icon name={choice === "none" ? "dash" : "computer"} size={16} />}
-            label={choice === "none" ? t("computer.target.label") : t("agentPage.work.cell.computer")}
+            label={t("agentPage.work.cell.computer")}
             value={machine ? machine.name : choice ? noComputer.label(choice) : null}
             sub={waiting ? t(waiting.chipKey) : choice === "none" ? t("computer.target.noneText") : null}
             open={open === "computer"}

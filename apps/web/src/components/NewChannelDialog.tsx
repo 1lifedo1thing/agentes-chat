@@ -18,6 +18,7 @@ import {
   Input,
   Locked,
   RoleMark,
+  ScrollArea,
   Select,
   Token,
   TokenList,
@@ -177,8 +178,7 @@ function ChannelRolesDialog({
       size="sm"
     >
       <DialogBody>
-        {/* biome-ignore lint/a11y/useSemanticElements: a scroll region, not a fieldset */}
-        <div className="people-picker__results" role="region" aria-label={t("newChannel.rolesPick")}>
+        <ScrollArea className="people-picker__results" role="region" aria-label={t("newChannel.rolesPick")}>
           {roles.length === 0 && loaded ? (
             <p className="small muted">{t("newChannel.rolesNone")}</p>
           ) : (
@@ -196,7 +196,7 @@ function ChannelRolesDialog({
               }
             />
           )}
-        </div>
+        </ScrollArea>
         <span className="small muted">{t("newChannel.rolesLeave")}</span>
       </DialogBody>
       <DialogFooter>
