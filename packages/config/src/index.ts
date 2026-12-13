@@ -143,11 +143,6 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
       "SERVER_ROLE=worker needs a PostgreSQL DATABASE_URL: the built-in database serves one process",
     ]);
   }
-  // Product analytics: a key or a cookie domain alone means it was meant on. The web script never stops the server:
-  // without the collector, or at an address that isn't https, it is just not loaded (`productAnalyticsOf`).
-  if (!config.ANALYTICS_API_URL && (config.ANALYTICS_API_KEY || config.ANALYTICS_COOKIE_DOMAIN)) {
-    throw new ConfigError(["ANALYTICS_API_KEY and ANALYTICS_COOKIE_DOMAIN need ANALYTICS_API_URL"]);
-  }
   // Half a pair means the bot check was meant to be on: it never runs quietly off.
   if (Boolean(config.TURNSTILE_SITE_KEY) !== Boolean(config.TURNSTILE_SECRET_KEY)) {
     throw new ConfigError(["TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY go together: set both, or neither"]);
@@ -195,14 +190,27 @@ export function productAnalyticsOf(
     key: config.ANALYTICS_API_KEY ?? null,
     cookiePrefix: config.ANALYTICS_COOKIE_PREFIX,
     cookieDomain: config.ANALYTICS_COOKIE_DOMAIN ?? null,
-    webScriptUrl: httpsAddress(config.ANALYTICS_WEB_SCRIPT_URL),
+    webScriptUrl: config.ANALYTICS_WEB_SCRIPT_URL ?? null,
   };
 }
 
-/** The address if it is an https one, else null. */
-function httpsAddress(value: string | undefined): string | null {
-  if (!value || !URL.canParse(value)) return null;
-  return new URL(value).protocol === "https:" ? value : null;
+const ANALYTICS_SETTINGS = [
+  "ANALYTICS_API_URL",
+  "ANALYTICS_API_KEY",
+  "ANALYTICS_COOKIE_PREFIX",
+  "ANALYTICS_COOKIE_DOMAIN",
+  "ANALYTICS_WEB_SCRIPT_URL",
+] as const;
+
+/**
+ * The `ANALYTICS_*` set in `env` that this server leaves unused: not valid (the schema reads them as unset), or with
+ * no collector (`ANALYTICS_API_URL`). Product analytics is optional, so none of them stops the server: it warns.
+ */
+export function unusedAnalyticsSettings(
+  env: Record<string, string | undefined>,
+  config: Pick<Config, (typeof ANALYTICS_SETTINGS)[number]>,
+): string[] {
+  return ANALYTICS_SETTINGS.filter((name) => env[name] && (!config.ANALYTICS_API_URL || config[name] !== env[name]));
 }
 
 export interface ProductAnalyticsSetup {
