@@ -366,35 +366,51 @@
     transform: scaleX(0.84);
   }
 }
-/* Its badge: a band of its color with the clip's slot, its name, its role and @, then what it works with. */
+/* Its nameplate, as a game draws one: pixel corners (the house's cut one, bottom left, a single step), its name, its
+   role and @, then the marks of what it works with. The plate's face is a layer under it, so the corners never cut its
+   shadow. */
 .nac-stage__plate {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex: none;
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
-  width: min(100%, 288px);
-  padding: calc(var(--space-6) + var(--space-4)) var(--space-4) var(--space-4);
+  min-width: min(100%, 208px);
+  max-width: min(100%, 288px);
+  padding: var(--space-3) var(--space-6);
   box-sizing: border-box;
-  overflow: hidden;
-  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-cut);
-  background: linear-gradient(var(--nac-tone) 0 var(--space-6), var(--raised) var(--space-6));
-  box-shadow: var(--e2), var(--top);
+  filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--sky-ink) 16%, transparent))
+    drop-shadow(0 8px 16px color-mix(in srgb, var(--sky-ink) 12%, transparent));
   text-align: center;
 }
 .nac-stage__plate::before {
   content: "";
   position: absolute;
-  top: var(--space-2);
-  left: 0;
-  right: 0;
-  width: 32px;
-  height: 8px;
-  margin-inline: auto;
-  border-radius: var(--radius-full);
+  inset: 0;
+  z-index: -1;
   background: var(--raised);
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--sky-ink) 40%, transparent);
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px)
+  );
 }
 .nac-stage__name {
   color: var(--ink);
