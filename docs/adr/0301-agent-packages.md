@@ -1,4 +1,4 @@
-# 0299. Install a team from one .agentes attachment
+# 0301. Install a team from one .agentes attachment
 
 - Status: Proposed
 - Date: 2026-12-12

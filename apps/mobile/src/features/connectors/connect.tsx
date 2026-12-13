@@ -6,6 +6,7 @@ import {
   type CustomConnectStart,
   type CustomServer,
   keys,
+  type OAuthStart,
   type RequestHeader,
   routinesQuery,
   useApi,
@@ -46,6 +47,7 @@ import { router } from "@/ui/navigation";
 import { useMyZone } from "../routines/hooks";
 import { useDirectory, useOrgId } from "../shared/hooks";
 import { errorHaptic, successHaptic } from "../shared/parts";
+import { openComputerHandoff } from "./ComputerHandoff";
 import { useConnectHere } from "./connect-here";
 import { useInstallGitHubAppHere } from "./GitHubApp";
 import {
@@ -105,6 +107,7 @@ export function connectFormParams(target: ConnectTarget, extra: FormExtra = {}):
   return {
     def: target.def?.id,
     initialAgentIds: target.initialAgentIds?.join(","),
+    packagePath: target.packagePath,
     mcpUrl: target.mcpUrl,
     id: target.item?.id,
     mode: target.mode,
@@ -130,6 +133,7 @@ export type ConnectEnd =
 interface Landing {
   /** A package defines its own routines. The Lodi card shows progress as each app connects. */
   fromPackage?: boolean;
+  packagePath?: string | undefined;
   item?: ConnectedItem | undefined;
   /** The screen to follow it to; the connection's own screen replaces itself by default. */
   onMoved?: ((id: string) => void) | undefined;
@@ -279,15 +283,40 @@ export function useConnectActions() {
     }
   };
 
+  /**
+   * A sign-in through the computer (ADR 0299): no app on the phone can catch its return, so a screen hands it to one
+   * of the person's computers.
+   */
+  const handOff = (
+    begun: OAuthStart,
+    name: string,
+    to: { service?: string | undefined; address?: string | undefined; packagePath?: string | undefined },
+    restart: () => Promise<ConnectEnd>,
+  ): ConnectEnd | null => {
+    if (begun.via !== "computer" || !begun.pendingId) return null;
+    openComputerHandoff({
+      authorizeUrl: begun.authorizeUrl,
+      pendingId: begun.pendingId,
+      name,
+      ...(to.service ? { service: to.service } : {}),
+      ...(to.address ? { address: to.address } : {}),
+      ...(to.packagePath ? { packagePath: to.packagePath } : {}),
+      restart,
+    });
+    return { kind: "closed" };
+  };
+
   /** A catalog service's own sign-in page (ours, the vendor's or Composio's). */
   const signIn = async (def: ConnectorDef, own: boolean, landing: Landing = {}): Promise<ConnectEnd> => {
     try {
-      const url = await start.mutateAsync({
+      const begun = await start.mutateAsync({
         connector: def.id,
         returnTo: APP_OAUTH_RETURN,
         ...(own ? { personal: true } : {}),
       });
-      return await signInWith(url, connectorName(t, def), landing);
+      const name = connectorName(t, def);
+      const again = () => signIn(def, own, landing);
+      return handOff(begun, name, { service: def.id }, again) ?? (await signInWith(begun.authorizeUrl, name, landing));
     } catch (error) {
       return failed(error);
     }
@@ -326,6 +355,8 @@ export function useConnectActions() {
       headers?: RequestHeader[] | undefined;
       initialAgentIds?: string[] | undefined;
       own: boolean;
+      /** The catalog entry it is, for the link that opens it on a computer. */
+      service?: string | undefined;
     },
     landing: Landing = {},
   ): Promise<ConnectEnd> => {
@@ -340,7 +371,13 @@ export function useConnectActions() {
         ...(input.initialAgentIds ? { initialAgentIds: input.initialAgentIds } : {}),
         ...(input.own ? { personal: true } : {}),
       });
-      if (res.status === "oauth") return await signInWith(res.authorizeUrl, input.name, landing);
+      if (res.status === "oauth") {
+        const to = input.initialAgentIds
+          ? { packagePath: landing.packagePath }
+          : { service: input.service, address: input.serverUrl };
+        const again = () => byAddress(input, landing);
+        return handOff(res, input.name, to, again) ?? (await signInWith(res.authorizeUrl, input.name, landing));
+      }
       if (res.status === "needs_key") return { kind: "needsKey", needs: res };
       await announce(res.server.id, res.outcome ?? "connected", landing);
       return { kind: "done" };
@@ -418,6 +455,7 @@ export function useConnectNow() {
           label: def ? def.label : first?.label || item?.label,
           connectionId: mode === "reconnect" && item?.custom ? item.id : undefined,
           own,
+          service: def?.id,
         },
         landing,
       );

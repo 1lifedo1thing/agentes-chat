@@ -173,7 +173,16 @@ function oauthServer(
       seen.names.push(body.client_name);
       seen.authMethods.push(body.token_endpoint_auth_method);
       seen.registeredScopes.push(body.scope);
-      expect(body.redirect_uris).toEqual(["https://chat.example.com/api/app/connectors/oauth/callback"]);
+      // The https callback first, then the desktop app's addresses (ADR 0299); refused, the https one alone.
+      const https = "https://chat.example.com/api/app/connectors/oauth/callback";
+      expect([
+        [
+          https,
+          "http://127.0.0.1:47823/api/app/connectors/oauth/callback",
+          "http://localhost:47823/api/app/connectors/oauth/callback",
+        ],
+        [https],
+      ]).toContainEqual(body.redirect_uris);
       return options.register?.(body) ?? Response.json({ client_id: "dcr-client-1" }, { status: 201 });
     }
     if (url.pathname === "/token") {
@@ -1068,55 +1077,62 @@ describe("custom MCP servers", () => {
     expect(filled?.toolPrefix).toBe("tickets_3");
   });
 
-  test("a package's personal MCP sign-in grants only the chosen agents still owned by that person", async () => {
-    f = await setup();
-    const auth = oauthServer();
-    const deps = depsOf(f, { connect: ticketsMcp().connect, http: auth.http });
-    const add = (handle: string, ownerUserId: string | null) =>
-      createAgent(
-        f.db,
-        f.owner.id,
-        f.org.id,
-        { name: handle, handle, instructions: "Review the board.", role: "Editor", ownerUserId },
-        { model: f.agent.model },
+  test.each(["direct", "desktop"])(
+    "a package's personal MCP sign-in grants only the chosen agents still owned by that person (%s)",
+    async (route) => {
+      const viaComputer = route === "desktop";
+      f = await setup();
+      const auth = oauthServer();
+      const deps = depsOf(f, { connect: ticketsMcp().connect, http: auth.http });
+      const add = (handle: string, ownerUserId: string | null) =>
+        createAgent(
+          f.db,
+          f.owner.id,
+          f.org.id,
+          { name: handle, handle, instructions: "Review the board.", role: "Editor", ownerUserId },
+          { model: f.agent.model },
+        );
+      const selected = await add("editor", f.owner.id);
+      const other = await add("other", null);
+      const initialAgentIds = [selected.id, other.id, crypto.randomUUID()];
+      const input = { serverUrl: SERVER, initialAgentIds };
+      await expect(connectCustomServer(deps, f.owner.id, f.org.id, input)).rejects.toThrow(ValidationError);
+      const started = await connectCustomServer(deps, f.owner.id, f.org.id, { ...input, personal: true, viaComputer });
+      if (started.status !== "oauth") throw new Error("expected oauth");
+      expect(started.via === "computer").toBe(viaComputer);
+      const params = new URL(started.authorizeUrl).searchParams;
+      expect(started.authorizeUrl).not.toContain(selected.id);
+      auth.seen.challenge = params.get("code_challenge") ?? "";
+      const { connection } = await completeOAuth(
+        deps,
+        { id: f.owner.id },
+        { state: params.get("state") ?? "", code: "code-1" },
       );
-    const selected = await add("editor", f.owner.id);
-    const other = await add("other", null);
-    const initialAgentIds = [selected.id, other.id, crypto.randomUUID()];
-    const input = { serverUrl: SERVER, initialAgentIds };
-    await expect(connectCustomServer(deps, f.owner.id, f.org.id, input)).rejects.toThrow(ValidationError);
-    const started = await connectCustomServer(deps, f.owner.id, f.org.id, { ...input, personal: true });
-    if (started.status !== "oauth") throw new Error("expected oauth");
-    const params = new URL(started.authorizeUrl).searchParams;
-    expect(started.authorizeUrl).not.toContain(selected.id);
-    auth.seen.challenge = params.get("code_challenge") ?? "";
-    const { connection } = await completeOAuth(
-      deps,
-      { id: f.owner.id },
-      { state: params.get("state") ?? "", code: "code-1" },
-    );
-    expect(connection.ownerUserId).toBe(f.owner.id);
-    const granted = async (id: string) =>
-      (await f.db.select().from(schema.agentScopes)).filter((row) => row.connectionId === id).map((row) => row.agentId);
-    expect(await granted(connection.id)).toEqual([selected.id]);
-    const key = await connectCustomServer(deps, f.owner.id, f.org.id, {
-      ...input,
-      personal: true,
-      apiKey: "example-key",
-      initialAgentIds: [f.agent.id],
-    });
-    if (key.status !== "connected") throw new Error("expected connected");
-    expect(await granted(key.server.id)).toEqual([f.agent.id]);
-    await expect(
-      connectCustomServer(deps, f.owner.id, f.org.id, {
+      expect(connection.ownerUserId).toBe(f.owner.id);
+      const granted = async (id: string) =>
+        (await f.db.select().from(schema.agentScopes))
+          .filter((row) => row.connectionId === id)
+          .map((row) => row.agentId);
+      expect(await granted(connection.id)).toEqual([selected.id]);
+      const key = await connectCustomServer(deps, f.owner.id, f.org.id, {
         ...input,
         personal: true,
-        connectionId: key.server.id,
         apiKey: "example-key",
-      }),
-    ).rejects.toThrow(ValidationError);
-    expect(await granted(key.server.id)).toEqual([f.agent.id]);
-  });
+        initialAgentIds: [f.agent.id],
+      });
+      if (key.status !== "connected") throw new Error("expected connected");
+      expect(await granted(key.server.id)).toEqual([f.agent.id]);
+      await expect(
+        connectCustomServer(deps, f.owner.id, f.org.id, {
+          ...input,
+          personal: true,
+          connectionId: key.server.id,
+          apiKey: "example-key",
+        }),
+      ).rejects.toThrow(ValidationError);
+      expect(await granted(key.server.id)).toEqual([f.agent.id]);
+    },
+  );
 
   test("MCP-native OAuth: discovery, dynamic registration, PKCE S256 + resource, token refresh", async () => {
     f = await setup();
@@ -1473,8 +1489,8 @@ describe("custom MCP servers", () => {
       const deps = depsOf(f, { connect: mcp.connect, http: auth.http });
       const started = await connectCustomServer(deps, f.owner.id, f.org.id, { serverUrl: SERVER });
       expect(started).toEqual({ status: "needs_key", reason: "not_approved", ...(detail ? { detail } : {}) });
-      // Nothing about the name: asked once.
-      expect(auth.seen.names).toEqual(["agentes.chat"]);
+      // Nothing about the name: never asked without the dot (a 4xx is asked once more, with the https return alone).
+      expect([...new Set(auth.seen.names)]).toEqual(["agentes.chat"]);
     }
     // An outage at registration isn't a refusal: just a key, never "only apps it approved".
     const outages = [

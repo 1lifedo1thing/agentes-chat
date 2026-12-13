@@ -5,13 +5,15 @@ setupDom();
 
 import type { PackageCard } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { setNavigateAway } from "@/lib/navigate";
 import { installedStudio, packageStory, studioApps } from "../stories/chat/agent-package";
-import { whoCheck } from "./catalog";
+import { toastAction, whoCheck } from "./catalog";
 import { createFakeApi, LODI_ID, ORG_ID, seedDm, seedState, withRightHand } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 
 afterEach(() => {
   cleanup();
+  setNavigateAway(() => {});
   sessionStorage.clear();
 });
 const click = async (el: Element) => {
@@ -178,6 +180,31 @@ test("the personal sign-in starts only from the confirmation dialog and grants t
   await click(whoCheck("a-luma"));
   expect(screen().getByText("1 de 2")).toBeTruthy();
   expect(calls()).toHaveLength(2);
+});
+
+test("retrying a package sign-in through the computer still asks for just the named agents", async () => {
+  const { api } = await show(installedStudio);
+  const asked: unknown[] = [];
+  const left: string[] = [];
+  setNavigateAway((url) => left.push(url));
+  api.customConnectors.connect = async (_orgId, input) => {
+    asked.push(input);
+    return { status: "oauth", authorizeUrl: "https://auth.example.com/authorize" };
+  };
+  await click(screen().getByRole("button", { name: "Conectar · Notion" }));
+  const connect = () => within(screen().getByRole("dialog")).getByRole("button", { name: "Conectar" });
+  await click(connect());
+  expect(left).toHaveLength(1);
+  cleanup();
+  await renderApp(`/org/${ORG_ID}/settings/connectors`, { api });
+  await settle(8);
+  await toastAction("Conectar pelo computador");
+  await settle(4);
+  expect(asked).toHaveLength(1);
+  expect(screen().getByRole("dialog").textContent).toContain("leitura e escrita para @luma");
+  await click(connect());
+  const access = { serverUrl: "https://mcp.notion.com/mcp", personal: true, initialAgentIds: ["a-luma"] };
+  expect(asked).toMatchObject([access, { ...access, viaComputer: true }]);
 });
 
 test("someone else reading a shared receipt cannot authorize apps for its sender", async () => {

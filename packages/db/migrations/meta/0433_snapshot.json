@@ -1,6 +1,6 @@
 {
-  "id": "063574b9-4b61-42c7-85ca-2a4531c14cfd",
-  "prevId": "c90fe8e6-50c6-45d4-960c-6a063723675f",
+  "id": "65018256-041e-46df-849e-7ea686c14aa2",
+  "prevId": "6d348c59-89d8-4dc0-9a07-641ded175f72",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -7476,12 +7476,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
-        },
-        "initial_agent_ids": {
-          "name": "initial_agent_ids",
-          "type": "uuid[]",
-          "primaryKey": false,
-          "notNull": false
         },
         "redirect_uri": {
           "name": "redirect_uri",
@@ -18414,6 +18408,12 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "app_version": {
+          "name": "app_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "created_at": {
           "name": "created_at",

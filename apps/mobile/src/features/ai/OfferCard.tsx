@@ -62,7 +62,7 @@ import { OfferShell } from "./OfferShell";
 export function OfferCard({ message: m }: { message: Message }) {
   const card = actionCardOf(m.meta);
   if (m.author.type !== "agent" || !card) return null;
-  if (card.kind === "agent_package") return <AgentPackageCard messageId={m.id} card={card} />;
+  if (card.kind === "agent_package") return <AgentPackageCard message={m} card={card} />;
   if (card.kind === "connect_app") return <ConnectApp card={card} messageId={m.id} />;
   if (card.kind === "invite_people") return <Invite card={card} />;
   if (card.kind === "proxy_setup") return <ProxyOffer card={card} messageId={m.id} />;

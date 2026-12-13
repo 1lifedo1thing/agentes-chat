@@ -1,7 +1,8 @@
-import { type PackageCard, useDecidePackage, usePackageReview } from "@agenteschat/client";
+import { type Message, type PackageCard, useDecidePackage, usePackageReview } from "@agenteschat/client";
 import { packageFan, packageSections, packageWords } from "@agenteschat/client/lib/action-cards";
 import { MCP_ICON } from "@agenteschat/client/lib/connector-use";
 import { errorText } from "@agenteschat/client/lib/errors";
+import { messagePath } from "@agenteschat/client/lib/message-links";
 import { type PackageMcpRow, usePackageMcps } from "@agenteschat/client/lib/package-mcps";
 import { helpUrl } from "@agenteschat/client/lib/server";
 import { useEffect, useState } from "react";
@@ -183,7 +184,7 @@ function ReviewSheet({ messageId, name }: { messageId: string; name: string }) {
   );
 }
 
-function PackageApps({ card }: { card: PackageCard }) {
+function PackageApps({ card, message }: { card: PackageCard; message: Message }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const orgId = useOrgId();
@@ -193,7 +194,14 @@ function PackageApps({ card }: { card: PackageCard }) {
   const select = ({ item, remote, url, ids }: PackageMcpRow) => {
     if (item?.needsReconnect || item?.toolsError) openConnection(item.id);
     else if (item) openWho(item.id);
-    else openConnectForm({ def: remote, personal: true, initialAgentIds: ids, mcpUrl: remote ? undefined : url });
+    else
+      openConnectForm({
+        def: remote,
+        personal: true,
+        initialAgentIds: ids,
+        mcpUrl: remote ? undefined : url,
+        packagePath: messagePath(orgId, message),
+      });
   };
   return (
     <View style={styles.fields}>
@@ -267,7 +275,8 @@ function PackageApps({ card }: { card: PackageCard }) {
   );
 }
 
-export function AgentPackageCard({ messageId, card }: { messageId: string; card: PackageCard }) {
+export function AgentPackageCard({ message, card }: { message: Message; card: PackageCard }) {
+  const messageId = message.id;
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const sheet = useSheet();
@@ -286,7 +295,7 @@ export function AgentPackageCard({ messageId, card }: { messageId: string; card:
               : null
           }
         />
-        {mine && card.state === "installed" && !!card.mcps?.length && <PackageApps card={card} />}
+        {mine && card.state === "installed" && !!card.mcps?.length && <PackageApps card={card} message={message} />}
         {mine && card.state === "invalid" && <PackageGuide />}
       </View>
     );
@@ -316,7 +325,7 @@ export function AgentPackageCard({ messageId, card }: { messageId: string; card:
               {schedule}
             </Text>
           ))}
-          {!!card.mcps?.length && <PackageApps card={card} />}
+          {!!card.mcps?.length && <PackageApps card={card} message={message} />}
           <Text variant="footnote" tone="muted">
             {mine ? notes.join(" ") : t("agentPackage.onlySender")}
           </Text>

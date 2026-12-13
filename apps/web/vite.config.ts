@@ -48,6 +48,19 @@ export default defineConfig({
         screen: fileURLToPath(new URL("./screen.html", import.meta.url)),
         terminal: fileURLToPath(new URL("./terminal.html", import.meta.url)),
       },
+      output: {
+        codeSplitting: {
+          // Share one preload list across the conversation routes. The split page components
+          // have a query suffix and stay lazy, along with their dependencies.
+          groups: [
+            {
+              name: "conversation-routes",
+              test: /\/src\/routes\/org\.\$orgId\.(?:c|dm|threads)\.[^/?]+\.tsx$/,
+              includeDependenciesRecursively: false,
+            },
+          ],
+        },
+      },
     },
   },
 });

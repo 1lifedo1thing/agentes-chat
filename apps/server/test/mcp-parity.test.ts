@@ -383,7 +383,7 @@ const COVERED: Record<string, string> = {
   "PATCH /vault/items/:itemId": "workspace_admin.vault_update",
 };
 
-const AGENT_PACKAGES = "only the sender can decide on the package in Lodi's preview (ADR 0299)";
+const AGENT_PACKAGES = "only the sender can decide on the package in Lodi's preview (ADR 0301)";
 const ANALYTICS = "the person's consent to the app's own analytics, given in the app";
 const APPS_AND_TOKENS = "an app could mint itself more access or outlive its revocation";
 const AT_THE_DEVICE = "needs the person at the screen or the device";
@@ -556,6 +556,10 @@ const APP_ONLY: Record<string, string> = {
   "POST /api/app/view/connect/start": PROVIDER_CONSENT,
   "POST /plugins/x-api/return": PROVIDER_CONSENT,
   "POST /connectors/oauth/complete": PROVIDER_CONSENT,
+  // A sign-in through the computer (ADR 0299): the desktop app's window and the screen that hands it there.
+  "POST /api/app/connectors/oauth/relay-ready": PROVIDER_CONSENT,
+  "POST /connectors/oauth/relay-open": PROVIDER_CONSENT,
+  "POST /connectors/oauth/relay-arm": PROVIDER_CONSENT,
   "POST /github-app/complete": PROVIDER_CONSENT,
   "POST /github-app/install": PROVIDER_CONSENT,
   "DELETE /github-app/installations/:installationId": PROVIDER_CONSENT,

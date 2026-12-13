@@ -74,6 +74,7 @@ import { MARK_SHADOW } from "./ServicePage";
 export interface ConnectFormParams {
   def?: string;
   initialAgentIds?: string;
+  packagePath?: string;
   mcpUrl?: string;
   id?: string;
   mode?: string;
@@ -152,6 +153,7 @@ export function ConnectFormScreen({ params }: { params: ConnectFormParams }) {
         account: params.account === "1",
         personal: !!initialAgentIds || params.personal === "1",
         initialAgentIds,
+        packagePath: initialAgentIds ? params.packagePath : undefined,
         mcpUrl: initialAgentIds && !def ? params.mcpUrl : undefined,
       }}
       needs={needs}
@@ -288,6 +290,7 @@ function Form({
   const landing = {
     item,
     fromPackage: !!initialAgentIds,
+    packagePath: target.packagePath,
     onMoved: (id: string) => {
       moved = true;
       router.dismissTo(connectorsHref(`/${encodeURIComponent(id)}`) as never);
