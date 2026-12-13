@@ -5414,62 +5414,11 @@
   "connectors.page.open": {
     "value": "Open the connection"
   },
-  "connectors.page.category": {
-    "value": "Category"
-  },
-  "connectors.page.tools": {
-    "value": "Tools"
-  },
-  "connectors.page.toolsAsk": {
-    "value": {
-      "one": "{{count}} needs approval",
-      "other": "{{count}} need approval"
-    }
-  },
-  "connectors.page.toolsAskNone": {
-    "value": "none needs approval"
-  },
-  "connectors.page.toolsLater": {
-    "value": "Shown once connected"
-  },
-  "connectors.page.who": {
-    "value": "Who connects"
-  },
-  "connectors.page.whoAdmins": {
-    "value": "{{org}} admins"
-  },
-  "connectors.page.whoRuns": {
-    "value": "Who runs the workspace"
-  },
-  "connectors.page.whoYou": {
-    "value": "You, for yourself"
-  },
-  "connectors.page.signIn": {
-    "value": "Signs in with"
-  },
-  "connectors.page.how.signIn": {
-    "value": "Your account"
-  },
-  "connectors.page.how.key": {
-    "value": "A key"
-  },
-  "connectors.page.how.either": {
-    "value": "Account or key"
-  },
   "connectors.page.canTitle": {
     "value": "What agents do with it"
   },
   "connectors.page.address": {
     "value": "Address"
-  },
-  "connectors.page.addressNote": {
-    "value": "Agents use this address with the connected account. Each one gets only what you allow."
-  },
-  "connectors.page.host": {
-    "value": "Connects to"
-  },
-  "connectors.page.more": {
-    "value": "More in {{category}}"
   },
   "connectors.fromAgent": {
     "value": "Connect a service"

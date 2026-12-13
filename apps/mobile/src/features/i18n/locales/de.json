@@ -2200,27 +2200,8 @@
       "missing": "Dieser Dienst ist nicht mehr im Katalog.",
       "connected": "Verbunden",
       "open": "Verbindung öffnen",
-      "category": "Kategorie",
-      "tools": "Werkzeuge",
-      "toolsAsk_one": "{{count}} braucht eine Freigabe",
-      "toolsAsk_other": "{{count}} brauchen eine Freigabe",
-      "toolsAskNone": "keines braucht eine Freigabe",
-      "toolsLater": "Nach dem Verbinden sichtbar",
-      "who": "Wer verbindet",
-      "whoAdmins": "Admins von {{org}}",
-      "whoRuns": "Wer den Workspace verwaltet",
-      "whoYou": "Du, für dich",
-      "signIn": "Anmeldung mit",
-      "how": {
-        "signIn": "Deinem Konto",
-        "key": "Einem Schlüssel",
-        "either": "Konto oder Schlüssel"
-      },
       "canTitle": "Was Agenten damit machen",
-      "address": "Adresse",
-      "addressNote": "Agenten nutzen diese Adresse mit dem verbundenen Konto. Jeder bekommt nur, was du freigibst.",
-      "host": "Verbindet mit",
-      "more": "Mehr in {{category}}"
+      "address": "Adresse"
     },
     "fromAgent": "Dienst verbinden",
     "githubApp": {

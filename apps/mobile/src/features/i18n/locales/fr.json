@@ -2300,28 +2300,8 @@
       "missing": "Ce service n'est plus dans le catalogue.",
       "connected": "Connecté",
       "open": "Ouvrir la connexion",
-      "category": "Catégorie",
-      "tools": "Outils",
-      "toolsAsk_one": "{{count}} a besoin d'approbation",
-      "toolsAsk_many": "{{count}} ont besoin d'approbation",
-      "toolsAsk_other": "{{count}} ont besoin d'approbation",
-      "toolsAskNone": "aucun n'a besoin d'approbation",
-      "toolsLater": "Visibles après la connexion",
-      "who": "Qui connecte",
-      "whoAdmins": "Admins de {{org}}",
-      "whoRuns": "Qui gère le workspace",
-      "whoYou": "Vous, pour vous",
-      "signIn": "Connexion avec",
-      "how": {
-        "signIn": "Votre compte",
-        "key": "Une clé",
-        "either": "Compte ou clé"
-      },
       "canTitle": "Ce que les agents en font",
-      "address": "Adresse",
-      "addressNote": "Les agents utilisent cette adresse avec le compte connecté. Chacun n'obtient que ce que vous autorisez.",
-      "host": "Se connecte à",
-      "more": "Plus dans {{category}}"
+      "address": "Adresse"
     },
     "fromAgent": "Connecter un service",
     "githubApp": {

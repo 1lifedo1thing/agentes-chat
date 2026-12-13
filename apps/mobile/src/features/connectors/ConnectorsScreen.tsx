@@ -372,8 +372,8 @@ function Gallery() {
             wide
             size="page"
             items={[
-              { key: "team", label: t(modeKey(org, "vault.tab.team")), count: tabs.team },
-              { key: "personal", label: t("vault.tab.personal"), count: tabs.mine },
+              { key: "team", label: t(modeKey(org, "vault.tab.team")) },
+              { key: "personal", label: t("vault.tab.personal") },
             ]}
             value={tabs.tab}
             onChange={(k) => setPicked(k as ConnectionTab)}
@@ -428,9 +428,6 @@ function Gallery() {
         </>
       ) : (
         <>
-          <Locked when={frozen} readable keepKeyboard>
-            <FeaturedCards defs={featured} name={name} text={words.text} kind={kindOf} onOpen={open} />
-          </Locked>
           {/* On Personal a person's mailboxes are a group of their own: they keep their own rule (ADR 0038), said
               under them as the group's footer, in the header's column. */}
           {personal && mailboxes.length > 0 ? (
@@ -448,7 +445,14 @@ function Gallery() {
           ) : null}
           {connectedCount > 0 ? (
             <View style={styles.group}>
-              <GroupedHeader>{`${t("mobile.connectors.connected")} · ${connectedCount}`}</GroupedHeader>
+              {/* Personal's rule behind the header's ⓘ: the list itself is what the person came for. */}
+              <GroupedHeader
+                {...(personal
+                  ? { hint: { name: t("common.about", { label: t("mobile.connectors.connected") }), text: t("connectors.personal.note") } }
+                  : {})}
+              >
+                {`${t("mobile.connectors.connected")} · ${connectedCount}`}
+              </GroupedHeader>
               <GroupedList>
                 {/* Mailboxes first, as on the web, by their name ("Suporte"). */}
                 {rowMail.map(mailRow)}
@@ -457,8 +461,6 @@ function Gallery() {
                   <ConnectedRow key={item.id} item={item} onPress={() => openItem(item)} />
                 ))}
               </GroupedList>
-              {/* Personal's rule under its connections, as the mailboxes' is under theirs. */}
-              {personal ? <GroupedFooter>{t("connectors.personal.note")}</GroupedFooter> : null}
             </View>
           ) : installed.length > 0 ? null : (
             // Nothing connected yet: what connecting gives, as every empty place says it, its words starting where the
@@ -482,7 +484,9 @@ function Gallery() {
           {tabs.others.length + tabs.othersMail.length > 0 ? (
             <OthersPersonal items={tabs.others} mailboxes={tabs.othersMail} />
           ) : null}
+          {/* What to connect next comes after what is connected: the person came for their list first. */}
           <Locked when={frozen} readable keepKeyboard>
+            <FeaturedCards defs={featured} name={name} text={words.text} kind={kindOf} onOpen={open} />
             {shelves.map((shelf) => (
               <ShelfRow
                 key={shelf.key}

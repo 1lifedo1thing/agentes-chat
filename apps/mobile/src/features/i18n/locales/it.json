@@ -2300,28 +2300,8 @@
       "missing": "Questo servizio non è più nel catalogo.",
       "connected": "Connesso",
       "open": "Apri la connessione",
-      "category": "Categoria",
-      "tools": "Strumenti",
-      "toolsAsk_one": "{{count}} ha bisogno di approvazione",
-      "toolsAsk_many": "{{count}} hanno bisogno di approvazione",
-      "toolsAsk_other": "{{count}} hanno bisogno di approvazione",
-      "toolsAskNone": "nessuno ha bisogno di approvazione",
-      "toolsLater": "Visibili dopo la connessione",
-      "who": "Chi connette",
-      "whoAdmins": "Admin di {{org}}",
-      "whoRuns": "Chi gestisce il workspace",
-      "whoYou": "Tu, per te",
-      "signIn": "Accede con",
-      "how": {
-        "signIn": "Il tuo account",
-        "key": "Una chiave",
-        "either": "Account o chiave"
-      },
       "canTitle": "Cosa ci fanno gli agenti",
-      "address": "Indirizzo",
-      "addressNote": "Gli agenti usano questo indirizzo con l'account connesso. Ognuno riceve solo ciò che consenti.",
-      "host": "Si connette a",
-      "more": "Altro in {{category}}"
+      "address": "Indirizzo"
     },
     "fromAgent": "Collega un servizio",
     "githubApp": {

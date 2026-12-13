@@ -2200,27 +2200,8 @@
       "missing": "Deze dienst staat niet meer in de catalogus.",
       "connected": "Verbonden",
       "open": "Verbinding openen",
-      "category": "Categorie",
-      "tools": "Hulpmiddelen",
-      "toolsAsk_one": "{{count}} heeft goedkeuring nodig",
-      "toolsAsk_other": "{{count}} hebben goedkeuring nodig",
-      "toolsAskNone": "geen enkele heeft goedkeuring nodig",
-      "toolsLater": "Zichtbaar na het verbinden",
-      "who": "Wie verbindt",
-      "whoAdmins": "Beheerders van {{org}}",
-      "whoRuns": "Wie de workspace beheert",
-      "whoYou": "Jij, voor jezelf",
-      "signIn": "Inloggen met",
-      "how": {
-        "signIn": "Je account",
-        "key": "Een sleutel",
-        "either": "Account of sleutel"
-      },
       "canTitle": "Wat agents ermee doen",
-      "address": "Adres",
-      "addressNote": "Agents gebruiken dit adres met het verbonden account. Elk krijgt alleen wat jij toestaat.",
-      "host": "Verbindt met",
-      "more": "Meer in {{category}}"
+      "address": "Adres"
     },
     "fromAgent": "Een dienst koppelen",
     "githubApp": {

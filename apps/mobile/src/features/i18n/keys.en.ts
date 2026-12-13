@@ -2438,37 +2438,14 @@ export const featureKeysEn = {
     usedBy_zero: "No agent uses it",
     usedBy_one: "{{names}} uses it",
     usedBy_other: "{{names}} use it",
-    /**
-     * A catalog service's own page: connected, the way to its connection; its facts (category, how many tools and
-     * how many ask for approval, or that they show once connected; who connects it; how one signs in), what agents do
-     * with it, the same facts as a list, and the others of its category.
-     */
+    /** A catalog service's own page: connected, the way to its connection; what agents do with it; its address. */
     page: {
       missing: "This service isn't in the catalog anymore.",
       connected: "Connected",
       open: "Open the connection",
-      category: "Category",
-      tools: "Tools",
-      toolsAsk_one: "{{count}} needs approval",
-      toolsAsk_other: "{{count}} need approval",
-      toolsAskNone: "none needs approval",
-      toolsLater: "Shown once connected",
-      who: "Who connects",
-      whoAdmins: "{{org}} admins",
-      whoRuns: "Who runs the workspace",
-      whoYou: "You, for yourself",
-      signIn: "Signs in with",
-      how: {
-        signIn: "Your account",
-        key: "A key",
-        either: "Account or key",
-      },
       canTitle: "What agents do with it",
-      /** Where the service connects, the one fact the page's strip doesn't say, and the note under it. */
+      /** Where the service connects. */
       address: "Address",
-      addressNote: "Agents use this address with the connected account. Each one gets only what you allow.",
-      host: "Connects to",
-      more: "More in {{category}}",
     },
     fromAgent: "Connect a service",
     /** GitHub with the agentes.chat app (ADR 0156): the app first, an account as the other way. */

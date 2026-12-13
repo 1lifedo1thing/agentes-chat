@@ -2096,26 +2096,8 @@
       "missing": "Layanan ini sudah tidak ada di katalog.",
       "connected": "Terhubung",
       "open": "Buka koneksi",
-      "category": "Kategori",
-      "tools": "Alat",
-      "toolsAsk_other": "{{count}} perlu persetujuan",
-      "toolsAskNone": "tidak ada yang perlu persetujuan",
-      "toolsLater": "Tampil setelah terhubung",
-      "who": "Siapa yang menghubungkan",
-      "whoAdmins": "Admin {{org}}",
-      "whoRuns": "Pengelola workspace",
-      "whoYou": "Anda, untuk diri sendiri",
-      "signIn": "Masuk dengan",
-      "how": {
-        "signIn": "Akun Anda",
-        "key": "Sebuah kunci",
-        "either": "Akun atau kunci"
-      },
       "canTitle": "Apa yang dilakukan agen dengannya",
-      "address": "Alamat",
-      "addressNote": "Agen memakai alamat ini dengan akun yang terhubung. Masing-masing hanya mendapat apa yang Anda izinkan.",
-      "host": "Terhubung ke",
-      "more": "Lainnya di {{category}}"
+      "address": "Alamat"
     },
     "fromAgent": "Hubungkan layanan",
     "githubApp": {
