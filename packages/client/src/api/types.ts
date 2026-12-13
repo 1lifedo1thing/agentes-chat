@@ -276,6 +276,8 @@ export interface AuthConfig {
   ownerClaim?: boolean;
   /** "Esqueci a senha" can send its e-mail. */
   passwordReset?: boolean;
+  /** The owner signs in with no password on the computer that runs the server (run here); absent: false. */
+  ownerOnItsComputer?: boolean;
   /** Linked on the sign-in screen; the line shows only when both are set. */
   termsUrl?: string | null;
   privacyUrl?: string | null;
@@ -2036,14 +2038,13 @@ export interface MessageReceipts {
 
 /**
  * Which step picked the agents for a message nobody mentioned (ADR 0074): Jev, the organization's small model
- * (its catalog id and provider), the author's own plan (`ownerId`: the author), or a rule. `coordinator` is only in
- * decisions stored before ADR 0137 retired the team's coordinator: the apps read it as `default`.
+ * (its catalog id and provider), the author's own plan (`ownerId`: the author), or a rule.
  */
 export type DecidedBy =
   | { step: "jev" }
   | { step: "model"; model: string; provider: string }
   | { step: "plan"; brand: "claude" | "chatgpt"; ownerId: string }
-  | { step: "rule"; rule: "reply" | "only_agent" | "follow_up" | "coordinator" | "default" | "alone" };
+  | { step: "rule"; rule: "reply" | "only_agent" | "follow_up" | "default" | "alone" };
 
 /**
  * Who picks the agents for a message nobody mentioned (`ai-status`, ADR 0074): `by` for the workspace, `mine` for
@@ -8626,6 +8627,8 @@ export interface NotificationLatest {
   meta?: PreviewMeta;
   /** Issue title, the approval's action title, the topic's question. */
   title?: string;
+  /** `dm`: an agent's message sent for someone else: their name ("on behalf of …"). */
+  onBehalfOf?: string;
   /** Reactions: distinct emojis (≤ 5) and my message's snippet. */
   emojis?: string[];
   quote?: string;
