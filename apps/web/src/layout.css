@@ -14573,6 +14573,7 @@ html:not([data-pointer]) .store-open:focus-visible {
   gap: 12px;
   min-height: 128px;
   padding: 16px 18px;
+  container: store-role / inline-size;
 }
 .store-role__text {
   min-width: 0;
@@ -14604,9 +14605,6 @@ html:not([data-pointer]) .store-open:focus-visible {
 }
 /* Narrow (three side by side in the app store's dialog), a feature's words stand under its logo instead of running
    under it, and its chevron stays at the end of their line. */
-.store-role {
-  container: store-role / inline-size;
-}
 @container store-role (max-width: 279px) {
   .store-role__text {
     flex-basis: 0;
