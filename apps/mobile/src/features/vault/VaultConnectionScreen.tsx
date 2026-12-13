@@ -2,10 +2,18 @@ import { useDeleteVaultConnection, useSyncVaultConnection, useVault } from "@age
 import { errorText } from "@agenteschat/client/lib/errors";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
-import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, SkeletonList, useToast } from "@/ui";
+import {
+  GroupedHeader,
+  GroupedList,
+  GroupedRow,
+  type HeaderAction,
+  type HeaderMenuItem,
+  SkeletonList,
+  useToast,
+} from "@/ui";
 import { router } from "@/ui/navigation";
 import { Note } from "../ai/parts";
-import { confirmAction, Gap, SettingsPage } from "../settings/parts";
+import { chooseAction, confirmAction, Gap, SettingsPage } from "../settings/parts";
 import { LoadFailed } from "../shared/FirstUse";
 import { useNow, useOrgId } from "../shared/hooks";
 import { goBack, successHaptic } from "../shared/parts";
@@ -14,7 +22,8 @@ import { useVaultNames } from "./parts";
 
 /**
  * A connected password manager (ADR 0144 §3): how it is (connected, syncing, or what went wrong in plain words), what
- * it reads and when it last did, "Sync now", Reconnect, the default access its items follow, and Disconnect.
+ * it reads and when it last did, and the default access its items follow; "Sync now", Reconnect and Disconnect in the
+ * bar's "…".
  */
 export function VaultConnectionScreen({ id }: { id: string }) {
   const { t, i18n } = useTranslation();
@@ -65,8 +74,54 @@ export function VaultConnectionScreen({ id }: { id: string }) {
         }),
     });
 
+  const syncNow = () =>
+    sync.mutate(conn.id, {
+      onSuccess: (done) =>
+        toast({
+          title: done.status === "error" ? t(connectionState(done).key) : t("mobile.vault.connection.syncDone"),
+          icon: done.status === "error" ? "x" : "check",
+        }),
+      onError: failed,
+    });
+  // Sync, sign in again and disconnect: secondary, in the bar's "…"; the page shows the state and who uses it.
+  const choices: HeaderMenuItem[] = [
+    {
+      label: syncing ? t("mobile.vault.connection.syncing") : t("mobile.vault.connection.sync"),
+      icon: "down",
+      sf: "arrow.down",
+      disabled: syncing,
+      onPress: () => {
+        if (!syncing) syncNow();
+      },
+    },
+    {
+      // A full Vault isn't fixed by reconnecting (ADR 0144 §3).
+      label:
+        conn.status === "error" && conn.errorCode !== "too_many_items"
+          ? t("mobile.vault.connection.reconnect")
+          : t("mobile.vault.connection.change"),
+      icon: "pen",
+      sf: "pencil",
+      onPress: () => router.push(vaultHref.reconnect(conn.kind, conn.id) as never),
+    },
+    {
+      label: t("mobile.vault.connection.disconnect"),
+      icon: "trash",
+      sf: "trash",
+      destructive: true,
+      onPress: askDisconnect,
+    },
+  ];
+  const more: HeaderAction = {
+    icon: "more",
+    sf: "ellipsis",
+    label: conn.name,
+    disabled: remove.isPending,
+    onPress: () => chooseAction(conn.name, choices, t("common.cancel")),
+    menu: choices,
+  };
   return (
-    <SettingsPage title={conn.name} subtitle={scopeName}>
+    <SettingsPage title={conn.name} subtitle={scopeName} {...(editable ? { actions: [more] } : {})}>
       <Gap />
       <GroupedList>
         <GroupedRow
@@ -76,39 +131,7 @@ export function VaultConnectionScreen({ id }: { id: string }) {
           sub={connectionLine(t, i18n.language, conn, new Date(now))}
           subLines={2}
         />
-        {editable ? (
-          <GroupedRow
-            icon="down"
-            label={syncing ? t("mobile.vault.connection.syncing") : t("mobile.vault.connection.sync")}
-            disabled={syncing}
-            onPress={() =>
-              sync.mutate(conn.id, {
-                onSuccess: (done) =>
-                  toast({
-                    title:
-                      done.status === "error" ? t(connectionState(done).key) : t("mobile.vault.connection.syncDone"),
-                    icon: done.status === "error" ? "x" : "check",
-                  }),
-                onError: failed,
-              })
-            }
-          />
-        ) : null}
-        {editable ? (
-          <GroupedRow
-            icon="pen"
-            label={
-              // A full Vault isn't fixed by reconnecting (ADR 0144 §3).
-              conn.status === "error" && conn.errorCode !== "too_many_items"
-                ? t("mobile.vault.connection.reconnect")
-                : t("mobile.vault.connection.change")
-            }
-            chevron
-            onPress={() => router.push(vaultHref.reconnect(conn.kind, conn.id) as never)}
-          />
-        ) : null}
       </GroupedList>
-      <GroupedFooter>{t("mobile.vault.connection.readOnly", { name: conn.name })}</GroupedFooter>
 
       <GroupedHeader>{t("mobile.vault.access.defaultTitle")}</GroupedHeader>
       <GroupedList>
@@ -129,23 +152,6 @@ export function VaultConnectionScreen({ id }: { id: string }) {
           {...(editable ? { onPress: openAccess } : {})}
         />
       </GroupedList>
-      {/* The rows say who; under them only what they set. */}
-      <GroupedFooter>{t("mobile.vault.access.defaultText")}</GroupedFooter>
-
-      {editable ? (
-        <>
-          <Gap />
-          <GroupedList>
-            <GroupedRow
-              label={t("mobile.vault.connection.disconnect")}
-              danger
-              centered
-              disabled={remove.isPending}
-              onPress={askDisconnect}
-            />
-          </GroupedList>
-        </>
-      ) : null}
     </SettingsPage>
   );
 }

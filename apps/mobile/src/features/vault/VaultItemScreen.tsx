@@ -255,8 +255,6 @@ function ItemPage({ item }: { item: VaultItemDetail }) {
         <GroupedFooter>{t("mobile.vault.item.externalText", { name: item.sourceName ?? "" })}</GroupedFooter>
       ) : hasValue && !item.hasSecret ? (
         <GroupedFooter>{t("mobile.vault.item.noValue")}</GroupedFooter>
-      ) : hasValue && ownFields ? (
-        <GroupedFooter>{t("mobile.vault.item.sealedHelp")}</GroupedFooter>
       ) : null}
 
       {hasValue && ownFields ? (
@@ -282,7 +280,6 @@ function ItemPage({ item }: { item: VaultItemDetail }) {
               />
             )}
           </GroupedList>
-          {changing ? <GroupedFooter>{t("mobile.vault.item.changeHelp")}</GroupedFooter> : null}
         </>
       ) : null}
 

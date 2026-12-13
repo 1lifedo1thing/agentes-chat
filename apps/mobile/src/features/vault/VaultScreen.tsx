@@ -140,8 +140,31 @@ export function VaultScreen() {
                 },
               ]
             : []),
+          // Adding is one "+": a new item, keys pasted or read from a file, or a computer's import (on the web).
           ...(adds
-            ? [{ icon: "plus" as const, sf: "plus" as const, label: t("mobile.vault.newItem"), onPress: create }]
+            ? [
+                {
+                  icon: "plus" as const,
+                  sf: "plus" as const,
+                  label: t("mobile.vault.newItem"),
+                  onPress: create,
+                  menu: [
+                    { label: t("mobile.vault.newItem"), icon: "plus" as const, sf: "plus" as const, onPress: create },
+                    {
+                      label: t("vault.env.open"),
+                      icon: "paste" as const,
+                      sf: "doc.on.clipboard" as const,
+                      onPress: () => router.push(vaultHref.env(current === "team" ? "team" : "personal") as never),
+                    },
+                    {
+                      label: t("mobile.vault.import.title"),
+                      icon: "laptop" as const,
+                      sf: "laptopcomputer" as const,
+                      onPress: () => openPage(webSettingsUrl(serverUrl(), orgId, "vault")),
+                    },
+                  ],
+                },
+              ]
             : []),
         ],
       };
@@ -233,7 +256,6 @@ function Items({
   picking?: Picking;
 }) {
   const { t } = useTranslation();
-  const orgId = useOrgId();
   const now = useNow(60_000);
   const [kind, setKind] = useState<VaultKindFilter>("all");
   const [q, setQ] = useState("");
@@ -243,15 +265,6 @@ function Items({
   const mayAdd = tab === "personal" || data.canManageTeam;
   return (
     <>
-      {all.length > 0 ? (
-        <GroupedFooter>
-          {tab === "personal"
-            ? t("mobile.vault.personalText")
-            : data.canManageTeam
-              ? t("mobile.vault.teamText")
-              : t("mobile.vault.teamReadText")}
-        </GroupedFooter>
-      ) : null}
       {all.length === 0 ? (
         <FirstUse
           place={tab === "personal" ? "vaultPersonal" : "vaultTeam"}
@@ -272,7 +285,8 @@ function Items({
               />
             </View>
           ) : null}
-          {kinds.length > 1 ? (
+          {/* A short list reads faster than its filters: they come with the search. */}
+          {kinds.length > 1 && all.length > SEARCH_FROM ? (
             <View style={styles.filters}>
               <Filters
                 items={[
@@ -323,31 +337,6 @@ function Items({
               </GroupedList>
             </>
           )}
-        </>
-      )}
-      {picking ? null : (
-        <>
-          <Gap />
-          <GroupedList>
-            {mayAdd ? (
-              <GroupedRow
-                // Pasted or read from a file: not a key of the list's.
-                icon="paste"
-                label={t("vault.env.open")}
-                chevron
-                onPress={() => router.push(vaultHref.env(tab) as never)}
-              />
-            ) : null}
-            <GroupedRow
-              icon="laptop"
-              label={t("mobile.vault.import.title")}
-              sub={t("mobile.vault.import.text")}
-              subLines={2}
-              media
-              chevron
-              onPress={() => openPage(webSettingsUrl(serverUrl(), orgId, "vault"))}
-            />
-          </GroupedList>
         </>
       )}
     </>
@@ -417,7 +406,6 @@ function Connections({ data }: { data: VaultOverview }) {
   const now = useNow(60_000);
   return (
     <>
-      <GroupedFooter>{t("mobile.vault.connections.text")}</GroupedFooter>
       {data.connections.length > 0 ? (
         <>
           <GroupedHeader>{t("mobile.vault.connections.connected")}</GroupedHeader>

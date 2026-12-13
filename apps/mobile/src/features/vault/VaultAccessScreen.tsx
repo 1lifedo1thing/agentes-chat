@@ -22,7 +22,7 @@ import { AccessList, type AccessListRow } from "../shared/AccessList";
 import { LoadFailed } from "../shared/FirstUse";
 import { useDirectory, useOrgId } from "../shared/hooks";
 import { goBack, successHaptic } from "../shared/parts";
-import { accessProblem, accessSentence, forScope, sameAccess, vaultHref } from "./logic";
+import { accessProblem, forScope, sameAccess, vaultHref } from "./logic";
 import { AgentRows, useVaultNames } from "./parts";
 
 type Level = "in" | "out";
@@ -177,13 +177,6 @@ function AccessForm({
       locked={busy}
       action={{ label: t("common.save"), onPress: save, disabled: !savable || busy }}
     >
-      <GroupedFooter>
-        {connectionId
-          ? t("mobile.vault.access.defaultText")
-          : scope === "personal"
-            ? t("mobile.vault.scope.personalText")
-            : t("mobile.vault.access.teamText")}
-      </GroupedFooter>
       {scope === "team" ? (
         <View style={styles.bleed}>
           <AccessList
@@ -228,7 +221,6 @@ function AccessForm({
         </View>
       ) : null}
       <AgentRows scope={scope} access={draft} onChange={setDraft} disabled={busy} />
-      <GroupedFooter>{accessSentence(t, scope, forScope(draft, scope), names)}</GroupedFooter>
     </SettingsPage>
   );
 }

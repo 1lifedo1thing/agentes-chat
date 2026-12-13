@@ -6307,15 +6307,6 @@
   "vault.noResults": {
     "value": "Nothing matches “{{q}}”."
   },
-  "vault.personalText": {
-    "value": "Only you see these. Your agents use them only when you ask."
-  },
-  "vault.teamText": {
-    "value": "The team's logins, keys and contacts. You choose who sees each one and which agents use it."
-  },
-  "vault.teamReadText": {
-    "value": "Shared with you by the people who manage the workspace's keys."
-  },
   "vault.missing": {
     "value": "Missing"
   },
@@ -6327,9 +6318,6 @@
   },
   "vault.kindTitle": {
     "value": "What to save"
-  },
-  "vault.teamAudience": {
-    "value": "Everyone in the workspace sees it. You can narrow it after saving."
   },
   "vault.savedToVault": {
     "value": "Saved to the Vault"
@@ -6376,12 +6364,6 @@
   "vault.import.title": {
     "value": "Import from a computer"
   },
-  "vault.import.text": {
-    "value": "From a browser or a password manager, on the web."
-  },
-  "vault.connections.text": {
-    "value": "Connect a password manager and your agents use the logins kept there. Nothing is copied: a password is read only when it's used."
-  },
   "vault.connections.connected": {
     "value": "Connected"
   },
@@ -6403,9 +6385,6 @@
   "vault.connect.action": {
     "value": "Connect"
   },
-  "vault.connect.text": {
-    "value": "Your agents will use the logins {{name}} keeps for them, without seeing the passwords."
-  },
   "vault.connect.steps": {
     "value": "How to connect"
   },
@@ -6414,15 +6393,6 @@
   },
   "vault.connect.fields": {
     "value": "Details"
-  },
-  "vault.connect.private": {
-    "value": "These details are kept encrypted and never shown again."
-  },
-  "vault.connect.teamHelp": {
-    "value": "Everyone in the workspace sees its items and every agent can use them. You can adjust it next."
-  },
-  "vault.connect.personalHelp": {
-    "value": "Only you see its items, and your agents use them when you ask."
   },
   "vault.connect.checking": {
     "value": "Checking with {{name}}…"
@@ -6469,9 +6439,6 @@
   "vault.connection.change": {
     "value": "Change sign-in details"
   },
-  "vault.connection.readOnly": {
-    "value": "Logins from {{name}} change in {{name}}. Here you choose who uses them."
-  },
   "vault.connection.disconnect": {
     "value": "Disconnect"
   },
@@ -6505,17 +6472,11 @@
   "vault.item.noValue": {
     "value": "No value is saved yet."
   },
-  "vault.item.sealedHelp": {
-    "value": "For safety, what's saved here never shows again."
-  },
   "vault.item.changePassword": {
     "value": "Change password"
   },
   "vault.item.changeValue": {
     "value": "Change value"
-  },
-  "vault.item.changeHelp": {
-    "value": "Agents use the new one after you save."
   },
   "vault.item.hidden": {
     "value": "Hidden"
@@ -6681,12 +6642,6 @@
   },
   "vault.access.defaultTitle": {
     "value": "Default access"
-  },
-  "vault.access.defaultText": {
-    "value": "Its items follow this until someone changes theirs."
-  },
-  "vault.access.teamText": {
-    "value": "Choose who sees it and which agents use it for them."
   },
   "vault.access.people": {
     "value": "People"

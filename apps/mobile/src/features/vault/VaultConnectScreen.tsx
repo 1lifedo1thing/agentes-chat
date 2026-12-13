@@ -13,7 +13,6 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import {
   GroupedField,
-  GroupedFooter,
   GroupedHeader,
   GroupedList,
   GroupedRow,
@@ -173,38 +172,11 @@ function ConnectForm({
       locked={busy}
       toolbar
     >
-      <GroupedFooter>{t("mobile.vault.connect.text", { name: source.name })}</GroupedFooter>
       {source.warning ? (
         <View style={styles.note}>
           <Note icon="shield">{say("warning", source.warning)}</Note>
         </View>
       ) : null}
-
-      <GroupedHeader>{t("mobile.vault.connect.steps")}</GroupedHeader>
-      <GroupedList>
-        {source.steps.map((step, i) => (
-          <GroupedRow
-            // biome-ignore lint/suspicious/noArrayIndexKey: the steps are in order and never move
-            key={i}
-            leading={
-              <Tile size={28}>
-                <Text variant="footnote" tone="ink2" style={styles.number}>
-                  {String(i + 1)}
-                </Text>
-              </Tile>
-            }
-            label={say(`step.${i + 1}`, step)}
-            labelLines={4}
-          />
-        ))}
-        {source.helpUrl ? (
-          <GroupedRow
-            icon="out"
-            label={t("mobile.vault.connect.guide", { name: source.name })}
-            onPress={() => openPage(source.helpUrl ?? "")}
-          />
-        ) : null}
-      </GroupedList>
 
       <GroupedHeader>{t("mobile.vault.connect.fields")}</GroupedHeader>
       <GroupedList>
@@ -246,16 +218,36 @@ function ConnectForm({
             {refusal}
           </Note>
         </View>
-      ) : (
-        <GroupedFooter>{t("mobile.vault.connect.private")}</GroupedFooter>
-      )}
+      ) : null}
+      <GroupedHeader>{t("mobile.vault.connect.steps")}</GroupedHeader>
+      <GroupedList>
+        {source.steps.map((step, i) => (
+          <GroupedRow
+            // biome-ignore lint/suspicious/noArrayIndexKey: the steps are in order and never move
+            key={i}
+            leading={
+              <Tile size={28}>
+                <Text variant="footnote" tone="ink2" style={styles.number}>
+                  {String(i + 1)}
+                </Text>
+              </Tile>
+            }
+            label={say(`step.${i + 1}`, step)}
+            labelLines={4}
+          />
+        ))}
+        {source.helpUrl ? (
+          <GroupedRow
+            icon="out"
+            label={t("mobile.vault.connect.guide", { name: source.name })}
+            onPress={() => openPage(source.helpUrl ?? "")}
+          />
+        ) : null}
+      </GroupedList>
 
       {connection ? null : (
         <>
           <ScopeRows scope={scope} onChange={setChosen} canTeam={canTeam} />
-          <GroupedFooter>
-            {scope === "team" ? t("mobile.vault.connect.teamHelp") : t("mobile.vault.connect.personalHelp")}
-          </GroupedFooter>
         </>
       )}
       {busy ? (
