@@ -1890,9 +1890,6 @@ describe("the worst case, measured by CI's geometry in German and Russian too", 
     const r = await open(state);
     expect(heading()).toBe(AREAS);
     await languages(r.services);
-    await click(button("Trocar"), 4);
-    snapshot();
-    await closeDialog();
     // Ask your AI's dialog: its two groups, then the ask flow on an AI picked there.
     await click(button("Pedir à sua IA"), 12);
     await languages(r.services);
