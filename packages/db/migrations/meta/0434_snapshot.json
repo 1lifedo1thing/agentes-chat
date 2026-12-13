@@ -1,6 +1,6 @@
 {
-  "id": "ef59fd74-8c22-4ede-b976-c45eebcb4c58",
-  "prevId": "65018256-041e-46df-849e-7ea686c14aa2",
+  "id": "d275c1a8-d6a8-4fce-ac2f-09f65c65a8e2",
+  "prevId": "df9641c3-4560-4d4a-9b85-9e79800d0714",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -7476,12 +7476,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
-        },
-        "initial_agent_ids": {
-          "name": "initial_agent_ids",
-          "type": "uuid[]",
-          "primaryKey": false,
-          "notNull": false
         },
         "redirect_uri": {
           "name": "redirect_uri",
@@ -29942,6 +29936,12 @@
         "limit_connector_nano_usd": {
           "name": "limit_connector_nano_usd",
           "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limit_bigger_computer": {
+          "name": "limit_bigger_computer",
+          "type": "jsonb",
           "primaryKey": false,
           "notNull": false
         },
