@@ -27,7 +27,7 @@ const click = async (el: Element) => {
 const nav = () => document.getElementById("app-nav") as HTMLElement;
 /** The column's tiles (ADR 0260), by name: a tile says it in its label, before what its dot means. */
 const rows = () =>
-  [...nav().querySelectorAll(".sidebar__col > a.sidebar__tile:not(.sidebar__settings)")].map(
+  [...nav().querySelectorAll(".sidebar__col > a.sidebar__tile:not(.sidebar__settings):not(.sidebar__store)")].map(
     (l) => l.getAttribute("aria-label")?.split(",")[0],
   );
 /** The tools in the column, in order (More keeps the rest), under Início, which always heads it. */
@@ -118,6 +118,34 @@ describe("the tools on top", () => {
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Início");
     await act(async () => fireEvent.keyDown(document.activeElement as HTMLElement, { key: "End" }));
     expect(document.activeElement?.getAttribute("data-sidebar-toggle")).toBe("");
+  });
+
+  test("the app store is a tile right under More that no choice moves, not a row of the list; it opens over the page", async () => {
+    const { router } = await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(seedState()) });
+    await settle(8);
+    const before = router.state.location.pathname;
+    const column = within(nav()).getByRole("toolbar", { name: "Ferramentas" });
+    const store = within(column).getByRole("link", { name: "Loja de apps" });
+    // ADR 0016, addendum of 2026-12-13: in a team's sidebar, the tile under More and the tool it opened (ADR 0260).
+    const opened = store.previousElementSibling as HTMLElement;
+    expect(opened.className).toBe("sidebar__more-active");
+    expect(opened.previousElementSibling).toBe(within(column).getByRole("button", { name: "Mais" }));
+    expect(store.querySelector(".sidebar__item-label")).toBeNull();
+    // The list beside the column has the inbox alone at its head.
+    const list = nav().querySelector(".sidebar__main") as HTMLElement;
+    expect(within(list).queryByRole("link", { name: /Loja de apps/ })).toBeNull();
+    expect([...list.querySelectorAll(".sidebar__tools .sidebar__item-label")].map((l) => l.textContent)).toEqual([
+      "Caixa de entrada",
+    ]);
+    // Not a tool: Personalizar has no choice for it.
+    const setup = await openSetup();
+    expect(within(setup).queryByRole("radiogroup", { name: /Loja de apps/ })).toBeNull();
+    await act(async () => fireEvent.keyDown(setup, { key: "Escape" }));
+    await settle(3);
+    await click(within(nav()).getByRole("link", { name: "Loja de apps" }));
+    await settle(6);
+    expect(document.querySelector(".app-store")).not.toBeNull();
+    expect(router.state.location.pathname).toBe(before);
   });
 
   test("by default Threads, Tarefas, Drive and Equipe; the rest in More, then Personalizar; the inbox in neither", async () => {
@@ -335,7 +363,7 @@ describe("the tools on top", () => {
     const toolOrder = (state: State) =>
       state.calls.filter((c) => c.method === "orgs.setSidebarToolOrder").map((c) => c.args[1]);
     const tool = (name: string) =>
-      [...nav().querySelectorAll(".sidebar__col > a.sidebar__tile:not(.sidebar__settings)")].find(
+      [...nav().querySelectorAll(".sidebar__col > a.sidebar__tile:not(.sidebar__settings):not(.sidebar__store)")].find(
         (a) => a.getAttribute("aria-label")?.split(",")[0] === name,
       ) as HTMLElement;
     const dataTransfer = { setData: () => {}, getData: () => "", effectAllowed: "", dropEffect: "" };

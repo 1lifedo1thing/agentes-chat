@@ -15,8 +15,9 @@ import { lazyDialog } from "@/lib/lazy-dialog";
 
 /*
  * The app store ("Loja de apps", ADR 0016 addendum of 2026-12-13) as the workspace's shell holds it: one dialog over
- * whatever page is open, from the sidebar's row under the inbox, Settings › Apps and every "Add an app". The dialog
- * itself (`AppStore.tsx`, with every connect flow) comes when it opens.
+ * whatever page is open, from the sidebar (a team's tile under More, a personal workspace's row under the inbox),
+ * Settings › Apps and every "Add an app". The dialog itself (`AppStore.tsx`, with every connect flow) comes when it
+ * opens.
  */
 
 const LazyAppStore = lazyDialog(() => import("./AppStore").then((m) => m.AppStore));
@@ -115,7 +116,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     [],
   );
   const close = useCallback(() => setRequest(null), []);
-  // A link that asks for it (the sidebar's row, a page's "Add an app", the phone's handover) or a sign-in back from
+  // A link that asks for it (the sidebar's, a page's "Add an app", the phone's handover) or a sign-in back from
   // the service's page: taken once, then out of the address, so a reload or Back doesn't open it again.
   const search = useRouterState({ select: (s) => s.location.search }) as Record<string, unknown>;
   const navigate = useNavigate();

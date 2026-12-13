@@ -241,7 +241,7 @@ export function channelInitials(name: string) {
 
 /**
  * The workspace sidebar. A team's (ADR 0260) is a tool column at its left edge (Ir para, Início, the tools in sight,
- * Mais; Agora and the collapse at its foot) and the list beside it: Inbox, Favoritos, Canais with the
+ * Mais, the app store; Agora and the collapse at its foot) and the list beside it: Inbox, Favoritos, Canais with the
  * person's own sections, Mensagens diretas with people and agents together. A personal workspace (ADR 0159) has the
  * person on top (their menu, the bell and the collapse beside it), Go to as the list's first row and no foot; what
  * sits in sight changes, never what can be reached.
@@ -810,12 +810,9 @@ export function Sidebar() {
   );
   const teamList = (
     <>
-      {/* The inbox heads the list: what waits on me, counted, the app store under it, then the conversations. */}
+      {/* The inbox heads the list: what waits on me, counted, then the conversations (the app store is in the column). */}
       <div className="sidebar__block" data-section="tools">
-        <div className="sidebar__group sidebar__tools">
-          {toolRow("waiting")}
-          <AppStoreRow />
-        </div>
+        <div className="sidebar__group sidebar__tools">{toolRow("waiting")}</div>
       </div>
       {favoriteRows.length > 0 && (
         <div className="sidebar__block" data-section="favorites">
@@ -1024,6 +1021,7 @@ export function Sidebar() {
             </Link>
             <ToolList items={listed} row={toolTile} />
             <MoreTools items={inMore} row={toolTile} countOf={countOf} onCustomize={() => setCustomizing(true)} tile />
+            <AppStoreTile />
             {railList}
             <span className="sidebar__col-gap" />
             <AgoraButton className="sidebar__agora" align="end" />
@@ -1039,8 +1037,8 @@ export function Sidebar() {
 }
 
 /**
- * The app store under the inbox (ADR 0016 addendum of 2026-12-13): a row like a tool's, a link to the page it is on with
- * the store open over it (`AppStoreLink`).
+ * The app store under the inbox of a personal workspace's list (ADR 0016 addendum of 2026-12-13): a row like a tool's, a
+ * link to the page it is on with the store open over it (`AppStoreLink`).
  */
 function AppStoreRow() {
   const { t } = useTranslation();
@@ -1048,6 +1046,19 @@ function AppStoreRow() {
     <AppStoreLink className="sidebar__item">
       <Icon name="plug" />
       <RowLabel>{t("shell.appStore")}</RowLabel>
+    </AppStoreLink>
+  );
+}
+
+/**
+ * The app store in a team's tool column (ADR 0016 addendum of 2026-12-13): a tile of its own right under More (and the
+ * tool More opened, which stays in sight there), where no choice of tools moves it; its name in the tip, as every tile's.
+ */
+function AppStoreTile() {
+  const { t } = useTranslation();
+  return (
+    <AppStoreLink className="sidebar__tile sidebar__store" aria-label={t("shell.appStore")}>
+      <Icon name="plug" />
     </AppStoreLink>
   );
 }
