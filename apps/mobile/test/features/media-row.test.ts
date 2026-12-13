@@ -50,11 +50,8 @@ describe("MediaRow", () => {
     expect(parts).not.toContain("numberOfLines={3}");
   });
 
-  test("Definir status' preview: what it is over the row, your face and name on one line, your status under them", () => {
-    const screen = src("features/status/StatusScreen.tsx");
-    expect(screen).toContain("<WithPresence size={MEDIA_ROW.card.face} presence={shown} ring={c.raised}>");
-    expect(screen).toMatch(/name=\{name\}\s*>\s*<Text variant="small" tone="muted">/);
-    expect(screen).toContain("preview: { gap: 8, paddingHorizontal: 16, paddingVertical: 14 },");
+  test("Definir status has no preview card: the person's own face already shows it", () => {
+    expect(src("features/status/StatusScreen.tsx")).not.toContain("<WithPresence");
   });
 
   test("a grouped row with a lead and lines under its label: lead, label and end on one line, the rest under", () => {
