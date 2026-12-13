@@ -853,6 +853,7 @@ export function ChannelPage({
           <EmptyState
             size="page"
             icon="channel"
+            size="page"
             actions={
               <Button asChild>
                 <Link to="/">{t("empty.goHome")}</Link>
@@ -6671,18 +6672,6 @@ function AddMembersDialog({
         </Button>
       </DialogFooter>
     </Dialog>
-  );
-}
-
-/** Link to an agent profile (DM header). */
-export function AgentProfileLink({ agentId, label }: { agentId: string; label: string }) {
-  const { org } = useOrg();
-  return (
-    <Button asChild size="sm">
-      <Link to="/org/$orgId/agents/$agentId" params={{ orgId: org.id, agentId }}>
-        {label}
-      </Link>
-    </Button>
   );
 }
 
