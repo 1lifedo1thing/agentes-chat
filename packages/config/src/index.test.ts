@@ -399,20 +399,16 @@ describe("loadConfig", () => {
     });
     expect(() => loadConfig({ ...valid, ANALYTICS_API_KEY: "collector-key" })).toThrow(/need ANALYTICS_API_URL/);
     expect(() => loadConfig({ ...valid, ANALYTICS_COOKIE_DOMAIN: ".example.com" })).toThrow(/need ANALYTICS_API_URL/);
+    // The web script never stops the server: without the collector, or not https, it is just not loaded.
     const script = "https://scripts.example/analytics.js";
-    expect(() => loadConfig({ ...valid, ANALYTICS_WEB_SCRIPT_URL: script })).toThrow(/need ANALYTICS_API_URL/);
-    expect(
+    expect(productAnalyticsOf(loadConfig({ ...valid, ANALYTICS_WEB_SCRIPT_URL: script }))).toBeNull();
+    const scriptOf = (url: string) =>
       productAnalyticsOf(
-        loadConfig({ ...valid, ANALYTICS_API_URL: "https://collector.example", ANALYTICS_WEB_SCRIPT_URL: script }),
-      )?.webScriptUrl,
-    ).toBe(script);
-    expect(() =>
-      loadConfig({
-        ...valid,
-        ANALYTICS_API_URL: "https://collector.example",
-        ANALYTICS_WEB_SCRIPT_URL: "http://scripts.example/analytics.js",
-      }),
-    ).toThrow(/ANALYTICS_WEB_SCRIPT_URL/);
+        loadConfig({ ...valid, ANALYTICS_API_URL: "https://collector.example", ANALYTICS_WEB_SCRIPT_URL: url }),
+      )?.webScriptUrl;
+    expect(scriptOf(script)).toBe(script);
+    expect(scriptOf("http://scripts.example/analytics.js")).toBeNull();
+    expect(scriptOf("not an address")).toBeNull();
     expect(() => loadConfig({ ...valid, ANALYTICS_API_URL: "not an address" })).toThrow(/ANALYTICS_API_URL/);
     const collector = { ...valid, ANALYTICS_API_URL: "https://collector.example" };
     expect(() => loadConfig({ ...collector, ANALYTICS_COOKIE_PREFIX: "a b" })).toThrow(/ANALYTICS_COOKIE_PREFIX/);

@@ -1596,9 +1596,9 @@ export const envVars = {
     section: "Product analytics",
   },
   ANALYTICS_WEB_SCRIPT_URL: {
-    schema: z.url({ protocol: /^https$/ }).optional(),
+    schema: z.string().optional(),
     description:
-      "An extra analytics script for the web app, loaded only for signed-in people with analytics on. Needs `ANALYTICS_API_URL`. Unset (default): none.",
+      "An extra analytics script for the web app (an https address), loaded only for signed-in people with analytics on. Unset (default), or not an https address: none.",
     section: "Product analytics",
     example: "https://example.com/analytics.js",
   },
