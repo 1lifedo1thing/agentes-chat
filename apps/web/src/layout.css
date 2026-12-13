@@ -2073,15 +2073,6 @@ html:not([data-pointer]) .artifact-tile__open:focus-visible {
   gap: 12px;
   min-width: 0;
 }
-.artifact-viewer__old {
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
-}
 /* "Versões" and its ×: the column opens from the name's menu and closes here. */
 .artifact-viewer__vtop {
   display: flex;
