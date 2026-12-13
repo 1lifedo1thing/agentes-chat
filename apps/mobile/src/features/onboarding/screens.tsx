@@ -116,7 +116,7 @@ export function NameScreen({
 }: Frame &
   ComponentProps<typeof NameView> & {
     title: string;
-    subtitle: string;
+    subtitle?: string;
     agent: AgentLookInput;
     agentMode: AgentMode;
     onContinue: () => void;
@@ -160,7 +160,6 @@ export function AreaScreen({
     <StepScaffold
       progress={progress}
       title={t("onboarding.areas.title")}
-      subtitle={t("onboarding.areas.lead")}
       stepKey="area"
       hero={<AreaCrew areas={area.areas} working={working} />}
       footer={footer}

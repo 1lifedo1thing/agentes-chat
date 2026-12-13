@@ -2269,7 +2269,6 @@ export const featureKeysPtBR = {
     asks: "{{text}} · pede sua aprovação",
     connect: "Conectar",
     keyLabel: "Chave do {{name}}",
-    keyHelp: "Fica guardada cifrada. Nem você nem os agentes a veem de novo.",
     keyShort: "A chave parece curta demais.",
     paste: "Colar",
     addressLabel: "Endereço",
@@ -2434,8 +2433,6 @@ export const featureKeysPtBR = {
     /** A primeira pergunta no celular (ADR 0159): a pessoa pelo nome, e que dá para trocar. */
     purposeLead: "Oi, {{first}}. Dá para trocar depois.",
     /** No passo do nome: de onde veio o nome sugerido, e quem o vê. */
-    nameFrom: "O nome veio do seu e-mail, {{domain}}.",
-    nameSeen: "O time todo vê o nome e o logo.",
     logoFailed: "O logo não foi. Dá para trocar nas Configurações.",
     /** No passo do trabalho, sobre a lista dos trabalhos (depois de "Pedir à sua IA"). */
     orPick: "Ou escolha um trabalho",

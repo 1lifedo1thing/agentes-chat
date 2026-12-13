@@ -5329,9 +5329,6 @@
   "connectors.keyLabel": {
     "value": "{{name}} key"
   },
-  "connectors.keyHelp": {
-    "value": "Stored encrypted. Neither you nor the agents see it again."
-  },
   "connectors.keyShort": {
     "value": "The key looks too short."
   },
@@ -5671,12 +5668,6 @@
   },
   "onb.purposeLead": {
     "value": "Hi, {{first}}. You can change it later."
-  },
-  "onb.nameFrom": {
-    "value": "The name came from your email, {{domain}}."
-  },
-  "onb.nameSeen": {
-    "value": "The whole team sees the name and the logo."
   },
   "onb.logoFailed": {
     "value": "The logo didn't go through. You can change it in Settings."

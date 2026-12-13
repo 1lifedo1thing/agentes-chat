@@ -2412,7 +2412,6 @@ export const featureKeysEn = {
     asks: "{{text}} · asks for your approval",
     connect: "Connect",
     keyLabel: "{{name}} key",
-    keyHelp: "Stored encrypted. Neither you nor the agents see it again.",
     keyShort: "The key looks too short.",
     paste: "Paste",
     addressLabel: "Address",
@@ -2584,8 +2583,6 @@ export const featureKeysEn = {
     /** The phone's first question (ADR 0159): the person by name, and that it can change. */
     purposeLead: "Hi, {{first}}. You can change it later.",
     /** On the name's step: where the suggested name came from, and who sees it. */
-    nameFrom: "The name came from your email, {{domain}}.",
-    nameSeen: "The whole team sees the name and the logo.",
     logoFailed: "The logo didn't go through. You can change it in Settings.",
     /** On the work step, over the list of jobs (after "Ask your AI"). */
     orPick: "Or pick a job",
