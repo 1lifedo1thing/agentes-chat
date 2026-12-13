@@ -17110,7 +17110,6 @@ export const ptBR = {
     title: "Revise o que o agente pode fazer sozinho",
     lead_one: "Classificamos a {{count}} ferramenta do {{name}}. O que não deu para saber pede sua aprovação.",
     lead_other: "Classificamos as {{count}} ferramentas do {{name}}. O que não deu para saber pede sua aprovação.",
-    catalogLead: "As ferramentas do {{name}} que os agentes podem receber. O que é sensível sempre pede aprovação.",
     all_one: "A {{count}} ferramenta, por assunto",
     all_other: "Todas as {{count}} ferramentas, por assunto",
     search: "Buscar ferramenta",

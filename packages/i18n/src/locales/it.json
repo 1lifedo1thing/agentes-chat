@@ -16945,7 +16945,6 @@
     "lead_one": "Abbiamo classificato {{count}} strumento di {{name}}. Ciò che non abbiamo potuto capire chiede la tua approvazione.",
     "lead_many": "Abbiamo classificato i {{count}} strumenti di {{name}}. Ciò che non abbiamo potuto capire chiede la tua approvazione.",
     "lead_other": "Abbiamo classificato i {{count}} strumenti di {{name}}. Ciò che non abbiamo potuto capire chiede la tua approvazione.",
-    "catalogLead": "Gli strumenti di {{name}} che gli agenti possono ricevere. Tutto ciò che è sensibile chiede sempre l'approvazione.",
     "all_one": "{{count}} strumento, per argomento",
     "all_many": "Tutti i {{count}} strumenti, per argomento",
     "all_other": "Tutti i {{count}} strumenti, per argomento",

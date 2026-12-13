@@ -16382,7 +16382,6 @@
     "title": "Prüfe, was der Agent selbst tun darf",
     "lead_one": "Wir haben das {{count}} Tool von {{name}} eingeordnet. Was wir nicht erkennen konnten, fragt nach deiner Freigabe.",
     "lead_other": "Wir haben die {{count}} Tools von {{name}} eingeordnet. Was wir nicht erkennen konnten, fragt nach deiner Freigabe.",
-    "catalogLead": "Die Tools von {{name}}, die Agenten bekommen können. Alles Sensible fragt immer nach Freigabe.",
     "all_one": "Das {{count}} Tool, nach Thema",
     "all_other": "Alle {{count}} Tools, nach Thema",
     "search": "Tools suchen",

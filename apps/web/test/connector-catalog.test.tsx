@@ -1155,9 +1155,7 @@ describe("the connect flow: straight to the service, one notice with Ajustar, th
     await toastAction("Ajustar");
     await openRow("O que podem fazer");
     // A catalog connector's tools: as its scopes class them, nothing to pick.
-    expect(conn().textContent).toContain(
-      "As ferramentas do GitHub que os agentes podem receber. O que é sensível sempre pede aprovação.",
-    );
+    expect(conn().textContent).not.toContain("As ferramentas do GitHub que os agentes podem receber.");
     expect(shownToolGroups().map((g) => g.level)).toEqual([
       "Pedem sua aprovação",
       "Mudam coisas sem perguntar",

@@ -16447,7 +16447,6 @@
     "title": "Bekijk wat de agent zelf kan doen",
     "lead_one": "We hebben de {{count}} tool van {{name}} ingedeeld. Wat we niet konden bepalen, vraagt om jouw goedkeuring.",
     "lead_other": "We hebben de {{count}} tools van {{name}} ingedeeld. Wat we niet konden bepalen, vraagt om jouw goedkeuring.",
-    "catalogLead": "De tools van {{name}} die agents kunnen krijgen. Alles wat gevoelig is, vraagt altijd om goedkeuring.",
     "all_one": "De {{count}} tool, per onderwerp",
     "all_other": "Alle {{count}} tools, per onderwerp",
     "search": "Tools zoeken",

@@ -40011,9 +40011,6 @@
       "other": "We sorted the {{count}} tools of {{name}}. What we couldn't tell asks for your approval."
     }
   },
-  "toolReview.catalogLead": {
-    "value": "The {{name}} tools agents can get. Anything sensitive always asks for approval."
-  },
   "toolReview.all": {
     "value": {
       "one": "The {{count}} tool, by subject",

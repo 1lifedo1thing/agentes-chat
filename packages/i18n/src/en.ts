@@ -17368,7 +17368,6 @@ export const en = {
     title: "Review what the agent can do on its own",
     lead_one: "We sorted the {{count}} tool of {{name}}. What we couldn't tell asks for your approval.",
     lead_other: "We sorted the {{count}} tools of {{name}}. What we couldn't tell asks for your approval.",
-    catalogLead: "The {{name}} tools agents can get. Anything sensitive always asks for approval.",
     all_one: "The {{count}} tool, by subject",
     all_other: "All {{count}} tools, by subject",
     search: "Search tools",

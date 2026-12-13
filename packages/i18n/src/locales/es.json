@@ -16847,7 +16847,6 @@
     "lead_one": "Ordenamos la {{count}} herramienta de {{name}}. Lo que no pudimos saber pide tu aprobación.",
     "lead_many": "Ordenamos las {{count}} herramientas de {{name}}. Lo que no pudimos saber pide tu aprobación.",
     "lead_other": "Ordenamos las {{count}} herramientas de {{name}}. Lo que no pudimos saber pide tu aprobación.",
-    "catalogLead": "Las herramientas de {{name}} que los agentes pueden recibir. Todo lo sensible siempre pide aprobación.",
     "all_one": "La {{count}} herramienta, por tema",
     "all_many": "Las {{count}} herramientas, por tema",
     "all_other": "Las {{count}} herramientas, por tema",

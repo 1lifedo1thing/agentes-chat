@@ -16307,7 +16307,6 @@
     "title": "Ajanın kendi başına neler yapabileceğini inceleyin",
     "lead_one": "{{name}} içindeki {{count}} aracı sınıflandırdık. Emin olamadıklarımız sizden onay ister.",
     "lead_other": "{{name}} içindeki {{count}} aracı sınıflandırdık. Emin olamadıklarımız sizden onay ister.",
-    "catalogLead": "Ajanların alabileceği {{name}} araçları. Hassas olan her şey her zaman onay ister.",
     "all_one": "{{count}} araç, konuya göre",
     "all_other": "{{count}} aracın tümü, konuya göre",
     "search": "Araç ara",

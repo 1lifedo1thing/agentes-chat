@@ -16923,7 +16923,6 @@
     "lead_one": "Nous avons classé l'outil de {{name}} ({{count}}). Ce que nous n'avons pas pu déterminer demande votre approbation.",
     "lead_many": "Nous avons classé les {{count}} outils de {{name}}. Ce que nous n'avons pas pu déterminer demande votre approbation.",
     "lead_other": "Nous avons classé les {{count}} outils de {{name}}. Ce que nous n'avons pas pu déterminer demande votre approbation.",
-    "catalogLead": "Les outils {{name}} que les agents peuvent recevoir. Tout ce qui est sensible demande toujours une approbation.",
     "all_one": "L'outil ({{count}}), par sujet",
     "all_many": "Les {{count}} outils, par sujet",
     "all_other": "Les {{count}} outils, par sujet",

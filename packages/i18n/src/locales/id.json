@@ -15843,7 +15843,6 @@
   "toolReview": {
     "title": "Tinjau apa yang bisa dilakukan agen sendiri",
     "lead_other": "Kami sudah mengelompokkan {{count}} alat {{name}}. Yang tidak bisa kami pastikan meminta persetujuanmu.",
-    "catalogLead": "Alat {{name}} yang bisa didapat agen. Apa pun yang sensitif selalu minta persetujuan.",
     "all_other": "Semua {{count}} alat, per topik",
     "search": "Cari alat",
     "clearSearch": "Hapus pencarian",
