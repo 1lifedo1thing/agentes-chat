@@ -241,7 +241,7 @@ export function channelInitials(name: string) {
 
 /**
  * The workspace sidebar. A team's (ADR 0260) is a tool column at its left edge (Ir para, Início, the tools in sight,
- * Mais, the app store; Agora and the collapse at its foot) and the list beside it: Inbox, Favoritos, Canais with the
+ * the app store, Mais; Agora and the collapse at its foot) and the list beside it: Inbox, Favoritos, Canais with the
  * person's own sections, Mensagens diretas with people and agents together. A personal workspace (ADR 0159) has the
  * person on top (their menu, the bell and the collapse beside it), Go to as the list's first row and no foot; what
  * sits in sight changes, never what can be reached.
@@ -1020,8 +1020,8 @@ export function Sidebar() {
               <Icon name="home" />
             </Link>
             <ToolList items={listed} row={toolTile} />
-            <MoreTools items={inMore} row={toolTile} countOf={countOf} onCustomize={() => setCustomizing(true)} tile />
             <AppStoreTile />
+            <MoreTools items={inMore} row={toolTile} countOf={countOf} onCustomize={() => setCustomizing(true)} tile />
             {railList}
             <span className="sidebar__col-gap" />
             <AgoraButton className="sidebar__agora" align="end" />
@@ -1051,8 +1051,8 @@ function AppStoreRow() {
 }
 
 /**
- * The app store in a team's tool column (ADR 0016 addendum of 2026-12-13): a tile of its own right under More (and the
- * tool More opened, which stays in sight there), where no choice of tools moves it; its name in the tip, as every tile's.
+ * The app store in a team's tool column (ADR 0016 addendum of 2026-12-13): a tile of its own right above More, after the
+ * tools in sight, where no choice of tools moves it; its name in the tip, as every tile's.
  */
 function AppStoreTile() {
   const { t } = useTranslation();

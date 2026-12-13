@@ -120,16 +120,17 @@ describe("the tools on top", () => {
     expect(document.activeElement?.getAttribute("data-sidebar-toggle")).toBe("");
   });
 
-  test("the app store is a tile right under More that no choice moves, not a row of the list; it opens over the page", async () => {
+  test("the app store is a tile right above More that no choice moves, not a row of the list; it opens over the page", async () => {
     const { router } = await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(seedState()) });
     await settle(8);
     const before = router.state.location.pathname;
     const column = within(nav()).getByRole("toolbar", { name: "Ferramentas" });
     const store = within(column).getByRole("link", { name: "Loja de apps" });
-    // ADR 0016, addendum of 2026-12-13: in a team's sidebar, the tile under More and the tool it opened (ADR 0260).
-    const opened = store.previousElementSibling as HTMLElement;
-    expect(opened.className).toBe("sidebar__more-active");
-    expect(opened.previousElementSibling).toBe(within(column).getByRole("button", { name: "Mais" }));
+    // ADR 0016, addendum of 2026-12-13: in a team's sidebar, the tile after the tools in sight and right above More,
+    // which keeps the tool it opened under it (ADR 0260).
+    expect(store.previousElementSibling?.getAttribute("aria-label")).toBe("Equipe");
+    expect(store.nextElementSibling).toBe(within(column).getByRole("button", { name: "Mais" }));
+    expect(store.nextElementSibling?.nextElementSibling?.className).toBe("sidebar__more-active");
     expect(store.querySelector(".sidebar__item-label")).toBeNull();
     // The list beside the column has the inbox alone at its head.
     const list = nav().querySelector(".sidebar__main") as HTMLElement;
