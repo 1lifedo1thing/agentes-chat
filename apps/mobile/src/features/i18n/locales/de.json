@@ -2341,7 +2341,6 @@
   },
   "settings": {
     "edit": "Workspace bearbeiten",
-    "editSub": "Name, Logo, Zeitzone und was die Agenten wissen",
     "group": {
       "org": "Workspace",
       "people": "Personen"
@@ -2523,9 +2522,7 @@
       "noMatch": "Kein Kanal passt zu „{{q}}“.",
       "ungrouped": "Kanäle",
       "whoSees": "Wer sieht",
-      "allSub": "Jede Person im Workspace sieht ihn und kann beitreten.",
       "invited": "Nur wer hinzugefügt wird",
-      "invitedSub": "Nur wen du hinzufügst, sieht ihn. Wer drin ist, bleibt.",
       "unsee": "Wer drin ist, bleibt. Sehen ihn nicht mehr: {{names}}."
     },
     "agents": {

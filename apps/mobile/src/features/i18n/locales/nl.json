@@ -2341,7 +2341,6 @@
   },
   "settings": {
     "edit": "Werkruimte bewerken",
-    "editSub": "Naam, logo, tijdzone en wat de agents weten",
     "group": {
       "org": "Werkruimte",
       "people": "Mensen"
@@ -2523,9 +2522,7 @@
       "noMatch": "Geen kanaal komt overeen met “{{q}}”.",
       "ungrouped": "Kanalen",
       "whoSees": "Wie ziet",
-      "allSub": "Iedereen in de werkruimte ziet het en kan meedoen.",
       "invited": "Alleen wie wordt toegevoegd",
-      "invitedSub": "Alleen wie je toevoegt, ziet het. Wie erin zit, blijft.",
       "unsee": "Wie erin zit, blijft. Zien het niet meer: {{names}}."
     },
     "agents": {

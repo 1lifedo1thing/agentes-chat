@@ -2234,7 +2234,6 @@
   },
   "settings": {
     "edit": "Ubah ruang kerja",
-    "editSub": "Nama, logo, zona waktu, dan yang diketahui agen",
     "group": {
       "org": "Ruang kerja",
       "people": "Orang"
@@ -2410,9 +2409,7 @@
       "noMatch": "Tidak ada kanal yang cocok dengan “{{q}}”.",
       "ungrouped": "Kanal",
       "whoSees": "Siapa yang melihat",
-      "allSub": "Siapa pun di ruang kerja melihatnya dan bisa bergabung.",
       "invited": "Hanya yang ditambahkan",
-      "invitedSub": "Hanya orang yang kamu tambahkan yang melihatnya. Yang sudah ada tetap.",
       "unsee": "Yang sudah ada tetap. Tidak melihatnya lagi: {{names}}."
     },
     "agents": {

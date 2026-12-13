@@ -2614,8 +2614,6 @@ export const featureKeysEn = {
   },
   settings: {
     edit: "Edit workspace",
-    /** Under the workspace's name on its page: what Geral holds. */
-    editSub: "Name, logo, time zone and what the agents know",
     /** The page's four groups. */
     group: {
       org: "Workspace",
@@ -2838,9 +2836,7 @@ export const featureKeysEn = {
       ungrouped: "Channels",
       /** "Who sees #channel": everyone, some roles, or only who is added. */
       whoSees: "Who sees",
-      allSub: "Anyone in the workspace sees it and can join.",
       invited: "Only who is added",
-      invitedSub: "Only people you add see it. Those in it stay.",
       unsee: "Those in it stay. No longer see it: {{names}}.",
     },
     agents: {

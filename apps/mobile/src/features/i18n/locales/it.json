@@ -2444,7 +2444,6 @@
   },
   "settings": {
     "edit": "Modifica spazio di lavoro",
-    "editSub": "Nome, logo, fuso orario e cosa sanno gli agenti",
     "group": {
       "org": "Spazio di lavoro",
       "people": "Persone"
@@ -2632,9 +2631,7 @@
       "noMatch": "Nessun canale corrisponde a “{{q}}”.",
       "ungrouped": "Canali",
       "whoSees": "Chi vede",
-      "allSub": "Chiunque nello spazio di lavoro lo vede e può entrare.",
       "invited": "Solo chi viene aggiunto",
-      "invitedSub": "Lo vede solo chi aggiungi. Chi c'è resta.",
       "unsee": "Chi c'è resta. Non lo vedono più: {{names}}."
     },
     "agents": {

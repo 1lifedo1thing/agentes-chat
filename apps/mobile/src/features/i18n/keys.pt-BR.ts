@@ -2468,7 +2468,6 @@ export const featureKeysPtBR = {
   },
   settings: {
     edit: "Editar workspace",
-    editSub: "Nome, logo, fuso e o que os agentes sabem",
     group: {
       org: "Workspace",
       people: "Pessoas",
@@ -2656,9 +2655,7 @@ export const featureKeysPtBR = {
       noMatch: "Nenhum canal com “{{q}}”.",
       ungrouped: "Canais",
       whoSees: "Quem vê",
-      allSub: "Qualquer pessoa do workspace vê e entra.",
       invited: "Só quem for adicionado",
-      invitedSub: "Só quem você adicionar vê. Quem já está continua.",
       unsee: "Quem já está continua. Deixam de ver: {{names}}.",
     },
     agents: {

@@ -2341,7 +2341,6 @@
   },
   "settings": {
     "edit": "Çalışma alanını düzenle",
-    "editSub": "Ad, logo, saat dilimi ve ajanların bildikleri",
     "group": {
       "org": "Çalışma alanı",
       "people": "Kişiler"
@@ -2523,9 +2522,7 @@
       "noMatch": "“{{q}}” ile eşleşen kanal yok.",
       "ungrouped": "Kanallar",
       "whoSees": "Kim görür",
-      "allSub": "Çalışma alanındaki herkes görür ve katılabilir.",
       "invited": "Yalnızca eklenenler",
-      "invitedSub": "Yalnızca eklediğiniz kişiler görür. İçeride olan kalır.",
       "unsee": "İçeride olan kalır. Artık göremeyenler: {{names}}."
     },
     "agents": {

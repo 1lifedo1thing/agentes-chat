@@ -5721,9 +5721,6 @@
   "settings.edit": {
     "value": "Edit workspace"
   },
-  "settings.editSub": {
-    "value": "Name, logo, time zone and what the agents know"
-  },
   "settings.group.org": {
     "value": "Workspace"
   },
@@ -6186,14 +6183,8 @@
   "roles.channels.whoSees": {
     "value": "Who sees"
   },
-  "roles.channels.allSub": {
-    "value": "Anyone in the workspace sees it and can join."
-  },
   "roles.channels.invited": {
     "value": "Only who is added"
-  },
-  "roles.channels.invitedSub": {
-    "value": "Only people you add see it. Those in it stay."
   },
   "roles.channels.unsee": {
     "value": "Those in it stay. No longer see it: {{names}}."

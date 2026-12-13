@@ -2555,7 +2555,6 @@
   },
   "settings": {
     "edit": "Edytuj przestrzeń roboczą",
-    "editSub": "Nazwa, logo, strefa czasowa i to, co wiedzą agenci",
     "group": {
       "org": "Przestrzeń robocza",
       "people": "Osoby"
@@ -2749,9 +2748,7 @@
       "noMatch": "Żaden kanał nie pasuje do „{{q}}”.",
       "ungrouped": "Kanały",
       "whoSees": "Kto widzi",
-      "allSub": "Każdy w przestrzeni roboczej widzi go i może dołączyć.",
       "invited": "Tylko dodane osoby",
-      "invitedSub": "Widzą go tylko osoby, które dodasz. Kto jest, zostaje.",
       "unsee": "Kto jest, zostaje. Przestają widzieć: {{names}}."
     },
     "agents": {
