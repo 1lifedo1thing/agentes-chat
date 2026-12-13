@@ -10932,13 +10932,8 @@
       "returnMany_other": "{{count}} reeksen teruggezet in het kanaal"
     },
     "work": {
-      "titleOne": "Er werkt een agent in “{{title}}”",
       "titleMany_one": "In {{count}} thread loopt werk",
       "titleMany_other": "In {{count}} threads loopt werk",
-      "text": {
-        "close": "Sluiten hoeft het werk niet te stoppen. Wat moet ermee gebeuren?",
-        "archive": "Archiveren hoeft het werk niet te stoppen. Wat moet ermee gebeuren?"
-      },
       "stop": {
         "close": "Stoppen en sluiten",
         "archive": "Stoppen en archiveren"

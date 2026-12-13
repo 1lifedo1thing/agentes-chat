@@ -10492,12 +10492,7 @@
       "returnMany_other": "已将 {{count}} 段内容移回频道"
     },
     "work": {
-      "titleOne": "有智能体正在“{{title}}”中工作",
       "titleMany_other": "{{count}} 个话题有正在进行的工作",
-      "text": {
-        "close": "关闭不一定要停止工作。要怎么处理它？",
-        "archive": "归档不一定要停止工作。要怎么处理它？"
-      },
       "stop": {
         "close": "停止并关闭",
         "archive": "停止并归档"

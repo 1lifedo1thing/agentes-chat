@@ -26369,20 +26369,11 @@
       "other": "{{count}} ranges returned to the channel"
     }
   },
-  "threads.work.titleOne": {
-    "value": "An agent is working in “{{title}}”"
-  },
   "threads.work.titleMany": {
     "value": {
       "one": "{{count}} thread has work running",
       "other": "{{count}} threads have work running"
     }
-  },
-  "threads.work.text.close": {
-    "value": "Closing doesn't need to stop the work. What should happen to it?"
-  },
-  "threads.work.text.archive": {
-    "value": "Archiving doesn't need to stop the work. What should happen to it?"
   },
   "threads.work.stop.close": {
     "value": "Stop and close"

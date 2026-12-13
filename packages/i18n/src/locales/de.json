@@ -10890,13 +10890,8 @@
       "returnMany_other": "{{count}} Abschnitte in den Kanal zurückgeholt"
     },
     "work": {
-      "titleOne": "Ein Agent arbeitet in „{{title}}“",
       "titleMany_one": "In {{count}} Thread läuft Arbeit",
       "titleMany_other": "In {{count}} Threads läuft Arbeit",
-      "text": {
-        "close": "Schließen muss die Arbeit nicht stoppen. Was soll mit ihr passieren?",
-        "archive": "Archivieren muss die Arbeit nicht stoppen. Was soll mit ihr passieren?"
-      },
       "stop": {
         "close": "Stoppen und schließen",
         "archive": "Stoppen und archivieren"

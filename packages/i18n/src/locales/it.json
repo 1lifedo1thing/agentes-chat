@@ -11305,14 +11305,9 @@
       "returnMany_other": "{{count}} blocchi riportati nel canale"
     },
     "work": {
-      "titleOne": "Un agente sta lavorando in “{{title}}”",
       "titleMany_one": "{{count}} thread ha lavoro in corso",
       "titleMany_many": "{{count}} thread hanno lavoro in corso",
       "titleMany_other": "{{count}} thread hanno lavoro in corso",
-      "text": {
-        "close": "Chiudere non significa per forza fermare il lavoro. Cosa vuoi che succeda?",
-        "archive": "Archiviare non significa per forza fermare il lavoro. Cosa vuoi che succeda?"
-      },
       "stop": {
         "close": "Ferma e chiudi",
         "archive": "Ferma e archivia"

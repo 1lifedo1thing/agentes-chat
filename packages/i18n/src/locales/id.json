@@ -10504,12 +10504,7 @@
       "returnMany_other": "{{count}} rentang dikembalikan ke kanal"
     },
     "work": {
-      "titleOne": "Ada agen yang sedang bekerja di “{{title}}”",
       "titleMany_other": "{{count}} utas punya pekerjaan yang sedang berjalan",
-      "text": {
-        "close": "Menutup tidak harus menghentikan pekerjaannya. Apa yang sebaiknya terjadi?",
-        "archive": "Mengarsipkan tidak harus menghentikan pekerjaannya. Apa yang sebaiknya terjadi?"
-      },
       "stop": {
         "close": "Hentikan dan tutup",
         "archive": "Hentikan dan arsipkan"

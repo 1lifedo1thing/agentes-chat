@@ -10822,13 +10822,8 @@
       "returnMany_other": "{{count}} bölüm kanala geri döndürüldü"
     },
     "work": {
-      "titleOne": "“{{title}}” içinde bir ajan çalışıyor",
       "titleMany_one": "{{count}} ileti dizisinde süren iş var",
       "titleMany_other": "{{count}} ileti dizisinde süren iş var",
-      "text": {
-        "close": "Kapatmak işi durdurmak zorunda değil. İşe ne olsun?",
-        "archive": "Arşivlemek işi durdurmak zorunda değil. İşe ne olsun?"
-      },
       "stop": {
         "close": "Durdur ve kapat",
         "archive": "Durdur ve arşivle"

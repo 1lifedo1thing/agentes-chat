@@ -11664,15 +11664,10 @@
       "returnMany_other": "Zwrócono do kanału {{count}} zakresy"
     },
     "work": {
-      "titleOne": "Agent pracuje w „{{title}}”",
       "titleMany_one": "W {{count}} wątku trwa praca",
       "titleMany_few": "W {{count}} wątkach trwa praca",
       "titleMany_many": "W {{count}} wątkach trwa praca",
       "titleMany_other": "W {{count}} wątkach trwa praca",
-      "text": {
-        "close": "Zamknięcie nie musi zatrzymywać pracy. Co ma się z nią stać?",
-        "archive": "Archiwizacja nie musi zatrzymywać pracy. Co ma się z nią stać?"
-      },
       "stop": {
         "close": "Zatrzymaj i zamknij",
         "archive": "Zatrzymaj i archiwizuj"

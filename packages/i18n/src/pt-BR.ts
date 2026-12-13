@@ -11610,13 +11610,8 @@ export const ptBR = {
       returnMany_other: "{{count}} trechos devolvidos ao canal",
     },
     work: {
-      titleOne: "Tem um agente trabalhando em “{{title}}”",
       titleMany_one: "{{count}} thread tem trabalho rodando",
       titleMany_other: "{{count}} threads têm trabalho rodando",
-      text: {
-        close: "Fechar não precisa parar o trabalho. O que fazer com ele?",
-        archive: "Arquivar não precisa parar o trabalho. O que fazer com ele?",
-      },
       stop: { close: "Parar e fechar", archive: "Parar e arquivar" },
       later: { close: "Deixar terminar e fechar", archive: "Deixar terminar e arquivar" },
     },

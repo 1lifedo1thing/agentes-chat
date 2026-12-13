@@ -11277,14 +11277,9 @@
       "returnMany_other": "{{count}} séries remises dans le canal"
     },
     "work": {
-      "titleOne": "Un agent travaille dans « {{title}} »",
       "titleMany_one": "{{count}} fil a du travail en cours",
       "titleMany_many": "{{count}} fils ont du travail en cours",
       "titleMany_other": "{{count}} fils ont du travail en cours",
-      "text": {
-        "close": "Fermer n'oblige pas à arrêter le travail. Que doit-il devenir ?",
-        "archive": "Archiver n'oblige pas à arrêter le travail. Que doit-il devenir ?"
-      },
       "stop": {
         "close": "Arrêter et fermer",
         "archive": "Arrêter et archiver"

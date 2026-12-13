@@ -11226,14 +11226,9 @@
       "returnMany_other": "{{count}} tramos devueltos al canal"
     },
     "work": {
-      "titleOne": "Un agente está trabajando en “{{title}}”",
       "titleMany_one": "{{count}} hilo tiene trabajo en curso",
       "titleMany_many": "{{count}} hilos tienen trabajo en curso",
       "titleMany_other": "{{count}} hilos tienen trabajo en curso",
-      "text": {
-        "close": "Cerrar no tiene por qué detener el trabajo. ¿Qué hacemos con él?",
-        "archive": "Archivar no tiene por qué detener el trabajo. ¿Qué hacemos con él?"
-      },
       "stop": {
         "close": "Detener y cerrar",
         "archive": "Detener y archivar"
