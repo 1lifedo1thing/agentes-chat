@@ -126,6 +126,10 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   position: relative;
   z-index: var(--z-lifted);
 }
+/* After who made it, the lock's target keeps the kit's smallest gap from the name (its glyph sits 5px inside it). */
+.drive-card__meta > .drive-who {
+  margin-inline-start: calc(var(--space-1) - 6px);
+}
 .drive-card__when {
   margin-left: auto;
   flex: none;
