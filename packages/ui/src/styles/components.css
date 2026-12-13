@@ -4399,37 +4399,18 @@ html:not([data-pointer]) .ac-row:focus-visible {
  * too (its other way out not this person's). Two ways out wrap under each other rather than past the notice's edge.
  */
 .ac-notice {
-  --notice-ground: var(--surface-sunken);
+  /* No fill of its own: a hairline on the ground it stands on (a gray box read as heavier than its one sentence). */
+  --notice-ground: var(--pane);
   /* Faces in its words are cut out of its ground. */
   --stack-ring: var(--notice-ground);
   margin: 0;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
   /* Concentric with its button's corner. */
   border-radius: calc(var(--control-r-sm) + var(--space-2));
-  background: var(--notice-ground);
+  box-shadow: inset 0 0 0 1px var(--line2);
   font-size: var(--text-sm);
   line-height: 18px;
   color: var(--ink-muted);
-}
-/* Its plated buttons a step of ink over its own ground: the default plate, ink over white, is about the gray a notice
-   is made of. Dark plates are already lighter than its notices. */
-.ac-notice:not([data-theme="dark"] *) {
-  --b2-ground: color-mix(in srgb, var(--ink) 8%, var(--notice-ground));
-  --b2-face: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink) 4.5%, var(--notice-ground)) 0%,
-    var(--b2-ground) 100%
-  );
-  --b2-face-hover: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink) 8.5%, var(--notice-ground)) 0%,
-    color-mix(in srgb, var(--ink) 12%, var(--notice-ground)) 100%
-  );
-  --b2-face-press: color-mix(in srgb, var(--ink) 15.5%, var(--notice-ground));
-}
-/* Dark's sunken tone is a shade off the page: a hairline keeps the notice's shape, and its buttons stay lighter than it. */
-:where([data-theme="dark"]) .ac-notice {
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 .ac-notice.ac-actline {
   align-items: center;
@@ -4464,10 +4445,14 @@ html:not([data-pointer]) .ac-row:focus-visible {
 }
 .ac-notice--warn {
   --notice-ground: var(--attention-soft);
+  background: var(--notice-ground);
+  box-shadow: none;
   color: var(--ink);
 }
 .ac-notice--danger {
   --notice-ground: color-mix(in srgb, var(--danger) 9%, var(--pane));
+  background: var(--notice-ground);
+  box-shadow: none;
   color: var(--ink);
 }
 .ac-notice--danger .ac-notice__text > .ac-icon {
@@ -14447,13 +14432,11 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   flex-direction: column;
   gap: 8px;
 }
+/* What limits the list, as a quiet line over it: no box (a filled note pushed the list down and read as a warning). */
 .ac-access__note {
   margin: 0;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--card-well);
-  color: var(--ink2);
-  font-size: 14px;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
   line-height: 20px;
 }
 /* Its face, its level and its × centred on the name and the line under it (or on the small controls' 32 with no line
