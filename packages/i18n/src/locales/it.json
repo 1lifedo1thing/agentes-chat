@@ -9241,7 +9241,7 @@
     },
     "browser_use": {
       "label": "Usare un browser",
-      "description": "Navigare sui siti con il proprio browser sul proprio computer (accessi salvati per ogni agente)."
+      "description": "Navigare nel browser dell’agente o nelle schede condivise tramite l’estensione."
     },
     "desktop_use": {
       "label": "Usare il proprio desktop",
@@ -14522,8 +14522,8 @@
         "write": "Esegue codice sul computer dell'agente."
       },
       "browser": {
-        "write": "Naviga sui siti web nel suo browser, sul suo computer. Gli accessi sono separati per ogni agente.",
-        "write_female": "Naviga sui siti web nel suo browser, sul suo computer. Gli accessi sono separati per ogni agente."
+        "write": "Naviga sui siti web nel suo browser, sul suo computer. Gli accessi sono separati per ogni agente. Può anche usare le schede condivise tramite l’estensione.",
+        "write_female": "Naviga sui siti web nel suo browser, sul suo computer. Gli accessi sono separati per ogni agente. Può anche usare le schede condivise tramite l’estensione."
       },
       "setup": {
         "write": "Propone di collegare un'IA e crea canali per chi l'ha chiesto."
@@ -16817,6 +16817,7 @@
       "get_tool_schemas": "Leggi i dettagli degli strumenti",
       "remote_workbench": "Esegui codice nel workbench",
       "remote_bash_tool": "Esegui comando",
+      "personal_browser": "Usa le schede condivise",
       "browser_open": "Apri pagina",
       "browser_navigate": "Apri pagina",
       "browser_navigate_back": "Torna indietro",
@@ -16906,6 +16907,7 @@
       "read_file": "Leggi file",
       "write_file": "Scrivi file",
       "list_files": "Elenca file",
+      "search_files": "Cerca nei file",
       "run_code": "Esegui codice",
       "run_skill_script": "Esegui script della skill",
       "start_task": "Avvia attività sul computer",
@@ -18908,6 +18910,32 @@
     }
   },
   "devices": {
+    "browser": {
+      "title": "Browser web",
+      "line": "Condividi le schede con gli agenti in Chrome o in un altro browser Chromium.",
+      "connect": "Connetti un browser",
+      "download": "Scarica estensione",
+      "copyLink": "Copia link dell’estensione",
+      "installed": "Già installata",
+      "extract": "Estrai il file ZIP e conserva la cartella.",
+      "address": "Incolla questo indirizzo in una nuova scheda.",
+      "developerMode": "Attiva la modalità sviluppatore.",
+      "load": "Fai clic su Carica estensione non pacchettizzata e scegli la cartella estratta.",
+      "confirm": "Apri l’estensione agentes.chat",
+      "toolbar": "Nel menu delle estensioni del browser, scegli agentes.chat e fai clic su Connetti.",
+      "useCode": "Usa un codice",
+      "private": "Scegli in quali schede può agire l’agente.",
+      "generate": "Genera codice",
+      "setup": "Apri l’estensione agentes.chat nel profilo del browser da connettere.",
+      "paste": "Incolla il codice nell’estensione entro 5 minuti. È monouso. Non condividerlo.",
+      "expired": "Il codice è scaduto. Generane un altro.",
+      "choose": "Scegli i tuoi agenti",
+      "agents": "Agenti autorizzati",
+      "access": "Condividi una scheda nell’estensione e invia la richiesta all’agente con un messaggio diretto. Puoi riprendere il controllo in qualsiasi momento.",
+      "none": "Nessun agente autorizzato",
+      "empty": "Per vedere qui un agente, consentigli di usare il browser nelle sue impostazioni.",
+      "remove": "Gli agenti perderanno l’accesso a questo browser. Genera un nuovo codice per ricollegarlo."
+    },
     "permission": {
       "title": "In attesa di {{permission}} su {{computer}}",
       "next": "Consentilo nell’app agentes.chat su quel computer.",
@@ -18925,7 +18953,7 @@
       }
     },
     "leadCloud": "Dove lavorano i tuoi agenti: il computer dello spazio di lavoro e i dispositivi che le persone collegano.",
-    "lead": "Dove lavorano i tuoi agenti: i computer e i telefoni che le persone collegano.",
+    "lead": "I tuoi agenti possono lavorare su computer, telefoni e browser connessi.",
     "connect": "Collega un dispositivo",
     "connectPhone": "Collega un telefono",
     "connectComputer": "Collega un computer",
@@ -18935,7 +18963,8 @@
       "label": "Mostra",
       "all": "Tutti",
       "computers": "Computer",
-      "phones": "Telefoni"
+      "phones": "Telefoni",
+      "browsers": "Browser web"
     },
     "how": "Come funzionano i dispositivi",
     "back": "Dispositivi",
@@ -19237,7 +19266,7 @@
     },
     "empty": {
       "title": "Ancora nessun dispositivo",
-      "text": "Collega un computer o un telefono su cui far lavorare i tuoi agenti.",
+      "text": "Connetti un computer, un telefono o un browser per i tuoi agenti.",
       "phonesTitle": "Ancora nessun telefono",
       "phonesText": "Collega un telefono Android a un computer collegato, oppure un iPhone a un Mac.",
       "searchTitle": "Nessun dispositivo corrisponde",
@@ -20634,7 +20663,6 @@
     "platformAvailable": "È disponibile anche la chiave Claude di questo server.",
     "usageTitle": "Spesa API per tipo",
     "usageAgentLine": "{{spent}} di {{budget}}",
-    "usageAgentLineDefault": "{{spent}} di {{budget}} (predefinito dello spazio di lavoro)",
     "usageAgentMeter": "Budget usato da {{name}}",
     "defaultBudgetTitle": "Budget predefinito degli agenti",
     "defaultBudgetSaved": "Budget predefinito salvato.",
@@ -20789,13 +20817,17 @@
       "budget": "budget",
       "budgetMoney": "budget · {{amount}}",
       "now": "ora · {{value}}",
-      "renews": "si rinnova {{when}}"
+      "renews": "si rinnova {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Altri account",
     "parts": "Chi l'ha usato finora",
     "otherAgents": "altri agenti",
     "idle": "Nessun agente ora",
     "usedBy": "usato da {{names}}",
+    "usedByCount_one": "usato da {{count}} agente",
+    "usedByCount_many": "usato da {{count}} agenti",
+    "usedByCount_other": "usato da {{count}} agenti",
     "api": "Chiave API",
     "apiShare": "{{percent}} del budget",
     "apiSpent": "{{spent}} su {{budget}}",
@@ -21061,7 +21093,8 @@
       "empty": "Collega un piano e segui qui quanto ne usa ogni agente."
     },
     "api": {
-      "title": "API dello spazio di lavoro"
+      "title": "API dello spazio di lavoro",
+      "hint": "Quanto ha usato ogni agente del suo budget di questo mese."
     },
     "agent": {
       "title": "Consumi di {{name}}",
@@ -22401,6 +22434,10 @@
       "label": "Elenca l'ambiente",
       "description": "Elenca i file nell'ambiente di codice."
     },
+    "search_files": {
+      "label": "Cerca nell'ambiente",
+      "description": "Trova del testo nei file dell'ambiente di codice."
+    },
     "export_file": {
       "label": "Salva in Drive",
       "description": "Porta un file dall'ambiente a Drive."
@@ -22428,6 +22465,10 @@
     "browser_do": {
       "label": "Fai passaggi nel browser",
       "description": "Fa diversi passaggi nel browser in una volta (apre, compila, fa clic, aspetta), verificandoli uno per uno."
+    },
+    "personal_browser": {
+      "label": "Usa le schede condivise",
+      "description": "Usa le schede condivise in un browser collegato su richiesta della persona in un messaggio diretto."
     },
     "browser_open": {
       "label": "Apri una pagina",

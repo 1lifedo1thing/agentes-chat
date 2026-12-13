@@ -25,12 +25,12 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { isVisibleInActivity } from "@/lib/activity-dom";
 import { OpenDetailsContext } from "@/components/details-link";
 import { useNotificationOpener } from "@/components/NotificationOpen";
 import { type Dir, Face, Headline, SystemFace } from "@/components/NotificationParts";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";
+import { isVisibleInActivity } from "@/lib/activity-dom";
 import { island } from "@/lib/island";
 import "./notice-island.css";
 

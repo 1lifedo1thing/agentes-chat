@@ -9537,7 +9537,7 @@
     },
     "browser_use": {
       "label": "Korzystanie z przeglądarki",
-      "description": "Przeglądanie stron we własnej przeglądarce na swoim komputerze (logowania zachowane osobno dla każdego agenta)."
+      "description": "Przeglądanie stron we własnej przeglądarce agenta lub na kartach udostępnionych przez rozszerzenie."
     },
     "desktop_use": {
       "label": "Korzystanie z pulpitu",
@@ -15029,8 +15029,8 @@
         "write": "Uruchamia kod na komputerze agenta."
       },
       "browser": {
-        "write": "Przegląda strony we własnej przeglądarce, na swoim komputerze. Logowania są zapisywane osobno dla każdego agenta.",
-        "write_female": "Przegląda strony we własnej przeglądarce, na swoim komputerze. Logowania są zapisywane osobno dla każdego agenta."
+        "write": "Przegląda strony we własnej przeglądarce, na swoim komputerze. Logowania są zapisywane osobno dla każdego agenta. Może też korzystać z kart udostępnionych przez rozszerzenie.",
+        "write_female": "Przegląda strony we własnej przeglądarce, na swoim komputerze. Logowania są zapisywane osobno dla każdego agenta. Może też korzystać z kart udostępnionych przez rozszerzenie."
       },
       "setup": {
         "write": "Proponuje połączenie AI i tworzy kanały dla osoby, która prosiła."
@@ -17358,6 +17358,7 @@
       "get_tool_schemas": "Przeczytaj szczegóły narzędzi",
       "remote_workbench": "Uruchom kod w workbench",
       "remote_bash_tool": "Uruchom polecenie",
+      "personal_browser": "Używaj udostępnionych kart",
       "browser_open": "Otwórz stronę",
       "browser_navigate": "Otwórz stronę",
       "browser_navigate_back": "Wróć",
@@ -17447,6 +17448,7 @@
       "read_file": "Przeczytaj plik",
       "write_file": "Zapisz plik",
       "list_files": "Wyświetl pliki",
+      "search_files": "Przeszukaj pliki",
       "run_code": "Uruchom kod",
       "run_skill_script": "Uruchom skrypt umiejętności",
       "start_task": "Rozpocznij zadanie na komputerze",
@@ -19493,6 +19495,32 @@
     }
   },
   "devices": {
+    "browser": {
+      "title": "Przeglądarka",
+      "line": "Udostępniaj agentom wybrane karty w Chrome lub innej przeglądarce Chromium.",
+      "connect": "Połącz przeglądarkę",
+      "download": "Pobierz rozszerzenie",
+      "copyLink": "Skopiuj link do rozszerzenia",
+      "installed": "Już zainstalowane",
+      "extract": "Rozpakuj plik ZIP i zachowaj folder.",
+      "address": "Wklej ten adres w nowej karcie.",
+      "developerMode": "Włącz tryb programisty.",
+      "load": "Kliknij Załaduj rozpakowane i wybierz rozpakowany folder.",
+      "confirm": "Otwórz rozszerzenie agentes.chat",
+      "toolbar": "W menu rozszerzeń przeglądarki wybierz agentes.chat i kliknij Połącz.",
+      "useCode": "Użyj kodu",
+      "private": "Wybierasz, na których kartach agent może działać.",
+      "generate": "Wygeneruj kod",
+      "setup": "Otwórz rozszerzenie agentes.chat w profilu przeglądarki, który chcesz połączyć.",
+      "paste": "Wklej kod do rozszerzenia w ciągu 5 minut. Jest jednorazowy. Nikomu go nie udostępniaj.",
+      "expired": "Kod wygasł. Wygeneruj nowy.",
+      "choose": "Wybierz agentów",
+      "agents": "Uprawnieni agenci",
+      "access": "Udostępnij kartę w rozszerzeniu i wyślij agentowi prośbę w wiadomości prywatnej. W każdej chwili możesz przejąć kontrolę.",
+      "none": "Brak uprawnionych agentów",
+      "empty": "Zezwól agentowi na korzystanie z przeglądarki w jego ustawieniach, aby się tu pojawił.",
+      "remove": "Agenci stracą dostęp do tej przeglądarki. Aby połączyć ją ponownie, wygeneruj nowy kod."
+    },
     "permission": {
       "title": "Czeka na uprawnienie {{permission}} na {{computer}}",
       "next": "Zezwól na to w aplikacji agentes.chat na tym komputerze.",
@@ -19510,7 +19538,7 @@
       }
     },
     "leadCloud": "Gdzie pracują twoi agenci: komputer przestrzeni roboczej i urządzenia, które podłączają osoby z zespołu.",
-    "lead": "Gdzie pracują twoi agenci: komputery i telefony, które podłączają osoby z zespołu.",
+    "lead": "Agenci mogą pracować na połączonych komputerach i telefonach oraz w przeglądarkach.",
     "connect": "Podłącz urządzenie",
     "connectPhone": "Podłącz telefon",
     "connectComputer": "Podłącz komputer",
@@ -19520,7 +19548,8 @@
       "label": "Pokaż",
       "all": "Wszystkie",
       "computers": "Komputery",
-      "phones": "Telefony"
+      "phones": "Telefony",
+      "browsers": "Przeglądarki"
     },
     "how": "Jak działają urządzenia",
     "back": "Urządzenia",
@@ -19828,7 +19857,7 @@
     },
     "empty": {
       "title": "Nie ma jeszcze urządzeń",
-      "text": "Podłącz komputer albo telefon, na którym będą pracować twoi agenci.",
+      "text": "Połącz komputer, telefon lub przeglądarkę, aby agenci mogli z nich korzystać.",
       "phonesTitle": "Nie ma jeszcze telefonów",
       "phonesText": "Podłącz telefon z Androidem do podłączonego komputera albo iPhone'a do Maca.",
       "searchTitle": "Żadne urządzenie nie pasuje",
@@ -21251,7 +21280,6 @@
     "platformAvailable": "Dostępny jest też klucz Claude tego serwera.",
     "usageTitle": "Wydatki na API według rodzaju",
     "usageAgentLine": "{{spent}} z {{budget}}",
-    "usageAgentLineDefault": "{{spent}} z {{budget}} (domyślny w przestrzeni roboczej)",
     "usageAgentMeter": "Wykorzystany budżet: {{name}}",
     "defaultBudgetTitle": "Domyślny budżet agenta",
     "defaultBudgetSaved": "Domyślny budżet zapisany.",
@@ -21409,13 +21437,18 @@
       "budget": "budżet",
       "budgetMoney": "budżet · {{amount}}",
       "now": "teraz · {{value}}",
-      "renews": "odnawia się {{when}}"
+      "renews": "odnawia się {{when}}",
+      "added": "{{when}}: +{{value}}"
     },
     "others": "Inne konta",
     "parts": "Kto dotąd z niego korzystał",
     "otherAgents": "inni agenci",
     "idle": "Teraz bez agentów",
     "usedBy": "korzysta: {{names}}",
+    "usedByCount_one": "korzysta: {{count}} agent",
+    "usedByCount_few": "korzysta: {{count}} agentów",
+    "usedByCount_many": "korzysta: {{count}} agentów",
+    "usedByCount_other": "korzysta: {{count}} agenta",
     "api": "Klucz API",
     "apiShare": "{{percent}} budżetu",
     "apiSpent": "{{spent}} z {{budget}}",
@@ -21688,7 +21721,8 @@
       "empty": "Połącz plan i śledź tutaj, ile zużywa każdy agent."
     },
     "api": {
-      "title": "API przestrzeni roboczej"
+      "title": "API przestrzeni roboczej",
+      "hint": "Ile budżetu na ten miesiąc zużył każdy agent."
     },
     "agent": {
       "title": "Zużycie: {{name}}",
@@ -23047,6 +23081,10 @@
       "label": "Wylistuj środowisko",
       "description": "Wyświetla pliki w środowisku kodu."
     },
+    "search_files": {
+      "label": "Przeszukaj środowisko",
+      "description": "Znajduje tekst w plikach środowiska kodu."
+    },
     "export_file": {
       "label": "Zapisz na Drive",
       "description": "Przenosi plik ze środowiska na Drive."
@@ -23074,6 +23112,10 @@
     "browser_do": {
       "label": "Wykonaj kroki w przeglądarce",
       "description": "Wykonuje naraz kilka kroków w przeglądarce (otwórz, wypełnij, kliknij, czekaj), sprawdzając każdy."
+    },
+    "personal_browser": {
+      "label": "Używaj udostępnionych kart",
+      "description": "Na prośbę w wiadomości prywatnej używa kart udostępnionych przez tę osobę w połączonej przeglądarce."
     },
     "browser_open": {
       "label": "Otwórz stronę",

@@ -3036,8 +3036,15 @@
     {
       "idx": 438,
       "version": "7",
-      "when": 1797172304721,
-      "tag": "0438_add_conversation_hot_indexes",
+      "when": 1797167768408,
+      "tag": "0438_browser_devices",
+      "breakpoints": true
+    },
+    {
+      "idx": 439,
+      "version": "7",
+      "when": 1797186970327,
+      "tag": "0439_add_conversation_hot_indexes",
       "breakpoints": true
     }
   ]
