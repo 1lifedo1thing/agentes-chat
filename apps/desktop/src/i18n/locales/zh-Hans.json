@@ -1105,7 +1105,6 @@
     "otherServer": "使用其他服务器",
     "stuck": "页面没有打开。",
     "notAppTitle": "{{host}} 没有以 agentes.chat 的身份响应",
-    "notAppLine": "现在这个地址上响应的是别的东西。",
     "showAnyway": "仍然显示",
     "copyFailed": "无法复制",
     "held": "这台 {{device}} 上的 agentes.chat 已停止，直到你启动它。",

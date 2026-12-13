@@ -1267,7 +1267,6 @@ export const desktopEn = {
     stuck: "The page didn't open.",
     /** Something other than agentes.chat answers at the server's address (another program, an error page). */
     notAppTitle: "{{host}} isn't answering as agentes.chat",
-    notAppLine: "Something else answers at this address now.",
     showAnyway: "Show it anyway",
     copyFailed: "Couldn't copy",
     /** Stopped by the person to stay stopped (until Start, or until a time). */

@@ -1105,7 +1105,6 @@
     "otherServer": "다른 서버 사용",
     "stuck": "페이지가 열리지 않았어요.",
     "notAppTitle": "{{host}}이(가) agentes.chat으로 응답하지 않아요",
-    "notAppLine": "지금 이 주소에서는 다른 것이 응답해요.",
     "showAnyway": "그대로 보기",
     "copyFailed": "복사하지 못했어요",
     "held": "이 {{device}}에서 agentes.chat이 시작할 때까지 멈춰 있어요.",

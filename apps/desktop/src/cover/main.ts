@@ -379,7 +379,8 @@ function showHere(state: NonNullable<ReturnType<typeof coverHere>>, status: Loca
   } else {
     title(fill(words.failing));
     say("");
-    buttons([[words.copy, copyDiagnostics]], [words.retry, start], report);
+    // Its details go with the report (which copies them too): Try again, and the report as the link.
+    buttons([], [words.retry, start], report);
   }
 }
 
@@ -563,7 +564,7 @@ async function askItself(server: string, signal: AbortSignal): Promise<"app" | "
   if (answer.as === "app") return "app";
   showing("notApp");
   title(fillIn(words.notAppTitle, { host: serverHost(server) }));
-  say(words.notAppLine);
+  say("");
   buttons(
     [another],
     [

@@ -1110,7 +1110,6 @@
     "otherServer": "Een andere server gebruiken",
     "stuck": "De pagina is niet geopend.",
     "notAppTitle": "{{host}} antwoordt niet als agentes.chat",
-    "notAppLine": "Er antwoordt nu iets anders op dit adres.",
     "showAnyway": "Toch tonen",
     "copyFailed": "Kopiëren lukte niet",
     "held": "agentes.chat is gestopt op deze {{device}} totdat je het start.",

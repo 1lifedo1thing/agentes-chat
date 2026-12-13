@@ -1165,7 +1165,6 @@ export const desktopPtBR = {
     stuck: "A página não abriu.",
     /** Something other than agentes.chat answers at the server's address (another program, an error page). */
     notAppTitle: "{{host}} não está respondendo como agentes.chat",
-    notAppLine: "Outra coisa responde neste endereço agora.",
     showAnyway: "Mostrar assim mesmo",
     copyFailed: "Não deu para copiar",
     /** Stopped by the person to stay stopped (until Start, or until a time). */

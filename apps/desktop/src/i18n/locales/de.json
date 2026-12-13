@@ -1110,7 +1110,6 @@
     "otherServer": "Anderen Server nutzen",
     "stuck": "Die Seite hat sich nicht geöffnet.",
     "notAppTitle": "{{host}} antwortet nicht als agentes.chat",
-    "notAppLine": "Unter dieser Adresse antwortet jetzt etwas anderes.",
     "showAnyway": "Trotzdem anzeigen",
     "copyFailed": "Kopieren hat nicht geklappt",
     "held": "agentes.chat ist auf diesem {{device}} gestoppt, bis du es startest.",

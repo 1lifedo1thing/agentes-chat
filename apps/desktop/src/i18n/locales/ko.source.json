@@ -2825,9 +2825,6 @@
   "cover.notAppTitle": {
     "value": "{{host}} isn't answering as agentes.chat"
   },
-  "cover.notAppLine": {
-    "value": "Something else answers at this address now."
-  },
   "cover.showAnyway": {
     "value": "Show it anyway"
   },
