@@ -17,7 +17,8 @@
     "skyLabel": "エージェントのいる空",
     "social": {
       "failed": "今はログインできませんでした。もう一度お試しください。",
-      "unfinished": "ログインが完了しませんでした。もう一度試すか、メールアドレスを使ってください。"
+      "unfinished": "ログインが完了しませんでした。もう一度試すか、メールアドレスを使ってください。",
+      "scanLead": "サインイン済みのパソコンで、アカウント › 別のデバイスで開く › スマートフォンを開いてください。"
     },
     "errors": {
       "network": "接続がありません。インターネットを確認して、もう一度お試しください。",
@@ -27,6 +28,8 @@
     "flow": {
       "email": "メールアドレスは？",
       "emailLead": "ログインやアカウントの作成に使います。",
+      "ownerElsewhere": "このサーバーをご自分のコンピューターに設定しましたか？そのコンピューターで agentes.chat を開き、アカウント › 別のデバイスで開く › スマートフォンに進んで、コードを読み取ってください。",
+      "noPasswordScan": "サインイン済みのデバイスで、アカウント › 別のデバイスで開く › スマートフォンを開き、コードを読み取ってください。",
       "emailUp": "アカウントを作成",
       "emailUpLead": "まずはメールアドレスから。",
       "signUp": "チームではなんと呼ばれていますか？"
@@ -47,13 +50,8 @@
       "checking": "確認中…",
       "scan": "QRコードを読み取る",
       "backTo": "{{host}}に戻る",
-      "footChange": "変更",
-      "footChoose": "サーバーと言語",
-      "footServer": "別のサーバー",
-      "footLanguage": "言語",
       "footCloud": "agentes.chat Cloud にログイン中",
       "footOn": "ログイン先: {{host}}",
-      "footSwitch": "変更",
       "menuCloud": "agentes.chat",
       "menuTitle": "ワークスペースはどこにありますか？",
       "menuCloudRow": "agentes.chat Cloud",
@@ -102,9 +100,6 @@
     }
   },
   "org": {
-    "noneTitle": "まだワークスペースに参加していません",
-    "noneSubtitle": "チームの誰かに招待を頼むか、ウェブサイトでワークスペースを作成してください。",
-    "openSite": "ウェブサイトを開く",
     "signOut": "ログアウト"
   },
   "account": {
@@ -156,7 +151,6 @@
     "person": "{{name}}",
     "loading": "読み込み中",
     "grabber": "下にドラッグして閉じる",
-    "closeSheet": "閉じる",
     "send": "送信",
     "attach": "添付など",
     "hold": "長押しして確定",

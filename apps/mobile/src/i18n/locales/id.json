@@ -17,7 +17,8 @@
     "skyLabel": "Langit berisi agen",
     "social": {
       "failed": "Belum bisa memasukkanmu sekarang. Coba lagi.",
-      "unfinished": "Proses masuk tidak selesai. Coba lagi atau pakai emailmu."
+      "unfinished": "Proses masuk tidak selesai. Coba lagi atau pakai emailmu.",
+      "scanLead": "Di komputer tempat kamu sudah masuk, buka Akunmu › Buka di perangkat lain › Ponsel."
     },
     "errors": {
       "network": "Tidak ada koneksi. Periksa internet lalu coba lagi.",
@@ -27,6 +28,8 @@
     "flow": {
       "email": "Apa alamat emailmu?",
       "emailLead": "Untuk masuk atau membuat akunmu.",
+      "ownerElsewhere": "Kamu memasang server ini di komputermu? Buka agentes.chat di sana, masuk ke Akunmu › Buka di perangkat lain › Ponsel, lalu pindai kodenya.",
+      "noPasswordScan": "Di perangkat tempat kamu sudah masuk, buka Akunmu › Buka di perangkat lain › Ponsel, lalu pindai kodenya.",
       "emailUp": "Buat akunmu",
       "emailUpLead": "Mulai dengan emailmu.",
       "signUp": "Tim memanggilmu apa?"
@@ -47,13 +50,8 @@
       "checking": "Memeriksa…",
       "scan": "Pindai kode QR",
       "backTo": "Kembali ke {{host}}",
-      "footChange": "Ganti",
-      "footChoose": "Server dan bahasa",
-      "footServer": "Server lain",
-      "footLanguage": "Bahasa",
       "footCloud": "Masuk ke agentes.chat Cloud",
       "footOn": "Masuk ke {{host}}",
-      "footSwitch": "Ganti",
       "menuCloud": "agentes.chat",
       "menuTitle": "Di mana ruang kerjamu?",
       "menuCloudRow": "agentes.chat Cloud",
@@ -102,9 +100,6 @@
     }
   },
   "org": {
-    "noneTitle": "Kamu belum ada di ruang kerja mana pun",
-    "noneSubtitle": "Minta undangan ke seseorang di timmu, atau buat ruang kerja di situs web.",
-    "openSite": "Buka situs web",
     "signOut": "Keluar"
   },
   "account": {
@@ -156,7 +151,6 @@
     "person": "{{name}}",
     "loading": "Memuat",
     "grabber": "Seret ke bawah untuk menutup",
-    "closeSheet": "Tutup",
     "send": "Kirim",
     "attach": "Lampirkan dan lainnya",
     "hold": "Tahan untuk konfirmasi",

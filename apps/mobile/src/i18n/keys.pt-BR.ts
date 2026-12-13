@@ -17,7 +17,7 @@ export const mobilePtBR = {
     loadFailed: "Não deu para carregar. Confira sua conexão.",
     /** Opens this app's page in the phone's Settings, where a permission it was refused is given. */
     openSettings: "Abrir Ajustes",
-    /** A page whose whole body didn't load (`LoadFailed page`): its title, over the hint and Try again. */
+    /** A page whose whole body didn't load (`LoadFailed size="page"`): its title, over the hint and Try again. */
     loadFailedTitle: "Não deu para carregar",
     loadFailedHint: "Confira sua conexão.",
     loading: "Carregando",
@@ -29,6 +29,7 @@ export const mobilePtBR = {
       failed: "Não deu para entrar agora. Tente de novo.",
       /** The browser's sign-in closed without a session (cancelled, or refused there). */
       unfinished: "O login não terminou. Tente de novo ou use seu email.",
+      scanLead: "Num computador em que você já entrou, abra Sua conta › Abrir em outro dispositivo › Celular.",
     },
     errors: {
       network: "Sem conexão. Confira a internet e tente de novo.",
@@ -40,6 +41,10 @@ export const mobilePtBR = {
       /** The first question, alone: the keyboard is open under it from the start. */
       email: "Qual é o seu e-mail?",
       emailLead: "Para entrar ou criar sua conta.",
+      ownerElsewhere:
+        "Instalou este servidor no seu computador? Abra o agentes.chat lá, vá em Sua conta\u00a0›\u00a0Abrir em outro dispositivo\u00a0›\u00a0Celular e escaneie o código.",
+      noPasswordScan:
+        "Num dispositivo em que você já entrou, abra Sua conta\u00a0›\u00a0Abrir em outro dispositivo\u00a0›\u00a0Celular e escaneie o código.",
       /** Criar conta: a mesma pergunta, para uma conta nova. */
       emailUp: "Crie sua conta",
       emailUpLead: "Comece pelo seu e-mail.",
@@ -64,15 +69,9 @@ export const mobilePtBR = {
       checking: "Conferindo…",
       scan: "Escanear QR code",
       backTo: "Voltar para {{host}}",
-      /** A linha quieta do login termina em "Mudar", que oferece o servidor ou o idioma na lista do sistema. */
-      footChange: "Mudar",
-      footChoose: "Servidor e idioma",
-      footServer: "Outro servidor",
-      footLanguage: "Idioma",
       /** A linha quieta do login: onde ele vai (o Cloud ou um servidor), e o jeito de trocar. */
       footCloud: "Entrando no agentes.chat Cloud",
       footOn: "Entrando em {{host}}",
-      footSwitch: "Trocar",
       /** O botão da barra na primeira tela: onde o login vai (o agentes.chat, ou o endereço de um servidor), com o menu dos outros lugares. */
       menuCloud: "agentes.chat",
       menuTitle: "Onde fica o seu workspace?",
@@ -129,9 +128,6 @@ export const mobilePtBR = {
     },
   },
   org: {
-    noneTitle: "Você ainda não está em um workspace",
-    noneSubtitle: "Peça um convite a alguém do seu time, ou crie o workspace pelo site.",
-    openSite: "Abrir o site",
     signOut: "Sair",
   },
   account: {
@@ -175,7 +171,6 @@ export const mobilePtBR = {
     person: "{{name}}",
     loading: "Carregando",
     grabber: "Arraste para baixo para fechar",
-    closeSheet: "Fechar",
     send: "Enviar",
     attach: "Anexar e mais",
     hold: "Segure para confirmar",

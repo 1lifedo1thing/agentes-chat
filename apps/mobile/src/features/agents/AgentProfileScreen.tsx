@@ -121,6 +121,7 @@ import { BRAIN_LIST, opensAgentBrain } from "../ai/brain-flow";
 import { openAgentBrain, openConnectAi } from "../ai/NoAiCard";
 import { usePlanHold } from "../ai/parts";
 import { SignedOutRows } from "../ai/SignedOutRows";
+import { VoiceSection } from "../calls/VoiceSection";
 import { AgentPlanOwnerOnly } from "../chat/PlanOwnerOnly";
 import { AgentNoDm, LetMeTalkButton } from "../chat/ReachLines";
 import { LandRow } from "../chats/HomeSection";
@@ -879,6 +880,8 @@ function Profile({ id, view }: { id: string; view?: ProfileView | undefined }) {
           <ApprovalsLevelRow agent={agent} />
         </View>
       ) : null}
+      {/* Its voice and how it reacts on camera, where the workspace has calls (ADR 0297). */}
+      {agent ? <VoiceSection agent={agent} /> : null}
       {personal ? (
         // A personal workspace keeps its rules, repositories and the rest in Advanced (ADR 0159 §3).
         rightHand ? null : (
@@ -1075,7 +1078,15 @@ function Profile({ id, view }: { id: string; view?: ProfileView | undefined }) {
                   onPress={() => openAgentEdit(id)}
                 />
               ) : null}
-              <GroupedRow icon="shield" label={t("rightHand.profile.permissions")} labelLines={2} />
+              <GroupedRow
+                icon="shield"
+                label={t("rightHand.profile.permissions")}
+                labelLines={2}
+                hint={{
+                  name: t("common.about", { label: t("rightHand.profile.permissions") }),
+                  text: t("rightHand.profile.apps"),
+                }}
+              />
               <GroupedRow icon="lock" label={t("rightHand.profile.private")} labelLines={2} />
               <GroupedRow icon="hash" label={t("rightHand.profile.channels")} labelLines={2} />
               <GroupedRow
@@ -1090,6 +1101,7 @@ function Profile({ id, view }: { id: string; view?: ProfileView | undefined }) {
                 )}
               />
             </GroupedList>
+            <GroupedFooter>{t("rightHand.profile.shared")}</GroupedFooter>
             {details ? accessView : null}
             {/* What it keeps for the viewer and the rules they gave it: theirs to see and take back. */}
             {memoryView}

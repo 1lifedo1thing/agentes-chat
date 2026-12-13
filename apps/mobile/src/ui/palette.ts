@@ -108,6 +108,14 @@ export function appColors(scheme: Scheme, os: OS = "ios"): AppColors {
   };
 }
 
+/**
+ * Disabled filled actions use a quiet face and solid words. Fading the whole button fades text and fill separately
+ * on Android. A busy button keeps its normal colors under the spinner, even when its form is locked.
+ */
+export function disabledButton(colors: Pick<AppColors, "muted" | "plate">, disabled: boolean, loading = false) {
+  return disabled && !loading ? { fill: colors.plate, text: colors.muted } : null;
+}
+
 /** Android's tonal fill in light: the system gray at 28%, about 1.4:1 on white and on the grouped gray. */
 const ANDROID_LIGHT_TONAL = "rgba(120, 120, 128, 0.28)";
 
@@ -120,8 +128,8 @@ function systemColors(scheme: Scheme): AppColors {
       bubble: darkTokens.raised,
       amber: "#e8ac4c",
       amberInk: "#e8ac4c",
-      // The plate, a step above whatever it stands on, as light's: the sunken fill was a hole in a card.
-      chip: darkTokens.plate,
+      // The web's tray (the ink at 10%): dark's sunken tone is darker than the page, where a chip read as a hole.
+      chip: withAlpha(darkTokens.ink, 0.1),
       badge: "#ff453a",
       grabber: "rgba(235, 235, 245, 0.3)",
       outline: "#7c7c80",
