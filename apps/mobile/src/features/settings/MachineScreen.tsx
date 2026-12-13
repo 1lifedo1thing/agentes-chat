@@ -750,7 +750,12 @@ function FoldersSection({ machine: m }: { machine: Machine }) {
       ) : (
         <>
           <GroupedList>
-            <GroupedRow icon="lock" label={t("machines.access.ownFolder")} sub={t("machines.access.ownFolderText")} />
+            {/* A rule that always holds: its words behind the lock's row's ⓘ. */}
+            <GroupedRow
+              icon="lock"
+              label={t("machines.access.ownFolder")}
+              hint={{ name: t("common.about", { label: t("machines.access.ownFolder") }), text: t("machines.access.ownFolderText") }}
+            />
             {shared ? (
               // What it is, behind its ⓘ: the row keeps to its name and its path.
               <GroupedRow
@@ -770,11 +775,15 @@ function FoldersSection({ machine: m }: { machine: Machine }) {
                 label={folderName(f.path)}
                 sub={f.path}
                 media
-                below={
-                  <Text variant="caption" tone="faint" numberOfLines={1}>
-                    {f.agents.length > 0 ? joinNames(f.agents.map(nameOf), t) : t("machines.access.nobody")}
-                  </Text>
-                }
+                {...(f.agents.length > 0
+                  ? {
+                      below: (
+                        <Text variant="caption" tone="faint" numberOfLines={1}>
+                          {joinNames(f.agents.map(nameOf), t)}
+                        </Text>
+                      ),
+                    }
+                  : {})}
                 chevron={reduces}
                 {...(reduces ? { onPress: () => open(f.path) } : {})}
               />
@@ -1265,9 +1274,21 @@ function GrantSection({ machine: m }: { machine: Machine }) {
   // In system mode the runner's settings are root's (ADR 0057): allowing takes the computer's administrator.
   const system = m.mode === "system";
   const app = allowsInApp(m.os);
+  // How allowing works there, behind the header's ⓘ: the folded command under it is the way to do it.
+  const how =
+    m.canManage && !m.folderPick
+      ? {
+          name: t("common.about", { label: t("machines.access.grantTitle") }),
+          text: app
+            ? t("machines.access.grantText", { device: t(`machines.thisMac.device.${computerKind(m.os)}`) })
+            : system
+              ? t("machines.access.grantTextAdmin")
+              : t("machines.access.grantTextTerminal"),
+        }
+      : null;
   return (
     <>
-      <GroupedHeader>{t("machines.access.grantTitle")}</GroupedHeader>
+      <GroupedHeader {...(how ? { hint: how } : {})}>{t("machines.access.grantTitle")}</GroupedHeader>
       {m.canManage && m.folderPick ? (
         <>
           <GroupedFooter>
@@ -1297,13 +1318,6 @@ function GrantSection({ machine: m }: { machine: Machine }) {
         </>
       ) : m.canManage ? (
         <>
-          <GroupedFooter>
-            {app
-              ? t("machines.access.grantText", { device: t(`machines.thisMac.device.${computerKind(m.os)}`) })
-              : system
-                ? t("machines.access.grantTextAdmin")
-                : t("machines.access.grantTextTerminal")}
-          </GroupedFooter>
           <TerminalFallback
             command={grantCommand(m, t("machines.access.pathPlaceholder"), t("machines.access.agentPlaceholder"))}
             label={t("machines.access.grantTerminalMore")}

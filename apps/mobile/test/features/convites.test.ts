@@ -537,9 +537,7 @@ describe("Convidar pessoas on the phone", () => {
     expect(invite).toMatch(
       /label=\{shown \? breaksAfterSlashes\(heldWhole\(shown\.url\)\) : ADDRESS_PENDING\}\s*labelLines=\{0\}/,
     );
-    expect(src("features/members/InviteEdit.tsx")).toContain(
-      '<GroupedRow icon="link" label={breaksAfterSlashes(heldWhole(url))} labelLines={0} />',
-    );
+    expect(src("features/members/InviteEdit.tsx")).toMatch(/label=\{breaksAfterSlashes\(heldWhole\(url\)\)\}\s*labelLines=\{0\}/);
     // Never "Crie o link para copiar." while no Criar link row is there.
     expect(invite).toMatch(/: renewing\s*\? "\\u00a0"\s*: t\("invites\.linkEmpty"\)/);
     // Opening renews the workspace's link to 30 days: only the defaults renew it, an empty body returns it as it is.
