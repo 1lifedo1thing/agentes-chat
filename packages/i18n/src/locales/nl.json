@@ -8279,6 +8279,15 @@
     "hi": "Hoi, ik ben",
     "hiBlank": "Hoi, ik ben",
     "hiNew": "Hoi, ik ben je nieuwe agent.",
+    "tipsHi": "Een tip",
+    "tips": {
+      "what": "Begin met wat hij gaat doen. De naam komt later wel.",
+      "one": "Eén agent per taak werkt beter dan één die alles doet.",
+      "template": "Een sjabloon heeft al instructies en apps om mee te beginnen.",
+      "apps": "Geef hem alleen de apps die hij nodig heeft, met de juiste toegang.",
+      "mention": "Is hij gemaakt, roep hem dan in de chat met zijn @.",
+      "later": "Dit kun je later allemaal wijzigen, op de pagina van de agent."
+    },
     "name": "Naam",
     "rolePlaceholder": "Bijv. Persoonlijke assistent",
     "namePlaceholder": "naam",

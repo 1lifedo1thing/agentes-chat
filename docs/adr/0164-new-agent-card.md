@@ -173,10 +173,14 @@ The card held every choice at once, which asked too much of someone making their
 be changed there. The dialog now takes three steps, the same at every width, each beside the agent on its stage, and
 the phone's screens follow:
 
-1. **How to start.** "New agent" (from scratch, picked when the dialog opens) leads the list, its first and largest
-   row across the whole width, then "Or start from a template" over a personal workspace's starters or a team's roles.
-   A click or a tap on a row, or Continue, goes on with it, and the row pointed at stands on the stage before it is
-   picked. The import stays at the footer's start.
+1. **How to start.** "New agent" (from scratch, picked when the dialog opens) leads the list, its first row across the
+   whole width, then "Or start from a template" over a personal workspace's starters or a team's roles. It stands out by
+   its tile and its name, never by its edges: its tile and words start where every face and name below do, and the
+   chosen row's ring is drawn inside its edge. A click or a tap on a row, or Continue, goes on with it, and the row
+   pointed at stands on the stage before it is picked. While nothing is chosen (New agent, nothing typed for it, no row
+   pointed at) the stage holds the workspace's right hand (ADR 0137) instead, saying a tip on making an agent, the next
+   one every 7 seconds: what it does before its name, one agent per job, what a template brings, only the apps it
+   needs, its @ in the chat, everything changeable on its page. The import stays at the footer's start.
 2. **AI and apps.** Beside the agent introducing itself in words (before it has a name, "Hi, I'm your new agent."):
    who thinks, the apps it uses at their levels, its skills and where it works. On the web, with nothing to think with
    yet, the step says the agent sleeps until it has an AI and offers Connect an AI there.
@@ -184,10 +188,12 @@ the phone's screens follow:
    look. From scratch, what it does comes first, with names that fit it offered under its name.
 
 **The stage** is the agent's sky, the column's height: the agent in the middle on its shadow, what it does in its own
-voice in a bubble over it, and a badge under it with its name, its role and @, and the marks of its AI and its apps. It
-says the fields back as they are typed, a picture only (hidden from screen readers, every word is in a field). While
-nothing can think for the agent its sky is night, the agent asleep and its AI's place on the badge empty; an AI
-connected meanwhile brings the dawn. Where two columns don't fit the stage stands over the step's fields, and the first
+voice in a bubble over it, and its nameplate under it, drawn as a game draws one (pixel corners, the house's cut corner
+a single step), with its name, its role and @, and the marks of its AI and its apps. It says the fields back as they are
+typed, a picture only (hidden from screen readers, every word is in a field). While nothing can think for the agent
+its sky is night, the agent asleep and its AI's place on the plate empty; an AI connected meanwhile brings the dawn. In
+its look's choices each eye and accessory name keeps one line in every language: every tile of a row is as wide as the
+row's longest name. Where two columns don't fit the stage stands over the step's fields, and the first
 step is the list alone.
 
 The dialog is titled "Create agent" on every step, the step under the title ("Step 2 of 3 · AI and apps", the dialog's

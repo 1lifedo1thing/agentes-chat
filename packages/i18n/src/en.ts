@@ -9187,6 +9187,16 @@ export const en = {
     hiBlank: "Hi, I'm",
     /** Beside its AI and apps, before it has a name. */
     hiNew: "Hi, I'm your new agent.",
+    /** The first step's stage before anything is chosen: the workspace's right hand, a tip on making an agent at a time. */
+    tipsHi: "A tip",
+    tips: {
+      what: "Start with what it will do. The name can come later.",
+      one: "One agent per job works better than one that does everything.",
+      template: "A template comes with instructions and apps to start from.",
+      apps: "Give it only the apps it needs, at the right level.",
+      mention: "Once it's made, call it in the chat by its @.",
+      later: "You can change all of this later, on the agent's page.",
+    },
     name: "Name",
     rolePlaceholder: "E.g. Personal assistant",
     namePlaceholder: "name",

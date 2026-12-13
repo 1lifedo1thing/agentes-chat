@@ -37,6 +37,7 @@ export function AgentStage({
   ready,
   ai,
   apps,
+  kit = true,
   trying = false,
   sayKey,
   refs,
@@ -60,6 +61,8 @@ export function AgentStage({
   /** Its AI's mark; null shows the empty slot it waits to fill. */
   ai: ReactNode | null;
   apps: readonly StageSlot[];
+  /** Its badge shows what it works with (its AI and apps); another agent on the stage shows only who it is. */
+  kit?: boolean;
   /** Its look being tried on: no bubble, the agent larger. */
   trying?: boolean;
   /** Another agent on the stage: its bubble comes in again. */
@@ -154,16 +157,18 @@ export function AgentStage({
               {handle && `@${handle}`}
             </span>
           )}
-          <span className="nac-stage__kit">
-            <span className="nac-stage__slot" data-empty={ai === null || undefined}>
-              {ai ?? <Icon name="bolt" size={16} />}
-            </span>
-            {apps.map((a) => (
-              <span key={a.key} className="nac-stage__slot">
-                {a.icon}
+          {kit && (
+            <span className="nac-stage__kit">
+              <span className="nac-stage__slot" data-empty={ai === null || undefined}>
+                {ai ?? <Icon name="bolt" size={16} />}
               </span>
-            ))}
-          </span>
+              {apps.map((a) => (
+                <span key={a.key} className="nac-stage__slot">
+                  {a.icon}
+                </span>
+              ))}
+            </span>
+          )}
         </div>
       </div>
       {children && (

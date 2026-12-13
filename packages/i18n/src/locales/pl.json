@@ -8813,6 +8813,15 @@
     "hi": "Cześć, jestem",
     "hiBlank": "Cześć, jestem",
     "hiNew": "Cześć, jestem twoim nowym agentem.",
+    "tipsHi": "Wskazówka",
+    "tips": {
+      "what": "Zacznij od tego, co ma robić. Nazwa może poczekać.",
+      "one": "Jeden agent do jednej pracy sprawdza się lepiej niż jeden od wszystkiego.",
+      "template": "Szablon ma już instrukcje i aplikacje na start.",
+      "apps": "Daj mu tylko te aplikacje, których potrzebuje, z odpowiednim dostępem.",
+      "mention": "Gdy już powstanie, wołaj go w czacie przez @.",
+      "later": "Wszystko to zmienisz później na stronie agenta."
+    },
     "name": "Imię",
     "rolePlaceholder": "Np. Osobisty asystent",
     "namePlaceholder": "imię",

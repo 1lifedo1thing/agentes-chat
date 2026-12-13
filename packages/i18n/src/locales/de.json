@@ -8244,6 +8244,15 @@
     "hi": "Hallo, ich bin",
     "hiBlank": "Hallo, ich bin",
     "hiNew": "Hallo, ich bin dein neuer Agent.",
+    "tipsHi": "Ein Tipp",
+    "tips": {
+      "what": "Fang damit an, was er tun soll. Der Name kann später kommen.",
+      "one": "Ein Agent pro Aufgabe leistet mehr als einer, der alles macht.",
+      "template": "Eine Vorlage bringt schon Anweisungen und Apps zum Start mit.",
+      "apps": "Gib ihm nur die Apps, die er braucht, mit dem passenden Zugriff.",
+      "mention": "Ist er erstellt, rufst du ihn im Chat mit seinem @.",
+      "later": "Das alles kannst du später auf der Seite des Agenten ändern."
+    },
     "name": "Name",
     "rolePlaceholder": "z. B. Persönlicher Assistent",
     "namePlaceholder": "Name",

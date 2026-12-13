@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
-import type { FakeState } from "../../test/fake-api";
+import { type FakeState, withRightHand } from "../../test/fake-api";
 import { ORG_ID, screen } from "../app";
 
 const meta = {
@@ -108,11 +108,18 @@ const noAi = (state: FakeState) => {
   return state;
 };
 
-/** Its first step, how to start: New agent first and picked, the team's templates under it (ADR 0164). */
-export const Dialog: StoryObj = screen(`/org/${ORG_ID}/team`, { play: async () => void (await openDialog()) });
+/**
+ * Its first step, how to start: New agent first and picked, the team's templates under it (ADR 0164); beside them,
+ * while nothing is chosen, the workspace's right hand on the stage with a tip on making an agent, a new one every 7 s.
+ */
+export const Dialog: StoryObj = screen(`/org/${ORG_ID}/team`, {
+  state: (state) => withRightHand(state),
+  play: async () => void (await openDialog()),
+});
 
 /** A starting point pointed at on the first step: the stage beside the list shows it before it is picked. */
 export const DialogPeek: StoryObj = screen(`/org/${ORG_ID}/team`, {
+  state: (state) => withRightHand(state),
   play: async () => {
     const dialog = await openDialog();
     await userEvent.hover(await within(dialog).findByRole("option", { name: /^Iris/ }, { timeout: 5000 }));
@@ -152,7 +159,7 @@ export const DialogFromScratch: StoryObj = screen(`/org/${ORG_ID}/team`, {
 
 /** A personal workspace's first step: New agent, then the starters for one's own day. */
 export const DialogPersonal: StoryObj = screen(`/org/${ORG_ID}/team`, {
-  state: personal,
+  state: (state) => withRightHand(personal(state)),
   play: async () => void (await openDialog()),
 });
 

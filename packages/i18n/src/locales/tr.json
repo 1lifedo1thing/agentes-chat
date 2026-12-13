@@ -8191,6 +8191,15 @@
     "hi": "Merhaba, ben",
     "hiBlank": "Merhaba, ben",
     "hiNew": "Merhaba, ben yeni ajanınım.",
+    "tipsHi": "Bir ipucu",
+    "tips": {
+      "what": "Ne yapacağıyla başla. Adı sonra da gelebilir.",
+      "one": "Her işe bir ajan, her şeyi yapan tek bir ajandan daha iyi çalışır.",
+      "template": "Bir şablon, başlamak için talimatlar ve uygulamalarla gelir.",
+      "apps": "Ona yalnızca ihtiyaç duyduğu uygulamaları, doğru erişimle ver.",
+      "mention": "Oluşturduktan sonra sohbette @ ile çağır.",
+      "later": "Bunların hepsini sonra ajanın sayfasından değiştirebilirsin."
+    },
     "name": "Ad",
     "rolePlaceholder": "Örn.: Kişisel asistan",
     "namePlaceholder": "ad",

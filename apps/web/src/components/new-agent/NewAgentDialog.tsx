@@ -25,6 +25,7 @@ import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { useHeldWhile } from "@agenteschat/client/lib/hold";
 import { choiceOf, defaultPolicy, toMailLevel } from "@agenteschat/client/lib/mail";
 import { addsAgentsTo, can } from "@agenteschat/client/lib/permissions";
+import { rightHandOf } from "@agenteschat/client/lib/right-hand";
 import { connectorName, scopeText } from "@agenteschat/client/lib/scopes";
 import { skillsToGive } from "@agenteschat/client/lib/skills";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
@@ -84,6 +85,7 @@ import { useMediaQuery } from "@/components/NavDrawer";
 import { useOrg } from "@/components/org-context";
 import { agentCoverGround, agentCoverOptions, facePool } from "@/components/Sky";
 import { useTextLimit } from "@/hooks/useTextLimit";
+import { fullLook, lookOf } from "@/lib/look";
 import {
   BLANK_LOOK,
   type CardLevel,
@@ -107,6 +109,7 @@ import { useToast } from "@/lib/toast";
 import { AgentStage } from "./AgentStage";
 import { AppsPickerDialog } from "./AppsPicker";
 import { ChannelDialog, type ProposalChange, type ProposalLater, ProposalSide, RoutineDialog } from "./ProposalReview";
+import { useStageTip } from "./stage-tips";
 import { useNewAgentBrain } from "./useNewAgentBrain";
 
 /** The one picker's target here: nothing is saved before the agent exists. */
@@ -1048,7 +1051,32 @@ export function NewAgentDialog({
   // Its AI's mark as "Quem pensa" shows it; nothing here that can think leaves its slot empty, and its sky at night.
   const aiRow = rowOfChoice(aiChoice.rows, brain.choice);
   const thinks = brain.hasAi || brain.loading;
-  const stageEl = (
+  // Nothing chosen yet (a new agent of one's own, nothing typed for it, no row pointed at): the workspace's right hand
+  // on the stage instead, a tip on making an agent at a time (ADR 0164, addendum of 2026-12-13).
+  const rightHand = rightHandOf(agents.data ?? []);
+  const tips =
+    staged && stage === "start" && onStage === "zero" && !drafts.zero?.name.trim() && !drafts.zero?.what.trim()
+      ? rightHand
+      : undefined;
+  const tip = useStageTip(tips !== undefined);
+  const stageEl = tips ? (
+    <AgentStage
+      look={fullLook(lookOf(tips))}
+      name={tips.name}
+      hello={t("newAgentCard.tipsHi")}
+      said={t(`newAgentCard.tips.${tip}`)}
+      role={t("rightHand.labelCapitalized")}
+      handle={tips.handle}
+      thinks={thinks}
+      ready={!brain.loading}
+      ai={null}
+      apps={[]}
+      kit={false}
+      sayKey={`tip-${tip}`}
+      refs={{ cover, hero, bubble }}
+      reactionKey={REACTION}
+    />
+  ) : (
     <AgentStage
       look={onStage === sel ? look : stageDraft.look}
       name={stageName || t("newAgentCard.zero")}

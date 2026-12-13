@@ -7957,6 +7957,15 @@
     "hi": "Hai, aku",
     "hiBlank": "Hai, aku",
     "hiNew": "Hai, aku agen barumu.",
+    "tipsHi": "Tips",
+    "tips": {
+      "what": "Mulai dari apa yang akan dikerjakannya. Namanya bisa menyusul.",
+      "one": "Satu agen untuk satu pekerjaan lebih baik daripada satu agen untuk semuanya.",
+      "template": "Templat sudah berisi instruksi dan aplikasi untuk memulai.",
+      "apps": "Beri hanya aplikasi yang dibutuhkannya, dengan akses yang pas.",
+      "mention": "Setelah dibuat, panggil di chat dengan @-nya.",
+      "later": "Semua ini bisa diubah nanti, di halaman agen."
+    },
     "name": "Nama",
     "rolePlaceholder": "Mis.: Asisten pribadi",
     "namePlaceholder": "nama",

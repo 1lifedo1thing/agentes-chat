@@ -20076,6 +20076,27 @@
   "newAgentCard.hiNew": {
     "value": "Hi, I'm your new agent."
   },
+  "newAgentCard.tipsHi": {
+    "value": "A tip"
+  },
+  "newAgentCard.tips.what": {
+    "value": "Start with what it will do. The name can come later."
+  },
+  "newAgentCard.tips.one": {
+    "value": "One agent per job works better than one that does everything."
+  },
+  "newAgentCard.tips.template": {
+    "value": "A template comes with instructions and apps to start from."
+  },
+  "newAgentCard.tips.apps": {
+    "value": "Give it only the apps it needs, at the right level."
+  },
+  "newAgentCard.tips.mention": {
+    "value": "Once it's made, call it in the chat by its @."
+  },
+  "newAgentCard.tips.later": {
+    "value": "You can change all of this later, on the agent's page."
+  },
   "newAgentCard.name": {
     "value": "Name"
   },

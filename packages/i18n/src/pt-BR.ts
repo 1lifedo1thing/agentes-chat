@@ -8945,6 +8945,16 @@ export const ptBR = {
     hiBlank: "Oi, eu sou",
     /** Beside its AI and apps, before it has a name. */
     hiNew: "Oi, sou o seu novo agente.",
+    /** The first step's stage before anything is chosen: the workspace's right hand, a tip on making an agent at a time. */
+    tipsHi: "Uma dica",
+    tips: {
+      what: "Comece pelo que ele vai fazer. O nome pode vir depois.",
+      one: "Um agente para cada trabalho rende mais que um que faz tudo.",
+      template: "Um modelo já vem com instruções e apps para começar.",
+      apps: "Dê só os apps de que ele precisa, no nível certo.",
+      mention: "Depois de criado, é só chamar no chat pelo @.",
+      later: "Tudo isso muda depois, na página do agente.",
+    },
     name: "Nome",
     rolePlaceholder: "Ex.: Assistente pessoal",
     namePlaceholder: "nome",

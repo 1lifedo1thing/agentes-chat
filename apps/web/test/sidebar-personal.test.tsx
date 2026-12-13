@@ -183,14 +183,22 @@ describe("a personal workspace's sidebar", () => {
     // Nothing of the card yet; the import at the footer's start, always in sight there.
     expect(within(dialog).queryByRole("textbox", { name: "Nome" })).toBeNull();
     expect(within(dialog).getByRole("button", { name: /Trazer agentes de outro app/ })).toBeTruthy();
-    // Beside the list, the agent on its stage, a picture only: the one picked, else a starting point pointed at.
+    // Beside the list, a stage, a picture only: while nothing is chosen the workspace's right hand there with a tip on
+    // making an agent (its badge who it is, nothing it works with), a starting point pointed at in its place.
     const stage = dialog.querySelector(".nac-stage") as HTMLElement;
     expect(stage.querySelector(".nac-stage__scene")?.getAttribute("aria-hidden")).toBe("true");
-    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Novo agente");
+    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Lodi");
+    expect(stage.querySelector(".nac-stage__hi")?.textContent).toBe("Uma dica");
+    expect(stage.querySelector(".nac-stage__said")?.textContent).toBe(
+      "Comece pelo que ele vai fazer. O nome pode vir depois.",
+    );
+    expect(stage.querySelector(".nac-stage__role")?.textContent).toBe("Seu braço direito · @lodi");
+    expect(stage.querySelector(".nac-stage__kit")).toBeNull();
     await act(async () => fireEvent.pointerEnter(within(dialog).getByRole("option", { name: /Clara/ })));
     expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Clara");
+    expect(stage.querySelector(".nac-stage__kit")).toBeTruthy();
     await act(async () => fireEvent.pointerLeave(within(dialog).getByRole("listbox")));
-    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Novo agente");
+    expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Lodi");
     // A starting point picked goes on to its AI and apps, beside Clara on her stage, introducing herself in words.
     await click(within(dialog).getByRole("option", { name: /Clara/ }));
     expect(stepOf(dialog)).toBe("Passo 2 de 3 · IA e apps");
