@@ -118,7 +118,7 @@ export const AGENT_KIND_ICON: Record<Exclude<AgentStatusKind, LimitKind>, AgentS
   task: "issue",
   routine: "replay",
   mission: "flag",
-  channel: "message",
+  channel: "comment",
   browsing: "globe",
   coding: "code",
   files: "drive",

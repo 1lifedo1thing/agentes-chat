@@ -164,8 +164,8 @@ test("a line leads with our icon, never an emoji: a limit pauses, a kind has its
   expect(agentStatusText(pt, { ...line, kind: "out_of_plan", icon: "star" }, "pt-BR", now)?.icon).toBe("star");
   // Its own words: its icon, else the task's; an older server's emoji never shows.
   const own = { ...line, by: "self" as const, kind: null, text: "Revisando o PR" };
-  expect(agentStatusText(pt, { ...own, icon: "pullRequest" }, "pt-BR", now)).toEqual({
-    icon: "pullRequest",
+  expect(agentStatusText(pt, { ...own, icon: "gitPull" }, "pt-BR", now)).toEqual({
+    icon: "gitPull",
     text: "Revisando o PR",
   });
   expect(agentStatusText(pt, { ...own, emoji: "🛠️" }, "pt-BR", now)).toEqual({ icon: "issue", text: "Revisando o PR" });

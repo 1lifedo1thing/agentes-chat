@@ -176,9 +176,10 @@ In the web's members column a person who wrote no line had an empty space under 
 33. **Our icons, not emoji.** An agent's line on every surface (the header pill, the name under the bar, the members
     column and sheet, the profile card, Home, a message's author) leads with an icon from the product's own set, in
     the line's colour: an emoji drew in each system's own style and read as the agent's own words. The kinds of §8 each
-    have one (`AGENT_KIND_ICON` in `packages/client/src/lib/presence.ts`: a task `issue`, a routine `replay`, code
-    `code`, long work `bolt`, a wait `clock`, a limit `pause`…). The phone draws our line icon in place of the
-    system's symbol there (`InlineIcon`, `own`), as the web draws its kit's.
+    have one (`AGENT_KIND_ICON` in `packages/client/src/lib/presence.ts`: a task `issue`, a routine `replay`, a channel
+    `comment`, code `code`, long work `bolt`, a wait `clock`, a limit `pause`…). Each must read at 14 px: a branch
+    alone (`pullRequest`) read as a chair, so it is off the list and a pull request is `gitPull`. The phone draws our
+    line icon in place of the system's symbol there (`InlineIcon`, `own`), as the web draws its kit's.
 34. **`set_status` picks an icon by name.** Its `emoji` became `icon`, one of a closed list both apps draw
     (`AGENT_STATUS_ICONS` in `@agenteschat/ui/presence/status-icons`, held by `apps/mobile/test/status-icons.test.ts`).
     It is kept in `agents.status_emoji`, the column that predates it; a name off the list, such as an emoji written
