@@ -697,7 +697,13 @@ describe("Equipe (ADR 0148)", () => {
   test("Mapa: while dashed lines show, an ⓘ in the corner says what they mean", async () => {
     const state = seedState();
     state.teamConsultations = [
-      { id: "c-1", askerAgentId: ADA_ID, targetAgentId: ATLAS_ID, status: "answered", createdAt: "2026-05-01T12:00:00.000Z" },
+      {
+        id: "c-1",
+        askerAgentId: ADA_ID,
+        targetAgentId: ATLAS_ID,
+        status: "answered",
+        createdAt: "2026-05-01T12:00:00.000Z",
+      },
     ];
     await go("team", state);
     await view("Mapa");
