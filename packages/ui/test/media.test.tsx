@@ -320,7 +320,6 @@ const GIF_LABELS: GifPickerLabels = {
   error: "Não deu para buscar GIFs agora.",
   retry: "Tentar de novo",
   attribution: "GIFs do GIPHY",
-  hint: "Um clique envia",
 };
 
 const gif = (id: string, width: number, height: number): PickerGif => ({
@@ -441,7 +440,6 @@ const STICKER_LABELS: StickerPickerLabels = {
   search: "Buscar figurinhas",
   clearSearch: "Limpar busca",
   empty: "Nenhuma figurinha encontrada.",
-  foot: "Feitas do visual de cada agente",
   moods: {
     celebrate: "comemorando",
     love: "amei",

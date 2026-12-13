@@ -12497,7 +12497,6 @@
       "error": "Kon nu geen GIF's zoeken.",
       "retry": "Opnieuw proberen",
       "attribution": "Mogelijk gemaakt door GIPHY",
-      "hint": "Eén klik verstuurt",
       "categories": {
         "celebrate": "Vieren",
         "thanks": "Bedankt",
@@ -12515,8 +12514,7 @@
     "stickers": {
       "search": "Stickers zoeken",
       "clear": "Zoekopdracht wissen",
-      "empty": "Geen stickers gevonden.",
-      "foot": "Gemaakt van het uiterlijk van elke agent"
+      "empty": "Geen stickers gevonden."
     }
   },
   "correctionAsk": {

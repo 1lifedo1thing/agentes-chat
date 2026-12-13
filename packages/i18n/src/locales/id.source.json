@@ -30144,9 +30144,6 @@
   "media.gifs.attribution": {
     "value": "Powered by GIPHY"
   },
-  "media.gifs.hint": {
-    "value": "One click sends"
-  },
   "media.gifs.categories.celebrate": {
     "value": "Celebrate"
   },
@@ -30188,9 +30185,6 @@
   },
   "media.stickers.empty": {
     "value": "No stickers found."
-  },
-  "media.stickers.foot": {
-    "value": "Made from each agent's look"
   },
   "correctionAsk.title": {
     "value": "Want {{name}} to redo it or explain what was missing?"

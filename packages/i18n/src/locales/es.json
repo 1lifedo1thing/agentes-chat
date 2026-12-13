@@ -12816,7 +12816,6 @@
       "error": "No se pudieron buscar GIFs ahora.",
       "retry": "Intentar de nuevo",
       "attribution": "Con la tecnología de GIPHY",
-      "hint": "Un clic y se envía",
       "categories": {
         "celebrate": "Celebrar",
         "thanks": "Gracias",
@@ -12834,8 +12833,7 @@
     "stickers": {
       "search": "Buscar stickers",
       "clear": "Borrar búsqueda",
-      "empty": "No se encontraron stickers.",
-      "foot": "Hechos con el aspecto de cada agente"
+      "empty": "No se encontraron stickers."
     }
   },
   "correctionAsk": {

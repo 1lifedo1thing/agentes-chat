@@ -12921,7 +12921,6 @@
       "error": "Impossibile cercare GIF adesso.",
       "retry": "Riprova",
       "attribution": "Powered by GIPHY",
-      "hint": "Un clic e la invii",
       "categories": {
         "celebrate": "Festeggia",
         "thanks": "Grazie",
@@ -12939,8 +12938,7 @@
     "stickers": {
       "search": "Cerca sticker",
       "clear": "Cancella ricerca",
-      "empty": "Nessuno sticker trovato.",
-      "foot": "Creati dall'aspetto di ogni agente"
+      "empty": "Nessuno sticker trovato."
     }
   },
   "correctionAsk": {

@@ -11931,7 +11931,6 @@
       "error": "今はGIFを検索できませんでした。",
       "retry": "もう一度試す",
       "attribution": "Powered by GIPHY",
-      "hint": "クリックで送信",
       "categories": {
         "celebrate": "お祝い",
         "thanks": "ありがとう",
@@ -11949,8 +11948,7 @@
     "stickers": {
       "search": "スタンプを検索",
       "clear": "検索をクリア",
-      "empty": "スタンプが見つかりませんでした。",
-      "foot": "各エージェントの見た目から作られています"
+      "empty": "スタンプが見つかりませんでした。"
     }
   },
   "correctionAsk": {

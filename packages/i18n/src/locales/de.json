@@ -12428,7 +12428,6 @@
       "error": "GIFs konnten gerade nicht gesucht werden.",
       "retry": "Erneut versuchen",
       "attribution": "Bereitgestellt von GIPHY",
-      "hint": "Ein Klick sendet",
       "categories": {
         "celebrate": "Feiern",
         "thanks": "Danke",
@@ -12446,8 +12445,7 @@
     "stickers": {
       "search": "Sticker suchen",
       "clear": "Suche löschen",
-      "empty": "Keine Sticker gefunden.",
-      "foot": "Aus dem Aussehen jedes Agenten gemacht"
+      "empty": "Keine Sticker gefunden."
     }
   },
   "correctionAsk": {

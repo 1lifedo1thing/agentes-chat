@@ -12891,7 +12891,6 @@
       "error": "Impossible de chercher des GIFs pour le moment.",
       "retry": "Réessayer",
       "attribution": "Propulsé par GIPHY",
-      "hint": "Un clic pour envoyer",
       "categories": {
         "celebrate": "Fête",
         "thanks": "Merci",
@@ -12909,8 +12908,7 @@
     "stickers": {
       "search": "Chercher des stickers",
       "clear": "Effacer la recherche",
-      "empty": "Aucun sticker trouvé.",
-      "foot": "Créés à partir du look de chaque agent"
+      "empty": "Aucun sticker trouvé."
     }
   },
   "correctionAsk": {

@@ -12357,7 +12357,6 @@
       "error": "Şu an GIF aranamadı.",
       "retry": "Tekrar dene",
       "attribution": "GIPHY tarafından sağlanır",
-      "hint": "Tek tıkla gönderilir",
       "categories": {
         "celebrate": "Kutlama",
         "thanks": "Teşekkürler",
@@ -12375,8 +12374,7 @@
     "stickers": {
       "search": "Çıkartma ara",
       "clear": "Aramayı temizle",
-      "empty": "Çıkartma bulunamadı.",
-      "foot": "Her ajanın görünümünden yapıldı"
+      "empty": "Çıkartma bulunamadı."
     }
   },
   "correctionAsk": {

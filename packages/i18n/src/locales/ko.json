@@ -11925,7 +11925,6 @@
       "error": "지금은 GIF를 검색할 수 없어요.",
       "retry": "다시 시도",
       "attribution": "Powered by GIPHY",
-      "hint": "클릭 한 번으로 보내요",
       "categories": {
         "celebrate": "축하",
         "thanks": "감사",
@@ -11943,8 +11942,7 @@
     "stickers": {
       "search": "스티커 검색",
       "clear": "검색 지우기",
-      "empty": "스티커를 찾지 못했어요.",
-      "foot": "각 에이전트의 모습으로 만들었어요"
+      "empty": "스티커를 찾지 못했어요."
     }
   },
   "correctionAsk": {

@@ -13330,7 +13330,6 @@
       "error": "Nie udało się teraz wyszukać GIF-ów.",
       "retry": "Spróbuj ponownie",
       "attribution": "Dostarczane przez GIPHY",
-      "hint": "Jedno kliknięcie wysyła",
       "categories": {
         "celebrate": "Świętuj",
         "thanks": "Dzięki",
@@ -13348,8 +13347,7 @@
     "stickers": {
       "search": "Szukaj naklejek",
       "clear": "Wyczyść wyszukiwanie",
-      "empty": "Nie znaleziono naklejek.",
-      "foot": "Stworzone z wyglądu każdego agenta"
+      "empty": "Nie znaleziono naklejek."
     }
   },
   "correctionAsk": {
