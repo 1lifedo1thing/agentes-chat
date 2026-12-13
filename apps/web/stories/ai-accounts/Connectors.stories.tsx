@@ -142,21 +142,25 @@ export const WhoUsesIt: StoryObj = screen(GITHUB, { play: openRow(/^Who uses it/
 /** "What they can do": the tools by the level they work at, each group with its count. */
 export const WhatTheyCanDo: StoryObj = screen(GITHUB, { play: openRow(/^What they can do/) });
 
+/**
+ * Opens the store's "Connect by address" and returns the connect dialog. It waits for the store first: Settings › Apps
+ * under it has a button of its own, which a cold load finds before the store opens, and the store then covers its dialog.
+ */
+const connectByAddress = async () => {
+  const page = within(document.body);
+  const store = within(await page.findByRole("dialog", { name: "App store" }, { timeout: 5000 }));
+  await userEvent.click(await store.findByRole("button", { name: "Connect by address" }, { timeout: 5000 }));
+  return within(await page.findByRole("dialog", { name: /Connect by address/ }, { timeout: 5000 }));
+};
+
 /** Connecting a server by its address: the address, with the advanced settings under their button. */
-export const ConnectByAddress: StoryObj = screen(STORE, {
-  play: async () => {
-    const page = within(document.body);
-    await userEvent.click(await page.findByRole("button", { name: "Connect by address" }, { timeout: 5000 }));
-    await page.findByRole("dialog", { name: /Connect by address/ }, { timeout: 5000 });
-  },
-});
+export const ConnectByAddress: StoryObj = screen(STORE, { play: () => connectByAddress().then(() => {}) });
 
 /** The same, its advanced settings open: name, for whom, how to sign in, request headers. */
 export const ConnectByAddressAdvanced: StoryObj = screen(STORE, {
   play: async () => {
-    const page = within(document.body);
-    await userEvent.click(await page.findByRole("button", { name: "Connect by address" }, { timeout: 5000 }));
-    await userEvent.click(await page.findByRole("button", { name: "Advanced settings" }, { timeout: 5000 }));
-    await page.findByRole("button", { name: "Hide advanced settings" }, { timeout: 5000 });
+    const dialog = await connectByAddress();
+    await userEvent.click(await dialog.findByRole("button", { name: "Advanced settings" }, { timeout: 5000 }));
+    await dialog.findByRole("button", { name: "Hide advanced settings" }, { timeout: 5000 });
   },
 });
