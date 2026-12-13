@@ -5806,7 +5806,6 @@ export const en = {
     people_other: "{{count}} people",
     agents_one: "{{count}} agent",
     agents_other: "{{count}} agents",
-    member: "you're in it",
     notMember: "you're not in it",
     archived: "Archived",
     join: "Join",

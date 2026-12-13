@@ -5277,7 +5277,6 @@
     "agents_one": "{{count}} agent",
     "agents_many": "{{count}} agents",
     "agents_other": "{{count}} agents",
-    "member": "vous en faites partie",
     "notMember": "vous n'en faites pas partie",
     "archived": "Archivé",
     "join": "Rejoindre",

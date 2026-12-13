@@ -5270,7 +5270,6 @@
     "agents_one": "{{count}} agente",
     "agents_many": "{{count}} agentes",
     "agents_other": "{{count}} agentes",
-    "member": "estás en él",
     "notMember": "no estás en él",
     "archived": "Archivado",
     "join": "Unirse",

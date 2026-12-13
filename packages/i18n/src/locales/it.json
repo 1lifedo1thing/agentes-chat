@@ -5283,7 +5283,6 @@
     "agents_one": "{{count}} agente",
     "agents_many": "{{count}} agenti",
     "agents_other": "{{count}} agenti",
-    "member": "ne fai parte",
     "notMember": "non ne fai parte",
     "archived": "Archiviato",
     "join": "Entra",

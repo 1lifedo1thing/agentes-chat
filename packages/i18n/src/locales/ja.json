@@ -4909,7 +4909,6 @@
     "gone": "このチャンネルは利用できません。",
     "people_other": "{{count}}人",
     "agents_other": "エージェント{{count}}体",
-    "member": "参加中",
     "notMember": "未参加",
     "archived": "アーカイブ済み",
     "join": "参加",

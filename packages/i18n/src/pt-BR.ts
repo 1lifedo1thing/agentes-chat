@@ -5553,7 +5553,6 @@ export const ptBR = {
     people_other: "{{count}} pessoas",
     agents_one: "{{count}} agente",
     agents_other: "{{count}} agentes",
-    member: "você participa",
     notMember: "você não participa",
     archived: "Arquivado",
     join: "Entrar",

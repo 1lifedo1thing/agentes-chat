@@ -12490,9 +12490,6 @@
       "other": "{{count}} agents"
     }
   },
-  "channelRefs.member": {
-    "value": "you're in it"
-  },
   "channelRefs.notMember": {
     "value": "you're not in it"
   },

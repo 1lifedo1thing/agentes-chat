@@ -4907,7 +4907,6 @@
     "gone": "이 채널은 사용할 수 없어요.",
     "people_other": "{{count}}명",
     "agents_other": "에이전트 {{count}}개",
-    "member": "참여 중",
     "notMember": "참여하지 않음",
     "archived": "보관됨",
     "join": "참여",
