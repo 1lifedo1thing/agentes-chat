@@ -4326,14 +4326,12 @@ html:not([data-pointer]) .ac-row:focus-visible {
   border: 1px dashed var(--line2);
   border-radius: var(--radius-md);
 }
+/* A bare icon over the words: a gray tile under it was one more box inside the dashed one. */
 .ac-empty__icon {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
   margin-bottom: var(--space-3);
   border-radius: var(--radius-md);
-  background: var(--tray, var(--surface-sunken));
   color: var(--ink-muted);
 }
 .ac-empty__title {
