@@ -631,7 +631,6 @@
       "expiredLeadAsk": "Sizi davet eden kişiden yenisini isteyin.",
       "otherEmail": "Başka bir e-posta kullan",
       "forgot": "Yeni şifre oluşturmanız için size bir bağlantı göndereceğim.",
-      "forgotLead": "E-postayı kontrol edin:",
       "sendLink": "Bağlantı gönder",
       "back": "Geri",
       "sent": "Tamam. Bağlantıyı {{email}} adresine gönderdim.",

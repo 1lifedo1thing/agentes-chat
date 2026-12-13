@@ -663,7 +663,6 @@
       "expiredLeadAsk": "Poproś o nowe osobę, która cię zaprosiła.",
       "otherEmail": "Użyj innego e-maila",
       "forgot": "Wyślę ci link do utworzenia nowego hasła.",
-      "forgotLead": "Sprawdź e-mail:",
       "sendLink": "Wyślij link",
       "back": "Wstecz",
       "sent": "Gotowe. Wysłaliśmy link na {{email}}.",

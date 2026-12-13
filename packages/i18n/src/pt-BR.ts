@@ -666,7 +666,6 @@ export const ptBR = {
       expiredLeadAsk: "Peça um novo a quem convidou você.",
       otherEmail: "Usar outro e-mail",
       forgot: "Te mando um link para criar outra senha.",
-      forgotLead: "Confira o e-mail:",
       sendLink: "Enviar link",
       back: "Voltar",
       sent: "Pronto. Mandei o link para {{email}}.",
