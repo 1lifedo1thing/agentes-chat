@@ -1307,11 +1307,7 @@ function docOf(t: EmailTemplate, sender: string | null): EmailDoc {
             l.subject(today.length),
             l.preheader,
             l.headline(today.length),
-            [
-              { p: l.body(agent, feminine, today.length, org) },
-              ...list,
-              { button: l.button, url: t.url },
-            ],
+            [{ p: l.body(agent, feminine, today.length, org) }, ...list, { button: l.button, url: t.url }],
             c.why(org),
             scene,
           );
