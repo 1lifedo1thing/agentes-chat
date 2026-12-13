@@ -20964,7 +20964,8 @@
       "empty": "Conecta un plan y sigue aquí cuánto usa cada agente."
     },
     "api": {
-      "title": "API del espacio de trabajo"
+      "title": "API del espacio de trabajo",
+      "hint": "Cuánto usó cada agente de su presupuesto de este mes."
     },
     "agent": {
       "title": "Uso de {{name}}",

@@ -20416,7 +20416,8 @@
       "empty": "Verbinde ein Abo und verfolge hier, wie viel jeder Agent davon nutzt."
     },
     "api": {
-      "title": "Workspace-API"
+      "title": "Workspace-API",
+      "hint": "Wie viel jeder Agent von seinem Budget dieses Monats verbraucht hat."
     },
     "agent": {
       "title": "Verbrauch von {{name}}",

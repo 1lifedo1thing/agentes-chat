@@ -21747,6 +21747,8 @@ export const en = {
     },
     api: {
       title: "Workspace API",
+      /** The title's ⓘ: what each row's bar and percent are. */
+      hint: "How much of this month's budget each agent has used.",
     },
     agent: {
       title: "{{name}}'s usage",

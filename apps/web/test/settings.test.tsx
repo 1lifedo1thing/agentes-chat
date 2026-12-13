@@ -632,11 +632,13 @@ describe("Configurações do workspace", () => {
     await settle(2);
     await usageTab();
     const api = screen().getByRole("region", { name: "API do workspace" });
-    expect(api.textContent).toContain("23% do orçamento");
-    expect(api.textContent).toContain("US$\u00a011,50 de US$\u00a050,00 (padrão do workspace)");
-    expect(within(api).getByRole("meter", { name: "Orçamento usado de Atlas" }).getAttribute("aria-valuenow")).toBe(
-      "23",
-    );
+    // A row is the agent, its bar in its own colour, its share of the budget and the money: no other words.
+    expect([...api.querySelectorAll(".plan-api__row")].map((r) => r.textContent)).toEqual([
+      "Atlas23%US$\u00a011,50 de US$\u00a050,00",
+    ]);
+    const atlas = within(api).getByRole("meter", { name: "Orçamento usado de Atlas" });
+    expect(atlas.getAttribute("aria-valuenow")).toBe("23");
+    expect(atlas.querySelectorAll(".ac-meter__seg").length).toBe(1);
     // Admins also see the API's spend by kind, and the default budget.
     const usage = screen().getByRole("region", { name: "Gastos da API por tipo" });
     expect(usage.textContent).toContain("Agentes154 chamadasUS$\u00a015,40");

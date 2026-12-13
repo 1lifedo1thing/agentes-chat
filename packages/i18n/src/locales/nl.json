@@ -20482,7 +20482,8 @@
       "empty": "Verbind een abonnement en volg hier hoeveel elke agent gebruikt."
     },
     "api": {
-      "title": "API van de werkruimte"
+      "title": "API van de werkruimte",
+      "hint": "Hoeveel elke agent van zijn budget voor deze maand heeft gebruikt."
     },
     "agent": {
       "title": "Gebruik van {{name}}",

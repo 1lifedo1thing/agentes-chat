@@ -21693,7 +21693,8 @@
       "empty": "Połącz plan i śledź tutaj, ile zużywa każdy agent."
     },
     "api": {
-      "title": "API przestrzeni roboczej"
+      "title": "API przestrzeni roboczej",
+      "hint": "Ile budżetu na ten miesiąc zużył każdy agent."
     },
     "agent": {
       "title": "Zużycie: {{name}}",

@@ -19790,7 +19790,8 @@
       "empty": "Hubungkan paket dan pantau di sini seberapa banyak setiap agen memakainya."
     },
     "api": {
-      "title": "API ruang kerja"
+      "title": "API ruang kerja",
+      "hint": "Seberapa banyak anggaran bulan ini yang sudah dipakai tiap agen."
     },
     "agent": {
       "title": "Pemakaian {{name}}",

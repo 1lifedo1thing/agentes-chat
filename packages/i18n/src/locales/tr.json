@@ -20339,7 +20339,8 @@
       "empty": "Bir plan bağlayın ve her ajanın ne kadar kullandığını buradan izleyin."
     },
     "api": {
-      "title": "Çalışma alanı API'si"
+      "title": "Çalışma alanı API'si",
+      "hint": "Her ajanın bu ayki bütçesinin ne kadarını kullandığı."
     },
     "agent": {
       "title": "{{name}} kullanımı",

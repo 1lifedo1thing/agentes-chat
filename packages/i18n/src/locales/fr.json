@@ -21041,7 +21041,8 @@
       "empty": "Connectez un abonnement et suivez ici ce que chaque agent en utilise."
     },
     "api": {
-      "title": "API de l'espace de travail"
+      "title": "API de l'espace de travail",
+      "hint": "Ce que chaque agent a utilisé de son budget ce mois-ci."
     },
     "agent": {
       "title": "Utilisation de {{name}}",

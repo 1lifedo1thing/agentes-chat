@@ -21255,6 +21255,8 @@ export const ptBR = {
     },
     api: {
       title: "API do workspace",
+      /** The title's ⓘ: what each row's bar and percent are. */
+      hint: "Quanto cada agente já usou do orçamento deste mês.",
     },
     agent: {
       title: "Uso do {{name}}",

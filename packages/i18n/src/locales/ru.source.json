@@ -49943,6 +49943,9 @@
   "usageViews.api.title": {
     "value": "Workspace API"
   },
+  "usageViews.api.hint": {
+    "value": "How much of this month's budget each agent has used."
+  },
   "usageViews.agent.title": {
     "value": "{{name}}'s usage"
   },
