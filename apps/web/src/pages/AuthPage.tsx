@@ -712,7 +712,7 @@ export function AuthPage({
       size="sm"
       iconOnly
       icon="cloud"
-      className="auth__place-corner"
+      title={t("auth.server.change")}
       aria-label={t("auth.server.change")}
       onClick={() => setHosting(true)}
     />
