@@ -2,7 +2,7 @@ import { checkServer, parseConnectLink, serverHost } from "@agenteschat/client/l
 import { skyHourOf, workspaceInk } from "@agenteschat/ui/sky/workspace";
 import { Camera, CameraView } from "expo-camera";
 import { type NativeStackNavigationOptions, Stack, usePathname } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppState, Linking, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, {
@@ -16,7 +16,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AgentAvatar } from "@/agent/AgentAvatar";
-import { checkScanAccess, type ScanAccess, scanAddressRoute } from "@/features/auth/scan-access";
+import { createScanAccess, type ScanAccess, scanAddressRoute } from "@/features/auth/scan-access";
 import { Quiet } from "@/features/auth/sign-in-parts";
 import { ALLOW_HTTP } from "@/lib/server";
 import { AuthScaffold } from "@/ui/auth/AuthScaffold";
@@ -60,29 +60,24 @@ export default function Scan() {
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
   const [access, setAccess] = useState<ScanAccess>("loading");
-  const stopCheck = useRef<() => void>(undefined);
+  const [permissions] = useState(() => createScanAccess(Camera, setAccess));
   const [notOurs, setNotOurs] = useState(false);
   const [read, setRead] = useState<{ server: string; token?: string } | null>(null);
   const done = useRef(false);
   const lock = useSharedValue(1);
   const lockStyle = useAnimatedStyle(() => ({ transform: [{ scale: lock.value }] }));
 
-  const check = useCallback((read = Camera.getCameraPermissionsAsync) => {
-    stopCheck.current?.();
-    stopCheck.current = checkScanAccess(read, setAccess);
-  }, []);
-
-  // Back from Ajustes: Android keeps the app running when the camera is allowed there, so read it again.
+  // Android keeps the app running when the camera is allowed in Settings.
   useEffect(() => {
-    check();
+    permissions.check();
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") check();
+      if (state === "active") permissions.check();
     });
     return () => {
       sub.remove();
-      stopCheck.current?.();
+      permissions.cancel();
     };
-  }, [check]);
+  }, [permissions]);
 
   // Read: the server is asked once here (the confirmation asks again), and the card stays its moment either way.
   useEffect(() => {
@@ -111,7 +106,7 @@ export default function Scan() {
         return;
       }
       setAccess("loading");
-      check(access === "allow" ? Camera.requestCameraPermissionsAsync : Camera.getCameraPermissionsAsync);
+      permissions.check(access === "allow" ? "ask" : "retry");
     };
     const denied = access === "settings";
     return (

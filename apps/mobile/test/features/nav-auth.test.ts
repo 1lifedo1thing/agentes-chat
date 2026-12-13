@@ -10,7 +10,7 @@ import {
   updateEmailInvite,
   updateLinkInvite,
 } from "../../src/features/auth/invite-flow";
-import { checkScanAccess, type ScanAccess, scanAddressRoute } from "../../src/features/auth/scan-access";
+import { createScanAccess, type ScanAccess, scanAddressRoute } from "../../src/features/auth/scan-access";
 import {
   endSignInFlow,
   newSignInFlowId,
@@ -210,40 +210,96 @@ describe("the server's address and the QR scanner", () => {
 
   test("the camera needs a real grant and a failed read can be retried without a system prompt", async () => {
     const states: ScanAccess[] = [];
-    const show = (value: ScanAccess) => states.push(value);
-    for (const [granted, canAskAgain] of [
-      [false, true],
-      [false, false],
-      [true, false],
-    ] as const) {
-      checkScanAccess(async () => ({ granted, canAskAgain }), show);
+    const answers = [
+      { granted: false, canAskAgain: true },
+      { granted: false, canAskAgain: false },
+      { granted: true, canAskAgain: false },
+    ];
+    const access = createScanAccess(
+      {
+        getCameraPermissionsAsync: async () => {
+          const answer = answers.shift();
+          if (!answer) throw new Error("unavailable");
+          return answer;
+        },
+        requestCameraPermissionsAsync: async () => ({ granted: true, canAskAgain: true }),
+      },
+      (value) => states.push(value),
+    );
+    for (let n = 0; n < 4; n++) {
+      access.check();
       await Promise.resolve();
     }
-    checkScanAccess(() => Promise.reject(new Error("unavailable")), show);
-    await Promise.resolve();
     expect(states).toEqual(["allow", "settings", "camera", "retry"]);
+    answers.push({ granted: false, canAskAgain: true });
+    access.check("retry");
+    await Promise.resolve();
+    expect(states.at(-1)).toBe("allow");
   });
 
   test("a stalled check offers another way in and a late result only counts for the current check", async () => {
     const states: ScanAccess[] = [];
     const pending = Promise.withResolvers<{ granted: boolean; canAskAgain: boolean }>();
-    const stop = checkScanAccess(
-      () => pending.promise,
+    const access = createScanAccess(
+      { getCameraPermissionsAsync: () => pending.promise, requestCameraPermissionsAsync: () => pending.promise },
       (value) => states.push(value),
       0,
     );
+    access.check();
     await Bun.sleep(10);
     expect(states).toEqual(["retry"]);
-    stop();
-    checkScanAccess(
-      () => pending.promise,
-      (value) => states.push(value),
-      0,
-    );
+    access.cancel();
+    access.check();
     await Bun.sleep(10);
     pending.resolve({ granted: true, canAskAgain: false });
     await pending.promise;
     expect(states).toEqual(["retry", "retry", "camera"]);
+  });
+
+  test("resuming from the Android prompt waits for the denial, then resuming from Settings reads again", async () => {
+    const states: ScanAccess[] = [];
+    const prompt = Promise.withResolvers<{ granted: boolean; canAskAgain: boolean }>();
+    let reads = 0;
+    const access = createScanAccess(
+      {
+        getCameraPermissionsAsync: async () => {
+          reads++;
+          return { granted: true, canAskAgain: false };
+        },
+        requestCameraPermissionsAsync: () => prompt.promise,
+      },
+      (value) => states.push(value),
+      0,
+    );
+    access.check("ask");
+    await Bun.sleep(10);
+    access.check();
+    expect(reads).toBe(0);
+    prompt.resolve({ granted: false, canAskAgain: false });
+    await prompt.promise;
+    expect(states).toEqual(["retry", "settings"]);
+    access.check();
+    await Promise.resolve();
+    expect(reads).toBe(1);
+    expect(states.at(-1)).toBe("camera");
+  });
+
+  test("an explicit retry can replace a stalled prompt and ignore its late answer", async () => {
+    const states: ScanAccess[] = [];
+    const prompt = Promise.withResolvers<{ granted: boolean; canAskAgain: boolean }>();
+    const access = createScanAccess(
+      {
+        getCameraPermissionsAsync: async () => ({ granted: false, canAskAgain: false }),
+        requestCameraPermissionsAsync: () => prompt.promise,
+      },
+      (value) => states.push(value),
+    );
+    access.check("ask");
+    access.check("retry");
+    await Promise.resolve();
+    prompt.resolve({ granted: true, canAskAgain: true });
+    await prompt.promise;
+    expect(states).toEqual(["settings"]);
   });
 
   test("pushed with the system's back over their sky or the camera, signed out and from Workspaces", () => {
