@@ -3010,9 +3010,6 @@ export const ptBR = {
       dragSector: "Arraste até um agente para os agentes deste setor responderem a ele",
     },
     map: {
-      lead: "Quem cuida dos agentes, os canais onde eles estão, o que cada um faz sozinho e o que espera uma pessoa. As linhas tracejadas são agentes que pediram ajuda um ao outro no último dia.",
-      /** The one line over the map, with `lead` behind its ⓘ. */
-      short: "Quem cuida de cada agente e onde ele trabalha.",
       lodi: "Organiza o time com você",
       hint: "Arraste um agente para outro canal e {{name}} prepara a mudança para você aplicar",
       proposed: "{{name}} preparou a mudança na sua conversa. Aplique por lá.",

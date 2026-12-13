@@ -2941,8 +2941,6 @@
       "dragSector": "Trascina su un agente perché gli agenti di questo settore rispondano a lui"
     },
     "map": {
-      "lead": "Chi si occupa degli agenti, i canali in cui sono, cosa fa ognuno da solo e cosa aspetta una persona. Le linee tratteggiate sono agenti che si sono chiesti aiuto nell'ultimo giorno.",
-      "short": "Chi si occupa di ogni agente e dove lavora.",
       "lodi": "Organizza il team con te",
       "hint": "Trascina un agente in un altro canale e {{name}} prepara la modifica da applicare",
       "proposed": "{{name}} ha preparato la modifica nella tua conversazione. Applicala lì.",

@@ -506,7 +506,6 @@
   flex-direction: column;
   gap: 12px;
 }
-.team-map__lead,
 .team-map__hint {
   margin: 0;
 }
@@ -720,7 +719,7 @@
   outline: 2px solid var(--agent);
   outline-offset: 2px;
 }
-/* A MediaRow: the sector's mark, its name and its menu on one line, who is in it under them. */
+/* A MediaRow: the sector's mark, its name (and what it lacks, as a dot) and its menu on one line. */
 .team-sector-card__title h3 {
   margin: 0;
   font-size: 17px;
@@ -746,14 +745,9 @@
   display: flex;
   align-items: center;
 }
-/* What the department lacks (a lead, a substitute): one quiet line with its dot, not a band across the card. An
-   `.ac-iconline`, the dot on its first line. */
-.team-sector-card__gap {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--text-sm);
-}
+/* What the department lacks (a lead, a substitute): a dot by its name, the words on hover. */
 .team-sector-card__gap-dot {
+  display: block;
   width: 7px;
   height: 7px;
   border-radius: 50%;

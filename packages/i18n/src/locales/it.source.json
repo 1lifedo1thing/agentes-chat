@@ -6941,12 +6941,6 @@
   "team.chart.dragSector": {
     "value": "Drag onto an agent to make this sector's agents report to it"
   },
-  "team.map.lead": {
-    "value": "Who looks after the agents, the channels they are in, what each one does on its own and what waits for a person. Dashed lines are agents that asked each other in the last day."
-  },
-  "team.map.short": {
-    "value": "Who looks after each agent and where it works."
-  },
   "team.map.lodi": {
     "value": "Organizes the team with you"
   },
