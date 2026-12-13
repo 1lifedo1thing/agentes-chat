@@ -23678,11 +23678,6 @@
       "now_one": "{{count}} ahora",
       "now_many": "{{count}} ahora",
       "now_other": "{{count}} ahora",
-      "wells": {
-        "now": "Ahora",
-        "waiting": "Te esperan",
-        "done": "Hechas hoy"
-      },
       "none": "{{name}} está libre ahora."
     }
   },

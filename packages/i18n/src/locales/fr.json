@@ -23830,11 +23830,6 @@
       "now_one": "{{count}} en cours",
       "now_many": "{{count}} en cours",
       "now_other": "{{count}} en cours",
-      "wells": {
-        "now": "En cours",
-        "waiting": "Vous attend",
-        "done": "Terminées aujourd'hui"
-      },
       "none": "{{name}} est libre en ce moment."
     }
   },

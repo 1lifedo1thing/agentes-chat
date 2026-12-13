@@ -24350,7 +24350,6 @@ export const ptBR = {
     agentPanel: {
       now_one: "{{count}} agora",
       now_other: "{{count}} agora",
-      wells: { now: "Agora", waiting: "Esperam você", done: "Feitas hoje" },
       none: "{{name}} está livre agora.",
     },
   },

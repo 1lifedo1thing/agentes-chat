@@ -23218,11 +23218,6 @@
     "agentPanel": {
       "now_one": "{{count}} nu",
       "now_other": "{{count}} nu",
-      "wells": {
-        "now": "Nu",
-        "waiting": "Wacht op jou",
-        "done": "Vandaag klaar"
-      },
       "none": "{{name}} is nu vrij."
     }
   },

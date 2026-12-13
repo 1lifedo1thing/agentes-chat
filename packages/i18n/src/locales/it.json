@@ -23850,11 +23850,6 @@
       "now_one": "{{count}} in corso",
       "now_many": "{{count}} in corso",
       "now_other": "{{count}} in corso",
-      "wells": {
-        "now": "In corso",
-        "waiting": "Ti aspetta",
-        "done": "Concluse oggi"
-      },
       "none": "{{name}} ora è disponibile."
     }
   },

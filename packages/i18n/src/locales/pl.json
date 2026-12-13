@@ -24490,11 +24490,6 @@
       "now_few": "{{count}} teraz",
       "now_many": "{{count}} teraz",
       "now_other": "{{count}} teraz",
-      "wells": {
-        "now": "Teraz",
-        "waiting": "Czeka na ciebie",
-        "done": "Zrobione dzisiaj"
-      },
       "none": "{{name}} nie ma teraz zadań."
     }
   },

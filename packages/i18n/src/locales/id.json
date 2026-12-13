@@ -22408,11 +22408,6 @@
     },
     "agentPanel": {
       "now_other": "{{count}} sekarang",
-      "wells": {
-        "now": "Sekarang",
-        "waiting": "Menunggumu",
-        "done": "Selesai hari ini"
-      },
       "none": "{{name}} sedang luang."
     }
   },

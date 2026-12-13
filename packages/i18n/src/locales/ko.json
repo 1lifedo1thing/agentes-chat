@@ -22294,11 +22294,6 @@
     },
     "agentPanel": {
       "now_other": "지금 {{count}}개",
-      "wells": {
-        "now": "지금",
-        "waiting": "내 확인 대기",
-        "done": "오늘 완료"
-      },
       "none": "{{name}}은(는) 지금 하는 작업이 없어요."
     }
   },

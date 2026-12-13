@@ -56100,15 +56100,6 @@
       "other": "{{count}} now"
     }
   },
-  "taskManager.agentPanel.wells.now": {
-    "value": "Now"
-  },
-  "taskManager.agentPanel.wells.waiting": {
-    "value": "Waiting for you"
-  },
-  "taskManager.agentPanel.wells.done": {
-    "value": "Done today"
-  },
   "taskManager.agentPanel.none": {
     "value": "{{name}} is free now."
   },

@@ -22302,11 +22302,6 @@
     },
     "agentPanel": {
       "now_other": "現在{{count}}件",
-      "wells": {
-        "now": "現在",
-        "waiting": "あなたの対応待ち",
-        "done": "今日完了"
-      },
       "none": "{{name}}は今、手が空いています。"
     }
   },

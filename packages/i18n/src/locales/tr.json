@@ -22954,11 +22954,6 @@
     "agentPanel": {
       "now_one": "Şu an {{count}}",
       "now_other": "Şu an {{count}}",
-      "wells": {
-        "now": "Şu an",
-        "waiting": "Sizi bekliyor",
-        "done": "Bugün bitenler"
-      },
       "none": "{{name}} şu an boşta."
     }
   },

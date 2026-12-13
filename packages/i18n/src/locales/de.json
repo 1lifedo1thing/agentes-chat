@@ -23037,11 +23037,6 @@
     "agentPanel": {
       "now_one": "{{count}} aktiv",
       "now_other": "{{count}} aktiv",
-      "wells": {
-        "now": "Jetzt",
-        "waiting": "Wartet auf dich",
-        "done": "Heute erledigt"
-      },
       "none": "{{name}} ist gerade frei."
     }
   },
