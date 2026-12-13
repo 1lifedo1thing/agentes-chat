@@ -2198,26 +2198,14 @@
   "prefs.accounts.signInClaude": {
     "value": "Sign in to Claude in your browser"
   },
-  "prefs.accounts.signInClaudeLead": {
-    "value": "Sign in with the account you want to add, then click Authorize."
-  },
   "prefs.accounts.signInCodex": {
     "value": "Sign in to ChatGPT in your browser"
-  },
-  "prefs.accounts.signInCodexLead": {
-    "value": "Sign in with the account you want to add."
   },
   "prefs.accounts.codeHint": {
     "value": "Type this code on the page that opens."
   },
   "prefs.accounts.codeAria": {
     "value": "Code {{code}}"
-  },
-  "prefs.accounts.wrongAccount": {
-    "value": "Signed in to the wrong account by itself? Sign out of {{product}} there and try again."
-  },
-  "prefs.accounts.wrongAccountAbout": {
-    "value": "About the wrong account"
   },
   "prefs.accounts.opening": {
     "value": "Opening your browser…"

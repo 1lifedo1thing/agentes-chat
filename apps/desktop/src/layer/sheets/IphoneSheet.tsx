@@ -316,7 +316,7 @@ export function IphoneSheet({ onClose }: { onClose: () => void }) {
         <Button size="sm" variant="primary" onClick={() => fixXcode("start", "select")}>
           {stage === "offer" ? t("devices.iphone.xcodeFix.fix") : t("desktop.common.retry")}
         </Button>
-        <Button size="sm" onClick={() => setTerminal(true)}>
+        <Button size="sm" variant="link" onClick={() => setTerminal(true)}>
           {t("devices.iphone.xcodeFix.terminal")}
         </Button>
       </Act>

@@ -198,104 +198,106 @@ function Running({ local, ctx }: { local: LocalServerStatus; ctx: SettingsContex
         }
       />
 
-      <div className="dk-group" data-focus="reach">
-        <Section title={t("desktop.settings.essentials.reach")}>
-          {local.reach ? (
-            <SettingRow
-              lead={<ReachLead way={local.way} />}
-              title={peopleUrl ? hostOf(peopleUrl) : t("desktop.reach.tailscale")}
-              status={trouble && <span className="dk-sx__warn">{essentialLine(t, trouble, local)}</span>}
-              under={chooser || undefined}
-            >
-              {trouble ? (
-                trouble.fix && <FixButton fix={trouble.fix} ctx={fixCtx} primary={running} />
-              ) : peopleUrl ? (
-                <Button size="sm" icon="copy" onClick={() => void copyAddress()}>
-                  {t("desktop.common.copy")}
+      {/* Stopped with reach off, the section would hold only a Turn on that can't be pressed. */}
+      {(running || local.reach) && (
+        <div className="dk-group" data-focus="reach">
+          <Section title={t("desktop.settings.essentials.reach")}>
+            {local.reach ? (
+              <SettingRow
+                lead={<ReachLead way={local.way} />}
+                title={peopleUrl ? hostOf(peopleUrl) : t("desktop.reach.tailscale")}
+                status={trouble && <span className="dk-sx__warn">{essentialLine(t, trouble, local)}</span>}
+                under={chooser || undefined}
+              >
+                {trouble ? (
+                  trouble.fix && <FixButton fix={trouble.fix} ctx={fixCtx} primary={running} />
+                ) : peopleUrl ? (
+                  <Button size="sm" icon="copy" onClick={() => void copyAddress()}>
+                    {t("desktop.common.copy")}
+                  </Button>
+                ) : undefined}
+                {/* Choosing the way again or turning access off: rare, behind its ⋯. */}
+                <MoreMenu label={t("desktop.common.moreFor", { name: t("desktop.settings.essentials.reach") })}>
+                  <MenuItem
+                    icon="edit"
+                    disabled={!running || reach.reaching}
+                    onSelect={() => {
+                      reach.clear();
+                      setChoosing(true);
+                    }}
+                  >
+                    {t("desktop.settings.server.changeWay")}
+                  </MenuItem>
+                  <MenuItem icon="power" danger disabled={reach.reaching} onSelect={reach.askOff}>
+                    {t("desktop.settings.server.reachOff")}
+                  </MenuItem>
+                </MoreMenu>
+              </SettingRow>
+            ) : (
+              <SettingRow
+                lead={<ServerLead kind="here" />}
+                title={t("desktop.settings.app.onlyHere")}
+                under={chooser || undefined}
+              >
+                {!choosing && (
+                  <Button
+                    size="sm"
+                    // Shown only while it runs: the screen's one filled button.
+                    variant="primary"
+                    loading={reach.reaching}
+                    onClick={() => {
+                      reach.clear();
+                      setChoosing(true);
+                    }}
+                  >
+                    {t("desktop.settings.essentials.turnOn")}
+                  </Button>
+                )}
+              </SettingRow>
+            )}
+            <ReachRows control={reach} port={local.port} choosing={choosing} />
+            {local.reach && running && !reachStuck && <PhoneRow address={throughAddress} />}
+            {local.reach && !reachStuck && (
+              <SettingRow
+                title={t("desktop.settings.server.invite")}
+                status={t(
+                  throughAddress ? "desktop.settings.server.inviteDescAddress" : "desktop.settings.server.inviteDesc",
+                )}
+                under={
+                  !throughAddress && (
+                    <span className="dk-sx__rowlinks">
+                      <button
+                        type="button"
+                        className="ac-link dk-link"
+                        onClick={() => void host.openTailscale("admin").catch(() => {})}
+                      >
+                        {t("desktop.settings.server.share")}
+                      </button>
+                    </span>
+                  )
+                }
+              >
+                {ctx.org && (
+                  <Button
+                    size="sm"
+                    onClick={() => ctx.org && ctx.siteGo(`/org/${encodeURIComponent(ctx.org)}/settings/invites`)}
+                  >
+                    {t("desktop.settings.server.inviteButton")}
+                  </Button>
+                )}
+              </SettingRow>
+            )}
+            {noPassword && (
+              <SettingRow title={<span className="dk-sx__warn">{t("desktop.server.noPassword")}</span>}>
+                {/* In this window, where the owner is signed in: another browser has no session to add it to. */}
+                <Button size="sm" onClick={() => ctx.siteGo("/?open=password")}>
+                  {t("desktop.server.addPassword")}
                 </Button>
-              ) : undefined}
-              {/* Choosing the way again or turning access off: rare, behind its ⋯. */}
-              <MoreMenu label={t("desktop.common.moreFor", { name: t("desktop.settings.essentials.reach") })}>
-                <MenuItem
-                  icon="edit"
-                  disabled={!running || reach.reaching}
-                  onSelect={() => {
-                    reach.clear();
-                    setChoosing(true);
-                  }}
-                >
-                  {t("desktop.settings.server.changeWay")}
-                </MenuItem>
-                <MenuItem icon="power" danger disabled={reach.reaching} onSelect={reach.askOff}>
-                  {t("desktop.settings.server.reachOff")}
-                </MenuItem>
-              </MoreMenu>
-            </SettingRow>
-          ) : (
-            <SettingRow
-              lead={<ServerLead kind="here" />}
-              title={t("desktop.settings.app.onlyHere")}
-              under={chooser || undefined}
-            >
-              {!choosing && (
-                <Button
-                  size="sm"
-                  // The screen's one filled button while it runs; stopped, Start above is.
-                  variant={running ? "primary" : "default"}
-                  loading={reach.reaching}
-                  disabled={!running}
-                  onClick={() => {
-                    reach.clear();
-                    setChoosing(true);
-                  }}
-                >
-                  {t("desktop.settings.essentials.turnOn")}
-                </Button>
-              )}
-            </SettingRow>
-          )}
-          <ReachRows control={reach} port={local.port} choosing={choosing} />
-          {local.reach && running && !reachStuck && <PhoneRow address={throughAddress} />}
-          {local.reach && !reachStuck && (
-            <SettingRow
-              title={t("desktop.settings.server.invite")}
-              status={t(
-                throughAddress ? "desktop.settings.server.inviteDescAddress" : "desktop.settings.server.inviteDesc",
-              )}
-              under={
-                !throughAddress && (
-                  <span className="dk-sx__rowlinks">
-                    <button
-                      type="button"
-                      className="ac-link dk-link"
-                      onClick={() => void host.openTailscale("admin").catch(() => {})}
-                    >
-                      {t("desktop.settings.server.share")}
-                    </button>
-                  </span>
-                )
-              }
-            >
-              {ctx.org && (
-                <Button
-                  size="sm"
-                  onClick={() => ctx.org && ctx.siteGo(`/org/${encodeURIComponent(ctx.org)}/settings/invites`)}
-                >
-                  {t("desktop.settings.server.inviteButton")}
-                </Button>
-              )}
-            </SettingRow>
-          )}
-          {noPassword && (
-            <SettingRow title={<span className="dk-sx__warn">{t("desktop.server.noPassword")}</span>}>
-              {/* In this window, where the owner is signed in: another browser has no session to add it to. */}
-              <Button size="sm" onClick={() => ctx.siteGo("/?open=password")}>
-                {t("desktop.server.addPassword")}
-              </Button>
-            </SettingRow>
-          )}
-        </Section>
-      </div>
+              </SettingRow>
+            )}
+          </Section>
+        </div>
+      )}
 
       <div className="dk-group" data-focus="backups">
         <Section title={t("desktop.server.backups")}>

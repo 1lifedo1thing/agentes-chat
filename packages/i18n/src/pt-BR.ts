@@ -19621,10 +19621,8 @@ export const ptBR = {
       xcodeCommandLineTools: "O Mac ainda usa as Command Line Tools. Rode isto no Terminal, ele pede a senha do Mac.",
       xcodeLicense: "O Xcode em {{mac}} espera você aceitar a licença. Rode isto no Terminal, ele pede a senha do Mac.",
       xcodeFix: {
-        commandLineTools:
-          "O Mac ainda usa as Command Line Tools. Corrigir pede a senha do Mac, numa janela que abre nesse Mac.",
-        license:
-          "O Xcode em {{mac}} espera você aceitar a licença. Corrigir pede a senha do Mac, numa janela que abre nesse Mac.",
+        commandLineTools: "O Mac ainda usa as Command Line Tools.",
+        license: "O Xcode em {{mac}} espera você aceitar a licença.",
         fix: "Corrigir para mim",
         update: "Atualizar para mim",
         terminal: "Prefiro rodar no Terminal",

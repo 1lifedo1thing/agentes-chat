@@ -12,7 +12,6 @@ import {
   Dialog,
   DialogBody,
   DialogFooter,
-  InfoHint,
   MenuItem,
   MoreMenu,
   PixelSpinner,
@@ -47,22 +46,18 @@ import { useToast } from "../../ui/Toast";
 type DesktopKind = Exclude<AccountKind, "cursor" | "opencode" | "grok" | "antigravity" | "devin">;
 const KINDS: Record<
   DesktopKind,
-  { title: string; tool: string; product: string; signIn: string; signInLead: string; site: string }
+  { title: string; tool: string; signIn: string; site: string }
 > = {
   claude_code: {
     title: "desktop.prefs.accounts.titleClaude",
     tool: "desktop.tools.claudeName",
-    product: "Claude",
     signIn: "desktop.prefs.accounts.signInClaude",
-    signInLead: "desktop.prefs.accounts.signInClaudeLead",
     site: "claude.ai",
   },
   codex: {
     title: "desktop.prefs.accounts.titleCodex",
     tool: "desktop.tools.codexName",
-    product: "ChatGPT",
     signIn: "desktop.prefs.accounts.signInCodex",
-    signInLead: "desktop.prefs.accounts.signInCodexLead",
     site: "chatgpt.com",
   },
 };
@@ -375,12 +370,6 @@ function AddAccountDialog({
       open
       onOpenChange={(o) => !o && onClose()}
       title={t(k.signIn)}
-      description={t(k.signInLead)}
-      descriptionAside={
-        <InfoHint name={t("desktop.prefs.accounts.wrongAccountAbout")}>
-          {t("desktop.prefs.accounts.wrongAccount", { product: k.product })}
-        </InfoHint>
-      }
       size="sm"
     >
       <DialogBody>
