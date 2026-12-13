@@ -410,12 +410,7 @@ function RowBody({
   // A reminder opens with its head wherever its words stand in a column (`RoutineHead`), which says whom it is for:
   // its words lose the mentions they open with. Compact's one line keeps its tag and its words whole.
   const reminding = reminder ? reminderOf(meta) : null;
-  // A call's recap card is titled with the call: its "Call recap: Standup" words would say it twice.
-  const body = callRecapOf(meta)
-    ? ""
-    : reminding && look.style !== "compact" && rowBody
-      ? reminderWords(rowBody)
-      : rowBody;
+  const body = reminding && look.style !== "compact" && rowBody ? reminderWords(rowBody) : rowBody;
   const workOver = Boolean(m.longWork && workIsOver(m.longWork));
   // The person's picks on a choice card (ADR 0124): compact lines, not a bubble.
   const choiceReply = meta?.choiceReply && body ? <ChoiceReply body={body} meta={meta} /> : null;
