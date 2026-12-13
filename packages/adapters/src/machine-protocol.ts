@@ -8,7 +8,7 @@ import type { PageLayout, PageLayoutRequest, PageSnapshot } from "./page-layout"
  */
 
 /** Bumped on breaking changes; the server refuses runners older than `MIN_RUNNER_PROTOCOL`. */
-export const MACHINE_PROTOCOL_VERSION = 110;
+export const MACHINE_PROTOCOL_VERSION = 113;
 export const MIN_RUNNER_PROTOCOL = 1;
 /** From this protocol on, requests carry `agent` and each agent works in its own folder. */
 export const AGENT_FOLDERS_PROTOCOL = 2;
@@ -1022,10 +1022,31 @@ export const BROWSER_PICTURE_PROTOCOL = 108;
  */
 export const EXEC_BACKGROUND_PROTOCOL = 109;
 /**
+ * From this protocol on, a `brain.turn` asked to resume also carries the whole conversation (`promptFresh`): a runner
+ * that starts a new CLI session all the same (the stored thread gone, none stored) sends it instead of `prompt`, and
+ * says so with a `session_fresh` event. An older runner ignores the field; the server sends it to no older runner.
+ */
+export const FRESH_PROMPT_PROTOCOL = 110;
+/**
+ * `executors.claude.models` and `executors.codex.models`: what the CLI itself lists (Claude Code's stream-json
+ * `initialize`, Codex's app-server `model/list`), so a model newer than our catalog shows. An older runner sends none,
+ * and the pickers show the catalog's; the server gates nothing on it.
+ */
+export const CLI_MODEL_LISTS_PROTOCOL = 111;
+/**
+ * From this protocol on, a Claude login for all agents that ran on Claude's own login (`cli_login`) may sign in again
+ * with a token (`begin` with `again` and `method: "setup_token"`): its sign-in's user and store go, and the folder
+ * starts over the token's way. The server asks only for a login signed out on a computer that doesn't offer `cli_login`;
+ * the runner refuses it with `SHARED_LOGIN_STARTING` while its check settles. A `cli_login` sign-in it can't run is
+ * refused with `SHARED_LOGIN_STARTING` or `SHARED_LOGIN_OFF`. An older runner refuses a switch ("signs in another
+ * way"); the server asks no older runner, and tells a person signing in again on one to update it.
+ */
+export const CLAUDE_RELOGIN_TOKEN_PROTOCOL = 112;
+/**
  * From this protocol on: `search` looks for a pattern in the files under a path, on the computer, with `read`'s checks
  * on every file it reaches. The server asks no computer below it.
  */
-export const SEARCH_PROTOCOL = 110;
+export const SEARCH_PROTOCOL = 113;
 /** `search`: the most matching lines one call answers, and the most lines of context around each. */
 export const SEARCH_LIMITS = { maxResults: 200, contextLines: 5 } as const;
 /** `browser.picture`: its width, its JPEG quality, and the most bytes it takes (a larger one isn't sent). */
@@ -2923,6 +2944,7 @@ export interface RunnerExecutorInfo {
    * says. Protocol 39, `opencode`: the models `opencode models` lists (`provider/model`), `free` on OpenCode's free tier.
    * Protocol 43, `grok`: the models `grok models` lists. Protocol 44, `antigravity`: the models `agy models` lists.
    * Protocol 89, `devin`: the model families `devin models list` lists to the accounts signed in here.
+   * `CLI_MODEL_LISTS_PROTOCOL`, `claude` and `codex`: what the CLI itself lists.
    */
   models?: CursorModelInfo[];
   /** `LOCAL_MCP_PROTOCOL`, `claude`: the owner's user-scope MCP servers (`~/.claude.json`), names only. */
@@ -2948,6 +2970,10 @@ export interface CursorModelInfo {
   contextWindow?: number;
   /** Devin, on the runner only (never sent): its variants' ids, the CLI's default first (`devinVariant`). */
   variants?: string[];
+  /** Claude Code (`CLI_MODEL_LISTS_PROTOCOL`): the model an alias runs now (`opus` → `claude-opus-5-5`). */
+  resolved?: string;
+  /** Claude Code: one of its older models, listed apart from its main ones. */
+  overflow?: boolean;
 }
 
 /** Most models kept from `agent models` (and a Devin account's families, ADR 0253), and their longest id and label. */
@@ -3116,6 +3142,8 @@ export type WireBrainEvent =
   | { type: "answer"; text: string }
   /** Protocol 46: Fast failed (`message`: the provider's words) and this turn answered at standard speed. */
   | { type: "speed_fallback"; message: string }
+  /** `FRESH_PROMPT_PROTOCOL`: resume was asked, but the CLI started a new session, given `promptFresh`. */
+  | { type: "session_fresh" }
   /**
    * A call the brain starts on its own (Claude Code's Read, Bash, Task): its `tool_call` follows once it ended.
    * `input`: what it was given, masked (a code session shows the call's line while it runs, ADR 0215); an older runner
@@ -3259,6 +3287,11 @@ export interface BrainTurnRequest {
   /** What this turn says (the new user message). */
   prompt: string;
   /**
+   * `FRESH_PROMPT_PROTOCOL`, with `session.resume`: the turn as a new session reads it (the conversation so far, then
+   * the trigger), for a runner that has no session to resume after all (`freshPromptOf`).
+   */
+  promptFresh?: string;
+  /**
    * The MCP bridge for this run: `token` identifies the run to the server (per run). `tools`: the names of the run's
    * tools, space-separated; a kept-alive Codex, which lists them once when its thread opens, starts again when one is new.
    */
@@ -3333,6 +3366,12 @@ export interface BrainTurnRequest {
  * approved command that is one merge. The server sends an older runner a `plan` turn for an agent that always asks.
  */
 export const ASKS_PROTOCOL = 59;
+
+/** The whole-conversation prompt of a turn asked to resume (`promptFresh`), for a CLI that starts a new session. */
+export const freshPromptOf = (req: { session?: { resume?: unknown }; promptFresh?: unknown }): string | undefined =>
+  req.session?.resume === true && typeof req.promptFresh === "string" && req.promptFresh.trim()
+    ? req.promptFresh
+    : undefined;
 
 /** Largest strings of a `brain.event` (tool inputs and results are cut, text deltas are small). */
 export const BRAIN_LIMITS = {
@@ -4959,6 +4998,8 @@ export function parseCursorModels(v: unknown): CursorModelInfo[] {
       ...(m.inPlan === true ? { inPlan: true } : {}),
       ...(m.free === true ? { free: true } : {}),
       ...devinModelFields(m),
+      ...(isString(m.resolved) && /^[\w.:/-]{1,80}$/.test(m.resolved) ? { resolved: m.resolved } : {}),
+      ...(m.overflow === true ? { overflow: true } : {}),
     });
     if (out.length >= CURSOR_MODEL_LIMITS.models) break;
   }
@@ -4987,7 +5028,7 @@ export function parseExecutors(v: Record<string, unknown>): NonNullable<RunnerIn
       ...(authMethod ? { authMethod } : {}),
       ...(plan ? { plan } : {}),
     };
-    const models = name === "claude" || name === "codex" ? [] : parseCursorModels(e.models);
+    const models = parseCursorModels(e.models);
     if (models.length) out[name] = { ...out[name], models } as RunnerExecutorInfo;
     const mcpServers = name === "claude" ? parseLocalMcpServers(e.mcpServers) : [];
     if (mcpServers.length) out[name] = { ...out[name], mcpServers } as RunnerExecutorInfo;
@@ -5259,6 +5300,8 @@ export function parseBrainEvent(v: unknown): WireBrainEvent | null {
         : null;
     case "speed_fallback":
       return { type: "speed_fallback", message: (isString(v.message) ? v.message : "").slice(0, BRAIN_LIMITS.message) };
+    case "session_fresh":
+      return { type: "session_fresh" };
     case "tool_started":
       return isString(v.id) && isString(v.name)
         ? {

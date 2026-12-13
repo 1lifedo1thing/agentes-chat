@@ -1548,7 +1548,7 @@ export async function buildRunContext(
             ? "- Before saying something was done or how it stands, here or outside, check its current state with the matching tool or page (`list_issues`, `read_artifact`, `list_events`…), not `search_context`, and say the state it shows (a draft isn't live)."
             : "",
           options.toolsAvailable
-            ? '- You work in several conversations (channels, DMs, threads). "In the DM", "in private" or "over in #channel" (in Portuguese "no privado", "na DM", "lá no #canal") point to one of them, not to where you should answer: find what they mean in "Your recent work" or with `list_artifacts` (`createdByMe`) before saying you have no record of it, and bring a file here with `share_artifact`. Never say you only answer in this channel or can\'t see the DM. To post in another channel, use `post_message` (told to continue there or out of a thread: at once, with `move_here`); to tell a person in private, use `send_dm`: never say you can\'t message people. When someone asks for a PDF of a document, share it: its card has "Download PDF".'
+            ? '- You work in several conversations (channels, DMs, threads). "In the DM", "in private" or "over in #channel" (in Portuguese "no privado", "na DM", "lá no #canal") point to one of them, not to where you should answer: find what they mean in "Your recent work" or with `list_artifacts` (`createdByMe`) before saying you have no record of it, and bring a file here with `share_artifact` when they ask for it here. Never say you only answer in this channel or can\'t see the DM. To post in another channel, use `post_message` (told to continue there or out of a thread: at once, with `move_here`); to tell a person in private, use `send_dm`: never say you can\'t message people. When someone asks for a PDF of a document, share it: its card has "Download PDF".'
             : "",
           "- What a person tells you in a DM stays in that DM: never repeat it or hint at it to anyone else or anywhere else unless they tell you to. When that same person asks about it somewhere else, you may say you know it from your direct messages with them; repeat its details there only if they ask.",
           '- Answer the last message (marked `(current message)` when others came before it). Earlier messages are context: don\'t reply to them or apologize for not answering them, unless the current message refers to them. When the current message only calls you (just your @handle or name, or a nudge like "and?" / "e aí?"), it points at the same person\'s message just before it: answer that one.',
@@ -1626,7 +1626,7 @@ export async function buildRunContext(
               `# Your recent work with ${requesterName} in other conversations`,
               "What you yourself did in the last 14 days in conversations this person is in:",
               ...workElsewhere,
-              'You are in several conversations at once. "In the DM", "in private" or "over in #channel" (in Portuguese "no privado", "na DM", "lá no #canal") talk about these other conversations; they don\'t ask you to go there. To bring a file from there to here, use `share_artifact` (say you are bringing it from the DM, if that is the case). Never say you only answer here or can\'t see the DM when the item shows in this list.',
+              'You are in several conversations at once. "In the DM", "in private" or "over in #channel" (in Portuguese "no privado", "na DM", "lá no #canal") talk about these other conversations; they don\'t ask you to go there. To bring a file from there to here when they ask for it here, use `share_artifact` (say you are bringing it from the DM, if that is the case). Never say you only answer here or can\'t see the DM when the item shows in this list.',
             ].join("\n"),
           },
         ]
@@ -2427,8 +2427,9 @@ const ORIGIN_QUOTE = 300;
  * Why the agent sent its messages here from another conversation (`meta.agentDm` of `send_dm`, `meta.postedFrom` of
  * `post_message`), one line each, so "where did he ask?" has an answer: who asked and where, with the request quoted
  * and linked when `requester` (whom this run answers) is in that conversation and, unless it is a public channel, so is
- * everyone here (the reply is read by all of them); otherwise who asked (never from a DM), and the channel only when
- * it is public (ADR 0017: a private conversation's name never reaches someone outside it).
+ * everyone here (the reply is read by all of them); otherwise who asked (from a DM only when the message names them,
+ * `byUserId`), and the channel only when it is public (ADR 0017: a private conversation's name never reaches someone
+ * outside it).
  */
 async function originNotes(
   db: Database,
@@ -2439,13 +2440,26 @@ async function originNotes(
   requester: string | null,
 ): Promise<Map<string, string>> {
   const from = new Map<string, string>();
+  // The person the message names (`byUserId`): whom the run that sent it worked for, not always the author of the
+  // message that started it (another agent's question, a steer).
+  const named = new Map<string, string>();
   for (const m of history) {
-    const o = (m.meta?.agentDm ?? m.meta?.postedFrom) as { fromMessageId?: unknown } | undefined;
-    if (m.authorAgentId === agentId && typeof o?.fromMessageId === "string" && UUID.test(o.fromMessageId))
+    const o = (m.meta?.agentDm ?? m.meta?.postedFrom) as { fromMessageId?: unknown; byUserId?: unknown } | undefined;
+    if (m.authorAgentId === agentId && typeof o?.fromMessageId === "string" && UUID.test(o.fromMessageId)) {
       from.set(m.id, o.fromMessageId);
+      if (typeof o.byUserId === "string" && o.byUserId) named.set(m.id, o.byUserId);
+    }
   }
   if (from.size === 0) return new Map();
-  const origins = new Map((await describeMessages(db, orgId, [...from.values()])).map((o) => [o.id, o]));
+  const byIds = [...new Set(named.values())];
+  const [described, byRows] = await Promise.all([
+    describeMessages(db, orgId, [...from.values()]),
+    byIds.length > 0
+      ? db.select({ id: users.id, name: users.name }).from(users).where(inArray(users.id, byIds))
+      : Promise.resolve([]),
+  ]);
+  const origins = new Map(described.map((o) => [o.id, o]));
+  const byName = new Map(byRows.map((u) => [u.id, u.name]));
   const places = [...new Set([...origins.values()].map((o) => o.channelId))];
   const inThem =
     requester && places.length > 0
@@ -2470,8 +2484,11 @@ async function originNotes(
   for (const [id, originId] of from) {
     const o = origins.get(originId);
     if (!o) continue;
-    // Who asked in a DM stays in that DM, as what they said there does.
-    const who = member.has(o.channelId) || o.channelKind !== "dm" ? o.who.replace(/ \(@[^)]*\)$/, "") : "Someone";
+    // Who asked in a DM stays in that DM, as what they said there does, unless the message names them (`byUserId`):
+    // the apps show it to everyone here, and the agent names the same person.
+    const by = byName.get(named.get(id) ?? "");
+    const who =
+      by ?? (member.has(o.channelId) || o.channelKind !== "dm" ? o.who.replace(/ \(@[^)]*\)$/, "") : "Someone");
     if (member.has(o.channelId)) {
       const said = o.body.replace(/\s+/g, " ").trim();
       const quote = said.length > ORIGIN_QUOTE ? `${cutText(said, ORIGIN_QUOTE).trimEnd()}…` : said;
@@ -3145,8 +3162,16 @@ const isAnchor = (id: string) => Number.parseInt(id.replace(/-/g, "").slice(-6),
 
 /** Messages at the end of the history always read whole. */
 export const KEEP_WHOLE = 8;
-/** An older message longer than this reads as its start (`OLD_MESSAGE_START`) and the id `expand` reopens it by. */
+/**
+ * An older message longer than this reads as its start (`OLD_MESSAGE_START`) and the id `expand` reopens it by; a
+ * person's own up to `LONG_OLD_PERSON_MESSAGE`.
+ */
 export const LONG_OLD_MESSAGE = 1500;
+/**
+ * Past this a person's old message reads cut too: a pasted log or document riding whole in every later run could push
+ * a small window over, and `fitContextWindow` removes only tool results.
+ */
+export const LONG_OLD_PERSON_MESSAGE = 8000;
 const OLD_MESSAGE_START = 600;
 
 const cutOld = (m: Pick<Message, "id" | "body">) =>
@@ -3185,8 +3210,10 @@ export function toTurns(
       break;
     }
   }
+  // A person's own words stay whole: their briefs and constraints are what the run answers to.
   history.forEach((m, i) => {
-    if (i < cutBefore && m.id !== currentId) cutIds.add(m.id);
+    const ownWords = m.authorType === "person" && !relayedPersonMessage(m) && m.body.length <= LONG_OLD_PERSON_MESSAGE;
+    if (i < cutBefore && m.id !== currentId && !ownWords) cutIds.add(m.id);
   });
   for (const m of history) {
     // A notice is its agent's own (its author): another agent reads a neutral line or nothing (ADR 0053 §9).

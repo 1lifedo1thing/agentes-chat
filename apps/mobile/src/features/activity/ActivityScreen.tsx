@@ -37,7 +37,6 @@ import Animated, {
 import { useOrg } from "@/providers/org";
 import {
   Button,
-  EmptyState,
   type HeaderAction,
   type HeaderMenuItem,
   type IconName,
@@ -68,7 +67,7 @@ import { ChangeRequestCard } from "../right-hand/SettingsCard";
 import { chooseAction } from "../settings/parts";
 import { AdminAskAdd } from "../shared/AdminAsk";
 import { AgentFace, Face } from "../shared/Face";
-import { LoadFailed } from "../shared/FirstUse";
+import { LoadFailed, NoResults } from "../shared/FirstUse";
 import { GroupFace } from "../shared/GroupFace";
 import { useColors, useDirectory, useOrgId, usePullRefresh, useWhen } from "../shared/hooks";
 import { Tile } from "../shared/parts";
@@ -200,7 +199,7 @@ export function ActivityScreen() {
     return (
       <LargeTitleScreen title={t("mobile.activity.title")} {...header} pull={pull}>
         <SectionHeader title={t("notifications.filter.requests")} />
-        <DecidedRequests />
+        <DecidedRequests onClear={() => setFilter("all")} />
       </LargeTitleScreen>
     );
   return (
@@ -236,13 +235,16 @@ export function ActivityScreen() {
           </>
         ) : list.isError && !list.data ? (
           // Nothing kept to read: the list's error, with the way to ask again.
-          <LoadFailed onRetry={() => void list.refetch()} />
+          <LoadFailed onRetry={() => void list.refetch()} size="page" />
         ) : filter === "all" || filter === "waiting" ? (
           <AllClear cheer={cheer} />
         ) : days.length === 0 ? (
-          <EmptyState
-            size="inline"
+          <NoResults
+            size="page"
+            icon="filter"
             title={filter === "done" ? t("mobile.activity.noneDone") : t("notifications.noneHere")}
+            label={t("filters.clearAll")}
+            onPress={() => setFilter("all")}
           />
         ) : null}
         {/* Kept rows under a load that failed: the line says so, what loaded stays readable. */}
@@ -265,6 +267,7 @@ export function ActivityScreen() {
                     busy={busy}
                     act={act}
                     warm={warm}
+                    clock={group === "yesterday"}
                   />
                 </Animated.View>
               ))}
@@ -394,6 +397,7 @@ function WaitingRow({ item: n, divider }: { item: AppNotification; divider: bool
         leading={leading}
         {...(!who && join ? { leadingSize: JOIN_FACE } : {})}
         title={wants?.title || name || title}
+        titleLines={2}
         time={when.short(asked)}
         sub={name ? sub || null : placeOf(n) || null}
       />
@@ -413,7 +417,7 @@ function WaitingRow({ item: n, divider }: { item: AppNotification; divider: bool
  * "Pedidos decididos": the requests already approved, refused or expired, newest first, each opening the request
  * with how it ended.
  */
-function DecidedRequests() {
+function DecidedRequests({ onClear }: { onClear: () => void }) {
   const { t } = useTranslation();
   const orgId = useOrgId();
   const dir = useDirectory();
@@ -432,8 +436,17 @@ function DecidedRequests() {
   const stateOf = (a: Approval) =>
     lines.get(a.id)?.waitsOn ? "queued" : a.status === "pending" ? "expired" : a.status;
   if (approvals.isPending) return <SkeletonList rows={3} />;
-  if (approvals.isError && !approvals.data) return <LoadFailed onRetry={() => void approvals.refetch()} />;
-  if (decided.length === 0) return <EmptyState size="inline" title={t("notifications.noneRequests")} />;
+  if (approvals.isError && !approvals.data) return <LoadFailed onRetry={() => void approvals.refetch()} size="page" />;
+  if (decided.length === 0)
+    return (
+      <NoResults
+        size="page"
+        icon="filter"
+        title={t("notifications.noneRequests")}
+        label={t("filters.clearAll")}
+        onPress={onClear}
+      />
+    );
   return (
     <>
       {decided.map((a, i) => (
@@ -445,6 +458,7 @@ function DecidedRequests() {
           divider={i > 0}
           leading={<AgentFace agentId={a.agentId} size={LIST_AVATAR} live={false} />}
           title={dir.agentById.get(a.agentId)?.name ?? t("channel.unknownAgent")}
+          titleLines={2}
           time={when.short(a.decidedAt ?? a.expiresAt)}
           // How it ended, in one word after what it was.
           sub={[approvalTitle(t, a), t(`approvals.status.${stateOf(a)}`)].join(" · ")}
@@ -586,6 +600,7 @@ export const ActivityRow = memo(function ActivityRow({
   busy,
   act,
   warm,
+  clock = false,
 }: {
   item: AppNotification;
   /** An approval row's request, when it is known: the row says what the agent wants to do (ADR 0273). */
@@ -602,6 +617,8 @@ export const ActivityRow = memo(function ActivityRow({
   act: NotificationAct;
   /** Asks for what `href` opens as the finger lands (`useWarm`, the screen's one). */
   warm: (href: string | null) => void;
+  /** Its section's header says its day ("Ontem"): the time alone, as the web's inbox. */
+  clock?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const orgId = useOrgId();
@@ -650,7 +667,7 @@ export const ActivityRow = memo(function ActivityRow({
               [emojisOf(n).join(" "), [...new Set([placeOf(n), line].filter(Boolean))].join(" · ")]
                 .filter(Boolean)
                 .join(" ");
-  const time = when.short(n.updatedAt);
+  const time = clock ? when.time(n.updatedAt) : when.short(n.updatedAt);
   // As Conversas' rows: line 1 who (the names alone, one line, the time on their baseline), line 2 what they did and
   // where. A sentence that doesn't open with the names (or has none) is line 1 itself, on one line too.
   const [lead = "", did = ""] = parts;
@@ -736,6 +753,7 @@ export const ActivityRow = memo(function ActivityRow({
             unread={unread}
             leading={leading}
             title={byNames ? names : (wants?.title ?? title)}
+            titleLines={2}
             time={time}
             sub={second || null}
             subLines={restriction ? 0 : undefined}

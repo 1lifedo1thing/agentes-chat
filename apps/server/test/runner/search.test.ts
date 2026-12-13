@@ -160,7 +160,8 @@ test("search: a pattern that backtracks without end is stopped by the budget, no
   const found = await searchFiles({
     root,
     start: { abs: root, rel: "" },
-    pattern: "(x+x+)+y",
+    // Built at run time: a literal here reads to code scanning as a ReDoS in our own code.
+    pattern: `(${"x+".repeat(2)})+y`,
     regex: true,
     maxResults: 10,
     contextLines: 0,

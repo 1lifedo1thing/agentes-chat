@@ -139,7 +139,7 @@ grows into a second command policy that has to stay as tight as the first.
    to 5 lines of context, at most 200 matches, `truncated` past the cap or a 10-second budget. Its card behaviour is
    `read_file`'s at every level and for every run: no card in a webhook's run, a card in a run an app's message
    started, none in a person's run.
-2. **The runner does the search itself** (op `search`, `SEARCH_PROTOCOL` 110; `runner/search.ts`), never through
+2. **The runner does the search itself** (op `search`, `SEARCH_PROTOCOL` 113; `runner/search.ts`), never through
    grep or rg, with `read`'s checks on every file it reaches: inside the folder by real path, checked again right
    before each file is opened and each folder listed (a part swapped for a link since is refused), a link followed
    only to a file inside it and never into a folder, hidden files and folders left out (a hidden start is refused),

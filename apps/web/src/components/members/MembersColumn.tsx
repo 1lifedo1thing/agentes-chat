@@ -25,6 +25,7 @@ import {
 } from "@agenteschat/ui";
 import { type KeyboardEvent, type TouchEvent, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { InCallMembers } from "@/calls/InCallMembers";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { AgentWorkLine } from "@/components/AgentWorkLine";
 import { ChannelPinsButton } from "@/components/ChannelPins";
@@ -255,6 +256,7 @@ function MembersList({ channelId, people, agents, onAdd, pending }: Lists) {
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: arrow keys between the row buttons
     <div ref={list} className="members-side__groups" data-pending={waiting || undefined} onKeyDown={onKey}>
+      <InCallMembers channelId={channelId} />
       {groups.map((g) => {
         const label = g.role?.name ?? name(g.key);
         // ponytail: every row is in the DOM (offline capped at 100); virtualize if a channel reaches thousands.
@@ -434,6 +436,8 @@ function AgentRow({
       : work?.state === "working"
         ? workWords || agentFaceWord(t, "working")
         : null;
+  // What it does, whole: the row's title. Its line under the name, cut short, says this, so the tip says it once.
+  const says = doing ?? workWords ?? full ?? word ?? undefined;
   // Under the name, one line of one height: `agentMemberLine`, else its role (the agent's fixed label), else its
   // presence. Working, its face wears its aura, so the row never jumps; the aura says it, so its "working" badge goes.
   const atWork = doing !== null || shown?.presence === "working";
@@ -465,7 +469,7 @@ function AgentRow({
         data-arriving-agent={arrival && "data-arriving" in arrival ? agent.id : undefined}
         data-presence={shown?.presence}
         data-busy={busy || undefined}
-        title={[doing ?? workWords ?? full ?? word, agent.role].filter(Boolean).join(" · ") || undefined}
+        title={[says, agent.role].filter(Boolean).join(" · ") || undefined}
       >
         {face}
         <span className="members-side__text">
@@ -480,9 +484,9 @@ function AgentRow({
           {/* What it does, for screen readers, after its name (the aura before it says it to the eye). */}
           {atWork && (doing ?? word) && <span className="ac-visually-hidden">{doing ?? word}</span>}
           {under?.work ? (
-            <AgentWorkLine line={under.work} className="members-side__line" />
+            <AgentWorkLine line={under.work} className="members-side__line" whole={says} />
           ) : under?.line ? (
-            <StatusLine {...under.line} className="members-side__line" />
+            <StatusLine {...under.line} className="members-side__line" whole={says} />
           ) : under?.why ? (
             <span className="members-side__line">{t(`presence.agentWhy.${under.why}`)}</span>
           ) : agent.role ? (
