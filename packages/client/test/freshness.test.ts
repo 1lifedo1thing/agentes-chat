@@ -223,3 +223,44 @@ test("a list a screen kept current reads only what came after its newest message
   expect(asked.at(-1)).toBeUndefined();
   again();
 });
+
+test("closing one conversation only invalidates that channel's threads, never another channel's prefetched threads", () => {
+  const qc = new QueryClient();
+  const c1Threads = keys.channelThreads("o1", "c1", "all");
+  const c2Threads = keys.channelThreads("o1", "c2", "all");
+  qc.setQueryData(c1Threads, { threads: [], nextCursor: null });
+  qc.setQueryData(c2Threads, { threads: [], nextCursor: null });
+  const close = openConversation(qc, "o1", "c1");
+  close();
+  expect(qc.getQueryState(c1Threads)?.isInvalidated).toBe(true);
+  expect(qc.getQueryState(c2Threads)?.isInvalidated).toBe(false);
+});
+
+test("catchUpChannel with recent uses an incremental after cursor when persisted messages are already held", async () => {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const calls: { limit?: number; after?: string }[] = [];
+  const existing = msg({ id: "m-1", createdAt: "2026-11-08T21:10:00.000Z" });
+  const newer = msg({ id: "m-2", createdAt: "2026-11-08T21:10:05.000Z" });
+  const api = {
+    chat: {
+      messages: async (_o: string, _c: string, options: { limit?: number; after?: string } = {}) => {
+        calls.push({ limit: options.limit, after: options.after });
+        return [existing, newer];
+      },
+    },
+  } as unknown as ApiClient;
+  const key = keys.messages("o1", "c1");
+  qc.setQueryData(key, [existing]);
+  const observer = new QueryObserver(qc, {
+    queryKey: key,
+    queryFn: () => api.chat.messages("o1", "c1"),
+    staleTime: 30_000,
+  });
+  const off = observer.subscribe(() => {});
+  await catchUpChannel(api, qc, "o1", "c1", { recent: 20 });
+  expect(calls).toHaveLength(1);
+  expect(calls[0]?.limit).toBe(20);
+  expect(calls[0]?.after).toBe("2026-11-08T21:09:45.000Z");
+  expect(qc.getQueryData<Message[]>(key)?.map((m) => m.id)).toEqual(["m-1", "m-2"]);
+  off();
+});

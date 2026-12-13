@@ -27,6 +27,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { ActorAvatar, AgentAvatar } from "@/components/AgentAvatar";
+import { queryVisible } from "@/lib/activity-dom";
 import { NavToggle } from "@/components/NavDrawer";
 import { useOrg } from "@/components/org-context";
 import { useThreadWhere } from "@/components/threads/ThreadView";
@@ -332,7 +333,7 @@ export function MissionThreadHeader({ thread, mission: m }: { thread: ThreadInfo
 export function useCompactOnScroll(fold = 240, unfold = 48) {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
-    const scroller = document.querySelector<HTMLElement>(".channel__messages");
+    const scroller = queryVisible<HTMLElement>(".channel__messages");
     if (!scroller) return;
     let frame = 0;
     const read = () => {
