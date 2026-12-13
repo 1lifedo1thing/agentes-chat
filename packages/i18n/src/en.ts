@@ -8952,8 +8952,8 @@ export const en = {
     brainPick: {
       searchPlaceholder: "Model, plan or maker",
       connect: "Connect {{plan}}",
-      connectText: "Needs a {{plan}} key. You add it right after creating the agent.",
-      needsKey: "Needs a {{plan}} key",
+      connectText: "Needs a key for {{plan}}. You add it right after creating the agent.",
+      needsKey: "Needs a key for {{plan}}",
       other: "Choose another",
     },
     noKeys: "No keys yet",
@@ -12796,7 +12796,7 @@ export const en = {
       openKeys: "Open {{site}}",
       keyTitle: "Paste the key here",
       keyLabel: "{{plan}} key",
-      keyShape: "That doesn't look like a {{plan}} key. Copy the whole key.",
+      keyShape: "That doesn't look like a key for {{plan}}. Copy the whole key.",
       keySendFailed: "Couldn't send the key. Check that it's whole and try again.",
       keySending: "Sending the key to {{computer}}…",
       keySent: "Key sent. Finishing the sign-in on {{computer}}.",
@@ -13219,8 +13219,8 @@ export const en = {
       titleServer: "On this server",
       /** On the phone, which never runs it. */
       titlePhone: "On the server's computer",
-      textHere: "Parakeet, a {{size}} download. Voice stays on this computer. 25 European languages.",
-      textServer: "Parakeet, a {{size}} download. Voice stays on this server. 25 European languages.",
+      textHere: "Parakeet, {{size}} to download. Voice stays on this computer. 25 European languages.",
+      textServer: "Parakeet, {{size}} to download. Voice stays on this server. 25 European languages.",
       download: "Download and turn on",
       downloading: "Downloading the voice model",
       /** `done` and `total`: sizes, "312 MB". */
@@ -13292,9 +13292,9 @@ export const en = {
     /** The speech model downloaded to this server's own computer (`speech-local.ts`). `size`: "738 MB". */
     here: {
       title: "Your own server",
-      textServer: "Parakeet, a {{size}} download. Voice stays on this server. 25 European languages.",
+      textServer: "Parakeet, {{size}} to download. Voice stays on this server. 25 European languages.",
       /** The browser is on the server's own computer (the desktop app's own server). */
-      textHere: "Parakeet, a {{size}} download. Voice stays on this computer. 25 European languages.",
+      textHere: "Parakeet, {{size}} to download. Voice stays on this computer. 25 European languages.",
       tooSmall: "Needs 8 GB of memory, and this computer has {{memory}}.",
       noDisk: "Needs {{need}} free on the disk, and there's {{free}}.",
       noBuild: "There's no voice model for this computer yet.",
