@@ -3950,10 +3950,6 @@
       "forAll": "所有没有套餐的智能体都用它来思考。",
       "forAgent": "{{agent}} 将用它思考。",
       "saved": "已保存。所有没有套餐的智能体都用它来思考。",
-      "savedFor": "已保存。{{agent}} 现在用 {{label}} 思考。",
-      "savedAll": "已保存。没有自己 AI 的智能体用它思考。",
-      "savedMade": "已保存。你的智能体现在用它思考，不再用 {{other}}。",
-      "savedOther": "已保存。你的智能体仍在用 {{other}} 思考。",
       "useForAll": "为所有人使用此密钥",
       "untested": "{{name}} 的模型还没有通过测试。",
       "testModels": "测试模型",
@@ -3962,6 +3958,16 @@
       "notPlan": "编程套餐的密钥请填在上方它自己的选项里。",
       "billing": "请为密钥所属的项目开通结算。不开通结算的话，Google 可能会使用你的智能体发送的内容。",
       "privacy": "{{provider}} 会把你的智能体发送的内容转交给开发或托管该模型的公司，并遵循 {{provider}} 的隐私条款和设置。"
+    },
+    "result": {
+      "thinks": "{{name}} 现在用 {{label}} 思考",
+      "thinksAll": "你的智能体现在用 {{label}} 思考",
+      "saved": "{{label}} 密钥已保存",
+      "allLine": "所有没有自己 AI 的智能体都用它。",
+      "madeLine": "它取代了 {{other}}。",
+      "otherLine": "你的智能体仍在用 {{other}} 思考。",
+      "unchecked": "{{provider}} 没有回应，因此我们无法检查这个密钥。如果它失败，对话里会说明原因。",
+      "refused": "密钥没有生效"
     },
     "wait": {
       "signIn": "电脑一就绪，你就可以在这里登录。",

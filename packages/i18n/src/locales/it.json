@@ -4296,10 +4296,6 @@
       "forAll": "Ogni agente senza un piano ragiona con questa.",
       "forAgent": "{{agent}} penserà con questa.",
       "saved": "Salvata. Ogni agente senza un piano ragiona con questa.",
-      "savedFor": "Salvata. {{agent}} ora pensa con {{label}}.",
-      "savedAll": "Salvata. Gli agenti senza una propria IA pensano con questa.",
-      "savedMade": "Salvata. I tuoi agenti ora pensano con questa invece che con {{other}}.",
-      "savedOther": "Salvata. I tuoi agenti pensano ancora con {{other}}.",
       "useForAll": "Usa questa chiave per tutti",
       "untested": "Nessun modello di {{name}} ha ancora superato un test.",
       "testModels": "Prova i modelli",
@@ -4308,6 +4304,16 @@
       "notPlan": "La chiave di un piano di coding va nella sua opzione qui sopra.",
       "billing": "Attiva la fatturazione per il progetto della chiave. Senza fatturazione, Google può usare quello che inviano i tuoi agenti.",
       "privacy": "{{provider}} passa ciò che inviano i tuoi agenti all'azienda che crea o ospita il modello, secondo i termini e le impostazioni sulla privacy di {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} ora pensa con {{label}}",
+      "thinksAll": "I tuoi agenti ora pensano con {{label}}",
+      "saved": "Chiave {{label}} salvata",
+      "allLine": "Vale per ogni agente senza una propria IA.",
+      "madeLine": "Prende il posto di {{other}}.",
+      "otherLine": "I tuoi agenti pensano ancora con {{other}}.",
+      "unchecked": "{{provider}} non ha risposto, quindi non siamo riusciti a verificare la chiave. Se fallisce, la conversazione dice perché.",
+      "refused": "La chiave non ha funzionato"
     },
     "wait": {
       "signIn": "Accedi qui appena il computer è pronto.",

@@ -3965,10 +3965,6 @@
       "forAll": "Semua agen tanpa paket berpikir dengan kunci ini.",
       "forAgent": "{{agent}} akan berpikir dengannya.",
       "saved": "Tersimpan. Semua agen tanpa paket berpikir dengan kunci ini.",
-      "savedFor": "Tersimpan. {{agent}} sekarang berpikir dengan {{label}}.",
-      "savedAll": "Tersimpan. Agen tanpa AI sendiri berpikir dengannya.",
-      "savedMade": "Tersimpan. Agen Anda sekarang berpikir dengannya, bukan dengan {{other}}.",
-      "savedOther": "Tersimpan. Agen Anda masih berpikir dengan {{other}}.",
       "useForAll": "Gunakan kunci ini untuk semua",
       "untested": "Belum ada model {{name}} yang lolos uji.",
       "testModels": "Uji model",
@@ -3977,6 +3973,16 @@
       "notPlan": "Kunci paket coding dimasukkan di opsinya sendiri di atas.",
       "billing": "Aktifkan penagihan untuk proyek kunci ini. Tanpa penagihan, Google bisa memakai apa yang dikirim agenmu.",
       "privacy": "{{provider}} meneruskan apa yang dikirim agenmu ke perusahaan yang membuat atau menghosting model, sesuai ketentuan dan pengaturan privasi {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} sekarang berpikir dengan {{label}}",
+      "thinksAll": "Agen Anda sekarang berpikir dengan {{label}}",
+      "saved": "Kunci {{label}} tersimpan",
+      "allLine": "Berlaku untuk setiap agen tanpa AI sendiri.",
+      "madeLine": "Kunci ini menggantikan {{other}}.",
+      "otherLine": "Agen Anda masih berpikir dengan {{other}}.",
+      "unchecked": "{{provider}} tidak menjawab, jadi kami tidak bisa memeriksa kuncinya. Jika gagal, percakapan memberi tahu alasannya.",
+      "refused": "Kuncinya tidak berhasil"
     },
     "wait": {
       "signIn": "Kamu bisa masuk di sini begitu komputernya siap.",

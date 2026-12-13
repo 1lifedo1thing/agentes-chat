@@ -4495,10 +4495,6 @@ export const ptBR = {
       forAll: "Todo agente sem plano pensa com ela.",
       forAgent: "{{agent}} vai pensar com ela.",
       saved: "Salva. Todo agente sem plano pensa com ela.",
-      savedFor: "Salva. {{agent}} agora pensa com {{label}}.",
-      savedAll: "Salva. Os agentes sem uma IA própria pensam com ela.",
-      savedMade: "Salva. Os agentes agora pensam com ela, no lugar de {{other}}.",
-      savedOther: "Salva. Os agentes ainda pensam com {{other}}.",
       useForAll: "Usar esta chave para todos",
       untested: "Nenhum modelo do {{name}} passou no teste ainda.",
       testModels: "Testar modelos",
@@ -4509,6 +4505,21 @@ export const ptBR = {
       billing: "Ative o faturamento no projeto da chave. Sem faturamento, o Google pode usar o que os agentes enviam.",
       privacy:
         "O que seus agentes enviam é repassado por {{provider}} à empresa que faz ou hospeda o modelo, sob os termos e as configurações de privacidade de {{provider}}.",
+    },
+    /**
+     * What saving a key came to, as a screen of its own (ADR 0160, addendum of 2026-12-13): its title, the line under
+     * it, and the title when the provider refused the key.
+     */
+    result: {
+      thinks: "O {{name}} já pensa com {{label}}",
+      thinks_female: "A {{name}} já pensa com {{label}}",
+      thinksAll: "Seus agentes já pensam com {{label}}",
+      saved: "Chave {{label}} salva",
+      allLine: "Vale para todo agente sem uma IA própria.",
+      madeLine: "Ela fica no lugar de {{other}}.",
+      otherLine: "Seus agentes ainda pensam com {{other}}.",
+      unchecked: "{{provider}} não respondeu e não deu para testar a chave. Se ela falhar, a conversa diz o motivo.",
+      refused: "A chave não funcionou",
     },
     wait: {
       signIn: "Você entra aqui assim que o computador ficar pronto.",

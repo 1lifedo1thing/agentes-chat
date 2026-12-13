@@ -4289,10 +4289,6 @@
       "forAll": "Tous les agents sans abonnement réfléchissent avec elle.",
       "forAgent": "{{agent}} pensera avec elle.",
       "saved": "Enregistrée. Tous les agents sans abonnement réfléchissent avec elle.",
-      "savedFor": "Enregistrée. {{agent}} pense maintenant avec {{label}}.",
-      "savedAll": "Enregistrée. Les agents sans IA à eux pensent avec elle.",
-      "savedMade": "Enregistrée. Vos agents pensent maintenant avec elle au lieu de {{other}}.",
-      "savedOther": "Enregistrée. Vos agents pensent encore avec {{other}}.",
       "useForAll": "Utiliser cette clé pour tous",
       "untested": "Aucun modèle de {{name}} n’a encore réussi de test.",
       "testModels": "Tester les modèles",
@@ -4301,6 +4297,16 @@
       "notPlan": "La clé d'un abonnement de code va dans sa propre option ci-dessus.",
       "billing": "Activez la facturation pour le projet de la clé. Sans facturation, Google peut utiliser ce que vos agents envoient.",
       "privacy": "{{provider}} transmet ce que vos agents envoient à l'entreprise qui crée ou héberge le modèle, selon les conditions et les paramètres de confidentialité de {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} réfléchit déjà avec {{label}}",
+      "thinksAll": "Vos agents réfléchissent déjà avec {{label}}",
+      "saved": "Clé {{label}} enregistrée",
+      "allLine": "Elle sert à tout agent sans IA à lui.",
+      "madeLine": "Elle remplace {{other}}.",
+      "otherLine": "Vos agents pensent encore avec {{other}}.",
+      "unchecked": "{{provider}} n'a pas répondu, donc nous n'avons pas pu vérifier la clé. Si elle échoue, la conversation dit pourquoi.",
+      "refused": "La clé n'a pas fonctionné"
     },
     "wait": {
       "signIn": "Vous vous connectez ici dès que l'ordinateur est prêt.",

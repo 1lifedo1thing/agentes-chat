@@ -4282,10 +4282,6 @@
       "forAll": "Todos los agentes sin plan piensan con ella.",
       "forAgent": "{{agent}} pensará con ella.",
       "saved": "Guardada. Todos los agentes sin plan piensan con ella.",
-      "savedFor": "Guardada. {{agent}} ahora piensa con {{label}}.",
-      "savedAll": "Guardada. Los agentes sin una IA propia piensan con ella.",
-      "savedMade": "Guardada. Tus agentes ahora piensan con ella en lugar de {{other}}.",
-      "savedOther": "Guardada. Tus agentes aún piensan con {{other}}.",
       "useForAll": "Usar esta clave para todos",
       "untested": "Ningún modelo de {{name}} ha pasado una prueba todavía.",
       "testModels": "Probar modelos",
@@ -4294,6 +4290,16 @@
       "notPlan": "La clave de un plan de programación va en su propia opción, arriba.",
       "billing": "Activa la facturación del proyecto de la clave. Sin facturación, Google puede usar lo que envían tus agentes.",
       "privacy": "{{provider}} pasa lo que envían tus agentes a la empresa que crea o aloja el modelo, según los términos y la configuración de privacidad de {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} ya piensa con {{label}}",
+      "thinksAll": "Tus agentes ya piensan con {{label}}",
+      "saved": "Clave de {{label}} guardada",
+      "allLine": "Sirve para todo agente sin una IA propia.",
+      "madeLine": "Reemplaza a {{other}}.",
+      "otherLine": "Tus agentes aún piensan con {{other}}.",
+      "unchecked": "{{provider}} no respondió y no pudimos comprobar la clave. Si falla, la conversación dice por qué.",
+      "refused": "La clave no funcionó"
     },
     "wait": {
       "signIn": "Inicias sesión aquí en cuanto la computadora esté lista.",

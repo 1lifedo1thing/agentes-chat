@@ -4454,10 +4454,6 @@
       "forAll": "Myślą z nim wszyscy agenci bez planu.",
       "forAgent": "{{agent}} będzie z nim myśleć.",
       "saved": "Zapisano. Myślą z nim wszyscy agenci bez planu.",
-      "savedFor": "Zapisano. {{agent}} myśli teraz z {{label}}.",
-      "savedAll": "Zapisano. Agenci bez własnej AI myślą z nim.",
-      "savedMade": "Zapisano. Twoi agenci myślą teraz z nim zamiast z {{other}}.",
-      "savedOther": "Zapisano. Twoi agenci wciąż myślą z {{other}}.",
       "useForAll": "Użyj tego klucza dla wszystkich",
       "untested": "Żaden model {{name}} nie przeszedł jeszcze testu.",
       "testModels": "Przetestuj modele",
@@ -4466,6 +4462,16 @@
       "notPlan": "Klucz planu do kodowania wpisz w jego własnej opcji powyżej.",
       "billing": "Włącz rozliczenia dla projektu tego klucza. Bez rozliczeń Google może wykorzystywać to, co wysyłają twoi agenci.",
       "privacy": "{{provider}} przekazuje to, co wysyłają twoi agenci, firmie, która tworzy lub hostuje model, zgodnie z warunkami i ustawieniami prywatności {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} myśli teraz z {{label}}",
+      "thinksAll": "Twoi agenci myślą teraz z {{label}}",
+      "saved": "Klucz {{label}} zapisany",
+      "allLine": "Działa dla każdego agenta bez własnej AI.",
+      "madeLine": "Zastępuje {{other}}.",
+      "otherLine": "Twoi agenci wciąż myślą z {{other}}.",
+      "unchecked": "{{provider}} nie odpowiedział, więc nie mogliśmy sprawdzić klucza. Jeśli zawiedzie, rozmowa powie dlaczego.",
+      "refused": "Klucz nie zadziałał"
     },
     "wait": {
       "signIn": "Zalogujesz się tutaj, gdy tylko komputer będzie gotowy.",

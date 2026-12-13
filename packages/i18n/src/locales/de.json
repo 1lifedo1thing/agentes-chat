@@ -4137,10 +4137,6 @@
       "forAll": "Jeder Agent ohne Abo denkt damit.",
       "forAgent": "{{agent}} denkt dann damit.",
       "saved": "Gespeichert. Jeder Agent ohne Abo denkt damit.",
-      "savedFor": "Gespeichert. {{agent}} denkt jetzt mit {{label}}.",
-      "savedAll": "Gespeichert. Agenten ohne eigene KI denken damit.",
-      "savedMade": "Gespeichert. Deine Agenten denken jetzt damit statt mit {{other}}.",
-      "savedOther": "Gespeichert. Deine Agenten denken noch mit {{other}}.",
       "useForAll": "Diesen Schlüssel für alle nutzen",
       "untested": "Noch kein Modell von {{name}} hat einen Test bestanden.",
       "testModels": "Modelle testen",
@@ -4149,6 +4145,16 @@
       "notPlan": "Der Schlüssel eines Coding-Abos gehört in seine eigene Option oben.",
       "billing": "Aktiviere die Abrechnung für das Projekt des Schlüssels. Ohne Abrechnung darf Google nutzen, was deine Agenten senden.",
       "privacy": "{{provider}} leitet, was deine Agenten senden, an das Unternehmen weiter, das das Modell entwickelt oder hostet, gemäß den Datenschutzbedingungen und -einstellungen von {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} denkt jetzt mit {{label}}",
+      "thinksAll": "Deine Agenten denken jetzt mit {{label}}",
+      "saved": "{{label}}-Schlüssel gespeichert",
+      "allLine": "Er gilt für jeden Agenten ohne eigene KI.",
+      "madeLine": "Er ersetzt {{other}}.",
+      "otherLine": "Deine Agenten denken noch mit {{other}}.",
+      "unchecked": "{{provider}} hat nicht geantwortet, also konnten wir den Schlüssel nicht prüfen. Wenn er fehlschlägt, steht der Grund im Chat.",
+      "refused": "Der Schlüssel hat nicht funktioniert"
     },
     "wait": {
       "signIn": "Du meldest dich hier an, sobald der Computer bereit ist.",

@@ -10105,18 +10105,6 @@
   "connectAi.key.saved": {
     "value": "Saved. Every agent without a plan thinks with it."
   },
-  "connectAi.key.savedFor": {
-    "value": "Saved. {{agent}} now thinks with {{label}}."
-  },
-  "connectAi.key.savedAll": {
-    "value": "Saved. Agents without their own AI think with it."
-  },
-  "connectAi.key.savedMade": {
-    "value": "Saved. Your agents now think with it instead of {{other}}."
-  },
-  "connectAi.key.savedOther": {
-    "value": "Saved. Your agents still think with {{other}}."
-  },
   "connectAi.key.useForAll": {
     "value": "Use this key for everyone"
   },
@@ -10140,6 +10128,30 @@
   },
   "connectAi.key.privacy": {
     "value": "{{provider}} passes what your agents send to the company that makes or hosts the model, under {{provider}}'s privacy terms and settings."
+  },
+  "connectAi.result.thinks": {
+    "value": "{{name}} now thinks with {{label}}"
+  },
+  "connectAi.result.thinksAll": {
+    "value": "Your agents now think with {{label}}"
+  },
+  "connectAi.result.saved": {
+    "value": "{{label}} key saved"
+  },
+  "connectAi.result.allLine": {
+    "value": "It's for every agent without an AI of its own."
+  },
+  "connectAi.result.madeLine": {
+    "value": "It takes the place of {{other}}."
+  },
+  "connectAi.result.otherLine": {
+    "value": "Your agents still think with {{other}}."
+  },
+  "connectAi.result.unchecked": {
+    "value": "{{provider}} didn't answer, so we couldn't check the key. If it fails, the chat says why."
+  },
+  "connectAi.result.refused": {
+    "value": "The key didn't work"
   },
   "connectAi.wait.signIn": {
     "value": "You sign in here as soon as the computer is ready."

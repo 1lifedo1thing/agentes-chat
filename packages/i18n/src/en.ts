@@ -4719,14 +4719,6 @@ export const en = {
       /** Before saving, opened for one agent: the key goes on that agent. */
       forAgent: "{{agent}} will think with it.",
       saved: "Saved. Every agent without a plan thinks with it.",
-      /** Saved and put on the one agent the dialog was opened for. */
-      savedFor: "Saved. {{agent}} now thinks with {{label}}.",
-      /** Saved for everyone, and it is the key agents without their own AI use. */
-      savedAll: "Saved. Agents without their own AI think with it.",
-      /** Saved for everyone, and it became the workspace's key by itself: the old one ({{other}}) couldn't think. */
-      savedMade: "Saved. Your agents now think with it instead of {{other}}.",
-      /** Saved for everyone, but another key ({{other}}) is the workspace's: a button under it switches. */
-      savedOther: "Saved. Your agents still think with {{other}}.",
       useForAll: "Use this key for everyone",
       /** A workspace endpoint ({{name}}, its own name) none of whose models has answered a test call. */
       untested: "None of {{name}}'s models has passed a test yet.",
@@ -4741,6 +4733,26 @@ export const en = {
       /** Under the key field or in the step's ⓘ, for a provider that passes calls on (OpenRouter, Command Code). */
       privacy:
         "{{provider}} passes what your agents send to the company that makes or hosts the model, under {{provider}}'s privacy terms and settings.",
+    },
+    /**
+     * What saving a key came to, as a screen of its own (ADR 0160, addendum of 2026-12-13): its title, the line under
+     * it, and the title when the provider refused the key.
+     */
+    result: {
+      /** The key went on the one agent the flow was for ({{name}}), which thinks with it now. */
+      thinks: "{{name}} now thinks with {{label}}",
+      /** The key thinks for every agent without an AI of its own. */
+      thinksAll: "Your agents now think with {{label}}",
+      /** Saved, with nobody moved onto it (another key is the workspace's), or unchecked: its provider didn't answer. */
+      saved: "{{label}} key saved",
+      allLine: "It's for every agent without an AI of its own.",
+      /** It became the workspace's key by itself: the old one ({{other}}) couldn't think. */
+      madeLine: "It takes the place of {{other}}.",
+      /** Another key ({{other}}) stays the workspace's: a button under it switches. */
+      otherLine: "Your agents still think with {{other}}.",
+      unchecked: "{{provider}} didn't answer, so we couldn't check the key. If it fails, the chat says why.",
+      /** The provider refused the key on its test call: nothing was kept. */
+      refused: "The key didn't work",
     },
     wait: {
       signIn: "You sign in here as soon as the computer is ready.",

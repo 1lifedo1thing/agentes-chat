@@ -4112,10 +4112,6 @@
       "forAll": "Planı olmayan her ajan bununla düşünür.",
       "forAgent": "{{agent}} bununla düşünecek.",
       "saved": "Kaydedildi. Planı olmayan her ajan bununla düşünür.",
-      "savedFor": "Kaydedildi. {{agent}} artık {{label}} ile düşünüyor.",
-      "savedAll": "Kaydedildi. Kendi yapay zekası olmayan ajanlar bununla düşünüyor.",
-      "savedMade": "Kaydedildi. Ajanlarınız artık {{other}} yerine bununla düşünüyor.",
-      "savedOther": "Kaydedildi. Ajanlarınız hâlâ {{other}} ile düşünüyor.",
       "useForAll": "Bu anahtarı herkes için kullan",
       "untested": "{{name}} modellerinden hiçbiri henüz testi geçmedi.",
       "testModels": "Modelleri test et",
@@ -4124,6 +4120,16 @@
       "notPlan": "Bir kodlama planının anahtarı yukarıdaki kendi seçeneğine girilir.",
       "billing": "Anahtarın projesi için faturalandırmayı açın. Faturalandırma olmadan Google, ajanlarınızın gönderdiklerini kullanabilir.",
       "privacy": "{{provider}}, ajanlarınızın gönderdiklerini modeli yapan veya barındıran şirkete iletir. Bu, {{provider}} gizlilik koşullarına ve ayarlarına göre olur."
+    },
+    "result": {
+      "thinks": "{{name}} artık {{label}} ile düşünüyor",
+      "thinksAll": "Ajanlarınız artık {{label}} ile düşünüyor",
+      "saved": "{{label}} anahtarı kaydedildi",
+      "allLine": "Kendi yapay zekası olmayan her ajan için geçerli.",
+      "madeLine": "{{other}} yerine geçer.",
+      "otherLine": "Ajanlarınız hâlâ {{other}} ile düşünüyor.",
+      "unchecked": "{{provider}} yanıt vermedi, bu yüzden anahtarı kontrol edemedik. Başarısız olursa nedenini sohbet söyler.",
+      "refused": "Anahtar çalışmadı"
     },
     "wait": {
       "signIn": "Bilgisayar hazır olur olmaz burada giriş yaparsınız.",

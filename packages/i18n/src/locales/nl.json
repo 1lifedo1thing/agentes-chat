@@ -4134,10 +4134,6 @@
       "forAll": "Elke agent zonder abonnement denkt ermee.",
       "forAgent": "{{agent}} denkt er straks mee.",
       "saved": "Opgeslagen. Elke agent zonder abonnement denkt ermee.",
-      "savedFor": "Opgeslagen. {{agent}} denkt nu met {{label}}.",
-      "savedAll": "Opgeslagen. Agents zonder eigen AI denken ermee.",
-      "savedMade": "Opgeslagen. Je agents denken er nu mee in plaats van met {{other}}.",
-      "savedOther": "Opgeslagen. Je agents denken nog met {{other}}.",
       "useForAll": "Deze sleutel voor iedereen gebruiken",
       "untested": "Nog geen model van {{name}} is door een test gekomen.",
       "testModels": "Modellen testen",
@@ -4146,6 +4142,16 @@
       "notPlan": "De sleutel van een codeerabonnement hoort bij die eigen optie hierboven.",
       "billing": "Zet facturering aan voor het project van de sleutel. Zonder facturering mag Google gebruiken wat je agents versturen.",
       "privacy": "{{provider}} geeft wat je agents sturen door aan het bedrijf dat het model maakt of host, volgens de privacyvoorwaarden en -instellingen van {{provider}}."
+    },
+    "result": {
+      "thinks": "{{name}} denkt nu met {{label}}",
+      "thinksAll": "Je agents denken nu met {{label}}",
+      "saved": "{{label}}-sleutel opgeslagen",
+      "allLine": "Hij geldt voor elke agent zonder eigen AI.",
+      "madeLine": "Hij neemt de plaats in van {{other}}.",
+      "otherLine": "Je agents denken nog met {{other}}.",
+      "unchecked": "{{provider}} gaf geen antwoord, dus we konden de sleutel niet controleren. Als hij faalt, staat de reden in het gesprek.",
+      "refused": "De sleutel werkte niet"
     },
     "wait": {
       "signIn": "Je logt hier in zodra de computer klaar is.",
