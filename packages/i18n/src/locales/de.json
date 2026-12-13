@@ -14080,7 +14080,6 @@
     "linkCopied": "Link kopiert.",
     "close": "Schließen",
     "history": "Versionen",
-    "viewing": "Du siehst v{{version}}. Die neueste ist v{{latest}}.",
     "backToLatest": "Neueste ansehen",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Aktuell",
@@ -17364,10 +17363,7 @@
       "markOffPage": "Markieren beenden: Ein Klick nutzt wieder die Seite",
       "markOnPage": "Markieren: Ein Klick kommentiert ein Element der Seite",
       "hint": {
-        "image": "Klicken, um einen Punkt zu markieren, oder ziehen, um einen Bereich zu markieren",
-        "video": "Aufs Video klicken, um diesen Moment zu kommentieren, oder ziehen, um einen Bereich zu markieren",
-        "pdf": "Auf eine Seite klicken, um einen Punkt zu markieren, oder ziehen, um einen Bereich zu markieren",
-        "page": "Auf ein Element der Seite klicken, um es zu kommentieren"
+        "image": "Klicken, um einen Punkt zu markieren, oder ziehen, um einen Bereich zu markieren"
       },
       "line": {
         "image_one": "{{count}} Kommentar im Bild",
@@ -23650,11 +23646,8 @@
   "agentPackage": {
     "how": "Eine .agentes-Datei erstellen",
     "apps": "MCP-Verbindungen",
-    "later": "Nach der Installation wählst du aus, welche Apps du verbindest.",
-    "guide": "Wähle eine App und melde dich an. Gib einen benötigten Schlüssel nur im Verbindungsformular ein. Sende ihn nie im Chat.",
     "grant": "Über dein persönliches Konto erhält {{agents}} Lese- und Schreibzugriff. Sensible Aktionen brauchen weiterhin deine Zustimmung.",
     "access": "Zugriff prüfen",
-    "complete": "Alles verbunden. Wähle eine App, um den Zugriff zu prüfen.",
     "progress": "{{ready}} von {{total}}",
     "showApps": "Alle {{total}} Apps anzeigen",
     "fewer": "Weniger anzeigen",
@@ -23666,11 +23659,8 @@
     "installed": "{{name}} installiert",
     "declined": "Paket verworfen. Es wurde nichts installiert.",
     "onlySender": "Nur die Person, die das Paket gesendet hat, kann entscheiden.",
-    "trust": "Installiere nur vertrauenswürdige Pakete. Die Agenten starten ohne verbundene Apps oder Computerzugriff.",
-    "scheduled": "Routinen starten planmäßig mit den Berechtigungen des Agenten und senden Berichte per Direktnachricht.",
     "scripts": "Enthaltene Skripte · {{total}}. Sie werden bei der Installation nicht ausgeführt.",
     "columns": "Spalten",
-    "daily": "Jeden Tag",
     "invalid": "Dieses Paket lässt sich nicht installieren",
     "manifest": "Prüfe die Datei manifest.json im Stammverzeichnis des Pakets. Verwende Version 1 mit mindestens einem Agenten.",
     "archive": "Sende eine gültige ZIP-Datei mit der Endung .agentes.",

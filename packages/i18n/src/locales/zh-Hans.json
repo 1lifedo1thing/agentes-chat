@@ -13579,7 +13579,6 @@
     "linkCopied": "链接已复制。",
     "close": "关闭",
     "history": "版本",
-    "viewing": "正在查看 v{{version}}。最新版本是 v{{latest}}。",
     "backToLatest": "查看最新版本",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "当前",
@@ -16797,10 +16796,7 @@
       "markOffPage": "停止标记：点击重新用于操作页面",
       "markOnPage": "标记：点击即可评论页面上的某个元素",
       "hint": {
-        "image": "点击标记一个位置，或拖动框选一个区域",
-        "video": "点击视频评论此刻，或拖动框选一个区域",
-        "pdf": "点击页面标记一个位置，或拖动框选一个区域",
-        "page": "点击页面上的元素即可评论"
+        "image": "点击标记一个位置，或拖动框选一个区域"
       },
       "line": {
         "image_other": "图片上有 {{count}} 条评论",
@@ -23090,11 +23086,8 @@
   "agentPackage": {
     "how": "创建 .agentes 文件",
     "apps": "MCP 连接",
-    "later": "安装完成后，由你选择要连接的应用。",
-    "guide": "选择应用并登录。如需密钥，请在连接表单中输入。切勿在聊天中发送密钥。",
     "grant": "你的个人账号会授予 {{agents}} 读写权限。敏感操作仍需批准。",
     "access": "检查权限",
-    "complete": "已全部连接。选择应用即可检查权限。",
     "progress": "{{ready}} / {{total}}",
     "showApps": "查看全部 {{total}} 个应用",
     "fewer": "收起",
@@ -23106,11 +23099,8 @@
     "installed": "已安装 {{name}}",
     "declined": "已忽略此包，未安装任何内容。",
     "onlySender": "只有发送者可以决定。",
-    "trust": "请仅安装可信的包。智能体初始时没有已连接的应用，也无法访问计算机。",
-    "scheduled": "例行任务会按计划使用智能体的权限运行，并通过私信发送报告。",
     "scripts": "包含脚本 · {{total}} 个。安装时不会运行这些脚本。",
     "columns": "看板列",
-    "daily": "每天",
     "invalid": "无法安装此包",
     "manifest": "请检查包根目录下的 manifest.json。请使用版本 1，并至少包含一个智能体。",
     "archive": "请发送扩展名为 .agentes 的有效 ZIP 文件。",

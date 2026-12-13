@@ -34229,9 +34229,6 @@
   "artifacts.history": {
     "value": "Versions"
   },
-  "artifacts.viewing": {
-    "value": "Viewing v{{version}}. The latest is v{{latest}}."
-  },
   "artifacts.backToLatest": {
     "value": "See the latest"
   },
@@ -42359,15 +42356,6 @@
   },
   "files.comments.hint.image": {
     "value": "Click to mark a point or drag to mark an area"
-  },
-  "files.comments.hint.video": {
-    "value": "Click the video to comment at this moment, or drag to mark an area"
-  },
-  "files.comments.hint.pdf": {
-    "value": "Click a page to mark a point or drag to mark an area"
-  },
-  "files.comments.hint.page": {
-    "value": "Click an element of the page to comment on it"
   },
   "files.comments.line.image": {
     "value": {
@@ -57600,20 +57588,11 @@
   "agentPackage.apps": {
     "value": "MCP connections"
   },
-  "agentPackage.later": {
-    "value": "After installation, you choose which apps to connect."
-  },
-  "agentPackage.guide": {
-    "value": "Choose an app and sign in. If it asks for a key, enter it in the connection form. Never send it in chat."
-  },
   "agentPackage.grant": {
     "value": "This personal account gives {{agents}} read and write access. Sensitive actions still need approval."
   },
   "agentPackage.access": {
     "value": "Review access"
-  },
-  "agentPackage.complete": {
-    "value": "All connected. Choose an app to review access."
   },
   "agentPackage.progress": {
     "value": "{{ready}} of {{total}}"
@@ -57648,20 +57627,11 @@
   "agentPackage.onlySender": {
     "value": "Only the sender can decide."
   },
-  "agentPackage.trust": {
-    "value": "Only install packages you trust. Agents start without connected apps or computer access."
-  },
-  "agentPackage.scheduled": {
-    "value": "Routines start on schedule with the agent’s permissions and report in a direct message."
-  },
   "agentPackage.scripts": {
     "value": "Scripts included · {{total}}. Installation does not run them."
   },
   "agentPackage.columns": {
     "value": "Columns"
-  },
-  "agentPackage.daily": {
-    "value": "Every day"
   },
   "agentPackage.invalid": {
     "value": "This package can’t be installed"

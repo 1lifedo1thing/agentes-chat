@@ -14624,7 +14624,6 @@
     "linkCopied": "Link copiato.",
     "close": "Chiudi",
     "history": "Versioni",
-    "viewing": "Stai vedendo la v{{version}}. L'ultima è la v{{latest}}.",
     "backToLatest": "Vedi l'ultima",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Attuale",
@@ -17964,10 +17963,7 @@
       "markOffPage": "Smetti di segnare: il clic torna a usare la pagina",
       "markOnPage": "Segna: il clic commenta un elemento della pagina",
       "hint": {
-        "image": "Fai clic per segnare un punto o trascina per segnare una zona",
-        "video": "Fai clic sul video per commentare questo momento, o trascina per segnare una zona",
-        "pdf": "Fai clic su una pagina per segnare un punto o trascina per segnare una zona",
-        "page": "Fai clic su un elemento della pagina per commentarlo"
+        "image": "Fai clic per segnare un punto o trascina per segnare una zona"
       },
       "line": {
         "image_one": "{{count}} commento sull'immagine",
@@ -24470,11 +24466,8 @@
   "agentPackage": {
     "how": "Crea un file .agentes",
     "apps": "Connessioni MCP",
-    "later": "Dopo l’installazione scegli quali app collegare.",
-    "guide": "Scegli un’app e accedi. Se richiede una chiave, inseriscila nel modulo di connessione. Non inviarla mai in chat.",
     "grant": "Con il tuo account personale concedi a {{agents}} accesso in lettura e scrittura. Le azioni sensibili richiedono sempre l’approvazione.",
     "access": "Verifica accesso",
-    "complete": "Tutto collegato. Scegli un’app per verificare gli accessi.",
     "progress": "{{ready}} di {{total}}",
     "showApps": "Mostra tutte le {{total}} app",
     "fewer": "Mostra meno",
@@ -24486,11 +24479,8 @@
     "installed": "{{name}} installato",
     "declined": "Pacchetto scartato. Non è stato installato nulla.",
     "onlySender": "Solo chi ha inviato il pacchetto può decidere.",
-    "trust": "Installa solo pacchetti affidabili. Gli agenti iniziano senza app collegate e senza accesso al computer.",
-    "scheduled": "Le routine si attivano agli orari indicati con i permessi dell’agente e inviano resoconti per messaggio diretto.",
     "scripts": "Script inclusi · {{total}}. Non vengono eseguiti durante l’installazione.",
     "columns": "Colonne",
-    "daily": "Ogni giorno",
     "invalid": "Impossibile installare questo pacchetto",
     "manifest": "Controlla manifest.json nella cartella principale del pacchetto. Usa la versione 1 e includi almeno un agente.",
     "archive": "Invia un file ZIP valido con estensione .agentes.",

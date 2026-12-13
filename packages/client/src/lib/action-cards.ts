@@ -1157,16 +1157,8 @@ export function packageFan(total: number, active: number) {
   };
 }
 
-/** The same confirmation and schedule on both screens. A schedule is local wall time in the named zone. */
-export function packageWords(t: TFunction, locale: string, card: PackageCard) {
-  const format = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
-  const days = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
-  const schedules = card.schedules.map((r) => {
-    const day = r.weekdays.length
-      ? r.weekdays.map((code) => format.format(new Date(Date.UTC(2024, 0, 1 + days.indexOf(code))))).join(", ")
-      : t("agentPackage.daily");
-    return `${r.name} · @${r.agent} · ${day} ${r.time} (${r.timezone})`;
-  });
+/** The same counts and outcome on both screens. */
+export function packageWords(t: TFunction, card: PackageCard) {
   const { skills, pages, columns, tasks, routines, scripts } = card.totals;
   const counts = [
     { label: t("skills.title"), total: skills },
@@ -1183,12 +1175,8 @@ export function packageWords(t: TFunction, locale: string, card: PackageCard) {
         : card.state === "invalid"
           ? t(`agentPackage.${card.problem ?? "archive"}`)
           : null;
-  const notes = [
-    t("agentPackage.trust"),
-    ...(routines ? [t("agentPackage.scheduled")] : []),
-    ...(scripts ? [t("agentPackage.scripts", { total: scripts })] : []),
-  ];
-  return { counts, schedules, notes, end };
+  const notes = scripts ? [t("agentPackage.scripts", { total: scripts })] : [];
+  return { counts, notes, end };
 }
 
 /** Review text comes from the archive. Both screens render it as plain text, including file and folder names. */

@@ -12,7 +12,6 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-na
 import { AgentAvatar } from "@/agent/AgentAvatar";
 import {
   Button,
-  Count,
   IconButton,
   Locked,
   PressScale,
@@ -214,11 +213,6 @@ function PackageApps({ card, message }: { card: PackageCard; message: Message })
             </Text>
           ) : null}
         </View>
-        <Text variant="footnote" tone="muted">
-          {t(
-            installed ? (ready === rows.length ? "agentPackage.complete" : "agentPackage.guide") : "agentPackage.later",
-          )}
-        </Text>
       </View>
       {error ? (
         <LoadFailed onRetry={() => void retry()} />
@@ -240,11 +234,6 @@ function PackageApps({ card, message }: { card: PackageCard; message: Message })
                   <Text variant="footnote">{row.request.why}</Text>
                 </View>
               </View>
-              {!row.request.connector && (
-                <Text selectable variant="footnote" tone="muted">
-                  {row.url}
-                </Text>
-              )}
               {installed &&
                 (row.action ? (
                   <Button
@@ -278,11 +267,10 @@ function PackageApps({ card, message }: { card: PackageCard; message: Message })
 export function AgentPackageCard({ message, card }: { message: Message; card: PackageCard }) {
   const messageId = message.id;
   const { t, i18n } = useTranslation();
-  const { colors } = useTheme();
   const sheet = useSheet();
   const mine = card.forUserId === useMeId();
   const decide = useDecidePackage(useOrgId(), messageId, card.digest);
-  const { counts, schedules, notes, end } = packageWords(t, i18n.language, card);
+  const { counts, notes, end } = packageWords(t, card);
   if (end)
     return (
       <View style={styles.fields}>
@@ -309,26 +297,16 @@ export function AgentPackageCard({ message, card }: { message: Message; card: Pa
           {card.description ? <Text>{card.description}</Text> : null}
           <PackagePortraits agents={card.agents} />
           {counts.length > 0 && (
-            <View style={[styles.counts, { backgroundColor: colors.grouped }]}>
-              {counts.map(({ label, total }) => (
-                <View key={label} accessible style={styles.count}>
-                  <Count value={total} size={17} />
-                  <Text variant="caption" tone="muted" style={styles.center}>
-                    {label}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          )}
-          {schedules.map((schedule) => (
-            <Text key={schedule} variant="footnote">
-              {schedule}
+            <Text variant="footnote" tone="muted">
+              {counts.map(({ label, total }) => `${label} ${total}`).join(" · ")}
             </Text>
-          ))}
+          )}
           {!!card.mcps?.length && <PackageApps card={card} message={message} />}
-          <Text variant="footnote" tone="muted">
-            {mine ? notes.join(" ") : t("agentPackage.onlySender")}
-          </Text>
+          {!mine || notes.length > 0 ? (
+            <Text variant="footnote" tone="muted">
+              {mine ? notes.join(" ") : t("agentPackage.onlySender")}
+            </Text>
+          ) : null}
           {decide.isError ? <Text tone="danger">{errorText(t, decide.error, i18n.language)}</Text> : null}
           {mine ? (
             <Locked when={decide.isPending} style={styles.fields}>
@@ -366,8 +344,6 @@ const styles = StyleSheet.create({
   appName: { flexDirection: "row", alignItems: "baseline", columnGap: 8, flexWrap: "wrap" },
   appTop: { flexDirection: "row", gap: 12, alignItems: "center" },
   app: { padding: 12, gap: 8, borderRadius: 16 },
-  counts: { flexDirection: "row", flexWrap: "wrap", rowGap: 8, columnGap: 4, padding: 8, borderRadius: 14 },
-  count: { flexGrow: 1, minWidth: 48, maxWidth: "100%", alignItems: "center" },
   hand: {
     flexDirection: "row",
     justifyContent: "center",

@@ -14150,7 +14150,6 @@
     "linkCopied": "Link gekopieerd.",
     "close": "Sluiten",
     "history": "Versies",
-    "viewing": "Je bekijkt v{{version}}. De nieuwste is v{{latest}}.",
     "backToLatest": "Nieuwste bekijken",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Huidig",
@@ -17430,10 +17429,7 @@
       "markOffPage": "Stoppen met markeren: een klik gebruikt de pagina weer",
       "markOnPage": "Markeren: een klik plaatst een opmerking bij een element van de pagina",
       "hint": {
-        "image": "Klik om een punt te markeren of sleep om een gebied te markeren",
-        "video": "Klik op de video voor een opmerking bij dit moment, of sleep om een gebied te markeren",
-        "pdf": "Klik op een pagina om een punt te markeren of sleep om een gebied te markeren",
-        "page": "Klik op een element van de pagina om er een opmerking bij te plaatsen"
+        "image": "Klik om een punt te markeren of sleep om een gebied te markeren"
       },
       "line": {
         "image_one": "{{count}} opmerking op de afbeelding",
@@ -23831,11 +23827,8 @@
   "agentPackage": {
     "how": "Een .agentes-bestand maken",
     "apps": "MCP-verbindingen",
-    "later": "Na de installatie kies je welke apps je verbindt.",
-    "guide": "Kies een app en meld je aan. Vul een gevraagde sleutel in op het verbindingsformulier. Stuur de sleutel nooit in de chat.",
     "grant": "Je persoonlijke account geeft {{agents}} lees- en schrijftoegang. Gevoelige acties vragen nog steeds om goedkeuring.",
     "access": "Toegang bekijken",
-    "complete": "Alles is verbonden. Kies een app om de toegang te bekijken.",
     "progress": "{{ready}} van {{total}}",
     "showApps": "Alle {{total}} apps tonen",
     "fewer": "Minder tonen",
@@ -23847,11 +23840,8 @@
     "installed": "{{name}} geïnstalleerd",
     "declined": "Pakket genegeerd. Er is niets geïnstalleerd.",
     "onlySender": "Alleen de afzender kan beslissen.",
-    "trust": "Installeer alleen pakketten die je vertrouwt. Agenten beginnen zonder gekoppelde apps of toegang tot de computer.",
-    "scheduled": "Routines starten op de geplande tijden met de rechten van de agent en sturen verslagen in een privébericht.",
     "scripts": "Inbegrepen scripts · {{total}}. Ze worden niet uitgevoerd tijdens de installatie.",
     "columns": "Kolommen",
-    "daily": "Elke dag",
     "invalid": "Dit pakket kan niet worden geïnstalleerd",
     "manifest": "Controleer manifest.json in de hoofdmap van het pakket. Gebruik versie 1 en voeg ten minste één agent toe.",
     "archive": "Stuur een geldig ZIP-bestand met de extensie .agentes.",

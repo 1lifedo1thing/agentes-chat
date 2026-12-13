@@ -14519,7 +14519,6 @@
     "linkCopied": "Enlace copiado.",
     "close": "Cerrar",
     "history": "Versiones",
-    "viewing": "Estás viendo la v{{version}}. La más reciente es la v{{latest}}.",
     "backToLatest": "Ver la más reciente",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Actual",
@@ -17863,10 +17862,7 @@
       "markOffPage": "Dejar de marcar: el clic vuelve a usar la página",
       "markOnPage": "Marcar: el clic comenta un elemento de la página",
       "hint": {
-        "image": "Haz clic para marcar un punto o arrastra para marcar un área",
-        "video": "Haz clic en el video para comentar este momento, o arrastra para marcar un área",
-        "pdf": "Haz clic en una página para marcar un punto o arrastra para marcar un área",
-        "page": "Haz clic en un elemento de la página para comentarlo"
+        "image": "Haz clic para marcar un punto o arrastra para marcar un área"
       },
       "line": {
         "image_one": "{{count}} comentario en la imagen",
@@ -24298,11 +24294,8 @@
   "agentPackage": {
     "how": "Crea un archivo .agentes",
     "apps": "Conexiones MCP",
-    "later": "Después de instalar, eliges qué apps conectar.",
-    "guide": "Elige una app e inicia sesión. Si te pide una clave, introdúcela en el formulario de conexión. Nunca la envíes por el chat.",
     "grant": "Tu cuenta personal da acceso de lectura y escritura a {{agents}}. Las acciones delicadas siguen requiriendo aprobación.",
     "access": "Revisar acceso",
-    "complete": "Todo conectado. Elige una app para revisar el acceso.",
     "progress": "{{ready}} de {{total}}",
     "showApps": "Ver las {{total}} apps",
     "fewer": "Mostrar menos",
@@ -24314,11 +24307,8 @@
     "installed": "Se instaló {{name}}",
     "declined": "Paquete descartado. No se instaló nada.",
     "onlySender": "Solo quien envió el paquete puede decidir.",
-    "trust": "Instala solo paquetes de confianza. Los agentes empiezan sin aplicaciones conectadas ni acceso al ordenador.",
-    "scheduled": "Las rutinas se activan a las horas indicadas con los permisos del agente y envían informes por mensaje directo.",
     "scripts": "Scripts incluidos · {{total}}. No se ejecutan durante la instalación.",
     "columns": "Columnas",
-    "daily": "Todos los días",
     "invalid": "No se puede instalar este paquete",
     "manifest": "Revisa el archivo manifest.json en la raíz del paquete. Usa la versión 1 e incluye al menos un agente.",
     "archive": "Envía un archivo ZIP válido con la extensión .agentes.",

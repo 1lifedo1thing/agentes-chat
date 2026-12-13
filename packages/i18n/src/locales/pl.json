@@ -15138,7 +15138,6 @@
     "linkCopied": "Skopiowano link.",
     "close": "Zamknij",
     "history": "Wersje",
-    "viewing": "Oglądasz v{{version}}. Najnowsza to v{{latest}}.",
     "backToLatest": "Zobacz najnowszą",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Bieżąca",
@@ -18542,10 +18541,7 @@
       "markOffPage": "Przestań zaznaczać: kliknięcie znów działa na stronie",
       "markOnPage": "Zaznacz: kliknięcie komentuje element strony",
       "hint": {
-        "image": "Kliknij, aby zaznaczyć punkt, albo przeciągnij, aby zaznaczyć obszar",
-        "video": "Kliknij film, aby skomentować ten moment, albo przeciągnij, aby zaznaczyć obszar",
-        "pdf": "Kliknij stronę, aby zaznaczyć punkt, albo przeciągnij, aby zaznaczyć obszar",
-        "page": "Kliknij element strony, aby go skomentować"
+        "image": "Kliknij, aby zaznaczyć punkt, albo przeciągnij, aby zaznaczyć obszar"
       },
       "line": {
         "image_one": "{{count}} komentarz na obrazie",
@@ -25123,11 +25119,8 @@
   "agentPackage": {
     "how": "Tworzenie pliku .agentes",
     "apps": "Połączenia MCP",
-    "later": "Po instalacji wybierasz aplikacje do połączenia.",
-    "guide": "Wybierz aplikację i zaloguj się. Jeśli potrzebny jest klucz, wpisz go w formularzu połączenia. Nigdy nie wysyłaj go na czacie.",
     "grant": "Twoje konto osobiste daje dostęp do odczytu i zapisu dla {{agents}}. Wrażliwe działania nadal wymagają zatwierdzenia.",
     "access": "Sprawdź dostęp",
-    "complete": "Wszystko połączone. Wybierz aplikację, by sprawdzić dostęp.",
     "progress": "{{ready}} z {{total}}",
     "showApps": "Pokaż wszystkie aplikacje ({{total}})",
     "fewer": "Pokaż mniej",
@@ -25139,11 +25132,8 @@
     "installed": "Zainstalowano {{name}}",
     "declined": "Odrzucono pakiet. Nic nie zainstalowano.",
     "onlySender": "Decyzję może podjąć tylko nadawca.",
-    "trust": "Instaluj tylko zaufane pakiety. Na początku agenci nie mają podłączonych aplikacji ani dostępu do komputera.",
-    "scheduled": "Procedury uruchamiają się zgodnie z harmonogramem z uprawnieniami agenta i wysyłają raporty w wiadomościach prywatnych.",
     "scripts": "Dołączone skrypty · {{total}}. Instalacja ich nie uruchamia.",
     "columns": "Kolumny",
-    "daily": "Codziennie",
     "invalid": "Nie można zainstalować tego pakietu",
     "manifest": "Sprawdź plik manifest.json w katalogu głównym pakietu. Użyj wersji 1 i dodaj przynajmniej jednego agenta.",
     "archive": "Wyślij prawidłowy plik ZIP z rozszerzeniem .agentes.",

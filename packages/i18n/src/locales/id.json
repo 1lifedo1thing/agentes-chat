@@ -13565,7 +13565,6 @@
     "linkCopied": "Tautan disalin.",
     "close": "Tutup",
     "history": "Versi",
-    "viewing": "Melihat v{{version}}. Yang terbaru v{{latest}}.",
     "backToLatest": "Lihat yang terbaru",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Saat ini",
@@ -16787,10 +16786,7 @@
       "markOffPage": "Berhenti menandai: klik kembali memakai halaman",
       "markOnPage": "Tandai: klik mengomentari satu elemen halaman",
       "hint": {
-        "image": "Klik untuk menandai titik atau seret untuk menandai bagian",
-        "video": "Klik video untuk berkomentar di momen ini, atau seret untuk menandai bagian",
-        "pdf": "Klik halaman untuk menandai titik atau seret untuk menandai bagian",
-        "page": "Klik elemen halaman untuk mengomentarinya"
+        "image": "Klik untuk menandai titik atau seret untuk menandai bagian"
       },
       "line": {
         "image_other": "{{count}} komentar di gambar",
@@ -23011,11 +23007,8 @@
   "agentPackage": {
     "how": "Membuat file .agentes",
     "apps": "Koneksi MCP",
-    "later": "Setelah instalasi, pilih aplikasi yang ingin dihubungkan.",
-    "guide": "Pilih aplikasi dan masuk. Jika diminta kunci, masukkan di formulir koneksi. Jangan pernah mengirimnya di chat.",
     "grant": "Akun pribadi Anda memberi {{agents}} akses baca dan tulis. Tindakan sensitif tetap memerlukan persetujuan.",
     "access": "Tinjau akses",
-    "complete": "Semua terhubung. Pilih aplikasi untuk meninjau akses.",
     "progress": "{{ready}} dari {{total}}",
     "showApps": "Lihat semua {{total}} aplikasi",
     "fewer": "Tampilkan lebih sedikit",
@@ -23027,11 +23020,8 @@
     "installed": "{{name}} diinstal",
     "declined": "Paket diabaikan. Tidak ada yang diinstal.",
     "onlySender": "Hanya pengirim yang bisa memutuskan.",
-    "trust": "Instal hanya paket tepercaya. Awalnya agen tidak memiliki aplikasi terhubung atau akses ke komputer.",
-    "scheduled": "Rutinitas berjalan sesuai jadwal dengan izin agen dan mengirim laporan melalui pesan langsung.",
     "scripts": "Skrip yang disertakan · {{total}}. Skrip tidak dijalankan saat penginstalan.",
     "columns": "Kolom",
-    "daily": "Setiap hari",
     "invalid": "Paket ini tidak dapat diinstal",
     "manifest": "Periksa manifest.json di folder utama paket. Gunakan versi 1 dan sertakan minimal satu agen.",
     "archive": "Kirim file ZIP yang valid dengan ekstensi .agentes.",

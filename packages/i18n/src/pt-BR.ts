@@ -14991,7 +14991,6 @@ export const ptBR = {
     linkCopied: "Link copiado.",
     close: "Fechar",
     history: "Versões",
-    viewing: "Vendo a v{{version}}. A mais recente é a v{{latest}}.",
     backToLatest: "Ver a mais recente",
     versionBy: "v{{version}} · {{name}} · {{when}}",
     latest: "Atual",
@@ -18052,9 +18051,6 @@ export const ptBR = {
       markOnPage: "Marcar: o clique comenta um elemento da página",
       hint: {
         image: "Clique para marcar um ponto ou arraste para marcar uma área",
-        video: "Clique no vídeo para comentar neste momento, ou arraste para marcar uma área",
-        pdf: "Clique numa página para marcar um ponto ou arraste para marcar uma área",
-        page: "Clique num elemento da página para comentar nele",
       },
       line: {
         image_one: "{{count}} comentário na imagem",
@@ -24947,13 +24943,9 @@ export const ptBR = {
   agentPackage: {
     how: "Como criar um arquivo .agentes",
     apps: "Conexões MCP",
-    later: "Depois da instalação, você escolhe quais apps conectar.",
-    guide:
-      "Escolha um app e entre na sua conta. Se ele pedir uma chave, use o campo da conexão. Nunca envie chaves no chat.",
     grant:
       "Sua conta é pessoal. Você libera leitura e escrita para {{agents}}. Ações sensíveis continuam pedindo aprovação.",
     access: "Revisar acesso",
-    complete: "Tudo conectado. Escolha um app para revisar o acesso.",
     progress: "{{ready}} de {{total}}",
     showApps: "Ver os {{total}} apps",
     fewer: "Mostrar menos",
@@ -24965,12 +24957,8 @@ export const ptBR = {
     installed: "{{name}} instalado",
     declined: "Pacote descartado. Nada foi instalado.",
     onlySender: "Só quem enviou o pacote pode decidir.",
-    trust: "Instale apenas pacotes de confiança. Os agentes começam sem apps conectados e sem acesso ao computador.",
-    scheduled:
-      "As rotinas serão ativadas nos horários indicados, com as permissões do agente. Os relatórios chegam por mensagem direta.",
     scripts: "Scripts incluídos · {{total}}. A instalação não os executa.",
     columns: "Colunas",
-    daily: "Todos os dias",
     invalid: "Não é possível instalar este pacote",
     manifest: "Confira o manifest.json na raiz do pacote. Use a versão 1 e inclua pelo menos um agente.",
     archive: "Envie um arquivo ZIP válido com a extensão .agentes.",

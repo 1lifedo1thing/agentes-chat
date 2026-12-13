@@ -14007,7 +14007,6 @@
     "linkCopied": "Bağlantı kopyalandı.",
     "close": "Kapat",
     "history": "Sürümler",
-    "viewing": "s{{version}} görüntüleniyor. En yenisi s{{latest}}.",
     "backToLatest": "En yenisini gör",
     "versionBy": "s{{version}} · {{name}} · {{when}}",
     "latest": "Güncel",
@@ -17287,10 +17286,7 @@
       "markOffPage": "İşaretlemeyi bırak: tıklama yine sayfada çalışır",
       "markOnPage": "İşaretle: tıklama sayfadaki bir öğeye yorum yapar",
       "hint": {
-        "image": "Bir nokta işaretlemek için tıklayın veya bir alan işaretlemek için sürükleyin",
-        "video": "Bu ana yorum yapmak için videoya tıklayın veya bir alan işaretlemek için sürükleyin",
-        "pdf": "Bir nokta işaretlemek için sayfaya tıklayın veya bir alan işaretlemek için sürükleyin",
-        "page": "Yorum yapmak için sayfadaki bir öğeye tıklayın"
+        "image": "Bir nokta işaretlemek için tıklayın veya bir alan işaretlemek için sürükleyin"
       },
       "line": {
         "image_one": "Görselde {{count}} yorum",
@@ -23567,11 +23563,8 @@
   "agentPackage": {
     "how": "Bir .agentes dosyası oluşturun",
     "apps": "MCP bağlantıları",
-    "later": "Kurulumdan sonra hangi uygulamaları bağlayacağınızı seçin.",
-    "guide": "Bir uygulama seçip oturum açın. Anahtar istenirse bağlantı formuna girin. Anahtarı asla sohbette göndermeyin.",
     "grant": "Kişisel hesabınız {{agents}} için okuma ve yazma erişimi verir. Hassas işlemler yine onay gerektirir.",
     "access": "Erişimi incele",
-    "complete": "Hepsi bağlandı. Erişimi incelemek için bir uygulama seçin.",
     "progress": "{{ready}} / {{total}}",
     "showApps": "Tüm uygulamaları göster ({{total}})",
     "fewer": "Daha az göster",
@@ -23583,11 +23576,8 @@
     "installed": "{{name}} yüklendi",
     "declined": "Paket reddedildi. Hiçbir şey yüklenmedi.",
     "onlySender": "Yalnızca paketi gönderen kişi karar verebilir.",
-    "trust": "Sadece güvendiğiniz paketleri yükleyin. Ajanlar bağlı uygulamalar veya bilgisayar erişimi olmadan başlar.",
-    "scheduled": "Rutinler belirtilen saatlerde ajanın izinleriyle çalışır ve raporları doğrudan mesajla iletir.",
     "scripts": "Dahil edilen betikler · {{total}}. Yükleme sırasında çalıştırılmazlar.",
     "columns": "Sütunlar",
-    "daily": "Her gün",
     "invalid": "Bu paket yüklenemiyor",
     "manifest": "Paketin kökündeki manifest.json dosyasını kontrol edin. Sürüm 1’i kullanın ve en az bir ajan ekleyin.",
     "archive": ".agentes uzantılı geçerli bir ZIP dosyası gönderin.",
