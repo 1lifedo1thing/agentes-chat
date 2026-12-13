@@ -8223,15 +8223,23 @@
     }
   },
   "newAgentCard": {
-    "title": "Neuer Agent",
-    "lead": "Wähle links und passe rechts an. Du kannst später alles ändern.",
+    "title": "Agent erstellen",
+    "stepOf": "Schritt {{n}} von {{total}} · {{step}}",
+    "steps": {
+      "start": "Wie anfangen",
+      "setup": "KI und Apps",
+      "card": "Anpassen"
+    },
     "list": "Ausgangspunkte",
-    "zero": "Von Grund auf",
-    "zeroSub": "Du sagst, was er tut",
+    "zero": "Neuer Agent",
+    "zeroSub": "Von Grund auf: Du sagst, was er tut",
+    "orTemplate": "Oder starte mit einer Vorlage",
     "import": "Agenten aus einer anderen App holen",
     "hi": "Hallo, ich bin",
     "hiBlank": "Hallo, ich bin",
+    "hiNew": "Hallo, ich bin dein neuer Agent.",
     "name": "Name",
+    "rolePlaceholder": "z. B. Persönlicher Assistent",
     "namePlaceholder": "Name",
     "what": "Was er tut",
     "whatPlaceholder": "Was werde ich für dich tun?",

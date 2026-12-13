@@ -1932,7 +1932,10 @@ describe("the new agent's dialog", () => {
     await click(
       within(document.querySelector(".ac-pagehead") as HTMLElement).getByRole("button", { name: "Criar agente" }),
     );
-    const dialog = screen().getByRole("dialog", { name: "Novo agente" });
+    const dialog = screen().getByRole("dialog", { name: "Criar agente" });
+    // Novo agente comes picked: its AI and apps, then its card.
+    await click(within(dialog).getByRole("button", { name: /^Continuar/ }));
+    await click(within(dialog).getByRole("button", { name: /^Continuar/ }));
     const name = within(dialog).getByRole("textbox", { name: "Nome" }) as HTMLTextAreaElement;
     // A field that wraps (a textarea), so a long name goes on over a second line instead of out of sight.
     expect(name.tagName).toBe("TEXTAREA");

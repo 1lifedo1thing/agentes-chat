@@ -1,6 +1,6 @@
 /*
- * A new agent's dialog (ADR 0164): the starting points on the left, the agent's card on the right, the same height
- * whatever is picked; its sky is the agent page's cover (AgentCover).
+ * A new agent's dialog (ADR 0164): three steps of one height (how it starts, its AI and apps, its card), an agent's
+ * proposal beside its card; its sky is the agent page's cover (AgentCover).
  */
 .nac__keys {
   display: contents;
@@ -26,7 +26,8 @@
 /* The list and the card's body fade at an edge only while there is more to scroll that way (`useScrollEdges` sets the
    flags, as the sidebar's list does); the fade spares our scrollbar (the kit's strip). */
 .nac__list,
-.nac__body {
+.nac__body,
+.nac__form {
   --nac-fade-top: 0px;
   --nac-fade-bottom: 0px;
   -webkit-mask-image:
@@ -48,10 +49,10 @@
     ),
     var(--scroll-strip);
 }
-:is(.nac__list, .nac__body)[data-fade-top="true"] {
+:is(.nac__list, .nac__body, .nac__form)[data-fade-top="true"] {
   --nac-fade-top: 20px;
 }
-:is(.nac__list, .nac__body)[data-fade-bottom="true"] {
+:is(.nac__list, .nac__body, .nac__form)[data-fade-bottom="true"] {
   --nac-fade-bottom: 28px;
 }
 @property --nac-fade-top {
@@ -66,7 +67,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .nac__list,
-  .nac__body {
+  .nac__body,
+  .nac__form {
     transition:
       --nac-fade-top 0.2s var(--out),
       --nac-fade-bottom 0.2s var(--out);
@@ -107,6 +109,90 @@
 }
 .nac__groupbox {
   display: contents;
+}
+
+/* How it starts (ADR 0164, addendum of 2026-12-13): a new agent of one's own, the first choice and the whole width,
+   then the ready-made starting points side by side as the width allows. */
+.nac__grid--start {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nac__list.nac__start {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  align-content: start;
+  gap: var(--space-2);
+}
+.nac__start :is(.nac__item--hero, .nac__or, .nac__group) {
+  grid-column: 1 / -1;
+}
+.tp-gallery__item.nac__item--hero {
+  padding: var(--space-4);
+}
+.nac__item--hero .nac__blank {
+  width: var(--control-h-lg);
+  height: var(--control-h-lg);
+  border-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-cut);
+  background: var(--action);
+  box-shadow: none;
+  color: var(--on-action);
+}
+.nac__item--hero .tp-gallery__text b {
+  font-size: var(--text-h3);
+}
+.nac__go {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.nac__or {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+
+/* Its AI and apps, then its card: the agent on its sky beside the step's fields, which scroll on their own. */
+.nac__grid--steps {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.nac__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  overflow: auto;
+  margin: 0 calc(-1 * var(--space-1));
+  padding: var(--space-1) var(--space-1) var(--space-3);
+}
+.nac__form:focus {
+  outline: none;
+}
+/* Side by side, the sky is the column's height: the agent stands at its foot, its bubble beside it. */
+.nac__keys:not([data-steps]) .nac__grid--steps .nac__cover {
+  flex: 1 1 auto;
+  height: auto;
+  border-radius: inherit;
+}
+.nac__keys:not([data-steps]) .nac__grid--steps .nac__bubble {
+  top: auto;
+  bottom: 72px;
+}
+.nac__keys:not([data-steps]) .nac__grid--steps .nac__cover[data-look] .nac__hero {
+  bottom: calc(50% - 56px);
+}
+/* Beside its AI and apps it says who it is in words; they are edited on its card. */
+.nac__said-name {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.nac__said {
+  margin: 0;
+  color: var(--ink2);
+  font-size: var(--text-base);
+  line-height: 21px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* "Edit first" on an agent's proposal: in the list's place, the proposal itself: who proposed it and why (a quote on a
@@ -594,7 +680,7 @@
 .nac__keys[data-step="card"] .nac__card {
   overflow: visible;
 }
-.nac__keys[data-step="card"] .nac__body {
+.nac__keys[data-step="card"] :is(.nac__body, .nac__form) {
   overflow: visible;
 }
 /* Create on the card's step: the sheet's width, as a phone's main action is. */

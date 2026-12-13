@@ -20026,19 +20026,31 @@
     "value": "What is each client waiting for today?"
   },
   "newAgentCard.title": {
-    "value": "New agent"
+    "value": "Create agent"
   },
-  "newAgentCard.lead": {
-    "value": "Pick on the left and adjust on the right. You can change everything later."
+  "newAgentCard.stepOf": {
+    "value": "Step {{n}} of {{total}} · {{step}}"
+  },
+  "newAgentCard.steps.start": {
+    "value": "How to start"
+  },
+  "newAgentCard.steps.setup": {
+    "value": "AI and apps"
+  },
+  "newAgentCard.steps.card": {
+    "value": "Make it yours"
   },
   "newAgentCard.list": {
     "value": "Starting points"
   },
   "newAgentCard.zero": {
-    "value": "From scratch"
+    "value": "New agent"
   },
   "newAgentCard.zeroSub": {
-    "value": "You say what it does"
+    "value": "From scratch: you say what it does"
+  },
+  "newAgentCard.orTemplate": {
+    "value": "Or start from a template"
   },
   "newAgentCard.import": {
     "value": "Bring agents from another app"
@@ -20049,8 +20061,14 @@
   "newAgentCard.hiBlank": {
     "value": "Hi, I'm"
   },
+  "newAgentCard.hiNew": {
+    "value": "Hi, I'm your new agent."
+  },
   "newAgentCard.name": {
     "value": "Name"
+  },
+  "newAgentCard.rolePlaceholder": {
+    "value": "E.g. Personal assistant"
   },
   "newAgentCard.namePlaceholder": {
     "value": "name"

@@ -8915,16 +8915,27 @@ export const ptBR = {
   },
   /** A new agent's dialog (ADR 0164): pick on the left, its card edited in place on the right; its chat's band. */
   newAgentCard: {
-    title: "Novo agente",
-    lead: "Escolha à esquerda e ajuste à direita. Dá para mudar tudo depois.",
+    title: "Criar agente",
+    /** The dialog's steps (ADR 0164, addendum of 2026-12-13), under its title. */
+    stepOf: "Passo {{n}} de {{total}} · {{step}}",
+    steps: {
+      start: "Como começar",
+      setup: "IA e apps",
+      card: "Personalizar",
+    },
     list: "Pontos de partida",
-    zero: "Do zero",
-    zeroSub: "Você diz o que ele faz",
+    /** The first choice: a new agent of one's own, from scratch. */
+    zero: "Novo agente",
+    zeroSub: "Do zero: você diz o que ele faz",
+    orTemplate: "Ou comece por um modelo",
     import: "Trazer agentes de outro app",
     hi: "Oi, eu sou o",
     hi_female: "Oi, eu sou a",
     hiBlank: "Oi, eu sou",
+    /** Beside its AI and apps, before it has a name. */
+    hiNew: "Oi, sou o seu novo agente.",
     name: "Nome",
+    rolePlaceholder: "Ex.: Assistente pessoal",
     namePlaceholder: "nome",
     what: "O que faz",
     whatPlaceholder: "O que eu vou fazer por você?",

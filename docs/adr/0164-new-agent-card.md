@@ -166,3 +166,33 @@ the same `setup` as the web (its role, the starter, `hello` and the apps), then 
 An example from an empty Conversas (`?what=`) and an agent's proposal (`?proposal=`) open the card itself as the
 flow's first screen. The row that brought agents from another app is gone from the list: the import stays in Settings
 › Import and export.
+
+## Addendum of 2026-12-13: three steps, New agent first
+
+The card held every choice at once, which asked too much of someone making their first agent, and its role could not
+be changed there. The dialog now takes three steps, the same at every width, and the phone's screens follow:
+
+1. **How to start.** "New agent" (from scratch, picked when the dialog opens) leads the list, its first and largest
+   row across the whole width, then "Or start from a template" over a personal workspace's starters or a team's roles.
+   A click or a tap on a row, or Continue, goes on with it. The import stays at the footer's start.
+2. **AI and apps.** Beside the agent in its sky, introducing itself in words (before it has a name, "Hi, I'm your new
+   agent."): who thinks, the apps it uses at their levels, its skills and where it works. On the web, with nothing to
+   think with yet, the step says the agent sleeps until it has an AI and offers Connect an AI there.
+3. **Make it yours.** The card: its name and what it does in the bubble, its look, its role and how it works.
+
+The dialog is titled "Create agent" on every step, the step under the title ("Step 2 of 3 · AI and apps", the dialog's
+live subtitle). The footer holds Cancel on the first step and Back after it, then Continue, and Create on the last.
+Picks, edits and an app waiting for its provider's way back are kept while the person moves between the steps; back
+from a provider's page (`?newAgent=resume`) the dialog opens on the second step. On a narrow screen the steps are the
+same, one column each: §5's list-then-card and its back arrow go.
+
+**Its role**, the line under its name everywhere, is a field on the card: "Role", "Função" in Portuguese, as on its
+page, since "Cargos" there are people's roles (ADR 0085). It starts as its starting point's, takes up to the API's 200
+characters and stays one line (a line break typed is a space). An agent's proposal keeps its one card beside the
+proposal (§7), with the role field on it, and its list of changes names a new role with the rest.
+
+On the phone the steps are screens of the stack: `/new-agent` (the list, New agent on top with a tile a size up),
+`/new-agent/setup` (its AI and apps under the agent's cover, Continue at the foot) and `/new-agent/card`, each pushed
+over the one before, the system's back going back a step. Where the flow stands is the page's first line, as Connect
+an AI says its own, since the system's bar has no line under its title. An example from an empty Conversas (`?what=`)
+starts at its AI and apps; a proposal (`?proposal=`) opens one card with all of it.

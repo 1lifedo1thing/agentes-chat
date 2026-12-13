@@ -8792,15 +8792,23 @@
     }
   },
   "newAgentCard": {
-    "title": "Nowy agent",
-    "lead": "Wybierz po lewej i dopasuj po prawej. Wszystko zmienisz później.",
+    "title": "Utwórz agenta",
+    "stepOf": "Krok {{n}} z {{total}} · {{step}}",
+    "steps": {
+      "start": "Jak zacząć",
+      "setup": "AI i aplikacje",
+      "card": "Dostosuj"
+    },
     "list": "Punkty wyjścia",
-    "zero": "Od zera",
-    "zeroSub": "Ty mówisz, co robi",
+    "zero": "Nowy agent",
+    "zeroSub": "Od zera: ty mówisz, co robi",
+    "orTemplate": "Albo zacznij od szablonu",
     "import": "Przenieś agentów z innej aplikacji",
     "hi": "Cześć, jestem",
     "hiBlank": "Cześć, jestem",
+    "hiNew": "Cześć, jestem twoim nowym agentem.",
     "name": "Imię",
+    "rolePlaceholder": "Np. Osobisty asystent",
     "namePlaceholder": "imię",
     "what": "Co robi",
     "whatPlaceholder": "Co mam dla ciebie robić?",

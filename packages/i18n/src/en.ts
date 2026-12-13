@@ -9157,15 +9157,26 @@ export const en = {
   },
   /** A new agent's dialog (ADR 0164): pick on the left, its card edited in place on the right; its chat's band. */
   newAgentCard: {
-    title: "New agent",
-    lead: "Pick on the left and adjust on the right. You can change everything later.",
+    title: "Create agent",
+    /** The dialog's steps (ADR 0164, addendum of 2026-12-13), under its title. */
+    stepOf: "Step {{n}} of {{total}} · {{step}}",
+    steps: {
+      start: "How to start",
+      setup: "AI and apps",
+      card: "Make it yours",
+    },
     list: "Starting points",
-    zero: "From scratch",
-    zeroSub: "You say what it does",
+    /** The first choice: a new agent of one's own, from scratch. */
+    zero: "New agent",
+    zeroSub: "From scratch: you say what it does",
+    orTemplate: "Or start from a template",
     import: "Bring agents from another app",
     hi: "Hi, I'm",
     hiBlank: "Hi, I'm",
+    /** Beside its AI and apps, before it has a name. */
+    hiNew: "Hi, I'm your new agent.",
     name: "Name",
+    rolePlaceholder: "E.g. Personal assistant",
     namePlaceholder: "name",
     what: "What it does",
     whatPlaceholder: "What will I do for you?",

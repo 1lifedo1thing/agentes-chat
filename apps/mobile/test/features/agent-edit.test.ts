@@ -159,8 +159,11 @@ describe("editing an agent", () => {
     expect(src("AgentEditScreen.tsx").match(/<RoleInput[\s\S]*?\/>/)?.[0]).toContain(
       'placeholder={t("agent.roleHelp")}',
     );
-    // The new agent's card asks what it will do in its bubble instead (ADR 0164): no role field there.
-    expect(src("NewAgentScreen.tsx")).not.toContain("<RoleInput");
+    // The new agent's card asks it too, its starting point's to begin with, hinted with a role's example (ADR 0164,
+    // addendum of 2026-12-13).
+    expect(src("NewAgentScreen.tsx").match(/<RoleInput[\s\S]*?\/>/)?.[0]).toContain(
+      'placeholder={t("newAgentCard.rolePlaceholder")}',
+    );
   });
 });
 

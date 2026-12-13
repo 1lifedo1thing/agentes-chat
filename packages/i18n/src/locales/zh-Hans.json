@@ -7938,15 +7938,23 @@
     }
   },
   "newAgentCard": {
-    "title": "新智能体",
-    "lead": "在左边选，在右边调整。之后都可以改。",
+    "title": "创建智能体",
+    "stepOf": "第 {{n}} 步，共 {{total}} 步 · {{step}}",
+    "steps": {
+      "start": "从哪里开始",
+      "setup": "AI 和应用",
+      "card": "个性化"
+    },
     "list": "起点",
-    "zero": "从零开始",
-    "zeroSub": "由你决定它做什么",
+    "zero": "新智能体",
+    "zeroSub": "从零开始：由你决定它做什么",
+    "orTemplate": "或从模板开始",
     "import": "从其他应用迁移智能体",
     "hi": "你好，我是",
     "hiBlank": "你好，我是",
+    "hiNew": "你好，我是你的新智能体。",
     "name": "名字",
+    "rolePlaceholder": "例如：私人助理",
     "namePlaceholder": "名字",
     "what": "做什么",
     "whatPlaceholder": "我要为你做什么？",

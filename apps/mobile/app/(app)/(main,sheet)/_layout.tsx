@@ -75,8 +75,17 @@ const mainListeners = (props: Parameters<typeof stackListeners>[0]) => ({
   state: (e: { data?: { state?: StackState } }) => noteBaseStack(e.data?.state),
 });
 
-/** Create an agent's screens (`new-agent/*`): where it starts, its card, and bringing agents from another app. */
-const NEW_AGENT_ROUTES = ["new-agent/index", "new-agent/card", "new-agent/import", "new-agent/import-preview"];
+/**
+ * Create an agent's screens (`new-agent/*`): where it starts, its AI and apps, its card, and bringing agents from
+ * another app.
+ */
+const NEW_AGENT_ROUTES = [
+  "new-agent/index",
+  "new-agent/setup",
+  "new-agent/card",
+  "new-agent/import",
+  "new-agent/import-preview",
+];
 
 /** Código's screens on the grouped gray (ADR 0215): the list, a new session and where it works, a session's Git and
  * Files, a folder, a diff and who is in it. */

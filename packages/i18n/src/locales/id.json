@@ -7936,15 +7936,23 @@
     }
   },
   "newAgentCard": {
-    "title": "Agen baru",
-    "lead": "Pilih di kiri dan sesuaikan di kanan. Semua bisa diubah nanti.",
+    "title": "Buat agen",
+    "stepOf": "Langkah {{n}} dari {{total}} · {{step}}",
+    "steps": {
+      "start": "Cara memulai",
+      "setup": "AI dan aplikasi",
+      "card": "Sesuaikan"
+    },
     "list": "Titik awal",
-    "zero": "Dari nol",
-    "zeroSub": "Kamu yang bilang apa tugasnya",
+    "zero": "Agen baru",
+    "zeroSub": "Dari nol: kamu yang bilang apa tugasnya",
+    "orTemplate": "Atau mulai dari templat",
     "import": "Bawa agen dari aplikasi lain",
     "hi": "Hai, aku",
     "hiBlank": "Hai, aku",
+    "hiNew": "Hai, aku agen barumu.",
     "name": "Nama",
+    "rolePlaceholder": "Mis.: Asisten pribadi",
     "namePlaceholder": "nama",
     "what": "Apa tugasnya",
     "whatPlaceholder": "Apa yang akan kulakukan untukmu?",

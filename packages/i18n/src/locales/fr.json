@@ -8504,15 +8504,23 @@
     }
   },
   "newAgentCard": {
-    "title": "Nouvel agent",
-    "lead": "Choisis à gauche et ajuste à droite. Tu pourras tout changer ensuite.",
+    "title": "Créer un agent",
+    "stepOf": "Étape {{n}} sur {{total}} · {{step}}",
+    "steps": {
+      "start": "Par où commencer",
+      "setup": "IA et apps",
+      "card": "Personnaliser"
+    },
     "list": "Points de départ",
-    "zero": "De zéro",
-    "zeroSub": "Tu dis ce qu'il fait",
+    "zero": "Nouvel agent",
+    "zeroSub": "De zéro : tu dis ce qu'il fait",
+    "orTemplate": "Ou pars d'un modèle",
     "import": "Importer des agents d'une autre app",
     "hi": "Salut, je suis",
     "hiBlank": "Salut, je suis",
+    "hiNew": "Salut, je suis ton nouvel agent.",
     "name": "Nom",
+    "rolePlaceholder": "Ex. : Assistant personnel",
     "namePlaceholder": "nom",
     "what": "Ce qu'il fait",
     "whatPlaceholder": "Qu'est-ce que je vais faire pour toi ?",

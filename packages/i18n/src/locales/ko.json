@@ -7898,15 +7898,23 @@
     }
   },
   "newAgentCard": {
-    "title": "새 에이전트",
-    "lead": "왼쪽에서 고르고 오른쪽에서 다듬으세요. 나중에 언제든 바꿀 수 있어요.",
+    "title": "에이전트 만들기",
+    "stepOf": "{{total}}단계 중 {{n}}단계 · {{step}}",
+    "steps": {
+      "start": "시작 방법",
+      "setup": "AI와 앱",
+      "card": "맞춤 설정"
+    },
     "list": "시작점",
-    "zero": "처음부터",
-    "zeroSub": "할 일은 당신이 정해요",
+    "zero": "새 에이전트",
+    "zeroSub": "처음부터: 할 일은 당신이 정해요",
+    "orTemplate": "또는 템플릿으로 시작하기",
     "import": "다른 앱에서 에이전트 가져오기",
     "hi": "안녕하세요, 저는",
     "hiBlank": "안녕하세요, 저는",
+    "hiNew": "안녕하세요, 새 에이전트예요.",
     "name": "이름",
+    "rolePlaceholder": "예: 개인 비서",
     "namePlaceholder": "이름",
     "what": "하는 일",
     "whatPlaceholder": "제가 무엇을 해 드릴까요?",

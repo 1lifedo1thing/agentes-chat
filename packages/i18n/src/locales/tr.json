@@ -8170,15 +8170,23 @@
     }
   },
   "newAgentCard": {
-    "title": "Yeni ajan",
-    "lead": "Solda seç, sağda ayarla. Her şeyi sonra değiştirebilirsin.",
+    "title": "Ajan oluştur",
+    "stepOf": "Adım {{n}}/{{total}} · {{step}}",
+    "steps": {
+      "start": "Nasıl başlanır",
+      "setup": "Yapay zekâ ve uygulamalar",
+      "card": "Kişiselleştir"
+    },
     "list": "Başlangıç noktaları",
-    "zero": "Sıfırdan",
-    "zeroSub": "Ne yapacağını sen söylersin",
+    "zero": "Yeni ajan",
+    "zeroSub": "Sıfırdan: ne yapacağını sen söylersin",
+    "orTemplate": "Ya da bir şablonla başla",
     "import": "Başka bir uygulamadan ajan getir",
     "hi": "Merhaba, ben",
     "hiBlank": "Merhaba, ben",
+    "hiNew": "Merhaba, ben yeni ajanınım.",
     "name": "Ad",
+    "rolePlaceholder": "Örn.: Kişisel asistan",
     "namePlaceholder": "ad",
     "what": "Ne yapar",
     "whatPlaceholder": "Senin için ne yapacağım?",

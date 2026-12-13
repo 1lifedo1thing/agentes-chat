@@ -8258,15 +8258,23 @@
     }
   },
   "newAgentCard": {
-    "title": "Nieuwe agent",
-    "lead": "Kies links en pas rechts aan. Je kunt later alles wijzigen.",
+    "title": "Agent maken",
+    "stepOf": "Stap {{n}} van {{total}} · {{step}}",
+    "steps": {
+      "start": "Hoe te beginnen",
+      "setup": "AI en apps",
+      "card": "Personaliseren"
+    },
     "list": "Startpunten",
-    "zero": "Vanaf nul",
-    "zeroSub": "Jij zegt wat hij doet",
+    "zero": "Nieuwe agent",
+    "zeroSub": "Vanaf nul: jij zegt wat hij doet",
+    "orTemplate": "Of begin met een sjabloon",
     "import": "Agents uit een andere app halen",
     "hi": "Hoi, ik ben",
     "hiBlank": "Hoi, ik ben",
+    "hiNew": "Hoi, ik ben je nieuwe agent.",
     "name": "Naam",
+    "rolePlaceholder": "Bijv. Persoonlijke assistent",
     "namePlaceholder": "naam",
     "what": "Wat hij doet",
     "whatPlaceholder": "Wat ga ik voor je doen?",
