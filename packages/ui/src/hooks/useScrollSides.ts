@@ -23,7 +23,7 @@ function getResizeObserver(): ResizeObserver | null {
   sharedRoCtor = ResizeObserver;
   sharedRo = new ResizeObserver((entries) => {
     const batch = new Set<Target>();
-    if (entries.length === 0) {
+    if (!entries || entries.length === 0) {
       for (const t of targets.values()) batch.add(t);
     } else {
       for (const entry of entries) {

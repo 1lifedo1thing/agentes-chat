@@ -2651,27 +2651,13 @@ export async function catchUpChannel(
   await qc.refetchQueries({ queryKey: prefix, fetchStatus: "fetching" }, { cancelRefetch: false });
   const held = recent ? idsInLists(qc, prefix) : null;
   const read = (rootId: string | null, page: number) => {
-    const ask = (limit: number, after?: string) =>
+    const ask = (limit: number) =>
       api.chat.messages(orgId, channelId, {
         ...(rootId ? { threadId: rootId } : {}),
-        ...(after ? { after } : {}),
         limit,
         onCards: cardsInto(qc, orgId),
       });
     if (!recent || !held) return ask(page);
-    // When the main channel list already holds persisted messages, query incrementally from 15s before the newest
-    // held message (not heard live since subscribe) so catch-up returns 0–2 rows instead of re-hydrating 20–100 rows.
-    if (!rootId) {
-      const list = qc.getQueryData<Message[]>(keys.messages(orgId, channelId));
-      const newest = list
-        ?.filter((m) => !m.local && !heard?.has(m.id))
-        .reduce<string | null>((max, m) => (max === null || m.createdAt > max ? m.createdAt : max), null);
-      const newestMs = newest ? Date.parse(newest) : Number.NaN;
-      if (Number.isFinite(newestMs)) {
-        const after = new Date(newestMs - 15_000).toISOString();
-        return ask(recent, after).then((latest) => (latest.length < recent ? latest : ask(page)));
-      }
-    }
     return ask(recent).then((latest) => {
       // A thread's read starts with its root whatever the limit: only its replies tell how far back it reached.
       const said = rootId ? latest.filter((m) => m.id !== rootId) : latest;

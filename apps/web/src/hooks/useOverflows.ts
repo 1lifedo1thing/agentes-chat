@@ -28,7 +28,7 @@ function getObserver(): ResizeObserver | null {
   sharedObserverCtor = ResizeObserver;
   sharedObserver = new ResizeObserver((entries) => {
     const dirty = new Set<Entry>();
-    if (entries.length === 0) {
+    if (!entries || entries.length === 0) {
       for (const item of observed.values()) dirty.add(item);
     } else {
       for (const entry of entries) {

@@ -853,8 +853,6 @@ const handledEvents = new WeakSet<ChannelEvent>();
 
 /** How many latest messages a subscription catch-up reads first before falling back to a full page. */
 const CATCH_UP_RECENT = 20;
-/** Skip a duplicate `reconcileChannelRuns` when initial `subscribed` arrives right after mount's own reconcile. */
-const RECONCILE_DEDUPE_MS = 2_000;
 
 /** Subscribes to a channel while mounted: live runs + message cache updates. */
 export function useChannelRealtime(orgId: string, channelId: string, enabled: boolean) {
@@ -869,17 +867,12 @@ export function useChannelRealtime(orgId: string, channelId: string, enabled: bo
   // change), is read and added.
   useEffect(() => {
     if (!connection || !enabled) return;
-    let lastReconciledAt = Date.now();
     let subscribedOnce = false;
     void reconcileChannelRuns(api, streams, orgId, channelId).then((dropped) => {
       if (dropped) void qc.invalidateQueries({ queryKey: keys.messages(orgId, channelId) });
     });
     const resync = (reconnect: boolean) => {
-      const now = Date.now();
-      if (reconnect || now - lastReconciledAt >= RECONCILE_DEDUPE_MS) {
-        lastReconciledAt = now;
-        void reconcileChannelRuns(api, streams, orgId, channelId);
-      }
+      void reconcileChannelRuns(api, streams, orgId, channelId);
       heard.current = new Set();
       catchUpLists(api, qc, streams, orgId, channelId, { recent: CATCH_UP_RECENT, heard: heard.current });
       // On reconnect or return after being hidden, refresh computer queues too (a missed `computer.queue` event).

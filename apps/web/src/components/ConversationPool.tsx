@@ -9,27 +9,19 @@ const POOL_MAX = 6;
 type ChannelProps = Parameters<typeof ChannelPageFn>[0];
 type DmProps = Parameters<typeof DmPageFn>[0];
 
-let loadedChannel: ComponentType<ChannelProps> | null = null;
-let channelPromise: Promise<ComponentType<ChannelProps>> | null = null;
+let channelPromise: Promise<{ default: ComponentType<ChannelProps> }> | null = null;
 const loadChannel = () => {
-  channelPromise ??= import("@/pages/ChannelPage").then((m) => {
-    loadedChannel = m.ChannelPage;
-    return m.ChannelPage;
-  });
+  channelPromise ??= import("@/pages/ChannelPage").then((m) => ({ default: m.ChannelPage }));
   return channelPromise;
 };
-const LazyChannelPage = lazy(() => loadChannel().then((c) => ({ default: c })));
+const LazyChannelPage = lazy(loadChannel);
 
-let loadedDm: ComponentType<DmProps> | null = null;
-let dmPromise: Promise<ComponentType<DmProps>> | null = null;
+let dmPromise: Promise<{ default: ComponentType<DmProps> }> | null = null;
 const loadDm = () => {
-  dmPromise ??= import("@/pages/DmPage").then((m) => {
-    loadedDm = m.DmPage;
-    return m.DmPage;
-  });
+  dmPromise ??= import("@/pages/DmPage").then((m) => ({ default: m.DmPage }));
   return dmPromise;
 };
-const LazyDmPage = lazy(() => loadDm().then((c) => ({ default: c })));
+const LazyDmPage = lazy(loadDm);
 
 /** Preloads the conversation page chunks on sidebar hover so cold first clicks don't wait on module fetch. */
 export function preloadConversationChunk(kind: "channel" | "dm") {
@@ -38,19 +30,17 @@ export function preloadConversationChunk(kind: "channel" | "dm") {
 }
 
 function PooledChannel({ channelId }: { channelId: string }) {
-  const Comp = loadedChannel ?? LazyChannelPage;
   return (
     <Suspense fallback={null}>
-      <Comp channelId={channelId} />
+      <LazyChannelPage channelId={channelId} />
     </Suspense>
   );
 }
 
 function PooledDm({ target }: { target: { agentId: string } | { userId: string } }) {
-  const Comp = loadedDm ?? LazyDmPage;
   return (
     <Suspense fallback={null}>
-      <Comp target={target} />
+      <LazyDmPage target={target} />
     </Suspense>
   );
 }
@@ -100,11 +90,17 @@ function matchConversation(orgId: string, pathname: string, search: Record<strin
  * zero Markdown re-parsing, zero GC pause — while inactive conversations have their effects paused and zero layout cost.
  */
 export function ConversationOutlet({ orgId }: { orgId: string }) {
+  // Follow `resolvedLocation` (the route `<Outlet />` actually renders), never the pending `location`: otherwise
+  // navigating from a channel to a non-channel route mounts `<Outlet />` while it still matches the old channel route,
+  // briefly double-mounting `ChannelPage` and firing a spurious `reconcileChannelRuns`.
   const { pathname, search } = useRouterState({
-    select: (s) => ({
-      pathname: s.location.pathname,
-      search: (s.location.search ?? {}) as Record<string, unknown>,
-    }),
+    select: (s) => {
+      const loc = s.resolvedLocation ?? s.location;
+      return {
+        pathname: loc.pathname,
+        search: (loc.search ?? {}) as Record<string, unknown>,
+      };
+    },
   });
   const { entry: active, evictKey } = matchConversation(orgId, pathname, search);
 

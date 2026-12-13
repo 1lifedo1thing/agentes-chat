@@ -3999,25 +3999,11 @@ const Timeline = memo(function Timeline({
   openThreadId?: string | null;
 }) {
   const { t, i18n } = useTranslation();
-  // A conversation opening at its end shows its last rows: they are drawn first and the rest in a transition once the
-  // initial frame has painted (canceled immediately if the user switches away, or bypassed on scroll-up via `drawAll`).
+  // A conversation opening at its end shows its last rows: they are drawn first and the rest in a transition, which
+  // yields to the page, instead of a hundred rows in one task that holds the page still for most of a second.
   const [whole, setWhole] = useState(!progressive);
   useEffect(() => {
-    if (whole || !ready) return;
-    if (typeof requestAnimationFrame !== "function") {
-      startTransition(() => setWhole(true));
-      return;
-    }
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const frame = requestAnimationFrame(() => {
-      timer = setTimeout(() => {
-        startTransition(() => setWhole(true));
-      }, 100);
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      if (timer !== null) clearTimeout(timer);
-    };
+    if (!whole && ready) startTransition(() => setWhole(true));
   }, [whole, ready]);
   const from = whole || drawAll ? 0 : Math.max(0, items.length - FIRST_ROWS);
   const models = useModels();

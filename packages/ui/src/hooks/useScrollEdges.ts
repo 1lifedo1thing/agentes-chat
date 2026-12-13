@@ -69,7 +69,7 @@ function getResizeObserver(): ResizeObserver | null {
   sharedRoCtor = ResizeObserver;
   sharedRo = new ResizeObserver((entries) => {
     const batch = new Map<HTMLElement, "x" | "y">();
-    if (entries.length === 0) {
+    if (!entries || entries.length === 0) {
       for (const owner of observed.values()) batch.set(owner.el, owner.axis);
     } else {
       for (const entry of entries) {
