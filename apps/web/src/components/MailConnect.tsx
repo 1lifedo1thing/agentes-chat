@@ -409,12 +409,7 @@ export function ImapStep({
               onChange={(e) => setAddress(e.target.value)}
             />
           </Field>
-          <Field
-            label={t("mail.password")}
-            id="mail-password"
-            hint={{ name: t("common.about", { label: t("mail.password") }), text: t("mail.passwordHelp") }}
-            error={passwordError}
-          >
+          <Field label={t("mail.password")} id="mail-password" error={passwordError}>
             <Input
               type="password"
               autoComplete="off"
@@ -1028,7 +1023,6 @@ export function MailReconnectDialog({ account, onClose }: { account: MailAccount
             <Field
               label={t("mail.password")}
               id="mail-reconnect-password"
-              hint={{ name: t("common.about", { label: t("mail.password") }), text: t("mail.passwordHelp") }}
               error={touched && !password.trim() ? t("mail.passwordInvalid") : undefined}
             >
               <Input

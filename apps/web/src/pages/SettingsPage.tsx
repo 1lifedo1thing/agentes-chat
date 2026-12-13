@@ -55,7 +55,6 @@ import {
   Field,
   GroupHeading,
   Icon,
-  InfoHint,
   Input,
   List,
   Locked,
@@ -796,12 +795,7 @@ function KeysGroup() {
     <section aria-label={label}>
       <GroupHeading
         level={3}
-        title={
-          <span className="ac-hintline">
-            {label}
-            <InfoHint name={t("common.about", { label })}>{t("settings.keysSubtitle")}</InfoHint>
-          </span>
-        }
+        title={label}
         aside={
           !hold && (
             <Button variant="link" onClick={() => setDialog({ type: "add" })}>

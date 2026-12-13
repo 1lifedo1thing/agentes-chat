@@ -2532,8 +2532,7 @@
         "lead": "Kamu bisa kembali ke chat sekarang."
       },
       "connectAi": {
-        "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API.",
-        "forAgents_other": "{{agents}} akan berpikir dengannya."
+        "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API."
       },
       "connect": {
         "lead": {
@@ -3831,7 +3830,6 @@
       "title": "Sudah terhubung",
       "other": "Atau hubungkan yang lain",
       "manageKeys": "Kelola atau hapus kunci",
-      "pickLine": "Pilih akun yang sudah terhubung di sini. {{name}} berpikir dengannya.",
       "onlyOwner_other": "{{count}} akun lagi yang hanya bisa diberikan {{name}}.",
       "moreAgents_other": "dan {{count}} agen lagi",
       "plenty": "Masih longgar"
@@ -3956,11 +3954,8 @@
     "key": {
       "title": "Kunci API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter, dan lainnya",
-      "sub": "Kamu bayar per pemakaian, langsung ke penyedianya.",
       "create": "Buat kunci API {{provider}}-mu",
       "paste": "Tempel di sini",
-      "forAll": "Semua agen tanpa paket berpikir dengan kunci ini.",
-      "forAgent": "{{agent}} akan berpikir dengannya.",
       "saved": "Tersimpan. Semua agen tanpa paket berpikir dengan kunci ini.",
       "savedFor": "Tersimpan. {{agent}} sekarang berpikir dengan {{label}}.",
       "savedAll": "Tersimpan. Agen tanpa AI sendiri berpikir dengannya.",
@@ -5170,7 +5165,6 @@
       "newPassword": "Kata sandi baru",
       "newValue": "Nilai baru",
       "newValueHelp": "Menggantikan yang tersimpan saat kamu menyimpan.",
-      "sealedHelp": "Demi keamanan, yang tersimpan di sini tidak ditampilkan lagi.",
       "keepValue": "Pertahankan yang sekarang",
       "saved": "Tersimpan",
       "delete": "Hapus",
@@ -5180,7 +5174,6 @@
     },
     "use": {
       "title": "Penggunaan terbaru",
-      "none": "Belum ada yang menggunakannya.",
       "fill": "{{agent}}, di {{host}}",
       "fillSomewhere": "{{agent}} mengetiknya",
       "key": "{{agent}}, dalam perintah",
@@ -5327,7 +5320,6 @@
       "forPersonal": "Item-itemnya hanya milikmu.",
       "teamLocked": "Item-itemnya akan hanya milikmu. Hanya pengelola Vault yang menghubungkan satu untuk tim.",
       "teamLockedPersonal": "Item-itemnya akan hanya milikmu. Hanya pengelola Vault yang menghubungkan satu untuk dibagikan.",
-      "sealed": "Yang kamu ketik di sini dienkripsi dan tidak pernah ditampilkan lagi.",
       "connected_other": "{{name}} terhubung. {{count}} item masuk.",
       "ready": "Terhubung",
       "syncing": "Menyinkronkan",
@@ -6483,8 +6475,6 @@
           "againTitle": "Masuk lagi ke {{brand}}",
           "haveNote": "Kamu sudah punya {{accounts}} di sini. Untuk akun lain, salin tautannya dan buka di jendela pribadi.",
           "againNote": "Masuk lagi sebagai {{account}}. {{name}} kembali berpikir dengannya begitu kamu selesai.",
-          "footSignIn": "Kamu mengetik kata sandi di halaman {{brand}}.",
-          "footKey": "Kuncinya dikirim terenkripsi langsung ke {{computer}}.",
           "title": {
             "claude_code": "Tambah akun Claude",
             "codex": "Tambah akun ChatGPT",
@@ -11297,7 +11287,6 @@
       "openKeys": "Buka kunci API",
       "paste": "Tempel di sini",
       "placeholder": "Kunci TypeSafe-mu",
-      "sealed": "Dienkripsi di server ini. Tidak akan ditampilkan lagi.",
       "invalid": "TypeSafe tidak menerima kunci ini. Salin lagi dari halaman kunci.",
       "savedNoCredit": "Tersimpan. Tambahkan saldo di TypeSafe dan Jev mulai dengan sendirinya."
     },
@@ -11353,8 +11342,6 @@
     "of": "milik {{name}}",
     "moreSpeed": "Kecepatan dan jendela konteks",
     "whoThinks": "Siapa yang berpikir",
-    "thinks_other": "{{names}} berpikir dengannya",
-    "thinksNone": "Tidak ada agen yang berpikir dengannya",
     "bulk": {
       "sub": "Pilih AI-nya, lalu agen yang memakainya."
     },
@@ -11499,7 +11486,6 @@
       "keyTitle": "Tempel kuncinya di sini",
       "keyLabel": "Kunci {{plan}}",
       "keyShape": "Itu sepertinya bukan kunci {{plan}}. Salin kuncinya secara utuh.",
-      "keySafe": "Kunci dikirim terenkripsi ke {{computer}} dan hanya disimpan di sana.",
       "keySendFailed": "Tidak bisa mengirim kunci. Pastikan kuncinya utuh lalu coba lagi.",
       "keySending": "Mengirim kunci ke {{computer}}…",
       "keySent": "Kunci terkirim. Menyelesaikan proses masuk di {{computer}}.",
@@ -11843,7 +11829,6 @@
       "keyPlaceholder": "Tempel di sini",
       "test": "Uji",
       "tested": "Berhasil. Sekarang pesan suara sampai ke agen sebagai teks.",
-      "sealed": "Disimpan terenkripsi di servermu dan tidak akan ditampilkan lagi.",
       "leaves": "Audio dari pesan suara dikirim ke {{name}} untuk diubah menjadi teks.",
       "invalid": "Kunci yang tersimpan tidak bisa dibuka di server ini. Tempel lagi."
     },
@@ -14837,7 +14822,6 @@
     "toolsName": "Alat {{name}}",
     "connect": "Hubungkan",
     "apiKey": "Kunci API",
-    "apiKeyHelp": "Disimpan terenkripsi di server. Tidak ada yang bisa melihatnya lagi.",
     "apiKeyInvalid": "Tempel kunci API (minimal 8 karakter).",
     "serverUrl": "Alamat server MCP",
     "serverUrlInvalid": "Pakai alamat yang diawali https://.",
@@ -16240,10 +16224,8 @@
       "render": "Render",
       "other": "Server lain"
     },
-    "nameHelp": "Nama database yang tampil untukmu dan untuk agen.",
     "namePlaceholder": "Mis.: Produksi",
     "url": "Alamat database",
-    "urlHelp": "Diawali postgres://. Disimpan terenkripsi. Tidak ada yang melihatnya lagi, termasuk agen.",
     "urlPlaceholder": "postgres://user:sandi@host/db",
     "urlInvalid": "Tempel alamat yang diawali postgres://, atau isi kolom di bagian Lanjutan.",
     "scope": "Database mana",
@@ -16434,7 +16416,6 @@
     "addressInvalid": "Ketik email yang valid, seperti kamu@perusahaan.com.",
     "icloudHint": "Pakai alamat iCloud Mail-mu, seperti nama@icloud.com, meskipun Akun Apple-mu memakai {{name}}.",
     "password": "Kata sandi aplikasi",
-    "passwordHelp": "Disimpan terenkripsi di server. Tidak ada yang bisa melihatnya lagi.",
     "passwordInvalid": "Tempel kata sandi aplikasi.",
     "whatIs": "Apa itu kata sandi aplikasi?",
     "whatIsText": "Kata sandi khusus untuk agen. Kamu membuatnya di situs email-mu dan bisa menghapusnya kapan saja, tanpa mengubah kata sandimu sendiri.",
@@ -19332,7 +19313,6 @@
     "removeDefaultBlocked": "Pilih kunci default lain sebelum menghapus yang ini.",
     "provider": "Penyedia",
     "keysTitle": "Kunci penyedia",
-    "keysSubtitle": "Dienkripsi di server dan tidak pernah ditampilkan lagi. Agen memakai kunci yang kamu pilih.",
     "keyEndsIn": "Berakhiran {{hint}}",
     "keyAdded": "Ditambahkan {{when}}",
     "makeDefault": "Jadikan default",
@@ -19433,8 +19413,7 @@
           "appHint": "Gratis: pilih API dan salin kunci aplikasinya.",
           "openSite": "Buka GIPHY Developers",
           "paste": "Tempel di sini",
-          "placeholder": "Kunci GIPHY-mu",
-          "sealed": "Dienkripsi di server ini. Tidak akan ditampilkan lagi."
+          "placeholder": "Kunci GIPHY-mu"
         },
         "state": {
           "off": "Mati",

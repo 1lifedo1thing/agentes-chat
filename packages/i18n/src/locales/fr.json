@@ -2711,10 +2711,7 @@
         "lead": "Tu peux revenir à la conversation."
       },
       "connectAi": {
-        "lead": "Connecte-toi avec ton forfait IA ou ajoute une clé d'API.",
-        "forAgents_one": "{{agents}} pensera avec.",
-        "forAgents_many": "{{agents}} penseront avec.",
-        "forAgents_other": "{{agents}} penseront avec."
+        "lead": "Connecte-toi avec ton forfait IA ou ajoute une clé d'API."
       },
       "connect": {
         "lead": {
@@ -4143,7 +4140,6 @@
       "title": "Déjà connecté",
       "other": "Ou en connecter un autre",
       "manageKeys": "Gérer ou supprimer les clés",
-      "pickLine": "Choisissez un compte déjà connecté ici. {{name}} réfléchit avec.",
       "onlyOwner_one": "Encore {{count}} compte, à donner par {{name}} uniquement.",
       "onlyOwner_many": "Encore {{count}} comptes, à donner par {{name}} uniquement.",
       "onlyOwner_other": "Encore {{count}} comptes, à donner par {{name}} uniquement.",
@@ -4280,11 +4276,8 @@
     "key": {
       "title": "Clé API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter et d'autres",
-      "sub": "Vous payez à l'usage, directement au fournisseur.",
       "create": "Créer votre clé API {{provider}}",
       "paste": "Collez-la ici",
-      "forAll": "Tous les agents sans abonnement réfléchissent avec elle.",
-      "forAgent": "{{agent}} pensera avec elle.",
       "saved": "Enregistrée. Tous les agents sans abonnement réfléchissent avec elle.",
       "savedFor": "Enregistrée. {{agent}} pense maintenant avec {{label}}.",
       "savedAll": "Enregistrée. Les agents sans IA à eux pensent avec elle.",
@@ -5539,7 +5532,6 @@
       "newPassword": "Nouveau mot de passe",
       "newValue": "Nouvelle valeur",
       "newValueHelp": "Elle remplace celle enregistrée quand vous enregistrez.",
-      "sealedHelp": "Par sécurité, ce qui est enregistré ici ne s'affiche plus.",
       "keepValue": "Garder l'actuelle",
       "saved": "Enregistré",
       "delete": "Supprimer",
@@ -5549,7 +5541,6 @@
     },
     "use": {
       "title": "Utilisations récentes",
-      "none": "Personne ne l'a encore utilisé.",
       "fill": "{{agent}}, sur {{host}}",
       "fillSomewhere": "{{agent}} l'a saisi",
       "key": "{{agent}}, dans une commande",
@@ -5709,7 +5700,6 @@
       "forPersonal": "Ses éléments sont à vous seul.",
       "teamLocked": "Ses éléments seront à vous seul. Seul qui gère le Vault en connecte un pour l'équipe.",
       "teamLockedPersonal": "Ses éléments seront à vous seul. Seul qui gère le Vault en connecte un pour le partager.",
-      "sealed": "Ce que vous saisissez ici est chiffré et n'est plus jamais affiché.",
       "connected_one": "{{name}} connecté. {{count}} élément est arrivé.",
       "connected_other": "{{name}} connecté. {{count}} éléments sont arrivés.",
       "ready": "Connecté",
@@ -6981,8 +6971,6 @@
           "againTitle": "Se reconnecter à {{brand}}",
           "haveNote": "Vous avez déjà {{accounts}} ici. Pour un autre compte, copiez le lien et ouvrez-le dans une fenêtre privée.",
           "againNote": "Reconnectez-vous en tant que {{account}}. {{name}} réfléchit de nouveau avec ce compte dès que vous avez terminé.",
-          "footSignIn": "Vous saisissez votre mot de passe sur la page de {{brand}}.",
-          "footKey": "La clé part chiffrée directement vers {{computer}}.",
           "title": {
             "claude_code": "Ajouter un compte Claude",
             "codex": "Ajouter un compte ChatGPT",
@@ -12149,7 +12137,6 @@
       "openKeys": "Ouvrir les clés API",
       "paste": "Collez-la ici",
       "placeholder": "Votre clé TypeSafe",
-      "sealed": "Chiffrée sur ce serveur. Plus jamais affichée.",
       "invalid": "TypeSafe n'a pas accepté cette clé. Copiez-la de nouveau depuis la page des clés.",
       "savedNoCredit": "Enregistrée. Ajoutez du crédit chez TypeSafe et Jev démarre tout seul."
     },
@@ -12207,10 +12194,6 @@
     "of": "de {{name}}",
     "moreSpeed": "Vitesse et fenêtre de contexte",
     "whoThinks": "Qui pense",
-    "thinks_one": "{{names}} l'utilise pour réfléchir",
-    "thinks_many": "{{names}} l'utilisent pour réfléchir",
-    "thinks_other": "{{names}} l'utilisent pour réfléchir",
-    "thinksNone": "Aucun agent ne l'utilise pour réfléchir",
     "bulk": {
       "sub": "Choisissez l'IA, puis les agents qui la prennent."
     },
@@ -12366,7 +12349,6 @@
       "keyTitle": "Collez la clé ici",
       "keyLabel": "Clé {{plan}}",
       "keyShape": "Cela ne ressemble pas à une clé {{plan}}. Copiez la clé entière.",
-      "keySafe": "La clé est envoyée chiffrée à {{computer}} et reste uniquement là-bas.",
       "keySendFailed": "Impossible d'envoyer la clé. Vérifiez qu'elle est complète et réessayez.",
       "keySending": "Envoi de la clé à {{computer}}…",
       "keySent": "Clé envoyée. Fin de la connexion sur {{computer}}.",
@@ -12745,7 +12727,6 @@
       "keyPlaceholder": "Collez ici",
       "test": "Tester",
       "tested": "Ça marche. Les messages vocaux arrivent maintenant aux agents sous forme de texte.",
-      "sealed": "Conservée chiffrée sur votre serveur et plus jamais affichée.",
       "leaves": "L'audio des messages vocaux est envoyé à {{name}} pour devenir du texte.",
       "invalid": "La clé enregistrée ne s'ouvre pas sur ce serveur. Collez-la à nouveau."
     },
@@ -15918,7 +15899,6 @@
     "toolsName": "Outils de {{name}}",
     "connect": "Connecter",
     "apiKey": "Clé API",
-    "apiKeyHelp": "Stockée chiffrée sur le serveur. Personne ne la reverra.",
     "apiKeyInvalid": "Collez la clé API (au moins 8 caractères).",
     "serverUrl": "Adresse du serveur MCP",
     "serverUrlInvalid": "Utilisez une adresse qui commence par https://.",
@@ -17365,10 +17345,8 @@
       "render": "Render",
       "other": "Un autre serveur"
     },
-    "nameHelp": "Comment la base de données apparaît pour vous et pour les agents.",
     "namePlaceholder": "Ex. : Production",
     "url": "Adresse de la base de données",
-    "urlHelp": "Commence par postgres://. Stockée chiffrée. Personne ne la revoit, pas même les agents.",
     "urlPlaceholder": "postgres://utilisateur:mdp@hôte/base",
     "urlInvalid": "Collez une adresse qui commence par postgres://, ou remplissez les champs sous Avancé.",
     "scope": "Quelles bases",
@@ -17571,7 +17549,6 @@
     "addressInvalid": "Saisissez un e-mail valide, comme vous@entreprise.com.",
     "icloudHint": "Utilisez votre adresse iCloud Mail, comme nom@icloud.com, même si votre compte Apple utilise {{name}}.",
     "password": "Mot de passe d'app",
-    "passwordHelp": "Stocké chiffré sur le serveur. Personne ne le revoit.",
     "passwordInvalid": "Collez le mot de passe d'app.",
     "whatIs": "Qu'est-ce qu'un mot de passe d'app ?",
     "whatIsText": "Un mot de passe rien que pour les agents. Vous le créez sur le site de votre messagerie et pouvez le supprimer à tout moment, sans changer votre propre mot de passe.",
@@ -20553,7 +20530,6 @@
     "removeDefaultBlocked": "Choisissez une autre clé par défaut avant de supprimer celle-ci.",
     "provider": "Fournisseur",
     "keysTitle": "Clés des fournisseurs",
-    "keysSubtitle": "Chiffrées sur le serveur et plus jamais affichées. Les agents utilisent la clé que vous choisissez.",
     "keyEndsIn": "Se termine par {{hint}}",
     "keyAdded": "Ajoutée {{when}}",
     "makeDefault": "Définir par défaut",
@@ -20664,8 +20640,7 @@
           "appHint": "C'est gratuit : choisissez API et copiez la clé de l'application.",
           "openSite": "Ouvrir GIPHY Developers",
           "paste": "Collez-la ici",
-          "placeholder": "Votre clé GIPHY",
-          "sealed": "Chiffrée sur ce serveur. Plus jamais affichée."
+          "placeholder": "Votre clé GIPHY"
         },
         "state": {
           "off": "Désactivée",

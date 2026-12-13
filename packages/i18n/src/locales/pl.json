@@ -2797,11 +2797,7 @@
         "lead": "Możesz już wrócić do czatu."
       },
       "connectAi": {
-        "lead": "Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "forAgents_one": "{{agents}} będzie z nim myśleć.",
-        "forAgents_few": "{{agents}} będą z nim myśleć.",
-        "forAgents_many": "{{agents}} będą z nim myśleć.",
-        "forAgents_other": "{{agents}} będą z nim myśleć."
+        "lead": "Zaloguj się swoim planem AI albo dodaj klucz API."
       },
       "connect": {
         "lead": {
@@ -4301,7 +4297,6 @@
       "title": "Już połączone",
       "other": "Albo połącz inne",
       "manageKeys": "Zarządzaj kluczami lub je usuń",
-      "pickLine": "Wybierz konto już tu połączone. {{name}} myśli z jego pomocą.",
       "onlyOwner_one": "Jeszcze {{count}} konto, które może przekazać tylko {{name}}.",
       "onlyOwner_few": "Jeszcze {{count}} konta, które może przekazać tylko {{name}}.",
       "onlyOwner_many": "Jeszcze {{count}} kont, które może przekazać tylko {{name}}.",
@@ -4445,11 +4440,8 @@
     "key": {
       "title": "Klucz API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter i inne",
-      "sub": "Płacisz za użycie, bezpośrednio dostawcy.",
       "create": "Utwórz klucz API {{provider}}",
       "paste": "Wklej go tutaj",
-      "forAll": "Myślą z nim wszyscy agenci bez planu.",
-      "forAgent": "{{agent}} będzie z nim myśleć.",
       "saved": "Zapisano. Myślą z nim wszyscy agenci bez planu.",
       "savedFor": "Zapisano. {{agent}} myśli teraz z {{label}}.",
       "savedAll": "Zapisano. Agenci bez własnej AI myślą z nim.",
@@ -5724,7 +5716,6 @@
       "newPassword": "Nowe hasło",
       "newValue": "Nowa wartość",
       "newValueHelp": "Zastąpi zapisaną wartość, gdy zapiszesz.",
-      "sealedHelp": "Ze względów bezpieczeństwa to, co tu zapisano, nie jest już pokazywane.",
       "keepValue": "Zachowaj obecną",
       "saved": "Zapisano",
       "delete": "Usuń",
@@ -5734,7 +5725,6 @@
     },
     "use": {
       "title": "Ostatnie użycia",
-      "none": "Nikt jeszcze go nie użył.",
       "fill": "{{agent}}, na {{host}}",
       "fillSomewhere": "{{agent}}: wpisanie",
       "key": "{{agent}}, w poleceniu",
@@ -5920,7 +5910,6 @@
       "forPersonal": "Jego elementy należą tylko do ciebie.",
       "teamLocked": "Jego elementy będą należeć tylko do ciebie. Tylko zarządzający Vault łączą menedżer dla zespołu.",
       "teamLockedPersonal": "Jego elementy będą należeć tylko do ciebie. Tylko zarządzający Vault łączą menedżer do udostępniania.",
-      "sealed": "To, co tu wpiszesz, zostanie zaszyfrowane i nigdy więcej nie będzie pokazane.",
       "connected_one": "Połączono z {{name}}. Przyszedł {{count}} element.",
       "connected_few": "Połączono z {{name}}. Przyszły {{count}} elementy.",
       "connected_many": "Połączono z {{name}}. Przyszło {{count}} elementów.",
@@ -7244,8 +7233,6 @@
           "againTitle": "Zaloguj się ponownie do {{brand}}",
           "haveNote": "Masz tu już {{accounts}}. Aby użyć innego konta, skopiuj link i otwórz go w oknie prywatnym.",
           "againNote": "Zaloguj się ponownie jako {{account}}. {{name}} znów będzie myśleć z tym kontem, gdy tylko skończysz.",
-          "footSignIn": "Hasło wpisujesz na stronie {{brand}}.",
-          "footKey": "Klucz trafia zaszyfrowany prosto do: {{computer}}.",
           "title": {
             "claude_code": "Dodaj konto Claude",
             "codex": "Dodaj konto ChatGPT",
@@ -12577,7 +12564,6 @@
       "openKeys": "Otwórz klucze API",
       "paste": "Wklej go tutaj",
       "placeholder": "Twój klucz TypeSafe",
-      "sealed": "Zaszyfrowany na tym serwerze. Nie zostanie już pokazany.",
       "invalid": "TypeSafe nie przyjął tego klucza. Skopiuj go ponownie ze strony kluczy.",
       "savedNoCredit": "Zapisano. Doładuj środki w TypeSafe, a Jev ruszy sam."
     },
@@ -12636,11 +12622,6 @@
     "of": "należy do: {{name}}",
     "moreSpeed": "Szybkość i okno kontekstu",
     "whoThinks": "Kto myśli",
-    "thinks_one": "{{names}} myśli z tym kontem",
-    "thinks_few": "{{names}} myślą z tym kontem",
-    "thinks_many": "{{names}} myślą z tym kontem",
-    "thinks_other": "{{names}} myślą z tym kontem",
-    "thinksNone": "Żaden agent nie myśli z tym kontem",
     "bulk": {
       "sub": "Wybierz AI, a potem agentów, którzy mają jej używać."
     },
@@ -12799,7 +12780,6 @@
       "keyTitle": "Wklej tutaj klucz",
       "keyLabel": "Klucz {{plan}}",
       "keyShape": "To nie wygląda na klucz {{plan}}. Skopiuj cały klucz.",
-      "keySafe": "Klucz trafia zaszyfrowany na {{computer}} i zostaje tylko tam.",
       "keySendFailed": "Nie udało się wysłać klucza. Sprawdź, czy jest cały, i spróbuj ponownie.",
       "keySending": "Wysyłanie klucza na {{computer}}…",
       "keySent": "Klucz wysłany. Kończenie logowania na komputerze {{computer}}.",
@@ -13184,7 +13164,6 @@
       "keyPlaceholder": "Wklej tutaj",
       "test": "Sprawdź",
       "tested": "Działa. Teraz wiadomości głosowe trafiają do agentów jako tekst.",
-      "sealed": "Przechowywany w postaci zaszyfrowanej na twoim serwerze i nigdy więcej nie pokazywany.",
       "leaves": "Dźwięk z wiadomości głosowych trafia do {{name}}, aby stać się tekstem.",
       "invalid": "Zapisany klucz nie otwiera się na tym serwerze. Wklej go ponownie."
     },
@@ -16481,7 +16460,6 @@
     "toolsName": "Narzędzia {{name}}",
     "connect": "Połącz",
     "apiKey": "Klucz API",
-    "apiKeyHelp": "Przechowywany na serwerze w postaci zaszyfrowanej. Nikt już go nie zobaczy.",
     "apiKeyInvalid": "Wklej klucz API (co najmniej 8 znaków).",
     "serverUrl": "Adres serwera MCP",
     "serverUrlInvalid": "Użyj adresu, który zaczyna się od https://.",
@@ -17953,10 +17931,8 @@
       "render": "Render",
       "other": "Inny serwer"
     },
-    "nameHelp": "Jak baza danych będzie się wyświetlać tobie i agentom.",
     "namePlaceholder": "Np. Produkcja",
     "url": "Adres bazy danych",
-    "urlHelp": "Zaczyna się od postgres://. Zapisany w postaci zaszyfrowanej. Nikt go już nie zobaczy, nawet agenci.",
     "urlPlaceholder": "postgres://user:haslo@host/db",
     "urlInvalid": "Wklej adres zaczynający się od postgres:// albo wypełnij pola w sekcji Zaawansowane.",
     "scope": "Które bazy",
@@ -18165,7 +18141,6 @@
     "addressInvalid": "Wpisz prawidłowy adres e-mail, na przykład ty@firma.com.",
     "icloudHint": "Użyj adresu iCloud Mail, na przykład imie@icloud.com, nawet jeśli twoje Konto Apple używa {{name}}.",
     "password": "Hasło aplikacji",
-    "passwordHelp": "Przechowywane w postaci zaszyfrowanej na serwerze. Nikt go już nie zobaczy.",
     "passwordInvalid": "Wklej hasło aplikacji.",
     "whatIs": "Co to jest hasło aplikacji?",
     "whatIsText": "Hasło tylko dla agentów. Tworzysz je na stronie swojej poczty i możesz je usunąć w dowolnej chwili, bez zmiany własnego hasła.",
@@ -21190,7 +21165,6 @@
     "removeDefaultBlocked": "Zanim usuniesz ten klucz, wybierz inny domyślny.",
     "provider": "Dostawca",
     "keysTitle": "Klucze dostawców",
-    "keysSubtitle": "Zaszyfrowane na serwerze i już nigdy niepokazywane. Agenci używają klucza, który wybierzesz.",
     "keyEndsIn": "Kończy się na {{hint}}",
     "keyAdded": "Dodano {{when}}",
     "makeDefault": "Ustaw jako domyślny",
@@ -21306,8 +21280,7 @@
           "appHint": "To nic nie kosztuje: wybierz API i skopiuj klucz aplikacji.",
           "openSite": "Otwórz GIPHY Developers",
           "paste": "Wklej go tutaj",
-          "placeholder": "Twój klucz GIPHY",
-          "sealed": "Zaszyfrowany na tym serwerze. Już nigdy się nie pokaże."
+          "placeholder": "Twój klucz GIPHY"
         },
         "state": {
           "off": "Wyłączony",

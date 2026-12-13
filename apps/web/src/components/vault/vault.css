@@ -451,14 +451,6 @@ html:not([data-pointer]) .vlt-list .vlt-row:focus-visible {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* What the lines mean, as plain words under them (nothing inside the dialog's section gets a fill of its own). */
-.vlt-access__sentence {
-  margin: 0;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--ink2);
-  text-wrap: pretty;
-}
 .vlt-access__follow {
   display: flex;
   flex-direction: column;

@@ -2532,8 +2532,7 @@
         "lead": "チャットに戻れます。"
       },
       "connectAi": {
-        "lead": "AIプランでサインインするか、APIキーを追加してください。",
-        "forAgents_other": "{{agents}}がこれで考えます。"
+        "lead": "AIプランでサインインするか、APIキーを追加してください。"
       },
       "connect": {
         "lead": {
@@ -3816,7 +3815,6 @@
       "title": "接続済み",
       "other": "または別のものを接続",
       "manageKeys": "キーを管理または削除",
-      "pickLine": "ここで接続済みのアカウントを選んでください。{{name}}はそのアカウントで考えます。",
       "onlyOwner_other": "{{name}}だけが渡せるアカウントがあと{{count}}件あります。",
       "moreAgents_other": "ほか{{count}}体のエージェント",
       "plenty": "余裕あり"
@@ -3941,11 +3939,8 @@
     "key": {
       "title": "APIキー",
       "makers": "Claude、OpenAI、Gemini、OpenRouterなど",
-      "sub": "使った分だけ、プロバイダーに直接支払います。",
       "create": "{{provider}}のAPIキーを作成",
       "paste": "ここに貼り付け",
-      "forAll": "プランのないエージェントは、すべてこのキーで動きます。",
-      "forAgent": "{{agent}}はこのキーで考えます。",
       "saved": "保存しました。プランのないエージェントは、すべてこのキーで動きます。",
       "savedFor": "保存しました。{{agent}}は{{label}}で考えます。",
       "savedAll": "保存しました。自分のAIがないエージェントはこのキーで考えます。",
@@ -5152,7 +5147,6 @@
       "newPassword": "新しいパスワード",
       "newValue": "新しい値",
       "newValueHelp": "保存すると、保存済みの値が置き換わります。",
-      "sealedHelp": "安全のため、ここに保存した内容は二度と表示されません。",
       "keepValue": "今の値を残す",
       "saved": "保存しました",
       "delete": "削除",
@@ -5162,7 +5156,6 @@
     },
     "use": {
       "title": "最近の使用",
-      "none": "まだ誰も使っていません。",
       "fill": "{{agent}}、{{host}}で",
       "fillSomewhere": "{{agent}}が入力",
       "key": "{{agent}}、コマンドで",
@@ -5309,7 +5302,6 @@
       "forPersonal": "項目はあなただけのものです。",
       "teamLocked": "項目はあなただけのものになります。チーム用に接続できるのはVaultを管理する人だけです。",
       "teamLockedPersonal": "項目はあなただけのものになります。共有用に接続できるのはVaultを管理する人だけです。",
-      "sealed": "ここに入力した内容は暗号化され、二度と表示されません。",
       "connected_other": "{{name}}を接続しました。{{count}}件の項目が届きました。",
       "ready": "接続済み",
       "syncing": "同期中",
@@ -6461,8 +6453,6 @@
           "againTitle": "{{brand}}にもう一度ログイン",
           "haveNote": "ここにはすでに{{accounts}}があります。別のアカウントにするには、リンクをコピーしてプライベートウィンドウで開いてください。",
           "againNote": "{{account}}としてもう一度ログインしてください。完了するとすぐに、{{name}}はまたこのアカウントで考えます。",
-          "footSignIn": "パスワードは{{brand}}のページで入力します。",
-          "footKey": "キーは暗号化されて{{computer}}に直接送られます。",
           "title": {
             "claude_code": "Claudeアカウントを追加",
             "codex": "ChatGPTアカウントを追加",
@@ -11241,7 +11231,6 @@
       "openKeys": "APIキーを開く",
       "paste": "ここに貼り付け",
       "placeholder": "TypeSafeのキー",
-      "sealed": "このサーバーで暗号化されます。二度と表示されません。",
       "invalid": "TypeSafeがこのキーを受け付けませんでした。キーのページからもう一度コピーしてください。",
       "savedNoCredit": "保存しました。TypeSafeでクレジットを追加すると、Jevが自動で動き始めます。"
     },
@@ -11297,8 +11286,6 @@
     "of": "{{name}}さんの",
     "moreSpeed": "速度とコンテキストウィンドウ",
     "whoThinks": "考える担当",
-    "thinks_other": "{{names}}がこのアカウントで考えています",
-    "thinksNone": "このアカウントで考えているエージェントはいません",
     "bulk": {
       "sub": "AIを選び、次にそれを使うエージェントを選びます。"
     },
@@ -11443,7 +11430,6 @@
       "keyTitle": "ここにキーを貼り付け",
       "keyLabel": "{{plan}}のキー",
       "keyShape": "{{plan}}のキーではないようです。キー全体をコピーしてください。",
-      "keySafe": "キーは暗号化されて{{computer}}に送られ、そこにだけ保存されます。",
       "keySendFailed": "キーを送信できませんでした。キー全体がそろっているか確認して、もう一度お試しください。",
       "keySending": "{{computer}}にキーを送信しています…",
       "keySent": "キーを送信しました。{{computer}}でログインを完了しています。",
@@ -11785,7 +11771,6 @@
       "keyPlaceholder": "ここに貼り付け",
       "test": "テスト",
       "tested": "動作しています。これでボイスメッセージがテキストとしてエージェントに届きます。",
-      "sealed": "サーバーに暗号化して保存され、二度と表示されません。",
       "leaves": "ボイスメッセージの音声は、テキストにするために{{name}}に送られます。",
       "invalid": "保存されたキーはこのサーバーでは開けません。もう一度貼り付けてください。"
     },
@@ -14777,7 +14762,6 @@
     "toolsName": "{{name}}のツール",
     "connect": "接続",
     "apiKey": "APIキー",
-    "apiKeyHelp": "サーバーに暗号化して保存されます。誰も二度と見ることはできません。",
     "apiKeyInvalid": "APIキーを貼り付けてください（8文字以上）。",
     "serverUrl": "MCPサーバーのアドレス",
     "serverUrlInvalid": "https://で始まるアドレスを使ってください。",
@@ -16180,10 +16164,8 @@
       "render": "Render",
       "other": "別のサーバー"
     },
-    "nameHelp": "あなたとエージェントに表示されるデータベース名。",
     "namePlaceholder": "例: 本番環境",
     "url": "データベースのアドレス",
-    "urlHelp": "postgres:// で始まります。暗号化して保存され、エージェントを含め誰も再び見られません。",
     "urlPlaceholder": "postgres://ユーザー:パスワード@ホスト/DB",
     "urlInvalid": "postgres://で始まるアドレスを貼り付けるか、「詳細」の項目を入力してください。",
     "scope": "対象のデータベース",
@@ -16374,7 +16356,6 @@
     "addressInvalid": "you@company.comのような有効なメールアドレスを入力してください。",
     "icloudHint": "Apple Accountが{{name}}を使っていても、name@icloud.comのようなiCloudメールのアドレスを使ってください。",
     "password": "アプリパスワード",
-    "passwordHelp": "サーバーに暗号化して保存されます。二度と誰にも表示されません。",
     "passwordInvalid": "アプリパスワードを貼り付けてください。",
     "whatIs": "アプリパスワードとは？",
     "whatIsText": "エージェント専用のパスワードです。メールのサイトで作成し、ご自身のパスワードを変えずにいつでも削除できます。",
@@ -19272,7 +19253,6 @@
     "removeDefaultBlocked": "このキーを削除する前に、別のキーをデフォルトにしてください。",
     "provider": "プロバイダー",
     "keysTitle": "プロバイダーのキー",
-    "keysSubtitle": "サーバー上で暗号化され、二度と表示されません。エージェントは選んだキーを使います。",
     "keyEndsIn": "末尾{{hint}}",
     "keyAdded": "{{when}}に追加",
     "makeDefault": "デフォルトにする",
@@ -19373,8 +19353,7 @@
           "appHint": "無料です。APIを選び、アプリのキーをコピーしてください。",
           "openSite": "GIPHY Developersを開く",
           "paste": "ここに貼り付け",
-          "placeholder": "GIPHYキー",
-          "sealed": "このサーバーで暗号化され、再表示されません。"
+          "placeholder": "GIPHYキー"
         },
         "state": {
           "off": "オフ",

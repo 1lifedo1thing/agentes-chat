@@ -2619,9 +2619,7 @@
         "lead": "Artık sohbete dönebilirsin."
       },
       "connectAi": {
-        "lead": "Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle.",
-        "forAgents_one": "{{agents}} bununla düşünecek.",
-        "forAgents_other": "{{agents}} bununla düşünecek."
+        "lead": "Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle."
       },
       "connect": {
         "lead": {
@@ -3972,7 +3970,6 @@
       "title": "Zaten bağlı",
       "other": "Ya da başka birini bağlayın",
       "manageKeys": "Anahtarları yönet veya sil",
-      "pickLine": "Burada zaten bağlı bir hesap seçin. {{name}} onunla düşünür.",
       "onlyOwner_one": "Yalnızca {{name}} tarafından verilebilecek {{count}} hesap daha var.",
       "onlyOwner_other": "Yalnızca {{name}} tarafından verilebilecek {{count}} hesap daha var.",
       "moreAgents_one": "ve {{count}} ajan daha",
@@ -4103,11 +4100,8 @@
     "key": {
       "title": "API anahtarı",
       "makers": "Claude, OpenAI, Gemini, OpenRouter ve diğerleri",
-      "sub": "Kullandıkça doğrudan sağlayıcıya ödersiniz.",
       "create": "{{provider}} API anahtarınızı oluşturun",
       "paste": "Buraya yapıştırın",
-      "forAll": "Planı olmayan her ajan bununla düşünür.",
-      "forAgent": "{{agent}} bununla düşünecek.",
       "saved": "Kaydedildi. Planı olmayan her ajan bununla düşünür.",
       "savedFor": "Kaydedildi. {{agent}} artık {{label}} ile düşünüyor.",
       "savedAll": "Kaydedildi. Kendi yapay zekası olmayan ajanlar bununla düşünüyor.",
@@ -5335,7 +5329,6 @@
       "newPassword": "Yeni şifre",
       "newValue": "Yeni değer",
       "newValueHelp": "Kaydettiğinizde kayıtlı olanın yerini alır.",
-      "sealedHelp": "Güvenlik için burada kaydedilenler bir daha gösterilmez.",
       "keepValue": "Mevcut olanı koru",
       "saved": "Kaydedildi",
       "delete": "Sil",
@@ -5345,7 +5338,6 @@
     },
     "use": {
       "title": "Son kullanımlar",
-      "none": "Henüz kimse kullanmadı.",
       "fill": "{{agent}}, {{host}} üzerinde",
       "fillSomewhere": "{{agent}} yazdı",
       "key": "{{agent}}, bir komutta",
@@ -5505,7 +5497,6 @@
       "forPersonal": "Öğeleri yalnızca size aittir.",
       "teamLocked": "Öğeleri yalnızca size ait olacak. Ekip için bağlantıyı yalnızca Vault'u yönetenler kurar.",
       "teamLockedPersonal": "Öğeleri yalnızca size ait olacak. Paylaşmak için bağlantıyı yalnızca Vault'u yönetenler kurar.",
-      "sealed": "Buraya yazdıklarınız şifrelenir ve bir daha gösterilmez.",
       "connected_one": "{{name}} bağlandı. {{count}} öğe geldi.",
       "connected_other": "{{name}} bağlandı. {{count}} öğe geldi.",
       "ready": "Bağlı",
@@ -6707,8 +6698,6 @@
           "againTitle": "{{brand}} hesabına yeniden giriş yap",
           "haveNote": "Burada zaten {{accounts}} var. Başka bir hesap için bağlantıyı kopyalayıp gizli bir pencerede açın.",
           "againNote": "{{account}} olarak yeniden giriş yapın. İşiniz biter bitmez {{name}} yeniden onunla düşünür.",
-          "footSignIn": "Şifrenizi {{brand}} sayfasında girersiniz.",
-          "footKey": "Anahtar şifrelenmiş olarak doğrudan {{computer}} bilgisayarına gider.",
           "title": {
             "claude_code": "Claude hesabı ekle",
             "codex": "ChatGPT hesabı ekle",
@@ -11655,7 +11644,6 @@
       "openKeys": "API anahtarlarını aç",
       "paste": "Buraya yapıştırın",
       "placeholder": "TypeSafe anahtarınız",
-      "sealed": "Bu sunucuda şifrelenir. Bir daha gösterilmez.",
       "invalid": "TypeSafe bu anahtarı kabul etmedi. Anahtarlar sayfasından tekrar kopyalayın.",
       "savedNoCredit": "Kaydedildi. TypeSafe'te kredi ekleyin, Jev kendiliğinden başlar."
     },
@@ -11712,9 +11700,6 @@
     "of": "{{name}} kişisinin",
     "moreSpeed": "Hız ve bağlam penceresi",
     "whoThinks": "Kim düşünüyor",
-    "thinks_one": "{{names}} bununla düşünüyor",
-    "thinks_other": "{{names}} bununla düşünüyor",
-    "thinksNone": "Bununla düşünen ajan yok",
     "bulk": {
       "sub": "Yapay zekâyı, sonra onu kullanacak ajanları seçin."
     },
@@ -11861,7 +11846,6 @@
       "keyTitle": "Anahtarı buraya yapıştırın",
       "keyLabel": "{{plan}} anahtarı",
       "keyShape": "Bu bir {{plan}} anahtarı gibi görünmüyor. Anahtarın tamamını kopyalayın.",
-      "keySafe": "Anahtar şifreli olarak {{computer}} bilgisayarına gider ve yalnızca orada kalır.",
       "keySendFailed": "Anahtar gönderilemedi. Eksiksiz olduğunu kontrol edip tekrar deneyin.",
       "keySending": "Anahtar {{computer}} bilgisayarına gönderiliyor…",
       "keySent": "Anahtar gönderildi. Giriş {{computer}} üzerinde tamamlanıyor.",
@@ -12211,7 +12195,6 @@
       "keyPlaceholder": "Buraya yapıştırın",
       "test": "Test et",
       "tested": "Çalışıyor. Sesli mesajlar artık ajanlara metin olarak ulaşıyor.",
-      "sealed": "Sunucunuzda şifreli olarak saklanır ve bir daha gösterilmez.",
       "leaves": "Sesli mesajların sesi metne dönüşmek için {{name}} hizmetine gider.",
       "invalid": "Kayıtlı anahtar bu sunucuda açılmıyor. Tekrar yapıştırın."
     },
@@ -15300,7 +15283,6 @@
     "toolsName": "{{name}} araçları",
     "connect": "Bağla",
     "apiKey": "API anahtarı",
-    "apiKeyHelp": "Sunucuda şifreli olarak saklanır. Kimse onu bir daha göremez.",
     "apiKeyInvalid": "API anahtarını yapıştırın (en az 8 karakter).",
     "serverUrl": "MCP sunucusu adresi",
     "serverUrlInvalid": "https:// ile başlayan bir adres kullanın.",
@@ -16726,10 +16708,8 @@
       "render": "Render",
       "other": "Başka bir sunucu"
     },
-    "nameHelp": "Veritabanının size ve ajanlara nasıl görüneceği.",
     "namePlaceholder": "Örn.: Üretim",
     "url": "Veritabanı adresi",
-    "urlHelp": "postgres:// ile başlar. Şifreli saklanır. Ajanlar dahil kimse bir daha göremez.",
     "urlPlaceholder": "postgres://user:password@host/db",
     "urlInvalid": "postgres:// ile başlayan bir adres yapıştırın ya da Gelişmiş altındaki alanları doldurun.",
     "scope": "Hangi veritabanları",
@@ -16926,7 +16906,6 @@
     "addressInvalid": "Geçerli bir e-posta yazın, örneğin siz@sirket.com.",
     "icloudHint": "Apple Hesabınız {{name}} kullansa bile iCloud Mail adresinizi kullanın, örneğin ad@icloud.com.",
     "password": "Uygulama şifresi",
-    "passwordHelp": "Sunucuda şifreli saklanır. Kimse bir daha görmez.",
     "passwordInvalid": "Uygulama şifresini yapıştırın.",
     "whatIs": "Uygulama şifresi nedir?",
     "whatIsText": "Yalnızca ajanlar için bir şifre. E-postanızın sitesinde oluşturursunuz ve kendi şifrenizi değiştirmeden istediğiniz zaman silebilirsiniz.",
@@ -19866,7 +19845,6 @@
     "removeDefaultBlocked": "Bunu silmeden önce başka bir varsayılan anahtar seçin.",
     "provider": "Sağlayıcı",
     "keysTitle": "Sağlayıcı anahtarları",
-    "keysSubtitle": "Sunucuda şifrelenir ve bir daha gösterilmez. Ajanlar seçtiğiniz anahtarı kullanır.",
     "keyEndsIn": "Sonu {{hint}}",
     "keyAdded": "{{when}} eklendi",
     "makeDefault": "Varsayılan yap",
@@ -19972,8 +19950,7 @@
           "appHint": "Ücretsiz: API'yi seçin ve uygulamanın anahtarını kopyalayın.",
           "openSite": "GIPHY Developers'ı aç",
           "paste": "Buraya yapıştırın",
-          "placeholder": "GIPHY anahtarınız",
-          "sealed": "Bu sunucuda şifrelenir. Bir daha gösterilmez."
+          "placeholder": "GIPHY anahtarınız"
         },
         "state": {
           "off": "Kapalı",

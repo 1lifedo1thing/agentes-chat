@@ -631,7 +631,7 @@ function ConnectStep({
     ? t("connectFlow.telegram.steps")
     : gitHost
       ? t(`connectFlow.git.tokenHelp.${gitHost}`)
-      : t("connectors.apiKeyHelp");
+      : null;
   const notApproved = needsKey?.reason === "not_approved";
   // The server asked for a key: the dialog says so in its own words, under its name.
   const asked = needsKey !== null && !notApproved;
@@ -704,7 +704,7 @@ function ConnectStep({
       <Field
         label={keyLabel}
         id="cflow-key"
-        hint={{ name: t("common.about", { label: keyLabel }), text: keyHelp }}
+        {...(keyHelp ? { hint: { name: t("common.about", { label: keyLabel }), text: keyHelp } } : {})}
         error={keyError}
       >
         <Input

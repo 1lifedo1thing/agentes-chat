@@ -2532,8 +2532,7 @@
         "lead": "现在可以回到聊天了。"
       },
       "connectAi": {
-        "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。",
-        "forAgents_other": "{{agents}} 会用它思考。"
+        "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。"
       },
       "connect": {
         "lead": {
@@ -3816,7 +3815,6 @@
       "title": "已连接",
       "other": "或连接其他",
       "manageKeys": "管理或删除密钥",
-      "pickLine": "选择一个已在这里连接的账号。{{name}} 会用它思考。",
       "onlyOwner_other": "还有 {{count}} 个账号，只有 {{name}} 能提供。",
       "moreAgents_other": "以及另外 {{count}} 个智能体",
       "plenty": "余量充足"
@@ -3941,11 +3939,8 @@
     "key": {
       "title": "API 密钥",
       "makers": "Claude、OpenAI、Gemini、OpenRouter 等",
-      "sub": "按用量付费，直接付给服务商。",
       "create": "创建你的 {{provider}} API 密钥",
       "paste": "粘贴到这里",
-      "forAll": "所有没有套餐的智能体都用它来思考。",
-      "forAgent": "{{agent}} 将用它思考。",
       "saved": "已保存。所有没有套餐的智能体都用它来思考。",
       "savedFor": "已保存。{{agent}} 现在用 {{label}} 思考。",
       "savedAll": "已保存。没有自己 AI 的智能体用它思考。",
@@ -5152,7 +5147,6 @@
       "newPassword": "新密码",
       "newValue": "新值",
       "newValueHelp": "保存时会替换已保存的值。",
-      "sealedHelp": "为了安全，这里保存的内容不会再显示。",
       "keepValue": "保留当前值",
       "saved": "已保存",
       "delete": "删除",
@@ -5162,7 +5156,6 @@
     },
     "use": {
       "title": "最近使用",
-      "none": "还没有人使用过。",
       "fill": "{{agent}}，在 {{host}}",
       "fillSomewhere": "{{agent}} 输入了它",
       "key": "{{agent}}，在命令中",
@@ -5309,7 +5302,6 @@
       "forPersonal": "其中的项目只属于你。",
       "teamLocked": "其中的项目将只属于你。只有管理 Vault 的人才能为团队连接。",
       "teamLockedPersonal": "其中的项目将只属于你。只有管理 Vault 的人才能连接一个用于共享。",
-      "sealed": "你在这里输入的内容会加密，不会再次显示。",
       "connected_other": "已连接 {{name}}。导入了 {{count}} 个项目。",
       "ready": "已连接",
       "syncing": "正在同步",
@@ -6482,8 +6474,6 @@
           "againTitle": "重新登录 {{brand}}",
           "haveNote": "你在这里已经有 {{accounts}}。要用其他账号，请复制链接并在无痕窗口中打开。",
           "againNote": "以 {{account}} 重新登录。你一完成，{{name}} 就会再次用它思考。",
-          "footSignIn": "你在 {{brand}} 的页面上输入密码。",
-          "footKey": "密钥会加密后直接发送到 {{computer}}。",
           "title": {
             "claude_code": "添加 Claude 账号",
             "codex": "添加 ChatGPT 账号",
@@ -11285,7 +11275,6 @@
       "openKeys": "打开 API 密钥",
       "paste": "粘贴到这里",
       "placeholder": "你的 TypeSafe 密钥",
-      "sealed": "已在此服务器上加密，不会再次显示。",
       "invalid": "TypeSafe 不接受这个密钥。请从密钥页面重新复制。",
       "savedNoCredit": "已保存。在 TypeSafe 充值后，Jev 会自动开始工作。"
     },
@@ -11341,8 +11330,6 @@
     "of": "{{name}} 的",
     "moreSpeed": "速度和上下文窗口",
     "whoThinks": "由谁思考",
-    "thinks_other": "{{names}} 用它思考",
-    "thinksNone": "没有智能体用它思考",
     "bulk": {
       "sub": "先选 AI，再选使用它的智能体。"
     },
@@ -11495,7 +11482,6 @@
       "keyTitle": "在这里粘贴密钥",
       "keyLabel": "{{plan}} 密钥",
       "keyShape": "这看起来不像 {{plan}} 密钥。请复制完整的密钥。",
-      "keySafe": "密钥会加密发送到 {{computer}}，并只保存在那里。",
       "keySendFailed": "无法发送密钥。请确认密钥完整后重试。",
       "keySending": "正在把密钥发送到 {{computer}}…",
       "keySent": "密钥已发送。正在 {{computer}} 上完成登录。",
@@ -11858,7 +11844,6 @@
       "keyPlaceholder": "粘贴到这里",
       "test": "测试",
       "tested": "可以用了。现在语音消息会以文字形式传给智能体。",
-      "sealed": "加密保存在你的服务器上，不会再次显示。",
       "leaves": "语音消息的音频会发送到 {{name}} 转成文字。",
       "invalid": "保存的密钥无法在这台服务器上打开。请重新粘贴。"
     },
@@ -14847,7 +14832,6 @@
     "toolsName": "{{name}} 的工具",
     "connect": "连接",
     "apiKey": "API 密钥",
-    "apiKeyHelp": "加密保存在服务器上，之后任何人都无法再查看。",
     "apiKeyInvalid": "请粘贴 API 密钥（至少 8 个字符）。",
     "serverUrl": "MCP 服务器地址",
     "serverUrlInvalid": "请使用以 https:// 开头的地址。",
@@ -16250,10 +16234,8 @@
       "render": "Render",
       "other": "其他服务器"
     },
-    "nameHelp": "这个数据库对你和智能体显示的名称。",
     "namePlaceholder": "例如：生产环境",
     "url": "数据库地址",
-    "urlHelp": "以 postgres:// 开头。加密保存，之后没人能再看到，智能体也不能。",
     "urlPlaceholder": "postgres://user:password@host/db",
     "urlInvalid": "请粘贴以 postgres:// 开头的地址，或填写“高级”下的各项。",
     "scope": "哪些数据库",
@@ -16444,7 +16426,6 @@
     "addressInvalid": "请输入有效的邮箱，比如 you@company.com。",
     "icloudHint": "请使用你的 iCloud 邮件地址，比如 name@icloud.com，即使你的 Apple 账户使用的是 {{name}}。",
     "password": "应用专用密码",
-    "passwordHelp": "在服务器上加密存储。之后谁也看不到。",
     "passwordInvalid": "请粘贴应用专用密码。",
     "whatIs": "什么是应用专用密码？",
     "whatIsText": "专供智能体使用的密码。你在邮箱服务商的网站上创建，随时可以删除，不会影响你自己的密码。",
@@ -19342,7 +19323,6 @@
     "removeDefaultBlocked": "删除前请先选择另一个默认密钥。",
     "provider": "服务商",
     "keysTitle": "服务商密钥",
-    "keysSubtitle": "在服务器上加密保存，不会再显示。智能体使用你选择的密钥。",
     "keyEndsIn": "结尾为 {{hint}}",
     "keyAdded": "{{when}}添加",
     "makeDefault": "设为默认",
@@ -19443,8 +19423,7 @@
           "appHint": "免费：选择 API，然后复制应用的密钥。",
           "openSite": "打开 GIPHY Developers",
           "paste": "粘贴到这里",
-          "placeholder": "你的 GIPHY 密钥",
-          "sealed": "已在此服务器上加密，不会再次显示。"
+          "placeholder": "你的 GIPHY 密钥"
         },
         "state": {
           "off": "已关闭",

@@ -186,7 +186,7 @@ export function JevSteps({
               // Settings opens the steps in place of the button pressed: the field takes the focus.
               autoFocus={focus ?? Boolean(onCancel)}
               invalid={Boolean(error)}
-              aria-describedby={below}
+              aria-describedby={error ? below : undefined}
               onChange={(e) => onChange(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key !== "Enter" || !onSave) return;
@@ -206,9 +206,11 @@ export function JevSteps({
             </Button>
           )}
         </span>
-        <p id={below} className={error ? "jev-steps__below ac-field__error" : "jev-steps__below ac-field__example"}>
-          {error ?? t("jev.steps.sealed")}
-        </p>
+        {error && (
+          <p id={below} className="jev-steps__below ac-field__error">
+            {error}
+          </p>
+        )}
         {saved && (
           <SettingNote icon="check" live>
             {saved}

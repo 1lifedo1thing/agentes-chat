@@ -2625,9 +2625,7 @@
         "lead": "Du kannst jetzt zurück zum Chat."
       },
       "connectAi": {
-        "lead": "Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu.",
-        "forAgents_one": "{{agents}} denkt damit.",
-        "forAgents_other": "{{agents}} denken damit."
+        "lead": "Melde dich mit deinem KI-Abo an oder füge einen API-Schlüssel hinzu."
       },
       "connect": {
         "lead": {
@@ -3996,7 +3994,6 @@
       "title": "Bereits verbunden",
       "other": "Oder eine andere verbinden",
       "manageKeys": "Schlüssel verwalten oder löschen",
-      "pickLine": "Wähle ein Konto, das hier schon verbunden ist. {{name}} denkt damit.",
       "onlyOwner_one": "Noch {{count}} Konto, das nur {{name}} vergeben kann.",
       "onlyOwner_other": "Noch {{count}} Konten, die nur {{name}} vergeben kann.",
       "moreAgents_one": "und {{count}} weiterer Agent",
@@ -4128,11 +4125,8 @@
     "key": {
       "title": "API-Schlüssel",
       "makers": "Claude, OpenAI, Gemini, OpenRouter und andere",
-      "sub": "Du zahlst pro Nutzung, direkt an den Anbieter.",
       "create": "Deinen {{provider}}-API-Schlüssel erstellen",
       "paste": "Hier einfügen",
-      "forAll": "Jeder Agent ohne Abo denkt damit.",
-      "forAgent": "{{agent}} denkt dann damit.",
       "saved": "Gespeichert. Jeder Agent ohne Abo denkt damit.",
       "savedFor": "Gespeichert. {{agent}} denkt jetzt mit {{label}}.",
       "savedAll": "Gespeichert. Agenten ohne eigene KI denken damit.",
@@ -5364,7 +5358,6 @@
       "newPassword": "Neues Passwort",
       "newValue": "Neuer Wert",
       "newValueHelp": "Er ersetzt den gespeicherten, sobald du speicherst.",
-      "sealedHelp": "Aus Sicherheitsgründen wird das hier Gespeicherte nicht mehr angezeigt.",
       "keepValue": "Den aktuellen behalten",
       "saved": "Gespeichert",
       "delete": "Löschen",
@@ -5374,7 +5367,6 @@
     },
     "use": {
       "title": "Letzte Verwendungen",
-      "none": "Noch niemand hat ihn verwendet.",
       "fill": "{{agent}}, auf {{host}}",
       "fillSomewhere": "{{agent}} hat ihn eingegeben",
       "key": "{{agent}}, in einem Befehl",
@@ -5534,7 +5526,6 @@
       "forPersonal": "Seine Einträge gehören nur dir.",
       "teamLocked": "Seine Einträge gehören dann nur dir. Nur wer den Vault verwaltet, verbindet einen für das Team.",
       "teamLockedPersonal": "Seine Einträge gehören dann nur dir. Nur wer den Vault verwaltet, verbindet einen zum Teilen.",
-      "sealed": "Was du hier eingibst, wird verschlüsselt und nie wieder angezeigt.",
       "connected_one": "{{name}} verbunden. {{count}} Eintrag ist angekommen.",
       "connected_other": "{{name}} verbunden. {{count}} Einträge sind angekommen.",
       "ready": "Verbunden",
@@ -6739,8 +6730,6 @@
           "againTitle": "Erneut bei {{brand}} anmelden",
           "haveNote": "Du hast hier schon {{accounts}}. Für ein anderes Konto kopiere den Link und öffne ihn in einem privaten Fenster.",
           "againNote": "Melde dich erneut als {{account}} an. {{name}} denkt wieder damit, sobald du fertig bist.",
-          "footSignIn": "Du gibst dein Passwort auf der Seite von {{brand}} ein.",
-          "footKey": "Der Schlüssel geht verschlüsselt direkt an {{computer}}.",
           "title": {
             "claude_code": "Claude-Konto hinzufügen",
             "codex": "ChatGPT-Konto hinzufügen",
@@ -11723,7 +11712,6 @@
       "openKeys": "API-Schlüssel öffnen",
       "paste": "Hier einfügen",
       "placeholder": "Dein TypeSafe-Schlüssel",
-      "sealed": "Auf diesem Server verschlüsselt. Wird nie wieder angezeigt.",
       "invalid": "TypeSafe hat diesen Schlüssel nicht akzeptiert. Kopiere ihn noch einmal von der Schlüsselseite.",
       "savedNoCredit": "Gespeichert. Lade Guthaben bei TypeSafe auf, dann startet Jev von selbst."
     },
@@ -11780,9 +11768,6 @@
     "of": "von {{name}}",
     "moreSpeed": "Geschwindigkeit und Kontextfenster",
     "whoThinks": "Wer denkt",
-    "thinks_one": "{{names}} denkt damit",
-    "thinks_other": "{{names}} denken damit",
-    "thinksNone": "Kein Agent denkt damit",
     "bulk": {
       "sub": "Wähle die KI und dann die Agenten, die sie übernehmen."
     },
@@ -11930,7 +11915,6 @@
       "keyTitle": "Füge den Schlüssel hier ein",
       "keyLabel": "{{plan}}-Schlüssel",
       "keyShape": "Das sieht nicht nach einem {{plan}}-Schlüssel aus. Kopiere den ganzen Schlüssel.",
-      "keySafe": "Der Schlüssel geht verschlüsselt an {{computer}} und bleibt nur dort.",
       "keySendFailed": "Der Schlüssel konnte nicht gesendet werden. Prüf, ob er vollständig ist, und versuch es noch einmal.",
       "keySending": "Schlüssel wird an {{computer}} gesendet…",
       "keySent": "Schlüssel gesendet. Die Anmeldung wird auf {{computer}} abgeschlossen.",
@@ -12281,7 +12265,6 @@
       "keyPlaceholder": "Hier einfügen",
       "test": "Testen",
       "tested": "Es funktioniert. Sprachnachrichten erreichen die Agenten jetzt als Text.",
-      "sealed": "Verschlüsselt auf deinem Server gespeichert und nie wieder angezeigt.",
       "leaves": "Audio aus Sprachnachrichten geht an {{name}}, um zu Text zu werden.",
       "invalid": "Der gespeicherte Schlüssel lässt sich auf diesem Server nicht öffnen. Füge ihn noch mal ein."
     },
@@ -15377,7 +15360,6 @@
     "toolsName": "Tools von {{name}}",
     "connect": "Verbinden",
     "apiKey": "API-Schlüssel",
-    "apiKeyHelp": "Verschlüsselt auf dem Server gespeichert. Niemand sieht ihn wieder.",
     "apiKeyInvalid": "Füg den API-Schlüssel ein (mindestens 8 Zeichen).",
     "serverUrl": "Adresse des MCP-Servers",
     "serverUrlInvalid": "Nutze eine Adresse, die mit https:// beginnt.",
@@ -16803,10 +16785,8 @@
       "render": "Render",
       "other": "Anderer Server"
     },
-    "nameHelp": "So erscheint die Datenbank für dich und die Agenten.",
     "namePlaceholder": "Z. B.: Produktion",
     "url": "Adresse der Datenbank",
-    "urlHelp": "Beginnt mit postgres://. Verschlüsselt gespeichert. Niemand sieht sie wieder, nicht einmal die Agenten.",
     "urlPlaceholder": "postgres://benutzer:passwort@host/db",
     "urlInvalid": "Füg eine Adresse ein, die mit postgres:// beginnt, oder füll die Felder unter Erweitert aus.",
     "scope": "Welche Datenbanken",
@@ -17003,7 +16983,6 @@
     "addressInvalid": "Gib eine gültige E-Mail-Adresse ein, etwa du@firma.de.",
     "icloudHint": "Nutze deine iCloud-Mail-Adresse, etwa name@icloud.com, auch wenn dein Apple Account {{name}} verwendet.",
     "password": "App-Passwort",
-    "passwordHelp": "Verschlüsselt auf dem Server gespeichert. Niemand sieht es wieder.",
     "passwordInvalid": "Füge das App-Passwort ein.",
     "whatIs": "Was ist ein App-Passwort?",
     "whatIsText": "Ein Passwort nur für die Agenten. Du erstellst es auf der Website deines E-Mail-Anbieters und kannst es jederzeit löschen, ohne dein eigenes Passwort zu ändern.",
@@ -19943,7 +19922,6 @@
     "removeDefaultBlocked": "Wähle einen anderen Standardschlüssel, bevor du diesen löschst.",
     "provider": "Anbieter",
     "keysTitle": "Anbieterschlüssel",
-    "keysSubtitle": "Verschlüsselt auf dem Server und nie wieder angezeigt. Agenten nutzen den Schlüssel, den du wählst.",
     "keyEndsIn": "Endet auf {{hint}}",
     "keyAdded": "Hinzugefügt {{when}}",
     "makeDefault": "Als Standard festlegen",
@@ -20049,8 +20027,7 @@
           "appHint": "Es ist kostenlos: Wähle API und kopiere den Schlüssel der App.",
           "openSite": "GIPHY Developers öffnen",
           "paste": "Füge ihn hier ein",
-          "placeholder": "Dein GIPHY-Schlüssel",
-          "sealed": "Auf diesem Server verschlüsselt. Wird nie wieder angezeigt."
+          "placeholder": "Dein GIPHY-Schlüssel"
         },
         "state": {
           "off": "Aus",

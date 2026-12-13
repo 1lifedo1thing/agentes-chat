@@ -2708,10 +2708,7 @@
         "lead": "Ora puoi tornare alla chat."
       },
       "connectAi": {
-        "lead": "Accedi con il tuo piano IA o aggiungi una chiave API.",
-        "forAgents_one": "{{agents}} ci penserà.",
-        "forAgents_many": "{{agents}} ci penseranno.",
-        "forAgents_other": "{{agents}} ci penseranno."
+        "lead": "Accedi con il tuo piano IA o aggiungi una chiave API."
       },
       "connect": {
         "lead": {
@@ -4149,7 +4146,6 @@
       "title": "Già collegati",
       "other": "Oppure collegane un altro",
       "manageKeys": "Gestisci o elimina le chiavi",
-      "pickLine": "Scegli un account già collegato qui. {{name}} ragiona con quello.",
       "onlyOwner_one": "Ancora {{count}} account che solo {{name}} può dare.",
       "onlyOwner_many": "Ancora {{count}} account che solo {{name}} può dare.",
       "onlyOwner_other": "Ancora {{count}} account che solo {{name}} può dare.",
@@ -4287,11 +4283,8 @@
     "key": {
       "title": "Chiave API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter e altri",
-      "sub": "Paghi a consumo, direttamente al fornitore.",
       "create": "Crea la tua chiave API di {{provider}}",
       "paste": "Incollala qui",
-      "forAll": "Ogni agente senza un piano ragiona con questa.",
-      "forAgent": "{{agent}} penserà con questa.",
       "saved": "Salvata. Ogni agente senza un piano ragiona con questa.",
       "savedFor": "Salvata. {{agent}} ora pensa con {{label}}.",
       "savedAll": "Salvata. Gli agenti senza una propria IA pensano con questa.",
@@ -5545,7 +5538,6 @@
       "newPassword": "Nuova password",
       "newValue": "Nuovo valore",
       "newValueHelp": "Sostituisce quello salvato quando salvi.",
-      "sealedHelp": "Per sicurezza, ciò che è salvato qui non si vede più.",
       "keepValue": "Mantieni quello attuale",
       "saved": "Salvato",
       "delete": "Elimina",
@@ -5555,7 +5547,6 @@
     },
     "use": {
       "title": "Usi recenti",
-      "none": "Nessuno l'ha ancora usato.",
       "fill": "{{agent}}, su {{host}}",
       "fillSomewhere": "{{agent}} l'ha digitato",
       "key": "{{agent}}, in un comando",
@@ -5715,7 +5706,6 @@
       "forPersonal": "I suoi elementi sono solo tuoi.",
       "teamLocked": "I suoi elementi saranno solo tuoi. Solo chi gestisce il Vault ne collega uno per il team.",
       "teamLockedPersonal": "I suoi elementi saranno solo tuoi. Solo chi gestisce il Vault ne collega uno da condividere.",
-      "sealed": "Ciò che digiti qui viene cifrato e non viene più mostrato.",
       "connected_one": "{{name}} collegato. È arrivato {{count}} elemento.",
       "connected_other": "{{name}} collegato. Sono arrivati {{count}} elementi.",
       "ready": "Collegato",
@@ -6988,8 +6978,6 @@
           "againTitle": "Accedi di nuovo a {{brand}}",
           "haveNote": "Hai già {{accounts}} qui. Per un altro account, copia il link e aprilo in una finestra privata.",
           "againNote": "Accedi di nuovo come {{account}}. {{name}} torna a pensare con questo account appena hai finito.",
-          "footSignIn": "Inserisci la password sulla pagina di {{brand}}.",
-          "footKey": "La chiave va cifrata direttamente a {{computer}}.",
           "title": {
             "claude_code": "Aggiungi un account Claude",
             "codex": "Aggiungi un account ChatGPT",
@@ -12177,7 +12165,6 @@
       "openKeys": "Apri le chiavi API",
       "paste": "Incollala qui",
       "placeholder": "La tua chiave TypeSafe",
-      "sealed": "Cifrata su questo server. Non verrà più mostrata.",
       "invalid": "TypeSafe non ha accettato questa chiave. Copiala di nuovo dalla pagina delle chiavi.",
       "savedNoCredit": "Salvata. Aggiungi credito su TypeSafe e Jev parte da solo."
     },
@@ -12235,10 +12222,6 @@
     "of": "di {{name}}",
     "moreSpeed": "Velocità e finestra di contesto",
     "whoThinks": "Chi pensa",
-    "thinks_one": "{{names}} pensa con questo account",
-    "thinks_many": "{{names}} pensano con questo account",
-    "thinks_other": "{{names}} pensano con questo account",
-    "thinksNone": "Nessun agente pensa con questo account",
     "bulk": {
       "sub": "Scegli l'IA e poi gli agenti che la usano."
     },
@@ -12395,7 +12378,6 @@
       "keyTitle": "Incolla qui la chiave",
       "keyLabel": "Chiave {{plan}}",
       "keyShape": "Non sembra una chiave {{plan}}. Copia la chiave intera.",
-      "keySafe": "La chiave arriva cifrata su {{computer}} e resta solo lì.",
       "keySendFailed": "Impossibile inviare la chiave. Controlla che sia completa e riprova.",
       "keySending": "Invio della chiave a {{computer}}…",
       "keySent": "Chiave inviata. Completamento dell'accesso su {{computer}}.",
@@ -12774,7 +12756,6 @@
       "keyPlaceholder": "Incolla qui",
       "test": "Prova",
       "tested": "Funziona. Ora i messaggi vocali arrivano agli agenti come testo.",
-      "sealed": "Conservata cifrata sul tuo server e mai più mostrata.",
       "leaves": "L'audio dei messaggi vocali va a {{name}} per diventare testo.",
       "invalid": "La chiave salvata non si apre su questo server. Incollala di nuovo."
     },
@@ -15942,7 +15923,6 @@
     "toolsName": "Strumenti di {{name}}",
     "connect": "Collega",
     "apiKey": "Chiave API",
-    "apiKeyHelp": "Conservata cifrata sul server. Nessuno la vedrà più.",
     "apiKeyInvalid": "Incolla la chiave API (almeno 8 caratteri).",
     "serverUrl": "Indirizzo del server MCP",
     "serverUrlInvalid": "Usa un indirizzo che inizi con https://.",
@@ -17389,10 +17369,8 @@
       "render": "Render",
       "other": "Un altro server"
     },
-    "nameHelp": "Come appare il database a te e agli agenti.",
     "namePlaceholder": "Es.: Produzione",
     "url": "Indirizzo del database",
-    "urlHelp": "Inizia con postgres://. Salvato cifrato. Nessuno lo rivede, nemmeno gli agenti.",
     "urlPlaceholder": "postgres://utente:password@host/db",
     "urlInvalid": "Incolla un indirizzo che inizi con postgres://, oppure compila i campi in Avanzate.",
     "scope": "Quali database",
@@ -17595,7 +17573,6 @@
     "addressInvalid": "Scrivi un'email valida, come tu@azienda.com.",
     "icloudHint": "Usa il tuo indirizzo di iCloud Mail, come nome@icloud.com, anche se il tuo Account Apple usa {{name}}.",
     "password": "Password per app",
-    "passwordHelp": "Salvata cifrata sul server. Nessuno la vedrà più.",
     "passwordInvalid": "Incolla la password per app.",
     "whatIs": "Cos'è una password per app?",
     "whatIsText": "Una password solo per gli agenti. La crei sul sito della tua email e puoi eliminarla quando vuoi, senza cambiare la tua password.",
@@ -20577,7 +20554,6 @@
     "removeDefaultBlocked": "Scegli un'altra chiave predefinita prima di eliminare questa.",
     "provider": "Provider",
     "keysTitle": "Chiavi dei provider",
-    "keysSubtitle": "Cifrate sul server e mai più mostrate. Gli agenti usano la chiave che scegli.",
     "keyEndsIn": "Termina con {{hint}}",
     "keyAdded": "Aggiunta {{when}}",
     "makeDefault": "Rendi predefinita",
@@ -20688,8 +20664,7 @@
           "appHint": "È gratis: scegli API e copia la chiave dell'app.",
           "openSite": "Apri GIPHY Developers",
           "paste": "Incollala qui",
-          "placeholder": "La tua chiave GIPHY",
-          "sealed": "Cifrata su questo server. Non verrà più mostrata."
+          "placeholder": "La tua chiave GIPHY"
         },
         "state": {
           "off": "Disattivata",

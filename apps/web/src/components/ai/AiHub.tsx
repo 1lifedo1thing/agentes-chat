@@ -42,7 +42,7 @@ import { accountShortName, aiChoiceSetup, hubAccountsInOrder } from "@agentescha
 import { brainLine } from "@agenteschat/client/lib/brain";
 import { computerNameOf } from "@agenteschat/client/lib/computer";
 import { errorText } from "@agenteschat/client/lib/errors";
-import { firstName, formatTokensShort, formatUsd, joinNames, namesText } from "@agenteschat/client/lib/format";
+import { firstName, formatTokensShort, formatUsd, joinNames } from "@agenteschat/client/lib/format";
 import { aiStateOf, connectsPlanFor } from "@agenteschat/client/lib/no-ai";
 import {
   accountName,
@@ -201,25 +201,21 @@ function UsageState({ usage, signedOut }: { usage: PlanUsage | null; signedOut: 
   );
 }
 
-/** "Lia e Dev pensam com ela": the agents an account thinks for, their faces first. */
+/** The faces of the agents an account thinks for, their names on hover. Nothing when none does. */
 function AccountAgents({ logins }: { logins: readonly AiHubAccount[] }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const dir = useDirectory(org.id);
   const ids = [...new Set(logins.flatMap((l) => l.usedByIds ?? []))];
   const names = [...new Set(logins.flatMap((l) => l.usedBy))];
-  if (names.length === 0) return <span className="aa-agents">{t("aiHub.thinksNone")}</span>;
+  if (ids.length === 0 || names.length === 0) return null;
+  const who = joinNames(names, t);
   return (
-    <span className="aa-agents">
-      {ids.length > 0 && (
-        <AvatarStack aria-hidden="true">
-          {ids.slice(0, 4).map((id) => (
-            <AgentAvatar key={id} agentId={id} name={dir.agentById.get(id)?.name ?? ""} size="xs" />
-          ))}
-        </AvatarStack>
-      )}
-      <span>{t("aiHub.thinks", { count: names.length, names: namesText(t, names, 2) })}</span>
-    </span>
+    <AvatarStack className="aa-agents" title={who} aria-label={who}>
+      {ids.slice(0, 4).map((id) => (
+        <AgentAvatar key={id} agentId={id} name={dir.agentById.get(id)?.name ?? ""} size="xs" />
+      ))}
+    </AvatarStack>
   );
 }
 
@@ -339,9 +335,9 @@ export function AiAccountsTab({ keys }: { keys?: ReactNode }) {
                 <span className="plan-row__owner">{sub}</span>
               </span>
             )}
+            <AccountAgents logins={logins} />
           </span>
           <AccountState a={{ ...a, usage: newestUsage(logins) }} meter />
-          <AccountAgents logins={logins} />
           <Icon name="chevronRight" size={16} className="plan-row__chevron" />
         </button>
       </div>

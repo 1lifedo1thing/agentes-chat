@@ -6416,12 +6416,6 @@
   "surface.view.connectAi.lead": {
     "value": "Sign in with your AI plan, or add an API key."
   },
-  "surface.view.connectAi.forAgents": {
-    "value": {
-      "one": "{{agents}} will think with it.",
-      "other": "{{agents}} will think with it."
-    }
-  },
   "surface.view.connect.lead.personal": {
     "value": "Your own connection. Your agents use it when you ask them."
   },
@@ -9799,9 +9793,6 @@
   "connectAi.have.manageKeys": {
     "value": "Manage or delete keys"
   },
-  "connectAi.have.pickLine": {
-    "value": "Pick an account already connected here. {{name}} thinks with it."
-  },
   "connectAi.have.onlyOwner": {
     "value": {
       "one": "{{count}} more of {{name}}'s accounts only {{name}} can give.",
@@ -10078,20 +10069,11 @@
   "connectAi.key.makers": {
     "value": "Claude, OpenAI, Gemini, OpenRouter and others"
   },
-  "connectAi.key.sub": {
-    "value": "You pay per use, straight to the provider."
-  },
   "connectAi.key.create": {
     "value": "Create your {{provider}} API key"
   },
   "connectAi.key.paste": {
     "value": "Paste it here"
-  },
-  "connectAi.key.forAll": {
-    "value": "Every agent without a plan thinks with it."
-  },
-  "connectAi.key.forAgent": {
-    "value": "{{agent}} will think with it."
   },
   "connectAi.key.saved": {
     "value": "Saved. Every agent without a plan thinks with it."
@@ -13132,9 +13114,6 @@
   "vault.item.newValueHelp": {
     "value": "It replaces the saved one when you save."
   },
-  "vault.item.sealedHelp": {
-    "value": "For safety, what's saved here never shows again."
-  },
   "vault.item.keepValue": {
     "value": "Keep the current one"
   },
@@ -13155,9 +13134,6 @@
   },
   "vault.use.title": {
     "value": "Recent uses"
-  },
-  "vault.use.none": {
-    "value": "No one has used it yet."
   },
   "vault.use.fill": {
     "value": "{{agent}}, on {{host}}"
@@ -13563,9 +13539,6 @@
   },
   "vault.connections.teamLockedPersonal": {
     "value": "Its items will be yours alone. Only who manages the Vault connects one to share."
-  },
-  "vault.connections.sealed": {
-    "value": "What you type here is encrypted and never shown again."
   },
   "vault.connections.connected": {
     "value": {
@@ -16539,12 +16512,6 @@
   },
   "agentPage.work.brain.add.againNote": {
     "value": "Sign in again as {{account}}. {{name}} thinks with it again as soon as you're done."
-  },
-  "agentPage.work.brain.add.footSignIn": {
-    "value": "You type your password on {{brand}}'s page."
-  },
-  "agentPage.work.brain.add.footKey": {
-    "value": "The key goes encrypted straight to {{computer}}."
   },
   "agentPage.work.brain.add.title.claude_code": {
     "value": "Add a Claude account"
@@ -28455,9 +28422,6 @@
   "jev.steps.placeholder": {
     "value": "Your TypeSafe key"
   },
-  "jev.steps.sealed": {
-    "value": "Encrypted on this server. Never shown again."
-  },
   "jev.steps.invalid": {
     "value": "TypeSafe didn't accept this key. Copy it again from the keys page."
   },
@@ -28580,15 +28544,6 @@
   },
   "aiHub.whoThinks": {
     "value": "Who thinks"
-  },
-  "aiHub.thinks": {
-    "value": {
-      "one": "{{names}} thinks with it",
-      "other": "{{names}} think with it"
-    }
-  },
-  "aiHub.thinksNone": {
-    "value": "No agent thinks with it"
   },
   "aiHub.bulk.sub": {
     "value": "Pick the AI, then the agents that take it."
@@ -28921,9 +28876,6 @@
   },
   "aiAccounts.add.keyShape": {
     "value": "That doesn't look like a {{plan}} key. Copy the whole key."
-  },
-  "aiAccounts.add.keySafe": {
-    "value": "The key goes encrypted to {{computer}} and stays only there."
   },
   "aiAccounts.add.keySendFailed": {
     "value": "Couldn't send the key. Check that it's whole and try again."
@@ -29789,9 +29741,6 @@
   },
   "voice.settings.tested": {
     "value": "It works. Voice messages now reach the agents as text."
-  },
-  "voice.settings.sealed": {
-    "value": "Kept encrypted on your server and never shown again."
   },
   "voice.settings.leaves": {
     "value": "Audio from voice messages goes to {{name}} to become text."
@@ -37038,9 +36987,6 @@
   "connectors.apiKey": {
     "value": "API key"
   },
-  "connectors.apiKeyHelp": {
-    "value": "Stored encrypted on the server. Nobody sees it again."
-  },
   "connectors.apiKeyInvalid": {
     "value": "Paste the API key (at least 8 characters)."
   },
@@ -41046,17 +40992,11 @@
   "database.provider.other": {
     "value": "Another server"
   },
-  "database.nameHelp": {
-    "value": "How the database shows for you and for the agents."
-  },
   "database.namePlaceholder": {
     "value": "E.g.: Production"
   },
   "database.url": {
     "value": "Database address"
-  },
-  "database.urlHelp": {
-    "value": "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents."
   },
   "database.urlPlaceholder": {
     "value": "postgres://user:password@host/db"
@@ -41495,9 +41435,6 @@
   },
   "mail.password": {
     "value": "App password"
-  },
-  "mail.passwordHelp": {
-    "value": "Stored encrypted on the server. Nobody sees it again."
   },
   "mail.passwordInvalid": {
     "value": "Paste the app password."
@@ -48818,9 +48755,6 @@
   "settings.keysTitle": {
     "value": "Provider keys"
   },
-  "settings.keysSubtitle": {
-    "value": "Encrypted on the server and never shown again. Agents use the key you choose."
-  },
   "settings.keyEndsIn": {
     "value": "Ends in {{hint}}"
   },
@@ -49105,9 +49039,6 @@
   },
   "settings.media.giphy.steps.placeholder": {
     "value": "Your GIPHY key"
-  },
-  "settings.media.giphy.steps.sealed": {
-    "value": "Encrypted on this server. Never shown again."
   },
   "settings.media.giphy.state.off": {
     "value": "Off"
