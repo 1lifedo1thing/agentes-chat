@@ -266,7 +266,7 @@ export const FileCardMenu: StoryObj = screen(`/org/${ORG_ID}/c/${ENG_ID}`, {
 
 const showSharing = async () => {
   await press("Share");
-  return within(await dialogOpen("Share Drive"));
+  return within(await dialogOpen("Share “Drive”"));
 };
 
 export const ShareDrive: StoryObj = screen(drive, {
