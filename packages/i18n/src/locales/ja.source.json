@@ -54117,10 +54117,7 @@
     "value": "This workspace is suspended: {{reason}}"
   },
   "standing.bannerSub": {
-    "value": "You can still read and write here. Agents are paused."
-  },
-  "standing.bannerSubPaused": {
-    "value": "You can still read and write here."
+    "value": "Agents are paused."
   },
   "standing.label": {
     "value": "Workspace status"

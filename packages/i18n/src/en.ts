@@ -23802,10 +23802,8 @@ export const en = {
     agentPaused: "This agent is paused for now.",
     onHold: "This workspace is on hold: {{reason}}",
     suspendedFor: "This workspace is suspended: {{reason}}",
-    /** Under "on hold" with its reason: what still works, and the agents' pause the line doesn't say. */
-    bannerSub: "You can still read and write here. Agents are paused.",
-    /** Under a hold whose line already says the agents are paused (no reason given): only what still works. */
-    bannerSubPaused: "You can still read and write here.",
+    /** Under "on hold" with its reason: the agents' pause the line doesn't say. */
+    bannerSub: "Agents are paused.",
     label: "Workspace status",
     /** Beside a suspended workspace's name in a list of workspaces. */
     row: "Unavailable",

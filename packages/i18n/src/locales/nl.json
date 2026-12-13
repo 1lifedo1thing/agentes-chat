@@ -22308,8 +22308,7 @@
     "agentPaused": "Deze agent is voorlopig gepauzeerd.",
     "onHold": "Deze werkruimte staat in de wacht: {{reason}}",
     "suspendedFor": "Deze werkruimte is geschorst: {{reason}}",
-    "bannerSub": "Je kunt hier nog lezen en schrijven. De agents zijn gepauzeerd.",
-    "bannerSubPaused": "Je kunt hier nog lezen en schrijven.",
+    "bannerSub": "De agents zijn gepauzeerd.",
     "label": "Status van de werkruimte",
     "row": "Niet beschikbaar",
     "screen": {

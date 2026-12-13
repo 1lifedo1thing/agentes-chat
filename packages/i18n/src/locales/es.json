@@ -22751,8 +22751,7 @@
     "agentPaused": "Este agente está en pausa por ahora.",
     "onHold": "Este espacio de trabajo está en espera: {{reason}}",
     "suspendedFor": "Este espacio de trabajo está suspendido: {{reason}}",
-    "bannerSub": "Aún puedes leer y escribir aquí. Los agentes están en pausa.",
-    "bannerSubPaused": "Aún puedes leer y escribir aquí.",
+    "bannerSub": "Los agentes están en pausa.",
     "label": "Estado del espacio de trabajo",
     "row": "No disponible",
     "screen": {

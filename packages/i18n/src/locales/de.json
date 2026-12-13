@@ -22187,8 +22187,7 @@
     "agentPaused": "Dieser Agent ist vorerst pausiert.",
     "onHold": "Dieser Workspace ist angehalten: {{reason}}",
     "suspendedFor": "Dieser Workspace ist gesperrt: {{reason}}",
-    "bannerSub": "Du kannst hier weiterhin lesen und schreiben. Die Agenten sind pausiert.",
-    "bannerSubPaused": "Du kannst hier weiterhin lesen und schreiben.",
+    "bannerSub": "Die Agenten sind pausiert.",
     "label": "Status des Workspace",
     "row": "Nicht verfügbar",
     "screen": {
