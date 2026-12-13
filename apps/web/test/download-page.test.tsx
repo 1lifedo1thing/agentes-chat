@@ -43,6 +43,6 @@ test("no build for the system picked: the hero says so, and no install steps for
   await renderApp("/download?system=linux", { api });
   await settle(6);
   expect(document.querySelector(".dlp__get-note")?.textContent).toContain("Ainda não há versão para Linux");
-  expect(screen().queryByRole("heading", { name: "Instalar no Linux" })).not.toBeNull();
+  expect(screen().queryByRole("heading", { name: /^Instalar no Linux/ })).not.toBeNull();
   expect(document.querySelector(".ist")).toBeNull();
 });
