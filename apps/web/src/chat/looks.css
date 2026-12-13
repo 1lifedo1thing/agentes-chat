@@ -56,6 +56,8 @@
 }
 .ac-msg[data-look="bubbles"] {
   --msg-inline: 8px;
+  /* A bubble's sides: its words start this far in, and a request's words with them (over-pages.css). */
+  --bubble-x: 14px;
   --own-bubble: color-mix(in srgb, var(--msg-mine) var(--msg-mine-mix), var(--bg));
   /* The color a bubble's face is made from: someone else's bubble here, mine below. */
   --face-base: var(--msg-bubble);
@@ -122,7 +124,7 @@
 .ac-msg[data-look="bubbles"]:not(.ac-msg--own) .ac-msg__text {
   width: fit-content;
   max-width: var(--bubble-w);
-  padding: 7px 14px 8px;
+  padding: 7px var(--bubble-x) 8px;
   border-radius: 18px;
   background: var(--msg-bubble);
   background-image: linear-gradient(
@@ -131,6 +133,10 @@
     color-mix(in srgb, var(--face-base), #000 var(--face-down))
   );
   transition: filter 0.12s;
+}
+/* A request in a message is as wide as a bubble's widest, every one the same (request-card.css). */
+.ac-msg[data-look="bubbles"] .ac-msg__body > .rq {
+  --bubble-w: min(76%, 680px);
 }
 /* An address on a bubble reads on it, with no plate: the page's color there made a third tone on the bubble's. */
 .ac-msg[data-look="bubbles"] .ac-msg__text .link-pill {
@@ -431,7 +437,7 @@
 .ac-msg[data-look="bubbles"] :is(.ac-visually-hidden, .ac-msg__head) + .rq-open > .ac-eventpill__frame {
   border-radius: var(--tab-r);
 }
-/* A narrow window: any bubble may take the row, an ask or an offer that is one of them too (request-card.css). */
+/* A narrow window: any bubble may take the row, and every request with it (request-card.css). */
 @media (max-width: 600px) {
   .ac-msg[data-look="bubbles"] .ac-msg__text,
   .ac-msg[data-look="bubbles"] .ac-msg__body > .rq {
