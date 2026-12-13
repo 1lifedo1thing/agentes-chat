@@ -329,15 +329,17 @@ fn build(app: &AppHandle, page: Option<Url>) -> Result<(), String> {
         // screens (`settings`, ADR 0265: the site lists them and asks for one with `this_mac` `settings`), and for its
         // error reports the system's version (macOS: a web view's user agent says 10.15.7 on every one) and the
         // chip the app runs on, and that the app says when its window can be seen (`seen`, Windows: seen.rs), and that
-        // it catches a connector's sign-in that comes back to this computer (`connectorRelay`, oauth_relay.rs);
-        // nothing else.
+        // it catches a connector's sign-in that comes back to this computer (`connectorRelay`, oauth_relay.rs), and
+        // that the window has no title bar of the system's and its page draws the window's buttons (`windowButtons`,
+        // Windows: title_bar.rs); nothing else.
         .initialization_script(format!(
-            "window.__agentesDesktop = Object.freeze({{ version: {version:?}, platform: {PLATFORM:?}, servers: true, files: true, connectorReturn: true, signedInLink: true, workspaces: true, appIcon: true, settings: 1, connectorRelay: true, renderer: {renderer:?}, system: {system}, osVersion: {os_version}, arch: {arch:?}, seen: {seen} }});",
+            "window.__agentesDesktop = Object.freeze({{ version: {version:?}, platform: {PLATFORM:?}, servers: true, files: true, connectorReturn: true, signedInLink: true, workspaces: true, appIcon: true, settings: 1, connectorRelay: true, renderer: {renderer:?}, system: {system}, osVersion: {os_version}, arch: {arch:?}, seen: {seen}, windowButtons: {window_buttons} }});",
             renderer = crate::graphics::renderer(),
             system = serde_json::to_string(&crate::graphics::system()).unwrap_or_else(|_| "null".into()),
             os_version = serde_json::to_string(&crate::prepare::system_version()).unwrap_or_else(|_| "null".into()),
             arch = std::env::consts::ARCH,
             seen = cfg!(target_os = "windows"),
+            window_buttons = crate::title_bar::OWN_BAR,
         ))
         .on_navigation(move |url| match route_now(&on_nav, url) {
             Route::Stay => true,
@@ -412,8 +414,10 @@ fn build(app: &AppHandle, page: Option<Url>) -> Result<(), String> {
         Some(p) => builder.position(p.x, p.y),
         None => builder.center(),
     };
+    // No title bar of the system's: the pages draw the bar and the window's buttons (title_bar.rs, ADR 0306). Its
+    // shadow stays, and with it Windows 11's rounded corners and the resizing borders.
     #[cfg(target_os = "windows")]
-    let builder = builder.zoom_hotkeys_enabled(true);
+    let builder = builder.zoom_hotkeys_enabled(true).decorations(false);
     #[cfg(target_os = "macos")]
     let builder = builder
         .title_bar_style(tauri::TitleBarStyle::Overlay)
@@ -510,6 +514,8 @@ fn reload_when_renderer_ends(app: AppHandle, view: &tauri::webview::PlatformWebv
                     &app,
                     &format!("the web process of {LABEL} ended again ({:#010x}): left as it is", code as u32),
                 );
+                // That page draws no window buttons: the system's come back with their bar.
+                crate::title_bar::page_unknown(&app, "WebView2's own page shows");
                 return Ok(());
             }
             last_reload.set(Some(Instant::now()));

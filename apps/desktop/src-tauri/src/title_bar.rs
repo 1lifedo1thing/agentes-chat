@@ -103,6 +103,40 @@ pub fn focused(app: &AppHandle, focused: bool) {
     tell(app);
 }
 
+/// The page that painted draws the window's buttons (`frame`, a site that knows `windowButtons`) or not: without them,
+/// the system's title bar comes back.
+pub fn page_painted(app: &AppHandle, frame: bool) {
+    if frame {
+        set_system_bar(app, false, "the page draws the window's buttons: the system's title bar goes");
+    } else {
+        set_system_bar(app, true, "the page doesn't draw the window's buttons: the system's title bar is back");
+    }
+}
+
+/// The page shows without saying it painted (shown as it is, WebView2's own error page): the system's title bar comes
+/// back, so the window keeps its buttons.
+pub fn page_unknown(app: &AppHandle, why: &str) {
+    set_system_bar(app, true, &format!("{why}: the system's title bar is back"));
+}
+
+fn set_system_bar(app: &AppHandle, on: bool, why: &str) {
+    if !OWN_BAR {
+        return;
+    }
+    {
+        let mut state = lock(app);
+        if state.system_bar == on {
+            return;
+        }
+        state.system_bar = on;
+    }
+    crate::health::note(app, why);
+    if let Some(window) = app.get_window(main_window::LABEL) {
+        let _ = window.set_decorations(on);
+    }
+    tell(app);
+}
+
 /// Maximizes the window, or restores it when it is maximized.
 pub fn toggle_maximize(window: &tauri::Window) -> tauri::Result<()> {
     if window.is_maximized()? {
