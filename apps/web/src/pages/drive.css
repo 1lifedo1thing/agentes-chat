@@ -298,11 +298,26 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   color: var(--ink2);
 }
 .drive-row__who span,
-.drive-row__where,
 .drive-row__when {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Where it is, or who sees a private file: it wraps (a long channel's name breaks where it must) on two lines at most,
+   so the row keeps its neighbours' height; a cut past them ends in "…". */
+.drive-row__where {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drive-who__words {
+  min-width: 0;
+}
+.drive-row__where > .drive-who__words,
+.drive-row__where > .drive-row__clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .drive-row__where,
 .drive-row__when {

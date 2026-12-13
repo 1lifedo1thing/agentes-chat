@@ -392,6 +392,7 @@ export const SELF_TESTED = [
   "headglyph",
   "cardbleed",
   "dialogshell",
+  "pagebox",
   "pieceout",
   "textclip",
   "stripcut",

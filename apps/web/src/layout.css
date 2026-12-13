@@ -6841,6 +6841,10 @@ html:not([data-pointer]) .avatar-builder__swatch:focus-visible {
   box-shadow: var(--e1), var(--top);
   overflow: auto;
 }
+/* The keys under the editor: on a phone's two lines, never one word alone on the second. */
+.wiki-editor__hint {
+  text-wrap: pretty;
+}
 .wiki-suggest {
   position: absolute;
   left: 16px;
@@ -7713,8 +7717,10 @@ html:not([data-pointer]) .run-continue:focus-visible {
 .artifact-sheet__face {
   flex: none;
 }
+/* A channel's name with no break in it breaks where it must instead of running out of the head. */
 .artifact-sheet__byline {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .artifact-card--removed {
   display: inline-flex;

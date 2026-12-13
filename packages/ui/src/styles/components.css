@@ -6832,12 +6832,17 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   background: transparent;
 }
 /* Off, a main or a danger action keeps its own face, faded: it still reads as what it is beside the gray plates.
-   Busy keeps it whole (`.ac-btn--loading`). */
+   Busy keeps it whole (`.ac-btn--loading`). In dark, half lets the page-colored words sink into the light-gray face
+   (4.3:1), so a main one fades less there and keeps 4.5:1. */
 .ac-btn--primary:disabled:not(.ac-btn--loading, .ac-btn--tint),
 .ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
   color: var(--bg);
   background: var(--b1-face) var(--b1-ground);
   opacity: 0.5;
+}
+[data-theme="dark"] .ac-btn--primary:disabled:not(.ac-btn--loading, .ac-btn--tint),
+[data-theme="dark"] .ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
+  opacity: 0.6;
 }
 .ac-btn--danger:disabled:not(.ac-btn--ghost, .ac-btn--loading),
 .ac-btn--danger[aria-disabled="true"]:not(.ac-btn--ghost) {
@@ -11260,7 +11265,8 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-/* Its words never widen the header: only the title decides when the buttons go under it. */
+/* Its words never widen the header: only the title decides when the buttons go under it. A line that wraps never
+   leaves its last word alone under it. */
 .ac-pagehead__meta {
   contain: inline-size;
   min-height: 20px;
@@ -11268,6 +11274,7 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
   font-size: 14px;
   line-height: 20px;
   color: var(--muted);
+  text-wrap: pretty;
 }
 /* The page's count on the title's row: on the title's baseline, 12 after it; under it only when the row has no room. */
 .ac-pagehead__titleline:has(> .ac-pagehead__count) {
@@ -12850,6 +12857,11 @@ html:not([data-pointer]) .ac-run-bars__bar:focus-visible {
   text-align: end;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+/* A shortcut's key there reads in the muted ink, whole: its own fade of the hint's faint ink left it under 3:1 on its
+   plate. */
+.ac-menu__hint > .ac-kbd {
+  color: var(--muted);
 }
 .ac-menu__hint + .ac-menu__check {
   margin-left: 0;
