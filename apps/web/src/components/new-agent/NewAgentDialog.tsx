@@ -1083,6 +1083,7 @@ export function NewAgentDialog({
       apps={[]}
       kit={false}
       sayKey={`tip-${tip}`}
+      who="tips"
       refs={{ cover, hero, bubble }}
       reactionKey={REACTION}
     />

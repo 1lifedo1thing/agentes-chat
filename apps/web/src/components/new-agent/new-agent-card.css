@@ -143,6 +143,30 @@
 .nac__grid--steps {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
+/* The stage stays while the steps change: another agent on it lands its plate, and each mark of its AI and apps lands
+   on the plate as it comes. */
+@media (prefers-reduced-motion: no-preference) {
+  .nac-stage__plate {
+    animation: nac-plate-in 0.4s var(--spring) both;
+  }
+  .nac-stage__slot {
+    animation: nac-slot-in 0.36s var(--spring) both;
+    animation-delay: calc(0.1s + var(--nac-slot, 0) * 0.05s);
+  }
+}
+@keyframes nac-plate-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-2);
+    scale: 0.96;
+  }
+}
+@keyframes nac-slot-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
 .nac__form {
   display: flex;
   flex-direction: column;

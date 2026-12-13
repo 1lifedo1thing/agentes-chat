@@ -40,6 +40,7 @@ export function AgentStage({
   kit = true,
   trying = false,
   sayKey,
+  who = sayKey,
   refs,
   reactionKey,
   children,
@@ -65,8 +66,10 @@ export function AgentStage({
   kit?: boolean;
   /** Its look being tried on: no bubble, the agent larger. */
   trying?: boolean;
-  /** Another agent on the stage: its bubble comes in again. */
+  /** Another agent on the stage, or another thing said: its bubble comes in again. */
   sayKey: string;
+  /** Another agent on the stage: its plate comes in again (the bubble's key unless it says several things). */
+  who?: string;
   /** Its sky, its face (the hop from a row, the flight to the sidebar, its gaze) and its bubble. */
   refs: {
     cover: RefObject<HTMLDivElement | null>;
@@ -148,7 +151,7 @@ export function AgentStage({
             />
           </span>
         </span>
-        <div className="nac-stage__plate" ref={plate}>
+        <div className="nac-stage__plate" ref={plate} key={who}>
           <b className="nac-stage__name">{name}</b>
           {(role || handle) && (
             <span className="nac-stage__role">
@@ -159,11 +162,17 @@ export function AgentStage({
           )}
           {kit && (
             <span className="nac-stage__kit">
-              <span className="nac-stage__slot" data-empty={ai === null || undefined}>
+              {/* Its AI's mark lands when an AI comes, in the empty place it waited in. */}
+              <span
+                key={ai === null ? "waiting" : "ai"}
+                className="nac-stage__slot"
+                data-empty={ai === null || undefined}
+              >
                 {ai ?? <Icon name="bolt" size={16} />}
               </span>
-              {apps.map((a) => (
-                <span key={a.key} className="nac-stage__slot">
+              {/* Each mark lands on the plate as it comes, one after another as the plate does. */}
+              {apps.map((a, i) => (
+                <span key={a.key} className="nac-stage__slot" style={{ "--nac-slot": i + 1 } as CSSProperties}>
                   {a.icon}
                 </span>
               ))}
