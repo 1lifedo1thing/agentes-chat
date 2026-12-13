@@ -3001,8 +3001,15 @@
     {
       "idx": 433,
       "version": "7",
-      "when": 1797132515234,
-      "tag": "0433_browser_devices",
+      "when": 1797128260531,
+      "tag": "0433_bigger_computer",
+      "breakpoints": true
+    },
+    {
+      "idx": 434,
+      "version": "7",
+      "when": 1797133513759,
+      "tag": "0434_browser_devices",
       "breakpoints": true
     }
   ]
