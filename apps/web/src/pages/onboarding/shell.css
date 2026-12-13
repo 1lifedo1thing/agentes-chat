@@ -291,11 +291,8 @@ html:not([data-pointer]) .onbw__me:focus-visible {
 }
 /* While the answer goes on under the footer, the footer's line says so: the fade alone can land between a row's title
    and its line, which then reads as the list's end. */
-.onbx .ac-dialog__foot {
-  transition: box-shadow 0.2s var(--out);
-}
 .onbx__body[data-fade-bottom="true"] + .ac-dialog__foot {
-  box-shadow: inset 0 1px var(--line);
+  background: linear-gradient(var(--line) 0 0) top / 100% 1px no-repeat;
 }
 /* A footer with only a note keeps a button's height: every step's footer has the same shape. */
 .onbx .ac-dialog__foot:not(:has(.ac-btn)) > .ac-dialog__foot-note {
