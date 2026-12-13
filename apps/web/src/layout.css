@@ -6233,10 +6233,10 @@ html:not([data-pointer]) .msg-head__open:focus-visible::after {
   font-weight: 600;
   color: var(--ink);
 }
-/* Its words end in "…", a clip that keeps the report button's ring its room above and below (the margin gives it back). */
+/* Keep the report button's focus ring inside the clip, even when its label fills the line. */
 .msg-head__kind {
-  margin-block: calc(-1 * var(--ring-room));
-  padding-block: var(--ring-room);
+  margin: calc(-1 * var(--ring-room));
+  padding: var(--ring-room);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -7204,7 +7204,8 @@ html:not([data-pointer]) .run-continue:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--msg-block) var(--space-4);
+  /* Leave room for the code panel and its toggle's focus ring even in the tightest look. */
+  padding: var(--ring-room) var(--space-4);
   /* The auras reach past the faces: as the conversation's end, the row would scroll the list by them. Clipped, with
      room for them to show. */
   overflow: clip;

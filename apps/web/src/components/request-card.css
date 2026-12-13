@@ -127,6 +127,20 @@
   color: var(--ink);
   white-space: nowrap;
 }
+/* Give the name, the conversation link and the kind their own lines as needed. The name itself stays on one. */
+.rq__head:has(.rq__name > .msg-talker),
+.rq__name:has(> .msg-talker),
+.rq__name > .msg-talker {
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+}
+.rq__name:has(> .msg-talker) {
+  column-gap: var(--space-2);
+}
+.rq__name > .msg-talker {
+  max-width: 100%;
+  margin-left: 0;
+}
 .ac-msg[data-look="bubbles"] .rq__name {
   color: color-mix(in oklab, var(--msg-name, var(--ink)) 70%, black);
 }
@@ -730,7 +744,6 @@ html:not([data-pointer]) .rq__choice:focus-visible {
 .rq-done__mark {
   display: inline-grid;
   place-items: center;
-  width: 14px;
   height: 18px;
 }
 .rq-done__mark > span {

@@ -2407,6 +2407,17 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
 .ac-eventpill--waiting .ac-eventpill__text {
   color: var(--ink);
 }
+/* Let a request wrap beside its button. Stack them only when the words would get too narrow. */
+.ac-msg[data-look="bubbles"]
+  .ac-eventpill--waiting:has(.ac-eventpill__actions > .ac-btn:only-child)
+  .ac-eventpill__main {
+  flex: 1 1 16ch;
+}
+/* When several actions wrap, keep a gap between rows and use both edges of the tab. */
+.ac-msg[data-look="bubbles"] .ac-eventpill--waiting .ac-eventpill__actions {
+  justify-content: space-between;
+  row-gap: var(--space-1);
+}
 .ac-eventpill__action:disabled {
   cursor: progress;
   opacity: 0.6;
@@ -8540,7 +8551,7 @@ article.ac-msg[data-look="bubbles"] {
 }
 
 /* One compact byline above the first bubble, no avatar column on the rest. */
-.ac-msg .ac-msg__body > .ac-msg__bubble-head + .ac-msg__text {
+.ac-msg .ac-msg__body > .ac-msg__bubble-head + :is(.ac-msg__text, .ac-eventpill) {
   margin-top: var(--msg-part-gap);
 }
 .ac-msg__bubble-head {
