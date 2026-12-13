@@ -20290,10 +20290,8 @@ export const en = {
     warning: "Only confirm if you just opened this on your computer.",
     /** The computer is connected to another workspace now (never named): one runner connection serves one workspace. */
     movesAway: "This computer is connected to another workspace. Connecting it here takes it from there.",
-    asked: "Asked {{when}}",
     near: "Near {{place}}",
     org: "Workspace",
-    orgHelp: "Its agents will be able to use this computer, once someone picks it.",
     /** No workspace where this person may connect computers: the page says so in place of the form. */
     noOrgsTitle: "You can't connect computers",
     noOrgsAsk: "Ask a workspace admin to connect it, or to let you.",

@@ -46551,17 +46551,11 @@
   "connect.movesAway": {
     "value": "This computer is connected to another workspace. Connecting it here takes it from there."
   },
-  "connect.asked": {
-    "value": "Asked {{when}}"
-  },
   "connect.near": {
     "value": "Near {{place}}"
   },
   "connect.org": {
     "value": "Workspace"
-  },
-  "connect.orgHelp": {
-    "value": "Its agents will be able to use this computer, once someone picks it."
   },
   "connect.noOrgsTitle": {
     "value": "You can't connect computers"

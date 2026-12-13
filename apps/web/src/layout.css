@@ -8958,9 +8958,8 @@ html:not([data-pointer]) .machine-page__agent:focus-visible {
 }
 .connect-page__computer {
   padding: var(--space-3);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
-  box-shadow: var(--sunken-edge, none);
 }
 /* The one caution before the buttons, its last word never alone on a line. */
 .connect-page__note {
