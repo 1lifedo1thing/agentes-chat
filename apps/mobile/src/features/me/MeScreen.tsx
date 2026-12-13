@@ -311,7 +311,7 @@ function MePage() {
     store: (
       <GroupedRow
         key="store"
-        icon="plug"
+        icon="apps"
         label={t("appStore.title")}
         chevron
         onPress={() => open("/connectors/store")}

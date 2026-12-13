@@ -342,7 +342,7 @@ function Apps() {
             <View style={styles.group}>
               <GroupedList>
                 <GroupedRow
-                  icon="plug"
+                  icon="apps"
                   label={t("connectors.store.browse")}
                   {...(offered > 0 ? { sub: t("connectors.store.bandTitle", { count: offered }) } : {})}
                   chevron
