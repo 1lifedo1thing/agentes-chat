@@ -36,12 +36,25 @@ export const GroupedMessages: StoryObj = {
       const bubble = (id: string) => {
         const el = document.querySelector(`[data-message-id="${id}"] .ac-msg__text`);
         if (!el) throw new Error(`Missing message ${id}`);
-        return getComputedStyle(el);
+        return el;
       };
-      const ready = bubble("ready");
-      const share = bubble("share");
+      const ready = getComputedStyle(bubble("ready"));
+      const share = getComputedStyle(bubble("share"));
       await expect(ready.borderBottomRightRadius).toBe(share.borderTopRightRadius);
       await expect(parseFloat(ready.borderBottomRightRadius)).toBeLessThan(parseFloat(share.borderBottomRightRadius));
+      // Two read messages stay as close together as two without receipts.
+      const gap = (a: string, b: string) =>
+        bubble(b).getBoundingClientRect().top - bubble(a).getBoundingClientRect().bottom;
+      await expect(document.querySelector('[data-message-id="share"] .ac-receipt__check')).toBeVisible();
+      await expect(gap("ready", "share")).toBeCloseTo(gap("invite", "blue"), 0);
+      // The earlier check straddles this bubble's top corner, even while faded out.
+      const check = document.querySelector('[data-message-id="ready"] .ac-receipt__check')?.getBoundingClientRect();
+      if (!check) throw new Error("Missing the first receipt");
+      const corner = bubble("ready").getBoundingClientRect();
+      await expect(check.left).toBeLessThan(corner.right);
+      await expect(check.right).toBeGreaterThan(corner.right);
+      await expect(check.top).toBeLessThanOrEqual(corner.top);
+      await expect(check.bottom).toBeGreaterThan(corner.top);
     },
   }),
   tags: ["mid-width", "long-text"],

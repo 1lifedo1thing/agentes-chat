@@ -234,10 +234,16 @@ export function Message({
     setMenuAt(menuPlace(el, tap.current));
   };
   const menuOpen = Boolean(menu) && menuAt !== null;
-  const footed = mine && !bubbles && (run === "end" || run === "solo");
+  const last = run === "end" || run === "solo";
+  const footed = mine && !bubbles && last;
   // A grouped row's receipt: in the gutter, or with no faces (so no gutter) on the line under the words.
   const groupedAside = Boolean(aside || mark) && grouped && !mine && !bubbles;
   const headAside = !grouped && !mine && (!bubbles || (named && !waiting && !cardHead));
+  // Only the last bubble has a receipt underneath. Earlier ones keep their own details
+  // on the corner of the bubble, revealed on hover or keyboard focus.
+  const peekAside = bubbles && !last;
+  const asideNode = aside && <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check")}>{aside}</span>;
+  const stampAside = last && !headAside && asideNode;
   const markNode = mark && <span className="ac-msg__mark">{mark}</span>;
   const gutterAside = groupedAside && look?.faces !== false;
   const footAside = groupedAside && look?.faces === false;
@@ -322,16 +328,16 @@ export function Message({
       {/* A run's earlier row of mine has no line under it once sent, so none while it sends: its hidden head
           reads the state out. */}
       {headStatus && statusNode}
-      {headAside && aside && <span className="ac-msg__aside">{aside}</span>}
+      {headAside && asideNode}
     </div>
   );
   // A delivery mark or a live run’s stop button stays visible without changing how the words wrap.
   const stamp =
-    bubbles && (mark || (!headStatus && status) || (!headAside && aside)) ? (
+    bubbles && (mark || (!headStatus && status) || stampAside) ? (
       <div className="ac-msg__stamp">
         {markNode}
         {!headStatus && statusNode}
-        {!headAside && aside && <span className="ac-msg__aside">{aside}</span>}
+        {stampAside}
       </div>
     ) : null;
   const rowVars = {
@@ -415,6 +421,7 @@ export function Message({
         </span>
       )}
       {peekTime && <span className="ac-msg__bubble-time">{clock}</span>}
+      {peekAside && !headAside && asideNode}
       {mine || look?.faces === false || (bubbles && !waiting) ? null : grouped ? (
         // Same width as the avatar column; the time shows here on hover (it's also in the hidden header). A grouped
         // row's receipt stands here too, always seen, the time appearing on its left: the row's bar, at its right
@@ -465,7 +472,7 @@ export function Message({
                 >
                   {time}
                 </Tip>
-                {aside && <span className="ac-msg__aside">{aside}</span>}
+                {asideNode}
               </>
             )}
           </div>

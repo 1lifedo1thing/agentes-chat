@@ -242,6 +242,44 @@ describe("grouped bubbles", () => {
     expect(document.querySelectorAll(".ac-msg__bubble-head")).toHaveLength(2);
   });
 
+  test("only the last bubble has a check underneath, and each earlier check still opens its own receipt", async () => {
+    const state = groupedMessages(seedState());
+    const middle = said(ENG_ID, "middle", "u-walter", "A versão azul.", 4.9);
+    middle.receipts = { seenBy: [ADA_ID], pickedBy: [], handled: [] };
+    state.messages.splice(
+      state.messages.findIndex((m) => m.id === "share"),
+      0,
+      middle,
+    );
+    await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });
+    await settle(10);
+    for (const id of ["ready", "middle"]) {
+      expect(row(id).querySelector(".ac-msg__stamp")).toBeNull();
+      const check = row(id).querySelector<HTMLButtonElement>(".ac-msg__bubble-check .ac-receipt__check");
+      expect(check?.getAttribute("aria-label")).toContain("Ada");
+      expect(check?.tabIndex).toBe(0);
+    }
+    expect(row("share").querySelector(".ac-msg__stamp .ac-receipt__check")).toBeTruthy();
+    const first = row("ready").querySelector(".ac-receipt__check") as HTMLButtonElement;
+    await act(async () => fireEvent.click(first));
+    expect(first.getAttribute("aria-expanded")).toBe("true");
+    expect(row("share").querySelector(".ac-receipt__check")?.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  test("a read DM followed by an unread one keeps the check on the message that was read", async () => {
+    const state = seedState();
+    const channelId = seedDm(state, { type: "agent", id: ADA_ID }, { body: "x" });
+    state.messages = [
+      { ...said(channelId, "read", "u-walter", "Oi!", 5), receipts: { seenBy: [ADA_ID], pickedBy: [], handled: [] } },
+      said(channelId, "unread", "u-walter", "Tudo bem?", 4.8),
+    ];
+    await renderApp(`/org/${ORG_ID}/dm/agent/${ADA_ID}`, { api: createFakeApi(withChatPrefs(state)) });
+    await settle(10);
+    expect(row("read").querySelector(".ac-msg__bubble-check .ac-receipt__check")).toBeTruthy();
+    expect(row("read").querySelector(".ac-msg__stamp")).toBeNull();
+    expect(row("unread").querySelector(".ac-receipt__check")).toBeNull();
+  });
+
   test("a clock in any language never adds width to the words, and the sending state stays visible", () => {
     for (const words of ["23:43", "11:08 PM", "오후 11:08"]) {
       for (const own of [false, true]) {
