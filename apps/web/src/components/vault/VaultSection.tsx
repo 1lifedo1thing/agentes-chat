@@ -20,6 +20,7 @@ import { type ReactNode, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorState, LoadingList } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
+import { PersonalLock } from "@/components/OwnerScope";
 import { SettingsHeadActions } from "@/components/SettingsHead";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
@@ -280,26 +281,23 @@ export function VaultSection() {
         <ErrorState error={vault.error} onRetry={() => void vault.refetch()} />
       ) : (
         <div className="vlt-body">
-          <Segmented<Tab>
-            label={t("vault.tab.label")}
-            value={current}
-            onValueChange={pickTab}
-            options={[
-              { value: "team", label: teamTab, count: team.length },
-              { value: "personal", label: t("vault.tab.personal"), count: personal.length },
-              { value: "connections", label: t("vault.tab.connections"), count: data.connections.length },
-            ]}
-          />
+          <div className="owner-tabs">
+            <Segmented<Tab>
+              label={t("vault.tab.label")}
+              value={current}
+              onValueChange={pickTab}
+              options={[
+                { value: "team", label: teamTab, count: team.length },
+                { value: "personal", label: t("vault.tab.personal"), count: personal.length },
+                { value: "connections", label: t("vault.tab.connections"), count: data.connections.length },
+              ]}
+            />
+            {current === "personal" && personal.length > 0 && <PersonalLock text={t("vault.list.personalNote")} />}
+          </div>
           {current === "connections" ? (
             <VaultConnections overview={data} />
           ) : (
             <>
-              {current === "personal" && personal.length > 0 && (
-                <p className="vlt-tabnote ac-iconline">
-                  <Icon name="lock" size={14} tone="faint" />
-                  <span>{t("vault.list.personalNote")}</span>
-                </p>
-              )}
               {inTab.length > 0 && (
                 <Toolbar
                   search={

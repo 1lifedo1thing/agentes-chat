@@ -264,7 +264,8 @@ describe("Settings › Vault (ADR 0144)", () => {
     // A contact's row: its title and description, never its fields (the list has none).
     expect(rows()[0]?.textContent).toContain("Invoices for the Recife office");
     expect(rows()[0]?.textContent).not.toContain("Ana Souza");
-    expect(document.body.textContent).toContain(t("vault.list.personalNote"));
+    // Who sees the personal list: a lock beside the tabs, the words its name and hover text.
+    expect(screen().getByRole("img", { name: t("vault.list.personalNote") })).toBeTruthy();
 
     await click(tab("vault.tab.connections"));
     expect(rows()).toHaveLength(0);

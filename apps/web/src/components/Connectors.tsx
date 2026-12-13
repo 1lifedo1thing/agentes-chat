@@ -735,6 +735,7 @@ export function ConnectorsSection({
               onValueChange={setPicked}
               team={tabs.team}
               personal={tabs.mine}
+              note={!loading && items.length > 0 ? t("connectors.personal.note") : undefined}
             />
           )}
           {composio.data && nearComposioLimit(composio.data) && (
@@ -774,12 +775,6 @@ export function ConnectorsSection({
               <p className="small muted">{t("connectors.personal.mailNote")}</p>
               <ul className="store-list">{first(ownMail).map((l) => linkedRow(l))}</ul>
             </section>
-          )}
-          {!loading && personal && items.length > 0 && (
-            <p className="small muted ac-iconline connected-note">
-              <Icon name="lock" size={14} />
-              <span>{t("connectors.personal.note")}</span>
-            </p>
           )}
           {!loading && setUp && (
             <section className="store-sec" aria-labelledby="sec-set-up">
