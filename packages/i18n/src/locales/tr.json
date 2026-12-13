@@ -6968,7 +6968,6 @@
     "overview": {
       "approvals_one": "{{count}} onay isteği",
       "approvals_other": "{{count}} onay isteği",
-      "approvalsWait": "Sahibi veya bir yöneticiyi bekliyor",
       "seeApprovals": "İstekleri gör",
       "does": "{{name}} ne yapar",
       "readAll": "Tümünü oku",
@@ -7290,7 +7289,6 @@
     },
     "files": {
       "title": "{{name}} dosyaları",
-      "subtitle": "{{name}} ajanının oluşturduğu veya değiştirdiği Drive dosyaları, en yenisi önce.",
       "drive": "Drive'ı aç",
       "search": "Dosya veya kanal ara",
       "all": "Tümü",
@@ -7298,8 +7296,7 @@
       "empty": "Bir rapor, tablo veya belge isteyin",
       "emptyText": "{{name}} bir sohbette ne teslim ederse burada saklanır.",
       "ask": "Dosya iste",
-      "askText": "Çalışmanızın özetini bir dosyaya çıkarın.",
-      "note": "Yalnızca görebildiğiniz sohbetlerdeki dosyalar."
+      "askText": "Çalışmanızın özetini bir dosyaya çıkarın."
     },
     "panel": {
       "label": "{{name}} profili",
@@ -22642,7 +22639,7 @@
     "pictureNow": "Az önce",
     "choose": "Bir bilgisayar seçin",
     "status": {
-      "available": "Müsait · kimse kullanmıyor",
+      "available": "Müsait",
       "working": "Çalışıyor · {{now}}",
       "workingPlain": "Çalışıyor",
       "needsYou": "Size ihtiyacı var · {{ask}}",

@@ -140,7 +140,7 @@ describe("the agent page's one entry: its status line", () => {
     expect(within(row as HTMLElement).getByRole("button", { name: "Escolher um computador" })).toBeTruthy();
     cleanup();
     const free = await entryOf();
-    expect(line(free)).toBe("Disponível · ninguém usando agora");
+    expect(line(free)).toBe("Disponível");
     expect(free?.querySelector(".cmp-entry__line")?.className).toBe("cmp-entry__line");
   });
 });

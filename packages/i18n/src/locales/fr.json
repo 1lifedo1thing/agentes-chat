@@ -7260,7 +7260,6 @@
       "approvals_one": "{{count}} demande d'approbation",
       "approvals_many": "{{count}} demandes d'approbation",
       "approvals_other": "{{count}} demandes d'approbation",
-      "approvalsWait": "En attente du propriétaire ou d'un admin",
       "seeApprovals": "Voir les demandes",
       "does": "Ce que fait {{name}}",
       "does_female": "Ce que fait {{name}}",
@@ -7604,8 +7603,6 @@
     "files": {
       "title": "Fichiers de {{name}}",
       "title_female": "Fichiers de {{name}}",
-      "subtitle": "Les fichiers du Drive que {{name}} a créés ou modifiés, les plus récents d'abord.",
-      "subtitle_female": "Les fichiers du Drive que {{name}} a créés ou modifiés, les plus récents d'abord.",
       "drive": "Ouvrir le Drive",
       "search": "Rechercher un fichier ou un canal",
       "all": "Tous",
@@ -7614,8 +7611,7 @@
       "empty": "Demandez un rapport, un tableau ou un document",
       "emptyText": "Tout ce que {{name}} livre dans une conversation est conservé ici.",
       "ask": "Demander un fichier",
-      "askText": "Faites un résumé de votre travail dans un fichier.",
-      "note": "Seulement les fichiers des conversations que vous pouvez voir."
+      "askText": "Faites un résumé de votre travail dans un fichier."
     },
     "panel": {
       "label": "Profil de {{name}}",
@@ -23484,7 +23480,7 @@
     "pictureNow": "À l’instant",
     "choose": "Choisir un ordinateur",
     "status": {
-      "available": "Disponible · personne ne l'utilise",
+      "available": "Disponible",
       "working": "Au travail · {{now}}",
       "workingPlain": "Au travail",
       "needsYou": "Vous attend · {{ask}}",

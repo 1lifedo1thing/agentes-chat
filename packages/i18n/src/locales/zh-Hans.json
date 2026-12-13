@@ -6743,7 +6743,6 @@
     },
     "overview": {
       "approvals_other": "{{count}} 个审批请求",
-      "approvalsWait": "等待所有者或管理员处理",
       "seeApprovals": "查看请求",
       "does": "{{name}} 做什么",
       "does_female": "{{name}} 做什么",
@@ -7067,8 +7066,6 @@
     "files": {
       "title": "{{name}} 的文件",
       "title_female": "{{name}} 的文件",
-      "subtitle": "{{name}} 创建或修改的 Drive 文件，最新的在前。",
-      "subtitle_female": "{{name}} 创建或修改的 Drive 文件，最新的在前。",
       "drive": "打开 Drive",
       "search": "搜索文件或频道",
       "all": "全部",
@@ -7077,8 +7074,7 @@
       "empty": "可以让它做报告、表格或文档",
       "emptyText": "{{name}} 在对话中交付的内容都保存在这里。",
       "ask": "请它做文件",
-      "askText": "把你的工作总结成一个文件。",
-      "note": "只显示你能看到的对话中的文件。"
+      "askText": "把你的工作总结成一个文件。"
     },
     "panel": {
       "label": "{{name}} 的资料",
@@ -22183,7 +22179,7 @@
     "pictureNow": "刚刚",
     "choose": "选择电脑",
     "status": {
-      "available": "空闲 · 无人使用",
+      "available": "空闲",
       "working": "工作中 · {{now}}",
       "workingPlain": "工作中",
       "needsYou": "需要你 · {{ask}}",

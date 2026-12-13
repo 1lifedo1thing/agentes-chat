@@ -7534,7 +7534,6 @@
       "approvals_few": "{{count}} prośby o zatwierdzenie",
       "approvals_many": "{{count}} próśb o zatwierdzenie",
       "approvals_other": "{{count}} prośby o zatwierdzenie",
-      "approvalsWait": "Czeka na właściciela lub administratora",
       "seeApprovals": "Zobacz prośby",
       "does": "Co robi {{name}}",
       "does_female": "Co robi {{name}}",
@@ -7885,8 +7884,6 @@
     "files": {
       "title": "Pliki agenta {{name}}",
       "title_female": "Pliki agentki {{name}}",
-      "subtitle": "Pliki na Drive, które {{name}} utworzył lub zmienił, od najnowszych.",
-      "subtitle_female": "Pliki na Drive, które {{name}} utworzyła lub zmieniła, od najnowszych.",
       "drive": "Otwórz Drive",
       "search": "Szukaj pliku lub kanału",
       "all": "Wszystko",
@@ -7895,8 +7892,7 @@
       "empty": "Poproś o raport, tabelę albo dokument",
       "emptyText": "Wszystko, co {{name}} dostarczy w rozmowie, zostaje tutaj.",
       "ask": "Poproś o plik",
-      "askText": "Zrób podsumowanie swojej pracy w pliku.",
-      "note": "Tylko pliki z rozmów, które widzisz."
+      "askText": "Zrób podsumowanie swojej pracy w pliku."
     },
     "panel": {
       "label": "Profil agenta {{name}}",
@@ -24123,7 +24119,7 @@
     "pictureNow": "Przed chwilą",
     "choose": "Wybierz komputer",
     "status": {
-      "available": "Dostępny · nikt go nie używa",
+      "available": "Dostępny",
       "working": "Pracuje · {{now}}",
       "workingPlain": "Pracuje",
       "needsYou": "Potrzebuje ciebie · {{ask}}",

@@ -11046,10 +11046,6 @@ html:not([data-pointer]) .agp-asks__see:focus-visible {
   background: var(--raised);
   box-shadow: var(--e1), var(--top);
 }
-.agp-attn__sub {
-  color: var(--muted);
-  font-size: 12.5px;
-}
 .agp-list {
   display: flex;
   flex-direction: column;

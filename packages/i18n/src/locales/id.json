@@ -6735,7 +6735,6 @@
     },
     "overview": {
       "approvals_other": "{{count}} permintaan persetujuan",
-      "approvalsWait": "Menunggu pemilik atau admin",
       "seeApprovals": "Lihat permintaan",
       "does": "Yang dikerjakan {{name}}",
       "readAll": "Baca semua",
@@ -7048,7 +7047,6 @@
     },
     "files": {
       "title": "File {{name}}",
-      "subtitle": "File Drive yang dibuat atau diubah {{name}}, terbaru lebih dulu.",
       "drive": "Buka Drive",
       "search": "Cari file atau kanal",
       "all": "Semua",
@@ -7056,8 +7054,7 @@
       "empty": "Minta laporan, tabel, atau dokumen",
       "emptyText": "Semua yang diserahkan {{name}} di percakapan tersimpan di sini.",
       "ask": "Minta file",
-      "askText": "Buat ringkasan pekerjaanmu dalam sebuah file.",
-      "note": "Hanya file dari percakapan yang bisa kamu lihat."
+      "askText": "Buat ringkasan pekerjaanmu dalam sebuah file."
     },
     "panel": {
       "label": "Profil {{name}}",
@@ -22117,7 +22114,7 @@
     "pictureNow": "Baru saja",
     "choose": "Pilih komputer",
     "status": {
-      "available": "Tersedia · tidak ada yang memakai",
+      "available": "Tersedia",
       "working": "Bekerja · {{now}}",
       "workingPlain": "Bekerja",
       "needsYou": "Butuh kamu · {{ask}}",

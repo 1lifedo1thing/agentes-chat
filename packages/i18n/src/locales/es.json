@@ -7224,7 +7224,6 @@
       "approvals_one": "{{count}} solicitud de aprobación",
       "approvals_many": "{{count}} solicitudes de aprobación",
       "approvals_other": "{{count}} solicitudes de aprobación",
-      "approvalsWait": "Esperando al responsable o a un admin",
       "seeApprovals": "Ver solicitudes",
       "does": "Qué hace {{name}}",
       "readAll": "Leer todo",
@@ -7555,7 +7554,6 @@
     },
     "files": {
       "title": "Archivos de {{name}}",
-      "subtitle": "Los archivos del Drive que {{name}} creó o cambió, los más recientes primero.",
       "drive": "Abrir el Drive",
       "search": "Busca un archivo o canal",
       "all": "Todos",
@@ -7563,8 +7561,7 @@
       "empty": "Pide un informe, una tabla o un documento",
       "emptyText": "Todo lo que {{name}} entregue en una conversación se guarda aquí.",
       "ask": "Pedir un archivo",
-      "askText": "Haz un resumen de tu trabajo en un archivo.",
-      "note": "Solo archivos de conversaciones que puedes ver."
+      "askText": "Haz un resumen de tu trabajo en un archivo."
     },
     "panel": {
       "label": "Perfil de {{name}}",
@@ -23345,7 +23342,7 @@
     "pictureNow": "Hace un momento",
     "choose": "Elige una computadora",
     "status": {
-      "available": "Disponible · nadie la está usando",
+      "available": "Disponible",
       "working": "Trabajando · {{now}}",
       "workingPlain": "Trabajando",
       "needsYou": "Te necesita · {{ask}}",

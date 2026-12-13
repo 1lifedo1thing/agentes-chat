@@ -6713,7 +6713,6 @@
     },
     "overview": {
       "approvals_other": "承認リクエスト {{count}}件",
-      "approvalsWait": "オーナーまたは管理者の対応待ち",
       "seeApprovals": "リクエストを見る",
       "does": "{{name}}の仕事",
       "readAll": "すべて読む",
@@ -7026,7 +7025,6 @@
     },
     "files": {
       "title": "{{name}}のファイル",
-      "subtitle": "{{name}}が作成・変更したDriveのファイル（新しい順）。",
       "drive": "Driveを開く",
       "search": "ファイルまたはチャンネルを検索",
       "all": "すべて",
@@ -7034,8 +7032,7 @@
       "empty": "レポート、表、ドキュメントを頼めます",
       "emptyText": "{{name}}が会話で渡したものは、すべてここに保存されます。",
       "ask": "ファイルを頼む",
-      "askText": "あなたの仕事の要約をファイルにまとめてください。",
-      "note": "あなたが見られる会話のファイルだけです。"
+      "askText": "あなたの仕事の要約をファイルにまとめてください。"
     },
     "panel": {
       "label": "{{name}}のプロフィール",
@@ -22011,7 +22008,7 @@
     "pictureNow": "たった今",
     "choose": "コンピューターを選択",
     "status": {
-      "available": "利用可能 · 誰も使っていません",
+      "available": "対応可能",
       "working": "作業中 · {{now}}",
       "workingPlain": "作業中",
       "needsYou": "あなたの対応待ち · {{ask}}",

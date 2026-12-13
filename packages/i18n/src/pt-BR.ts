@@ -7633,7 +7633,6 @@ export const ptBR = {
     overview: {
       approvals_one: "{{count}} pedido de aprovação",
       approvals_other: "{{count}} pedidos de aprovação",
-      approvalsWait: "Esperando o responsável ou um admin",
       seeApprovals: "Ver pedidos",
       does: "O que o {{name}} faz",
       does_female: "O que a {{name}} faz",
@@ -7984,8 +7983,6 @@ export const ptBR = {
     files: {
       title: "Arquivos do {{name}}",
       title_female: "Arquivos da {{name}}",
-      subtitle: "Os arquivos do Drive que o {{name}} criou ou mudou, do mais novo para o mais antigo.",
-      subtitle_female: "Os arquivos do Drive que a {{name}} criou ou mudou, do mais novo para o mais antigo.",
       drive: "Abrir o Drive",
       search: "Buscar arquivo ou canal",
       all: "Tudo",
@@ -7995,7 +7992,6 @@ export const ptBR = {
       emptyText: "Tudo o que {{name}} entregar numa conversa fica guardado aqui.",
       ask: "Pedir um arquivo",
       askText: "Faça um resumo do seu trabalho num arquivo.",
-      note: "Só aparecem arquivos de conversas que você vê.",
     },
     panel: {
       label: "Perfil do {{name}}",
@@ -24014,7 +24010,7 @@ export const ptBR = {
     pictureNow: "Agora há pouco",
     choose: "Escolher um computador",
     status: {
-      available: "Disponível · ninguém usando agora",
+      available: "Disponível",
       working: "Trabalhando · {{now}}",
       workingPlain: "Trabalhando",
       needsYou: "Precisa de você · {{ask}}",

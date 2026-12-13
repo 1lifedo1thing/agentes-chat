@@ -7027,7 +7027,6 @@
     "overview": {
       "approvals_one": "{{count}} goedkeuringsverzoek",
       "approvals_other": "{{count}} goedkeuringsverzoeken",
-      "approvalsWait": "Wacht op de eigenaar of een beheerder",
       "seeApprovals": "Verzoeken bekijken",
       "does": "Wat {{name}} doet",
       "does_female": "Wat {{name}} doet",
@@ -7361,8 +7360,6 @@
     "files": {
       "title": "Bestanden van {{name}}",
       "title_female": "Bestanden van {{name}}",
-      "subtitle": "De bestanden in Drive die {{name}} maakte of wijzigde, nieuwste eerst.",
-      "subtitle_female": "De bestanden in Drive die {{name}} maakte of wijzigde, nieuwste eerst.",
       "drive": "Drive openen",
       "search": "Zoek een bestand of kanaal",
       "all": "Alle",
@@ -7371,8 +7368,7 @@
       "empty": "Vraag om een rapport, een tabel of een document",
       "emptyText": "Alles wat {{name}} in een gesprek oplevert, wordt hier bewaard.",
       "ask": "Om een bestand vragen",
-      "askText": "Zet een samenvatting van je werk in een bestand.",
-      "note": "Alleen bestanden uit gesprekken die jij kunt zien."
+      "askText": "Zet een samenvatting van je werk in een bestand."
     },
     "panel": {
       "label": "Profiel van {{name}}",
@@ -22893,7 +22889,7 @@
     "pictureNow": "Zojuist",
     "choose": "Kies een computer",
     "status": {
-      "available": "Beschikbaar · niemand gebruikt hem",
+      "available": "Beschikbaar",
       "working": "Aan het werk · {{now}}",
       "workingPlain": "Aan het werk",
       "needsYou": "Heeft je nodig · {{ask}}",

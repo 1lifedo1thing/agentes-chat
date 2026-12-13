@@ -7000,7 +7000,6 @@
     "overview": {
       "approvals_one": "{{count}} Freigabeanfrage",
       "approvals_other": "{{count}} Freigabeanfragen",
-      "approvalsWait": "Wartet auf den Inhaber oder einen Admin",
       "seeApprovals": "Anfragen ansehen",
       "does": "Was {{name}} macht",
       "readAll": "Alles lesen",
@@ -7322,7 +7321,6 @@
     },
     "files": {
       "title": "Dateien von {{name}}",
-      "subtitle": "Die Dateien in Drive, die {{name}} erstellt oder geändert hat, neueste zuerst.",
       "drive": "Drive öffnen",
       "search": "Datei oder Kanal suchen",
       "all": "Alle",
@@ -7330,8 +7328,7 @@
       "empty": "Bitte um einen Bericht, eine Tabelle oder ein Dokument",
       "emptyText": "Alles, was {{name}} in einer Unterhaltung liefert, wird hier aufbewahrt.",
       "ask": "Datei anfragen",
-      "askText": "Fasse deine Arbeit in einer Datei zusammen.",
-      "note": "Nur Dateien aus Unterhaltungen, die du sehen kannst."
+      "askText": "Fasse deine Arbeit in einer Datei zusammen."
     },
     "panel": {
       "label": "Profil von {{name}}",
@@ -22725,7 +22722,7 @@
     "pictureNow": "Gerade eben",
     "choose": "Computer wählen",
     "status": {
-      "available": "Verfügbar · niemand nutzt ihn",
+      "available": "Verfügbar",
       "working": "Arbeitet · {{now}}",
       "workingPlain": "Arbeitet",
       "needsYou": "Braucht dich · {{ask}}",

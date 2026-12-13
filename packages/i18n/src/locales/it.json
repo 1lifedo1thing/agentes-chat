@@ -7269,7 +7269,6 @@
       "approvals_one": "{{count}} richiesta di approvazione",
       "approvals_many": "{{count}} richieste di approvazione",
       "approvals_other": "{{count}} richieste di approvazione",
-      "approvalsWait": "In attesa del proprietario o di un admin",
       "seeApprovals": "Vedi richieste",
       "does": "Cosa fa {{name}}",
       "does_female": "Cosa fa {{name}}",
@@ -7614,8 +7613,6 @@
     "files": {
       "title": "File di {{name}}",
       "title_female": "File di {{name}}",
-      "subtitle": "I file di Drive che {{name}} ha creato o modificato, dai più recenti.",
-      "subtitle_female": "I file di Drive che {{name}} ha creato o modificato, dai più recenti.",
       "drive": "Apri Drive",
       "search": "Cerca un file o un canale",
       "all": "Tutti",
@@ -7624,8 +7621,7 @@
       "empty": "Chiedi un report, una tabella o un documento",
       "emptyText": "Tutto ciò che {{name}} consegna in una conversazione resta qui.",
       "ask": "Chiedi un file",
-      "askText": "Fai un riassunto del tuo lavoro in un file.",
-      "note": "Solo i file delle conversazioni che puoi vedere."
+      "askText": "Fai un riassunto del tuo lavoro in un file."
     },
     "panel": {
       "label": "Profilo di {{name}}",
@@ -23504,7 +23500,7 @@
     "pictureNow": "Poco fa",
     "choose": "Scegli un computer",
     "status": {
-      "available": "Disponibile · nessuno lo sta usando",
+      "available": "Disponibile",
       "working": "Al lavoro · {{now}}",
       "workingPlain": "Al lavoro",
       "needsYou": "Ha bisogno di te · {{ask}}",

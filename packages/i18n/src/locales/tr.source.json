@@ -17196,9 +17196,6 @@
       "other": "{{count}} approval requests"
     }
   },
-  "agentPage.overview.approvalsWait": {
-    "value": "Waiting for the owner or an admin"
-  },
   "agentPage.overview.seeApprovals": {
     "value": "See requests"
   },
@@ -18028,9 +18025,6 @@
   "agentPage.files.title": {
     "value": "{{name}}'s files"
   },
-  "agentPage.files.subtitle": {
-    "value": "The Drive files {{name}} made or changed, newest first."
-  },
   "agentPage.files.drive": {
     "value": "Open the Drive"
   },
@@ -18054,9 +18048,6 @@
   },
   "agentPage.files.askText": {
     "value": "Put a summary of your work in a file."
-  },
-  "agentPage.files.note": {
-    "value": "Only files from conversations you can see."
   },
   "agentPage.panel.label": {
     "value": "{{name}}'s profile"
@@ -55333,7 +55324,7 @@
     "value": "Choose a computer"
   },
   "agentComputer.status.available": {
-    "value": "Available · nobody's using it"
+    "value": "Available"
   },
   "agentComputer.status.working": {
     "value": "Working · {{now}}"
