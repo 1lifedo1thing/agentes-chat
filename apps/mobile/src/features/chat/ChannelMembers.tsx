@@ -581,7 +581,10 @@ export function ChannelAgentScreen({ channelId, agentId }: { channelId: string; 
                 <GroupedRow
                   label={t("channelMembers.lead")}
                   labelLines={2}
-                  hint={{ name: t("common.about", { label: t("channelMembers.lead") }), text: t("channelMembers.leadHelp") }}
+                  hint={{
+                    name: t("common.about", { label: t("channelMembers.lead") }),
+                    text: t("channelMembers.leadHelp"),
+                  }}
                   toggle={isLead}
                   disabled={update.isPending}
                   onPress={() => setLead(!isLead)}

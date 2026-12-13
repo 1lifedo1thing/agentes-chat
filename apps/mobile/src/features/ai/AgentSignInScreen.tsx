@@ -121,24 +121,22 @@ export function AgentSignInScreen({
       ) : !view && !gates.failed ? (
         <SkeletonList rows={3} />
       ) : (
-        <>
-          <PlanSteps
-            choice={plan}
-            gates={gates}
-            agentId={agentId}
-            agentName={name}
-            waited={waited}
-            move={{}}
-            repliesRow={null}
-            {...(plan === "claude" && email ? { email } : {})}
-            {...(again ? { login: { choice: plan, from: again, again, email: againLogin?.email ?? null } } : {})}
-            fresh={!signsAgain && !email}
-            onKey={() => router.push(agentKeyHref(agentId, { from, back: back + 1 }) as never)}
-            // Computers live in the app: no site opens for one.
-            onComputer={() => router.push("/computer-setup" as never)}
-            onDone={finish}
-          />
-        </>
+        <PlanSteps
+          choice={plan}
+          gates={gates}
+          agentId={agentId}
+          agentName={name}
+          waited={waited}
+          move={{}}
+          repliesRow={null}
+          {...(plan === "claude" && email ? { email } : {})}
+          {...(again ? { login: { choice: plan, from: again, again, email: againLogin?.email ?? null } } : {})}
+          fresh={!signsAgain && !email}
+          onKey={() => router.push(agentKeyHref(agentId, { from, back: back + 1 }) as never)}
+          // Computers live in the app: no site opens for one.
+          onComputer={() => router.push("/computer-setup" as never)}
+          onDone={finish}
+        />
       )}
     </CoverStep>
   );

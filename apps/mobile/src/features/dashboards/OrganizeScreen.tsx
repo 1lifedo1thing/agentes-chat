@@ -24,17 +24,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import {
-  Button,
-  EmptyState,
-  haptics,
-  IconButton,
-  Locked,
-  Text,
-  useReducedMotion,
-  useTheme,
-  useToast,
-} from "@/ui";
+import { Button, EmptyState, haptics, IconButton, Locked, Text, useReducedMotion, useTheme, useToast } from "@/ui";
 import { useFailed } from "../routines/hooks";
 import { useUnsavedGuard } from "../settings/parts";
 import { AgentFace } from "../shared/Face";

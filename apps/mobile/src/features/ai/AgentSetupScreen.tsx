@@ -31,16 +31,7 @@ import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useOrg } from "@/providers/org";
-import {
-  AgentAvatar,
-  Button,
-  GroupedHeader,
-  GroupedList,
-  GroupedRow,
-  rowFace,
-  SkeletonList,
-  useToast,
-} from "@/ui";
+import { AgentAvatar, Button, GroupedHeader, GroupedList, GroupedRow, rowFace, SkeletonList, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { useBulkToast } from "../agents/bulk-toast";
 import { confirmQuestion } from "../chat/ReachLines";
