@@ -12075,9 +12075,11 @@ html:not([data-pointer]) .ac-filtertoggle:focus-visible {
   align-items: center;
   gap: 8px;
 }
+/* Never wider than its row either, as `.ac-filtertoggle`: a long value ends in "…", said whole by the title tip. */
 .ac-filter {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   height: var(--tool-h, var(--control-h-sm));
   border-radius: var(--tool-r, var(--control-r-sm));
   background: var(--field-bg);
