@@ -49,6 +49,7 @@ import {
   loadConfig,
   productAnalyticsOf,
   redactConfig,
+  unusedAnalyticsSettings,
 } from "@agenteschat/config";
 import {
   createDatabase,
@@ -371,6 +372,13 @@ async function boot(
     // Calls with agents (ADR 0298), only with `VOICE_SERVICE_URL` and its token.
     voice: createVoiceService({ url: config.VOICE_SERVICE_URL, token: config.VOICE_SERVICE_TOKEN }),
   };
+  // Product analytics is optional (ADR 0274 §5): a value it can't use is named here, never a refusal to start.
+  const unusedAnalytics = unusedAnalyticsSettings(process.env, config);
+  if (unusedAnalytics.length > 0) {
+    log.warn("product analytics settings left unused: not valid, or without ANALYTICS_API_URL", {
+      vars: unusedAnalytics,
+    });
+  }
   log.info("platform file storage", { kind: defaults.platformBlobs.kind });
   log.info("transactional email", { sender: defaults.email.id });
   log.info("mail for agents", {
