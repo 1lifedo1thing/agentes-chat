@@ -13294,8 +13294,7 @@
       "week_one": "Bu hafta {{count}} kez başvuruldu",
       "week_other": "Bu hafta {{count}} kez başvuruldu",
       "last": "{{name}} {{when}} kullandı",
-      "lastIn": "{{name}} {{when}}, #{{channel}} kanalında yanıt verirken kullandı",
-      "none": "Henüz hiçbir ajan kullanmadı."
+      "lastIn": "{{name}} {{when}}, #{{channel}} kanalında yanıt verirken kullandı"
     },
     "editedWhen": "{{when}} düzenledi",
     "access": {

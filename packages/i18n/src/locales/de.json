@@ -13365,8 +13365,7 @@
       "week_one": "{{count}} Abruf diese Woche",
       "week_other": "{{count}} Abrufe diese Woche",
       "last": "{{name}} hat sie {{when}} genutzt",
-      "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}",
-      "none": "Noch hat kein Agent sie genutzt."
+      "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}"
     },
     "editedWhen": "hat {{when}} bearbeitet",
     "access": {

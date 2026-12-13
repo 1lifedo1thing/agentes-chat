@@ -12908,8 +12908,7 @@
       "count_other": "次使用（近 7 天）",
       "week_other": "本周被参考 {{count}} 次",
       "last": "{{name}} 在{{when}}使用过",
-      "lastIn": "{{name}} 在{{when}}使用过，在 #{{channel}} 中回答时",
-      "none": "还没有智能体使用过。"
+      "lastIn": "{{name}} 在{{when}}使用过，在 #{{channel}} 中回答时"
     },
     "editedWhen": "{{when}}编辑",
     "access": {

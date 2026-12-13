@@ -14333,8 +14333,7 @@
       "week_many": "{{count}} odczytów w tym tygodniu",
       "week_other": "{{count}} odczytu w tym tygodniu",
       "last": "{{name}}: użycie {{when}}",
-      "lastIn": "{{name}}: użycie {{when}}, przy odpowiedzi na #{{channel}}",
-      "none": "Żaden agent jeszcze z niej nie korzystał."
+      "lastIn": "{{name}}: użycie {{when}}, przy odpowiedzi na #{{channel}}"
     },
     "editedWhen": "edytowano {{when}}",
     "access": {

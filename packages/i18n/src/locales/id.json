@@ -12894,8 +12894,7 @@
       "count_other": "kali dipakai dalam 7 hari terakhir",
       "week_other": "{{count}} kali dirujuk minggu ini",
       "last": "{{name}} memakainya {{when}}",
-      "lastIn": "{{name}} memakainya {{when}}, saat menjawab di #{{channel}}",
-      "none": "Belum ada agen yang memakainya."
+      "lastIn": "{{name}} memakainya {{when}}, saat menjawab di #{{channel}}"
     },
     "editedWhen": "mengedit {{when}}",
     "access": {

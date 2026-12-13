@@ -13772,8 +13772,7 @@
       "week_many": "{{count}} consultas esta semana",
       "week_other": "{{count}} consultas esta semana",
       "last": "{{name}} la usó {{when}}",
-      "lastIn": "{{name}} la usó {{when}}, respondiendo en #{{channel}}",
-      "none": "Ningún agente la ha usado todavía."
+      "lastIn": "{{name}} la usó {{when}}, respondiendo en #{{channel}}"
     },
     "editedWhen": "editó {{when}}",
     "access": {

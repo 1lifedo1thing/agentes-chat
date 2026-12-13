@@ -13434,8 +13434,7 @@
       "week_one": "{{count}} keer geraadpleegd deze week",
       "week_other": "{{count}} keer geraadpleegd deze week",
       "last": "{{name}} gebruikte hem {{when}}",
-      "lastIn": "{{name}} gebruikte hem {{when}}, bij een antwoord in #{{channel}}",
-      "none": "Nog geen agent heeft hem gebruikt."
+      "lastIn": "{{name}} gebruikte hem {{when}}, bij een antwoord in #{{channel}}"
     },
     "editedWhen": "heeft {{when}} bewerkt",
     "access": {

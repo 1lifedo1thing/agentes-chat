@@ -12829,8 +12829,7 @@
       "count_other": "최근 7일 사용 횟수",
       "week_other": "이번 주 {{count}}회 참조",
       "last": "{{name}}이(가) {{when}} 사용했어요",
-      "lastIn": "{{name}}이(가) {{when}} #{{channel}}에서 답하며 사용했어요",
-      "none": "아직 이 페이지를 쓴 에이전트가 없어요."
+      "lastIn": "{{name}}이(가) {{when}} #{{channel}}에서 답하며 사용했어요"
     },
     "editedWhen": "{{when}} 편집",
     "access": {

@@ -12835,8 +12835,7 @@
       "count_other": "過去7日間の使用回数",
       "week_other": "今週{{count}}回参照",
       "last": "{{name}}が{{when}}に使用",
-      "lastIn": "{{name}}が{{when}}に#{{channel}}での回答に使用",
-      "none": "まだどのエージェントも使っていません。"
+      "lastIn": "{{name}}が{{when}}に#{{channel}}での回答に使用"
     },
     "editedWhen": "{{when}}に編集",
     "access": {
