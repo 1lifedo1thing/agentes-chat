@@ -766,7 +766,6 @@ export const ptBR = {
     },
     owner: {
       title: "Configurar este servidor",
-      lead: "Crie a conta de dono. Depois você convida a sua equipe.",
       create: "Criar a conta de dono",
       noLink: "Abra o link de dono deste servidor",
       noLinkLead: "Ele aparece quando este servidor é configurado.",
@@ -4486,7 +4485,6 @@ export const ptBR = {
     popup: {
       title: "Conectando {{name}}",
       any: "Conectando a sua IA",
-      text: "Estamos pedindo a página de entrada ao computador. Ela abre aqui em alguns segundos.",
     },
     chatgptCode: {
       title: "Permita o login com código no ChatGPT",

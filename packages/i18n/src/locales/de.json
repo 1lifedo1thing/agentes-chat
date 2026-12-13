@@ -721,7 +721,6 @@
     },
     "owner": {
       "title": "Diesen Server einrichten",
-      "lead": "Erstelle das Inhaberkonto. Dein Team lädst du danach ein.",
       "create": "Inhaberkonto erstellen",
       "noLink": "Öffne den Inhaber-Link dieses Servers",
       "noLinkLead": "Er wurde beim Einrichten dieses Servers angezeigt.",
@@ -4123,8 +4122,7 @@
     },
     "popup": {
       "title": "{{name}} wird verbunden",
-      "any": "Deine KI wird verbunden",
-      "text": "Wir fragen den Computer nach der Anmeldeseite. Sie öffnet sich hier in wenigen Sekunden."
+      "any": "Deine KI wird verbunden"
     },
     "chatgptCode": {
       "title": "Anmeldung mit Code in ChatGPT erlauben",

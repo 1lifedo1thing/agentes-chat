@@ -784,7 +784,6 @@ export const en = {
     },
     owner: {
       title: "Set up this server",
-      lead: "Create its owner account. You'll invite your team after.",
       create: "Create the owner account",
       noLink: "Open this server's owner link",
       noLinkLead: "It was shown when this server was set up.",
@@ -4711,7 +4710,6 @@ export const en = {
     popup: {
       title: "Connecting {{name}}",
       any: "Connecting your AI",
-      text: "We're asking the computer for the sign-in page. It opens here in a few seconds.",
     },
     chatgptCode: {
       title: "Allow sign-in with a code in ChatGPT",

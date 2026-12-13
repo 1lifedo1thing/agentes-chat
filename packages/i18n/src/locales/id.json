@@ -705,7 +705,6 @@
     },
     "owner": {
       "title": "Siapkan server ini",
-      "lead": "Buat akun pemiliknya. Kamu bisa mengundang timmu setelahnya.",
       "create": "Buat akun pemilik",
       "noLink": "Buka tautan pemilik server ini",
       "noLinkLead": "Tautan itu ditampilkan saat server ini disiapkan.",
@@ -3955,8 +3954,7 @@
     },
     "popup": {
       "title": "Menghubungkan {{name}}",
-      "any": "Menghubungkan AI kamu",
-      "text": "Kami sedang meminta halaman masuk ke komputer. Halaman itu terbuka di sini dalam beberapa detik."
+      "any": "Menghubungkan AI kamu"
     },
     "chatgptCode": {
       "title": "Izinkan masuk dengan kode di ChatGPT",

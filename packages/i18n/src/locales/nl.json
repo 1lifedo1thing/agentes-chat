@@ -721,7 +721,6 @@
     },
     "owner": {
       "title": "Deze server inrichten",
-      "lead": "Maak het eigenaarsaccount. Daarna nodig je je team uit.",
       "create": "Eigenaarsaccount maken",
       "noLink": "Open de eigenaarslink van deze server",
       "noLinkLead": "Die werd getoond toen deze server werd ingesteld.",
@@ -4121,8 +4120,7 @@
     },
     "popup": {
       "title": "{{name}} verbinden",
-      "any": "Je AI verbinden",
-      "text": "We vragen de computer om de inlogpagina. Die opent hier over een paar seconden."
+      "any": "Je AI verbinden"
     },
     "chatgptCode": {
       "title": "Sta inloggen met een code toe in ChatGPT",

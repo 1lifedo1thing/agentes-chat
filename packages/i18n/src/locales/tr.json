@@ -721,7 +721,6 @@
     },
     "owner": {
       "title": "Bu sunucuyu kurun",
-      "lead": "Sahip hesabını oluşturun. Ekibinizi sonra davet edersiniz.",
       "create": "Sahip hesabını oluştur",
       "noLink": "Bu sunucunun sahip bağlantısını açın",
       "noLinkLead": "Bu sunucu kurulurken gösterilmişti.",
@@ -4100,8 +4099,7 @@
     },
     "popup": {
       "title": "{{name}} bağlanıyor",
-      "any": "Yapay zekan bağlanıyor",
-      "text": "Bilgisayardan giriş sayfasını istiyoruz. Birkaç saniye içinde burada açılacak."
+      "any": "Yapay zekan bağlanıyor"
     },
     "chatgptCode": {
       "title": "ChatGPT'de kodla girişe izin verin",

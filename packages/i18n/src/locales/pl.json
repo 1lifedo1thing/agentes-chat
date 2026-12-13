@@ -753,7 +753,6 @@
     },
     "owner": {
       "title": "Skonfiguruj ten serwer",
-      "lead": "Utwórz konto właściciela. Zespół zaprosisz potem.",
       "create": "Utwórz konto właściciela",
       "noLink": "Otwórz link właściciela tego serwera",
       "noLinkLead": "Został pokazany podczas konfiguracji tego serwera.",
@@ -4440,8 +4439,7 @@
     },
     "popup": {
       "title": "Łączenie z {{name}}",
-      "any": "Łączenie z Twoją AI",
-      "text": "Prosimy komputer o stronę logowania. Otworzy się tutaj za kilka sekund."
+      "any": "Łączenie z Twoją AI"
     },
     "chatgptCode": {
       "title": "Zezwól na logowanie kodem w ChatGPT",

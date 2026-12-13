@@ -737,7 +737,6 @@
     },
     "owner": {
       "title": "Configura questo server",
-      "lead": "Crea l'account del proprietario. Inviterai il tuo team dopo.",
       "create": "Crea l'account del proprietario",
       "noLink": "Apri il link del proprietario di questo server",
       "noLinkLead": "È stato mostrato durante la configurazione di questo server.",
@@ -4284,8 +4283,7 @@
     },
     "popup": {
       "title": "Connessione a {{name}}",
-      "any": "Connessione alla tua IA",
-      "text": "Stiamo chiedendo la pagina di accesso al computer. Si apre qui tra pochi secondi."
+      "any": "Connessione alla tua IA"
     },
     "chatgptCode": {
       "title": "Consenti l'accesso con un codice in ChatGPT",

@@ -1727,9 +1727,6 @@
   "auth.owner.title": {
     "value": "Set up this server"
   },
-  "auth.owner.lead": {
-    "value": "Create its owner account. You'll invite your team after."
-  },
   "auth.owner.create": {
     "value": "Create the owner account"
   },
@@ -10081,9 +10078,6 @@
   },
   "connectAi.popup.any": {
     "value": "Connecting your AI"
-  },
-  "connectAi.popup.text": {
-    "value": "We're asking the computer for the sign-in page. It opens here in a few seconds."
   },
   "connectAi.chatgptCode.title": {
     "value": "Allow sign-in with a code in ChatGPT"
