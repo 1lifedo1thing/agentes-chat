@@ -576,8 +576,8 @@ describe("the agent's AI", () => {
       new URL("../../src/features/ai/ConnectAiSteps.tsx", import.meta.url).pathname,
     ).text();
     const home = connect.slice(connect.indexOf("function Home("));
-    expect(home.indexOf('t("connectAi.have.pickLine"')).toBeGreaterThan(-1);
-    expect(home.indexOf('t("connectAi.have.pickLine"')).toBeLessThan(home.indexOf('t("mobile.ai.planRow")'));
+    expect(home.indexOf("layout.best.map(row)")).toBeGreaterThan(-1);
+    expect(home.indexOf("layout.best.map(row)")).toBeLessThan(home.indexOf('t("mobile.ai.planRow")'));
     expect(home).toContain("<AiRow");
     // "Ver as N contas" opens every row, not the three, and the line over the list only when there is one to pick.
     expect(connect).toContain("haveLayout(have, haveNotes, true)");

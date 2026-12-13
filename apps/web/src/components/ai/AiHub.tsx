@@ -73,7 +73,9 @@ import {
   InfoHint,
   List,
   Locked,
+  MenuItem,
   Meter,
+  MoreMenu,
   OptionList,
   PLAN_ALMOST,
   PlanMeter,
@@ -250,15 +252,11 @@ export function AiAccountsActions() {
     <>
       <SettingsHeadActions>
         {hub.order.length > 0 && (
-          <Button
-            variant="ghost"
-            icon="sortAsc"
-            title={t("aiHub.order.tip")}
-            aria-haspopup="dialog"
-            onClick={() => setOrdering(true)}
-          >
-            {t("aiHub.order.title")}
-          </Button>
+          <MoreMenu plain>
+            <MenuItem icon="sortAsc" onSelect={() => setOrdering(true)}>
+              {t("aiHub.order.title")}
+            </MenuItem>
+          </MoreMenu>
         )}
         {connectAi && mayConnect && !hold && (
           <Button variant="primary" icon="plus" onClick={() => addAccount()}>

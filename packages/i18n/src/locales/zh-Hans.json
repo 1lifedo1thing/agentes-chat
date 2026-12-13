@@ -5224,7 +5224,6 @@
       "saved": "已保存到 Vault"
     },
     "import": {
-      "open": "导入",
       "title": "导入密码",
       "dropTitle": "将文件拖放到这里",
       "dropText": "或点击从电脑中选择",
@@ -11351,7 +11350,6 @@
     },
     "order": {
       "title": "使用顺序",
-      "tip": "智能体先用哪个账号",
       "sub": "达到上限时，智能体会换到下一个账号。",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "已退出 · 跳过",
@@ -17724,8 +17722,6 @@
         "automation": "自动化"
       }
     },
-    "leadCloud": "你的智能体工作的地方：工作区的电脑，以及成员连接的设备。",
-    "lead": "你的智能体工作的地方：成员连接的电脑和手机。",
     "connect": "连接设备",
     "connectPhone": "连接手机",
     "connectComputer": "连接电脑",

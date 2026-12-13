@@ -13315,9 +13315,6 @@
   "vault.new.saved": {
     "value": "Saved to the Vault"
   },
-  "vault.import.open": {
-    "value": "Import"
-  },
   "vault.import.title": {
     "value": "Import passwords"
   },
@@ -28586,9 +28583,6 @@
   },
   "aiHub.order.title": {
     "value": "Order of use"
-  },
-  "aiHub.order.tip": {
-    "value": "Which account agents use first"
   },
   "aiHub.order.sub": {
     "value": "At a limit, agents move on to the next account."
@@ -44632,12 +44626,6 @@
   },
   "devices.permission.names.automation": {
     "value": "Automation"
-  },
-  "devices.leadCloud": {
-    "value": "Where your agents work: the workspace computer and the devices people connect."
-  },
-  "devices.lead": {
-    "value": "Where your agents work: the computers and phones people connect."
   },
   "devices.connect": {
     "value": "Connect a device"

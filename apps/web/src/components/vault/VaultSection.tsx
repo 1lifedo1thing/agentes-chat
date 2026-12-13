@@ -9,8 +9,8 @@ import {
   EmptyState,
   Icon,
   List,
-  Menu,
   MenuItem,
+  MoreMenu,
   SearchField,
   Segmented,
   Select,
@@ -259,18 +259,14 @@ export function VaultSection() {
     <div className="vlt ac-bulkbar-room">
       <SettingsHeadActions>
         {/* Two things come from a file: a passwords export (logins) and a .env (keys). */}
-        <Menu
-          align="end"
-          label={t("vault.import.open")}
-          trigger={<Button icon="upload">{t("vault.import.open")}</Button>}
-        >
+        <MoreMenu plain>
           <MenuItem icon="globe" onSelect={open("import")}>
             {t("vault.import.title")}
           </MenuItem>
           <MenuItem icon="key" onSelect={open("env")}>
             {t("vault.env.open")}
           </MenuItem>
-        </Menu>
+        </MoreMenu>
         {/* The empty list takes over this button: one way in, in the middle of the page. */}
         {!addsInList && (
           <Button variant="primary" icon="plus" onClick={open("new")}>

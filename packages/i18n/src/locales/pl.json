@@ -5805,7 +5805,6 @@
       "saved": "Zapisano w Vault"
     },
     "import": {
-      "open": "Importuj",
       "title": "Importuj hasła",
       "dropTitle": "Upuść plik tutaj",
       "dropText": "albo kliknij, aby wybrać go na komputerze",
@@ -12643,7 +12642,6 @@
     },
     "order": {
       "title": "Kolejność użycia",
-      "tip": "Którego konta agenci używają najpierw",
       "sub": "Po osiągnięciu limitu agenci przechodzą na kolejne konto.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Wylogowano · pominięte",
@@ -19484,8 +19482,6 @@
         "automation": "Automatyzacja"
       }
     },
-    "leadCloud": "Gdzie pracują twoi agenci: komputer przestrzeni roboczej i urządzenia, które podłączają osoby z zespołu.",
-    "lead": "Gdzie pracują twoi agenci: komputery i telefony, które podłączają osoby z zespołu.",
     "connect": "Podłącz urządzenie",
     "connectPhone": "Podłącz telefon",
     "connectComputer": "Podłącz komputer",

@@ -1480,8 +1480,7 @@ describe("Conectar uma IA: one picker, plans first", () => {
     expect(within(dialog).queryByRole("region", { name: "Seu plano do Claude" })).toBeNull();
     // The way to pay just chosen already names it: no head again, and who charges for it, once.
     expect(panel.querySelector(".ai-panel__head")).toBeNull();
-    expect(shownText(panel).split("Você paga pelo uso, direto ao provedor.")).toHaveLength(2);
-    expect(shownText(panel)).toContain("Todo agente sem plano pensa com ela.");
+    expect(shownText(panel)).not.toContain("pensa com ela");
     // Every maker, the most used first; a workspace's own endpoint last (ADR 0146).
     const makers = await openAiSelect(dialog, "Provedor");
     expect(makers.map((o) => o.textContent)).toEqual([
@@ -2417,13 +2416,6 @@ describe("All agents: one plan for the team, a login per agent", () => {
     expect(calls(state, "machines.beginAccountLogin").map((c) => c.args[3])).toEqual([{ accountId: "acct_max" }]);
     expect(within(dialog).getByRole("link", { name: "Abrir de novo" })).toBeTruthy();
     expect(shownText(dialog)).not.toContain("não respondeu");
-  });
-
-  test("the API key's note leads with an agent, not an ⓘ that looks pressable", async () => {
-    const { dialog, choose } = await connect();
-    await choose("Chave de API");
-    const note = within(dialog).getByText("Todo agente sem plano pensa com ela.").closest(".ac-setnote");
-    expect(drawnAs(note?.querySelector("svg"), "agent")).toBe(true);
   });
 });
 

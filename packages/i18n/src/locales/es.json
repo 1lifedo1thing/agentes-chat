@@ -5606,7 +5606,6 @@
       "saved": "Guardado en el Vault"
     },
     "import": {
-      "open": "Importar",
       "title": "Importar contraseñas",
       "dropTitle": "Suelta el archivo aquí",
       "dropText": "o haz clic para elegirlo en tu computadora",
@@ -12164,7 +12163,6 @@
     },
     "order": {
       "title": "Orden de uso",
-      "tip": "Qué cuenta usan primero los agentes",
       "sub": "Al llegar al límite, los agentes pasan a la siguiente cuenta.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Sesión cerrada · se omite",
@@ -18800,8 +18798,6 @@
         "automation": "Automatización"
       }
     },
-    "leadCloud": "Donde trabajan tus agentes: la computadora del espacio de trabajo y los dispositivos que conectan las personas.",
-    "lead": "Donde trabajan tus agentes: las computadoras y los teléfonos que conectan las personas.",
     "connect": "Conectar un dispositivo",
     "connectPhone": "Conectar un teléfono",
     "connectComputer": "Conectar una computadora",

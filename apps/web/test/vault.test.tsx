@@ -467,7 +467,6 @@ describe("Settings › Vault (ADR 0144)", () => {
         .getAllByRole("button")
         .map((b) => b.textContent),
     ).toEqual([t("vault.item.change")]);
-    expect(dialog.textContent).toContain(t("vault.item.sealedHelp"));
     // Nothing on the page asks for it: the client has no way to.
     expect(state.calls.some((c) => /reveal/i.test(c.method))).toBe(false);
   });
@@ -542,7 +541,7 @@ describe("many items at once (ADR 0144)", () => {
 });
 
 async function openImport(t: (key: string) => string, item: string) {
-  const button = screen().getByRole("button", { name: t("vault.import.open") });
+  const button = screen().getByRole("button", { name: t("common.more") });
   button.focus();
   await act(async () => {
     fireEvent.keyDown(button, { key: "Enter" });

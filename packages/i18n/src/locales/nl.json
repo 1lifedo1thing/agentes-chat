@@ -5436,7 +5436,6 @@
       "saved": "Opgeslagen in de Vault"
     },
     "import": {
-      "open": "Importeren",
       "title": "Wachtwoorden importeren",
       "dropTitle": "Zet het bestand hier neer",
       "dropText": "of klik om het op je computer te kiezen",
@@ -11831,7 +11830,6 @@
     },
     "order": {
       "title": "Gebruiksvolgorde",
-      "tip": "Welk account agents eerst gebruiken",
       "sub": "Bij een limiet gaan agents door naar het volgende account.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Afgemeld · overgeslagen",
@@ -18362,8 +18360,6 @@
         "automation": "Automatisering"
       }
     },
-    "leadCloud": "Waar je agents werken: de computer van de werkruimte en de apparaten die mensen koppelen.",
-    "lead": "Waar je agents werken: de computers en telefoons die mensen koppelen.",
     "connect": "Apparaat koppelen",
     "connectPhone": "Telefoon koppelen",
     "connectComputer": "Computer koppelen",

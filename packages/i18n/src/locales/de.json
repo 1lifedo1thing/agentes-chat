@@ -5439,7 +5439,6 @@
       "saved": "Im Vault gespeichert"
     },
     "import": {
-      "open": "Importieren",
       "title": "Passwörter importieren",
       "dropTitle": "Datei hier ablegen",
       "dropText": "oder klicken, um sie auf deinem Computer zu wählen",
@@ -11789,7 +11788,6 @@
     },
     "order": {
       "title": "Nutzungsreihenfolge",
-      "tip": "Welches Konto die Agenten zuerst nutzen",
       "sub": "Am Limit wechseln die Agenten zum nächsten Konto.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Abgemeldet · übersprungen",
@@ -18296,8 +18294,6 @@
         "automation": "Automation"
       }
     },
-    "leadCloud": "Wo deine Agenten arbeiten: der Computer des Workspace und die Geräte, die Personen verbinden.",
-    "lead": "Wo deine Agenten arbeiten: die Computer und Handys, die Personen verbinden.",
     "connect": "Gerät verbinden",
     "connectPhone": "Handy verbinden",
     "connectComputer": "Computer verbinden",

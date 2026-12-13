@@ -1543,7 +1543,7 @@ describe("Conectar uma IA for an agent with no AI: what the person already has, 
     expect(theirs.disabled).toBe(false);
     expect(within(picker).queryByRole("button", { name: /^Claude Pro/ })).toBeNull();
     expect(picker.textContent).toContain("Mais 1 conta de Caio que só Caio pode dar.");
-    expect(picker.textContent).toContain("Escolha uma conta já conectada aqui. A Ada pensa com ela.");
+    expect(picker.textContent).not.toContain("pensa com ela");
     expect(picker.textContent).toContain("Os planos que atendem o workspace todo mostram de quem são.");
     await click(theirs, 8);
     expect(calls(state, "agents.setBrain").map((c) => c.args)).toEqual([

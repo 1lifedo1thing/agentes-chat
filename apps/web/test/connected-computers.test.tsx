@@ -511,9 +511,6 @@ describe("Configurações → Dispositivos (self-host)", () => {
     expect(links).toContain("Dispositivos");
     expect(links).not.toContain("Sandbox");
     const body = document.querySelector(".settings__body") as HTMLElement;
-    expect(body.textContent).toContain(
-      "Onde seus agentes trabalham: os computadores e celulares que as pessoas conectam.",
-    );
     expect(body.textContent).not.toMatch(/Na nuvem|No seu computador|Computador na nuvem/);
     expect(screen().getByRole("button", { name: "Conectar um dispositivo" })).toBeTruthy();
     // Never internal names in the UI.

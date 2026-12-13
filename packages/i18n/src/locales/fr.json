@@ -5613,7 +5613,6 @@
       "saved": "Enregistré dans le Vault"
     },
     "import": {
-      "open": "Importer",
       "title": "Importer des mots de passe",
       "dropTitle": "Déposez le fichier ici",
       "dropText": "ou cliquez pour le choisir sur votre ordinateur",
@@ -12215,7 +12214,6 @@
     },
     "order": {
       "title": "Ordre d'utilisation",
-      "tip": "Le compte que les agents utilisent en premier",
       "sub": "À la limite, les agents passent au compte suivant.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Déconnecté · ignoré",
@@ -18877,8 +18875,6 @@
         "automation": "Automatisation"
       }
     },
-    "leadCloud": "Là où travaillent vos agents : l'ordinateur de l'espace de travail et les appareils que les personnes connectent.",
-    "lead": "Là où travaillent vos agents : les ordinateurs et les téléphones que les personnes connectent.",
     "connect": "Connecter un appareil",
     "connectPhone": "Connecter un téléphone",
     "connectComputer": "Connecter un ordinateur",

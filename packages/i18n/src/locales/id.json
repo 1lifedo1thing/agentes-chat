@@ -5242,7 +5242,6 @@
       "saved": "Tersimpan di Vault"
     },
     "import": {
-      "open": "Impor",
       "title": "Impor kata sandi",
       "dropTitle": "Letakkan file di sini",
       "dropText": "atau klik untuk memilihnya di komputermu",
@@ -11363,7 +11362,6 @@
     },
     "order": {
       "title": "Urutan pemakaian",
-      "tip": "Akun mana yang dipakai agen lebih dulu",
       "sub": "Saat mencapai batas, agen pindah ke akun berikutnya.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Keluar · dilewati",
@@ -17714,8 +17712,6 @@
         "automation": "Otomatisasi"
       }
     },
-    "leadCloud": "Tempat agenmu bekerja: komputer ruang kerja dan perangkat yang dihubungkan orang-orang.",
-    "lead": "Tempat agenmu bekerja: komputer dan ponsel yang dihubungkan orang-orang.",
     "connect": "Hubungkan perangkat",
     "connectPhone": "Hubungkan ponsel",
     "connectComputer": "Hubungkan komputer",

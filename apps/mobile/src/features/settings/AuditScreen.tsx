@@ -111,8 +111,6 @@ export function AuditScreen({ agentId: first = null }: { agentId?: string | null
       largeTitle
       {...(admin ? { onRefresh: () => audit.refetch() } : {})}
     >
-      {/* An empty log's own words say what it holds, with nothing yet to filter. */}
-      {nothing ? null : <GroupedFooter>{t("settings.sectionText.audit")}</GroupedFooter>}
       {!admin ? (
         <ReadOnlyNote />
       ) : (

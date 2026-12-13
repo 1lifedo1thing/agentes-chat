@@ -5619,7 +5619,6 @@
       "saved": "Salvato nel Vault"
     },
     "import": {
-      "open": "Importa",
       "title": "Importa password",
       "dropTitle": "Trascina qui il file",
       "dropText": "oppure fai clic per sceglierlo sul tuo computer",
@@ -12243,7 +12242,6 @@
     },
     "order": {
       "title": "Ordine di utilizzo",
-      "tip": "Quale account usano prima gli agenti",
       "sub": "Al limite, gli agenti passano all'account successivo.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Disconnesso · saltato",
@@ -18901,8 +18899,6 @@
         "automation": "Automazione"
       }
     },
-    "leadCloud": "Dove lavorano i tuoi agenti: il computer dello spazio di lavoro e i dispositivi che le persone collegano.",
-    "lead": "Dove lavorano i tuoi agenti: i computer e i telefoni che le persone collegano.",
     "connect": "Collega un dispositivo",
     "connectPhone": "Collega un telefono",
     "connectComputer": "Collega un computer",

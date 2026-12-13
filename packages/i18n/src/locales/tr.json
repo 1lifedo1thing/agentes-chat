@@ -5410,7 +5410,6 @@
       "saved": "Vault'a kaydedildi"
     },
     "import": {
-      "open": "İçe aktar",
       "title": "Şifreleri içe aktar",
       "dropTitle": "Dosyayı buraya bırakın",
       "dropText": "ya da bilgisayarınızda seçmek için tıklayın",
@@ -11721,7 +11720,6 @@
     },
     "order": {
       "title": "Kullanım sırası",
-      "tip": "Ajanların önce hangi hesabı kullandığı",
       "sub": "Sınıra gelince ajanlar sonraki hesaba geçer.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Oturum kapalı · atlandı",
@@ -18219,8 +18217,6 @@
         "automation": "Otomasyon"
       }
     },
-    "leadCloud": "Ajanlarınızın çalıştığı yer: çalışma alanının bilgisayarı ve kişilerin bağladığı cihazlar.",
-    "lead": "Ajanlarınızın çalıştığı yer: kişilerin bağladığı bilgisayarlar ve telefonlar.",
     "connect": "Cihaz bağla",
     "connectPhone": "Telefon bağla",
     "connectComputer": "Bilgisayar bağla",
