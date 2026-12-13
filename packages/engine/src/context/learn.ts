@@ -169,14 +169,17 @@ export async function learnTrust(
 const OTHERS_WORDS = new Set([
   "team_status",
   "list_issues",
+  "list_issue_columns",
   "list_artifacts",
   "list_routines",
   "get_summary",
   "expand",
   "search_wiki",
+  "list_wiki_pages",
   "read_wiki_page",
   "ask_agent",
   "read_conversation",
+  "read_call_transcript",
   "search_context",
   "read_artifact",
   "read_document",
@@ -248,6 +251,20 @@ export async function ownWords(
   if (answered) return null;
   if (conversation && (await conversationHasOthers(ctx.db, ctx, person, ctx.agentId))) return null;
   return (await steeredByOthers(ctx.db, ctx.orgId, person, [ctx.runId])) ? null : person;
+}
+
+/**
+ * Whether what the run itself read is why `ownWords` found nobody: outside content, or others' words read in the
+ * workspace. A next message the person types works then, if the run reads nothing first; any other cause (a message
+ * not typed by them, someone else's words in the run) is no such promise.
+ */
+export async function ownReadsBlockOwnWords(
+  ctx: Pick<ToolContext, "orgId" | "runId" | "triggerMessageId"> & { db: Database },
+): Promise<boolean> {
+  if (!ctx.runId) return false;
+  if ((await learnTrust(ctx, false)).outside) return true;
+  const calls = await runCalls(ctx.db, { id: ctx.runId, orgId: ctx.orgId });
+  return calls.some((c) => OTHERS_WORDS.has(c.name) || c.name === "read_agent");
 }
 
 // ── At turn end ──────────────────────────────────────────────────────────────

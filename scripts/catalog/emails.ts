@@ -45,6 +45,14 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     support: "help@example.com",
     url: APP,
   },
+  sign_in_code: {
+    kind: "sign_in_code",
+    locale: "en",
+    code: "482913",
+    email: "walter@example.com",
+    support: "help@example.com",
+    url: APP,
+  },
   email_change_link: { kind: "email_change_link", locale: "en", url: `${APP}/api/auth/verify-email?token=${TOKEN}` },
   email_changed: {
     kind: "email_changed",
@@ -144,7 +152,7 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     orgName: LONG_ORG,
     inviterName: "",
     url: `${APP}/invite/T7xQ2mVb9KpL`,
-    role: "admin",
+    role: "owner",
   },
   invite_request: {
     kind: "invite_request",
@@ -237,7 +245,6 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     orgName: "Acme",
     items: [{ agentName: "Ada", agentColor: "green", title: "Merge pull request #42: new order form", ageHours: 5 }],
     url: `${ORG_URL}/approvals?open=ap_91`,
-    afterHours: 4,
   },
   "approval_digest-many": {
     kind: "approval_digest",
@@ -255,7 +262,6 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
       { agentName: "", title: "Refund order #10293 for joao@example.com", ageHours: 4 },
     ],
     url: `${ORG_URL}/approvals`,
-    afterHours: 4,
   },
   workspace_deleting: {
     kind: "workspace_deleting",
@@ -319,15 +325,6 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     was: { mode: "owner", names: [] },
     now: { mode: "everyone", names: [] },
     url: `${ORG_URL}/settings/usage`,
-  },
-  plan_lent: {
-    kind: "plan_lent",
-    locale: "en",
-    orgName: "Acme",
-    byName: "João",
-    agentName: "Ada",
-    plan: "Claude",
-    url: `${ORG_URL}/notifications`,
   },
   plan_waiting: {
     kind: "plan_waiting",
@@ -401,6 +398,22 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     surface: "Example Chat",
     display: "+1 202 555 0123",
     code: "482913",
+    url: APP,
+  },
+  surface_code_account: {
+    kind: "surface_code",
+    locale: "en",
+    surface: "Example Chat",
+    display: "+1 202 555 0123",
+    code: "482913",
+    url: APP,
+    account: true,
+  },
+  surface_unavailable: {
+    kind: "surface_unavailable",
+    locale: "en",
+    surface: "Example Chat",
+    display: "+1 202 555 0123",
     url: APP,
   },
   surface_shared: {

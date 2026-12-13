@@ -1317,12 +1317,35 @@ describe("A device's page", () => {
     (globalThis as { geometrySnapshot?: () => void }).geometrySnapshot?.();
   });
 
+  test("offline, a computer's line says when it was last seen; one gone to another workspace says that, the time in a fact", async () => {
+    await open(`/org/${ORG_ID}/settings/devices/${IMAC}`);
+    expect(document.querySelector(".dv-statusline__text")?.textContent).toMatch(/^Last seen .+\./);
+    expect(screen().queryByText("Last seen")).toBeNull();
+    cleanup();
+    await open(`/org/${ORG_ID}/settings/devices/${IMAC}`, (devices) => {
+      const list = acmeDevices();
+      const imac = list.devices.find((d) => d.id === IMAC);
+      if (imac?.status.kind !== "offline") throw new Error("fixture");
+      imac.status = { ...imac.status, elsewhere: true };
+      devices.set(list);
+    });
+    expect(document.querySelector(".dv-statusline__text")?.textContent).toBe(
+      "Connected to another workspace. Agents wait for it to come back.",
+    );
+    expect(screen().getByText("Last seen")).toBeTruthy();
+  });
+
   test("a computer moving to another server: moving on its pill and its line, never offline", async () => {
     await open(`/org/${ORG_ID}/settings/devices/${IMAC}`, (devices) => {
       const list = acmeDevices();
       const imac = list.devices.find((d) => d.id === IMAC);
       if (!imac) throw new Error("fixture");
-      imac.status = { kind: "moving", since: new Date(Date.now() - 5 * 60_000).toISOString() };
+      const since = new Date(Date.now() - 5 * 60_000).toISOString();
+      imac.status = {
+        kind: "moving",
+        since,
+        maintenance: { kind: "moving", since, eta: null, detail: null, away: true },
+      };
       devices.set(list);
     });
     const line = document.querySelector(".dv-statusline__text");

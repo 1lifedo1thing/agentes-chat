@@ -32,7 +32,7 @@ export interface RunSteeredEvent {
   /** The new message asked it to stop: the run is wrapping up (may come in a second event). */
   stop?: boolean;
   /** Into a run waiting for its computer: in line for room (`queued`) or for it to come back (`away`). */
-  computer?: "queued" | "away" | "line";
+  computer?: "queued" | "away" | "line" | "offline" | "reconnecting";
   /** Into a run waiting on its plan's limit or its budget. */
   usage?: "plan" | "budget";
   /** Into a run parked on an outage: it retries by itself. */
@@ -389,6 +389,9 @@ export interface StreamsState {
 
 export const emptyStreams: StreamsState = { runs: {}, finished: {} };
 
+/** A call line whose start named no call id: no end can name it either. */
+const ANON_CALL = "call-";
+
 const provisionalId = (agentId: string, threadId: string) => `pending:${agentId}:${threadId}`;
 
 /** The message a "pensando…" answers: the one that asked in a thread, or the top-level one it hangs off. */
@@ -611,14 +614,19 @@ function applyEvent(state: StreamsState, event: StreamEvent): StreamsState {
         work = work.map((w) => (w.kind === "call" && waited(w) ? end({ ...w, held: false }, event) : w));
         return upsert(state, event, { work });
       }
+      // Read-only calls of one turn run side by side, each ending by its own id. A line with no id of its own (or a
+      // start with none) can't be matched to its end, so the next start ends it, as calls one at a time always did.
+      const besides =
+        newCall && event.toolUseId
+          ? work.filter((w) => w.kind === "call" && w.running && !w.id.startsWith(ANON_CALL))
+          : [];
       if (newCall) {
-        // A new call means the previous ones ended.
         work = [
-          ...work.map((w) => (w.kind === "call" && w.running ? end(w) : w)),
+          ...work.map((w) => (w.kind === "call" && w.running && !besides.includes(w) ? end(w) : w)),
           {
             kind: "call" as const,
             since: Date.now(),
-            id: event.toolUseId ?? `call-${work.length}`,
+            id: event.toolUseId ?? `${ANON_CALL}${work.length}`,
             tool: event.tool ?? "",
             ...(event.said ? { said: event.said } : {}),
             connector: event.connector ?? null,
@@ -644,21 +652,38 @@ function applyEvent(state: StreamsState, event: StreamEvent): StreamsState {
         });
         work.reverse();
       }
+      // A call that ended beside others still running: the bar stays on the latest of those.
+      const still = newCall ? undefined : [...work].reverse().find((w) => w.kind === "call" && w.running);
+      const at =
+        still?.kind === "call"
+          ? {
+              tool: still.tool,
+              connector: still.connector,
+              service: still.service ?? null,
+              serviceIcon: still.serviceIcon ?? null,
+              toolDetail: still.detail,
+            }
+          : {
+              tool: event.tool,
+              connector: event.connector ?? null,
+              service: event.service ?? null,
+              serviceIcon: event.serviceIcon ?? null,
+              toolDetail: event.detail ?? null,
+            };
       return upsert(state, event, {
         // At a call or between calls, not writing: its next `agent.typing` says it writes.
         status: "thinking",
         work,
-        tool: event.tool,
-        connector: event.connector ?? null,
-        service: event.service ?? null,
-        serviceIcon: event.serviceIcon ?? null,
-        toolDetail: event.detail ?? null,
+        ...at,
         // A call means the model has the turn: whatever came before it is over, even if its end was never heard.
         ...(newCall ? { code: event.code ?? null, output: [], phase: undefined } : {}),
         // A new call is the step now: its own words, or none (the call's verb says it). The computer's permission
         // check before a command is no step of its own: the command it lets through was told a moment before
         // (`agent.step`) and stays the step while it runs, or the bar would say "thinking" for as long as it takes.
-        ...(newCall && !(event.tool === PERMISSION_TOOL && !event.said && current?.step)
+        // Calls started beside one another share the first one's words.
+        ...(newCall &&
+        !(event.tool === PERMISSION_TOOL && !event.said && current?.step) &&
+        !(besides.length > 0 && !event.said)
           ? { step: event.said ? { said: event.said } : undefined }
           : {}),
       });
@@ -748,6 +773,13 @@ function applyEvent(state: StreamsState, event: StreamEvent): StreamsState {
     }
     case "message.created": {
       const m = event.message;
+      // Lodi reads a package without a model run. The card itself is the reply, so no run will clear the guess.
+      if (
+        m?.author?.type === "agent" &&
+        m.author.id &&
+        (m.meta?.actionCard as { kind?: unknown } | undefined)?.kind === "agent_package"
+      )
+        return settleAfterRun(state, { agentId: m.author.id, channelId: event.channelId, threadId: m.threadId });
       const saidFor = (m?.meta?.sayNow as { runId?: unknown } | undefined)?.runId;
       if (typeof saidFor === "string") {
         const r = state.runs[saidFor];
@@ -1006,7 +1038,6 @@ export function reconcileRuns(
     s = upsert(s, a, {
       status: "thinking",
       startedAt: startedAt ?? now,
-      // A server from before `workingMs` only knows the run's first start.
       workingSince: served ?? startedAt ?? now,
       lastEventAt: now,
       ...(a.triggerMessageId ? { triggerMessageId: a.triggerMessageId } : {}),
@@ -1118,11 +1149,39 @@ export function agentStateOfRun(r: LiveRun): "idle" | "thinking" | "writing" {
   return "idle";
 }
 
-/** Where the agent is working now (a run thinking or writing), or null. */
+type BusyState = Exclude<ReturnType<typeof agentStateOfRun>, "idle">;
+interface AgentActivity {
+  firstChannel: string;
+  state: BusyState;
+  byChannel: Map<string, BusyState>;
+}
+
+// Runs are immutable snapshots. All avatars, authors and sidebar rows reading one update share a single pass.
+const activityByRuns = new WeakMap<StreamsState["runs"], Map<string, AgentActivity>>();
+
+function activityOf({ runs }: StreamsState) {
+  const known = activityByRuns.get(runs);
+  if (known) return known;
+  const agents = new Map<string, AgentActivity>();
+  for (const run of Object.values(runs)) {
+    const state = agentStateOfRun(run);
+    if (state === "idle") continue;
+    const { agentId, channelId } = run;
+    const agent = agents.get(agentId);
+    if (!agent) {
+      agents.set(agentId, { firstChannel: channelId, state, byChannel: new Map([[channelId, state]]) });
+      continue;
+    }
+    if (state === "writing") agent.state = state;
+    if (state === "writing" || !agent.byChannel.has(channelId)) agent.byChannel.set(channelId, state);
+  }
+  activityByRuns.set(runs, agents);
+  return agents;
+}
+
+/** Where the agent is working now (the first run thinking or writing), or null. */
 export function agentWorkingIn(state: StreamsState, agentId: string): string | null {
-  for (const r of Object.values(state.runs))
-    if (r.agentId === agentId && agentStateOfRun(r) !== "idle") return r.channelId;
-  return null;
+  return activityOf(state).get(agentId)?.firstChannel ?? null;
 }
 
 /** An agent's state across its live runs (optionally in one channel): writing beats thinking beats idle. */
@@ -1131,12 +1190,6 @@ export function agentStateIn(
   agentId: string,
   channelId?: string,
 ): "idle" | "thinking" | "writing" {
-  let best: "idle" | "thinking" | "writing" = "idle";
-  for (const r of Object.values(state.runs)) {
-    if (r.agentId !== agentId || (channelId && r.channelId !== channelId)) continue;
-    const s = agentStateOfRun(r);
-    if (s === "writing") return "writing";
-    if (s === "thinking") best = "thinking";
-  }
-  return best;
+  const agent = activityOf(state).get(agentId);
+  return (channelId ? agent?.byChannel.get(channelId) : agent?.state) ?? "idle";
 }

@@ -55,7 +55,9 @@ import { announceConfirmation, emailConfirmedToast } from "./lib/email-confirmat
 import { catchEarlyErrors, reportError, setErrorScope, startErrorReports } from "./lib/error-reports";
 import { pageScrollReset } from "./lib/page-scroll";
 import { rememberPublicUrl } from "./lib/public-origin";
+import { forgetEndedSignIn } from "./lib/relay-retry";
 import { showReturnNotices } from "./lib/return-notices";
+import { holdSelectionsToWords } from "./lib/selection-words";
 import { snapshotStore } from "./lib/snapshot-store";
 import { installSounds } from "./lib/sounds";
 import { STORAGE_KEYS, sessionStore } from "./lib/storage";
@@ -244,9 +246,12 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("online", () => void checkAppVersion());
 document.addEventListener("copy", copyPillAddresses);
+holdSelectionsToWords();
 setInterval(() => void checkAppVersion(), VERSION_CHECK_MS);
 
-// Back from a provider's sign-in that didn't connect (a connector, the GitHub App, a mailbox): why, once.
+// Back from a provider's sign-in that didn't connect (a connector, the GitHub App, a mailbox): why, once. A sign-in
+// that ended so offers no other way in afterwards (read before the address loses its words).
+forgetEndedSignIn(window.location.search);
 showReturnNotices(i18n.t, toasts.show);
 
 const services: AppServices = {

@@ -33,6 +33,7 @@ import {
   consultsIn,
   desktopTrailOf,
   dropLocalVoice,
+  failureSaidUnder,
   fileConversationOf,
   heldRowsIn,
   inMainTimeline,
@@ -109,6 +110,7 @@ import { type FoundKey, looksLikeApiKey } from "@agenteschat/client/lib/api-key-
 import { approvalCardItems, asOfNow, cardDeadline } from "@agenteschat/client/lib/approval-card";
 import { artifactRefs } from "@agenteschat/client/lib/artifacts";
 import { canTalk, planKeepsOut, unavailableNotice } from "@agenteschat/client/lib/audience";
+import { callRecapOf } from "@agenteschat/client/lib/call-card";
 import { accessInput, accessOf, accessValid, type ChannelAccess } from "@agenteschat/client/lib/channel-access";
 import { channelRefsOf } from "@agenteschat/client/lib/channel-refs";
 import {
@@ -142,13 +144,14 @@ import {
   sendNeedsEdit,
 } from "@agenteschat/client/lib/errors";
 import { everyoneWord, isEveryoneMention, mentionsReader, offersEveryone } from "@agenteschat/client/lib/everyone";
+import { feedbackOfferFor } from "@agenteschat/client/lib/feedback-offer";
 import { fileIcon, fitsUpload, formatBytes, MAX_UPLOAD_MB, previewKind } from "@agenteschat/client/lib/files";
 import { dayLabel, formatClock, formatFullDate, formatTime } from "@agenteschat/client/lib/format";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { useHeldWhile } from "@agenteschat/client/lib/hold";
 import { issueTakenOf, issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
 import { handedReportsShown, workAnchorBody, workContinuable, workIsOver } from "@agenteschat/client/lib/long-work";
-import { supersededBrainNotices } from "@agenteschat/client/lib/machine-outages";
+import { messageToolOff, supersededBrainNotices } from "@agenteschat/client/lib/machine-outages";
 import { hasWideBlock } from "@agenteschat/client/lib/markdown";
 import { isMediaAfterReply, isMediaAlone, messageMediaOf, quoteText } from "@agenteschat/client/lib/media";
 import { serverBody } from "@agenteschat/client/lib/message-body";
@@ -171,7 +174,7 @@ import { brainUnavailableOf, isOfflineNotice } from "@agenteschat/client/lib/out
 import { can, leavesChannel, makesAgents, managesChannel, setsAutoReply } from "@agenteschat/client/lib/permissions";
 import { modelStandInText } from "@agenteschat/client/lib/plan-usage";
 import { draftQuotes, forgetQuotes, insertQuote, MAX_QUOTES, rememberQuote } from "@agenteschat/client/lib/quotes";
-import { reachHandoffs } from "@agenteschat/client/lib/reach";
+import { reachOf } from "@agenteschat/client/lib/reach";
 import { localMeta, replyOf } from "@agenteschat/client/lib/reply";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import {
@@ -190,7 +193,7 @@ import { hiddenCount, tasksOf, todayStart } from "@agenteschat/client/lib/task-m
 import { closedByItself, hiddenByThreads, rangeCandidates, threadStartOf } from "@agenteschat/client/lib/threads";
 import { buildTimeline, lastPostedId, mergeTimeline, type TimelineItem } from "@agenteschat/client/lib/timeline";
 import { usageWaitOf } from "@agenteschat/client/lib/usage-pause";
-import { appAuthor, appVia, surfaceVia } from "@agenteschat/client/lib/via";
+import { appAuthor, appVia, askedBy, surfaceVia } from "@agenteschat/client/lib/via";
 import { listedText, micShown, voiceOf } from "@agenteschat/client/lib/voice";
 import { waitingAway, waitingNotification } from "@agenteschat/client/lib/waiting";
 import { barApp, barStep, makingImage, splitCanceled, type ToolLine } from "@agenteschat/client/lib/work";
@@ -272,6 +275,9 @@ import {
 } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
+import { useInCall } from "@/calls/CallProvider";
+import { ConversationCall } from "@/calls/ConversationCall";
+import { RecapCard } from "@/calls/RecapCard";
 import { anchorShift, anchorsScroll, listMover, markDrawn, type RowResize, topInList } from "@/chat/anchor";
 import { tokenizeBody } from "@/chat/body";
 import { ChatMedia } from "@/chat/ChatMedia";
@@ -304,7 +310,7 @@ import { ModelStandInLine } from "@/components/ai/ModelPicker";
 import { objectUrls } from "@/components/artifacts/FileView";
 import { ImageMaking } from "@/components/artifacts/ImageMaking";
 import { MessageFileCards } from "@/components/artifacts/MessageFileCards";
-import { HandedWorkLines, MessageWorkLine } from "@/components/BackgroundWork";
+import { HandedWorkLines, MessageWorkLine, RoutineRunLines } from "@/components/BackgroundWork";
 import { usePlanToast } from "@/components/BillingLinkButton";
 import { HeldBrowserCard, RunBrowserCard, useHeldTakeover } from "@/components/browser/BrowserCard";
 import { BrowserHandoffCard } from "@/components/browser/BrowserHandoffCard";
@@ -318,6 +324,7 @@ import { InlineProposal, MemoryChangeCard, QuestionCard, SecretCard } from "@/co
 import {
   AppAuthorTags,
   AppViaTag,
+  AskedByTag,
   MessageHead,
   NoticeLine,
   RoutineReport,
@@ -342,6 +349,8 @@ import {
   ConsultHelpingTag,
   ConsultPairRow,
   useConsultGroups,
+  useEarlierTalks,
+  useHandedWorks,
   useReplyConsults,
 } from "@/components/ConsultGroup";
 import { CorrectionAsk } from "@/components/CorrectionAsk";
@@ -364,7 +373,7 @@ import { useArchiveChannelWithUndo } from "@/components/entity-menus";
 import { FeedbackOfferRow } from "@/components/FeedbackOffer";
 import { GroupCover, groupWho } from "@/components/GroupCover";
 import { InPlaceProvider } from "@/components/InPlace";
-import { HandedTaskChips, IssueTakenLine, IssueWorkCard } from "@/components/IssueWork";
+import { HandedTaskChips, IssueTakenLine, IssueWorkCard, ViewChips } from "@/components/IssueWork";
 import { ArrivalCard, useArrival } from "@/components/invite/Arrival";
 import { InviteOfferRow, useInviteDialog, useInviteOffer } from "@/components/invite/InviteDialog";
 import { useLeaveChannelWithUndo } from "@/components/LeaveChannelDialog";
@@ -404,6 +413,7 @@ import { NewMissionDialog } from "@/components/missions/MissionDialogs";
 import { NavToggle } from "@/components/NavDrawer";
 import { ChannelAccessChoice, channelNameError, toChannelName, toGroupName } from "@/components/NewChannelDialog";
 import { FailedRunFix, KeyGuardDialog, NoAiBanner, NoAiCard, useNoAiAutoOpen } from "@/components/NoAi";
+import { NoInternetFoot } from "@/components/NoInternet";
 import { JUMP_TO_MESSAGE, useNotificationOpener } from "@/components/NotificationOpen";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
 import { OpensAgent } from "@/components/OpensAgent";
@@ -412,7 +422,7 @@ import { AuthorStatus } from "@/components/Presence";
 import { ProfileTrigger } from "@/components/ProfileCard";
 import { QuoteSelection } from "@/components/QuoteSelection";
 import { ReachLines } from "@/components/ReachLines";
-import { MessageReactions, useEmojiLabels } from "@/components/Reactions";
+import { MessageReactions, useEmojiLabels, useMessageReactions } from "@/components/Reactions";
 import {
   type AskRegistry,
   AskRegistryProvider,
@@ -427,6 +437,7 @@ import {
   WaitMark,
 } from "@/components/RequestCard";
 import { ReturnLine } from "@/components/ReturnLine";
+import { SecretItemsCard } from "@/components/SecretItemsCard";
 import { SectorSelect } from "@/components/SectorSelect";
 import { SideSheet } from "@/components/SideColumn";
 import { SidePanel } from "@/components/SidePanel";
@@ -457,7 +468,7 @@ import {
 import { UsageWaitCancel, UsageWaitClosed } from "@/components/UsagePauseCard";
 import { useVoiceSetup } from "@/components/VoiceSetupDialog";
 import { PushAskContext, PushAskInline, usePushAsk } from "@/components/WebPush";
-import { useWikiLinkRenderer } from "@/components/WikiLinks";
+import { renderWikiLink } from "@/components/WikiLinks";
 import { BarPhrase, BarStep, ConsultClock, TypingMark, WorkingStack } from "@/components/WorkingLine";
 import { useChannelSearch } from "@/hooks/useChannelSearch";
 import { type DraftStore, useComposerDraft, useDraftText } from "@/hooks/useComposerDraft";
@@ -635,10 +646,15 @@ const OLDER_PAGE = 50;
 export const MESSAGES_KEPT = 300;
 /** Trimmed once this many more came, not at each one: every trim draws the conversation again. */
 const TRIM_SLACK = 50;
-/** Pinned this long, it lets go of what is far above (shorter in tests). */
-export const trimming = { afterMs: 10_000 };
-/** Older pages a channel already loaded, and whether there are no more. */
-type OlderPages = { pages: MessageType[]; done: boolean };
+/** Pinned this long, it lets go of what is far above. Returns how to call the wait off; a test ends it by hand. */
+export const trimming = {
+  wait(run: () => void): () => void {
+    const timer = setTimeout(run, 10_000);
+    return () => clearTimeout(timer);
+  },
+};
+/** Older pages a channel already loaded, whether there are no more, and the message they lead into (`joins`). */
+type OlderPages = { pages: MessageType[]; done: boolean; joins?: string };
 /** Same limit as the server (`MAX_MESSAGE_ATTACHMENTS`). */
 const MAX_ATTACHMENTS = 10;
 
@@ -669,7 +685,9 @@ function highlightMessage(scroller: HTMLElement | null, messageId: string) {
   // at loses it when the thread sends the person on to a message of the conversation.
   for (const lit of scroller?.querySelectorAll(".ac-msg--focus") ?? []) lit.classList.remove("ac-msg--focus");
   el.classList.add("ac-msg--focus");
-  setTimeout(() => el.classList.remove("ac-msg--focus"), HIGHLIGHT_MS);
+  // Its time counts from the first frame that draws it, where its fade starts: counted from here, it also took what runs
+  // before that frame (a page of rows just landed), and a tab in the background lost it before it was ever seen.
+  requestAnimationFrame(() => setTimeout(() => el.classList.remove("ac-msg--focus"), HIGHLIGHT_MS));
   return true;
 }
 
@@ -832,7 +850,17 @@ export function ChannelPage({
     return (
       <main className="shell__main">
         <div className="page page--mid">
-          <EmptyState icon="channel">{t("channel.notFound")}</EmptyState>
+          <EmptyState
+            icon="channel"
+            size="page"
+            actions={
+              <Button asChild>
+                <Link to="/">{t("empty.goHome")}</Link>
+              </Button>
+            }
+          >
+            {t("channel.notFound")}
+          </EmptyState>
         </div>
       </main>
     );
@@ -1482,9 +1510,25 @@ function ChannelView({
   const [olderState, setOlderState] = useState<"idle" | "loading" | "done">(() =>
     qc.getQueryData<OlderPages>(olderKey)?.done ? "done" : "idle",
   );
-  // Going to a message far back shows the page around it on its own (`older`), apart from the latest page: newer
-  // pages come as the person scrolls down, until they reach it.
-  const [gap, setGap] = useState(false);
+  // The time of the latest page's first message when the older pages were read against it: they hold every message
+  // before it, back to their own first. A latest page read whole since can start past it.
+  const [joins, setJoins] = useState(() => qc.getQueryData<OlderPages>(olderKey)?.joins);
+  // Counts the times the pages above were replaced (the round button, a trim, the page around a message): a page asked
+  // for before then is dropped as it lands, as nothing there joins it.
+  const olderEpoch = useRef(0);
+  // Going to a message shows the page around it (`older`, with the newer pages read below it): joined to the latest
+  // page where they meet, else on its own (`gap`), newer pages coming as the person scrolls down until they reach it.
+  // Decided against the latest page as it is now: a saved copy that showed first gives way to the server's page, which
+  // can start before the page around the message or after its end.
+  const [aroundPage, setAroundPage] = useState(false);
+  const latestStart = channelMessages.data?.find((m) => !m.local)?.createdAt;
+  const aroundEnd = aroundPage ? older.at(-1)?.createdAt : undefined;
+  const gap = aroundEnd !== undefined && latestStart !== undefined && aroundEnd < latestStart;
+  // What stands above the latest page: older pages, or the page around a message up to where the latest page starts.
+  const above = useMemo(
+    () => (gap || latestStart === undefined ? older : older.filter((m) => m.createdAt < latestStart)),
+    [gap, older, latestStart],
+  );
   const [newerLoading, setNewerLoading] = useState(false);
   const anchor = useRef<{ row: HTMLElement; top: number } | null>(null);
   /** Keeps what's on screen where it is as older rows land: the list moves down by what lands above its first row. */
@@ -1493,81 +1537,106 @@ function ChannelView({
     const row = el?.querySelector<HTMLElement>(".ac-msg");
     if (el && row) anchor.current = { row, top: topInList(el, row) };
   };
+  // An older page's rows on their way (`loadOlder`'s transition): a commit before theirs keeps the anchor for them.
+  const olderComing = useRef(false);
+  // Opening at its end, a conversation draws its last rows first and the rest in a transition (`Timeline`), which a slow
+  // machine finishes seconds later. Whoever scrolls up before then gets them at once (`letGo`), held as older pages are:
+  // landing later, they would come in above what the person reached, unheld at the list's very top (Chromium doesn't
+  // anchor there, Safari nowhere).
+  const [drawAll, setDrawAll] = useState(false);
   const loadOlder = (limit = OLDER_PAGE) => {
     // A thread view loads its whole conversation at once.
     if (thread || olderState !== "idle" || !messages.data) return;
-    const oldest = older[0] ?? messages.data[0];
-    if (!oldest || messages.data.length < MESSAGES_PAGE) {
-      setOlderState("done");
-      return;
-    }
+    const oldest = above[0] ?? messages.data[0];
+    // A latest page shorter than a page starts the conversation (`startLoaded`), or is a saved copy's newest messages:
+    // nothing to read above it either way, and the server's full page, once in, reads on.
+    if (!oldest || (above.length === 0 && messages.data.length < MESSAGES_PAGE)) return;
+    const epoch = olderEpoch.current;
+    const joined = older.length === 0 ? oldest.createdAt : joins;
     setOlderState("loading");
     api.chat
       .messages(org.id, channel.id, { before: oldest.createdAt, limit, onCards: cardsInto(qc, org.id) })
       .then((page) => {
+        if (epoch !== olderEpoch.current) return;
         keepPlace();
+        olderComing.current = true;
         // Drawn in slices: fifty rows in one task would hold the page still while the person scrolls on.
         startTransition(() => {
           setOlder((prev) => {
             const known = new Set(prev.map((m) => m.id));
             const next = [...page.filter((m) => !known.has(m.id)), ...prev];
-            if (!gap) qc.setQueryData<OlderPages>(olderKey, { pages: next, done: page.length < limit });
+            if (!aroundPage)
+              qc.setQueryData<OlderPages>(olderKey, { pages: next, done: page.length < limit, joins: joined });
             return next;
           });
+          setJoins(joined);
           setOlderState(page.length < limit ? "done" : "idle");
         });
       })
-      .catch(() => setOlderState("idle"));
+      .catch(() => {
+        if (epoch === olderEpoch.current) setOlderState("idle");
+      });
   };
-  /** Shows the page around a message: joined to the latest page when they meet, apart (`gap`) when not. */
+  /** The pages above leave (back to the latest page, a trim): a page on its way for them is dropped (`olderEpoch`). */
+  const dropOlder = () => {
+    olderEpoch.current += 1;
+    setOlder([]);
+    setJoins(undefined);
+    setAroundPage(false);
+    setOlderState("idle");
+    qc.removeQueries({ queryKey: olderKey, exact: true });
+  };
+  /**
+   * Shows the page around a message (`aroundPage`). Kept out of the older pages' cache: where it meets the latest page
+   * can still change.
+   */
   const showAround = (page: MessageType[]) => {
     // Asked before the latest page landed, it can land after that page brought the message on screen: above it.
     keepPlace();
-    const start = channelMessages.data?.[0]?.createdAt;
-    const joins = !start || (page.at(-1)?.createdAt ?? "") >= start;
-    const kept = joins && start ? page.filter((m) => m.createdAt < start) : page;
-    setOlder(kept);
-    setGap(!joins);
-    setOlderState("idle");
-    qc.setQueryData<OlderPages>(olderKey, { pages: joins ? kept : [], done: false });
+    dropOlder();
+    setOlder(page);
+    setAroundPage(true);
   };
   const loadNewer = () => {
     const newest = older.at(-1);
     if (!gap || newerLoading || !newest) return;
+    const epoch = olderEpoch.current;
     setNewerLoading(true);
     api.chat
       .messages(org.id, channel.id, { after: newest.createdAt, limit: OLDER_PAGE, onCards: cardsInto(qc, org.id) })
       .then((page) => {
-        const known = new Set(older.map((m) => m.id));
-        const start = channelMessages.data?.[0]?.createdAt;
-        const met = page.length < OLDER_PAGE || (start !== undefined && (page.at(-1)?.createdAt ?? "") >= start);
-        if (!met) {
-          setOlder([...older, ...page.filter((m) => !known.has(m.id))]);
-          return;
-        }
-        showAround([...older, ...page.filter((m) => !known.has(m.id))]);
-        setGap(false);
+        if (epoch !== olderEpoch.current) return;
+        setOlder((prev) => {
+          const known = new Set(prev.map((m) => m.id));
+          return [...prev, ...page.filter((m) => !known.has(m.id))];
+        });
+        // The conversation's end reached: one list with the latest page, whatever that page holds.
+        if (page.length < OLDER_PAGE) setAroundPage(false);
       })
       .catch(() => undefined)
       .finally(() => setNewerLoading(false));
   };
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when older rows were prepended
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when older rows were prepended, or the rest drawn at once
   useLayoutEffect(() => {
     const el = scroller.current;
     const a = anchor.current;
+    // `loadOlder`'s transition ends the loading as its rows land.
+    if (olderState !== "loading") olderComing.current = false;
     if (!el || !a) return;
     anchor.current = null;
+    // Other rows drawn first (the rest at once, on the first scroll up): theirs are held from the row's place now.
+    if (olderComing.current && a.row.isConnected) anchor.current = { row: a.row, top: topInList(el, a.row) };
     // Scroll anchoring already moved a list that isn't at its very top (Chromium, measured: also when only read here).
     if (anchorsScroll() && el.scrollTop > 0) return;
     // By what came above, not back to where the list was: the person may have scrolled on since the page was asked for.
     if (a.row.isConnected) listMover(el).by(topInList(el, a.row) - a.top);
-  }, [older]);
+  }, [older, drawAll]);
   // Older pages reached the conversation's first message (or it has no older ones): what stands above that message, a
   // group's cover or a DM's intro, shows only then. Shown sooner, older messages would land under it, and the list,
   // holding it in place, would push what the person reads down by a page.
   const startLoaded =
     olderState === "done" ||
-    (messages.data !== undefined && messages.data.length < MESSAGES_PAGE && older.length === 0 && !gap);
+    (messages.data !== undefined && messages.data.length < MESSAGES_PAGE && above.length === 0 && !gap);
 
   // Every thread with replies is one line under its root; its replies live in the panel.
   const threadLines = useMemo(() => {
@@ -1583,14 +1652,12 @@ function ChannelView({
   // The channel's messages: only what was said in the channel (agents asked there answer there).
   const channelList = useMemo(() => {
     if (thread) return null;
-    // By id: the page around a message was cut where the latest page started then, and the latest page read again
-    // can start further back (the snapshot's newest 50 replaced by the server's page), over that page's end.
-    const top = gap ? older : mergeTimeline([...older, ...(channelMessages.data ?? [])], []);
+    const top = gap ? older : mergeTimeline([...above, ...(channelMessages.data ?? [])], []);
     const hidden = hiddenByThreads(threadList, top);
     // My replies from the panel wait in the channel's page until sent: they belong to the thread.
     const visible = top.filter((m) => !m.threadId && !hidden(m));
     return { visible, lines: threadLines };
-  }, [thread, older, gap, channelMessages.data, threadList, threadLines]);
+  }, [thread, older, above, gap, channelMessages.data, threadList, threadLines]);
   // The channel's threads as the timeline draws them (none in a thread view). Every row reads this context, so it
   // must not change with the messages: a new message or an older page would draw every row again.
   const threadsView = useMemo<ChannelThreadsView | null>(() => {
@@ -1758,32 +1825,40 @@ function ChannelView({
   // Pinned to the end a while, the conversation keeps only its newest messages: the pages loaded above leave and the
   // latest list keeps `MESSAGES_KEPT`, so a long session on a busy channel stops growing (rows, memory, the work of
   // every new message). Scrolling up loads them again, as pages.
-  const trimTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // A trim on its way: how to call it off.
+  const trimPending = useRef<(() => void) | null>(null);
   const trimNow = useRef(() => {});
   trimNow.current = () => {
-    if (thread || gap || olderState === "loading" || !stick.current) return;
-    if (older.length > 0) {
-      setOlder([]);
-      setOlderState("idle");
-      qc.removeQueries({ queryKey: olderKey, exact: true });
-    }
+    const el = scroller.current;
+    // Off its end, the browser scrolled the list for the person before the page heard of it. Hidden, nobody scrolls,
+    // and a glide down waits for frames: a pinned list stays short of its end there.
+    if (thread || gap || olderState === "loading" || !stick.current || (el && !document.hidden && !nearBottom(el)))
+      return;
+    if (older.length > 0) dropOlder();
     qc.setQueryData<MessageType[]>(keys.messages(org.id, channel.id), (list) =>
       list && list.length > MESSAGES_KEPT ? list.slice(-MESSAGES_KEPT) : list,
     );
   };
   const trimSoon = () => {
-    if (trimTimer.current) return;
-    trimTimer.current = setTimeout(() => {
-      trimTimer.current = null;
+    if (trimPending.current) return;
+    let frame = 0;
+    const run = () => {
+      trimPending.current = null;
       trimNow.current();
-    }, trimming.afterMs);
+    };
+    const stopWait = trimming.wait(() => {
+      // A browser scrolls on its own while the page is busy, and tells the page at the start of its next frame: there
+      // the trim sees where the person scrolled before it decides. Hidden, nobody scrolls, and frames don't come.
+      if (document.hidden) run();
+      else frame = requestAnimationFrame(run);
+    });
+    trimPending.current = () => {
+      stopWait();
+      cancelAnimationFrame(frame);
+      trimPending.current = null;
+    };
   };
-  useEffect(
-    () => () => {
-      if (trimTimer.current) clearTimeout(trimTimer.current);
-    },
-    [],
-  );
+  useEffect(() => () => trimPending.current?.(), []);
   // A conversation pinned to its end that holds more than it keeps (pages from before, a busy channel's new messages).
   const holdsMore = older.length > 0 || (channelMessages.data?.length ?? 0) > MESSAGES_KEPT + TRIM_SLACK;
   // biome-ignore lint/correctness/useExhaustiveDependencies: checked again as the lists change
@@ -1794,8 +1869,11 @@ function ChannelView({
   const letGo = () => {
     stick.current = false;
     autoScrollUntil.current = 0;
-    if (trimTimer.current) clearTimeout(trimTimer.current);
-    trimTimer.current = null;
+    trimPending.current?.();
+    if (opensAtEnd && !drawAll) {
+      keepPlace();
+      setDrawAll(true);
+    }
   };
   // Long answers open at their start: rows by someone else (`data-read-id`; an agent's is the run's
   // id, shared by the live row and its final message) that already landed, and whether one is held
@@ -1965,20 +2043,23 @@ function ChannelView({
     const heights = anchorsScroll() ? null : new WeakMap<Element, number>();
     const hold = (entries: ResizeObserverEntry[]) => {
       if (!heights) return;
+      const holding = !stick.current && Date.now() >= autoScrollUntil.current;
+      const scrollTop = holding ? el.scrollTop : 0;
+      const listTop = holding ? el.getBoundingClientRect().top - scrollTop : 0;
       const resized: RowResize[] = [];
-      const listTop = el.getBoundingClientRect().top - el.scrollTop;
+      const first: HTMLElement[] = [];
       for (const { target } of entries) {
         if (!(target instanceof HTMLElement) || target === el) continue;
         const before = heights.get(target);
         const after = target.offsetHeight;
         heights.set(target, after);
-        // Laid out whole once: it may be skipped now, at the height it remembers (layout.css).
-        if (before === undefined) target.dataset.sized = "";
-        if (before !== undefined && before !== after)
+        if (before === undefined) first.push(target);
+        else if (holding && before !== after)
           resized.push({ top: target.getBoundingClientRect().top - listTop, before, after });
       }
-      if (stick.current || Date.now() < autoScrollUntil.current) return;
-      move.by(anchorShift(resized, el.scrollTop));
+      // Marking a row enables content-visibility on WebKit. Finish measuring the batch before any style changes.
+      for (const row of first) row.dataset.sized = "";
+      if (resized.length) move.by(anchorShift(resized, scrollTop));
     };
     // What stands above the list folding away (the day's greeting, a bar) moves its top edge up: read further up, the
     // words on screen stay where they are. Only up: what appears above it as the conversation opens is where the
@@ -2017,11 +2098,7 @@ function ChannelView({
   /** The person asked for the end (the round button, "Fim da resposta", a correction sent). */
   const toBottom = (smooth = false) => {
     // Away from the latest page: back to it.
-    if (gap) {
-      setGap(false);
-      setOlder([]);
-      setOlderState("idle");
-    }
+    if (gap) dropOlder();
     markRead();
     setFar(false);
     const el = scroller.current;
@@ -2083,9 +2160,7 @@ function ChannelView({
   const [rowsDrawn, setRowsDrawn] = useState(0);
   const rowDrawn = useCallback(() => setRowsDrawn((n) => n + 1), []);
   // Hand-offs whose line under the reply that handed them is on screen (`HandedWorkLine`): the bar leaves those out.
-  const handoffsKey = timeline
-    .flatMap((i) => (i.kind === "message" ? (i.message.handedWorks ?? []).map((w) => w.id) : []))
-    .join(" ");
+  const handoffsKey = [...consultGroups.works].flatMap(([id, works]) => works.map((w) => `${id}:${w.id}`)).join(" ");
   const handoffsInView = useBlocksInView(scroller, `${handoffsKey} ${rowsDrawn}`, "data-handoff");
   // Requests waiting for you that scrolled out of view: the same line says so first (waiting beats working).
   // Their cards register with this view's scroller (`RowsProvider` around it, not around the panels).
@@ -2145,6 +2220,11 @@ function ChannelView({
     dmAgent ? colorOf(dmAgent) : undefined,
   );
   const namedLook = useMemo(() => ({ ...look, names: true, faces: true }), [look]);
+  // A search hit is a card of its own, never a bubble inside one: "Ir para" ends its name's line.
+  const searchLook = useMemo(
+    () => (namedLook.style === "bubbles" ? { ...namedLook, style: "left" as const } : namedLook),
+    [namedLook],
+  );
   // The background behind the column (none in the side panel): "auto" takes the color of the agent a DM is with,
   // in a thread of that DM too.
   const dmWithAgent = dmAgent ?? (dmRead?.with.type === "agent" ? dir.agentById.get(dmRead.with.id) : undefined);
@@ -2309,7 +2389,8 @@ function ChannelView({
   // Before paint: the rows show at the message in the frame they first draw.
   // biome-ignore lint/correctness/useExhaustiveDependencies: steps while the timeline grows
   useLayoutEffect(() => {
-    if (focusDone || !focusTarget || !serverRead) return;
+    // Lands once the rows are drawn (a new agent's DM holds them under its intro until its checklist's data is in).
+    if (focusDone || !focusTarget || !serverRead || introPending) return;
     if (found) {
       setFocusDone(true);
       // A search hit's Ir para: the message is there, so the panel over it goes (the header's field keeps the words).
@@ -2317,6 +2398,12 @@ function ChannelView({
       jumping.current = false;
       stick.current = false;
       highlightMessage(scroller.current, focusTarget);
+      // Found in a saved copy that the server's page is on its way to replace: its rows stay as the page around the
+      // message, or the message would leave with them when that page starts after it.
+      if (!thread && channelMessages.isFetching && !older.some((m) => m.id === focusTarget)) {
+        setOlder(mergeTimeline([...older, ...(channelMessages.data ?? []).filter((m) => !m.local)], []));
+        setAroundPage(true);
+      }
       return;
     }
     const missing = (error?: unknown) => {
@@ -2374,7 +2461,7 @@ function ChannelView({
         setAround({ id: focusTarget, done: true });
       })
       .catch(missing);
-  }, [found, focusDone, focusTarget, serverRead, around, messages.isFetching]);
+  }, [found, focusDone, focusTarget, serverRead, introPending, around, messages.isFetching]);
   /** A quote was clicked: the original on screen, or paged in like `?m=`. */
   const jumpTo = (messageId: string) => {
     if (highlightMessage(scroller.current, messageId)) {
@@ -2606,8 +2693,10 @@ function ChannelView({
   const voiceSettings = useSettings(org.id);
   const voiceOn = micShown(voiceSettings.data);
   const voiceSetup = useVoiceSetup(voiceSettings.data);
+  // One owner of the microphone: no voice notes while this tab is in a call.
+  const inCall = useInCall();
   const voice: ComposerVoice | undefined =
-    voiceOn && !chrome?.locked && !missionReply
+    voiceOn && !chrome?.locked && !missionReply && !inCall
       ? {
           scope: `${channel.id}:${thread?.id ?? ""}`,
           allowed: async () => {
@@ -2777,6 +2866,30 @@ function ChannelView({
     catchUp.current = true;
     markUnseen(key);
   }, [serverRead, messages.isFetching]);
+  // The latest page read whole (back in the conversation, a while away, a change to its threads) can start past the
+  // message the older pages lead into: what came between them shows in neither. Read up there, they stay, apart, as
+  // the page around a message does (the round button, newer pages as the person scrolls down); else they leave, as in
+  // a trim, the person kept where they read. After the landings above: a message gone to is where the person reads.
+  // Never in a thread view: it holds the conversation's older pages without showing them.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: when the latest page or what the older pages reach moves
+  useLayoutEffect(() => {
+    const end = older.at(-1)?.createdAt;
+    const reach = joins !== undefined && (end === undefined || joins > end) ? joins : end;
+    if (thread || aroundPage || reach === undefined || latestStart === undefined || latestStart <= reach) return;
+    const el = scroller.current;
+    const kept = new Set(older.map((m) => m.id));
+    const first = [...(el?.querySelectorAll<HTMLElement>(".ac-msg[data-message-id]") ?? [])].find(
+      (row) => !kept.has(row.dataset.messageId ?? ""),
+    );
+    if (el && first && older.length > 0 && !stick.current && topInList(el, first) > el.scrollTop + listMover(el).held) {
+      setAroundPage(true);
+      setJoins(undefined);
+      qc.removeQueries({ queryKey: olderKey, exact: true });
+      return;
+    }
+    if (el && first) anchor.current = { row: first, top: topInList(el, first) };
+    dropOlder();
+  }, [latestStart, joins]);
   const emptySuggestions = useMemo(() => {
     if (chrome?.suggestions) return chrome.suggestions.map((text) => ({ label: text, text }));
     const a = suggestedAgent;
@@ -3072,6 +3185,7 @@ function ChannelView({
                       </div>
                     )}
                     {wallpaper && <ChatWallpaper wallpaper={wallpaper.wallpaper} strength={wallpaper.strength} />}
+                    {isMember && !chrome?.panel && <ConversationCall channelId={channel.id} voice={channel.voice} />}
                     {isMember && (
                       <ChannelPinnedBar
                         channelId={channel.id}
@@ -3296,6 +3410,7 @@ function ChannelView({
                                   consultGroups={consultGroups}
                                   seenId={thread ? null : seenId}
                                   progressive={opensAtEnd}
+                                  drawAll={drawAll}
                                   openThreadId={panel?.id ?? null}
                                 />
                                 {repliesPending && (
@@ -3507,11 +3622,7 @@ function ChannelView({
                                 add={{
                                   button: t("composer.add.button"),
                                   tip: addTip,
-                                  attachText: t("composer.add.attachText"),
-                                  emojiText: t("composer.add.emojiText"),
                                   mention: t("composer.add.mention"),
-                                  mentionText: t("composer.add.mentionText"),
-                                  commandsText: t("composer.add.commandsText"),
                                 }}
                                 pills={composerPills}
                                 links={{
@@ -3631,7 +3742,7 @@ function ChannelView({
                       }}
                     >
                       {searchOpen && (
-                        <MessageLookContext.Provider value={namedLook}>
+                        <MessageLookContext.Provider value={searchLook}>
                           <SearchResultsPanel
                             channelId={channel.id}
                             hidden={Boolean(panel)}
@@ -3694,7 +3805,10 @@ function ChannelView({
                   <ConsultationDialog
                     key={consultId}
                     channelId={channel.id}
-                    channelName={chrome?.composerTarget ? null : channel.name}
+                    // The same header from a DM and from a thread of it.
+                    channelName={
+                      chrome?.composerTarget || (thread?.channelKind ?? "channel") !== "channel" ? null : channel.name
+                    }
                     consultationId={consultId}
                     group={consult?.group}
                     onClose={() => setConsult(null)}
@@ -3805,6 +3919,7 @@ const Timeline = memo(function Timeline({
   consultGroups,
   seenId = null,
   progressive = false,
+  drawAll = false,
   openThreadId = null,
 }: {
   items: ReturnType<typeof buildTimeline>;
@@ -3827,6 +3942,8 @@ const Timeline = memo(function Timeline({
   seenId?: string | null;
   /** It opens at its end: the last rows are drawn first, the ones above them right after (`FIRST_ROWS`). */
   progressive?: boolean;
+  /** Every row now, the transition or not: the person scrolled up (`letGo`). */
+  drawAll?: boolean;
   /** The thread open in the panel beside the channel: only its line reads it (`OpenThreadContext`). */
   openThreadId?: string | null;
 }) {
@@ -3837,7 +3954,7 @@ const Timeline = memo(function Timeline({
   useEffect(() => {
     if (!whole && ready) startTransition(() => setWhole(true));
   }, [whole, ready]);
-  const from = whole ? 0 : Math.max(0, items.length - FIRST_ROWS);
+  const from = whole || drawAll ? 0 : Math.max(0, items.length - FIRST_ROWS);
   const models = useModels();
   const modelLabels = useMemo(
     () => new Map((models.data?.models ?? []).map((m) => [m.id, m.label] as const)),
@@ -4235,7 +4352,14 @@ function RunBlock({
   // At work the bar above the composer speaks for it, and the block draws only for something to show (`rowShows`): in
   // a code session also its phone's line, which leads to that phone on the session's Screen (ADR 0215 §18).
   const screenPanel = useContext(ScreenPanelContext);
-  const hidden = Boolean(live && !message && !rowShows(live) && !(screenPanel && showsPhoneLine(live)));
+  const phoneLine = Boolean(live && screenPanel && showsPhoneLine(live));
+  // Failed while answering a person's message: the line under that message says it (`failureSaidUnder`), so the row
+  // stays only for the work it got to.
+  const failureSaid = useLive((s) =>
+    live?.status === "failed" && !message ? failureSaidUnder(s.receipts, live) : false,
+  );
+  const nothingElse = failureSaid && (live?.work ?? []).length === 0;
+  const hidden = Boolean(live && !message && !phoneLine && (!rowShows(live) || nothingElse));
   const shown = message ?? placeholder;
   // Its live row on the page: the view measures which blocks are in view again (the bar speaks for those out of it).
   const rowDrawn = useContext(RowDrawnContext);
@@ -4253,6 +4377,7 @@ function RunBlock({
     <TimelineMessage
       message={shown}
       live={live ?? null}
+      failureSaid={failureSaid}
       seenLive={message ? last.current : undefined}
       grouped={together}
       {...rest}
@@ -4490,7 +4615,6 @@ function StoppedLine({
       who={{ notice: stop?.notice, at: stop?.at, byUserId, byAgentId }}
       fallback={fallback}
       cont={go}
-      channelId={owner?.channelId ?? message?.channelId ?? ""}
       className="run-canceled"
     />
   );
@@ -4649,8 +4773,8 @@ function useWorkHere({ channelId, threadId, visible, pendingAsks, consultBlocks,
     sameList,
   );
   // A reply near the end shows its questions with where each is and its clock: the asker's own work stays here. Work
-  // handed off (ADR 0095 addendum) stays for as long as it is out, wherever its divider is, unless its line under the
-  // reply that handed it is on screen: that line says the same with its own Ver. One whose card waits on the reader
+  // handed off (ADR 0095 addendum) stays for as long as it is out, wherever its divider is. Neither shows here while
+  // its work's line under the reply that handed it is on screen: that line says the same with its own Ver. One whose card waits on the reader
   // stays, since its Ver goes to that card.
   const consultList = useConsultations(org.id, channelId).data;
   const agentLines = useAgentLines();
@@ -4670,7 +4794,7 @@ function useWorkHere({ channelId, threadId, visible, pendingAsks, consultBlocks,
         (id) => lineStep(t, agentLines.get(id)),
       ),
     }))
-    .filter((c) => !(c.kind === "note" && !c.yours && c.id && handoffsInView.has(c.id)));
+    .filter((c) => c.yours || !c.id || !handoffsInView.has(c.id));
   asking.current = consults.length > 0;
   const ids = typingIn({ [channelId]: typing ?? {} }, channelId, now - TYPING_LINGER_MS, me.user.id, threadId);
   const agentName = (id: string) => dir.agentById.get(id)?.name ?? t("channel.unknownAgent");
@@ -4950,6 +5074,7 @@ export const TimelineMessage = memo(function TimelineMessage({
   modelLabels,
   replyContext,
   live = null,
+  failureSaid = false,
   seenLive,
   lastOfRun = false,
   dmPersonId,
@@ -4967,6 +5092,8 @@ export const TimelineMessage = memo(function TimelineMessage({
   replyContext?: ReplyRef;
   /** The run still at work (the row is its live block; `message` is a placeholder). */
   live?: LiveRun | null;
+  /** Its run failed and the line under the message it answers says so (`failureSaidUnder`): the row doesn't. */
+  failureSaid?: boolean;
   /** This answer was watched live here: its last live state (the steps fold into "3 passos"). */
   seenLive?: LiveRun;
   /** The last message of its run here: it carries the run's browser card while a take over holds it. */
@@ -5027,7 +5154,6 @@ export const TimelineMessage = memo(function TimelineMessage({
   const report = routine?.noticeId ? routineReportText(shown, routine.noticeId) : null;
   // A short reply it gave while its task kept working (the talker): its message, "enquanto trabalha".
   const talker = m.author.type === "agent" && isTalkerReply(m.meta);
-  const wikiLink = useWikiLinkRenderer();
   // A stopped run's message (`meta.canceled`): the text so far, and "Interrompido por Walter" as a note.
   // A text the server wrote (`meta.bodyCode`, a deploy's notice) is shown in the person's language.
   const stopped = useMemo(
@@ -5037,7 +5163,7 @@ export const TimelineMessage = memo(function TimelineMessage({
   // A voice message's own text is what was typed beside its recording: its words are in the player.
   const said = reminderBody(listedText(stopped.body, m.meta), m.meta);
   // A long work's anchor once it's over: no promise left, and dimmed (its line says how it ended).
-  const body = m.longWork ? workAnchorBody(t, said, m.meta, m.longWork) : said;
+  const body = m.longWork ? workAnchorBody(said, m.longWork) : said;
   const workOver = Boolean(m.longWork && workIsOver(m.longWork));
   // The person's pick on a choice card (ADR 0124): one compact line.
   const choiceReply = Boolean(m.meta?.choiceReply);
@@ -5066,6 +5192,8 @@ export const TimelineMessage = memo(function TimelineMessage({
   const reminder = isReminderMessage(m.meta);
   const via = m.author.type === "person" ? appVia(m.meta) : null;
   const viaSurface = m.author.type === "person" ? surfaceVia(m.meta) : null;
+  const askerId = m.author.type === "agent" ? askedBy(m.meta) : null;
+  const asker = askerId ? dir.memberById.get(askerId)?.name : undefined;
   const myHandle = dir.memberById.get(me.user.id)?.handle?.toLowerCase();
   const mentionsMe =
     !(m.author.type === "person" && m.author.id === me.user.id) && mentionsReader({ body, meta: m.meta }, myHandle);
@@ -5133,6 +5261,7 @@ export const TimelineMessage = memo(function TimelineMessage({
   const media = useMemo(() => messageMediaOf(m.meta), [m.meta]);
   // A voice message is its recording: the player, under the text typed beside it if any (ADR 0100).
   const voice = useMemo(() => voiceOf(m.meta), [m.meta]);
+  const callRecap = useMemo(() => callRecapOf(m.meta), [m.meta]);
   // The one an agent adds after its own reply: a message of its own, not a reply (no feedback, no run's cards).
   const mediaAfter = isMediaAfterReply(m.meta);
   // The run this message answers for (its steps, its browser, the questions it asked): none for that one.
@@ -5166,19 +5295,19 @@ export const TimelineMessage = memo(function TimelineMessage({
   // message here; a run at work shows them on none until its reply comes, the working line says them) and the ones
   // its `meta.consulted` names.
   const consulted = useMemo(() => (m.author.type === "agent" ? consultationsOf(m.meta) : []), [m.author.type, m.meta]);
-  const reached = useMemo(() => reachHandoffs(m.meta), [m.meta]);
+  // One that ended badly has no reply to come: its block shows them.
+  const showsAsked = live ? live.status === "failed" : lastOfRun;
   const consults = useReplyConsults(
-    m.author.type !== "agent" || m.local ? null : live ? m.agentRunId : lastOfRun ? replyRun : null,
+    m.author.type !== "agent" || m.local || !showsAsked ? null : live ? m.agentRunId : replyRun,
     consulted,
     !live,
-    reached,
   );
   // Work it handed over that reports here: its line under this reply says what the pair row would.
-  const handedWorks = lastOfRun && !m.local ? (m.handedWorks ?? []) : [];
-  const paired = consults.filter((c) => !handedWorks.some((w) => w.handedBy?.consultationId === c.id));
+  const handedWorks = useHandedWorks(m.id);
+  const earlierTalks = useEarlierTalks(handedWorks[0]?.id);
   const pair =
-    m.author.type === "agent" && m.author.id && paired.length > 0 ? (
-      <ConsultPairRow askerId={m.author.id} items={paired} />
+    m.author.type === "agent" && m.author.id && consults.length > 0 ? (
+      <ConsultPairRow askerId={m.author.id} items={consults} />
     ) : null;
   // Another agent's message in an agent's DM (it helps that agent): its name on its first line, the DM names only one.
   const look = useContext(MessageLookContext);
@@ -5188,6 +5317,11 @@ export const TimelineMessage = memo(function TimelineMessage({
   const joinedTip = joined ? t("chat.joined.tip", agentGrammar(name)) : null;
   // The root of an issue's work thread (the person asked the agent to implement it): the issue card, no text.
   const issueWork = issueWorkOf(meta);
+  // Mount the actions and their channel, account and machine queries only on replies that carry them.
+  const savedAgent = m.author.type === "agent" && !m.local;
+  const reach = savedAgent ? reachOf(meta) : [];
+  const offer = savedAgent ? feedbackOfferFor(meta, me.user.id) : null;
+  const toolOff = m.author.type === "agent" ? messageToolOff(meta) : null;
   // "O Claude Code não está disponível agora": its computer is offline; one card that waits, then says it's back.
   const brainNotice = m.author.type === "agent" ? brainUnavailableOf(meta) : null;
   const waitNotice = brainNotice && isOfflineNotice(brainNotice) ? brainNotice : null;
@@ -5217,7 +5351,9 @@ export const TimelineMessage = memo(function TimelineMessage({
     missionCard ||
     issueWork;
   const feedback = !readOnly && m.author.type === "agent" && !card && !m.local && !live && !mediaAfter;
+  const reactions = useMessageReactions(m.id, m.reactions, { feedback, load: feedback && active });
   const menu = useMessageMenu(m, channelName ?? "", {
+    reactions,
     feedback,
     readOnly,
     agentName: agent?.name ?? t("channel.unknownAgent"),
@@ -5311,6 +5447,7 @@ export const TimelineMessage = memo(function TimelineMessage({
           <RoutineTag routine={routine} report={report} open={reportOpen} onToggle={() => setReportOpen((o) => !o)} />
         )}
         {via && <AppViaTag via={via} person={name} />}
+        {asker && <AskedByTag person={asker} agent={name} mine={askerId === me.user.id} />}
         {talker && (
           <span
             className="msg-reminder msg-talker"
@@ -5481,7 +5618,7 @@ export const TimelineMessage = memo(function TimelineMessage({
         ) : live ? (
           // Ended badly while at work: what went wrong, how to fix it, and its tools as far as they got.
           <Parts resetKey={m}>
-            {liveFailed && (
+            {liveFailed && !failureSaid && (
               <div className="ac-msg__error-row" role="alert">
                 <p className="ac-msg__error ac-iconline">
                   <Icon name="alert" size={16} />
@@ -5523,7 +5660,7 @@ export const TimelineMessage = memo(function TimelineMessage({
                         resolveMention={dir.mentionName}
                         mentionTone={dir.mentionTone}
                         renderMention={renderMention}
-                        wikiLink={wikiLink}
+                        wikiLink={renderWikiLink}
                         channelRefs={channelRefsOf(m.meta)}
                         accent={colorOf(agent)}
                         pinFrom={
@@ -5540,6 +5677,7 @@ export const TimelineMessage = memo(function TimelineMessage({
               {media && <ChatMedia media={media} />}
               {bodyShown && !m.local && <LinkPreviews body={shownBody} messageId={m.id} />}
               {voice && <ChatVoice message={m} voice={voice} />}
+              {callRecap && <RecapCard message={m} card={callRecap} />}
               {m.author.type === "agent" && meta.speedFallback === true && <SpeedFallbackLine agent={agent} />}
               {m.author.type === "agent" && standIn && <ModelStandInLine text={standIn} agent={agent} meta={meta} />}
               {spilled && <SpilledLine text={spilled} />}
@@ -5583,9 +5721,10 @@ export const TimelineMessage = memo(function TimelineMessage({
               )}
               {m.author.type === "agent" && !m.local && <AgentActionReceipts message={m} />}
               {m.author.type === "agent" && !m.local && <HandedTaskChips message={m} />}
+              {m.author.type === "agent" && !m.local && <ViewChips message={m} />}
               {m.author.type === "agent" && !m.local && <TeamChecks message={m} />}
-              {m.author.type === "agent" && !m.local && <ReachLines message={m} />}
-              {m.author.type === "agent" && !m.local && <FeedbackOfferRow message={m} />}
+              {reach.length > 0 && <ReachLines message={m} list={reach} />}
+              {offer && <FeedbackOfferRow message={m} offer={offer} />}
               {agent &&
                 memoryUpdates
                   .filter((u) => u.action !== "proposed")
@@ -5664,7 +5803,8 @@ export const TimelineMessage = memo(function TimelineMessage({
                   .filter((u) => u.action === "proposed")
                   .map((u) => <MemoryChangeCard key={`${u.action}-${u.itemId}`} update={u} agentId={agent.id} />)}
               {waitNotice && <WaitingCard notice={waitNotice} agentId={m.author.id ?? null} />}
-              {m.author.type === "agent" && <WaitToolOffAction meta={meta} />}
+              {m.author.type === "agent" && meta.bodyCode === "no_internet" && <NoInternetFoot meta={meta} />}
+              {toolOff && <WaitToolOffAction {...toolOff} />}
               {deviceWait && <DeviceWaitCard wait={deviceWait} message={m} />}
               {noAi && <NoAiCard message={m} />}
               {actionCard && <ActionCard message={m} />}
@@ -5677,14 +5817,19 @@ export const TimelineMessage = memo(function TimelineMessage({
                 usageWait && !usageWait.canceled && !usageWait.ended && <UsageWaitCancel message={m} wait={usageWait} />
               )}
               {question && <QuestionCard question={question} asker={helping ? name : undefined} />}
-              {secretRequest && <SecretCard request={secretRequest} runId={m.agentRunId} />}
+              {secretRequest &&
+                (secretRequest.items ? (
+                  <SecretItemsCard request={secretRequest} runId={m.agentRunId} />
+                ) : (
+                  <SecretCard request={secretRequest} runId={m.agentRunId} />
+                ))}
               {browserHandoff && <BrowserHandoffCard handoff={browserHandoff} />}
               {missionDecision && <MissionDecisionCard message={missionDecision} />}
               {missionDelivery && <MissionDeliveryCard message={missionDelivery} />}
               {missionCommand && <MissionCommandCard command={missionCommand} />}
               {missionSuggestion && <MissionSuggestionBar message={m} suggestion={missionSuggestion} />}
               {/* Everyone's reactions (👍/👎 on an agent's reply are its feedback, in the same pills). */}
-              {!m.local && !readOnly && <MessageReactions messageId={m.id} initial={m.reactions} feedback={feedback} />}
+              {!m.local && !readOnly && <MessageReactions reactions={reactions} />}
               {/* Long work (ADR 0121): how it stands, under the agent's "Vou cuidar disso". */}
               {m.longWork && !m.local && (
                 <MessageWorkLine
@@ -5693,6 +5838,8 @@ export const TimelineMessage = memo(function TimelineMessage({
                   inThread={!inChannel && (m.threadId ?? m.id) === (m.longWork.threadId ?? m.longWork.anchorMessageId)}
                 />
               )}
+              {/* A routine the agent started from here (`meta.routineRuns`): it works in its own room, its card here. */}
+              {m.author.type === "agent" && !m.local && m.meta?.routineRuns ? <RoutineRunLines message={m} /> : null}
               {/* A "Responder" thread went on from here: its line (opens the panel). */}
               {threadLine &&
                 (closedByItself(threadLine.thread) ? (
@@ -5710,8 +5857,7 @@ export const TimelineMessage = memo(function TimelineMessage({
                 <MessageFeedback
                   messageId={m.id}
                   agentName={agent?.name ?? t("channel.unknownAgent")}
-                  active={active}
-                  initial={m.reactions}
+                  reactions={reactions}
                   quick={
                     <>
                       <ReplyButton message={m} />
@@ -5723,7 +5869,7 @@ export const TimelineMessage = memo(function TimelineMessage({
               )}
               {feedback && <CorrectionAsk message={m} agentName={agent?.name ?? t("channel.unknownAgent")} />}
               {personBar && !(mediaAfter && readOnly) && (
-                <PersonMessageActions message={m} authorName={name} more={menu.more} />
+                <PersonMessageActions message={m} authorName={name} reactions={reactions} more={menu.more} />
               )}
               {menu.dialog}
             </Parts>
@@ -5732,7 +5878,9 @@ export const TimelineMessage = memo(function TimelineMessage({
       </Message>
       {/* Work this run handed over, reporting here: its talk lines right under the reply that handed it, across the
           conversation as the line before a reply is (a message's own column is only as wide as what it holds). */}
-      {handedWorks.length > 0 && m.author.id && <HandedWorkLines works={handedWorks} askerId={m.author.id} />}
+      {handedWorks.length > 0 && m.author.id && (
+        <HandedWorkLines works={handedWorks} askerId={m.author.id} before={earlierTalks} />
+      )}
     </>
   );
   return helpingLook ? <MessageLookContext.Provider value={helpingLook}>{row}</MessageLookContext.Provider> : row;
@@ -6030,11 +6178,15 @@ function ChannelDetails({
       {agents.length > 0 && group(t("channelMembers.agents"), agentCount)}
       {agents.map((r) => (
         <div key={r.key} className="member-row">
-          <OpensAgent agentId={r.id} onOpen={leave}>
-            <ActorAvatar actor={{ type: "agent", id: r.id }} size="sm" name={r.name} />
-          </OpensAgent>
+          <span className="member-row__face">
+            <OpensAgent agentId={r.id} onOpen={leave}>
+              <ActorAvatar actor={{ type: "agent", id: r.id }} size="fill" name={r.name} />
+            </OpensAgent>
+          </span>
           <span className="list-col">
-            <span style={{ fontWeight: 600 }}>{r.name}</span>
+            <span className="ac-captop" style={{ fontWeight: 600 }}>
+              {r.name}
+            </span>
             <span className="small muted">{agentLine(r)}</span>
           </span>
           {r.setsReply && (
@@ -6098,9 +6250,11 @@ function ChannelDetails({
       {people.length > 0 && group(t("channelMembers.people"), all.length - agentCount)}
       {people.map((r) => (
         <div key={r.key} className="member-row">
-          <ActorAvatar actor={{ type: "person", id: r.id }} size="sm" name={r.name} />
+          <span className="member-row__face">
+            <ActorAvatar actor={{ type: "person", id: r.id }} size="fill" name={r.name} />
+          </span>
           <span className="list-col">
-            <span style={{ fontWeight: 600 }}>
+            <span className="ac-captop" style={{ fontWeight: 600 }}>
               {r.name}
               {r.id === me.user.id && <span className="member-row__you">{t("common.you")}</span>}
             </span>
@@ -6236,11 +6390,11 @@ function ChannelDetails({
               </Field>
               {/* The rows after the fields, from edge to edge of the dialog, the last on its bottom edge. */}
               <SettingRows dialog>
-                {/* Both choices on screen, and what the second does under the title. */}
+                {/* Both choices on screen, what the second does behind the title's ⓘ. */}
                 <SettingRow
                   className="channel-settings__row"
                   title={t("channel.agentsReply")}
-                  sub={t("channel.agentsReplySub")}
+                  hint={t("channel.agentsReplySub")}
                 >
                   <Segmented
                     size="sm"
@@ -6517,18 +6671,6 @@ function AddMembersDialog({
         </Button>
       </DialogFooter>
     </Dialog>
-  );
-}
-
-/** Link to an agent profile (DM header). */
-export function AgentProfileLink({ agentId, label }: { agentId: string; label: string }) {
-  const { org } = useOrg();
-  return (
-    <Button asChild size="sm">
-      <Link to="/org/$orgId/agents/$agentId" params={{ orgId: org.id, agentId }}>
-        {label}
-      </Link>
-    </Button>
   );
 }
 

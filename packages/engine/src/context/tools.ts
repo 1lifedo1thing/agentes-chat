@@ -18,12 +18,13 @@ import {
   sql,
 } from "@agenteschat/db";
 import type { ContentBlock, ModelMessage } from "@agenteschat/providers";
-import { resolveApps } from "../access";
+import { accessLevelNote, accessLinesAt, resolveApps } from "../access";
 import { recordAgentActions } from "../agent-actions";
 import { agentsByHandle, handleOf } from "../agents";
 import { type AgentsDmReads, agentsDmReads, readerOfMessage, readerOfRun } from "../agents-dm-reads";
 import { runAuthorityById, UUID } from "../authority";
 import { caches } from "../cache";
+import { callTranscriptTool } from "../calls/tools";
 import { isChannelMember, onlyReaderOf, peopleAllIn, personReach } from "../channels";
 import { cliStepOf, cliWorkLine, cliWorkSql } from "../cli-work";
 import { sessionChannelsReadByAll } from "../code-session-readers";
@@ -52,9 +53,11 @@ import {
   agentSearchChannels,
   agentVisibleChannels,
   indexSource,
+  MIN_TEXT_RANK,
   type QueryEmbedding,
   searchForUser,
   searchVisible,
+  withoutKindWords,
 } from "../search";
 import { closedRefusal } from "../standing";
 import { noAgentText } from "../team";
@@ -206,6 +209,7 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
   };
 
   const tools: ToolDefinition[] = [
+    callTranscriptTool(recallScope),
     {
       name: "search_context",
       description:
@@ -240,24 +244,27 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
         const kinds = Array.isArray(input.kinds) ? (input.kinds as never[]) : undefined;
         const limit = typeof input.limit === "number" ? input.limit : 8;
         const wordsOnly = ctx.confidential === true;
-        const [usual, steps, handedHits] = await Promise.all([
-          (reader
-            ? searchForUser(deps, reader, ctx.orgId, {
-                text: str(input.query),
-                kinds,
-                limit,
-                reach: channels,
-                wordsOnly,
-              })
+        // Every word first; when nothing has them all (another inflection, a word the text doesn't use), any of them
+        // over the retrieval floor, so one different word doesn't end in "No results". That retry ranks by words
+        // alone: past the floor a vector only reorders, not worth a second embedding.
+        const anyWords = withoutKindWords(str(input.query));
+        const search = async (anyWord: boolean) => {
+          const words = anyWord
+            ? { text: anyWords, kinds, limit, wordsOnly: true }
+            : { text: str(input.query), kinds, limit, wordsOnly };
+          const match = anyWord ? ({ match: "any", minTextRank: MIN_TEXT_RANK } as const) : {};
+          const found = await (reader
+            ? searchForUser(deps, reader, ctx.orgId, { ...words, ...match, reach: channels })
             : searchVisible(deps, {
+                ...words,
+                ...match,
                 orgId: ctx.orgId,
-                text: str(input.query),
                 visibleChannelIds: theirDm && !channels.includes(theirDm) ? [...channels, theirDm] : channels,
-                kinds,
-                limit,
-                wordsOnly,
-              })
-          ).then(async (found) => wikiHitsForAgent(ctx.db, await wikiActorOfCall(ctx), found)),
+              }));
+          return wikiHitsForAgent(ctx.db, await wikiActorOfCall(ctx), found);
+        };
+        const [allWords, steps, handedHits] = await Promise.all([
+          search(false),
           kinds
             ? []
             : ownPastSteps(ctx.db, ctx.orgId, ctx.agentId, ctx.runId, ownScope ?? channels, str(input.query), dm),
@@ -265,6 +272,10 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
             ? searchHandedFor(deps, ctx, handed, person, { text: str(input.query), limit, wordsOnly })
             : [],
         ]);
+        const usual =
+          allWords.length === 0 && steps.length === 0 && handedHits.length === 0 && anyWords
+            ? await search(true)
+            : allWords;
         const usualIds = new Set(usual.map((h) => h.sourceId));
         const found = [...usual, ...handedHits.filter((h) => !usualIds.has(h.sourceId))];
         if (found.length === 0 && steps.length === 0) return { content: "No results." };
@@ -943,7 +954,7 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
     {
       name: "propose_instruction_change",
       description:
-        "When a person asks to change how agents work, change it: your instructions (my_instructions), other agents' (agents: with their handles, all on one card), or what every agent should know now and later (org_context). Add a rule with change. To change or remove existing text, put the exact text in replaces and the new text in change (empty removes it). To rewrite them whole when the person asks, give the full new text in instructions, for yourself or one agent (read it first: read_agent). With target agents you can also give an agent a new role (roles) and turn an app on or off for it (access: a connected app by its name, or a built-in area such as browser:use; your own apps go through request_permission). What the person who asked may change is made as soon as you call this, with Undo, your own instructions included: write only what they asked for, close to their words. The result says what happened: say that and no more. Never tell the person only they can make the change: call this. Not for routines: a change to what a routine does ('a rotina', 'when a new error comes in…') is `update_routine`.",
+        "When a person asks to change how agents work, change it: your instructions (my_instructions), other agents' (agents: with their handles, all on one card), or what every agent should know now and later (org_context). Add a rule with change. To change or remove existing text, put the exact text in replaces and the new text in change (empty removes it). To rewrite them whole when the person asks, give the full new text in instructions, for yourself or one agent (read it first: read_agent). With target agents you can also give an agent a new role (roles) and set what it may use of an app, as its Access tab does (access: a connected app by its name, a built-in area by its name such as drive, or a built-in scope such as browser:use; your own apps go through request_permission). Give level none (Sem acesso), read (Ler: it only reads) or write (Ler e escrever); on with no level is write, so give level read whenever the person asks for reading only. tools turns a connected app's tools on or off one by one (Personalizado), by the names read_agent or the error lists. What the person who asked may change is made as soon as you call this, with Undo, your own instructions included: write only what they asked for, close to their words. The result says what happened: say that and no more. Never tell the person only they can make the change: call this. Not for routines: a change to what a routine does ('a rotina', 'when a new error comes in…') is `update_routine`.",
       scope: "memory:write",
       inputSchema: {
         type: "object",
@@ -981,8 +992,19 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
                 agent: { type: "string", minLength: 1, maxLength: 40 },
                 app: { type: "string", minLength: 1, maxLength: 200 },
                 on: { type: "boolean" },
+                level: { type: "string", enum: ["none", "read", "write"] },
+                tools: {
+                  type: "array",
+                  maxItems: 50,
+                  items: {
+                    type: "object",
+                    properties: { name: { type: "string", minLength: 1, maxLength: 64 }, on: { type: "boolean" } },
+                    required: ["name", "on"],
+                    additionalProperties: false,
+                  },
+                },
               },
-              required: ["agent", "app", "on"],
+              required: ["agent", "app"],
               additionalProperties: false,
             },
           },
@@ -1006,7 +1028,9 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
           const access = (Array.isArray(input.access) ? input.access : []) as {
             agent: string;
             app: string;
-            on: boolean;
+            on?: boolean;
+            level?: "none" | "read" | "write";
+            tools?: { name: string; on: boolean }[];
           }[];
           const changesText = target !== "agents" || handles.length > 0;
           if (target !== "agents" && (handles.length > 0 || roles.length > 0 || access.length > 0))
@@ -1038,10 +1062,18 @@ export function createContextToolSource(deps: ContextDeps): ToolSource {
             );
           if (apps.unknown.length > 0)
             return fail(`Unknown app: ${apps.unknown.join(", ")}. Apps you can name: ${apps.choices.join(", ")}.`);
-          const lines = access.map((a) => ({
-            agent: a.agent,
-            line: { ...(apps.found.get(a.app) as { id: string; label: string }), on: a.on === true },
-          }));
+          const leveled = await accessLinesAt(
+            ctx.db,
+            ctx.orgId,
+            access.map((a) => ({
+              app: apps.found.get(a.app) as { id: string; label: string },
+              on: a.level ? a.level !== "none" : a.on !== false,
+              level: a.level === "read" || a.level === "write" ? a.level : undefined,
+              tools: a.tools,
+              keepLevel: !a.level && a.on === undefined,
+            })),
+          );
+          const lines = access.map((a, i) => ({ agent: a.agent, line: leveled[i] as (typeof leveled)[number] }));
           const { proposals, skipped } = await proposeChange(deps, {
             orgId: ctx.orgId,
             agentId: ctx.agentId,
@@ -1619,12 +1651,12 @@ export async function showRows(
 function proposalSummary(
   change: string,
   roles: { agent: string; role: string }[],
-  apps: { agent: string; line: { label: string; on: boolean } }[],
+  apps: { agent: string; line: { label: string; on: boolean; level?: "read" | "write" } }[],
 ) {
   return [
     change.trim(),
     ...roles.map((r) => `${handleOf(r.agent)} → ${r.role.trim()}`),
-    ...apps.map((a) => `${handleOf(a.agent)} ${a.line.on ? "+" : "−"}${a.line.label}`),
+    ...apps.map((a) => `${handleOf(a.agent)} ${a.line.on ? "+" : "−"}${a.line.label}${accessLevelNote(a.line)}`),
   ]
     .filter(Boolean)
     .join(", ");

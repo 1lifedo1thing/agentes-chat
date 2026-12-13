@@ -63,7 +63,6 @@ const SIDEWAYS: Record<string, "strip" | "content"> = {
   ".ac-dialog__nav": "strip",
   ".onb__steps": "strip",
   ".newag .onb__steps": "strip",
-  ".newag__tips": "strip",
   // The onboarding's row of assistants (ADR 0264), the most used first.
   ".onb-ask__ais": "strip",
   ".threads-tabs": "strip",
@@ -87,7 +86,6 @@ const SIDEWAYS: Record<string, "strip" | "content"> = {
   ".code-card__code": "content",
   ".code-card__preview": "content",
   ".code-tabs": "strip",
-  ".level-matrix": "content",
   ".pu-table-card": "content",
   ".spec-block__table": "content",
   ".machine-command__code": "content",

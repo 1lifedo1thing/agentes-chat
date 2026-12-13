@@ -217,10 +217,10 @@
 }
 
 /* ---------- Connect an AI, with the team on its stage ---------- */
+/* As tall as its column of choices: the stage beside it takes that height. */
 .ac-dialog.arrival-connect {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
-  min-height: 548px;
 }
 .arrival-stage {
   position: relative;
@@ -886,7 +886,6 @@ html:not([data-pointer]) .arrival-have__link:focus-visible {
   .ac-dialog.arrival-connect {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 150px minmax(0, 1fr);
-    min-height: 0;
   }
   .arrival-stage__cap {
     display: none;
@@ -951,7 +950,6 @@ html:not([data-pointer]) .arrival-have__link:focus-visible {
 }
 .arrival-feedback__text {
   min-height: 112px;
-  resize: vertical;
 }
 
 /* What the feedback is about: its name, then its words behind a rule, as a quote. No box inside the dialog. */
@@ -1077,6 +1075,36 @@ html:not([data-pointer]) .arrival-have__link:focus-visible {
 }
 .sidebar__feedback .ac-chip {
   margin-left: auto;
+}
+/* Chat with us (SupportChat.tsx) stands over Send feedback: the first of the two rows takes the room above them. */
+.sidebar__feedback + .sidebar__feedback {
+  margin-top: 0;
+}
+
+/* The support chat: a narrower pane on a wide window, since the chat's page is made for a phone's width, which its
+   page fills. Under 1200 it keeps the thread panel's width, and under 861 the whole screen (threads.css). */
+@media (min-width: 1200px) {
+  .thread-panel.support-chat-panel {
+    width: min(420px, calc(100vw - 16px));
+  }
+}
+.support-chat {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.support-chat > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  visibility: hidden;
+}
+.support-chat[data-ready] > iframe {
+  visibility: visible;
 }
 
 /* A screen that changes slides in from the side it comes from (deeper ones from the end), its title with it; who is

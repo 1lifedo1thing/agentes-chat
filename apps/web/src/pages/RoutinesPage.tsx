@@ -82,7 +82,9 @@ import {
 import { runCallText } from "@agenteschat/client/lib/routine-webhooks";
 import {
   browserTimezone,
+  canChangeHookTrust,
   GROUP_BY_EXAMPLE,
+  hookAccessKey,
   hookCurl,
   isRefusedHookCall,
   onceParts,
@@ -131,6 +133,7 @@ import {
   SearchField,
   Segmented,
   Select,
+  SettingRow,
   Switch,
   TabPanel,
   Tabs,
@@ -994,14 +997,9 @@ function RoutineRow({
         <span className="routine-row__sub">
           <span className="routine-row__to ac-iconline">
             <Icon name={triggerIcon(r, Boolean(widget), reminder)} size={14} />
-            <span>
+            <span className="routine-row__when">
               <span>{when(r)}</span>
-              {nextText(r, now) && (
-                <>
-                  {" · "}
-                  <span className={cx(running && "is-live")}>{nextText(r, now)}</span>
-                </>
-              )}
+              {nextText(r, now) && <span className={cx(running && "is-live")}>{nextText(r, now)}</span>}
             </span>
           </span>
           {mailTrouble(r) && (
@@ -1495,10 +1493,15 @@ function RoutineDetails({
           <span className="routine-page__line">
             <AgentAvatar agentId={r.agentId} name={name} size="xs" running={isRunning(r)} />
             <b>{name}</b>
-            <span className="routine-page__dot" aria-hidden="true">
-              ·
-            </span>
-            {done ? <Chip icon="check">{t("routines.panel.state.done")}</Chip> : <RoutineStateChip routine={r} />}
+            {/* Plainly on, for who manages it: the strip's Live switch under the head says so. */}
+            {(done || !r.canManage || r.state !== "active") && (
+              <>
+                <span className="routine-page__dot" aria-hidden="true">
+                  ·
+                </span>
+                {done ? <Chip icon="check">{t("routines.panel.state.done")}</Chip> : <RoutineStateChip routine={r} />}
+              </>
+            )}
             {r.state === "usage_paused" && (
               <InfoHint name={t("routines.panel.waitingWhy")}>
                 {t(usageContinueOffered(r) ? "routines.usagePause.line" : "routines.usagePause.lineLimit")}
@@ -1588,7 +1591,7 @@ function RoutineDetails({
                   <WebhookPanel routine={r} runs={list} />
                 ) : (
                   <p className="small muted">
-                    {t("common.joinSentences", { a: t("routines.webhook.hidden"), b: t("routines.webhook.nobody") })}
+                    {t("common.joinSentences", { a: t("routines.webhook.hidden"), b: t(hookAccessKey(r)) })}
                   </p>
                 )}
               </DetailsSection>
@@ -2237,7 +2240,7 @@ function WebhookPanel({ routine: r, runs }: { routine: Routine; runs: RoutineRun
     });
   return (
     <div className="routine-hook">
-      <p className="small muted">{t("routines.webhook.nobody")}</p>
+      <p className="small muted">{t(hookAccessKey(r))}</p>
       <div className="routine-hook__part">
         <span className="ac-hintline">
           <span className="ac-field__label">{t("routines.webhook.address")}</span>
@@ -2318,6 +2321,7 @@ function WebhookPanel({ routine: r, runs }: { routine: Routine; runs: RoutineRun
           />
         )}
       </div>
+      <HookTrusted routine={r} trusted={data.trusted} />
       <HookMethods routine={r} methods={data.methods} />
       <HookGroupBy routine={r} groupBy={data.groupBy} />
       <div className="routine-hook__part">
@@ -2356,6 +2360,37 @@ function WebhookPanel({ routine: r, runs }: { routine: Routine; runs: RoutineRun
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * "Comes from one of our systems": its runs then act as any routine's, with its creator's mail, Vault and memory.
+ * Only the creator turns it on; whoever manages the routine turns it off.
+ */
+function HookTrusted({ routine: r, trusted }: { routine: Routine; trusted: boolean }) {
+  const { t } = useTranslation();
+  const { org, me } = useOrg();
+  const toast = useToast();
+  const save = useRoutineAction(org.id);
+  const allowed = canChangeHookTrust(r, me.user.id);
+  return (
+    <SettingRow
+      id={`hook-trusted-${r.id}`}
+      title={t("routines.webhook.trustedSwitch")}
+      hint={t("routines.webhook.trustedSwitchHelp")}
+      status={allowed ? undefined : t("routines.webhook.trustedCreatorOnly")}
+    >
+      <Switch
+        checked={trusted}
+        disabled={!allowed || save.isPending}
+        onCheckedChange={(on) =>
+          save.mutate(
+            { type: "update", id: r.id, patch: { trigger: { type: "webhook", trusted: on } } },
+            { onError: (error) => toast.show(errorText(t, error), "error") },
+          )
+        }
+      />
+    </SettingRow>
   );
 }
 
@@ -3061,8 +3096,8 @@ function RoutineDialog({
                       </Button>
                     </div>
                     {!pickerOpen && upcoming.length > 0 && (
-                      <div className="ac-recur__upcoming">
-                        <span className="ac-recur__label">{t("routines.form.next")}</span>
+                      <div className="ac-recur__group ac-recur__upcoming">
+                        <span className="ac-field__label">{t("routines.form.next")}</span>
                         <ol>
                           {upcoming.map((label) => (
                             <li key={label} className="tabular">

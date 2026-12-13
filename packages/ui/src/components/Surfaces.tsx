@@ -88,18 +88,6 @@ export function CardFooter({ children, icon = "info" }: { children: ReactNode; i
 }
 
 /**
- * A ref for a list whose rows it opens with should show at once, while rows added later rise in: marks the element
- * `data-settled` a frame after it is drawn (the stylesheet's entrance for new rows hangs on it). Not React state: the
- * mark is set once and nothing renders again for it.
- */
-export function settleOnNextFrame(el: HTMLElement | null) {
-  if (!el || "settled" in el.dataset) return;
-  requestAnimationFrame(() => {
-    el.dataset.settled = "";
-  });
-}
-
-/**
  * A bordered list of rows (members, invitations, agents). The rows it opens with show at once (a page that fades its
  * rows in reads as slow); rows added once it is on screen rise in (`ac-list--settled`, a frame after mounting).
  */
@@ -248,7 +236,50 @@ export function Alert({
   );
 }
 
-/** Usage meter (budget). The bar is ink unless a plan meter sets `--meter-fill` (`.ac-planmeter`). */
+/**
+ * A notice with its way out, over a conversation or above its composer: a failure and Try again, an agent with no AI
+ * and Connect. The icon stays on the words' first line, a bold `title` leads them. The action sits beside the words
+ * while they fit on one line, else under them; on a phone always under them, a lone button as wide as the notice.
+ */
+export function Notice({
+  tone = "neutral",
+  icon,
+  title,
+  action,
+  children,
+  className,
+}: {
+  tone?: "neutral" | "warn" | "danger";
+  /** None where a sign beside the notice says its state already (a status pill). */
+  icon?: IconName;
+  title?: ReactNode;
+  /** One button, or a group of them in an `.ac-acts`. */
+  action?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      role={tone === "danger" ? "alert" : "status"}
+      className={cx("ac-notice ac-actline", tone !== "neutral" && `ac-notice--${tone}`, className)}
+    >
+      <p className={cx("ac-notice__text", icon && "ac-iconline")}>
+        {icon && <Icon name={icon} size={16} />}
+        <span>
+          {title && <b>{title}</b>}
+          {title && children ? " " : null}
+          {children}
+        </span>
+      </p>
+      {action}
+    </div>
+  );
+}
+
+/**
+ * Usage meter (budget). The bar is ink unless a plan meter sets `--meter-fill` (`.ac-planmeter`); past `max` it is
+ * red, so spending over a limit never reads as exactly at it.
+ */
 export function Meter({
   value,
   max,
@@ -256,6 +287,7 @@ export function Meter({
   marks,
   part,
   segments,
+  size = "md",
 }: {
   value: number;
   max: number;
@@ -266,6 +298,8 @@ export function Meter({
   part?: number;
   /** `value` split into pieces from the left, each in its own colours (every agent's share); the rest lighter. */
   segments?: readonly MeterSegment[];
+  /** `sm`: as thin as a compact plan meter's, for a row of them (Uso's other accounts and the API beside them). */
+  size?: "sm" | "md";
 }) {
   const exact = max > 0 ? Math.min(100, (value / max) * 100) : 0;
   const pct = Math.round(exact);
@@ -274,7 +308,8 @@ export function Meter({
   return (
     // biome-ignore lint/a11y/useSemanticElements: the native <meter> has a native look we never show
     <div
-      className={cx("ac-meter", (partPct !== null || split) && "ac-meter--parts")}
+      className={cx("ac-meter", size === "sm" && "ac-meter--sm", (partPct !== null || split) && "ac-meter--parts")}
+      data-over={max > 0 && value > max ? "" : undefined}
       role="meter"
       aria-label={label}
       aria-valuemin={0}

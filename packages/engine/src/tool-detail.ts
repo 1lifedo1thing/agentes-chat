@@ -218,7 +218,10 @@ export function toolDetail(name: string, input: Record<string, unknown> | undefi
     case "update_artifact":
       return short(i.title);
     case "move_files":
+    case "organize_folder":
       return short(i.folder);
+    case "delete_files":
+      return Array.isArray(i.folders) ? short(i.folders.filter((f) => typeof f === "string").join(", ")) : undefined;
     case "run_code":
       return short(i.language);
     case "write_file":
@@ -271,6 +274,7 @@ const FILE_FIELD: Readonly<Record<string, string>> = {
   read_document: "file",
   edit_document: "file",
   generate_image: "canvas",
+  generate_video: "start_image",
 };
 
 /** Drive tools by id: the file's title, only when it belongs to this same channel (so no title leaks elsewhere). */

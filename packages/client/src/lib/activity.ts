@@ -39,6 +39,7 @@ export type ActivityKind =
   | "browsing"
   | "pcFiles"
   | "creatingImage"
+  | "creatingVideo"
   | "exportingFile"
   | "importingFile"
   | "runningSkillScript"
@@ -198,13 +199,18 @@ const BUILTIN: Record<string, ActivityKind> = {
   create_issue: "creatingIssue",
   update_issue: "updatingIssue",
   comment_issue: "updatingIssue",
+  list_issue_columns: "readingIssues",
   list_issues: "readingIssues",
   get_issue: "readingIssues",
   read_artifact: "readingDrive",
   list_artifacts: "readingDrive",
+  request_public_link: "requestingApproval",
   create_artifact: "writingDrive",
   update_artifact: "writingDrive",
   move_files: "writingDrive",
+  organize_folder: "writingDrive",
+  delete_files: "writingDrive",
+  restore_files: "writingDrive",
   // Live files (ADR 0196 §6): the file's own page shows where the agent works; the bar says it is in the Drive.
   read_spreadsheet: "readingDrive",
   read_presentation: "readingDrive",
@@ -219,6 +225,8 @@ const BUILTIN: Record<string, ActivityKind> = {
   edit_document: "writingDrive",
   // Images onto a canvas through the workspace's image AI (ADR 0197).
   generate_image: "creatingImage",
+  // A clip handed to the workspace's video AI (ADR 0293): it posts by itself minutes later.
+  generate_video: "creatingVideo",
   search_context: "searchingMemory",
   expand: "searchingMemory",
   get_summary: "searchingMemory",
@@ -282,6 +290,7 @@ const BUILTIN: Record<string, ActivityKind> = {
   wait_for_device: "waitingForDevice",
   create_wiki_page: "writingWiki",
   update_wiki_page: "writingWiki",
+  list_wiki_pages: "readingWiki",
   read_wiki_page: "readingWiki",
   search_wiki: "readingWiki",
   link_to_wiki: "linkingWiki",
@@ -327,6 +336,7 @@ const BUILTIN: Record<string, ActivityKind> = {
   // A picture from the web brought onto the reply (ADR 0217).
   show_image: "fetchingFile",
   read_conversation: "readingConversation",
+  read_call_transcript: "readingConversation",
   // A card of ours in the conversation: the card itself says what it holds.
   show_block: "preparingCard",
   offer_approvals: "preparingCard",
@@ -840,6 +850,8 @@ const WAIT_PHRASE = {
   input: "chat.consultGroup.waitingInput",
   computer: "chat.consultGroup.waitingComputer",
   outage: "chat.consultGroup.waitingProvider",
+  plan: "chat.consultGroup.waitingPlan",
+  budget: "chat.consultGroup.waitingBudget",
   agents: "chat.consultGroup.waitingAgents",
   queued: "chat.consultGroup.queued",
 } as const satisfies Record<ConsultationWait, string>;
@@ -903,6 +915,8 @@ const LINE_WAIT = {
   input: "chat.consultLine.waitingInput",
   computer: "chat.consultLine.waitingComputer",
   outage: "chat.consultLine.waitingProvider",
+  plan: "chat.consultLine.waitingPlan",
+  budget: "chat.consultLine.waitingBudget",
   agents: "chat.consultLine.waitingAgents",
   queued: "chat.consultLine.queued",
 } as const satisfies Record<ConsultationWait, string>;

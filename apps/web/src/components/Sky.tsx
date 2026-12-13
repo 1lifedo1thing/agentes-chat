@@ -5,9 +5,11 @@ import {
   type AgentColor,
   agentGradient,
   agentTones,
+  bootSky,
   cloudAt,
   cx,
   formingField,
+  gradientOf,
   HEADER_AREA,
   headerField,
   Icon,
@@ -224,6 +226,19 @@ export function facePool(
     return [(f.left + f.width / 2 - box.left) / box.width, (f.top + f.height / 4 - box.top) / box.height];
   };
 }
+
+/**
+ * What a face standing in its own color's light stands on, for the ink beside its body (`Avatar`'s `ground`): that
+ * light end of its color, in either theme, dark only on a deep custom color.
+ */
+export const agentLightGround = (color: AgentColor) => (isDarkSurface(gradientOf(color)[0]) ? "dark" : "light");
+
+/**
+ * What the face inside a cover (`agentCoverOptions`) stands on: the pool of light behind it, near white in the light
+ * theme and its color's light end in the dark one (`agentLightGround`). On a deep custom color that end is as dark as
+ * the dark page (undefined: the page's own).
+ */
+export const agentCoverGround = (color: AgentColor) => (agentLightGround(color) === "light" ? "light" : undefined);
 
 /**
  * The agent page's cover sky (AgentCover), as options: only the light tones of its color, fading into the page at the
@@ -447,25 +462,19 @@ export function BootSplash() {
   const { t } = useTranslation();
   const [start] = useState(() => (typeof performance === "undefined" ? 0 : performance.now()));
   const mark = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLSpanElement>(null);
   return (
     <div className="sky-boot" role="status" aria-live="polite">
       <PixelSky
-        options={{
-          pixel: 4,
-          palette: SKY_TONES,
-          sprites: { area: 700, max: 40 },
-          rise: 2.2,
-          light: 0.12,
+        options={() => ({
+          ...bootSky(performance.now() - start),
           clear: () => [mark.current],
-          base: (u, v, tt) => {
-            const fill = Math.min(1, (performance.now() - start) / 1800);
-            return -0.3 + 1.15 * fill * (0.35 + 0.65 * v) + 0.05 * S(u * 6 + tt);
-          },
-        }}
+          under: () => words.current,
+        })}
       />
       <div className="sky-boot__in" ref={mark}>
         <Logo size={40} />
-        <span>{t("sky.boot")}</span>
+        <span ref={words}>{t("sky.boot")}</span>
       </div>
     </div>
   );

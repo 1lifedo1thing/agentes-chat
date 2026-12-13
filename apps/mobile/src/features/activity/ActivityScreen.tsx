@@ -37,7 +37,6 @@ import Animated, {
 import { useOrg } from "@/providers/org";
 import {
   Button,
-  EmptyState,
   type HeaderAction,
   type HeaderMenuItem,
   type IconName,
@@ -68,7 +67,8 @@ import { ChangeRequestCard } from "../right-hand/SettingsCard";
 import { chooseAction } from "../settings/parts";
 import { AdminAskAdd } from "../shared/AdminAsk";
 import { AgentFace, Face } from "../shared/Face";
-import { LoadFailed } from "../shared/FirstUse";
+import { LoadFailed, NoResults } from "../shared/FirstUse";
+import { GroupFace } from "../shared/GroupFace";
 import { useColors, useDirectory, useOrgId, usePullRefresh, useWhen } from "../shared/hooks";
 import { Tile } from "../shared/parts";
 import { useWaitingApprovals } from "../shared/queries";
@@ -199,7 +199,7 @@ export function ActivityScreen() {
     return (
       <LargeTitleScreen title={t("mobile.activity.title")} {...header} pull={pull}>
         <SectionHeader title={t("notifications.filter.requests")} />
-        <DecidedRequests />
+        <DecidedRequests onClear={() => setFilter("all")} />
       </LargeTitleScreen>
     );
   return (
@@ -235,13 +235,16 @@ export function ActivityScreen() {
           </>
         ) : list.isError && !list.data ? (
           // Nothing kept to read: the list's error, with the way to ask again.
-          <LoadFailed onRetry={() => void list.refetch()} />
+          <LoadFailed onRetry={() => void list.refetch()} size="page" />
         ) : filter === "all" || filter === "waiting" ? (
           <AllClear cheer={cheer} />
         ) : days.length === 0 ? (
-          <EmptyState
-            size="inline"
+          <NoResults
+            size="page"
+            icon="filter"
             title={filter === "done" ? t("mobile.activity.noneDone") : t("notifications.noneHere")}
+            label={t("filters.clearAll")}
+            onPress={() => setFilter("all")}
           />
         ) : null}
         {/* Kept rows under a load that failed: the line says so, what loaded stays readable. */}
@@ -264,6 +267,7 @@ export function ActivityScreen() {
                     busy={busy}
                     act={act}
                     warm={warm}
+                    clock={group === "yesterday"}
                   />
                 </Animated.View>
               ))}
@@ -393,6 +397,7 @@ function WaitingRow({ item: n, divider }: { item: AppNotification; divider: bool
         leading={leading}
         {...(!who && join ? { leadingSize: JOIN_FACE } : {})}
         title={wants?.title || name || title}
+        titleLines={2}
         time={when.short(asked)}
         sub={name ? sub || null : placeOf(n) || null}
       />
@@ -412,7 +417,7 @@ function WaitingRow({ item: n, divider }: { item: AppNotification; divider: bool
  * "Pedidos decididos": the requests already approved, refused or expired, newest first, each opening the request
  * with how it ended.
  */
-function DecidedRequests() {
+function DecidedRequests({ onClear }: { onClear: () => void }) {
   const { t } = useTranslation();
   const orgId = useOrgId();
   const dir = useDirectory();
@@ -431,8 +436,17 @@ function DecidedRequests() {
   const stateOf = (a: Approval) =>
     lines.get(a.id)?.waitsOn ? "queued" : a.status === "pending" ? "expired" : a.status;
   if (approvals.isPending) return <SkeletonList rows={3} />;
-  if (approvals.isError && !approvals.data) return <LoadFailed onRetry={() => void approvals.refetch()} />;
-  if (decided.length === 0) return <EmptyState size="inline" title={t("notifications.noneRequests")} />;
+  if (approvals.isError && !approvals.data) return <LoadFailed onRetry={() => void approvals.refetch()} size="page" />;
+  if (decided.length === 0)
+    return (
+      <NoResults
+        size="page"
+        icon="filter"
+        title={t("notifications.noneRequests")}
+        label={t("filters.clearAll")}
+        onPress={onClear}
+      />
+    );
   return (
     <>
       {decided.map((a, i) => (
@@ -444,6 +458,7 @@ function DecidedRequests() {
           divider={i > 0}
           leading={<AgentFace agentId={a.agentId} size={LIST_AVATAR} live={false} />}
           title={dir.agentById.get(a.agentId)?.name ?? t("channel.unknownAgent")}
+          titleLines={2}
           time={when.short(a.decidedAt ?? a.expiresAt)}
           // How it ended, in one word after what it was.
           sub={[approvalTitle(t, a), t(`approvals.status.${stateOf(a)}`)].join(" · ")}
@@ -585,6 +600,7 @@ export const ActivityRow = memo(function ActivityRow({
   busy,
   act,
   warm,
+  clock = false,
 }: {
   item: AppNotification;
   /** An approval row's request, when it is known: the row says what the agent wants to do (ADR 0273). */
@@ -601,6 +617,8 @@ export const ActivityRow = memo(function ActivityRow({
   act: NotificationAct;
   /** Asks for what `href` opens as the finger lands (`useWarm`, the screen's one). */
   warm: (href: string | null) => void;
+  /** Its section's header says its day ("Ontem"): the time alone, as the web's inbox. */
+  clock?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const orgId = useOrgId();
@@ -649,7 +667,7 @@ export const ActivityRow = memo(function ActivityRow({
               [emojisOf(n).join(" "), [...new Set([placeOf(n), line].filter(Boolean))].join(" · ")]
                 .filter(Boolean)
                 .join(" ");
-  const time = when.short(n.updatedAt);
+  const time = clock ? when.time(n.updatedAt) : when.short(n.updatedAt);
   // As Conversas' rows: line 1 who (the names alone, one line, the time on their baseline), line 2 what they did and
   // where. A sentence that doesn't open with the names (or has none) is line 1 itself, on one line too.
   const [lead = "", did = ""] = parts;
@@ -688,14 +706,12 @@ export const ActivityRow = memo(function ActivityRow({
     ) : faces.length === 1 ? (
       <Face who={faceOf(faces[0])} size={LIST_AVATAR} live={false} />
     ) : (
-      <View style={styles.stack}>
-        <View style={styles.back}>
-          <Face who={faceOf(faces[0])} size={STACKED} live={false} />
-        </View>
-        <View style={[styles.front, { backgroundColor: c.bg, borderRadius: STACKED * 0.3 + 2 }]}>
-          <Face who={faceOf(faces[1])} size={STACKED} live={false} />
-        </View>
-      </View>
+      // Two who did it: the pair as a group's face is drawn, the second over the first.
+      <GroupFace
+        agentIds={faces.filter((a) => a.type === "agent").map((a) => a.id)}
+        personIds={faces.filter((a) => a.type !== "agent").map((a) => a.id)}
+        size={LIST_AVATAR}
+      />
     );
   const a11y = [wants?.whole ?? title, sub, time, unread ? t("mobile.activity.unread") : null]
     .filter(Boolean)
@@ -737,6 +753,7 @@ export const ActivityRow = memo(function ActivityRow({
             unread={unread}
             leading={leading}
             title={byNames ? names : (wants?.title ?? title)}
+            titleLines={2}
             time={time}
             sub={second || null}
             subLines={restriction ? 0 : undefined}
@@ -799,8 +816,6 @@ function deviceActionable(n: AppNotification): boolean {
   );
 }
 
-/** Two faces share the avatar box (grouped items: reactions, replies). */
-const STACKED = 36;
 /** The faces of who asks to join, side by side, overlapping (their initials). */
 const JOIN_FACE = 30;
 const faceOf = (a: AppNotification["actors"][number] | undefined) =>
@@ -813,9 +828,6 @@ const styles = StyleSheet.create({
   change: { paddingLeft: LIST_INSET, paddingRight: 16, paddingBottom: 12 },
   faces: { flexDirection: "row" },
   overlap: { marginLeft: -6 },
-  stack: { width: LIST_AVATAR, height: LIST_AVATAR },
-  back: { position: "absolute", top: 0, left: 0 },
-  front: { position: "absolute", right: -2, bottom: -2, padding: 2 },
   divider: { position: "absolute", top: 0, left: LIST_INSET, right: 0, height: StyleSheet.hairlineWidth },
   more: { alignItems: "center", paddingTop: 20, paddingBottom: 8 },
 });

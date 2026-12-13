@@ -171,6 +171,10 @@ describe("the members column", () => {
     expect(within(owner).queryByRole("img", { name: "Dono do workspace" })).toBeNull();
     expect(owner.textContent).toContain("você");
     expect(within(side).getByRole("region", { name: "Admin" }).textContent).toContain("João");
+    // No line written: how they appear, never an empty space under the name ("Disponível" while online).
+    expect(owner.querySelector(".members-side__name")?.classList.contains("ac-captop")).toBe(true);
+    expect(owner.querySelector(".members-side__line")?.textContent).toBe("Disponível");
+    expect(row(side, "João")?.querySelector(".members-side__line")?.textContent).toBe("Disponível");
     const agents = within(side).getByRole("region", { name: "Agentes" });
     expect(agents.textContent).toContain("Dev");
     // Answering without a mention is said on the agent's card, not as a chip in the row.
@@ -229,6 +233,7 @@ describe("the members column", () => {
     const joao = offline.querySelector(".members-side__inner") as HTMLElement;
     expect(joao.textContent).toContain("João");
     expect(joao.getAttribute("data-presence")).toBe("offline");
+    expect(joao.querySelector(".members-side__line")?.textContent).toBe("Offline");
   });
 
   test("live: an agent someone else made and added, a person who joins, both leaving, without a reload", async () => {
@@ -308,6 +313,27 @@ describe("the members column", () => {
     await act(async () => fireEvent.click(ada));
     await settle(3);
     expect(screen().getByRole("dialog", { name: "Perfil" }).textContent).toContain("4 conversas esperando");
+  });
+
+  test("an agent waiting for its plan: the pause mark leads its line, centred on the words (CI's geometry measures it)", async () => {
+    widthIs(DESKTOP_QUERY);
+    const state = seedState({
+      agentStatuses: [
+        {
+          agentId: ADA_ID,
+          presence: "online",
+          status: { by: "auto", text: null, kind: "waiting_plan", subject: null, emoji: null, until: null },
+          activeAt: new Date().toISOString(),
+        },
+      ],
+    });
+    await open(state);
+    await settle(4);
+    const ada = row(column() as HTMLElement, "Ada") as HTMLElement;
+    const line = ada.querySelector(".members-side__line") as HTMLElement;
+    expect(line.classList.contains("ac-iconline")).toBe(true);
+    expect(line.firstElementChild?.matches(".status-line__icon")).toBe(true);
+    expect(line.textContent).toBe("Esperando o plano");
   });
 
   test("agents out of office or paused sit under Offline, faded as the people there, saying why; a run brings one back", async () => {
@@ -443,6 +469,40 @@ test("on the phone's sheet the pins and the threads open as sheets of their own,
   await settle(3);
   expect(screen().getByRole("dialog", { name: "Threads em #eng" }).classList.contains("ac-dialog")).toBe(true);
   expect(document.querySelector(".thread-pop.ac-popover")).toBeNull();
+});
+
+test("the threads' sheet: each row's title and state on the kind tile's top line, what it holds under the title", async () => {
+  widthIs(COMPACT_QUERY);
+  const state = withRightHand(seedState());
+  const api = createFakeApi(state);
+  for (const [id, title] of [
+    ["th-short", "Deploy das 9h"],
+    ["th-long", "Revisar o contrato de fornecimento do escritório de Lisboa antes de sexta-feira"],
+  ])
+    await api.threads.create(ORG_ID, {
+      id,
+      channelId: ENG_ID,
+      firstMessageId: "m-1",
+      lastMessageId: "m-1",
+      title,
+    } as Parameters<typeof api.threads.create>[1]);
+  await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api });
+  await settle(6);
+  await act(async () => fireEvent.click(toggle()));
+  await settle(2);
+  await act(async () => fireEvent.click(within(sheet() as HTMLElement).getByRole("button", { name: /^Threads/ })));
+  await settle(3);
+  const rows = [
+    ...screen().getByRole("dialog", { name: "Threads em #eng" }).querySelectorAll<HTMLElement>(".thread-pop__row"),
+  ];
+  expect(rows).toHaveLength(2);
+  for (const r of rows) {
+    expect(r.classList.contains("ac-mediarow--beside")).toBe(true);
+    // The variant's first line: the title and its state chip, which keeps the line from rising (the chip's rule).
+    expect(r.querySelector(":scope > .ac-mediarow__head.ac-captop")).toBeTruthy();
+    expect(r.querySelector(":scope > .ac-mediarow__end.ac-captop > .ac-chip")).toBeTruthy();
+    expect(r.querySelector(":scope > .ac-mediarow__body")?.textContent).toMatch(/mensage/);
+  }
 });
 
 describe("Adicionar pessoa ou agente at the bottom", () => {
@@ -706,5 +766,39 @@ describe("the column's Threads", () => {
     const threads = within(column() as HTMLElement).getByRole("region", { name: "Threads" });
     const [line] = within(threads).getAllByRole("button", { name: /^Thread de / });
     expect(line?.querySelector(".side-row__title")?.textContent).toMatch(/^Thread de \S/);
+    // Led by the face of who started it, as a member's row, never a kind's mark.
+    expect(line?.querySelector(":scope > .ac-avatar")).toBeTruthy();
+    expect(line?.querySelector(".ac-kindmark")).toBeNull();
+  });
+
+  test("a section's header reads as the sidebar's parts: its title and count, the chevron after them, See all last", async () => {
+    widthIs(DESKTOP_QUERY);
+    const api = createFakeApi(seedState());
+    await api.threads.create(ORG_ID, {
+      id: "th-head",
+      channelId: ENG_ID,
+      firstMessageId: "m-1",
+      lastMessageId: "m-1",
+      title: "Release notes",
+    } as Parameters<typeof api.threads.create>[1]);
+    await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api });
+    await settle(8);
+    const threads = within(column() as HTMLElement).getByRole("region", { name: "Threads" });
+    const head = threads.querySelector(":scope > .side-sec__head") as HTMLElement;
+    expect(head.querySelector(":scope > .side-sec__toggle + .side-sec__chev + .side-sec__action")).toBeTruthy();
+    expect(head.lastElementChild?.classList.contains("side-sec__action")).toBe(true);
+    // The toggle holds only the words: no icon before the title.
+    const toggle = within(head).getByRole("button", { expanded: true });
+    expect(toggle.querySelector(".ac-icon")).toBeNull();
+    expect(toggle.querySelector(".side-sec__title + .side-sec__count")?.textContent).toBe("1");
+    expect(within(head).getByRole("link", { name: "Ver todas" })).toBeTruthy();
+    fireEvent.click(toggle);
+    await settle(2);
+    expect(threads.querySelector(".side-sec__body")).toBeNull();
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    // Unfolded again: the fold is kept for every conversation, and the next test starts with it open.
+    fireEvent.click(toggle);
+    await settle(2);
+    expect(threads.querySelector(".side-sec__body")).toBeTruthy();
   });
 });
