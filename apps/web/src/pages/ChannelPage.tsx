@@ -1067,7 +1067,7 @@ function ChannelView({
   const setDraft = draft.set;
   const quoteKey = draftKeyOf(channel.id, thread?.id);
   // A first task handed with a blank at its end ("…para este cliente:"): a hint to finish it, gone at the first key.
-  const [handed] = useState(() => (draftKey ? peekDraft(draftKey) : undefined));
+  const [handed, setHanded] = useState(() => (draftKey ? peekDraft(draftKey) : undefined));
   // Stopping is immediate, nothing asked (what it did stays, "Continuar" picks it up): the composer's
   // button when the box is empty, or Esc anywhere on the page (composer empty, nothing open).
   const { canStop: mayStop, stop: stopRun } = useStopRun();
@@ -1134,6 +1134,18 @@ function ChannelView({
   // The thread a hit opened: it goes over the results, where any other thread takes their place.
   const hitThread = useRef(carried?.thread);
   const carry = headerSearch?.carry;
+  // Sync carried search results when a pooled `<Activity>` conversation re-activates (or clear stale ones on return).
+  useEffect(() => {
+    if (thread || !carry) return;
+    const next = carry.current;
+    if (next?.channelId === channel.id) {
+      hitThread.current = next.thread;
+      setSearchOpen(true);
+    } else {
+      hitThread.current = undefined;
+      setSearchOpen(false);
+    }
+  }, [carry, channel.id, thread]);
   useEffect(() => {
     if (!searchOpen || !carry) return;
     return () => {
@@ -1254,12 +1266,16 @@ function ChannelView({
   const [ephemeral, setEphemeral] = useState<{ kind: "summary" | "plan"; missionId: string } | null>(null);
   // `/mission` with several agents and none named: "Nova missão" with the goal filled in.
   const [missionDraft, setMissionDraft] = useState<string | null>(null);
-  // Once per conversation (each one mounts its own view): the cursor waits in the box, at the end of a draft.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only on opening; a thread opened with it takes the focus
+  // Once per conversation (and whenever a pooled `<Activity>` conversation re-activates, or a newly created agent's
+  // directory entry arrives): apply any pending handed draft (`setDraftFor`) and place the cursor at the end.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only on opening / re-activation; a thread takes focus
   useEffect(() => {
     const box = composer.current;
-    if (draftKey && peekDraft(draftKey)) {
+    const nextHanded = draftKey ? peekDraft(draftKey) : undefined;
+    if (nextHanded) {
       // Text handed here is for the person to finish, whatever else holds the focus.
+      setDraft(nextHanded);
+      setHanded(nextHanded);
       if (box) focusAtEnd(box);
     } else if (box && !panel && mayTakeFocus()) {
       focusAtEnd(box);

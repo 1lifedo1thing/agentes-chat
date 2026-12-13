@@ -8,10 +8,11 @@ type Entry = { el: HTMLElement; axis: "x" | "y" };
  * reads with style invalidations (forcing dozens of RecalcStyle passes during a conversation switch). Batching
  * all pending containers into a single read pass followed by a single write pass eliminates layout thrashing.
  */
-const observed = new WeakMap<Element, Entry>();
+const observed = new Map<Element, Entry>();
 const queued = new Map<HTMLElement, "x" | "y">();
 let flushScheduled = false;
 let sharedRo: ResizeObserver | null = null;
+let sharedRoCtor: typeof ResizeObserver | null = null;
 
 function applyEdges(entries: readonly Entry[]) {
   const reads: { el: HTMLElement; axis: "x" | "y"; start: boolean; end: boolean }[] = [];
@@ -63,17 +64,25 @@ function scheduleEdges(el: HTMLElement, axis: "x" | "y") {
 
 function getResizeObserver(): ResizeObserver | null {
   if (typeof ResizeObserver === "undefined") return null;
-  sharedRo ??= new ResizeObserver((entries) => {
+  if (sharedRo && sharedRoCtor === ResizeObserver) return sharedRo;
+  sharedRo?.disconnect();
+  sharedRoCtor = ResizeObserver;
+  sharedRo = new ResizeObserver((entries) => {
     const batch = new Map<HTMLElement, "x" | "y">();
-    for (const entry of entries) {
-      const owner = observed.get(entry.target);
-      if (owner) batch.set(owner.el, owner.axis);
+    if (entries.length === 0) {
+      for (const owner of observed.values()) batch.set(owner.el, owner.axis);
+    } else {
+      for (const entry of entries) {
+        const owner = observed.get(entry.target);
+        if (owner) batch.set(owner.el, owner.axis);
+      }
     }
     if (batch.size === 0) return;
     const list: Entry[] = [];
     for (const [el, axis] of batch) list.push({ el, axis });
     applyEdges(list);
   });
+  for (const node of observed.keys()) sharedRo.observe(node);
   return sharedRo;
 }
 

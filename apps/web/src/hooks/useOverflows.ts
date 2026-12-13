@@ -1,12 +1,13 @@
-import { type RefObject, useLayoutEffect, useState } from "react";
+import { type RefObject, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 interface Entry {
   el: HTMLElement;
+  child: Element | null;
   over: number | undefined;
   under: number | undefined;
-  cut: boolean;
-  setCut: (next: boolean) => void;
+  getCut: () => boolean;
+  applyCut: (next: boolean) => void;
 }
 
 /**
@@ -15,42 +16,53 @@ interface Entry {
  * synchronous layout. All heights are read in a single read pass before any React state write runs.
  */
 let sharedObserver: ResizeObserver | null = null;
+let sharedObserverCtor: typeof ResizeObserver | null = null;
 const observed = new Map<Element, Entry>();
 /** Maps an observed first-child element back to its parent `.msg-clip` box. */
 const childToParent = new WeakMap<Element, HTMLElement>();
 
 function getObserver(): ResizeObserver | null {
   if (typeof ResizeObserver === "undefined") return null;
-  if (sharedObserver) return sharedObserver;
+  if (sharedObserver && sharedObserverCtor === ResizeObserver) return sharedObserver;
+  sharedObserver?.disconnect();
+  sharedObserverCtor = ResizeObserver;
   sharedObserver = new ResizeObserver((entries) => {
     const dirty = new Set<Entry>();
-    for (const entry of entries) {
-      const direct = observed.get(entry.target);
-      if (direct) dirty.add(direct);
-      const parent = childToParent.get(entry.target);
-      if (parent) {
-        const p = observed.get(parent);
-        if (p) dirty.add(p);
+    if (entries.length === 0) {
+      for (const item of observed.values()) dirty.add(item);
+    } else {
+      for (const entry of entries) {
+        const direct = observed.get(entry.target);
+        if (direct) dirty.add(direct);
+        const parent = childToParent.get(entry.target);
+        if (parent) {
+          const p = observed.get(parent);
+          if (p) dirty.add(p);
+        }
       }
     }
     if (dirty.size === 0) return;
     // Read phase: measure every dirty box before triggering any React commit or DOM mutation.
     const updates: Array<{ item: Entry; next: boolean }> = [];
     for (const item of dirty) {
+      if (!item.el.isConnected) continue;
+      if (item.el.checkVisibility?.({ contentVisibilityAuto: true }) === false) continue;
+      const was = item.getCut();
       const height = item.el.scrollHeight;
-      const limit = (item.cut ? item.under : item.over) ?? item.el.clientHeight;
+      const limit = (was ? item.under : item.over) ?? item.el.clientHeight;
       const next = height > limit + 1;
-      if (next !== item.cut) updates.push({ item, next });
+      if (next !== was) updates.push({ item, next });
     }
     if (updates.length === 0) return;
     // Single synchronous commit only for rows whose clipped state actually changed, before this frame paints.
     flushSync(() => {
-      for (const { item, next } of updates) {
-        item.cut = next;
-        item.setCut(next);
-      }
+      for (const { item, next } of updates) item.applyCut(next);
     });
   });
+  for (const item of observed.values()) {
+    sharedObserver.observe(item.el);
+    if (item.child) sharedObserver.observe(item.child);
+  }
   return sharedObserver;
 }
 
@@ -64,30 +76,31 @@ function getObserver(): ResizeObserver | null {
  */
 export function useOverflows(box: RefObject<HTMLElement | null>, active = true, over?: number, under = over): boolean {
   const [cut, setCut] = useState(false);
+  const cutRef = useRef(false);
   useLayoutEffect(() => {
     const el = box.current;
     if (!el || !active) return;
-    const item: Entry = { el, over, under, cut: false, setCut };
-    const measure = () => {
-      const height = el.scrollHeight;
-      const next = height > ((item.cut ? under : over) ?? el.clientHeight) + 1;
-      if (next !== item.cut) {
-        item.cut = next;
-        setCut(next);
-      }
+    const applyCut = (next: boolean) => {
+      if (next === cutRef.current) return;
+      cutRef.current = next;
+      setCut(next);
     };
+    const measure = () => {
+      const was = cutRef.current;
+      const height = el.scrollHeight;
+      const next = height > ((was ? under : over) ?? el.clientHeight) + 1;
+      applyCut(next);
+    };
+    // A conversation's rows are skipped while off screen (`content-visibility: auto` in layout.css): measuring one
+    // lays it out anyway. Visible rows measure in React's single useLayoutEffect read pass (zero interleaved writes);
+    // skipped rows are measured in one shared ResizeObserver batch once they come on screen.
+    if (el.checkVisibility?.({ contentVisibilityAuto: true }) !== false) measure();
     const ro = getObserver();
-    if (!ro) {
-      // No ResizeObserver (e.g. minimal DOM environment): measure once synchronously.
-      if (el.checkVisibility?.({ contentVisibilityAuto: true }) !== false) measure();
-      return;
-    }
-    // Let the shared batched ResizeObserver measure the whole newly mounted batch in one read pass
-    // (avoiding per-row layout thrashing during mount), while still measuring immediately if already visible
-    // and mounted individually.
+    if (!ro) return;
+    const child = el.firstElementChild;
+    const item: Entry = { el, child, over, under, getCut: () => cutRef.current, applyCut };
     observed.set(el, item);
     ro.observe(el);
-    const child = el.firstElementChild;
     if (child) {
       childToParent.set(child, el);
       ro.observe(child);

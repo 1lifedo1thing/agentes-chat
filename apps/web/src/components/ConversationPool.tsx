@@ -147,9 +147,17 @@ export function ConversationOutlet({ orgId }: { orgId: string }) {
     setPoolState({ orgId, entries, order });
   }
 
+  // Render the active route (whether `<Outlet />` or the active pooled `<Activity>`) first in DOM order so any
+  // document-level selector (`document.querySelector(".channel__header")`, accessibility landmarks, tests) always
+  // resolves the visible conversation first, while `ChannelPage` preserves scroll across Activity transitions.
+  const orderedEntries = active
+    ? [...entries.filter((e) => e.key === active.key), ...entries.filter((e) => e.key !== active.key)]
+    : entries;
+
   return (
     <>
-      {entries.map((item) => {
+      {active === null && <Outlet />}
+      {orderedEntries.map((item) => {
         const mode = active?.key === item.key ? "visible" : "hidden";
         return (
           <Activity key={`${orgId}:${item.key}`} mode={mode}>
@@ -163,7 +171,6 @@ export function ConversationOutlet({ orgId }: { orgId: string }) {
           </Activity>
         );
       })}
-      {active === null && <Outlet />}
     </>
   );
 }

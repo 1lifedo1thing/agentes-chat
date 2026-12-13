@@ -6,8 +6,9 @@ export type ScrollSides = "start" | "end" | "both" | undefined;
 type Target = { el: HTMLElement; set: (next: ScrollSides) => void };
 
 /** Shared ResizeObserver across all `useScrollSides` instances to batch reads into one pass. */
-const targets = new WeakMap<Element, Target>();
+const targets = new Map<Element, Target>();
 let sharedRo: ResizeObserver | null = null;
+let sharedRoCtor: typeof ResizeObserver | null = null;
 
 function readSides(el: HTMLElement): ScrollSides {
   const start = el.scrollLeft > 1;
@@ -17,11 +18,18 @@ function readSides(el: HTMLElement): ScrollSides {
 
 function getResizeObserver(): ResizeObserver | null {
   if (typeof ResizeObserver === "undefined") return null;
-  sharedRo ??= new ResizeObserver((entries) => {
+  if (sharedRo && sharedRoCtor === ResizeObserver) return sharedRo;
+  sharedRo?.disconnect();
+  sharedRoCtor = ResizeObserver;
+  sharedRo = new ResizeObserver((entries) => {
     const batch = new Set<Target>();
-    for (const entry of entries) {
-      const t = targets.get(entry.target);
-      if (t) batch.add(t);
+    if (entries.length === 0) {
+      for (const t of targets.values()) batch.add(t);
+    } else {
+      for (const entry of entries) {
+        const t = targets.get(entry.target);
+        if (t) batch.add(t);
+      }
     }
     const results: { set: (next: ScrollSides) => void; next: ScrollSides }[] = [];
     for (const t of batch) {
@@ -30,6 +38,7 @@ function getResizeObserver(): ResizeObserver | null {
     }
     for (const r of results) r.set(r.next);
   });
+  for (const node of targets.keys()) sharedRo.observe(node);
   return sharedRo;
 }
 
