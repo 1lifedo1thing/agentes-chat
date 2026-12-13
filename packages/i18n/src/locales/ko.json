@@ -9648,8 +9648,7 @@
     "health": {
       "ok": "이번 주 {{total}}번 중 {{ok}}번 정상",
       "skipped_other": "{{count}}번 건너뜀",
-      "failed_other": "{{count}}번 실패",
-      "none": "이번 주 실행 기록 없음"
+      "failed_other": "{{count}}번 실패"
     },
     "usage": {
       "runs_other": "실행 {{count}}번",

@@ -24204,9 +24204,6 @@
       "other": "{{count}} didn't work"
     }
   },
-  "routines.health.none": {
-    "value": "No runs this week"
-  },
   "routines.usage.runs": {
     "value": {
       "one": "{{count}} run",

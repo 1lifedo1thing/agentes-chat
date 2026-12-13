@@ -10979,7 +10979,6 @@ export const en = {
       skipped_other: "{{count}} skipped",
       failed_one: "{{count}} didn't work",
       failed_other: "{{count}} didn't work",
-      none: "No runs this week",
     },
     usage: {
       runs_one: "{{count}} run",

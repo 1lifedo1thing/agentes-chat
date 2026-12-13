@@ -9694,8 +9694,7 @@
     "health": {
       "ok": "{{ok}} dari {{total}} berhasil minggu ini",
       "skipped_other": "{{count}} dilewati",
-      "failed_other": "{{count}} gagal",
-      "none": "Tidak ada yang jalan minggu ini"
+      "failed_other": "{{count}} gagal"
     },
     "usage": {
       "runs_other": "{{count}} proses",

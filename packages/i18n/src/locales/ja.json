@@ -9651,8 +9651,7 @@
     "health": {
       "ok": "今週は{{total}}回中{{ok}}回が正常",
       "skipped_other": "{{count}}回スキップ",
-      "failed_other": "{{count}}回失敗",
-      "none": "今週の実行はありません"
+      "failed_other": "{{count}}回失敗"
     },
     "usage": {
       "runs_other": "{{count}}回の実行",

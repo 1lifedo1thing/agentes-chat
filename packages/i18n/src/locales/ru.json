@@ -10644,8 +10644,7 @@
       "failed_one": "{{count}} неудачный",
       "failed_few": "{{count}} неудачных",
       "failed_many": "{{count}} неудачных",
-      "failed_other": "{{count}} неудачных",
-      "none": "На этой неделе запусков не было"
+      "failed_other": "{{count}} неудачных"
     },
     "usage": {
       "runs_one": "{{count}} запуск",

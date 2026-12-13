@@ -10302,8 +10302,7 @@
       "skipped_other": "{{count}} omitidas",
       "failed_one": "{{count}} no funcionó",
       "failed_many": "{{count}} no funcionaron",
-      "failed_other": "{{count}} no funcionaron",
-      "none": "Sin ejecuciones esta semana"
+      "failed_other": "{{count}} no funcionaron"
     },
     "usage": {
       "runs_one": "{{count}} ejecución",

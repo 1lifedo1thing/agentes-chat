@@ -9694,8 +9694,7 @@
     "health": {
       "ok": "本周 {{total}} 次中 {{ok}} 次正常",
       "skipped_other": "{{count}} 次跳过",
-      "failed_other": "{{count}} 次失败",
-      "none": "本周没有运行"
+      "failed_other": "{{count}} 次失败"
     },
     "usage": {
       "runs_other": "{{count}} 次运行",

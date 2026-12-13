@@ -9962,8 +9962,7 @@
       "skipped_one": "{{count}} atlandı",
       "skipped_other": "{{count}} atlandı",
       "failed_one": "{{count}} çalışmadı",
-      "failed_other": "{{count}} çalışmadı",
-      "none": "Bu hafta çalıştırma yok"
+      "failed_other": "{{count}} çalışmadı"
     },
     "usage": {
       "runs_one": "{{count}} çalıştırma",

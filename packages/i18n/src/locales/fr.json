@@ -10353,8 +10353,7 @@
       "skipped_other": "{{count}} sautées",
       "failed_one": "{{count}} a échoué",
       "failed_many": "{{count}} ont échoué",
-      "failed_other": "{{count}} ont échoué",
-      "none": "Aucune exécution cette semaine"
+      "failed_other": "{{count}} ont échoué"
     },
     "usage": {
       "runs_one": "{{count}} exécution",

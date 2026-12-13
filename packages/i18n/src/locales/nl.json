@@ -10059,8 +10059,7 @@
       "skipped_one": "{{count}} overgeslagen",
       "skipped_other": "{{count}} overgeslagen",
       "failed_one": "{{count}} werkte niet",
-      "failed_other": "{{count}} werkten niet",
-      "none": "Geen runs deze week"
+      "failed_other": "{{count}} werkten niet"
     },
     "usage": {
       "runs_one": "{{count}} run",

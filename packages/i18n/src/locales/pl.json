@@ -10678,8 +10678,7 @@
       "failed_one": "{{count}} nie zadziałało",
       "failed_few": "{{count}} nie zadziałały",
       "failed_many": "{{count}} nie zadziałało",
-      "failed_other": "{{count}} nie zadziałały",
-      "none": "Brak uruchomień w tym tygodniu"
+      "failed_other": "{{count}} nie zadziałały"
     },
     "usage": {
       "runs_one": "{{count}} uruchomienie",
