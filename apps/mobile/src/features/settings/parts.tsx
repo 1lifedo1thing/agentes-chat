@@ -89,7 +89,11 @@ interface SettingsPageProps {
   right?: ReactNode;
   /** The bar's buttons as the system's own (Convites' "+", a "…" menu): `PushedHeader`'s `actions`. */
   actions?: HeaderAction[];
-  /** A member on a page only admins change: a lock in the bar, before `actions`. */
+  /**
+   * A member on a page only admins change, its form shown greyed: a lock in the bar, before `actions`. The bar shows
+   * one of `action`, `actions` and `right`, so a read-only page passes neither `action` nor `right` (a member has no
+   * word to save with). A page that shows a member nothing at all keeps `ReadOnlyNote` as its one line instead.
+   */
   readOnly?: boolean;
   /**
    * The action's word is saving, the page locked under it: on Android the word's button keeps its place, with its own
@@ -528,7 +532,7 @@ const styles = StyleSheet.create({
   gap: { height: 14 },
   // The page's line, in the lists' text column (the footers'); what follows brings its own room above it.
   line: { paddingHorizontal: 16, paddingBottom: 8 },
-  // The command's words where the rows' words start (16 in), as the Copy row's under it.
+  // The command's words where the rows' words start (16 in), as a grouped row's.
   command: { flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 16, paddingRight: 8, paddingVertical: 8 },
   commandText: { flex: 1, minWidth: 0 },
   mono: { fontFamily: MONO, fontSize: 13, lineHeight: 19 },

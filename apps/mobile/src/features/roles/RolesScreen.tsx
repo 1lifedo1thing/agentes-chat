@@ -155,7 +155,6 @@ export function RolesScreen() {
           }
         : {})}
     >
-      {full && manages ? <GroupedFooter>{t("mobile.roles.tooMany")}</GroupedFooter> : null}
       {list.length > ROLES_SEARCH_FROM && !ordering ? (
         <View style={styles.search}>
           <SearchField
@@ -213,6 +212,8 @@ export function RolesScreen() {
         ) : null}
         {shown.map(row)}
       </GroupedList>
+      {/* Why the bar's + is off, under the list it counts. */}
+      {full && manages ? <GroupedFooter>{t("mobile.roles.tooMany")}</GroupedFooter> : null}
       {list.length === 0 ? <GroupedFooter>{t("mobile.roles.none")}</GroupedFooter> : null}
       {query.trim() && shown.length === 0 && !showOwner ? (
         <>

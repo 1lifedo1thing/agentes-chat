@@ -187,11 +187,13 @@ export function DeleteAccountScreen() {
         <Text variant="body" tone="muted">
           {t("deleteAccount.intro")} {t("mobile.delete.introGrace")}
         </Text>
-        <Card>
-          <View style={styles.list}>
-            {lines.map((l) => line(`${l.kind}:${l.text}`, LINE_ICON[l.kind], l.text, l.links))}
-          </View>
-        </Card>
+        {lines.length > 0 ? (
+          <Card>
+            <View style={styles.list}>
+              {lines.map((l) => line(`${l.kind}:${l.text}`, LINE_ICON[l.kind], l.text, l.links))}
+            </View>
+          </Card>
+        ) : null}
         {own.length > 0 && blockers.length === 0 ? (
           <Card>
             <View style={styles.list}>
