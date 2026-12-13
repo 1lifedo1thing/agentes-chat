@@ -20,6 +20,7 @@ import {
   GroupedList,
   GroupedRow,
   type HeaderAction,
+  type HeaderMenuItem,
   type IconName,
   Locked,
   RefreshControl,
@@ -370,6 +371,30 @@ export function chooseAction(title: string, options: ActionChoice[], cancel: str
       { cancelable: true },
     );
   }
+}
+
+/**
+ * The bar's "…" holding a screen's secondary actions: the system's menu from the button, the app's sheet where a bar
+ * has none (`chooseAction`). No items, no button.
+ */
+export function moreAction(
+  title: string,
+  items: HeaderMenuItem[],
+  words: { label: string; cancel: string },
+): HeaderAction | null {
+  if (items.length === 0) return null;
+  return {
+    icon: "more",
+    sf: "ellipsis",
+    label: words.label,
+    menu: items,
+    onPress: () =>
+      chooseAction(
+        title,
+        items.map((i) => ({ label: i.label, icon: i.icon, destructive: i.destructive, onPress: i.onPress })),
+        words.cancel,
+      ),
+  };
 }
 
 /** The system's confirmation before something that can't be undone here (the web's confirm dialogs). */
