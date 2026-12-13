@@ -32,6 +32,7 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
   const target = buildTarget({ system, arm });
   const build = useDesktopLatest(target.target, target.arch);
   const release = build.data ?? null;
+  const steps = Boolean(release) || build.isPending;
   const name = buildName({ target: target.target, arm });
   const hero = useRef<HTMLElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -110,9 +111,13 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
           </section>
         )}
 
-        <section aria-labelledby="dlp-steps">
+        {/* No build for this system: the hero says so, nothing to install, only the tabs to pick another system. */}
+        <section
+          aria-labelledby={steps ? "dlp-steps" : undefined}
+          aria-label={steps ? undefined : t("install.page.system")}
+        >
           <div className="dlp__guide-head">
-            <h2 id="dlp-steps">{t("install.page.installOn", { system: name })}</h2>
+            {steps && <h2 id="dlp-steps">{t("install.page.installOn", { system: name })}</h2>}
             <Segmented
               size="sm"
               label={t("install.page.system")}
@@ -127,10 +132,7 @@ export function DownloadPage({ initial, initialArm }: { initial?: InstallSystem;
               }))}
             />
           </div>
-          {/* No build for this system: the hero says so, and there is nothing to install. */}
-          {(release || build.isPending) && (
-            <InstallSteps key={`${system}-${arm}`} build={{ system, arm }} release={release} />
-          )}
+          {steps && <InstallSteps key={`${system}-${arm}`} build={{ system, arm }} release={release} />}
         </section>
 
         <section className="dlp__why dlp__phone" aria-labelledby="dlp-phone">

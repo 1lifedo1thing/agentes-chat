@@ -164,8 +164,7 @@ html:not([data-pointer]) .apps-client:focus-visible {
   flex-direction: column;
   gap: var(--form-gap);
 }
-/* The app's mark on a line of its own, what it asks under it at the column's width: a mark never owns a column beside
-   a title that wraps. */
+/* What the app asks, at the column's width (its mark is on the band above). */
 .consent__app {
   display: flex;
   flex-direction: column;
@@ -203,6 +202,11 @@ html:not([data-pointer]) .apps-client:focus-visible {
   gap: var(--space-1) var(--space-2);
   margin: 0;
 }
+/* An address with no break in it breaks where it must at 320 instead of running out of the card. */
+.consent__account > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 /* One access asked for: its title and its line, no card to pick. */
 .consent__only {
   display: flex;
@@ -225,17 +229,6 @@ html:not([data-pointer]) .apps-client:focus-visible {
   margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
   overflow: hidden;
   border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
-}
-.consent__band .team-scene__row {
-  bottom: var(--space-3);
-}
-.consent__band .team-scene__agent .ac-avatar {
-  width: 36px;
-  height: 36px;
-}
-.consent__band .team-scene__agent[data-lead] .ac-avatar {
-  width: 44px;
-  height: 44px;
 }
 .consent__workspace {
   color: var(--ink);
