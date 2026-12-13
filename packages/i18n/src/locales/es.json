@@ -23883,7 +23883,6 @@
     "search": "Buscar agentes",
     "list": "Agentes",
     "empty": "Ningún agente coincide con “{{q}}”",
-    "noConnectors": "Sin conectores",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -24047,7 +24046,6 @@
       "stillWorking": "Sigue trabajando. Los datos reales pueden tardar uno o dos minutos.",
       "failedTitle": "{{name}} no pudo armarlo",
       "whoButton": "Quién lo cuida: {{name}}",
-      "whoHint": "Quien lo cuida arma el widget con lo que lee por sus conectores.",
       "alert": "Alerta",
       "alertOn": "Avisa",
       "alertDone": "Listo",

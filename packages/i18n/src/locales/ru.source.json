@@ -56583,9 +56583,6 @@
   "agentPicker.empty": {
     "value": "No agent matches “{{q}}”"
   },
-  "agentPicker.noConnectors": {
-    "value": "No connectors"
-  },
   "agentPicker.more": {
     "value": "+{{count}}"
   },
@@ -56987,9 +56984,6 @@
   },
   "dashboards.newWidget.whoButton": {
     "value": "Who looks after it: {{name}}"
-  },
-  "dashboards.newWidget.whoHint": {
-    "value": "Whoever looks after it builds the widget from what it reads through its connectors."
   },
   "dashboards.newWidget.alert": {
     "value": "Alert"

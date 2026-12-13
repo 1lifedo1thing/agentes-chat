@@ -25028,7 +25028,6 @@ export const en = {
     search: "Search agents",
     list: "Agents",
     empty: "No agent matches “{{q}}”",
-    noConnectors: "No connectors",
     more: "+{{count}}",
   },
   // Dashboards (ADR 0135): the boards' page, a board, its dialogs. The web and the phone add their own keys here.
@@ -25198,7 +25197,6 @@ export const en = {
       stillWorking: "Still working. Real data can take a minute or two.",
       failedTitle: "{{name}} couldn't build it",
       whoButton: "Who looks after it: {{name}}",
-      whoHint: "Whoever looks after it builds the widget from what it reads through its connectors.",
       alert: "Alert",
       alertOn: "Alerts",
       alertDone: "Done",

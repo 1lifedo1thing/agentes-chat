@@ -24034,7 +24034,6 @@
     "search": "Rechercher des agents",
     "list": "Agents",
     "empty": "Aucun agent ne correspond à « {{q}} »",
-    "noConnectors": "Aucun connecteur",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -24198,7 +24197,6 @@
       "stillWorking": "Toujours en cours. Les vraies données peuvent prendre une ou deux minutes.",
       "failedTitle": "{{name}} n'a pas pu le construire",
       "whoButton": "Qui s'en occupe : {{name}}",
-      "whoHint": "Celui qui s'en occupe construit le widget avec ce qu'il lit via ses connecteurs.",
       "alert": "Alerte",
       "alertOn": "Alerte activée",
       "alertDone": "Terminé",

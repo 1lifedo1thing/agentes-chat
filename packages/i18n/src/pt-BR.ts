@@ -24528,7 +24528,6 @@ export const ptBR = {
     search: "Buscar agente",
     list: "Agentes",
     empty: "Nenhum agente com “{{q}}”",
-    noConnectors: "Sem conectores",
     more: "+{{count}}",
   },
   // Painéis (ADR 0135).
@@ -24690,7 +24689,6 @@ export const ptBR = {
       stillWorking: "Ainda trabalhando. Dados de verdade podem levar um ou dois minutos.",
       failedTitle: "{{name}} não conseguiu montar",
       whoButton: "Quem cuida: {{name}}",
-      whoHint: "Quem cuida monta o widget com o que lê pelos conectores dele.",
       alert: "Aviso",
       alertOn: "Avisa",
       alertDone: "Pronto",

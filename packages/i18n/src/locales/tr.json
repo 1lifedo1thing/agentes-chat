@@ -23161,7 +23161,6 @@
     "search": "Ajan ara",
     "list": "Ajanlar",
     "empty": "“{{q}}” ile eşleşen ajan yok",
-    "noConnectors": "Bağlayıcı yok",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -23321,7 +23320,6 @@
       "stillWorking": "Hâlâ çalışıyor. Gerçek veriler bir iki dakika sürebilir.",
       "failedTitle": "{{name}} hazırlayamadı",
       "whoButton": "Kim ilgilenecek: {{name}}",
-      "whoHint": "İlgilenen ajan, widget'ı bağlayıcıları üzerinden okuduklarıyla hazırlar.",
       "alert": "Uyarı",
       "alertOn": "Uyarı açık",
       "alertDone": "Bitti",

@@ -22503,7 +22503,6 @@
     "search": "에이전트 검색",
     "list": "에이전트",
     "empty": "“{{q}}”와(과) 일치하는 에이전트가 없어요",
-    "noConnectors": "커넥터 없음",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -22659,7 +22658,6 @@
       "stillWorking": "아직 작업 중입니다. 실제 데이터는 1~2분 걸릴 수 있습니다.",
       "failedTitle": "{{name}}이(가) 만들지 못했어요",
       "whoButton": "맡을 에이전트: {{name}}",
-      "whoHint": "맡은 에이전트가 커넥터로 읽은 내용으로 위젯을 만들어요.",
       "alert": "알림",
       "alertOn": "알림 켜짐",
       "alertDone": "완료",

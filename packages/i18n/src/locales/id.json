@@ -22615,7 +22615,6 @@
     "search": "Cari agen",
     "list": "Agen",
     "empty": "Tidak ada agen yang cocok dengan “{{q}}”",
-    "noConnectors": "Tanpa konektor",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -22771,7 +22770,6 @@
       "stillWorking": "Masih bekerja. Data asli bisa butuh satu atau dua menit.",
       "failedTitle": "{{name}} tidak bisa membuatnya",
       "whoButton": "Siapa yang mengurus: {{name}}",
-      "whoHint": "Yang mengurus membuat widget dari apa yang dibacanya lewat konektornya.",
       "alert": "Peringatan",
       "alertOn": "Peringatan aktif",
       "alertDone": "Selesai",

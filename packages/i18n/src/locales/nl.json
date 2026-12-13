@@ -23422,7 +23422,6 @@
     "search": "Agents zoeken",
     "list": "Agents",
     "empty": "Geen agent past bij “{{q}}”",
-    "noConnectors": "Geen connectors",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -23582,7 +23581,6 @@
       "stillWorking": "Nog bezig. Echte gegevens kunnen een minuut of twee duren.",
       "failedTitle": "{{name}} kon hem niet bouwen",
       "whoButton": "Wie ervoor zorgt: {{name}}",
-      "whoHint": "Wie ervoor zorgt, bouwt de widget met wat hij via zijn connectors leest.",
       "alert": "Melding",
       "alertOn": "Melding aan",
       "alertDone": "Klaar",

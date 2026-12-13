@@ -23242,7 +23242,6 @@
     "search": "Agenten suchen",
     "list": "Agenten",
     "empty": "Kein Agent passt zu „{{q}}“",
-    "noConnectors": "Keine Konnektoren",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -23402,7 +23401,6 @@
       "stillWorking": "Arbeitet noch. Echte Daten können ein bis zwei Minuten dauern.",
       "failedTitle": "{{name}} konnte es nicht bauen",
       "whoButton": "Wer sich darum kümmert: {{name}}",
-      "whoHint": "Wer sich darum kümmert, baut das Widget aus dem, was er über seine Konnektoren liest.",
       "alert": "Alarm",
       "alertOn": "Alarm an",
       "alertDone": "Fertig",

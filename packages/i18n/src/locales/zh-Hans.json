@@ -22695,7 +22695,6 @@
     "search": "搜索智能体",
     "list": "智能体",
     "empty": "没有与“{{q}}”匹配的智能体",
-    "noConnectors": "无连接器",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -22851,7 +22850,6 @@
       "stillWorking": "仍在处理。真实数据可能需要一两分钟。",
       "failedTitle": "{{name}} 未能制作成功",
       "whoButton": "由谁负责：{{name}}",
-      "whoHint": "负责的智能体会根据它通过连接器读取的内容制作小组件。",
       "alert": "提醒",
       "alertOn": "提醒已开",
       "alertDone": "完成",
