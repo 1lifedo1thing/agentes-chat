@@ -462,7 +462,7 @@ describe("opening at the last read message", () => {
 test("in bubbles, the cards under someone else's words keep the one frame of a message's cards, never the bubble's gray", () => {
   const looks = readFileSync(new URL("../src/over-pages.css", import.meta.url), "utf8");
   // No card takes the bubble's fill or its own corners there: `.ac-msgcard` (the kit) is every card's frame.
-  expect(looks).not.toContain("var(--msg-bubble)");
+  expect(looks).not.toMatch(/--msg-bubble/);
   expect(looks).not.toContain(".rq > .ac-approval__sky");
   expect(looks).toMatch(/\.ac-msg__body > \.ac-msg__text ~ :is\(\.ag-rcs, \.rq, \.ag-chgs\) \{\s*margin-top: 3px;/);
   // A request alone is its message's bubble: a bubble's corners in its run.

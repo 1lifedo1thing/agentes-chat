@@ -2918,7 +2918,6 @@
     "composerLabel": "在 #{{channel}} 中发消息",
     "composerDm": "给 {{name}} 发消息",
     "groupYou": "你",
-    "composerPlaceholder": "在 #{{channel}} 中发消息 · 用 @ 呼叫智能体",
     "send": "发送",
     "attach": "附加文件",
     "writing": "撰写中…",

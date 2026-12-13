@@ -3152,7 +3152,6 @@
     "composerLabel": "Écrire dans #{{channel}}",
     "composerDm": "Écrire à {{name}}",
     "groupYou": "Vous",
-    "composerPlaceholder": "Écrire dans #{{channel}} · utilisez @ pour appeler un agent",
     "send": "Envoyer",
     "attach": "Joindre un fichier",
     "writing": "en train d'écrire…",

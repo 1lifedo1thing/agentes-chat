@@ -2918,7 +2918,6 @@
     "composerLabel": "Kirim pesan ke #{{channel}}",
     "composerDm": "Kirim pesan ke {{name}}",
     "groupYou": "Anda",
-    "composerPlaceholder": "Kirim pesan ke #{{channel}} · pakai @ untuk memanggil agen",
     "send": "Kirim",
     "attach": "Lampirkan file",
     "writing": "menulis…",

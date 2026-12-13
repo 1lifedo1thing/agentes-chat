@@ -234,7 +234,7 @@ describe("the approval card in a conversation", () => {
     expect(ask).toContain('if (a.status !== "pending") return <ApprovalDone approval={a} />;');
     const done = fn(cards, "ApprovalDone");
     expect(done).toContain("<AskDone");
-    expect(done).toContain("words={[answer.words, title, answer.note].filter(Boolean).join(\" · \")}");
+    expect(done).toContain('words={[answer.words, title, answer.note].filter(Boolean).join(" · ")}');
   });
 
   test("on a card of several, a decided request folds as the card of one: its title, one result line and its time", () => {
@@ -255,7 +255,8 @@ describe("the approval card in a conversation", () => {
     const group = fn(cards, "ApprovalGroupAsk");
     expect(group).toContain('heading={{ title: t("approval.groupHead", { count: items.length');
     // No runs folded into one, and no request's own buttons on the card: its sheet holds them.
-    for (const gone of ["approvalRuns", "runKeys", "approval.run."]) expect([gone, cards.includes(gone)]).toEqual([gone, false]);
+    for (const gone of ["approvalRuns", "runKeys", "approval.run."])
+      expect([gone, cards.includes(gone)]).toEqual([gone, false]);
     const item = fn(cards, "ApprovalGroupItem");
     const live = item.slice(item.indexOf("<Pressable"));
     expect(live).toContain("{title}");

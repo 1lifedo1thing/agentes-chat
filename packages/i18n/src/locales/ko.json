@@ -2918,7 +2918,6 @@
     "composerLabel": "#{{channel}}에 메시지 보내기",
     "composerDm": "{{name}}에게 메시지 보내기",
     "groupYou": "나",
-    "composerPlaceholder": "#{{channel}}에 메시지 보내기 · @로 에이전트 부르기",
     "send": "보내기",
     "attach": "파일 첨부",
     "writing": "작성 중…",

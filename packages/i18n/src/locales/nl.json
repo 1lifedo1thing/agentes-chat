@@ -3035,7 +3035,6 @@
     "composerLabel": "Bericht aan #{{channel}}",
     "composerDm": "Bericht aan {{name}}",
     "groupYou": "Jij",
-    "composerPlaceholder": "Bericht aan #{{channel}} · gebruik @ om een agent te roepen",
     "send": "Versturen",
     "attach": "Bestand bijvoegen",
     "writing": "schrijft…",

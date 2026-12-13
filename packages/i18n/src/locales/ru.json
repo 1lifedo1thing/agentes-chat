@@ -3264,7 +3264,6 @@
     "composerLabel": "Сообщение в #{{channel}}",
     "composerDm": "Сообщение для {{name}}",
     "groupYou": "Вы",
-    "composerPlaceholder": "Сообщение в #{{channel}} · @, чтобы позвать агента",
     "send": "Отправить",
     "attach": "Прикрепить файл",
     "writing": "пишет…",

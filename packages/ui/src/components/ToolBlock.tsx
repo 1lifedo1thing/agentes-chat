@@ -194,16 +194,16 @@ function Line({
   }, [line.state]);
   const id = useId();
   const opens = Boolean(line.detail);
+  // What it came to and how long it took, in the line's tip: at a glance a line says what it did and how it ended.
+  const tip = [line.meta, line.time].filter(Boolean).join(" · ") || undefined;
   const body = (
     <>
       <span className="ac-tools__logo">{line.logo}</span>
       <span className="ac-tools__label">
-        {(line.meta || line.count || line.time) && (
+        {line.count && (
           // First, as it floats to the end of the words' first line: the words wrap under it, on the card's width.
           <span className="ac-tools__meta">
-            {line.meta && <span className="ac-tools__time">{line.meta}</span>}
-            {line.count && <span className="ac-tools__time">{line.count}</span>}
-            {line.time && <span className="ac-tools__time">{line.time}</span>}
+            <span className="ac-tools__time">{line.count}</span>
           </span>
         )}
         <b className={line.state === "run" ? "ac-tools__shimmer" : undefined}>{line.label}</b>
@@ -240,6 +240,7 @@ function Line({
         <button
           type="button"
           className="ac-tools__row"
+          title={tip}
           aria-expanded={open}
           aria-controls={open ? id : undefined}
           onClick={() => {
@@ -250,7 +251,9 @@ function Line({
           {body}
         </button>
       ) : (
-        <p className="ac-tools__row">{body}</p>
+        <p className="ac-tools__row" title={tip}>
+          {body}
+        </p>
       )}
       {line.why && <p className="ac-tools__why">{line.why}</p>}
       {open && opens && (
@@ -277,7 +280,7 @@ export function ToolLink({
 }: {
   logo: ReactNode;
   label: string;
-  /** What it acted on, in mono after the label (an address). */
+  /** What it acted on (an address): in the line's tip, never spelled out on it. */
   target?: string | null;
   /** "Ver na Tela". */
   action: string;
@@ -288,21 +291,13 @@ export function ToolLink({
     <section className={cx("ac-tools ac-tools--one", className)} aria-label={target ? `${label} ${target}` : label}>
       <ol className="ac-tools__lines">
         <li className="ac-tools__line">
-          <button type="button" className="ac-tools__row" onClick={onClick}>
+          <button type="button" className="ac-tools__row" onClick={onClick} title={target ?? undefined}>
             <span className="ac-tools__logo">{logo}</span>
             <span className="ac-tools__label">
               <span className="ac-tools__meta">
                 <span className="ac-tools__time">{action}</span>
               </span>
               <b>{label}</b>
-              {target && (
-                <>
-                  {" "}
-                  <code className="ac-tools__target" title={target}>
-                    {target}
-                  </code>
-                </>
-              )}
             </span>
             <Chevron className="ac-tools__linechev" />
           </button>

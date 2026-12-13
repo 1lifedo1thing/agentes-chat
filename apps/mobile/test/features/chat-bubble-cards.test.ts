@@ -48,7 +48,9 @@ test("in bubbles, the cards under someone else's words are parts of that message
 
 test("one frame for every card in a message: the raised face with a hairline in every look, the bubble's sides", () => {
   const look = src("features/chat/look.ts");
-  expect(look).toContain("{ backgroundColor: part.fill, borderColor: colors.line2, borderWidth: StyleSheet.hairlineWidth },");
+  expect(look).toContain(
+    "{ backgroundColor: part.fill, borderColor: colors.line2, borderWidth: StyleSheet.hairlineWidth },",
+  );
   // In a message of the other looks, raised with a hairline; outside a message, the app's raised card (a block that
   // draws its own hairline draws it in the edge's color there too, never black).
   expect(look).toContain(

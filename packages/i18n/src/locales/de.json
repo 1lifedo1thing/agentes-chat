@@ -3038,7 +3038,6 @@
     "composerLabel": "Nachricht an #{{channel}}",
     "composerDm": "Nachricht an {{name}}",
     "groupYou": "Du",
-    "composerPlaceholder": "Nachricht an #{{channel}} · mit @ rufst du einen Agenten",
     "send": "Senden",
     "attach": "Datei anhängen",
     "writing": "schreibt…",

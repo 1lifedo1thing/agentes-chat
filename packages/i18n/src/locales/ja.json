@@ -2918,7 +2918,6 @@
     "composerLabel": "#{{channel}}へのメッセージ",
     "composerDm": "{{name}}へのメッセージ",
     "groupYou": "あなた",
-    "composerPlaceholder": "#{{channel}}へのメッセージ · @でエージェントを呼べます",
     "send": "送信",
     "attach": "ファイルを添付",
     "writing": "書いています…",

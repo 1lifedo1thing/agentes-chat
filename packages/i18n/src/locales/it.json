@@ -3148,7 +3148,6 @@
     "composerLabel": "Scrivi in #{{channel}}",
     "composerDm": "Scrivi a {{name}}",
     "groupYou": "Tu",
-    "composerPlaceholder": "Scrivi in #{{channel}} · usa @ per chiamare un agente",
     "send": "Invia",
     "attach": "Allega file",
     "writing": "sta scrivendo…",

@@ -595,7 +595,8 @@ html:not([data-pointer]) .brw-ac__tt:focus-visible {
 /* Concentric with the card: its 18 less the stage's 10. */
 .brw-ac__page {
   position: relative;
-  border-radius: 8px;
+  /* Concentric with the card (`--msg-card-r`) round the stage's 10px padding. */
+  border-radius: calc(var(--msg-card-r) - 10px);
   overflow: hidden;
   box-shadow: var(--e2);
   background: var(--site-paper);
