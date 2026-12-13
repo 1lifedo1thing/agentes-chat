@@ -585,11 +585,8 @@
     "notNow": "나중에",
     "offerOnlyIf": "이 {{device}}에서도 에이전트가 일하게 하려는 경우에만 허용하세요. 나중에를 눌러도 여기서 {{org}}를 평소처럼 쓸 수 있어요.",
     "canDo": "에이전트가 여기서 할 수 있는 일",
-    "foldersLater": "아직 내 폴더는 없어요. 나중에 설정 › 폴더와 도구에서 추가하세요.",
     "linkTitle": "이 {{device}}를 {{org}}에 연결할까요?",
     "connectTitle": "이 {{device}}를 연결할까요?",
-    "askedBy": "요청한 사람",
-    "from": "보낸 곳",
     "linkBody": "요청한 적이 없다면 나중에를 선택하세요.",
     "waiting": "{{by}}님이 들여보내 주기를 기다리는 중…",
     "done": "{{org}}에 연결됨",
@@ -614,10 +611,8 @@
   },
   "sheets": {
     "step": "이 {{device}} · {{at}}/{{total}}",
-    "stepOnly": "이 {{device}}",
     "ready": {
       "title": "이 {{device}}를 {{org}}의 에이전트용으로 준비할까요?",
-      "lead": "준비하면 {{device}}가 켜져 있는 동안 에이전트가 여기서 더 많은 일을 해요.",
       "browser": "에이전트 전용 브라우저",
       "browserDesc": "내 로그인 정보와 비밀번호 없이요.",
       "code": "명령과 코딩 도구",
@@ -629,7 +624,6 @@
       "foldersDescMac": "요청마다 채팅과 메뉴 막대에 표시돼요.",
       "login": "{{device}}가 시작될 때 알아서 열기",
       "loginDesc": "기억하지 않아도 에이전트가 돌아올 수 있어요.",
-      "help": "설정 › 이 {{device}}에서 언제든 바꿀 수 있어요.",
       "allow": "준비하기"
     },
     "prepare": {
@@ -771,7 +765,6 @@
     },
     "general": {
       "title": "일반",
-      "thisMac": "이 {{device}}",
       "name": "이름",
       "nameLabel": "컴퓨터 이름",
       "save": "저장",

@@ -585,11 +585,8 @@
     "notNow": "Nanti saja",
     "offerOnlyIf": "Hanya jika kamu ingin {{device}} ini juga mengerjakan tugas agen. Dengan Nanti saja, kamu tetap memakai {{org}} di sini seperti biasa.",
     "canDo": "Yang bisa dilakukan agen di sini",
-    "foldersLater": "Belum ada folder milikmu. Tambahkan nanti di Pengaturan › Folder dan alat.",
     "linkTitle": "Hubungkan {{device}} ini ke {{org}}?",
     "connectTitle": "Hubungkan {{device}} ini?",
-    "askedBy": "Diminta oleh",
-    "from": "Dari",
     "linkBody": "Kalau kamu tidak memintanya, pilih Nanti saja.",
     "waiting": "Menunggu {{by}} mengizinkannya masuk…",
     "done": "Terhubung ke {{org}}",
@@ -614,10 +611,8 @@
   },
   "sheets": {
     "step": "{{device}} ini · {{at}} dari {{total}}",
-    "stepOnly": "{{device}} ini",
     "ready": {
       "title": "Siapkan {{device}} ini untuk agen {{org}}?",
-      "lead": "Dengan begitu, mereka bisa berbuat lebih banyak dari sini, selama {{device}} ini menyala.",
       "browser": "Browser milik agen sendiri",
       "browserDesc": "Tanpa login dan kata sandimu.",
       "code": "Perintah dan alat coding",
@@ -629,7 +624,6 @@
       "foldersDescMac": "Setiap permintaan muncul di chat dan di bar menu.",
       "login": "Terbuka sendiri saat {{device}} dinyalakan",
       "loginDesc": "Supaya agen kembali tanpa kamu harus ingat.",
-      "help": "Ubah kapan saja di Pengaturan › {{device}} ini.",
       "allow": "Siapkan"
     },
     "prepare": {
@@ -771,7 +765,6 @@
     },
     "general": {
       "title": "Umum",
-      "thisMac": "{{device}} ini",
       "name": "Nama",
       "nameLabel": "Nama komputer",
       "save": "Simpan",

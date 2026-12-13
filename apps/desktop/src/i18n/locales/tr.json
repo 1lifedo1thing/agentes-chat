@@ -588,11 +588,8 @@
     "notNow": "Şimdi değil",
     "offerOnlyIf": "Yalnızca bu {{device}} cihazının da ajanların işini yapmasını istiyorsan. Şimdi değil dersen {{org}} alanını burada her zamanki gibi kullanmaya devam edersin.",
     "canDo": "Ajanların burada yapabilecekleri",
-    "foldersLater": "Henüz klasörünüz yok. Sonra Ayarlar › Klasörler ve araçlar bölümünden ekleyin.",
     "linkTitle": "Bu {{device}} cihazı {{org}} ile bağlansın mı?",
     "connectTitle": "Bu {{device}} bağlansın mı?",
-    "askedBy": "İsteyen",
-    "from": "Nereden",
     "linkBody": "Bunu sen istemediysen Şimdi değil seçeneğini seç.",
     "waiting": "{{by}} kişisinin içeri almasını bekliyor…",
     "done": "{{org}} ile bağlandı",
@@ -617,10 +614,8 @@
   },
   "sheets": {
     "step": "Bu {{device}} · {{at}}/{{total}}",
-    "stepOnly": "Bu {{device}}",
     "ready": {
       "title": "Bu {{device}}, {{org}} ajanları için hazırlansın mı?",
-      "lead": "Böylece {{device}} açıkken buradan daha fazlasını yapabilirler.",
       "browser": "Ajanların kendi tarayıcısı",
       "browserDesc": "Sizin girişleriniz ve parolalarınız olmadan.",
       "code": "Komutlar ve kodlama araçları",
@@ -632,7 +627,6 @@
       "foldersDescMac": "Her istek sohbette ve menü çubuğunda görünür.",
       "login": "{{device}} açılınca kendiliğinden açılır",
       "loginDesc": "Siz hatırlamak zorunda kalmadan ajanlar geri gelsin diye.",
-      "help": "İstediğiniz zaman Ayarlar › Bu {{device}} bölümünden değiştirin.",
       "allow": "Hazırla"
     },
     "prepare": {
@@ -774,7 +768,6 @@
     },
     "general": {
       "title": "Genel",
-      "thisMac": "Bu {{device}}",
       "name": "Ad",
       "nameLabel": "Bilgisayar adı",
       "save": "Kaydet",

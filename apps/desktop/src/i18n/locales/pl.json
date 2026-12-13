@@ -594,11 +594,8 @@
     "notNow": "Nie teraz",
     "offerOnlyIf": "Tylko jeśli chcesz, żeby to urządzenie ({{device}}) też wykonywało pracę agentów. Po wybraniu Nie teraz nadal korzystasz tu z {{org}} jak zwykle.",
     "canDo": "Co agenci mogą tu robić",
-    "foldersLater": "Na razie bez twoich folderów. Dodasz je później w Ustawienia › Foldery i narzędzia.",
     "linkTitle": "Połączyć to urządzenie ({{device}}) z {{org}}?",
     "connectTitle": "Połączyć to urządzenie ({{device}})?",
-    "askedBy": "Prośba od",
-    "from": "Skąd",
     "linkBody": "Jeśli to nie Ty prosisz, wybierz Nie teraz.",
     "waiting": "Czekam na zgodę od {{by}}…",
     "done": "Połączono z {{org}}",
@@ -623,10 +620,8 @@
   },
   "sheets": {
     "step": "Ten {{device}} · {{at}} z {{total}}",
-    "stepOnly": "Ten {{device}}",
     "ready": {
       "title": "Przygotować to urządzenie ({{device}}) dla agentów z {{org}}?",
-      "lead": "Dzięki temu zrobią stąd więcej, gdy urządzenie ({{device}}) jest włączone.",
       "browser": "Własna przeglądarka agentów",
       "browserDesc": "Bez twoich loginów i haseł.",
       "code": "Polecenia i narzędzia do kodu",
@@ -638,7 +633,6 @@
       "foldersDescMac": "Każda prośba pojawia się na czacie i na pasku menu.",
       "login": "Otwiera się sama, gdy urządzenie ({{device}}) się uruchamia",
       "loginDesc": "Agenci wracają sami, nie musisz o tym pamiętać.",
-      "help": "Zmienisz to w każdej chwili w Ustawienia › Ten {{device}}.",
       "allow": "Przygotuj"
     },
     "prepare": {
@@ -780,7 +774,6 @@
     },
     "general": {
       "title": "Ogólne",
-      "thisMac": "Ten {{device}}",
       "name": "Nazwa",
       "nameLabel": "Nazwa komputera",
       "save": "Zapisz",

@@ -160,7 +160,7 @@ describe("pairing from the app", () => {
     expect(nextOffer(list, signedOut, { loaded: false, homes: [] }, [])).toBeNull();
   });
 
-  test("Get this Mac ready: what agents get here in four lines, no switch and no checkbox; it pairs, opens at login and goes on to Prepare", () => {
+  test("Get this Mac ready: what agents get here in four rows, each one's meaning behind its ⓘ, no switch and no checkbox; it pairs, opens at login and goes on to Prepare", () => {
     const target: PairTarget = { server: FAKE_SERVER, orgId: "o-norte", name: "Estúdio Norte", logo: null };
     return mount({ screen: "pairOffer", target }, layer, async (el, host, store) => {
       await until(() => el.querySelector("h1")?.textContent === "Get this Mac ready for Estúdio Norte's agents?");
@@ -173,7 +173,7 @@ describe("pairing from the app", () => {
       expect(el.querySelector(".dk-sh__lead")?.textContent).toBe(
         "Only if you want this Mac to do agents' work too. With Not now you still use Estúdio\u00a0Norte here as usual.",
       );
-      // The four lines, the coding tools found here by name.
+      // The four rows, the coding tools found here by name (behind the ⓘ, still read by screen readers).
       await until(() => el.textContent?.includes("Claude Code and Codex, already here."));
       const lines = [...el.querySelectorAll(".dk-sh__rows > .dk-crow")];
       expect(lines.map((row) => row.textContent)).toEqual([
@@ -185,9 +185,8 @@ describe("pairing from the app", () => {
       // Each line's glyph in the sheets' picture column, never on a tile.
       expect(lines.every((row) => row.firstElementChild?.classList.contains("dk-sh__icon"))).toBe(true);
       expect(el.querySelector(".dk-sh .dk-logo")).toBeNull();
-      expect(el.querySelector(".dk-sh__help")?.textContent).toBe(
-        "Change it any time in Settings\u00a0›\u00a0This Mac.",
-      );
+      expect(lines.every((row) => row.querySelector("button.ac-hint"))).toBe(true);
+      expect(el.querySelector(".dk-sh__help")).toBeNull();
       // Nothing to switch, and open at login comes with it (ADR 0265 §7).
       expect(el.querySelector('[role="switch"]')).toBeNull();
       expect(el.querySelector('[role="checkbox"]')).toBeNull();
@@ -228,7 +227,8 @@ describe("pairing from the app", () => {
         expect(host.layer.mode).toBe("full");
         expect(el.querySelector('.dk-shf[data-mode="full"] [role="dialog"]')).toBeTruthy();
         expect(el.querySelector(".dk-shf__scrim")).toBeNull();
-        expect(el.querySelector(".dk-sh__step")?.textContent).toBe("This PC");
+        // No next step: nothing over the title, the picture says it is this PC.
+        expect(el.querySelector(".dk-sh__step")).toBeNull();
         expect(el.textContent).toContain("Each request shows in the chat and on the app's icon.");
         expect(el.textContent).not.toContain("menu bar");
         // No coding tool found here yet: only how they run.
@@ -258,7 +258,7 @@ describe("pairing from the app", () => {
       layer,
       async (el, host, store) => {
         await until(() => button(el, "Get it ready"));
-        expect(el.querySelector(".dk-sh__step")?.textContent).toBe("This Mac");
+        expect(el.querySelector(".dk-sh__step")).toBeNull();
         await act(async () => button(el, "Get it ready")?.click());
         await until(() => host.layer.route === null);
         expect(host.routes.some((r) => r.screen === "prepare")).toBe(false);
@@ -424,23 +424,18 @@ describe("pairing from the app", () => {
       },
     ));
 
-  test("a pair link: who asked, from where, this computer, what agents can do; Connect waits for its maker, then it's in", () =>
+  test("a pair link: who asked and from where on one line, what agents can do; Connect waits for its maker, then it's in", () =>
     mount(
       { screen: "pairLink", server: FAKE_SERVER, code: FAKE_LINKS.live },
       layer,
       async (el, host, store) => {
         await until(() => el.querySelector("h1")?.textContent === "Connect this Mac to Estúdio Norte?");
         expect(el.querySelector('[role="dialog"] [data-screen="pairLink"]')).toBeTruthy();
-        expect(rowOf(el, "Asked by")?.textContent).toContain("Sam Rivera");
-        expect(rowOf(el, "From")?.textContent).toContain("agentes.tail1234.ts.net");
-        expect(rowOf(el, "This Mac")?.textContent).toContain("Sam's MacBook Pro");
+        expect(el.querySelector(".dk-sh__facts")?.textContent).toBe("Sam Rivera · agentes.tail1234.ts.net");
         expect(el.querySelector(".dk-sh__lead")?.textContent).toBe("If you didn't ask for this, choose Not now.");
-        // Where this setup is, as Get this Mac ready says it: every permission is on here, so it's the only step.
-        await until(() => el.querySelector(".dk-sh__step")?.textContent === "This Mac");
-        // Folders come later: the footer's note says where.
-        expect(el.querySelector(".dk-sh__help")?.textContent).toBe(
-          "No folders of yours yet. Add them later in Settings › Folders and tools.",
-        );
+        // Every permission is on here, so it's the only step: nothing over the title, no footer note.
+        expect(el.querySelector(".dk-sh__step")).toBeNull();
+        expect(el.querySelector(".dk-sh__help")).toBeNull();
         expect(document.activeElement).not.toBe(button(el, "Connect"));
         expect([...el.querySelectorAll(".dk-sh .ac-btn--primary")].map((b) => b.textContent)).toEqual(["Connect"]);
         await until(() => rowOf(el, "Codex"));
@@ -500,10 +495,10 @@ describe("pairing from the app", () => {
     await mount({ screen: "pairLink", server: FAKE_SERVER, code: FAKE_LINKS.denied }, layer, async (el, host) => {
       await until(() => button(el, "Connect"));
       await act(async () => button(el, "Connect")?.click());
-      // What happened is the title, no longer the question; who asked and from where stay under it.
+      // What happened is the title, no longer the question, and nothing changed: no facts under it.
       await until(() => el.querySelector("h1")?.textContent === "Sam Rivera didn't let it in");
       expect(el.querySelector(".dk-sh__lead")?.textContent).toBe("Nothing changed on this Mac.");
-      expect(rowOf(el, "Asked by")?.textContent).toContain("Sam Rivera");
+      expect(el.querySelector(".dk-sh__facts")).toBeNull();
       expect(button(el, "Close")?.classList.contains("ac-btn--primary")).toBe(true);
       expect(button(el, "Try again")).toBeUndefined();
       // Open at login only comes with a computer that joined.

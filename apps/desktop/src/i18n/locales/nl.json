@@ -588,11 +588,8 @@
     "notNow": "Niet nu",
     "offerOnlyIf": "Alleen als je wilt dat deze {{device}} ook werk van de agents doet. Met Niet nu gebruik je {{org}} hier gewoon zoals altijd.",
     "canDo": "Wat agents hier kunnen doen",
-    "foldersLater": "Nog geen mappen van jou. Voeg ze later toe via Instellingen › Mappen en tools.",
     "linkTitle": "Deze {{device}} verbinden met {{org}}?",
     "connectTitle": "Deze {{device}} verbinden?",
-    "askedBy": "Gevraagd door",
-    "from": "Van",
     "linkBody": "Heb je hier niet om gevraagd, kies dan Niet nu.",
     "waiting": "Wachten tot {{by}} hem binnenlaat…",
     "done": "Verbonden met {{org}}",
@@ -617,10 +614,8 @@
   },
   "sheets": {
     "step": "Deze {{device}} · {{at}} van {{total}}",
-    "stepOnly": "Deze {{device}}",
     "ready": {
       "title": "Deze {{device}} klaarmaken voor de agents van {{org}}?",
-      "lead": "Dan doen ze meer vanaf hier, zolang de {{device}} aanstaat.",
       "browser": "De eigen browser van de agents",
       "browserDesc": "Zonder jouw aanmeldingen en wachtwoorden.",
       "code": "Opdrachten en codetools",
@@ -632,7 +627,6 @@
       "foldersDescMac": "Elk verzoek verschijnt in de chat en in de menubalk.",
       "login": "Opent vanzelf als de {{device}} opstart",
       "loginDesc": "Zodat agents terugkomen zonder dat jij eraan hoeft te denken.",
-      "help": "Wijzig het wanneer je wilt in Instellingen › Deze {{device}}.",
       "allow": "Klaarmaken"
     },
     "prepare": {
@@ -774,7 +768,6 @@
     },
     "general": {
       "title": "Algemeen",
-      "thisMac": "Deze {{device}}",
       "name": "Naam",
       "nameLabel": "Computernaam",
       "save": "Opslaan",

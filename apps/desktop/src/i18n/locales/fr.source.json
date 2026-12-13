@@ -1481,20 +1481,11 @@
   "pair.canDo": {
     "value": "What agents can do here"
   },
-  "pair.foldersLater": {
-    "value": "No folders of yours yet. Add them later in Settings › Folders and tools."
-  },
   "pair.linkTitle": {
     "value": "Connect this {{device}} to {{org}}?"
   },
   "pair.connectTitle": {
     "value": "Connect this {{device}}?"
-  },
-  "pair.askedBy": {
-    "value": "Asked by"
-  },
-  "pair.from": {
-    "value": "From"
   },
   "pair.linkBody": {
     "value": "If you didn't ask for this, choose Not now."
@@ -1562,14 +1553,8 @@
   "sheets.step": {
     "value": "This {{device}} · {{at}} of {{total}}"
   },
-  "sheets.stepOnly": {
-    "value": "This {{device}}"
-  },
   "sheets.ready.title": {
     "value": "Get this {{device}} ready for {{org}}'s agents?"
-  },
-  "sheets.ready.lead": {
-    "value": "With it, they do more from here, while the {{device}} is on."
   },
   "sheets.ready.browser": {
     "value": "The agents' own browser"
@@ -1603,9 +1588,6 @@
   },
   "sheets.ready.loginDesc": {
     "value": "So agents come back without you having to remember."
-  },
-  "sheets.ready.help": {
-    "value": "Change it any time in Settings › This {{device}}."
   },
   "sheets.ready.allow": {
     "value": "Get it ready"
@@ -1939,9 +1921,6 @@
   },
   "prefs.general.title": {
     "value": "General"
-  },
-  "prefs.general.thisMac": {
-    "value": "This {{device}}"
   },
   "prefs.general.name": {
     "value": "Name"

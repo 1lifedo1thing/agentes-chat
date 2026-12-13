@@ -674,13 +674,10 @@ export const desktopEn = {
       "Only if you want this {{device}} to do agents' work too. With Not now you still use {{org}} here as usual.",
     /** Over the pairing's switches (Commands, Claude Code, Codex, Browser), on as they start. */
     canDo: "What agents can do here",
-    foldersLater: "No folders of yours yet. Add them later in Settings\u00a0›\u00a0Folders and tools.",
     /** A link from the web asks to connect this computer: who asked, from which server. */
     linkTitle: "Connect this {{device}} to {{org}}?",
     /** The same while the link's server is read, before its workspace is known. */
     connectTitle: "Connect this {{device}}?",
-    askedBy: "Asked by",
-    from: "From",
     linkBody: "If you didn't ask for this, choose Not now.",
     waiting: "Waiting for {{by}} to let it in…",
     done: "Connected to {{org}}",
@@ -715,12 +712,9 @@ export const desktopEn = {
   sheets: {
     /** Over a sheet of this computer's setup: where it is in it ("This Mac · 1 of 2"). */
     step: "This {{device}} · {{at}} of {{total}}",
-    /** The same, when the setup has one step here (every permission already on, or not a Mac). */
-    stepOnly: "This {{device}}",
     /** Shown once after sign-in, for a workspace this computer doesn't work for yet: what agents get here. */
     ready: {
       title: "Get this {{device}} ready for {{org}}'s agents?",
-      lead: "With it, they do more from here, while the {{device}} is on.",
       browser: "The agents' own browser",
       browserDesc: "Without your logins and passwords.",
       code: "Commands and coding tools",
@@ -734,7 +728,6 @@ export const desktopEn = {
       foldersDescMac: "Each request shows in the chat and in the menu bar.",
       login: "Opens by itself when the {{device}} starts",
       loginDesc: "So agents come back without you having to remember.",
-      help: "Change it any time in Settings › This {{device}}.",
       allow: "Get it ready",
     },
     /** Right after, on a Mac: the three permissions agents need, one row each. */
@@ -901,7 +894,6 @@ export const desktopEn = {
     },
     general: {
       title: "General",
-      thisMac: "This {{device}}",
       name: "Name",
       nameLabel: "Computer name",
       save: "Save",

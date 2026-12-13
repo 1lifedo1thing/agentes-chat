@@ -591,11 +591,8 @@
     "notNow": "Plus tard",
     "offerOnlyIf": "Seulement si vous voulez que ce {{device}} fasse aussi le travail des agents. Avec Plus tard, vous utilisez toujours {{org}} ici comme d'habitude.",
     "canDo": "Ce que les agents peuvent faire ici",
-    "foldersLater": "Aucun de vos dossiers pour l'instant. Ajoutez-les plus tard dans Paramètres › Dossiers et outils.",
     "linkTitle": "Connecter ce {{device}} à {{org}} ?",
     "connectTitle": "Connecter ce {{device}} ?",
-    "askedBy": "Demandé par",
-    "from": "Depuis",
     "linkBody": "Si vous n'avez rien demandé, choisissez Plus tard.",
     "waiting": "En attente que {{by}} le laisse entrer…",
     "done": "Connecté à {{org}}",
@@ -620,10 +617,8 @@
   },
   "sheets": {
     "step": "Ce {{device}} · {{at}} sur {{total}}",
-    "stepOnly": "Ce {{device}}",
     "ready": {
       "title": "Préparer ce {{device}} pour les agents de {{org}} ?",
-      "lead": "Ainsi, ils en font plus d'ici, tant que le {{device}} est allumé.",
       "browser": "Le navigateur propre aux agents",
       "browserDesc": "Sans vos identifiants ni vos mots de passe.",
       "code": "Commandes et outils de code",
@@ -635,7 +630,6 @@
       "foldersDescMac": "Chaque demande s'affiche dans le chat et dans la barre des menus.",
       "login": "S'ouvre tout seul au démarrage du {{device}}",
       "loginDesc": "Les agents reviennent sans que vous ayez à y penser.",
-      "help": "Modifiable à tout moment dans Paramètres › Ce {{device}}.",
       "allow": "Le préparer"
     },
     "prepare": {
@@ -777,7 +771,6 @@
     },
     "general": {
       "title": "Général",
-      "thisMac": "Ce {{device}}",
       "name": "Nom",
       "nameLabel": "Nom de l'ordinateur",
       "save": "Enregistrer",

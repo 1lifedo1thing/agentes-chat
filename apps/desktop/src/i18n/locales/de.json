@@ -588,11 +588,8 @@
     "notNow": "Nicht jetzt",
     "offerOnlyIf": "Nur wenn dieser {{device}} auch Arbeit der Agenten übernehmen soll. Mit Nicht jetzt nutzt du {{org}} hier wie gewohnt.",
     "canDo": "Was Agenten hier tun können",
-    "foldersLater": "Noch keine Ordner von dir. Füge sie später unter Einstellungen › Ordner und Werkzeuge hinzu.",
     "linkTitle": "Diesen {{device}} mit {{org}} verbinden?",
     "connectTitle": "Diesen {{device}} verbinden?",
-    "askedBy": "Angefragt von",
-    "from": "Von",
     "linkBody": "Wenn du das nicht angefragt hast, wähle Nicht jetzt.",
     "waiting": "Warte, bis {{by}} ihn hereinlässt…",
     "done": "Mit {{org}} verbunden",
@@ -617,10 +614,8 @@
   },
   "sheets": {
     "step": "Dieser {{device}} · {{at}} von {{total}}",
-    "stepOnly": "Dieser {{device}}",
     "ready": {
       "title": "Diesen {{device}} für die Agenten von {{org}} vorbereiten?",
-      "lead": "Damit erledigen sie von hier aus mehr, solange der {{device}} an ist.",
       "browser": "Der eigene Browser der Agenten",
       "browserDesc": "Ohne deine Anmeldungen und Passwörter.",
       "code": "Befehle und Programmiertools",
@@ -632,7 +627,6 @@
       "foldersDescMac": "Jede Anfrage erscheint im Chat und in der Menüleiste.",
       "login": "Öffnet sich von selbst, wenn der {{device}} startet",
       "loginDesc": "Damit Agenten zurückkommen, ohne dass du daran denken musst.",
-      "help": "Ändere es jederzeit unter Einstellungen › Dieser {{device}}.",
       "allow": "Vorbereiten"
     },
     "prepare": {
@@ -774,7 +768,6 @@
     },
     "general": {
       "title": "Allgemein",
-      "thisMac": "Dieser {{device}}",
       "name": "Name",
       "nameLabel": "Computername",
       "save": "Speichern",

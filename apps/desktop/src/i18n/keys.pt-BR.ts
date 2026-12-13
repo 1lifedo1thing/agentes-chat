@@ -621,11 +621,8 @@ export const desktopPtBR = {
     offerOnlyIf:
       "Só se você quiser que este {{device}} também faça trabalho dos agentes. Com Agora não, você continua usando {{org}} aqui normalmente.",
     canDo: "O que os agentes podem fazer aqui",
-    foldersLater: "Nenhuma pasta sua por enquanto. Adicione depois em Configurações\u00a0›\u00a0Pastas e ferramentas.",
     linkTitle: "Conectar este {{device}} a {{org}}?",
     connectTitle: "Conectar este {{device}}?",
-    askedBy: "Pedido por",
-    from: "De",
     linkBody: "Se não foi você que pediu, escolha Agora não.",
     waiting: "Esperando {{by}} deixar entrar…",
     done: "Conectado a {{org}}",
@@ -653,10 +650,8 @@ export const desktopPtBR = {
   },
   sheets: {
     step: "Este {{device}} · {{at}} de {{total}}",
-    stepOnly: "Este {{device}}",
     ready: {
       title: "Deixar este {{device}} pronto para os agentes de {{org}}?",
-      lead: "Com ele, eles fazem mais coisas daqui, enquanto o {{device}} estiver ligado.",
       browser: "Navegador próprio dos agentes",
       browserDesc: "Sem os seus logins e senhas.",
       code: "Comandos e ferramentas de código",
@@ -668,7 +663,6 @@ export const desktopPtBR = {
       foldersDescMac: "Cada pedido aparece no chat e na barra de menus.",
       login: "Abre sozinho quando o {{device}} liga",
       loginDesc: "Para os agentes voltarem sem você precisar lembrar.",
-      help: "Muda quando quiser em Configurações › Este {{device}}.",
       allow: "Deixar pronto",
     },
     prepare: {
@@ -817,7 +811,6 @@ export const desktopPtBR = {
     },
     general: {
       title: "Geral",
-      thisMac: "Este {{device}}",
       name: "Nome",
       nameLabel: "Nome do computador",
       save: "Salvar",

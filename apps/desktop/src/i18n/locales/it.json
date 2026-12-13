@@ -591,11 +591,8 @@
     "notNow": "Non ora",
     "offerOnlyIf": "Solo se vuoi che questo {{device}} faccia anche il lavoro degli agenti. Con Non ora continui a usare {{org}} qui come sempre.",
     "canDo": "Cosa possono fare gli agenti qui",
-    "foldersLater": "Ancora nessuna tua cartella. Aggiungile più tardi in Impostazioni › Cartelle e strumenti.",
     "linkTitle": "Connettere questo {{device}} a {{org}}?",
     "connectTitle": "Collegare questo {{device}}?",
-    "askedBy": "Richiesto da",
-    "from": "Da",
     "linkBody": "Se non l'hai chiesto tu, scegli Non ora.",
     "waiting": "In attesa che {{by}} lo faccia entrare…",
     "done": "Connesso a {{org}}",
@@ -620,10 +617,8 @@
   },
   "sheets": {
     "step": "Questo {{device}} · {{at}} di {{total}}",
-    "stepOnly": "Questo {{device}}",
     "ready": {
       "title": "Preparare questo {{device}} per gli agenti di {{org}}?",
-      "lead": "Così fanno di più da qui, mentre il {{device}} è acceso.",
       "browser": "Il browser degli agenti, tutto loro",
       "browserDesc": "Senza i tuoi accessi e le tue password.",
       "code": "Comandi e strumenti di codice",
@@ -635,7 +630,6 @@
       "foldersDescMac": "Ogni richiesta compare nella chat e nella barra dei menu.",
       "login": "Si apre da solo all'avvio del {{device}}",
       "loginDesc": "Così gli agenti tornano senza che tu debba ricordartene.",
-      "help": "Cambialo quando vuoi in Impostazioni › Questo {{device}}.",
       "allow": "Preparalo"
     },
     "prepare": {
@@ -777,7 +771,6 @@
     },
     "general": {
       "title": "Generali",
-      "thisMac": "Questo {{device}}",
       "name": "Nome",
       "nameLabel": "Nome del computer",
       "save": "Salva",
