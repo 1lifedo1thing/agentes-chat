@@ -297,7 +297,9 @@ function SectorCard({
               {routines.slice(0, CARD_ROUTINES).map((r) => (
                 <li key={r.id} className="ac-iconline">
                   <Icon name="routines" size={14} />
-                  <span title={when(r)}>{r.name}</span>
+                  <Tip look="ac-msg__tip" tip={when(r)} tabIndex={0}>
+                    {r.name}
+                  </Tip>
                 </li>
               ))}
               {routines.length > CARD_ROUTINES && (
