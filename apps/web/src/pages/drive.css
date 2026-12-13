@@ -309,7 +309,10 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.drive-row__where > .ac-btn__label,
+.drive-who__words {
+  min-width: 0;
+}
+.drive-row__where > .drive-who__words,
 .drive-row__where > .drive-row__clamp {
   display: -webkit-box;
   -webkit-box-orient: vertical;

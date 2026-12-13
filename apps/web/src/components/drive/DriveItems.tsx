@@ -147,7 +147,7 @@ function WhoSees({ who, className, onShare }: { who: string; className: string; 
       title={t("share.button")}
       onClick={onShare}
     >
-      {who}
+      <span className="drive-who__words">{who}</span>
     </Button>
   );
 }
