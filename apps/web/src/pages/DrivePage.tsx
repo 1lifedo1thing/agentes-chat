@@ -63,7 +63,7 @@ import { COMPACT_QUERY } from "@/components/NavDrawer";
 import { useOrg } from "@/components/org-context";
 import { useFileDrop } from "@/hooks/useFileDrop";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
-import type { MenuEntry } from "@/lib/context-menu";
+import { copyText, type MenuEntry } from "@/lib/context-menu";
 import { entityMenu } from "@/lib/entity-menu";
 import { publicOrigin } from "@/lib/public-origin";
 import { STORAGE_KEYS, storage } from "@/lib/storage";
@@ -347,13 +347,15 @@ export function DrivePage({
     // A live file as it is now: its versions are checkpoints behind it (ADR 0196 §7).
     for (const a of picked) await downloads.save(a, undefined, isLiveFileKind(a.kind) ? undefined : a.version);
   };
-  const copyLinks = async () => {
-    await navigator.clipboard?.writeText(picked.map((a) => artifactLink(publicOrigin(), org.id, a.id)).join("\n"));
-    // The share dialog's rule, for many at once: say which links only their conversation opens, with the way to share.
-    const closed = picked.find(onlyItsConversation);
-    if (closed) {
-      toast.show(t("share.someOnlyHere"), "info", { label: t("share.button"), run: () => share.open(closed) });
-    } else toast.show(t("drive.linksCopied", { count: picked.length }));
+  const copyLinks = () => {
+    const links = picked.map((a) => artifactLink(publicOrigin(), org.id, a.id)).join("\n");
+    return copyText(links, () => {
+      // The share dialog's rule, for many at once: say which links only their conversation opens, with the way to share.
+      const closed = picked.find(onlyItsConversation);
+      if (closed) {
+        toast.show(t("share.someOnlyHere"), "info", { label: t("share.button"), run: () => share.open(closed) });
+      } else toast.show(t("drive.linksCopied", { count: picked.length }));
+    });
   };
   const deletable = picked.filter((a) => a.canDelete);
   // Folders go only for who arranges the Drive; their own files the server sorts (trash, or up a level).
