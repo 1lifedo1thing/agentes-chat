@@ -1,3 +1,4 @@
+import { DRIVE_LINK_DEFAULT_MINUTES } from "@agenteschat/tokens/files";
 import type { TFunction } from "i18next";
 import type { Approval, RunStep } from "../api/types";
 import { approvalAction, approvalTraits } from "./approval-kind";
@@ -154,12 +155,18 @@ export function approvalDetail(
 ): string {
   if (t && approval.tool === "request_public_link") {
     const s = approval.params?.snapshot as Record<string, unknown> | undefined;
-    if (typeof s?.title === "string" && typeof s.count === "number") {
-      const words = t("publicLink.permission", {
-        name: s.title,
-        total: s.count,
-        minutes: Number(approval.params.minutes ?? 60),
-      });
+    const name = s?.name ?? s?.title;
+    if (typeof name === "string" && typeof s?.count === "number") {
+      // Older pending requests had no lifetime in their snapshot and defaulted to 60 minutes.
+      const minutes = s.minutes ?? approval.params.minutes ?? 60;
+      const words =
+        minutes === "never" || minutes === DRIVE_LINK_DEFAULT_MINUTES
+          ? t("publicLink.permissionPeriod", {
+              name,
+              total: s.count,
+              duration: t(minutes === "never" ? "publicLink.never" : "publicLink.day"),
+            })
+          : t("publicLink.permission", { name, total: s.count, minutes: Number(minutes) });
       return s.replaces ? `${words}. ${t("publicLink.replace")}` : words;
     }
   }

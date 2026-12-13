@@ -52769,7 +52769,7 @@
     "value": "Request a public link"
   },
   "builtinTools.request_public_link.description": {
-    "value": "Asks you to confirm a temporary public link for a Drive file, a folder or the shared Drive."
+    "value": "Asks you to confirm a public link for a Drive file, a folder or the shared Drive."
   },
   "builtinTools.list_issues.label": {
     "value": "View tasks"
@@ -57694,10 +57694,16 @@
     "value": "This package was already confirmed or dismissed."
   },
   "publicLink.title": {
-    "value": "Temporary public link"
+    "value": "Public link"
   },
   "publicLink.copy": {
     "value": "Copy public link"
+  },
+  "publicLink.copied": {
+    "value": "Public link copied"
+  },
+  "publicLink.manualCopy": {
+    "value": "Copy the selected link manually."
   },
   "publicLink.workspace": {
     "value": "Copy internal link"
@@ -57705,8 +57711,11 @@
   "publicLink.create": {
     "value": "Create public link"
   },
-  "publicLink.change": {
-    "value": "Update duration"
+  "publicLink.createDay": {
+    "value": "Create link for 24 hours"
+  },
+  "publicLink.renew": {
+    "value": "Renew for 24 hours"
   },
   "publicLink.changed": {
     "value": "Link duration updated"
@@ -57723,17 +57732,11 @@
   "publicLink.expiry": {
     "value": "Expires {{when}}"
   },
-  "publicLink.duration": {
-    "value": "Time from now"
-  },
-  "publicLink.hour": {
-    "value": "1 hour"
+  "publicLink.never": {
+    "value": "No expiration"
   },
   "publicLink.day": {
     "value": "24 hours"
-  },
-  "publicLink.week": {
-    "value": "7 days"
   },
   "publicLink.file": {
     "value": "Anyone with the link can view and download this version without signing in."
@@ -57773,6 +57776,9 @@
   },
   "publicLink.permission": {
     "value": "Anyone can open “{{name}}” without signing in for {{minutes}} min. Files included · {{total}}"
+  },
+  "publicLink.permissionPeriod": {
+    "value": "{{duration}} · Anyone can open “{{name}}” without signing in. Files included · {{total}}"
   },
   "publicLink.replace": {
     "value": "This replaces the current link."

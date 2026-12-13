@@ -20843,7 +20843,7 @@
     },
     "request_public_link": {
       "label": "공개 링크 요청",
-      "description": "Drive 파일, 폴더 또는 공유 Drive의 임시 공개 링크를 만들기 전에 확인을 요청합니다."
+      "description": "Drive 파일, 폴더 또는 공유 Drive의 공개 링크를 만들기 전에 확인을 요청합니다."
     },
     "list_issues": {
       "label": "작업 보기",
@@ -22930,20 +22930,21 @@
     "closed": "이미 확인하거나 거절한 패키지입니다."
   },
   "publicLink": {
-    "title": "임시 공개 링크",
+    "title": "공개 링크",
     "copy": "공개 링크 복사",
+    "copied": "공개 링크를 복사했습니다",
+    "manualCopy": "선택한 링크를 직접 복사하세요.",
     "workspace": "내부 링크 복사",
     "create": "공개 링크 만들기",
-    "change": "유효 기간 변경",
+    "createDay": "24시간 유효한 링크 만들기",
+    "renew": "24시간 갱신",
     "changed": "링크 유효 기간을 변경했습니다",
     "revoke": "링크 취소",
     "revoked": "링크가 취소되었습니다",
     "created": "공개 링크를 만들었습니다",
     "expiry": "{{when}} 만료",
-    "duration": "지금부터 유효한 기간",
-    "hour": "1시간",
+    "never": "만료 기한 없음",
     "day": "24시간",
-    "week": "7일",
     "file": "링크가 있는 사람은 누구나 로그인 없이 이 버전을 보고 다운로드할 수 있습니다.",
     "files": "링크가 있는 사람은 누구나 로그인 없이 저장된 버전을 보고 다운로드할 수 있습니다. 비공개 파일, 대화 및 이후 업로드한 파일은 제외됩니다.",
     "countLabel": "공유할 파일 · {{total}}개",
@@ -22957,6 +22958,7 @@
     "unavailableText": "링크가 만료되거나 취소되었을 수 있습니다. 새 링크를 요청하세요.",
     "noPreview": "파일을 다운로드하여 기기에서 여세요.",
     "permission": "누구나 {{minutes}}분 동안 로그인 없이 ‘{{name}}’을 열 수 있습니다. 포함된 파일 · {{total}}개",
+    "permissionPeriod": "{{duration}} · 누구나 로그인 없이 ‘{{name}}’을 열 수 있습니다. 포함된 파일 · {{total}}개",
     "replace": "현재 링크를 대체합니다."
   },
   "share": {

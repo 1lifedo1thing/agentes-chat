@@ -2,6 +2,7 @@ import type { TrackerSend } from "@agenteschat/analytics";
 import type { AppLocale } from "@agenteschat/i18n/locale";
 import type { PlanModel } from "@agenteschat/providers/plans";
 import type { PackageCard, PackageDetails } from "@agenteschat/tokens/agent-package";
+import type { DriveLinkMinutes } from "@agenteschat/tokens/files";
 import type { CallsApi } from "../calls/api";
 import type { CodeApi } from "../code/api";
 import type { DashboardsApi } from "../dashboards/api";
@@ -2392,8 +2393,11 @@ export interface ApiClient {
     move(orgId: string, ids: string[], folderId: string | null): Promise<{ moved: number }>;
     /** Every Drive folder of the workspace. */
     inspectLink(orgId: string, target: DriveLinkTarget): Promise<DriveLinkInspection>;
-    publishLink(orgId: string, input: DriveLinkTarget & { snapshot: string; minutes: number }): Promise<DriveLink>;
-    changeLink(orgId: string, id: string, minutes: number): Promise<DriveLink>;
+    publishLink(
+      orgId: string,
+      input: DriveLinkTarget & { snapshot: string; minutes: DriveLinkMinutes },
+    ): Promise<DriveLink>;
+    changeLink(orgId: string, id: string, minutes: DriveLinkMinutes): Promise<DriveLink>;
     revokeLink(orgId: string, id: string): Promise<{ revoked: boolean }>;
     folders(orgId: string): Promise<DriveFolder[]>;
     createFolder(orgId: string, input: { name: string; parentId?: string | null }): Promise<DriveFolder>;

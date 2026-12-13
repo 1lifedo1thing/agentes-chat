@@ -22113,7 +22113,7 @@
     },
     "request_public_link": {
       "label": "Solicitar enlace público",
-      "description": "Te pide que confirmes un enlace público temporal para un archivo de Drive, una carpeta o el Drive compartido."
+      "description": "Te pide que confirmes un enlace público para un archivo de Drive, una carpeta o el Drive compartido."
     },
     "list_issues": {
       "label": "Ver tareas",
@@ -24331,20 +24331,21 @@
     "closed": "Este paquete ya se confirmó o descartó."
   },
   "publicLink": {
-    "title": "Enlace público temporal",
+    "title": "Enlace público",
     "copy": "Copiar enlace público",
+    "copied": "Enlace público copiado",
+    "manualCopy": "Copia el enlace seleccionado manualmente.",
     "workspace": "Copiar enlace interno",
     "create": "Crear enlace público",
-    "change": "Cambiar duración",
+    "createDay": "Crear enlace por 24 h",
+    "renew": "Renovar por 24 h",
     "changed": "Duración del enlace actualizada",
     "revoke": "Revocar enlace",
     "revoked": "Enlace revocado",
     "created": "Enlace público creado",
     "expiry": "Caduca el {{when}}",
-    "duration": "Plazo desde ahora",
-    "hour": "1 hora",
+    "never": "Sin caducidad",
     "day": "24 horas",
-    "week": "7 días",
     "file": "Cualquiera que tenga el enlace podrá ver y descargar esta versión sin iniciar sesión.",
     "files": "Cualquiera que tenga el enlace podrá ver y descargar las versiones guardadas sin iniciar sesión. Se excluyen archivos privados, conversaciones y nuevas subidas.",
     "countLabel": "Archivos para compartir · {{total}}",
@@ -24358,6 +24359,7 @@
     "unavailableText": "Puede haber caducado o haberse revocado. Pide otro enlace.",
     "noPreview": "Descarga el archivo para abrirlo en tu dispositivo.",
     "permission": "Cualquiera podrá abrir «{{name}}» sin iniciar sesión durante {{minutes}} min. Archivos incluidos · {{total}}",
+    "permissionPeriod": "{{duration}} · Cualquiera podrá abrir «{{name}}» sin iniciar sesión. Archivos incluidos · {{total}}",
     "replace": "Se sustituirá el enlace actual."
   },
   "share": {

@@ -328,6 +328,24 @@ describe("the approval card in a conversation", () => {
     expect(permission).toContain("sem login");
     expect(permission).toContain("90 min");
     expect(permission).not.toMatch(/private-|internal description/);
+    for (const [snapshot, duration] of [
+      [{ title: "Reel.mp4" }, "60 min"], // already pending under the old default
+      [{ name: "Reel.mp4", minutes: 1440 }, "24 horas"],
+      [{ name: "Reel.mp4", minutes: "never" }, "Sem expiração"],
+    ] as const) {
+      const line = approvalDetail(
+        {
+          tool: "request_public_link",
+          detail: "internal description",
+          params: { snapshot: { ...snapshot, count: 1, digest: "private-hash", replaces: true } },
+        },
+        { t: pt },
+      );
+      expect(line).toContain(duration);
+      expect(line).toContain("sem login");
+      expect(line).toContain("substitui");
+      expect(line).not.toMatch(/private-|internal description/);
+    }
     const root = join(import.meta.dir, "../../src");
     const sources = (readdirSync(root, { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
     const read = (f: string) => readFileSync(join(root, f), "utf8");

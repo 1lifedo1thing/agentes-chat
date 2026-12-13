@@ -22205,7 +22205,7 @@
     },
     "request_public_link": {
       "label": "Demander un lien public",
-      "description": "Vous demande de confirmer un lien public temporaire pour un fichier Drive, un dossier ou le Drive partagé."
+      "description": "Vous demande de confirmer un lien public pour un fichier Drive, un dossier ou le Drive partagé."
     },
     "list_issues": {
       "label": "Voir les tâches",
@@ -24483,20 +24483,21 @@
     "closed": "Ce pack a déjà été confirmé ou ignoré."
   },
   "publicLink": {
-    "title": "Lien public temporaire",
+    "title": "Lien public",
     "copy": "Copier le lien public",
+    "copied": "Lien public copié",
+    "manualCopy": "Copiez le lien sélectionné manuellement.",
     "workspace": "Copier le lien interne",
     "create": "Créer un lien public",
-    "change": "Modifier la durée",
+    "createDay": "Créer un lien pour 24 h",
+    "renew": "Renouveler pour 24 h",
     "changed": "Durée du lien actualisée",
     "revoke": "Révoquer le lien",
     "revoked": "Lien révoqué",
     "created": "Lien public créé",
     "expiry": "Expire le {{when}}",
-    "duration": "Durée à partir de maintenant",
-    "hour": "1 heure",
+    "never": "Sans expiration",
     "day": "24 heures",
-    "week": "7 jours",
     "file": "Toute personne disposant du lien peut consulter et télécharger cette version sans se connecter.",
     "files": "Toute personne disposant du lien peut consulter et télécharger les versions enregistrées sans se connecter. Les fichiers privés, les conversations et les futurs envois sont exclus.",
     "countLabel": "Fichiers à partager · {{total}}",
@@ -24510,6 +24511,7 @@
     "unavailableText": "Il a peut-être expiré ou été révoqué. Demandez un nouveau lien.",
     "noPreview": "Téléchargez le fichier pour l’ouvrir sur votre appareil.",
     "permission": "Tout le monde pourra ouvrir « {{name}} » sans connexion pendant {{minutes}} min. Fichiers inclus · {{total}}",
+    "permissionPeriod": "{{duration}} · Tout le monde pourra ouvrir « {{name}} » sans connexion. Fichiers inclus · {{total}}",
     "replace": "Le lien actuel sera remplacé."
   },
   "share": {

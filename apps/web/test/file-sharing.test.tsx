@@ -141,7 +141,7 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     const alert = dialog.getByRole("alert");
     expect(alert.textContent).toContain("até 5000 arquivos");
     expect(alert.textContent).not.toContain("Share a smaller folder");
-    expect(dialog.queryByRole("button", { name: "Criar link público" })).toBeNull();
+    expect(dialog.queryByRole("button", { name: /Criar link/ })).toBeNull();
     api.artifacts.inspectLink = inspect;
     await click(within(alert).getByRole("button"));
     await settle(4);
@@ -149,27 +149,88 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     expect(state.calls.some((call) => call.method === "artifacts.publishLink")).toBe(false);
   });
 
-  test("a public link is explicit, separate from workspace access, copyable and revocable", async () => {
+  test("publishing and renewing use 24 hours and keep the same public viewer, separate from workspace access", async () => {
     const { state } = await drive();
     await fromDetails("Manual do time", "Compartilhar");
     const dialog = shareDialog("Manual do time");
     const button = (name: string) => within(dialog).getByRole("button", { name });
     expect(within(dialog).queryByRole("button", { name: "Copiar link público" })).toBeNull();
-    await click(button("Criar link público"));
+    const lifetime = within(dialog).getByRole("switch", { name: "Sem expiração" });
+    expect(lifetime.getAttribute("aria-checked")).toBe("false");
+    expect(dialog.querySelector(".public-link [role=combobox]")).toBeNull();
+    await click(button("Criar link por 24 h"));
     await settle(5);
+    expect(state.calls.find((c) => c.method === "artifacts.publishLink")?.args.at(-1)).toMatchObject({ minutes: 1440 });
     await click(button("Copiar link público"));
     expect(copied[0]).toMatch(/^https:\/\/example\.com\/api\/public-drive\/[A-Za-z0-9_-]{22}\/view$/);
-    const address = within(dialog).getByRole("textbox", { name: "Link público temporário" });
+    expect(within(dialog).getByRole("status").textContent).toBe("Link público copiado");
+    const address = within(dialog).getByRole("textbox", { name: "Link público" });
     expect(address).toHaveProperty("readOnly", true);
     expect(address).toHaveProperty("value", copied[0]);
-    await pickLevel(dialog, "Prazo a partir de agora", "7 dias");
-    await click(button("Alterar prazo"));
+    await click(button("Renovar por 24 h"));
     await settle(4);
-    expect(state.calls.find((c) => c.method === "artifacts.changeLink")?.args.at(-1)).toBe(10080);
+    expect(state.calls.find((c) => c.method === "artifacts.changeLink")?.args.at(-1)).toBe(1440);
+    await click(lifetime);
+    await settle(4);
+    expect(state.calls.findLast((c) => c.method === "artifacts.changeLink")?.args.at(-1)).toBe("never");
+    expect(within(dialog).queryByRole("button", { name: /Renovar/ })).toBeNull();
+    expect(dialog.textContent).not.toContain("Expira em");
+    expect(address).toHaveProperty("value", copied[0]);
+    await click(lifetime);
+    await settle(4);
+    expect(state.calls.findLast((c) => c.method === "artifacts.changeLink")?.args.at(-1)).toBe(1440);
+    expect(dialog.textContent).toContain("Expira em");
+    expect(address).toHaveProperty("value", copied[0]);
     await click(button("Revogar link"));
     await settle(4);
-    expect(button("Criar link público")).toBeTruthy();
+    expect(button("Criar link por 24 h")).toBeTruthy();
     expect(setAccessCalls(state)).toHaveLength(0);
+  });
+
+  test("a link without expiration is opt-in, survives reopening Share, and revocation resets the default", async () => {
+    const { state } = await drive();
+    const viewer = await fromDetails("Manual do time", "Compartilhar");
+    const dialog = () => within(shareDialog("Manual do time"));
+    const lifetime = () => dialog().getByRole("switch", { name: "Sem expiração" });
+    await click(lifetime());
+    expect(state.calls.some((c) => c.method === "artifacts.publishLink")).toBe(false);
+    await click(dialog().getByRole("button", { name: "Criar link público" }));
+    await settle(5);
+    expect(state.calls.find((c) => c.method === "artifacts.publishLink")?.args.at(-1)).toMatchObject({
+      minutes: "never",
+    });
+    await click(dialog().getByRole("button", { name: "Cancelar" }));
+    await settle(3);
+    await pick(viewer, "Manual do time", "Compartilhar");
+    await settle(4);
+    expect(lifetime().getAttribute("aria-checked")).toBe("true");
+    expect(dialog().queryByRole("button", { name: /Renovar/ })).toBeNull();
+    await click(dialog().getByRole("button", { name: "Revogar link" }));
+    await settle(4);
+    expect(lifetime().getAttribute("aria-checked")).toBe("false");
+    expect(dialog().queryByRole("button", { name: "Copiar link público" })).toBeNull();
+  });
+
+  test("a refused clipboard selects the public URL for manual copying and never claims success", async () => {
+    await drive();
+    await fromDetails("Manual do time", "Compartilhar");
+    const dialog = within(shareDialog("Manual do time"));
+    await click(dialog.getByRole("button", { name: "Criar link por 24 h" }));
+    await settle(5);
+    const clipboard = navigator.clipboard;
+    try {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+      await click(dialog.getByRole("button", { name: "Copiar link público" }));
+      await settle(2);
+      const address = dialog.getByRole("textbox", { name: "Link público" }) as HTMLInputElement;
+      expect(document.activeElement).toBe(address);
+      expect(address.selectionStart).toBe(0);
+      expect(address.selectionEnd).toBe(address.value.length);
+      expect(document.body.textContent).toContain("Copie o link selecionado manualmente.");
+      expect(document.body.textContent).not.toContain("Link público copiado");
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: clipboard });
+    }
   });
 
   test("everyone views, João edits, one agent only views and the others nothing: Salvar keeps it", async () => {

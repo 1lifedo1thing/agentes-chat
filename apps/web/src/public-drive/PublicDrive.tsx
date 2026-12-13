@@ -23,7 +23,7 @@ interface Entry {
 interface Listing {
   single: boolean;
   files: Entry[];
-  expiresAt: string;
+  expiresAt: string | null;
 }
 type Preview = OfficePreview | { kind: "text"; text: string } | { kind: "table"; columns: string[]; rows: string[][] };
 
@@ -141,7 +141,7 @@ export function PublicDriveListing({ api, data }: { api: string; data: Listing |
   const [chosen, choose] = useState<Entry | null>(null);
   const [expired, setExpired] = useState(false);
   useEffect(() => {
-    if (!data) return;
+    if (!data?.expiresAt) return;
     const remaining = Math.max(0, Date.parse(data.expiresAt) - Date.now());
     const timer = setTimeout(() => setExpired(true), Math.min(remaining, 7 * 86_400_000));
     return () => clearTimeout(timer);
@@ -183,9 +183,14 @@ export function PublicDriveListing({ api, data }: { api: string; data: Listing |
         <div className="public-drive__label">
           <h1 title={title}>{title}</h1>
           <span>
-            {t("publicLink.expiry", {
-              when: new Date(data.expiresAt).toLocaleString(i18n.language, { dateStyle: "short", timeStyle: "short" }),
-            })}
+            {data.expiresAt
+              ? t("publicLink.expiry", {
+                  when: new Date(data.expiresAt).toLocaleString(i18n.language, {
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  }),
+                })
+              : t("publicLink.never")}
           </span>
         </div>
         {opened && (

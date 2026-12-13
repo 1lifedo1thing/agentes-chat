@@ -4819,7 +4819,7 @@ export interface DriveLink {
   url: string;
   /** Dedicated signed-out viewer. Older servers only provide the short address. */
   viewUrl?: string;
-  expiresAt: string;
+  expiresAt: string | null;
 }
 export type DriveLinkTarget = { artifactId?: string; folderId?: string };
 export interface DriveLinkInspection {

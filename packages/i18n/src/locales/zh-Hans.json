@@ -20930,7 +20930,7 @@
     },
     "request_public_link": {
       "label": "申请公开链接",
-      "description": "请你确认是否为 Drive 文件、文件夹或共享 Drive 创建临时公开链接。"
+      "description": "请你确认是否为 Drive 文件、文件夹或共享 Drive 创建公开链接。"
     },
     "list_issues": {
       "label": "查看任务",
@@ -23123,20 +23123,21 @@
     "closed": "此包已确认或已忽略。"
   },
   "publicLink": {
-    "title": "临时公开链接",
+    "title": "公开链接",
     "copy": "复制公开链接",
+    "copied": "已复制公开链接",
+    "manualCopy": "请手动复制选中的链接。",
     "workspace": "复制内部链接",
     "create": "创建公开链接",
-    "change": "修改有效期",
+    "createDay": "创建 24 小时有效的链接",
+    "renew": "续期 24 小时",
     "changed": "链接有效期已更新",
     "revoke": "撤销链接",
     "revoked": "链接已撤销",
     "created": "已创建公开链接",
     "expiry": "{{when}} 到期",
-    "duration": "从现在起的有效期",
-    "hour": "1 小时",
+    "never": "永不过期",
     "day": "24 小时",
-    "week": "7 天",
     "file": "任何拥有链接的人都可以免登录查看和下载此版本。",
     "files": "任何拥有链接的人都可以免登录查看和下载已保存的版本。不包含私人文件、对话和以后上传的文件。",
     "countLabel": "要分享的文件 · {{total}} 个",
@@ -23150,6 +23151,7 @@
     "unavailableText": "链接可能已过期或已撤销。请索取新链接。",
     "noPreview": "请下载文件以在设备上打开。",
     "permission": "任何人均可在 {{minutes}} 分钟内免登录打开“{{name}}”。包含文件 · {{total}} 个",
+    "permissionPeriod": "{{duration}} · 任何人均可免登录打开“{{name}}”。包含文件 · {{total}} 个",
     "replace": "这会替换现有链接。"
   },
   "share": {
