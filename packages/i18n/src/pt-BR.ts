@@ -4566,7 +4566,7 @@ export const ptBR = {
     /** Before a new sign-in, where the person already has an account of that plan on that computer (`reusableAccount`). */
     reuse: {
       active: "Você já tem {{label}} aqui. Entre de novo nela, ou use outra conta.",
-      signedOut: "{{label}} saiu da conta aqui. Entre de novo nela e os agentes dela continuam com ela.",
+      signedOut: "{{label}} está desconectada aqui. Entre de novo nela e os agentes dela continuam com ela.",
     },
     signInFor: "Fazer login para o {{name}}",
     signInFor_female: "Fazer login para a {{name}}",
@@ -7132,7 +7132,7 @@ export const ptBR = {
         accountWho: "Só contas de {{owner}}, responsável pelo {{name}}: um plano só pensa pelos agentes do seu dono.",
         accountWho_female:
           "Só contas de {{owner}}, responsável pela {{name}}: um plano só pensa pelos agentes do seu dono.",
-        accountSignedOut: "Saiu da conta, entre de novo",
+        accountSignedOut: "Desconectado, entre de novo",
         accountUnknown: "Login não confirmado, confere de novo em breve",
         thisComputer: "Conta deste {{computer}}",
         accountMove: "Em uso por {{agents}} · Mover para cá",
@@ -12495,7 +12495,7 @@ export const ptBR = {
       tip: "Qual conta os agentes usam primeiro",
       sub: "No limite, os agentes passam para a próxima conta.",
       group: "{{maker}} · {{computer}}",
-      signedOut: "Saiu da conta · pulada",
+      signedOut: "Desconectado · pulada",
       skipped: "Pulada",
       fallback: "Continuar com a chave de API quando todos os planos estiverem no limite",
       fallbackHint:
@@ -12575,7 +12575,7 @@ export const ptBR = {
     },
     /** Why an account can't think for these agents (`AccountUseReason`): the picker shows it dimmed, with this. */
     useReason: {
-      signed_out: "Saiu da conta",
+      signed_out: "Desconectado",
       /** Claude put it on hold or restricted it (`MachineAccount.hold`). */
       held: "Em espera",
       owner_left: "{{owner}} saiu do workspace",
@@ -12708,8 +12708,8 @@ export const ptBR = {
       usedBy_other: "{{agents}} pensam com ela",
       noAgent: "Nenhum agente ainda",
       ownOn: "Login no {{computer}} · os agentes de lá pensam com ela",
-      signedOut: "Saiu da conta. Entre de novo para os agentes voltarem a usá-la.",
-      signedOutWhy: "Saiu da conta {{when}}: {{reason}}. Entre de novo para os agentes voltarem a usá-la.",
+      signedOut: "Desconectado. Entre de novo para os agentes voltarem a usá-la.",
+      signedOutWhy: "Desconectado {{when}}: {{reason}}. Entre de novo para os agentes voltarem a usá-la.",
       refusedReason: "o login foi recusado",
       refusedReasonHttp: "o login foi recusado (HTTP {{status}})",
       signedOutFor_one: "{{agents}} ficou sem login.",
@@ -21225,7 +21225,7 @@ export const ptBR = {
     },
   },
   usageViews: {
-    signedOut: "Saiu da conta",
+    signedOut: "Desconectado",
     whose: "de {{name}}",
     /** The order of use of a plan's accounts at a limit (ADR 0041 §6). */
     order: {
@@ -22356,7 +22356,7 @@ export const ptBR = {
       work_end_canceledBy: "Parado por {{name}} aos {{minutes}} min.",
       no_ai: "Ainda não consigo responder: não tenho uma IA conectada.",
       person_limit: "Quem pediu chegou ao limite de uso deste mês.",
-      no_ai_signed_out: "Ainda não consigo responder: minha IA saiu da conta.",
+      no_ai_signed_out: "Ainda não consigo responder: minha IA está desconectada.",
       /** The computer's own sign-in of that CLI isn't there (`meta.noAi.own`); `brain`: Codex or Claude Code. */
       no_ai_not_signed_in: "Ainda não consigo responder: o {{brain}} está sem login no meu computador.",
       no_ai_computer_away: "Agora não consigo responder: o computador do meu plano está fora do ar.",

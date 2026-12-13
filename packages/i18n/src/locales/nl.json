@@ -4200,7 +4200,7 @@
     },
     "reuse": {
       "active": "Je hebt {{label}} hier al. Log er opnieuw op in, of gebruik een ander account.",
-      "signedOut": "{{label}} is hier uitgelogd. Log opnieuw in en de agents ervan houden het."
+      "signedOut": "{{label}} is hier losgekoppeld. Log opnieuw in en de agents ervan houden het."
     },
     "signInFor": "Inloggen voor {{name}}",
     "signInFor_female": "Inloggen voor {{name}}",
@@ -6617,7 +6617,7 @@
         "planModel": "Model",
         "account": "Account",
         "accountWho": "Alleen accounts van {{owner}}, verantwoordelijk voor {{name}}: een abonnement denkt alleen voor de agents van de eigenaar.",
-        "accountSignedOut": "Uitgelogd, log opnieuw in",
+        "accountSignedOut": "Losgekoppeld, log opnieuw in",
         "accountUnknown": "Login niet bevestigd, wordt binnenkort opnieuw gecontroleerd",
         "thisComputer": "Account van {{computer}}",
         "accountMove": "In gebruik door {{agents}} · Hierheen verplaatsen",
@@ -11849,7 +11849,7 @@
       "tip": "Welk account agents eerst gebruiken",
       "sub": "Bij een limiet gaan agents door naar het volgende account.",
       "group": "{{maker}} · {{computer}}",
-      "signedOut": "Afgemeld · overgeslagen",
+      "signedOut": "Losgekoppeld · overgeslagen",
       "skipped": "Overgeslagen",
       "fallback": "Doorgaan met de API-sleutel als alle abonnementen hun limiet bereiken",
       "fallbackHint": "Uit: agents wachten tot het eerste abonnement vernieuwt. Aan: ze gaan door met de API-sleutel van de werkruimte, die per gebruik wordt betaald. Een missie nooit."
@@ -11917,7 +11917,7 @@
       "retried": "Het volgende bericht probeert dit account opnieuw."
     },
     "useReason": {
-      "signed_out": "Afgemeld",
+      "signed_out": "Losgekoppeld",
       "held": "Geblokkeerd",
       "owner_left": "{{owner}} heeft de workspace verlaten",
       "owner_only": "Alleen {{owner}} gebruikt het",
@@ -12026,8 +12026,8 @@
       "usedBy_other": "{{agents}} denken ermee",
       "noAgent": "Nog geen agent",
       "ownOn": "Ingelogd op {{computer}} · de agents daar denken ermee",
-      "signedOut": "Uitgelogd. Log opnieuw in zodat je agents het kunnen gebruiken.",
-      "signedOutWhy": "Uitgelogd {{when}}: {{reason}}. Log opnieuw in zodat je agents het kunnen gebruiken.",
+      "signedOut": "Losgekoppeld. Log opnieuw in zodat je agents het kunnen gebruiken.",
+      "signedOutWhy": "Losgekoppeld {{when}}: {{reason}}. Log opnieuw in zodat je agents het kunnen gebruiken.",
       "refusedReason": "de aanmelding is geweigerd",
       "refusedReasonHttp": "de aanmelding is geweigerd (HTTP {{status}})",
       "signedOutFor_one": "{{agents}} is uitgelogd.",
@@ -20462,7 +20462,7 @@
     }
   },
   "usageViews": {
-    "signedOut": "Uitgelogd",
+    "signedOut": "Losgekoppeld",
     "whose": "Van {{name}}",
     "order": {
       "title": "{{plan}} · Gebruiksvolgorde",
@@ -21405,7 +21405,7 @@
       "work_end_canceledBy": "Gestopt door {{name}} na {{minutes}} min.",
       "no_ai": "Ik kan nog niet antwoorden: ik heb geen AI gekoppeld.",
       "person_limit": "Wie het vroeg, heeft de gebruikslimiet voor deze maand bereikt.",
-      "no_ai_signed_out": "Ik kan nog niet antwoorden: mijn AI is uitgelogd.",
+      "no_ai_signed_out": "Ik kan nog niet antwoorden: mijn AI is losgekoppeld.",
       "no_ai_not_signed_in": "Ik kan nog niet antwoorden: {{brain}} is niet ingelogd op mijn computer.",
       "no_ai_computer_away": "Ik kan nu niet antwoorden: de computer van mijn abonnement is niet bereikbaar.",
       "no_ai_computer_failed": "Ik kan nu niet antwoorden: de computer van mijn abonnement had een probleem.",

@@ -4202,7 +4202,7 @@
     },
     "reuse": {
       "active": "Du hast {{label}} hier schon. Melde dich erneut an oder nimm ein anderes Konto.",
-      "signedOut": "{{label}} ist hier abgemeldet. Melde dich erneut an, und seine Agenten behalten es."
+      "signedOut": "{{label}} ist hier getrennt. Melde dich erneut an, und seine Agenten behalten es."
     },
     "signInFor": "Für {{name}} anmelden",
     "doneAll": "{{names}} denken jetzt mit {{label}}.",
@@ -6599,7 +6599,7 @@
         "planModel": "Modell",
         "account": "Konto",
         "accountWho": "Nur Konten von {{owner}}, verantwortlich für {{name}}: Ein Plan denkt nur für die Agenten seines Inhabers.",
-        "accountSignedOut": "Abgemeldet, melde dich erneut an",
+        "accountSignedOut": "Getrennt, melde dich erneut an",
         "accountUnknown": "Anmeldung nicht bestätigt, wird bald erneut geprüft",
         "thisComputer": "Konto von {{computer}}",
         "accountMove": "Genutzt von {{agents}} · Hierher verschieben",
@@ -11807,7 +11807,7 @@
       "tip": "Welches Konto die Agenten zuerst nutzen",
       "sub": "Am Limit wechseln die Agenten zum nächsten Konto.",
       "group": "{{maker}} · {{computer}}",
-      "signedOut": "Abgemeldet · übersprungen",
+      "signedOut": "Getrennt · übersprungen",
       "skipped": "Übersprungen",
       "fallback": "Mit dem API-Schlüssel weitermachen, wenn alle Abos am Limit sind",
       "fallbackHint": "Aus: Die Agenten warten, bis sich das erste Abo erneuert. An: Sie machen mit dem API-Schlüssel des Workspace weiter, der pro Nutzung bezahlt wird. Eine Mission nie."
@@ -11875,7 +11875,7 @@
       "retried": "Die nächste Nachricht probiert dieses Konto erneut."
     },
     "useReason": {
-      "signed_out": "Abgemeldet",
+      "signed_out": "Getrennt",
       "held": "Gesperrt",
       "owner_left": "{{owner}} hat den Workspace verlassen",
       "owner_only": "Nur {{owner}} nutzt es",
@@ -11977,8 +11977,8 @@
       "usedBy_other": "{{agents}} denken damit",
       "noAgent": "Noch kein Agent",
       "ownOn": "Angemeldet auf {{computer}} · seine Agenten denken damit",
-      "signedOut": "Abgemeldet. Melde dich erneut an, damit deine Agenten es nutzen können.",
-      "signedOutWhy": "Abgemeldet {{when}}: {{reason}}. Melde dich erneut an, damit deine Agenten es nutzen können.",
+      "signedOut": "Getrennt. Melde dich erneut an, damit deine Agenten es nutzen können.",
+      "signedOutWhy": "Getrennt {{when}}: {{reason}}. Melde dich erneut an, damit deine Agenten es nutzen können.",
       "refusedReason": "die Anmeldung wurde abgelehnt",
       "refusedReasonHttp": "die Anmeldung wurde abgelehnt (HTTP {{status}})",
       "signedOutFor_one": "{{agents}} ist abgemeldet.",
@@ -20396,7 +20396,7 @@
     }
   },
   "usageViews": {
-    "signedOut": "Abgemeldet",
+    "signedOut": "Getrennt",
     "whose": "von {{name}}",
     "order": {
       "title": "{{plan}} · Nutzungsreihenfolge",
@@ -21330,7 +21330,7 @@
       "work_end_canceledBy": "Von {{name}} nach {{minutes}} Min. gestoppt.",
       "no_ai": "Ich kann noch nicht antworten: Ich habe keine KI verbunden.",
       "person_limit": "Die anfragende Person hat ihr Nutzungslimit für diesen Monat erreicht.",
-      "no_ai_signed_out": "Ich kann noch nicht antworten: Meine KI ist abgemeldet.",
+      "no_ai_signed_out": "Ich kann noch nicht antworten: Meine KI ist getrennt.",
       "no_ai_not_signed_in": "Ich kann noch nicht antworten: {{brain}} ist auf meinem Computer nicht angemeldet.",
       "no_ai_computer_away": "Ich kann gerade nicht antworten: Der Computer, auf dem mein Abo angemeldet ist, ist nicht erreichbar.",
       "no_ai_computer_failed": "Ich kann gerade nicht antworten: Der Computer meines Abos hatte ein Problem.",

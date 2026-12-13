@@ -4015,7 +4015,7 @@
     },
     "reuse": {
       "active": "{{label}}はすでにここにあります。もう一度ログインするか、別のアカウントを使ってください。",
-      "signedOut": "{{label}}はここでログアウトしています。もう一度ログインすると、エージェントはそのまま使えます。"
+      "signedOut": "{{label}}はここで接続が切れています。もう一度ログインすると、エージェントはそのまま使えます。"
     },
     "signInFor": "{{name}}用にログイン",
     "doneAll": "{{names}}は{{label}}で動くようになりました。",
@@ -6328,7 +6328,7 @@
         "planModel": "モデル",
         "account": "アカウント",
         "accountWho": "{{name}}の担当者である{{owner}}さんのアカウントだけです。プランはその持ち主のエージェントのためにだけ考えます。",
-        "accountSignedOut": "ログアウトされています。もう一度ログインしてください",
+        "accountSignedOut": "接続が切れています。もう一度ログインしてください",
         "accountUnknown": "ログインを確認できていません。まもなくもう一度確認します",
         "thisComputer": "{{computer}}のアカウント",
         "accountMove": "{{agents}}が使用中 · ここに移動",
@@ -11323,7 +11323,7 @@
       "tip": "エージェントが最初に使うアカウント",
       "sub": "上限に達すると、エージェントは次のアカウントに移ります。",
       "group": "{{maker}} · {{computer}}",
-      "signedOut": "サインアウト · スキップ",
+      "signedOut": "接続切れ · スキップ",
       "skipped": "スキップ",
       "fallback": "すべてのプランが上限に達したらAPIキーで続ける",
       "fallbackHint": "オフ: エージェントは最初のプランの更新を待ちます。オン: 従量課金のワークスペースのAPIキーで続けます。ミッションでは続けません。"
@@ -11389,7 +11389,7 @@
       "retried": "次のメッセージでこのアカウントをもう一度試します。"
     },
     "useReason": {
-      "signed_out": "サインアウト済み",
+      "signed_out": "接続切れ",
       "held": "保留中",
       "owner_left": "{{owner}} さんはワークスペースを退出しました",
       "owner_only": "{{owner}} さんだけが使います",
@@ -11489,8 +11489,8 @@
       "usedBy_other": "{{agents}}がこれで考えています",
       "noAgent": "まだエージェントはいません",
       "ownOn": "{{computer}}でログイン済み · そのエージェントがこれで考えます",
-      "signedOut": "ログアウトされています。エージェントが使えるよう、もう一度ログインしてください。",
-      "signedOutWhy": "{{when}}にログアウトされました：{{reason}}。エージェントが使えるよう、もう一度ログインしてください。",
+      "signedOut": "接続が切れています。エージェントが使えるよう、もう一度ログインしてください。",
+      "signedOutWhy": "{{when}}に接続が切れました：{{reason}}。エージェントが使えるよう、もう一度ログインしてください。",
       "refusedReason": "ログインが拒否されました",
       "refusedReasonHttp": "ログインが拒否されました（HTTP {{status}}）",
       "signedOutFor_other": "{{agents}}はログアウトされています。",
@@ -19712,7 +19712,7 @@
     }
   },
   "usageViews": {
-    "signedOut": "ログアウト済み",
+    "signedOut": "接続切れ",
     "whose": "{{name}}の",
     "order": {
       "title": "{{plan}} · 使用順",
@@ -20631,7 +20631,7 @@
       "work_end_canceledBy": "{{minutes}}分後に{{name}}が停止しました。",
       "no_ai": "まだ返信できません。AIが接続されていません。",
       "person_limit": "依頼した人が今月の利用上限に達しました。",
-      "no_ai_signed_out": "まだ返信できません。AIがログアウトされています。",
+      "no_ai_signed_out": "まだ返信できません。AIの接続が切れています。",
       "no_ai_not_signed_in": "まだ返信できません。私のコンピューターで{{brain}}にログインしていません。",
       "no_ai_computer_away": "今は返信できません。私のプランのコンピューターが使えません。",
       "no_ai_computer_failed": "今は返信できません。私のプランのコンピューターで問題が起きました。",

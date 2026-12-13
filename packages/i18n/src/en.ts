@@ -4796,7 +4796,7 @@ export const en = {
     /** Before a new sign-in, where the person already has an account of that plan on that computer (`reusableAccount`). */
     reuse: {
       active: "You already have {{label}} here. Sign in to it again, or use another account.",
-      signedOut: "{{label}} is signed out here. Sign in to it again and its agents keep it.",
+      signedOut: "{{label}} is disconnected here. Sign in to it again and its agents keep it.",
     },
     signInFor: "Sign in for {{name}}",
     doneAll: "{{names}} now think with {{label}}.",
@@ -7401,7 +7401,7 @@ export const en = {
         /** To an admin: the accounts are the agent's owner's, since a plan thinks only for its owner's agents. */
         accountWho:
           "Only accounts of {{owner}}, who is responsible for {{name}}: a plan thinks only for its owner's agents.",
-        accountSignedOut: "Signed out, sign in again",
+        accountSignedOut: "Disconnected, sign in again",
         /** The computer's last look at the sign-in said nothing for sure, and the last it knew was signed out. */
         accountUnknown: "Sign-in not confirmed, checked again soon",
         thisComputer: "{{computer}}'s account",
@@ -12709,7 +12709,7 @@ export const en = {
       tip: "Which account agents use first",
       sub: "At a limit, agents move on to the next account.",
       group: "{{maker}} · {{computer}}",
-      signedOut: "Signed out · skipped",
+      signedOut: "Disconnected · skipped",
       skipped: "Skipped",
       fallback: "Continue with the API key when every plan is at its limit",
       fallbackHint:
@@ -12792,7 +12792,7 @@ export const en = {
     },
     /** Why an account can't think for these agents (`AccountUseReason`): the picker shows it dimmed, with this. */
     useReason: {
-      signed_out: "Signed out",
+      signed_out: "Disconnected",
       /** Claude put it on hold or restricted it (`MachineAccount.hold`). */
       held: "On hold",
       owner_left: "{{owner}} left the workspace",
@@ -12908,12 +12908,12 @@ export const en = {
       usedBy_other: "{{agents}} think with it",
       noAgent: "No agent yet",
       ownOn: "Signed in on {{computer}} · its agents think with it",
-      signedOut: "Signed out. Sign in again so your agents can use it.",
+      signedOut: "Disconnected. Sign in again so your agents can use it.",
       /**
        * A sign-in the computer marked signed out when its provider refused it: `when` is "today 10:44" or "12 Oct",
        * `reason` the CLI's own words or `refusedReason`.
        */
-      signedOutWhy: "Signed out {{when}}: {{reason}}. Sign in again so your agents can use it.",
+      signedOutWhy: "Disconnected {{when}}: {{reason}}. Sign in again so your agents can use it.",
       refusedReason: "the sign-in was refused",
       /** `status`: the provider's HTTP status, like 401. */
       refusedReasonHttp: "the sign-in was refused (HTTP {{status}})",
@@ -21717,7 +21717,7 @@ export const en = {
     },
   },
   usageViews: {
-    signedOut: "Signed out",
+    signedOut: "Disconnected",
     whose: "{{name}}'s",
     /** An order of use (ADR 0041 §6): the accounts of one plan a run goes through at a limit, first to last. */
     order: {
@@ -22873,7 +22873,7 @@ export const en = {
       work_end_canceledBy: "Stopped by {{name}} after {{minutes}} min.",
       no_ai: "I can't answer yet: I have no AI connected.",
       person_limit: "The person who asked reached their usage limit for this month.",
-      no_ai_signed_out: "I can't answer yet: my AI is signed out.",
+      no_ai_signed_out: "I can't answer yet: my AI is disconnected.",
       no_ai_not_signed_in: "I can't answer yet: {{brain}} isn't signed in on my computer.",
       no_ai_computer_away: "I can't answer now: the computer my plan is signed in on is away.",
       no_ai_computer_failed: "I can't answer now: the computer my plan is signed in on had a problem.",

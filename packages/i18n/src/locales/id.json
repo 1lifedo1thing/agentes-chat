@@ -4031,7 +4031,7 @@
     },
     "reuse": {
       "active": "Kamu sudah punya {{label}} di sini. Masuk lagi ke akun itu, atau pakai akun lain.",
-      "signedOut": "{{label}} sudah keluar di sini. Masuk lagi dan agennya tetap memakainya."
+      "signedOut": "{{label}} terputus di sini. Masuk lagi dan agennya tetap memakainya."
     },
     "signInFor": "Masuk untuk {{name}}",
     "signInFor_female": "Masuk untuk {{name}}",
@@ -6350,7 +6350,7 @@
         "planModel": "Model",
         "account": "Akun",
         "accountWho": "Hanya akun {{owner}}, penanggung jawab {{name}}: paket hanya berpikir untuk agen milik pemiliknya.",
-        "accountSignedOut": "Keluar, masuk lagi",
+        "accountSignedOut": "Terputus, masuk lagi",
         "accountUnknown": "Login belum dipastikan, segera dicek lagi",
         "thisComputer": "Akun {{computer}}",
         "accountMove": "Dipakai oleh {{agents}} · Pindahkan ke sini",
@@ -11379,7 +11379,7 @@
       "tip": "Akun mana yang dipakai agen lebih dulu",
       "sub": "Saat mencapai batas, agen pindah ke akun berikutnya.",
       "group": "{{maker}} · {{computer}}",
-      "signedOut": "Keluar · dilewati",
+      "signedOut": "Terputus · dilewati",
       "skipped": "Dilewati",
       "fallback": "Lanjut dengan kunci API saat semua paket mencapai batas",
       "fallbackHint": "Mati: agen menunggu paket pertama diperbarui. Nyala: agen lanjut dengan kunci API ruang kerja, yang dibayar per pemakaian. Misi tidak pernah."
@@ -11445,7 +11445,7 @@
       "retried": "Pesan berikutnya mencoba akun ini lagi."
     },
     "useReason": {
-      "signed_out": "Sudah keluar",
+      "signed_out": "Terputus",
       "held": "Ditangguhkan",
       "owner_left": "{{owner}} sudah keluar dari workspace",
       "owner_only": "Hanya {{owner}} yang memakainya",
@@ -11545,8 +11545,8 @@
       "usedBy_other": "{{agents}} berpikir dengannya",
       "noAgent": "Belum ada agen",
       "ownOn": "Masuk di {{computer}} · agennya berpikir dengan akun ini",
-      "signedOut": "Sudah keluar. Masuk lagi agar agenmu bisa memakainya.",
-      "signedOutWhy": "Keluar {{when}}: {{reason}}. Masuk lagi agar agenmu bisa memakainya.",
+      "signedOut": "Terputus. Masuk lagi agar agenmu bisa memakainya.",
+      "signedOutWhy": "Terputus {{when}}: {{reason}}. Masuk lagi agar agenmu bisa memakainya.",
       "refusedReason": "login ditolak",
       "refusedReasonHttp": "login ditolak (HTTP {{status}})",
       "signedOutFor_other": "{{agents}} sudah keluar.",
@@ -19772,7 +19772,7 @@
     }
   },
   "usageViews": {
-    "signedOut": "Sudah keluar",
+    "signedOut": "Terputus",
     "whose": "Milik {{name}}",
     "order": {
       "title": "{{plan}} · Urutan pemakaian",
@@ -20691,7 +20691,7 @@
       "work_end_canceledBy": "Dihentikan oleh {{name}} setelah {{minutes}} menit.",
       "no_ai": "Aku belum bisa menjawab: aku belum punya AI yang terhubung.",
       "person_limit": "Orang yang meminta sudah mencapai batas pemakaiannya bulan ini.",
-      "no_ai_signed_out": "Aku belum bisa menjawab: AI-ku sudah keluar.",
+      "no_ai_signed_out": "Aku belum bisa menjawab: AI-ku terputus.",
       "no_ai_not_signed_in": "Aku belum bisa menjawab: {{brain}} belum masuk di komputerku.",
       "no_ai_computer_away": "Aku tidak bisa menjawab sekarang: komputer paketku sedang tidak tersedia.",
       "no_ai_computer_failed": "Aku tidak bisa menjawab sekarang: komputer paketku mengalami masalah.",

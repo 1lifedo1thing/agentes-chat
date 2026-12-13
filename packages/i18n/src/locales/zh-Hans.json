@@ -4016,7 +4016,7 @@
     },
     "reuse": {
       "active": "你在这里已经有 {{label}}。重新登录它，或使用其他账号。",
-      "signedOut": "{{label}} 在这里已退出登录。重新登录后，它的智能体会继续使用它。"
+      "signedOut": "{{label}} 在这里已断开连接。重新登录后，它的智能体会继续使用它。"
     },
     "signInFor": "为 {{name}} 登录",
     "signInFor_female": "为 {{name}} 登录",
@@ -6349,7 +6349,7 @@
         "planModel": "模型",
         "account": "账号",
         "accountWho": "只有 {{name}} 的负责人 {{owner}} 的账号：套餐只为其所有者的智能体思考。",
-        "accountSignedOut": "已退出登录，请重新登录",
+        "accountSignedOut": "已断开，请重新登录",
         "accountUnknown": "登录未确认，稍后会再次检查",
         "thisComputer": "{{computer}} 的账号",
         "accountMove": "{{agents}} 正在使用 · 移到这里",
@@ -11367,7 +11367,7 @@
       "tip": "智能体先用哪个账号",
       "sub": "达到上限时，智能体会换到下一个账号。",
       "group": "{{maker}} · {{computer}}",
-      "signedOut": "已退出 · 跳过",
+      "signedOut": "已断开 · 跳过",
       "skipped": "跳过",
       "fallback": "所有套餐都达到上限时继续使用 API 密钥",
       "fallbackHint": "关闭：智能体等待第一个套餐恢复。开启：它们继续使用工作区按用量付费的 API 密钥。任务从不继续。"
@@ -11433,7 +11433,7 @@
       "retried": "下一条消息会再试这个账号。"
     },
     "useReason": {
-      "signed_out": "已退出登录",
+      "signed_out": "已断开",
       "held": "已暂停",
       "owner_left": "{{owner}} 已离开工作区",
       "owner_only": "只有 {{owner}} 使用",
@@ -11541,8 +11541,8 @@
       "usedBy_other": "{{agents}} 用它思考",
       "noAgent": "还没有智能体",
       "ownOn": "已在 {{computer}} 上登录 · 那台电脑上的智能体用它思考",
-      "signedOut": "已退出登录。请重新登录，让你的智能体可以使用它。",
-      "signedOutWhy": "{{when}}已退出登录：{{reason}}。请重新登录，让你的智能体可以使用它。",
+      "signedOut": "已断开连接。请重新登录，让你的智能体可以使用它。",
+      "signedOutWhy": "{{when}}已断开连接：{{reason}}。请重新登录，让你的智能体可以使用它。",
       "refusedReason": "登录被拒绝",
       "refusedReasonHttp": "登录被拒绝（HTTP {{status}}）",
       "signedOutFor_other": "{{agents}} 已退出登录。",
@@ -19782,7 +19782,7 @@
     }
   },
   "usageViews": {
-    "signedOut": "已退出登录",
+    "signedOut": "已断开",
     "whose": "{{name}} 的",
     "order": {
       "title": "{{plan}} · 使用顺序",
@@ -20710,7 +20710,7 @@
       "work_end_canceledBy": "{{minutes}} 分钟后由 {{name}} 停止。",
       "no_ai": "我暂时无法回答：我还没有连接 AI。",
       "person_limit": "提出请求的人已达到本月的使用额度。",
-      "no_ai_signed_out": "我暂时无法回答：我的 AI 已退出登录。",
+      "no_ai_signed_out": "我暂时无法回答：我的 AI 已断开连接。",
       "no_ai_not_signed_in": "我暂时无法回答：{{brain}} 还没有在我的电脑上登录。",
       "no_ai_computer_away": "我现在无法回答：我的套餐所在的电脑不可用。",
       "no_ai_computer_failed": "我现在无法回答：我的套餐所在的电脑出了问题。",

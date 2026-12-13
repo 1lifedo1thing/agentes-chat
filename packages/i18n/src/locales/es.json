@@ -4348,7 +4348,7 @@
     },
     "reuse": {
       "active": "Ya tienes {{label}} aquí. Vuelve a iniciar sesión en ella o usa otra cuenta.",
-      "signedOut": "{{label}} cerró sesión aquí. Vuelve a iniciar sesión y sus agentes la siguen usando."
+      "signedOut": "{{label}} está desconectada aquí. Vuelve a iniciar sesión y sus agentes la siguen usando."
     },
     "signInFor": "Iniciar sesión para {{name}}",
     "signInFor_female": "Iniciar sesión para {{name}}",
@@ -6807,7 +6807,7 @@
         "planModel": "Modelo",
         "account": "Cuenta",
         "accountWho": "Solo cuentas de {{owner}}, responsable de {{name}}: un plan solo piensa para los agentes de su dueño.",
-        "accountSignedOut": "Sesión cerrada, vuelve a iniciar sesión",
+        "accountSignedOut": "Desconectada, vuelve a iniciar sesión",
         "accountUnknown": "Inicio de sesión sin confirmar, se vuelve a comprobar pronto",
         "thisComputer": "Cuenta de {{computer}}",
         "accountMove": "En uso por {{agents}} · Moverla aquí",
@@ -12184,7 +12184,7 @@
       "tip": "Qué cuenta usan primero los agentes",
       "sub": "Al llegar al límite, los agentes pasan a la siguiente cuenta.",
       "group": "{{maker}} · {{computer}}",
-      "signedOut": "Sesión cerrada · se omite",
+      "signedOut": "Desconectada · se omite",
       "skipped": "Se omite",
       "fallback": "Seguir con la clave de API cuando todos los planes lleguen al límite",
       "fallbackHint": "Apagado: los agentes esperan a que se renueve el primer plan. Encendido: siguen con la clave de API del espacio de trabajo, que se paga por uso. Una misión nunca."
@@ -12254,7 +12254,7 @@
       "retried": "El próximo mensaje vuelve a probar esta cuenta."
     },
     "useReason": {
-      "signed_out": "Sesión cerrada",
+      "signed_out": "Desconectada",
       "held": "En espera",
       "owner_left": "{{owner}} salió del workspace",
       "owner_only": "Solo {{owner}} la usa",
@@ -12357,8 +12357,8 @@
       "usedBy_other": "{{agents}} piensan con él",
       "noAgent": "Todavía sin agente",
       "ownOn": "Sesión iniciada en {{computer}} · sus agentes piensan con él",
-      "signedOut": "Sesión cerrada. Vuelve a iniciar sesión para que tus agentes puedan usarlo.",
-      "signedOutWhy": "Sesión cerrada {{when}}: {{reason}}. Vuelve a iniciar sesión para que tus agentes puedan usarlo.",
+      "signedOut": "Desconectada. Vuelve a iniciar sesión para que tus agentes puedan usarla.",
+      "signedOutWhy": "Desconectada {{when}}: {{reason}}. Vuelve a iniciar sesión para que tus agentes puedan usarla.",
       "refusedReason": "el inicio de sesión fue rechazado",
       "refusedReasonHttp": "el inicio de sesión fue rechazado (HTTP {{status}})",
       "signedOutFor_one": "{{agents}} quedó sin sesión.",
@@ -20942,7 +20942,7 @@
     }
   },
   "usageViews": {
-    "signedOut": "Sesión cerrada",
+    "signedOut": "Desconectada",
     "whose": "De {{name}}",
     "order": {
       "title": "{{plan}} · Orden de uso",
@@ -21889,7 +21889,7 @@
       "work_end_canceledBy": "Detenido por {{name}} después de {{minutes}} min.",
       "no_ai": "Todavía no puedo responder: no tengo una IA conectada.",
       "person_limit": "Quien pidió llegó a su límite de uso de este mes.",
-      "no_ai_signed_out": "Todavía no puedo responder: mi IA tiene la sesión cerrada.",
+      "no_ai_signed_out": "Todavía no puedo responder: mi IA está desconectada.",
       "no_ai_not_signed_in": "Todavía no puedo responder: {{brain}} no tiene la sesión iniciada en mi computadora.",
       "no_ai_computer_away": "Ahora no puedo responder: la computadora de mi plan no está disponible.",
       "no_ai_computer_failed": "Ahora no puedo responder: la computadora de mi plan tuvo un problema.",

@@ -10251,7 +10251,7 @@
     "value": "You already have {{label}} here. Sign in to it again, or use another account."
   },
   "connectAi.reuse.signedOut": {
-    "value": "{{label}} is signed out here. Sign in to it again and its agents keep it."
+    "value": "{{label}} is disconnected here. Sign in to it again and its agents keep it."
   },
   "connectAi.signInFor": {
     "value": "Sign in for {{name}}"
@@ -16190,7 +16190,7 @@
     "value": "Only accounts of {{owner}}, who is responsible for {{name}}: a plan thinks only for its owner's agents."
   },
   "agentPage.work.brain.accountSignedOut": {
-    "value": "Signed out, sign in again"
+    "value": "Disconnected, sign in again"
   },
   "agentPage.work.brain.accountUnknown": {
     "value": "Sign-in not confirmed, checked again soon"
@@ -28642,7 +28642,7 @@
     "value": "{{maker}} · {{computer}}"
   },
   "aiHub.order.signedOut": {
-    "value": "Signed out · skipped"
+    "value": "Disconnected · skipped"
   },
   "aiHub.order.skipped": {
     "value": "Skipped"
@@ -28804,7 +28804,7 @@
     "value": "The next message tries this account again."
   },
   "aiAccounts.useReason.signed_out": {
-    "value": "Signed out"
+    "value": "Disconnected"
   },
   "aiAccounts.useReason.held": {
     "value": "On hold"
@@ -29034,10 +29034,10 @@
     "value": "Signed in on {{computer}} · its agents think with it"
   },
   "aiAccounts.page.signedOut": {
-    "value": "Signed out. Sign in again so your agents can use it."
+    "value": "Disconnected. Sign in again so your agents can use it."
   },
   "aiAccounts.page.signedOutWhy": {
-    "value": "Signed out {{when}}: {{reason}}. Sign in again so your agents can use it."
+    "value": "Disconnected {{when}}: {{reason}}. Sign in again so your agents can use it."
   },
   "aiAccounts.page.refusedReason": {
     "value": "the sign-in was refused"
@@ -49902,7 +49902,7 @@
     "value": "Message {{name}}"
   },
   "usageViews.signedOut": {
-    "value": "Signed out"
+    "value": "Disconnected"
   },
   "usageViews.whose": {
     "value": "{{name}}'s"
@@ -52367,7 +52367,7 @@
     "value": "The person who asked reached their usage limit for this month."
   },
   "chat.body.no_ai_signed_out": {
-    "value": "I can't answer yet: my AI is signed out."
+    "value": "I can't answer yet: my AI is disconnected."
   },
   "chat.body.no_ai_not_signed_in": {
     "value": "I can't answer yet: {{brain}} isn't signed in on my computer."
