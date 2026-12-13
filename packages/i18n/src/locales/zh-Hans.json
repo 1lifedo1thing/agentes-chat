@@ -25524,9 +25524,7 @@
     "connecting": "正在连接",
     "reconnecting": "正在重新连接",
     "chip": {
-      "listening": "在听",
-      "thinking": "在思考",
-      "speaking": "在说话"
+      "thinking": "在思考"
     },
     "joiningSoon": "{{name}} 马上加入",
     "capped": "本月的语音时长已用完。{{name}} 会继续听、做笔记，并在聊天中回复。语音将于 {{date}} 恢复。",

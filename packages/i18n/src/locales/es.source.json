@@ -63610,14 +63610,8 @@
   "call.reconnecting": {
     "value": "Reconnecting"
   },
-  "call.chip.listening": {
-    "value": "Listening"
-  },
   "call.chip.thinking": {
     "value": "Thinking"
-  },
-  "call.chip.speaking": {
-    "value": "Speaking"
   },
   "call.joiningSoon": {
     "value": "{{name}} will join in a moment"

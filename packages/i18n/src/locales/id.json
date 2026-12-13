@@ -25445,9 +25445,7 @@
     "connecting": "Menghubungkan",
     "reconnecting": "Menghubungkan ulang",
     "chip": {
-      "listening": "Mendengarkan",
-      "thinking": "Berpikir",
-      "speaking": "Berbicara"
+      "thinking": "Berpikir"
     },
     "joiningSoon": "{{name}} akan bergabung sebentar lagi",
     "capped": "Waktu suara bulan ini sudah habis. {{name}} tetap mendengarkan, mencatat, dan menjawab di chat. Suara kembali pada {{date}}.",

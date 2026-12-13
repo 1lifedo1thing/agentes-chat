@@ -26962,9 +26962,7 @@
     "connecting": "Connessione",
     "reconnecting": "Riconnessione",
     "chip": {
-      "listening": "In ascolto",
-      "thinking": "Sta pensando",
-      "speaking": "Sta parlando"
+      "thinking": "Sta pensando"
     },
     "joiningSoon": "{{name}} si unirà tra un attimo",
     "capped": "Il tempo di voce di questo mese è finito. {{name}} continua ad ascoltare, prende appunti e risponde in chat. La voce torna il {{date}}.",

@@ -28088,9 +28088,7 @@ export const en = {
     reconnecting: "Reconnecting",
     /** An agent's state on its tile. */
     chip: {
-      listening: "Listening",
       thinking: "Thinking",
-      speaking: "Speaking",
     },
     /** An agent waiting for its voice to start: never "full" or "unavailable". */
     joiningSoon: "{{name}} will join in a moment",

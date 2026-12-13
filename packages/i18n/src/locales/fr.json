@@ -26942,9 +26942,7 @@
     "connecting": "Connexion",
     "reconnecting": "Reconnexion",
     "chip": {
-      "listening": "À l'écoute",
-      "thinking": "Réfléchit",
-      "speaking": "Parle"
+      "thinking": "Réfléchit"
     },
     "joiningSoon": "{{name}} arrive dans un instant",
     "capped": "Le temps de voix de ce mois est épuisé. {{name}} continue d'écouter, prend des notes et répond dans le chat. La voix revient le {{date}}.",

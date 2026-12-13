@@ -25338,9 +25338,7 @@
     "connecting": "接続中",
     "reconnecting": "再接続中",
     "chip": {
-      "listening": "聞いています",
-      "thinking": "考えています",
-      "speaking": "話しています"
+      "thinking": "考えています"
     },
     "joiningSoon": "{{name}}はまもなく参加します",
     "capped": "今月の音声時間を使い切りました。{{name}}は引き続き聞いてメモを取り、チャットで返答します。音声は{{date}}に戻ります。",

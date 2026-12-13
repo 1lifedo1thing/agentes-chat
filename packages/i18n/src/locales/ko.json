@@ -25330,9 +25330,7 @@
     "connecting": "연결 중",
     "reconnecting": "다시 연결 중",
     "chip": {
-      "listening": "듣는 중",
-      "thinking": "생각 중",
-      "speaking": "말하는 중"
+      "thinking": "생각 중"
     },
     "joiningSoon": "{{name}}이(가) 곧 참여해요",
     "capped": "이번 달 음성 시간을 다 썼어요. {{name}}은(는) 계속 듣고 메모하며 채팅으로 답해요. 음성은 {{date}}에 돌아와요.",

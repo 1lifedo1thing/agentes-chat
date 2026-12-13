@@ -26117,9 +26117,7 @@
     "connecting": "Verbinden",
     "reconnecting": "Neu verbinden",
     "chip": {
-      "listening": "Hört zu",
-      "thinking": "Denkt nach",
-      "speaking": "Spricht"
+      "thinking": "Denkt nach"
     },
     "joiningSoon": "{{name}} kommt gleich dazu",
     "capped": "Die Sprechzeit für diesen Monat ist aufgebraucht. {{name}} hört weiter zu, macht Notizen und antwortet im Chat. Die Stimme ist am {{date}} wieder da.",

@@ -27453,9 +27453,7 @@ export const ptBR = {
     connecting: "Conectando",
     reconnecting: "Reconectando",
     chip: {
-      listening: "Ouvindo",
       thinking: "Pensando",
-      speaking: "Falando",
     },
     joiningSoon: "{{name}} entra em instantes",
     capped:
