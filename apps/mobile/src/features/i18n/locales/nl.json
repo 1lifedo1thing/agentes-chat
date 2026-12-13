@@ -2832,13 +2832,11 @@
     "pinned": "Bovenaan vastgezet",
     "unpinned": "Losgemaakt",
     "widget": {
-      "caresFor": "{{name}} zorgt ervoor",
       "refreshing": "{{name}} werkt hem bij.",
       "scheduleSaved": "Hij werkt nu {{schedule}} bij",
       "alertSaved": "Melding opgeslagen",
       "removed": "Widget verwijderd. Zijn routine is gestopt.",
       "routine": "Zijn routine",
-      "onBoard": "Waar hij staat",
       "title": "Titel",
       "titlePlaceholder": "Een korte naam voor de widget",
       "titleSaved": "Titel opgeslagen"

@@ -3072,13 +3072,11 @@
     "pinned": "Przypięto na górze",
     "unpinned": "Odpięto",
     "widget": {
-      "caresFor": "{{name}} się nim zajmuje",
       "refreshing": "{{name}} go aktualizuje.",
       "scheduleSaved": "Teraz aktualizuje się {{schedule}}",
       "alertSaved": "Zapisano alert",
       "removed": "Usunięto widżet. Jego rutyna się zatrzymała.",
       "routine": "Jego rutyna",
-      "onBoard": "Gdzie jest",
       "title": "Tytuł",
       "titlePlaceholder": "Krótka nazwa widżetu",
       "titleSaved": "Zapisano tytuł"

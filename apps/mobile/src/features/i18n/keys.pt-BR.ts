@@ -2966,13 +2966,11 @@ export const featureKeysPtBR = {
     pinned: "Fixado no topo",
     unpinned: "Desafixado",
     widget: {
-      caresFor: "{{name}} cuida",
       refreshing: "{{name}} está atualizando.",
       scheduleSaved: "Agora atualiza {{schedule}}",
       alertSaved: "Aviso salvo",
       removed: "Widget tirado. A rotina parou.",
       routine: "A rotina dele",
-      onBoard: "Onde está",
       title: "Título",
       titlePlaceholder: "Um nome curto para o widget",
       titleSaved: "Título salvo",

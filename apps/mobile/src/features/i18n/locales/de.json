@@ -2832,13 +2832,11 @@
     "pinned": "Oben angeheftet",
     "unpinned": "Gelöst",
     "widget": {
-      "caresFor": "{{name}} kümmert sich darum",
       "refreshing": "{{name}} aktualisiert es.",
       "scheduleSaved": "Es aktualisiert sich jetzt {{schedule}}",
       "alertSaved": "Alarm gespeichert",
       "removed": "Widget entfernt. Seine Routine wurde gestoppt.",
       "routine": "Seine Routine",
-      "onBoard": "Wo es ist",
       "title": "Titel",
       "titlePlaceholder": "Ein kurzer Name für das Widget",
       "titleSaved": "Titel gespeichert"

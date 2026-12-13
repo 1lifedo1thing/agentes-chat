@@ -2712,13 +2712,11 @@
     "pinned": "Disematkan di atas",
     "unpinned": "Sematan dilepas",
     "widget": {
-      "caresFor": "{{name}} mengurusnya",
       "refreshing": "{{name}} sedang memperbaruinya.",
       "scheduleSaved": "Sekarang diperbarui {{schedule}}",
       "alertSaved": "Peringatan disimpan",
       "removed": "Widget dihapus. Rutinitasnya berhenti.",
       "routine": "Rutinitasnya",
-      "onBoard": "Lokasinya",
       "title": "Judul",
       "titlePlaceholder": "Nama singkat untuk widget",
       "titleSaved": "Judul disimpan"

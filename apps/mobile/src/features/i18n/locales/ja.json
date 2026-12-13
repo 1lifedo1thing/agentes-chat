@@ -2712,13 +2712,11 @@
     "pinned": "上部に固定しました",
     "unpinned": "固定を解除しました",
     "widget": {
-      "caresFor": "{{name}}が担当しています",
       "refreshing": "{{name}}が更新しています。",
       "scheduleSaved": "{{schedule}}更新するようにしました",
       "alertSaved": "アラートを保存しました",
       "removed": "ウィジェットを削除しました。ルーティンは停止しました。",
       "routine": "ルーティン",
-      "onBoard": "配置場所",
       "title": "タイトル",
       "titlePlaceholder": "ウィジェットの短い名前",
       "titleSaved": "タイトルを保存しました"

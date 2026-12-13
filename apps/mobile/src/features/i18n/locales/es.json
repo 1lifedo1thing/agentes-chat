@@ -2942,13 +2942,11 @@
     "pinned": "Fijado arriba",
     "unpinned": "Ya no está fijado",
     "widget": {
-      "caresFor": "{{name}} lo cuida",
       "refreshing": "{{name}} lo está actualizando.",
       "scheduleSaved": "Ahora se actualiza {{schedule}}",
       "alertSaved": "Alerta guardada",
       "removed": "Widget quitado. Su rutina se detuvo.",
       "routine": "Su rutina",
-      "onBoard": "Dónde está",
       "title": "Título",
       "titlePlaceholder": "Un nombre corto para el widget",
       "titleSaved": "Título guardado"

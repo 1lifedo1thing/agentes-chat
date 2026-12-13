@@ -3156,13 +3156,11 @@ export const featureKeysEn = {
     pinned: "Pinned to the top",
     unpinned: "Unpinned",
     widget: {
-      caresFor: "{{name}} looks after it",
       refreshing: "{{name}} is updating it.",
       scheduleSaved: "It updates {{schedule}} now",
       alertSaved: "Alert saved",
       removed: "Widget removed. Its routine stopped.",
       routine: "Its routine",
-      onBoard: "Where it is",
       title: "Title",
       titlePlaceholder: "A short name for the widget",
       titleSaved: "Title saved",
