@@ -204,6 +204,10 @@
     background: var(--plate);
     box-shadow: none;
   }
+  /* The DM's line under the name (DmPage) keeps only what the agent is, at the width its pill gives way. */
+  .channel__topic-tail {
+    display: none;
+  }
 }
 /* A code session's status line (ADR 0215): quiet words under the composer, a plate only under the pointer or open. */
 .mp-trigger[data-size="status"],
