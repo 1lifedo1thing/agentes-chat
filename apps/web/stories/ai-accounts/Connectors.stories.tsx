@@ -8,9 +8,10 @@ const meta = {
   title: "Web/AI accounts/Connectors",
   parameters: {
     covers: {
-      route: "/org/$orgId/connectors",
+      route: "/org/$orgId/settings/$section",
       files: [
-        "components/ConnectorStore.tsx",
+        "components/AppStore.tsx",
+        "components/app-store-context.tsx",
         "components/ConnectorCatalog.tsx",
         "components/Connectors.tsx",
         "components/ConnectFlow.tsx",
@@ -24,19 +25,20 @@ const meta = {
 } satisfies Meta;
 export default meta;
 
-const STORE = `/org/${ORG_ID}/connectors`;
 const SETTINGS = `/org/${ORG_ID}/settings/connectors`;
+/** The app store, a dialog over Settings › Apps. */
+const STORE = `${SETTINGS}?apps=store`;
 
 /** The seeded GitHub connection's dialog, over Settings' list. */
 const GITHUB = `${SETTINGS}?service=on:conn-gh`;
 
-/** The store: featured services, the categories, what is already connected. */
+/** The store: the categories beside the page, featured services, what is already connected. */
 export const Store: StoryObj = screen(STORE, {});
 
-/** A category reached by Tab: its ring whole inside the strip, which scrolls sideways and clips what it holds. */
+/** A category reached by Tab: its ring whole inside the list, which scrolls and clips what it holds. */
 export const StoreCategoryFocused: StoryObj = screen(STORE, {
   play: async () => {
-    await keyFocus(await onPage(".store-cats button"));
+    await keyFocus(await onPage(".app-store .ac-dialog__navitem"));
   },
 });
 
@@ -44,10 +46,10 @@ export const StoreCategoryFocused: StoryObj = screen(STORE, {
 export const ServicePage: StoryObj = screen(GITHUB, {});
 
 /** A connected service as the store shows it. */
-export const StoreServiceConnected: StoryObj = screen(`${STORE}?service=github`, {});
+export const StoreServiceConnected: StoryObj = screen(`${STORE}&app=github`, {});
 
 /** A service not connected yet: its page offers the connect button. */
-export const ServicePageNotConnected: StoryObj = screen(`${STORE}?service=sentry`, {});
+export const ServicePageNotConnected: StoryObj = screen(`${STORE}&app=sentry`, {});
 
 /** A connection whose sign-in ended: it asks to be reconnected. */
 export const NeedsReconnect: StoryObj = screen(GITHUB, {

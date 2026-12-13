@@ -2192,6 +2192,7 @@
     "unshown": "Tidak bisa ditampilkan",
     "more": "Lainnya",
     "customizeSidebar": "Sesuaikan sidebar",
+    "appStore": "Toko aplikasi",
     "sidebarMenu": {
       "title": "Bilah samping",
       "newChannel": "Kanal baru",
@@ -2403,8 +2404,8 @@
     "label": "Alat",
     "settings": "Pengaturan",
     "settingsWorkspace": "Pengaturan {{org}}",
-    "settingsWorkspaceDesc": "Orang, agen, konektor, dan paket.",
-    "settingsPersonalDesc": "Akun Anda, agen, konektor, dan paket.",
+    "settingsWorkspaceDesc": "Orang, agen, aplikasi, dan paket.",
+    "settingsPersonalDesc": "Akun Anda, agen, aplikasi, dan paket.",
     "find": "Cari",
     "settingsServer": "Server ini",
     "settingsDevice": "{{device}} ini",
@@ -6175,7 +6176,7 @@
       "close": "Tutup",
       "exact": "Tindakan persisnya",
       "builtIn": "Alat agentes.chat",
-      "orgConnector": "Konektor ruang kerjamu",
+      "orgConnector": "Aplikasi ruang kerjamu",
       "bound": "Hanya untuk nilai ini: perubahan apa pun butuh persetujuan baru.",
       "why": "Alasan",
       "trail": "Bagaimana sampai di sini",
@@ -6268,7 +6269,7 @@
     "tokensCount": "{{tokens}} token",
     "usageHidden": "Hanya admin yang melihat pengeluaran agen.",
     "viewRuns": "Lihat proses",
-    "permissionsNone": "{{org}} belum menghubungkan konektor apa pun. Setelah terhubung, izinnya muncul di sini.",
+    "permissionsNone": "{{org}} belum menghubungkan aplikasi apa pun. Setelah terhubung, izinnya muncul di sini.",
     "noPermission": "Tanpa izin",
     "asksApproval": "{{scopes}} meminta persetujuan",
     "viewMemory": "Lihat memori",
@@ -6760,7 +6761,7 @@
       "levelWrite": "{{name}} · melihat dan mengubah, bertanya sebelum tindakan sensitif",
       "levelCustom": "{{name}} · beberapa tindakan",
       "seeAccess": "Lihat akses",
-      "noConnectors": "Tidak ada konektor yang diizinkan.",
+      "noConnectors": "Tidak ada aplikasi yang diizinkan.",
       "andMore": "dan {{count}} lainnya",
       "who": "Siapa penanggung jawabnya",
       "who_female": "Siapa penanggung jawabnya",
@@ -6781,7 +6782,7 @@
       "diff": "Yang berubah di instruksi"
     },
     "access": {
-      "search": "Cari konektor atau area",
+      "search": "Cari aplikasi atau area",
       "filter": "Filter",
       "filters": {
         "all": "Semua",
@@ -6789,11 +6790,11 @@
         "ask": "Minta persetujuan"
       },
       "setAll": "Ubah semua",
-      "connectorsPersonal": "Konektormu",
+      "connectorsPersonal": "Aplikasimu",
       "builtin": "Bawaan agentes",
       "noMatch": "Tidak ada yang cocok dengan “{{q}}”",
       "noneHere": "Tidak ada apa pun di filter ini",
-      "fineTune": "Pengaturan detail, per alat, ada di konektor. Di sini satu level per aplikasi.",
+      "fineTune": "Pengaturan detail, per alat, ada di Aplikasi. Di sini satu level per aplikasi.",
       "always": {
         "title": "Selalu disetujui",
         "help": "Berjalan tanpa bertanya, dengan nilai apa pun.",
@@ -7717,7 +7718,7 @@
     "noInstructions_female": "Tanpa instruksi, {{name}} hanya mengikuti konteks ruang kerja.",
     "connectedCount_other": "{{count}} terhubung oleh ruang kerja",
     "all": "Semua:",
-    "connectorsLabel": "Konektor dan level",
+    "connectorsLabel": "Aplikasi dan level",
     "connectOther": "Hubungkan aplikasi lain",
     "approvalsNote": "Merge, deploy, dan rollback meminta persetujuan di chat, kecuali agen diatur untuk tidak pernah bertanya.",
     "approverOwner": "{{name}} yang menyetujui.",
@@ -8441,7 +8442,7 @@
     },
     "settings": {
       "title": "Pengaturan ruang kerja",
-      "text": "Nama, konteks, kunci, dan konektor ruang kerja akan ada di sini."
+      "text": "Nama, konteks, kunci, dan aplikasi ruang kerja akan ada di sini."
     },
     "soon": "Segera hadir",
     "goToChannel": "Ke #{{channel}}",
@@ -9217,7 +9218,7 @@
         "sentry": "Sentry memanggil dengan secret lain. Tempel lagi Client Secret integrasinya."
       },
       "timeout": "Tidak ada yang masuk dalam 3 menit. Periksa URL dan secret, lalu uji lagi.",
-      "adminOnly": "Orang yang mengelola konektor menyalakan webhook {{provider}}. Minta admin membuka rutinitas ini.",
+      "adminOnly": "Orang yang mengelola aplikasi menyalakan webhook {{provider}}. Minta admin membuka rutinitas ini.",
       "test": "Uji",
       "retest": "Uji lagi",
       "copied": "Disalin.",
@@ -9646,7 +9647,7 @@
       "frequency": "Frekuensi",
       "timezone": "Zona waktu",
       "event": "Peristiwa",
-      "eventHelp": "Datang lewat konektor {{org}}. Agen menerima peristiwa itu sebagai konteks.",
+      "eventHelp": "Datang lewat aplikasi {{org}}. Agen menerima peristiwa itu sebagai konteks.",
       "cancel": "Batal",
       "create": "Buat rutinitas",
       "created": "Rutinitas dibuat.",
@@ -10983,9 +10984,9 @@
       "lead": "{{repo}} sepertinya privat atau tidak ada.",
       "connect": "Hubungkan GitHub untuk membaca repositori privat.",
       "connectButton": "Hubungkan GitHub",
-      "ask": "Minta orang yang mengelola konektor untuk menghubungkan GitHub.",
+      "ask": "Minta orang yang mengelola aplikasi untuk menghubungkan GitHub.",
       "unreached": "GitHub yang terhubung juga tidak bisa menjangkaunya. Beri akun yang terhubung akses di GitHub.",
-      "askAccess": "GitHub yang terhubung juga tidak bisa menjangkaunya. Minta orang yang mengelola konektor untuk memberinya akses.",
+      "askAccess": "GitHub yang terhubung juga tidak bisa menjangkaunya. Minta orang yang mengelola aplikasi untuk memberinya akses.",
       "refused": "GitHub menolak koneksi ruang kerja. Hubungkan GitHub lagi.",
       "app": "GitHub App tidak bisa menjangkaunya. Tambahkan repositori ke aplikasi di {{owner}} atau hubungkan GitHub."
     },
@@ -12066,6 +12067,7 @@
     "accountKeywords": "tema tampilan terang gelap mode malam bahasa theme language",
     "newChannel": "Kanal baru",
     "createKeywords": "buat baru tambah create new",
+    "appsKeywords": "aplikasi app toko hubungkan konektor integrasi mcp layanan",
     "empty": "Tidak ada hasil untuk “{{q}}”."
   },
   "recents": {
@@ -12151,7 +12153,7 @@
       "closeDirty_other": "{{count}} file yang terbuka punya perubahan yang belum kamu simpan. Perubahan itu hilang saat sesi ditutup.",
       "failed": "Worktree tidak bisa disiapkan.",
       "retry": "Coba lagi",
-      "githubAccess": "Workspace ini tidak punya akses ke repositori ini. Hubungkan di Pengaturan › Konektor."
+      "githubAccess": "Workspace ini tidak punya akses ke repositori ini. Hubungkan di Pengaturan › Aplikasi."
     },
     "leave": {
       "title": "Keluar tanpa menyimpan?",
@@ -13392,12 +13394,12 @@
   },
   "access": {
     "matrixTitle": "Akses agen",
-    "matrixHint": "Secara default, tindakan sensitif (merge, deploy, berbagi, bayar) meminta persetujuan. Untuk mengaturnya per alat, buka konektornya.",
+    "matrixHint": "Secara default, tindakan sensitif (merge, deploy, berbagi, bayar) meminta persetujuan. Untuk mengaturnya per alat, buka aplikasinya di Aplikasi.",
     "matrixHow": "Klik sel untuk mengubah levelnya.",
-    "openConnectors": "Buka Konektor",
+    "openConnectors": "Buka Aplikasi",
     "kindLabel": "Tampilkan",
     "kind": {
-      "connectors": "Konektor",
+      "connectors": "Aplikasi",
       "builtin": "Bawaan"
     },
     "agentCol": "Agen",
@@ -13430,7 +13432,7 @@
     "noConnectors": "Hubungkan aplikasi ruang kerja sekali dan atur akses setiap agen di sini.",
     "noConnectorsTitle": "Pilih yang boleh dipakai tiap agen",
     "noConnectorsViewerTitle": "Lihat apa yang bisa dipakai agen",
-    "noConnectorsViewer": "Orang yang mengelola konektor menambahkan aplikasinya, lalu muncul di sini.",
+    "noConnectorsViewer": "Orang yang mengelola aplikasi menghubungkannya, lalu muncul di sini.",
     "unavailable": "Kontrol akses belum tersedia di server ini.",
     "area": {
       "context": "Konteks dan memori",
@@ -14033,14 +14035,14 @@
     "notUninstalled": "Aplikasi dihapus di sini, tapi GitHub belum mengonfirmasi pencopotan dari {{account}}. Copot di sana.",
     "openPage": "Buka",
     "installed": "Aplikasi agentes.chat terpasang.",
-    "requested": "Hanya pemilik akun GitHub itu yang bisa memasang aplikasinya. Minta dia memasangnya dari Konektor › GitHub di ruang kerja ini.",
+    "requested": "Hanya pemilik akun GitHub itu yang bisa memasang aplikasinya. Minta dia memasangnya dari Aplikasi › GitHub di ruang kerja ini.",
     "notVisible": "Akun GitHub-mu tidak bisa melihat pemasangan itu. Pasang dengan akun yang punya akses ke sana.",
     "otherWorkspace": "Akun GitHub itu sudah terhubung ke ruang kerja lain. Hapus aplikasinya di sana sebelum memasangnya di sini.",
-    "installedOutside": "Aplikasinya dipasang di akun GitHub itu di luar agentes.chat. Hapus di GitHub, lalu pasang lagi dari Konektor › GitHub.",
+    "installedOutside": "Aplikasinya dipasang di akun GitHub itu di luar agentes.chat. Hapus di GitHub, lalu pasang lagi dari Aplikasi › GitHub.",
     "ownerUnknown": "GitHub tidak memberi tahu siapa pemilik organisasi itu. Pengelola server perlu menambahkan izin organisasi Members (hanya baca) ke aplikasi GitHub, lalu kamu pasang lagi.",
     "misconfigured": "Aplikasi GitHub di server memakai kunci rahasia yang salah, jadi pemasangan tidak bisa selesai. Pengelola server perlu mengganti kunci itu di pengaturan aplikasi.",
     "connectAccount": "Hubungkan akun GitHub",
-    "ownerHint": "Pemilik server ini bisa membuat aplikasi GitHub di sini, di Konektor.",
+    "ownerHint": "Pemilik server ini bisa membuat aplikasi GitHub di sini, di Aplikasi.",
     "polled": "GitHub tidak dapat mengirim event-nya ke server ini, jadi agen memeriksa GitHub setiap menit, di repositori tempat mereka bekerja. Sebutan aplikasi di repositori lain tidak terdengar.",
     "viaApp": "Lewat aplikasi agentes.chat di {{accounts}}",
     "disconnectApp": "Aplikasi agentes.chat juga dicopot dari {{accounts}} di GitHub.",
@@ -14145,8 +14147,8 @@
   },
   "oauthReturn": {
     "cancelled": "Koneksi dibatalkan. Tidak ada yang berubah.",
-    "expired": "Tautan itu sudah kedaluwarsa. Mulai lagi dari Konektor.",
-    "used": "Tautan itu sudah dipakai. Jika belum terhubung, mulai lagi dari Konektor.",
+    "expired": "Tautan itu sudah kedaluwarsa. Mulai lagi dari Aplikasi.",
+    "used": "Tautan itu sudah dipakai. Jika belum terhubung, mulai lagi dari Aplikasi.",
     "otherAccount": "Selesaikan dengan akun yang memulainya. Browser ini masuk dengan akun lain.",
     "failed": "Tidak bisa terhubung. Coba lagi sebentar lagi."
   },
@@ -14206,6 +14208,10 @@
     "deniedRun_female": "{{repo}} bukan salah satu repositori {{name}}.",
     "added": "{{repo}} masuk ke daftar saat kamu menyimpan."
   },
+  "appStore": {
+    "title": "Toko aplikasi",
+    "manage": "Kelola aplikasi"
+  },
   "connectors": {
     "store": {
       "featured": "Unggulan",
@@ -14213,8 +14219,8 @@
       "more": "Lihat selengkapnya",
       "moreName": "Lihat selengkapnya tentang {{name}}",
       "connected": "Terhubung",
-      "browse": "Jelajahi konektor",
-      "notListed": "Ada layanan yang tidak ada di toko?",
+      "browse": "Buka toko aplikasi",
+      "notListed": "Ada aplikasi yang tidak ada di toko?",
       "howLabel": "Cara terhubung",
       "whoAll": "Semua agen",
       "whoChoose": "Kamu pilih nanti",
@@ -14228,7 +14234,7 @@
       "account": "Akun",
       "toolsText": "Apa yang bisa dilakukan agen dengannya, dan apa yang menanyakan kamu.",
       "addressesText": "Dengan siapa agen bisa berbicara lewat kotak surat ini.",
-      "bandTitle_other": "{{count}} layanan untuk dihubungkan",
+      "bandTitle_other": "{{count}} aplikasi untuk dihubungkan",
       "appMissing": "Belum dibuat",
       "appEvents": "Aplikasi kekurangan event",
       "appLine": "Aplikasi server ini",
@@ -14241,8 +14247,8 @@
       "appPassword": "Kata sandi aplikasi",
       "addressPassword": "Alamat dan kata sandi"
     },
-    "title": "Konektor",
-    "add": "Tambah konektor",
+    "title": "Aplikasi",
+    "add": "Tambah aplikasi",
     "personal": {
       "note": "Hanya kamu yang membuka koneksi ini. Agenmu hanya menggunakannya saat kamu minta.",
       "noteOne": "Hanya kamu yang membuka koneksi ini. Agenmu hanya menggunakannya saat kamu minta.",
@@ -14288,16 +14294,16 @@
       "social": "Media sosial",
       "email": "Email",
       "messaging": "Perpesanan",
-      "appStores": "Toko aplikasi"
+      "appStores": "Rilis aplikasi"
     },
-    "emptyCategory": "Belum ada konektor di kategori ini",
+    "emptyCategory": "Belum ada aplikasi di kategori ini",
     "soon": "Segera",
     "connectName": "Hubungkan {{name}}",
     "reconnectName": "Hubungkan ulang {{name}}",
     "addAccountName": "Tambah akun {{name}} lain",
-    "search": "Cari konektor",
+    "search": "Cari aplikasi",
     "searchPlaceholder": "Cari berdasarkan nama atau fungsinya",
-    "empty": "Tidak ada konektor yang cocok dengan “{{q}}”",
+    "empty": "Tidak ada aplikasi yang cocok dengan “{{q}}”",
     "emptyText": "Kamu bisa menghubungkan layanan apa pun lewat alamatnya.",
     "none": "Agen mulai bekerja di alatmu, hanya dengan akses yang kamu izinkan.",
     "noneTitle": "Hubungkan aplikasi timmu",
@@ -15903,7 +15909,7 @@
     "clearSearch": "Hapus pencarian",
     "noMatch": "Tidak ada hasil untuk “{{q}}”.",
     "noTools": "Server ini tidak menyediakan alat apa pun.",
-    "unreadable": "Tidak dapat membaca alat konektor: {{reason}}",
+    "unreadable": "Tidak dapat membaca alat aplikasi: {{reason}}",
     "refresh": "Cari alat baru",
     "new": "Baru",
     "newCount_other": "{{count}} baru",
@@ -15967,7 +15973,7 @@
     "see": "Lihat",
     "seeAsks": "Lihat yang minta persetujuan",
     "agentTitle": "Yang bisa dipakai {{name}}",
-    "agentSub": "Per konektor dan topik. Secara default, tindakan sensitif minta persetujuan.",
+    "agentSub": "Per aplikasi dan topik. Secara default, tindakan sensitif minta persetujuan.",
     "instructions": {
       "title": "Instruksi server",
       "hint": "Agen yang memakai alat ini mendapat teks ini setelah instruksi mereka sendiri.",
@@ -16620,13 +16626,13 @@
       "fromHelp": "Alamat atau @domain.com. Kosong = dari siapa pun.",
       "subject": "Subjek berisi",
       "text": "Isi berisi",
-      "noMailbox": "Hubungkan kotak surat di Konektor dulu.",
+      "noMailbox": "Hubungkan kotak surat dulu.",
       "readsNone": "{{name}} belum membaca kotak surat mana pun.",
       "cantRead": "{{name}} tidak membaca kotak surat ini.",
       "connectorReadsNone": "{{name}} belum membaca {{connector}}.",
       "connectorCantRead": "{{name}} tidak membaca {{connector}}.",
       "giveAccess": "Beri akses",
-      "openConnectors": "Buka Konektor",
+      "openConnectors": "Buka toko aplikasi",
       "when": "Saat email masuk ke {{address}}",
       "whenFolder": "Saat email masuk ke {{address}} ({{folder}})",
       "whenMillionSend": "Saat email masuk ke MillionSend",
@@ -16975,7 +16981,7 @@
       "audienceEmpty": "Pilih siapa yang melihat."
     },
     "connector": {
-      "labelTaken": "Konektor lain sudah memakai nama ini.",
+      "labelTaken": "Aplikasi lain sudah memakai nama ini.",
       "labelInvalid": "Nama harus terdiri dari 1 sampai 80 karakter.",
       "otherAccount": "Kamu masuk ke akun lain. Untuk menghubungkannya, pakai Tambah akun lain.",
       "accountUnknown": "Kami tidak bisa memastikan akun mana yang kamu pakai untuk masuk. Coba lagi.",
@@ -17065,7 +17071,7 @@
       "alwaysUnavailable": "Permintaan ini tidak bisa disetujui untuk seterusnya. Setujui yang ini saja."
     },
     "mail": {
-      "accountNotFound": "Kotak surat ini sudah tidak terhubung. Hubungkan lagi di Konektor.",
+      "accountNotFound": "Kotak surat ini sudah tidak terhubung. Hubungkan lagi di Aplikasi.",
       "fromNotMailbox": "“Kirim sebagai” harus salah satu alamat kotak surat ini. Pilih yang lain.",
       "ownerOnly": "Hanya {{ownerName}} yang bisa memberi agen akses ke {{address}}: dia yang menghubungkannya.",
       "ownerOnlyUnknown": "Hanya orang yang menghubungkan {{address}} yang bisa memberi agen akses ke sana."
@@ -18801,7 +18807,7 @@
       "canSend": "Mengirim pesan atas namamu, ditandai via {{app}}.",
       "canSendNameless": "Mengirim pesan atas namamu.",
       "canRead": "Membaca balasan dan apa yang sedang dikerjakan agen.",
-      "canManage": "Membuat perubahan yang bisa kamu buat di agentes.chat atas namamu: agen, rutinitas, kanal, konektor, dan pengaturan, masing-masing dicatat dengan nama aplikasi ini.",
+      "canManage": "Membuat perubahan yang bisa kamu buat di agentes.chat atas namamu: agen, rutinitas, kanal, aplikasi, dan pengaturan, masing-masing dicatat dengan nama aplikasi ini.",
       "never": "Tidak pernah",
       "neverApprove": "Memutuskan persetujuan yang tidak bisa kamu putuskan sendiri.",
       "neverSettings": "Mengubah apa pun yang tidak diizinkan oleh izinmu.",
@@ -19019,7 +19025,7 @@
         "agent": "agen",
         "machine": "komputer",
         "sandbox": "pengaturan Jalankan kode",
-        "connector": "konektor",
+        "connector": "aplikasi",
         "database": "database",
         "mail_account": "akun email",
         "mail": "email",
@@ -19113,7 +19119,7 @@
       "roles": "Peran",
       "vault": "Vault",
       "access": "Agen dan akses",
-      "connectors": "Konektor dan MCP",
+      "connectors": "Aplikasi",
       "skills": "Skill",
       "storage": "Penyimpanan",
       "computers": "Komputer",
@@ -19146,8 +19152,8 @@
       "invites": "Siapa yang bisa masuk dan apa yang didapat.",
       "roles": "Setiap peran menambah izin, kanal, dan agen.",
       "vault": "Kata sandi, kunci, dan kontak agenmu. Mereka tidak pernah melihat kata sandi.",
-      "access": "Yang bisa dipakai tiap agen: satu tingkat per konektor.",
-      "connectors": "Layanan dan server MCP, dihubungkan untuk tim atau hanya untukmu.",
+      "access": "Yang bisa dipakai tiap agen: satu tingkat per aplikasi.",
+      "connectors": "Aplikasi dan server MCP, dihubungkan untuk tim atau hanya untukmu.",
       "skills": "Instruksi yang dibuka agen saat dibutuhkan.",
       "storage": "Tempat file ruang kerja disimpan.",
       "usage": "Akun AI ruang kerja, dan berapa banyak yang dipakai tiap orang dan tiap agen.",
@@ -21671,7 +21677,7 @@
       "text": "Menghapus semua yang dibuat di dalamnya dan mulai lagi, dengan orang-orang yang sama."
     },
     "goes": "Agen, percakapan, DM, file, tugas, rutinitas, dan memori",
-    "stays": "Orang, peran, undangan, akun AI, komputer, dan konektor",
+    "stays": "Orang, peran, undangan, akun AI, komputer, dan aplikasi",
     "fresh": "Setelah itu ruang kerja terbuka seperti baru, dengan penyiapan awal",
     "plan": "Paketnya tetap sama, tanpa tagihan baru",
     "now": "Terjadi seketika dan tidak bisa dibatalkan.",
@@ -21692,7 +21698,7 @@
       "peopleQuiet": "Mulai sekarang semua orang hanya bisa membacanya",
       "computer": "Komputernya berhenti sekarang dan dibersihkan",
       "computers": "Komputer yang terhubung diputuskan. Folder agen tetap ada di sana sampai agentes.chat dihapus darinya.",
-      "connectors": "Konektor dan kotak surat diputuskan"
+      "connectors": "Aplikasi dan kotak surat diputuskan"
     },
     "undo": "Pemilik mana pun bisa memulihkannya sampai {{date}} pukul {{time}}. Setelah itu, tidak bisa dibatalkan.",
     "export": "Mau menyimpan agennya? <export>Ekspor dulu</export>. File-nya berisi agen, skill, dan rutinitas, bukan percakapan atau file.",
@@ -22708,7 +22714,7 @@
     "search": "Cari agen",
     "list": "Agen",
     "empty": "Tidak ada agen yang cocok dengan “{{q}}”",
-    "noConnectors": "Tanpa konektor",
+    "noConnectors": "Tanpa aplikasi",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -22864,7 +22870,7 @@
       "stillWorking": "Masih bekerja. Data asli bisa butuh satu atau dua menit.",
       "failedTitle": "{{name}} tidak bisa membuatnya",
       "whoButton": "Siapa yang mengurus: {{name}}",
-      "whoHint": "Yang mengurus membuat widget dari apa yang dibacanya lewat konektornya.",
+      "whoHint": "Yang mengurus membuat widget dari apa yang dibacanya lewat aplikasinya.",
       "alert": "Peringatan",
       "alertOn": "Peringatan aktif",
       "alertDone": "Selesai",
@@ -25279,7 +25285,7 @@
       "notice": {
         "title": "Memakai kredit akun X-mu",
         "text": "X menagih setiap pembacaan dan setiap postingan ke akun developer-mu, terpisah dari agentes.chat.",
-        "other": "Lihat konektor X, dengan penggunaan sudah termasuk"
+        "other": "Lihat X lewat MCP, dengan penggunaan sudah termasuk"
       },
       "done": "{{name}} memakai X sebagai {{account}}, dengan kredit aplikasimu. Memposting, membalas, dan mengirim DM menanyakan kamu."
     },
@@ -25446,7 +25452,7 @@
       "computer_update": "{{computer}} perlu diperbarui agar bisa menerima plugin.",
       "computer_taken": "{{agent}} sudah punya plugin ini di {{computer}}. Di sana para agen berbagi satu pengguna, jadi setiap plugin hanya bisa dipasang di satu agen.",
       "no_vault": "Vault tidak tersedia di sini.",
-      "no_connectors": "Konektor tidak tersedia di sini.",
+      "no_connectors": "Aplikasi tidak tersedia di sini.",
       "telegram_taken": "Ruang kerja ini sudah punya bot Telegram yang terhubung.",
       "token_refused": "Telegram menolak token itu. Periksa lalu tempel lagi.",
       "configure_refused": "Program menolak kunci itu. Periksa yang kamu isi lalu coba lagi.",

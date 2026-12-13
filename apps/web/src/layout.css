@@ -14433,9 +14433,8 @@ html:not([data-pointer]) .rh-set__face-edit:focus-visible {
 }
 
 /*
- * Conectores as a store (Settings → Conectores): a title line with the search, the categories as a line of tabs,
- * the suggestions as features on their brand's pixel sky, then services as lines on hairlines (no card in a card),
- * each with its one button. A state is plain text in its color.
+ * The app store (`AppStore`, a dialog) and Settings › Apps: the suggestions as features on their brand's pixel sky, then
+ * services as lines on hairlines (no card in a card), each with its one button. A state is plain text in its color.
  */
 .store {
   display: flex;
@@ -14443,81 +14442,15 @@ html:not([data-pointer]) .rh-set__face-edit:focus-visible {
   gap: 28px;
   min-width: 0;
 }
-.store-top {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+/* The app store keeps one height whichever category shows, so switching never makes it jump: the list beside the page
+   stays, the page scrolls. */
+.app-store {
+  height: min(760px, calc(100vh - 48px - var(--window-top)));
+  /* biome-ignore lint/suspicious/noDuplicateProperties: dvh with a vh fallback for older browsers */
+  height: min(760px, calc(100dvh - 48px - var(--window-top)));
 }
-.store-title {
-  margin: 0 auto 0 0;
-  font: 650 28px / 34px var(--font-display, var(--font-sans));
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  outline: none;
-}
-.store-search {
-  width: 260px;
-}
-/*
- * The categories run past the edge on a narrow page: they scroll sideways and fade out there. The strip clips what it
- * holds, so it keeps the rings' room on every side, its margins giving it back, and draws its hairline (and its fade)
- * where its edges were before that room: nothing moves. Its border stays, clear, for the hairline's own pixel.
- */
-.store-cats {
-  display: flex;
-  gap: 20px;
-  margin: calc(-12px - var(--ring-room)) calc(-1 * var(--ring-room)) calc(-1 * var(--ring-room));
-  padding: var(--ring-room);
-  border-bottom: 1px solid transparent;
-  background:
-    linear-gradient(var(--line), var(--line)) no-repeat left var(--ring-room) bottom calc(var(--ring-room) - 1px) /
-    calc(100% - 2 * var(--ring-room)) 1px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 calc(100% - 48px - var(--ring-room)),
-    transparent calc(100% - var(--ring-room))
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 calc(100% - 48px - var(--ring-room)),
-    transparent calc(100% - var(--ring-room))
-  );
-}
-.store-cats::-webkit-scrollbar {
-  display: none;
-}
-.store-cats button {
-  all: unset;
-  cursor: pointer;
-  flex: none;
-  padding: 8px 0 10px;
-  font-size: 14px;
-  white-space: nowrap;
-  color: var(--muted);
-}
-.store-cats button:last-child {
-  padding-right: 48px;
-}
-.store-cats button:hover {
-  color: var(--ink);
-}
-html:not([data-pointer]) .store-cats button:focus-visible {
-  outline: none;
-  border-radius: 6px;
-  box-shadow: var(--focus-ring);
-}
-.store-cats button[aria-pressed="true"] {
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--ink);
-}
-.store-cats button small {
-  margin-left: 5px;
-  font-size: 12.5px;
-  font-weight: 400;
-  color: var(--faint);
+.app-store__search {
+  flex: 1 1 auto;
 }
 .store-feats {
   display: flex;
@@ -15018,12 +14951,6 @@ html:not([data-pointer]) .store-back:focus-visible {
   justify-content: center;
 }
 @media (max-width: 760px) {
-  .store-top {
-    flex-wrap: wrap;
-  }
-  .store-search {
-    width: 100%;
-  }
   .store-feat[data-side],
   .store-trio,
   .store-rows {
@@ -15044,11 +14971,6 @@ html:not([data-pointer]) .store-back:focus-visible {
   .store-who {
     display: none;
   }
-}
-/* The store as a page of its own (`/connectors`): full width, as Settings, where it opens from. */
-.store-wrap {
-  max-width: none;
-  padding-bottom: 96px;
 }
 .store-sec__head h3:focus {
   outline: none;

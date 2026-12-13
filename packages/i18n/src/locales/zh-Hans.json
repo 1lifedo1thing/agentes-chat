@@ -2192,6 +2192,7 @@
     "unshown": "无法显示",
     "more": "更多",
     "customizeSidebar": "自定义侧边栏",
+    "appStore": "应用商店",
     "sidebarMenu": {
       "title": "侧边栏",
       "newChannel": "新建频道",
@@ -2403,8 +2404,8 @@
     "label": "工具",
     "settings": "设置",
     "settingsWorkspace": "{{org}} 的设置",
-    "settingsWorkspaceDesc": "成员、智能体、连接器和套餐。",
-    "settingsPersonalDesc": "你的账户、智能体、连接器和套餐。",
+    "settingsWorkspaceDesc": "成员、智能体、应用和套餐。",
+    "settingsPersonalDesc": "你的账户、智能体、应用和套餐。",
     "find": "搜索",
     "settingsServer": "这台服务器",
     "settingsDevice": "这台{{device}}",
@@ -6157,7 +6158,7 @@
       "close": "关闭",
       "exact": "具体操作",
       "builtIn": "agentes.chat 工具",
-      "orgConnector": "你工作区的连接器",
+      "orgConnector": "你工作区的应用",
       "bound": "仅限这些参数：任何改动都需要重新审批。",
       "why": "原因",
       "trail": "来龙去脉",
@@ -6255,7 +6256,7 @@
     "tokensCount": "{{tokens}} 个 token",
     "usageHidden": "只有管理员能看到智能体的花费。",
     "viewRuns": "查看运行记录",
-    "permissionsNone": "{{org}} 还没有连接任何连接器。连接后，权限会显示在这里。",
+    "permissionsNone": "{{org}} 还没有连接任何应用。连接后，权限会显示在这里。",
     "noPermission": "无权限",
     "asksApproval": "{{scopes}} 需要审批",
     "viewMemory": "查看记忆",
@@ -6769,7 +6770,7 @@
       "levelWrite": "{{name}} · 查看和更改，敏感操作前会先询问",
       "levelCustom": "{{name}} · 部分操作",
       "seeAccess": "查看权限",
-      "noConnectors": "未允许任何连接器。",
+      "noConnectors": "未允许任何应用。",
       "andMore": "以及另外 {{count}} 个",
       "who": "谁为他负责",
       "who_female": "谁为她负责",
@@ -6790,7 +6791,7 @@
       "diff": "指令的改动"
     },
     "access": {
-      "search": "搜索连接器或领域",
+      "search": "搜索应用或领域",
       "filter": "筛选",
       "filters": {
         "all": "全部",
@@ -6798,11 +6799,11 @@
         "ask": "需要审批"
       },
       "setAll": "全部更改",
-      "connectorsPersonal": "你的连接器",
+      "connectorsPersonal": "你的应用",
       "builtin": "agentes 内置",
       "noMatch": "没有与“{{q}}”匹配的内容",
       "noneHere": "此筛选下没有内容",
-      "fineTune": "逐个工具的精细设置在连接器中进行。这里是每个应用一个级别。",
+      "fineTune": "逐个工具的精细设置在 设置 › 应用 中进行。这里是每个应用一个级别。",
       "always": {
         "title": "始终批准",
         "help": "无论参数如何，都无需询问直接运行。",
@@ -7723,7 +7724,7 @@
     "noInstructions": "没有指令时，{{name}} 只遵循工作区的背景信息。",
     "connectedCount_other": "工作区已连接 {{count}} 个",
     "all": "全部：",
-    "connectorsLabel": "连接器和权限级别",
+    "connectorsLabel": "应用和权限级别",
     "connectOther": "连接其他应用",
     "approvalsNote": "合并、部署和回滚会在聊天中请求审批，除非智能体设为“从不询问”。",
     "approverOwner": "由 {{name}} 审批。",
@@ -8443,7 +8444,7 @@
     },
     "settings": {
       "title": "工作区设置",
-      "text": "工作区的名称、背景信息、密钥和连接器将放在这里。"
+      "text": "工作区的名称、背景信息、密钥和应用将放在这里。"
     },
     "soon": "即将推出",
     "goToChannel": "前往 #{{channel}}",
@@ -9219,7 +9220,7 @@
         "sentry": "Sentry 用了另一个密钥调用。请重新粘贴该集成的 Client Secret。"
       },
       "timeout": "3 分钟内没有收到任何内容。请检查 URL 和密钥，然后再测试一次。",
-      "adminOnly": "{{provider}} Webhook 由管理连接器的人开启。请让管理员打开这个例行任务。",
+      "adminOnly": "{{provider}} Webhook 由管理应用的人开启。请让管理员打开这个例行任务。",
       "test": "测试",
       "retest": "再测试一次",
       "copied": "已复制。",
@@ -9646,7 +9647,7 @@
       "frequency": "频率",
       "timezone": "时区",
       "event": "事件",
-      "eventHelp": "通过 {{org}} 的连接器传入。智能体会把事件作为上下文。",
+      "eventHelp": "通过 {{org}} 的应用传入。智能体会把事件作为上下文。",
       "cancel": "取消",
       "create": "创建例行工作",
       "created": "例行工作已创建。",
@@ -10971,9 +10972,9 @@
       "lead": "{{repo}} 似乎是私有仓库或不存在。",
       "connect": "连接 GitHub 以读取私有仓库。",
       "connectButton": "连接 GitHub",
-      "ask": "请让管理连接器的人连接 GitHub。",
+      "ask": "请让管理应用的人连接 GitHub。",
       "unreached": "已连接的 GitHub 也无法访问它。请在 GitHub 上为已连接的账号授予访问权限。",
-      "askAccess": "已连接的 GitHub 也无法访问它。请让管理连接器的人授予访问权限。",
+      "askAccess": "已连接的 GitHub 也无法访问它。请让管理应用的人授予访问权限。",
       "refused": "GitHub 拒绝了工作区的连接。请重新连接 GitHub。",
       "app": "GitHub App 无法访问它。请将仓库添加到 {{owner}} 上的应用中，或连接 GitHub。"
     },
@@ -12080,6 +12081,7 @@
     "accountKeywords": "主题 外观 浅色 深色 夜间模式 语言 theme language",
     "newChannel": "新建频道",
     "createKeywords": "创建 新建 添加 create new",
+    "appsKeywords": "应用 商店 应用商店 连接 连接器 集成 mcp 服务 app",
     "empty": "没有找到“{{q}}”相关内容。"
   },
   "recents": {
@@ -12165,7 +12167,7 @@
       "closeDirty_other": "{{count}} 个打开的文件有未保存的更改。关闭后这些更改会丢失。",
       "failed": "无法准备工作树。",
       "retry": "重试",
-      "githubAccess": "此工作区无权访问该仓库。请在设置 › 连接器中连接它。"
+      "githubAccess": "此工作区无权访问该仓库。请在设置 › 应用中连接它。"
     },
     "leave": {
       "title": "不保存就离开？",
@@ -13406,12 +13408,12 @@
   },
   "access": {
     "matrixTitle": "智能体权限",
-    "matrixHint": "默认情况下，敏感操作（合并、部署、分享、付款）需要审批。如需逐个工具设置，请打开连接器。",
+    "matrixHint": "默认情况下，敏感操作（合并、部署、分享、付款）需要审批。如需逐个工具设置，请在 设置 › 应用 中打开该应用。",
     "matrixHow": "点击单元格即可更改级别。",
-    "openConnectors": "打开连接器",
+    "openConnectors": "打开“应用”",
     "kindLabel": "显示",
     "kind": {
-      "connectors": "连接器",
+      "connectors": "应用",
       "builtin": "内置"
     },
     "agentCol": "智能体",
@@ -13444,7 +13446,7 @@
     "noConnectors": "连接一次工作区的应用，然后在这里设置每个智能体的访问权限。",
     "noConnectorsTitle": "选择每个智能体能使用什么",
     "noConnectorsViewerTitle": "查看智能体可以使用什么",
-    "noConnectorsViewer": "管理连接器的成员添加应用后，它们会显示在这里。",
+    "noConnectorsViewer": "管理应用的成员连接应用后，它们会显示在这里。",
     "unavailable": "此服务器暂不支持权限控制。",
     "area": {
       "context": "上下文和记忆",
@@ -14047,14 +14049,14 @@
     "notUninstalled": "已在这里移除应用，但 GitHub 没有确认从 {{account}} 卸载。请在 GitHub 上卸载。",
     "openPage": "打开",
     "installed": "agentes.chat 应用已安装。",
-    "requested": "只有该 GitHub 账号的所有者可以安装应用。请让对方在这个工作区的 连接器 › GitHub 中安装。",
+    "requested": "只有该 GitHub 账号的所有者可以安装应用。请让对方在这个工作区的 应用 › GitHub 中安装。",
     "notVisible": "你的 GitHub 账号看不到那个安装。请用有权访问它的账号安装。",
     "otherWorkspace": "这个 GitHub 账号已关联到另一个工作区。请先在那里移除应用，再在这里安装。",
-    "installedOutside": "这个 GitHub 账号上的应用是在 agentes.chat 之外安装的。请在 GitHub 上移除它，再从 连接器 › GitHub 重新安装。",
+    "installedOutside": "这个 GitHub 账号上的应用是在 agentes.chat 之外安装的。请在 GitHub 上移除它，再从 应用 › GitHub 重新安装。",
     "ownerUnknown": "GitHub 没有说明谁是这个组织的所有者。运行服务器的人需要给 GitHub 应用添加组织权限 Members（只读），然后你再重新安装。",
     "misconfigured": "服务器上的 GitHub 应用密钥不对，所以无法完成安装。运行服务器的人需要在应用的设置中更换密钥。",
     "connectAccount": "连接 GitHub 账号",
-    "ownerHint": "这台服务器的所有者可以在这里的连接器中创建 GitHub 应用。",
+    "ownerHint": "这台服务器的所有者可以在这里的“应用”中创建 GitHub 应用。",
     "polled": "GitHub 无法向此服务器发送事件，因此智能体改为每分钟在它们工作过的仓库中查看 GitHub。在其他仓库中提及该应用不会被收到。",
     "viaApp": "通过 {{accounts}} 上的 agentes.chat 应用",
     "disconnectApp": "agentes.chat 应用也会从 GitHub 上的 {{accounts}} 卸载。",
@@ -14159,8 +14161,8 @@
   },
   "oauthReturn": {
     "cancelled": "连接已取消。没有任何改动。",
-    "expired": "该链接已过期。请从“连接器”重新开始。",
-    "used": "该链接已被使用过。如果没有连接成功，请从“连接器”重新开始。",
+    "expired": "该链接已过期。请从“应用”重新开始。",
+    "used": "该链接已被使用过。如果没有连接成功，请从“应用”重新开始。",
     "otherAccount": "请用发起连接的账号完成操作。此浏览器登录的是另一个账号。",
     "failed": "无法连接。请稍后再试。"
   },
@@ -14216,6 +14218,10 @@
     "deniedRun": "{{repo}} 不在 {{name}} 的仓库中。",
     "added": "保存后，{{repo}} 会加入列表。"
   },
+  "appStore": {
+    "title": "应用商店",
+    "manage": "管理应用"
+  },
   "connectors": {
     "store": {
       "featured": "精选",
@@ -14223,8 +14229,8 @@
       "more": "查看更多",
       "moreName": "查看 {{name}} 的更多信息",
       "connected": "已连接",
-      "browse": "浏览连接器",
-      "notListed": "商店里没有你要的服务？",
+      "browse": "打开应用商店",
+      "notListed": "商店里没有你要的应用？",
       "howLabel": "连接方式",
       "whoAll": "所有智能体",
       "whoChoose": "之后再选",
@@ -14238,7 +14244,7 @@
       "account": "账号",
       "toolsText": "智能体可以用它做什么，以及哪些操作会先问你。",
       "addressesText": "智能体可以通过这个邮箱联系的人。",
-      "bandTitle_other": "{{count}} 个可连接的服务",
+      "bandTitle_other": "{{count}} 个可连接的应用",
       "appMissing": "尚未创建",
       "appEvents": "应用缺少事件",
       "appLine": "这个服务器的应用",
@@ -14251,8 +14257,8 @@
       "appPassword": "应用专用密码",
       "addressPassword": "地址和密码"
     },
-    "title": "连接器",
-    "add": "添加连接器",
+    "title": "应用",
+    "add": "添加应用",
     "personal": {
       "note": "只有你能打开这些连接。你的智能体只在你要求时使用它们。",
       "noteOne": "只有你能打开这个连接，你的智能体只在你要求时使用它。",
@@ -14298,16 +14304,16 @@
       "social": "社交媒体",
       "email": "邮件",
       "messaging": "即时通讯",
-      "appStores": "应用商店"
+      "appStores": "应用发布"
     },
-    "emptyCategory": "这个分类下还没有连接器",
+    "emptyCategory": "这个分类下还没有应用",
     "soon": "即将推出",
     "connectName": "连接 {{name}}",
     "reconnectName": "重新连接 {{name}}",
     "addAccountName": "添加另一个 {{name}} 账号",
-    "search": "搜索连接器",
+    "search": "搜索应用",
     "searchPlaceholder": "按名称或功能搜索",
-    "empty": "没有与“{{q}}”匹配的连接器",
+    "empty": "没有与“{{q}}”匹配的应用",
     "emptyText": "你可以通过地址连接任意服务。",
     "none": "智能体会在你的工具里工作，只使用你允许的权限。",
     "noneTitle": "连接团队的应用",
@@ -15913,7 +15919,7 @@
     "clearSearch": "清除搜索",
     "noMatch": "没有找到“{{q}}”相关内容。",
     "noTools": "服务器没有提供任何工具。",
-    "unreadable": "无法读取连接器的工具：{{reason}}",
+    "unreadable": "无法读取应用的工具：{{reason}}",
     "refresh": "查找新工具",
     "new": "新",
     "newCount_other": "新增 {{count}} 个",
@@ -15977,7 +15983,7 @@
     "see": "查看",
     "seeAsks": "查看需要审批的操作",
     "agentTitle": "{{name}} 可以使用的内容",
-    "agentSub": "按连接器和主题分类。默认情况下，敏感操作需要审批。",
+    "agentSub": "按应用和主题分类。默认情况下，敏感操作需要审批。",
     "instructions": {
       "title": "服务器指令",
       "hint": "使用这些工具的智能体会在自己的指令之后收到这段文字。",
@@ -16630,13 +16636,13 @@
       "fromHelp": "地址或 @domain.com。留空 = 任何人。",
       "subject": "主题包含",
       "text": "正文包含",
-      "noMailbox": "请先在“连接器”中连接一个邮箱。",
+      "noMailbox": "请先连接一个邮箱。",
       "readsNone": "{{name}} 还不能读取任何邮箱。",
       "cantRead": "{{name}} 不能读取这个邮箱。",
       "connectorReadsNone": "{{name}} 还不能读取 {{connector}}。",
       "connectorCantRead": "{{name}} 不能读取 {{connector}}。",
       "giveAccess": "授予访问权限",
-      "openConnectors": "打开连接器",
+      "openConnectors": "打开应用商店",
       "when": "当 {{address}} 收到邮件时",
       "whenFolder": "当 {{address}}（{{folder}}）收到邮件时",
       "whenMillionSend": "当 MillionSend 收到邮件时",
@@ -16985,7 +16991,7 @@
       "audienceEmpty": "请选择谁能看到。"
     },
     "connector": {
-      "labelTaken": "已有其他连接器使用这个名称。",
+      "labelTaken": "已有其他应用使用这个名称。",
       "labelInvalid": "名称需为 1 到 80 个字符。",
       "otherAccount": "你登录的是另一个账号。要连接它，请使用“添加另一个账号”。",
       "accountUnknown": "我们无法确认你登录的是哪个账号，请重试。",
@@ -17075,7 +17081,7 @@
       "alwaysUnavailable": "这个请求不能永久批准，只能批准这一次。"
     },
     "mail": {
-      "accountNotFound": "这个邮箱已不再连接，请在“连接器”中重新连接。",
+      "accountNotFound": "这个邮箱已不再连接，请在“应用”中重新连接。",
       "fromNotMailbox": "“发件身份”必须是这个邮箱的地址之一，请换一个。",
       "ownerOnly": "只有 {{ownerName}} 可以授予智能体访问 {{address}} 的权限，因为是他们连接的。",
       "ownerOnlyUnknown": "只有连接 {{address}} 的人可以授予智能体访问权限。"
@@ -18811,7 +18817,7 @@
       "canSend": "以你的身份发送消息，并标注“通过 {{app}}”。",
       "canSendNameless": "以你的身份发送消息。",
       "canRead": "读取回复以及智能体正在做的事。",
-      "canManage": "以你的身份进行你在 agentes.chat 中能做的更改：智能体、例行工作、频道、连接器和设置，每项更改都会以此应用的名称记录。",
+      "canManage": "以你的身份进行你在 agentes.chat 中能做的更改：智能体、例行工作、频道、应用和设置，每项更改都会以此应用的名称记录。",
       "never": "绝不",
       "neverApprove": "决定你自己无法决定的审批。",
       "neverSettings": "更改你的权限不允许更改的内容。",
@@ -19029,7 +19035,7 @@
         "agent": "一个智能体",
         "machine": "一台电脑",
         "sandbox": "“运行代码”设置",
-        "connector": "一个连接器",
+        "connector": "一个应用",
         "database": "一个数据库",
         "mail_account": "一个邮箱账号",
         "mail": "一封邮件",
@@ -19123,7 +19129,7 @@
       "roles": "角色",
       "vault": "Vault",
       "access": "智能体和访问权限",
-      "connectors": "连接器和 MCP",
+      "connectors": "应用",
       "skills": "技能",
       "storage": "存储",
       "computers": "电脑",
@@ -19156,8 +19162,8 @@
       "invites": "谁可以加入，以及会得到什么。",
       "roles": "每个角色都会增加权限、频道和智能体。",
       "vault": "你的智能体的密码、密钥和联系人。它们永远看不到密码。",
-      "access": "每个智能体可以使用什么：每个连接器一个级别。",
-      "connectors": "为团队或只为你连接的服务和 MCP 服务器。",
+      "access": "每个智能体可以使用什么：每个应用一个级别。",
+      "connectors": "为团队或只为你连接的应用和 MCP 服务器。",
       "skills": "智能体在需要时打开的指令。",
       "storage": "工作区文件的存放位置。",
       "usage": "工作区的 AI 账号,以及每个人和每个智能体的用量。",
@@ -21736,7 +21742,7 @@
       "text": "清除其中创建的所有内容，并以同样的成员重新开始。"
     },
     "goes": "智能体、对话、私信、文件、任务、例行任务和记忆",
-    "stays": "成员、角色、邀请、AI 账号、电脑和连接器",
+    "stays": "成员、角色、邀请、AI 账号、电脑和应用",
     "fresh": "之后它会像新工作区一样打开，带有初始设置",
     "plan": "套餐保持不变，不会再次收费",
     "now": "立即生效，无法撤销。",
@@ -21757,7 +21763,7 @@
       "peopleQuiet": "所有人立即只能查看",
       "computer": "它的电脑立即停止并被清空",
       "computers": "已连接的电脑会断开连接。智能体的文件夹会保留在电脑上，直到从中移除 agentes.chat。",
-      "connectors": "连接器和邮箱会断开连接"
+      "connectors": "应用和邮箱会断开连接"
     },
     "undo": "在 {{date}} {{time}} 之前，任何所有者都可以恢复它。之后将无法撤销。",
     "export": "想保留它的智能体？<export>先导出它们</export>。文件包含智能体、技能和例行工作，不包含对话和文件。",
@@ -22787,7 +22793,7 @@
     "search": "搜索智能体",
     "list": "智能体",
     "empty": "没有与“{{q}}”匹配的智能体",
-    "noConnectors": "无连接器",
+    "noConnectors": "无应用",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -22943,7 +22949,7 @@
       "stillWorking": "仍在处理。真实数据可能需要一两分钟。",
       "failedTitle": "{{name}} 未能制作成功",
       "whoButton": "由谁负责：{{name}}",
-      "whoHint": "负责的智能体会根据它通过连接器读取的内容制作小组件。",
+      "whoHint": "负责的智能体会根据它通过应用读取的内容制作小组件。",
       "alert": "提醒",
       "alertOn": "提醒已开",
       "alertDone": "完成",
@@ -25358,7 +25364,7 @@
       "notice": {
         "title": "使用你 X 账号的额度",
         "text": "X 会就每次读取和每条帖子向你的开发者账号收费，与 agentes.chat 分开计费。",
-        "other": "查看已含用量的 X 连接器"
+        "other": "查看已含用量的 MCP 版 X"
       },
       "done": "{{name}} 以 {{account}} 的身份使用 X，费用从你们应用的额度中扣除。发帖、回复和发私信前会先问你。"
     },
@@ -25525,7 +25531,7 @@
       "computer_update": "{{computer}} 需要更新后才能安装插件。",
       "computer_taken": "{{agent}} 已在 {{computer}} 上装了这个插件。那台电脑上的智能体共用同一个用户，所以每个插件只能装在其中一个智能体上。",
       "no_vault": "这里无法使用 Vault。",
-      "no_connectors": "这里无法使用连接器。",
+      "no_connectors": "这里无法使用应用。",
       "telegram_taken": "这个工作区已经连接了一个 Telegram 机器人。",
       "token_refused": "Telegram 拒绝了这个令牌。请检查后重新粘贴。",
       "configure_refused": "程序拒绝了这个密钥。请检查你填写的内容后重试。",

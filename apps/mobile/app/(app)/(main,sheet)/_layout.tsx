@@ -3,14 +3,7 @@ import { useMemo, useRef } from "react";
 import { Platform } from "react-native";
 import { slideListeners } from "@/agent/live";
 import { conversationSlide } from "@/features/chats/home-push";
-import {
-  BASE_GROUP,
-  CONVERSATION_ROUTE,
-  DOCK_HREF,
-  isMenuSection,
-  SECTION_ROUTE,
-  SHEET_GROUP,
-} from "@/features/dock/logic";
+import { BASE_GROUP, CONVERSATION_ROUTE, SECTION_ROUTE, SHEET_GROUP, sectionLanding } from "@/features/dock/logic";
 import { SectionSheetStack, useSectionOptions } from "@/features/dock/SectionSheet";
 import { noteBaseStack, type StackState } from "@/features/dock/sheets";
 import { noteScreenMove } from "@/features/lightbox/screen";
@@ -146,9 +139,8 @@ function MainStack() {
   );
 }
 
-/** Where a section opens on Android: its tab, or Connectors pushed over the tabs. */
-const androidPlace = (name: string | undefined) =>
-  `/${BASE_GROUP}${isMenuSection(name) ? DOCK_HREF[name] : name === "connectors" ? "/connectors" : ""}`;
+/** Where a section opens on Android: its tab, or Apps and the app store pushed over the tabs (`sectionLanding`). */
+const androidPlace = (name: string | undefined) => `/${BASE_GROUP}${sectionLanding(name)}`;
 
 /**
  * The screens inside a section sheet, the system's stack: the section's first screen, and everything opened from it

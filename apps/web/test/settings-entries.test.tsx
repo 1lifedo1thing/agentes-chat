@@ -35,7 +35,7 @@ describe("the list", () => {
       "Pessoas",
       "Cargos",
       "IA e uso",
-      "Conectores",
+      "Aplicativos",
       "Cofre",
       "Avançado",
     ]);
@@ -60,7 +60,7 @@ describe("the list", () => {
       "Pessoas",
       "Cargos",
       "IA e uso",
-      "Conectores",
+      "Aplicativos",
       "Cofre",
       "Dispositivos",
       "Avançado",
@@ -73,7 +73,7 @@ describe("the list", () => {
     const state = seedState({ authConfig: { cloud: true } });
     if (state.me?.organizations[0]) state.me.organizations[0].role = "member";
     await go("settings/connectors", state);
-    expect(rows()).toEqual(["Sua conta", "Pessoas", "IA e uso", "Conectores", "Cofre", "Dispositivos"]);
+    expect(rows()).toEqual(["Sua conta", "Pessoas", "IA e uso", "Aplicativos", "Cofre", "Dispositivos"]);
     expect(tabs()).toEqual([]);
   });
 
@@ -108,9 +108,9 @@ describe("every old address opens its new home", () => {
     ["invites", "Pessoas", "Convites"],
     ["roles", "Cargos", undefined],
     ["usage", "IA e uso", undefined],
-    ["connectors", "Conectores", "Conectores e MCPs"],
+    ["connectors", "Aplicativos", "Aplicativos"],
     ["vault", "Cofre", undefined],
-    ["access", "Conectores", "Agentes e acesso"],
+    ["access", "Aplicativos", "Agentes e acesso"],
     ["devices", "Dispositivos", undefined],
     ["storage", "Armazenamento", undefined],
     ["import", "Importar e exportar", undefined],

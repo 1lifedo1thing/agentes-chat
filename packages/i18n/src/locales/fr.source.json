@@ -5537,6 +5537,9 @@
   "shell.customizeSidebar": {
     "value": "Customize sidebar"
   },
+  "shell.appStore": {
+    "value": "App store"
+  },
   "shell.sidebarMenu.title": {
     "value": "Sidebar"
   },
@@ -6132,10 +6135,10 @@
     "value": "{{org}} settings"
   },
   "sidebarColumn.settingsWorkspaceDesc": {
-    "value": "People, agents, connectors and the plan."
+    "value": "People, agents, apps and the plan."
   },
   "sidebarColumn.settingsPersonalDesc": {
-    "value": "Your account, agents, connectors and the plan."
+    "value": "Your account, agents, apps and the plan."
   },
   "sidebarColumn.find": {
     "value": "Search"
@@ -15737,7 +15740,7 @@
     "value": "agentes.chat tool"
   },
   "approvals.panel.orgConnector": {
-    "value": "Your workspace's connector"
+    "value": "Your workspace's app"
   },
   "approvals.panel.bound": {
     "value": "Only for these values: any change needs a new approval."
@@ -15996,7 +15999,7 @@
     "value": "View runs"
   },
   "agent.permissionsNone": {
-    "value": "{{org}} hasn't connected any connector yet. Once it does, permissions show up here."
+    "value": "{{org}} hasn't connected any app yet. Once it does, permissions show up here."
   },
   "agent.noPermission": {
     "value": "No permission"
@@ -17275,7 +17278,7 @@
     "value": "See access"
   },
   "agentPage.overview.noConnectors": {
-    "value": "No connectors allowed."
+    "value": "No apps allowed."
   },
   "agentPage.overview.andMore": {
     "value": "and {{count}} more"
@@ -17322,7 +17325,7 @@
     "value": "What changed in the instructions"
   },
   "agentPage.access.search": {
-    "value": "Search a connector or area"
+    "value": "Search an app or area"
   },
   "agentPage.access.filter": {
     "value": "Filter"
@@ -17340,7 +17343,7 @@
     "value": "Change all"
   },
   "agentPage.access.connectorsPersonal": {
-    "value": "Your connectors"
+    "value": "Your apps"
   },
   "agentPage.access.builtin": {
     "value": "Built into agentes"
@@ -17352,7 +17355,7 @@
     "value": "Nothing in this filter"
   },
   "agentPage.access.fineTune": {
-    "value": "Fine-tuning, tool by tool, lives in the connector. Here it's one level per app."
+    "value": "Fine-tuning, tool by tool, lives in Apps. Here it's one level per app."
   },
   "agentPage.access.always.title": {
     "value": "Always approved"
@@ -19530,7 +19533,7 @@
     "value": "All:"
   },
   "newAgent.connectorsLabel": {
-    "value": "Connectors and levels"
+    "value": "Apps and levels"
   },
   "newAgent.connectOther": {
     "value": "Connect another app"
@@ -21378,7 +21381,7 @@
     "value": "Workspace settings"
   },
   "empty.settings.text": {
-    "value": "The workspace's name, context, keys and connectors will live here."
+    "value": "The workspace's name, context, keys and apps will live here."
   },
   "empty.soon": {
     "value": "Coming soon"
@@ -23108,7 +23111,7 @@
     "value": "Nothing came in 3 minutes. Check the URL and the secret, then test again."
   },
   "routines.setup.adminOnly": {
-    "value": "Someone who manages connectors turns on the {{provider}} webhook. Ask an admin to open this routine."
+    "value": "Someone who manages apps turns on the {{provider}} webhook. Ask an admin to open this routine."
   },
   "routines.setup.test": {
     "value": "Test"
@@ -24074,7 +24077,7 @@
     "value": "Event"
   },
   "routines.form.eventHelp": {
-    "value": "Comes through {{org}}'s connectors. The agent gets the event as context."
+    "value": "Comes through {{org}}'s apps. The agent gets the event as context."
   },
   "routines.form.cancel": {
     "value": "Cancel"
@@ -27607,13 +27610,13 @@
     "value": "Connect GitHub"
   },
   "skills.hidden.ask": {
-    "value": "Ask whoever manages connectors to connect GitHub."
+    "value": "Ask whoever manages apps to connect GitHub."
   },
   "skills.hidden.unreached": {
     "value": "The connected GitHub can't reach it either. Give the connected account access on GitHub."
   },
   "skills.hidden.askAccess": {
-    "value": "The connected GitHub can't reach it either. Ask whoever manages connectors to give it access."
+    "value": "The connected GitHub can't reach it either. Ask whoever manages apps to give it access."
   },
   "skills.hidden.refused": {
     "value": "GitHub refused the workspace's connection. Connect GitHub again."
@@ -30342,6 +30345,9 @@
   "palette.createKeywords": {
     "value": "create new add"
   },
+  "palette.appsKeywords": {
+    "value": "app apps application store marketplace connect connector connectors integration integrations mcp service"
+  },
   "palette.empty": {
     "value": "Nothing for “{{q}}”."
   },
@@ -30538,7 +30544,7 @@
     "value": "Try again"
   },
   "codeSessions.view.githubAccess": {
-    "value": "This workspace has no access to this repository. Connect it in Settings › Connectors."
+    "value": "This workspace has no access to this repository. Connect it in Settings › Apps."
   },
   "codeSessions.leave.title": {
     "value": "Leave without saving?"
@@ -33804,19 +33810,19 @@
     "value": "Agent access"
   },
   "access.matrixHint": {
-    "value": "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the connector."
+    "value": "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the app in Apps."
   },
   "access.matrixHow": {
     "value": "Click a cell to change its level."
   },
   "access.openConnectors": {
-    "value": "Open Connectors"
+    "value": "Open Apps"
   },
   "access.kindLabel": {
     "value": "Show"
   },
   "access.kind.connectors": {
-    "value": "Connectors"
+    "value": "Apps"
   },
   "access.kind.builtin": {
     "value": "Built-in"
@@ -33906,7 +33912,7 @@
     "value": "See what agents can use"
   },
   "access.noConnectorsViewer": {
-    "value": "Whoever manages connectors adds the apps, and they show up here."
+    "value": "Whoever manages apps connects them, and they show up here."
   },
   "access.unavailable": {
     "value": "Access control isn't available on this server yet."
@@ -35523,7 +35529,7 @@
     "value": "agentes.chat app installed."
   },
   "githubApp.requested": {
-    "value": "Only the GitHub account's owner can install the app. Ask them to install it from Connectors › GitHub in this workspace."
+    "value": "Only the GitHub account's owner can install the app. Ask them to install it from Apps › GitHub in this workspace."
   },
   "githubApp.notVisible": {
     "value": "Your GitHub account can't see that installation. Install it with an account that has access to it."
@@ -35532,7 +35538,7 @@
     "value": "That GitHub account is already linked to another workspace. Remove the app there before installing it here."
   },
   "githubApp.installedOutside": {
-    "value": "The app was installed on that GitHub account outside agentes.chat. Remove it on GitHub and install it again from Connectors › GitHub."
+    "value": "The app was installed on that GitHub account outside agentes.chat. Remove it on GitHub and install it again from Apps › GitHub."
   },
   "githubApp.ownerUnknown": {
     "value": "GitHub didn't say who owns that organization. Whoever runs the server needs to add the organization permission Members (read-only) to the GitHub app, then you install it again."
@@ -35544,7 +35550,7 @@
     "value": "Connect a GitHub account"
   },
   "githubApp.ownerHint": {
-    "value": "This server's owner can create its GitHub app here in Connectors."
+    "value": "This server's owner can create its GitHub app here in Apps."
   },
   "githubApp.polled": {
     "value": "GitHub can't send its events to this server, so agents check GitHub every minute instead, on the repositories they worked on. Mentions of the app on other repositories aren't heard."
@@ -35781,10 +35787,10 @@
     "value": "The connection was cancelled. Nothing changed."
   },
   "oauthReturn.expired": {
-    "value": "That link expired. Start again from Connectors."
+    "value": "That link expired. Start again from Apps."
   },
   "oauthReturn.used": {
-    "value": "That link was already used. If it didn't connect, start again from Connectors."
+    "value": "That link was already used. If it didn't connect, start again from Apps."
   },
   "oauthReturn.otherAccount": {
     "value": "Finish with the account that started it. This browser is signed in with another one."
@@ -35946,6 +35952,12 @@
   "repos.added": {
     "value": "{{repo}} joins the list when you save."
   },
+  "appStore.title": {
+    "value": "App store"
+  },
+  "appStore.manage": {
+    "value": "Manage apps"
+  },
   "connectors.store.featured": {
     "value": "Featured"
   },
@@ -35962,10 +35974,10 @@
     "value": "Connected"
   },
   "connectors.store.browse": {
-    "value": "Browse connectors"
+    "value": "Open the app store"
   },
   "connectors.store.notListed": {
-    "value": "Is a service missing from the store?"
+    "value": "Is an app missing from the store?"
   },
   "connectors.store.howLabel": {
     "value": "How it connects"
@@ -36017,8 +36029,8 @@
   },
   "connectors.store.bandTitle": {
     "value": {
-      "one": "{{count}} service to connect",
-      "other": "{{count}} services to connect"
+      "one": "{{count}} app to connect",
+      "other": "{{count}} apps to connect"
     }
   },
   "connectors.store.appMissing": {
@@ -36049,10 +36061,10 @@
     "value": "Address and password"
   },
   "connectors.title": {
-    "value": "Connectors"
+    "value": "Apps"
   },
   "connectors.add": {
-    "value": "Add connector"
+    "value": "Add an app"
   },
   "connectors.personal.note": {
     "value": "Only you open these connections. Your agents use them only when you ask."
@@ -36181,10 +36193,10 @@
     "value": "Messaging"
   },
   "connectors.category.appStores": {
-    "value": "App stores"
+    "value": "App publishing"
   },
   "connectors.emptyCategory": {
-    "value": "No connectors in this category yet"
+    "value": "No apps in this category yet"
   },
   "connectors.soon": {
     "value": "Soon"
@@ -36199,13 +36211,13 @@
     "value": "Add another {{name}} account"
   },
   "connectors.search": {
-    "value": "Search connectors"
+    "value": "Search apps"
   },
   "connectors.searchPlaceholder": {
     "value": "Search by name or what it does"
   },
   "connectors.empty": {
-    "value": "No connector matches “{{q}}”"
+    "value": "No app matches “{{q}}”"
   },
   "connectors.emptyText": {
     "value": "You can connect any service by its address."
@@ -40195,7 +40207,7 @@
     "value": "The server didn't offer any tools."
   },
   "toolReview.unreadable": {
-    "value": "Couldn't read the connector's tools: {{reason}}"
+    "value": "Couldn't read the app's tools: {{reason}}"
   },
   "toolReview.refresh": {
     "value": "Look for new tools"
@@ -40384,7 +40396,7 @@
     "value": "What {{name}} can use"
   },
   "toolReview.agentSub": {
-    "value": "By connector and subject. By default, sensitive actions ask for approval."
+    "value": "By app and subject. By default, sensitive actions ask for approval."
   },
   "toolReview.instructions.title": {
     "value": "Server instructions"
@@ -41938,7 +41950,7 @@
     "value": "Text contains"
   },
   "mail.routine.noMailbox": {
-    "value": "Connect a mailbox in Connectors first."
+    "value": "Connect a mailbox first."
   },
   "mail.routine.readsNone": {
     "value": "{{name}} can't read any mailbox yet."
@@ -41956,7 +41968,7 @@
     "value": "Give access"
   },
   "mail.routine.openConnectors": {
-    "value": "Open Connectors"
+    "value": "Open the app store"
   },
   "mail.routine.when": {
     "value": "When an email arrives at {{address}}"
@@ -42823,7 +42835,7 @@
     "value": "Choose who sees it."
   },
   "errors.connector.labelTaken": {
-    "value": "Another connector already has this name."
+    "value": "Another app already has this name."
   },
   "errors.connector.labelInvalid": {
     "value": "The name needs 1 to 80 characters."
@@ -43039,7 +43051,7 @@
     "value": "This request can't be approved for good. Approve just this one."
   },
   "errors.mail.accountNotFound": {
-    "value": "This mailbox is no longer connected. Connect it again in Connectors."
+    "value": "This mailbox is no longer connected. Connect it again in Apps."
   },
   "errors.mail.fromNotMailbox": {
     "value": "“Send as” must be one of this mailbox's addresses. Pick another one."
@@ -47469,7 +47481,7 @@
     "value": "Read the replies and what agents are doing."
   },
   "apps.consent.canManage": {
-    "value": "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name."
+    "value": "Make the changes you can make in agentes.chat, as you: agents, routines, channels, apps and settings, each recorded with this app's name."
   },
   "apps.consent.never": {
     "value": "Never"
@@ -48003,7 +48015,7 @@
     "value": "the Run code settings"
   },
   "audit.change.area.connector": {
-    "value": "a connector"
+    "value": "an app"
   },
   "audit.change.area.database": {
     "value": "a database"
@@ -48243,7 +48255,7 @@
     "value": "Agents and access"
   },
   "settings.section.connectors": {
-    "value": "Connectors and MCPs"
+    "value": "Apps"
   },
   "settings.section.skills": {
     "value": "Skills"
@@ -48330,10 +48342,10 @@
     "value": "Your agents' passwords, keys and contacts. They never see a password."
   },
   "settings.sectionText.access": {
-    "value": "What each agent can use: one level per connector."
+    "value": "What each agent can use: one level per app."
   },
   "settings.sectionText.connectors": {
-    "value": "Services and MCP servers, connected for the team or just for you."
+    "value": "Apps and MCP servers, connected for the team or just for you."
   },
   "settings.sectionText.skills": {
     "value": "Instructions agents open when they need them."
@@ -54435,7 +54447,7 @@
     "value": "Agents, conversations, DMs, files, tasks, routines and memory"
   },
   "resetOrg.stays": {
-    "value": "People, roles, invitations, AI accounts, computers and connectors"
+    "value": "People, roles, invitations, AI accounts, computers and apps"
   },
   "resetOrg.fresh": {
     "value": "Then it opens like a new workspace, with the first setup"
@@ -54483,7 +54495,7 @@
     "value": "Connected computers are disconnected. The agents' folders stay on them until agentes.chat is removed from them."
   },
   "deleteOrg.goes.connectors": {
-    "value": "Connectors and mailboxes are disconnected"
+    "value": "Apps and mailboxes are disconnected"
   },
   "deleteOrg.undo": {
     "value": "Any owner can restore it until {{date}} at {{time}}. After that, there's no undo."
@@ -56821,7 +56833,7 @@
     "value": "No agent matches “{{q}}”"
   },
   "agentPicker.noConnectors": {
-    "value": "No connectors"
+    "value": "No apps"
   },
   "agentPicker.more": {
     "value": "+{{count}}"
@@ -57226,7 +57238,7 @@
     "value": "Who looks after it: {{name}}"
   },
   "dashboards.newWidget.whoHint": {
-    "value": "Whoever looks after it builds the widget from what it reads through its connectors."
+    "value": "Whoever looks after it builds the widget from what it reads through its apps."
   },
   "dashboards.newWidget.alert": {
     "value": "Alert"
@@ -63209,7 +63221,7 @@
     "value": "X charges every read and every post to your developer account, apart from agentes.chat."
   },
   "plugins.xApi.notice.other": {
-    "value": "See the X connector, with usage included"
+    "value": "See X over MCP, with usage included"
   },
   "plugins.xApi.done": {
     "value": "{{name}} uses X as {{account}}, on your app's credits. Posting, replying and sending DMs ask you."
@@ -63608,7 +63620,7 @@
     "value": "The Vault isn't available here."
   },
   "plugins.error.no_connectors": {
-    "value": "Connectors aren't available here."
+    "value": "Apps aren't available here."
   },
   "plugins.error.telegram_taken": {
     "value": "This workspace already has a Telegram bot connected."

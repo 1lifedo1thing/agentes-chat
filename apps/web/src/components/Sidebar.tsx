@@ -165,6 +165,7 @@ import { AgentAvatar } from "./AgentAvatar";
 import { AgentWorkLine } from "./AgentWorkLine";
 import { AgoraButton } from "./Agora";
 import { ArchivedChannelsDialog } from "./ArchivedChannelsDialog";
+import { AppStoreLink } from "./app-store-context";
 import { FeedbackMark } from "./arrival/FeedbackDialog";
 import { MenuEntries } from "./DesktopMenus";
 import { useAgentMenu, useChannelMenu, usePersonMenu } from "./entity-menus";
@@ -612,9 +613,11 @@ export function Sidebar() {
     return { top, rest: sortAgents(rest, view.agentSort, me.user.id, busy) };
   })();
   const personalBlocks: Record<SectionKey, ReactNode> = {
-    tools: listed.length > 0 && (
+    // The tools in sight, the app store's row after them (with the inbox alone, right under it).
+    tools: (
       <div className="sidebar__group sidebar__tools">
-        <ToolList items={listed} row={toolRow} />
+        {listed.length > 0 && <ToolList items={listed} row={toolRow} />}
+        <AppStoreRow />
       </div>
     ),
     channels: channelsPart,
@@ -807,9 +810,12 @@ export function Sidebar() {
   );
   const teamList = (
     <>
-      {/* The inbox heads the list: what waits on me, counted, then the conversations. */}
+      {/* The inbox heads the list: what waits on me, counted, the app store under it, then the conversations. */}
       <div className="sidebar__block" data-section="tools">
-        <div className="sidebar__group sidebar__tools">{toolRow("waiting")}</div>
+        <div className="sidebar__group sidebar__tools">
+          {toolRow("waiting")}
+          <AppStoreRow />
+        </div>
       </div>
       {favoriteRows.length > 0 && (
         <div className="sidebar__block" data-section="favorites">
@@ -1029,6 +1035,20 @@ export function Sidebar() {
       )}
       {!rail && !compact && !float && <SidebarGrip personal={personal} />}
     </nav>
+  );
+}
+
+/**
+ * The app store under the inbox (ADR 0016 addendum of 2026-12-13): a row like a tool's, a link to the page it is on with
+ * the store open over it (`AppStoreLink`).
+ */
+function AppStoreRow() {
+  const { t } = useTranslation();
+  return (
+    <AppStoreLink className="sidebar__item">
+      <Icon name="plug" />
+      <RowLabel>{t("shell.appStore")}</RowLabel>
+    </AppStoreLink>
   );
 }
 

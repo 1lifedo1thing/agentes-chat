@@ -2501,6 +2501,8 @@ export const en = {
     unshown: "Couldn't be shown",
     more: "More",
     customizeSidebar: "Customize sidebar",
+    /** The sidebar's row under the inbox: the app store, a dialog over the page (ADR 0016 addendum of 2026-12-13). */
+    appStore: "App store",
     /** The sidebar's own menu (right click on its empty space), its headers' + and its rows' hover buttons. */
     sidebarMenu: {
       title: "Sidebar",
@@ -2766,8 +2768,8 @@ export const en = {
     /** The column's foot, under Agora: in the desktop app a menu with the workspace's settings and this computer's. */
     settings: "Settings",
     settingsWorkspace: "{{org}} settings",
-    settingsWorkspaceDesc: "People, agents, connectors and the plan.",
-    settingsPersonalDesc: "Your account, agents, connectors and the plan.",
+    settingsWorkspaceDesc: "People, agents, apps and the plan.",
+    settingsPersonalDesc: "Your account, agents, apps and the plan.",
     find: "Search",
     /** Only where the page is the server the app runs on this computer; elsewhere "This {{device}}". */
     settingsServer: "This server",
@@ -7209,7 +7211,7 @@ export const en = {
       close: "Close",
       exact: "The exact action",
       builtIn: "agentes.chat tool",
-      orgConnector: "Your workspace's connector",
+      orgConnector: "Your workspace's app",
       bound: "Only for these values: any change needs a new approval.",
       why: "Why",
       trail: "How it got here",
@@ -7312,7 +7314,7 @@ export const en = {
     tokensCount: "{{tokens}} tokens",
     usageHidden: "Only admins see agent spend.",
     viewRuns: "View runs",
-    permissionsNone: "{{org}} hasn't connected any connector yet. Once it does, permissions show up here.",
+    permissionsNone: "{{org}} hasn't connected any app yet. Once it does, permissions show up here.",
     noPermission: "No permission",
     asksApproval: "{{scopes}} asks for approval",
     viewMemory: "View memory",
@@ -7915,7 +7917,7 @@ export const en = {
       levelWrite: "{{name}} · looks and changes, asks before sensitive actions",
       levelCustom: "{{name}} · some actions",
       seeAccess: "See access",
-      noConnectors: "No connectors allowed.",
+      noConnectors: "No apps allowed.",
       andMore: "and {{count}} more",
       who: "Who answers for him",
       who_female: "Who answers for her",
@@ -7936,16 +7938,16 @@ export const en = {
       diff: "What changed in the instructions",
     },
     access: {
-      search: "Search a connector or area",
+      search: "Search an app or area",
       filter: "Filter",
       filters: { all: "All", on: "With access", ask: "Ask for approval" },
       /** Opens the three levels, for every connector at once. */
       setAll: "Change all",
-      connectorsPersonal: "Your connectors",
+      connectorsPersonal: "Your apps",
       builtin: "Built into agentes",
       noMatch: "Nothing matching “{{q}}”",
       noneHere: "Nothing in this filter",
-      fineTune: "Fine-tuning, tool by tool, lives in the connector. Here it's one level per app.",
+      fineTune: "Fine-tuning, tool by tool, lives in Apps. Here it's one level per app.",
       always: {
         title: "Always approved",
         help: "Runs without asking, with any values.",
@@ -8931,7 +8933,7 @@ export const en = {
     connectedCount_one: "{{count}} connected by the workspace",
     connectedCount_other: "{{count}} connected by the workspace",
     all: "All:",
-    connectorsLabel: "Connectors and levels",
+    connectorsLabel: "Apps and levels",
     connectOther: "Connect another app",
     approvalsNote: "Merge, deploy and rollback ask for approval in chat, unless the agent never asks.",
     approverOwner: "{{name}} approves.",
@@ -9736,7 +9738,7 @@ export const en = {
     },
     settings: {
       title: "Workspace settings",
-      text: "The workspace's name, context, keys and connectors will live here.",
+      text: "The workspace's name, context, keys and apps will live here.",
     },
     soon: "Coming soon",
     goToChannel: "Go to #{{channel}}",
@@ -10503,7 +10505,7 @@ export const en = {
         sentry: "Sentry called with another secret. Paste the integration's Client Secret again.",
       },
       timeout: "Nothing came in 3 minutes. Check the URL and the secret, then test again.",
-      adminOnly: "Someone who manages connectors turns on the {{provider}} webhook. Ask an admin to open this routine.",
+      adminOnly: "Someone who manages apps turns on the {{provider}} webhook. Ask an admin to open this routine.",
       test: "Test",
       retest: "Test again",
       copied: "Copied.",
@@ -10927,7 +10929,7 @@ export const en = {
       frequency: "Frequency",
       timezone: "Time zone",
       event: "Event",
-      eventHelp: "Comes through {{org}}'s connectors. The agent gets the event as context.",
+      eventHelp: "Comes through {{org}}'s apps. The agent gets the event as context.",
       cancel: "Cancel",
       create: "Create routine",
       created: "Routine created.",
@@ -12285,9 +12287,9 @@ export const en = {
       lead: "{{repo}} looks private or doesn't exist.",
       connect: "Connect GitHub to read private repositories.",
       connectButton: "Connect GitHub",
-      ask: "Ask whoever manages connectors to connect GitHub.",
+      ask: "Ask whoever manages apps to connect GitHub.",
       unreached: "The connected GitHub can't reach it either. Give the connected account access on GitHub.",
-      askAccess: "The connected GitHub can't reach it either. Ask whoever manages connectors to give it access.",
+      askAccess: "The connected GitHub can't reach it either. Ask whoever manages apps to give it access.",
       refused: "GitHub refused the workspace's connection. Connect GitHub again.",
       app: "The GitHub App can't reach it. Add the repository to the app on {{owner}} or connect GitHub.",
     },
@@ -13513,6 +13515,8 @@ export const en = {
     accountKeywords: "theme appearance light dark night mode language idioma",
     newChannel: "New channel",
     createKeywords: "create new add",
+    appsKeywords:
+      "app apps application store marketplace connect connector connectors integration integrations mcp service",
     empty: "Nothing for “{{q}}”.",
   },
   /** Where you were, on any device (`GET …/recents`): Home's card, the phone's Chats and ⌘K's first rows. */
@@ -13611,7 +13615,7 @@ export const en = {
       closeDirty_other: "{{count}} open files have changes you didn't save. They're lost when it closes.",
       failed: "The worktree couldn't be prepared.",
       retry: "Try again",
-      githubAccess: "This workspace has no access to this repository. Connect it in Settings\u00a0›\u00a0Connectors.",
+      githubAccess: "This workspace has no access to this repository. Connect it in Settings › Apps.",
     },
     leave: {
       /** Asked before leaving the session's page while open files have changes not saved. */
@@ -15033,11 +15037,11 @@ export const en = {
   access: {
     matrixTitle: "Agent access",
     matrixHint:
-      "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the connector.",
+      "By default, sensitive actions (merge, deploy, share, pay) ask for approval. To set it tool by tool, open the app in Apps.",
     matrixHow: "Click a cell to change its level.",
-    openConnectors: "Open Connectors",
+    openConnectors: "Open Apps",
     kindLabel: "Show",
-    kind: { connectors: "Connectors", builtin: "Built-in" },
+    kind: { connectors: "Apps", builtin: "Built-in" },
     agentCol: "Agent",
     level: { none: "No access", read: "Read", write: "Read and write", custom: "Custom", files: "Files only" },
     levelOf: "Level in {{name}}",
@@ -15071,7 +15075,7 @@ export const en = {
     noConnectors: "Connect the workspace's apps once and set each agent's access here.",
     noConnectorsTitle: "Choose what each agent can use",
     noConnectorsViewerTitle: "See what agents can use",
-    noConnectorsViewer: "Whoever manages connectors adds the apps, and they show up here.",
+    noConnectorsViewer: "Whoever manages apps connects them, and they show up here.",
     unavailable: "Access control isn't available on this server yet.",
     area: {
       context: "Context and memory",
@@ -15729,13 +15733,13 @@ export const en = {
     installed: "agentes.chat app installed.",
     /** An installation approved on GitHub never links here: the account's owner installs it from agentes.chat. */
     requested:
-      "Only the GitHub account's owner can install the app. Ask them to install it from Connectors › GitHub in this workspace.",
+      "Only the GitHub account's owner can install the app. Ask them to install it from Apps › GitHub in this workspace.",
     notVisible: "Your GitHub account can't see that installation. Install it with an account that has access to it.",
     otherWorkspace:
       "That GitHub account is already linked to another workspace. Remove the app there before installing it here.",
     /** The app was installed on GitHub itself, not from agentes.chat (`github_app_error=installed_outside`). */
     installedOutside:
-      "The app was installed on that GitHub account outside agentes.chat. Remove it on GitHub and install it again from Connectors › GitHub.",
+      "The app was installed on that GitHub account outside agentes.chat. Remove it on GitHub and install it again from Apps › GitHub.",
     /**
      * GitHub refused to say whether the person owns the organization (`github_app_error=owner_unknown`, a 403): most
      * likely this server's own GitHub App was made without the organization permission Members, which only whoever
@@ -15752,7 +15756,7 @@ export const en = {
     /** GitHub is the app alone: an account too (agents use it where the app isn't installed, and for a person's own GitHub Projects). */
     connectAccount: "Connect a GitHub account",
     /** For admins who aren't the server's owner, on a server without the app (never on agentes.chat). */
-    ownerHint: "This server's owner can create its GitHub app here in Connectors.",
+    ownerHint: "This server's owner can create its GitHub app here in Apps.",
     /** Installed, on a server GitHub's webhook doesn't reach (private network, or no webhook secret). */
     polled:
       "GitHub can't send its events to this server, so agents check GitHub every minute instead, on the repositories they worked on. Mentions of the app on other repositories aren't heard.",
@@ -15883,8 +15887,8 @@ export const en = {
   },
   oauthReturn: {
     cancelled: "The connection was cancelled. Nothing changed.",
-    expired: "That link expired. Start again from Connectors.",
-    used: "That link was already used. If it didn't connect, start again from Connectors.",
+    expired: "That link expired. Start again from Apps.",
+    used: "That link was already used. If it didn't connect, start again from Apps.",
     otherAccount: "Finish with the account that started it. This browser is signed in with another one.",
     failed: "Couldn't connect. Try again in a moment.",
   },
@@ -15949,6 +15953,12 @@ export const en = {
     deniedRun: "{{repo}} isn't one of {{name}}'s repositories.",
     added: "{{repo}} joins the list when you save.",
   },
+  /** The app store, a dialog over any page where an app is found and connected (ADR 0016 addendum of 2026-12-13). */
+  appStore: {
+    title: "App store",
+    /** Its way to Settings › Apps, where what is connected is cared for. */
+    manage: "Manage apps",
+  },
   connectors: {
     /** The connectors as a store: featured services, a line per service with one button, and each one's page. */
     store: {
@@ -15957,8 +15967,8 @@ export const en = {
       more: "See more",
       moreName: "See more about {{name}}",
       connected: "Connected",
-      browse: "Browse connectors",
-      notListed: "Is a service missing from the store?",
+      browse: "Open the app store",
+      notListed: "Is an app missing from the store?",
       howLabel: "How it connects",
       whoAll: "Every agent",
       whoChoose: "You choose later",
@@ -15975,8 +15985,8 @@ export const en = {
       account: "Account",
       toolsText: "What agents can do with it, and what asks you.",
       addressesText: "Who agents can talk to through this mailbox.",
-      bandTitle_one: "{{count}} service to connect",
-      bandTitle_other: "{{count}} services to connect",
+      bandTitle_one: "{{count}} app to connect",
+      bandTitle_other: "{{count}} apps to connect",
       appMissing: "Not created yet",
       appEvents: "The app is missing events",
       appLine: "This server's app",
@@ -15989,8 +15999,8 @@ export const en = {
       appPassword: "App password",
       addressPassword: "Address and password",
     },
-    title: "Connectors",
-    add: "Add connector",
+    title: "Apps",
+    add: "Add an app",
     /** Connections split as the Vault splits its items: the team's and each person's (ADR 0099 addendum). */
     personal: {
       note: "Only you open these connections. Your agents use them only when you ask.",
@@ -16043,16 +16053,16 @@ export const en = {
       social: "Social",
       email: "Email",
       messaging: "Messaging",
-      appStores: "App stores",
+      appStores: "App publishing",
     },
-    emptyCategory: "No connectors in this category yet",
+    emptyCategory: "No apps in this category yet",
     soon: "Soon",
     connectName: "Connect {{name}}",
     reconnectName: "Reconnect {{name}}",
     addAccountName: "Add another {{name}} account",
-    search: "Search connectors",
+    search: "Search apps",
     searchPlaceholder: "Search by name or what it does",
-    empty: "No connector matches “{{q}}”",
+    empty: "No app matches “{{q}}”",
     emptyText: "You can connect any service by its address.",
     none: "Agents start working in your tools, with only the access you allow.",
     noneTitle: "Connect your team's apps",
@@ -17438,7 +17448,7 @@ export const en = {
     clearSearch: "Clear search",
     noMatch: "Nothing found for “{{q}}”.",
     noTools: "The server didn't offer any tools.",
-    unreadable: "Couldn't read the connector's tools: {{reason}}",
+    unreadable: "Couldn't read the app's tools: {{reason}}",
     refresh: "Look for new tools",
     /** A tool whose level we weren't sure of and nobody set yet: it came in asking for approval. */
     new: "New",
@@ -17505,7 +17515,7 @@ export const en = {
     see: "See",
     seeAsks: "See what asks for approval",
     agentTitle: "What {{name}} can use",
-    agentSub: "By connector and subject. By default, sensitive actions ask for approval.",
+    agentSub: "By app and subject. By default, sensitive actions ask for approval.",
     /** A server by address's own instructions (MCP's `instructions`), under its tools in the review. */
     instructions: {
       title: "Server instructions",
@@ -18186,13 +18196,13 @@ export const en = {
       fromHelp: "Addresses or @domain.com. Empty = from anyone.",
       subject: "Subject contains",
       text: "Text contains",
-      noMailbox: "Connect a mailbox in Connectors first.",
+      noMailbox: "Connect a mailbox first.",
       readsNone: "{{name}} can't read any mailbox yet.",
       cantRead: "{{name}} can't read this mailbox.",
       connectorReadsNone: "{{name}} can't read {{connector}} yet.",
       connectorCantRead: "{{name}} can't read {{connector}}.",
       giveAccess: "Give access",
-      openConnectors: "Open Connectors",
+      openConnectors: "Open the app store",
       when: "When an email arrives at {{address}}",
       whenFolder: "When an email arrives at {{address}} ({{folder}})",
       /** A routine on MillionSend's received email (ADR 0130) that names no inbox. */
@@ -18568,7 +18578,7 @@ export const en = {
       audienceEmpty: "Choose who sees it.",
     },
     connector: {
-      labelTaken: "Another connector already has this name.",
+      labelTaken: "Another app already has this name.",
       labelInvalid: "The name needs 1 to 80 characters.",
       otherAccount: "You signed in to another account. To connect it, use Add another account.",
       accountUnknown: "We couldn't confirm which account you signed in to. Try again.",
@@ -18691,7 +18701,7 @@ export const en = {
       alwaysUnavailable: "This request can't be approved for good. Approve just this one.",
     },
     mail: {
-      accountNotFound: "This mailbox is no longer connected. Connect it again in Connectors.",
+      accountNotFound: "This mailbox is no longer connected. Connect it again in Apps.",
       fromNotMailbox: "“Send as” must be one of this mailbox's addresses. Pick another one.",
       ownerOnly: "Only {{ownerName}} can give an agent access to {{address}}: they connected it.",
       ownerOnlyUnknown: "Only the person who connected {{address}} can give an agent access to it.",
@@ -20685,7 +20695,7 @@ export const en = {
       canSendNameless: "Send messages as you.",
       canRead: "Read the replies and what agents are doing.",
       canManage:
-        "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name.",
+        "Make the changes you can make in agentes.chat, as you: agents, routines, channels, apps and settings, each recorded with this app's name.",
       never: "Never",
       neverApprove: "Decide an approval you couldn't decide yourself.",
       neverSettings: "Change anything your own permissions don't allow.",
@@ -20930,7 +20940,7 @@ export const en = {
         agent: "an agent",
         machine: "a computer",
         sandbox: "the Run code settings",
-        connector: "a connector",
+        connector: "an app",
         database: "a database",
         mail_account: "an email account",
         mail: "an email",
@@ -21029,7 +21039,7 @@ export const en = {
       /** The feature's name: it stays “Vault” in every language. */
       vault: "Vault",
       access: "Agents and access",
-      connectors: "Connectors and MCPs",
+      connectors: "Apps",
       skills: "Skills",
       storage: "Storage",
       computers: "Computers",
@@ -21065,8 +21075,8 @@ export const en = {
       invites: "Who can come in and what they get.",
       roles: "Each role adds permissions, channels and agents.",
       vault: "Your agents' passwords, keys and contacts. They never see a password.",
-      access: "What each agent can use: one level per connector.",
-      connectors: "Services and MCP servers, connected for the team or just for you.",
+      access: "What each agent can use: one level per app.",
+      connectors: "Apps and MCP servers, connected for the team or just for you.",
       skills: "Instructions agents open when they need them.",
       storage: "Where the workspace's files live.",
       usage: "The workspace's AI accounts, and how much each person and agent uses.",
@@ -23962,7 +23972,7 @@ export const en = {
       text: "Erases everything made in it and starts over, with the same people.",
     },
     goes: "Agents, conversations, DMs, files, tasks, routines and memory",
-    stays: "People, roles, invitations, AI accounts, computers and connectors",
+    stays: "People, roles, invitations, AI accounts, computers and apps",
     fresh: "Then it opens like a new workspace, with the first setup",
     /** Only where plans are billed. */
     plan: "The plan stays the same, with no new charge",
@@ -23987,7 +23997,7 @@ export const en = {
       computer: "Its computer stops now and is wiped",
       computers:
         "Connected computers are disconnected. The agents' folders stay on them until agentes.chat is removed from them.",
-      connectors: "Connectors and mailboxes are disconnected",
+      connectors: "Apps and mailboxes are disconnected",
     },
     undo: "Any owner can restore it until {{date}} at {{time}}. After that, there's no undo.",
     /** `<export>` is the link that downloads the export. */
@@ -25132,7 +25142,7 @@ export const en = {
     search: "Search agents",
     list: "Agents",
     empty: "No agent matches “{{q}}”",
-    noConnectors: "No connectors",
+    noConnectors: "No apps",
     more: "+{{count}}",
   },
   // Dashboards (ADR 0135): the boards' page, a board, its dialogs. The web and the phone add their own keys here.
@@ -25302,7 +25312,7 @@ export const en = {
       stillWorking: "Still working. Real data can take a minute or two.",
       failedTitle: "{{name}} couldn't build it",
       whoButton: "Who looks after it: {{name}}",
-      whoHint: "Whoever looks after it builds the widget from what it reads through its connectors.",
+      whoHint: "Whoever looks after it builds the widget from what it reads through its apps.",
       alert: "Alert",
       alertOn: "Alerts",
       alertDone: "Done",
@@ -27917,7 +27927,7 @@ export const en = {
       notice: {
         title: "Uses your X account's credits",
         text: "X charges every read and every post to your developer account, apart from agentes.chat.",
-        other: "See the X connector, with usage included",
+        other: "See X over MCP, with usage included",
       },
       done: "{{name}} uses X as {{account}}, on your app's credits. Posting, replying and sending DMs ask you.",
     },
@@ -28089,7 +28099,7 @@ export const en = {
       computer_update: "{{computer}} needs an update to take plugins.",
       computer_taken: "{{agent}} already has this plugin on {{computer}}. Agents there share one user, so one each.",
       no_vault: "The Vault isn't available here.",
-      no_connectors: "Connectors aren't available here.",
+      no_connectors: "Apps aren't available here.",
       telegram_taken: "This workspace already has a Telegram bot connected.",
       token_refused: "Telegram refused that token. Check it and paste it again.",
       configure_refused: "The program refused the key. Check what you entered and try again.",
