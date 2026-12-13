@@ -57,11 +57,14 @@ export function ProposalsScreen() {
         />
       ) : null}
       <View style={styles.list}>
-        {history.slice(0, shown).map((p) => {
+        {history.slice(0, shown).map((p, i, list) => {
           const why = proposalWhy(t, p);
+          // Said once over cards in a row that share it ("João corrected Ada three times…").
+          const prev = i > 0 ? list[i - 1] : undefined;
+          const said = prev !== undefined && proposalWhy(t, prev) === why;
           return (
             <View key={p.id} style={styles.item}>
-              {why ? (
+              {why && !said ? (
                 <Text variant="subhead" tone="muted">
                   {why}
                 </Text>
