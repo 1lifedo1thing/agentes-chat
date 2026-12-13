@@ -27418,9 +27418,6 @@
   "calendar.form.participantsEmpty": {
     "value": "Nobody by that name."
   },
-  "calendar.form.participantsHelp": {
-    "value": "Agents taking part get the agenda and can prepare a summary beforehand."
-  },
   "calendar.form.location": {
     "value": "Location or link"
   },

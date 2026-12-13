@@ -11986,7 +11986,6 @@ export const ptBR = {
       participants: "Participantes",
       participantsSearch: "Buscar pessoas e agentes",
       participantsEmpty: "Ninguém com esse nome.",
-      participantsHelp: "Agentes participantes recebem a pauta e podem preparar um resumo antes.",
       location: "Local ou link",
       locationPlaceholder: "Sala, endereço ou link da chamada",
       description: "Descrição",
