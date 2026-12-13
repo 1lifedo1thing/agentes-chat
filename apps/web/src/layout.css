@@ -14620,10 +14620,11 @@ html:not([data-pointer]) .store-open:focus-visible {
     margin-top: calc(var(--space-8) * 2);
   }
 }
+/* A section's heading 8 over its rows, as every list's. */
 .store-sec {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
 }
 .store-sec__head {
   display: flex;
