@@ -869,21 +869,9 @@
   flex-direction: column;
   gap: 12px;
 }
-/* What it wears: as many columns as fit, each a comfortable tap (six across on a desktop's card). */
+/* What it wears: as many columns as fit, each a comfortable tap, as narrow as 64px when the names are short. */
 .nac__look .newag__opts--acc {
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-}
-/* A name on two lines ("Chapéu de festa", in a column beside the stage) makes its tile taller instead of pushing the
-   face and what it wears out of the top: each face keeps the room a one-line name leaves it, a row's faces in line. */
-.nac__look .newag__opts--acc .newag__opt {
-  width: auto;
-  height: auto;
-  min-height: 82px;
-  justify-content: flex-start;
-}
-.nac__look .newag__opts--acc .newag__stage {
-  flex: none;
-  height: 45px;
+  --newag-tile-min: 64px;
 }
 
 /* One app's level. */

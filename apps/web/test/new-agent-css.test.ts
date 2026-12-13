@@ -59,10 +59,10 @@ test("narrow, the dialog takes two steps at one height, the card's cover stacks,
   ]);
   expect(declarations(top, ".ac-dialog.nac:has(> .nac__keys[data-steps])").map(([p]) => p)).toEqual(["height"]);
   expect(declarations(top, '.nac__keys[data-step="card"] .nac__card')).toEqual([["overflow", "visible"]]);
-  // What it wears: as many columns as fit, never a fixed six.
-  expect(declarations(top, ".nac__look .newag__opts--acc")).toEqual([
-    ["grid-template-columns", "repeat(auto-fill, minmax(64px, 1fr))"],
-  ]);
+  // What it wears: as many columns as fit, never a fixed six, none narrower than the longest name (layout.css).
+  expect(declarations(top, ".nac__look .newag__opts--acc").map(([p]) => p)).toEqual(["--newag-tile-min"]);
+  const tiles = declarations(topLevel(await sheet("layout.css")), ".newag__opts--acc");
+  expect(tiles.find(([p]) => p === "grid-template-columns")?.[1]).toContain("auto-fill");
   // A card under 480px: the bubble under the agent, at the card's width.
   const narrow = atRule(card, "@container nac-card (max-width: 480px)");
   expect(declarations(narrow, ".nac__cover")).toContainEqual(["flex-direction", "column"]);

@@ -9671,12 +9671,16 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
     0 0 0 2px var(--stack-ring, var(--raised)),
     0 0 0 4px var(--ink);
 }
+/* Every tile as wide as the row's longest name and its room (`--newag-name`, set by ChoiceRow in the names' type, which
+   is why the type is set here), never under 72px: a name keeps one line in every language. */
 .newag__opts {
+  --newag-tile: max(var(--newag-tile-min, 72px), calc(var(--newag-name, 0em) + 2 * var(--space-2)));
   gap: 6px;
+  font-size: 11.5px;
 }
 .newag__opts--acc {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--newag-tile), 1fr));
 }
 .newag__opt {
   display: flex;
@@ -9684,7 +9688,7 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  width: 72px;
+  width: var(--newag-tile, 72px);
   height: 82px;
   padding: 4px 4px 7px;
   border: 0;
@@ -9694,7 +9698,6 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--muted);
   font: inherit;
-  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -9703,6 +9706,9 @@ html:not([data-pointer]) .newag__addrow:focus-visible {
 }
 .newag__opts--acc .newag__opt {
   width: auto;
+}
+.newag__opt-name {
+  white-space: nowrap;
 }
 .newag__opt:hover {
   color: var(--ink);
