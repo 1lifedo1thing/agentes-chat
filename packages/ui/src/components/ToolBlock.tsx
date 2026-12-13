@@ -146,9 +146,10 @@ export function ToolBlock({
             {head.text}
           </span>
         </span>
-        {head.count && <span className="ac-tools__count">{head.count}</span>}
+        {/* Open, its lines show the steps and the one at work: the head says neither again. */}
+        {head.count && !open && <span className="ac-tools__count">{head.count}</span>}
         {head.time && <span className="ac-tools__count">{head.time}</span>}
-        {head.state && <Mark state={head.state} color={color} />}
+        {head.state && !open && <Mark state={head.state} color={color} />}
         <Chevron className="ac-tools__chev" />
       </button>
       <div className="ac-tools__fold" id={id} data-folded={!open || undefined}>
