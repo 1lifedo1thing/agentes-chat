@@ -2146,7 +2146,9 @@ function ChannelView({
       mo?.disconnect();
     };
   }, [isMember]);
-  const lastKey = timeline.at(-1)?.key;
+  // Keep `lastKey` undefined while rows are held (`NO_ROWS`) so `useLayoutEffect` scrolls to the end synchronously
+  // in the exact commit they first mount (e.g., when `messages` arrives before `chrome.introPending` clears).
+  const lastKey = repliesPending || introPending ? undefined : timeline.at(-1)?.key;
   const previousLastKey = useRef(lastKey);
   /** The person asked for the end (the round button, "Fim da resposta", a correction sent). */
   const toBottom = (smooth = false) => {
