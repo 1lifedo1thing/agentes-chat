@@ -16408,9 +16408,6 @@
   "agentPage.work.brain.copy.title": {
     "value": "Use on other agents"
   },
-  "agentPage.work.brain.copy.sub": {
-    "value": "They'll think with {{setup}}."
-  },
   "agentPage.work.brain.copy.all": {
     "value": "All"
   },
@@ -57830,12 +57827,6 @@
   },
   "share.remove": {
     "value": "Remove {{name}}"
-  },
-  "share.admins": {
-    "value": "Administrators always see it."
-  },
-  "share.adminsPersonal": {
-    "value": "The people who run this space see it too."
   },
   "share.copyLink": {
     "value": "Copy link"
