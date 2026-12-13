@@ -4340,6 +4340,10 @@ html:not([data-pointer]) .ac-row:focus-visible {
   margin-bottom: var(--space-3);
   color: var(--ink-muted);
 }
+.ac-empty__icon > .ac-icon {
+  width: 24px;
+  height: 24px;
+}
 .ac-empty__title {
   margin: 0 0 var(--space-1);
   color: var(--ink);
