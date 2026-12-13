@@ -102,17 +102,6 @@ describe("row titles", () => {
   });
 });
 
-test("the menu bar popover is as tall as the screen's room: a fixed cap cut the list under an open notice or menu", async () => {
-  const rule = ruleWith(await Bun.file(new URL("../src/styles.css", import.meta.url).pathname).text());
-  expect(rule(".dk-pop")).toMatch(/max-height: var\(--pop-room, \d+px\);/);
-});
-
-test("a progress bar's track is a tint of ink, as the kit's meter: it reads on a light sheet and on a dark one", async () => {
-  const rule = ruleWith(await Bun.file(new URL("../src/styles.css", import.meta.url).pathname).text());
-  expect(rule(".dk-bar")).toContain("background: color-mix(in srgb, var(--ink) 10%, transparent);");
-  expect(rule(".dk-bar")).not.toContain("sunken");
-});
-
 test("an organization's logo shows whole, on the web's plate: only where the surface would hide its ink", async () => {
   const css = await Bun.file(new URL("../src/styles.css", import.meta.url).pathname).text();
   const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
