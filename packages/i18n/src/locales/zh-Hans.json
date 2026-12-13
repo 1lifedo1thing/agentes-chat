@@ -4068,7 +4068,6 @@
   },
   "approvalsLevel": {
     "title": "审批",
-    "lead": "{{name}} 在行动前何时询问人。",
     "always": {
       "title": "始终询问",
       "text": "在这里、电脑上或应用中更改任何内容前先询问。",
@@ -4094,7 +4093,6 @@
     "everyAgent": "应用到工作区的所有智能体",
     "follows": "{{level}} · 工作区设置",
     "edit": "更改",
-    "workspaceLead": "智能体在行动前何时询问人。",
     "workspaceHelp": "每个智能体都跟随此选择，直到有人在智能体页面上更改它自己的设置。",
     "ownAgents_other": "{{count}} 个智能体有自己的选择，不会改变。"
   },
@@ -10245,7 +10243,6 @@
       "agentOn": "在 {{computer}} 上 · {{state}}",
       "open": "新建专项任务",
       "title": "新建专项任务",
-      "text": "交给智能体的长期项目。它会提出计划，在自己的电脑上工作，并在话题中请你做决定和审核。",
       "goal": "目标",
       "goalPlaceholder": "例如：基于现有的网页版，用 Expo 开发 agentes.chat 移动应用。",
       "agent": "智能体",
@@ -10259,7 +10256,6 @@
       "homeHint": "专项任务会有一个话题：{{name}} 在那里沟通、请你做决定并展示他的工作。",
       "homeHint_female": "专项任务会有一个话题：{{name}} 在那里沟通、请你做决定并展示她的工作。",
       "offline": "{{name}} 处于离线状态。它恢复在线后计划就会开始。",
-      "approvals": "默认情况下，合并、部署和回滚需要审批",
       "start": "开始专项任务",
       "created": "专项任务已创建：{{name}} 正在制定计划。",
       "who": "由谁编程"
@@ -11191,7 +11187,6 @@
       "askLodi": "请 {{name}} 修改",
       "askPlaceholder": "说说要改什么。例如：加上按销售员统计的销售额",
       "askSend": "提交",
-      "askHelp": "应用之前不会有任何改动。",
       "proposal": "{{name}} 建议了一处修改",
       "proposalAsked": "你的要求：“{{words}}”",
       "proposalSame": "文本不会有变化。换个说法再试试。",

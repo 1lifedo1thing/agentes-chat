@@ -42,7 +42,6 @@ export function useWhenAsks(approval: Approval | undefined) {
     let everyAgent = false;
     const picked = await pickOne({
       title: t("approvalsLevel.title"),
-      note: t("approvalsLevel.lead", { name: agent.name }),
       value: level,
       options: APPROVALS_LEVELS.map((value) => ({
         key: value,

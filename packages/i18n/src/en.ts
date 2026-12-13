@@ -4854,7 +4854,6 @@ export const en = {
   /** How much an agent asks before acting (ADR 0173): the row on its page and the three choices behind it. */
   approvalsLevel: {
     title: "Approvals",
-    lead: "When {{name}} asks a person before acting.",
     always: {
       title: "Always ask",
       text: "Asks before changing anything, here, on its computer or in an app.",
@@ -4895,8 +4894,6 @@ export const en = {
     follows: "{{level}} · from the workspace",
     /** Settings → Approvals: the button that opens the three choices. */
     edit: "Change",
-    /** Settings → Approvals: the workspace's level. */
-    workspaceLead: "When agents ask a person before acting.",
     workspaceHelp: "Each agent follows this choice until someone changes its own on the agent's page.",
     ownAgents_one: "{{count}} agent has its own choice and won't change.",
     ownAgents_other: "{{count}} agents have their own choice and won't change.",
@@ -11579,7 +11576,6 @@ export const en = {
       agentOn: "On {{computer}} · {{state}}",
       open: "New mission",
       title: "New mission",
-      text: "A long project for an agent. It proposes a plan, works on its computer and asks for decisions and reviews in the thread.",
       goal: "Goal",
       goalPlaceholder: "E.g. build the agentes.chat mobile app in Expo, based on the current web app.",
       agent: "Agent",
@@ -11593,7 +11589,6 @@ export const en = {
       homeHint: "The mission gets a thread: that's where {{name}} talks, asks for decisions and shows his work.",
       homeHint_female: "The mission gets a thread: that's where {{name}} talks, asks for decisions and shows her work.",
       offline: "{{name}} is offline. The plan starts when it's back.",
-      approvals: "By default, merge, deploy and rollback ask for approval",
       start: "Start mission",
       created: "Mission created: {{name}} is putting the plan together.",
       who: "Who programs",
@@ -12530,7 +12525,6 @@ export const en = {
       askLodi: "Ask {{name}}",
       askPlaceholder: "Say what to change. E.g.: add the sales by seller",
       askSend: "Ask",
-      askHelp: "Nothing changes until you apply it.",
       proposal: "{{name}} suggests a change",
       proposalAsked: "You asked: “{{words}}”",
       proposalSame: "The text would stay the same. Try asking another way.",

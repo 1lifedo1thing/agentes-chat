@@ -4414,7 +4414,6 @@
   },
   "approvalsLevel": {
     "title": "Approvazioni",
-    "lead": "Quando {{name}} chiede a una persona prima di agire.",
     "always": {
       "title": "Chiedere sempre",
       "text": "Chiede prima di cambiare qualsiasi cosa, qui, sul suo computer o in un’app.",
@@ -4440,7 +4439,6 @@
     "everyAgent": "Per tutti gli agenti del workspace",
     "follows": "{{level}} · del workspace",
     "edit": "Cambia",
-    "workspaceLead": "Quando gli agenti chiedono a una persona prima di agire.",
     "workspaceHelp": "Ogni agente segue questa scelta finché qualcuno non cambia la sua nella pagina dell’agente.",
     "ownAgents_one": "{{count}} agente ha una scelta propria e non cambia.",
     "ownAgents_many": "{{count}} agenti hanno una scelta propria e non cambiano.",
@@ -11025,7 +11023,6 @@
       "agentOn": "Su {{computer}} · {{state}}",
       "open": "Nuova missione",
       "title": "Nuova missione",
-      "text": "Un progetto lungo per un agente. Propone un piano, lavora sul suo computer e chiede decisioni e revisioni nel thread.",
       "goal": "Obiettivo",
       "goalPlaceholder": "Es. crea l'app mobile di agentes.chat in Expo, partendo dall'app web attuale.",
       "agent": "Agente",
@@ -11039,7 +11036,6 @@
       "homeHint": "La missione ha un thread: è lì che {{name}} parla, chiede decisioni e mostra il suo lavoro.",
       "homeHint_female": "La missione ha un thread: è lì che {{name}} parla, chiede decisioni e mostra il suo lavoro.",
       "offline": "{{name}} è offline. Il piano parte quando torna.",
-      "approvals": "Di norma merge, deploy e rollback chiedono l'approvazione",
       "start": "Avvia missione",
       "created": "Missione creata: {{name}} sta preparando il piano.",
       "who": "Chi programma"
@@ -12077,7 +12073,6 @@
       "askLodi": "Chiedi a {{name}}",
       "askPlaceholder": "Di' cosa cambiare. Es.: aggiungi le vendite per venditore",
       "askSend": "Chiedi",
-      "askHelp": "Non cambia nulla finché non applichi.",
       "proposal": "{{name}} propone una modifica",
       "proposalAsked": "Hai chiesto: “{{words}}”",
       "proposalSame": "Il testo resterebbe uguale. Prova a chiederlo in un altro modo.",

@@ -4252,7 +4252,6 @@
   },
   "approvalsLevel": {
     "title": "Goedkeuringen",
-    "lead": "Wanneer {{name}} iemand vraagt voordat er iets gebeurt.",
     "always": {
       "title": "Altijd vragen",
       "text": "Vraagt voordat er iets verandert, hier, op zijn computer of in een app.",
@@ -4278,7 +4277,6 @@
     "everyAgent": "Voor alle agents in de workspace",
     "follows": "{{level}} · van de workspace",
     "edit": "Wijzigen",
-    "workspaceLead": "Wanneer agents iemand vragen voordat ze iets doen.",
     "workspaceHelp": "Elke agent volgt deze keuze tot iemand die van de agent wijzigt op zijn pagina.",
     "ownAgents_one": "{{count}} agent heeft een eigen keuze en verandert niet.",
     "ownAgents_other": "{{count}} agents hebben een eigen keuze en veranderen niet."
@@ -10666,7 +10664,6 @@
       "agentOn": "Op {{computer}} · {{state}}",
       "open": "Nieuwe missie",
       "title": "Nieuwe missie",
-      "text": "Een lang project voor een agent. Hij stelt een plan voor, werkt op zijn computer en vraagt in de thread om besluiten en reviews.",
       "goal": "Doel",
       "goalPlaceholder": "Bijv. bouw de mobiele app van agentes.chat in Expo, op basis van de huidige web-app.",
       "agent": "Agent",
@@ -10680,7 +10677,6 @@
       "homeHint": "De missie krijgt een thread: daar praat {{name}}, vraagt om besluiten en laat zijn werk zien.",
       "homeHint_female": "De missie krijgt een thread: daar praat {{name}}, vraagt om besluiten en laat haar werk zien.",
       "offline": "{{name}} is offline. Het plan start zodra hij terug is.",
-      "approvals": "Standaard vragen merge, deploy en rollback om goedkeuring",
       "start": "Missie starten",
       "created": "Missie gemaakt: {{name}} stelt het plan op.",
       "who": "Wie programmeert"
@@ -11668,7 +11664,6 @@
       "askLodi": "Vraag het {{name}}",
       "askPlaceholder": "Zeg wat er anders moet. Bijv.: voeg de verkoop per verkoper toe",
       "askSend": "Vragen",
-      "askHelp": "Er verandert niets tot je het toepast.",
       "proposal": "{{name}} stelt een wijziging voor",
       "proposalAsked": "Je vroeg: ‘{{words}}’",
       "proposalSame": "De tekst zou hetzelfde blijven. Vraag het op een andere manier.",

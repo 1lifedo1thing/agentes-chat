@@ -4083,7 +4083,6 @@
   },
   "approvalsLevel": {
     "title": "Persetujuan",
-    "lead": "Kapan {{name}} bertanya kepada seseorang sebelum bertindak.",
     "always": {
       "title": "Selalu tanya",
       "text": "Bertanya sebelum mengubah apa pun, di sini, di komputernya, atau di aplikasi.",
@@ -4109,7 +4108,6 @@
     "everyAgent": "Untuk semua agen di workspace",
     "follows": "{{level}} · dari workspace",
     "edit": "Ubah",
-    "workspaceLead": "Kapan agen bertanya kepada seseorang sebelum bertindak.",
     "workspaceHelp": "Setiap agen mengikuti pilihan ini sampai seseorang mengubah pilihannya di halaman agen.",
     "ownAgents_other": "{{count}} agen punya pilihan sendiri dan tidak berubah."
   },
@@ -10252,7 +10250,6 @@
       "agentOn": "Di {{computer}} · {{state}}",
       "open": "Misi baru",
       "title": "Misi baru",
-      "text": "Proyek panjang untuk agen. Agen mengusulkan rencana, bekerja di komputernya, dan meminta keputusan serta tinjauan di utas.",
       "goal": "Tujuan",
       "goalPlaceholder": "Misalnya, bangun aplikasi seluler agentes.chat dengan Expo, berdasarkan aplikasi web saat ini.",
       "agent": "Agen",
@@ -10266,7 +10263,6 @@
       "homeHint": "Misi mendapat utas: di sanalah {{name}} berbicara, meminta keputusan, dan menunjukkan hasil kerjanya.",
       "homeHint_female": "Misi mendapat utas: di sanalah {{name}} berbicara, meminta keputusan, dan menunjukkan hasil kerjanya.",
       "offline": "{{name}} sedang offline. Rencana dimulai saat ia kembali.",
-      "approvals": "Secara default, merge, deploy, dan rollback meminta persetujuan",
       "start": "Mulai misi",
       "created": "Misi dibuat: {{name}} sedang menyusun rencananya.",
       "who": "Siapa yang menulis kode"
@@ -11203,7 +11199,6 @@
       "askLodi": "Minta ke {{name}}",
       "askPlaceholder": "Sebutkan apa yang perlu diubah. Misalnya: tambahkan penjualan per penjual",
       "askSend": "Minta",
-      "askHelp": "Tidak ada yang berubah sampai Anda menerapkannya.",
       "proposal": "{{name}} mengusulkan perubahan",
       "proposalAsked": "Anda meminta: “{{words}}”",
       "proposalSame": "Teksnya akan tetap sama. Coba minta dengan cara lain.",

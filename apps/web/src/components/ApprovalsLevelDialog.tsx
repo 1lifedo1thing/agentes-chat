@@ -29,7 +29,6 @@ import { useToast } from "@/lib/toast";
 export function ApprovalsLevelDialog({
   open,
   onOpenChange,
-  description,
   value,
   saving,
   onChoose,
@@ -37,7 +36,6 @@ export function ApprovalsLevelDialog({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  description: string;
   value: ApprovalsLevel | null;
   saving: boolean;
   onChoose: (level: ApprovalsLevel) => void;
@@ -46,14 +44,7 @@ export function ApprovalsLevelDialog({
   const { t } = useTranslation();
   const title = t("approvalsLevel.title");
   return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title={title}
-      description={description}
-      closeLabel={t("common.close")}
-      size="sm"
-    >
+    <Dialog open={open} onOpenChange={onOpenChange} title={title} closeLabel={t("common.close")} size="sm">
       <DialogBody>
         <OptionList<ApprovalsLevel | "">
           aria-label={title}
@@ -115,7 +106,6 @@ export function useWhenAsksChoice(approval: Approval | undefined, agent: Agent |
       <ApprovalsLevelDialog
         open={open}
         onOpenChange={setOpen}
-        description={t("approvalsLevel.lead", { name: agent.name })}
         // For every agent, the agent's own level is no answer: each choice, its level too, sets the workspace's.
         value={
           (change.isPending ? change.variables?.level : undefined) ?? (everyAgent ? null : approvalsLevelOf(agent))
@@ -171,7 +161,6 @@ export function WorkspaceApprovalsRow() {
       <ApprovalsLevelDialog
         open={open}
         onOpenChange={setOpen}
-        description={t("approvalsLevel.workspaceLead")}
         value={level}
         saving={set.isPending}
         onChoose={(next) => {

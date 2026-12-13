@@ -4570,7 +4570,6 @@
   },
   "approvalsLevel": {
     "title": "Zatwierdzenia",
-    "lead": "Kiedy {{name}} pyta człowieka przed działaniem.",
     "always": {
       "title": "Zawsze pytaj",
       "text": "Pyta przed każdą zmianą, tutaj, na swoim komputerze i w aplikacji.",
@@ -4596,7 +4595,6 @@
     "everyAgent": "Dla wszystkich agentów w workspace",
     "follows": "{{level}} · z workspace",
     "edit": "Zmień",
-    "workspaceLead": "Kiedy agenci pytają człowieka przed działaniem.",
     "workspaceHelp": "Każdy agent stosuje ten wybór, dopóki ktoś nie zmieni jego własnego na stronie agenta.",
     "ownAgents_one": "{{count}} agent ma własny wybór i się nie zmieni.",
     "ownAgents_few": "{{count}} agenci mają własny wybór i się nie zmienią.",
@@ -11376,7 +11374,6 @@
       "agentOn": "Na {{computer}} · {{state}}",
       "open": "Nowa misja",
       "title": "Nowa misja",
-      "text": "Długi projekt dla agenta. Proponuje plan, pracuje na swoim komputerze i prosi w wątku o decyzje i przeglądy.",
       "goal": "Cel",
       "goalPlaceholder": "Np. zbuduj aplikację mobilną agentes.chat w Expo, na bazie obecnej aplikacji webowej.",
       "agent": "Agent",
@@ -11390,7 +11387,6 @@
       "homeHint": "Misja dostaje wątek: tam {{name}} rozmawia, prosi o decyzje i pokazuje swoją pracę.",
       "homeHint_female": "Misja dostaje wątek: tam {{name}} rozmawia, prosi o decyzje i pokazuje swoją pracę.",
       "offline": "{{name}} jest offline. Plan ruszy, gdy wróci.",
-      "approvals": "Domyślnie merge, wdrożenie i rollback wymagają zatwierdzenia",
       "start": "Rozpocznij misję",
       "created": "Utworzono misję: {{name}} przygotowuje plan.",
       "who": "Kto programuje"
@@ -12475,7 +12471,6 @@
       "askLodi": "Poproś: {{name}}",
       "askPlaceholder": "Napisz, co zmienić. Np.: dodaj sprzedaż według sprzedawcy",
       "askSend": "Poproś",
-      "askHelp": "Nic się nie zmieni, dopóki tego nie zastosujesz.",
       "proposal": "{{name}} proponuje zmianę",
       "proposalAsked": "Twoja prośba: „{{words}}”",
       "proposalSame": "Tekst zostałby taki sam. Spróbuj poprosić inaczej.",

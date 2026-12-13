@@ -10370,9 +10370,6 @@
   "approvalsLevel.title": {
     "value": "Approvals"
   },
-  "approvalsLevel.lead": {
-    "value": "When {{name}} asks a person before acting."
-  },
   "approvalsLevel.always.title": {
     "value": "Always ask"
   },
@@ -10429,9 +10426,6 @@
   },
   "approvalsLevel.edit": {
     "value": "Change"
-  },
-  "approvalsLevel.workspaceLead": {
-    "value": "When agents ask a person before acting."
   },
   "approvalsLevel.workspaceHelp": {
     "value": "Each agent follows this choice until someone changes its own on the agent's page."
@@ -25727,9 +25721,6 @@
   "missions.new.title": {
     "value": "New mission"
   },
-  "missions.new.text": {
-    "value": "A long project for an agent. It proposes a plan, works on its computer and asks for decisions and reviews in the thread."
-  },
   "missions.new.goal": {
     "value": "Goal"
   },
@@ -25766,9 +25757,6 @@
   },
   "missions.new.offline": {
     "value": "{{name}} is offline. The plan starts when it's back."
-  },
-  "missions.new.approvals": {
-    "value": "By default, merge, deploy and rollback ask for approval"
   },
   "missions.new.start": {
     "value": "Start mission"
@@ -28234,9 +28222,6 @@
   },
   "skills.one.askSend": {
     "value": "Ask"
-  },
-  "skills.one.askHelp": {
-    "value": "Nothing changes until you apply it."
   },
   "skills.one.proposal": {
     "value": "{{name}} suggests a change"

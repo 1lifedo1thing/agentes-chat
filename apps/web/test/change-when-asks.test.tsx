@@ -42,7 +42,7 @@ describe("Mudar quando perguntar", () => {
       { name: "Mudar quando perguntar", description: null, hint: "Só o arriscado" },
     ]);
     const dialog = await openChoices(card());
-    expect(dialog.textContent).toContain("Quando Ada pergunta a uma pessoa antes de agir.");
+    expect(dialog.textContent).not.toContain("pergunta a uma pessoa antes de agir");
     expect(
       within(dialog)
         .getAllByRole("radio")
@@ -160,7 +160,8 @@ describe("Mudar quando perguntar", () => {
     const entries = within(screen().getByRole("menu")).getAllByRole("menuitem");
     await click(entries[entries.length - 1] as HTMLElement);
     const dialog = screen().getByRole("dialog");
-    expect(dialog.textContent).toContain(name);
+    // The dialog names no one: its title and choices say it all.
+    expect(dialog.textContent).not.toContain(name);
     expect(within(dialog).getAllByRole("radio")).toHaveLength(3);
     document.documentElement.style.fontSize = "";
   });
@@ -178,7 +179,7 @@ describe("Settings → Aprovações", () => {
     expect(within(line).getByRole("button", { name: /Sobre Aprovações/ })).toBeTruthy();
     await click(within(line).getByRole("button", { name: "Mudar" }));
     const dialog = screen().getByRole("dialog", { name: "Aprovações" });
-    expect(dialog.textContent).toContain("Quando os agentes perguntam a uma pessoa antes de agir.");
+    expect(dialog.textContent).not.toContain("perguntam a uma pessoa antes de agir");
     expect(dialog.textContent).toContain("1 agente tem a própria escolha e não muda.");
     expect(within(dialog).queryByRole("checkbox")).toBeNull();
     await click(within(dialog).getByRole("radio", { name: /Nunca perguntar/ }));

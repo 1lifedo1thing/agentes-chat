@@ -32,7 +32,7 @@ describe("Aprovações on an agent's page", () => {
     expect(row.textContent).toBe("AprovaçõesSó o arriscado");
     await click(row);
     const dialog = screen().getByRole("dialog", { name: "Aprovações" });
-    expect(dialog.textContent).toContain("Quando Ada pergunta a uma pessoa antes de agir.");
+    expect(dialog.textContent).not.toContain("pergunta a uma pessoa antes de agir");
     const options = within(dialog).getAllByRole("radio");
     expect(options.map((o) => o.textContent)).toEqual([
       "Sempre perguntarPergunta antes de mudar qualquer coisa, aqui, no computador ou em um app.",
@@ -99,7 +99,8 @@ describe("Aprovações on an agent's page", () => {
     await click(within(section()).getByRole("button", { name: /Aprovações/ }));
     await showIn(services, "de");
     const dialog = screen().getByRole("dialog");
-    expect(dialog.textContent).toContain(name);
+    // The dialog names no one: its title and choices say it all.
+    expect(dialog.textContent).not.toContain(name);
     const options = within(dialog).getAllByRole("radio");
     expect(options.map((o) => o.getAttribute("aria-checked"))).toEqual(["false", "false", "true"]);
     for (const option of options) expect(option.textContent?.length).toBeGreaterThan(20);

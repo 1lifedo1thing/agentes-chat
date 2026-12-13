@@ -4228,7 +4228,6 @@
   },
   "approvalsLevel": {
     "title": "Onaylar",
-    "lead": "{{name}} harekete geçmeden önce birine ne zaman sorar.",
     "always": {
       "title": "Her zaman sor",
       "text": "Burada, bilgisayarında veya bir uygulamada bir şeyi değiştirmeden önce sorar.",
@@ -4254,7 +4253,6 @@
     "everyAgent": "Workspace’teki tüm ajanlar için",
     "follows": "{{level}} · workspace’ten",
     "edit": "Değiştir",
-    "workspaceLead": "Ajanların harekete geçmeden önce birine ne zaman sorduğu.",
     "workspaceHelp": "Biri ajanın sayfasında kendi seçimini değiştirene kadar her ajan bu seçimi izler.",
     "ownAgents_one": "{{count}} ajanın kendi seçimi var ve değişmez.",
     "ownAgents_other": "{{count}} ajanın kendi seçimi var ve değişmez."
@@ -10562,7 +10560,6 @@
       "agentOn": "{{computer}} üzerinde · {{state}}",
       "open": "Yeni misyon",
       "title": "Yeni misyon",
-      "text": "Bir ajan için uzun bir proje. Ajan bir plan önerir, kendi bilgisayarında çalışır ve ileti dizisinde karar ve inceleme ister.",
       "goal": "Hedef",
       "goalPlaceholder": "Örn. mevcut web uygulamasını temel alarak Expo ile agentes.chat mobil uygulamasını geliştir.",
       "agent": "Ajan",
@@ -10576,7 +10573,6 @@
       "homeHint": "Misyonun bir ileti dizisi olur: {{name}} orada konuşur, karar ister ve çalışmasını gösterir.",
       "homeHint_female": "Misyonun bir ileti dizisi olur: {{name}} orada konuşur, karar ister ve çalışmasını gösterir.",
       "offline": "{{name}} çevrimdışı. Geri gelince plan başlar.",
-      "approvals": "Varsayılan olarak birleştirme, dağıtım ve geri alma onay ister",
       "start": "Misyonu başlat",
       "created": "Misyon oluşturuldu: {{name}} planı hazırlıyor.",
       "who": "Kim programlıyor"
@@ -11559,7 +11555,6 @@
       "askLodi": "{{name}} ile iste",
       "askPlaceholder": "Neyin değişeceğini yazın. Örneğin: satıcıya göre satışları ekle",
       "askSend": "İste",
-      "askHelp": "Siz uygulayana kadar hiçbir şey değişmez.",
       "proposal": "{{name}} bir değişiklik öneriyor",
       "proposalAsked": "İsteğiniz: “{{words}}”",
       "proposalSame": "Metin aynı kalırdı. Başka bir şekilde isteyin.",

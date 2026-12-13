@@ -4253,7 +4253,6 @@
   },
   "approvalsLevel": {
     "title": "Freigaben",
-    "lead": "Wann {{name}} vor dem Handeln eine Person fragt.",
     "always": {
       "title": "Immer fragen",
       "text": "Fragt vor jeder Änderung, hier, auf seinem Computer oder in einer App.",
@@ -4279,7 +4278,6 @@
     "everyAgent": "Für alle Agenten im Workspace",
     "follows": "{{level}} · vom Workspace",
     "edit": "Ändern",
-    "workspaceLead": "Wann die Agenten vor dem Handeln eine Person fragen.",
     "workspaceHelp": "Jeder Agent folgt dieser Wahl, bis jemand seine eigene auf der Seite des Agenten ändert.",
     "ownAgents_one": "{{count}} Agent hat eine eigene Wahl und ändert sich nicht.",
     "ownAgents_other": "{{count}} Agenten haben eine eigene Wahl und ändern sich nicht."
@@ -10625,7 +10623,6 @@
       "agentOn": "Auf {{computer}} · {{state}}",
       "open": "Neue Mission",
       "title": "Neue Mission",
-      "text": "Ein langes Projekt für einen Agenten. Er schlägt einen Plan vor, arbeitet auf seinem Computer und bittet im Thread um Entscheidungen und Prüfungen.",
       "goal": "Ziel",
       "goalPlaceholder": "Z. B. die Handy-App von agentes.chat in Expo bauen, auf Basis der aktuellen Web-App.",
       "agent": "Agent",
@@ -10639,7 +10636,6 @@
       "homeHint": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt seine Arbeit.",
       "homeHint_female": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt ihre Arbeit.",
       "offline": "{{name}} ist offline. Der Plan startet, sobald er wieder da ist.",
-      "approvals": "Standardmäßig fragen Merge, Deploy und Rollback nach Freigabe",
       "start": "Mission starten",
       "created": "Mission erstellt: {{name}} stellt den Plan zusammen.",
       "who": "Wer programmiert"
@@ -11627,7 +11623,6 @@
       "askLodi": "{{name}} fragen",
       "askPlaceholder": "Sag, was geändert werden soll. Z. B.: die Verkäufe pro Verkäufer hinzufügen",
       "askSend": "Anfragen",
-      "askHelp": "Nichts ändert sich, bis du es übernimmst.",
       "proposal": "{{name}} schlägt eine Änderung vor",
       "proposalAsked": "Du hast gebeten: „{{words}}“",
       "proposalSame": "Der Text bliebe gleich. Formuliere die Bitte anders.",
