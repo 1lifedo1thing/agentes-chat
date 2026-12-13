@@ -489,6 +489,15 @@ describe("Criar agente: steps", () => {
     expect(title()).toBe("Qual vai ser a função?");
   });
 
+  test("the instructions' Continuar shows its own keys, ⌘↵ or Ctrl↵, as no line in the foot says them", async () => {
+    await open();
+    await startAs("PM");
+    expect(screen().getByRole("button", { name: "Continuar" }).querySelectorAll(".ac-btn__kbd kbd")).toHaveLength(1);
+    await proceed();
+    expect(title()).toBe("O que o Theo faz");
+    expect(screen().getByRole("button", { name: "Continuar" }).querySelectorAll(".ac-btn__kbd kbd")).toHaveLength(2);
+  });
+
   test("Revisar e criar: each section has Editar, which goes to its step", async () => {
     await open();
     await startAs("PM");

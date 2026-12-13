@@ -67,6 +67,7 @@ import {
   Input,
   Locked,
   Logo,
+  modKey,
   overLimit,
   ProviderLogo,
   prefersReducedMotion,
@@ -1756,7 +1757,7 @@ function NewAgentFlow({ channelId = null }: { channelId?: string | null }) {
               <Button
                 variant="primary"
                 size="lg"
-                kbd={["↵"]}
+                kbd={step === "instructions" ? [modKey(), "↵"] : ["↵"]}
                 loading={create.isPending}
                 aria-disabled={footErrors.length > 0 || undefined}
                 onClick={next}
