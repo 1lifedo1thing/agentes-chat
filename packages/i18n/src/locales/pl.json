@@ -715,7 +715,7 @@
       "ownerWaits": "Ten serwer czeka na swojego właściciela.",
       "ownerWaitsLead": "Otwórz link właściciela tego serwera (kończy się na /owner#claim=…), na tym komputerze lub na telefonie.",
       "noPassword": "To konto loguje się z aplikacji agentes.chat.",
-      "noPasswordLead": "Na komputerze, na którym działa ten serwer, otwórz aplikację i wybierz Dodaj hasło w Ustawienia › Twoje konto.",
+      "ownerElsewhere": "Ten serwer działa na Twoim komputerze? Otwórz tam agentes.chat, przejdź do Twoje konto › Otwórz na innym urządzeniu › Komputer i wpisz tutaj kod.",
       "noPasswordEmail": "To konto nie ma jeszcze hasła.",
       "noPasswordEmailLead": "Wyślę Ci e-mailem kod do logowania.",
       "sendCode": "Wyślij kod",
@@ -22241,7 +22241,10 @@
       "talker": "w trakcie pracy",
       "talkerTip": "Odpowiedź bez przerywania trwającego zadania.",
       "talkerWaiting": "w trakcie czekania",
-      "talkerWaitingTip": "Odpowiedź w czasie, gdy zadanie czeka."
+      "talkerWaitingTip": "Odpowiedź w czasie, gdy zadanie czeka.",
+      "askedBy": "w imieniu: {{person}}",
+      "askedByYou": "w Twoim imieniu",
+      "askedByTip": "{{agent}} wysyła to w imieniu: {{person}}"
     },
     "joined": {
       "label": "dołącza do rozmowy",

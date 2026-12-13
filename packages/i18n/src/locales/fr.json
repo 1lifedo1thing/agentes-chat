@@ -698,7 +698,7 @@
       "ownerWaits": "Ce serveur attend son propriétaire.",
       "ownerWaitsLead": "Ouvrez le lien propriétaire de ce serveur (il se termine par /owner#claim=…), sur cet ordinateur ou sur votre téléphone.",
       "noPassword": "Ce compte se connecte depuis l'app agentes.chat.",
-      "noPasswordLead": "Sur l'ordinateur qui fait tourner ce serveur, ouvrez l'app et choisissez Ajouter un mot de passe dans Paramètres › Votre compte.",
+      "ownerElsewhere": "Vous avez installé ce serveur sur votre ordinateur ? Ouvrez-y agentes.chat, allez dans Votre compte › Ouvrir sur un autre appareil › Ordinateur, puis saisissez le code ici.",
       "noPasswordEmail": "Ce compte n'a pas encore de mot de passe.",
       "noPasswordEmailLead": "Je t'envoie un code par e-mail pour te connecter.",
       "sendCode": "Envoyer un code",
@@ -21569,7 +21569,10 @@
       "talker": "en travaillant",
       "talkerTip": "A répondu sans interrompre la tâche en cours.",
       "talkerWaiting": "en attendant",
-      "talkerWaitingTip": "A répondu pendant que la tâche attend."
+      "talkerWaitingTip": "A répondu pendant que la tâche attend.",
+      "askedBy": "au nom de {{person}}",
+      "askedByYou": "en votre nom",
+      "askedByTip": "{{agent}} a envoyé ceci au nom de {{person}}"
     },
     "joined": {
       "label": "s'est joint",

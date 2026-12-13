@@ -664,7 +664,7 @@
       "ownerWaits": "このサーバーはオーナーを待っています。",
       "ownerWaitsLead": "このコンピューターまたはスマートフォンで、このサーバーのオーナー用リンク（末尾が/owner#claim=…）を開いてください。",
       "noPassword": "このアカウントはagentes.chatアプリからログインします。",
-      "noPasswordLead": "このサーバーを動かしているコンピューターでアプリを開き、「設定 › あなたのアカウント」で「パスワードを追加」を選んでください。",
+      "ownerElsewhere": "このサーバーをご自分のコンピューターに設定しましたか？そのコンピューターで agentes.chat を開き、アカウント › 別のデバイスで開く › コンピューターに進んで、ここにコードを入力してください。",
       "noPasswordEmail": "このアカウントにはまだパスワードがありません。",
       "noPasswordEmailLead": "ログイン用のコードをメールでお送りします。",
       "sendCode": "コードを送信",
@@ -20198,7 +20198,10 @@
       "talker": "作業中に",
       "talkerTip": "進行中のタスクを止めずに返信しました。",
       "talkerWaiting": "待機中に",
-      "talkerWaitingTip": "タスクが待っている間に返信しました。"
+      "talkerWaitingTip": "タスクが待っている間に返信しました。",
+      "askedBy": "{{person}}さんの代理",
+      "askedByYou": "あなたの代理",
+      "askedByTip": "{{agent}}が{{person}}さんの代理で送信しました"
     },
     "joined": {
       "label": "自ら参加",
