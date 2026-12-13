@@ -2,7 +2,15 @@ import type { TFunction } from "i18next";
 import type { Approval, ApprovalCoverView, ApprovalRule, CardDelegate } from "../api/types";
 import { serviceKey } from "./activity";
 import type { AgentOwnerLike } from "./agent-owner";
-import { aheadPhase, approvalAction, driveTrash, emailTitleWords, innerTool, sqlReadsTarget } from "./approval-kind";
+import {
+  aheadPhase,
+  approvalAction,
+  driveTrash,
+  emailTitleWords,
+  innerTool,
+  ownToolName,
+  sqlReadsTarget,
+} from "./approval-kind";
 import { humanize } from "./custom-tools";
 import { formatShortDate, formatTime, isUuid, lowerFirst, relativeDay } from "./format";
 import { agentGrammar } from "./grammar";
@@ -49,28 +57,6 @@ const GITHUB_TITLES = new Set([
 
 /** What `request_approval` was asked for (mission tools): `approval.titles.request_approval.*`. */
 const ASKED_ACTIONS = new Set(["merge", "deploy", "rollback"]);
-
-/** What a connection's name starts its tools with; mirrors engine `connectors/connections.ts` `toolPrefixOf`. */
-const prefixOf = (label: string) =>
-  label
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_|_$/g, "")
-    .slice(0, 24);
-
-/**
- * The tool's own name, without what its connection adds: `slack_2_SLACK_SEND_MESSAGE` → `SEND_MESSAGE`. A connection's
- * tools start with its id, or for a server connected by address (`custom:…`) its name in a word: "Supabase (read-only)"
- * → `supabase_read_only`, "Slack (Acme)" (a later account) → `slack`, `slack_2`.
- */
-function ownToolName(approval: Pick<Approval, "tool"> & Partial<Pick<Approval, "title" | "connector">>) {
-  const label = approval.title?.split(": ")[0] ?? "";
-  const prefix =
-    approval.connector && !approval.connector.startsWith("custom")
-      ? approval.connector
-      : [prefixOf(label), prefixOf(serviceKey(label))].filter(Boolean).join("|");
-  return prefix ? approval.tool.replace(new RegExp(`^(?:(?:${prefix})(?:_\\d+)?_)+`, "i"), "") : approval.tool;
-}
 
 const say = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v) : "");
 
