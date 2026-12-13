@@ -1813,7 +1813,6 @@ export const featureKeysPtBR = {
         setup: "Configurar o workspace",
         desktop: "Tela do computador",
       },
-
       empty: "Por enquanto, só conversa.",
     },
   },

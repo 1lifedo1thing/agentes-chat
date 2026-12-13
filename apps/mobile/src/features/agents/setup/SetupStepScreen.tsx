@@ -568,8 +568,7 @@ function WhoStep({ agent }: { agent: Agent }) {
           <GroupedRow
             key={mode}
             label={modeLabel(mode)}
-            // Only "only the owner" says something its name doesn't (how its messages arrive): the others' lines
-            // repeated their names.
+            // Only "only the owner" says something its name doesn't (how its messages arrive).
             {...(mode === "owner" ? { sub: modeText(mode), subLines: 0 } : {})}
             checked={audience.mode === mode}
             onPress={() => {

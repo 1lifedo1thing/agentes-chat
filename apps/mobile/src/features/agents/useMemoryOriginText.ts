@@ -36,8 +36,8 @@ export function useMemoryOriginText() {
 }
 
 /**
- * A memory's line in a list: where it came from only when a person said or wrote it. "Learned in a conversation" was
- * the same line under every row; the memory's own page still says it.
+ * A memory's line in a list: where it came from, only when a person said or wrote it (a learned memory is the usual
+ * case; its own page says where it was learned).
  */
 export function useMemoryRowOrigin() {
   const text = useMemoryOriginText();

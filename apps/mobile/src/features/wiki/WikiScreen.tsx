@@ -219,8 +219,7 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
   const failed = tree.isError && !tree.data;
   const empty = tree.isSuccess && pages.length === 0;
   const hasMap = Boolean(map && map.links.length > 0) && !failed;
-  // "…": what the home no longer shows, each a line of the app's sheet with its icon. The graph is one of them: on the
-  // home it was the heaviest card and the least read at a glance.
+  // "…": the home's secondary views (the graph among them), each a line of the app's sheet with its icon.
   const menu = [
     ...(hasMap
       ? [{ icon: "star" as const, sf: "sparkles" as const, label: t("wiki.openGraph"), onPress: openWikiMap }]

@@ -55,7 +55,7 @@ export function DeleteAgentScreen({ id }: { id: string }) {
 
   return (
     <SettingsPage title={t("agentPage.delete.title", g)} locked={purge.isPending}>
-      {/* What it means in one line (its messages stay): the inventory of what goes and stays was two cards to read. */}
+      {/* What it means, in one line: its messages stay. */}
       <GroupedFooter>{t("agentPage.delete.help")}</GroupedFooter>
       {/* What to type stays in sight over the field (a placeholder went as the first letter came), the name in it. */}
       <GroupedHeader>{t("agentPage.delete.typeName", g)}</GroupedHeader>

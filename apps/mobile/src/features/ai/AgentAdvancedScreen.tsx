@@ -143,7 +143,7 @@ export function AgentAdvancedScreen({ agentId }: { agentId: string }) {
     if (!view || !now) return;
     void save(advancedResetInput(view, now, autoModel));
   };
-  // The workspace's AI accounts and Back to defaults: the bar's "…", not two cards at the foot of the page.
+  // The workspace's AI accounts and Back to defaults are secondary: the bar's "…".
   const more = moreAction(
     t("agentPage.work.brain.v2.more"),
     [

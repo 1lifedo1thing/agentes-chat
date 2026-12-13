@@ -391,7 +391,9 @@ export function moreAction(
     onPress: () =>
       chooseAction(
         title,
-        items.map((i) => ({ label: i.label, icon: i.icon, destructive: i.destructive, onPress: i.onPress })),
+        items
+          .filter((i) => !i.disabled)
+          .map((i) => ({ label: i.label, icon: i.icon, destructive: i.destructive, onPress: i.onPress })),
         words.cancel,
       ),
   };

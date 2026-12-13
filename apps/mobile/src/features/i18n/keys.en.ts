@@ -1926,7 +1926,6 @@ export const featureKeysEn = {
         setup: "Workspace setup",
         desktop: "Computer screen",
       },
-
       empty: "For now, only conversation.",
     },
   },

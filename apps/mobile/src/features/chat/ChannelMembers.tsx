@@ -208,15 +208,14 @@ export function ChannelMembersScreen({ channelId }: { channelId: string }) {
     offline: t("presence.offline"),
   };
   // A person's email only where two people share a name: it tells them apart, else it is one more line.
-  const twins = new Set(
-    all.filter((w, i) => w.kind === "person" && all.some((o, j) => j !== i && o.name === w.name)).map((w) => w.id),
-  );
+  const nameCount = new Map<string, number>();
+  for (const w of all) if (w.kind === "person") nameCount.set(w.name, (nameCount.get(w.name) ?? 0) + 1);
   /**
    * An off agent's line as the web's column (`agentMemberLine`), else its work and how it answers here, only when that
    * is the exception (it waits for its @, or it is the channel's responsible one).
    */
   const subtitleOf = (w: Who) => {
-    if (w.kind === "person") return twins.has(w.id) ? lineOf(t, w, routing) : "";
+    if (w.kind === "person") return (nameCount.get(w.name) ?? 0) > 1 ? lineOf(t, w, routing) : "";
     const a = presence.agent(w.id);
     const why = a ? agentWhyKey(a.presence, a.noAi) : null;
     const lead = w.id === channel?.leadAgentId;

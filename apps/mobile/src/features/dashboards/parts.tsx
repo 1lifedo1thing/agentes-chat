@@ -511,7 +511,7 @@ export function AudienceFields({
   const seers = roleNamesOf(draft.roleIds, roles);
   return (
     <>
-      {/* What showing it exposes, behind the header's ⓘ: a footer under the choices said it to every reader. */}
+      {/* What showing it exposes, behind the header's ⓘ: only who asks needs it. */}
       <GroupedHeader
         hint={{ name: t("common.about", { label: t("dashboards.audience.label") }), text: t("widgets.exposure") }}
       >

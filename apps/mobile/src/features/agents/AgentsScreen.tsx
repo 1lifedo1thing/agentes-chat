@@ -500,7 +500,7 @@ function AgentsList() {
 function ManagerRow({ working, waiting, onPress }: { working: number; waiting: number; onPress: () => void }) {
   const { t } = useTranslation();
   // How many are at work; what waits on you is its own section right under, with its count, so not said here too.
-  // Nothing at work and nothing waiting: it says it is quiet (beside a waiting section that read as wrong).
+  // "Quiet" only when nothing is at work and nothing waits: beside a waiting section it would be wrong.
   const line =
     working > 0 ? t("taskManager.working", { count: working }) : waiting > 0 ? "" : t("mobile.agents.managerQuiet");
   return (
