@@ -12339,6 +12339,7 @@
       "updated": "{{ago}} bijgewerkt",
       "ago": "{{ago}} bijgewerkt",
       "stale": "oude cijfers, {{ago}} bijgewerkt",
+      "lastRead": "{{windows}}: laatst gelezen {{ago}}",
       "notShared": "{{maker}} deelt het gebruik hier niet.",
       "geminiNotShared": "Google deelt het gebruik hier niet. Bekijk het in de Antigravity-app.",
       "offer": {
@@ -20441,6 +20442,7 @@
     "situation": "Stand van zaken",
     "state": {
       "short": "Komt tekort",
+      "at": "Aan de limiet",
       "ok": "Alles in orde"
     },
     "verdict": {
@@ -20475,13 +20477,19 @@
       "limit": "limiet",
       "budget": "budget",
       "budgetMoney": "budget · {{amount}}",
-      "now": "nu · {{value}}"
+      "now": "nu · {{value}}",
+      "renews": "vernieuwt {{when}}"
     },
     "others": "Andere accounts",
+    "parts": "Wie het tot nu toe gebruikte",
+    "otherAgents": "andere agents",
+    "idle": "Nu zonder agents",
     "usedBy": "gebruikt door {{names}}",
     "api": "API-sleutel",
     "apiShare": "{{percent}} van het budget",
     "apiSpent": "{{spent}} van {{budget}}",
+    "apiPace": "~{{value}} aan het eind van de maand",
+    "apiPaceShort": "gaat {{day}} over het budget heen",
     "total": {
       "month": "tokens in {{month}}",
       "last7": "tokens in de afgelopen 7 dagen",

@@ -11783,6 +11783,7 @@
       "updated": "{{ago}}に更新",
       "ago": "{{ago}}に更新",
       "stale": "古い数値・{{ago}}に更新",
+      "lastRead": "{{windows}}：最終読み取り {{ago}}",
       "notShared": "{{maker}}はここで使用量を共有していません。",
       "geminiNotShared": "Googleはここで使用量を共有していません。Antigravityアプリで確認してください。",
       "offer": {
@@ -19684,6 +19685,7 @@
     "situation": "いまの状況",
     "state": {
       "short": "足りなくなりそう",
+      "at": "上限に達しています",
       "ok": "問題なし"
     },
     "verdict": {
@@ -19717,13 +19719,19 @@
       "limit": "上限",
       "budget": "予算",
       "budgetMoney": "予算 · {{amount}}",
-      "now": "現在 · {{value}}"
+      "now": "現在 · {{value}}",
+      "renews": "{{when}}にリセット"
     },
     "others": "その他のアカウント",
+    "parts": "これまでに使ったエージェント",
+    "otherAgents": "その他のエージェント",
+    "idle": "いまはエージェントなし",
     "usedBy": "{{names}}が使用中",
     "api": "APIキー",
     "apiShare": "予算の{{percent}}",
     "apiSpent": "{{budget}}のうち{{spent}}",
+    "apiPace": "月末には約{{value}}",
+    "apiPaceShort": "{{day}}に予算を超えます",
     "total": {
       "month": "トークン（{{month}}）",
       "last7": "トークン（過去7日間）",

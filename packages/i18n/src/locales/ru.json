@@ -13158,6 +13158,7 @@
       "updated": "Обновлено {{ago}}",
       "ago": "обновлено {{ago}}",
       "stale": "старые данные, обновлено {{ago}}",
+      "lastRead": "{{windows}}: последнее чтение {{ago}}",
       "notShared": "{{maker}} не показывает здесь расход.",
       "geminiNotShared": "Google не показывает здесь расход. Посмотрите его в приложении Antigravity.",
       "offer": {
@@ -21606,6 +21607,7 @@
     "situation": "Как обстоят дела",
     "state": {
       "short": "Не хватит",
+      "at": "На пределе",
       "ok": "Всё в порядке"
     },
     "verdict": {
@@ -21642,13 +21644,19 @@
       "limit": "лимит",
       "budget": "бюджет",
       "budgetMoney": "бюджет · {{amount}}",
-      "now": "сейчас · {{value}}"
+      "now": "сейчас · {{value}}",
+      "renews": "обновится {{when}}"
     },
     "others": "Другие аккаунты",
+    "parts": "Кто пользовался до сих пор",
+    "otherAgents": "другие агенты",
+    "idle": "Сейчас без агентов",
     "usedBy": "кто пользуется: {{names}}",
     "api": "API-ключ",
     "apiShare": "{{percent}} бюджета",
     "apiSpent": "{{spent}} из {{budget}}",
+    "apiPace": "~{{value}} к концу месяца",
+    "apiPaceShort": "превысит бюджет: {{day}}",
     "total": {
       "month": "токенов за {{month}}",
       "last7": "токенов за последние 7 дней",

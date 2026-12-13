@@ -11839,6 +11839,7 @@
       "updated": "Diperbarui {{ago}}",
       "ago": "diperbarui {{ago}}",
       "stale": "angka lama, diperbarui {{ago}}",
+      "lastRead": "{{windows}}: terakhir dibaca {{ago}}",
       "notShared": "{{maker}} tidak membagikan pemakaian di sini.",
       "geminiNotShared": "Google tidak membagikan pemakaian di sini. Lihat di aplikasi Antigravity.",
       "offer": {
@@ -19744,6 +19745,7 @@
     "situation": "Kondisi saat ini",
     "state": {
       "short": "Akan habis",
+      "at": "Sudah di batas",
       "ok": "Semua aman"
     },
     "verdict": {
@@ -19777,13 +19779,19 @@
       "limit": "batas",
       "budget": "anggaran",
       "budgetMoney": "anggaran · {{amount}}",
-      "now": "sekarang · {{value}}"
+      "now": "sekarang · {{value}}",
+      "renews": "diperbarui {{when}}"
     },
     "others": "Akun lain",
+    "parts": "Yang memakainya sejauh ini",
+    "otherAgents": "agen lain",
+    "idle": "Belum ada agen sekarang",
     "usedBy": "dipakai oleh {{names}}",
     "api": "Kunci API",
     "apiShare": "{{percent}} dari anggaran",
     "apiSpent": "{{spent}} dari {{budget}}",
+    "apiPace": "~{{value}} di akhir bulan",
+    "apiPaceShort": "melewati anggaran {{day}}",
     "total": {
       "month": "token pada bulan {{month}}",
       "last7": "token dalam 7 hari terakhir",

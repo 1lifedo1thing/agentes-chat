@@ -12220,6 +12220,7 @@
       "updated": "Güncellendi: {{ago}}",
       "ago": "güncellendi: {{ago}}",
       "stale": "eski veriler, güncellendi: {{ago}}",
+      "lastRead": "{{windows}}: son okuma {{ago}}",
       "notShared": "{{maker}} kullanımı burada paylaşmıyor.",
       "geminiNotShared": "Google kullanımı burada paylaşmıyor. Antigravity uygulamasında görebilirsiniz.",
       "offer": {
@@ -20298,6 +20299,7 @@
     "situation": "Durum",
     "state": {
       "short": "Yetmeyecek",
+      "at": "Sınırda",
       "ok": "Her şey yolunda"
     },
     "verdict": {
@@ -20332,13 +20334,19 @@
       "limit": "sınır",
       "budget": "bütçe",
       "budgetMoney": "bütçe · {{amount}}",
-      "now": "şimdi · {{value}}"
+      "now": "şimdi · {{value}}",
+      "renews": "{{when}} yenilenir"
     },
     "others": "Diğer hesaplar",
+    "parts": "Şimdiye kadar kim kullandı",
+    "otherAgents": "diğer ajanlar",
+    "idle": "Şu an ajansız",
     "usedBy": "{{names}} tarafından kullanılıyor",
     "api": "API anahtarı",
     "apiShare": "bütçenin {{percent}} kadarı",
     "apiSpent": "{{spent}} / {{budget}}",
+    "apiPace": "ay sonunda ~{{value}}",
+    "apiPaceShort": "{{day}} bütçeyi aşar",
     "total": {
       "month": "token, {{month}} ayında",
       "last7": "token, son 7 günde",

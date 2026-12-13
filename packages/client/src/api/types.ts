@@ -9797,6 +9797,11 @@ export interface UsageOutlook {
   ends: number;
   /** The agents that think with it now. */
   agents: UsageOverviewNamed[];
+  /**
+   * Who used it so far: each agent's estimated part of `used` (on the API, its spend against the budgets, only the
+   * agents whose spend the viewer sees), biggest first. Older servers send none.
+   */
+  parts?: (UsageOverviewNamed & { percent: number })[];
   /** API and money only. */
   spentUsd?: number;
   budgetUsd?: number;
@@ -9835,10 +9840,25 @@ export interface UsageOverview {
   /** Biggest first; without money, only the agents whose details the viewer sees. */
   agents: (UsageOverviewNamed & { tokens: number; usd?: number | null; estimate?: boolean })[];
   outlook: UsageOutlook | null;
-  /** The other plan accounts the agents think with now. */
-  accounts: { account: PlanAccountInfo; usage: PlanUsage | null; agents: UsageOverviewNamed[] }[];
-  /** The API's month, when agents use it and the outlook is a plan's. */
-  api: { percent: number; spentUsd?: number; budgetUsd?: number; agents: UsageOverviewNamed[] } | null;
+  /**
+   * The workspace's other plan accounts, the ones agents think with now first. Each window says who used it so far
+   * (`agents`, absent on an older server).
+   */
+  accounts: { account: PlanAccountInfo; usage: PlanAccountUsage["usage"]; agents: UsageOverviewNamed[] }[];
+  /**
+   * The API's month, when agents use it and the outlook is a plan's: where it ends at this pace (`ends`, percent of
+   * the budgets) and when it passes them before the month ends (`full`), and who spent it so far (`parts`, only the
+   * agents whose spend the viewer sees). Older servers send none of the three.
+   */
+  api: {
+    percent: number;
+    ends?: number;
+    full?: string | null;
+    spentUsd?: number;
+    budgetUsd?: number;
+    agents: UsageOverviewNamed[];
+    parts?: (UsageOverviewNamed & { percent: number })[];
+  } | null;
 }
 
 // ── AI apps (ADR 0119): this server as a remote MCP server ──

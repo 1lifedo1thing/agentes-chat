@@ -29885,6 +29885,9 @@
   "aiAccounts.usage.stale": {
     "value": "old numbers, updated {{ago}}"
   },
+  "aiAccounts.usage.lastRead": {
+    "value": "{{windows}}: last read {{ago}}"
+  },
   "aiAccounts.usage.notShared": {
     "value": "{{maker}} doesn't share usage here."
   },
@@ -49967,6 +49970,9 @@
   "usageOverview.state.short": {
     "value": "Will run out"
   },
+  "usageOverview.state.at": {
+    "value": "At the limit"
+  },
   "usageOverview.state.ok": {
     "value": "All good"
   },
@@ -50048,8 +50054,20 @@
   "usageOverview.chart.now": {
     "value": "now · {{value}}"
   },
+  "usageOverview.chart.renews": {
+    "value": "renews {{when}}"
+  },
   "usageOverview.others": {
     "value": "Other accounts"
+  },
+  "usageOverview.parts": {
+    "value": "Who used it so far"
+  },
+  "usageOverview.otherAgents": {
+    "value": "other agents"
+  },
+  "usageOverview.idle": {
+    "value": "No agent on them now"
   },
   "usageOverview.usedBy": {
     "value": "used by {{names}}"
@@ -50062,6 +50080,12 @@
   },
   "usageOverview.apiSpent": {
     "value": "{{spent}} of {{budget}}"
+  },
+  "usageOverview.apiPace": {
+    "value": "~{{value}} by the end of the month"
+  },
+  "usageOverview.apiPaceShort": {
+    "value": "over the budget {{day}}"
   },
   "usageOverview.total.month": {
     "value": "tokens in {{month}}"

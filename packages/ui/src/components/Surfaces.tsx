@@ -299,6 +299,7 @@ export function Meter({
   marks,
   part,
   segments,
+  size = "md",
 }: {
   value: number;
   max: number;
@@ -309,6 +310,8 @@ export function Meter({
   part?: number;
   /** `value` split into pieces from the left, each in its own colours (every agent's share); the rest lighter. */
   segments?: readonly MeterSegment[];
+  /** `sm`: as thin as a compact plan meter's, for a row of them (Uso's other accounts and the API beside them). */
+  size?: "sm" | "md";
 }) {
   const exact = max > 0 ? Math.min(100, (value / max) * 100) : 0;
   const pct = Math.round(exact);
@@ -317,7 +320,7 @@ export function Meter({
   return (
     // biome-ignore lint/a11y/useSemanticElements: the native <meter> has a native look we never show
     <div
-      className={cx("ac-meter", (partPct !== null || split) && "ac-meter--parts")}
+      className={cx("ac-meter", size === "sm" && "ac-meter--sm", (partPct !== null || split) && "ac-meter--parts")}
       data-over={max > 0 && value > max ? "" : undefined}
       role="meter"
       aria-label={label}

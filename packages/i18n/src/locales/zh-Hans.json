@@ -11835,6 +11835,7 @@
       "updated": "{{ago}}更新",
       "ago": "{{ago}}更新",
       "stale": "数据较旧，{{ago}}更新",
+      "lastRead": "{{windows}}：上次读取 {{ago}}",
       "notShared": "{{maker}} 不在这里提供用量数据。",
       "geminiNotShared": "Google 不在这里提供用量数据。请在 Antigravity 应用中查看。",
       "offer": {
@@ -19753,6 +19754,7 @@
     "situation": "目前情况",
     "state": {
       "short": "会不够用",
+      "at": "已达上限",
       "ok": "一切正常"
     },
     "verdict": {
@@ -19786,13 +19788,19 @@
       "limit": "上限",
       "budget": "预算",
       "budgetMoney": "预算 · {{amount}}",
-      "now": "现在 · {{value}}"
+      "now": "现在 · {{value}}",
+      "renews": "{{when}}重置"
     },
     "others": "其他账号",
+    "parts": "目前为止谁在用",
+    "otherAgents": "其他智能体",
+    "idle": "目前没有智能体",
     "usedBy": "{{names}}在用",
     "api": "API 密钥",
     "apiShare": "预算的{{percent}}",
     "apiSpent": "{{budget}}中已用{{spent}}",
+    "apiPace": "月底约 {{value}}",
+    "apiPaceShort": "{{day}}超出预算",
     "total": {
       "month": "Token（{{month}}）",
       "last7": "Token（最近7天）",

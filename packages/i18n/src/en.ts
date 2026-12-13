@@ -13232,6 +13232,8 @@ export const en = {
       ago: "updated {{ago}}",
       /** The same once the numbers are over 6 hours old. */
       stale: "old numbers, updated {{ago}}",
+      /** Windows read too long ago, in place of their number: "week: last read 22 h ago". */
+      lastRead: "{{windows}}: last read {{ago}}",
       notShared: "{{maker}} doesn't share usage here.",
       /** A Gemini account: its usage isn't read here, and Google's own Antigravity app shows it. */
       geminiNotShared: "Google doesn't share usage here. See it in the Antigravity app.",
@@ -21708,7 +21710,7 @@ export const en = {
   usageOverview: {
     title: "How much was used",
     situation: "Where things stand",
-    state: { short: "Will run out", ok: "All good" },
+    state: { short: "Will run out", at: "At the limit", ok: "All good" },
     verdict: {
       planShort: "{{name}} reaches its limit {{day}}, around {{time}}.",
       planAt: "{{name}} is at its limit until it renews, {{renew}}.",
@@ -21737,12 +21739,23 @@ export const en = {
       budget: "budget",
       budgetMoney: "budget · {{amount}}",
       now: "now · {{value}}",
+      /** At the limit, the chart's end: when it renews. */
+      renews: "renews {{when}}",
     },
     others: "Other accounts",
+    /** Who used a window so far, under the chart and an account's bar. */
+    parts: "Who used it so far",
+    /** The part of agents the viewer may not see. */
+    otherAgents: "other agents",
+    /** The heading over the accounts no agent thinks with now. */
+    idle: "No agent on them now",
     usedBy: "used by {{names}}",
     api: "API key",
     apiShare: "{{percent}} of the budget",
     apiSpent: "{{spent}} of {{budget}}",
+    /** The API's month at this pace, after what it spent. */
+    apiPace: "~{{value}} by the end of the month",
+    apiPaceShort: "over the budget {{day}}",
     total: {
       month: "tokens in {{month}}",
       last7: "tokens in the last 7 days",
