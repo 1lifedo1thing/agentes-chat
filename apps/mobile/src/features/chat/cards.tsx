@@ -181,7 +181,7 @@ export function useApprovalAnswer(a: Approval): AskAnswer | null {
 }
 
 /**
- * Several requests of one agent in one conversation on one card: who asks and how many ("Mila asks for 3 approvals"),
+ * Several requests of one agent in one conversation on one card: who asks and how many ("Ada asks for 3 approvals"),
  * then one line per request (its action and where it acts), each opening its own sheet with its own decision, then
  * "Approve all" / "Refuse all" over the ones listed now (held when any is high risk), or a lone remaining request's own
  * buttons. A decided request stays a quiet line with how it ended. Every request decided, no card stays: each is one
