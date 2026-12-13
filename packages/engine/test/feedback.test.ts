@@ -5,7 +5,6 @@ import {
   attachFeedbackFiles,
   dropFeedbackFile,
   EMAIL_DARK_HEAD,
-  emailArtAt,
   FEEDBACK_FILES,
   FEEDBACK_MAX,
   FEEDBACK_SENT_MS,
@@ -55,20 +54,6 @@ test("a feedback email: a name can't start another line or header, the text is c
   expect(renderFeedback({ ...feedback, name: " " }).subject).toBe("Feedback from ana@example.com");
 });
 
-test("a feedback email has the look of every email: logo, card, font and the dark design", async () => {
-  const { html } = renderFeedback(feedback, emailArtAt("https://chat.example.com"));
-  expect(html).toContain(EMAIL_DARK_HEAD);
-  expect(html).toContain('<img class="logo-ink" src="https://chat.example.com/email/');
-  expect(html).toContain('<td class="card"');
-  expect(html).toContain("Source Sans 3");
-  expect(html).toContain("Sent by the agentes.chat server");
-  // With the pictures attached, the logo rides along beside the person's own pictures.
-  const sender = createFakeEmailSender();
-  const attached = { home: "https://chat.example.com", base: null, files: new Map([["logo-ink-tile.png", PNG]]) };
-  await sendQueuedFeedback(sender, { key: "u1:look", feedback }, undefined, attached);
-  expect(sender.sent[0]?.inline?.map((p) => p.filename)).toEqual(["logo-ink-tile.png"]);
-});
-
 test("the feedback job: answered to the person, sent once per key, and nothing without text", async () => {
   const sender = createFakeEmailSender();
   await sendQueuedFeedback(sender, { key: "u1:m1", feedback });
@@ -108,15 +93,27 @@ test("a feedback email: what was reported is quoted, the app's facts listed, the
   expect(mail.text).toBe(
     [
       "This answer is wrong",
-      "About agent message: Ada",
+      "About agent message from Ada",
       "> Deploy done.\n> <i>All green</i>",
-      "Files (the links open until 2026-12-09):\n- screen.png (2 KB): https://chat.example.com/api/feedback-files/tok",
+      "Files · links open until 2026-12-09:\n- screen.png (2 KB): https://chat.example.com/api/feedback-files/tok",
       "--\nFrom: Ana Lima <ana@example.com>\nRoute: /org/$orgId/dm/agent/$agentId\nBroken Bcc: x\nServer: 1.2.3\n",
     ].join("\n\n"),
   );
   // The reported words are text in the HTML part, and the picture rides along by its content id.
   expect(mail.html).toContain("&lt;i&gt;All green&lt;/i&gt;");
   expect(mail.html).toContain('<img src="cid:feedback-1"');
+  // Plain, yet never a mail app's blue link or bullets; anything else reported goes by its name.
+  expect(mail.html).toContain(
+    '<a href="https://chat.example.com/api/feedback-files/tok" class="ln" style="color:#151514;text-decoration:underline;text-underline-offset:3px">screen.png</a>',
+  );
+  expect(mail.html).not.toContain("<li>");
+  // A dark mail app gets the emails' dark ink, and the page turns with it: never light words on a white page.
+  expect(mail.html).toContain(EMAIL_DARK_HEAD);
+  expect(mail.html).toContain('<body class="bg" style="background:#ffffff">');
+  expect(mail.html).toMatch(/<div class="ink bg" style="[^"]*background:#ffffff/);
+  expect(renderFeedback({ ...feedback, about: { kind: "card", label: "Deploy" } }).text).toContain(
+    "About card “Deploy”",
+  );
 });
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 1, 2, 3]);

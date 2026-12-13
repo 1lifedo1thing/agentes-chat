@@ -1,14 +1,12 @@
 import type { BlobStore, EmailSender, InlinePart } from "@agenteschat/adapters";
 import { and, count, type Database, type Executor, eq, gt, inArray, isNull, lt, schema } from "@agenteschat/db";
 import { randomToken, sha256 } from "./crypto";
-import { emailArtAt, rethrowEmailError, senderHost } from "./email";
-import { type Block, type EmailArt, renderDoc } from "./email/layout";
-import { wordsFor } from "./email/words";
+import { EMAIL_DARK_HEAD, rethrowEmailError } from "./email";
 import { NotFoundError, TooManyError, ValidationError } from "./errors";
 import { enqueue, PermanentJobError } from "./outbox";
 
 /*
- * Feedback from the apps (ADR 0160): what a person writes in the form goes, as one email, to the address
+ * Feedback from the apps (ADR 0160): what a person writes in the form goes, as one plain email, to the address
  * whoever runs the server set (`FEEDBACK_EMAIL`). With it go what the person chose to show (the thing they reported,
  * pictures, a video) and what the app knows of where they were. Nothing is stored beyond the outbox job and the
  * files, which expire.
@@ -120,6 +118,9 @@ const line = (value: string, max: number) =>
     .trim()
     .slice(0, max);
 
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 const sizeOf = (bytes: number) =>
   bytes >= MB ? `${(bytes / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
@@ -136,12 +137,8 @@ function inlineOf(files: readonly FeedbackFileRef[]) {
   return out;
 }
 
-/**
- * The email a feedback becomes, in the look of every other email: the person's words first, then what they reported,
- * who they are and from where. `art`: where the logo and the font come from (`emailArtFor`). Its pictures in `inline`
- * when attached; the person's own pictures ride along by the content ids `inlineOf` gives them.
- */
-export function renderFeedback(f: Feedback, art: EmailArt = emailArtAt("")) {
+/** The email a feedback becomes: the person's words first, then what they reported, who they are and from where. */
+export function renderFeedback(f: Feedback) {
   const name = line(f.name, 80) || line(f.email, 120);
   const facts = [
     ["From", `${name} <${line(f.email, 120)}>`],
@@ -155,17 +152,20 @@ export function renderFeedback(f: Feedback, art: EmailArt = emailArtAt("")) {
     ["Server", line(f.version, 40)],
   ] as [string, string][];
   const text = f.text.trim().slice(0, FEEDBACK_MAX);
+  // A message is named by who wrote it, anything else by its name: "agent message from Ada", "card “Deploy”".
+  const kind = line(f.about?.kind ?? "", 40);
+  const label = f.about?.label ? line(f.about.label, 120) : "";
   const about = f.about
     ? {
-        title: [line(f.about.kind, 40), f.about.label ? line(f.about.label, 120) : ""].filter(Boolean).join(": "),
+        title: !label ? kind : kind.endsWith("message") ? `${kind} from ${label}` : `${kind} “${label}”`,
         text: (f.about.text ?? "").trim().slice(0, FEEDBACK_ABOUT_MAX),
       }
     : null;
   const files = f.files ?? [];
-  const cids = inlineOf(files);
+  const inline = inlineOf(files);
   const linked = files.some((x) => x.url);
   const until = files[0] ? files[0].expiresAt.slice(0, 10) : "";
-  const heading = linked ? `Files (the links open until ${until})` : "Pictures";
+  const heading = linked ? `Files · links open until ${until}` : "Pictures";
   const quoted = (s: string) =>
     s
       .split("\n")
@@ -180,42 +180,43 @@ export function renderFeedback(f: Feedback, art: EmailArt = emailArtAt("")) {
     `--\n${facts.map(([k, v]) => `${k}: ${v}`).join("\n")}\n`,
   ].join("\n\n");
 
-  const subject = `Feedback from ${name}`;
-  const blocks: Block[] = [
-    { typed: text },
-    ...(about
-      ? [{ small: `About ${about.title}` }, ...(about.text ? [{ typed: about.text, quote: true as const }] : [])]
-      : []),
-    ...(files.length
-      ? [
-          { small: heading },
-          {
-            files: files.map((x) => {
-              const cid = cids.get(x.id);
-              return {
-                name: line(x.name, 80),
-                size: sizeOf(x.size),
-                ...(x.url ? { url: x.url } : {}),
-                ...(cid ? { picture: `cid:${cid}` } : {}),
-              };
-            }),
-          },
-        ]
-      : []),
-    { facts },
-  ];
-  const { html, inline } = renderDoc(
-    {
-      lang: "en",
-      subject,
-      preheader: line(text, 120),
-      headline: subject,
-      blocks,
-      footer: [`Reply to this email to answer ${name}.`, wordsFor("en").sentBy(senderHost(art))],
-    },
-    art,
-  );
-  return { subject, text: plain, html, inline };
+  // Plain, for whoever runs the server (ADR 0160), yet in the product's ink: a link is the text's colour, underlined,
+  // never a mail app's blue, and the facts run as wide as the words above them. A dark mail app gets the dark design by
+  // the emails' own classes (`EMAIL_DARK_HEAD`: `bg`, `ink`, `mu`, `ln`, `wh`): the page turns with the words, so an app
+  // that keeps a white message never shows light words on it.
+  const quiet = "font-size:13px;color:#5c5c58";
+  const picture = (x: FeedbackFileRef) =>
+    inline.has(x.id)
+      ? `<br><img src="cid:${inline.get(x.id)}" alt="" class="wh" style="max-width:560px;margin:6px 0 10px;border:1px solid #e5e5e2">`
+      : "";
+  const html = [
+    `<!doctype html><html><head>${EMAIL_DARK_HEAD}</head><body class="bg" style="background:#ffffff">`,
+    `<div class="ink bg" style="font:15px/1.5 system-ui,sans-serif;color:#151514;background:#ffffff;max-width:600px">`,
+    `<p style="white-space:pre-wrap;margin:0 0 20px">${escapeHtml(text)}</p>`,
+    about ? `<p class="mu" style="${quiet};margin:0 0 6px">About ${escapeHtml(about.title)}</p>` : "",
+    about?.text
+      ? `<blockquote class="wh" style="white-space:pre-wrap;margin:0 0 20px;padding:0 0 0 12px;border-left:3px solid #e5e5e2">${escapeHtml(about.text)}</blockquote>`
+      : "",
+    files.length
+      ? `<p class="mu" style="${quiet};margin:0 0 6px">${escapeHtml(heading)}</p>${files
+          .map((x) => {
+            const name = escapeHtml(line(x.name, 80));
+            const title = x.url
+              ? `<a href="${escapeHtml(x.url)}" class="ln" style="color:#151514;text-decoration:underline;text-underline-offset:3px">${name}</a>`
+              : name;
+            return `<p style="margin:0 0 6px">${title} <span class="mu" style="${quiet}">${sizeOf(x.size)}</span>${picture(x)}</p>`;
+          })
+          .join("")}<div style="height:14px"></div>`
+      : "",
+    `<table class="mu wh" width="100%" cellpadding="0" cellspacing="0" style="${quiet};border-top:1px solid #e5e5e2">${facts
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:8px 12px 0 0;vertical-align:top">${escapeHtml(k)}</td><td class="ink" style="padding:8px 0 0;vertical-align:top;color:#151514;word-break:break-word">${escapeHtml(v)}</td></tr>`,
+      )
+      .join("")}</table>`,
+    `</div></body></html>`,
+  ].join("");
+  return { subject: `Feedback from ${name}`, text: plain, html };
 }
 
 /** Queues a feedback (outbox job `feedback.send`): sent once per `key`, never inline in the request. */
@@ -233,12 +234,7 @@ export async function queueFeedback(tx: Executor, input: { orgId: string | null;
  * Job `feedback.send`. Retries on transient provider errors; permanent ones fail the job. With `blobs`, the pictures
  * ride in the email too; a picture that is gone by then stays a link.
  */
-export async function sendQueuedFeedback(
-  sender: EmailSender,
-  payload: Record<string, unknown>,
-  blobs?: BlobStore,
-  art?: EmailArt,
-) {
+export async function sendQueuedFeedback(sender: EmailSender, payload: Record<string, unknown>, blobs?: BlobStore) {
   const f = payload.feedback as Feedback | undefined;
   if (!f?.to || !f.text) throw new PermanentJobError("feedback without a recipient or text");
   const cids = inlineOf(f.files ?? []);
@@ -249,12 +245,10 @@ export async function sendQueuedFeedback(
     const blob = await blobs?.get(feedbackBlobKey(file.id)).catch(() => null);
     if (blob) inline.push({ cid, filename: line(file.name, 80), contentType: file.contentType, content: blob.body });
   }
-  const { inline: ours, ...mail } = renderFeedback(f, art);
-  const parts = [...ours, ...inline];
   await sender
     .send({
-      ...mail,
-      ...(parts.length ? { inline: parts } : {}),
+      ...renderFeedback(f),
+      ...(inline.length ? { inline } : {}),
       to: [f.to],
       replyTo: line(f.email, 120),
       idempotencyKey: `feedback:${String(payload.key)}`,
@@ -326,7 +320,7 @@ export async function relayQueuedFeedback(post: typeof fetch, payload: Record<st
  * kept. Who wrote it is only what that server said, so the email says where it came from; a picture is taken by its
  * own bytes, as an upload is.
  */
-export async function sendRelayedFeedback(sender: EmailSender, to: string, input: RelayedFeedback, art?: EmailArt) {
+export async function sendRelayedFeedback(sender: EmailSender, to: string, input: RelayedFeedback) {
   const pictures = input.pictures ?? [];
   if (pictures.length > FEEDBACK_FILES.images)
     throw new ValidationError("Too many files for one feedback", "feedback.files_many");
@@ -369,12 +363,10 @@ export async function sendRelayedFeedback(sender: EmailSender, to: string, input
     contentType: file.contentType,
     content: bytes.get(file.id) ?? new Uint8Array(),
   }));
-  const { inline: ours, ...mail } = renderFeedback(f, art);
-  const parts = [...ours, ...inline];
   await sender
     .send({
-      ...mail,
-      ...(parts.length ? { inline: parts } : {}),
+      ...renderFeedback(f),
+      ...(inline.length ? { inline } : {}),
       to: [to],
       replyTo: line(f.email, 120),
       idempotencyKey: `feedback:inbox:${sha256(`${f.email}\n${input.id}`)}`,

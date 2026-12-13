@@ -45,6 +45,14 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     support: "help@example.com",
     url: APP,
   },
+  sign_in_code: {
+    kind: "sign_in_code",
+    locale: "en",
+    code: "482913",
+    email: "walter@example.com",
+    support: "help@example.com",
+    url: APP,
+  },
   email_change_link: { kind: "email_change_link", locale: "en", url: `${APP}/api/auth/verify-email?token=${TOKEN}` },
   email_changed: {
     kind: "email_changed",
@@ -144,8 +152,7 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     orgName: LONG_ORG,
     inviterName: "",
     url: `${APP}/invite/T7xQ2mVb9KpL`,
-    role: "member",
-    roles: ["Admin"],
+    role: "owner",
   },
   invite_request: {
     kind: "invite_request",
@@ -238,7 +245,6 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     orgName: "Acme",
     items: [{ agentName: "Ada", agentColor: "green", title: "Merge pull request #42: new order form", ageHours: 5 }],
     url: `${ORG_URL}/approvals?open=ap_91`,
-    afterHours: 4,
   },
   "approval_digest-many": {
     kind: "approval_digest",
@@ -246,7 +252,7 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     items: [
       { agentName: "Ada", agentColor: "green", title: "Merge pull request #42: new order form", ageHours: 5 },
       { agentName: "Atlas", agentColor: "amber", title: "Deploy the site to production", ageHours: 4.6 },
-      { agentName: "Lodi", agentColor: "teal", title: "Send the October newsletter to 1,240 customers", ageHours: 4.2 },
+      { agentName: "Lodi", agentColor: "sky", title: "Send the October newsletter to 1,240 customers", ageHours: 4.2 },
       {
         agentName: "Atlas",
         agentColor: "amber",
@@ -256,7 +262,6 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
       { agentName: "", title: "Refund order #10293 for joao@example.com", ageHours: 4 },
     ],
     url: `${ORG_URL}/approvals`,
-    afterHours: 4,
   },
   workspace_deleting: {
     kind: "workspace_deleting",
@@ -321,15 +326,6 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     now: { mode: "everyone", names: [] },
     url: `${ORG_URL}/settings/usage`,
   },
-  plan_lent: {
-    kind: "plan_lent",
-    locale: "en",
-    orgName: "Acme",
-    byName: "João",
-    agentName: "Ada",
-    plan: "Claude",
-    url: `${ORG_URL}/notifications`,
-  },
   plan_waiting: {
     kind: "plan_waiting",
     locale: "en",
@@ -389,18 +385,43 @@ export const EMAILS: Record<string, Sample | ((locale: EmailLocale) => Sample)> 
     display: "+1 202 555 0123",
     url: APP,
   },
-  surface_pin_reset: {
-    kind: "surface_pin_reset",
+  surface_request: {
+    kind: "surface_request",
     locale: "en",
     surface: "Example Chat",
-    url: `${APP}/email-undo?kind=surface-pin&token=${TOKEN}`,
+    display: "+1 202 555 0123",
+    url: `${ORG_URL}/settings/notifications?link=1`,
   },
-  surface_pin_locked: {
-    kind: "surface_pin_locked",
+  surface_code: {
+    kind: "surface_code",
     locale: "en",
     surface: "Example Chat",
-    step: 1,
-    url: `${ORG_URL}/settings/notifications`,
+    display: "+1 202 555 0123",
+    code: "482913",
+    url: APP,
+  },
+  surface_code_account: {
+    kind: "surface_code",
+    locale: "en",
+    surface: "Example Chat",
+    display: "+1 202 555 0123",
+    code: "482913",
+    url: APP,
+    account: true,
+  },
+  surface_unavailable: {
+    kind: "surface_unavailable",
+    locale: "en",
+    surface: "Example Chat",
+    display: "+1 202 555 0123",
+    url: APP,
+  },
+  surface_shared: {
+    kind: "surface_shared",
+    locale: "en",
+    surface: "Example Chat",
+    display: "+1 202 555 0123",
+    url: `${APP}/email-undo?kind=surface&token=${TOKEN}`,
   },
 
   // To the people who run the server
@@ -518,9 +539,8 @@ export function sampleFor(id: string, locale: EmailLocale): Sample {
 /** The HTML the server sends for `id` in `locale`. A feedback is in English whatever the language. */
 export function renderSample(id: string, locale: EmailLocale): string {
   const sample = sampleFor(id, locale);
-  const art = { home: HOME[id] ?? APP, base: ART_BASE, files: null };
-  if (sample.kind === "feedback") return renderFeedback(sample.feedback, art).html;
-  return renderEmail(sample, art).html;
+  if (sample.kind === "feedback") return renderFeedback(sample.feedback).html;
+  return renderEmail(sample, { home: HOME[id] ?? APP, base: ART_BASE, files: null }).html;
 }
 
 if (import.meta.main) {
