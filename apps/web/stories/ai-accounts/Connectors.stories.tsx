@@ -51,6 +51,22 @@ export const StoreServiceConnected: StoryObj = screen(`${STORE}&app=github`, {})
 /** A service not connected yet: its page offers the connect button. */
 export const ServicePageNotConnected: StoryObj = screen(`${STORE}&app=sentry`, {});
 
+/**
+ * The store's old address, kept for the links that still name it (ADR 0016 addendum of 2026-12-13): Settings › Apps,
+ * with the store open over it on the service the link names.
+ */
+export const OldAddress: StoryObj = {
+  ...screen(`/org/${ORG_ID}/connectors?service=sentry`, {
+    // The service's page, which only the store opens, over Settings › Apps.
+    play: async () => {
+      const page = within(document.body);
+      await expect(await page.findByRole("button", { name: "Connect Sentry" }, { timeout: 5000 })).toBeVisible();
+    },
+  }),
+  parameters: { layout: "fullscreen", covers: { route: "/org/$orgId/connectors" } },
+};
+OldAddress.name = "The store's old address";
+
 /** A connection whose sign-in ended: it asks to be reconnected. */
 export const NeedsReconnect: StoryObj = screen(GITHUB, {
   state: (s: FakeState) => {
