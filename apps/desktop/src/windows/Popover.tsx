@@ -514,8 +514,8 @@ export function Popover() {
     }
   };
 
-  // A short screen lowers the card's cap (`.dk-pop`): the window, the card and its margins, opens under the menu
-  // bar with nothing keeping it on screen, and the actions at its bottom have to stay there.
+  // The screen's room is the card's cap (`.dk-pop`): the window, the card and its margins, opens under the menu bar
+  // with nothing keeping it on screen, and the actions at its bottom have to stay there.
   const room = window.screen.availHeight - POP_PAD.top - POP_PAD.bottom;
   const shell = { padding: POP_PADDING, ...(room > 0 && { "--pop-room": `${room}px` }) } as CSSProperties;
 
@@ -592,17 +592,19 @@ export function Popover() {
   const hereNeeds = local.run && (local.phase === "failing" || (local.phase === "stopped" && !local.held));
   const required = update.state.required || outdated;
   const back = showsBack(local, backSeen);
-  // Each warning below counts once, so the head never says All set above one. A required update is an essential.
-  const warnings = [hereNeeds, back, refused, outdated && !update.state.required, tooOld && current, incompatible];
-
   // The head: this computer, and how it is (ADR 0265 §7). Nothing of it at work: the way in and what waits there.
+  // It counts every note below with something for the person to do, so it never says All set over one of them (an
+  // update the app needs is an essential already).
   const fallen = bannerEssential(essentials.list);
+  const notes = [refused, tooOld, hereNeeds, back, outdated && !update.state.required, incompatible].filter(
+    Boolean,
+  ).length;
   const head = busyHere ? (
     <PopHead
       name={machine}
       portrait={works ? macStateOf(homes) : local.phase === "running" ? "online" : "offline"}
       line={headLine({
-        needs: essentials.needs + requests.length + asks.length + warnings.filter(Boolean).length,
+        needs: essentials.needs + requests.length + picks.length + asks.length + notes,
         pause,
         offline: allOffline && !refused && !outdated,
       })}
@@ -625,7 +627,7 @@ export function Popover() {
             ? "refused"
             : required
               ? "required"
-              : tooOld === "app-too-old"
+              : tooOld
                 ? "tooOld"
                 : hereNeeds
                   ? "here"
@@ -725,17 +727,28 @@ export function Popover() {
               <Banner
                 icon="alert"
                 tone="warn"
-                title={t(tooOld === "app-too-old" ? "desktop.connect.appTooOld" : "desktop.connect.serverTooOld", {
-                  host: serverName(current),
-                })}
+                // The server's name, then why, the button under both: a whole sentence beside the button would wrap
+                // word by word.
+                title={serverName(current)}
                 actions={
-                  tooOld === "app-too-old" && (
+                  tooOld === "app-too-old" ? (
                     <Button size="sm" variant={variant("tooOld")} onClick={() => openPrefs("updates")}>
                       {t("desktop.connect.checkUpdates")}
                     </Button>
+                  ) : (
+                    // Only whoever runs that server can update it: from here, another one.
+                    <Button
+                      size="sm"
+                      variant={variant("tooOld")}
+                      onClick={() => void host.showLayer({ screen: "firstRun", mode: "servers" }).catch(() => {})}
+                    >
+                      {t("desktop.cover.otherServer")}
+                    </Button>
                   )
                 }
-              />
+              >
+                {t(tooOld === "app-too-old" ? "desktop.tray.appTooOldLine" : "desktop.tray.serverTooOldLine")}
+              </Banner>
             )}
             {incompatible && (
               <Banner icon="alert" tone="warn" title={t("desktop.tray.incompatibleTitle")}>
