@@ -115,8 +115,8 @@ const SUBHEAD_LINE = 20;
  * self-host) for whoever may change it; then the week, what it does, when, where it
  * delivers, where it runs (only where the workspace has more than one computer, by its name), what it may do on its
  * own, when it posts, and its runs, each opening the agent's message
- * (or the approval it waits for); a webhook routine's address card for who manages it. "…" in the bar: Pausar or
- * Retomar, Editar, Duplicar, Copiar URL do webhook, Apagar. The routine comes
+ * (or the approval it waits for); a webhook routine's address card for who manages it. Retomar while it is paused.
+ * "…" in the bar: Pausar, Editar, Duplicar, Copiar URL do webhook, Apagar. The routine comes
  * from the list (there is no single-routine endpoint).
  */
 export function RoutineScreen({ id }: { id: string }) {
@@ -143,19 +143,12 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
   const dir = useDirectory();
   const say = useSay();
   const controls = useRoutineControls(r);
-  // Pause or Resume leads the "…": the screen keeps only what runs it now (Run now, Stop, a fix).
+  // Pause leads the "…"; Resume stays on the screen, because it is a paused routine's way back.
   const menu = useRoutineMenu(
     r,
     goBack,
-    r.canManage && !hasFired(r)
-      ? [
-          {
-            icon: r.active ? "pause" : "play",
-            sf: r.active ? "pause" : "play",
-            label: r.active ? t("routines.panel.pause") : t("routines.resume"),
-            onPress: () => controls.setActive(!r.active),
-          },
-        ]
+    r.canManage && r.active && !hasFired(r)
+      ? [{ icon: "pause", sf: "pause", label: t("routines.panel.pause"), onPress: () => controls.setActive(false) }]
       : [],
   );
   const runs = useRoutineRuns(orgId, r.id);
@@ -258,7 +251,8 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
               </Text>
             </View>
           </View>
-          {r.canManage && ((fix && fix !== "resume") || outage || ((stoppable || !fired) && !reminder)) ? (
+          {r.canManage &&
+          ((fix && fix !== "resume") || outage || ((stoppable || !fired) && !reminder) || (!r.active && !fired)) ? (
             <>
               <View style={styles.gap} />
               <GroupedList>
@@ -312,6 +306,15 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
                       onPress={controls.run}
                     />
                   )
+                ) : null}
+                {!r.active && !fired ? (
+                  <GroupedRow
+                    key="resume"
+                    icon="play"
+                    label={t("routines.resume")}
+                    disabled={controls.action.isPending}
+                    onPress={() => controls.setActive(true)}
+                  />
                 ) : null}
               </GroupedList>
             </>

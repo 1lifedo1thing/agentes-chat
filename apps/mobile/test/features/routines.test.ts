@@ -775,3 +775,9 @@ describe("Rotinas on the phone, as the web reads them", () => {
     expect(read("RoutineScreen.tsx")).toContain("const fix = fixFor(r, dir.agentById.get(r.agentId));");
   });
 });
+
+test("a paused routine's Resume stays on its screen; only Pause goes in the bar's menu", () => {
+  const screen = readFileSync(join(import.meta.dir, "../../src/features/routines/RoutineScreen.tsx"), "utf8");
+  expect(screen).toContain('key="resume"');
+  expect(screen).toContain("r.canManage && r.active && !hasFired(r)");
+});
