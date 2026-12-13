@@ -2051,12 +2051,6 @@
         "everyone": "Tout l'espace de travail",
         "people": "Seulement certaines personnes ou certains rôles"
       },
-      "modeText": {
-        "owner": "Vous, et les agents qui travaillent pour vous.",
-        "ownerOf": "{{name}}, et les agents qui travaillent pour cette personne.",
-        "everyone": "Les agents de toutes les personnes de l'espace de travail peuvent l'utiliser.",
-        "people": "Choisissez les personnes et les rôles dont les agents peuvent l'utiliser."
-      },
       "people": "Personnes et rôles",
       "pickSomeone": "Choisissez au moins une personne ou un rôle.",
       "narrowOnly": "Vous pouvez restreindre qui utilise l'appareil de {{name}}, jamais l'élargir.",
@@ -2825,7 +2819,6 @@
       "everyoneOut": "Non",
       "levelIn": "A accès",
       "levelOut": "Aucun accès",
-      "everyoneHelp": "Touchez Tout l'espace de travail pour choisir plutôt des rôles et des personnes.",
       "managersHelp": "Les personnes qui gèrent les clés de l'espace de travail voient toujours les éléments de l'équipe.",
       "managersOnly": "Seulement qui gère les clés",
       "inRole": "les personnes du rôle {{role}}",

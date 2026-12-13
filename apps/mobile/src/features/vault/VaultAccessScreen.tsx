@@ -213,11 +213,11 @@ function AccessForm({
               />
             </>
           )}
-          <View style={styles.inset}>
-            <GroupedFooter>
-              {draft.everyone ? t("mobile.vault.access.everyoneHelp") : t("mobile.vault.access.managersHelp")}
-            </GroupedFooter>
-          </View>
+          {draft.everyone ? null : (
+            <View style={styles.inset}>
+              <GroupedFooter>{t("mobile.vault.access.managersHelp")}</GroupedFooter>
+            </View>
+          )}
         </View>
       ) : null}
       <AgentRows scope={scope} access={draft} onChange={setDraft} disabled={busy} />

@@ -1849,12 +1849,6 @@
         "everyone": "工作区中的所有人",
         "people": "仅限部分成员或角色"
       },
-      "modeText": {
-        "owner": "你，以及为你工作的智能体。",
-        "ownerOf": "{{name}}，以及为他们工作的智能体。",
-        "everyone": "工作区中任何人的智能体都可以使用它。",
-        "people": "选择哪些成员和角色的智能体可以使用它。"
-      },
       "people": "成员和角色",
       "pickSomeone": "至少选择一位成员或一个角色。",
       "narrowOnly": "你只能缩小 {{name}} 的设备的使用范围，不能扩大。",
@@ -2599,7 +2593,6 @@
       "everyoneOut": "否",
       "levelIn": "有权限",
       "levelOut": "无权限",
-      "everyoneHelp": "点按“工作区所有成员”可改为选择角色和成员。",
       "managersHelp": "管理工作区密钥的人始终能看到团队项目。",
       "managersOnly": "仅管理密钥的人",
       "inRole": "{{role}} 角色的成员",

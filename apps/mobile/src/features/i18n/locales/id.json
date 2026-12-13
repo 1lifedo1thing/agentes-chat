@@ -1849,12 +1849,6 @@
         "everyone": "Semua orang di ruang kerja",
         "people": "Hanya orang atau peran tertentu"
       },
-      "modeText": {
-        "owner": "Kamu, dan agen yang bekerja untukmu.",
-        "ownerOf": "{{name}}, dan agen yang bekerja untuknya.",
-        "everyone": "Agen milik siapa pun di ruang kerja bisa memakainya.",
-        "people": "Pilih orang dan peran yang agennya bisa memakai perangkat ini."
-      },
       "people": "Orang dan peran",
       "pickSomeone": "Pilih setidaknya satu orang atau peran.",
       "narrowOnly": "Kamu bisa mempersempit siapa yang memakai perangkat {{name}}, tapi tidak bisa memperluasnya.",
@@ -2599,7 +2593,6 @@
       "everyoneOut": "Tidak",
       "levelIn": "Punya akses",
       "levelOut": "Tanpa akses",
-      "everyoneHelp": "Ketuk Semua orang di ruang kerja untuk memilih peran dan orang.",
       "managersHelp": "Orang yang mengelola kunci ruang kerja selalu melihat item tim.",
       "managersOnly": "Hanya pengelola kunci",
       "inRole": "orang dengan peran {{role}}",

@@ -4765,18 +4765,6 @@
   "devices.audience.mode.people": {
     "value": "Only some people or roles"
   },
-  "devices.audience.modeText.owner": {
-    "value": "You, and agents working for you."
-  },
-  "devices.audience.modeText.ownerOf": {
-    "value": "{{name}}, and agents working for them."
-  },
-  "devices.audience.modeText.everyone": {
-    "value": "Anyone's agents in the workspace can use it."
-  },
-  "devices.audience.modeText.people": {
-    "value": "Pick the people and roles whose agents can use it."
-  },
   "devices.audience.people": {
     "value": "People and roles"
   },
@@ -6639,9 +6627,6 @@
   },
   "vault.access.levelOut": {
     "value": "No access"
-  },
-  "vault.access.everyoneHelp": {
-    "value": "Tap Everyone in the workspace to choose roles and people instead."
   },
   "vault.access.managersHelp": {
     "value": "People who manage the workspace's keys always see team items."

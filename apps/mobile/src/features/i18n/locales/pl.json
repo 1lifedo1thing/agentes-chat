@@ -2158,12 +2158,6 @@
         "everyone": "Wszyscy w przestrzeni roboczej",
         "people": "Tylko wybrane osoby lub role"
       },
-      "modeText": {
-        "owner": "Ty i agenci, którzy pracują dla ciebie.",
-        "ownerOf": "{{name}} i agenci, którzy pracują dla tej osoby.",
-        "everyone": "Mogą go używać agenci każdej osoby w przestrzeni roboczej.",
-        "people": "Wybierz osoby i role, których agenci mogą go używać."
-      },
       "people": "Osoby i role",
       "pickSomeone": "Wybierz co najmniej jedną osobę lub rolę.",
       "narrowOnly": "Dla urządzenia, którego właścicielem jest {{name}}, możesz tylko zawęzić dostęp, nigdy go poszerzyć.",
@@ -2947,7 +2941,6 @@
       "everyoneOut": "Nie",
       "levelIn": "Ma dostęp",
       "levelOut": "Brak dostępu",
-      "everyoneHelp": "Stuknij Wszyscy w przestrzeni roboczej, aby zamiast tego wybrać role i osoby.",
       "managersHelp": "Osoby, które zarządzają kluczami przestrzeni roboczej, zawsze widzą elementy zespołu.",
       "managersOnly": "Tylko zarządzający kluczami",
       "inRole": "osoby z rolą {{role}}",
