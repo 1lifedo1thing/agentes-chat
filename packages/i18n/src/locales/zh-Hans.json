@@ -19548,6 +19548,7 @@
     "otherAgents": "其他智能体",
     "idle": "目前没有智能体",
     "usedBy": "{{names}}在用",
+    "usedByCount_other": "{{count}} 个智能体在用",
     "api": "API 密钥",
     "apiShare": "预算的{{percent}}",
     "apiSpent": "{{budget}}中已用{{spent}}",

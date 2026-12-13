@@ -21004,6 +21004,8 @@ export const ptBR = {
     /** The heading over the accounts no agent thinks with now. */
     idle: "Sem agentes agora",
     usedBy: "usada por {{names}}",
+    usedByCount_one: "usada por {{count}} agente",
+    usedByCount_other: "usada por {{count}} agentes",
     api: "Chave de API",
     apiShare: "{{percent}} do orçamento",
     apiSpent: "{{spent}} de {{budget}}",

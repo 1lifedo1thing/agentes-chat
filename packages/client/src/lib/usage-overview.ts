@@ -693,10 +693,19 @@ export function apiPace(
   return { short: false, text: t("usageOverview.apiPace", { value }) };
 }
 
-/** A plan account's line under "Outras contas": its plan and who thinks with it. */
+/** How many agents an account's line names before it only counts them. */
+const NAMED_USERS = 3;
+
+/**
+ * Who thinks with an account now, under its name in "Outras contas": up to three by name ("usada por Ada e Bia"),
+ * more by how many ("usada por 8 agentes"), since the faces under its bar already name the ones that used it most.
+ */
 export function accountLine(t: TFunction, agents: readonly { name: string }[]) {
   const names = agents.map((a) => a.name).filter(Boolean);
-  return names.length > 0 ? t("usageOverview.usedBy", { names: joinNames(names, t) }) : null;
+  if (names.length === 0) return null;
+  return names.length > NAMED_USERS
+    ? t("usageOverview.usedByCount", { count: names.length })
+    : t("usageOverview.usedBy", { names: joinNames(names, t) });
 }
 
 /**

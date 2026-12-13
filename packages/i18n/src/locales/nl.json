@@ -20222,6 +20222,8 @@
     "otherAgents": "andere agents",
     "idle": "Nu zonder agents",
     "usedBy": "gebruikt door {{names}}",
+    "usedByCount_one": "gebruikt door {{count}} agent",
+    "usedByCount_other": "gebruikt door {{count}} agents",
     "api": "API-sleutel",
     "apiShare": "{{percent}} van het budget",
     "apiSpent": "{{spent}} van {{budget}}",

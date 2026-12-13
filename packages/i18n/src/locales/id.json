@@ -19538,6 +19538,7 @@
     "otherAgents": "agen lain",
     "idle": "Belum ada agen sekarang",
     "usedBy": "dipakai oleh {{names}}",
+    "usedByCount_other": "dipakai oleh {{count}} agen",
     "api": "Kunci API",
     "apiShare": "{{percent}} dari anggaran",
     "apiSpent": "{{spent}} dari {{budget}}",

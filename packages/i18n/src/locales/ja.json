@@ -19478,6 +19478,7 @@
     "otherAgents": "その他のエージェント",
     "idle": "いまはエージェントなし",
     "usedBy": "{{names}}が使用中",
+    "usedByCount_other": "{{count}}体のエージェントが使用中",
     "api": "APIキー",
     "apiShare": "予算の{{percent}}",
     "apiSpent": "{{budget}}のうち{{spent}}",

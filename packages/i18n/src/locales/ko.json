@@ -19470,6 +19470,7 @@
     "otherAgents": "다른 에이전트",
     "idle": "지금은 에이전트 없음",
     "usedBy": "{{names}} 사용 중",
+    "usedByCount_other": "에이전트 {{count}}개 사용 중",
     "api": "API 키",
     "apiShare": "예산의 {{percent}}",
     "apiSpent": "{{budget}} 중 {{spent}}",

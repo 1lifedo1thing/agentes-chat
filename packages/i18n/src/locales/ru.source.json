@@ -49337,6 +49337,12 @@
   "usageOverview.usedBy": {
     "value": "used by {{names}}"
   },
+  "usageOverview.usedByCount": {
+    "value": {
+      "one": "used by {{count}} agent",
+      "other": "used by {{count}} agents"
+    }
+  },
   "usageOverview.api": {
     "value": "API key"
   },

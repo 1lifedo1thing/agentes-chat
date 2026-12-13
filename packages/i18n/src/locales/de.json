@@ -20156,6 +20156,8 @@
     "otherAgents": "andere Agenten",
     "idle": "Derzeit ohne Agenten",
     "usedBy": "genutzt von {{names}}",
+    "usedByCount_one": "genutzt von {{count}} Agent",
+    "usedByCount_other": "genutzt von {{count}} Agenten",
     "api": "API-Schlüssel",
     "apiShare": "{{percent}} des Budgets",
     "apiSpent": "{{spent}} von {{budget}}",

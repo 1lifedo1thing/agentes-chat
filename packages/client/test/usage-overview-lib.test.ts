@@ -4,6 +4,7 @@ import i18next from "i18next";
 import type { PlanAccountInfo, UsageOutlook, UsageOverview } from "../src/api/types";
 import { formatTokensShort } from "../src/lib/format";
 import {
+  accountLine,
   accountSubline,
   apiPace,
   barParts,
@@ -521,6 +522,16 @@ describe("the other accounts", () => {
     const [one] = overviewAccounts(pt, [row({}, ["Ada"])]);
     expect([one?.name, one?.where]).toEqual(["Claude do time", null]);
     expect(one && accountSubline(pt, one)).toBe("Max · usada por Ada");
+  });
+
+  test("who thinks with an account: up to three by name, more by how many (the faces under its bar name the biggest)", () => {
+    const agents = (...names: string[]) => names.map((name) => ({ name }));
+    expect(accountLine(pt, [])).toBeNull();
+    expect(accountLine(pt, agents("Ada", "Bia", "Caio"))).toBe("usada por Ada, Bia e Caio");
+    expect(accountLine(pt, agents("Ada", "Bia", "Caio", "Dora", "Eli", "Fábio", "Gil", "Hana"))).toBe(
+      "usada por 8 agentes",
+    );
+    expect(accountLine(en, agents("Ada", "Bia", "Caio", "Dora"))).toBe("used by 4 agents");
   });
 
   test("the API's month at this pace: where it ends, or the day it passes the budgets", () => {

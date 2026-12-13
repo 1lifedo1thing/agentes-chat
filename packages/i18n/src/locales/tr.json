@@ -20079,6 +20079,8 @@
     "otherAgents": "diğer ajanlar",
     "idle": "Şu an ajansız",
     "usedBy": "{{names}} tarafından kullanılıyor",
+    "usedByCount_one": "{{count}} ajan tarafından kullanılıyor",
+    "usedByCount_other": "{{count}} ajan tarafından kullanılıyor",
     "api": "API anahtarı",
     "apiShare": "bütçenin {{percent}} kadarı",
     "apiSpent": "{{spent}} / {{budget}}",

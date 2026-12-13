@@ -21492,6 +21492,8 @@ export const en = {
     /** The heading over the accounts no agent thinks with now. */
     idle: "No agent on them now",
     usedBy: "used by {{names}}",
+    usedByCount_one: "used by {{count}} agent",
+    usedByCount_other: "used by {{count}} agents",
     api: "API key",
     apiShare: "{{percent}} of the budget",
     apiSpent: "{{spent}} of {{budget}}",
