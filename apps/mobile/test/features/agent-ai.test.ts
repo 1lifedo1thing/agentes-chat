@@ -1185,10 +1185,10 @@ describe("the agent's AI", () => {
       "Não pergunta, como neste agente. Desligado, cada um fica com a sua.",
     );
     const screen = await Bun.file(new URL("../../src/features/ai/AgentAiScreen.tsx", import.meta.url).pathname).text();
-    // In "More options", as on the web, with the accounts' own screen.
+    // In "More options", as on the web; the accounts' own screen is in its bar's "…".
     expect(advanced).toContain("onPress={() => router.push(`/agent-setup/${agentId}` as never)}");
     expect(advanced).toContain('label={t("agentPage.work.brain.copy.row")}');
-    expect(advanced).toContain('label={t("aiHub.choice.manage")}');
+    expect(advanced).toContain('label: t("aiHub.choice.manage"),');
     // Read for whether the plan's paid usage is its to spend, never a switch.
     expect(screen.match(/extraUsage/g)).toEqual(["extraUsage"]);
     const route = await Bun.file(
