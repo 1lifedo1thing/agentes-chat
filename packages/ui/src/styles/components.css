@@ -15064,6 +15064,12 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
 .ac-tailrow > .ac-tail ~ * {
   order: 3;
 }
+/* Nothing in it is wider than the row: what comes before the tail and is wider (a name longer than a narrow popover's
+   line) sits alone on its line, and the spring after it then wraps to the next one, pushing the tail to that line's
+   end. No weight, so a part's own max-width wins. */
+:where(.ac-tailrow > :not(.ac-tail)) {
+  max-width: 100%;
+}
 
 /*
  * MediaRow: the face (32, or 24 in a list row with `--row`), then the name and the role on its line, everything else
