@@ -27471,7 +27471,6 @@ export const ptBR = {
       service: "As chamadas não estão respondendo agora. Tente de novo em um minuto.",
       tryAgain: "Tentar de novo",
     },
-    members: "Na chamada",
     voiceWords: {
       clear: "Clara",
       warm: "Calorosa",
