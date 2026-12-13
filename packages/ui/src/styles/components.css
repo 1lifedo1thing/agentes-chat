@@ -3316,11 +3316,12 @@ html:not([data-pointer]) .ac-option[aria-pressed="true"]:focus-visible {
   align-items: flex-start;
   column-gap: var(--space-3);
 }
-/* A zero basis: the line breaks only when the longest word can't sit beside the chip, and the title takes the rest
-   of the line, so the chip ends it. A word wider than the card counts whole (`break-word`, as wide as the card at
-   most), so the chip goes under it instead of squeezing it to a few letters a line (`anywhere` counts one letter). */
+/* Half the line at least: the line breaks when the chip leaves the title less than half of it or less than its
+   longest word (beside a long chip, a translated "Recommended", a title wraps word by word), and the title takes the
+   rest of the line, so the chip ends it. A word wider than the card counts whole (`break-word`, as wide as the card at
+   most), so the chip goes under it instead of squeezing it to a few letters a line (`anywhere` counts one). */
 .ac-option__head > .ac-option__title {
-  flex: 1 1 0;
+  flex: 1 1 50%;
   box-sizing: border-box;
   max-width: 100%;
   overflow-wrap: break-word;
@@ -15451,6 +15452,8 @@ html:not([data-pointer]) .ac-foldrow__head:focus-visible {
   height: auto;
   min-height: 22px;
   padding-block: 1px;
+  /* A pill on one line, a rounded box over two: a full radius turns two or three lines into a blob. */
+  border-radius: var(--radius-md);
   white-space: normal;
 }
 /* Its icon stays on the first line's capitals, as an `.ac-iconline` lead does. Without the lh unit: the name's
