@@ -2346,7 +2346,6 @@
       "agentSettings": "Impostazioni di {{name}}"
     },
     "sidebarSetup": {
-      "description": "Scegli cosa resta in vista in cima alla barra laterale. Solo per te, in questo spazio di lavoro.",
       "always": "Sempre",
       "more": "In Altro",
       "auto": "Con novità",
@@ -4388,7 +4387,6 @@
   "keyGuard": {
     "title": "Sembra una chiave API",
     "titleSecret": "Sembra una chiave o una password",
-    "vaultText": "Tutto ciò che va in chat è visibile a persone e agenti. Conservala nel Vault: è cifrata, e gli agenti che autorizzi la usano senza vederla.",
     "vault": "Salva nel Vault",
     "useAsAi": "Usa come chiave IA",
     "remove": "Rimuovila",

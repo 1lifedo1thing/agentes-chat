@@ -2202,7 +2202,6 @@
       "agentSettings": "Pengaturan {{name}}"
     },
     "sidebarSetup": {
-      "description": "Pilih apa yang selalu terlihat di bagian atas sidebar-mu. Hanya untukmu, di ruang kerja ini.",
       "always": "Selalu",
       "more": "Di Lainnya",
       "auto": "Jika ada baru",
@@ -4057,7 +4056,6 @@
   "keyGuard": {
     "title": "Ini sepertinya kunci API",
     "titleSecret": "Ini sepertinya kunci atau kata sandi",
-    "vaultText": "Semua yang ada di chat terlihat oleh orang dan agen. Simpan di Vault: dienkripsi, dan agen yang kamu izinkan menggunakannya tanpa melihatnya.",
     "vault": "Simpan di Vault",
     "useAsAi": "Gunakan sebagai kunci AI",
     "remove": "Hapus",

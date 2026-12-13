@@ -2273,7 +2273,6 @@
       "agentSettings": "{{name}} ayarları"
     },
     "sidebarSetup": {
-      "description": "Kenar çubuğunuzun üstünde nelerin görünür kalacağını seçin. Yalnızca sizin için, bu çalışma alanında.",
       "always": "Her zaman",
       "more": "Daha fazla içinde",
       "auto": "Yeni varsa",
@@ -4202,7 +4201,6 @@
   "keyGuard": {
     "title": "Bu bir API anahtarına benziyor",
     "titleSecret": "Bu bir anahtar ya da şifreye benziyor",
-    "vaultText": "Sohbete giden her şeyi kişiler ve ajanlar görür. Vault'ta saklayın: şifrelenir ve izin verdiğiniz ajanlar onu görmeden kullanır.",
     "vault": "Vault'a kaydet",
     "useAsAi": "Yapay zekâ anahtarı olarak kullan",
     "remove": "Kaldır",

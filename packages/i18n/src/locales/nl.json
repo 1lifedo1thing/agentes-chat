@@ -2276,7 +2276,6 @@
       "agentSettings": "Instellingen van {{name}}"
     },
     "sidebarSetup": {
-      "description": "Kies wat bovenaan je zijbalk in beeld blijft. Alleen voor jou, in deze werkruimte.",
       "always": "Altijd",
       "more": "Onder Meer",
       "auto": "Bij nieuws",
@@ -4226,7 +4225,6 @@
   "keyGuard": {
     "title": "Dit lijkt op een API-sleutel",
     "titleSecret": "Dit lijkt op een sleutel of wachtwoord",
-    "vaultText": "Alles in de chat is zichtbaar voor mensen en agenten. Bewaar hem in de Vault: hij is versleuteld, en de agenten die je toestaat gebruiken hem zonder hem te zien.",
     "vault": "Opslaan in de Vault",
     "useAsAi": "Gebruiken als AI-sleutel",
     "remove": "Verwijderen",

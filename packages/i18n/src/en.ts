@@ -2513,7 +2513,6 @@ export const en = {
       agentSettings: "{{name}} settings",
     },
     sidebarSetup: {
-      description: "Choose what stays in sight at the top of your sidebar. Just for you, in this workspace.",
       always: "Always",
       more: "In More",
       /** Short: the third choice must fit its segment on a phone (`autoHint` says the rest). */
@@ -4823,8 +4822,6 @@ export const en = {
   keyGuard: {
     title: "This looks like an API key",
     titleSecret: "This looks like a key or password",
-    vaultText:
-      "Everything in the chat is visible to people and agents. Keep it in the Vault: it's encrypted, and the agents you allow use it without seeing it.",
     vault: "Save in the Vault",
     useAsAi: "Use as AI key",
     remove: "Remove it",

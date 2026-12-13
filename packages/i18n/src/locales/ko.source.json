@@ -5558,9 +5558,6 @@
   "shell.sidebarMenu.agentSettings": {
     "value": "{{name}} settings"
   },
-  "shell.sidebarSetup.description": {
-    "value": "Choose what stays in sight at the top of your sidebar. Just for you, in this workspace."
-  },
   "shell.sidebarSetup.always": {
     "value": "Always"
   },
@@ -10309,9 +10306,6 @@
   },
   "keyGuard.titleSecret": {
     "value": "This looks like a key or password"
-  },
-  "keyGuard.vaultText": {
-    "value": "Everything in the chat is visible to people and agents. Keep it in the Vault: it's encrypted, and the agents you allow use it without seeing it."
   },
   "keyGuard.vault": {
     "value": "Save in the Vault"

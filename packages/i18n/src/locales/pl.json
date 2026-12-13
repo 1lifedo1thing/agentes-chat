@@ -2419,7 +2419,6 @@
       "agentSettings": "Ustawienia: {{name}}"
     },
     "sidebarSetup": {
-      "description": "Wybierz, co ma być zawsze widoczne na górze paska bocznego. Tylko dla ciebie, w tej przestrzeni roboczej.",
       "always": "Zawsze",
       "more": "W menu Więcej",
       "auto": "Gdy nowe",
@@ -4544,7 +4543,6 @@
   "keyGuard": {
     "title": "To wygląda na klucz API",
     "titleSecret": "To wygląda na klucz lub hasło",
-    "vaultText": "Wszystko na czacie widzą ludzie i agenci. Przechowuj go w Vault: jest zaszyfrowany, a agenci, którym pozwolisz, używają go, nie widząc go.",
     "vault": "Zapisz w Vault",
     "useAsAi": "Użyj jako klucza AI",
     "remove": "Usuń",

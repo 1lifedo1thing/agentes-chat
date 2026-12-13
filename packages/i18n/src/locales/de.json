@@ -2279,7 +2279,6 @@
       "agentSettings": "Einstellungen von {{name}}"
     },
     "sidebarSetup": {
-      "description": "Wähle, was oben in deiner Seitenleiste sichtbar bleibt. Nur für dich, in diesem Workspace.",
       "always": "Immer",
       "more": "Unter Mehr",
       "auto": "Bei Neuem",
@@ -4227,7 +4226,6 @@
   "keyGuard": {
     "title": "Das sieht nach einem API-Schlüssel aus",
     "titleSecret": "Das sieht nach einem Schlüssel oder Passwort aus",
-    "vaultText": "Alles im Chat sehen Menschen und Agenten. Bewahre ihn im Vault auf: Er ist verschlüsselt, und die Agenten, die du erlaubst, verwenden ihn, ohne ihn zu sehen.",
     "vault": "Im Vault speichern",
     "useAsAi": "Als KI-Schlüssel verwenden",
     "remove": "Entfernen",

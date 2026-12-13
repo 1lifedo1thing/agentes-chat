@@ -2346,7 +2346,6 @@
       "agentSettings": "Configuración de {{name}}"
     },
     "sidebarSetup": {
-      "description": "Elige qué queda a la vista arriba de tu barra lateral. Solo para ti, en este espacio de trabajo.",
       "always": "Siempre",
       "more": "En Más",
       "auto": "Con novedades",
@@ -4374,7 +4373,6 @@
   "keyGuard": {
     "title": "Esto parece una clave de API",
     "titleSecret": "Esto parece una clave o contraseña",
-    "vaultText": "Todo lo que va al chat lo ven las personas y los agentes. Guárdala en el Vault: queda cifrada y los agentes que autorices la usan sin verla.",
     "vault": "Guardar en el Vault",
     "useAsAi": "Usar como clave de IA",
     "remove": "Quitar la clave",

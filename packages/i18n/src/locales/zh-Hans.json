@@ -2202,7 +2202,6 @@
       "agentSettings": "{{name}} 设置"
     },
     "sidebarSetup": {
-      "description": "选择在侧边栏顶部常驻显示的内容。只对你自己生效，仅限此工作区。",
       "always": "始终显示",
       "more": "放在“更多”中",
       "auto": "有新内容时",
@@ -4042,7 +4041,6 @@
   "keyGuard": {
     "title": "这看起来像一个 API 密钥",
     "titleSecret": "这看起来像一个密钥或密码",
-    "vaultText": "聊天里的内容人和智能体都能看到。把它存进 Vault：它会被加密，你允许的智能体使用时看不到它。",
     "vault": "保存到 Vault",
     "useAsAi": "用作 AI 密钥",
     "remove": "删掉它",
