@@ -81,6 +81,9 @@ const W = inWorld("work");
 const C = inWorld("calls");
 const M = inWorld("member");
 const X = inWorld("worst");
+const XD = inWorld("worst-de");
+const LX = inWorld("live-worst");
+const LXD = inWorld("live-worst-de");
 const E = inWorld("first-day");
 const O = inWorld("signed-out");
 const role = (file: string, query: string) => `/settings/roles/${file}?roleId=${query}`;
@@ -611,6 +614,19 @@ const WORST: Shot[] = [
   X("AI accounts", "Usage of a person", "Long names", main("person-usage/[id].tsx"), "/person-usage/u-joao"),
   X("Settings", "Members", "Long names", main("me/members.tsx"), "/me/members"),
   X("Work", "Inbox", "Long names", main("(tabs)/activity/index.tsx"), "/activity"),
+  X("Agents", "Task", "Long names", main("task-manager/[runId].tsx"), `/task-manager/${RUNNING_TASK_ID}`),
+  X("Agents", "Memory item", "Long names", main("memory/[id].tsx"), "/memory/mem-1"),
+  X("Work", "Routine", "Long names", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
+  X("Files", "Board", "Long names", main("board/[id].tsx"), `/board/${BOARD_ID}`),
+  X("Files", "Wiki page", "Long names", main("wiki/[slug].tsx"), `/wiki/${WIKI_SLUG}`),
+  LX("Files", "Drive", "Long names", main("(tabs)/drive/index.tsx"), "/drive"),
+  XD("Agents", "Task", "German, long names", main("task-manager/[runId].tsx"), `/task-manager/${RUNNING_TASK_ID}`),
+  XD("Agents", "Memory item", "German, long names", main("memory/[id].tsx"), "/memory/mem-1"),
+  XD("Work", "Routine", "German, long names", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
+  XD("Files", "Board", "German, long names", main("board/[id].tsx"), `/board/${BOARD_ID}`),
+  XD("Files", "Wiki page", "German, long names", main("wiki/[slug].tsx"), `/wiki/${WIKI_SLUG}`),
+  XD("Chat", "Channel members", "German, long names", main("channel-members.tsx"), `/channel-members?channelId=${ENG_ID}`),
+  LXD("Files", "Drive", "German, long names", main("(tabs)/drive/index.tsx"), "/drive"),
 ];
 
 /** A new workspace: what each list says while it has nothing. */
