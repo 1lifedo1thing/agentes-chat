@@ -5793,8 +5793,7 @@
       "open": "Buka"
     },
     "calm": {
-      "title": "Semua beres",
-      "text": "Agenmu akan memberi tahu di sini saat mereka membutuhkanmu."
+      "title": "Semua beres"
     },
     "firstRun": "Langkah pertama · {{done}} dari {{total}}"
   },

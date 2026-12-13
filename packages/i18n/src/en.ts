@@ -6775,7 +6775,7 @@ export const en = {
     mission: "<b>{{name}}</b> needs you in a mission",
     seeAll: "See all",
     action: { review: "Review", answer: "Answer", open: "Open" },
-    calm: { title: "All caught up", text: "Your agents will tell you here when they need you." },
+    calm: { title: "All caught up" },
     /** One line back to the right hand's first-run checklist while a row is left (ADR 0155 §6). */
     firstRun: "First steps · {{done}} of {{total}}",
   },

@@ -6202,8 +6202,7 @@
       "open": "Ouvrir"
     },
     "calm": {
-      "title": "Vous êtes à jour",
-      "text": "Vos agents vous préviendront ici quand ils auront besoin de vous."
+      "title": "Vous êtes à jour"
     },
     "firstRun": "Premiers pas · {{done}} sur {{total}}"
   },

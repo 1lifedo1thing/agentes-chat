@@ -6194,8 +6194,7 @@
       "open": "Abrir"
     },
     "calm": {
-      "title": "Todo al día",
-      "text": "Tus agentes te avisarán aquí cuando te necesiten."
+      "title": "Todo al día"
     },
     "firstRun": "Primeros pasos · {{done}} de {{total}}"
   },

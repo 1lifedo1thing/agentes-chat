@@ -5983,8 +5983,7 @@
       "open": "Aç"
     },
     "calm": {
-      "title": "Her şey yolunda",
-      "text": "Ajanlarınız size ihtiyaç duyduklarında burada haber verecek."
+      "title": "Her şey yolunda"
     },
     "firstRun": "İlk adımlar · {{total}} adımdan {{done}}"
   },

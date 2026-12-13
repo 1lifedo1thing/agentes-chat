@@ -6013,8 +6013,7 @@
       "open": "Öffnen"
     },
     "calm": {
-      "title": "Alles erledigt",
-      "text": "Deine Agenten sagen dir hier Bescheid, wenn sie dich brauchen."
+      "title": "Alles erledigt"
     },
     "firstRun": "Erste Schritte · {{done}} von {{total}}"
   },

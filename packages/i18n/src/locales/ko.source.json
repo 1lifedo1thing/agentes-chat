@@ -14683,9 +14683,6 @@
   "home.calm.title": {
     "value": "All caught up"
   },
-  "home.calm.text": {
-    "value": "Your agents will tell you here when they need you."
-  },
   "home.firstRun": {
     "value": "First steps · {{done}} of {{total}}"
   },

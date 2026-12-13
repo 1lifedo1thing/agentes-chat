@@ -6012,8 +6012,7 @@
       "open": "Openen"
     },
     "calm": {
-      "title": "Je bent helemaal bij",
-      "text": "Je agents laten je hier weten als ze je nodig hebben."
+      "title": "Je bent helemaal bij"
     },
     "firstRun": "Eerste stappen · {{done}} van {{total}}"
   },

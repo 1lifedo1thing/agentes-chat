@@ -6429,8 +6429,7 @@
       "open": "Otwórz"
     },
     "calm": {
-      "title": "Wszystko na bieżąco",
-      "text": "Twoi agenci dadzą ci tu znać, gdy będą cię potrzebować."
+      "title": "Wszystko na bieżąco"
     },
     "firstRun": "Pierwsze kroki · {{done}} z {{total}}"
   },
