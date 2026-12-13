@@ -15,6 +15,7 @@ import {
   GroupedHeader,
   GroupedList,
   GroupedRow,
+  type HeaderMenuItem,
   type IconName,
   IconTile,
   SearchField,
@@ -26,7 +27,7 @@ import {
 import { ROW_TILE } from "@/ui/IconTile";
 import { router } from "@/ui/navigation";
 import { openPage } from "../ai/parts";
-import { Gap, SettingsPage } from "../settings/parts";
+import { chooseAction, Gap, SettingsPage } from "../settings/parts";
 import { FirstUse, LoadFailed, NoResults } from "../shared/FirstUse";
 import { useColors, useNow, useOrgId } from "../shared/hooks";
 import { Loaded, MONO, successHaptic } from "../shared/parts";
@@ -126,6 +127,28 @@ export function VaultScreen() {
     openBulkAccess({ ids: chosen.map((i) => i.id), scope: current, access: first.access });
     setPicked(null);
   };
+  const addChoices: HeaderMenuItem[] =
+    current === "connections"
+      ? []
+      : [
+          ...(adds
+            ? [
+                { label: t("mobile.vault.newItem"), icon: "plus", sf: "plus", onPress: create } satisfies HeaderMenuItem,
+                {
+                  label: t("vault.env.open"),
+                  icon: "paste",
+                  sf: "doc.on.clipboard",
+                  onPress: () => router.push(vaultHref.env(current === "team" ? "team" : "personal") as never),
+                } satisfies HeaderMenuItem,
+              ]
+            : []),
+          {
+            label: t("mobile.vault.import.title"),
+            icon: "laptop",
+            sf: "laptopcomputer",
+            onPress: () => openPage(webSettingsUrl(serverUrl(), orgId, "vault")),
+          },
+        ];
   const header = picked
     ? { action: { label: t("common.cancel"), onPress: () => setPicked(null) } }
     : {
@@ -140,29 +163,16 @@ export function VaultScreen() {
                 },
               ]
             : []),
-          // Adding is one "+": a new item, keys pasted or read from a file, or a computer's import (on the web).
-          ...(adds
+          // Adding is one "+": a new item, keys pasted or read from a file, or a computer's import (on the web, open to
+          // everyone as before). Its choices in the app's sheet too, where a pane's bar calls onPress (pane.tsx).
+          ...(addChoices.length > 0
             ? [
                 {
                   icon: "plus" as const,
                   sf: "plus" as const,
                   label: t("mobile.vault.newItem"),
-                  onPress: create,
-                  menu: [
-                    { label: t("mobile.vault.newItem"), icon: "plus" as const, sf: "plus" as const, onPress: create },
-                    {
-                      label: t("vault.env.open"),
-                      icon: "paste" as const,
-                      sf: "doc.on.clipboard" as const,
-                      onPress: () => router.push(vaultHref.env(current === "team" ? "team" : "personal") as never),
-                    },
-                    {
-                      label: t("mobile.vault.import.title"),
-                      icon: "laptop" as const,
-                      sf: "laptopcomputer" as const,
-                      onPress: () => openPage(webSettingsUrl(serverUrl(), orgId, "vault")),
-                    },
-                  ],
+                  onPress: () => chooseAction(t("mobile.vault.newItem"), addChoices, t("common.cancel")),
+                  menu: addChoices,
                 },
               ]
             : []),

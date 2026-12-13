@@ -65,9 +65,9 @@ describe("presses in the files, the blocks and the Drive are the kit's", () => {
 describe("the Vault's screens", () => {
   test("New item is the bar's +, so the tabs never move when another tab shows", () => {
     const vault = src("features/vault/VaultScreen.tsx");
-    // The +'s menu holds the imports too; a tap on it makes a new item.
+    // The +'s menu holds the imports too; where a pane's bar calls onPress (iOS), the same choices open in the sheet.
     expect(vault).toMatch(
-      /icon: "plus" as const,\s*sf: "plus" as const,\s*label: t\("mobile\.vault\.newItem"\),\s*onPress: create,\s*menu: \[/,
+      /icon: "plus" as const,\s*sf: "plus" as const,\s*label: t\("mobile\.vault\.newItem"\),\s*onPress: \(\) => chooseAction\(t\("mobile\.vault\.newItem"\), addChoices, t\("common\.cancel"\)\),\s*menu: addChoices,/,
     );
     expect(vault).not.toContain("tabEmpty");
     expect(vault.indexOf("<Segmented")).toBeLessThan(vault.indexOf("<Items"));

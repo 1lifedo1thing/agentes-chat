@@ -22,8 +22,8 @@ import { useVaultNames } from "./parts";
 
 /**
  * A connected password manager (ADR 0144 §3): how it is (connected, syncing, or what went wrong in plain words), what
- * it reads and when it last did, and the default access its items follow; "Sync now", Reconnect and Disconnect in the
- * bar's "…".
+ * it reads and when it last did (with Reconnect under it while it's in error), and the default access its items follow;
+ * "Sync now", Change sign-in details and Disconnect in the bar's "…".
  */
 export function VaultConnectionScreen({ id }: { id: string }) {
   const { t, i18n } = useTranslation();
@@ -83,7 +83,11 @@ export function VaultConnectionScreen({ id }: { id: string }) {
         }),
       onError: failed,
     });
-  // Sync, sign in again and disconnect: secondary, in the bar's "…"; the page shows the state and who uses it.
+  // A connection in error keeps its way out on the page: sign in again, under the line that says what went wrong.
+  // A full Vault isn't fixed by reconnecting (ADR 0144 §3).
+  const broken = conn.status === "error" && conn.errorCode !== "too_many_items";
+  const reconnect = () => router.push(vaultHref.reconnect(conn.kind, conn.id) as never);
+  // Sync, change sign-in details and disconnect: secondary, in the bar's "…"; the page shows the state and who uses it.
   const choices: HeaderMenuItem[] = [
     {
       label: syncing ? t("mobile.vault.connection.syncing") : t("mobile.vault.connection.sync"),
@@ -94,16 +98,16 @@ export function VaultConnectionScreen({ id }: { id: string }) {
         if (!syncing) syncNow();
       },
     },
-    {
-      // A full Vault isn't fixed by reconnecting (ADR 0144 §3).
-      label:
-        conn.status === "error" && conn.errorCode !== "too_many_items"
-          ? t("mobile.vault.connection.reconnect")
-          : t("mobile.vault.connection.change"),
-      icon: "pen",
-      sf: "pencil",
-      onPress: () => router.push(vaultHref.reconnect(conn.kind, conn.id) as never),
-    },
+    ...(broken
+      ? []
+      : [
+          {
+            label: t("mobile.vault.connection.change"),
+            icon: "pen",
+            sf: "pencil",
+            onPress: reconnect,
+          } satisfies HeaderMenuItem,
+        ]),
     {
       label: t("mobile.vault.connection.disconnect"),
       icon: "trash",
@@ -131,6 +135,9 @@ export function VaultConnectionScreen({ id }: { id: string }) {
           sub={connectionLine(t, i18n.language, conn, new Date(now))}
           subLines={2}
         />
+        {editable && broken ? (
+          <GroupedRow icon="pen" label={t("mobile.vault.connection.reconnect")} chevron onPress={reconnect} />
+        ) : null}
       </GroupedList>
 
       <GroupedHeader>{t("mobile.vault.access.defaultTitle")}</GroupedHeader>
