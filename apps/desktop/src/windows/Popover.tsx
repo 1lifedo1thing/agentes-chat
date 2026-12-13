@@ -13,17 +13,8 @@
  */
 import type { ControlAccessRequest } from "@agenteschat/adapters/runner-control";
 import { joinNames } from "@agenteschat/client/lib/format";
-import { Button, Icon, PixelSpinner, Segmented } from "@agenteschat/ui";
-import {
-  type CSSProperties,
-  Fragment,
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { Button, Icon, InfoHint, PixelSpinner, Segmented } from "@agenteschat/ui";
+import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useHost, useSnapshot, useStore } from "../app";
 import { toolWords } from "../control/activity";
@@ -69,7 +60,7 @@ import { EssentialBanner } from "./popover/EssentialBanner";
 import { BrandHead, PopHead } from "./popover/Head";
 import { HereCard } from "./popover/HereCard";
 import { NowList } from "./popover/Now";
-import { bannerEssential, headLine } from "./popover/state";
+import { bannerEssential, needsLine } from "./popover/state";
 import "./popover/popover.css";
 
 const POP_WIDTH = 380;
@@ -85,8 +76,6 @@ export function Popover() {
   const toast = useToast();
   const update = useUpdateCheck(true);
   const [pauseMenu, setPauseMenu] = useState(false);
-  /** Which workspace's choices are open in the pause menu: "all" or a home's id. */
-  const [pauseFor, setPauseFor] = useState<string | null>(null);
   const [pending, run] = usePending<"resume" | "reconnect" | "plus">();
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -263,7 +252,6 @@ export function Popover() {
   const quitOnShow = useRef(false);
   useOnShown("popover", () => {
     setPauseMenu(false);
-    setPauseFor(null);
     setConfirmQuit(quitOnShow.current);
     quitOnShow.current = false;
     setNow(Date.now());
@@ -460,13 +448,12 @@ export function Popover() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  /** Pauses every workspace's agents here, or only `home`'s. */
-  const doPause = async (choice: PauseChoice, home?: Home) => {
+  /** Pauses every workspace's agents here. */
+  const doPause = async (choice: PauseChoice) => {
     setPauseMenu(false);
-    setPauseFor(null);
     const request = { type: "pause", until: pauseUntil(choice) } as const;
     try {
-      await (home ? store.request(home.homeId, request) : store.requestAll(request));
+      await store.requestAll(request);
       toast(
         t(
           choice === "1h"
@@ -558,35 +545,6 @@ export function Popover() {
       </span>
     </p>
   );
-  /** For 1 hour, Until tomorrow at 9 AM, Until I resume: for every workspace, or only `home`'s. */
-  const pauseChoices = (home?: Home) => (
-    <>
-      <MenuRow icon="clock" onClick={() => void doPause("1h", home)}>
-        {t("desktop.tray.pause1h")}
-      </MenuRow>
-      <MenuRow icon="calendar" onClick={() => void doPause("tomorrow", home)}>
-        {t("desktop.tray.pauseTomorrow")}
-      </MenuRow>
-      <MenuRow icon="pause" onClick={() => void doPause("manual", home)}>
-        {t("desktop.tray.pauseManual")}
-      </MenuRow>
-    </>
-  );
-  /** A workspace (or all of them) in the pause menu, its choices open under it. */
-  const pauseTarget = (key: string, lead: ReactNode, label: string, home?: Home) => (
-    <Fragment key={key}>
-      <MenuRow
-        lead={lead}
-        expanded={pauseFor === key}
-        onClick={() => setPauseFor((v) => (v === key ? null : key))}
-        trailing={<Icon name={pauseFor === key ? "chevronDown" : "chevronRight"} size={16} />}
-      >
-        {label}
-      </MenuRow>
-      {pauseFor === key && <div className="dk-sub">{pauseChoices(home)}</div>}
-    </Fragment>
-  );
-
   const hereNeeds = local.run && (local.phase === "failing" || (local.phase === "stopped" && !local.held));
   const required = update.state.required || outdated;
   // The head: this computer, and how it is (ADR 0265 §7). Nothing of it at work: the way in and what waits there.
@@ -598,11 +556,7 @@ export function Popover() {
     <PopHead
       name={machine}
       portrait={works ? macStateOf(homes) : local.phase === "running" ? "online" : "offline"}
-      line={headLine({
-        needs: essentials.needs + requests.length + picks.length + asks.length + notes,
-        pause,
-        offline: allOffline && !refused && !outdated,
-      })}
+      needs={needsLine(essentials.needs + requests.length + picks.length + asks.length + notes)}
     />
   ) : (
     <BrandHead name={current ? serverName(current) : t("desktop.tray.label")} waiting={counts.waiting} />
@@ -691,14 +645,9 @@ export function Popover() {
                 tone="warn"
                 title={t("desktop.tray.refusedTitle", { org: orgName(refused) })}
                 actions={
-                  <>
-                    <Button size="sm" onClick={() => openPrefs("general")}>
-                      {t("desktop.tray.settings")}
-                    </Button>
-                    <Button size="sm" variant={variant("refused")} icon="refresh" onClick={() => reconnectMac(refused)}>
-                      {t("desktop.tray.reconnectMac")}
-                    </Button>
-                  </>
+                  <Button size="sm" variant={variant("refused")} icon="refresh" onClick={() => reconnectMac(refused)}>
+                    {t("desktop.tray.reconnectMac")}
+                  </Button>
                 }
               >
                 {t("desktop.tray.refusedBody")}
@@ -711,7 +660,7 @@ export function Popover() {
                 title={t("desktop.tray.requiredTitle")}
                 actions={
                   <Button size="sm" variant={variant("required")} onClick={() => openPrefs("updates")}>
-                    {t("desktop.tray.updateSee")}
+                    {t("desktop.connect.checkUpdates")}
                   </Button>
                 }
               >
@@ -722,9 +671,7 @@ export function Popover() {
               <Banner
                 icon="alert"
                 tone="warn"
-                // The server's name, then why, the button under both: a whole sentence beside the button would wrap
-                // word by word.
-                title={serverName(current)}
+                title={t(tooOld === "app-too-old" ? "desktop.tray.appTooOldLine" : "desktop.tray.serverTooOldLine")}
                 actions={
                   tooOld === "app-too-old" ? (
                     <Button size="sm" variant={variant("tooOld")} onClick={() => openPrefs("updates")}>
@@ -742,7 +689,7 @@ export function Popover() {
                   )
                 }
               >
-                {t(tooOld === "app-too-old" ? "desktop.tray.appTooOldLine" : "desktop.tray.serverTooOldLine")}
+                {serverName(current)}
               </Banner>
             )}
             {incompatible && (
@@ -855,29 +802,23 @@ export function Popover() {
               <MenuRow
                 icon="pause"
                 expanded={pauseMenu}
-                onClick={() => {
-                  setPauseFor(null);
-                  setPauseMenu((v) => !v);
-                }}
+                onClick={() => setPauseMenu((v) => !v)}
                 trailing={<Icon name={pauseMenu ? "chevronDown" : "chevronRight"} size={16} />}
               >
                 {t("desktop.tray.pause")}
               </MenuRow>
+              {/* Every workspace's agents here: one of them alone pauses from its computer's page in the app. */}
               {pauseMenu && (
                 <div className="dk-sub">
-                  {homes.length > 1 ? (
-                    <>
-                      {pauseTarget("all", <Icon name="layers" size={16} />, t("desktop.tray.pauseAll"))}
-                      {homes
-                        .filter((h) => !h.status?.paused?.paused)
-                        .map((h) => pauseTarget(h.homeId, <OrgTile logo={h.logo} size="sm" />, orgName(h), h))}
-                    </>
-                  ) : (
-                    pauseChoices()
-                  )}
-                  <span className="dk-help dk-sub__hint">
-                    {t(local.run ? "desktop.tray.pauseHintServer" : "desktop.tray.pauseHint")}
-                  </span>
+                  <MenuRow icon="clock" onClick={() => void doPause("1h")}>
+                    {t("desktop.tray.pause1h")}
+                  </MenuRow>
+                  <MenuRow icon="calendar" onClick={() => void doPause("tomorrow")}>
+                    {t("desktop.tray.pauseTomorrow")}
+                  </MenuRow>
+                  <MenuRow icon="pause" onClick={() => void doPause("manual")}>
+                    {t("desktop.tray.pauseManual")}
+                  </MenuRow>
                 </div>
               )}
             </>
@@ -999,7 +940,6 @@ function PickCard({ home, now, strong }: { home: Home; now: number; strong: bool
           </small>
         </span>
       </div>
-      <p className="dk-req__quote">{t("desktop.tray.pickBody")}</p>
       <div className="dk-banner__acts">
         <Button
           size="sm"
@@ -1088,28 +1028,33 @@ function RequestCard({
           <AgentFace agent={agent} size="sm" state="waiting" />
         </span>
         <span className="dk-req__whotext">
-          <b>{t("desktop.tray.wantsFolder", { agent: agent.name })}</b>
+          {/* The agent's own words, a fact for whoever wants it: behind the ⓘ. */}
+          {request.reason ? (
+            <span className="ac-hintline">
+              <b>{t("desktop.tray.wantsFolder", { agent: agent.name })}</b>
+              <InfoHint name={t("common.about", { label: t("desktop.tray.wantsFolder", { agent: agent.name }) })}>
+                “{request.reason}”
+              </InfoHint>
+            </span>
+          ) : (
+            <b>{t("desktop.tray.wantsFolder", { agent: agent.name })}</b>
+          )}
           <small>
             <OrgTile logo={home.logo} size="sm" />
             {orgName(home)} · {since(request.at, t, now)}
           </small>
         </span>
       </div>
-      {request.reason && <p className="dk-req__quote">“{request.reason}”</p>}
       <div className="dk-req__fold">
         <span className="dk-tray__lead">
           <Icon name="drive" size={16} />
         </span>
-        <span className="dk-req__foldtext">
+        {/* Its whole path on hover: the folder's own name is what the person knows it by. */}
+        <span className="dk-req__foldtext" title={shortPath(request.path)}>
           <b>{folder}</b>
-          {/* One line, its end kept in sight (the folder's own name): the start gives way with "…". */}
-          <span className="dk-path">
-            <bdi>{shortPath(request.path)}</bdi>
-          </span>
         </span>
       </div>
       <div className="dk-req__for">
-        {t("desktop.tray.allowFor")}
         <Segmented
           size="sm"
           label={t("desktop.tray.allowFor")}

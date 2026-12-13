@@ -314,9 +314,6 @@
       "other": "{{count}} waiting for you"
     }
   },
-  "tray.nothingWaiting": {
-    "value": "Nothing waiting for you"
-  },
   "tray.pause": {
     "value": "Pause the agents"
   },
@@ -328,15 +325,6 @@
   },
   "tray.pauseManual": {
     "value": "Until I resume"
-  },
-  "tray.pauseAll": {
-    "value": "All workspaces"
-  },
-  "tray.pauseHint": {
-    "value": "What is already running finishes normally."
-  },
-  "tray.pauseHintServer": {
-    "value": "What is already running finishes normally. The server stays up."
   },
   "tray.resume": {
     "value": "Resume the agents"
@@ -520,9 +508,6 @@
       "one": "{{count}} thing needs you",
       "other": "{{count}} things need you"
     }
-  },
-  "tray.allSet": {
-    "value": "All set"
   },
   "tray.thisDevice": {
     "value": "This {{device}}"
@@ -1360,9 +1345,6 @@
   },
   "server.stopForget": {
     "value": "Don't start it with the app"
-  },
-  "server.stopNote": {
-    "value": "Stopping cuts everyone off, the phone included."
   },
   "server.stopTitle": {
     "value": "Stop agentes.chat on this {{device}}?"

@@ -134,16 +134,10 @@ export const desktopEn = {
     pausedEmptyBody: "Nothing new starts until you resume.",
     waiting_one: "{{count}} waiting for you",
     waiting_other: "{{count}} waiting for you",
-    nothingWaiting: "Nothing waiting for you",
     pause: "Pause the agents",
     pause1h: "For 1 hour",
     pauseTomorrow: "Until tomorrow at 9 AM",
     pauseManual: "Until I resume",
-    /** The pause menu with several workspaces: every one of them, then each on its own. */
-    pauseAll: "All workspaces",
-    pauseHint: "What is already running finishes normally.",
-    /** With the agentes.chat this computer runs: pausing the agents leaves it up (ADR 0158). */
-    pauseHintServer: "What is already running finishes normally. The server stays up.",
     resume: "Resume the agents",
     open: "Open agentes.chat",
     /** The tray's item on Windows and Linux: this computer's settings in the app's window (ADR 0265). */
@@ -214,7 +208,6 @@ export const desktopEn = {
     /** The popover's head under this computer's name (ADR 0265 §7): essentials off, requests, permissions. */
     needsYou_one: "{{count}} thing needs you",
     needsYou_other: "{{count}} things need you",
-    allSet: "All set",
     /** This computer's name before a workspace named it. */
     thisDevice: "This {{device}}",
     /** The popover's menu: this computer's settings in the main window (ADR 0265). */
@@ -619,7 +612,6 @@ export const desktopEn = {
     startNow: "Start now",
     stopUntilStart: "Stop until I start it",
     stopForget: "Don't start it with the app",
-    stopNote: "Stopping cuts everyone off, the phone included.",
     stopTitle: "Stop agentes.chat on this {{device}}?",
     stopBody: "The phone and the team lose access until it's back.",
     stoppedUntil: "Stopped · back at {{time}}",

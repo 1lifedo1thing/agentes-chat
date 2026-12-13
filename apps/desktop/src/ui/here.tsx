@@ -10,7 +10,7 @@ import { useHost } from "../app";
 import { addressWords, REASON_TEXT, type ReachStage, type ServeProblem, tailscaleFrom } from "../control/local-server";
 import type { ServerKind } from "../control/server";
 import { useOpenPrefs } from "../hooks";
-import { CommandCopy } from "./bits";
+import { CommandCopy, MenuRow } from "./bits";
 import { useToast } from "./Toast";
 import { TAILSCALE_MARK } from "./tailscale-mark";
 
@@ -178,9 +178,9 @@ export function ReachProblem({
 
 /**
  * Copies what the app knows about the server here (versions, its state, the setup's steps, the end of its log): a
- * button, or a link on the line of the problem it describes.
+ * button, a link on the line of the problem it describes, or a row of a ⋯ menu.
  */
-export function CopyDetails({ as = "button", size = "sm" }: { as?: "button" | "link"; size?: "sm" | "md" }) {
+export function CopyDetails({ as = "button", size = "sm" }: { as?: "button" | "link" | "menu"; size?: "sm" | "md" }) {
   const { t } = useTranslation();
   const host = useHost();
   const toast = useToast();
@@ -190,6 +190,12 @@ export function CopyDetails({ as = "button", size = "sm" }: { as?: "button" | "l
       .then((text) => navigator.clipboard.writeText(text))
       .then(() => toast(t("desktop.common.copied"), "check"))
       .catch(() => toast(t("desktop.common.error"), "alert"));
+  if (as === "menu")
+    return (
+      <MenuRow icon="copy" onClick={copy}>
+        {t("desktop.here.copyDetails")}
+      </MenuRow>
+    );
   return as === "link" ? (
     <button type="button" className="ac-link dk-link" onClick={copy}>
       {t("desktop.here.copyDetails")}
