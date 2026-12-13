@@ -2359,10 +2359,6 @@
     "keyRow": "Een sleutel",
     "keyRowSub": "Je betaalt per gebruik, rechtstreeks aan de aanbieder",
     "stepOf": "{{step}} van {{total}}",
-    "forAgent": "Voor {{name}}. Het account blijft op {{computer}}.",
-    "forAgent_female": "Voor {{name}}. Het account blijft op {{computer}}.",
-    "forAgentKey": "{{name}} denkt ermee. Je betaalt per gebruik, rechtstreeks aan de aanbieder.",
-    "forAgentKey_female": "{{name}} denkt ermee. Je betaalt per gebruik, rechtstreeks aan de aanbieder.",
     "useOn": "Gebruiken voor {{name}}",
     "useOn_female": "Gebruiken voor {{name}}"
   },
@@ -2827,14 +2823,12 @@
     "bySelfUntil": "Geschreven door {{name}} · {{when}}"
   },
   "dashboards": {
-    "homeRow": "Alleen jij",
     "create": "Maken",
     "routineTarget": "zijn widget",
     "pin": {
       "which": "Welke grafiek"
     },
     "organize": {
-      "hint": "Houd een widget vast om hem te slepen, of gebruik de pijltjes. Klaar bewaart de volgorde.",
       "holdHint": "Vasthouden en slepen om hem te verplaatsen.",
       "up": "Omhoog",
       "down": "Omlaag",

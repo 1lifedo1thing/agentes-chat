@@ -2463,10 +2463,6 @@
     "keyRow": "Una chiave",
     "keyRowSub": "Paghi a consumo, direttamente al fornitore",
     "stepOf": "{{step}} di {{total}}",
-    "forAgent": "Per {{name}}. L'account resta su {{computer}}.",
-    "forAgent_female": "Per {{name}}. L'account resta su {{computer}}.",
-    "forAgentKey": "{{name}} la userà per pensare. Paghi a consumo, direttamente al fornitore.",
-    "forAgentKey_female": "{{name}} la userà per pensare. Paghi a consumo, direttamente al fornitore.",
     "useOn": "Usa per {{name}}",
     "useOn_female": "Usa per {{name}}"
   },
@@ -2938,14 +2934,12 @@
     "bySelfUntil": "Scritto da {{name}} · {{when}}"
   },
   "dashboards": {
-    "homeRow": "Solo tu",
     "create": "Crea",
     "routineTarget": "il suo widget",
     "pin": {
       "which": "Quale grafico"
     },
     "organize": {
-      "hint": "Tieni premuto un widget per trascinarlo, o usa le frecce. Fatto salva l'ordine.",
       "holdHint": "Tieni premuto e trascina per spostarlo.",
       "up": "Sposta su",
       "down": "Sposta giù",

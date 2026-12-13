@@ -2251,10 +2251,6 @@
     "keyRow": "키",
     "keyRowSub": "사용한 만큼 제공사에 직접 결제해요",
     "stepOf": "{{step}}/{{total}}",
-    "forAgent": "{{name}}용. 계정은 {{computer}}에 남아요.",
-    "forAgent_female": "{{name}}용. 계정은 {{computer}}에 남아요.",
-    "forAgentKey": "{{name}}은(는) 이 키로 생각해요. 사용한 만큼 제공사에 직접 결제해요.",
-    "forAgentKey_female": "{{name}}은(는) 이 키로 생각해요. 사용한 만큼 제공사에 직접 결제해요.",
     "useOn": "{{name}}에 사용",
     "useOn_female": "{{name}}에 사용"
   },
@@ -2706,14 +2702,12 @@
     "bySelfUntil": "{{name}} 작성 · {{when}}"
   },
   "dashboards": {
-    "homeRow": "나만",
     "create": "만들기",
     "routineTarget": "해당 위젯",
     "pin": {
       "which": "어떤 차트"
     },
     "organize": {
-      "hint": "위젯을 길게 눌러 끌거나 화살표를 사용하세요. 완료를 누르면 순서가 저장돼요.",
       "holdHint": "길게 눌러 끌면 옮길 수 있어요.",
       "up": "위로 이동",
       "down": "아래로 이동",

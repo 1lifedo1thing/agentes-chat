@@ -2575,10 +2575,6 @@
     "keyRow": "Klucz",
     "keyRowSub": "Płacisz za użycie, bezpośrednio dostawcy",
     "stepOf": "{{step}} z {{total}}",
-    "forAgent": "Dla {{name}}. Konto zostaje na {{computer}}.",
-    "forAgent_female": "Dla {{name}}. Konto zostaje na {{computer}}.",
-    "forAgentKey": "{{name}} będzie z niego myśleć. Płacisz za użycie, bezpośrednio dostawcy.",
-    "forAgentKey_female": "{{name}} będzie z niego myśleć. Płacisz za użycie, bezpośrednio dostawcy.",
     "useOn": "Użyj dla {{name}}",
     "useOn_female": "Użyj dla {{name}}"
   },
@@ -3069,14 +3065,12 @@
     "bySelfUntil": "Ustawione przez: {{name}} · {{when}}"
   },
   "dashboards": {
-    "homeRow": "Tylko ty",
     "create": "Utwórz",
     "routineTarget": "jego widżet",
     "pin": {
       "which": "Który wykres"
     },
     "organize": {
-      "hint": "Przytrzymaj widżet, by go przeciągnąć, albo użyj strzałek. Gotowe zapisuje kolejność.",
       "holdHint": "Przytrzymaj i przeciągnij, żeby go przenieść.",
       "up": "Przenieś wyżej",
       "down": "Przenieś niżej",

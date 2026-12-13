@@ -5787,14 +5787,6 @@
   "ai.stepOf": {
     "value": "{{step}} of {{total}}"
   },
-  "ai.forAgent": {
-    "value": "For {{name}}. The account stays on {{computer}}.",
-    "female": "For {{name}}. The account stays on {{computer}}."
-  },
-  "ai.forAgentKey": {
-    "value": "{{name}} will think with it. You pay for use, straight to the provider.",
-    "female": "{{name}} will think with it. You pay for use, straight to the provider."
-  },
   "ai.useOn": {
     "value": "Use on {{name}}",
     "female": "Use on {{name}}"
@@ -6925,9 +6917,6 @@
   "status.bySelfUntil": {
     "value": "Written by {{name}} · {{when}}"
   },
-  "dashboards.homeRow": {
-    "value": "Only you"
-  },
   "dashboards.create": {
     "value": "Create"
   },
@@ -6936,9 +6925,6 @@
   },
   "dashboards.pin.which": {
     "value": "Which chart"
-  },
-  "dashboards.organize.hint": {
-    "value": "Hold a widget to drag it, or use the arrows. Done saves the order."
   },
   "dashboards.organize.holdHint": {
     "value": "Hold and drag to move it."

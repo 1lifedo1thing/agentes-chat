@@ -14,12 +14,12 @@ import {
   CHROME_MAX_SCALE,
   Icon,
   type IconName,
-  LineIcon,
   PressScale,
   SCREEN_X,
   systemText,
   Text,
   useFontScale,
+  useInfoHint,
   useTheme,
   weights,
 } from "@/ui";
@@ -78,8 +78,8 @@ export const driveRef = (a: Pick<Artifact, "id" | "kind" | "title" | "version">)
  * A Drive card: the real preview at the item's version (a document's first lines under its title, a table's first
  * rows, a diff's first changed lines, the picture itself, a PDF's first page, a file's type tile, a live file's grid,
  * first slide or canvas map) with a strip for the kind, then the name, who made it, when, and the faces of who is
- * in a live file now (`present`, asked for the whole grid at once); a private one, who sees it after a lock, on lines of
- * its own so it stays whole, as the web card's. A tap opens it as every file opens
+ * in a live file now (`present`, asked for the whole grid at once); a private one, a lock whose tap says who sees it,
+ * as the web card's. A tap opens it as every file opens
  * (`openFile`): a picture or a video in the picture viewer, among the grid's (`siblings`, in the grid's order), a
  * live file on its own screen.
  */
@@ -107,6 +107,7 @@ export const DriveCard = memo(function DriveCard({
   const kind = kindKey(a);
   const author = dir.nameOf(a.createdBy);
   const who = whoSees(t, a, dir.nameOf, useMeId() ?? "");
+  const lock = useInfoHint({ name: who ?? "", text: who ?? "", icon: "lock", size: 14 });
   const open = useOpenFile();
   return (
     // Opening it is navigation, as every file's: the card gives under the finger, no tap.
@@ -157,17 +158,9 @@ export const DriveCard = memo(function DriveCard({
           {author ? t("mobile.drive.by", { name: author, when: when.short(a.updatedAt) }) : when.short(a.updatedAt)}
         </Text>
         <PresentFaces present={present} ring={c.bg} />
+        {who ? lock.button : null}
       </View>
-      {who ? (
-        <View style={styles.who}>
-          <View style={styles.lock}>
-            <LineIcon name="lock" size={12} color={c.faint} variant="footnote" />
-          </View>
-          <Text variant="footnote" tone="faint" style={styles.grow}>
-            {who}
-          </Text>
-        </View>
-      ) : null}
+      {who ? lock.text : null}
     </PressScale>
   );
 });
@@ -464,9 +457,6 @@ const styles = StyleSheet.create({
   kindText: { ...systemText("caption", weights.medium), flexShrink: 1 },
   name: { fontWeight: "600", marginTop: 8 },
   by: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
-  // The lock in the face's column, its words under the maker's: 14 + 8 = the face's 16 + 6.
-  who: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginTop: 4 },
-  lock: { width: 14, alignItems: "center" },
   grow: { flex: 1, minWidth: 0 },
   waiting: { alignItems: "center", justifyContent: "center" },
   sending: { marginTop: 4 },

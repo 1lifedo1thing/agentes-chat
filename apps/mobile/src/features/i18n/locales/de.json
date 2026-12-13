@@ -2359,10 +2359,6 @@
     "keyRow": "Ein Schlüssel",
     "keyRowSub": "Du zahlst nach Nutzung, direkt an den Anbieter",
     "stepOf": "{{step}} von {{total}}",
-    "forAgent": "Für {{name}}. Das Konto bleibt auf {{computer}}.",
-    "forAgent_female": "Für {{name}}. Das Konto bleibt auf {{computer}}.",
-    "forAgentKey": "{{name}} denkt damit. Du zahlst nach Nutzung, direkt an den Anbieter.",
-    "forAgentKey_female": "{{name}} denkt damit. Du zahlst nach Nutzung, direkt an den Anbieter.",
     "useOn": "Für {{name}} verwenden",
     "useOn_female": "Für {{name}} verwenden"
   },
@@ -2827,14 +2823,12 @@
     "bySelfUntil": "Geschrieben von {{name}} · {{when}}"
   },
   "dashboards": {
-    "homeRow": "Nur du",
     "create": "Erstellen",
     "routineTarget": "sein Widget",
     "pin": {
       "which": "Welches Diagramm"
     },
     "organize": {
-      "hint": "Halte ein Widget gedrückt, um es zu ziehen, oder nutze die Pfeile. Fertig speichert die Reihenfolge.",
       "holdHint": "Gedrückt halten und ziehen, um es zu verschieben.",
       "up": "Nach oben",
       "down": "Nach unten",

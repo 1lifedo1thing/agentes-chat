@@ -2483,12 +2483,6 @@ export const featureKeysPtBR = {
     keyRow: "Uma chave",
     keyRowSub: "Você paga pelo uso, direto ao provedor",
     stepOf: "{{step}} de {{total}}",
-    /** Under an agent's own sign-in's title: for whom, and where the account stays. */
-    forAgent: "Para o {{name}}. A conta fica no {{computer}}.",
-    forAgent_female: "Para a {{name}}. A conta fica no {{computer}}.",
-    /** Under an agent's API key's title. */
-    forAgentKey: "O {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
-    forAgentKey_female: "A {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
     /** The key screen's one button: saves the key and puts the agent on it. */
     useOn: "Usar no {{name}}",
     useOn_female: "Usar na {{name}}",
@@ -2962,14 +2956,12 @@ export const featureKeysPtBR = {
   },
   // Dashboards on the phone (ADR 0135); the rest of their words are the web's, `dashboards.*` and `widgets.*`.
   dashboards: {
-    homeRow: "Só você",
     create: "Criar",
     routineTarget: "o widget dela",
     pin: {
       which: "Qual gráfico",
     },
     organize: {
-      hint: "Segure um widget para arrastar, ou use as setas. Pronto salva a ordem.",
       holdHint: "Segure e arraste para mudar de lugar.",
       up: "Subir",
       down: "Descer",

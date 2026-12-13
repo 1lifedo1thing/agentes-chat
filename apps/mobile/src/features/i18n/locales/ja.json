@@ -2251,10 +2251,6 @@
     "keyRow": "キー",
     "keyRowSub": "使った分だけ、提供元に直接支払います",
     "stepOf": "{{step}}/{{total}}",
-    "forAgent": "{{name}}用。アカウントは{{computer}}に残ります。",
-    "forAgent_female": "{{name}}用。アカウントは{{computer}}に残ります。",
-    "forAgentKey": "{{name}}はこのキーで考えます。使った分だけ、提供元に直接支払います。",
-    "forAgentKey_female": "{{name}}はこのキーで考えます。使った分だけ、提供元に直接支払います。",
     "useOn": "{{name}}で使う",
     "useOn_female": "{{name}}で使う"
   },
@@ -2706,14 +2702,12 @@
     "bySelfUntil": "{{name}}が設定 · {{when}}"
   },
   "dashboards": {
-    "homeRow": "あなただけ",
     "create": "作成",
     "routineTarget": "そのウィジェット",
     "pin": {
       "which": "どのグラフ"
     },
     "organize": {
-      "hint": "ウィジェットを長押ししてドラッグするか、矢印を使います。「完了」で順番を保存します。",
       "holdHint": "長押ししてドラッグすると移動できます。",
       "up": "上へ移動",
       "down": "下へ移動",

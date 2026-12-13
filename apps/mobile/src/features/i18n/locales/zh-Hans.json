@@ -2251,10 +2251,6 @@
     "keyRow": "密钥",
     "keyRowSub": "按用量付费，直接付给提供方",
     "stepOf": "{{step}}/{{total}}",
-    "forAgent": "供 {{name}} 使用。账号留在 {{computer}} 上。",
-    "forAgent_female": "供 {{name}} 使用。账号留在 {{computer}} 上。",
-    "forAgentKey": "{{name}} 将用它来思考。按用量付费，直接付给提供方。",
-    "forAgentKey_female": "{{name}} 将用它来思考。按用量付费，直接付给提供方。",
     "useOn": "用于 {{name}}",
     "useOn_female": "用于 {{name}}"
   },
@@ -2706,14 +2702,12 @@
     "bySelfUntil": "由 {{name}} 填写 · {{when}}"
   },
   "dashboards": {
-    "homeRow": "仅你自己",
     "create": "创建",
     "routineTarget": "它的小组件",
     "pin": {
       "which": "哪个图表"
     },
     "organize": {
-      "hint": "按住小组件即可拖动，或使用箭头。点“完成”保存顺序。",
       "holdHint": "按住并拖动即可移动。",
       "up": "上移",
       "down": "下移",
