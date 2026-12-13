@@ -272,6 +272,7 @@
       "netTitle": "휴대폰과 팀은 어떻게 여기로 오나요?",
       "later": "나중에 하기",
       "changeAddress": "주소 바꾸기",
+      "askLine": "열린 Tailscale 페이지에서 <b>Enable</b>을 클릭하세요.",
       "askOpen": "페이지 열기",
       "askSkip": "이것 없이 마치기",
       "doneTitle": "완료됐어요. 휴대폰으로 가져가세요",

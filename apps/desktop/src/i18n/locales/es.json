@@ -278,6 +278,7 @@
       "netTitle": "¿Cómo llegan aquí el teléfono y el equipo?",
       "later": "Hacerlo después",
       "changeAddress": "Cambiar la dirección",
+      "askLine": "En la página de Tailscale que se abrió, haz clic en <b>Enable</b>.",
       "askOpen": "Abrir la página",
       "askSkip": "Terminar sin esto",
       "doneTitle": "Listo. Llévalo a tu teléfono",

@@ -2629,7 +2629,6 @@
     "tooMany_other": "Trop de codes de connexion dans la dernière heure. Vous pourrez en créer un autre dans {{count}} minutes.",
     "localOnly": "Ce serveur ne s'ouvre que sur l'ordinateur où il tourne, donc votre téléphone ne peut pas le joindre.",
     "localOnlyHow": "Dans l'app agentes.chat de cet ordinateur, activez Y accéder depuis votre téléphone et vos collègues dans Paramètres › Serveur sur ce {{device}}. Puis revenez ici.",
-    "localOnlyHere": "Activez Y accéder depuis votre téléphone et vos collègues. Puis revenez ici.",
     "title": "Ouvrir sur un autre appareil",
     "rowHint": "Connectez-vous sur votre téléphone ou un autre ordinateur",
     "tabPhone": "Téléphone",
@@ -8981,7 +8980,6 @@
     "linkFailed": "Impossible de créer le lien. {{cause}}",
     "localOnly": "Ce serveur ne s'ouvre que sur l'ordinateur où il tourne, donc les personnes que vous invitez ne peuvent pas ouvrir leur invitation.",
     "localOnlyHow": "Dans l'app agentes.chat de cet ordinateur, activez Y accéder depuis votre téléphone et vos collègues dans Paramètres › Serveur sur ce {{device}}, ou faites tourner agentes.chat sur un serveur qu'elles peuvent ouvrir. Puis invitez-les.",
-    "localOnlyHere": "Activez Y accéder depuis votre téléphone et vos collègues. Puis invitez-les.",
     "never": "N'expire jamais",
     "untilDate": "Jusqu'au {{date}}",
     "validFor": "Valable {{ttl}} après sa création.",
@@ -20531,7 +20529,6 @@
       "help": "Des chiffres comme le nombre de personnes, d'agents, la taille des machines, les jetons d'IA utilisés, la quantité de données envoyées et reçues par les navigateurs des agents et la vitesse à laquelle les apps s'ouvrent et répondent. Jamais de messages, fichiers, noms ou sites.",
       "envOff": "Désactivé dans les paramètres de ce serveur (TELEMETRY=off).",
       "envOffDesktop": "Désactivé dans l'app agentes.chat sur l'ordinateur de ce serveur (Paramètres › Serveur sur ce {{device}}).",
-      "envOffHere": "Désactivé dans l'app agentes.chat de cet ordinateur.",
       "see": "Voir ce qui est envoyé",
       "dialogTitle": "Ce qui est envoyé",
       "dialogText": "Envoyé une fois par jour. Voici exactement le prochain rapport."

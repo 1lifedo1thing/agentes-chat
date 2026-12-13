@@ -272,6 +272,7 @@
       "netTitle": "手机和团队怎样到达这里？",
       "later": "以后再说",
       "changeAddress": "更改地址",
+      "askLine": "在打开的 Tailscale 页面上点击 <b>Enable</b>。",
       "askOpen": "打开页面",
       "askSkip": "不开启也完成",
       "doneTitle": "完成了。拿到手机上用吧",

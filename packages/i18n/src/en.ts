@@ -2830,7 +2830,6 @@ export const en = {
     localOnly: "This server only opens on the computer it runs on, so your phone can't reach it.",
     localOnlyHow:
       "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}. Then come back here.",
-    localOnlyHere: "Turn on Reach it from your phone and teammates. Then come back here.",
     /** The dialog's title and its row in Your account: the phone's QR code, or a code and a link for another computer. */
     title: "Open on another device",
     rowHint: "Sign in on your phone or another computer",
@@ -9665,7 +9664,6 @@ export const en = {
       "This server only opens on the computer it runs on, so the people you invite can't open their invitation.",
     localOnlyHow:
       "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}, or run agentes.chat on a server they can open. Then invite them.",
-    localOnlyHere: "Turn on Reach it from your phone and teammates. Then invite them.",
     never: "Never expires",
     untilDate: "Until {{date}}",
     validFor: "Works for {{ttl}} once made.",
@@ -21258,7 +21256,6 @@ export const en = {
       envOff: "Turned off in this server's settings (TELEMETRY=off).",
       envOffDesktop:
         "Turned off in the agentes.chat app on this server's computer (Settings\u00a0›\u00a0Server on this {{device}}).",
-      envOffHere: "Turned off in the agentes.chat app on this computer.",
       see: "See what is sent",
       dialogTitle: "What is sent",
       dialogText: "Sent once a day. This is exactly the next report.",

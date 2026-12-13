@@ -275,6 +275,7 @@
       "netTitle": "Wie kommen Handy und Team hierher?",
       "later": "Später erledigen",
       "changeAddress": "Adresse ändern",
+      "askLine": "Klick auf der Tailscale-Seite, die sich geöffnet hat, auf <b>Enable</b>.",
       "askOpen": "Seite öffnen",
       "askSkip": "Ohne das abschließen",
       "doneTitle": "Fertig. Jetzt aufs Handy damit",

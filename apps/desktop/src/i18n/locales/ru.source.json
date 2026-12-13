@@ -653,6 +653,9 @@
   "first.run.changeAddress": {
     "value": "Change the address"
   },
+  "first.run.askLine": {
+    "value": "On the Tailscale page that opened, click <b>Enable</b>."
+  },
   "first.run.askOpen": {
     "value": "Open the page"
   },

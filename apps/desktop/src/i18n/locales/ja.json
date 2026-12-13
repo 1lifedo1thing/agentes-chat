@@ -272,6 +272,7 @@
       "netTitle": "スマートフォンとチームはどうやってここに来ますか？",
       "later": "あとで行う",
       "changeAddress": "アドレスを変更",
+      "askLine": "開いたTailscaleのページで<b>Enable</b>をクリックしてください。",
       "askOpen": "ページを開く",
       "askSkip": "これなしで完了する",
       "doneTitle": "完了です。スマートフォンでも使いましょう",

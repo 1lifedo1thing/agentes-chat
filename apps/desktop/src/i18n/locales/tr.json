@@ -275,6 +275,7 @@
       "netTitle": "Telefon ve ekip buraya nasıl ulaşacak?",
       "later": "Sonra yap",
       "changeAddress": "Adresi değiştir",
+      "askLine": "Açılan Tailscale sayfasında <b>Enable</b> düğmesine tıklayın.",
       "askOpen": "Sayfayı aç",
       "askSkip": "Onsuz bitir",
       "doneTitle": "Tamam. Şimdi telefonunuza geçin",

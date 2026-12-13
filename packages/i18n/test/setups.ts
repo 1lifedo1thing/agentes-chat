@@ -166,7 +166,6 @@ export const SHOWN_ONLY: Record<Condition, readonly string[]> = {
     // The same server where people invite (`auth-config.localOnly`).
     "invites.localOnly",
     "invites.localOnlyHow",
-    "invites.localOnlyHere",
     "outage.dialog.none",
     "settings.platformAvailable",
     "settings.telemetry.",

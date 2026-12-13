@@ -704,13 +704,13 @@ function UsageStatisticsCard() {
         <SettingRow
           title={t("settings.telemetry.label")}
           hint={t("settings.telemetry.help")}
+          // On the computer that runs it, its button says where it changes: no line to say it too.
           status={
-            inApp
-              ? t("settings.telemetry.envOffHere")
-              : data.envOff &&
-                t(data.report.install === "desktop" ? "settings.telemetry.envOffDesktop" : "settings.telemetry.envOff")
+            !inApp &&
+            data.envOff &&
+            t(data.report.install === "desktop" ? "settings.telemetry.envOffDesktop" : "settings.telemetry.envOff")
           }
-          // Its way there on a line of its own: beside the words it would stand next to the switch, a second control.
+          // Its way there on a line of its own: beside the switch it would read as a second control.
           under={
             inApp && (
               <span>
