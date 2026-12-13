@@ -448,13 +448,11 @@ describe("Conectar uma IA: one picker, plans first", () => {
     expect(within(panel).getByRole("link", { name: "Abrir z.ai" }).getAttribute("href")).toBe(
       "https://z.ai/manage-apikey/apikey-list",
     );
-    // Each step is its title and its control: the team plan's key and where the key goes are their ⓘ, and the
-    // field is described by its own.
+    // Each step is its title and its control: the team plan's key is its ⓘ, and the field has none.
     expect(hintOf("Crie a chave do seu plano", panel).text).toBe(
       "Num plano de equipe, use a chave da página Team\u00a0Plan.",
     );
-    const safe = hintOf("Cole a chave aqui", panel);
-    expect(safe.text).toBe("A chave vai criptografada para o MacBook e\u00a0fica\u00a0só\u00a0lá.");
+    expect(shownText(panel)).not.toMatch(/criptografad|cifrad/);
     // The foot names the plan, and its terms are the plan's maker's.
     const foot = panel.querySelector(".ac-card__foot") as HTMLElement;
     expect(shownText(foot)).toBe("Atende outras pessoasA Ada só atende você, pelo seu plano GLM Coding.");
@@ -462,9 +460,6 @@ describe("Conectar uma IA: one picker, plans first", () => {
       "Z.ai diz que o plano é só de quem assina. Deixar outras pessoas usarem o seu é uma zona cinzenta nos termos do plano.",
     );
     expect(shownText(panel)).not.toMatch(/Fica em|Num plano de equipe|criptografada|só de quem assina/);
-    expect(within(panel).getByLabelText("Chave do GLM Coding").getAttribute("aria-describedby")).toBe(
-      safe.button.getAttribute("aria-describedby"),
-    );
     // Z.ai publishes no prefix for its keys: no example in the field, never a bare "…". Colar sits inside the field,
     // and sending waits for a key: no greyed button under an empty field.
     expect(within(panel).getByLabelText("Chave do GLM Coding").hasAttribute("placeholder")).toBe(false);

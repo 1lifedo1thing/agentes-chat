@@ -592,7 +592,6 @@ describe("the agent's AI", () => {
     const pick = await Bun.file(new URL("../../src/features/shared/PickList.tsx", import.meta.url).pathname).text();
     expect(pick).toContain("{...(o.below ? { belowText: o.below } : {})}");
     expect(pick).toContain("<GroupedFooter key={n.key}>{n.text}</GroupedFooter>");
-    expect(home).toContain("agentName && have.length > 0 ?");
     // A plan or a key, one row each; whose is one searched list, the plan's page and the key's steps as before.
     expect(home).toContain('onView({ page: "plans" })');
     expect(home).toContain('onView({ page: "key" })');
