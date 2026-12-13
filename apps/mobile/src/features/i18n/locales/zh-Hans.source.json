@@ -3503,9 +3503,6 @@
   "memory.all": {
     "value": "All"
   },
-  "memory.sky": {
-    "value": "Constellation"
-  },
   "memory.recent": {
     "value": "Just learned"
   },
@@ -3520,18 +3517,6 @@
   },
   "memory.of": {
     "value": "{{name}}'s memory"
-  },
-  "memory.line": {
-    "value": {
-      "one": "{{name}} · used {{count}} time",
-      "other": "{{name}} · used {{count}} times"
-    }
-  },
-  "memory.agentLine": {
-    "value": {
-      "one": "{{count}} memory",
-      "other": "{{count}} memories"
-    }
   },
   "memory.uses": {
     "value": {
