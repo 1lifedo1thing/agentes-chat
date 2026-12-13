@@ -829,8 +829,6 @@
       "placeHere": "Auf diesem {{device}}",
       "placeCloud": "agentes.chat Cloud",
       "more": "Mehr für {{org}}",
-      "otherWorkspace": "Ein weiterer Workspace",
-      "otherWorkspaceDesc": "Lass einen Workspace auf agentes.chat Cloud oder auf einem anderen Server diesen {{device}} auch nutzen. Jeder behält seine eigene Anmeldung.",
       "addWorkspace": "Workspace hinzufügen"
     },
     "folders": {

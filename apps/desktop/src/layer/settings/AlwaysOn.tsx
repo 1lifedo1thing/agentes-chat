@@ -179,7 +179,9 @@ export function AlwaysOn({ essentials, chooseReach }: { essentials: Essentials; 
         })}
         {folded.length > 0 && (
           <SettingRow
-            title={t(shown.length > 0 ? "desktop.settings.essentials.restOn" : "desktop.settings.essentials.everythingOn")}
+            title={t(
+              shown.length > 0 ? "desktop.settings.essentials.restOn" : "desktop.settings.essentials.everythingOn",
+            )}
             hint={listNames(
               folded.map((r) => t(TITLE[r.id])),
               i18n.language,

@@ -879,9 +879,6 @@ export const desktopPtBR = {
       placeHere: "Neste {{device}}",
       placeCloud: "agentes.chat Cloud",
       more: "Mais opções de {{org}}",
-      otherWorkspace: "Outro workspace",
-      otherWorkspaceDesc:
-        "Deixe um workspace do agentes.chat Cloud ou de outro servidor usar este {{device}} também. Cada um mantém o próprio login.",
       addWorkspace: "Adicionar um workspace",
     },
     folders: {

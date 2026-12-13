@@ -2099,12 +2099,6 @@
   "prefs.thisMac.more": {
     "value": "More for {{org}}"
   },
-  "prefs.thisMac.otherWorkspace": {
-    "value": "Another workspace"
-  },
-  "prefs.thisMac.otherWorkspaceDesc": {
-    "value": "Let a workspace on agentes.chat Cloud or on another server use this {{device}} too. Each one keeps its own sign-in."
-  },
   "prefs.thisMac.addWorkspace": {
     "value": "Add a workspace"
   },

@@ -294,7 +294,9 @@ describe("through an address of the person's own", () => {
           expect(el.querySelector('label[for="way-address-url"]')?.textContent).toBe("Your address");
           expect(field()?.getAttribute("placeholder")).toBe("https://…");
           expect(el.querySelector(".dk-way__tunnel")?.textContent).toBe("Point it at http://127.0.0.1:4310Copy");
-          expect(el.querySelector(".dk-way__tunnel b")?.textContent).toBe("http://127.0.0.1:4310");
+          // In the line's own quiet colour, not bold.
+          expect(el.querySelector(".dk-way__tunnel b")).toBeNull();
+          expect(el.querySelector(".dk-way__target")?.textContent).toBe("http://127.0.0.1:4310");
           await press("Copy");
           await until(() => button("Copied"));
           expect(copied).toEqual(["http://127.0.0.1:4310"]);

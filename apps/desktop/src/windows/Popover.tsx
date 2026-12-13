@@ -761,7 +761,10 @@ export function Popover() {
                       ? t("desktop.tray.pausedUntil", { time: clock(pause.until, i18n.language) })
                       : t("desktop.tray.pausedUntilResume")
                     : pause.until
-                      ? t("desktop.tray.pausedSomeUntil", { orgs: pausedNames, time: clock(pause.until, i18n.language) })
+                      ? t("desktop.tray.pausedSomeUntil", {
+                          orgs: pausedNames,
+                          time: clock(pause.until, i18n.language),
+                        })
                       : t("desktop.tray.pausedSomeUntilResume", { orgs: pausedNames })
                 }
                 actions={

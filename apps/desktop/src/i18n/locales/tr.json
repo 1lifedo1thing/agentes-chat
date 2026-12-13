@@ -829,8 +829,6 @@
       "placeHere": "Bu {{device}} üzerinde",
       "placeCloud": "agentes.chat Cloud",
       "more": "{{org}} için diğer seçenekler",
-      "otherWorkspace": "Başka bir çalışma alanı",
-      "otherWorkspaceDesc": "agentes.chat Cloud'daki ya da başka bir sunucudaki bir çalışma alanının da bu {{device}} üzerinde çalışmasına izin verin. Her biri kendi oturumunu korur.",
       "addWorkspace": "Çalışma alanı ekle"
     },
     "folders": {

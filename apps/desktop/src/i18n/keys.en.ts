@@ -338,7 +338,7 @@ export const desktopEn = {
     terminal: "Connect Tailscale in the terminal:",
     waitNow: "Waiting for Tailscale…",
     addressLabel: "Your address",
-    /** Under the address field, before the loopback address in bold and Copy. */
+    /** Under the address field, before the loopback address and Copy. */
     pointAt: "Point it at",
     /** Why the person's address doesn't lead here. */
     problem: {
@@ -965,9 +965,6 @@ export const desktopEn = {
       placeHere: "On this {{device}}",
       placeCloud: "agentes.chat Cloud",
       more: "More for {{org}}",
-      otherWorkspace: "Another workspace",
-      otherWorkspaceDesc:
-        "Let a workspace on agentes.chat Cloud or on another server use this {{device}} too. Each one keeps its own sign-in.",
       addWorkspace: "Add a workspace",
     },
     folders: {

@@ -600,12 +600,12 @@ describe("pairing from the app", () => {
         // agentes.chat's workspace too.
         expect(button(rowOf(el, "Oficina"), "Allow")).toBeTruthy();
         expect(rowOf(el, "Oficina")?.querySelector("small")?.textContent).toBe("agentes.chat Cloud");
-        // Another workspace closes the card (opening at login is App settings' now).
-        const card = rowOf(el, norte)?.closest(".ac-section");
-        expect([...(card?.querySelectorAll(".ac-setrow__title") ?? [])].slice(-1).map((n) => n.textContent)).toEqual([
-          "Another workspace",
-        ]);
-        await act(async () => button(rowOf(el, "Another workspace"), "Add a workspace")?.click());
+        // Adding another workspace is the section's own action, not a row.
+        expect(rowOf(el, "Another workspace")).toBeFalsy();
+        const add = [...el.querySelectorAll<HTMLButtonElement>(".ac-section__action button")].find(
+          (b) => b.textContent === "Add a workspace",
+        );
+        await act(async () => add?.click());
         expect(host.layer.route).toEqual({ screen: "firstRun", mode: "add" });
 
         // Pausing one workspace pauses only its own agents. Every switch waits while another request is pending, and

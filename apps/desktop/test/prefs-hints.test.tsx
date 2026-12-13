@@ -282,12 +282,11 @@ describe("Settings › This computer › Overview", () => {
           "Opens when the Mac starts",
         );
         expect(always.querySelector(".ac-chip")).toBeNull();
-        // The workspaces that use it, each with its switch, and the way to one more.
+        // The workspaces that use it, each with its switch; one more is the section's action.
         const who = cardUnder(el, "Who uses this Mac") as HTMLElement;
         expect(rowEl(who, "Acme")?.querySelector('[role="switch"]')?.getAttribute("aria-checked")).toBe("true");
-        expect(rowEl(who, "Another workspace")?.querySelector(".ac-setrow__end button")?.textContent).toBe(
-          "Add a workspace",
-        );
+        expect(rowEl(who, "Another workspace")).toBeUndefined();
+        expect(who.querySelector(".ac-section__action")?.textContent).toBe("Add a workspace");
         // One filled button on the screen: the fix of what needs the person, not the workspaces to allow.
         expect(primaries(el)).toEqual(["Allow"]);
         expect(rowEl(always, "macOS permissions")?.querySelector(".ac-btn--primary")).not.toBeNull();
@@ -343,7 +342,9 @@ describe("Settings › This computer › Overview", () => {
       <Settings />,
       (el) =>
         row(el, "Reach from anywhere") &&
-        describedBy(rowEl(el, "Everything else")?.querySelector("button.ac-hint") ?? null)?.includes("Backup every night"),
+        describedBy(rowEl(el, "Everything else")?.querySelector("button.ac-hint") ?? null)?.includes(
+          "Backup every night",
+        ),
       (el) => {
         expect(row(el, "Reach from anywhere")?.line).toBeNull();
         expect(rowEl(el, "Reach from anywhere")?.querySelector(".ac-setrow__end button")?.textContent).toBe("Turn on");

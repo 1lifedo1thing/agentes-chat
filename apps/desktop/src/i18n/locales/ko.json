@@ -825,8 +825,6 @@
       "placeHere": "이 {{device}}에서",
       "placeCloud": "agentes.chat Cloud",
       "more": "{{org}} 더 보기",
-      "otherWorkspace": "다른 워크스페이스",
-      "otherWorkspaceDesc": "agentes.chat Cloud나 다른 서버의 워크스페이스도 이 {{device}}을(를) 쓰게 해요. 로그인은 각자 따로 유지돼요.",
       "addWorkspace": "워크스페이스 추가"
     },
     "folders": {

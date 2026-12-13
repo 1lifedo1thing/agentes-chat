@@ -825,8 +825,6 @@
       "placeHere": "Di {{device}} ini",
       "placeCloud": "agentes.chat Cloud",
       "more": "Lainnya untuk {{org}}",
-      "otherWorkspace": "Ruang kerja lain",
-      "otherWorkspaceDesc": "Izinkan ruang kerja di agentes.chat Cloud atau di server lain memakai {{device}} ini juga. Masing-masing tetap punya login sendiri.",
       "addWorkspace": "Tambah ruang kerja"
     },
     "folders": {

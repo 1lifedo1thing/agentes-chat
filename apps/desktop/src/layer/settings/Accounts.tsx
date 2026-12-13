@@ -44,10 +44,7 @@ import { useToast } from "../../ui/Toast";
  * from the web app, not here yet.
  */
 type DesktopKind = Exclude<AccountKind, "cursor" | "opencode" | "grok" | "antigravity" | "devin">;
-const KINDS: Record<
-  DesktopKind,
-  { title: string; tool: string; signIn: string; site: string }
-> = {
+const KINDS: Record<DesktopKind, { title: string; tool: string; signIn: string; site: string }> = {
   claude_code: {
     title: "desktop.prefs.accounts.titleClaude",
     tool: "desktop.tools.claudeName",
@@ -366,12 +363,7 @@ function AddAccountDialog({
 
   const waiting = view.phase === "waiting" ? view : null;
   return (
-    <Dialog
-      open
-      onOpenChange={(o) => !o && onClose()}
-      title={t(k.signIn)}
-      size="sm"
-    >
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={t(k.signIn)} size="sm">
       <DialogBody>
         {waiting?.userCode && (
           <div className="dk-acct-code">

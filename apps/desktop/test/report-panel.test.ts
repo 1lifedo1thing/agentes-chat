@@ -53,7 +53,10 @@ test("no lead, no placeholder and no '(optional)': the labels alone", () => {
   const unmount = mountReportPanel(host, { words: desktopEn.report, report: REPORT, onClose: () => {} });
   expect(host.querySelector(".dk-report__lead")).toBeNull();
   expect(host.querySelector("textarea")?.placeholder).toBe("");
-  expect([...host.querySelectorAll("label")].map((l) => l.textContent)).toEqual(["What happened?", "Email for a reply"]);
+  expect([...host.querySelectorAll("label")].map((l) => l.textContent)).toEqual([
+    "What happened?",
+    "Email for a reply",
+  ]);
   unmount();
   host.remove();
 });

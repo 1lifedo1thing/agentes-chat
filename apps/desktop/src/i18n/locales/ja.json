@@ -825,8 +825,6 @@
       "placeHere": "この{{device}}で",
       "placeCloud": "agentes.chat Cloud",
       "more": "{{org}}のその他の操作",
-      "otherWorkspace": "別のワークスペース",
-      "otherWorkspaceDesc": "agentes.chat Cloud や別のサーバーのワークスペースにも、この{{device}}を使わせます。サインインはそれぞれ別のままです。",
       "addWorkspace": "ワークスペースを追加"
     },
     "folders": {

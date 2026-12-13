@@ -825,8 +825,6 @@
       "placeHere": "在这台 {{device}} 上",
       "placeCloud": "agentes.chat Cloud",
       "more": "{{org}} 的更多选项",
-      "otherWorkspace": "另一个工作区",
-      "otherWorkspaceDesc": "让 agentes.chat Cloud 或其他服务器上的工作区也使用这台 {{device}}。每个工作区保留自己的登录。",
       "addWorkspace": "添加工作区"
     },
     "folders": {

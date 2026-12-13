@@ -323,7 +323,7 @@ function TunnelLine({ target }: { target: string }) {
   return (
     <span className="dk-way__tunnel">
       <span>
-        {t("desktop.reach.pointAt")} <b>{target}</b>
+        {t("desktop.reach.pointAt")} <span className="dk-way__target">{target}</span>
       </span>
       <button type="button" className="ac-link dk-link" onClick={copy}>
         {copied ? t("desktop.common.copied") : t("desktop.common.copy")}

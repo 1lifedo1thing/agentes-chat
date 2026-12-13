@@ -229,7 +229,7 @@ function ComputerReport({ homeId, onClose }: { homeId: string; onClose: () => vo
           unmount = mountReportPanel(el, {
             words,
             kitButtons: true,
-              report: null,
+            report: null,
             notes: [words.oldApp],
             onClose: () => close.current(),
           });

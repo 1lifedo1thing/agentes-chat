@@ -1,6 +1,6 @@
 /**
  * "Setting everything up" (ADR 0265 §3), in the first run's frame: the steps as the app runs them, each problem on its
- * own step with what happened and Copy details, Cancel at every step (Esc presses it). A step under way shows its time
+ * own step with what happened (Copy details beside Cancel), Cancel at every step (Esc presses it). A step under way shows its time
  * from 10 s and, from 30 s, that it takes longer than expected. Access from anywhere through Tailscale waits on the
  * person on Tailscale's page with no time limit: it says the one click left there, with that page a button away
  * and a quiet way to finish without it. Only the steps begun show; ended on a problem, only that problem. Through an address of the person's own (ADR 0265 §4) it checks that the address
@@ -123,9 +123,13 @@ export function HereSetup({
             <Button onClick={onChangeAddress}>{t("desktop.first.run.changeAddress")}</Button>
           </>
         ) : end === "done" || reachOnly ? undefined : (
-          <Button loading={end === "stopping"} onClick={onCancel}>
-            {t("desktop.common.cancel")}
-          </Button>
+          <>
+            <Button loading={end === "stopping"} onClick={onCancel}>
+              {t("desktop.common.cancel")}
+            </Button>
+            {/* Failed: the details for a report are a quiet second action, out of the sentence. */}
+            {end === "failed" && <CopyDetails size="md" />}
+          </>
         )
       }
       action={
@@ -182,11 +186,7 @@ export function HereSetup({
                     {t("desktop.here.slow")} · <CopyDetails as="link" />
                   </span>
                 )}
-                {state === "failed" && (
-                  <span className="dk-honest">
-                    {t(FAIL_TEXT[step])} <CopyDetails as="link" />
-                  </span>
-                )}
+                {state === "failed" && <span className="dk-honest">{t(FAIL_TEXT[step])}</span>}
                 {reachActive && stage?.stage === "approve" && (
                   <span className="dk-first__ask">
                     <span>

@@ -133,8 +133,7 @@ function connectionWords(t: (key: string) => string, home: Home): { text: string
  * The Overview's "Who uses this computer": one row per workspace the person is signed in to. A paired one pauses and
  * resumes with its switch, and its ⋯ opens it, says who can use this computer there (a dialog) and disconnects it; one
  * this computer doesn't work for yet shows Allow, which pairs it after the system's dialog (filled on the first one
- * when `primary`: nothing above needs the person). Add a workspace closes the card. Who can use it is the server's, as
- * the web sets it.
+ * when `primary`: nothing above needs the person). Who can use it is the server's, as the web sets it.
  */
 export function WhoUses({
   homes,
@@ -299,14 +298,6 @@ export function WhoUses({
             </SettingRow>
           );
         })}
-        <SettingRow
-          title={t("desktop.prefs.thisMac.otherWorkspace")}
-          hint={hintFor(t, t("desktop.prefs.thisMac.otherWorkspace"), t("desktop.prefs.thisMac.otherWorkspaceDesc"))}
-        >
-          <Button size="sm" onClick={() => void host.showLayer({ screen: "firstRun", mode: "add" }).catch(() => {})}>
-            {t("desktop.prefs.thisMac.addWorkspace")}
-          </Button>
-        </SettingRow>
       </Section>
 
       {whoHome && whoTarget?.server && whoTarget.orgId && (

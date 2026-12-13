@@ -6,7 +6,7 @@
 import { Button, Input, Section, useUnsavedInDialog } from "@agenteschat/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSnapshot, useStore } from "../../app";
+import { useHost, useSnapshot, useStore } from "../../app";
 import { unpairedWorkspaces } from "../../control/pair";
 import { macStateOf } from "../../control/tray";
 import { useWorkspaces } from "../../hooks";
@@ -19,6 +19,7 @@ import { WhoUses } from "./ThisMac";
 export function Overview({ ctx }: { ctx: SettingsContext }) {
   const { t } = useTranslation();
   const store = useStore();
+  const host = useHost();
   const snap = useSnapshot();
   const toast = useToast();
   const { homes, essentials } = ctx;
@@ -120,7 +121,18 @@ export function Overview({ ctx }: { ctx: SettingsContext }) {
         <AlwaysOn essentials={essentials} chooseReach={() => ctx.show("server", "reach")} />
       </Section>
 
-      <Section title={t("desktop.settings.overview.who")}>
+      <Section
+        title={t("desktop.settings.overview.who")}
+        action={
+          <Button
+            size="sm"
+            icon="plus"
+            onClick={() => void host.showLayer({ screen: "firstRun", mode: "add" }).catch(() => {})}
+          >
+            {t("desktop.prefs.thisMac.addWorkspace")}
+          </Button>
+        }
+      >
         {/* The screen's one filled button: a fix above while something needs the person, else the first Allow. */}
         <WhoUses homes={homes} offers={offers} primary={needs === 0} />
       </Section>

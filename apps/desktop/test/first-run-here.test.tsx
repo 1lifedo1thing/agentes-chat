@@ -800,7 +800,7 @@ describe("Setting everything up", () => {
     );
   });
 
-  test("a failed step: what happened, with Copy details, then Cancel and Try again", async () => {
+  test("a failed step: what happened, then Cancel, Copy details and Try again", async () => {
     let runs = 0;
     await firstRun(
       "first",
@@ -810,12 +810,10 @@ describe("Setting everything up", () => {
         await until(() => button("Try again"));
         const failed = stepOf(el, "Turning agentes.chat on") as HTMLElement;
         expect(failed.dataset.state).toBe("failed");
-        expect(failed.querySelector(".dk-honest")?.textContent).toBe(
-          "agentes.chat didn't start on this Mac. Copy details",
-        );
+        expect(failed.querySelector(".dk-honest")?.textContent).toBe("agentes.chat didn't start on this Mac.");
         // The title says how it ended, never that it is still getting ready.
         expect(title()).toBe("Setup didn't finish");
-        expect(foot()).toEqual(["Cancel", "Try again"]);
+        expect(foot()).toEqual(["Cancel", "Copy details", "Try again"]);
         expect(document.activeElement).toBe(button("Try again") ?? null);
         await press("Try again");
         await until(() => runs === 2 && button("Try again"));
