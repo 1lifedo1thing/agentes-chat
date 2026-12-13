@@ -6777,7 +6777,7 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
 .ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
   color: var(--bg);
   background: var(--b1-face) var(--b1-ground);
-  opacity: 0.65;
+  opacity: 0.7;
 }
 .ac-btn--danger:disabled:not(.ac-btn--ghost, .ac-btn--loading),
 .ac-btn--danger[aria-disabled="true"]:not(.ac-btn--ghost) {
