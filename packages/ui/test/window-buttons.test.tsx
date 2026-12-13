@@ -3,9 +3,10 @@ import { setupDom } from "../testing/dom";
 
 setupDom();
 
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook } from "@testing-library/react";
 import { WindowButtons, type WindowButtonsProps } from "../src/components/WindowButtons";
 import { icons } from "../src/icons/Icon";
+import { useWindowLook } from "../src/window-look";
 
 afterEach(cleanup);
 
@@ -68,5 +69,53 @@ describe("the window's buttons the app draws itself", () => {
     expect(setup().container.querySelector(".ac-winbtns--inactive")).toBeNull();
     cleanup();
     expect(setup({ inactive: true }).container.querySelector(".ac-winbtns--inactive")).not.toBeNull();
+  });
+
+  test("a press never reaches the page, so an open dialog stays open", () => {
+    const { buttons } = setup();
+    const heard: string[] = [];
+    const listen = (e: Event) => heard.push(e.type);
+    document.addEventListener("pointerdown", listen);
+    try {
+      for (const button of buttons) fireEvent.pointerDown(button);
+      expect(heard).toEqual([]);
+    } finally {
+      document.removeEventListener("pointerdown", listen);
+    }
+  });
+});
+
+describe("how the window is, as the app tells the page", () => {
+  const attributes = ["data-maximized", "data-window-inactive", "data-system-bar", "data-fullscreen"];
+  // Unmounted first: the hook would hear these go.
+  afterEach(() => {
+    cleanup();
+    for (const name of attributes) document.documentElement.removeAttribute(name);
+  });
+
+  test("follows each attribute the app sets on <html>, and keeps the same answer while nothing changed", async () => {
+    const root = document.documentElement;
+    const { result } = renderHook(() => useWindowLook());
+    const first = result.current;
+    expect(first).toEqual({ maximized: false, inactive: false, systemBar: false, fullScreen: false });
+    await act(async () => {
+      root.setAttribute("data-maximized", "");
+      root.setAttribute("data-window-inactive", "");
+      await new Promise((settle) => setTimeout(settle, 0));
+    });
+    expect(result.current).toEqual({ maximized: true, inactive: true, systemBar: false, fullScreen: false });
+    await act(async () => {
+      root.removeAttribute("data-window-inactive");
+      root.setAttribute("data-system-bar", "");
+      root.setAttribute("data-fullscreen", "");
+      await new Promise((settle) => setTimeout(settle, 0));
+    });
+    expect(result.current).toEqual({ maximized: true, inactive: false, systemBar: true, fullScreen: true });
+    const settled = result.current;
+    await act(async () => {
+      root.setAttribute("data-theme", root.getAttribute("data-theme") ?? "light");
+      await new Promise((settle) => setTimeout(settle, 0));
+    });
+    expect(result.current).toBe(settled);
   });
 });

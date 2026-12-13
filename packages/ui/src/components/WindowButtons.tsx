@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import type { MouseEvent, PointerEvent } from "react";
 import { cx } from "../cx";
 import { Icon } from "../icons/Icon";
 
@@ -26,6 +26,8 @@ export interface WindowButtonsProps {
 
 /** A press keeps the focus where it was (the composer, a field): the window's buttons never take it, as Windows'. */
 const keepFocus = (e: MouseEvent) => e.preventDefault();
+/** The page never hears a press on them: an open dialog or menu, which closes on a press outside it, stays open. */
+const keepPress = (e: PointerEvent) => e.stopPropagation();
 
 /**
  * The window's minimize, maximize and close where the app draws them itself: the desktop app on Windows, whose window
@@ -33,8 +35,9 @@ const keepFocus = (e: MouseEvent) => e.preventDefault();
  * flush with the window's top right corner and over whatever the page lays out (`--z-window`), as the system's own are
  * over a page: a pointer thrown into the corner of a maximized window closes it. Our marks on our grid; the close
  * button turns red under the pointer, as Windows'. Out of the keyboard's order, like Windows' (Alt+F4 and Win+↑↓ are
- * the keyboard's), and a press never moves the focus. The app may report the pointer over the middle one itself
- * (`html[data-snap]`, where its Snap Layouts zone lies): it shows the same plate.
+ * the keyboard's), and a press never moves the focus nor reaches the page: they work over an open dialog, which stays
+ * open. The app may report the pointer over the middle one itself (`html[data-snap]`, where its Snap Layouts zone
+ * lies): it shows the same plate. How the window is comes from `useWindowLook`.
  */
 export function WindowButtons({
   words,
@@ -55,6 +58,7 @@ export function WindowButtons({
         aria-label={words.minimize}
         title={words.minimize}
         onMouseDown={keepFocus}
+        onPointerDown={keepPress}
         onClick={onMinimize}
       >
         <Icon name="windowMinimize" size={16} />
@@ -66,6 +70,7 @@ export function WindowButtons({
         aria-label={middle}
         title={middle}
         onMouseDown={keepFocus}
+        onPointerDown={keepPress}
         onClick={onMaximize}
       >
         <Icon name={maximized ? "windowRestore" : "windowMaximize"} size={16} />
@@ -77,6 +82,7 @@ export function WindowButtons({
         aria-label={words.close}
         title={words.close}
         onMouseDown={keepFocus}
+        onPointerDown={keepPress}
         onClick={onClose}
       >
         <Icon name="windowClose" size={16} />
