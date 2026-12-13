@@ -11622,7 +11622,6 @@
       "missionsTitle": "Na razie brak misji",
       "missions": "Misja to wątek z planem, decyzjami i pracą agenta na jego komputerze.",
       "allTitle": "Każdy temat w osobnej rozmowie",
-      "all": "Odpowiedz na wiadomość, aby otworzyć wątek, a kanał pozostanie czytelny.",
       "workingTitle": "Żaden agent teraz nie pracuje",
       "closedTitle": "Nic tu nie jest zamknięte",
       "archivedTitle": "Brak zarchiwizowanych wątków",
@@ -20208,10 +20207,6 @@
     },
     "dialog": {
       "title": "Zmień komputer",
-      "text_one": "{{name}} jest offline. Wybierz, gdzie {{names}} ma teraz pracować.",
-      "text_few": "{{name}} jest offline. Wybierz, gdzie {{names}} mają teraz pracować.",
-      "text_many": "{{name}} jest offline. Wybierz, gdzie {{names}} mają teraz pracować.",
-      "text_other": "{{name}} jest offline. Wybierz, gdzie {{names}} mają teraz pracować.",
       "where": "Dokąd",
       "whereLabel": "Nowy komputer",
       "who": "Kto się przenosi",

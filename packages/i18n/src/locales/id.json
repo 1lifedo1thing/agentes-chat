@@ -10483,7 +10483,6 @@
       "missionsTitle": "Belum ada misi",
       "missions": "Misi adalah utas dengan rencana, keputusan, dan pekerjaan agen di komputernya.",
       "allTitle": "Setiap topik di percakapannya sendiri",
-      "all": "Balas pesan untuk membuka utas, dan kanal tetap rapi.",
       "workingTitle": "Tidak ada agen yang sedang bekerja",
       "closedTitle": "Tidak ada yang ditutup di sini",
       "archivedTitle": "Tidak ada utas yang diarsipkan",
@@ -18402,7 +18401,6 @@
     },
     "dialog": {
       "title": "Ganti komputer",
-      "text_other": "{{name}} sedang offline. Pilih tempat {{names}} bekerja mulai sekarang.",
       "where": "Pindah ke",
       "whereLabel": "Komputer baru",
       "who": "Siapa yang pindah",

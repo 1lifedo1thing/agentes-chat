@@ -26297,9 +26297,6 @@
   "threads.empty.allTitle": {
     "value": "Every topic in its own conversation"
   },
-  "threads.empty.all": {
-    "value": "Reply to a message to open a thread, and the channel stays clear."
-  },
   "threads.empty.workingTitle": {
     "value": "No agent working right now"
   },
@@ -46435,12 +46432,6 @@
   },
   "outage.dialog.title": {
     "value": "Switch the computer"
-  },
-  "outage.dialog.text": {
-    "value": {
-      "one": "{{name}} is offline. Choose where {{names}} works from now on.",
-      "other": "{{name}} is offline. Choose where {{names}} work from now on."
-    }
   },
   "outage.dialog.where": {
     "value": "Where to"

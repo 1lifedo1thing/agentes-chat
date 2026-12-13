@@ -10904,7 +10904,6 @@
       "missionsTitle": "Nog geen missies",
       "missions": "Een missie is een thread met een plan, besluiten en het werk van een agent op zijn computer.",
       "allTitle": "Elk onderwerp in een eigen gesprek",
-      "all": "Reageer op een bericht om een thread te openen, en het kanaal blijft overzichtelijk.",
       "workingTitle": "Er is nu geen agent aan het werk",
       "closedTitle": "Hier is niets gesloten",
       "archivedTitle": "Geen gearchiveerde threads",
@@ -19062,8 +19061,6 @@
     },
     "dialog": {
       "title": "Andere computer kiezen",
-      "text_one": "{{name}} is offline. Kies waar {{names}} voortaan werkt.",
-      "text_other": "{{name}} is offline. Kies waar {{names}} voortaan werken.",
       "where": "Waarheen",
       "whereLabel": "Nieuwe computer",
       "who": "Wie overstapt",

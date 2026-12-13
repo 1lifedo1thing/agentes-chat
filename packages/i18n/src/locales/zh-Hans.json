@@ -10471,7 +10471,6 @@
       "missionsTitle": "还没有专项任务",
       "missions": "专项任务是一个带有计划、决定以及智能体在其电脑上所做工作的话题。",
       "allTitle": "每个主题都有自己的对话",
-      "all": "回复一条消息即可开启话题，频道保持清爽。",
       "workingTitle": "目前没有智能体在工作",
       "closedTitle": "这里没有已关闭的内容",
       "archivedTitle": "没有已归档的话题",
@@ -18412,7 +18411,6 @@
     },
     "dialog": {
       "title": "更换电脑",
-      "text_other": "{{name}} 已离线。请选择 {{names}} 之后在哪里工作。",
       "where": "换到哪里",
       "whereLabel": "新电脑",
       "who": "谁要更换",

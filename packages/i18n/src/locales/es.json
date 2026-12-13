@@ -11191,7 +11191,6 @@
       "missionsTitle": "Aún no hay misiones",
       "missions": "Una misión es un hilo con un plan, decisiones y el trabajo de un agente en su computadora.",
       "allTitle": "Cada tema en su propia conversación",
-      "all": "Responde a un mensaje para abrir un hilo, y el canal sigue ordenado.",
       "workingTitle": "Ningún agente está trabajando ahora",
       "closedTitle": "Nada cerrado aquí",
       "archivedTitle": "No hay hilos archivados",
@@ -19512,9 +19511,6 @@
     },
     "dialog": {
       "title": "Cambiar la computadora",
-      "text_one": "{{name}} está desconectada. Elige dónde trabaja {{names}} a partir de ahora.",
-      "text_many": "{{name}} está desconectada. Elige dónde trabajan {{names}} a partir de ahora.",
-      "text_other": "{{name}} está desconectada. Elige dónde trabajan {{names}} a partir de ahora.",
       "where": "A dónde",
       "whereLabel": "Nueva computadora",
       "who": "Quién cambia",

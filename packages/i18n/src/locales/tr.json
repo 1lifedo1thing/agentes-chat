@@ -10794,7 +10794,6 @@
       "missionsTitle": "Henüz misyon yok",
       "missions": "Misyon, bir planı, kararları ve bir ajanın bilgisayarındaki çalışmasını içeren bir ileti dizisidir.",
       "allTitle": "Her konu kendi sohbetinde",
-      "all": "Bir ileti dizisi açmak için bir mesajı yanıtlayın, kanal düzenli kalır.",
       "workingTitle": "Şu anda çalışan ajan yok",
       "closedTitle": "Burada kapalı bir şey yok",
       "archivedTitle": "Arşivlenmiş ileti dizisi yok",
@@ -18919,8 +18918,6 @@
     },
     "dialog": {
       "title": "Bilgisayarı değiştirin",
-      "text_one": "{{name}} çevrimdışı. {{names}} bundan sonra nerede çalışsın, seçin.",
-      "text_other": "{{name}} çevrimdışı. {{names}} bundan sonra nerede çalışsın, seçin.",
       "where": "Nereye",
       "whereLabel": "Yeni bilgisayar",
       "who": "Kim geçiyor",

@@ -11270,7 +11270,6 @@
       "missionsTitle": "Ancora nessuna missione",
       "missions": "Una missione è un thread con un piano, delle decisioni e il lavoro di un agente sul suo computer.",
       "allTitle": "Ogni argomento nella sua conversazione",
-      "all": "Rispondi a un messaggio per aprire un thread, e il canale resta ordinato.",
       "workingTitle": "Nessun agente al lavoro in questo momento",
       "closedTitle": "Niente di chiuso qui",
       "archivedTitle": "Nessun thread archiviato",
@@ -19613,9 +19612,6 @@
     },
     "dialog": {
       "title": "Cambia il computer",
-      "text_one": "{{name}} è offline. Scegli dove lavora {{names}} da ora in poi.",
-      "text_many": "{{name}} è offline. Scegli dove lavorano {{names}} da ora in poi.",
-      "text_other": "{{name}} è offline. Scegli dove lavorano {{names}} da ora in poi.",
       "where": "Dove",
       "whereLabel": "Nuovo computer",
       "who": "Chi cambia",

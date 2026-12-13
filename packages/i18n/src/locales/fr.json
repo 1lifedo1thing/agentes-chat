@@ -11242,7 +11242,6 @@
       "missionsTitle": "Aucune mission pour l'instant",
       "missions": "Une mission est un fil avec un plan, des décisions et le travail d'un agent sur son ordinateur.",
       "allTitle": "Chaque sujet dans sa propre conversation",
-      "all": "Répondez à un message pour ouvrir un fil, et le canal reste clair.",
       "workingTitle": "Aucun agent au travail en ce moment",
       "closedTitle": "Rien de fermé ici",
       "archivedTitle": "Aucun fil archivé",
@@ -19589,9 +19588,6 @@
     },
     "dialog": {
       "title": "Changer d'ordinateur",
-      "text_one": "{{name}} est hors ligne. Choisissez où {{names}} travaille désormais.",
-      "text_many": "{{name}} est hors ligne. Choisissez où {{names}} travaillent désormais.",
-      "text_other": "{{name}} est hors ligne. Choisissez où {{names}} travaillent désormais.",
       "where": "Vers où",
       "whereLabel": "Nouvel ordinateur",
       "who": "Qui change",

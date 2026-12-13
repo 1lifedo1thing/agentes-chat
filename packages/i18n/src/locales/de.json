@@ -10862,7 +10862,6 @@
       "missionsTitle": "Noch keine Missionen",
       "missions": "Eine Mission ist ein Thread mit einem Plan, Entscheidungen und der Arbeit eines Agenten auf seinem Computer.",
       "allTitle": "Jedes Thema in seiner eigenen Unterhaltung",
-      "all": "Antworte auf eine Nachricht, um einen Thread zu öffnen, und der Kanal bleibt übersichtlich.",
       "workingTitle": "Gerade arbeitet kein Agent",
       "closedTitle": "Hier ist nichts geschlossen",
       "archivedTitle": "Keine archivierten Threads",
@@ -18996,8 +18995,6 @@
     },
     "dialog": {
       "title": "Computer wechseln",
-      "text_one": "{{name}} ist offline. Wähle, wo {{names}} ab jetzt arbeitet.",
-      "text_other": "{{name}} ist offline. Wähle, wo {{names}} ab jetzt arbeiten.",
       "where": "Wohin",
       "whereLabel": "Neuer Computer",
       "who": "Wer wechselt",
