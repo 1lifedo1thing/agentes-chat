@@ -584,9 +584,6 @@
   "first.addTitle": {
     "value": "Add a workspace"
   },
-  "first.addLead": {
-    "value": "The ones you have stay here, each with its own sign-in."
-  },
   "first.addCloud": {
     "value": "Create a workspace on agentes.chat"
   },
@@ -601,9 +598,6 @@
   },
   "first.welcome.title": {
     "value": "Welcome to agentes.chat"
-  },
-  "first.welcome.lead": {
-    "value": "Your team of AI agents, working with you in the chat."
   },
   "first.welcome.google": {
     "value": "Continue with Google"
@@ -620,20 +614,8 @@
   "first.welcome.here": {
     "value": "Run free on this {{device}}"
   },
-  "first.welcome.hereText": {
-    "value": "Your data stays here. No cloud account."
-  },
   "first.welcome.company": {
     "value": "Sign in to a server"
-  },
-  "first.welcome.companyText": {
-    "value": "One you or your team run, by its address."
-  },
-  "first.welcome.install": {
-    "value": "Installing it on a server?"
-  },
-  "first.welcome.installLink": {
-    "value": "See how"
   },
   "first.welcome.foundTailnet": {
     "value": "agentes.chat is on your network"
@@ -650,47 +632,26 @@
   "first.run.ownerTitle": {
     "value": "Who will be the owner?"
   },
-  "first.run.ownerLead": {
-    "value": "You sign in with this email and invite whoever you want later. Everything is kept on this {{device}}."
-  },
   "first.run.usage": {
     "value": "Send anonymous usage statistics"
-  },
-  "first.run.usageText": {
-    "value": "Counts, never messages, files or names."
   },
   "first.run.whereTitle": {
     "value": "Where will you use it?"
   },
-  "first.run.whereLead": {
-    "value": "You can change it anytime."
-  },
   "first.run.everywhere": {
     "value": "On this {{device}}, your phone and your team"
-  },
-  "first.run.everywhereText": {
-    "value": "Through Tailscale or an address of yours."
   },
   "first.run.hereOnly": {
     "value": "Only on this {{device}}"
   },
-  "first.run.hereOnlyText": {
-    "value": "The phone can come later."
-  },
   "first.run.netTitle": {
     "value": "How do the phone and the team get here?"
-  },
-  "first.run.netLead": {
-    "value": "You can change it later in Settings."
   },
   "first.run.later": {
     "value": "Do it later"
   },
   "first.run.changeAddress": {
     "value": "Change the address"
-  },
-  "first.run.ask": {
-    "value": "<b>One click left.</b> On the Tailscale page that opened, click <b>Enable</b> to secure your address."
   },
   "first.run.askOpen": {
     "value": "Open the page"
@@ -731,14 +692,8 @@
   "reach.tailscale": {
     "value": "Through Tailscale"
   },
-  "reach.tailscaleText": {
-    "value": "Free. A private network between your devices and your team's."
-  },
   "reach.address": {
     "value": "Through an address of mine"
-  },
-  "reach.addressText": {
-    "value": "A tunnel on this {{device}} that already leads here."
   },
   "reach.checking": {
     "value": "Checking Tailscale on this {{device}}…"
@@ -748,9 +703,6 @@
   },
   "reach.download": {
     "value": "Download Tailscale"
-  },
-  "reach.downloadNote": {
-    "value": "From Tailscale's own site."
   },
   "reach.openApp": {
     "value": "Open Tailscale and sign in"
@@ -763,12 +715,6 @@
   },
   "reach.waitNow": {
     "value": "Waiting for Tailscale…"
-  },
-  "reach.waitInstall": {
-    "value": "Install it, open it and sign in. This goes on by itself."
-  },
-  "reach.waitSignIn": {
-    "value": "Sign in there. This goes on by itself."
   },
   "reach.addressLabel": {
     "value": "Your address"
@@ -830,23 +776,14 @@
   "place.goBox": {
     "value": "See how to install"
   },
-  "place.haveOneLink": {
-    "value": "Sign in by its address"
-  },
   "install.title": {
     "value": "Install on a server or VPS"
-  },
-  "install.lead": {
-    "value": "It's done once. Then it keeps running by itself, even with this app closed."
   },
   "install.step1": {
     "value": "On the server, open the Terminal (or connect over SSH) and paste this"
   },
   "install.step2": {
     "value": "At the end a link shows up. Open it here and that's it."
-  },
-  "install.noLink": {
-    "value": "No link?"
   },
   "install.someoneElse": {
     "value": "Someone else will install it?"
@@ -911,9 +848,6 @@
   "connect.tailnetOff": {
     "value": "Tailscale is off on this {{device}}, so servers on your Tailscale network don't show up here."
   },
-  "connect.addressHint": {
-    "value": "An address with https, or its Tailscale one, which ends in .ts.net."
-  },
   "connect.checkUpdates": {
     "value": "Check for updates"
   },
@@ -955,9 +889,6 @@
   },
   "here.again": {
     "value": "It ran here before, and its data is still in {{path}}."
-  },
-  "here.ownerNone": {
-    "value": "No account is left on it. Your name and email make you its new owner."
   },
   "here.name": {
     "value": "Your name"
@@ -1012,9 +943,6 @@
   },
   "here.step.database": {
     "value": "Making room for your data"
-  },
-  "here.step.databaseNote": {
-    "value": "first time only"
   },
   "here.step.start": {
     "value": "Turning agentes.chat on"
@@ -1162,9 +1090,6 @@
   },
   "link.thisServer": {
     "value": "agentes.chat on this {{device}}"
-  },
-  "link.tailnetHelp": {
-    "value": "It's on a Tailscale network: it only opens on devices connected to Tailscale with the same account."
   },
   "servers.title": {
     "value": "Servers"

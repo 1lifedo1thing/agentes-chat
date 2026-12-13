@@ -280,7 +280,7 @@ export function FirstRun({
         />
       );
     case "install":
-      return <Install onBack={back} onConnect={() => go("company")} />;
+      return <Install onBack={back} />;
     case "here":
       return (
         <RunHere start={dev} onBack={back} onUse={finish} onConfirm={confirm} onLink={openLink} onBusy={setBusy} />
@@ -322,7 +322,6 @@ export function FirstRun({
           onCloud={(page) => void finish(CLOUD_SERVER, page)}
           onHere={() => go("here")}
           onCompany={() => go("company")}
-          onInstall={() => go("install")}
           onLeave={serverOpen && trail.length === 0 ? leave : undefined}
         />
       );

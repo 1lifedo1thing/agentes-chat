@@ -2,8 +2,8 @@
  * "Setting everything up" (ADR 0265 §3), in the first run's frame: the steps as the app runs them, each problem on its
  * own step with what happened and Copy details, Cancel at every step (Esc presses it). A step under way shows its time
  * from 10 s and, from 30 s, that it takes longer than expected. Access from anywhere through Tailscale waits on the
- * person on Tailscale's page with no time limit: it says what is left ("One click left"), with that page a button away
- * and a way to finish without it. Through an address of the person's own (ADR 0265 §4) it checks that the address
+ * person on Tailscale's page with no time limit: it says the one click left there, with that page a button away
+ * and a quiet way to finish without it. Only the steps begun show; ended on a problem, only that problem. Through an address of the person's own (ADR 0265 §4) it checks that the address
  * leads here; when it doesn't, it says why in plain words under its step, and the footer holds "Finish without it",
  * "Change the address" and Try again. The title says how it ended: almost ready (done, with access to see to), or
  * that it didn't finish.
@@ -147,6 +147,8 @@ export function HereSetup({
       <ol className="dk-fr__steps dk-first__steps" aria-live="polite">
         {steps.map((step) => {
           const state = step === failed ? "failed" : states[step];
+          // The steps as they come, never a list of the ones still ahead; ended on a problem, that problem alone.
+          if (state === "todo" || (state === "done" && (failed !== null || reachWarned))) return null;
           const reachActive = step === "reach" && state === "active";
           return (
             <li key={step} className="ac-iconline" data-state={state}>
@@ -168,7 +170,6 @@ export function HereSetup({
                   <b className={state === "active" && !reachActive ? "dk-shimmer" : undefined}>
                     {t(`desktop.here.step.${step}`)}
                   </b>
-                  {step === "database" && <small>{t("desktop.here.step.databaseNote")}</small>}
                   {/* The marks are drawn: screen readers hear the state as words. The time is silent. */}
                   {state !== "todo" && (
                     <span className="ac-visually-hidden">{t(`desktop.here.stepState.${state}`)}</span>
@@ -193,20 +194,21 @@ export function HereSetup({
                 {reachActive && stage?.stage === "approve" && (
                   <span className="dk-first__ask">
                     <span>
-                      <Trans i18nKey="desktop.first.run.ask" components={{ b: <b /> }} />
+                      <Trans i18nKey="desktop.first.run.askLine" components={{ b: <b /> }} />
                     </span>
-                    {/* The step's own two ways, bordered: the footer keeps Cancel for the whole setup. */}
+                    {/* The step's one button; finishing without it is a quiet link. Cancel stays the footer's. */}
                     <span className="dk-first__askacts ac-acts">
                       <Button
                         size="sm"
+                        variant="primary"
                         icon="external"
                         onClick={() => void host.openTailscale("https").catch(() => {})}
                       >
                         {t("desktop.first.run.askOpen")}
                       </Button>
-                      <Button size="sm" onClick={onSkipReach}>
+                      <button type="button" className="ac-link ac-link--muted dk-link" onClick={onSkipReach}>
                         {t("desktop.first.run.askSkip")}
-                      </Button>
+                      </button>
                     </span>
                   </span>
                 )}

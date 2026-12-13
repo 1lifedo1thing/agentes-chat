@@ -262,7 +262,6 @@ export const desktopEn = {
   first: {
     /** The first run opened by the site's "Add workspace" (ADR 0154). */
     addTitle: "Add a workspace",
-    addLead: "The ones you have stay here, each with its own sign-in.",
     addCloud: "Create a workspace on agentes.chat",
     /** Adding a workspace, under "Sign in to agentes.chat": a new one instead. */
     addNew: "Want a new workspace?",
@@ -275,20 +274,14 @@ export const desktopEn = {
     /** The first screen (ADR 0265 §2): sign in first, the other ways under it, a server found on top. */
     welcome: {
       title: "Welcome to agentes.chat",
-      lead: "Your team of AI agents, working with you in the chat.",
       google: "Continue with Google",
       apple: "Continue with Apple",
       email: "Continue with email",
       /** Over the two rows under the sign-in. */
       others: "Other ways to use it",
       here: "Run free on this {{device}}",
-      hereText: "Your data stays here. No cloud account.",
       /** A server the person runs themselves or one their team runs, by its address: never "company". */
       company: "Sign in to a server",
-      companyText: "One you or your team run, by its address.",
-      /** The last line, before its link ("See how"). */
-      install: "Installing it on a server?",
-      installLink: "See how",
       /** A server found on the person's Tailscale network, on top (its address under it). */
       foundTailnet: "agentes.chat is on your network",
       foundHere: "agentes.chat is running on this {{device}}",
@@ -300,24 +293,17 @@ export const desktopEn = {
       /** Over the setup's and the phone's titles. */
       flow: "Run on this {{device}}",
       ownerTitle: "Who will be the owner?",
-      ownerLead:
-        "You sign in with this email and invite whoever you want later. Everything is kept on this {{device}}.",
       usage: "Send anonymous usage statistics",
-      usageText: "Counts, never messages, files or names.",
       whereTitle: "Where will you use it?",
-      whereLead: "You can change it anytime.",
       everywhere: "On this {{device}}, your phone and your team",
-      everywhereText: "Through Tailscale or an address of yours.",
       hereOnly: "Only on this {{device}}",
-      hereOnlyText: "The phone can come later.",
       /** How the phone and the team get here (ADR 0265 §4): Tailscale or an address of the person's own. */
       netTitle: "How do the phone and the team get here?",
-      netLead: "You can change it later in Settings.",
       later: "Do it later",
       /** The setup's access step, an address that doesn't lead here: back to the step with its field. */
       changeAddress: "Change the address",
       /** Under the access step while Tailscale's page waits for HTTPS. "Enable" is that page's own button. */
-      ask: "<b>One click left.</b> On the Tailscale page that opened, click <b>Enable</b> to secure your address.",
+      askLine: "On the Tailscale page that opened, click <b>Enable</b>.",
       askOpen: "Open the page",
       askSkip: "Finish without it",
       doneTitle: "Done. Take it to your phone",
@@ -340,20 +326,15 @@ export const desktopEn = {
     /** The two rows' name for screen readers. */
     label: "How the phone and the team get here",
     tailscale: "Through Tailscale",
-    tailscaleText: "Free. A private network between your devices and your team's.",
     address: "Through an address of mine",
-    addressText: "A tunnel on this {{device}} that already leads here.",
     checking: "Checking Tailscale on this {{device}}…",
     tailscaleOn: "Tailscale is connected on this {{device}}.",
     download: "Download Tailscale",
-    downloadNote: "From Tailscale's own site.",
     openApp: "Open Tailscale and sign in",
     tray: "Open Tailscale from its icon by the clock and sign in.",
     /** The command to copy follows. */
     terminal: "Connect Tailscale in the terminal:",
     waitNow: "Waiting for Tailscale…",
-    waitInstall: "Install it, open it and sign in. This goes on by itself.",
-    waitSignIn: "Sign in there. This goes on by itself.",
     addressLabel: "Your address",
     /** Under the address field, before the loopback address in bold and Copy. */
     pointAt: "Point it at",
@@ -390,15 +371,12 @@ export const desktopEn = {
     here: "On this {{device}}",
     box: "On a server or VPS",
     goBox: "See how to install",
-    haveOneLink: "Sign in by its address",
   },
   /** "On a server or VPS": the one-command install, and the instructions to send to whoever installs it. */
   install: {
     title: "Install on a server or VPS",
-    lead: "It's done once. Then it keeps running by itself, even with this app closed.",
     step1: "On the server, open the Terminal (or connect over SSH) and paste this",
     step2: "At the end a link shows up. Open it here and that's it.",
-    noLink: "No link?",
     someoneElse: "Someone else will install it?",
     copy: "Copy the instructions",
     copied: "Instructions copied",
@@ -426,8 +404,6 @@ export const desktopEn = {
     noneFoundHere: "No server found on this {{device}}.",
     lookAgain: "Look again",
     tailnetOff: "Tailscale is off on this {{device}}, so servers on your Tailscale network don't show up here.",
-    /** Under the address field: what an address looks like, and what a Tailscale one ends in. */
-    addressHint: "An address with https, or its Tailscale one, which ends in .ts.net.",
     checkUpdates: "Check for updates",
     /** Under the found servers: none yet, so the always-on install. */
     noneYet: "Don't have one yet?",
@@ -448,7 +424,6 @@ export const desktopEn = {
   here: {
     title: "Let's get this {{device}} ready",
     again: "It ran here before, and its data is still in {{path}}.",
-    ownerNone: "No account is left on it. Your name and email make you its new owner.",
     name: "Your name",
     nameNeeded: "Write your name.",
     email: "Your email",
@@ -475,7 +450,6 @@ export const desktopEn = {
     settingFailed: "Setup didn't finish",
     step: {
       database: "Making room for your data",
-      databaseNote: "first time only",
       start: "Turning agentes.chat on",
       account: "Creating your account",
       computer: "Calling your agents",
@@ -541,8 +515,6 @@ export const desktopEn = {
     chipHere: "This {{device}}",
     /** The agentes.chat this computer runs, named in large type instead of its address. */
     thisServer: "agentes.chat on this {{device}}",
-    /** Under a server on a Tailscale network. */
-    tailnetHelp: "It's on a Tailscale network: it only opens on devices connected to Tailscale with the same account.",
   },
   servers: {
     title: "Servers",
