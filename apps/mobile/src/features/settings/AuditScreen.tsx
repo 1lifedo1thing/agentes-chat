@@ -289,6 +289,7 @@ export function AuditRowScreen({ id }: { id: string }) {
   const name = auditActorName(t, row) ?? t("audit.system");
   const { name: who, text } = auditSentence(t, row, i18n.language);
   const look = auditOutcome(t, row);
+  const hint = auditHint(t, row);
   const reason = auditReason(t, row, i18n.language);
   const reasonKey = auditReasonKey(row);
   const reasonLabel = auditReasonLabel(t, row);
@@ -305,19 +306,22 @@ export function AuditRowScreen({ id }: { id: string }) {
 
   return (
     <SettingsPage
-      title={auditHint(t, row) ?? auditPhrase(t, row, i18n.language)}
-      // The sentence under it starts with who did it: then the time alone.
-      subtitle={who ? whenAt(t, i18n.language, row.at) : `${name} · ${whenAt(t, i18n.language, row.at)}`}
+      title={hint ?? auditPhrase(t, row, i18n.language)}
+      // A sentence under it starts with who did it: then the time alone.
+      subtitle={who && hint ? whenAt(t, i18n.language, row.at) : `${name} · ${whenAt(t, i18n.language, row.at)}`}
     >
       <View style={styles.lead}>
-        <Text variant="body" tone="ink">
-          {who ? (
-            <Text variant="body" tone="ink" style={styles.semibold}>
-              {`${who} `}
-            </Text>
-          ) : null}
-          {text}
-        </Text>
+        {/* Under the call's own title, who did what; without one the title is that already. */}
+        {hint ? (
+          <Text variant="body" tone="ink">
+            {who ? (
+              <Text variant="body" tone="ink" style={styles.semibold}>
+                {`${who} `}
+              </Text>
+            ) : null}
+            {text}
+          </Text>
+        ) : null}
         {look ? <OutcomeLine mood={look.mood} mark={look.mark} text={look.text} /> : null}
       </View>
       {reason ? (

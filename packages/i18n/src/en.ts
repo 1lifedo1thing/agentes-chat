@@ -20883,7 +20883,6 @@ export const en = {
       secretDelivered: "Delivered",
       secretDeclined: "Declined",
       someone: "someone",
-      when: "When",
       sent: "What was sent",
       details: "Details",
       hidden: "hidden",

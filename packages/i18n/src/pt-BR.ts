@@ -20416,7 +20416,6 @@ export const ptBR = {
       secretDelivered: "Entregue",
       secretDeclined: "Recusado",
       someone: "alguém",
-      when: "Quando",
       sent: "O que foi enviado",
       details: "Detalhes",
       hidden: "escondido",
