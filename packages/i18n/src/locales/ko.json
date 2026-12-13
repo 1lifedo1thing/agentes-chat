@@ -1857,8 +1857,7 @@
     "sent": "보냄",
     "answered": "내 답변: {{choice}}",
     "failed": "보내지 못했어요. 다시 시도해 주세요.",
-    "all": "모두 보기",
-    "closes": "닫기"
+    "all": "모두 보기"
   },
   "contextMenu": {
     "label": "작업",

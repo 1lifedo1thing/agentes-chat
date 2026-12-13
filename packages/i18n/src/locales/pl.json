@@ -2074,8 +2074,7 @@
     "sent": "Wysłano",
     "answered": "Twoja odpowiedź: {{choice}}",
     "failed": "Nie udało się wysłać. Spróbuj ponownie.",
-    "all": "Zobacz wszystkie",
-    "closes": "zamyka"
+    "all": "Zobacz wszystkie"
   },
   "contextMenu": {
     "label": "Akcje",

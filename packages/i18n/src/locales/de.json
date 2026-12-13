@@ -1934,8 +1934,7 @@
     "sent": "Gesendet",
     "answered": "Deine Antwort: {{choice}}",
     "failed": "Hat nicht geklappt. Versuch es noch mal.",
-    "all": "Alle ansehen",
-    "closes": "schließt"
+    "all": "Alle ansehen"
   },
   "contextMenu": {
     "label": "Aktionen",

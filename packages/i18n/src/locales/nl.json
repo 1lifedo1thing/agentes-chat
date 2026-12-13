@@ -1931,8 +1931,7 @@
     "sent": "Verstuurd",
     "answered": "Je antwoordde: {{choice}}",
     "failed": "Dat lukte niet. Probeer het opnieuw.",
-    "all": "Alles bekijken",
-    "closes": "sluit"
+    "all": "Alles bekijken"
   },
   "contextMenu": {
     "label": "Acties",

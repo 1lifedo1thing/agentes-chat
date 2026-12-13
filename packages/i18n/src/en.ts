@@ -2165,7 +2165,6 @@ export const en = {
     answered: "You answered: {{choice}}",
     failed: "It didn't go through. Try again.",
     all: "See all",
-    closes: "closes",
   },
   contextMenu: {
     label: "Actions",

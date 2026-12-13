@@ -2001,8 +2001,7 @@
     "sent": "Enviado",
     "answered": "Respondiste: {{choice}}",
     "failed": "No se envió. Inténtalo de nuevo.",
-    "all": "Ver todas",
-    "closes": "cierra"
+    "all": "Ver todas"
   },
   "contextMenu": {
     "label": "Acciones",

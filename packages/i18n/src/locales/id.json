@@ -1857,8 +1857,7 @@
     "sent": "Terkirim",
     "answered": "Jawabanmu: {{choice}}",
     "failed": "Gagal terkirim. Coba lagi.",
-    "all": "Lihat semua",
-    "closes": "menutup"
+    "all": "Lihat semua"
   },
   "contextMenu": {
     "label": "Tindakan",

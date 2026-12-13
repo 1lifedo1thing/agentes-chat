@@ -2081,7 +2081,6 @@ export const ptBR = {
     answered: "Você respondeu: {{choice}}",
     failed: "Não foi. Tente de novo.",
     all: "Ver todas",
-    closes: "fecha",
   },
   contextMenu: {
     label: "Ações",

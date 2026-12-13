@@ -1857,8 +1857,7 @@
     "sent": "已发送",
     "answered": "你的回答：{{choice}}",
     "failed": "没有发送成功，请重试。",
-    "all": "查看全部",
-    "closes": "关闭"
+    "all": "查看全部"
   },
   "contextMenu": {
     "label": "操作",

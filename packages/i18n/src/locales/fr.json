@@ -2004,8 +2004,7 @@
     "sent": "Envoyé",
     "answered": "Vous avez répondu : {{choice}}",
     "failed": "L’envoi a échoué. Réessayez.",
-    "all": "Tout voir",
-    "closes": "ferme"
+    "all": "Tout voir"
   },
   "contextMenu": {
     "label": "Menu d'actions",

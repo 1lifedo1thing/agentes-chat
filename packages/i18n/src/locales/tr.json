@@ -1928,8 +1928,7 @@
     "sent": "Gönderildi",
     "answered": "Yanıtın: {{choice}}",
     "failed": "Gönderilemedi. Tekrar dene.",
-    "all": "Tümünü gör",
-    "closes": "kapatır"
+    "all": "Tümünü gör"
   },
   "contextMenu": {
     "label": "İşlemler",

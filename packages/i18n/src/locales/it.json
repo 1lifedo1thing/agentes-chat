@@ -2001,8 +2001,7 @@
     "sent": "Inviato",
     "answered": "Hai risposto: {{choice}}",
     "failed": "Non è andato a buon fine. Riprova.",
-    "all": "Vedi tutte",
-    "closes": "chiude"
+    "all": "Vedi tutte"
   },
   "contextMenu": {
     "label": "Azioni",
