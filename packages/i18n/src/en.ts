@@ -2832,7 +2832,6 @@ export const en = {
     localOnlyHere: "Turn on Reach it from your phone and teammates. Then come back here.",
     /** The dialog's title and its row in Your account: the phone's QR code, or a code and a link for another computer. */
     title: "Open on another device",
-    rowHint: "Sign in on your phone or another computer",
     tabPhone: "Phone",
     tabComputer: "Computer",
     /** The desktop app's server with access from other devices off: no other computer reaches it. */

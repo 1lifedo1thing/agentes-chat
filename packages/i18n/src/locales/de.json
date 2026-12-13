@@ -2544,7 +2544,6 @@
     "localOnlyHow": "Schalte in der agentes.chat-App auf diesem Computer unter Einstellungen › Server auf diesem {{device}} die Option Von deinem Handy und deinem Team erreichbar ein. Komm dann hierher zurück.",
     "localOnlyHere": "Schalte Von deinem Handy und deinem Team erreichbar ein. Komm dann hierher zurück.",
     "title": "Auf einem anderen Gerät öffnen",
-    "rowHint": "Melde dich auf deinem Handy oder einem anderen Computer an",
     "tabPhone": "Handy",
     "tabComputer": "Computer",
     "localOnlyComputer": "Dieser Server öffnet sich nur auf dem Computer, auf dem er läuft, deshalb erreicht ihn kein anderer Computer.",

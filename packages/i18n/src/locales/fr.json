@@ -2630,7 +2630,6 @@
     "localOnlyHow": "Dans l'app agentes.chat de cet ordinateur, activez Y accéder depuis votre téléphone et vos collègues dans Paramètres › Serveur sur ce {{device}}. Puis revenez ici.",
     "localOnlyHere": "Activez Y accéder depuis votre téléphone et vos collègues. Puis revenez ici.",
     "title": "Ouvrir sur un autre appareil",
-    "rowHint": "Connectez-vous sur votre téléphone ou un autre ordinateur",
     "tabPhone": "Téléphone",
     "tabComputer": "Ordinateur",
     "localOnlyComputer": "Ce serveur ne s'ouvre que sur l'ordinateur où il tourne, donc aucun autre ordinateur ne peut le joindre.",

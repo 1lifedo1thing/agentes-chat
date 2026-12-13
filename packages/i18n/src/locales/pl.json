@@ -2716,7 +2716,6 @@
     "localOnlyHow": "W aplikacji agentes.chat na tamtym komputerze włącz Dostęp z telefonu i dla zespołu w Ustawienia › Serwer na tym urządzeniu ({{device}}). Potem wróć tutaj.",
     "localOnlyHere": "Włącz Dostęp z telefonu i dla zespołu. Potem wróć tutaj.",
     "title": "Otwórz na innym urządzeniu",
-    "rowHint": "Zaloguj się na telefonie lub innym komputerze",
     "tabPhone": "Telefon",
     "tabComputer": "Komputer",
     "localOnlyComputer": "Ten serwer otwiera się tylko na komputerze, na którym działa, więc żaden inny komputer się do niego nie dostanie.",

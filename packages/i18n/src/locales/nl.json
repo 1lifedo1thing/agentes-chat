@@ -2541,7 +2541,6 @@
     "localOnlyHow": "Zet in de agentes.chat-app op die computer Bereik het vanaf je telefoon en je teamgenoten aan bij Instellingen › Server op deze {{device}}. Kom daarna hier terug.",
     "localOnlyHere": "Zet Bereik het vanaf je telefoon en je teamgenoten aan. Kom daarna hier terug.",
     "title": "Op een ander apparaat openen",
-    "rowHint": "Log in op je telefoon of een andere computer",
     "tabPhone": "Telefoon",
     "tabComputer": "Computer",
     "localOnlyComputer": "Deze server opent alleen op de computer waarop hij draait, dus geen andere computer kan hem bereiken.",

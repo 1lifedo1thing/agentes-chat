@@ -6266,9 +6266,6 @@
   "openOnPhone.title": {
     "value": "Open on another device"
   },
-  "openOnPhone.rowHint": {
-    "value": "Sign in on your phone or another computer"
-  },
   "openOnPhone.tabPhone": {
     "value": "Phone"
   },

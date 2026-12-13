@@ -2701,7 +2701,6 @@ export const ptBR = {
       "No app do agentes.chat desse computador, ligue Acessar pelo celular e pela equipe em Configurações › Servidor neste {{device}}. Depois volte aqui.",
     localOnlyHere: "Ligue Acessar pelo celular e pela equipe. Depois volte aqui.",
     title: "Abrir em outro dispositivo",
-    rowHint: "Entre no celular ou em outro computador",
     tabPhone: "Celular",
     tabComputer: "Computador",
     localOnlyComputer: "Este servidor só abre no computador onde ele roda, então nenhum outro computador chega a ele.",

@@ -2627,7 +2627,6 @@
     "localOnlyHow": "Nell'app agentes.chat di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Impostazioni › Server su questo {{device}}. Poi torna qui.",
     "localOnlyHere": "Attiva Raggiungilo dal telefono e dai colleghi. Poi torna qui.",
     "title": "Apri su un altro dispositivo",
-    "rowHint": "Accedi dal telefono o da un altro computer",
     "tabPhone": "Telefono",
     "tabComputer": "Computer",
     "localOnlyComputer": "Questo server si apre solo sul computer dove gira, quindi nessun altro computer lo raggiunge.",

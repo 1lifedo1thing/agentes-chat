@@ -2451,7 +2451,6 @@
     "localOnlyHow": "在那台电脑的 agentes.chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，然后回到这里。",
     "localOnlyHere": "打开“从你的手机和队友那里访问”，然后回到这里。",
     "title": "在其他设备上打开",
-    "rowHint": "在手机或另一台电脑上登录",
     "tabPhone": "手机",
     "tabComputer": "电脑",
     "localOnlyComputer": "这台服务器只能在运行它的电脑上打开，所以其他电脑无法访问它。",

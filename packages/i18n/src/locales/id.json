@@ -2451,7 +2451,6 @@
     "localOnlyHow": "Di aplikasi agentes.chat pada komputer itu, nyalakan Akses dari ponselmu dan rekan tim di Pengaturan › Server di {{device}} ini. Lalu kembali ke sini.",
     "localOnlyHere": "Nyalakan Akses dari ponselmu dan rekan tim. Lalu kembali ke sini.",
     "title": "Buka di perangkat lain",
-    "rowHint": "Masuk di ponselmu atau komputer lain",
     "tabPhone": "Ponsel",
     "tabComputer": "Komputer",
     "localOnlyComputer": "Server ini hanya terbuka di komputer tempat ia berjalan, jadi komputer lain tidak bisa menjangkaunya.",
