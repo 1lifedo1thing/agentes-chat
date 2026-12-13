@@ -221,6 +221,24 @@ describe("loadConfig", () => {
     );
   });
 
+  test("calls' reply model: all four settings or none, its prices two numbers", () => {
+    const reply = {
+      VOICE_REPLY_URL: "https://api.example.com/v1",
+      VOICE_REPLY_API_KEY: "test-key-not-real",
+      VOICE_REPLY_MODEL: "small-model",
+      VOICE_REPLY_PRICES: "0.1, 0.4",
+    };
+    const on = loadConfig({ ...valid, ...reply });
+    expect(on.VOICE_REPLY_PRICES).toEqual({ input: 0.1, output: 0.4 });
+    expect(redactConfig(on).VOICE_REPLY_API_KEY).toBe("********");
+    expect(() => loadConfig({ ...valid, ...reply, VOICE_REPLY_PRICES: undefined })).toThrow(/go together/);
+    expect(() => loadConfig({ ...valid, ...reply, VOICE_REPLY_PRICES: "cheap" })).toThrow(/two prices/);
+    expect(on.VOICE_REPLY_STYLE).toBeUndefined();
+    expect(loadConfig({ ...valid, ...reply, VOICE_REPLY_STYLE: "anthropic" }).VOICE_REPLY_STYLE).toBe("anthropic");
+    expect(() => loadConfig({ ...valid, ...reply, VOICE_REPLY_STYLE: "other" })).toThrow();
+    expect(() => loadConfig({ ...valid, VOICE_REPLY_STYLE: "anthropic" })).toThrow(/VOICE_REPLY_STYLE needs/);
+  });
+
   test("the chat surface bridge: its token needs a name and an address, the rest need the token, never an operator token", () => {
     const token = "b".repeat(32);
     const surface = {
