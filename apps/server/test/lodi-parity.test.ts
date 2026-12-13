@@ -101,6 +101,10 @@ const LODI_APP_ONLY: Record<string, string> = {
   "POST /api/app/jev/check": SECRET,
   "POST /connectors/:connector/oauth/start": PROVIDER_PAGE,
   "POST /connectors/oauth/complete": PROVIDER_PAGE,
+  // A sign-in through the computer (ADR 0299): the desktop app's window and the screen that hands it there.
+  "POST /api/app/connectors/oauth/relay-ready": PROVIDER_PAGE,
+  "POST /connectors/oauth/relay-open": PROVIDER_PAGE,
+  "POST /connectors/oauth/relay-arm": PROVIDER_PAGE,
   "POST /mail/accounts/composio": PROVIDER_PAGE,
   "POST /machines/:machineId/account-logins": PROVIDER_PAGE,
   "DELETE /machines/:machineId/account-logins/:loginId": PROVIDER_PAGE,
@@ -186,6 +190,14 @@ const LODI_APP_ONLY: Record<string, string> = {
   "POST /code-sessions/suggestions/:messageId/here": AT_THE_SCREEN,
   "POST /code-sessions/suggestions/:messageId/open": AT_THE_SCREEN,
   "POST /channels/:channelId/voice": AT_THE_SCREEN,
+  "POST /channels/:channelId/call": AT_THE_SCREEN,
+  "POST /calls/:callId/token": AT_THE_SCREEN,
+  "POST /calls/:callId/leave": AT_THE_SCREEN,
+  "POST /calls/:callId/decline": AT_THE_SCREEN,
+  "POST /calls/:callId/activity": AT_THE_SCREEN,
+  "POST /calls/:callId/agents": AT_THE_SCREEN,
+  "DELETE /calls/:callId/agents/:agentId": AT_THE_SCREEN,
+  "POST /calls/:callId/recap/tasks": CARD_TAP,
   "PUT /artifacts/:artifactId/wave": AT_THE_SCREEN,
   "POST /blocks/:artifactId/draw": AT_THE_SCREEN,
   "PUT /blocks/:artifactId/state": AT_THE_SCREEN,
@@ -210,6 +222,7 @@ const LODI_APP_ONLY: Record<string, string> = {
   "DELETE /channels/:channelId/wallpaper": SCREEN_STATE,
   "PATCH /onboarding": SCREEN_STATE,
   "POST /channels/:channelId/read": SCREEN_STATE,
+  "DELETE /channels/:channelId/read": SCREEN_STATE,
   "POST /threads/:threadId/read": SCREEN_STATE,
   "POST /unread-threads/read": SCREEN_STATE,
   "POST /notifications/:notificationId/done": SCREEN_STATE,
@@ -501,7 +514,6 @@ const LODI_GAPS: Record<string, string> = {
   "POST /team-templates/:templateId/use": OTHERS,
   "POST /team/channel-move": OTHERS,
   "PATCH /channels/:channelId/members/agents/:agentId": OTHERS,
-  "POST /runs/:runId/stop-reason": OTHERS,
 };
 
 // ── What Lodi does ───────────────────────────────────────────────────────────

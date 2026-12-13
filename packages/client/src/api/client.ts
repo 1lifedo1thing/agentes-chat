@@ -1,6 +1,7 @@
 import type { TrackerSend } from "@agenteschat/analytics";
 import type { AppLocale } from "@agenteschat/i18n/locale";
 import type { PlanModel } from "@agenteschat/providers/plans";
+import type { CallsApi } from "../calls/api";
 import type { CodeApi } from "../code/api";
 import type { DashboardsApi } from "../dashboards/api";
 import type { ChatPrefs } from "../lib/chat-look";
@@ -302,6 +303,7 @@ import type {
   NotificationCount,
   NotificationFilter,
   NotificationPage,
+  OAuthStart,
   Organization,
   OrgOverview,
   OrgPlanUsage,
@@ -419,6 +421,8 @@ import type {
   UndoAllResult,
   UnreadFile,
   UnreadTask,
+  UsageOverview,
+  UsageOverviewPeriod,
   UsageQueue,
   UsageReport,
   WaitingList,
@@ -671,7 +675,7 @@ export interface ApiClient {
     signInStatus(session: string, loginId: string): Promise<ViewSignInStatus>;
     connect(session: string): Promise<ViewConnect>;
     /** The app's own sign-in to open in this tab; `connected` when it needed none (the page ends). */
-    startConnect(session: string): Promise<{ url: string | null; connected: boolean }>;
+    startConnect(session: string): Promise<{ url: string | null; connected: boolean; via?: "computer" }>;
     /** Back from the provider: finishes connecting, and ends the page. */
     completeConnect(session: string, input: ViewConnectReturn): Promise<{ connected: boolean }>;
     /** Connects a database by its connection string; a failed test is a 422 with why. Ends the page. */
@@ -908,6 +912,8 @@ export interface ApiClient {
     usageReport(orgId: string, since?: string): Promise<UsageReport>;
     /** Every plan account by computer and the API per agent, this month (ADR 0063). */
     planUsage(orgId: string): Promise<OrgPlanUsage>;
+    /** Configurações › IA e uso › Uso (ADR 0296): will the AI last until it renews, and a period's use. */
+    usageOverview(orgId: string, period?: UsageOverviewPeriod): Promise<UsageOverview>;
     /** Uso › Pessoas (ADR 0141): each person's use, their limit and what they do now (`view_usage`). */
     peopleUsage(orgId: string, period?: { since?: string; until?: string }): Promise<PeopleUsage>;
     /** Where the CSV of `peopleUsage` downloads from, one row per person per day. */
@@ -1149,8 +1155,6 @@ export interface ApiClient {
      * when given (ADR 0128). `chain`: what it asked of other agents stops with it, all the way down.
      */
     cancelRun(orgId: string, runId: string, reason?: string, chain?: boolean): Promise<void>;
-    /** "Dizer por quê" after stopping a task (only who stopped it, once): the agent reads it. */
-    stopReason?(orgId: string, runId: string, reason: string): Promise<void>;
     /**
      * "Continuar" under a reply a person stopped (same people as `cancelRun`): a new run picks up
      * where it stopped. 409 `run.not_continuable` (already continued, not stopped by a person) or
@@ -1228,6 +1232,8 @@ export interface ApiClient {
         name: string;
         groupId?: string | null;
         members?: ({ userId: string } | { agentId: string })[];
+        /** A voice channel (ADR 0297). */
+        voice?: boolean;
       },
     ): Promise<Channel>;
     /** Into sector `groupId` (null: none, ADR 0240), before `beforeChannelId` or at the end. */
@@ -1389,18 +1395,35 @@ export interface ApiClient {
       orgId: string,
       input: { connector: string; apiKey: string; label?: string; personal?: boolean; serverUrl?: string },
     ): Promise<Connection>;
-    /** Returns the provider URL to open; the server redirects back to `returnTo`. `personal`: the person's own. */
-    startOAuth(orgId: string, connector: string, input: { returnTo: string; personal?: boolean }): Promise<string>;
+    /**
+     * Returns the provider URL to open; the server redirects back to `returnTo`. `personal`: the person's own.
+     * `viaComputer`: an MCP sign-in returns through the person's desktop app (ADR 0299); the answer says when it does.
+     */
+    startOAuth(
+      orgId: string,
+      connector: string,
+      input: { returnTo: string; personal?: boolean; viaComputer?: boolean },
+    ): Promise<OAuthStart>;
+    /**
+     * The desktop app's window listens for a sign-in through the computer (`connector.relay.arm`) on `device`, or its
+     * port is taken there (`busy`). 404 `connector.relay_gone`: it isn't the person's, or it ended.
+     */
+    relayReady(input: { pendingId: string; device: string; deviceId: string; busy?: true }): Promise<void>;
+    /** "Open on {{device}}": the desktop app that answered `deviceId` opens this sign-in's page in its browser. */
+    relayOpen(orgId: string, input: { pendingId: string; authorizeUrl: string; deviceId: string }): Promise<void>;
+    /** The person's desktop apps are told of the sign-in again: one opened or installed since it started answers. */
+    relayArm(orgId: string, pendingId: string): Promise<void>;
     /** The workspace's Composio calls this month and its cap (any member). */
     composioUsage(orgId: string): Promise<ComposioUsage>;
     /**
      * The phone app (`returnTo: APP_OAUTH_RETURN`) or the desktop app's window (`desktop:` + a path) finishes an
      * authorization it started with the `state` and `code` the callback handed back to it. `returnTo`: the path
-     * a desktop authorization lands on.
+     * a desktop authorization lands on. Also a sign-in through the computer whose address the person pasted
+     * (`parseRelayReturn`), with its `iss`.
      */
     completeOAuth(
       orgId: string,
-      input: { state: string; code: string },
+      input: { state: string; code: string; iss?: string },
     ): Promise<{
       connectionId: string;
       connector: string;
@@ -1840,6 +1863,8 @@ export interface ApiClient {
         headers?: RequestHeader[];
         /** The person's own connection, which any member adds. */
         personal?: boolean;
+        /** Its sign-in returns through the person's desktop app (ADR 0299). */
+        viaComputer?: boolean;
       },
     ): Promise<CustomConnectStart>;
     /** Lists the server's tools again; new ones come in at the classifier's level. */
@@ -1985,6 +2010,8 @@ export interface ApiClient {
   dashboards: DashboardsApi;
   /** Spreadsheets, presentations and canvases edited together (ADR 0196), their pictures and Office previews. */
   live: LiveApi;
+  /** Calls with agents (ADR 0297): voice channels, DM calls, the recap and the agents' voices. */
+  calls: CallsApi;
   /** Code sessions (ADR 0215): a request in its own worktree on an agent's computer, with its conversation. */
   code: CodeApi;
   /** Missions (ADR 0029): long work by the agent's executor on a connected computer, in one thread. */
@@ -2503,6 +2530,8 @@ export interface ApiClient {
   /** Unread marks: muting a conversation, reading a thread, the threads with unread replies. */
   reads?: {
     mute(orgId: string, channelId: string, muted: boolean): Promise<void>;
+    /** "Marcar como não lida": unread again from its newest message someone else wrote (nothing such: no change). */
+    markUnread?(orgId: string, channelId: string): Promise<void>;
     markThreadRead(orgId: string, threadId: string): Promise<void>;
     /** How many threads I follow have a reply I haven't read, and how many wait on me (at most 100 each). */
     unreadThreads(orgId: string): Promise<UnreadThreads>;

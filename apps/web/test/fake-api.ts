@@ -118,6 +118,7 @@ import type {
   TeamProposalCard,
   TeamTemplate,
   UnreadTask,
+  UsageOverview,
   UsageQueue,
   WorkspaceLimits,
 } from "@agenteschat/client";
@@ -150,6 +151,7 @@ import { createFakeAccess } from "./fakes/access";
 import { createFakeApps, type FakeApps } from "./fakes/apps";
 import { createMockArtifacts } from "./fakes/artifacts";
 import { createFakeBrowser, type FakeBrowser } from "./fakes/browser";
+import { createFakeCalls, type FakeVoiceCalls } from "./fakes/calls";
 import type { MockContext } from "./fakes/context";
 import { createMockCustomConnectors } from "./fakes/custom-connectors";
 import { createFakeDashboards, type FakeDashboards } from "./fakes/dashboards";
@@ -228,6 +230,112 @@ function fakePlanAccount(money: boolean): PlanAccountUsage {
   };
 }
 
+/**
+ * IA e uso › Uso by default: the team's Claude on its week, lasting until it renews at this pace; this month's days on
+ * two models, Ada and Atlas.
+ */
+export function fakeUsageOverview(money: boolean, period: UsageOverview["period"] = "month"): UsageOverview {
+  const { usage, agents: _a, monthTokens: _m, equivalentUsd: _e, ...account } = fakePlanAccount(money);
+  const now = Date.now();
+  // The phone pictures use this server too. Only the current month has days left to project.
+  const dayMs = 86_400_000;
+  const date = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+  const at = new Date(now);
+  const month = (offset: number) => Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + offset, 1);
+  const through = period === "lastMonth" ? month(0) - dayMs : Math.floor(now / dayMs) * dayMs;
+  const from = {
+    month: month(0),
+    last7: through - 6 * dayMs,
+    last30: through - 29 * dayMs,
+    lastMonth: month(-1),
+  }[period];
+  const days = Array.from({ length: 1 + (through - from) / dayMs }, (_, i) => {
+    const time = from + i * dayMs;
+    const d = new Date(time);
+    const busy = d.getUTCDay() === 0 || d.getUTCDay() === 6 ? 0.25 : 1;
+    return {
+      date: date(time),
+      tokens: {
+        "claude-opus-5-5": (85_000 + ((d.getUTCDate() * 31_000) % 125_000)) * busy,
+        "claude-sonnet-5-5": (30_000 + ((d.getUTCDate() * 17_000) % 80_000)) * busy,
+      },
+    };
+  });
+  const opus = days.reduce((s, d) => s + d.tokens["claude-opus-5-5"], 0);
+  const sonnet = days.reduce((s, d) => s + d.tokens["claude-sonnet-5-5"], 0);
+  const start = new Date(now - 4 * 86_400_000).toISOString();
+  return {
+    period,
+    from: date(from),
+    to: date(period === "month" ? month(1) - dayMs : through),
+    today: date(through),
+    money,
+    days,
+    tokens: opus + sonnet,
+    kinds: {
+      input: Math.round((opus + sonnet) * 0.6),
+      output: Math.round((opus + sonnet) * 0.1),
+      cacheRead: Math.round((opus + sonnet) * 0.25),
+      cacheWrite: Math.round((opus + sonnet) * 0.05),
+    },
+    responses: 40 * days.length,
+    before: null,
+    ...(money ? { usd: 77, billedUsd: 1 } : {}),
+    models: [
+      {
+        key: "claude-opus-5-5",
+        label: "Claude Opus 5.5",
+        provider: "anthropic",
+        tokens: opus,
+        ...(money ? { usd: 60, estimate: true } : {}),
+      },
+      {
+        key: "claude-sonnet-5-5",
+        label: "Claude Sonnet 5.5",
+        provider: "anthropic",
+        tokens: sonnet,
+        ...(money ? { usd: 17, estimate: true } : {}),
+      },
+    ],
+    agents: [
+      {
+        agentId: ADA_ID,
+        name: "Ada",
+        tokens: Math.round((opus + sonnet) * 0.8),
+        ...(money ? { usd: 62, estimate: true } : {}),
+      },
+      {
+        agentId: ATLAS_ID,
+        name: "Atlas",
+        tokens: Math.round((opus + sonnet) * 0.2),
+        ...(money ? { usd: 15, estimate: true } : {}),
+      },
+    ],
+    outlook: {
+      kind: "plan",
+      short: false,
+      account,
+      window: "seven_day",
+      start,
+      end: usage?.windows[1]?.resetsAt ?? hoursFromNow(72),
+      used: 41,
+      points: [
+        { at: start, percent: 0 },
+        { at: new Date(now - 2 * 86_400_000).toISOString(), percent: 20 },
+        { at: new Date(now).toISOString(), percent: 41 },
+      ],
+      full: null,
+      ends: 72,
+      agents: [
+        { agentId: ADA_ID, name: "Ada" },
+        { agentId: ATLAS_ID, name: "Atlas" },
+      ],
+    },
+    accounts: [],
+    api: null,
+  };
+}
+
 const EMPTY_PAGE: NotebookPage = { content: "", fromOutside: false, updatedAt: null, by: null };
 const NO_NOTEBOOK = { shared: EMPTY_PAGE, mine: EMPTY_PAGE };
 
@@ -264,6 +372,8 @@ export interface FakeState {
     connectAi?: ViewConnectAi;
     /** A connect page's; `startConnect` leaves for its provider's page. */
     connect?: ViewConnect;
+    /** Its sign-in comes back through the person's desktop app (ADR 0299). */
+    connectVia?: "computer";
     /** An approval page's; its decision ends the page. */
     approval?: ViewApproval;
     /** A page of the link already did what it is for: opening it answers `view.done`. */
@@ -365,6 +475,8 @@ export interface FakeState {
   githubAccess?: { orgs: string[] | null; manageUrl: string | null };
   /** The workspace's Composio calls this month (default: none counted, no cap). */
   composioUsage?: ComposioUsage;
+  /** IA e uso › Uso (`GET …/usage/overview`, ADR 0296); default: `fakeUsageOverview`. */
+  usageOverview?: (money: boolean, period: UsageOverview["period"]) => UsageOverview;
   /** What the organization's GitHub reaches (`githubApp.repositories`); unset = not connected. */
   githubRepos?: GitHubRepositories;
   /** The GitHub connection whose token GitHub no longer takes (its id): skills from private links say so. */
@@ -436,6 +548,8 @@ export interface FakeState {
     openedAt?: string;
   }[];
   calls: { method: string; args: unknown[] }[];
+  /** Calls with agents (ADR 0297): off unless set (`fakeVoiceCalls`). */
+  voiceCalls?: FakeVoiceCalls;
   context?: string;
   defaultCredentialId?: string | null;
   /** The workspace default agent budget (US$); 50 when unset. */
@@ -1150,7 +1264,7 @@ export function seedState(overrides: Partial<FakeState> = {}): FakeState {
         { type: "agent_instructions", agentId: ADA_ID },
         "Manter PRs pequenos e pedir revisão do João em pagamentos",
         "Programa em branches, nunca direto na main.\nAbre PRs pequenos, com teste para cada correção.\nPede ajuda ao João quando a mudança tocar em pagamentos.",
-        "Programa em branches, nunca direto na main.\nAbre PRs de até 300 linhas; se passar disso, divide em PRs menores.\nAbre PRs pequenos, com teste para cada correção.\nAntes de abrir PR que toque em pagamentos, pede revisão do João no canal.",
+        "Programa em branches, nunca direto na main.\nAbre PRs de até 300 linhas. Se passar disso, divide em PRs menores.\nAbre PRs pequenos, com teste para cada correção.\nAntes de abrir PR que toque em pagamentos, pede revisão do João no canal.",
         { type: "user", userId: "u-joao", name: "João" },
         60,
       ),
@@ -1433,6 +1547,7 @@ type FakedParts =
   | "browser"
   | "desktop"
   | "live"
+  | "calls"
   | "code";
 
 /** The core of the fake backend, over `FakeState`. Records every call in `state.calls`. */
@@ -1500,7 +1615,25 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
     })),
     areas: structuredClone(PERMISSION_AREAS),
     colors: ["indigo", "violet", "rose", "amber", "green", "teal", "graphite"],
-    icons: ["shield", "code", "wallet", "mail", "bolt", "flag", "book", "chart", "bulb", "globe", "person"],
+    // The server's ROLE_ICONS (packages/engine/src/permissions.ts).
+    icons: [
+      "shield",
+      "code",
+      "wallet",
+      "mail",
+      "bolt",
+      "flag",
+      "book",
+      "chart",
+      "bulb",
+      "globe",
+      "pullRequest",
+      "calendar",
+      "message",
+      "eye",
+      "plug",
+      "person",
+    ],
   });
   // What each membership may do, as the server resolves it (ADR 0085): an owner everything, a member what their
   // roles and `everyone` give. A test may set `permissions` itself.
@@ -2111,11 +2244,11 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         },
         startConnect: async (session) => {
           log("views.startConnect");
-          page(session);
-          return { url: "https://provider.example.com/authorize", connected: false };
+          const via = page(session).connectVia;
+          return { url: "https://provider.example.com/authorize", connected: false, ...(via ? { via } : {}) };
         },
         completeConnect: async (session, input) => {
-          log("views.completeConnect", "mail" in input ? "mail" : "oauth");
+          log("views.completeConnect", "mail" in input ? "mail" : "oauth", "iss" in input ? input.iss : undefined);
           Object.assign(page(session), { ended: true, done: true });
           return { connected: true };
         },
@@ -2810,6 +2943,7 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
       actOnTeamWeek: async (orgId, messageId, act) => {
         log("orgs.actOnTeamWeek", orgId, messageId, act);
       },
+      usageOverview: async (_orgId, period = "month") => (state.usageOverview ?? fakeUsageOverview)(seesCost(), period),
       planUsage: async () => ({
         month: new Date().toISOString().slice(0, 7),
         money: seesCost(),
@@ -2935,44 +3069,56 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         const money = seesCost();
         const account = fakePlanAccount(money);
         const { usage: _u, agents: _a, monthTokens: _m, equivalentUsd: _e, ...info } = account;
-        const today = new Date().toISOString().slice(0, 10);
-        const day = Number(today.slice(8, 10));
+        // Opening an agent from the overview should show the same month, now split by source.
+        const month = fakeUsageOverview(money);
+        const agent = month.agents.find((a) => a.agentId === agentId);
+        const tokens = agent?.tokens ?? 0;
+        const fraction = tokens / month.tokens;
+        const days = month.days.map(({ date, tokens: models }) => {
+          const total = Math.round(Object.values(models).reduce((sum, n) => sum + n, 0) * fraction);
+          const api = Math.round(total * 0.026);
+          return { date, tokens: { [account.key]: total - api, api } };
+        });
+        const apiTokens = days.reduce((sum, d) => sum + d.tokens.api, 0);
+        const today = month.today;
+        // The overview includes paid API calls. The agent's estimate covers only its plan.
+        const costUsd = (month.billedUsd ?? 0) * fraction;
+        const equivalentUsd = (agent?.usd ?? 0) - costUsd;
         return {
           month: today.slice(0, 7),
           money,
-          tokens: 3_900_000,
-          ...(money ? { equivalentUsd: 77 } : {}),
-          sources: [
-            {
-              key: account.key,
-              type: "plan" as const,
-              kind: "claude_code" as const,
-              account: info,
-              removed: false,
-              tokens: 3_800_000,
-              share: 97.4,
-              lastDay: today,
-              now: true,
-              ...(money ? { equivalentUsd: 76 } : {}),
-            },
-            {
-              key: "api",
-              type: "api" as const,
-              kind: null,
-              account: null,
-              removed: false,
-              tokens: 100_000,
-              share: 2.6,
-              lastDay: today,
-              now: false,
-              budgetPercent: 2,
-              ...(money ? { costUsd: 0.8 } : {}),
-            },
-          ],
-          days: Array.from({ length: day }, (_, i) => ({
-            date: `${today.slice(0, 8)}${String(i + 1).padStart(2, "0")}`,
-            tokens: (i + 1 === day ? { [account.key]: 250_000, api: 10_000 } : {}) as Record<string, number>,
-          })),
+          tokens,
+          ...(money ? { equivalentUsd } : {}),
+          sources: tokens
+            ? [
+                {
+                  key: account.key,
+                  type: "plan" as const,
+                  kind: "claude_code" as const,
+                  account: info,
+                  removed: false,
+                  tokens: tokens - apiTokens,
+                  share: 97.4,
+                  lastDay: today,
+                  now: true,
+                  ...(money ? { equivalentUsd } : {}),
+                },
+                {
+                  key: "api",
+                  type: "api" as const,
+                  kind: null,
+                  account: null,
+                  removed: false,
+                  tokens: apiTokens,
+                  share: 2.6,
+                  lastDay: today,
+                  now: false,
+                  budgetPercent: 2,
+                  ...(money ? { costUsd } : {}),
+                },
+              ]
+            : [],
+          days,
           current: agentId === ADA_ID ? account : null,
         };
       },
@@ -3665,15 +3811,6 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
             finishedAt: new Date().toISOString(),
             stoppedBy: me ? { userId: me.id, name: me.name } : null,
           });
-        }
-      },
-      stopReason: async (orgId, runId, reason) => {
-        log("agents.stopReason", orgId, runId, reason);
-        // The notice the agent reads keeps the reason, as the server's does.
-        for (const m of state.messages) {
-          const notice = m.meta?.notice as { kind?: string; refs?: Record<string, string> } | undefined;
-          if (notice?.kind === "run_stopped" && notice.refs?.runId === runId)
-            m.meta = { ...m.meta, notice: { ...notice, refs: { ...notice.refs, reason } } };
         }
       },
       continueRun: async (orgId, runId) => {
@@ -4538,7 +4675,18 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
       },
       startOAuth: async (orgId, connector, input) => {
         log("connectors.startOAuth", orgId, connector, input);
-        return `https://github.com/login/oauth/authorize?state=s&return=${encodeURIComponent(input.returnTo)}`;
+        return {
+          authorizeUrl: `https://github.com/login/oauth/authorize?state=s&return=${encodeURIComponent(input.returnTo)}`,
+        };
+      },
+      relayReady: async (input) => {
+        log("connectors.relayReady", input);
+      },
+      relayOpen: async (orgId, input) => {
+        log("connectors.relayOpen", orgId, input);
+      },
+      relayArm: async (orgId, pendingId) => {
+        log("connectors.relayArm", orgId, pendingId);
       },
       completeOAuth: async (orgId, input) => {
         log("connectors.completeOAuth", orgId, input);
@@ -4756,6 +4904,14 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         log("reads.mute", orgId, channelId, muted);
         const c = state.channels.find((x) => x.id === channelId);
         if (c) c.muted = muted;
+      },
+      // Unread again from its newest message: one, as the server counts it.
+      markUnread: async (orgId, channelId) => {
+        log("reads.markUnread", orgId, channelId);
+        const c = state.channels.find((x) => x.id === channelId);
+        if (c) c.unreadCount = Math.max(1, c.unreadCount ?? 0);
+        const dm = state.dms.find((d) => d.channelId === channelId);
+        if (dm) dm.unread = Math.max(1, dm.unread ?? 0);
       },
       markThreadRead: async (orgId, threadId) => log("reads.markThreadRead", orgId, threadId),
       unreadThreads: async () => ({ count: state.unreadThreads ?? 0, waiting: state.waitingThreads ?? 0 }),
@@ -5494,6 +5650,7 @@ export function createFakeApi(state: FakeState = seedState(), options: { seed?: 
     databases: databases.client,
     dashboards: dashboards.client,
     live: live.client,
+    calls: createFakeCalls(state, (method, ...args) => state.calls.push({ method, args })),
     // Code sessions (ADR 0215): none in these tests.
     code: {
       list: async () => [],

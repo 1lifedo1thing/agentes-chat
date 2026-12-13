@@ -184,6 +184,10 @@ app's account page). Type its 8-character code at **Have a code?** on the other 
 page, or open its link there. It works once, within 3 minutes, and shows in your inbox and the
 audit log.
 
+A sign-in on a self-hosted server doesn't end from disuse: it is renewed each day it is used, and only
+400 days with no use at all (the longest a browser keeps a cookie), signing out, a new password, a block
+or deleting the account end it. To end idle sign-ins after a number of days, set `SESSION_IDLE_DAYS`.
+
 </details>
 
 <details>
@@ -884,6 +888,17 @@ internet instead, and need it public:
   (`/api/webhooks/meta/…`) need it too.
 - AI apps that call from their own servers (Apps de IA, below): claude.ai, the Claude apps and ChatGPT reach
   `/mcp` from the internet. Claude Code, Cursor and VS Code on a computer that reaches the server don't need it.
+- MCP servers that sign in a client by its metadata document instead of registering it (CIMD, ADR 0297): the vendor
+  fetches `PUBLIC_URL` + `/oauth/connector-client`, so this way needs an https `PUBLIC_URL` at a public address. On a
+  private network or plain http the app says so when such a server is connected, and the server logs why it skipped
+  this way. The document's URL is your server's own client ID: a vendor that lets in only clients it listed knows the
+  Cloud's (`https://app.agentes.chat/oauth/connector-client`), not yours. Behind Cloudflare, never challenge that
+  path. If `PUBLIC_URL` changes, accounts signed in this way stop renewing: disconnect them and connect them again.
+- MCP servers that let in only the apps they listed and apps on a person's computer can sign in through the
+  agentes.chat desktop app (ADR 0299), with any `PUBLIC_URL`, private or plain http included (the vendors known to need
+  it stay "Em breve" in the catalog until a real sign-in proves each; added by their address, they use it): the vendor returns to `http://127.0.0.1:47823` on the person's computer, and the app hands the return to
+  the server its window shows. Port 47823 must be free on that computer; when it isn't, or there is no app, the dialog
+  takes the address the sign-in ended on instead. Nothing to open on the server.
 
 **Tailscale Funnel** opens the same address to the internet, still with no domain and no open port.
 The whole instance becomes public, as on a domain: sign-up stays closed (the default), and the owner
@@ -2419,8 +2434,10 @@ pgvector for its Postgres version (15 or newer).
 **`refusing to migrate: the database's migrations don't match this build`, then the app exits.** The
 `reason` in that log line says which case. "It was migrated by a newer version": the image is older
 than the database, after a rollback; run that version or a newer one, or restore the dump taken
-before the upgrade. "Migration … was changed after it was applied": the image was built from edited
-migrations, and committed migrations never change.
+before the upgrade. "Migration … does not match the database's applied migration": the reason names
+the migration, the field that differs (hash or date) and both values. Either the image was built from
+edited migrations (committed migrations never change), or the database once ran a build that was never
+released. Nothing was migrated; open an issue with that line.
 
 **`Invalid configuration`, then restarts.** A required value is missing or malformed in `.env`; the
 log lists each one.
