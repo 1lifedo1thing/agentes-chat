@@ -3401,12 +3401,9 @@
       "awayYours": "Tuo, su {{computer}}, che è assente.",
       "connect": "Connetti un computer"
     },
-    "actsAsYou": "agisce con i tuoi permessi",
     "intro": {
       "greeting": "Ciao, sono {{name}}. Costruisco il team con te.",
       "greetingPersonal": "Ciao, sono {{name}}. Preparo i tuoi agenti con te.",
-      "lead": "Creo gli agenti, collego le app e invito le persone. Nulla cambia se non lo chiedi, e faccio solo quello che puoi fare tu.",
-      "leadPersonal": "Creo i tuoi agenti e collego le tue app. Nulla cambia se non lo chiedi.",
       "heldLead": "Scegli di cosa si occupa la tua azienda e il team appare qui. Gli agenti iniziano a lavorare quando il workspace ha un piano agentes.chat.",
       "heldLeadPersonal": "Scegli in cosa vuoi aiuto e i tuoi agenti appaiono qui. Iniziano a lavorare quando hai un piano agentes.chat.",
       "connect": {

@@ -3273,12 +3273,9 @@
       "awayYours": "Deiner, auf {{computer}}, der gerade nicht erreichbar ist.",
       "connect": "Computer verbinden"
     },
-    "actsAsYou": "handelt mit deinen Berechtigungen",
     "intro": {
       "greeting": "Hallo, ich bin {{name}}. Ich stelle das Team mit dir zusammen.",
       "greetingPersonal": "Hallo, ich bin {{name}}. Ich richte deine Agenten mit dir ein.",
-      "lead": "Ich erstelle die Agenten, verbinde die Apps und lade die Leute ein. Nichts ändert sich, ohne dass du darum bittest, und ich tue nur, was du tun darfst.",
-      "leadPersonal": "Ich erstelle deine Agenten und verbinde deine Apps. Nichts ändert sich, ohne dass du darum bittest.",
       "heldLead": "Wähle, was dein Unternehmen macht, und das Team erscheint hier. Die Agenten beginnen zu arbeiten, sobald der Workspace einen agentes.chat-Tarif hat.",
       "heldLeadPersonal": "Wähle, wobei du Hilfe möchtest, und deine Agenten erscheinen hier. Sie beginnen zu arbeiten, sobald du einen agentes.chat-Tarif hast.",
       "connect": {

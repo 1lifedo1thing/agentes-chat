@@ -3468,15 +3468,12 @@ export const ptBR = {
       awayYours: "Seu, em {{computer}}, que está ausente.",
       connect: "Conectar um computador",
     },
-    actsAsYou: "age com as suas permissões",
     /** The top of its DM, drawn by the app (no model): its greeting and the first card the workspace needs. */
     intro: {
       greeting: "Oi, eu sou o {{name}}. Monto o time com você.",
       greeting_female: "Oi, eu sou a {{name}}. Monto o time com você.",
       greetingPersonal: "Oi, eu sou o {{name}}. Monto os seus agentes com você.",
       greetingPersonal_female: "Oi, eu sou a {{name}}. Monto os seus agentes com você.",
-      lead: "Crio os agentes, conecto os apps e convido as pessoas. Nada muda sem você pedir, e eu faço só o que você pode fazer.",
-      leadPersonal: "Crio os seus agentes e conecto os seus apps. Nada muda sem você pedir.",
       heldLead:
         "Escolha o que a sua empresa faz e o time aparece aqui. Os agentes começam a trabalhar quando o workspace tiver um plano do agentes.chat.",
       heldLeadPersonal:

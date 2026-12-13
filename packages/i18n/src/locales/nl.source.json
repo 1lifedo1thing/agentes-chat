@@ -8027,20 +8027,11 @@
   "rightHand.unusable.connect": {
     "value": "Connect a computer"
   },
-  "rightHand.actsAsYou": {
-    "value": "acts with your permissions"
-  },
   "rightHand.intro.greeting": {
     "value": "Hi, I'm {{name}}. I'll build the team with you."
   },
   "rightHand.intro.greetingPersonal": {
     "value": "Hi, I'm {{name}}. I'll set up your agents with you."
-  },
-  "rightHand.intro.lead": {
-    "value": "I create the agents, connect the apps and invite the people. Nothing changes unless you ask, and I only do what you can do."
-  },
-  "rightHand.intro.leadPersonal": {
-    "value": "I create your agents and connect your apps. Nothing changes unless you ask."
   },
   "rightHand.intro.heldLead": {
     "value": "Pick what your business does and the team shows up here. The agents start working once the workspace has an agentes.chat plan."

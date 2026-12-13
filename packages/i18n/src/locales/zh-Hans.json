@@ -3130,12 +3130,9 @@
       "awayYours": "你的，在{{computer}}上，当前离开。",
       "connect": "连接一台电脑"
     },
-    "actsAsYou": "以你的权限行事",
     "intro": {
       "greeting": "你好，我是 {{name}}。我和你一起组建团队。",
       "greetingPersonal": "你好，我是 {{name}}。我和你一起准备你的智能体。",
-      "lead": "我创建智能体、连接应用、邀请成员。没有你的要求，什么都不会变，而且我只做你能做的事。",
-      "leadPersonal": "我创建你的智能体、连接你的应用。没有你的要求，什么都不会变。",
       "heldLead": "选择你的公司业务，团队就会出现在这里。工作区有 agentes.chat 套餐后，智能体就会开始工作。",
       "heldLeadPersonal": "选择你想要帮忙的事，你的智能体就会出现在这里。有了 agentes.chat 套餐后，它们就会开始工作。",
       "connect": {

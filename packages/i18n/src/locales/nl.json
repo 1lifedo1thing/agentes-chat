@@ -3269,12 +3269,9 @@
       "awayYours": "Van jou, op {{computer}}, die afwezig is.",
       "connect": "Een computer koppelen"
     },
-    "actsAsYou": "handelt met jouw rechten",
     "intro": {
       "greeting": "Hoi, ik ben {{name}}. Ik bouw het team samen met jou.",
       "greetingPersonal": "Hoi, ik ben {{name}}. Ik richt je agents samen met jou in.",
-      "lead": "Ik maak de agents, koppel de apps en nodig de mensen uit. Niets verandert als jij het niet vraagt, en ik doe alleen wat jij mag doen.",
-      "leadPersonal": "Ik maak je agents en koppel je apps. Niets verandert als jij het niet vraagt.",
       "heldLead": "Kies wat je bedrijf doet en het team verschijnt hier. De agents gaan aan het werk zodra de workspace een agentes.chat-abonnement heeft.",
       "heldLeadPersonal": "Kies waarbij je hulp wilt en je agents verschijnen hier. Ze gaan aan het werk zodra je een agentes.chat-abonnement hebt.",
       "connect": {

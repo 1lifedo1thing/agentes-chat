@@ -58,6 +58,7 @@ export function RightHandIntro({ agent, channelId }: { agent: Agent; channelId: 
   const wave = useRightHandWave(org.id, agent.id);
   const team = dir.agents.filter((a) => !isRightHand(a));
   const held = usePlanHold() !== null;
+  const lead = introLeadKey(held, team.length > 0);
   const setup = useComputerSetup(org.id);
   const checklist = useFirstRun(agent).state;
   // A hold is known with the edition: until then no card, so Connect doesn't flash before the checklist.
@@ -104,7 +105,7 @@ export function RightHandIntro({ agent, channelId }: { agent: Agent; channelId: 
           <p>
             <b>{t(modeKey(org, "rightHand.intro.greeting"), agentGrammar(agent.name))}</b>
           </p>
-          <p>{t(modeKey(org, introLeadKey(held, team.length > 0)))}</p>
+          {lead && <p>{t(modeKey(org, lead))}</p>}
         </div>
       </MessageText>
       {wave && (
