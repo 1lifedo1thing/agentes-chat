@@ -13,6 +13,7 @@ import {
 import { checkedLevel, namesAndMore, whoMode } from "@agenteschat/client/lib/connector-use";
 import { heldWhole, joinNames } from "@agenteschat/client/lib/format";
 import { plainInline } from "@agenteschat/client/lib/markdown";
+import { messagePath, parseMessageLink } from "@agenteschat/client/lib/message-links";
 import { matchesWords } from "@agenteschat/ui/search";
 import type { TFunction } from "i18next";
 
@@ -217,10 +218,26 @@ export function connectHow(def: ConnectorDef): ConnectHow {
  */
 export interface ConnectTarget {
   def: ConnectorDef | null;
+  /** A personal MCP from an installed package. The server also checks org and ownership at sign-in. */
+  initialAgentIds?: string[] | undefined;
+  packagePath?: string | undefined;
+  mcpUrl?: string | undefined;
   item?: ConnectedItem | undefined;
   mode?: "add" | "reconnect" | undefined;
   account?: boolean | undefined;
   personal?: boolean | undefined;
+}
+
+/** A package's computer fallback reopens the receipt and its consent prompt. Never send credentials or agent ids. */
+export function packageHandoffLink(server: string, orgId: string, path?: string): string | null {
+  const link = path && parseMessageLink(path);
+  if (!link || link.orgId !== orgId) return null;
+  const receipt = messagePath(orgId, {
+    id: link.messageId,
+    channelId: link.channelId ?? "",
+    threadId: link.threadId,
+  });
+  return receipt === path ? server.replace(/\/$/, "") + receipt : null;
 }
 
 /** A server connected by its address (any, or a vendor's official one), not our catalog connector. */
