@@ -5023,6 +5023,10 @@ html:not([data-pointer]) .settings__link:focus-visible {
   width: 12px;
   height: 12px;
 }
+/* A monogram keeps its tile there: a bare letter before the service's name reads as part of it ("NNotion"). */
+.ac-chip > .connector-icon--mono {
+  background: var(--tray, var(--sunken));
+}
 
 /* Settings → Conectores: one line per connected service (the kit's FoldRow: the tile, the name, its pill, who uses
    it), opening to its details and its actions. The details wrap whole, never cut. */
