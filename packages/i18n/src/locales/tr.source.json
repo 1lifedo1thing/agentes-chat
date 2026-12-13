@@ -47333,9 +47333,6 @@
   "apps.consent.reservedName": {
     "value": "This name wasn't confirmed. Check the address above."
   },
-  "apps.consent.signedInAs": {
-    "value": "Signed in as {{name}} ({{email}})"
-  },
   "apps.consent.switchAccount": {
     "value": "Switch account"
   },
@@ -47344,9 +47341,6 @@
   },
   "apps.consent.paused": {
     "value": "{{name}} (paused)"
-  },
-  "apps.consent.access": {
-    "value": "Access"
   },
   "apps.consent.write": {
     "value": "Read and send tasks to agents"
@@ -47366,27 +47360,6 @@
   "apps.consent.readHelp": {
     "value": "Sees agents, channels, wiki pages and replies, without sending anything."
   },
-  "apps.consent.can": {
-    "value": "Can"
-  },
-  "apps.consent.canSee": {
-    "value": "See the agents, channels and wiki pages you see."
-  },
-  "apps.consent.canSend": {
-    "value": "Send messages as you, marked via {{app}}."
-  },
-  "apps.consent.canSendNameless": {
-    "value": "Send messages as you."
-  },
-  "apps.consent.canRead": {
-    "value": "Read the replies and what agents are doing."
-  },
-  "apps.consent.canManage": {
-    "value": "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name."
-  },
-  "apps.consent.never": {
-    "value": "Never"
-  },
   "apps.consent.neverApprove": {
     "value": "Decide an approval you couldn't decide yourself."
   },
@@ -47395,6 +47368,9 @@
   },
   "apps.consent.neverHidden": {
     "value": "See what you can't see."
+  },
+  "apps.consent.neverLine": {
+    "value": "Never more than you can do yourself."
   },
   "apps.consent.startedNow": {
     "value": "Continue only if you started this connection just now."

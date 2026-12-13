@@ -203,52 +203,54 @@ html:not([data-pointer]) .apps-client:focus-visible {
   gap: var(--space-1) var(--space-2);
   margin: 0;
 }
-.consent__lists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-@media (max-width: 520px) {
-  .consent__lists {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.consent__list {
+/* One access asked for: its title and its line, no card to pick. */
+.consent__only {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
+}
+.consent__never {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* A program's name with no break in it ("via northwind_mcp_bridge…") wraps inside the column. */
-.consent__list > li > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.consent__list--can > li > .ac-icon {
-  color: var(--ok);
-}
-.consent__list--never > li > .ac-icon {
-  color: var(--faint);
 }
 /* The one quiet note before the buttons: when to go on, and where the browser goes back. `pretty`: a program's name
    never leaves its last word alone on a line ("Claude / Code."). */
 .consent__note {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+/* The team and the app's mark on the night sky, across the card's top edge to edge. */
+.consent__band {
+  height: 112px;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+.consent__band .team-scene__row {
+  bottom: var(--space-3);
+}
+.consent__band .team-scene__agent .ac-avatar {
+  width: 36px;
+  height: 36px;
+}
+.consent__band .team-scene__agent[data-lead] .ac-avatar {
+  width: 44px;
+  height: 44px;
+}
+.consent__workspace {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.consent__outcome {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
 }
 .consent__actions {
   display: flex;
   justify-content: flex-end;
   gap: var(--space-2);
-}
-.consent__state--ok .ac-empty__icon {
-  color: var(--ok);
-  background: color-mix(in srgb, var(--ok) 14%, transparent);
 }
 .consent__lang {
   display: flex;
