@@ -350,7 +350,6 @@ function InviteForm({ family }: { family: boolean }) {
               key="to"
               stacked
               label={t("invites.to")}
-              hint={{ name: t("common.about", { label: t("invites.to") }), text: t("members.dialog.pasteHelp") }}
             >
               {draft.addresses.length > 0 ? (
                 <TokenWrap>

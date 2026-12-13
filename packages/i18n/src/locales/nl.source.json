@@ -20559,9 +20559,6 @@
   "members.dialog.checkMarked": {
     "value": "Check the marked emails: they won't get an invitation."
   },
-  "members.dialog.pasteHelp": {
-    "value": "Paste a list if you like: commas, spaces or one per line."
-  },
   "members.dialog.leftOut": {
     "value": "Whoever is already in or already invited stays out."
   },
@@ -21004,9 +21001,6 @@
   "invites.role": {
     "value": "Role"
   },
-  "invites.roleHint": {
-    "value": "What the person can do. Roles add to what Everyone can. Only for people."
-  },
   "invites.rolePersonal": {
     "value": "Can"
   },
@@ -21019,17 +21013,8 @@
   "invites.channelsPersonal": {
     "value": "Conversations"
   },
-  "invites.channelsHint": {
-    "value": "Where the person starts. The role's channels come ticked."
-  },
-  "invites.channelsHintPersonal": {
-    "value": "Where the person starts."
-  },
   "invites.agents": {
     "value": "Agents"
-  },
-  "invites.agentsHint": {
-    "value": "Who the person works with. They sit at the top of their list. A restricted agent starts answering them."
   },
   "invites.addChannel": {
     "value": "Add a channel"

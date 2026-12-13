@@ -84,7 +84,6 @@ export function useStartFields(
       key="cargo"
       stacked
       label={roleLabel}
-      hint={{ name: t("common.about", { label: roleLabel }), text: t("invites.roleHint") }}
       {...(open("cargo") ? { onPress: open("cargo") } : {})}
     >
       <View style={styles.cargos}>
@@ -114,7 +113,6 @@ export function useStartFields(
             key="channels"
             stacked
             label={channelLabel}
-            hint={{ name: t("common.about", { label: channelLabel }), text: t("invites.channelsHint") }}
             {...(open("channels") ? { onPress: open("channels") } : {})}
           >
             <TokenWrap lines={2} more={more}>
@@ -137,7 +135,6 @@ export function useStartFields(
       key="agents"
       stacked
       label={agentLabel}
-      hint={{ name: t("common.about", { label: agentLabel }), text: t("invites.agentsHint") }}
       {...(open("agents") && !talk.off ? { onPress: open("agents") } : {})}
     >
       <TokenWrap lines={2} more={more}>
