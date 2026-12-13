@@ -178,7 +178,6 @@ export const words: EmailWords = {
     headline: "Il computer dei tuoi agenti è pronto",
     computer: "Il computer dei tuoi agenti",
     body: (org) => ["Il computer di ", { b: org }, " è acceso e configurato, con un utente tutto suo per ogni agente."],
-    facts: { cpus: "CPU", memory: "Memoria", disk: "Disco" },
     next: "Prossimi passi",
     steps: {
       ai: [
@@ -661,7 +660,6 @@ export const words: EmailWords = {
         { b: display },
         ` su ${surface} ha chiesto di creare un account agentes.chat con questo indirizzo. Se sei tu, scrivi questo codice nella chat lì.`,
       ],
-      onlyYou: "Non sei tu? Non dare questo codice a nessuno. Chi lo scrive ottiene un account con il tuo indirizzo.",
       small: "Vale per 10 minuti. Se non sei stato tu, ignora questa email.",
       why: (surface) =>
         `Ricevi questa email perché qualcuno su ${surface} ha scritto questo indirizzo per creare un account agentes.chat.`,
@@ -670,9 +668,8 @@ export const words: EmailWords = {
       preheader: "Scrivilo nella chat per collegare il tuo account. Vale per 10 minuti.",
       body: (surface, display) => [
         { b: display },
-        ` su ${surface} ha chiesto di parlare con il tuo assistente a nome tuo. Se sei tu, scrivi questo codice nella chat lì. Viene creato il tuo spazio di lavoro e la chat viene collegata a esso.`,
+        ` su ${surface} ha chiesto di parlare con il tuo assistente a nome tuo. Se sei tu, scrivi questo codice nella chat lì.`,
       ],
-      onlyYou: "Non sei tu? Non dare questo codice a nessuno. Chi lo scrive parla con il tuo assistente a nome tuo.",
       small: "Vale per 10 minuti. Se non sei stato tu, ignora questa email.",
       why: (surface) =>
         `Ricevi questa email perché qualcuno su ${surface} ha chiesto di collegare il tuo account agentes.chat.`,

@@ -170,7 +170,6 @@ export const words: EmailWords = {
     headline: "Komputer agen-agenmu sudah siap",
     computer: "Komputer agen-agenmu",
     body: (org) => ["Komputer ", { b: org }, " sudah menyala dan siap, dengan pengguna tersendiri untuk tiap agen."],
-    facts: { cpus: "CPU", memory: "Memori", disk: "Disk" },
     next: "Langkah berikutnya",
     steps: {
       ai: [
@@ -630,8 +629,6 @@ export const words: EmailWords = {
         { b: display },
         ` di ${surface} meminta membuat akun agentes.chat dengan alamat ini. Kalau itu kamu, ketik kode ini di chat sana.`,
       ],
-      onlyYou:
-        "Bukan kamu? Jangan berikan kode ini kepada siapa pun. Siapa pun yang mengetiknya mendapat akun dengan alamatmu.",
       small: "Berlaku 10 menit. Kalau bukan kamu, abaikan email ini.",
       why: (surface) =>
         `Kamu menerima email ini karena seseorang di ${surface} mengetik alamat ini untuk membuat akun agentes.chat.`,
@@ -640,10 +637,8 @@ export const words: EmailWords = {
       preheader: "Ketik di chat untuk menautkan akunmu. Berlaku 10 menit.",
       body: (surface, display) => [
         { b: display },
-        ` di ${surface} meminta bicara dengan asistenmu atas namamu. Kalau itu kamu, ketik kode ini di chat sana. Ruang kerjamu dibuat dan chat ditautkan ke sana.`,
+        ` di ${surface} meminta bicara dengan asistenmu atas namamu. Kalau itu kamu, ketik kode ini di chat sana.`,
       ],
-      onlyYou:
-        "Bukan kamu? Jangan berikan kode ini kepada siapa pun. Siapa pun yang mengetiknya bicara dengan asistenmu atas namamu.",
       small: "Berlaku 10 menit. Kalau bukan kamu, abaikan email ini.",
       why: (surface) =>
         `Kamu menerima email ini karena seseorang di ${surface} meminta menautkan akun agentes.chat kamu.`,
