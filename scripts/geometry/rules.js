@@ -3251,6 +3251,12 @@
         out.push({ rule: "dialogshell", node: d, el: sig(d) });
       }
     },
+    /** A page's own empty state stands in the page's room (`EmptyState size="page"`): the dashed box is for a notice in a frame. */
+    pagebox(out) {
+      for (const empty of document.querySelectorAll(".page > .ac-empty:not([class*='ac-empty--'])")) {
+        if (seen(empty)) out.push({ rule: "pagebox", node: empty, el: sig(empty), box: sig(empty.parentElement) });
+      }
+    },
     /** A layout piece (`Stack`, `Row`) holds its children: none runs past its box. A row with no room wraps (`wrap`). */
     pieceout(out) {
       for (const piece of document.body.querySelectorAll(".ac-lay-stack, .ac-lay-row")) {

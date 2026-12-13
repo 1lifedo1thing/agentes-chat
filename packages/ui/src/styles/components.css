@@ -6796,13 +6796,17 @@ html:not([data-pointer]) .ac-btn--primary:focus-visible {
   background: transparent;
 }
 /* Off, a main or a danger action keeps its own face, faded: it still reads as what it is beside the gray plates.
-   Busy keeps it whole (`.ac-btn--loading`). A main one fades only so far that its words keep 4.5:1 on its face in
-   both themes (at half they read 3.4:1 in light, 4.3:1 in dark). */
+   Busy keeps it whole (`.ac-btn--loading`). In dark, half lets the page-colored words sink into the light-gray face
+   (4.3:1), so a main one fades less there and keeps 4.5:1. */
 .ac-btn--primary:disabled:not(.ac-btn--loading, .ac-btn--tint),
 .ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
   color: var(--bg);
   background: var(--b1-face) var(--b1-ground);
-  opacity: 0.7;
+  opacity: 0.5;
+}
+[data-theme="dark"] .ac-btn--primary:disabled:not(.ac-btn--loading, .ac-btn--tint),
+[data-theme="dark"] .ac-btn--primary[aria-disabled="true"]:not(.ac-btn--tint) {
+  opacity: 0.6;
 }
 .ac-btn--danger:disabled:not(.ac-btn--ghost, .ac-btn--loading),
 .ac-btn--danger[aria-disabled="true"]:not(.ac-btn--ghost) {

@@ -303,11 +303,18 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* Where it is, or who sees a private file: meaning, so it wraps (a long channel's name breaks where it must) instead
-   of a cut that not even a "…" marked on the link. */
+/* Where it is, or who sees a private file: it wraps (a long channel's name breaks where it must) on two lines at most,
+   so the row keeps its neighbours' height; a cut past them ends in "…". */
 .drive-row__where {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.drive-row__where > .ac-btn__label,
+.drive-row__where > .drive-row__clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .drive-row__where,
 .drive-row__when {

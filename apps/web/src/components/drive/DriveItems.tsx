@@ -238,7 +238,11 @@ export function DriveRow({
         {who ? (
           <WhoSees who={who} className="drive-row__where" onShare={menu.share} />
         ) : (
-          <span className="drive-row__where">{channelName(a)}</span>
+          <span className="drive-row__where">
+            <span className="drive-row__clamp" title={channelName(a)}>
+              {channelName(a)}
+            </span>
+          </span>
         )}
         <time className="drive-row__when tabular" dateTime={a.updatedAt}>
           {when}

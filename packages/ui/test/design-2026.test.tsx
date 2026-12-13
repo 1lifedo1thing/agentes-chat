@@ -90,7 +90,7 @@ describe("buttons and kbd", () => {
     expect(document.activeElement === b).toBe(true);
   });
 
-  test("off, a main button's words keep 4.5:1 on its faded face, and a menu's shortcut key on its plate, in both themes", async () => {
+  test("off, a main button's words keep 4.5:1 on its faded face in dark, and a menu's shortcut key on its plate in both themes", async () => {
     const styles = (file: string) => Bun.file(new URL(`../src/styles/${file}`, import.meta.url).pathname).text();
     const [css, tokens] = await Promise.all([styles("components.css"), styles("tokens.css")]);
     const theme = (selector: string) => {
@@ -101,19 +101,18 @@ describe("buttons and kbd", () => {
       const vars = new Map([...block.matchAll(/--([\w-]+)\s*:\s*(#[0-9a-f]{6})\s*;/gi)].map(([, n, v]) => [n, v]));
       return (name: string) => vars.get(name) ?? "";
     };
-    const off = css.split("\n.ac-btn--primary:disabled:not(").at(-1)?.split("}")[0] ?? "";
+    const off = css.split('\n[data-theme="dark"] .ac-btn--primary:disabled:not(').at(-1)?.split("}")[0] ?? "";
     const fade = Number(/opacity:\s*([\d.]+)/.exec(off)?.[1]);
     const light = theme(':root, [data-theme="light"]');
     const dark = theme('[data-theme="dark"]');
-    // The face's stop farthest from its words (`--b1-face`): light's top, 11% toward white; dark's bottom, 10% toward
-    // the page.
-    for (const { v, face } of [
-      { v: light, face: mix(light("ink"), "#ffffff", 0.11) },
-      { v: dark, face: mix(dark("ink"), dark("bg"), 0.1) },
-    ]) {
+    // The face's stop farthest from its words (`--b1-face`): dark's bottom, 10% toward the page. Light keeps half: its
+    // dark face stays legible faded, and an off control is exempt from the contrast minimum.
+    for (const { v, face } of [{ v: dark, face: mix(dark("ink"), dark("bg"), 0.1) }]) {
       // On every surface a page puts it on, its face and its words (the page's color) fade toward that surface alike.
       for (const under of ["raised", "pane", "bg", "sunken", "side"].map(v))
         expect(contrastRatio(mix(under, face, fade), mix(under, v("bg"), fade))).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const v of [light, dark]) {
       // A menu's shortcut key: the muted ink on its own 16% of it, over the menu.
       for (const menu of ["raised", "raised-2"].map(v))
         expect(contrastRatio(v("muted"), mix(menu, v("muted"), 0.16))).toBeGreaterThanOrEqual(4.5);
