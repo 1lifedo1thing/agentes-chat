@@ -121,8 +121,6 @@ describe("a member's onboarding (ADR 0264)", () => {
       "Tecnologia",
       "Outro",
     ]);
-    // The workspace's name and zone are its owner's.
-    expect(box().querySelector(".onb-place-line")).toBeNull();
     // Ask your AI over the list, led by the AI makers alone and its line saying nothing of an import.
     const ask = button("Pedir à sua IA");
     expect(ask.querySelectorAll(".onb-start__plate")).toHaveLength(3);

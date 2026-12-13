@@ -1665,9 +1665,6 @@
       "startMoreAi": "Een andere AI",
       "startMoreApp": "Een andere app",
       "startMore": "{{names}} en meer",
-      "place": "{{name}} · {{zone}}",
-      "change": "Wijzigen",
-      "changeTitle": "Naam en tijdzone",
       "list": {
         "support": {
           "title": "Klantenservice",

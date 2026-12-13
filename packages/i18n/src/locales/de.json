@@ -1665,9 +1665,6 @@
       "startMoreAi": "Andere KI",
       "startMoreApp": "Andere App",
       "startMore": "{{names}} und mehr",
-      "place": "{{name}} · {{zone}}",
-      "change": "Ändern",
-      "changeTitle": "Name und Zeitzone",
       "list": {
         "support": {
           "title": "Kundenservice",

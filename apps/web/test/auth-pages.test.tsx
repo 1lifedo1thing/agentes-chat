@@ -1693,8 +1693,8 @@ describe("Onboarding: the first question, then a team's name, which make the wor
     expect(box.querySelector(".onbx__body")?.contains(note)).toBe(true);
     expect(foot.contains(note)).toBe(false);
     expect(note.compareDocumentPosition(foot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // Its quiet note on the footer's start, the step's one button on its end.
-    expect(foot.querySelector(".ac-dialog__foot-note")?.textContent).toBe("Dá para trocar depois, sem perder nada.");
+    // The step's one button on its end, no note beside it.
+    expect(foot.querySelector(".ac-dialog__foot-note")?.textContent ?? "").toBe("");
     expect([...(foot.querySelector(".ac-dialog__foot-acts")?.children ?? [])].map((b) => b.textContent)).toEqual([
       expect.stringMatching(/^Continuar/),
     ]);
@@ -1897,20 +1897,5 @@ describe("Onboarding: the first question, then a team's name, which make the wor
     await settle(4);
     expect(screen().getByRole("heading", { name: PURPOSE })).toBeTruthy();
     expect(document.querySelector(".onb__note")).toBeNull();
-  });
-
-  test("workspace: the time zone in words beside its name, its reason behind its ⓘ, with no line under the field", async () => {
-    await start();
-    await make();
-    // On the work step's footer, its name as people say it (the IANA id goes to the API only).
-    const place = document.querySelector(".onb-place-line")?.textContent;
-    expect(place).toMatch(/^Acme · .+ · Trocar$/);
-    expect(place).not.toMatch(/\w\/\w/);
-    await click(button("Trocar"), 4);
-    const about = button("Sobre Fuso horário");
-    const why = document.getElementById(about.getAttribute("aria-describedby") ?? "");
-    expect(why?.textContent).toBe("Para rotinas e lembretes. Detectado pelo seu navegador.");
-    expect(why?.hidden).toBe(true);
-    expect(document.querySelector(".ac-field__example")).toBeNull();
   });
 });

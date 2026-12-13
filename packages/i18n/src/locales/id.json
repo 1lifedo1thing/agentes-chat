@@ -1596,9 +1596,6 @@
       "startMoreAi": "AI lain",
       "startMoreApp": "Aplikasi lain",
       "startMore": "{{names}} dan lainnya",
-      "place": "{{name}} · {{zone}}",
-      "change": "Ubah",
-      "changeTitle": "Nama dan zona waktu",
       "list": {
         "support": {
           "title": "Layanan pelanggan",

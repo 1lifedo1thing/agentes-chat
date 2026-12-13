@@ -4043,15 +4043,6 @@
   "onboarding.areas.startMore": {
     "value": "{{names}} and more"
   },
-  "onboarding.areas.place": {
-    "value": "{{name}} · {{zone}}"
-  },
-  "onboarding.areas.change": {
-    "value": "Change"
-  },
-  "onboarding.areas.changeTitle": {
-    "value": "Name and time zone"
-  },
   "onboarding.areas.list.support.title": {
     "value": "Support"
   },

@@ -1813,9 +1813,8 @@ export const en = {
       },
     },
     /**
-     * The work the first agent does (ADR 0264, addendum of 2026-11-27): the list, the other ways in, the workspace's
-     * line (`place`: its name and time zone), and each area's words. `{{name}}`: the area's agent; `{{org}}`: the
-     * workspace. `title`/`line`: the list's row; `role`: the agent's role; `heading` and `does`: its step's title and
+     * The work the first agent does (ADR 0264, addendum of 2026-11-27): the list, the other ways in and each area's
+     * words. `{{name}}`: the area's agent; `{{org}}`: the workspace. `title`/`line`: the list's row; `role`: the agent's role; `heading` and `does`: its step's title and
      * line; `connect`: the label over its apps; `working`: the
      * photo's row while it works; `instructions` and `task`: what the agent is made with and does first (it reads them).
      */
@@ -1841,9 +1840,6 @@ export const en = {
       startMoreApp: "Another app",
       /** That row's line. `{{names}}`: three of them, by their brand names ("Grok, Perplexity, Cursor"). */
       startMore: "{{names}} and more",
-      place: "{{name}} · {{zone}}",
-      change: "Change",
-      changeTitle: "Name and time zone",
       list: {
         support: {
           title: "Support",

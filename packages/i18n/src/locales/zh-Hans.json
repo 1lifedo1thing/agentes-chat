@@ -1596,9 +1596,6 @@
       "startMoreAi": "其他 AI",
       "startMoreApp": "其他应用",
       "startMore": "{{names}} 等",
-      "place": "{{name}} · {{zone}}",
-      "change": "更改",
-      "changeTitle": "名称和时区",
       "list": {
         "support": {
           "title": "客户支持",

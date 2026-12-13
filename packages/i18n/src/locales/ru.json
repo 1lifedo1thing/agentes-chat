@@ -1803,9 +1803,6 @@
       "startMoreAi": "Другой ИИ",
       "startMoreApp": "Другое приложение",
       "startMore": "{{names}} и другие",
-      "place": "{{name}} · {{zone}}",
-      "change": "Изменить",
-      "changeTitle": "Название и часовой пояс",
       "list": {
         "support": {
           "title": "Поддержка",

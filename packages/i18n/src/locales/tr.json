@@ -1665,9 +1665,6 @@
       "startMoreAi": "Başka bir yapay zeka",
       "startMoreApp": "Başka bir uygulama",
       "startMore": "{{names}} ve daha fazlası",
-      "place": "{{name}} · {{zone}}",
-      "change": "Değiştir",
-      "changeTitle": "Ad ve saat dilimi",
       "list": {
         "support": {
           "title": "Destek",

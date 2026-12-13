@@ -96,12 +96,11 @@ const OTHER = "Crie o seu agente";
 const TEAM_PHOTO = "Boas-vindas ao time da Acme";
 const GREETING = "Oi, eu sou o Lodi. Monto o time com você.";
 
-/** The work step's rows: each one's title, its line, and how many app marks end it. */
+/** The work step's rows: each one's title and its line. */
 const areaRows = () =>
   [...document.querySelectorAll(".onb-areas__list > .ac-optrow")].map((row) => ({
     title: row.querySelector(".ac-optrow__title")?.textContent,
     line: row.querySelector(".ac-optrow__desc")?.textContent,
-    marks: row.querySelectorAll(".onb-area__apps > *").length,
   }));
 const area = (title: string) =>
   within(document.querySelector(".onb-areas__list") as HTMLElement).getByRole("button", { name: title });
@@ -475,7 +474,6 @@ describe("a team's workspace named before it exists (ADR 0162)", () => {
     ]);
     expect(heading()).toBe(AREAS);
     expect(eyebrow()).toBe("Passo 3 de 5");
-    expect(document.querySelector(".onb-place-line")?.textContent).toMatch(/^Acme Clínicas · /);
     // Nothing is finished.
     expect(calls(state, "orgs.saveOnboarding")).toEqual([]);
   });
@@ -499,7 +497,6 @@ describe("a team's workspace named before it exists (ADR 0162)", () => {
     expect(nameField().value).toBe("Ana");
     await click(button(/^Continuar/), 16);
     expect(calls(webmail, "orgs.create")[0]?.args[0]).toMatchObject({ name: "Ana" });
-    expect(document.querySelector(".onb-place-line")?.textContent).toMatch(/^Ana · /);
     cleanup();
 
     const mine = newcomer(false);
@@ -520,13 +517,13 @@ describe("the work its first agent does (ADR 0264)", () => {
     expect(document.querySelector(".onb-areas__list.ac-optlinks--flat")).not.toBeNull();
     // The marks are the apps this catalog lists (here: the mailbox, Stripe, GitHub, Sentry, Linear, Notion, Drive).
     expect(areaRows()).toEqual([
-      { title: "Atendimento", line: "Responde e-mails e chamados de clientes", marks: 1 },
-      { title: "Vendas", line: "Segue contatos novos e negócios parados", marks: 1 },
-      { title: "Financeiro", line: "Avisa de pagamentos com problema", marks: 1 },
-      { title: "Marketing", line: "Acha o que falam da empresa e ideias de conteúdo", marks: 0 },
-      { title: "O meu dia", line: "E-mails, reuniões e tarefas de hoje", marks: 2 },
-      { title: "Tecnologia", line: "Acha PRs esperando revisão e erros novos", marks: 3 },
-      { title: "Outro", line: "Crie o seu agente e escolha os apps", marks: 0 },
+      { title: "Atendimento", line: "Responde e-mails e chamados de clientes" },
+      { title: "Vendas", line: "Segue contatos novos e negócios parados" },
+      { title: "Financeiro", line: "Avisa de pagamentos com problema" },
+      { title: "Marketing", line: "Acha o que falam da empresa e ideias de conteúdo" },
+      { title: "O meu dia", line: "E-mails, reuniões e tarefas de hoje" },
+      { title: "Tecnologia", line: "Acha PRs esperando revisão e erros novos" },
+      { title: "Outro", line: "Crie o seu agente e escolha os apps" },
     ]);
     // Each row's bare icon in its own column, no tile around it.
     expect(document.querySelectorAll(".onb-areas__list .ac-optrow__lead")).toHaveLength(7);
@@ -569,30 +566,6 @@ describe("the work its first agent does (ADR 0264)", () => {
     expect(footActs()).toEqual([]);
   });
 
-  test("on a phone, each work's apps stay on its title's line: nothing ends the row under its words", async () => {
-    const real = window.matchMedia.bind(window);
-    const media = spyOn(window, "matchMedia").mockImplementation((query: string) =>
-      query === PHONE_QUERY
-        ? ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} } as unknown as MediaQueryList)
-        : real(query),
-    );
-    try {
-      await open(settingUp());
-      const support = document.querySelector(".onb-areas__list > [data-option='support']") as HTMLElement;
-      expect(support.querySelector(".ac-optrow__title .onb-area__apps")).not.toBeNull();
-      expect(support.querySelector(".ac-optrow__side")).toBeNull();
-      // Read out as the work alone: the marks are decoration.
-      expect(within(support).getByRole("button", { name: "Atendimento" })).toBeTruthy();
-      expect(areaRows()[0]).toEqual({
-        title: "Atendimento",
-        line: "Responde e-mails e chamados de clientes",
-        marks: 1,
-      });
-    } finally {
-      media.mockRestore();
-    }
-  });
-
   test("a personal workspace's own works, its footer with the person's name", async () => {
     await open(settingUp({ personal: true }));
     expect(areaRows().map((r) => r.title)).toEqual([
@@ -604,7 +577,6 @@ describe("the work its first agent does (ADR 0264)", () => {
       "Saúde",
       "Outro",
     ]);
-    expect(document.querySelector(".onb-place-line")?.textContent).toBe("Walter · horário de Brasília · Trocar");
   });
 
   test("one tap makes the work's agent and goes on to it; back, another work takes its place; the same one makes none", async () => {
@@ -646,46 +618,6 @@ describe("the work its first agent does (ADR 0264)", () => {
     await click(area("Financeiro"), 12);
     expect(calls(state, "firstAgents.start")).toHaveLength(2);
     expect(heading()).toBe("Caio, do financeiro");
-  });
-
-  test("the footer says the workspace's name and zone; Trocar saves both, and an empty name can't", async () => {
-    const state = settingUp();
-    await open(state);
-    const place = () => document.querySelector(".onb-place-line")?.textContent;
-    expect(place()).toBe("Acme · horário de Brasília · Trocar");
-    await click(button("Trocar"), 4);
-    const dialog = screen().getByRole("dialog", { name: "Nome e fuso horário" });
-    const name = within(dialog).getByLabelText("Nome") as HTMLInputElement;
-    expect(name.value).toBe("Acme");
-    expect(name.getAttribute("spellcheck")).toBe("false");
-    // The zone's reason behind its ⓘ.
-    const about = within(dialog).getByRole("button", { name: "Sobre Fuso horário" });
-    expect(document.getElementById(about.getAttribute("aria-describedby") ?? "")?.textContent).toBe(
-      "Para rotinas e lembretes. Detectado pelo seu navegador.",
-    );
-    const save = () => within(dialog).getByRole("button", { name: "Salvar" }) as HTMLButtonElement;
-    await act(async () => fireEvent.change(name, { target: { value: "  " } }));
-    expect(save().disabled).toBe(true);
-    await act(async () => fireEvent.change(name, { target: { value: "Acme Clínicas" } }));
-    await click(save(), 12);
-    expect(calls(state, "orgs.updateSettings").map((c) => c.args)).toEqual([
-      [ORG_ID, { name: "Acme Clínicas", timezone: "America/Sao_Paulo" }],
-    ]);
-    expect(screen().queryByRole("dialog")).toBeNull();
-    expect(place()).toBe("Acme Clínicas · horário de Brasília · Trocar");
-    expect(heading()).toBe(AREAS);
-  });
-
-  test("the footer's zone keeps its own case in every language, and its Change starts with a capital", async () => {
-    const state = settingUp();
-    const { services } = await open(state);
-    const place = () => document.querySelector(".onb-place-line")?.textContent;
-    await showIn(services, "en");
-    expect(place()).toBe("Acme · Brasília time · Change");
-    await showIn(services, "de");
-    expect(place()).toMatch(/^Acme · [A-ZÄÖÜ].* · Ändern$/);
-    await showIn(services, "pt-BR");
-    expect(place()).toMatch(/^Acme · .*[Bb]rasília.* · Trocar$/);
   });
 
   test("Ask your AI opens one dialog: your AI and the agents of another app, each a group of flat rows", async () => {
@@ -1029,23 +961,6 @@ describe("one first agent, whatever way in (ADR 0264 addendum)", () => {
     expect(calls(state, "firstAgents.start")).toEqual([]);
   });
 
-  test("a name and zone that don't save: the dialog stays with what was typed, and a toast says why", async () => {
-    const state = settingUp();
-    const api = createFakeApi(state);
-    api.orgs.updateSettings = async () => {
-      throw new ApiError(500, "internal_error", "Something went wrong on our side");
-    };
-    await renderApp("/onboarding", { api });
-    await settle(14);
-    await click(button("Trocar"), 4);
-    const dialog = screen().getByRole("dialog", { name: "Nome e fuso horário" });
-    const name = within(dialog).getByLabelText("Nome") as HTMLInputElement;
-    await act(async () => fireEvent.change(name, { target: { value: "Acme Clínicas" } }));
-    await click(within(dialog).getByRole("button", { name: "Salvar" }), 12);
-    expect(screen().getByRole("dialog", { name: "Nome e fuso horário" })).toBeTruthy();
-    expect(name.value).toBe("Acme Clínicas");
-    expect(document.querySelector(".ac-toasts")?.textContent?.trim()).toBeTruthy();
-  });
 });
 
 describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)", () => {

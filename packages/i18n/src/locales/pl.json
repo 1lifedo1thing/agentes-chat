@@ -1803,9 +1803,6 @@
       "startMoreAi": "Inna AI",
       "startMoreApp": "Inna aplikacja",
       "startMore": "{{names}} i inne",
-      "place": "{{name}} · {{zone}}",
-      "change": "Zmień",
-      "changeTitle": "Nazwa i strefa czasowa",
       "list": {
         "support": {
           "title": "Obsługa klienta",

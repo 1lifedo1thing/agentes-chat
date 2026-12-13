@@ -1733,9 +1733,6 @@
       "startMoreAi": "Une autre IA",
       "startMoreApp": "Une autre appli",
       "startMore": "{{names}} et plus",
-      "place": "{{name}} · {{zone}}",
-      "change": "Modifier",
-      "changeTitle": "Nom et fuseau horaire",
       "list": {
         "support": {
           "title": "Service client",

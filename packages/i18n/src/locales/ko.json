@@ -1596,9 +1596,6 @@
       "startMoreAi": "다른 AI",
       "startMoreApp": "다른 앱",
       "startMore": "{{names}} 등",
-      "place": "{{name}} · {{zone}}",
-      "change": "변경",
-      "changeTitle": "이름과 시간대",
       "list": {
         "support": {
           "title": "고객 지원",
