@@ -123,9 +123,10 @@ describe("uploaded files in the Drive", () => {
     expect(row.querySelector(".artifact-tile__title")?.textContent).toBe("carrossel.zip");
     expect(row.querySelector(".artifact-tile__type")?.textContent).toBe("ZIP");
     expect(row.querySelector(".artifact-tile__meta")?.textContent).toMatch(/^ZIP · /);
+    // A file in a message downloads as it is now, whichever version the message named.
     await click(within(row).getByRole("button", { name: "Baixar" }));
     expect(saved.at(-1)).toEqual({
-      url: `/api/app/organizations/${ORG_ID}/artifacts/${zip.id}/file?version=1`,
+      url: `/api/app/organizations/${ORG_ID}/artifacts/${zip.id}/file`,
       name: "carrossel.zip",
     });
     await click(within(thumb).getByRole("button", { name: "Abrir contato.jpg" }));
