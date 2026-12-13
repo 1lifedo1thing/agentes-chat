@@ -725,6 +725,13 @@
   outline-offset: 2px;
 }
 /* A MediaRow: the sector's mark, its name (and what it lacks, as a dot) and its menu on one line. */
+/* The name, then the dot of what it lacks, on the name's line. */
+.team-sector-card__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
 .team-sector-card__title h3 {
   margin: 0;
   font-size: 17px;

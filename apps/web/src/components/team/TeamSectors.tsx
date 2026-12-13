@@ -225,14 +225,16 @@ function SectorCard({
         <span className="ac-mediarow__face">
           <SectorMark group={group} size={32} />
         </span>
-        <div className="ac-mediarow__head team-sector-card__title ac-iconline">
-          <h3>{group.name}</h3>
+        <div className="ac-mediarow__head team-sector-card__title">
           {/* What it lacks (a lead, a substitute): a dot by its name, the words on hover. */}
-          {gap && (
-            <Tip look="ac-msg__tip" tip={t(`team.sectors.gap.${gap}`)} tabIndex={0}>
-              <span className="team-sector-card__gap-dot" role="img" aria-label={t(`team.sectors.gap.${gap}`)} />
-            </Tip>
-          )}
+          <div className="team-sector-card__name">
+            <h3>{group.name}</h3>
+            {gap && (
+              <Tip look="ac-msg__tip" tip={t(`team.sectors.gap.${gap}`)} tabIndex={0}>
+                <span className="team-sector-card__gap-dot" role="img" aria-label={t(`team.sectors.gap.${gap}`)} />
+              </Tip>
+            )}
+          </div>
         </div>
         {menu && <span className="ac-mediarow__end">{menu}</span>}
       </header>
