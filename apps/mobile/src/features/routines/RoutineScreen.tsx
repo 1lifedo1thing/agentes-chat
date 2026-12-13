@@ -112,12 +112,12 @@ const SUBHEAD_LINE = 20;
 
 /**
  * One routine (`/routines/<id>`), the web's details on a screen of its own: the agent, the title and its state;
- * Editar, Rodar agora or Parar, Pausar or Retomar (and the one-tap fix, "Trocar computador" while its run waits
- * for an offline computer on a self-host) for whoever may change it; then the week, what it does, when, where it
+ * Rodar agora or Parar (and the one-tap fix, "Trocar computador" while its run waits for an offline computer on a
+ * self-host) for whoever may change it; then the week, what it does, when, where it
  * delivers, where it runs (only where the workspace has more than one computer, by its name), what it may do on its
  * own, when it posts, and its runs, each opening the agent's message
- * (or the approval it waits for); a webhook routine's address card for who manages it. "…" in the bar: Editar,
- * Duplicar, Copiar URL do webhook, Apagar. The routine comes
+ * (or the approval it waits for); a webhook routine's address card for who manages it. "…" in the bar: Pausar or
+ * Retomar, Editar, Duplicar, Copiar URL do webhook, Apagar. The routine comes
  * from the list (there is no single-routine endpoint).
  */
 export function RoutineScreen({ id }: { id: string }) {
@@ -144,7 +144,21 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
   const dir = useDirectory();
   const say = useSay();
   const controls = useRoutineControls(r);
-  const menu = useRoutineMenu(r, goBack);
+  // Pause or Resume leads the "…": the screen keeps only what runs it now (Run now, Stop, a fix).
+  const menu = useRoutineMenu(
+    r,
+    goBack,
+    r.canManage && !hasFired(r)
+      ? [
+          {
+            icon: r.active ? "pause" : "play",
+            sf: r.active ? "pause" : "play",
+            label: r.active ? t("routines.panel.pause") : t("routines.resume"),
+            onPress: () => controls.setActive(!r.active),
+          },
+        ]
+      : [],
+  );
   const runs = useRoutineRuns(orgId, r.id);
   const targetLabel = useTargetLabel();
   const whenText = useWhenText();
@@ -245,7 +259,7 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
               </Text>
             </View>
           </View>
-          {r.canManage ? (
+          {r.canManage && ((fix && fix !== "resume") || outage || ((stoppable || !fired) && !reminder)) ? (
             <>
               <View style={styles.gap} />
               <GroupedList>
@@ -300,33 +314,6 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
                     />
                   )
                 ) : null}
-                {fired ? null : (
-                  <GroupedRow
-                    key="active"
-                    icon={r.active ? "pause" : "play"}
-                    label={r.active ? t("routines.panel.pause") : t("routines.resume")}
-                    disabled={controls.action.isPending}
-                    onPress={() => controls.setActive(!r.active)}
-                  />
-                )}
-                {/* A widget's routine is changed from its widget. */}
-                {widget ? (
-                  <GroupedRow
-                    key="widget"
-                    icon="chart"
-                    label={t("widgets.notice.openWidget")}
-                    chevron
-                    onPress={() => router.push(widgetHref(widget.widgetId, widget.dashboardId))}
-                  />
-                ) : (
-                  <GroupedRow
-                    key="edit"
-                    icon="pen"
-                    label={t("routines.edit")}
-                    chevron
-                    onPress={() => router.push(editRoutineHref(r.id))}
-                  />
-                )}
               </GroupedList>
             </>
           ) : null}
@@ -406,7 +393,7 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
                 </Text>
               ) : nexts.length > 0 && !done ? (
                 <Text variant="footnote" tone="ink2">
-                  {`${t("routines.form.next")}: ${nexts.map((iso) => nextLabel(i18n.language, iso, zoneOf(r))).join(" · ")}`}
+                  {`${t("routines.form.next")}: ${nextLabel(i18n.language, nexts[0] ?? "", zoneOf(r))}`}
                 </Text>
               ) : null}
               {next ? (
@@ -458,7 +445,17 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
 
           {r.canSeeDetails ? (
             <>
-              <Section title={t("routines.panel.ownActions")}>
+              <Section
+                title={t("routines.panel.ownActions")}
+                hint={
+                  own.apps.length
+                    ? {
+                        name: t("common.about", { label: t("routines.panel.ownActions") }),
+                        text: t("routines.ownActions.hint"),
+                      }
+                    : undefined
+                }
+              >
                 {own.apps.map((name) => (
                   <GroupedRow
                     key={name}
@@ -478,14 +475,16 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
                   />
                 ))}
               </Section>
-              <GroupedFooter
-                hint={{
-                  name: t("common.about", { label: t("routines.panel.ownActions") }),
-                  text: t(own.apps.length ? "routines.ownActions.hint" : "routines.ownActions.none"),
-                }}
-              >
-                {t(own.apps.length ? "routines.ownActions.hintShort" : "routines.ownActions.noneShort")}
-              </GroupedFooter>
+              {own.apps.length ? null : (
+                <GroupedFooter
+                  hint={{
+                    name: t("common.about", { label: t("routines.panel.ownActions") }),
+                    text: t("routines.ownActions.none"),
+                  }}
+                >
+                  {t("routines.ownActions.noneShort")}
+                </GroupedFooter>
+              )}
             </>
           ) : null}
 
@@ -576,10 +575,18 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
 }
 
 /** A section of the screen: its header over a grouped card (none when it holds nothing). */
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint?: { name: string; text: string } | undefined;
+  children: ReactNode;
+}) {
   return (
     <>
-      <GroupedHeader>{title}</GroupedHeader>
+      <GroupedHeader {...(hint ? { hint } : {})}>{title}</GroupedHeader>
       <GroupedList>{children}</GroupedList>
     </>
   );
