@@ -75,7 +75,9 @@ export function BoardScreen({ id }: { id: string }) {
                 icon: board.audience === "workspace" ? ("globe" as const) : ("lock" as const),
                 sf: board.audience === "workspace" ? ("globe" as const) : ("lock" as const),
                 label: board.canManage ? t("dashboards.share.action") : audience(board).title,
-                onPress: board.canManage ? share : () => toast({ ...audience(board), icon: board.audience === "workspace" ? "globe" : "lock" }),
+                onPress: board.canManage
+                  ? share
+                  : () => toast({ ...audience(board), icon: board.audience === "workspace" ? "globe" : "lock" }),
               },
             ]),
         // Empty, the page's own "Add widget" is the one way in.

@@ -625,7 +625,13 @@ const WORST: Shot[] = [
   XD("Work", "Routine", "German, long names", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
   XD("Files", "Board", "German, long names", main("board/[id].tsx"), `/board/${BOARD_ID}`),
   XD("Files", "Wiki page", "German, long names", main("wiki/[slug].tsx"), `/wiki/${WIKI_SLUG}`),
-  XD("Chat", "Channel members", "German, long names", main("channel-members.tsx"), `/channel-members?channelId=${ENG_ID}`),
+  XD(
+    "Chat",
+    "Channel members",
+    "German, long names",
+    main("channel-members.tsx"),
+    `/channel-members?channelId=${ENG_ID}`,
+  ),
   LXD("Files", "Drive", "German, long names", main("(tabs)/drive/index.tsx"), "/drive"),
 ];
 
