@@ -378,6 +378,7 @@ fn build(app: &AppHandle, page: Option<Url>) -> Result<(), String> {
             // The page's own sizes follow the zoom (desktop.css), and the bar knows about full screen.
             PageLoadEvent::Finished => {
                 page_loaded();
+                crate::title_bar::page_loaded(&on_load, LABEL);
                 fit_page(&on_load);
                 crate::cover::site_loaded(&on_load, &page);
             }
@@ -572,7 +573,8 @@ fn off_window(view: tauri::LogicalSize<f64>, window: tauri::LogicalSize<f64>) ->
 /// Tells the page the zoom (`--app-zoom`: its title bar stays 48pt and level with the window's buttons) and
 /// whether the window is full screen (no room kept for the buttons then), and puts the buttons back in the
 /// bar's middle (a resize or full screen lays them out anew). AppKit is touched on the main thread. The page hears
-/// only a change: a live resize calls this for every frame, and each script run costs the page a style pass.
+/// only a change: a live resize calls this for every frame, and each script run costs the page a style pass. On
+/// Windows the window's pages hear whether it is maximized (title_bar.rs).
 pub fn fit_page(app: &AppHandle) {
     keep_lights(app);
     let handle = app.clone();
@@ -581,6 +583,7 @@ pub fn fit_page(app: &AppHandle) {
         let full = window.as_ref().is_some_and(in_full_screen);
         // The app layer draws its own title bar: it hears full screen too.
         crate::app_layer::full_screen(&handle, full);
+        crate::title_bar::tell(&handle);
         let Some(page) = handle.get_webview(LABEL) else { return };
         let zoom = crate::menus::current_zoom(&handle).to_string();
         let mut told = PAGE_TOLD.lock().unwrap_or_else(|e| e.into_inner());

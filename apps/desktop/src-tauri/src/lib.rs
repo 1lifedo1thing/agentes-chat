@@ -34,6 +34,7 @@ mod runners;
 mod seen;
 mod servers;
 mod tailscale;
+mod title_bar;
 mod tray;
 mod vitals;
 mod window_state;
@@ -800,6 +801,7 @@ pub fn run() {
         .manage(main_window::HealthPublished::default())
         .manage(menus::Zoom::default())
         .manage(cover::Cover::default())
+        .manage(title_bar::Frame::default())
         .manage(dock::Dock::default())
         .manage(menus::MenuParts::default())
         .manage(window_state::LastSaved::default())
@@ -1029,9 +1031,11 @@ fn on_window_event(window: &tauri::Window, event: &WindowEvent) {
             main_window::focused(window.app_handle());
             // The window came back (maybe from System Settings): this computer's essentials again (ADR 0265 §7).
             always_on::on_front(window.app_handle());
+            title_bar::focused(window.app_handle(), true);
         }
         WindowEvent::Focused(false) if window.label() == main_window::LABEL => {
             main_window::keep_lights(window.app_handle());
+            title_bar::focused(window.app_handle(), false);
         }
         WindowEvent::CloseRequested { api, .. } => {
             // The windows are made once and only hidden; quitting goes through "Quit". The main window goes to the

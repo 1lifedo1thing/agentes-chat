@@ -63,12 +63,19 @@ pub fn attach(app: &AppHandle, window: &tauri::Window, splash: bool) -> tauri::R
     }
     if OVER_THE_SITE {
         let size = if splash { main_window::window_points(window)? } else { LogicalSize::new(0.0, 0.0) };
+        let on_load = app.clone();
         let cover = WebviewBuilder::new(LABEL, WebviewUrl::App("cover.html".into()))
             // Transparent only where the site shows through it as it fades: a transparent WebView2 shows black, not
             // the web view under it, and drops the color.
             .transparent(!cfg!(target_os = "windows"))
             .background_color(SKY)
-            .auto_resize();
+            .auto_resize()
+            // Its page draws the window's buttons on Windows: it hears how the window is (title_bar.rs).
+            .on_page_load(move |_, payload| {
+                if matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {
+                    crate::title_bar::page_loaded(&on_load, LABEL);
+                }
+            });
         window.add_child(cover, LogicalPosition::new(0.0, 0.0), size)?;
         // A splash covers from here on, with its buttons when the server won't start: the site under it lets go of the
         // pointer now, not at the next change of what is on top.

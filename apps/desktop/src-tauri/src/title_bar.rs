@@ -1,0 +1,123 @@
+//! The main window's title bar on Windows (ADR 0306): the window has no frame of the system's, and its pages draw the
+//! bar and the window's minimize, maximize and close (the kit's `WindowButtons`, where Windows draws its own): the site
+//! in its workspace bar and over its drag strip elsewhere, the cover while the page loads, the app layer over both. A
+//! page asks for a button with `window_button`, which only ever acts on this one window.
+//!
+//! Each of the window's three web views is told how the window is (`html[data-maximized]`, `[data-window-inactive]`,
+//! `[data-system-bar]`), only when that changed, and again on each page load.
+//!
+//! The system's own title bar comes back whenever the page open now may not draw the buttons, so the window is never
+//! left without them: a page that says it painted without saying it draws them (an older server's site, the proxy's
+//! "back in a moment"), a page shown as it is after it never painted (the cover's "Show it anyway"), WebView2's own
+//! error page once its renderer ended twice. The next site that says it draws them (`page_ready` with `frame`) takes
+//! it away again.
+//!
+//! Windows 11 shows Snap Layouts over a maximize button only when the system is told the pointer is on one: a window
+//! of our own over the page's button says so (`snap.rs`).
+
+use std::sync::{Mutex, MutexGuard};
+
+use tauri::{AppHandle, Manager};
+
+use crate::{app_layer, cover, main_window};
+
+/// The app draws the main window's title bar and its buttons: on Windows. On macOS the system's buttons float over the
+/// page's bar (`main_window::place_lights`), and Linux keeps the system's title bar.
+pub const OWN_BAR: bool = cfg!(target_os = "windows");
+
+/// The main window's web views that draw the bar, in the order they stack: the site, its cover, the app layer.
+pub const VIEWS: [&str; 3] = [main_window::LABEL, cover::LABEL, app_layer::LABEL];
+
+/// How the window is, as its pages are told.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Look {
+    pub maximized: bool,
+    /// Another window has the focus: the buttons' marks rest.
+    pub inactive: bool,
+    /// The system's title bar shows, with its own buttons: the pages draw none.
+    pub system_bar: bool,
+}
+
+impl Look {
+    /// What a page runs to know it.
+    pub fn script(self) -> String {
+        format!(
+            "(()=>{{const d=document.documentElement;d.toggleAttribute('data-maximized',{});\
+             d.toggleAttribute('data-window-inactive',{});d.toggleAttribute('data-system-bar',{})}})()",
+            self.maximized, self.inactive, self.system_bar
+        )
+    }
+}
+
+#[derive(Default)]
+pub struct Frame(Mutex<State>);
+
+#[derive(Default)]
+struct State {
+    system_bar: bool,
+    inactive: bool,
+    /// What each of `VIEWS` was told last; None: nothing yet, on the page it shows now.
+    told: [Option<Look>; 3],
+}
+
+fn lock(app: &AppHandle) -> MutexGuard<'_, State> {
+    app.state::<Frame>().inner().0.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Tells each web view how the window is now, when that changed since it was last told.
+pub fn tell(app: &AppHandle) {
+    if !OWN_BAR {
+        return;
+    }
+    // Asked before the lock: from another thread, the answer waits on the main thread, which may want the lock.
+    let maximized = app.get_window(main_window::LABEL).is_some_and(|w| w.is_maximized().unwrap_or(false));
+    let mut state = lock(app);
+    let look = Look { maximized, inactive: state.inactive, system_bar: state.system_bar };
+    for (told, label) in state.told.iter_mut().zip(VIEWS) {
+        if *told == Some(look) {
+            continue;
+        }
+        // A view not made yet hears it once it loads (`page_loaded`).
+        let Some(view) = app.get_webview(label) else { continue };
+        *told = view.eval(look.script()).is_ok().then_some(look);
+    }
+}
+
+/// A web view of the window loaded a whole page: it hears how the window is again.
+pub fn page_loaded(app: &AppHandle, label: &str) {
+    if !OWN_BAR {
+        return;
+    }
+    if let Some(at) = VIEWS.iter().position(|view| *view == label) {
+        lock(app).told[at] = None;
+    }
+    tell(app);
+}
+
+/// The window gained or lost the focus (another window in front): the buttons' marks rest while it hasn't.
+pub fn focused(app: &AppHandle, focused: bool) {
+    if !OWN_BAR {
+        return;
+    }
+    lock(app).inactive = !focused;
+    tell(app);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_page_hears_each_of_the_window_s_states() {
+        let script = Look { maximized: true, inactive: false, system_bar: true }.script();
+        assert!(script.contains("'data-maximized',true"));
+        assert!(script.contains("'data-window-inactive',false"));
+        assert!(script.contains("'data-system-bar',true"));
+        assert_ne!(Look::default().script(), script);
+    }
+
+    #[test]
+    fn the_bar_s_pages_are_the_main_window_s() {
+        assert_eq!(VIEWS, ["main", "main-cover", "main-app"]);
+    }
+}
