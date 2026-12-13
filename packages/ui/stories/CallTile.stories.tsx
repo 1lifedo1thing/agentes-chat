@@ -1,21 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { ReactNode } from "react";
 import { gradientOf } from "../src/agent/engine.js";
 import { Avatar } from "../src/components/Avatar";
 import { CallTile } from "../src/components/CallTile";
 
-/**
- * The tile takes its size from the call's grid: a 16:9 cell as wide as the stage gives it (`parameters.cell`, 360 by
- * default). A story that draws its own grid sets `cell: false`: Storybook stacks a story's decorators inside the meta's.
- */
-const cell = (Story: () => ReactNode, { parameters }: { parameters: { cell?: number | false } }) =>
-  parameters.cell === false ? (
-    <Story />
-  ) : (
-    <div style={{ width: `min(${parameters.cell ?? 360}px, 100vw - 32px)`, aspectRatio: "16 / 9", display: "grid" }}>
-      <Story />
-    </div>
-  );
 const sky = (color: string) => {
   const [top, bottom] = gradientOf(color);
   return <div style={{ background: `linear-gradient(${top}, ${bottom})` }} />;
@@ -27,7 +14,20 @@ const meta = {
   title: "Kit/Calls/CallTile",
   component: CallTile,
   parameters: { layout: "centered" },
-  decorators: [cell],
+  // The tile takes its size from the call's grid: a 16:9 cell as wide as the stage gives it (`parameters.cell`, 360 by
+  // default). A story that draws its own grid sets `cell: false`: Storybook stacks a story's decorators in the meta's.
+  decorators: [
+    (Story, { parameters }) =>
+      parameters.cell === false ? (
+        <Story />
+      ) : (
+        <div
+          style={{ width: `min(${parameters.cell ?? 360}px, 100vw - 32px)`, aspectRatio: "16 / 9", display: "grid" }}
+        >
+          <Story />
+        </div>
+      ),
+  ],
   args: { name: "Ada", face: ada, backdrop: sky("sky"), color: "sky" },
 } satisfies Meta<typeof CallTile>;
 
