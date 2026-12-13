@@ -2,7 +2,7 @@ import type { AiAccounts, PlanAccountInfo, PlanAccountUsage, PlanUseKind } from 
 import { keys, useApi, useModels, usePlanUsage } from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { formatPercent, formatUsd, joinNames } from "@agenteschat/client/lib/format";
-import { accountKinds } from "@agenteschat/client/lib/plan-usage";
+import { accountKinds, apiBudgetShare, budgetLevel } from "@agenteschat/client/lib/plan-usage";
 import { planName } from "@agenteschat/client/lib/plans";
 import { AUTO, apiProviderOf } from "@agenteschat/client/lib/providers";
 import {
@@ -175,9 +175,6 @@ export function HandoffNudge({ account }: { account: PlanAccountUsage }) {
   );
 }
 
-/** At 80% an agent's budget warns (its alert's mark), at 100% the agent stops: its share takes the matching tone. */
-const budgetLevel = (percent: number) => (percent >= 100 ? "over" : percent >= 80 ? "almost" : undefined);
-
 /**
  * The API per agent this month: each one's share of its budget, the bar in the agent's colour beside its face, and the
  * money where the server sent it. The rows share one grid's columns, so every bar starts and ends on one edge.
@@ -203,8 +200,7 @@ export function ApiCard() {
         {data.api.map((a) => {
           const agent = dir.anyAgent(a.agentId);
           const name = agent?.name ?? a.name;
-          // The server's percent has one decimal, so a tiny spend comes as 0: the money, when sent, is exact.
-          const percent = a.costUsd !== undefined && a.budgetUsd ? (a.costUsd / a.budgetUsd) * 100 : a.budgetPercent;
+          const percent = apiBudgetShare(a);
           const [light, deep] = agentGradient(colorOf(agent));
           const shown = Math.min(100, percent);
           return (
@@ -220,7 +216,7 @@ export function ApiCard() {
               <span className="plan-api__meter">
                 <Meter value={shown} max={100} label={t("settings.usageAgentMeter", { name })} fill={{ light, deep }} />
               </span>
-              <b className="plan-api__pct" data-level={budgetLevel(percent)}>
+              <b className="plan-api__pct" data-level={budgetLevel(percent) ?? undefined}>
                 {formatPercent(locale, percent)}
               </b>
               {a.costUsd !== undefined && a.budgetUsd !== undefined && (
