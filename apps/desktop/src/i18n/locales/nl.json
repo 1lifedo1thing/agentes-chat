@@ -1128,7 +1128,6 @@
     "button": "Rapport versturen",
     "title": "Rapport naar agentes.chat versturen",
     "noteLabel": "Wat gebeurde er? (optioneel)",
-    "notePlaceholder": "Wat je deed toen het stopte",
     "emailLabel": "E-mail voor een antwoord (optioneel)",
     "showAll": "Alles bekijken wat wordt verstuurd",
     "copy": "Rapport kopiëren",
@@ -1145,8 +1144,6 @@
     "errorUnreachable": "agentes.chat reageerde niet. Probeer het opnieuw of kopieer het rapport.",
     "errorRefused": "agentes.chat heeft dit rapport niet geaccepteerd (het komt misschien van een oudere versie). Kopieer het rapport in plaats daarvan.",
     "emailInvalid": "Dat e-mailadres lijkt niet te kloppen. Pas het aan of laat het leeg.",
-    "coverLead": "We krijgen de versie van deze app, de voorbereidingsstappen van de server en de laatste logregels. Nooit namen, adressen of sleutels.",
-    "computerLead": "We krijgen de appversie van deze computer, de status en de laatste logregels. Nooit namen, adressen of sleutels.",
     "oldApp": "De agentes.chat-app op deze computer is te oud om de details mee te sturen. Werk hem bij en probeer het opnieuw.",
     "offApp": "Versturen staat uit in deze app (PROBLEM_REPORT_URL=off). Kopieer het rapport om het te delen."
   },

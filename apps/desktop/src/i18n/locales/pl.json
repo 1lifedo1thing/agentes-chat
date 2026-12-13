@@ -1138,7 +1138,6 @@
     "button": "Wyślij raport",
     "title": "Wyślij raport do agentes.chat",
     "noteLabel": "Co się stało? (opcjonalnie)",
-    "notePlaceholder": "Co robiłeś, gdy przestało działać",
     "emailLabel": "E-mail do odpowiedzi (opcjonalnie)",
     "showAll": "Zobacz wszystko, co jest wysyłane",
     "copy": "Kopiuj raport",
@@ -1155,8 +1154,6 @@
     "errorUnreachable": "agentes.chat nie odpowiedział. Spróbuj ponownie albo skopiuj raport.",
     "errorRefused": "agentes.chat nie przyjął tego raportu (może pochodzić ze starszej wersji). Zamiast tego skopiuj raport.",
     "emailInvalid": "Ten e-mail wygląda na niepoprawny. Popraw go albo zostaw puste.",
-    "coverLead": "Dostajemy wersję tej aplikacji, kroki przygotowania serwera i ostatnie wiersze logu. Nigdy nazw, adresów ani kluczy.",
-    "computerLead": "Dostajemy wersję aplikacji na tym komputerze, jej stan i ostatnie wiersze logu. Nigdy nazw, adresów ani kluczy.",
     "oldApp": "Aplikacja agentes.chat na tym komputerze jest za stara, by dodać szczegóły. Zaktualizuj ją i spróbuj ponownie.",
     "offApp": "Wysyłanie jest wyłączone w tej aplikacji (PROBLEM_REPORT_URL=off). Skopiuj raport, aby go udostępnić."
   },

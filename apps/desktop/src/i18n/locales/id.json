@@ -1123,7 +1123,6 @@
     "button": "Kirim laporan",
     "title": "Kirim laporan ke agentes.chat",
     "noteLabel": "Apa yang terjadi? (opsional)",
-    "notePlaceholder": "Apa yang sedang kamu lakukan saat berhenti",
     "emailLabel": "Email untuk balasan (opsional)",
     "showAll": "Lihat semua yang dikirim",
     "copy": "Salin laporan",
@@ -1140,8 +1139,6 @@
     "errorUnreachable": "agentes.chat tidak menjawab. Coba lagi, atau salin laporannya.",
     "errorRefused": "agentes.chat tidak menerima laporan ini (mungkin dari versi lama). Salin laporannya saja.",
     "emailInvalid": "Email itu sepertinya tidak benar. Perbaiki atau biarkan kosong.",
-    "coverLead": "Kami menerima versi aplikasi ini, langkah persiapan server, dan baris terakhir log. Tidak pernah nama, alamat, atau kunci.",
-    "computerLead": "Kami menerima versi aplikasi di komputer ini, statusnya, dan baris terakhir log. Tidak pernah nama, alamat, atau kunci.",
     "oldApp": "Aplikasi agentes.chat di komputer ini terlalu lama untuk menambahkan detailnya. Perbarui, lalu coba lagi.",
     "offApp": "Pengiriman dimatikan di aplikasi ini (PROBLEM_REPORT_URL=off). Salin laporan untuk membagikannya."
   },

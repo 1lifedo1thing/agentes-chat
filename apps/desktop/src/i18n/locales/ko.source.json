@@ -2873,9 +2873,6 @@
   "report.noteLabel": {
     "value": "What happened? (optional)"
   },
-  "report.notePlaceholder": {
-    "value": "What you were doing when it stopped"
-  },
   "report.emailLabel": {
     "value": "Email for a reply (optional)"
   },
@@ -2923,12 +2920,6 @@
   },
   "report.emailInvalid": {
     "value": "That email doesn't look right. Fix it or leave it empty."
-  },
-  "report.coverLead": {
-    "value": "We get this app's version, the server's setup steps and the last log lines. Never names, addresses or keys."
-  },
-  "report.computerLead": {
-    "value": "We get this computer's app version, its state and the last log lines. Never names, addresses or keys."
   },
   "report.oldApp": {
     "value": "This computer's agentes.chat app is too old to add its details. Update it, then try again."

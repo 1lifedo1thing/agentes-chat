@@ -72,6 +72,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* Copy report, under what it copies. */
+.dk-report__all > button {
+  margin-top: 8px;
+}
 .dk-report__acts {
   display: flex;
   justify-content: flex-end;
@@ -80,7 +84,7 @@
   margin-top: 16px;
 }
 /* The cover's own buttons: in Settings they are the app's (`.ac-btn`). */
-.dk-report__acts button:not(.ac-btn) {
+:is(.dk-report__acts, .dk-report__all) button:not(.ac-btn) {
   font: inherit;
   font-weight: 600;
   height: 40px;
@@ -91,16 +95,16 @@
   color: #151514;
   cursor: pointer;
 }
-.dk-report__acts button.is-primary:not(.ac-btn) {
+:is(.dk-report__acts, .dk-report__all) button.is-primary:not(.ac-btn) {
   border-color: #0063d1;
   background: #0063d1;
   color: #fff;
 }
-.dk-report__acts button:not(.ac-btn):disabled {
+:is(.dk-report__acts, .dk-report__all) button:not(.ac-btn):disabled {
   opacity: 0.5;
   cursor: default;
 }
-.dk-report__acts button:not(.ac-btn):focus-visible,
+:is(.dk-report__acts, .dk-report__all) button:not(.ac-btn):focus-visible,
 .dk-report__input:focus-visible {
   outline: 2px solid #0063d1;
   outline-offset: 2px;
@@ -122,7 +126,7 @@
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   }
   .dk-report__input,
-  .dk-report__acts button:not(.ac-btn) {
+  :is(.dk-report__acts, .dk-report__all) button:not(.ac-btn) {
     background: #242423;
     color: inherit;
     border-color: rgba(255, 255, 255, 0.14);

@@ -1123,7 +1123,6 @@
     "button": "发送报告",
     "title": "向 agentes.chat 发送报告",
     "noteLabel": "发生了什么？（可选）",
-    "notePlaceholder": "停止时你正在做什么",
     "emailLabel": "用于回复的邮箱（可选）",
     "showAll": "查看发送的全部内容",
     "copy": "复制报告",
@@ -1140,8 +1139,6 @@
     "errorUnreachable": "agentes.chat 没有响应。请重试，或复制报告。",
     "errorRefused": "agentes.chat 未接受此报告（可能来自旧版本）。请改为复制报告。",
     "emailInvalid": "这个邮箱看起来不对。请修改或留空。",
-    "coverLead": "我们会收到此应用的版本、服务器的准备步骤和日志的最后几行。绝不包括名称、地址或密钥。",
-    "computerLead": "我们会收到这台电脑上应用的版本、它的状态和日志的最后几行。绝不包括名称、地址或密钥。",
     "oldApp": "这台电脑上的 agentes.chat 应用版本太旧，无法添加详细信息。请更新后重试。",
     "offApp": "此应用已关闭发送（PROBLEM_REPORT_URL=off）。请复制报告来分享。"
   },

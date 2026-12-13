@@ -1128,7 +1128,6 @@
     "button": "Rapor gönder",
     "title": "agentes.chat'e rapor gönderin",
     "noteLabel": "Ne oldu? (isteğe bağlı)",
-    "notePlaceholder": "Durduğunda ne yapıyordunuz",
     "emailLabel": "Yanıt için e-posta (isteğe bağlı)",
     "showAll": "Gönderilen her şeyi görün",
     "copy": "Raporu kopyala",
@@ -1145,8 +1144,6 @@
     "errorUnreachable": "agentes.chat yanıt vermedi. Tekrar deneyin veya raporu kopyalayın.",
     "errorRefused": "agentes.chat bu raporu kabul etmedi (eski bir sürümden olabilir). Bunun yerine raporu kopyalayın.",
     "emailInvalid": "Bu e-posta doğru görünmüyor. Düzeltin veya boş bırakın.",
-    "coverLead": "Bu uygulamanın sürümünü, sunucunun hazırlık adımlarını ve günlüğün son satırlarını alırız. Asla adları, adresleri veya anahtarları almayız.",
-    "computerLead": "Bu bilgisayardaki uygulamanın sürümünü, durumunu ve günlüğün son satırlarını alırız. Asla adları, adresleri veya anahtarları almayız.",
     "oldApp": "Bu bilgisayardaki agentes.chat uygulaması ayrıntılarını eklemek için çok eski. Güncelleyin ve tekrar deneyin.",
     "offApp": "Bu uygulamada gönderme kapalı (PROBLEM_REPORT_URL=off). Paylaşmak için raporu kopyalayın."
   },

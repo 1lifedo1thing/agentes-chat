@@ -321,7 +321,6 @@ function sendReport() {
       const known = knownServers([server, status?.url, status?.publicUrl]);
       unmount = mountReportPanel(host, {
         words: strings.report,
-        lead: strings.report.coverLead,
         report: coverReport(parts, about, known, systemLocale()),
         onClose: close,
       });
@@ -329,7 +328,6 @@ function sendReport() {
     () => {
       unmount = mountReportPanel(host, {
         words: strings.report,
-        lead: strings.report.coverLead,
         report: null,
         onClose: close,
       });
