@@ -892,6 +892,7 @@ pub fn run() {
             cover::cover_hold,
             cover::cover_server,
             cover::cover_details,
+            title_bar::window_button,
             prepare::screen_access,
             prepare::screen_request,
             prepare::disk_access,

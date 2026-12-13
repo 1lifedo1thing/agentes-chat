@@ -103,6 +103,35 @@ pub fn focused(app: &AppHandle, focused: bool) {
     tell(app);
 }
 
+/// Maximizes the window, or restores it when it is maximized.
+pub fn toggle_maximize(window: &tauri::Window) -> tauri::Result<()> {
+    if window.is_maximized()? {
+        window.unmaximize()
+    } else {
+        window.maximize()
+    }
+}
+
+/// The window's own buttons, from the pages that draw them (the site, its cover, the app layer): only the main window,
+/// only these three. Close is the system's close (the window goes to the background, lib.rs).
+#[tauri::command]
+pub fn window_button(app: AppHandle, webview: tauri::Webview, button: String) -> Result<(), String> {
+    if !matches!(webview.label(), main_window::LABEL | cover::LABEL | app_layer::LABEL) {
+        return Err("only the main window's pages ask this".into());
+    }
+    if !OWN_BAR {
+        return Err("the system draws this window's buttons".into());
+    }
+    let window = app.get_window(main_window::LABEL).ok_or("no main window")?;
+    match button.as_str() {
+        "minimize" => window.minimize(),
+        "maximize" => toggle_maximize(&window),
+        "close" => window.close(),
+        _ => return Err("not a window button".into()),
+    }
+    .map_err(|e| e.to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
