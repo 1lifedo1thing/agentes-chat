@@ -1,8 +1,8 @@
-# 0303. Work autonomously in a shared browser tab
+# 0304. Work autonomously in a shared browser tab
 
 - Status: Proposed
 - Date: 2026-12-12
-- Amends ADR 0302. Agent approval levels remain as defined by ADR 0173.
+- Amends ADR 0303. Agent approval levels remain as defined by ADR 0173.
 
 ## Context
 

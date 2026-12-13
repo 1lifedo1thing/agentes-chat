@@ -3022,8 +3022,22 @@
     {
       "idx": 436,
       "version": "7",
-      "when": 1797161041792,
-      "tag": "0436_browser_devices",
+      "when": 1797161658717,
+      "tag": "0436_drop_schema_leftovers",
+      "breakpoints": true
+    },
+    {
+      "idx": 437,
+      "version": "7",
+      "when": 1797164583353,
+      "tag": "0437_drive_links_until_revoked",
+      "breakpoints": true
+    },
+    {
+      "idx": 438,
+      "version": "7",
+      "when": 1797167768408,
+      "tag": "0438_browser_devices",
       "breakpoints": true
     }
   ]

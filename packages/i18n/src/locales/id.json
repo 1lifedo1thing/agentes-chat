@@ -13706,7 +13706,7 @@
     "selection": "Pilihan",
     "selected_other": "{{count}} dipilih",
     "clearSelection": "Hapus pilihan",
-    "copyLinks": "Salin tautan",
+    "copyLinks": "Salin tautan internal",
     "linksCopied_other": "{{count}} tautan disalin.",
     "moveToTrash": "Pindahkan ke sampah",
     "details": "Detail {{title}}",
@@ -20939,7 +20939,7 @@
     },
     "request_public_link": {
       "label": "Minta tautan publik",
-      "description": "Meminta konfirmasi Anda untuk tautan publik sementara ke file Drive, folder, atau Drive bersama."
+      "description": "Meminta konfirmasi Anda untuk tautan publik ke file Drive, folder, atau Drive bersama."
     },
     "list_issues": {
       "label": "Lihat tugas",
@@ -23076,20 +23076,21 @@
     "closed": "Paket ini sudah dikonfirmasi atau diabaikan."
   },
   "publicLink": {
-    "title": "Tautan publik sementara",
+    "title": "Tautan publik",
     "copy": "Salin tautan publik",
+    "copied": "Tautan publik disalin",
+    "manualCopy": "Salin tautan yang dipilih secara manual.",
     "workspace": "Salin tautan internal",
     "create": "Buat tautan publik",
-    "change": "Ubah durasi",
+    "createDay": "Buat tautan untuk 24 jam",
+    "renew": "Perbarui untuk 24 jam",
     "changed": "Durasi tautan diperbarui",
     "revoke": "Cabut tautan",
     "revoked": "Tautan dicabut",
     "created": "Tautan publik dibuat",
     "expiry": "Kedaluwarsa {{when}}",
-    "duration": "Durasi mulai sekarang",
-    "hour": "1 jam",
+    "never": "Tanpa kedaluwarsa",
     "day": "24 jam",
-    "week": "7 hari",
     "file": "Siapa pun yang memiliki tautan bisa melihat dan mengunduh versi ini tanpa masuk.",
     "files": "Siapa pun yang memiliki tautan bisa melihat dan mengunduh versi tersimpan tanpa masuk. File pribadi, percakapan, dan unggahan berikutnya tidak disertakan.",
     "countLabel": "File untuk dibagikan · {{total}}",
@@ -23103,6 +23104,7 @@
     "unavailableText": "Tautan mungkin kedaluwarsa atau dicabut. Minta tautan baru.",
     "noPreview": "Unduh file untuk membukanya di perangkat Anda.",
     "permission": "Siapa pun bisa membuka “{{name}}” tanpa masuk selama {{minutes}} menit. File yang disertakan · {{total}}",
+    "permissionPeriod": "{{duration}} · Siapa pun bisa membuka “{{name}}” tanpa masuk. File yang disertakan · {{total}}",
     "replace": "Tautan saat ini akan diganti."
   },
   "share": {

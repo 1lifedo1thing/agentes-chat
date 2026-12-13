@@ -1174,6 +1174,15 @@ export const SHOTS: Shot[] = [
     sheet: true,
   },
   {
+    area: "Files",
+    screen: "Share file",
+    state: "Public until revoked",
+    world: "published-until-revoked",
+    route: "(app)/file-share.tsx",
+    path: `/file-share?id=${FIRST_FILE_ID}`,
+    sheet: true,
+  },
+  {
     area: "Chat",
     screen: "Agent package",
     state: "Awaiting confirmation",

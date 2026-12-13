@@ -1,4 +1,4 @@
-# 0302. A browser profile as a personal device
+# 0303. A browser profile as a personal device
 
 - Status: Proposed
 - Date: 2026-12-12
@@ -36,7 +36,7 @@ for a runner. The person may have several browser profiles or use a different de
    list and local origin approval both apply. Page code is packaged with the extension. There is no remote script
    or general browser protocol command in the contract. The person sees which agent is acting and can take over.
    The sharing gesture authorizes routine actions in that tab, subject to the checks in
-   [ADR 0303](0303-browser-autonomy.md).
+   [ADR 0304](0304-browser-autonomy.md).
 
 ## Consequences
 

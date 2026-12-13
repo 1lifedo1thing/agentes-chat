@@ -1535,30 +1535,34 @@ const callsWorld: World = {
   },
 };
 
+const publishedFile = (expiresAt: string | null): World => ({
+  signedIn: true,
+  state: team,
+  prepare: (api) => {
+    teamApi(api);
+    api.artifacts.inspectLink = async () => ({
+      title: "Meeting notes",
+      count: 1,
+      snapshot: "reviewed",
+      link: {
+        id: "review",
+        url: "https://example.com/s/JDPd72S0FEKc24oiE9Rf4w",
+        viewUrl: "https://example.com/api/public-drive/JDPd72S0FEKc24oiE9Rf4w/view",
+        expiresAt,
+      },
+    });
+  },
+  made: firstFile,
+});
+
 export const WORLDS: Record<string, World> = {
   calls: callsWorld,
   team: { signedIn: true, state: team, prepare: teamApi, made: firstFile },
   "package-review": { signedIn: true, ...packageStory(bundle) },
   "package-apps": { signedIn: true, ...packageStory(studioApps) },
   "package-installed": { signedIn: true, ...packageStory(installedStudio) },
-  "published-file": {
-    signedIn: true,
-    state: team,
-    prepare: (api) => {
-      teamApi(api);
-      api.artifacts.inspectLink = async () => ({
-        title: "Meeting notes",
-        count: 1,
-        snapshot: "reviewed",
-        link: {
-          id: "review",
-          url: "https://example.com/s/JDPd72S0FEKc24oiE9Rf4w",
-          expiresAt: "2027-04-05T15:00:00.000Z",
-        },
-      });
-    },
-    made: firstFile,
-  },
+  "published-file": publishedFile("2027-04-05T15:00:00.000Z"),
+  "published-until-revoked": publishedFile(null),
   /** Ada reads and writes the Drive: her What she can use says what that gives, behind each area's ⓘ. */
   "drive-access": {
     signedIn: true,

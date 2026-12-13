@@ -13,6 +13,7 @@ import {
   publicDrivePreview,
   ValidationError,
 } from "@agenteschat/engine";
+import { DRIVE_LINK_DEFAULT_MINUTES } from "@agenteschat/tokens/files";
 import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
 import type { Context } from "hono";
 import { rangedResponse, storedResponse } from "../http/byte-range";
@@ -30,8 +31,10 @@ import {
 } from "./app/context";
 
 const target = z.object({ artifactId: z.uuid().optional(), folderId: z.uuid().optional() }).strict();
-const duration = z.number().int().min(1).max(DRIVE_LINK_MAX_MINUTES);
-const Link = z.object({ id: z.uuid(), url: z.string(), expiresAt: z.string() });
+const duration = z
+  .union([z.number().int().min(1).max(DRIVE_LINK_MAX_MINUTES), z.literal("never")])
+  .default(DRIVE_LINK_DEFAULT_MINUTES);
+const Link = z.object({ id: z.uuid(), url: z.string(), viewUrl: z.string(), expiresAt: z.string().nullable() });
 const Inspection = z.object({ title: z.string(), count: z.number(), snapshot: z.string(), link: Link.nullable() });
 const tags = ["Drive"];
 const path = "/organizations/{orgId}/drive/public-link";
@@ -45,15 +48,15 @@ function linkDeps(deps: AppDeps, publicUrl = deps.config.PUBLIC_URL): PublicLink
 export function driveLinkRoutes(deps: AppDeps) {
   const app = createAppRouter(deps);
   app.use("/organizations/*", requireSession(deps.auth));
-  const local = async (c: Context) => linkDeps(deps, await requestBaseUrl(deps, c.req.raw.headers));
+  const local = async (c: Context) =>
+    linkDeps(deps, deps.config.DRIVE_PUBLIC_URL ?? (await requestBaseUrl(deps, c.req.raw.headers)));
   app.openapi(
     createRoute({
       method: "get",
       path,
       security,
       tags,
-      summary:
-        "Review the saved files and current temporary link. Without a file or folder this means the shared Drive.",
+      summary: "Review the saved files and current public link. Without a file or folder this means the shared Drive.",
       request: { params: OrgParams, query: target },
       responses: { 200: json(Inspection), ...errors },
     }),
@@ -69,7 +72,8 @@ export function driveLinkRoutes(deps: AppDeps) {
       path,
       security,
       tags,
-      summary: "Publish the reviewed selection. A replacement invalidates the previous link.",
+      summary:
+        "Publish for 24 hours by default, or set minutes to 'never' for access until revoked. Replaces the previous link.",
       request: { params: OrgParams, body: body(target.extend({ minutes: duration, snapshot: z.string().length(64) })) },
       responses: { 201: json(Link, "Created"), ...errors },
     }),
@@ -85,8 +89,8 @@ export function driveLinkRoutes(deps: AppDeps) {
       path: `${path}/{id}`,
       security,
       tags,
-      summary: "Change the time remaining without changing the public address",
-      request: { params, body: body(z.object({ minutes: duration })) },
+      summary: "Set the lifetime from now without changing the public address or saved files.",
+      request: { params, body: body(z.object({ minutes: duration }).strict()) },
       responses: { 200: json(Link), ...errors },
     }),
     async (c) => {
@@ -142,6 +146,7 @@ export function registerDriveShortLinks(app: OpenAPIHono, deps: AppDeps, webDir?
     const code = c.req.param("code") ?? "";
     if (
       deps.config.NODE_ENV === "development" &&
+      !deps.config.DRIVE_PUBLIC_URL &&
       deps.config.PUBLIC_URL === "http://localhost:3000" &&
       /^[A-Za-z0-9_-]{22}$/.test(code)
     )
@@ -160,14 +165,15 @@ export function registerDriveShortLinks(app: OpenAPIHono, deps: AppDeps, webDir?
       return await read();
     } catch (error) {
       if (error instanceof ForbiddenError || error instanceof NotFoundError || error instanceof ValidationError)
-        return c.req.path.startsWith("/s/") && c.req.header("accept")?.includes("text/html")
+        return (c.req.path.startsWith("/s/") || c.req.path.endsWith("/view")) &&
+          c.req.header("accept")?.includes("text/html")
           ? viewer(c, 404)
           : unavailable();
       throw error;
     }
   };
-  const send = async (c: Context, key?: string) => {
-    const content = await publicDriveContent(linkDeps(deps), c.req.param("code") ?? "", key);
+  const send = async (c: Context, target?: { key: string } | { filename: string }) => {
+    const content = await publicDriveContent(linkDeps(deps), c.req.param("code") ?? "", target);
     if (!content) return viewer(c, 200);
     const file = content.stored ?? content.file;
     const headers = {
@@ -196,7 +202,14 @@ export function registerDriveShortLinks(app: OpenAPIHono, deps: AppDeps, webDir?
       Response.json(await openPublicDrive(linkDeps(deps), c.req.param("code")), { headers: privateHeaders }),
     ),
   );
-  app.get("/api/public-drive/:code/:key/content", (c) => guard(c, () => send(c, c.req.param("key"))));
+  app.get("/api/public-drive/:code/view", (c) =>
+    guard(c, async () => {
+      await openPublicDrive(linkDeps(deps), c.req.param("code"));
+      return viewer(c, 200);
+    }),
+  );
+  app.get("/api/public-drive/:code/:filename", (c) => guard(c, () => send(c, { filename: c.req.param("filename") })));
+  app.get("/api/public-drive/:code/:key/content", (c) => guard(c, () => send(c, { key: c.req.param("key") })));
   app.get("/api/public-drive/:code/:key/preview", (c) =>
     guard(c, async () =>
       Response.json(await publicDrivePreview(linkDeps(deps), c.req.param("code"), c.req.param("key")), {

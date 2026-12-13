@@ -15139,7 +15139,7 @@ export const ptBR = {
     selected_one: "{{count}} selecionado",
     selected_other: "{{count}} selecionados",
     clearSelection: "Limpar seleção",
-    copyLinks: "Copiar links",
+    copyLinks: "Copiar links internos",
     linksCopied_one: "Link copiado.",
     linksCopied_other: "{{count}} links copiados.",
     moveToTrash: "Mover para a lixeira",
@@ -22627,8 +22627,7 @@ export const ptBR = {
     list_issue_columns: { label: "Listar colunas do quadro", description: "Mostra a ordem e a etapa de cada coluna." },
     request_public_link: {
       label: "Solicitar link público",
-      description:
-        "Pede sua confirmação para criar um link público temporário de arquivo, pasta ou Drive compartilhado.",
+      description: "Pede sua confirmação para criar um link público de arquivo, pasta ou Drive compartilhado.",
     },
     list_issues: {
       label: "Ver tarefas",
@@ -25017,20 +25016,21 @@ export const ptBR = {
     closed: "Este pacote já foi confirmado ou descartado.",
   },
   publicLink: {
-    title: "Link público temporário",
+    title: "Link público",
     copy: "Copiar link público",
+    copied: "Link público copiado",
+    manualCopy: "Copie o link selecionado manualmente.",
     workspace: "Copiar link interno",
     create: "Criar link público",
-    change: "Alterar prazo",
+    createDay: "Criar link por 24 h",
+    renew: "Renovar por 24 h",
     changed: "Prazo do link atualizado",
     revoke: "Revogar link",
     revoked: "Link revogado",
     created: "Link público criado",
     expiry: "Expira em {{when}}",
-    duration: "Prazo a partir de agora",
-    hour: "1 hora",
+    never: "Sem expiração",
     day: "24 horas",
-    week: "7 dias",
     file: "Quem tiver o link poderá ver e baixar esta versão sem entrar na conta.",
     files:
       "Quem tiver o link poderá ver e baixar as versões salvas sem entrar na conta. Arquivos privados, conversas e novos envios ficam de fora.",
@@ -25045,6 +25045,8 @@ export const ptBR = {
     unavailableText: "Ele pode ter expirado ou sido revogado. Peça um novo link.",
     noPreview: "Baixe o arquivo para abrir no seu dispositivo.",
     permission: "Qualquer pessoa poderá abrir “{{name}}” sem login por {{minutes}} min. Arquivos incluídos · {{total}}",
+    permissionPeriod:
+      "{{duration}} · Qualquer pessoa poderá abrir “{{name}}” sem login. Arquivos incluídos · {{total}}",
     replace: "Isso substitui o link atual.",
   },
   share: {

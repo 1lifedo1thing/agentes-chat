@@ -14773,7 +14773,7 @@
     "selected_many": "{{count}} selezionati",
     "selected_other": "{{count}} selezionati",
     "clearSelection": "Annulla selezione",
-    "copyLinks": "Copia link",
+    "copyLinks": "Copia link interni",
     "linksCopied_one": "Link copiato.",
     "linksCopied_many": "{{count}} link copiati.",
     "linksCopied_other": "{{count}} link copiati.",
@@ -22251,7 +22251,7 @@
     },
     "request_public_link": {
       "label": "Richiedi un link pubblico",
-      "description": "Ti chiede di confermare un link pubblico temporaneo per un file di Drive, una cartella o il Drive condiviso."
+      "description": "Ti chiede di confermare un link pubblico per un file di Drive, una cartella o il Drive condiviso."
     },
     "list_issues": {
       "label": "Vedi attività",
@@ -24535,20 +24535,21 @@
     "closed": "Questo pacchetto è già stato confermato o scartato."
   },
   "publicLink": {
-    "title": "Link pubblico temporaneo",
+    "title": "Link pubblico",
     "copy": "Copia link pubblico",
+    "copied": "Link pubblico copiato",
+    "manualCopy": "Copia manualmente il link selezionato.",
     "workspace": "Copia link interno",
     "create": "Crea link pubblico",
-    "change": "Modifica durata",
+    "createDay": "Crea link per 24 ore",
+    "renew": "Rinnova per 24 ore",
     "changed": "Durata del link aggiornata",
     "revoke": "Revoca link",
     "revoked": "Link revocato",
     "created": "Link pubblico creato",
     "expiry": "Scade il {{when}}",
-    "duration": "Durata da ora",
-    "hour": "1 ora",
+    "never": "Senza scadenza",
     "day": "24 ore",
-    "week": "7 giorni",
     "file": "Chiunque abbia il link può vedere e scaricare questa versione senza accedere.",
     "files": "Chiunque abbia il link può vedere e scaricare le versioni salvate senza accedere. Sono esclusi i file privati, le conversazioni e i nuovi caricamenti.",
     "countLabel": "File da condividere · {{total}}",
@@ -24562,6 +24563,7 @@
     "unavailableText": "Potrebbe essere scaduto o essere stato revocato. Chiedi un nuovo link.",
     "noPreview": "Scarica il file per aprirlo sul tuo dispositivo.",
     "permission": "Chiunque potrà aprire «{{name}}» senza accedere per {{minutes}} min. File inclusi · {{total}}",
+    "permissionPeriod": "{{duration}} · Chiunque potrà aprire «{{name}}» senza accedere. File inclusi · {{total}}",
     "replace": "Il link attuale verrà sostituito."
   },
   "share": {

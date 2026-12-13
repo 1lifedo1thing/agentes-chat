@@ -326,20 +326,26 @@ export function createMockArtifacts(
       snapshot: "reviewed",
     }),
     publishLink: async (orgId, input) => {
+      record("artifacts.publishLink", orgId, input);
       const link = {
         id: mockId("link"),
         url: "https://example.com/s/JDPd72S0FEKc24oiE9Rf4w",
-        expiresAt: new Date(Date.now() + input.minutes * 60_000).toISOString(),
+        viewUrl: "https://example.com/api/public-drive/JDPd72S0FEKc24oiE9Rf4w/view",
+        expiresAt: input.minutes === "never" ? null : new Date(Date.now() + input.minutes * 60_000).toISOString(),
       };
       published.set(scope(orgId, input), link);
       return link;
     },
     changeLink: async (_orgId, id, minutes) => {
       record("artifacts.changeLink", _orgId, id, minutes);
-      const link = Array.from(published.values()).find((item) => item.id === id);
-      if (!link) throw new MockNotFoundError("Link");
-      link.expiresAt = new Date(Date.now() + minutes * 60_000).toISOString();
-      return link;
+      const entry = Array.from(published.entries()).find(([, link]) => link.id === id);
+      if (!entry) throw new MockNotFoundError("Link");
+      const updated = {
+        ...entry[1],
+        expiresAt: minutes === "never" ? null : new Date(Date.now() + minutes * 60_000).toISOString(),
+      };
+      published.set(entry[0], updated);
+      return updated;
     },
     revokeLink: async (_orgId, id) => {
       for (const [key, link] of published) if (link.id === id) published.delete(key);

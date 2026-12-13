@@ -14295,7 +14295,7 @@
     "selected_one": "{{count}} geselecteerd",
     "selected_other": "{{count}} geselecteerd",
     "clearSelection": "Selectie wissen",
-    "copyLinks": "Links kopiëren",
+    "copyLinks": "Interne links kopiëren",
     "linksCopied_one": "Link gekopieerd.",
     "linksCopied_other": "{{count}} links gekopieerd.",
     "moveToTrash": "Naar prullenbak",
@@ -21655,7 +21655,7 @@
     },
     "request_public_link": {
       "label": "Openbare link aanvragen",
-      "description": "Vraagt je een tijdelijke openbare link te bevestigen voor een Drive-bestand, een map of de gedeelde Drive."
+      "description": "Vraagt je een openbare link te bevestigen voor een Drive-bestand, een map of de gedeelde Drive."
     },
     "list_issues": {
       "label": "Taken bekijken",
@@ -23896,20 +23896,21 @@
     "closed": "Dit pakket is al bevestigd of genegeerd."
   },
   "publicLink": {
-    "title": "Tijdelijke openbare link",
+    "title": "Openbare link",
     "copy": "Openbare link kopiëren",
+    "copied": "Openbare link gekopieerd",
+    "manualCopy": "Kopieer de geselecteerde link handmatig.",
     "workspace": "Interne link kopiëren",
     "create": "Openbare link maken",
-    "change": "Duur wijzigen",
+    "createDay": "Link voor 24 uur maken",
+    "renew": "Voor 24 uur verlengen",
     "changed": "Geldigheidsduur bijgewerkt",
     "revoke": "Link intrekken",
     "revoked": "Link ingetrokken",
     "created": "Openbare link gemaakt",
     "expiry": "Verloopt op {{when}}",
-    "duration": "Duur vanaf nu",
-    "hour": "1 uur",
+    "never": "Verloopt niet",
     "day": "24 uur",
-    "week": "7 dagen",
     "file": "Iedereen met de link kan deze versie zonder inloggen bekijken en downloaden.",
     "files": "Iedereen met de link kan de opgeslagen versies zonder inloggen bekijken en downloaden. Privébestanden, gesprekken en latere uploads blijven uitgesloten.",
     "countLabel": "Te delen bestanden · {{total}}",
@@ -23923,6 +23924,7 @@
     "unavailableText": "De link is mogelijk verlopen of ingetrokken. Vraag een nieuwe link aan.",
     "noPreview": "Download het bestand om het op je apparaat te openen.",
     "permission": "Iedereen kan ‘{{name}}’ {{minutes}} min. zonder inloggen openen. Inbegrepen bestanden · {{total}}",
+    "permissionPeriod": "{{duration}} · Iedereen kan ‘{{name}}’ zonder inloggen openen. Inbegrepen bestanden · {{total}}",
     "replace": "Dit vervangt de huidige link."
   },
   "share": {

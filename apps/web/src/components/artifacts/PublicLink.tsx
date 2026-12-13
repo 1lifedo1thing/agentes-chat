@@ -1,11 +1,11 @@
 import { type DriveLinkTarget, useDriveLink } from "@agenteschat/client";
 import { errorText, knownErrorText } from "@agenteschat/client/lib/errors";
-import { Button, Dialog, DialogBody, Icon, Input, Select, Skeleton, SkeletonGroup } from "@agenteschat/ui";
-import { useState } from "react";
+import { Button, Dialog, DialogBody, Icon, Input, Locked, Skeleton, SkeletonGroup, Switch } from "@agenteschat/ui";
+import { useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { copyText } from "@/lib/context-menu";
-import { useToast } from "@/lib/toast";
+import { useSaid, useToast } from "@/lib/toast";
 import "./public-link.css";
 
 /** Publishing is a separate action. Saving the workspace access list never publishes anything. */
@@ -13,121 +13,127 @@ export function PublicLink({ target }: { target: DriveLinkTarget }) {
   const { t, i18n } = useTranslation();
   const { org } = useOrg();
   const toast = useToast();
-  const [duration, setDuration] = useState("60");
-  const { inspection, change } = useDriveLink(org.id, target);
+  const { said, say, unsay } = useSaid<"created" | "changed" | "revoked" | "copied">();
+  const copied = said?.text === "copied";
+  const switchId = useId();
+  const address = useRef<HTMLInputElement>(null);
+  const { inspection, pending, publicUrl, neverExpires, setNeverExpires, publish, renew, revoke } = useDriveLink(
+    org.id,
+    target,
+    {
+      onSuccess: (event) => say(event),
+      onError: (e) => toast.show(errorText(t, e, i18n.language), "error"),
+    },
+  );
   const data = inspection.data;
   const link = data?.link;
-  const pending = change.isPending;
-  const minutes = Number(duration);
-  const error = (e: unknown) => toast.show(errorText(t, e, i18n.language), "error");
-  const save = () => {
-    if (!data) return;
-    change.mutate(
-      link ? { kind: "change", id: link.id, minutes } : { kind: "publish", snapshot: data.snapshot, minutes },
-      {
-        onSuccess: () => toast.show(t(link ? "publicLink.changed" : "publicLink.created"), "success"),
-        onError: error,
+  const copy = () =>
+    copyText(
+      publicUrl,
+      () => say("copied"),
+      () => {
+        unsay();
+        address.current?.focus();
+        address.current?.select();
+        toast.show(t("publicLink.manualCopy"), "info");
       },
     );
-  };
   return (
     <section
       className={target.artifactId ? "public-link public-link--file" : "public-link"}
       aria-label={t("publicLink.title")}
     >
-      <div className="public-link__heading">
-        <Icon name="globe" size={20} />
-        <strong>{t("publicLink.title")}</strong>
-      </div>
-      <p>{t(target.artifactId ? "publicLink.file" : "publicLink.files")}</p>
-      {inspection.isError ? (
-        <div role="alert">
-          {knownErrorText(t, inspection.error, i18n.language) ?? t("publicLink.failed")}{" "}
-          <Button variant="link" onClick={() => void inspection.refetch()}>
-            {t("common.retry")}
-          </Button>
-        </div>
-      ) : !data ? (
-        <SkeletonGroup label={t("publicLink.loading")}>
-          <Skeleton height={32} />
-        </SkeletonGroup>
-      ) : (
-        <>
-          {link ? (
-            <>
-              <div className="public-link__address">
-                <Input
-                  dir="ltr"
-                  readOnly
-                  value={link.url}
-                  aria-label={t("publicLink.title")}
-                  onFocus={(event) => event.currentTarget.select()}
-                />
-                <Button
-                  iconOnly
-                  icon="copy"
-                  aria-label={t("publicLink.copy")}
-                  title={t("publicLink.copy")}
-                  onClick={() => void copyText(link.url, () => toast.show(t("share.copied")))}
-                />
-              </div>
-              <div className="public-link__heading">
-                <Icon name="clock" size={16} />
-                {t("publicLink.expiry", {
-                  when: new Date(link.expiresAt).toLocaleString(i18n.language, {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  }),
-                })}
-              </div>
-            </>
-          ) : (
-            !target.artifactId && (
-              <strong>{data.count ? t("publicLink.countLabel", { total: data.count }) : t("publicLink.empty")}</strong>
-            )
+      <span className="ac-visually-hidden" role="status">
+        {said && t(`publicLink.${said.text}`)}
+      </span>
+      <Locked when={pending !== null}>
+        <div className="public-link__heading">
+          <strong>
+            <Icon name="globe" size={20} />
+            {t("publicLink.title")}
+          </strong>
+          {!inspection.isError && data && (link || data.count > 0) && (
+            <label htmlFor={switchId}>
+              {t("publicLink.never")}
+              <Switch
+                id={switchId}
+                checked={neverExpires}
+                onCheckedChange={setNeverExpires}
+                disabled={inspection.isFetching}
+              />
+            </label>
           )}
-          {(link || data.count > 0) && (
-            <div className="public-link__actions">
-              <Select
-                size="sm"
-                aria-label={t("publicLink.duration")}
-                value={duration}
-                onValueChange={setDuration}
-                disabled={pending}
-                options={[
-                  { value: "60", label: t("publicLink.hour") },
-                  { value: "1440", label: t("publicLink.day") },
-                  { value: "10080", label: t("publicLink.week") },
-                ]}
+        </div>
+        <p>{t(target.artifactId ? "publicLink.file" : "publicLink.files")}</p>
+        {inspection.isError ? (
+          <div role="alert">
+            {knownErrorText(t, inspection.error, i18n.language) ?? t("publicLink.failed")}{" "}
+            <Button variant="link" onClick={() => void inspection.refetch()}>
+              {t("common.retry")}
+            </Button>
+          </div>
+        ) : !data ? (
+          <SkeletonGroup label={t("publicLink.loading")}>
+            <Skeleton height={32} />
+          </SkeletonGroup>
+        ) : link ? (
+          <>
+            <div className="public-link__address">
+              <Input
+                ref={address}
+                dir="ltr"
+                readOnly
+                value={publicUrl}
+                aria-label={t("publicLink.title")}
+                onFocus={(event) => event.currentTarget.select()}
               />
               <Button
-                size="sm"
-                onClick={save}
-                disabled={pending || inspection.isFetching}
-                loading={pending && change.variables?.kind !== "revoke"}
-              >
-                {t(link ? "publicLink.change" : "publicLink.create")}
-              </Button>
-              {link && (
-                <Button
-                  size="sm"
-                  variant="danger"
-                  disabled={pending}
-                  loading={pending && change.variables?.kind === "revoke"}
-                  onClick={() =>
-                    change.mutate(
-                      { kind: "revoke", id: link.id },
-                      { onSuccess: () => toast.show(t("publicLink.revoked"), "success"), onError: error },
-                    )
-                  }
-                >
+                iconOnly
+                icon={copied ? "check" : "copy"}
+                aria-label={t("publicLink.copy")}
+                title={t(copied ? "publicLink.copied" : "publicLink.copy")}
+                onClick={() => void copy()}
+              />
+            </div>
+            <div className="public-link__actions">
+              {link.expiresAt && (
+                <span className="public-link__expiry">
+                  <Icon name={said?.text === "changed" ? "check" : "clock"} size={16} />
+                  {t("publicLink.expiry", {
+                    when: new Date(link.expiresAt).toLocaleString(i18n.language, {
+                      day: "numeric",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }),
+                  })}
+                </span>
+              )}
+              <div className="public-link__buttons">
+                {!neverExpires && (
+                  <Button size="sm" onClick={renew} disabled={inspection.isFetching} loading={pending === "change"}>
+                    {t("publicLink.renew")}
+                  </Button>
+                )}
+                <Button size="sm" variant="danger" loading={pending === "revoke"} onClick={revoke}>
                   {t("publicLink.revoke")}
                 </Button>
-              )}
+              </div>
             </div>
-          )}
-        </>
-      )}
+          </>
+        ) : (
+          <div className="public-link__actions">
+            {!target.artifactId && (
+              <strong>{data.count ? t("publicLink.countLabel", { total: data.count }) : t("publicLink.empty")}</strong>
+            )}
+            {data.count > 0 && (
+              <Button size="sm" onClick={publish} disabled={inspection.isFetching} loading={pending === "publish"}>
+                {t(neverExpires ? "publicLink.create" : "publicLink.createDay")}
+              </Button>
+            )}
+          </div>
+        )}
+      </Locked>
     </section>
   );
 }
