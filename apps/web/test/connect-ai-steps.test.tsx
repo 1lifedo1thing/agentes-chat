@@ -2289,7 +2289,7 @@ describe("All agents: one plan for the team, a login per agent", () => {
     await choose("ChatGPT");
     const panel = within(dialog).getByRole("region", { name: "Seu plano do ChatGPT" });
     expect(panel.textContent).toContain(
-      "walt@acme.com saiu da conta aqui. Entre de novo nela e os agentes dela continuam com ela.",
+      "walt@acme.com está desconectada aqui. Entre de novo nela e os agentes dela continuam com ela.",
     );
     await withPopup(() => click(within(panel).getByRole("button", { name: "Entrar com ChatGPT" })));
     await settle(6);
