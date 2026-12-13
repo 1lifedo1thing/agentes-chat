@@ -11372,6 +11372,10 @@ html:not([data-pointer]) .ac-recur__day:focus-visible {
   flex: none;
   translate: 0 calc(10px - var(--cap-mid) - 50%);
 }
+/* With a hint after it, the title stays one box (its count 8 after its words), the mark after its last letter. */
+.ac-hintline > .ac-grouphead__title:first-child {
+  display: inline-flex;
+}
 .ac-grouphead__count {
   font-weight: 500;
   color: var(--faint);
@@ -15367,10 +15371,9 @@ html:not([data-pointer]) .ac-disclosure__summary:not(.ac-foldrow__head):focus-vi
   font-size: var(--text-sm);
   line-height: 18px;
 }
+/* Words, so a long name wraps and its › follows its last word, never the line's far end. */
 .ac-setpath > li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
+  min-width: 0;
 }
 /* The › ends a segment, so a path that wraps ends its line with it instead of starting the next one. */
 .ac-setpath > li:not(:last-child)::after {
