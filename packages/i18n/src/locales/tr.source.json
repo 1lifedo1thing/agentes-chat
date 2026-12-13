@@ -2258,9 +2258,6 @@
   "onboarding.flow.ai.title": {
     "value": "Now, the AI you already pay for"
   },
-  "onboarding.flow.ai.lead": {
-    "value": "{{name}} thinks with it, at no extra cost here. As soon as you connect it, the first delivery starts."
-  },
   "onboarding.flow.ai.later": {
     "value": "Connect later"
   },
@@ -2278,9 +2275,6 @@
   },
   "onboarding.flow.account": {
     "value": "Your account"
-  },
-  "onboarding.flow.switchNote": {
-    "value": "You can switch later without losing anything."
   },
   "onboarding.flow.usage.ask": {
     "value": "To improve the app, can we record how you use it, along with your email? Never what you write."
@@ -2395,9 +2389,6 @@
   },
   "onboarding.workspace.title": {
     "value": "What's your workspace called?"
-  },
-  "onboarding.workspace.lead": {
-    "value": "It's where the team and the agents talk."
   },
   "onboarding.workspace.zone": {
     "value": "Time zone: {{zone}}"
@@ -4074,13 +4065,10 @@
     "value": "{{name}}, for support"
   },
   "onboarding.areas.list.support.does": {
-    "value": "Answers customer emails and tickets, with a draft ready for each one. Nothing goes out without your OK."
+    "value": "Answers customer emails and tickets, with a draft ready for each one."
   },
   "onboarding.areas.list.support.connect": {
     "value": "Connect where customers write"
-  },
-  "onboarding.areas.list.support.today": {
-    "value": "the emails that need a reply"
   },
   "onboarding.areas.list.support.working": {
     "value": "{{name}} is reading your emails"
@@ -4104,13 +4092,10 @@
     "value": "{{name}}, for sales"
   },
   "onboarding.areas.list.sales.does": {
-    "value": "Follows up new leads and stalled deals, with the next message ready for each one. Nothing goes out without your OK."
+    "value": "Follows up new leads and stalled deals, with the next message ready for each one."
   },
   "onboarding.areas.list.sales.connect": {
     "value": "Connect where your customers are"
-  },
-  "onboarding.areas.list.sales.today": {
-    "value": "the deals that need attention"
   },
   "onboarding.areas.list.sales.working": {
     "value": "{{name}} is looking at your deals"
@@ -4134,13 +4119,10 @@
     "value": "{{name}}, for finance"
   },
   "onboarding.areas.list.finance.does": {
-    "value": "Finds payments with a problem and leaves the reminder to the customer ready. Nothing goes out without your OK."
+    "value": "Finds payments with a problem and leaves the reminder to the customer ready."
   },
   "onboarding.areas.list.finance.connect": {
     "value": "Connect where you get paid"
-  },
-  "onboarding.areas.list.finance.today": {
-    "value": "the payments with a problem"
   },
   "onboarding.areas.list.finance.working": {
     "value": "{{name}} is looking at your payments"
@@ -4169,9 +4151,6 @@
   "onboarding.areas.list.marketing.connect": {
     "value": "Connect where you post"
   },
-  "onboarding.areas.list.marketing.today": {
-    "value": "what people say about {{org}} online"
-  },
   "onboarding.areas.list.marketing.working": {
     "value": "{{name}} is looking for what people say about {{org}}"
   },
@@ -4198,9 +4177,6 @@
   },
   "onboarding.areas.list.day.connect": {
     "value": "Connect where your days are"
-  },
-  "onboarding.areas.list.day.today": {
-    "value": "your day's summary"
   },
   "onboarding.areas.list.day.working": {
     "value": "{{name}} is putting your day together"
@@ -4229,9 +4205,6 @@
   "onboarding.areas.list.tech.connect": {
     "value": "Connect where the team works"
   },
-  "onboarding.areas.list.tech.today": {
-    "value": "the PRs and errors that need attention"
-  },
   "onboarding.areas.list.tech.working": {
     "value": "{{name}} is looking at the PRs and errors"
   },
@@ -4258,9 +4231,6 @@
   },
   "onboarding.areas.list.life.connect": {
     "value": "Connect where your days are"
-  },
-  "onboarding.areas.list.life.today": {
-    "value": "your day's summary"
   },
   "onboarding.areas.list.life.working": {
     "value": "{{name}} is putting your day together"
@@ -4289,9 +4259,6 @@
   "onboarding.areas.list.freelance.connect": {
     "value": "Connect where you work"
   },
-  "onboarding.areas.list.freelance.today": {
-    "value": "what needs you"
-  },
   "onboarding.areas.list.freelance.working": {
     "value": "{{name}} is looking at your clients"
   },
@@ -4318,9 +4285,6 @@
   },
   "onboarding.areas.list.study.connect": {
     "value": "Connect where your notes are"
-  },
-  "onboarding.areas.list.study.today": {
-    "value": "the week's study plan"
   },
   "onboarding.areas.list.study.working": {
     "value": "{{name}} is making your plan"
@@ -4349,9 +4313,6 @@
   "onboarding.areas.list.travel.connect": {
     "value": "Connect where your bookings arrive"
   },
-  "onboarding.areas.list.travel.today": {
-    "value": "what's missing for your next trips"
-  },
   "onboarding.areas.list.travel.working": {
     "value": "{{name}} is looking at your trips"
   },
@@ -4379,9 +4340,6 @@
   "onboarding.areas.list.home.connect": {
     "value": "Connect where your lists are"
   },
-  "onboarding.areas.list.home.today": {
-    "value": "what the house needs this week"
-  },
   "onboarding.areas.list.home.working": {
     "value": "{{name}} is looking at your home"
   },
@@ -4408,9 +4366,6 @@
   },
   "onboarding.areas.list.health.connect": {
     "value": "Connect where your calendar is"
-  },
-  "onboarding.areas.list.health.today": {
-    "value": "your week of workouts"
   },
   "onboarding.areas.list.health.working": {
     "value": "{{name}} is planning your week"
@@ -4463,14 +4418,6 @@
   },
   "onboarding.hire.titlePersonal": {
     "value": "Your agents start with {{agent}}"
-  },
-  "onboarding.hire.lead": {
-    "value": "Today he already delivers {{today}}.",
-    "female": "Today she already delivers {{today}}."
-  },
-  "onboarding.hire.leadAny": {
-    "value": "Today he already starts his first delivery.",
-    "female": "Today she already starts her first delivery."
   },
   "onboarding.hire.plan": {
     "value": "{{name}} plan"
@@ -58695,23 +58642,8 @@
       "other": "{{count}} things left."
     }
   },
-  "arrival.welcome.ready.later": {
-    "value": "This list stays in your conversation with {{name}}."
-  },
-  "arrival.welcome.ready.none": {
-    "value": "Everything is in place. Now just talk to the team."
-  },
-  "arrival.welcome.ready.nonePersonal": {
-    "value": "Everything is in place. Now just talk to your agents."
-  },
   "arrival.welcome.ready.noAi": {
     "value": "{{name}} has no AI to think with yet. Connect one so its first delivery can start."
-  },
-  "arrival.welcome.ready.beta": {
-    "value": "We're in beta."
-  },
-  "arrival.welcome.ready.betaText": {
-    "value": "It gets better every week, and if something fails, the problem is ours."
   },
   "arrival.welcome.ready.feedback": {
     "value": "Tell us what's missing in {{where}}, at the bottom of the sidebar."
@@ -58813,17 +58745,11 @@
   "arrival.connect.title": {
     "value": "Connect an AI for your team to think"
   },
-  "arrival.connect.text": {
-    "value": "Use a subscription you already have. Nothing changes in your plan."
-  },
   "arrival.connect.others": {
     "value": "Another plan"
   },
   "arrival.connect.free": {
     "value": "Start free"
-  },
-  "arrival.connect.without": {
-    "value": "Without an AI, agents don't answer."
   },
   "arrival.connect.later": {
     "value": "Not now"

@@ -923,7 +923,6 @@
       },
       "ai": {
         "title": "Şimdi, zaten ödediğiniz yapay zeka",
-        "lead": "{{name}} onunla düşünür, burada ek ücret yok. Bağladığınız anda ilk teslimat başlar.",
         "later": "Sonra bağla",
         "skipTitle": "Yapay zeka olmadan devam edilsin mi?",
         "skipText": "Yapay zeka olmadan {{name}} yanıt vermez ve ilk teslimatı yapmaz.",
@@ -931,7 +930,6 @@
         "connectNow": "Şimdi bağla"
       },
       "account": "Hesabın",
-      "switchNote": "Daha sonra hiçbir şey kaybetmeden değiştirebilirsiniz.",
       "usage": {
         "ask": "Uygulamayı geliştirmek için onu nasıl kullandığınızı e-⁠posta adresinizle birlikte kaydedebilir miyiz? Yazdıklarınızı asla kaydetmeyiz.",
         "allow": "İzin ver",
@@ -982,7 +980,6 @@
     },
     "workspace": {
       "title": "Çalışma alanınızın adı ne?",
-      "lead": "Ekibin ve ajanların konuştuğu yer.",
       "zone": "Saat dilimi: {{zone}}",
       "zoneChange": "Değiştir",
       "logoHelp": "Şeffaf arka planlı bir PNG en iyi görünür. Kenar çubuğunda herkese gösterilir.",
@@ -1677,9 +1674,8 @@
           "line": "Müşteri e-postalarını ve taleplerini yanıtlar",
           "role": "Destek",
           "heading": "{{name}}, destek ajanı",
-          "does": "Müşteri e-postalarını ve taleplerini yanıtlar, her biri için hazır bir taslak bırakır. Onayınız olmadan hiçbir şey gönderilmez.",
+          "does": "Müşteri e-postalarını ve taleplerini yanıtlar, her biri için hazır bir taslak bırakır.",
           "connect": "Müşterilerin yazdığı yerleri bağlayın",
-          "today": "yanıt bekleyen e-postalar için taslakları",
           "working": "{{name}} e-postalarınızı okuyor",
           "instructions": "Müşteri desteğinden siz sorumlusunuz: müşteri e-postalarını ve taleplerini okur, yanıt bekleyenleri ayırır ve her biri için hazır bir taslak bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Son 7 günün e-postalarını okuyun, kaçının yanıt beklediğini söyleyin ve bugünküler için hazır bir taslak bırakın."
@@ -1689,9 +1685,8 @@
           "line": "Yeni potansiyel müşterileri ve duran fırsatları takip eder",
           "role": "Satış",
           "heading": "{{name}}, satış ajanı",
-          "does": "Yeni potansiyel müşterileri ve duran fırsatları takip eder, her biri için sonraki mesajı hazır bırakır. Onayınız olmadan hiçbir şey gönderilmez.",
+          "does": "Yeni potansiyel müşterileri ve duran fırsatları takip eder, her biri için sonraki mesajı hazır bırakır.",
           "connect": "Müşterilerinizin olduğu yerleri bağlayın",
-          "today": "ilgi bekleyen fırsatlar için sonraki mesajları",
           "working": "{{name}} fırsatlarınıza bakıyor",
           "instructions": "Satıştan siz sorumlusunuz: yeni potansiyel müşterileri ve duran fırsatları takip eder, her biri için sonraki mesajı hazır bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Yeni potansiyel müşterilere ve 7 günden uzun süredir duran fırsatlara bakın, kaçının ilgi beklediğini söyleyin ve en önemlileri için sonraki mesajı hazır bırakın."
@@ -1701,9 +1696,8 @@
           "line": "Sorunlu ödemeleri bildirir",
           "role": "Finans",
           "heading": "{{name}}, finans ajanı",
-          "does": "Sorunlu ödemeleri bulur ve müşteriye gidecek hatırlatmayı hazır bırakır. Onayınız olmadan hiçbir şey gönderilmez.",
+          "does": "Sorunlu ödemeleri bulur ve müşteriye gidecek hatırlatmayı hazır bırakır.",
           "connect": "Ödeme aldığınız yerleri bağlayın",
-          "today": "sorunlu ödemeler için hatırlatmaları",
           "working": "{{name}} ödemelerinize bakıyor",
           "instructions": "Finanstan siz sorumlusunuz: başarısız olan ya da geciken ödemeleri bulur, her müşteri için hatırlatmayı hazır bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Son 7 günün ödemelerine bakın, kaçının başarısız olduğunu ya da geciktiğini söyleyin ve her müşteri için hatırlatmayı hazır bırakın."
@@ -1715,7 +1709,6 @@
           "heading": "{{name}}, pazarlama ajanı",
           "does": "İnternette {{org}} hakkında söylenenleri bulur ve yanıt gerektirenleri getirir.",
           "connect": "Paylaşım yaptığınız yerleri bağlayın",
-          "today": "internette {{org}} hakkında söylenenlerin özetini",
           "working": "{{name}}, {{org}} hakkında söylenenleri arıyor",
           "instructions": "Pazarlamadan siz sorumlusunuz: internette ve sosyal medyada {{org}} hakkında söylenenleri bulur, yanıt gerektirenleri getirir ve içerik fikirleri önerirsiniz. Sizi isteyen kişinin onayı olmadan hiçbir şey yayımlanmaz.",
           "task": "Son 7 günde internette {{org}} hakkında söylenenleri arayın, neyin yanıt gerektirdiğini söyleyin ve 3 içerik fikri getirin."
@@ -1727,7 +1720,6 @@
           "heading": "{{name}}, gününüz için",
           "does": "Her sabah bugünün e-postalarını, toplantılarını ve görevlerini tek bir özette toplar.",
           "connect": "Günlerinizin geçtiği yerleri bağlayın",
-          "today": "gününüzün özetini",
           "working": "{{name}} gününüzü hazırlıyor",
           "instructions": "Sizi isteyen kişinin gününü siz düzenlersiniz: her sabah yanıt bekleyen e-postaları, toplantıları ve bugünün görevlerini kısa bir özette toplarsınız.",
           "task": "Bugünün özetini hazırlayın: toplantılar, son tarihi gelen görevler ve yanıt bekleyen e-postalar."
@@ -1739,7 +1731,6 @@
           "heading": "{{name}}, mühendislik ajanı",
           "does": "İnceleme bekleyen PR'ları ve yeni hataları bulur, önce neye bakılacağını söyler.",
           "connect": "Ekibin çalıştığı yerleri bağlayın",
-          "today": "dikkat isteyen PR'ların ve hataların listesini",
           "working": "{{name}} PR'lara ve hatalara bakıyor",
           "instructions": "Mühendislikten siz sorumlusunuz: inceleme bekleyen PR'ları ve yeni hataları bulur, ekibin önce neye bakması gerektiğini söylersiniz. Sizi isteyen kişinin onayı olmadan hiçbir şey değiştirilmez.",
           "task": "İnceleme bekleyen PR'ları ve son 7 günün yeni hatalarını listeleyin, önce neye bakılacağını söyleyin."
@@ -1751,7 +1742,6 @@
           "heading": "{{name}}, düzenli bir hayat için",
           "does": "Bugünün toplantılarını, görevlerini ve e-postalarını tek bir özette toplar.",
           "connect": "Günlerinizin geçtiği yerleri bağlayın",
-          "today": "gününüzün özetini",
           "working": "{{name}} gününüzü hazırlıyor",
           "instructions": "Sizi isteyen kişinin hayatını düzende tutarsınız: takvim, hatırlatmalar ve faturalar. Her sabah bugünün toplantılarını, görevlerini ve e-postalarını tek bir özette toplarsınız.",
           "task": "Bugünün özetini hazırlayın: toplantılar, görevler, yanıt bekleyen e-postalar ve bu hafta ödenecek faturalar."
@@ -1763,7 +1753,6 @@
           "heading": "{{name}}, işiniz için",
           "does": "Müşterilerinizi, faturalarınızı ve takviminizi takip eder, bugün sizi bekleyenleri söyler.",
           "connect": "Çalıştığınız yerleri bağlayın",
-          "today": "sizi bekleyen işlerin listesini",
           "working": "{{name}} müşterilerinize bakıyor",
           "instructions": "Sizi isteyen kişi kendi işini yapıyor ve siz onun işiyle ilgilenirsiniz: müşteriler, faturalar ve takvim. Dikkat gerektirenleri bildirir, hazırlanabilecek olanı hazır bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Müşteri e-postalarına, ödenmemiş faturalara ve bu haftanın takvimine bakın, bugün neyin dikkat gerektirdiğini söyleyin."
@@ -1775,7 +1764,6 @@
           "heading": "{{name}}, dersleriniz için",
           "does": "Ders planınızı hazırlar, tekrarları hatırlatır ve fikirlerinizi düzenlemenize yardım eder.",
           "connect": "Notlarınızın olduğu yerleri bağlayın",
-          "today": "haftanın ders planını",
           "working": "{{name}} planınızı hazırlıyor",
           "instructions": "Sizi isteyen kişinin dersleri ve fikirleriyle siz ilgilenirsiniz: ders planını hazırlar, tekrarları hatırlatır ve yazdıklarını düzenlemesine yardım edersiniz.",
           "task": "Son notları okuyun, bu haftanın ders planını hazırlayın ve önce neyin tekrar edileceğini söyleyin."
@@ -1787,7 +1775,6 @@
           "heading": "{{name}}, seyahatleriniz için",
           "does": "Her seyahat için rezervasyonları, saatleri ve eksikleri tek bir yerde toplar.",
           "connect": "Rezervasyonlarınızın geldiği yerleri bağlayın",
-          "today": "sonraki seyahatleriniz için eksiklerin listesini",
           "working": "{{name}} seyahatlerinize bakıyor",
           "instructions": "Sizi isteyen kişinin seyahatleriyle siz ilgilenirsiniz: rezervasyonları, uçuşları ve saatleri toplar, her seyahat için eksik olanı bildirirsiniz.",
           "task": "Önümüzdeki 60 günün rezervasyonlarını ve seyahatlerini arayın, her biri için neyin eksik olduğunu söyleyin."
@@ -1799,7 +1786,6 @@
           "heading": "{{name}}, eviniz için",
           "does": "Alışveriş listesini, ev işlerini ve ayın faturalarını takip eder.",
           "connect": "Listelerinizin olduğu yerleri bağlayın",
-          "today": "evin bu hafta ihtiyaç duyduklarının listesini",
           "working": "{{name}} evinizin işlerine bakıyor",
           "instructions": "Sizi isteyen kişinin eviyle siz ilgilenirsiniz: alışveriş listesi, ev işleri ve ayın faturaları. Ödeme günü gelenleri ve eksikleri hatırlatırsınız.",
           "task": "Listelere ve takvime bakın, evin bu hafta neye ihtiyacı olduğunu söyleyin: alışveriş, ev işleri ve ödenecek faturalar."
@@ -1811,7 +1797,6 @@
           "heading": "{{name}}, sağlığınız için",
           "does": "Haftanın antrenmanlarını ve öğünlerini takviminize yerleştirir, doğru zamanda hatırlatır.",
           "connect": "Takviminizin olduğu yeri bağlayın",
-          "today": "haftalık antrenman planınızı",
           "working": "{{name}} haftanızı planlıyor",
           "instructions": "Sizi isteyen kişinin sağlığıyla siz ilgilenirsiniz: antrenman ve beslenme. Haftayı takvimine yerleştirir, doğru zamanda hatırlatırsınız.",
           "task": "Bu haftanın takvimine bakın, antrenmanlar ve öğünler için saat önerin."
@@ -1835,8 +1820,6 @@
       "the": "{{name}}",
       "title": "{{org}} ekibi {{agent}} ile başlıyor",
       "titlePersonal": "Ajanlarınız {{agent}} ile başlıyor",
-      "lead": "Bugün {{today}} hazırlayacak.",
-      "leadAny": "İlk teslimatına bugün başlıyor.",
       "plan": "{{name}} planı",
       "perMonth": "aylık ücret",
       "discount_one": "{{count}} ay boyunca −%{{percent}}",
@@ -24094,12 +24077,7 @@
         "word": "BETA",
         "left_one": "Yalnızca bir şey kaldı.",
         "left_other": "{{count}} şey kaldı.",
-        "later": "Bu liste {{name}} ile olan sohbetinizde kalır.",
-        "none": "Her şey yerinde. Artık ekiple konuşmanız yeterli.",
-        "nonePersonal": "Her şey yerinde. Artık ajanlarınızla konuşmanız yeterli.",
         "noAi": "{{name}} ajanının henüz düşünmek için bir yapay zekası yok. İlk teslimatın başlaması için bir tane bağlayın.",
-        "beta": "Beta aşamasındayız.",
-        "betaText": "Her hafta daha iyi oluyor, bir şey ters giderse sorun bizde.",
         "feedback": "Eksik olanı kenar çubuğunun en altındaki {{where}} bölümünden bize söyleyin.",
         "delivery": {
           "done": "{{name}} ajanının ilk teslimatı hazır",
@@ -24142,10 +24120,8 @@
     },
     "connect": {
       "title": "Ekibiniz düşünebilsin diye bir yapay zeka bağlayın",
-      "text": "Zaten sahip olduğunuz bir aboneliği kullanın. Planınızda hiçbir şey değişmez.",
       "others": "Başka bir plan",
       "free": "Ücretsiz başlayın",
-      "without": "Yapay zeka olmadan ajanlar yanıt vermez.",
       "later": "Şimdi değil"
     }
   },

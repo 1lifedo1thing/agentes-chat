@@ -347,8 +347,8 @@ describe("what the workspace is for, first (ADR 0159)", () => {
     expect(eyebrow()).toBe("Passo 1 de 5");
     expect(answerText(/^Para mim(?!ha)/)).toContain("Uma visão mais simples, com todos os recursos.");
     expect(answerText(/Para meu time/)).toContain("A visão completa, com canais e pessoas.");
-    // Beside Continue, where the person hesitates.
-    expect(footNote()).toBe("Dá para trocar depois, sem perder nada.");
+    // No reassurance beside Continue.
+    expect(footNote()).toBe("");
     // The right hand stands on the box, quiet: it speaks in its own conversation, later.
     expect(document.querySelector(".onbw__say")).toBeNull();
     // Nobody to go back to: no way out in the top bar.
@@ -409,7 +409,7 @@ describe("a team's workspace named before it exists (ADR 0162)", () => {
     await click(button(/^Continuar/), 8);
     expect(heading()).toBe(NAME);
     expect(eyebrow()).toBe("Passo 2 de 5");
-    expect(lead()).toBe("É onde o time e os agentes conversam.");
+    expect(lead()).toBeUndefined();
     expect(nameField().value).toBe("Acme");
     expect(nameField().getAttribute("spellcheck")).toBe("false");
     // No logo yet: the name's letter, and the way to pick one.
@@ -1056,7 +1056,7 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     expect(heading()).toBe("Iara, do atendimento");
     expect(eyebrow()).toBe("Passo 4 de 5 · O seu primeiro agente");
     expect(lead()).toBe(
-      "Responde e-mails e chamados de clientes, com um rascunho pronto em cada um. Nada sai sem o seu ok.",
+      "Responde e-mails e chamados de clientes, com um rascunho pronto em cada um.",
     );
     expect(box().querySelector(".onb-apps__label")?.textContent).toBe("Conecte onde os clientes escrevem");
     // The apps this catalog can connect: the mailbox (Zendesk and Intercom aren't in it); then Search apps, led by
@@ -1334,8 +1334,8 @@ describe("the plan (agentes.chat Cloud, ADR 0079)", () => {
     await open(state);
     expect(heading()).toBe("O time da Acme começa com a Iara");
     expect(eyebrow()).toBe("Passo 5 de 5");
-    // One line: what it delivers today (the plan's own line says agents have no limit).
-    expect(lead()).toBe("Hoje ela já entrega os e-mails que pedem resposta.");
+    // The title says who; no line restates it.
+    expect(lead()).toBeUndefined();
     // On the band: four empty places around the agent; no words on the sky.
     expect(box().querySelectorAll(".onb-pass .onb-place")).toHaveLength(4);
     expect(box().querySelector(".onb-pass")?.textContent).toBe("");
@@ -1432,7 +1432,7 @@ describe("the plan (agentes.chat Cloud, ADR 0079)", () => {
     if (state.firstDelivery) state.firstDelivery.area = null;
     await open(state);
     expect(heading()).toBe("O time da Acme começa com a Iara");
-    expect(lead()).toBe("Hoje ela já começa a primeira entrega.");
+    expect(lead()).toBeUndefined();
     expect(box().querySelector(".onb-offer__name")?.textContent).toContain("Um plano do agentes.chat");
     expect(box().querySelector(".onb-offer__fine")?.textContent).toBe("Agentes sem limite. Cancele em um clique.");
     expect(footActs()).toEqual([expect.stringMatching(/^Assinar o plano/)]);
@@ -1552,9 +1552,7 @@ describe("back from Checkout: the AI the person already pays for", () => {
     await refocus();
     expect(heading()).toBe(AI);
     expect(eyebrow()).toBe("Plano Equipe ativo");
-    expect(lead()).toBe(
-      "A Iara pensa com ela, sem custo a mais aqui. Assim que conectar, ela começa a primeira entrega.",
-    );
+    expect(lead()).toBeUndefined();
     // The choices as flat rows.
     const choices = box().querySelector(".arrival-opts.ac-optlinks--flat") as HTMLElement;
     expect([...choices.querySelectorAll(".ac-optrow__title")].map((t) => t.textContent)).toEqual([
@@ -1687,7 +1685,7 @@ describe("the team's photo, the onboarding's end", () => {
     const state = settingUp({ billing: true, step: "ai", area: "support" });
     const { router, landed } = await open(state, "/onboarding", 18);
     expect(heading()).toBe(TEAM_PHOTO);
-    expect(eyebrow()).toMatch(/^Time da Acme · desde /);
+    expect(eyebrow()).toBeUndefined();
     expect(lead()).toBe("Você e a Iara, a primeira do time. A partir de hoje, trabalhando juntos, de dia e de noite.");
     expect(box().querySelector(".onb-photo__say")?.textContent).toBe("Oi, Walter. A gente começa hoje.");
     // Only the person and the agent on the photo: never the right hand.
@@ -1730,7 +1728,7 @@ describe("the team's photo, the onboarding's end", () => {
     cleanup();
     await open(settingUp({ step: "ai", personal: true, area: "life" }), "/onboarding", 18);
     expect(heading()).toBe("Boas-vindas ao seu time");
-    expect(eyebrow()).toMatch(/^Seus agentes · desde /);
+    expect(eyebrow()).toBeUndefined();
     expect(lead()).toBe("Você e a Nina, a primeira dos seus agentes. A partir de hoje, cuidando dos seus dias juntas.");
     expect(photoRows().at(-1)?.text).toBe("A Nina está montando o seu diaA primeira entrega chega em alguns minutos.");
     expect(footNote()).toBe("Baixar a foto do seu time");

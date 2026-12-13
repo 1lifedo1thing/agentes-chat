@@ -159,9 +159,7 @@ describe("a member's onboarding (ADR 0264)", () => {
     expect(heading()).toBe(AI);
     // Past the count: no step number over it.
     expect(eyebrow()).toBeUndefined();
-    expect(lead()).toBe(
-      "A Gabi pensa com ela, sem custo a mais aqui. Assim que conectar, ela começa a primeira entrega.",
-    );
+    expect(lead()).toBeUndefined();
     expect(box().querySelector(".arrival-opts.ac-optlinks--flat")).not.toBeNull();
     await click(button("Conectar depois"), 6);
     const ask = screen().getByRole("dialog", { name: "Continuar sem uma IA?" });

@@ -1015,8 +1015,6 @@ export const en = {
       ai: {
         /** Right after the plan: the AI the first agent thinks with. */
         title: "Now, the AI you already pay for",
-        /** `{{name}}`: the first agent. */
-        lead: "{{name}} thinks with it, at no extra cost here. As soon as you connect it, the first delivery starts.",
         later: "Connect later",
         /** "Connect later" asks first: without an AI the first delivery doesn't happen. */
         skipTitle: "Continue without an AI?",
@@ -1025,8 +1023,6 @@ export const en = {
         connectNow: "Connect now",
       },
       account: "Your account",
-      /** Beside Continue on the first question: the workspace's mode changes later in Settings. */
-      switchNote: "You can switch later without losing anything.",
       /**
        * Under the first question (and in the footer of a member's first step): product analytics is on from the start,
        * and this is where the person hears of it and turns it off (or on again).
@@ -1089,7 +1085,6 @@ export const en = {
     },
     workspace: {
       title: "What's your workspace called?",
-      lead: "It's where the team and the agents talk.",
       zone: "Time zone: {{zone}}",
       zoneChange: "Change",
       logoHelp: "A PNG with a transparent background looks best. It shows in the sidebar for everyone.",
@@ -1821,7 +1816,7 @@ export const en = {
      * The work the first agent does (ADR 0264, addendum of 2026-11-27): the list, the other ways in, the workspace's
      * line (`place`: its name and time zone), and each area's words. `{{name}}`: the area's agent; `{{org}}`: the
      * workspace. `title`/`line`: the list's row; `role`: the agent's role; `heading` and `does`: its step's title and
-     * line; `connect`: the label over its apps; `today`: its first delivery, in the plan step's lead; `working`: the
+     * line; `connect`: the label over its apps; `working`: the
      * photo's row while it works; `instructions` and `task`: what the agent is made with and does first (it reads them).
      */
     areas: {
@@ -1855,9 +1850,8 @@ export const en = {
           line: "Answers customer emails and tickets",
           role: "Support",
           heading: "{{name}}, for support",
-          does: "Answers customer emails and tickets, with a draft ready for each one. Nothing goes out without your OK.",
+          does: "Answers customer emails and tickets, with a draft ready for each one.",
           connect: "Connect where customers write",
-          today: "the emails that need a reply",
           working: "{{name}} is reading your emails",
           instructions:
             "You look after support: you read customer emails and tickets, sort out what needs a reply and leave a draft ready for each one. Nothing is sent without the OK of whoever asked.",
@@ -1868,9 +1862,8 @@ export const en = {
           line: "Follows up new leads and stalled deals",
           role: "Sales",
           heading: "{{name}}, for sales",
-          does: "Follows up new leads and stalled deals, with the next message ready for each one. Nothing goes out without your OK.",
+          does: "Follows up new leads and stalled deals, with the next message ready for each one.",
           connect: "Connect where your customers are",
-          today: "the deals that need attention",
           working: "{{name}} is looking at your deals",
           instructions:
             "You look after sales: you follow up new leads and stalled deals and leave the next message ready for each one. Nothing is sent without the OK of whoever asked.",
@@ -1881,9 +1874,8 @@ export const en = {
           line: "Flags payments with a problem",
           role: "Finance",
           heading: "{{name}}, for finance",
-          does: "Finds payments with a problem and leaves the reminder to the customer ready. Nothing goes out without your OK.",
+          does: "Finds payments with a problem and leaves the reminder to the customer ready.",
           connect: "Connect where you get paid",
-          today: "the payments with a problem",
           working: "{{name}} is looking at your payments",
           instructions:
             "You look after finance: you find payments that failed or are late and leave the reminder ready for each customer. Nothing is sent without the OK of whoever asked.",
@@ -1896,7 +1888,6 @@ export const en = {
           heading: "{{name}}, for marketing",
           does: "Finds what people say about {{org}} online and brings what needs an answer.",
           connect: "Connect where you post",
-          today: "what people say about {{org}} online",
           working: "{{name}} is looking for what people say about {{org}}",
           instructions:
             "You look after marketing: you find what people say about {{org}} online and on social media, bring what needs an answer and suggest content ideas. Nothing is published without the OK of whoever asked.",
@@ -1909,7 +1900,6 @@ export const en = {
           heading: "{{name}}, for your day",
           does: "Puts today's emails, meetings and tasks in one summary, every morning.",
           connect: "Connect where your days are",
-          today: "your day's summary",
           working: "{{name}} is putting your day together",
           instructions:
             "You look after the day of whoever asked: every morning, you put the emails that need a reply, the meetings and today's tasks in one short summary.",
@@ -1922,7 +1912,6 @@ export const en = {
           heading: "{{name}}, for engineering",
           does: "Finds the PRs waiting for review and the new errors, and says what to look at first.",
           connect: "Connect where the team works",
-          today: "the PRs and errors that need attention",
           working: "{{name}} is looking at the PRs and errors",
           instructions:
             "You look after engineering: you find the PRs waiting for review and the new errors, and say what the team should look at first. Nothing is changed without the OK of whoever asked.",
@@ -1935,7 +1924,6 @@ export const en = {
           heading: "{{name}}, for your life in order",
           does: "Puts today's meetings, tasks and emails in one summary.",
           connect: "Connect where your days are",
-          today: "your day's summary",
           working: "{{name}} is putting your day together",
           instructions:
             "You keep the life of whoever asked in order: calendar, reminders and bills. Every morning, you put today's meetings, tasks and emails in one summary.",
@@ -1948,7 +1936,6 @@ export const en = {
           heading: "{{name}}, for your work",
           does: "Keeps up with your clients, invoices and calendar, and tells you what needs you today.",
           connect: "Connect where you work",
-          today: "what needs you",
           working: "{{name}} is looking at your clients",
           instructions:
             "You look after the work of whoever asked, who works for themselves: clients, invoices and calendar. You flag what needs attention and get ready what can be. Nothing is sent without the OK of whoever asked.",
@@ -1961,7 +1948,6 @@ export const en = {
           heading: "{{name}}, for your studies",
           does: "Makes your study plan, reminds you of reviews and helps you organize your ideas.",
           connect: "Connect where your notes are",
-          today: "the week's study plan",
           working: "{{name}} is making your plan",
           instructions:
             "You look after the studies and ideas of whoever asked: you make the study plan, remind them of reviews and help organize what they write.",
@@ -1974,7 +1960,6 @@ export const en = {
           heading: "{{name}}, for your trips",
           does: "Keeps bookings, times and what's missing for each trip in one place.",
           connect: "Connect where your bookings arrive",
-          today: "what's missing for your next trips",
           working: "{{name}} is looking at your trips",
           instructions:
             "You look after the trips of whoever asked: you gather bookings, flights and times, and flag what's missing for each trip.",
@@ -1987,7 +1972,6 @@ export const en = {
           heading: "{{name}}, for your home",
           does: "Looks after the shopping list, the chores and the month's bills.",
           connect: "Connect where your lists are",
-          today: "what the house needs this week",
           working: "{{name}} is looking at your home",
           instructions:
             "You look after the home of whoever asked: shopping list, chores and the month's bills. You remind them of what's due and what's missing.",
@@ -2000,7 +1984,6 @@ export const en = {
           heading: "{{name}}, for your health",
           does: "Plans the week's workouts and meals in your calendar and reminds you at the right time.",
           connect: "Connect where your calendar is",
-          today: "your week of workouts",
           working: "{{name}} is planning your week",
           instructions:
             "You look after the health of whoever asked: workouts and meals. You plan the week in their calendar and remind them at the right time.",
@@ -2029,17 +2012,13 @@ export const en = {
     },
     /**
      * The plan step (ADR 0162, amended by ADR 0264's addendum of 2026-11-27). `{{agent}}`: the first agent as `the`
-     * writes it (its name, with the article where a language has one); `{{today}}`: its first delivery
-     * (`areas.list.*.today`); `fine`: the plan's people, from the billing service's list.
+     * writes it (its name, with the article where a language has one); `fine`: the plan's people, from the billing
+     * service's list.
      */
     hire: {
       the: "{{name}}",
       title: "{{org}}'s team starts with {{agent}}",
       titlePersonal: "Your agents start with {{agent}}",
-      lead: "Today he already delivers {{today}}.",
-      lead_female: "Today she already delivers {{today}}.",
-      leadAny: "Today he already starts his first delivery.",
-      leadAny_female: "Today she already starts her first delivery.",
       plan: "{{name}} plan",
       perMonth: "a month",
       /**
@@ -26011,15 +25990,8 @@ export const en = {
         /** How many rows of the list below are still open. */
         left_one: "Just one thing left.",
         left_other: "{{count}} things left.",
-        /** The same list stays on the right hand's card, in the person's conversation with it. `{{name}}`: its name. */
-        later: "This list stays in your conversation with {{name}}.",
-        none: "Everything is in place. Now just talk to the team.",
-        nonePersonal: "Everything is in place. Now just talk to your agents.",
         /** Someone who doesn't own the workspace, their own first agent with no AI yet. `{{name}}`: the agent's name. */
         noAi: "{{name}} has no AI to think with yet. Connect one so its first delivery can start.",
-        /** The beta line under the list: `beta` in bold, then the rest. */
-        beta: "We're in beta.",
-        betaText: "It gets better every week, and if something fails, the problem is ours.",
         /** `{{where}}`: the sidebar row's own words (`feedback.open`). Only where the server takes feedback. */
         feedback: "Tell us what's missing in {{where}}, at the bottom of the sidebar.",
         /** The first agent's first delivery, the list's first row (`useFirstDelivery`). */
@@ -26071,10 +26043,8 @@ export const en = {
     },
     connect: {
       title: "Connect an AI for your team to think",
-      text: "Use a subscription you already have. Nothing changes in your plan.",
       others: "Another plan",
       free: "Start free",
-      without: "Without an AI, agents don't answer.",
       later: "Not now",
     },
   },

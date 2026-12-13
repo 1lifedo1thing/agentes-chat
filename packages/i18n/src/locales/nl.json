@@ -923,7 +923,6 @@
       },
       "ai": {
         "title": "Nu de AI waar je al voor betaalt",
-        "lead": "{{name}} denkt ermee, zonder extra kosten hier. Zodra je die koppelt, begint de eerste levering.",
         "later": "Later koppelen",
         "skipTitle": "Doorgaan zonder AI?",
         "skipText": "Zonder AI antwoordt {{name}} niet en maakt de eerste levering niet.",
@@ -931,7 +930,6 @@
         "connectNow": "Nu koppelen"
       },
       "account": "Je account",
-      "switchNote": "Je kunt later wisselen zonder iets te verliezen.",
       "usage": {
         "ask": "Mogen we, om de app te verbeteren, vastleggen hoe je hem gebruikt, samen met je e-⁠mailadres? Nooit wat je schrijft.",
         "allow": "Toestaan",
@@ -982,7 +980,6 @@
     },
     "workspace": {
       "title": "Hoe heet je werkruimte?",
-      "lead": "Hier praten het team en de agents.",
       "zone": "Tijdzone: {{zone}}",
       "zoneChange": "Wijzigen",
       "logoHelp": "Een PNG met transparante achtergrond ziet er het mooist uit. Hij staat voor iedereen in de zijbalk.",
@@ -1677,9 +1674,8 @@
           "line": "Beantwoordt e-mails en tickets van klanten",
           "role": "Klantenservice",
           "heading": "{{name}}, voor de klantenservice",
-          "does": "Beantwoordt e-mails en tickets van klanten, met voor elk een concept klaar. Niets gaat de deur uit zonder je akkoord.",
+          "does": "Beantwoordt e-mails en tickets van klanten, met voor elk een concept klaar.",
           "connect": "Koppel waar klanten je schrijven",
-          "today": "de e-mails die een antwoord nodig hebben",
           "working": "{{name}} leest je e-mails",
           "instructions": "Je zorgt voor de klantenservice: je leest e-mails en tickets van klanten, zoekt uit wat een antwoord nodig heeft en zet voor elk een concept klaar. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Lees de e-mails van de afgelopen 7 dagen, zeg hoeveel er een antwoord nodig hebben en zet een concept klaar voor die van vandaag."
@@ -1689,9 +1685,8 @@
           "line": "Volgt nieuwe leads en vastgelopen deals op",
           "role": "Verkoop",
           "heading": "{{name}}, voor de verkoop",
-          "does": "Volgt nieuwe leads en vastgelopen deals op, met voor elk het volgende bericht klaar. Niets gaat de deur uit zonder je akkoord.",
+          "does": "Volgt nieuwe leads en vastgelopen deals op, met voor elk het volgende bericht klaar.",
           "connect": "Koppel waar je klanten zitten",
-          "today": "de deals die aandacht nodig hebben",
           "working": "{{name}} bekijkt je deals",
           "instructions": "Je zorgt voor de verkoop: je volgt nieuwe leads en vastgelopen deals op en zet voor elk het volgende bericht klaar. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Bekijk nieuwe leads en deals die al meer dan 7 dagen stilliggen, zeg hoeveel er aandacht nodig hebben en zet het volgende bericht klaar voor de belangrijkste."
@@ -1701,9 +1696,8 @@
           "line": "Meldt betalingen met een probleem",
           "role": "Financiën",
           "heading": "{{name}}, voor de financiën",
-          "does": "Vindt betalingen met een probleem en zet de herinnering voor de klant klaar. Niets gaat de deur uit zonder je akkoord.",
+          "does": "Vindt betalingen met een probleem en zet de herinnering voor de klant klaar.",
           "connect": "Koppel waar je betalingen binnenkomen",
-          "today": "een lijst van de betalingen met een probleem",
           "working": "{{name}} bekijkt je betalingen",
           "instructions": "Je zorgt voor de financiën: je vindt betalingen die mislukt of te laat zijn en zet voor elke klant de herinnering klaar. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Bekijk de betalingen van de afgelopen 7 dagen, zeg hoeveel er mislukt of te laat zijn en zet voor elke klant de herinnering klaar."
@@ -1715,7 +1709,6 @@
           "heading": "{{name}}, voor de marketing",
           "does": "Vindt wat mensen online over {{org}} zeggen en brengt wat een antwoord nodig heeft.",
           "connect": "Koppel waar je post",
-          "today": "een overzicht van wat mensen online over {{org}} zeggen",
           "working": "{{name}} zoekt wat mensen over {{org}} zeggen",
           "instructions": "Je zorgt voor de marketing: je vindt wat mensen online en op sociale media over {{org}} zeggen, brengt wat een antwoord nodig heeft en stelt ideeën voor content voor. Er wordt niets gepubliceerd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Zoek wat mensen de afgelopen 7 dagen online over {{org}} zeiden, zeg wat een antwoord nodig heeft en kom met 3 ideeën voor content."
@@ -1727,7 +1720,6 @@
           "heading": "{{name}}, voor je dag",
           "does": "Zet elke ochtend de e-mails, afspraken en taken van vandaag in één overzicht.",
           "connect": "Koppel waar je je dagen plant",
-          "today": "het overzicht van je dag",
           "working": "{{name}} zet je dag op een rij",
           "instructions": "Je zorgt voor de dag van degene die je de opdracht gaf: elke ochtend zet je de e-mails die een antwoord nodig hebben, de afspraken en de taken van vandaag in één kort overzicht.",
           "task": "Maak het overzicht van vandaag: de afspraken, de taken met een deadline en de e-mails die een antwoord nodig hebben."
@@ -1739,7 +1731,6 @@
           "heading": "{{name}}, voor de ontwikkeling",
           "does": "Vindt de PRs die op review wachten en de nieuwe fouten, en zegt wat je het eerst moet bekijken.",
           "connect": "Koppel waar het team werkt",
-          "today": "de PRs en fouten die aandacht nodig hebben",
           "working": "{{name}} bekijkt de PRs en fouten",
           "instructions": "Je zorgt voor de ontwikkeling: je vindt de PRs die op review wachten en de nieuwe fouten, en zegt waar het team het eerst naar moet kijken. Er wordt niets veranderd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Zet de PRs die op review wachten en de nieuwe fouten van de afgelopen 7 dagen op een rij, en zeg wat het eerst bekeken moet worden."
@@ -1751,7 +1742,6 @@
           "heading": "{{name}}, om je leven op orde te houden",
           "does": "Zet de afspraken, taken en e-mails van vandaag in één overzicht.",
           "connect": "Koppel waar je je dagen plant",
-          "today": "het overzicht van je dag",
           "working": "{{name}} zet je dag op een rij",
           "instructions": "Je houdt het leven van degene die je de opdracht gaf op orde: agenda, herinneringen en rekeningen. Elke ochtend zet je de afspraken, taken en e-mails van vandaag in één overzicht.",
           "task": "Maak het overzicht van vandaag: de afspraken, de taken, de e-mails die een antwoord nodig hebben en de rekeningen die deze week betaald moeten worden."
@@ -1763,7 +1753,6 @@
           "heading": "{{name}}, voor je werk",
           "does": "Houdt je klanten, facturen en agenda bij en zegt waar je vandaag nodig bent.",
           "connect": "Koppel waar je werkt",
-          "today": "een overzicht van wat jouw aandacht nodig heeft",
           "working": "{{name}} bekijkt je klanten",
           "instructions": "Je zorgt voor het werk van degene die je de opdracht gaf en voor zichzelf werkt: klanten, facturen en agenda. Je meldt wat aandacht nodig heeft en zet klaar wat al klaargezet kan worden. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Bekijk de e-mails van klanten, de openstaande facturen en de agenda van deze week, en zeg wat vandaag aandacht nodig heeft."
@@ -1775,7 +1764,6 @@
           "heading": "{{name}}, voor je studie",
           "does": "Maakt je studieplan, herinnert je aan herhalingen en helpt je je ideeën te ordenen.",
           "connect": "Koppel waar je aantekeningen staan",
-          "today": "het studieplan voor de week",
           "working": "{{name}} maakt je plan",
           "instructions": "Je zorgt voor de studie en ideeën van degene die je de opdracht gaf: je maakt het studieplan, herinnert aan herhalingen en helpt ordenen wat diegene schrijft.",
           "task": "Lees de recente aantekeningen, maak het studieplan voor deze week en zeg wat het eerst herhaald moet worden."
@@ -1787,7 +1775,6 @@
           "heading": "{{name}}, voor je reizen",
           "does": "Houdt boekingen, tijden en wat er voor elke reis nog ontbreekt op één plek bij.",
           "connect": "Koppel waar je boekingen binnenkomen",
-          "today": "een overzicht van wat er nog ontbreekt voor je volgende reizen",
           "working": "{{name}} bekijkt je reizen",
           "instructions": "Je zorgt voor de reizen van degene die je de opdracht gaf: je verzamelt boekingen, vluchten en tijden en meldt wat er voor elke reis nog ontbreekt.",
           "task": "Zoek de boekingen en reizen in de komende 60 dagen en zeg wat er voor elke reis nog ontbreekt."
@@ -1799,7 +1786,6 @@
           "heading": "{{name}}, voor je huishouden",
           "does": "Houdt de boodschappenlijst, de klusjes en de rekeningen van de maand bij.",
           "connect": "Koppel waar je lijsten staan",
-          "today": "een overzicht van wat het huis deze week nodig heeft",
           "working": "{{name}} bekijkt je huishouden",
           "instructions": "Je zorgt voor het huishouden van degene die je de opdracht gaf: boodschappenlijst, klusjes en de rekeningen van de maand. Je herinnert aan wat betaald moet worden en wat er ontbreekt.",
           "task": "Bekijk de lijsten en de agenda en zeg wat het huis deze week nodig heeft: boodschappen, klusjes en rekeningen die betaald moeten worden."
@@ -1811,7 +1797,6 @@
           "heading": "{{name}}, voor je gezondheid",
           "does": "Plant de trainingen en maaltijden van de week in je agenda en herinnert je op het juiste moment.",
           "connect": "Koppel waar je agenda staat",
-          "today": "je trainingsschema voor de week",
           "working": "{{name}} plant je week",
           "instructions": "Je zorgt voor de gezondheid van degene die je de opdracht gaf: sporten en eten. Je plant de week in de agenda en herinnert op het juiste moment.",
           "task": "Bekijk de agenda van deze week en stel tijden voor trainingen en maaltijden voor."
@@ -1836,10 +1821,6 @@
       "the": "{{name}}",
       "title": "Het team van {{org}} begint met {{agent}}",
       "titlePersonal": "Je agents beginnen met {{agent}}",
-      "lead": "Vandaag levert hij {{today}}.",
-      "lead_female": "Vandaag levert zij {{today}}.",
-      "leadAny": "Hij begint vandaag aan zijn eerste levering.",
-      "leadAny_female": "Zij begint vandaag aan haar eerste levering.",
       "plan": "Abonnement {{name}}",
       "perMonth": "per maand",
       "discount_one": "−{{percent}}% voor {{count}} maand",
@@ -24358,12 +24339,7 @@
         "word": "BETA",
         "left_one": "Nog maar één ding.",
         "left_other": "Nog {{count}} dingen.",
-        "later": "Deze lijst blijft in je gesprek met {{name}}.",
-        "none": "Alles staat klaar. Nu gewoon met het team praten.",
-        "nonePersonal": "Alles staat klaar. Nu gewoon met je agents praten.",
         "noAi": "{{name}} heeft nog geen AI om mee te denken. Koppel er een, dan begint de eerste levering.",
-        "beta": "We zijn in bèta.",
-        "betaText": "Het wordt elke week beter, en als er iets misgaat, ligt het aan ons.",
         "feedback": "Vertel ons wat er mist via {{where}}, onderaan de zijbalk.",
         "delivery": {
           "done": "De eerste levering van {{name}} is klaar",
@@ -24407,10 +24383,8 @@
     },
     "connect": {
       "title": "Koppel een AI zodat je team kan denken",
-      "text": "Gebruik een abonnement dat je al hebt. Aan je abonnement verandert niets.",
       "others": "Ander abonnement",
       "free": "Gratis beginnen",
-      "without": "Zonder AI antwoorden de agents niet.",
       "later": "Niet nu"
     }
   },
