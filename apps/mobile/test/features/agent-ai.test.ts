@@ -1644,7 +1644,9 @@ describe("the order of use at a limit (ADR 0041 §6)", () => {
     expect(ai).not.toContain("offers.map(");
     expect(ai).toContain("const offers = waits && kind && view ?");
     expect(ai).toContain('t("agentPage.work.brain.limit.now", { account: accountInLine(t, chain.goesOnWith) })');
-    expect(ai).toContain("{[accountNote, limitLine]");
+    // Where it goes at its limit is behind the Account header's ⓘ, not a line under the list.
+    expect(ai).toContain("text: limitLine } }");
+    expect(ai).not.toContain("{[accountNote, limitLine]");
     // One more account: at the limit for this agent now, on its own sign-in as "Add account"'s, before it next in its
     // order on the agent's computer (the web's two ways in). Its computer's own sign-in first comes before it where
     // that thinks for it.
