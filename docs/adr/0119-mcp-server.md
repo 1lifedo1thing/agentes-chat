@@ -220,7 +220,7 @@ like an attack, which no other app's consent screen does for a program on the pe
 
 ## Addendum (2026-12-13): the consent page, shorter and on the sky
 
-The owner found the consent page too dense and unlike the app's other "connect" screens. This reverses the "titles
+The consent page read as dense and unlike the app's other "connect" screens. This reverses the "titles
 only" line of the 2026-12-09 addendum (3).
 
 1. **No Can and Never lists.** Each access option carries its one line (`writeHelp`, `readHelp`, `manageHelp`, the
