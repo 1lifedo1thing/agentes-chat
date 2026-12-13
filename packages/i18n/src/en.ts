@@ -5633,8 +5633,6 @@ export const en = {
     setStatus: "Set status",
     seen: "seen {{when}}",
     title: "Set status",
-    howOthersSee: "How people see you",
-    hiddenPreview: "To others you're offline",
     placeholder: "What are you up to?",
     placeholderLower: "what are you up to?",
     emoji: "Pick an emoji",

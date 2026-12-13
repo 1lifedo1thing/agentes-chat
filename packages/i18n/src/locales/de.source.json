@@ -12118,12 +12118,6 @@
   "presence.title": {
     "value": "Set status"
   },
-  "presence.howOthersSee": {
-    "value": "How people see you"
-  },
-  "presence.hiddenPreview": {
-    "value": "To others you're offline"
-  },
   "presence.placeholder": {
     "value": "What are you up to?"
   },

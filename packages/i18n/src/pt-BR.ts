@@ -5380,8 +5380,6 @@ export const ptBR = {
     setStatus: "Definir status",
     seen: "visto {{when}}",
     title: "Definir status",
-    howOthersSee: "Como as pessoas te veem",
-    hiddenPreview: "Para os outros você está offline",
     placeholder: "O que você está fazendo?",
     placeholderLower: "o que você está fazendo?",
     emoji: "Escolher emoji",

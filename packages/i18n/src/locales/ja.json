@@ -4757,8 +4757,6 @@
     "setStatus": "ステータスを設定",
     "seen": "{{when}}に確認",
     "title": "ステータスを設定",
-    "howOthersSee": "ほかの人からの見え方",
-    "hiddenPreview": "ほかの人にはオフラインと表示されます",
     "placeholder": "今なにをしていますか？",
     "placeholderLower": "今なにをしていますか？",
     "emoji": "絵文字を選択",

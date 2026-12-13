@@ -4928,8 +4928,6 @@
     "setStatus": "Durum belirle",
     "seen": "{{when}} görüldü",
     "title": "Durum belirle",
-    "howOthersSee": "Başkaları sizi nasıl görüyor",
-    "hiddenPreview": "Başkalarına çevrimdışı görünüyorsunuz",
     "placeholder": "Ne yapıyorsunuz?",
     "placeholderLower": "ne yapıyorsunuz?",
     "emoji": "Emoji seç",
