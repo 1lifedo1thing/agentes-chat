@@ -14086,7 +14086,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
   inset: 0;
   z-index: var(--z-dialog);
   overflow: auto;
-  padding: 88px 24px 56px;
+  padding: calc(88px + var(--window-corner)) 24px 56px;
   outline: none;
   font-family: var(--font-sans);
   color: var(--ink);
@@ -14111,7 +14111,7 @@ html:not([data-pointer]) .ac-msg__note:focus-visible {
 }
 .ac-mo__close {
   position: fixed;
-  top: 20px;
+  top: calc(20px + var(--window-corner));
   right: 24px;
   z-index: var(--z-lifted);
 }
