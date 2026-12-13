@@ -3503,8 +3503,7 @@
       "screen": "“{{screen}}” ekranını aç",
       "screenWeb": "“{{screen}}” ekranını sitede aç",
       "agent": "{{name}} ajanının sayfasını aç",
-      "channel": "#{{channel}} kanalını aç",
-      "suggests": "{{agent}} bu ekranı açmanızı öneriyor."
+      "channel": "#{{channel}} kanalını aç"
     },
     "action": {
       "title": "Çalışma alanında değişiklik",

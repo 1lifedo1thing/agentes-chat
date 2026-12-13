@@ -3509,8 +3509,7 @@
       "screen": "“{{screen}}” openen",
       "screenWeb": "“{{screen}}” openen op de website",
       "agent": "Pagina van {{name}} openen",
-      "channel": "#{{channel}} openen",
-      "suggests": "{{agent}} stelt voor dat je dit scherm opent."
+      "channel": "#{{channel}} openen"
     },
     "action": {
       "title": "Wijziging in de werkruimte",

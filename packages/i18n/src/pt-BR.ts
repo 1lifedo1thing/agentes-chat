@@ -3780,7 +3780,6 @@ export const ptBR = {
       agent: "Abrir a página do {{name}}",
       agent_female: "Abrir a página da {{name}}",
       channel: "Abrir #{{channel}}",
-      suggests: "{{agent}} sugere que você abra esta tela.",
     },
     action: {
       title: "Mudança no workspace",

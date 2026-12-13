@@ -8639,9 +8639,6 @@
   "rightHand.open.channel": {
     "value": "Open #{{channel}}"
   },
-  "rightHand.open.suggests": {
-    "value": "{{agent}} suggests you open this screen."
-  },
   "rightHand.action.title": {
     "value": "Change in the workspace"
   },

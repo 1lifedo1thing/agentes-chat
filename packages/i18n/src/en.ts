@@ -4004,8 +4004,6 @@ export const en = {
       agent: "Open {{name}}'s page",
       /** The button to a channel. `channel`: its name, without the `#`. */
       channel: "Open #{{channel}}",
-      /** The card's line when the agent gave no reason, above the button. `agent`: the agent that posted it. */
-      suggests: "{{agent}} suggests you open this screen.",
     },
     /** Its card of a change in the workspace (`workspace_action`): applied as whoever clicks, Undo on it after. */
     action: {

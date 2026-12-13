@@ -3796,8 +3796,7 @@
       "screen": "Otwórz „{{screen}}”",
       "screenWeb": "Otwórz „{{screen}}” w witrynie",
       "agent": "Otwórz stronę agenta {{name}}",
-      "channel": "Otwórz #{{channel}}",
-      "suggests": "{{agent}} proponuje otwarcie tego ekranu."
+      "channel": "Otwórz #{{channel}}"
     },
     "action": {
       "title": "Zmiana w przestrzeni roboczej",

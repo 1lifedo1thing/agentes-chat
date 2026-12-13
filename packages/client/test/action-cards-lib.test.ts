@@ -849,43 +849,39 @@ describe("an Open card's words (`offer_open_page`)", () => {
   const why = "Compartilhe o token do GitHub com a Ada para ela abrir pull requests.";
 
   test("it leads with the step the person takes there, and its button names where it goes", () => {
-    expect(openPageWords(pt, open("vault", why), offer, { by: "Lodi", screen: "Cofre" })).toEqual({
+    expect(openPageWords(pt, open("vault", why), offer, { screen: "Cofre" })).toEqual({
       lead: why,
       button: "Abrir “Cofre”",
     });
-    expect(openPageWords(en, open("vault", "Share the token."), offer, { by: "Lodi", screen: "Vault" }).button).toBe(
+    expect(openPageWords(en, open("vault", "Share the token."), offer, { screen: "Vault" }).button).toBe(
       "Open “Vault”",
     );
     // A name that is itself a verb reads as the screen it is, never as a click that deletes.
     expect(
-      openPageWords(en, open("delete_workspace", why), offer, { by: "Lodi", screen: "Delete workspace" }).button,
+      openPageWords(en, open("delete_workspace", why), offer, { screen: "Delete workspace" }).button,
     ).toBe("Open “Delete workspace”");
     // On the phone, a screen only the website has.
     expect(
-      openPageWords(pt, open("billing", why), offer, { by: "Lodi", screen: "Plano e cobrança", web: true }).button,
+      openPageWords(pt, open("billing", why), offer, { screen: "Plano e cobrança", web: true }).button,
     ).toBe("Abrir “Plano e cobrança” no site");
     // An agent's page by its name, in its gender; a channel by its own.
     const agent = open("agent", why, { agentId: "a" });
-    expect(openPageWords(pt, agent, offer, { by: "Lodi", screen: "Ada" }).button).toBe("Abrir a página da Ada");
-    expect(openPageWords(pt, agent, offer, { by: "Lodi", screen: "Atlas" }).button).toBe("Abrir a página do Atlas");
-    expect(openPageWords(en, agent, offer, { by: "Lodi", screen: "Ada" }).button).toBe("Open Ada's page");
+    expect(openPageWords(pt, agent, offer, { screen: "Ada" }).button).toBe("Abrir a página da Ada");
+    expect(openPageWords(pt, agent, offer, { screen: "Atlas" }).button).toBe("Abrir a página do Atlas");
+    expect(openPageWords(en, agent, offer, { screen: "Ada" }).button).toBe("Open Ada's page");
     const channel = open("channel", why, { channelId: "c" });
-    expect(openPageWords(en, channel, offer, { by: "Lodi", screen: "support" }).button).toBe("Open #support");
+    expect(openPageWords(en, channel, offer, { screen: "support" }).button).toBe("Open #support");
   });
 
-  test("with no reason it still reads as the agent's offer, never a bare name", () => {
-    expect(openPageWords(pt, open("vault", " "), offer, { by: "Lodi", screen: "Cofre" }).lead).toBe(
-      "Lodi sugere que você abra esta tela.",
-    );
-    expect(openPageWords(en, open("vault", ""), { body: "" }, { by: "Lodi", screen: "Vault" }).lead).toBe(
-      "Lodi suggests you open this screen.",
-    );
+  test("with no reason the button says it alone", () => {
+    expect(openPageWords(pt, open("vault", " "), offer, { screen: "Cofre" }).lead).toBe("");
+    expect(openPageWords(en, open("vault", ""), { body: "" }, { screen: "Vault" }).lead).toBe("");
     // The right hand's note on messages nobody answered: its words lead the card.
     const note = {
       body: "Your messages got no answer today.",
       meta: { bodyCode: "no_reply_mention_only", bodyParams: { agent: "Ada", channel: "support" } },
     };
-    expect(openPageWords(en, open("agent", "", { agentId: "a" }), note, { by: "Lodi", screen: "Ada" }).lead).toContain(
+    expect(openPageWords(en, open("agent", "", { agentId: "a" }), note, { screen: "Ada" }).lead).toContain(
       "Your messages in #support got no answer today.",
     );
   });

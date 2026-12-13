@@ -3365,8 +3365,7 @@
       "screen": "「{{screen}}」を開く",
       "screenWeb": "「{{screen}}」をサイトで開く",
       "agent": "{{name}}のページを開く",
-      "channel": "#{{channel}}を開く",
-      "suggests": "{{agent}}がこの画面を開くことをおすすめしています。"
+      "channel": "#{{channel}}を開く"
     },
     "action": {
       "title": "ワークスペースの変更",

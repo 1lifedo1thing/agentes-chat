@@ -237,9 +237,8 @@ export interface OpenPageCard {
 }
 
 /**
- * What an Open card says, in the turn of the agent that posted it (`by`): first the step the person takes there (its
- * why), else its message's own words (the right hand's note on messages nobody answered), else that the agent suggests
- * it; then its button, which names where it goes. `screen` is the screen's name as the app shows it, an agent's or a
+ * What an Open card says: the step the person takes there (its why), else its message's own words (the right hand's
+ * note on messages nobody answered), else nothing; then its button, which names where it goes. `screen` is the screen's name as the app shows it, an agent's or a
  * channel's (no `#`) for those pages, quoted so it reads in every language whatever its gender or case; `web`: the
  * phone opens it on the website.
  */
@@ -247,14 +246,14 @@ export function openPageWords(
   t: TFunction,
   card: OpenPageCard,
   message: { body: string; meta?: Record<string, unknown> | null },
-  { by, screen, web = false, locale }: { by: string; screen: string; web?: boolean; locale?: string },
+  { screen, web = false, locale }: { screen: string; web?: boolean; locale?: string },
 ): { lead: string; button: string } {
   // The words every offer's message carries for pushes ("Open a screen") say nothing the button doesn't.
   const words =
     message.meta?.bodyCode === "action_open_page"
       ? ""
       : serverBody(t, message.body, message.meta ?? undefined, locale).trim();
-  const lead = card.why.trim() || words || t("rightHand.open.suggests", { agent: by });
+  const lead = card.why.trim() || words;
   const button =
     card.page === "agent"
       ? t("rightHand.open.agent", agentGrammar(screen))

@@ -3513,8 +3513,7 @@
       "screen": "„{{screen}}“ öffnen",
       "screenWeb": "„{{screen}}“ auf der Website öffnen",
       "agent": "Seite von {{name}} öffnen",
-      "channel": "#{{channel}} öffnen",
-      "suggests": "{{agent}} schlägt vor, dass du diese Seite öffnest."
+      "channel": "#{{channel}} öffnen"
     },
     "action": {
       "title": "Änderung im Workspace",

@@ -3365,8 +3365,7 @@
       "screen": "Buka “{{screen}}”",
       "screenWeb": "Buka “{{screen}}” di situs",
       "agent": "Buka halaman {{name}}",
-      "channel": "Buka #{{channel}}",
-      "suggests": "{{agent}} menyarankan kamu membuka layar ini."
+      "channel": "Buka #{{channel}}"
     },
     "action": {
       "title": "Perubahan di ruang kerja",

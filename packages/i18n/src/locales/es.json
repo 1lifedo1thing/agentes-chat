@@ -3648,8 +3648,7 @@
       "screen": "Abrir “{{screen}}”",
       "screenWeb": "Abrir “{{screen}}” en el sitio",
       "agent": "Abrir la página de {{name}}",
-      "channel": "Abrir #{{channel}}",
-      "suggests": "{{agent}} te sugiere abrir esta pantalla."
+      "channel": "Abrir #{{channel}}"
     },
     "action": {
       "title": "Cambio en el espacio de trabajo",
