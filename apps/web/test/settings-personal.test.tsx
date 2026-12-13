@@ -46,10 +46,19 @@ const settingsCalls = (state: State) =>
   state.calls.filter((c) => c.method === "orgs.updateSettings").map((c) => c.args[1]);
 
 describe("a personal workspace's settings list", () => {
-  test("one list without groups: the six sections, then Advanced, closed; About you opens first", async () => {
+  test("one list without groups: the seven sections, then Advanced, closed; About you opens first", async () => {
     await go(alone());
     expect(nav().querySelector(".settings__group-label")).toBeNull();
-    expect(rows()).toEqual(["Sua conta", "Sobre você", "IA e uso", "Aplicativos", "Cofre", "Dispositivos", "Avançado"]);
+    expect(rows()).toEqual([
+      "Sua conta",
+      "Aparência",
+      "Sobre você",
+      "IA e uso",
+      "Aplicativos",
+      "Cofre",
+      "Dispositivos",
+      "Avançado",
+    ]);
     expect(within(nav()).getByRole("button", { name: "Avançado" }).getAttribute("aria-expanded")).toBe("false");
     expect(marked()).toBe("Sobre você");
     expect(screen().getByRole("heading", { level: 2, name: "Sobre você" })).toBeTruthy();
@@ -59,6 +68,7 @@ describe("a personal workspace's settings list", () => {
     await go(personal());
     expect(rows()).toEqual([
       "Sua conta",
+      "Aparência",
       "Sobre você",
       "Pessoas",
       "IA e uso",
