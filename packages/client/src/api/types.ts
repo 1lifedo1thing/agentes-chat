@@ -8875,7 +8875,6 @@ export interface NoticePrefs {
 /** A tool at the top of the sidebar (`SIDEBAR_ITEMS` in packages/engine/src/sidebar-items.ts). */
 export type SidebarItem =
   | "waiting"
-  | "proposals"
   | "threads"
   | "issues"
   | "wiki"
@@ -9809,6 +9808,11 @@ export interface UsageOutlook {
    * agents whose spend the viewer sees), biggest first. Older servers send none.
    */
   parts?: (UsageOverviewNamed & { percent: number })[];
+  /**
+   * Who used it when, for the chart's bars: by hour over a week, else by UTC day, each agent's part of `used` in that
+   * step (keys: the agents `parts` names; `others`: the rest). Older servers send none.
+   */
+  steps?: { at: string; agents: Record<string, number>; others?: number }[];
   /** API and money only. */
   spentUsd?: number;
   budgetUsd?: number;

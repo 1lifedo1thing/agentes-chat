@@ -280,6 +280,22 @@ export function seriesTone(slices: readonly string[], k: number, n: number): str
   return slices[(k * step) % slices.length] ?? slices[0] ?? "";
 }
 
+/**
+ * A tone for each series by its colour, for a chart that tells agents apart (they often share the default sky): the
+ * first of a colour takes its own ink, the next ones of that colour its further slices (`seriesTone`), so two of one
+ * colour side by side still part, and a colour alone keeps its tone.
+ */
+export function colorTones(colors: readonly AgentColorName[], dark = false): string[] {
+  const groups = new Map<AgentColorName, { count: number; next: number; shades: string[] }>();
+  const series = colors.map((color) => {
+    const group = groups.get(color) ?? { count: 0, next: 0, shades: chartSlices(color, dark) };
+    group.count++;
+    groups.set(color, group);
+    return group;
+  });
+  return series.map((group) => seriesTone(group.shades, group.next++, group.count));
+}
+
 /** The index of the point nearest `x` across (the one a pointer or a tap is on); -1 with no points. */
 export function nearestPoint(points: readonly (readonly [number, number])[], x: number): number {
   let best = -1;
