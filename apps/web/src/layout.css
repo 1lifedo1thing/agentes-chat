@@ -895,6 +895,13 @@ html:not([data-pointer]) .sidebar__user:focus-visible {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* Where the AI's pill turns into its mark alone (model-picker.css, the same width), the line keeps only what the
+   agent is. */
+@media (max-width: 560px) {
+  .channel__topic-tail {
+    display: none;
+  }
+}
 .dm-who__hit.profile-trigger {
   position: absolute;
   inset: 0;
