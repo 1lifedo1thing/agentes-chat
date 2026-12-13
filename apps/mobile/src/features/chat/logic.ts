@@ -41,7 +41,7 @@ import { secretRequestOf } from "@agenteschat/client/lib/secret-requests";
 import type { TableColumnKind } from "@agenteschat/client/lib/table";
 import type { TalkNotice } from "@agenteschat/client/lib/talk-line";
 import { usagePauseCardOf } from "@agenteschat/client/lib/usage-pause";
-import { askedBy } from "@agenteschat/client/lib/via";
+import { sameByline } from "@agenteschat/client/lib/via";
 import { voiceOf } from "@agenteschat/client/lib/voice";
 import { type AgentColorName, gradientOf, mentionTone, mixHex } from "@agenteschat/ui/agent/engine";
 import { WALLPAPER_LIFT } from "@agenteschat/ui/sky/wallpaper";
@@ -347,14 +347,14 @@ export function groupsWith(prev: Pick<Message, "author" | "createdAt" | "meta"> 
   return groupsAcross(prev, m, Date.parse(m.createdAt) - Date.parse(prev.createdAt));
 }
 
-/** A message sent for someone else ("on behalf of") keeps its header, where that lives, as do the agent's own words after one. */
+/** The same speaker can keep the byline while the app or person behind the message stays the same. */
 function groupsAcross(prev: Pick<Message, "author" | "meta">, m: Message, gap: number) {
   return (
     prev.author.type === m.author.type &&
     prev.author.id === m.author.id &&
     gap >= 0 &&
     gap < GROUP_WINDOW_MS &&
-    askedBy(prev.meta) === askedBy(m.meta)
+    sameByline(prev.meta, m.meta)
   );
 }
 

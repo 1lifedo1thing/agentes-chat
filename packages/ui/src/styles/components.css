@@ -8544,12 +8544,13 @@ article.ac-msg[data-look="bubbles"] {
   margin-top: var(--msg-part-gap);
 }
 .ac-msg__bubble-head {
+  --msg-byline-height: max(var(--name-face), var(--msg-line-tight));
   flex-wrap: nowrap;
   align-items: flex-start;
   gap: var(--space-2);
   padding-inline-start: var(--space-1);
   font-size: max(var(--text-sm), calc(var(--msg-text) * 0.94));
-  line-height: max(var(--name-face), var(--msg-line-tight));
+  line-height: var(--msg-byline-height);
   user-select: none;
 }
 /* Match the role preview for members with a role color. Otherwise the name uses plain ink. */
@@ -8566,7 +8567,7 @@ article.ac-msg[data-look="bubbles"] {
   white-space: nowrap;
 }
 .ac-msg__bubble-head .ac-msg__avatar {
-  margin-top: calc((1lh - var(--name-face)) / 2);
+  margin-top: calc((var(--msg-byline-height) - var(--name-face)) / 2);
 }
 .ac-msg__bubble-head .ac-avatar {
   font-size: var(--text-xs);
@@ -8613,7 +8614,12 @@ article.ac-msg[data-look="bubbles"] {
 }
 .ac-msg__stamp .ac-msg__status > :is(svg, canvas):first-child {
   flex: none;
-  translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+  translate: 0 calc(var(--space-2) - var(--cap-mid) - 50%);
+}
+@supports (top: 1lh) {
+  .ac-msg__stamp .ac-msg__status > :is(svg, canvas):first-child {
+    translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
+  }
 }
 .ac-msg__stamp .ac-msg__aside {
   margin: 0;

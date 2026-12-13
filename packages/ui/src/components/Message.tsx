@@ -438,6 +438,8 @@ export function Message({
       )}
       <div className="ac-msg__body" style={stacked ? { display: "flex", flexDirection: "column" } : undefined}>
         {head}
+        {/* My own name stays off screen, but the app that sent these words must still be visible. */}
+        {mine && !grouped && tags}
         <BubbleQuote.Provider value={quoteInBubble ? quote : null}>{children}</BubbleQuote.Provider>
         {stamp}
         {footed && (

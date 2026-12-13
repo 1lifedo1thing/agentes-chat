@@ -714,6 +714,16 @@ function RowBody({
   // the screen's edge: a bubble there read as a page, not a message (ADR 0259).
   const wide = bubbled && rowWideOf(m, t, language, names);
 
+  const viaTag =
+    via && !grouped ? (
+      <Tag
+        icon="sparkle"
+        lead={viaMark ? <ProviderLogo id={viaMark} size="xs" /> : undefined}
+        label={t("apps.via", { name: via.name })}
+        hint={t("apps.viaTip", { person: name, name: via.name })}
+      />
+    ) : null;
+
   if (onRight) {
     // In bubbles the time and what became of the message are never in it (a mark coming in or swapping changed the
     // bubble's width): a pull to the left shows them (`SwipeTime`). A send in flight has its place too.
@@ -797,6 +807,7 @@ function RowBody({
         <SwipeSlide on={bubbled} style={styles.meSlide}>
           <RowPartContext.Provider value={cardTop}>
             <View style={[styles.meParts, { gap: rhythm.part }]}>
+              {viaTag ? <View style={styles.meEnd}>{viaTag}</View> : null}
               {m.pinned ? (
                 <View style={[styles.pinLine, styles.meEnd, { marginBottom: PIN_GAP - rhythm.part }]}>
                   <PinMark />
@@ -907,14 +918,7 @@ function RowBody({
         />
       ) : null}
       {reminder && !headed ? <Tag icon="bell" label={t("channel.reminder")} /> : null}
-      {via ? (
-        <Tag
-          icon="sparkle"
-          lead={viaMark ? <ProviderLogo id={viaMark} size="xs" /> : undefined}
-          label={t("apps.via", { name: via.name })}
-          hint={t("apps.viaTip", { person: name, name: via.name })}
-        />
-      ) : null}
+      {viaTag}
       {asker ? (
         <Tag
           icon="person"
