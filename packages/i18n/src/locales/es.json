@@ -20258,6 +20258,7 @@
     },
     "section": {
       "account": "Tu cuenta",
+      "appearance": "Apariencia",
       "notifications": "Notificaciones",
       "download": "Apps de agentes.chat",
       "general": "General",
@@ -20291,7 +20292,8 @@
       "account": "Perfil"
     },
     "sectionText": {
-      "account": "Tu perfil y cómo se ve la app para ti.",
+      "account": "Tu perfil, correo, zona horaria e idioma.",
+      "appearance": "Cómo se ven la app y tus conversaciones para ti.",
       "notifications": "Lo que te llega como aviso aquí. La bandeja de entrada guarda todo.",
       "download": "El mismo workspace en la computadora y en el teléfono, con tu cuenta.",
       "general": "Nombre, zona horaria y lo que todos los agentes saben del espacio de trabajo.",
@@ -20360,6 +20362,10 @@
         "channels": "Canales",
         "channelsPersonal": "Grupos",
         "dms": "Mensajes directos",
+        "styleChannels": "Estilo en los canales",
+        "styleChannelsPersonal": "Estilo en los grupos",
+        "styleDms": "Estilo en los mensajes directos",
+        "sidebar": "Barra lateral",
         "comfortable": "Cómoda",
         "left": "Todo a la izquierda",
         "bubbles": "Burbujas",

@@ -6,7 +6,7 @@
   "apps/desktop/src/styles.css": 82,
   "apps/desktop/src/ui/reach-way.css": 1,
   "apps/desktop/src/windows/popover/popover.css": 9,
-  "apps/web/src/chat/looks.css": 22,
+  "apps/web/src/chat/looks.css": 17,
   "apps/web/src/components/agent-actions.css": 11,
   "apps/web/src/components/agent-setup.css": 15,
   "apps/web/src/components/agents/agent-picker.css": 3,

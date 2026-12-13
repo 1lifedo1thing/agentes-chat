@@ -20576,6 +20576,7 @@ export const ptBR = {
     },
     section: {
       account: "Sua conta",
+      appearance: "Aparência",
       notifications: "Notificações",
       download: "Apps do agentes.chat",
       general: "Geral",
@@ -20607,7 +20608,8 @@ export const ptBR = {
     advanced: "Avançado",
     tab: { account: "Perfil" },
     sectionText: {
-      account: "Seu perfil e como o app fica para você.",
+      account: "Seu perfil, e-mail, fuso horário e idioma.",
+      appearance: "Como o app e as conversas ficam para você.",
       notifications: "O que chega como aviso neste workspace. A caixa guarda tudo.",
       download: "O mesmo workspace no computador e no celular, com a sua conta.",
       general: "Nome, fuso e o que todo agente sabe do workspace.",
@@ -20681,6 +20683,11 @@ export const ptBR = {
         channels: "Canais",
         channelsPersonal: "Grupos",
         dms: "DMs",
+        styleChannels: "Estilo nos canais",
+        styleChannelsPersonal: "Estilo nos grupos",
+        styleDms: "Estilo nas DMs",
+        /** Aparência's card for the sidebar's list. */
+        sidebar: "Barra lateral",
         comfortable: "Confortável",
         left: "Tudo à esquerda",
         bubbles: "Bolhas",

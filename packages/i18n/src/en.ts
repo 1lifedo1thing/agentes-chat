@@ -21040,6 +21040,7 @@ export const en = {
     },
     section: {
       account: "Your account",
+      appearance: "Appearance",
       notifications: "Notifications",
       download: "agentes.chat apps",
       general: "General",
@@ -21077,7 +21078,8 @@ export const en = {
     /** An entry's own tab, beside the sections its page holds. */
     tab: { account: "Profile" },
     sectionText: {
-      account: "Your profile and how the app looks for you.",
+      account: "Your profile, e-mail, time zone and language.",
+      appearance: "How the app and your conversations look to you.",
       notifications: "What reaches you as an alert here. The inbox keeps everything.",
       download: "The same workspace on your computer and your phone, with your account.",
       general: "Name, time zone and what every agent knows about the workspace.",
@@ -21160,6 +21162,11 @@ export const en = {
         /** A personal workspace's channels (ADR 0159). */
         channelsPersonal: "Groups",
         dms: "DMs",
+        styleChannels: "Style in channels",
+        styleChannelsPersonal: "Style in groups",
+        styleDms: "Style in DMs",
+        /** Aparência's card for the sidebar's list. */
+        sidebar: "Sidebar",
         comfortable: "Comfortable",
         left: "All on the left",
         bubbles: "Bubbles",

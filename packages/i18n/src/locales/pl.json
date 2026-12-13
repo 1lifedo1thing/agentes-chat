@@ -20970,6 +20970,7 @@
     },
     "section": {
       "account": "Twoje konto",
+      "appearance": "Wygląd",
       "notifications": "Powiadomienia",
       "download": "Aplikacje agentes.chat",
       "general": "Ogólne",
@@ -21003,7 +21004,8 @@
       "account": "Profil"
     },
     "sectionText": {
-      "account": "Twój profil i wygląd aplikacji dla ciebie.",
+      "account": "Twój profil, e-mail, strefa czasowa i język.",
+      "appearance": "Jak aplikacja i twoje rozmowy wyglądają dla ciebie.",
       "notifications": "Co dociera do ciebie tutaj jako powiadomienie. Skrzynka zachowuje wszystko.",
       "download": "Ten sam workspace na komputerze i telefonie, z twoim kontem.",
       "general": "Nazwa, strefa czasowa i to, co każdy agent wie o przestrzeni roboczej.",
@@ -21073,6 +21075,10 @@
         "channels": "Kanały",
         "channelsPersonal": "Grupy",
         "dms": "Wiadomości bezpośrednie",
+        "styleChannels": "Styl na kanałach",
+        "styleChannelsPersonal": "Styl w grupach",
+        "styleDms": "Styl w wiadomościach bezpośrednich",
+        "sidebar": "Pasek boczny",
         "comfortable": "Wygodna",
         "left": "Wszystko po lewej",
         "bubbles": "Dymki",

@@ -19118,6 +19118,7 @@
     },
     "section": {
       "account": "Akunmu",
+      "appearance": "Tampilan",
       "notifications": "Notifikasi",
       "download": "Aplikasi agentes.chat",
       "general": "Umum",
@@ -19151,7 +19152,8 @@
       "account": "Profil"
     },
     "sectionText": {
-      "account": "Profilmu dan tampilan aplikasi untukmu.",
+      "account": "Profilmu, email, zona waktu, dan bahasa.",
+      "appearance": "Tampilan aplikasi dan percakapanmu untukmu.",
       "notifications": "Apa yang sampai padamu sebagai notifikasi di sini. Kotak masuk menyimpan semuanya.",
       "download": "Workspace yang sama di komputer dan ponsel, dengan akunmu.",
       "general": "Nama, zona waktu, dan apa yang diketahui setiap agen tentang ruang kerja.",
@@ -19218,6 +19220,10 @@
         "channels": "Kanal",
         "channelsPersonal": "Grup",
         "dms": "Pesan langsung",
+        "styleChannels": "Gaya di kanal",
+        "styleChannelsPersonal": "Gaya di grup",
+        "styleDms": "Gaya di pesan langsung",
+        "sidebar": "Bilah samping",
         "comfortable": "Nyaman",
         "left": "Semua di kiri",
         "bubbles": "Gelembung",

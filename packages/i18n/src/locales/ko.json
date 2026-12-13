@@ -19050,6 +19050,7 @@
     },
     "section": {
       "account": "내 계정",
+      "appearance": "화면 모드",
       "notifications": "알림",
       "download": "agentes.chat 앱",
       "general": "일반",
@@ -19083,7 +19084,8 @@
       "account": "프로필"
     },
     "sectionText": {
-      "account": "내 프로필과 앱이 보이는 방식이에요.",
+      "account": "내 프로필, 이메일, 시간대, 언어예요.",
+      "appearance": "앱과 대화가 내게 보이는 방식이에요.",
       "notifications": "여기서 알림으로 받을 것들이에요. 받은 편지함에는 모두 남아요.",
       "download": "컴퓨터와 휴대폰에서 같은 계정으로 같은 워크스페이스를.",
       "general": "이름, 시간대, 모든 에이전트가 워크스페이스에 대해 아는 내용이에요.",
@@ -19150,6 +19152,10 @@
         "channels": "채널",
         "channelsPersonal": "그룹",
         "dms": "다이렉트 메시지",
+        "styleChannels": "채널 스타일",
+        "styleChannelsPersonal": "그룹 스타일",
+        "styleDms": "다이렉트 메시지 스타일",
+        "sidebar": "사이드바",
         "comfortable": "편안하게",
         "left": "모두 왼쪽",
         "bubbles": "말풍선",

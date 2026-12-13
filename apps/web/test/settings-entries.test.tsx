@@ -27,10 +27,11 @@ const tabs = () => [...document.querySelectorAll(`${STRIP} [role="tab"]`)].map((
 const chosen = () => document.querySelector(`${STRIP} [role="tab"][aria-selected="true"]`)?.textContent;
 
 describe("the list", () => {
-  test("a self-hosted team's: seven entries with no group names, then Advanced, closed, with Devices under it", async () => {
+  test("a self-hosted team's: eight entries with no group names, then Advanced, closed, with Devices under it", async () => {
     await go("settings", seedState({ authConfig: { cloud: false } }));
     expect(rows()).toEqual([
       "Sua conta",
+      "Aparência",
       "Workspace",
       "Pessoas",
       "Cargos",
@@ -43,7 +44,7 @@ describe("the list", () => {
     const advanced = within(nav()).getByRole("button", { name: "Avançado" });
     expect(advanced.getAttribute("aria-expanded")).toBe("false");
     await act(async () => fireEvent.click(advanced));
-    expect(rows().slice(8)).toEqual([
+    expect(rows().slice(9)).toEqual([
       "Dispositivos",
       "Armazenamento",
       "Importar e exportar",
@@ -56,6 +57,7 @@ describe("the list", () => {
     await go("settings", seedState({ authConfig: { cloud: true } }));
     expect(rows()).toEqual([
       "Sua conta",
+      "Aparência",
       "Workspace",
       "Pessoas",
       "Cargos",
@@ -66,14 +68,14 @@ describe("the list", () => {
       "Avançado",
     ]);
     await act(async () => fireEvent.click(within(nav()).getByRole("button", { name: "Avançado" })));
-    expect(rows().slice(9)).toEqual(["Armazenamento", "Importar e exportar", "Auditoria"]);
+    expect(rows().slice(10)).toEqual(["Armazenamento", "Importar e exportar", "Auditoria"]);
   });
 
   test("a member keeps the entries they open, each with only their tabs", async () => {
     const state = seedState({ authConfig: { cloud: true } });
     if (state.me?.organizations[0]) state.me.organizations[0].role = "member";
     await go("settings/connectors", state);
-    expect(rows()).toEqual(["Sua conta", "Pessoas", "IA e uso", "Aplicativos", "Cofre", "Dispositivos"]);
+    expect(rows()).toEqual(["Sua conta", "Aparência", "Pessoas", "IA e uso", "Aplicativos", "Cofre", "Dispositivos"]);
     expect(tabs()).toEqual([]);
   });
 
@@ -101,6 +103,7 @@ describe("every old address opens its new home", () => {
     ["notifications", "Sua conta", "Notificações"],
     ["approvals", "Sua conta", "Aprovações"],
     ["apps", "Sua conta", "Apps de IA"],
+    ["appearance", "Aparência", undefined],
     ["general", "Workspace", "Geral"],
     ["media", "Workspace", "GIFs e figurinhas"],
     ["voice", "Workspace", "Voz"],

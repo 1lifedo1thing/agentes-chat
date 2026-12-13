@@ -19793,6 +19793,7 @@
     },
     "section": {
       "account": "Je account",
+      "appearance": "Weergave",
       "notifications": "Meldingen",
       "download": "Apps van agentes.chat",
       "general": "Algemeen",
@@ -19826,7 +19827,8 @@
       "account": "Profiel"
     },
     "sectionText": {
-      "account": "Je profiel en hoe de app er voor jou uitziet.",
+      "account": "Je profiel, e-mail, tijdzone en taal.",
+      "appearance": "Hoe de app en je gesprekken er voor jou uitzien.",
       "notifications": "Wat je hier als melding bereikt. De inbox bewaart alles.",
       "download": "Dezelfde workspace op je computer en je telefoon, met je account.",
       "general": "Naam, tijdzone en wat elke agent over de werkruimte weet.",
@@ -19894,6 +19896,10 @@
         "channels": "Kanalen",
         "channelsPersonal": "Groepen",
         "dms": "Directe berichten",
+        "styleChannels": "Stijl in kanalen",
+        "styleChannelsPersonal": "Stijl in groepen",
+        "styleDms": "Stijl in directe berichten",
+        "sidebar": "Zijbalk",
         "comfortable": "Comfortabel",
         "left": "Alles links",
         "bubbles": "Ballonnen",

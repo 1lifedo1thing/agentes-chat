@@ -20335,6 +20335,7 @@
     },
     "section": {
       "account": "Votre compte",
+      "appearance": "Apparence",
       "notifications": "Notifications",
       "download": "Apps agentes.chat",
       "general": "Général",
@@ -20368,7 +20369,8 @@
       "account": "Profil"
     },
     "sectionText": {
-      "account": "Votre profil et l'apparence de l'app pour vous.",
+      "account": "Votre profil, e-mail, fuseau horaire et langue.",
+      "appearance": "L'apparence de l'app et de vos conversations pour vous.",
       "notifications": "Ce qui vous parvient en notification ici. La boîte de réception garde tout.",
       "download": "Le même workspace sur l'ordinateur et le téléphone, avec votre compte.",
       "general": "Nom, fuseau horaire et ce que chaque agent sait de l'espace de travail.",
@@ -20437,6 +20439,10 @@
         "channels": "Canaux",
         "channelsPersonal": "Groupes",
         "dms": "Messages directs",
+        "styleChannels": "Style dans les canaux",
+        "styleChannelsPersonal": "Style dans les groupes",
+        "styleDms": "Style dans les messages directs",
+        "sidebar": "Barre latérale",
         "comfortable": "Confortable",
         "left": "Tout à gauche",
         "bubbles": "Bulles",

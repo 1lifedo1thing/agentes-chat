@@ -19128,6 +19128,7 @@
     },
     "section": {
       "account": "你的账号",
+      "appearance": "外观",
       "notifications": "通知",
       "download": "agentes.chat 应用",
       "general": "常规",
@@ -19161,7 +19162,8 @@
       "account": "个人资料"
     },
     "sectionText": {
-      "account": "你的个人资料和应用外观。",
+      "account": "你的个人资料、邮箱、时区和语言。",
+      "appearance": "应用和对话在你这里的样子。",
       "notifications": "在这里以通知形式推送给你的内容。收件箱会保留所有内容。",
       "download": "电脑和手机上同一个工作区，用同一个账号。",
       "general": "名称、时区，以及每个智能体都知道的工作区信息。",
@@ -19228,6 +19230,10 @@
         "channels": "频道",
         "channelsPersonal": "群组",
         "dms": "私信",
+        "styleChannels": "频道样式",
+        "styleChannelsPersonal": "群组样式",
+        "styleDms": "私信样式",
+        "sidebar": "侧边栏",
         "comfortable": "舒适",
         "left": "全部靠左",
         "bubbles": "气泡",

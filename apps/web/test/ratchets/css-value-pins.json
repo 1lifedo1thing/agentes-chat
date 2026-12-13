@@ -11,7 +11,6 @@
   "apps/web/test/calendar-css.test.ts": 7,
   "apps/web/test/chat-cards-css.test.ts": 13,
   "apps/web/test/chat-fluidity-css.test.ts": 12,
-  "apps/web/test/chat-looks.test.tsx": 1,
   "apps/web/test/chat-polish-css.test.ts": 15,
   "apps/web/test/chat-rhythm-css.test.ts": 14,
   "apps/web/test/chat-text-size-css.test.ts": 26,

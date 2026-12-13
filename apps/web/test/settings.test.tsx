@@ -729,6 +729,7 @@ describe("Configurações do workspace", () => {
     ).toEqual([
       // With their notifications, who approves for them and their AI apps (ADR 0119) as its tabs.
       "Sua conta",
+      "Aparência",
       // The people, where a member who may not invite suggests someone (ADR 0090).
       "Pessoas",
       // The AI accounts and their meters, in percentages (ADR 0063).
@@ -743,7 +744,7 @@ describe("Configurações do workspace", () => {
     expect(
       within(nav)
         .getAllByRole("link")
-        .slice(5)
+        .slice(6)
         .map((l) => l.lastChild?.textContent),
     ).toEqual(["Dispositivos", "Sobre o agentes.chat"]);
     // Settings opens on their account: what the agents know of the workspace is not theirs to read.

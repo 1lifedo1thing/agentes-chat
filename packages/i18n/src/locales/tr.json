@@ -19650,6 +19650,7 @@
     },
     "section": {
       "account": "Hesabınız",
+      "appearance": "Görünüm",
       "notifications": "Bildirimler",
       "download": "agentes.chat uygulamaları",
       "general": "Genel",
@@ -19683,7 +19684,8 @@
       "account": "Profil"
     },
     "sectionText": {
-      "account": "Profiliniz ve uygulamanın size nasıl göründüğü.",
+      "account": "Profiliniz, e-postanız, saat diliminiz ve diliniz.",
+      "appearance": "Uygulamanın ve sohbetlerinizin size nasıl göründüğü.",
       "notifications": "Burada size bildirim olarak ulaşanlar. Gelen kutusu her şeyi saklar.",
       "download": "Bilgisayarda ve telefonda aynı workspace, hesabınızla.",
       "general": "Ad, saat dilimi ve her ajanın çalışma alanı hakkında bildikleri.",
@@ -19751,6 +19753,10 @@
         "channels": "Kanallar",
         "channelsPersonal": "Gruplar",
         "dms": "Doğrudan mesajlar",
+        "styleChannels": "Kanallardaki stil",
+        "styleChannelsPersonal": "Gruplardaki stil",
+        "styleDms": "Doğrudan mesajlardaki stil",
+        "sidebar": "Kenar çubuğu",
         "comfortable": "Rahat",
         "left": "Hepsi solda",
         "bubbles": "Baloncuklar",

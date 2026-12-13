@@ -19727,6 +19727,7 @@
     },
     "section": {
       "account": "Dein Konto",
+      "appearance": "Darstellung",
       "notifications": "Benachrichtigungen",
       "download": "Apps von agentes.chat",
       "general": "Allgemein",
@@ -19760,7 +19761,8 @@
       "account": "Profil"
     },
     "sectionText": {
-      "account": "Dein Profil und wie die App für dich aussieht.",
+      "account": "Dein Profil, deine E-Mail, Zeitzone und Sprache.",
+      "appearance": "Wie die App und deine Unterhaltungen für dich aussehen.",
       "notifications": "Was dich hier als Benachrichtigung erreicht. Der Posteingang behält alles.",
       "download": "Derselbe Workspace auf Rechner und Handy, mit deinem Konto.",
       "general": "Name, Zeitzone und was jeder Agent über den Workspace weiß.",
@@ -19828,6 +19830,10 @@
         "channels": "Kanäle",
         "channelsPersonal": "Gruppen",
         "dms": "Direktnachrichten",
+        "styleChannels": "Stil in Kanälen",
+        "styleChannelsPersonal": "Stil in Gruppen",
+        "styleDms": "Stil in Direktnachrichten",
+        "sidebar": "Seitenleiste",
         "comfortable": "Komfortabel",
         "left": "Alles links",
         "bubbles": "Blasen",

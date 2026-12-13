@@ -48245,6 +48245,9 @@
   "settings.section.account": {
     "value": "Your account"
   },
+  "settings.section.appearance": {
+    "value": "Appearance"
+  },
   "settings.section.notifications": {
     "value": "Notifications"
   },
@@ -48333,7 +48336,10 @@
     "value": "Profile"
   },
   "settings.sectionText.account": {
-    "value": "Your profile and how the app looks for you."
+    "value": "Your profile, e-mail, time zone and language."
+  },
+  "settings.sectionText.appearance": {
+    "value": "How the app and your conversations look to you."
   },
   "settings.sectionText.notifications": {
     "value": "What reaches you as an alert here. The inbox keeps everything."
@@ -48514,6 +48520,18 @@
   },
   "settings.account.chat.dms": {
     "value": "DMs"
+  },
+  "settings.account.chat.styleChannels": {
+    "value": "Style in channels"
+  },
+  "settings.account.chat.styleChannelsPersonal": {
+    "value": "Style in groups"
+  },
+  "settings.account.chat.styleDms": {
+    "value": "Style in DMs"
+  },
+  "settings.account.chat.sidebar": {
+    "value": "Sidebar"
   },
   "settings.account.chat.comfortable": {
     "value": "Comfortable"
