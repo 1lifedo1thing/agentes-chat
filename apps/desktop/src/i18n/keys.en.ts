@@ -592,7 +592,6 @@ export const desktopEn = {
     reachOffTitle: "Turn off access from your devices?",
     reachOffBody: "The phone and the team lose access. Only this {{device}} keeps using it.",
     reachOffConfirm: "Turn off",
-    failingWhy: "The details and the logs say why.",
     showLogs: "Show the logs",
     help: "Help",
     gotIt: "Got it",
@@ -606,22 +605,17 @@ export const desktopEn = {
     /** It restarted by itself 3 times in a few minutes (a notification). */
     restartedBanner: "agentes.chat restarted 3 times on this {{device}}",
     restartedBody: "It comes back by itself. If it keeps happening, open the app to see why.",
-    installedVersion: "Installed package version",
-    internalVersion: "Internal server version",
     updatesWithApp: "Updating the app updates agentes.chat on this {{device}} too.",
     updateBack: "The update didn't start",
     updateBackBody: "agentes.chat is back on {{version}}.",
     backups: "Backups",
     nightly: "Back up every night",
     nightlyLast: "At {{at}} · last one {{time}}",
-    nightlyNone: "At {{at}} · no backup yet",
-    lastBackup: "Last one {{time}}",
     noBackup: "No backup yet",
     backupFailed: "The last backup didn't finish.",
     copyTo: "Copy to",
     copyToText:
       "Each new backup is copied to this folder too, like a USB drive or iCloud Drive. The two newest stay there.",
-    copyToNone: "Only on this {{device}}",
     copyToStop: "Stop copying",
     choose: "Choose",
     change: "Change",
@@ -1051,7 +1045,6 @@ export const desktopEn = {
       upToDate: "Up to date",
       newer: "Version {{version}} is available",
       required: "Update to keep going",
-      lastCheck: "Last check: {{time}}",
       neverChecked: "Not checked yet",
       checkNow: "Check now",
       checkFailed: "Couldn't check right now. Try again later.",
@@ -1069,7 +1062,6 @@ export const desktopEn = {
       step2: "Delete the old agentes.chat from the Applications folder.",
       step3: "Open the downloaded file and drag the new agentes.chat into Applications.",
       installerNote: "Open the downloaded file: it installs the new version over the old one.",
-      keepNote: "Your servers and settings stay.",
       whatsNew: "What's new in {{version}}",
       /** In the version row's ⋯: copies this computer's system details for a report. */
       copyDetails: "Copy system details",
@@ -1171,10 +1163,6 @@ export const desktopEn = {
     overview: {
       rename: "Rename",
       allSet: "All set",
-      /** Under the state: "Agents of Acme and Horizonte use this Mac · version 0.8.19, up to date". */
-      used: "Agents of {{orgs}} use this {{device}}",
-      version: "version {{version}}, up to date",
-      versionNewer: "version {{version}}, {{latest}} is available",
       always: "Always ready",
       who: "Who uses this {{device}}",
     },
@@ -1189,29 +1177,18 @@ export const desktopEn = {
       permissionsOff: "Still off: {{names}}.",
       launchAtLogin: "Opens when the {{device}} starts",
       reach: "Reach from anywhere",
-      reachOff: "Only on this {{device}}. Your phone and team can't open it.",
       reachDown: "Tailscale isn't connected on this {{device}}.",
       reachApprove: "Tailscale waits for HTTPS to be turned on in your network.",
       reachAddress: "Your address doesn't lead here now.",
       /** Reach asked again (Tailscale connected elsewhere than an app, or the person's address back up). */
       checkAgain: "Check again",
       backup: "Backup every night",
-      backupOff: "Switched off",
       autoUpdate: "Updates by itself at night",
-      autoUpdateDesc: "Goes back by itself if the new version doesn't open",
       updateRequired: "This version can't keep working.",
       awake: "Doesn't sleep while agents work",
-      awakeOff: "Restart agentes.chat here so it stays awake.",
       powerRestart: "Starts by itself after a power cut",
-      /** Under starting after a power cut and signing in by itself: the app can't change them. */
-      systemOnly: "Only macOS's settings turn this on.",
     },
     server: {
-      /** After "Running ·" in the server here's heading. */
-      anywhere: "your phone and team can open it",
-      onlyHere: "only on this {{device}}",
-      /** Under "Only on this {{device}}" (said once, as its title). */
-      onlyHereDesc: "Your phone and team can't open it.",
       /** Under the address for people: how they get here (ADR 0265 §4). */
       wayTailscale: "Through Tailscale, with a lock",
       wayAddress: "Through your address",

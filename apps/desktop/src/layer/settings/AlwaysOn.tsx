@@ -144,7 +144,7 @@ export function AlwaysOn({ essentials, chooseReach }: { essentials: Essentials; 
           const off = state === "off";
           const line =
             id !== "permissions"
-              ? essentialLine(t, i18n.language, essential, local)
+              ? essentialLine(t, essential, local)
               : off
                 ? t("desktop.settings.essentials.permissionsOff", { names: offNames })
                 : null;

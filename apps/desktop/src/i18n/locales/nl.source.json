@@ -1295,9 +1295,6 @@
   "server.reachOffConfirm": {
     "value": "Turn off"
   },
-  "server.failingWhy": {
-    "value": "The details and the logs say why."
-  },
   "server.showLogs": {
     "value": "Show the logs"
   },
@@ -1331,12 +1328,6 @@
   "server.restartedBody": {
     "value": "It comes back by itself. If it keeps happening, open the app to see why."
   },
-  "server.installedVersion": {
-    "value": "Installed package version"
-  },
-  "server.internalVersion": {
-    "value": "Internal server version"
-  },
   "server.updatesWithApp": {
     "value": "Updating the app updates agentes.chat on this {{device}} too."
   },
@@ -1355,12 +1346,6 @@
   "server.nightlyLast": {
     "value": "At {{at}} · last one {{time}}"
   },
-  "server.nightlyNone": {
-    "value": "At {{at}} · no backup yet"
-  },
-  "server.lastBackup": {
-    "value": "Last one {{time}}"
-  },
   "server.noBackup": {
     "value": "No backup yet"
   },
@@ -1372,9 +1357,6 @@
   },
   "server.copyToText": {
     "value": "Each new backup is copied to this folder too, like a USB drive or iCloud Drive. The two newest stay there."
-  },
-  "server.copyToNone": {
-    "value": "Only on this {{device}}"
   },
   "server.copyToStop": {
     "value": "Stop copying"
@@ -2327,9 +2309,6 @@
   "prefs.updates.required": {
     "value": "Update to keep going"
   },
-  "prefs.updates.lastCheck": {
-    "value": "Last check: {{time}}"
-  },
   "prefs.updates.neverChecked": {
     "value": "Not checked yet"
   },
@@ -2377,9 +2356,6 @@
   },
   "prefs.updates.installerNote": {
     "value": "Open the downloaded file: it installs the new version over the old one."
-  },
-  "prefs.updates.keepNote": {
-    "value": "Your servers and settings stay."
   },
   "prefs.updates.whatsNew": {
     "value": "What's new in {{version}}"
@@ -2621,15 +2597,6 @@
   "settings.overview.allSet": {
     "value": "All set"
   },
-  "settings.overview.used": {
-    "value": "Agents of {{orgs}} use this {{device}}"
-  },
-  "settings.overview.version": {
-    "value": "version {{version}}, up to date"
-  },
-  "settings.overview.versionNewer": {
-    "value": "version {{version}}, {{latest}} is available"
-  },
   "settings.overview.always": {
     "value": "Always ready"
   },
@@ -2660,9 +2627,6 @@
   "settings.essentials.reach": {
     "value": "Reach from anywhere"
   },
-  "settings.essentials.reachOff": {
-    "value": "Only on this {{device}}. Your phone and team can't open it."
-  },
   "settings.essentials.reachDown": {
     "value": "Tailscale isn't connected on this {{device}}."
   },
@@ -2678,14 +2642,8 @@
   "settings.essentials.backup": {
     "value": "Backup every night"
   },
-  "settings.essentials.backupOff": {
-    "value": "Switched off"
-  },
   "settings.essentials.autoUpdate": {
     "value": "Updates by itself at night"
-  },
-  "settings.essentials.autoUpdateDesc": {
-    "value": "Goes back by itself if the new version doesn't open"
   },
   "settings.essentials.updateRequired": {
     "value": "This version can't keep working."
@@ -2693,23 +2651,8 @@
   "settings.essentials.awake": {
     "value": "Doesn't sleep while agents work"
   },
-  "settings.essentials.awakeOff": {
-    "value": "Restart agentes.chat here so it stays awake."
-  },
   "settings.essentials.powerRestart": {
     "value": "Starts by itself after a power cut"
-  },
-  "settings.essentials.systemOnly": {
-    "value": "Only macOS's settings turn this on."
-  },
-  "settings.server.anywhere": {
-    "value": "your phone and team can open it"
-  },
-  "settings.server.onlyHere": {
-    "value": "only on this {{device}}"
-  },
-  "settings.server.onlyHereDesc": {
-    "value": "Your phone and team can't open it."
   },
   "settings.server.wayTailscale": {
     "value": "Through Tailscale, with a lock"
