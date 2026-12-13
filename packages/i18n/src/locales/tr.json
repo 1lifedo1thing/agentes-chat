@@ -14152,7 +14152,7 @@
     "selected_one": "{{count}} seçildi",
     "selected_other": "{{count}} seçildi",
     "clearSelection": "Seçimi temizle",
-    "copyLinks": "Bağlantıları kopyala",
+    "copyLinks": "Dahili bağlantıları kopyala",
     "linksCopied_one": "Bağlantı kopyalandı.",
     "linksCopied_other": "{{count}} bağlantı kopyalandı.",
     "moveToTrash": "Çöp kutusuna taşı",

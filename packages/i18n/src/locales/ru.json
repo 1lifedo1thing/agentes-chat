@@ -15234,7 +15234,7 @@
     "selected_many": "Выбрано: {{count}}",
     "selected_other": "Выбрано: {{count}}",
     "clearSelection": "Снять выбор",
-    "copyLinks": "Копировать ссылки",
+    "copyLinks": "Копировать внутренние ссылки",
     "linksCopied_one": "{{count}} ссылка скопирована.",
     "linksCopied_few": "{{count}} ссылки скопированы.",
     "linksCopied_many": "{{count}} ссылок скопировано.",

@@ -14668,7 +14668,7 @@
     "selected_many": "{{count}} seleccionados",
     "selected_other": "{{count}} seleccionados",
     "clearSelection": "Borrar selección",
-    "copyLinks": "Copiar enlaces",
+    "copyLinks": "Copiar enlaces internos",
     "linksCopied_one": "Enlace copiado.",
     "linksCopied_many": "{{count}} enlaces copiados.",
     "linksCopied_other": "{{count}} enlaces copiados.",

@@ -15138,7 +15138,7 @@ export const ptBR = {
     selected_one: "{{count}} selecionado",
     selected_other: "{{count}} selecionados",
     clearSelection: "Limpar seleção",
-    copyLinks: "Copiar links",
+    copyLinks: "Copiar links internos",
     linksCopied_one: "Link copiado.",
     linksCopied_other: "{{count}} links copiados.",
     moveToTrash: "Mover para a lixeira",

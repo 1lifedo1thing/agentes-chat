@@ -13720,7 +13720,7 @@
     "selection": "已选内容",
     "selected_other": "已选择 {{count}} 项",
     "clearSelection": "清除选择",
-    "copyLinks": "复制链接",
+    "copyLinks": "复制内部链接",
     "linksCopied_other": "已复制 {{count}} 个链接。",
     "moveToTrash": "移到回收站",
     "details": "{{title}} 的详情",

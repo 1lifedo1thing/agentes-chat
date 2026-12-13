@@ -14773,7 +14773,7 @@
     "selected_many": "{{count}} selezionati",
     "selected_other": "{{count}} selezionati",
     "clearSelection": "Annulla selezione",
-    "copyLinks": "Copia link",
+    "copyLinks": "Copia link interni",
     "linksCopied_one": "Link copiato.",
     "linksCopied_many": "{{count}} link copiati.",
     "linksCopied_other": "{{count}} link copiati.",

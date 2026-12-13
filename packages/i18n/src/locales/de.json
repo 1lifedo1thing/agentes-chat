@@ -14225,7 +14225,7 @@
     "selected_one": "{{count}} ausgewählt",
     "selected_other": "{{count}} ausgewählt",
     "clearSelection": "Auswahl aufheben",
-    "copyLinks": "Links kopieren",
+    "copyLinks": "Interne Links kopieren",
     "linksCopied_one": "Link kopiert.",
     "linksCopied_other": "{{count}} Links kopiert.",
     "moveToTrash": "In den Papierkorb",

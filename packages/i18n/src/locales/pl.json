@@ -15291,7 +15291,7 @@
     "selected_many": "Zaznaczono {{count}}",
     "selected_other": "Zaznaczono {{count}}",
     "clearSelection": "Wyczyść zaznaczenie",
-    "copyLinks": "Kopiuj linki",
+    "copyLinks": "Kopiuj linki wewnętrzne",
     "linksCopied_one": "Skopiowano {{count}} link.",
     "linksCopied_few": "Skopiowano {{count}} linki.",
     "linksCopied_many": "Skopiowano {{count}} linków.",

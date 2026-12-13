@@ -196,7 +196,7 @@ describe("a tile's actions", () => {
     await settle(2);
     // A document downloads as Word (ADR 0200).
     expect(saved.at(-1)?.name).toMatch(/\.docx$/);
-    await pick(acts, "Mais ações: Relatório de incidente: checkout", "Copiar link");
+    await pick(acts, "Mais ações: Relatório de incidente: checkout", "Copiar link interno");
     await settle(2);
     expect(copied.at(-1)).toContain("/drive");
   });
@@ -384,7 +384,7 @@ describe("artifact viewer", () => {
     // The rest is the file's name's menu, this view's own entries before Ver versões and the trash.
     expect(await menuItems(dialog, "materia.html")).toEqual([
       "Compartilhar",
-      "Copiar link",
+      "Copiar link interno",
       "Copiar texto",
       "Enviar nova versão",
       "Ver versões",
@@ -891,7 +891,7 @@ describe("Drive", () => {
     const head = within(viewer.querySelector(".ac-details__actions") as HTMLElement);
     expect(head.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Baixar"]);
     const entries = await menuItems(viewer, "Organograma do time");
-    expect(entries.slice(0, 2)).toEqual(["Compartilhar", "Copiar link"]);
+    expect(entries.slice(0, 2)).toEqual(["Compartilhar", "Copiar link interno"]);
   });
 
   /** A file Atlas left in its DM with me, and one in the Drive only. */
@@ -1015,7 +1015,7 @@ describe("Drive", () => {
     expect(bar().textContent).toContain("2 selecionados");
     expect(screen().queryByRole("dialog")).toBeNull();
 
-    await click(within(bar()).getByRole("button", { name: "Copiar links" }));
+    await click(within(bar()).getByRole("button", { name: "Copiar links internos" }));
     await settle(2);
     expect(copied[0]?.split("\n")).toHaveLength(2);
     await click(within(bar()).getByRole("button", { name: "Baixar" }));

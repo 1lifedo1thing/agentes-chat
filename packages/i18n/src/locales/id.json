@@ -13706,7 +13706,7 @@
     "selection": "Pilihan",
     "selected_other": "{{count}} dipilih",
     "clearSelection": "Hapus pilihan",
-    "copyLinks": "Salin tautan",
+    "copyLinks": "Salin tautan internal",
     "linksCopied_other": "{{count}} tautan disalin.",
     "moveToTrash": "Pindahkan ke sampah",
     "details": "Detail {{title}}",

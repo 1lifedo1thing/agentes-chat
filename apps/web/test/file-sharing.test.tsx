@@ -338,7 +338,7 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     cleanup();
     await renderApp(`/org/${ORG_ID}/drive`, { api });
     await settle(8);
-    await fromDetails("Manual do time", "Copiar link");
+    await fromDetails("Manual do time", "Copiar link interno");
     expect(copied).toEqual([]);
     expect(shareDialog("Manual do time").textContent).toContain("Só você abre este link.");
   });
@@ -394,12 +394,12 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
 
   test("Copiar link of a file only its conversation sees opens the dialog; of an open one, copies the app's address", async () => {
     await drive();
-    await fromDetails("Relatório de visitas", "Copiar link");
+    await fromDetails("Relatório de visitas", "Copiar link interno");
     expect(copied).toEqual([]);
     expect(shareDialog("Relatório de visitas").textContent).toContain("não vai abrir o link");
     cleanup();
     const again = await drive();
-    await fromDetails("Manual do time", "Copiar link");
+    await fromDetails("Manual do time", "Copiar link interno");
     expect(copied).toEqual([`http://localhost:3000${filePath(ORG_ID, again.manual.id)}`]);
   });
 
@@ -510,7 +510,7 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     });
     await act(() => new Promise((r) => setTimeout(r, 0)));
     const menu = screen().getByRole("menu");
-    expect(within(menu).queryByRole("menuitem", { name: "Copiar link" })).toBeTruthy();
+    expect(within(menu).queryByRole("menuitem", { name: "Copiar link interno" })).toBeTruthy();
     expect(within(menu).queryByRole("menuitem", { name: "Abrir a conversa" })).toBeNull();
   });
 });
