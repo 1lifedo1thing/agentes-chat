@@ -13,11 +13,31 @@ import type { LayerRoute } from "../../host/types";
 export type Tone = "warn" | "ok" | "muted" | "danger";
 
 /**
- * How many things need the person (essentials off, folder requests, permissions an agent's work waits on), said under
- * this computer's name only when there is more than one: one is its own note right below, and paused, out of reach
- * or all set are said by the notes and the portrait.
+ * How this computer is, from the head down: how many things need the person (essentials off, folder requests,
+ * permissions an agent's work waits on), else paused, else every workspace out of reach, else all set. The head says
+ * only a count above one: one is its own note right below, and paused, out of reach or all set are said by the notes
+ * and the portrait.
  */
-export const needsLine = (needs: number): number | null => (needs > 1 ? needs : null);
+export type HeadLine =
+  | { kind: "needs"; count: number }
+  | { kind: "paused"; until: string | null }
+  | { kind: "offline" }
+  | { kind: "allSet" };
+
+export function headLine(input: {
+  needs: number;
+  pause: { until?: string | null } | null;
+  offline: boolean;
+}): HeadLine {
+  if (input.needs > 0) return { kind: "needs", count: input.needs };
+  if (input.pause) return { kind: "paused", until: input.pause.until ?? null };
+  if (input.offline) return { kind: "offline" };
+  return { kind: "allSet" };
+}
+
+/** The head's count, or null when the notes below say it already. */
+export const needsCount = (line: HeadLine): number | null =>
+  line.kind === "needs" && line.count > 1 ? line.count : null;
 
 /** An essential's words on the banner: its title and the line under it (i18n keys). */
 export interface EssentialWords {

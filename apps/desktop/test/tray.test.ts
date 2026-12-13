@@ -13,8 +13,9 @@ import {
   essentialWords,
   fixLabel,
   fixPlan,
+  headLine,
   hereState,
-  needsLine,
+  needsCount,
 } from "../src/windows/popover/state";
 
 const status = (over: Partial<ControlStatus> = {}): ControlStatus => ({
@@ -118,10 +119,14 @@ describe("macStateOf", () => {
 });
 
 describe("the popover's head (ADR 0265 §7)", () => {
-  test("how many things need the person, only when it's more than the one note right below", () => {
-    expect(needsLine(2)).toBe(2);
-    expect(needsLine(1)).toBeNull();
-    expect(needsLine(0)).toBeNull();
+  test("what needs the person first, then paused, then out of reach, else all set; a count only above one", () => {
+    expect(headLine({ needs: 2, pause: { until: null }, offline: true })).toEqual({ kind: "needs", count: 2 });
+    expect(headLine({ needs: 0, pause: { until: null }, offline: false })).toEqual({ kind: "paused", until: null });
+    expect(headLine({ needs: 0, pause: null, offline: true })).toEqual({ kind: "offline" });
+    expect(headLine({ needs: 0, pause: null, offline: false })).toEqual({ kind: "allSet" });
+    expect(needsCount({ kind: "needs", count: 2 })).toBe(2);
+    expect(needsCount({ kind: "needs", count: 1 })).toBeNull();
+    expect(needsCount({ kind: "paused", until: null })).toBeNull();
   });
 
   test("its words in both languages, one thing and several", () => {

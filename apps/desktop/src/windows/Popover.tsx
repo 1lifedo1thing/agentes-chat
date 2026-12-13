@@ -60,7 +60,7 @@ import { EssentialBanner } from "./popover/EssentialBanner";
 import { BrandHead, PopHead } from "./popover/Head";
 import { BACK_SEEN_PREF, HereCard, showsBack } from "./popover/HereCard";
 import { NowList } from "./popover/Now";
-import { bannerEssential, needsLine } from "./popover/state";
+import { bannerEssential, headLine, needsCount } from "./popover/state";
 import "./popover/popover.css";
 
 const POP_WIDTH = 380;
@@ -561,7 +561,13 @@ export function Popover() {
     <PopHead
       name={machine}
       portrait={works ? macStateOf(homes) : local.phase === "running" ? "online" : "offline"}
-      needs={needsLine(essentials.needs + requests.length + picks.length + asks.length + notes)}
+      needs={needsCount(
+        headLine({
+          needs: essentials.needs + requests.length + picks.length + asks.length + notes,
+          pause,
+          offline: allOffline && !refused && !outdated,
+        }),
+      )}
     />
   ) : (
     <BrandHead name={current ? serverName(current) : t("desktop.tray.label")} waiting={counts.waiting} />
