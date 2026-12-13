@@ -15,7 +15,7 @@ const meta = {
       route: "/org/$orgId/settings/$section",
       desktop: [
         "components/ThisMac.tsx#ThisDeviceSettingsGroup",
-        "components/AccountSettings.tsx#AccountSection",
+        "components/AppearanceSettings.tsx#DeviceLook",
         "components/AppIconPicker.tsx#AppIconDialog",
         "components/NoticePrefs.tsx#NoticePrefsSection",
         "components/AppsDownload.tsx#AppsDownloadSection",
