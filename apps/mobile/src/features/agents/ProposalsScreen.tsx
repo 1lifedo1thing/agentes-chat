@@ -59,7 +59,7 @@ export function ProposalsScreen() {
       <View style={styles.list}>
         {history.slice(0, shown).map((p, i, list) => {
           const why = proposalWhy(t, p);
-          // Said once over cards in a row that share it ("João corrected Ada three times…").
+          // A reason shared by cards in a row is said once, over the first.
           const prev = i > 0 ? list[i - 1] : undefined;
           const said = prev !== undefined && proposalWhy(t, prev) === why;
           return (
