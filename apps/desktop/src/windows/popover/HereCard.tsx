@@ -12,7 +12,6 @@ import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useHost } from "../../app";
 import { hereBanner, type LocalServerStatus } from "../../control/local-server";
-import { readPref, writePref } from "../../hooks";
 import { MenuRow } from "../../ui/bits";
 import { CopyDetails } from "../../ui/here";
 import { useToast } from "../../ui/Toast";
@@ -20,22 +19,33 @@ import { clock } from "../../ui/time";
 import { hereState } from "./state";
 
 /** The version whose "went back" note the person dismissed. */
-const BACK_SEEN_PREF = "hereBackSeen";
+export const BACK_SEEN_PREF = "hereBackSeen";
+
+/** Whether the "went back" note shows: an update went back to a version the person hasn't dismissed it for. */
+export const showsBack = (local: LocalServerStatus, seen: string) =>
+  hereBanner(local) === "back" && local.backTo !== seen;
 
 /** Where the server here writes its log (`logs/server.log` in its folder), with the folder's own separator. */
 const logsFolder = (dir: string) => `${dir}${dir.includes("\\") ? "\\" : "/"}logs`;
 
-/** `strong`: the first thing on the popover that needs the person, whose button is the one filled button there. */
+/**
+ * `strong`: the first thing on the popover that needs the person, whose button is the one filled button there.
+ * `back`: the "went back" note shows; `onBackSeen` dismisses it for that version.
+ */
 export function HereCard({
   local,
   also,
   onSettings,
   strong = false,
+  back,
+  onBackSeen,
 }: {
   local: LocalServerStatus;
   also?: ReactNode;
   onSettings: () => void;
   strong?: boolean;
+  back: boolean;
+  onBackSeen: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const host = useHost();
@@ -43,8 +53,6 @@ export function HereCard({
   const [more, setMore] = useState(false);
   const [stopMenu, setStopMenu] = useState(false);
   const [busy, setBusy] = useState(false);
-  // The "went back" note, dismissed for that version (it comes back for another one).
-  const [backSeen, setBackSeen] = useState(() => readPref(BACK_SEEN_PREF, ""));
   const act = (run: () => Promise<void>) => async () => {
     setMore(false);
     setStopMenu(false);
@@ -61,7 +69,7 @@ export function HereCard({
   const state = hereState(local);
   const running = local.phase === "running" || state.busy;
   const failing = banner === "failing";
-  const wentBack = banner === "back" && local.backTo !== backSeen;
+  const wentBack = back;
   // Running, the row is its name alone: its state in a word only when it isn't up.
   const line = local.held
     ? local.heldUntil
@@ -100,10 +108,7 @@ export function HereCard({
               variant="ghost"
               icon="close"
               aria-label={t("desktop.server.gotIt")}
-              onClick={() => {
-                writePref(BACK_SEEN_PREF, local.backTo ?? "");
-                setBackSeen(local.backTo ?? "");
-              }}
+              onClick={onBackSeen}
             />
           )}
           {!running && (
