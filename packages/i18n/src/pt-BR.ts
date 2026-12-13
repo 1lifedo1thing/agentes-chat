@@ -9265,9 +9265,6 @@ export const ptBR = {
     },
     // A member who may not invite suggests someone: a request for whoever invites (ADR 0090).
     suggest: {
-      lead_one: "Quem convida aqui é {{names}}, que aprova as suas sugestões.",
-      lead_other: "Quem convida aqui são {{names}}, que aprovam as suas sugestões.",
-      leadNoNames: "Quem convida pessoas aqui aprova as suas sugestões.",
       button: "Sugerir pessoa",
       dialogTitle: "Sugerir alguém para a {{org}}",
       dialogText: "Quem convida aprova, e a pessoa recebe o convite por e-mail.",

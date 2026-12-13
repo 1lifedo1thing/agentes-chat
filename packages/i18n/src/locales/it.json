@@ -8842,10 +8842,6 @@
       "roleSaved": "{{email}} entra come {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} invita le persone qui e approva i tuoi suggerimenti.",
-      "lead_many": "{{names}} invitano le persone qui e approvano i tuoi suggerimenti.",
-      "lead_other": "{{names}} invitano le persone qui e approvano i tuoi suggerimenti.",
-      "leadNoNames": "Chi invita le persone qui approva i tuoi suggerimenti.",
       "button": "Suggerisci qualcuno",
       "dialogTitle": "Suggerisci qualcuno per {{org}}",
       "dialogText": "Chi invita lo approva, e la persona riceve l'invito via email.",

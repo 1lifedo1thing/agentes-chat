@@ -8190,8 +8190,6 @@
       "roleSaved": "{{email}}は{{roles}}として参加します。"
     },
     "suggest": {
-      "lead_other": "ここでは{{names}}が人を招待し、あなたの提案を承認します。",
-      "leadNoNames": "ここで人を招待する人が、あなたの提案を承認します。",
       "button": "誰かを提案",
       "dialogTitle": "{{org}}に誰かを提案",
       "dialogText": "招待する人が承認すると、相手にメールで招待が届きます。",

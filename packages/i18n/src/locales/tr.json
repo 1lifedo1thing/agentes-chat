@@ -8473,9 +8473,6 @@
       "roleSaved": "{{email}} şu rolle katılacak: {{roles}}."
     },
     "suggest": {
-      "lead_one": "Buraya kişileri {{names}} davet eder ve önerilerinizi onaylar.",
-      "lead_other": "Buraya kişileri {{names}} davet eder ve önerilerinizi onaylar.",
-      "leadNoNames": "Buraya kişi davet eden, önerilerinizi onaylar.",
       "button": "Birini öner",
       "dialogTitle": "{{org}} için birini önerin",
       "dialogText": "Davet eden kişi onaylar ve önerilen kişiye davet e-postayla gider.",

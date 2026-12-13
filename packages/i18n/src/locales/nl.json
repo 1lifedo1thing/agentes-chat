@@ -8561,9 +8561,6 @@
       "roleSaved": "{{email}} doet mee als {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} nodigt hier mensen uit en keurt je voorstellen goed.",
-      "lead_other": "{{names}} nodigen hier mensen uit en keuren je voorstellen goed.",
-      "leadNoNames": "Wie hier mensen uitnodigt, keurt je voorstellen goed.",
       "button": "Iemand voorstellen",
       "dialogTitle": "Iemand voorstellen voor {{org}}",
       "dialogText": "Wie uitnodigt keurt het goed, en de persoon krijgt de uitnodiging per e-mail.",

@@ -8225,8 +8225,6 @@
       "roleSaved": "{{email}} bergabung sebagai {{roles}}."
     },
     "suggest": {
-      "lead_other": "{{names}} mengundang orang ke sini dan menyetujui usulanmu.",
-      "leadNoNames": "Yang mengundang orang di sini menyetujui usulanmu.",
       "button": "Usulkan seseorang",
       "dialogTitle": "Usulkan seseorang untuk {{org}}",
       "dialogText": "Yang mengundang menyetujuinya, lalu orang itu menerima undangan lewat email.",

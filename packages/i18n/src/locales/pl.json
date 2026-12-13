@@ -9127,11 +9127,6 @@
       "roleSaved": "{{email}} dołączy jako: {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} zaprasza tu osoby i zatwierdza twoje propozycje.",
-      "lead_few": "{{names}} zapraszają tu osoby i zatwierdzają twoje propozycje.",
-      "lead_many": "{{names}} zapraszają tu osoby i zatwierdzają twoje propozycje.",
-      "lead_other": "{{names}} zapraszają tu osoby i zatwierdzają twoje propozycje.",
-      "leadNoNames": "Osoba, która tu zaprasza, zatwierdza twoje propozycje.",
       "button": "Zaproponuj kogoś",
       "dialogTitle": "Zaproponuj kogoś do {{org}}",
       "dialogText": "Osoba, która zaprasza, zatwierdza propozycję, a zaproszenie przychodzi e-mailem.",

@@ -8526,9 +8526,6 @@
       "roleSaved": "{{email}} tritt als {{roles}} bei."
     },
     "suggest": {
-      "lead_one": "{{names}} lädt hier Personen ein und bestätigt deine Vorschläge.",
-      "lead_other": "{{names}} laden hier Personen ein und bestätigen deine Vorschläge.",
-      "leadNoNames": "Wer hier Personen einlädt, bestätigt deine Vorschläge.",
       "button": "Jemanden vorschlagen",
       "dialogTitle": "Jemanden für {{org}} vorschlagen",
       "dialogText": "Wer einlädt, bestätigt ihn, und die Person bekommt die Einladung per E-Mail.",

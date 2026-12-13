@@ -20787,15 +20787,6 @@
   "members.invitations.roleSaved": {
     "value": "{{email}} joins as {{roles}}."
   },
-  "members.suggest.lead": {
-    "value": {
-      "one": "{{names}} invites people here and approves your suggestions.",
-      "other": "{{names}} invite people here and approve your suggestions."
-    }
-  },
-  "members.suggest.leadNoNames": {
-    "value": "Whoever invites people here approves your suggestions."
-  },
   "members.suggest.button": {
     "value": "Suggest someone"
   },

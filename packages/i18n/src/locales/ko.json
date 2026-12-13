@@ -8187,8 +8187,6 @@
       "roleSaved": "{{email}}은(는) {{roles}}(으)로 참여해요."
     },
     "suggest": {
-      "lead_other": "이곳에서는 {{names}} 님이 사람을 초대하고 내 제안을 승인해요.",
-      "leadNoNames": "이곳에서 사람을 초대하는 사람이 내 제안을 승인해요.",
       "button": "누군가 제안하기",
       "dialogTitle": "{{org}}에 누군가 제안하기",
       "dialogText": "초대 담당자가 승인하면 그 사람이 이메일로 초대를 받아요.",

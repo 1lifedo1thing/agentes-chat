@@ -8227,8 +8227,6 @@
       "roleSaved": "{{email}} 将以 {{roles}} 身份加入。"
     },
     "suggest": {
-      "lead_other": "这里由 {{names}} 负责邀请，并批准你的推荐。",
-      "leadNoNames": "这里负责邀请的人会批准你的推荐。",
       "button": "推荐成员",
       "dialogTitle": "为 {{org}} 推荐成员",
       "dialogText": "负责邀请的人批准后，对方会通过邮件收到邀请。",

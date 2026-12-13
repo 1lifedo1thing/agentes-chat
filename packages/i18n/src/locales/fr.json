@@ -8824,10 +8824,6 @@
       "roleSaved": "{{email}} rejoint en tant que {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} invite des personnes ici et approuve vos suggestions.",
-      "lead_many": "{{names}} invitent des personnes ici et approuvent vos suggestions.",
-      "lead_other": "{{names}} invitent des personnes ici et approuvent vos suggestions.",
-      "leadNoNames": "La personne qui invite ici approuve vos suggestions.",
       "button": "Suggérer quelqu'un",
       "dialogTitle": "Suggérer quelqu'un pour {{org}}",
       "dialogText": "La personne qui invite l'approuve, et la personne suggérée reçoit l'invitation par e-mail.",
