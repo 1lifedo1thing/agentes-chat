@@ -231,7 +231,7 @@ export function ApprovalAsk({
           tail
         ) : (
           <>
-            <RequestMore open={open} onClick={() => setOpen(!open)}>
+            <RequestMore open={open} onClick={() => setOpen(!open)} name={t("approval.requestDetails")}>
               {t("common.details")}
             </RequestMore>
             {tail}
@@ -309,6 +309,7 @@ function ApprovalDecided({ approval, members }: { approval: Approval; members: M
       note={answer.note}
       more={{
         label: t("common.details"),
+        name: t("approval.requestDetails"),
         content: (
           <>
             <ApprovalPreview approval={approval} />
@@ -589,7 +590,7 @@ function GroupItem({
           )}
         </span>
       </div>
-      <RequestMore open={open} onClick={() => setOpen(!open)}>
+      <RequestMore open={open} onClick={() => setOpen(!open)} name={t("approval.requestDetails")}>
         {t("common.details")}
       </RequestMore>
       {open && (

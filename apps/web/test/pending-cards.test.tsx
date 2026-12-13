@@ -118,7 +118,7 @@ describe("a form whose action is on its way", () => {
     await settle(4);
     const card = document.querySelector(".ib-read .rq") as HTMLElement;
     // Each request's own decision is in its details.
-    for (const open of within(card).getAllByRole("button", { name: "Detalhes" })) {
+    for (const open of within(card).getAllByRole("button", { name: "Detalhes do pedido" })) {
       await act(async () => fireEvent.click(open));
       await settle(2);
     }

@@ -45,7 +45,7 @@ describe("an approval's preview: what will happen, in what Detalhes opens", () =
     // The face says what it does; the email waits behind Detalhes, once.
     expect(card.querySelector(".rq__preview")).toBeNull();
     expect(card.textContent).not.toContain("Olá! O reembolso");
-    await click(within(card).getByRole("button", { name: "Detalhes" }));
+    await click(within(card).getByRole("button", { name: "Detalhes do pedido" }));
     expect(card.querySelectorAll(".rq__details .email-letter")).toHaveLength(1);
     expect(card.querySelector(".rq__details")?.textContent).toContain("Seu reembolso foi aprovado");
   });
@@ -79,7 +79,7 @@ describe("an approval's preview: what will happen, in what Detalhes opens", () =
     expect(line.querySelector(".rq")).toBeNull();
     expect(line.textContent).toContain("Aprovado por você");
     expect(within(line).queryByRole("button", { name: /^Aprovar/ })).toBeNull();
-    await click(within(line).getByRole("button", { name: "Detalhes" }));
+    await click(within(line).getByRole("button", { name: "Detalhes do pedido" }));
     expect(line.querySelector(".rq__details .email-letter")).not.toBeNull();
   });
 

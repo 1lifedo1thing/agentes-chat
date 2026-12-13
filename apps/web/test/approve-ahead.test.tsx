@@ -119,7 +119,7 @@ describe("actions approved ahead, on one shared card", () => {
     // One line each; its details say it for itself.
     expect(items()).toHaveLength(2);
     for (const item of items()) {
-      await click(within(item).getByRole("button", { name: "Detalhes" }));
+      await click(within(item).getByRole("button", { name: "Detalhes do pedido" }));
       expect(item.textContent).toContain(`Aprova uma ação futura: roda sozinha ${WHEN}, sem pedir de novo`);
     }
   });

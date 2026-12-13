@@ -554,10 +554,23 @@ export function RequestCard({
   );
 }
 
-/** "Ver …": opens what a request holds back; its arrow turns while it is open. */
-export function RequestMore({ open, onClick, children }: { open: boolean; onClick: () => void; children: ReactNode }) {
+/**
+ * "Ver …": opens what a request holds back; its arrow turns while it is open. `name`: what a screen reader calls it
+ * when its words alone ("Detalhes") would read like another button of the page.
+ */
+export function RequestMore({
+  open,
+  onClick,
+  name,
+  children,
+}: {
+  open: boolean;
+  onClick: () => void;
+  name?: string;
+  children: ReactNode;
+}) {
   return (
-    <button type="button" className="rq__more" aria-expanded={open} onClick={onClick}>
+    <button type="button" className="rq__more" aria-expanded={open} aria-label={name} onClick={onClick}>
       {children}
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
         <path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -627,8 +640,8 @@ export function RequestDone({
   done: boolean;
   /** The group's accessible name. */
   label: string;
-  /** What the pill leaves out, and the action that opens it. */
-  more?: { label: string; content: ReactNode };
+  /** What the pill leaves out, and the action that opens it (`name`: what a screen reader calls it, if not its words). */
+  more?: { label: string; content: ReactNode; name?: string };
   /** Its own actions (Desfazer, Cancelar): `EventPillAction`s. */
   action?: ReactNode;
   /** When it was decided. */
@@ -646,7 +659,7 @@ export function RequestDone({
       <>
         {action}
         {more && (
-          <EventPillMore open={open} onClick={() => setOpen((v) => !v)}>
+          <EventPillMore open={open} onClick={() => setOpen((v) => !v)} aria-label={more.name}>
             {more.label}
           </EventPillMore>
         )}
