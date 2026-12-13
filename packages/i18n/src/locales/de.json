@@ -7564,13 +7564,11 @@
     "suggested": "Vorgeschlagen",
     "ai": {
       "todo": "Eine KI verbinden",
-      "todoDesc": "Damit ich denken kann.",
       "action": "Verbinden",
       "done": "Ich habe eine KI zum Denken"
     },
     "apps": {
       "todo": "{{apps}} lesen",
-      "todoDesc": "Lesen ändert nie etwas.",
       "action": "Erlauben",
       "todoNone": "Die Apps von {{org}} nutzen",
       "todoNonePersonal": "Deine Apps nutzen",
@@ -7589,7 +7587,6 @@
     },
     "where": {
       "todo": "{{channel}} beitreten",
-      "todoDesc": "Ich antworte, wenn mich dort jemand ruft.",
       "action": "Beitreten",
       "todoNone": "Einem Kanal beitreten",
       "done": "Ich bin in {{channels}}",

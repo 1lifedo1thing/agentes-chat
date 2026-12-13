@@ -7260,13 +7260,11 @@
     "suggested": "おすすめ",
     "ai": {
       "todo": "AIを接続",
-      "todoDesc": "考えるために必要です。",
       "action": "接続",
       "done": "考えるAIがあります"
     },
     "apps": {
       "todo": "{{apps}}を読み取る",
-      "todoDesc": "読み取りでは何も変更されません。",
       "action": "許可",
       "todoNone": "{{org}}のアプリを使う",
       "todoNonePersonal": "あなたのアプリを使う",
@@ -7284,7 +7282,6 @@
     },
     "where": {
       "todo": "{{channel}}に参加",
-      "todoDesc": "そこで呼ばれたときに答えます。",
       "action": "参加",
       "todoNone": "チャンネルに参加",
       "done": "{{channels}}に参加しています",

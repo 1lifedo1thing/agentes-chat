@@ -8127,13 +8127,11 @@
     "suggested": "Sugerowane",
     "ai": {
       "todo": "Połącz AI",
-      "todoDesc": "Bez tego nie potrafię myśleć.",
       "action": "Połącz",
       "done": "Mam AI do myślenia"
     },
     "apps": {
       "todo": "Czytaj {{apps}}",
-      "todoDesc": "Czytanie niczego nie zmienia.",
       "action": "Zezwól",
       "todoNone": "Używaj aplikacji {{org}}",
       "todoNonePersonal": "Używaj twoich aplikacji",
@@ -8154,7 +8152,6 @@
     },
     "where": {
       "todo": "Dołącz do {{channel}}",
-      "todoDesc": "Odpowiadam, gdy ktoś mnie tam woła.",
       "action": "Dołącz",
       "todoNone": "Dołącz do kanału",
       "done": "Jestem w: {{channels}}",

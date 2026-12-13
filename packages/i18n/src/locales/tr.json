@@ -7521,13 +7521,11 @@
     "suggested": "Önerilen",
     "ai": {
       "todo": "Bir yapay zeka bağlayın",
-      "todoDesc": "Düşünebilmem için.",
       "action": "Bağlayın",
       "done": "Düşünebileceğim bir yapay zekam var"
     },
     "apps": {
       "todo": "{{apps}} içindekileri okuyun",
-      "todoDesc": "Okumak hiçbir şeyi değiştirmez.",
       "action": "İzin verin",
       "todoNone": "{{org}} uygulamalarını kullanın",
       "todoNonePersonal": "Uygulamalarınızı kullanın",
@@ -7546,7 +7544,6 @@
     },
     "where": {
       "todo": "{{channel}} kanalına katılın",
-      "todoDesc": "Orada biri bana seslendiğinde yanıt veririm.",
       "action": "Katılın",
       "todoNone": "Bir kanala katılın",
       "done": "{{channels}} içindeyim",

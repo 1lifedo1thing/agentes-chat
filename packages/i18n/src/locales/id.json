@@ -7285,13 +7285,11 @@
     "suggested": "Disarankan",
     "ai": {
       "todo": "Hubungkan AI",
-      "todoDesc": "Supaya aku bisa berpikir.",
       "action": "Hubungkan",
       "done": "Aku punya AI untuk berpikir"
     },
     "apps": {
       "todo": "Baca {{apps}}",
-      "todoDesc": "Membaca tidak mengubah apa pun.",
       "action": "Izinkan",
       "todoNone": "Pakai aplikasi {{org}}",
       "todoNonePersonal": "Pakai aplikasimu",
@@ -7309,7 +7307,6 @@
     },
     "where": {
       "todo": "Gabung ke {{channel}}",
-      "todoDesc": "Aku menjawab kalau ada yang memanggilku di sana.",
       "action": "Gabung",
       "todoNone": "Gabung ke kanal",
       "done": "Aku ada di {{channels}}",

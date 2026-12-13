@@ -18602,9 +18602,6 @@
   "agentSetup.ai.todo": {
     "value": "Connect an AI"
   },
-  "agentSetup.ai.todoDesc": {
-    "value": "So I can think."
-  },
   "agentSetup.ai.action": {
     "value": "Connect"
   },
@@ -18613,9 +18610,6 @@
   },
   "agentSetup.apps.todo": {
     "value": "Read {{apps}}"
-  },
-  "agentSetup.apps.todoDesc": {
-    "value": "Reading never changes anything."
   },
   "agentSetup.apps.action": {
     "value": "Allow"
@@ -18661,9 +18655,6 @@
   },
   "agentSetup.where.todo": {
     "value": "Join {{channel}}"
-  },
-  "agentSetup.where.todoDesc": {
-    "value": "I answer when someone calls me there."
   },
   "agentSetup.where.action": {
     "value": "Join"

@@ -7599,13 +7599,11 @@
     "suggested": "Voorgesteld",
     "ai": {
       "todo": "Een AI koppelen",
-      "todoDesc": "Zodat ik kan denken.",
       "action": "Koppelen",
       "done": "Ik heb een AI om mee te denken"
     },
     "apps": {
       "todo": "{{apps}} lezen",
-      "todoDesc": "Lezen verandert nooit iets.",
       "action": "Toestaan",
       "todoNone": "De apps van {{org}} gebruiken",
       "todoNonePersonal": "Je apps gebruiken",
@@ -7624,7 +7622,6 @@
     },
     "where": {
       "todo": "Lid worden van {{channel}}",
-      "todoDesc": "Ik antwoord als iemand me daar aanroept.",
       "action": "Lid worden",
       "todoNone": "Lid worden van een kanaal",
       "done": "Ik zit in {{channels}}",

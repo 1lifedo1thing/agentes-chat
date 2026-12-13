@@ -8228,13 +8228,11 @@ export const ptBR = {
     suggested: "Sugerido",
     ai: {
       todo: "Conectar uma IA",
-      todoDesc: "Para eu conseguir pensar.",
       action: "Conectar",
       done: "Já tenho uma IA para pensar",
     },
     apps: {
       todo: "Ler {{apps}}",
-      todoDesc: "Ler nunca muda nada.",
       action: "Liberar",
       todoNone: "Usar os apps de {{org}}",
       todoNonePersonal: "Usar os seus apps",
@@ -8253,7 +8251,6 @@ export const ptBR = {
     },
     where: {
       todo: "Entrar em {{channel}}",
-      todoDesc: "Respondo quando me chamam lá.",
       action: "Entrar",
       todoNone: "Entrar em um canal",
       done: "Estou em {{channels}}",

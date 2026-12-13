@@ -7796,13 +7796,11 @@
     "suggested": "Sugerido",
     "ai": {
       "todo": "Conectar una IA",
-      "todoDesc": "Para que pueda pensar.",
       "action": "Conectar",
       "done": "Tengo una IA con la que pensar"
     },
     "apps": {
       "todo": "Leer {{apps}}",
-      "todoDesc": "Leer nunca cambia nada.",
       "action": "Permitir",
       "todoNone": "Usar las apps de {{org}}",
       "todoNonePersonal": "Usar tus apps",
@@ -7822,7 +7820,6 @@
     },
     "where": {
       "todo": "Unirse a {{channel}}",
-      "todoDesc": "Respondo cuando alguien me llama allí.",
       "action": "Unirse",
       "todoNone": "Unirse a un canal",
       "done": "Estoy en {{channels}}",

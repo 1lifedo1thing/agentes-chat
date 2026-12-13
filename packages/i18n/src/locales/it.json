@@ -7854,13 +7854,11 @@
     "suggested": "Suggerito",
     "ai": {
       "todo": "Collega un'IA",
-      "todoDesc": "Così posso ragionare.",
       "action": "Collega",
       "done": "Ho un'IA con cui ragionare"
     },
     "apps": {
       "todo": "Leggi {{apps}}",
-      "todoDesc": "Leggere non cambia mai nulla.",
       "action": "Consenti",
       "todoNone": "Usa le app di {{org}}",
       "todoNonePersonal": "Usa le tue app",
@@ -7880,7 +7878,6 @@
     },
     "where": {
       "todo": "Unisciti a {{channel}}",
-      "todoDesc": "Rispondo quando qualcuno mi chiama lì.",
       "action": "Unisciti",
       "todoNone": "Unisciti a un canale",
       "done": "Sono in {{channels}}",

@@ -7848,13 +7848,11 @@
     "suggested": "Suggéré",
     "ai": {
       "todo": "Connecter une IA",
-      "todoDesc": "Pour que je puisse réfléchir.",
       "action": "Connecter",
       "done": "J'ai une IA pour réfléchir"
     },
     "apps": {
       "todo": "Lire {{apps}}",
-      "todoDesc": "Lire ne change jamais rien.",
       "action": "Autoriser",
       "todoNone": "Utiliser les apps de {{org}}",
       "todoNonePersonal": "Utiliser vos apps",
@@ -7874,7 +7872,6 @@
     },
     "where": {
       "todo": "Rejoindre {{channel}}",
-      "todoDesc": "Je réponds quand quelqu'un m'appelle là-bas.",
       "action": "Rejoindre",
       "todoNone": "Rejoindre un canal",
       "done": "Je suis dans {{channels}}",

@@ -7258,13 +7258,11 @@
     "suggested": "추천",
     "ai": {
       "todo": "AI 연결",
-      "todoDesc": "생각하려면 필요해요.",
       "action": "연결",
       "done": "생각할 AI가 있어요"
     },
     "apps": {
       "todo": "{{apps}} 읽기",
-      "todoDesc": "읽기는 아무것도 바꾸지 않아요.",
       "action": "허용",
       "todoNone": "{{org}}의 앱 사용",
       "todoNonePersonal": "내 앱 사용",
@@ -7282,7 +7280,6 @@
     },
     "where": {
       "todo": "{{channel}}에 참여",
-      "todoDesc": "누가 거기서 부르면 답해요.",
       "action": "참여",
       "todoNone": "채널에 참여",
       "done": "{{channels}}에 있어요",
