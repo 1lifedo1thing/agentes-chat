@@ -2605,7 +2605,6 @@
     "whoCan": "Quién puede",
     "someRoles": "Solo algunos roles",
     "losing": "Dejan de poder: {{names}}.",
-    "nobodyLoses": "Nadie pierde nada.",
     "everyoneGets": "Todo el mundo pasa a poder.",
     "ownersAlways": "Los propietarios siempre pueden.",
     "noOtherRoles": "Todavía no hay otros roles.",

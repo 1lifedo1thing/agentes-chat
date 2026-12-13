@@ -2808,7 +2808,6 @@ export const featureKeysEn = {
     whoCan: "Who can",
     someRoles: "Only some roles",
     losing: "Losing it: {{names}}.",
-    nobodyLoses: "Nobody loses it.",
     everyoneGets: "Everyone gets it.",
     ownersAlways: "Owners always can.",
     noOtherRoles: "There are no other roles yet.",

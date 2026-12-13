@@ -6111,9 +6111,6 @@
   "roles.losing": {
     "value": "Losing it: {{names}}."
   },
-  "roles.nobodyLoses": {
-    "value": "Nobody loses it."
-  },
   "roles.everyoneGets": {
     "value": "Everyone gets it."
   },

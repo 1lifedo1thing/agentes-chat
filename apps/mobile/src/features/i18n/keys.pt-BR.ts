@@ -2630,7 +2630,6 @@ export const featureKeysPtBR = {
     whoCan: "Quem pode",
     someRoles: "Só alguns cargos",
     losing: "Deixam de poder: {{names}}.",
-    nobodyLoses: "Ninguém perde.",
     everyoneGets: "Todo mundo passa a poder.",
     ownersAlways: "Donos sempre podem.",
     noOtherRoles: "Ainda não há outros cargos.",

@@ -190,6 +190,8 @@ export function AgentWhoScreen({ roleId, agentId }: { roleId: string; agentId: s
   const next = agentWhoPatch(who, saved);
   const changed = !sameAudience(next, saved);
   const valid = audienceValid(who, agent);
+  // Who stops talking to it, or that someone must be picked; nothing when nobody loses it.
+  const losing = valid ? agentLosingLine(t, agent, next, people, viewer.userId) : t("audience.pickSomeone");
   const roles = sortRoles(data.roles.filter((r) => !isEveryone(r) && r.id !== agent.ownerRoleId));
   const picked = people.filter((p) => who.userIds.includes(p.userId));
   const flipRole = (id: string) => {
@@ -306,9 +308,7 @@ export function AgentWhoScreen({ roleId, agentId }: { roleId: string; agentId: s
           ) : null}
         </>
       ) : null}
-      <GroupedFooter>
-        {valid ? agentLosingLine(t, agent, next, people, viewer.userId) : t("audience.pickSomeone")}
-      </GroupedFooter>
+      {losing ? <GroupedFooter>{losing}</GroupedFooter> : null}
     </SettingsPage>
   );
 }

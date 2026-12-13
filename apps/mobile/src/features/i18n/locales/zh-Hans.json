@@ -2385,7 +2385,6 @@
     "whoCan": "谁可以",
     "someRoles": "仅部分角色",
     "losing": "将失去此权限：{{names}}。",
-    "nobodyLoses": "没有人失去。",
     "everyoneGets": "所有人都将获得。",
     "ownersAlways": "所有者始终可以。",
     "noOtherRoles": "还没有其他角色。",
