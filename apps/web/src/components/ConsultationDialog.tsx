@@ -173,7 +173,7 @@ export function ConsultationDialog({
   // Read only. Beside the button that talks to the agent that asked, a lock says it on hover; with no such button, the
   // words say it and where to steer.
   const readOnly = asker ? (
-    <span className="ac-iconline" title={t("chat.consultPanel.readOnly")}>
+    <span className="consult-dialog__lock" title={t("chat.consultPanel.readOnly")}>
       <Icon name="lock" size={16} />
       <span className="ac-visually-hidden">{t("chat.consultPanel.readOnly")}</span>
     </span>

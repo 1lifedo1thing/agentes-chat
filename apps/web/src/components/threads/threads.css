@@ -300,6 +300,11 @@ html:not([data-pointer]) .pins-pop__item:has(> .thread-pop__row:focus-visible) {
   /* The kit's `max-width: 100%` leaves no room for the side margins, so a long row ran past the dialog's edge. */
   max-width: calc(100% - 2 * var(--dialog-pad));
 }
+/* The lock alone in the foot: a box as tall as its glyph, so the foot centres it on its buttons. As an `.ac-iconline`
+   lead it moved to a first line of words that it no longer has. */
+.consult-dialog__lock {
+  display: flex;
+}
 /* Over one exchange, the way to the rest of what the two agents said. */
 .consult-dialog__whole {
   display: flex;
