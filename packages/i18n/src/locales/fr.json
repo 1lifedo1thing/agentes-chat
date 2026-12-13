@@ -9645,8 +9645,6 @@
       "criterionShort": "Modifier le critère",
       "hint": "Enregistré quand vous quittez le champ ou appuyez sur Échap."
     },
-    "askTitle": "Demander à {{name}} de faire cette tâche",
-    "askTitle_female": "Demander à {{name}} de faire cette tâche",
     "after": {
       "label": "Après une tâche",
       "value": "Après #{{number}}",
@@ -9657,8 +9655,6 @@
       "waits": "{{name}} commence quand #{{number}} est terminée",
       "startNow": "Commencer maintenant"
     },
-    "askText": "{{name}} lit ce dont il a besoin, commente le plan ici et s'en charge.",
-    "askText_female": "{{name}} lit ce dont elle a besoin, commente le plan ici et s'en charge.",
     "askFirst": "Aide-moi à créer les premières tâches de l'équipe.",
     "askButton": "Demander à {{name}}",
     "askButton_female": "Demander à {{name}}",
@@ -23723,8 +23719,6 @@
       "computerWait": "Attend l'ordinateur",
       "computerWaitNext": "Reprend quand il est prêt",
       "computerOfflineNext": "Reprend quand il est allumé",
-      "okNext": "Continue dès que quelqu'un approuve",
-      "answerNext": "Continue dès que quelqu'un répond",
       "back": "Reprend {{when}}",
       "whenRenews": "au renouvellement",
       "whenSoon": "dans un instant"

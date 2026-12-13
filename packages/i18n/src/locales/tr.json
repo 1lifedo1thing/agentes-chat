@@ -9269,7 +9269,6 @@
       "criterionShort": "Kriteri düzenle",
       "hint": "Alandan çıktığınızda veya Esc'ye bastığınızda kaydedilir."
     },
-    "askTitle": "Bu görevi {{name}} ajanından isteyin",
     "after": {
       "label": "Başka bir görevden sonra",
       "value": "#{{number}} sonrası",
@@ -9280,8 +9279,6 @@
       "waits": "{{name}}, #{{number}} tamamlanınca başlar",
       "startNow": "Şimdi başla"
     },
-    "askText": "{{name}} ihtiyaç duyduğu şeyleri okur, planı buraya yorum olarak yazar ve uygular.",
-    "askText_female": "{{name}} ihtiyaç duyduğu şeyleri okur, planı buraya yorum olarak yazar ve uygular.",
     "askFirst": "Ekibin ilk görevlerini oluşturmama yardım edin.",
     "askButton": "{{name}} ajanına sor",
     "askSection": "Bir ajana sorun",
@@ -22856,8 +22853,6 @@
       "computerWait": "Bilgisayarı bekliyor",
       "computerWaitNext": "Hazır olunca devam eder",
       "computerOfflineNext": "Açılınca devam eder",
-      "okNext": "Biri onaylayınca devam eder",
-      "answerNext": "Biri yanıtlayınca devam eder",
       "back": "{{when}} devam eder",
       "whenRenews": "sıfırlanınca",
       "whenSoon": "birazdan"

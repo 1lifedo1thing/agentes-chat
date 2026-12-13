@@ -284,12 +284,7 @@ export function TaskManagerPage({
           </Button>
         }
       />
-    ) : (
-      <Button size="sm" variant="ghost" disabled>
-        <PixelStop size={12} />
-        {t("taskManager.actions.stopTask")}
-      </Button>
-    );
+    ) : null;
 
   const endedShown = (e: EndedTask) =>
     (!card || e.agentId === card) &&
@@ -460,18 +455,17 @@ export function TaskManagerPage({
           <section className="tm-now" aria-label={heading}>
             <div className="tm-tools">
               <h2>{heading}</h2>
-              <span className="tm-tools__acts">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  icon="list"
-                  disabled={!selTask}
-                  onClick={() => selTask && setPanel(selTask.runId)}
-                >
-                  {t("taskManager.actions.steps")}
-                </Button>
-                {stopTool}
-              </span>
+              {/* A selected task's actions (each row's ⋯ has them too); nothing greyed out while none is. */}
+              {(selTask || stopTool) && (
+                <span className="tm-tools__acts">
+                  {selTask && (
+                    <Button size="sm" variant="ghost" icon="list" onClick={() => setPanel(selTask.runId)}>
+                      {t("taskManager.actions.steps")}
+                    </Button>
+                  )}
+                  {stopTool}
+                </span>
+              )}
             </div>
             {shown.length === 0 ? (
               <EmptyState size="panel" actions={<Button onClick={() => setQ("")}>{t("filters.clearSearch")}</Button>}>
@@ -697,7 +691,7 @@ function CapacityStrip({
               </span>
               <Tip className="tm-computer__text" tip={rowTip(r.name, [r.fact])} look="ac-msg__tip tm-tip">
                 <b>{r.name}</b>
-                <small>{r.fact}</small>
+                {r.fact && <small>{r.fact}</small>}
               </Tip>
               <Tip button look="ac-msg__tip tm-tip" tip={rowTip(r.name, [r.fact])}>
                 <Button variant="link" aria-label={`${r.act}: ${r.name}`} onClick={r.onAct}>

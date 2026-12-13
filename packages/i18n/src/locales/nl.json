@@ -9364,8 +9364,6 @@
       "criterionShort": "Criterium bewerken",
       "hint": "Wordt opgeslagen als je het veld verlaat of op Esc drukt."
     },
-    "askTitle": "Vraag {{name}} om deze taak te doen",
-    "askTitle_female": "Vraag {{name}} om deze taak te doen",
     "after": {
       "label": "Na een taak",
       "value": "Na #{{number}}",
@@ -9376,8 +9374,6 @@
       "waits": "{{name}} begint als #{{number}} klaar is",
       "startNow": "Nu beginnen"
     },
-    "askText": "{{name}} leest wat hij nodig heeft, zet het plan hier in een reactie en voert het uit.",
-    "askText_female": "{{name}} leest wat zij nodig heeft, zet het plan hier in een reactie en voert het uit.",
     "askFirst": "Help me de eerste taken van het team te maken.",
     "askButton": "Vraag {{name}}",
     "askButton_female": "Vraag {{name}}",
@@ -23120,8 +23116,6 @@
       "computerWait": "Wacht op de computer",
       "computerWaitNext": "Gaat verder als hij klaar is",
       "computerOfflineNext": "Gaat verder als hij aanstaat",
-      "okNext": "Gaat verder zodra iemand goedkeurt",
-      "answerNext": "Gaat verder zodra iemand antwoordt",
       "back": "Gaat {{when}} verder",
       "whenRenews": "na de vernieuwing",
       "whenSoon": "zo meteen"

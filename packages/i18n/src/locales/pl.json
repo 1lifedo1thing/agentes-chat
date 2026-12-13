@@ -9962,7 +9962,6 @@
       "criterionShort": "Edytuj kryterium",
       "hint": "Zapisuje się, gdy opuścisz pole albo naciśniesz Esc."
     },
-    "askTitle": "Poproś o wykonanie tego zadania: {{name}}",
     "after": {
       "label": "Po innym zadaniu",
       "value": "Po #{{number}}",
@@ -9973,8 +9972,6 @@
       "waits": "{{name}} zacznie, gdy #{{number}} będzie gotowe",
       "startNow": "Zacznij teraz"
     },
-    "askText": "{{name}} przeczyta, co potrzebne, opisze tu plan w komentarzu i go wykona.",
-    "askText_female": "{{name}} przeczyta, co potrzebne, opisze tu plan w komentarzu i go wykona.",
     "askFirst": "Pomóż mi utworzyć pierwsze zadania zespołu.",
     "askButton": "Poproś: {{name}}",
     "askSection": "Poproś agenta",
@@ -24374,8 +24371,6 @@
       "computerWait": "Czeka na komputer",
       "computerWaitNext": "Wznowi, gdy będzie gotowy",
       "computerOfflineNext": "Wznowi, gdy się włączy",
-      "okNext": "Wznowi, gdy ktoś zatwierdzi",
-      "answerNext": "Wznowi, gdy ktoś odpowie",
       "back": "Wznowi {{when}}",
       "whenRenews": "po odnowieniu",
       "whenSoon": "za chwilę"

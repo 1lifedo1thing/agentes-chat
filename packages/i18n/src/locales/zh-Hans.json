@@ -9010,8 +9010,6 @@
       "criterionShort": "编辑标准",
       "hint": "离开输入框或按 Esc 时保存。"
     },
-    "askTitle": "请 {{name}} 完成这个任务",
-    "askTitle_female": "请 {{name}} 完成这个任务",
     "after": {
       "label": "在某个任务之后",
       "value": "在 #{{number}} 之后",
@@ -9022,8 +9020,6 @@
       "waits": "#{{number}} 完成后，{{name}} 会开始",
       "startNow": "现在开始"
     },
-    "askText": "{{name}} 会阅读所需内容，在这里评论计划并完成它。",
-    "askText_female": "{{name}} 会阅读所需内容，在这里评论计划并完成它。",
     "askFirst": "帮我创建团队的第一批任务。",
     "askButton": "请 {{name}} 处理",
     "askButton_female": "请 {{name}} 处理",
@@ -22398,8 +22394,6 @@
       "computerWait": "等待电脑",
       "computerWaitNext": "准备好后继续",
       "computerOfflineNext": "开机后继续",
-      "okNext": "有人审批后继续",
-      "answerNext": "有人回答后继续",
       "back": "{{when}}继续",
       "whenRenews": "重置后",
       "whenSoon": "马上"

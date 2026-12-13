@@ -9594,8 +9594,6 @@
       "criterionShort": "Editar el criterio",
       "hint": "Se guarda cuando sales del campo o pulsas Esc."
     },
-    "askTitle": "Pídele a {{name}} que haga esta tarea",
-    "askTitle_female": "Pídele a {{name}} que haga esta tarea",
     "after": {
       "label": "Después de una tarea",
       "value": "Después de #{{number}}",
@@ -9606,8 +9604,6 @@
       "waits": "{{name}} empieza cuando #{{number}} esté hecha",
       "startNow": "Empezar ahora"
     },
-    "askText": "{{name}} lee lo que necesita, comenta el plan aquí y lo hace.",
-    "askText_female": "{{name}} lee lo que necesita, comenta el plan aquí y lo hace.",
     "askFirst": "Ayúdame a crear las primeras tareas del equipo.",
     "askButton": "Pedírselo a {{name}}",
     "askButton_female": "Pedírselo a {{name}}",
@@ -23571,8 +23567,6 @@
       "computerWait": "Espera la computadora",
       "computerWaitNext": "Vuelve cuando esté lista",
       "computerOfflineNext": "Vuelve cuando se encienda",
-      "okNext": "Sigue cuando alguien apruebe",
-      "answerNext": "Sigue cuando alguien responda",
       "back": "Vuelve {{when}}",
       "whenRenews": "cuando se renueve",
       "whenSoon": "en un momento"

@@ -8967,7 +8967,6 @@
       "criterionShort": "条件を編集",
       "hint": "フィールドを離れるか Esc を押すと保存されます。"
     },
-    "askTitle": "このタスクを{{name}}に頼む",
     "after": {
       "label": "別のタスクの後",
       "value": "#{{number}} の後",
@@ -8978,8 +8977,6 @@
       "waits": "#{{number}} が完了したら {{name}} が始めます",
       "startNow": "今すぐ始める"
     },
-    "askText": "{{name}}は必要な情報を読み、ここに計画をコメントしてから実行します。",
-    "askText_female": "{{name}}は必要な情報を読み、ここに計画をコメントしてから実行します。",
     "askFirst": "チームの最初のタスクを作るのを手伝ってください。",
     "askButton": "{{name}}に頼む",
     "askSection": "エージェントに頼む",
@@ -22213,8 +22210,6 @@
       "computerWait": "コンピューター待ち",
       "computerWaitNext": "準備ができたら再開します",
       "computerOfflineNext": "電源が入ったら再開します",
-      "okNext": "誰かが承認すると続きます",
-      "answerNext": "誰かが回答すると続きます",
       "back": "再開: {{when}}",
       "whenRenews": "リセット後",
       "whenSoon": "まもなく"

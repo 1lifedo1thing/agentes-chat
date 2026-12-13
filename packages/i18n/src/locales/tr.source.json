@@ -22563,9 +22563,6 @@
   "issues.edit.hint": {
     "value": "Saves when you leave the field or press Esc."
   },
-  "issues.askTitle": {
-    "value": "Ask {{name}} to do this task"
-  },
   "issues.after.label": {
     "value": "After a task"
   },
@@ -22589,10 +22586,6 @@
   },
   "issues.after.startNow": {
     "value": "Start now"
-  },
-  "issues.askText": {
-    "value": "{{name}} reads what he needs, comments the plan here and does it.",
-    "female": "{{name}} reads what she needs, comments the plan here and does it."
   },
   "issues.askFirst": {
     "value": "Help me create the team's first tasks."
@@ -55889,12 +55882,6 @@
   },
   "taskManager.wait.computerOfflineNext": {
     "value": "Back when it's on"
-  },
-  "taskManager.wait.okNext": {
-    "value": "Goes on once someone approves"
-  },
-  "taskManager.wait.answerNext": {
-    "value": "Goes on once someone answers"
   },
   "taskManager.wait.back": {
     "value": "Back {{when}}"

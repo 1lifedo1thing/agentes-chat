@@ -9323,7 +9323,6 @@
       "criterionShort": "Kriterium bearbeiten",
       "hint": "Wird gespeichert, wenn du das Feld verlässt oder Esc drückst."
     },
-    "askTitle": "{{name}} bitten, diese Aufgabe zu erledigen",
     "after": {
       "label": "Nach einer Aufgabe",
       "value": "Nach #{{number}}",
@@ -9334,8 +9333,6 @@
       "waits": "{{name}} beginnt, wenn #{{number}} erledigt ist",
       "startNow": "Jetzt beginnen"
     },
-    "askText": "{{name}} liest, was er braucht, kommentiert hier den Plan und setzt ihn um.",
-    "askText_female": "{{name}} liest, was sie braucht, kommentiert hier den Plan und setzt ihn um.",
     "askFirst": "Hilf mir, die ersten Aufgaben des Teams zu erstellen.",
     "askButton": "{{name}} fragen",
     "askSection": "Einen Agent fragen",
@@ -22939,8 +22936,6 @@
       "computerWait": "Wartet auf den Computer",
       "computerWaitNext": "Geht weiter, wenn er bereit ist",
       "computerOfflineNext": "Geht weiter, wenn er an ist",
-      "okNext": "Geht weiter, sobald jemand freigibt",
-      "answerNext": "Geht weiter, sobald jemand antwortet",
       "back": "Geht {{when}} weiter",
       "whenRenews": "nach der Erneuerung",
       "whenSoon": "gleich"

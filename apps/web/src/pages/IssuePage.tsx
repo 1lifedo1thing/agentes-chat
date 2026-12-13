@@ -838,15 +838,9 @@ function AskAgent({ issue }: { issue: Issue }) {
     );
   };
   const g = agentGrammar(agent.name);
+  // The buttons say it all: no box, no sentence about how an agent works.
   return (
     <section aria-label={t("issues.askSection")} className="issue-ask">
-      <div className="issue-ask__row ac-mediarow ac-mediarow--row">
-        <span className="ac-mediarow__face">{avatar({ type: "agent", id: agent.id }, "sm")}</span>
-        <span className="ac-mediarow__head">
-          <b>{t("issues.askTitle", { context: g.context, name: agent.name })}</b>
-        </span>
-        <span className="ac-mediarow__body small muted">{t("issues.askText", g)}</span>
-      </div>
       <div className="issue-ask__actions">
         <Locked when={action.isPending}>
           <Button variant="agent" icon="agent" size="sm" loading={action.isPending} onClick={() => ask(agent)}>

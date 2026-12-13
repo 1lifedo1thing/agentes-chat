@@ -9663,8 +9663,6 @@
       "criterionShort": "Modifica il criterio",
       "hint": "Si salva quando esci dal campo o premi Esc."
     },
-    "askTitle": "Chiedi a {{name}} di fare questa attività",
-    "askTitle_female": "Chiedi a {{name}} di fare questa attività",
     "after": {
       "label": "Dopo un'attività",
       "value": "Dopo #{{number}}",
@@ -9675,8 +9673,6 @@
       "waits": "{{name}} inizia quando #{{number}} è fatta",
       "startNow": "Inizia ora"
     },
-    "askText": "{{name}} legge ciò che gli serve, commenta qui il piano e lo esegue.",
-    "askText_female": "{{name}} legge ciò che le serve, commenta qui il piano e lo esegue.",
     "askFirst": "Aiutami a creare le prime attività del team.",
     "askButton": "Chiedi a {{name}}",
     "askButton_female": "Chiedi a {{name}}",
@@ -23743,8 +23739,6 @@
       "computerWait": "Aspetta il computer",
       "computerWaitNext": "Riprende quando è pronto",
       "computerOfflineNext": "Riprende quando si accende",
-      "okNext": "Continua quando qualcuno approva",
-      "answerNext": "Continua quando qualcuno risponde",
       "back": "Riprende {{when}}",
       "whenRenews": "quando si rinnova",
       "whenSoon": "tra un attimo"

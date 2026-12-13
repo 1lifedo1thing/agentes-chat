@@ -9008,8 +9008,6 @@
       "criterionShort": "Edit kriteria",
       "hint": "Tersimpan saat kamu keluar dari kolom atau menekan Esc."
     },
-    "askTitle": "Minta {{name}} mengerjakan tugas ini",
-    "askTitle_female": "Minta {{name}} mengerjakan tugas ini",
     "after": {
       "label": "Setelah tugas lain",
       "value": "Setelah #{{number}}",
@@ -9020,8 +9018,6 @@
       "waits": "{{name}} mulai saat #{{number}} selesai",
       "startNow": "Mulai sekarang"
     },
-    "askText": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya.",
-    "askText_female": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya.",
     "askFirst": "Bantu aku membuat tugas pertama tim.",
     "askButton": "Minta {{name}}",
     "askButton_female": "Minta {{name}}",
@@ -22319,8 +22315,6 @@
       "computerWait": "Menunggu komputer",
       "computerWaitNext": "Lanjut saat komputer siap",
       "computerOfflineNext": "Lanjut saat komputer menyala",
-      "okNext": "Lanjut saat ada yang menyetujui",
-      "answerNext": "Lanjut saat ada yang menjawab",
       "back": "Lanjut {{when}}",
       "whenRenews": "saat diperbarui",
       "whenSoon": "sebentar lagi"

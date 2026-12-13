@@ -8964,7 +8964,6 @@
       "criterionShort": "조건 편집",
       "hint": "칸을 벗어나거나 Esc를 누르면 저장돼요."
     },
-    "askTitle": "{{name}}에게 이 작업 맡기기",
     "after": {
       "label": "다른 작업 다음에",
       "value": "#{{number}} 다음",
@@ -8975,8 +8974,6 @@
       "waits": "#{{number}}이(가) 완료되면 {{name}}이(가) 시작해요",
       "startNow": "지금 시작"
     },
-    "askText": "{{name}}이(가) 필요한 내용을 읽고, 여기에 계획을 댓글로 남긴 뒤 진행해요.",
-    "askText_female": "{{name}}이(가) 필요한 내용을 읽고, 여기에 계획을 댓글로 남긴 뒤 진행해요.",
     "askFirst": "팀의 첫 작업을 만드는 걸 도와주세요.",
     "askButton": "{{name}}에게 맡기기",
     "askSection": "에이전트에게 맡기기",
@@ -22205,8 +22202,6 @@
       "computerWait": "컴퓨터 대기 중",
       "computerWaitNext": "준비되면 다시 시작해요",
       "computerOfflineNext": "켜지면 다시 시작해요",
-      "okNext": "누군가 승인하면 이어서 해요",
-      "answerNext": "누군가 답하면 이어서 해요",
       "back": "다시 시작: {{when}}",
       "whenRenews": "초기화 후",
       "whenSoon": "곧"
