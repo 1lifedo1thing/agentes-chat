@@ -264,10 +264,11 @@ export function TaskManagerPage({
           {t("taskManager.actions.stopAll")}
         </Button>,
       )
-    ) : selTask?.canStop && !stopping.has(selTask.runId) ? (
-      <Button size="sm" variant="ghost" onClick={() => stopOne(selTask)}>
+    ) : selTask?.canStop ? (
+      // While its stop is on the way, the same button waits in place.
+      <Button size="sm" variant="ghost" loading={stopping.has(selTask.runId)} onClick={() => stopOne(selTask)}>
         <PixelStop size={12} />
-        {t("taskManager.actions.stopTask")}
+        {t(selTask.helpers ? "taskManager.actions.stopAll" : "taskManager.actions.stopTask")}
       </Button>
     ) : !selTask && card && barRunIds.length > 0 ? (
       <StopAllConfirm
