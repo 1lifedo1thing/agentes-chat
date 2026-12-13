@@ -105,10 +105,16 @@ export function DeviceAccess({
     host: host ? { name: host.name, audience: host.audience } : null,
     short: true,
   });
+  return <AccessHint icon={words.icon} owner={owner ? owner.name : t("devices.workspace")} who={words.text} />;
+}
+
+/** A device row's access icon: its hint says whose the device is, then who can use it. */
+export function AccessHint({ icon, owner, who }: { icon: AudienceIcon; owner: string; who: string }) {
+  const { t } = useTranslation();
   return (
-    <InfoHint icon={words.icon} name={t("devices.who.title")} centred align="end">
-      <span className="dv-access__line">{owner ? owner.name : t("devices.workspace")}</span>
-      <span className="dv-access__line">{words.text}</span>
+    <InfoHint icon={icon} name={t("devices.who.title")} centred align="end">
+      <span className="dv-access__line">{owner}</span>
+      <span className="dv-access__line">{who}</span>
     </InfoHint>
   );
 }
