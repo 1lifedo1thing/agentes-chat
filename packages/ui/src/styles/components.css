@@ -15832,3 +15832,19 @@ html[data-snap="press"] .ac-winbtn--max {
 .ac-winbtn--close:active {
   background: var(--window-close-press);
 }
+/* Over a deep ground of the page's own (a sky): white marks on light plates, in both themes; the close stays red. */
+.ac-winbtns--on-dark .ac-winbtn {
+  color: var(--on-dark);
+}
+.ac-winbtns--on-dark.ac-winbtns--inactive .ac-winbtn {
+  color: var(--on-dark-faint);
+}
+.ac-winbtns--on-dark .ac-winbtn:not(.ac-winbtn--close):hover,
+html[data-snap] .ac-winbtns--on-dark .ac-winbtn--max {
+  background: var(--on-dark-plate);
+  color: var(--on-dark);
+}
+.ac-winbtns--on-dark .ac-winbtn:not(.ac-winbtn--close):active,
+html[data-snap="press"] .ac-winbtns--on-dark .ac-winbtn--max {
+  background: var(--on-dark-plate-strong);
+}

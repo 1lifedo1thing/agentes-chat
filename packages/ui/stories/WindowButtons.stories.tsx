@@ -22,6 +22,15 @@ function TitleBar({ children }: { children: ReactNode }) {
   );
 }
 
+/** The same top over a sky of the page's own (the desktop app's first run): the deep blue at the sky's top. */
+function OnSky({ children }: { children: ReactNode }) {
+  return (
+    <div style={{ position: "relative", width: 720, maxWidth: "100%", height: 48, background: "#2468dc" }}>
+      <div style={{ position: "absolute", inset: 0, transform: "translateZ(0)" }}>{children}</div>
+    </div>
+  );
+}
+
 /** The app says the pointer is on its Snap Layouts zone over the middle button (`html[data-snap]`). */
 function Snap({ state, children }: { state: "hover" | "press"; children: ReactNode }) {
   useEffect(() => {
@@ -78,6 +87,40 @@ export const SnapZone: Story = {
       <Snap state="hover">
         <Story />
       </Snap>
+    ),
+  ],
+};
+export const OnTheSky: Story = {
+  name: "Over a sky",
+  args: { onDark: true },
+  decorators: [
+    (Story) => (
+      <OnSky>
+        <Story />
+      </OnSky>
+    ),
+  ],
+};
+export const OnTheSkyMinimizeHover: Story = {
+  name: "Over a sky, minimize under the pointer",
+  args: { onDark: true },
+  decorators: [
+    (Story) => (
+      <OnSky>
+        <Story />
+      </OnSky>
+    ),
+  ],
+  parameters: { pseudo: { hover: [".ac-winbtn:first-child"] } },
+};
+export const OnTheSkyInactive: Story = {
+  name: "Over a sky, another window in front",
+  args: { onDark: true, inactive: true },
+  decorators: [
+    (Story) => (
+      <OnSky>
+        <Story />
+      </OnSky>
     ),
   ],
 };

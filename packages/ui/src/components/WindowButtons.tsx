@@ -17,6 +17,8 @@ export interface WindowButtonsProps {
   maximized?: boolean;
   /** Another window has the focus: the marks rest, as Windows' own do. */
   inactive?: boolean;
+  /** Over a deep ground of the page's own (a sky): white marks on light plates, the same in both themes. */
+  onDark?: boolean;
   onMinimize: () => void;
   /** Maximizes the window, or puts it back when `maximized`. */
   onMaximize: () => void;
@@ -43,6 +45,7 @@ export function WindowButtons({
   words,
   maximized,
   inactive,
+  onDark,
   onMinimize,
   onMaximize,
   onClose,
@@ -50,7 +53,7 @@ export function WindowButtons({
 }: WindowButtonsProps) {
   const middle = maximized ? words.restore : words.maximize;
   return (
-    <div className={cx("ac-winbtns", inactive && "ac-winbtns--inactive", className)}>
+    <div className={cx("ac-winbtns", inactive && "ac-winbtns--inactive", onDark && "ac-winbtns--on-dark", className)}>
       <button
         type="button"
         className="ac-winbtn"

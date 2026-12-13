@@ -71,6 +71,12 @@ describe("the window's buttons the app draws itself", () => {
     expect(setup({ inactive: true }).container.querySelector(".ac-winbtns--inactive")).not.toBeNull();
   });
 
+  test("over a sky of the page's own the marks turn white", () => {
+    expect(setup().container.querySelector(".ac-winbtns--on-dark")).toBeNull();
+    cleanup();
+    expect(setup({ onDark: true }).container.querySelector(".ac-winbtns--on-dark")).not.toBeNull();
+  });
+
   test("a press never reaches the page, so an open dialog stays open", () => {
     const { buttons } = setup();
     const heard: string[] = [];
