@@ -293,19 +293,19 @@ export function TeamMap({ team }: { team: Team }) {
   const seen = new Set<string>();
   return (
     <section className="team-map" aria-label={t("team.view.map")}>
+      {lines.some((l) => l.kind === "ask") && (
+        <span className="team-map__legend">
+          <InfoHint name={t("common.about", { label: t("team.view.map") })} side="left">
+            {t("team.map.asked")}
+          </InfoHint>
+        </span>
+      )}
       <div className="team-map__canvas" ref={box}>
         <svg className="team-map__lines" aria-hidden="true">
           {lines.map((l) => (
             <path key={l.key} d={l.d} data-kind={l.kind} />
           ))}
         </svg>
-        {lines.some((l) => l.kind === "ask") && (
-          <span className="team-map__legend">
-            <InfoHint name={t("common.about", { label: t("team.view.map") })} side="left">
-              {t("team.map.asked")}
-            </InfoHint>
-          </span>
-        )}
         {owners.length > 0 && (
           <div className="team-map__people">
             {owners.map((id) => {
