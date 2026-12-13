@@ -1,5 +1,5 @@
 import type { PlanAccountInfo, UsageOutlook, UsageOverview } from "@agenteschat/client";
-import { type FakeState, fakeUsageOverview } from "../fake-api";
+import { type FakeState, fakeSteps, fakeUsageOverview } from "../fake-api";
 
 /** Both usage lists run past the chart's legend. Shares add up to the period's total in each list. */
 export function manyUsageRows(state: FakeState) {
@@ -166,6 +166,7 @@ export function usageAtTheLimit(state: FakeState) {
         { ...agent("Didi"), percent: 8 },
       ],
     };
+    outlook.steps = fakeSteps(outlook.points, outlook.parts ?? []);
     const fresh = new Date(now - 3 * 60_000).toISOString();
     const weeksAgo = (days: number) => new Date(now - days * 24 * HOUR).toISOString();
     const dora = (machineName: string, days: number): UsageOverview["accounts"][number] => ({
@@ -289,6 +290,7 @@ export function usageRunsOut(state: FakeState) {
       agents: Object.values(ids),
       parts: Object.values(ids).map((a, i) => ({ ...a, percent: i === 0 ? 37 : 12 })),
     };
+    outlook.steps = fakeSteps(outlook.points, outlook.parts ?? []);
     return { ...view, outlook };
   };
   return state;

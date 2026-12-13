@@ -78,6 +78,55 @@
   inset: 0;
   overflow: visible;
 }
+/*
+ * Each day's use (each week's, past a week) under the line, in its agents' colours: how far the line rose then, on the
+ * line's own scale. The biggest agent at the foot of every bar, the agents out of sight on top; stripes as the day
+ * chart's columns, lighter while the day goes on.
+ */
+.uso-burn__bars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.uso-burn__bar {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+  transition: opacity 0.15s;
+}
+.uso-burn__bar[data-dim] {
+  opacity: 0.45;
+}
+.uso-burn__bar > i {
+  flex: none;
+  display: block;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--c) 0 2px,
+    color-mix(in srgb, var(--c) 60%, var(--raised)) 2px 3px
+  );
+  transition: opacity 0.15s;
+}
+/* A hair of the ground between one agent and the next. */
+.uso-burn__bar > i + i {
+  border-bottom: 1px solid var(--uso-ground);
+}
+.uso-burn__bar > i[data-dim] {
+  opacity: 0.18;
+}
+.uso-burn__bar[data-now] > i {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--c) 0 1px,
+    color-mix(in srgb, var(--c) 30%, var(--raised)) 1px 3px
+  );
+}
+.uso-burn__bar > .uso-burn__others {
+  --c: var(--line-strong);
+}
 /* From when it reached its limit (or reaches it at this pace) to when it renews: nothing more fits in it. */
 .uso-burn__stop {
   position: absolute;
@@ -204,6 +253,10 @@
   font-size: var(--text-sm);
   line-height: 20px;
   color: var(--ink2);
+  transition: opacity 0.15s;
+}
+.uso-who li[data-dim] {
+  opacity: 0.45;
 }
 .uso-who__percent {
   font-weight: 600;
@@ -488,6 +541,11 @@
   width: 8px;
   height: 8px;
   border-radius: 2px;
+}
+/* Under the point's reading, what its day (or week) added and by whom. */
+.uso-tip > .uso-tip__added {
+  margin-top: var(--space-1);
+  opacity: 1;
 }
 
 /* the parts: by model (the chart's legend) and by agent, side by side */
