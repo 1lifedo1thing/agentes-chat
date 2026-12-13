@@ -60,7 +60,8 @@
 }
 .dk-report__text {
   max-height: 240px;
-  margin: 8px 0 0;
+  /* Its bottom keeps Copy report, under it, off the text. */
+  margin: 8px 0;
   padding: 12px;
   overflow: auto;
   border-radius: 10px;
@@ -71,10 +72,6 @@
     monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-/* Copy report, under what it copies. */
-.dk-report__all > button {
-  margin-top: 8px;
 }
 .dk-report__acts {
   display: flex;
