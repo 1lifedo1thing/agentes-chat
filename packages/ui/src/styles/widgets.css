@@ -190,10 +190,10 @@ html:not([data-pointer]) button.wg__title:focus-visible {
 /*
  * What the agent says about the data (ADR 0135 §22): a quiet line right after the block, no fill of its own (a gray
  * balloon was the heaviest thing on the card), its face in its tile first, one line and the rest in "…" (the whole
- * sentence on hover). Under a number it sits right
- * under it and how it moved, its corner by the number tight, and the trend takes the rest of the card; after any other
- * block it closes the card. After a failure it says why in the same balloon, the way out beside it. With nothing to
- * say, its face and name close the card; a wait says what for in the same place. No hairline: the card is one surface.
+ * sentence on hover). Under a number it sits right under it and how it moved, and the trend takes the rest of the
+ * card; after any other block it closes the card. After a failure it says why on the same line, the way out beside it.
+ * With nothing to say, its face and name close the card; a wait says what for in the same place. No hairline: the card
+ * is one surface.
  */
 .wg__say {
   display: flex;

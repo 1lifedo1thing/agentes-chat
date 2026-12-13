@@ -200,7 +200,7 @@ export function EmptyState({
       )}
       {icon && !sky && !art && !stands && (
         <span className="ac-empty__icon">
-          <Icon name={icon} />
+          <Icon name={icon} size={24} />
         </span>
       )}
       {title && <p className="ac-empty__title">{title}</p>}

@@ -1299,13 +1299,7 @@ export function WidgetCard({
         <View style={[styles.bottom, kept ? styles.bottomGrows : null, { marginHorizontal: -padX, marginTop: -gap }]}>
           {said ? (
             <View style={[{ paddingHorizontal: padX }, trend ? null : styles.balloonLast]}>
-              <SayBalloon
-                agentId={w.agentId}
-                text={said}
-                working={working}
-                compact={compact}
-                whole={!onPress}
-              />
+              <SayBalloon agentId={w.agentId} text={said} working={working} compact={compact} whole={!onPress} />
             </View>
           ) : null}
           {trend}

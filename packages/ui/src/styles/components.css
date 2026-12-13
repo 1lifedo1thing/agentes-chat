@@ -4326,12 +4326,11 @@ html:not([data-pointer]) .ac-row:focus-visible {
   border: 1px dashed var(--line2);
   border-radius: var(--radius-md);
 }
-/* A bare icon over the words: a gray tile under it was one more box inside the dashed one. */
+/* A bare icon at 24 over the words (the phone's size): a gray tile under it was one more box inside the dashed one. */
 .ac-empty__icon {
   display: inline-grid;
   place-items: center;
   margin-bottom: var(--space-3);
-  border-radius: var(--radius-md);
   color: var(--ink-muted);
 }
 .ac-empty__title {
@@ -4397,10 +4396,10 @@ html:not([data-pointer]) .ac-row:focus-visible {
  * too (its other way out not this person's). Two ways out wrap under each other rather than past the notice's edge.
  */
 .ac-notice {
-  /* No fill of its own: a hairline on the ground it stands on (a gray box read as heavier than its one sentence). */
-  --notice-ground: var(--pane);
-  /* Faces in its words are cut out of its ground. */
-  --stack-ring: var(--notice-ground);
+  /*
+   * No fill of its own: a hairline on the ground it stands on (a gray box read as heavier than its one sentence), so
+   * faces in its words keep the ring of that ground. The tinted tones cut them out of their own.
+   */
   margin: 0;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
   /* Concentric with its button's corner. */
@@ -4443,12 +4442,14 @@ html:not([data-pointer]) .ac-row:focus-visible {
 }
 .ac-notice--warn {
   --notice-ground: var(--attention-soft);
+  --stack-ring: var(--notice-ground);
   background: var(--notice-ground);
   box-shadow: none;
   color: var(--ink);
 }
 .ac-notice--danger {
   --notice-ground: color-mix(in srgb, var(--danger) 9%, var(--pane));
+  --stack-ring: var(--notice-ground);
   background: var(--notice-ground);
   box-shadow: none;
   color: var(--ink);
