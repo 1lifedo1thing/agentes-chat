@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { resolve } from "node:path";
 import { eq, schema, sql } from "@agenteschat/db";
-import { grantScopes, writeXlsx } from "@agenteschat/engine";
+import { grantScopes, purgeDeletedArtifacts, writeXlsx } from "@agenteschat/engine";
 import {
   type Browser,
   browser,
@@ -21,12 +21,14 @@ let path: string;
 let channelId: string;
 let agentId: string;
 let requested: string | undefined;
+let lifetime: { minutes?: number; never_expires?: boolean };
 const PUBLIC_HOST = "https://files.example.com";
-type Link = { id: string; url: string; viewUrl: string; expiresAt: string };
+type Link = { id: string; url: string; viewUrl: string; expiresAt: string | null };
 type Target = { artifactId?: string; folderId?: string };
 type Inspection = { snapshot: string; link: Link | null; count: number };
 beforeEach(async () => {
   requested = undefined;
+  lifetime = { minutes: 15 };
   t = await createTestServer({
     env: { DRIVE_PUBLIC_URL: PUBLIC_HOST },
     webDir: resolve(import.meta.dir, "../../web"),
@@ -40,8 +42,8 @@ beforeEach(async () => {
             name: "request_public_link",
             input: {
               file_id: requested,
-              minutes: 15,
-              why: "The person asked for a temporary link to send this video to the publisher.",
+              ...lifetime,
+              why: "The person asked for a public file URL to send to the publisher.",
             },
           },
         ],
@@ -75,7 +77,7 @@ async function review(target: Target) {
   expect(r.status).toBe(200);
   return (await r.json()) as Inspection;
 }
-async function publish(target: Target, minutes = 60) {
+async function publish(target: Target, minutes?: number | "never") {
   const { snapshot } = await review(target);
   const r = await owner(path, { json: { ...target, minutes, snapshot } });
   expect(r.status).toBe(201);
@@ -87,6 +89,43 @@ async function publish(target: Target, minutes = 60) {
   expect(link.viewUrl).toBe(`${PUBLIC_HOST}${api}/view`);
   return { ...link, short, api };
 }
+
+const day = 24 * 60 * 60 * 1000;
+function expectDay(link: Link, started: number) {
+  const expires = Date.parse(link.expiresAt ?? "");
+  expect(expires).toBeGreaterThanOrEqual(started + day);
+  expect(expires).toBeLessThanOrEqual(Date.now() + day);
+}
+
+test("24 hours by default. Only an explicit choice removes expiry, and either lifetime can be revoked", async () => {
+  const target = { artifactId: await file("poster.png", "image/png", "poster") };
+  const { snapshot } = await review(target);
+  for (const minutes of [null, 0, -1, "0", "forever", false]) {
+    expect((await owner(path, { json: { ...target, snapshot, minutes } })).status).toBe(400);
+  }
+  const start = Date.now();
+  const timed = await publish(target);
+  expectDay(timed, start);
+  const patch = async (json: Record<string, unknown>) => owner(`${path}/${timed.id}`, { method: "PATCH", json });
+  expect((await patch({ minutes: null })).status).toBe(400);
+  const permanent = await patch({ minutes: "never" });
+  expect(await permanent.json()).toMatchObject({ url: timed.url, viewUrl: timed.viewUrl, expiresAt: null });
+  expect((await review(target)).link?.expiresAt).toBeNull();
+  await purgeDeletedArtifacts(t.engine.artifacts, new Date(Date.now() + 365 * day));
+  expect(await (await t.app.request(timed.api)).json()).toMatchObject({ expiresAt: null });
+  expect(await (await t.app.request(`${timed.api}/file.png`)).text()).toBe("poster");
+  const renewedAt = Date.now();
+  const renewed = (await (await patch({})).json()) as Link;
+  expect(renewed.viewUrl).toBe(timed.viewUrl);
+  expectDay(renewed, renewedAt);
+  const replacement = await publish(target, "never");
+  expect(replacement.expiresAt).toBeNull();
+  expect((await t.app.request(timed.viewUrl)).status).toBe(404);
+  expect((await t.app.request(replacement.viewUrl)).status).toBe(200);
+  expect((await owner(`${path}/${replacement.id}`, { method: "DELETE" })).status).toBe(200);
+  for (const url of [replacement.viewUrl, replacement.short, `${replacement.api}/file.png`])
+    expect((await t.app.request(url)).status).toBe(404);
+});
 
 test("without a separate public host, the workspace also serves the viewer and direct JPEG anonymously", async () => {
   delete t.config.DRIVE_PUBLIC_URL;
@@ -306,11 +345,50 @@ test("even at never ask, a person must confirm each agent request. Declined and 
   expect((await t.app.request(new URL(link.url).pathname)).status).toBe(404);
 });
 
+test("an agent gets an anonymous .jpg and a viewer only after approval of the exact lifetime", async () => {
+  await grantScopes(t.db, orgId, agentId, [{ scope: "drive:write", connectionId: null }]);
+  const artifactId = await file("cover.jpeg", "image/jpeg", "jpeg bytes");
+  requested = artifactId;
+  for (const permanent of [false, true]) {
+    lifetime = permanent ? { never_expires: true } : {};
+    await owner(`${base}/channels/${channelId}/messages`, {
+      json: { body: `@dev give me a direct public JPEG URL${permanent ? " without expiration" : ""}` },
+    });
+    await t.drain();
+    const { approvals } = (await (await owner(`${base}/approvals?status=pending`)).json()) as {
+      approvals: { id: string; detail: string }[];
+    };
+    expect(approvals).toHaveLength(1);
+    const approval = approvals[0];
+    if (!approval) throw new Error("missing approval");
+    expect(approval).toMatchObject({
+      params: { snapshot: { minutes: permanent ? "never" : 1440, name: "cover.jpeg" } },
+    });
+    expect(approval.detail).toContain(permanent ? "No expiration" : "24 hours");
+    expect((await review({ artifactId })).link).toBeNull();
+    const start = Date.now();
+    expect((await owner(`${base}/approvals/${approval.id}/approve`, { json: {} })).status).toBe(200);
+    await t.drain();
+    const { link } = await review({ artifactId });
+    if (!link) throw new Error("missing approved link");
+    if (permanent) expect(link.expiresAt).toBeNull();
+    else expectDay(link, start);
+    const direct = link.viewUrl.replace(/view$/, "file.jpg");
+    const result = JSON.stringify(t.provider.calls.at(-1)?.request.messages);
+    expect(result).toContain(link.viewUrl);
+    expect(result).toContain(direct);
+    expect(result).toContain(link.expiresAt ?? "No expiration");
+    expect(await (await t.app.request(direct)).text()).toBe("jpeg bytes");
+    expect((await owner(`${path}/${link.id}`, { method: "DELETE" })).status).toBe(200);
+    expect((await t.app.request(direct)).status).toBe(404);
+  }
+});
+
 test("a member can read a shared file without being allowed to publish it, inspect the address or change another workspace's link", async () => {
   const other = await joinByInvitation(t, owner, orgId, "visitor@example.com");
   const otherOrg = await seedOrg(other);
   const artifactId = await file("shared.png", "image/png", "old picture");
-  const link = await publish({ artifactId });
+  const link = await publish({ artifactId }, "never");
   expect((await other(`${base}/artifacts/${artifactId}`)).status).toBe(200);
   expect((await other(path)).status).toBe(403);
   expect((await other(`${path}?artifactId=${artifactId}`)).status).toBe(403);

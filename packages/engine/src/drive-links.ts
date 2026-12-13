@@ -1,5 +1,6 @@
-import { and, type Database, eq, gt, inArray, isNull, not, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, gt, inArray, isNull, not, or, schema, sql } from "@agenteschat/db";
 import { SheetEngine, spreadsheetToData } from "@agenteschat/live";
+import type { DriveLinkMinutes } from "@agenteschat/tokens/files";
 import {
   type ArtifactActor,
   type ArtifactDeps,
@@ -45,6 +46,7 @@ const targetOf = (a: DriveLinkTarget) =>
 const shared = and(isNull(artifacts.channelId), eq(artifacts.share, "everyone"));
 const active = (orgId: string) =>
   and(eq(artifacts.orgId, orgId), eq(artifacts.inDrive, true), isNull(artifacts.deletedAt));
+const unexpired = () => or(isNull(links.expiresAt), gt(links.expiresAt, new Date()));
 
 /** A manager can copy the same opaque address again. Even a file address carries no name, id or version. */
 function linkView(deps: PublicLinkDeps, row: Link) {
@@ -55,11 +57,12 @@ function linkView(deps: PublicLinkDeps, row: Link) {
     id: row.id,
     url: `${origin}/s/${token}`,
     viewUrl: `${origin}/api/public-drive/${token}/view`,
-    expiresAt: row.expiresAt.toISOString(),
+    expiresAt: row.expiresAt?.toISOString() ?? null,
   };
 }
 
-const linkExpiry = (minutes: number) => {
+const linkExpiry = (minutes: DriveLinkMinutes) => {
+  if (minutes === "never") return null;
   if (!Number.isInteger(minutes) || minutes < 1 || minutes > DRIVE_LINK_MAX_MINUTES)
     throw new ValidationError("Choose between one minute and seven days");
   return new Date(Date.now() + minutes * 60_000);
@@ -143,7 +146,7 @@ async function inspect(deps: PublicLinkDeps, userId: string, orgId: string, targ
   const [existing] = await deps.db
     .select()
     .from(links)
-    .where(and(eq(links.orgId, orgId), targetOf(target), gt(links.expiresAt, new Date())));
+    .where(and(eq(links.orgId, orgId), targetOf(target), unexpired()));
   const link = existing ? linkView(deps, existing) : null;
   const snapshot = sha256(
     JSON.stringify([orgId, target.artifactId ?? null, target.folderId ?? null, selection, link?.id, link?.expiresAt]),
@@ -175,7 +178,7 @@ export async function createDriveLink(
   deps: PublicLinkDeps,
   userId: string,
   orgId: string,
-  input: DriveLinkTarget & { minutes: number; snapshot: string },
+  input: DriveLinkTarget & { minutes: DriveLinkMinutes; snapshot: string },
   agent?: Agent,
 ) {
   const expiresAt = linkExpiry(input.minutes);
@@ -250,11 +253,11 @@ export async function changeDriveLink(
   userId: string,
   orgId: string,
   id: string,
-  minutes: number | null,
+  minutes: DriveLinkMinutes | null,
 ) {
   return deps.db.transaction(async (tx) => {
     const db = tx as unknown as Database;
-    const where = and(eq(links.orgId, orgId), eq(links.id, id), gt(links.expiresAt, new Date()));
+    const where = and(eq(links.orgId, orgId), eq(links.id, id), unexpired());
     const [link] = await tx.select().from(links).where(where).for("update");
     if (!link) throw missing();
     await authorize({ ...deps, db }, userId, orgId, link);
@@ -302,7 +305,7 @@ async function resolve(deps: PublicLinkDeps, token: string, key?: string) {
   const [link] = await deps.db
     .select()
     .from(links)
-    .where(and(eq(links.tokenHash, sha256(token)), gt(links.expiresAt, new Date())));
+    .where(and(eq(links.tokenHash, sha256(token)), unexpired()));
   if (!link || driveLinkToken(deps.secret, link.id) !== token) throw missing();
   const { orgId, createdBy } = link;
   await authorize(deps, createdBy, orgId, link);
@@ -357,7 +360,7 @@ export async function openPublicDrive(deps: PublicLinkDeps, token: string) {
   const { link, rows } = await resolve(deps, token);
   return {
     single: !!link.artifactId,
-    expiresAt: link.expiresAt.toISOString(),
+    expiresAt: link.expiresAt?.toISOString() ?? null,
     files: rows.map((r) => ({
       key: itemKey(r.id),
       title: r.title,
