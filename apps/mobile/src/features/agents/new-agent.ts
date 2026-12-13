@@ -79,6 +79,15 @@ export function cardReady(card: {
   );
 }
 
+/**
+ * How it works on the card's step (ADR 0164, addendum of 2026-12-13): a button that brings its field in, since what it
+ * does (the bubble's sentence) already says the job. Its field shows once asked for, on a proposal's one card, and
+ * while its words are past the limit, so what holds Create back is in sight.
+ */
+export function howShown(card: { part: "setup" | "card" | "all"; asked: boolean; instructions: string }): boolean {
+  return card.part !== "card" || card.asked || tooLongToSend(card.instructions, INSTRUCTIONS_LIMIT.max);
+}
+
 /** Name ideas for an agent from scratch, by what it will do (`newAgentCard.names.{theme}` and its `…Words`). */
 export const NAME_THEMES = ["agenda", "money", "travel", "training", "study", "clients"] as const;
 

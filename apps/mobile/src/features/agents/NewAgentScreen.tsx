@@ -54,6 +54,7 @@ import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, TextInput, type TextInputInstance, View } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import Animated, {
+  FadeIn,
   type SharedValue,
   useAnimatedReaction,
   useAnimatedStyle,
@@ -114,6 +115,7 @@ import {
   cardHandle,
   cardReady,
   flowDepth,
+  howShown,
   INSTRUCTIONS_LIMIT,
   NEW_AGENT_CARD_HREF,
   NEW_AGENT_SETUP_HREF,
@@ -577,6 +579,8 @@ function CardBody({ d, part }: { d: NewAgentDraft; part: CardPart }) {
   // field is left, smiles.
   const [naming, setNaming] = useState(false);
   const [cheer, setCheer] = useState(false);
+  const [howAsked, setHowAsked] = useState(false);
+  const reducedMotion = useReducedMotion();
   const cheerTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(cheerTimer.current), []);
   const whatField = useRef<TextInputInstance | null>(null);
@@ -1011,8 +1015,14 @@ function CardBody({ d, part }: { d: NewAgentDraft; part: CardPart }) {
       placeholder={t("newAgentCard.rolePlaceholder")}
     />
   );
-  const how = (
-    <>
+  // On the card's step a button brings the field in (`howShown`): what it does, in the bubble, already says the job.
+  const how = !howShown({ part, asked: howAsked, instructions }) ? (
+    <View style={styles.howAsk}>
+      <Button variant="text" size="sm" label={howLabel} onPress={() => setHowAsked(true)} />
+    </View>
+  ) : (
+    // Asked for, it comes in where its button was, the cursor in it.
+    <Animated.View entering={howAsked && !reducedMotion ? FadeIn.duration(160) : undefined}>
       <GroupedHeader>{howLabel}</GroupedHeader>
       {/* The list draws the field's surface (radius 14, raised), like the fields around it. */}
       <GroupedList>
@@ -1022,12 +1032,13 @@ function CardBody({ d, part }: { d: NewAgentDraft; part: CardPart }) {
           onChangeText={(value) => changeCard({ instructions: value })}
           placeholder={t("newAgentCard.instructionsPlaceholder")}
           accessibilityLabel={t("newAgent.instructions")}
+          autoFocus={howAsked}
           minHeight={120}
           scrollEnabled={false}
           style={styles.bare}
         />
       </GroupedList>
-    </>
+    </Animated.View>
   );
   // A proposal's AI reads "Thinks with …" itself: no header over it.
   const thinksPart = proposed ? (
@@ -1399,4 +1410,6 @@ const styles = StyleSheet.create({
   what: { paddingVertical: 4, paddingHorizontal: 0, minHeight: 44, textAlignVertical: "top" },
   handle: { paddingTop: 4 },
   bare: { borderWidth: 0, borderRadius: 0, backgroundColor: "transparent" },
+  // How it works, asked for: a text button on the headers' edge, a group's room above it.
+  howAsk: { alignItems: "flex-start", paddingHorizontal: 16, paddingTop: 24 },
 });
