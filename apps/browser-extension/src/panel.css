@@ -61,6 +61,14 @@ main > .ac-pixel-spinner {
   margin-inline: auto;
   padding-block: var(--space-4);
 }
+.recent {
+  font-size: var(--text-sm);
+}
+.recent time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .scene {
   margin-block: auto;
   padding-bottom: clamp(24px, 12dvh, 112px);

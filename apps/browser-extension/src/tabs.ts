@@ -6,8 +6,8 @@ import {
   type BrowserRisk,
   DEVICE_LIMITS,
 } from "@agenteschat/adapters/browser-device";
+import { normalizeAppearance } from "@agenteschat/tokens/look";
 import { drawAccessory, drawAgent } from "@agenteschat/ui/agent/engine";
-import { normalizeAppearance } from "@agenteschat/ui/agent/look";
 import type { PageTask } from "./page";
 import {
   allowedSite,

@@ -104,7 +104,7 @@ export async function sidePanel(ctx: BrowserContext, page: Page) {
       () =>
         onDocument<{ x: number; y: number } | null>(
           `function (name) {
-            const button = [...this.querySelectorAll("button")].find(b =>
+            const button = [...this.querySelectorAll("button, summary")].find(b =>
               !b.disabled && (b.innerText.trim() === name || b.getAttribute("aria-label") === name)
             );
             if (!button) return null;

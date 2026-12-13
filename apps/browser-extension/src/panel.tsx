@@ -4,8 +4,11 @@ import {
   Avatar,
   Button,
   CloseButton,
+  Disclosure,
   Field,
+  Fill,
   GroupHeading,
+  Icon,
   Input,
   Notice,
   normalizeAppearance,
@@ -18,7 +21,6 @@ import {
   setGaze,
   switchTheme,
   trackInput,
-  WorkSummary,
 } from "@agenteschat/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -177,30 +179,33 @@ function Recent({ view, profile }: { view: View; profile: Profile }) {
   const steps = view.recent.filter((step) => !view.prompt || step.state !== "working");
   if (!steps.length) return null;
   return (
-    <WorkSummary
-      summary={<strong>{t("recent")}</strong>}
-      steps={steps.map((s, i) => {
-        const failure = s.state === "working" || s.state === "done" ? null : t(s.state);
-        const who = profile.agents.length > 1 ? profile.agents.find((a) => a.id === s.agentId) : null;
-        return {
-          key: `${s.at}-${i}`,
-          time: clock.format(s.at),
-          pending: s.state === "working",
-          failed: !!failure,
-          label: (
-            <>
-              {who && (
-                <>
-                  <bdi>{who.name}</bdi> ·{" "}
-                </>
+    <Disclosure summary={t("recent")}>
+      <Stack as="ol" gap={2} className="recent">
+        {steps.map((s) => {
+          const failure = s.state === "working" || s.state === "done" ? null : t(s.state);
+          const who = profile.agents.length > 1 ? profile.agents.find((a) => a.id === s.agentId) : null;
+          return (
+            <Row as="li" gap={2} key={`${s.agentId}-${s.at}-${s.action}`}>
+              {s.state === "working" ? (
+                <PixelSpinner size={14} label={t("working")} />
+              ) : (
+                <Icon name={failure ? "alert" : "check"} tone={failure ? "danger" : "ok"} size={14} />
               )}
-              {t(s.action)}
-              {failure ? ` · ${failure}` : null}
-            </>
-          ),
-        };
-      })}
-    />
+              <Fill as="span">
+                {who && (
+                  <>
+                    <bdi>{who.name}</bdi> ·{" "}
+                  </>
+                )}
+                {t(s.action)}
+                {failure ? ` · ${failure}` : null}
+              </Fill>
+              <time dateTime={new Date(s.at).toISOString()}>{clock.format(s.at)}</time>
+            </Row>
+          );
+        })}
+      </Stack>
+    </Disclosure>
   );
 }
 

@@ -477,6 +477,16 @@ try {
   );
   console.log("One site grant covered open, navigate, focus, scroll, select, press and close");
 
+  await click("Configurações do navegador");
+  await has("Atividade recente");
+  assert(!(await panel.text()).includes("Fechar a aba"));
+  await click("Atividade recente");
+  await has("Fechar a aba");
+  assert.equal(await evaluate<number>("document.querySelectorAll('details[open] li time[datetime]').length"), 5);
+  await geometry();
+  await click("Voltar");
+  console.log("Recent activity expanded to the last five actions with timestamps");
+
   await work.bringToFront();
   toolbar();
   await click("Compartilhar esta aba");
