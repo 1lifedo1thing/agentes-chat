@@ -838,7 +838,6 @@
     "thinksWith": "Réfléchit avec {{label}}"
   },
   "team": {
-    "entry": "Organigramme et canaux",
     "sectorLead": "{{name}} dirige",
     "sectorBackup": "{{name}} supplée"
   },

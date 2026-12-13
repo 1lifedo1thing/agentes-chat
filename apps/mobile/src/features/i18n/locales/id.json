@@ -790,7 +790,6 @@
     "thinksWith": "Berpikir dengan {{label}}"
   },
   "team": {
-    "entry": "Bagan organisasi dan kanal",
     "sectorLead": "{{name}} memimpin",
     "sectorBackup": "{{name}} jadi pengganti"
   },

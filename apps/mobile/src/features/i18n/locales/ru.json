@@ -862,7 +862,6 @@
     "thinksWith": "Думает с помощью {{label}}"
   },
   "team": {
-    "entry": "Оргструктура и каналы",
     "sectorLead": "{{name}} руководит",
     "sectorBackup": "{{name}} замещает"
   },

@@ -1918,9 +1918,6 @@
   "agents.thinksWith": {
     "value": "Thinks with {{label}}"
   },
-  "team.entry": {
-    "value": "Org chart and channels"
-  },
   "team.sectorLead": {
     "value": "{{name}} leads"
   },

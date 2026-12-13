@@ -814,7 +814,6 @@
     "thinksWith": "Denkt met {{label}}"
   },
   "team": {
-    "entry": "Organogram en kanalen",
     "sectorLead": "{{name}} leidt",
     "sectorBackup": "{{name}} valt in"
   },

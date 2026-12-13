@@ -790,7 +790,6 @@
     "thinksWith": "{{label}}で考えます"
   },
   "team": {
-    "entry": "組織図とチャンネル",
     "sectorLead": "{{name}}が担当",
     "sectorBackup": "{{name}}が代理"
   },

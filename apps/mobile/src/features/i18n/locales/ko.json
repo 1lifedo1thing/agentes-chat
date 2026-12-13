@@ -790,7 +790,6 @@
     "thinksWith": "{{label}}(으)로 생각해요"
   },
   "team": {
-    "entry": "조직도와 채널",
     "sectorLead": "담당자: {{name}}",
     "sectorBackup": "대리: {{name}}"
   },

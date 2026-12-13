@@ -814,7 +814,6 @@
     "thinksWith": "{{label}} ile düşünür"
   },
   "team": {
-    "entry": "Organizasyon şeması ve kanallar",
     "sectorLead": "{{name}} yönetiyor",
     "sectorBackup": "{{name}} yedekte"
   },

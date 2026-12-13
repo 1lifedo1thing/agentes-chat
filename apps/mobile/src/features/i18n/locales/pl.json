@@ -862,7 +862,6 @@
     "thinksWith": "Myśli za pomocą {{label}}"
   },
   "team": {
-    "entry": "Schemat organizacyjny i kanały",
     "sectorLead": "{{name}} prowadzi",
     "sectorBackup": "{{name}} zastępuje"
   },

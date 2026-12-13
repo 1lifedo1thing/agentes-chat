@@ -838,7 +838,6 @@
     "thinksWith": "Pensa con {{label}}"
   },
   "team": {
-    "entry": "Organigramma e canali",
     "sectorLead": "Responsabile: {{name}}",
     "sectorBackup": "Sostituto: {{name}}"
   },

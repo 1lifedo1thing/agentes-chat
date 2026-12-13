@@ -814,7 +814,6 @@
     "thinksWith": "Denkt mit {{label}}"
   },
   "team": {
-    "entry": "Organigramm und Kanäle",
     "sectorLead": "{{name}} leitet",
     "sectorBackup": "{{name}} vertritt"
   },

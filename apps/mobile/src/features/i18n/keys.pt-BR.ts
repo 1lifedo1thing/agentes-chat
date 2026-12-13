@@ -858,7 +858,6 @@ export const featureKeysPtBR = {
     thinksWith: "Pensa com {{label}}",
   },
   team: {
-    entry: "Organograma e canais",
     /** A department's row: who leads it and who stands in. */
     sectorLead: "{{name}} cuida",
     sectorBackup: "{{name}} substitui",

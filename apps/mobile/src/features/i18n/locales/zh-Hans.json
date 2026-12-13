@@ -790,7 +790,6 @@
     "thinksWith": "使用 {{label}} 思考"
   },
   "team": {
-    "entry": "组织架构图和频道",
     "sectorLead": "{{name}} 负责",
     "sectorBackup": "{{name}} 替补"
   },
