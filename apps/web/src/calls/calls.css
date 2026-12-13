@@ -184,11 +184,6 @@
   margin-top: var(--space-2);
 }
 
-.call-recap__who {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
 
 .call-recap__sec {
   display: flex;
