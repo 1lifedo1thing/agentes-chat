@@ -298,6 +298,9 @@ export function NewAgentDialog({
     return all;
   });
   const [lookOpen, setLookOpen] = useState(false);
+  // Which way the person last went (a step, the look's fitting room and back): the column that comes in slides from
+  // that side. None as the dialog opens, which comes in by itself.
+  const [enter, setEnter] = useState<"forward" | "back" | null>(null);
   // One column where two don't fit side by side.
   const steps = useMediaQuery(NEW_AGENT_STEPS_QUERY);
   // A new agent's step (a proposal is one card); back from a provider's page, the apps' step it was connected from.
@@ -571,7 +574,14 @@ export function NewAgentDialog({
     setPreview(null);
     // The list it was pointed on is gone: the stage shows the one picked.
     setPeek(null);
+    if (to !== stage) setEnter(STAGES.indexOf(to) > STAGES.indexOf(stage) ? "forward" : "back");
     setStage(to);
+  };
+  /** The look's fitting room, in the fields' place: in from the right, the fields back from the left. */
+  const showLook = (open: boolean) => {
+    if (open !== lookOpen) setEnter(open ? "forward" : "back");
+    setLookOpen(open);
+    setPreview(null);
   };
   const stageAt = STAGES.indexOf(stage);
   const forward = () => goTo(STAGES[Math.min(STAGES.length - 1, stageAt + 1)] ?? "card");
@@ -964,15 +974,7 @@ export function NewAgentDialog({
   // The look's two buttons: what it wears (the fields give way to its fitting room) and a draw of one at random.
   const lookActs = (
     <>
-      <Button
-        size="sm"
-        icon={lookOpen ? "check" : "smile"}
-        className="nac__glass"
-        onClick={() => {
-          setLookOpen((o) => !o);
-          setPreview(null);
-        }}
-      >
+      <Button size="sm" icon={lookOpen ? "check" : "smile"} className="nac__glass" onClick={() => showLook(!lookOpen)}>
         {lookOpen ? t("newAgentCard.lookDone") : t("newAgentCard.look")}
       </Button>
       <Button
@@ -1501,7 +1503,9 @@ export function NewAgentDialog({
   // How it starts: a new agent of one's own, the first and largest choice, then the ready-made starting points.
   const startList = (
     <div
+      key="list"
       className="nac__list"
+      data-enter={enter ?? undefined}
       role="listbox"
       aria-label={t("newAgentCard.list")}
       ref={list}
@@ -1590,7 +1594,11 @@ export function NewAgentDialog({
       title={!staged && steps && name ? name : t("newAgentCard.title")}
       // The step it is on, said as it changes.
       subtitle={
-        staged ? t("newAgentCard.stepOf", { n: stageAt + 1, total: STAGES.length, step: stepName[stage] }) : undefined
+        staged ? (
+          <span key={stage} className="nac__stepline" data-enter={enter ?? undefined}>
+            {t("newAgentCard.stepOf", { n: stageAt + 1, total: STAGES.length, step: stepName[stage] })}
+          </span>
+        ) : undefined
       }
       description={
         review
@@ -1609,8 +1617,7 @@ export function NewAgentDialog({
         // Esc closes the look first, then the dialog.
         if (lookOpen) {
           e.preventDefault();
-          setLookOpen(false);
-          setPreview(null);
+          showLook(false);
         }
       }}
     >
@@ -1655,7 +1662,13 @@ export function NewAgentDialog({
               {stage === "start" ? (
                 startList
               ) : (
-                <div className="nac__form" ref={body} tabIndex={-1}>
+                <div
+                  key={lookOpen ? "look" : stage}
+                  className="nac__form"
+                  data-enter={enter ?? undefined}
+                  ref={body}
+                  tabIndex={-1}
+                >
                   {stage === "setup" ? (
                     <>
                       {brainSection}
