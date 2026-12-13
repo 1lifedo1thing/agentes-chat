@@ -120,8 +120,10 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* A private file's lock (its hint says who sees it), above the card's own button. */
+/* A private file's lock (its hint says who sees it), above the card's or row's whole-item link. Positioned, or the
+ * z-index is ignored inside the row's inline spans. */
 .drive-who {
+  position: relative;
   z-index: var(--z-lifted);
 }
 .drive-card__when {
