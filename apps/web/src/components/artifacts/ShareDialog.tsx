@@ -42,7 +42,10 @@ export function useFileShare() {
       if (onlyItsConversation(a)) setTarget(a);
       else void copyText(artifactLink(publicOrigin(), org.id, a.id, version), () => toast.show(t("share.copied")));
     },
-    dialog: target ? <ShareDialog key={target.id} artifact={target} onClose={() => setTarget(null)} /> : null,
+    // The viewer's media and comments are siblings keyed by the same file id. Keep their identity across Share.
+    dialog: target ? (
+      <ShareDialog key={`share:${target.id}`} artifact={target} onClose={() => setTarget(null)} />
+    ) : null,
   };
 }
 

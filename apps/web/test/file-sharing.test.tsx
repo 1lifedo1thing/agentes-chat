@@ -355,6 +355,26 @@ describe("Compartilhar (ADR 0157, 0202)", () => {
     expect(report.id).toBeTruthy();
   });
 
+  test("opening and closing Share repeatedly keeps the same picture and a single comments panel", async () => {
+    const api = createFakeApi(seedState());
+    const name = "banner.png";
+    const picture = await api.artifacts.upload(ORG_ID, new File(["picture"], name, { type: "image/png" }));
+    await renderApp(`/org/${ORG_ID}/drive?artifact=${picture.id}`, { api });
+    await settle(8);
+    const viewer = screen().getByRole("dialog", { name });
+    const stage = viewer.querySelector(".izoom__stage");
+    expect(stage).toBeTruthy();
+    for (let i = 0; i < 3; i++) {
+      await pick(viewer, name, "Compartilhar");
+      await settle(3);
+      await click(within(shareDialog(name)).getByRole("button", { name: "Cancelar" }));
+      await settle(3);
+      expect(viewer.querySelectorAll(".izoom__stage")).toHaveLength(1);
+      expect(viewer.querySelector(".izoom__stage")).toBe(stage);
+      expect(viewer.querySelectorAll(".viewer-talk")).toHaveLength(1);
+    }
+  });
+
   test("shared with me from a DM I'm not in: whose DM it is, no way into it, and the sharing isn't mine to change", async () => {
     const state = seedState();
     const api = createFakeApi(state);
