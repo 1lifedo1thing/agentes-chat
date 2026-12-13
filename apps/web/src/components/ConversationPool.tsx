@@ -29,9 +29,17 @@ export function preloadConversationChunk(kind: "channel" | "dm") {
   else void loadDm().catch(() => undefined);
 }
 
+function ConversationLoadingShell() {
+  return (
+    <main className="shell__main shell__main--chat" aria-busy="true">
+      <header className="channel__header" />
+    </main>
+  );
+}
+
 function PooledChannel({ channelId }: { channelId: string }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ConversationLoadingShell />}>
       <LazyChannelPage channelId={channelId} />
     </Suspense>
   );
@@ -39,7 +47,7 @@ function PooledChannel({ channelId }: { channelId: string }) {
 
 function PooledDm({ target }: { target: { agentId: string } | { userId: string } }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ConversationLoadingShell />}>
       <LazyDmPage target={target} />
     </Suspense>
   );
@@ -55,31 +63,42 @@ interface RouteMatch {
   evictKey: string | null;
 }
 
-function matchConversation(
+function selectConversationKey(
   orgId: string,
-  routeId: string | undefined,
-  params: Record<string, unknown>,
-  search: Record<string, unknown>,
-): RouteMatch {
-  if (params.orgId !== orgId) return { entry: null, evictKey: null };
+  leaf: { routeId?: string; params?: unknown; search?: unknown } | undefined,
+): string {
+  if (!leaf) return "";
+  const params = (leaf.params ?? {}) as Record<string, unknown>;
+  if (params.orgId !== orgId) return "";
+  const search = (leaf.search ?? {}) as Record<string, unknown>;
   const hasJump =
     (typeof search.m === "string" && search.m.length > 0) ||
     (typeof search.adjust === "string" && search.adjust.length > 0);
+  const prefix = hasJump ? "evict:" : "";
 
-  if (routeId === "/org/$orgId/c/$channelId" && typeof params.channelId === "string" && params.channelId) {
-    const id = params.channelId;
-    const key = `c:${id}`;
-    return hasJump ? { entry: null, evictKey: key } : { entry: { key, kind: "channel", id }, evictKey: null };
+  if (leaf.routeId === "/org/$orgId/c/$channelId" && typeof params.channelId === "string" && params.channelId) {
+    return `${prefix}c:${params.channelId}`;
   }
-  if (routeId === "/org/$orgId/dm/agent/$agentId" && typeof params.agentId === "string" && params.agentId) {
-    const id = params.agentId;
-    const key = `dm-agent:${id}`;
-    return hasJump ? { entry: null, evictKey: key } : { entry: { key, kind: "dm-agent", id }, evictKey: null };
+  if (leaf.routeId === "/org/$orgId/dm/agent/$agentId" && typeof params.agentId === "string" && params.agentId) {
+    return `${prefix}dm-agent:${params.agentId}`;
   }
-  if (routeId === "/org/$orgId/dm/person/$userId" && typeof params.userId === "string" && params.userId) {
-    const id = params.userId;
-    const key = `dm-person:${id}`;
-    return hasJump ? { entry: null, evictKey: key } : { entry: { key, kind: "dm-person", id }, evictKey: null };
+  if (leaf.routeId === "/org/$orgId/dm/person/$userId" && typeof params.userId === "string" && params.userId) {
+    return `${prefix}dm-person:${params.userId}`;
+  }
+  return "";
+}
+
+function parseConversationKey(routeKey: string): RouteMatch {
+  if (!routeKey) return { entry: null, evictKey: null };
+  if (routeKey.startsWith("evict:")) return { entry: null, evictKey: routeKey.slice("evict:".length) };
+  if (routeKey.startsWith("c:")) {
+    return { entry: { key: routeKey, kind: "channel", id: routeKey.slice("c:".length) }, evictKey: null };
+  }
+  if (routeKey.startsWith("dm-agent:")) {
+    return { entry: { key: routeKey, kind: "dm-agent", id: routeKey.slice("dm-agent:".length) }, evictKey: null };
+  }
+  if (routeKey.startsWith("dm-person:")) {
+    return { entry: { key: routeKey, kind: "dm-person", id: routeKey.slice("dm-person:".length) }, evictKey: null };
   }
   return { entry: null, evictKey: null };
 }
@@ -90,19 +109,12 @@ function matchConversation(
  * zero Markdown re-parsing, zero GC pause — while inactive conversations have their effects paused and zero layout cost.
  */
 export function ConversationOutlet({ orgId }: { orgId: string }) {
-  // Follow the exact committed leaf match in `s.matches` (the exact array `<Outlet />` renders), so `<Outlet />`
-  // never transiently mounts a duplicate `ChannelPage` during transitions into or out of pooled conversation routes.
-  const { routeId, params, search } = useRouterState({
-    select: (s) => {
-      const leaf = s.matches[s.matches.length - 1];
-      return {
-        routeId: leaf?.routeId as string | undefined,
-        params: (leaf?.params ?? {}) as Record<string, unknown>,
-        search: (leaf?.search ?? {}) as Record<string, unknown>,
-      };
-    },
+  // Follow the exact committed leaf match in `s.matches` (the exact array `<Outlet />` renders), returning a
+  // primitive string so `useRouterState`'s referential equality never triggers extra renders or store loops.
+  const routeKey = useRouterState({
+    select: (s) => selectConversationKey(orgId, s.matches[s.matches.length - 1]),
   });
-  const { entry: active, evictKey } = matchConversation(orgId, routeId, params, search);
+  const { entry: active, evictKey } = parseConversationKey(routeKey);
 
   const [poolState, setPoolState] = useState<{ orgId: string; entries: PoolEntry[]; order: string[] }>({
     orgId,
