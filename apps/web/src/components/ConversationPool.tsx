@@ -55,29 +55,29 @@ interface RouteMatch {
   evictKey: string | null;
 }
 
-function matchConversation(orgId: string, pathname: string, search: Record<string, unknown>): RouteMatch {
-  const prefix = `/org/${orgId}/`;
-  if (!pathname.startsWith(prefix)) return { entry: null, evictKey: null };
-  const rest = pathname.slice(prefix.length).replace(/\/+$/, "");
+function matchConversation(
+  orgId: string,
+  routeId: string | undefined,
+  params: Record<string, unknown>,
+  search: Record<string, unknown>,
+): RouteMatch {
+  if (params.orgId !== orgId) return { entry: null, evictKey: null };
   const hasJump =
     (typeof search.m === "string" && search.m.length > 0) ||
     (typeof search.adjust === "string" && search.adjust.length > 0);
 
-  const cMatch = /^c\/([^/]+)$/.exec(rest);
-  if (cMatch?.[1]) {
-    const id = decodeURIComponent(cMatch[1]);
+  if (routeId === "/org/$orgId/c/$channelId" && typeof params.channelId === "string" && params.channelId) {
+    const id = params.channelId;
     const key = `c:${id}`;
     return hasJump ? { entry: null, evictKey: key } : { entry: { key, kind: "channel", id }, evictKey: null };
   }
-  const agentMatch = /^dm\/agent\/([^/]+)$/.exec(rest);
-  if (agentMatch?.[1]) {
-    const id = decodeURIComponent(agentMatch[1]);
+  if (routeId === "/org/$orgId/dm/agent/$agentId" && typeof params.agentId === "string" && params.agentId) {
+    const id = params.agentId;
     const key = `dm-agent:${id}`;
     return hasJump ? { entry: null, evictKey: key } : { entry: { key, kind: "dm-agent", id }, evictKey: null };
   }
-  const personMatch = /^dm\/person\/([^/]+)$/.exec(rest);
-  if (personMatch?.[1]) {
-    const id = decodeURIComponent(personMatch[1]);
+  if (routeId === "/org/$orgId/dm/person/$userId" && typeof params.userId === "string" && params.userId) {
+    const id = params.userId;
     const key = `dm-person:${id}`;
     return hasJump ? { entry: null, evictKey: key } : { entry: { key, kind: "dm-person", id }, evictKey: null };
   }
@@ -90,19 +90,19 @@ function matchConversation(orgId: string, pathname: string, search: Record<strin
  * zero Markdown re-parsing, zero GC pause — while inactive conversations have their effects paused and zero layout cost.
  */
 export function ConversationOutlet({ orgId }: { orgId: string }) {
-  // Follow `resolvedLocation` (the route `<Outlet />` actually renders), never the pending `location`: otherwise
-  // navigating from a channel to a non-channel route mounts `<Outlet />` while it still matches the old channel route,
-  // briefly double-mounting `ChannelPage` and firing a spurious `reconcileChannelRuns`.
-  const { pathname, search } = useRouterState({
+  // Follow the exact committed leaf match in `s.matches` (the exact array `<Outlet />` renders), so `<Outlet />`
+  // never transiently mounts a duplicate `ChannelPage` during transitions into or out of pooled conversation routes.
+  const { routeId, params, search } = useRouterState({
     select: (s) => {
-      const loc = s.resolvedLocation ?? s.location;
+      const leaf = s.matches[s.matches.length - 1];
       return {
-        pathname: loc.pathname,
-        search: (loc.search ?? {}) as Record<string, unknown>,
+        routeId: leaf?.routeId as string | undefined,
+        params: (leaf?.params ?? {}) as Record<string, unknown>,
+        search: (leaf?.search ?? {}) as Record<string, unknown>,
       };
     },
   });
-  const { entry: active, evictKey } = matchConversation(orgId, pathname, search);
+  const { entry: active, evictKey } = matchConversation(orgId, routeId, params, search);
 
   const [poolState, setPoolState] = useState<{ orgId: string; entries: PoolEntry[]; order: string[] }>({
     orgId,
