@@ -86,8 +86,8 @@ during installation or an update. Group names and colors follow the browser's ow
   codes, payment details and captchas yourself.
 - The extension works on regular web pages in a normal profile. Browser settings, extension stores, the
   connected app and private windows are excluded. Controls in embedded frames, closed shadow trees and
-  sites that require a physical input event may need you to take over. See [ADR 0299](../../docs/adr/0299-personal-browser-devices.md)
-  and [ADR 0300](../../docs/adr/0300-browser-autonomy.md).
+  sites that require a physical input event may need you to take over. See [ADR 0300](../../docs/adr/0300-personal-browser-devices.md)
+  and [ADR 0301](../../docs/adr/0301-browser-autonomy.md).
 
 ## Build
 
