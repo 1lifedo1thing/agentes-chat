@@ -48950,9 +48950,6 @@
   "settings.usageAgentLine": {
     "value": "{{spent}} of {{budget}}"
   },
-  "settings.usageAgentLineDefault": {
-    "value": "{{spent}} of {{budget}} (workspace default)"
-  },
   "settings.usageAgentMeter": {
     "value": "{{name}}'s budget used"
   },
@@ -49298,6 +49295,9 @@
   "usageOverview.chart.renews": {
     "value": "renews {{when}}"
   },
+  "usageOverview.chart.added": {
+    "value": "{{when}}: +{{value}}"
+  },
   "usageOverview.others": {
     "value": "Other accounts"
   },
@@ -49312,6 +49312,12 @@
   },
   "usageOverview.usedBy": {
     "value": "used by {{names}}"
+  },
+  "usageOverview.usedByCount": {
+    "value": {
+      "one": "used by {{count}} agent",
+      "other": "used by {{count}} agents"
+    }
   },
   "usageOverview.api": {
     "value": "API key"
@@ -49912,6 +49918,9 @@
   },
   "usageViews.api.title": {
     "value": "Workspace API"
+  },
+  "usageViews.api.hint": {
+    "value": "How much of this month's budget each agent has used."
   },
   "usageViews.agent.title": {
     "value": "{{name}}'s usage"
