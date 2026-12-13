@@ -377,9 +377,6 @@
   "tray.pausedBody": {
     "value": "No agent, from any workspace, starts anything new on this {{device}}."
   },
-  "tray.pausedSomeBody": {
-    "value": "On hold: {{orgs}}. The other workspaces' agents keep working."
-  },
   "tray.alsoWorksFor": {
     "value": "Also works for {{orgs}}"
   },
@@ -2137,9 +2134,6 @@
   },
   "prefs.folders.noOrgAgents": {
     "value": "No agent of this workspace uses this {{device}} yet."
-  },
-  "prefs.folders.removeLabel": {
-    "value": "Remove {{folder}}"
   },
   "prefs.folders.removeTitle": {
     "value": "Remove {{folder}}?"

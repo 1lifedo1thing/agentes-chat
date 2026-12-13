@@ -48767,6 +48767,9 @@
   "settings.telemetry.envOffDesktop": {
     "value": "Turned off in the agentes.chat app on this server's computer (Settings › Server on this {{device}})."
   },
+  "settings.telemetry.envOffHere": {
+    "value": "Turned off in the agentes.chat app on this computer."
+  },
   "settings.telemetry.see": {
     "value": "See what is sent"
   },

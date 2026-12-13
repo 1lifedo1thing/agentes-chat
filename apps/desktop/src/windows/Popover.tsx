@@ -87,6 +87,7 @@ export function Popover() {
   const pause = combinedPause(homes.map((h) => h.status?.paused ?? { paused: false }));
   const pausedHomes = homes.filter((h) => h.status?.paused?.paused);
   const allPaused = pausedHomes.length === homes.length;
+  const pausedNames = joinNames(pausedHomes.map(orgName), t);
   const allOffline = homes.length > 0 && homes.every((h) => !isOnline(h));
   const jobs = homes.flatMap((h) => h.jobs);
   const runningJobs = useRef(0);
@@ -753,10 +754,15 @@ export function Popover() {
             {pause && (
               <Banner
                 icon="pause"
+                // Only some paused: their names lead the title, since the why behind the ⓘ is out of sight.
                 title={
-                  pause.until
-                    ? t("desktop.tray.pausedUntil", { time: clock(pause.until, i18n.language) })
-                    : t("desktop.tray.pausedUntilResume")
+                  allPaused
+                    ? pause.until
+                      ? t("desktop.tray.pausedUntil", { time: clock(pause.until, i18n.language) })
+                      : t("desktop.tray.pausedUntilResume")
+                    : pause.until
+                      ? t("desktop.tray.pausedSomeUntil", { orgs: pausedNames, time: clock(pause.until, i18n.language) })
+                      : t("desktop.tray.pausedSomeUntilResume", { orgs: pausedNames })
                 }
                 actions={
                   <>
@@ -783,9 +789,7 @@ export function Popover() {
                   </>
                 }
               >
-                {allPaused
-                  ? t("desktop.tray.pausedBody")
-                  : t("desktop.tray.pausedSomeBody", { orgs: joinNames(pausedHomes.map(orgName), t) })}
+                {allPaused ? t("desktop.tray.pausedBody") : t("desktop.tray.pausedOthersBody")}
               </Banner>
             )}
             {homes.map((h) => h.allowed && <AllowedBanner key={h.homeId} home={h} />)}

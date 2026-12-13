@@ -20772,6 +20772,7 @@ export const ptBR = {
       envOff: "Desligado nas configurações deste servidor (TELEMETRY=off).",
       envOffDesktop:
         "Desligado no app do agentes.chat no computador deste servidor (Configurações\u00a0›\u00a0Servidor neste {{device}}).",
+      envOffHere: "Desligado no app do agentes.chat deste computador.",
       see: "Ver o que é enviado",
       dialogTitle: "O que é enviado",
       dialogText: "Enviado uma vez por dia. Este é exatamente o próximo envio.",

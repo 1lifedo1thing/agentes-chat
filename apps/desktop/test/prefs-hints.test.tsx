@@ -275,8 +275,12 @@ describe("Settings › This computer › Overview", () => {
           "Still off: Notifications, Screen Recording, and Full Disk Access.",
         );
         expect(rowEl(always, "macOS permissions")?.querySelector(".ac-setrow__end button")?.textContent).toBe("Allow");
-        // Opening at login is on: "On" in words, never a pill.
-        expect(rowEl(always, "Opens when the Mac starts")?.querySelector(".dk-sx__on")?.textContent).toBe("On");
+        // What is on folds into one last row, "On" in words, never a pill, each named behind its ⓘ.
+        expect(rows(always).at(-1)?.title).toBe("Everything else");
+        expect(rowEl(always, "Everything else")?.querySelector(".dk-sx__on")?.textContent).toBe("On");
+        expect(describedBy(rowEl(always, "Everything else")?.querySelector("button.ac-hint") ?? null)).toContain(
+          "Opens when the Mac starts",
+        );
         expect(always.querySelector(".ac-chip")).toBeNull();
         // The workspaces that use it, each with its switch, and the way to one more.
         const who = cardUnder(el, "Who uses this Mac") as HTMLElement;
@@ -290,18 +294,21 @@ describe("Settings › This computer › Overview", () => {
       },
     ));
 
-  test("every permission allowed: All set in the ok colour, and the permissions' row says All on", () =>
+  test("every permission allowed: All set in the ok colour, and everything on is one row", () =>
     pane(
       "selfhost",
       <Settings />,
-      // Until the workspaces' pairing is read this Mac isn't used yet, so its permissions' row waits for that too.
+      // Until the workspaces' pairing is read this Mac isn't used yet, so its permissions wait for that too.
       (el) =>
         el.querySelector(".dk-sx__headtext .dk-sx__ok") &&
-        rowEl(cardUnder(el, "Always ready") ?? el, "macOS permissions")?.querySelector(".dk-sx__on"),
+        describedBy(
+          rowEl(cardUnder(el, "Always ready") ?? el, "Everything")?.querySelector("button.ac-hint") ?? null,
+        )?.includes("macOS permissions"),
       async (el) => {
         expect(el.querySelector(".dk-sx__headtext > p")?.textContent).toBe("All set");
         const always = cardUnder(el, "Always ready") as HTMLElement;
-        expect(rowEl(always, "macOS permissions")?.querySelector(".dk-sx__on")?.textContent).toBe("All on");
+        expect(rows(always).map((r) => r.title)).toEqual(["Everything"]);
+        expect(rowEl(always, "Everything")?.querySelector(".dk-sx__on")?.textContent).toBe("On");
         expect(el.querySelector(".dk-sx__dot")).toBeNull();
         // Nothing needs the person: the first workspace to allow is the one filled button, the next one is bordered.
         const who = cardUnder(el, "Who uses this Mac") as HTMLElement;
@@ -334,13 +341,16 @@ describe("Settings › This computer › Overview", () => {
     pane(
       "here",
       <Settings />,
-      (el) => row(el, "Reach from anywhere") && row(el, "Backup every night"),
+      (el) =>
+        row(el, "Reach from anywhere") &&
+        describedBy(rowEl(el, "Everything else")?.querySelector("button.ac-hint") ?? null)?.includes("Backup every night"),
       (el) => {
         expect(row(el, "Reach from anywhere")?.line).toBeNull();
         expect(rowEl(el, "Reach from anywhere")?.querySelector(".ac-setrow__end button")?.textContent).toBe("Turn on");
-        expect(row(el, "Backup every night")?.line).toBeNull();
+        // The nightly backup is on: folded into the last row, named behind its ⓘ.
+        expect(row(el, "Backup every night")).toBeUndefined();
         // macOS's own settings: their button says where, never counted.
-        expect(row(el, "Starts by itself after a power cut")?.line).toBeNull();
+        expect(row(el, "Starts by itself after a power cut")?.line ?? null).toBeNull();
       },
     ));
 

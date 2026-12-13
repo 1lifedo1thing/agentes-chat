@@ -2,11 +2,11 @@ import { ALL_AGENTS, type RunnerFolderGrant } from "@agenteschat/adapters/machin
 import {
   Button,
   Checkbox,
-  CloseButton,
   Dialog,
   DialogFooter,
   Menu,
   MenuItem,
+  MoreMenu,
   Popover,
   Section,
   SettingRow,
@@ -204,10 +204,17 @@ function FolderRow({
         align="end"
         open={open}
         onOpenChange={onOpenChange}
+        // The ⋯ only places the list: its Agents item opens it.
+        anchor
         trigger={
-          <Button size="sm" icon="members">
-            {t("desktop.prefs.folders.agents")}
-          </Button>
+          <MoreMenu label={name}>
+            <MenuItem icon="members" onSelect={() => onOpenChange(true)}>
+              {t("desktop.prefs.folders.agents")}
+            </MenuItem>
+            <MenuItem icon="trash" danger onSelect={onRemove}>
+              {t("desktop.common.remove")}
+            </MenuItem>
+          </MoreMenu>
         }
       >
         <div className="dk-drop">
@@ -230,7 +237,6 @@ function FolderRow({
           })}
         </div>
       </Popover>
-      <CloseButton label={t("desktop.prefs.folders.removeLabel", { folder: name })} onClick={onRemove} />
     </SettingRow>
   );
 }

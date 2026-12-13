@@ -21257,6 +21257,7 @@ export const en = {
       envOff: "Turned off in this server's settings (TELEMETRY=off).",
       envOffDesktop:
         "Turned off in the agentes.chat app on this server's computer (Settings\u00a0›\u00a0Server on this {{device}}).",
+      envOffHere: "Turned off in the agentes.chat app on this computer.",
       see: "See what is sent",
       dialogTitle: "What is sent",
       dialogText: "Sent once a day. This is exactly the next report.",

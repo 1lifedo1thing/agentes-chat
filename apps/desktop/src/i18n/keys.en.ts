@@ -157,7 +157,9 @@ export const desktopEn = {
     pausedUntilResume: "Paused until you resume",
     pausedBody: "No agent, from any workspace, starts anything new on this {{device}}.",
     /** Only some workspaces paused: `orgs` is their names ("Acme and Northwind"). */
-    pausedSomeBody: "On hold: {{orgs}}. The other workspaces' agents keep working.",
+    pausedSomeUntil: "{{orgs}} paused until {{time}}",
+    pausedSomeUntilResume: "{{orgs}} paused until you resume",
+    pausedOthersBody: "The other workspaces' agents keep working.",
     /** Under the card of the server this computer runs: other servers' workspaces whose agents use it too. */
     alsoWorksFor: "Also works for {{orgs}}",
     otherWorkspaces_one: "{{count}} other workspace",
@@ -978,7 +980,6 @@ export const desktopEn = {
       whoUses: "Who uses {{folder}}",
       noAgents: "No agent uses it yet",
       noOrgAgents: "No agent of this workspace uses this {{device}} yet.",
-      removeLabel: "Remove {{folder}}",
       removeTitle: "Remove {{folder}}?",
       removeBody: "Agents stop using this folder right away. Nothing is deleted.",
       removed: "Folder removed",
@@ -1158,6 +1159,9 @@ export const desktopEn = {
     essentials: {
       on: "On",
       allOn: "All on",
+      /** One row for every essential that is on, named behind its ⓘ: under the ones that need the person, then alone. */
+      restOn: "Everything else",
+      everythingOn: "Everything",
       turnOn: "Turn on",
       turnOnAgain: "Turn on again",
       permissions: "macOS permissions",
