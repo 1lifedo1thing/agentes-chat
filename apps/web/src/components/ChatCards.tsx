@@ -45,7 +45,6 @@ import {
   type RequestAnswer,
   RequestCard,
   RequestChoices,
-  RequestKeys,
   showRequest,
   useExpired,
 } from "./RequestCard";
@@ -470,8 +469,6 @@ function WordsQuestionCard({ question, asker }: { question: AgentQuestion; asker
               {t("common.cancel")}
             </Button>
           </>
-        ) : choices.length > 1 ? (
-          <RequestKeys count={choices.length} />
         ) : choices.length === 0 ? (
           <Button ref={reopen} variant="primary" size="sm" onClick={() => setWriting(true)}>
             {t("question.answer")}

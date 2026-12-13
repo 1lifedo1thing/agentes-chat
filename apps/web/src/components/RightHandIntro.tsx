@@ -31,7 +31,7 @@ import { FirstRunCard, useFirstRun } from "@/components/FirstRun";
 import { useOrg } from "@/components/org-context";
 import { AuthorStatus } from "@/components/Presence";
 import { ProfileTrigger } from "@/components/ProfileCard";
-import { AnswerWords, RequestCard, RequestChoices, RequestKeys, RequestNote } from "@/components/RequestCard";
+import { AnswerWords, RequestCard, RequestChoices, RequestNote } from "@/components/RequestCard";
 import { TextAction } from "@/components/UsagePauseCard";
 import { useDirectory } from "@/hooks/useDirectory";
 import { lookOf } from "@/lib/look";
@@ -222,7 +222,6 @@ function StyleCard({
           </>
         )
       }
-      actions={<RequestKeys count={STYLES.length} />}
     />
   );
 }

@@ -14,7 +14,7 @@ import { Button, CloseButton, codeAndBold, overLimit, Spinner, Textarea } from "
 import { type KeyboardEvent, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
-import { AnswerWords, type RequestAnswer, RequestCard, RequestChoices, RequestKeys } from "@/components/RequestCard";
+import { AnswerWords, type RequestAnswer, RequestCard, RequestChoices } from "@/components/RequestCard";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useTextLimit } from "@/hooks/useTextLimit";
 import { TYPED_VALUES } from "@/i18n";
@@ -273,9 +273,7 @@ export function ChoicesCard({ id, version }: { id: string; version?: number }) {
               {t("common.cancel")}
             </Button>
           </>
-        ) : (
-          <RequestKeys count={q.options.length} />
-        )
+        ) : undefined
       }
       end={
         several && (
