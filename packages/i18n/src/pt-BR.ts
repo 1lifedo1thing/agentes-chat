@@ -2504,34 +2504,6 @@ export const ptBR = {
     /** In place of a sidebar row (an agent, a person) that failed to draw. */
     unshown: "Não pôde ser exibido",
     more: "Mais",
-    moreWhat: {
-      waiting: "Tudo o que espera uma resposta sua",
-      approvals: "O que os agentes pedem para você liberar",
-      proposals: "O que os agentes mudaram, e por quê",
-      threads: "Conversas que seguem à parte, e as missões",
-      issues: "O trabalho da equipe, de pessoas e agentes",
-      wiki: "O que a equipe sabe, escrito para todos",
-      drive: "Arquivos, relatórios e tabelas",
-      routines: "O que os agentes fazem sozinhos, na hora marcada",
-      calendar: "Reuniões e prazos da equipe",
-      team: "Quem é quem: pessoas, agentes e seus grupos",
-      dashboards: "Números e gráficos que os agentes mantêm em dia",
-      skills: "O que a equipe sabe fazer, e ensinar algo novo",
-      skillsPersonal: "O que seus agentes sabem fazer, e ensinar algo novo",
-      taskManager: "O que cada agente faz agora, e parar o que precisar",
-      code: "Programar com os agentes, cada pedido na sua worktree",
-      approvalsPersonal: "O que seus agentes pedem para você liberar",
-      proposalsPersonal: "O que seus agentes propõem mudar",
-      threadsPersonal: "Conversas à parte, e as missões",
-      issuesPersonal: "Suas tarefas e as dos seus agentes",
-      wikiPersonal: "Anotações que seus agentes leem",
-      calendarPersonal: "Seus compromissos e prazos",
-      teamPersonal: "Seus agentes, e quem mais está aqui",
-      dashboardsPersonal: "Números e gráficos que seus agentes mantêm em dia",
-      taskManagerPersonal: "O que seus agentes fazem agora, e parar o que precisar",
-      codePersonal: "Programar com os seus agentes",
-      homePersonal: "O seu dia: o que espera você e o que os seus agentes estão fazendo",
-    },
     customizeSidebar: "Personalizar a barra lateral",
     /** The sidebar's own menu (right click on its empty space), its headers' + and its rows' hover buttons. */
     sidebarMenu: {
@@ -2549,7 +2521,7 @@ export const ptBR = {
       description: "Escolha o que fica à vista no topo da sua barra lateral. Vale só para você, neste workspace.",
       always: "Sempre",
       more: "Em Mais",
-      auto: "Quando tiver algo",
+      auto: "Com novidade",
       autoHint: "Aparece quando tiver algo esperando você",
       reset: "Restaurar o padrão",
       tools: "Ferramentas",
@@ -3642,9 +3614,12 @@ export const ptBR = {
     },
     profile: {
       how: "Como funciona",
-      permissions: "Age com as suas permissões",
-      private: "Guarda o que é seu na sua DM",
-      channels: "Responde nos canais quando chamado",
+      permissions: "Age como você, sem ir além",
+      apps: "Exceto apps e bancos de dados que um admin liberou: esses servem a todos.",
+      private: "Sua conversa e memória ficam com você",
+      thinks: "Pensa com a sua IA ou a do workspace",
+      channels: "Nos canais, age por quem pediu",
+      shared: "Nome, instruções e ferramentas valem para todos.",
       model: "Modelo",
       message: "Mensagem",
       configure: "Configurar",
@@ -4376,8 +4351,7 @@ export const ptBR = {
         "{{name}} não respondeu: o pedido não veio de uma pessoa, e o plano do workspace só atende o próprio dono.",
       runner_outdated:
         "{{name}} não consegue responder agora: o programa no computador do plano precisa ser atualizado.",
-      plan_tools:
-        "{{name}} parou antes de responder: a IA do plano naquele computador não ficou só nas ferramentas do agentes.chat.",
+      plan_tools: "{{name}} parou: a IA do plano tentou usar uma ferramenta fora do agentes.chat.",
       /** `model`: the model whose own limit it is (not the plan's); the plan's other models still work. */
       model_limit:
         "{{name}} não consegue responder agora: o {{model}} chegou ao limite dele no plano. Os outros modelos do plano continuam funcionando.",
@@ -5535,11 +5509,11 @@ export const ptBR = {
     clearsAt: "Some às {{time}}",
     clearsOn: "Some {{when}}",
     help: {
-      auto: "Online enquanto o agentes.chat estiver aberto.",
-      away: "As respostas podem demorar.",
-      busy: "Melhor não interromper.",
-      out: "De férias ou de folga.",
-      hidden: "Você aparece offline e continua usando tudo.",
+      auto: "Com o agentes.chat aberto.",
+      away: "A resposta pode demorar.",
+      busy: "Melhor não interromper agora.",
+      out: "Fora do trabalho até o status sumir.",
+      hidden: "Os outros veem você offline.",
     },
     suggest: {
       meeting: "Em reunião",
@@ -8021,6 +7995,7 @@ export const ptBR = {
         credential_wrong_provider: "O modelo usa {{modelProvider}}, mas a chave é para {{keyProvider}}.",
         model_unlisted: "A OpenRouter não oferece mais {{model}}. Escolha outro modelo nas configurações do agente.",
         no_ai: "O agente estava sem uma IA disponível.",
+        no_ai_plan_tools: "A IA do plano tentou usar uma ferramenta fora do agentes.chat.",
         person_limit: "Quem pediu chegou ao limite de uso deste mês.",
         org_paused: "Os agentes do workspace estão pausados.",
         org_suspended: "O workspace está indisponível.",
@@ -19972,7 +19947,6 @@ export const ptBR = {
     view: "Ver computador",
     switch: "Trocar computador",
     dismiss: "Fechar aviso",
-    asleep: "{{name}}, esperando o computador",
     someComputer: "computador",
     count: {
       routines_one: "{{count}} rotina",
@@ -19989,7 +19963,6 @@ export const ptBR = {
       whereLabel: "Novo computador",
       who: "Quem troca",
       hint: "O que estava esperando continua no novo computador. Uma tarefa que já mexeu em arquivos no {{name}} espera por ele.",
-      note: "Dá para voltar ao {{name}} depois.",
       cancel: "Agora não",
       submit_one: "Trocar {{count}} agente",
       submit_other: "Trocar {{count}} agentes",
@@ -20698,7 +20671,7 @@ export const ptBR = {
       notifications: "O que chega como aviso neste workspace. A caixa guarda tudo.",
       download: "O mesmo workspace no computador e no celular, com a sua conta.",
       general: "Nome, fuso e o que todo agente sabe do workspace.",
-      right_hand: "O assistente que monta o time com cada pessoa, na DM dela.",
+      right_hand: "O assistente de cada pessoa.",
       members: "Quem está no workspace.",
       invites: "Quem pode entrar e o que recebe.",
       roles: "Cada cargo soma permissões, canais e agentes.",
@@ -21755,6 +21728,12 @@ export const ptBR = {
       /** `why`: one of the reasons above, or why its work failed; `name`: the agent that asked. */
       again: "{{why}} Para tentar de novo, fale com {{name}}.",
     },
+    consultWho: {
+      for: "por {{name}}",
+      nobody: "sem uma pessoa por trás",
+      planOf: "{{plan}} de {{owner}}",
+      key: "chave de API do workspace",
+    },
     /** The words of each question an agent asked other agents (or work it handed them), by where it is. */
     consultGroup: {
       working: "{{name}} está trabalhando",
@@ -21919,6 +21898,9 @@ export const ptBR = {
       talkerTip: "Respondeu sem parar a tarefa em andamento.",
       talkerWaiting: "enquanto espera",
       talkerWaitingTip: "Respondeu enquanto a tarefa espera.",
+      askedBy: "em nome de {{person}}",
+      askedByYou: "em seu nome",
+      askedByTip: "{{agent}} enviou isto em nome de {{person}}",
     },
     /** Next to the time on a reply of an agent nobody called. */
     joined: {
@@ -22459,8 +22441,7 @@ export const ptBR = {
         "Não respondi: o pedido não veio de uma pessoa, e o plano do workspace só atende o próprio dono.",
       no_ai_runner_outdated:
         "Agora não consigo responder: o programa no computador do meu plano precisa ser atualizado.",
-      no_ai_plan_tools:
-        "Parei antes de responder: a IA do meu plano naquele computador não ficou só nas ferramentas do agentes.chat.",
+      no_ai_plan_tools: "Parei: a IA do meu plano tentou usar uma ferramenta fora do agentes.chat.",
       no_ai_model_limit: "Agora não consigo responder: o {{model}} chegou ao limite dele no meu plano.",
       no_ai_model_region:
         "Não consigo responder: o {{model}} precisa da região Global ligada no OpenCode (Settings\u00a0›\u00a0Privacy).",
@@ -23443,8 +23424,8 @@ export const ptBR = {
     agentPaused: "Este agente está pausado por enquanto.",
     onHold: "Este workspace está em espera: {{reason}}",
     suspendedFor: "Este workspace está suspenso: {{reason}}",
-    bannerSub:
-      "Dá para ler e escrever normalmente. Os agentes não respondem nem trabalham enquanto ele estiver em espera.",
+    bannerSub: "Dá para ler e escrever normalmente. Os agentes estão pausados.",
+    bannerSubPaused: "Dá para ler e escrever normalmente.",
     label: "Status do workspace",
     /** Beside a suspended workspace's name in a list of workspaces. */
     row: "Indisponível",
