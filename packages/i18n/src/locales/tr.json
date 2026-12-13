@@ -20658,8 +20658,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · ajanlar arasında",
       "whereDm": "Ajanlar arasında",
-      "messages_one": "{{count}} mesaj",
-      "messages_other": "{{count}} mesaj",
       "readOnly": "Yalnızca okuma.",
       "steer": "Yönü değiştirmek için {{name}} ile konuşun.",
       "talk": "{{name}} ile konuş",

@@ -22166,8 +22166,6 @@ export const en = {
       title: "{{from}} ⇄ {{to}}",
       where: "#{{channel}} · between agents",
       whereDm: "Between agents",
-      messages_one: "{{count}} message",
-      messages_other: "{{count}} messages",
       readOnly: "Read only.",
       steer: "To change course, talk to {{name}}.",
       talk: "Talk to {{name}}",

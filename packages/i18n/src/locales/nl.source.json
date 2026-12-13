@@ -50699,12 +50699,6 @@
   "chat.consultPanel.whereDm": {
     "value": "Between agents"
   },
-  "chat.consultPanel.messages": {
-    "value": {
-      "one": "{{count}} message",
-      "other": "{{count}} messages"
-    }
-  },
   "chat.consultPanel.readOnly": {
     "value": "Read only."
   },

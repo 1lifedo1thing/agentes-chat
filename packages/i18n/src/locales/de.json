@@ -20741,8 +20741,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · unter Agenten",
       "whereDm": "Unter Agenten",
-      "messages_one": "{{count}} Nachricht",
-      "messages_other": "{{count}} Nachrichten",
       "readOnly": "Nur lesen.",
       "steer": "Um die Richtung zu ändern, sprich mit {{name}}.",
       "talk": "Mit {{name}} sprechen",

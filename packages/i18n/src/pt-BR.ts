@@ -21680,8 +21680,6 @@ export const ptBR = {
       title: "{{from}} ⇄ {{to}}",
       where: "#{{channel}} · conversa entre agentes",
       whereDm: "Conversa entre agentes",
-      messages_one: "{{count}} mensagem",
-      messages_other: "{{count}} mensagens",
       readOnly: "Só leitura.",
       steer: "Para mudar o rumo, fale com o {{name}}.",
       steer_female: "Para mudar o rumo, fale com a {{name}}.",

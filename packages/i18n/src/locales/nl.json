@@ -20812,8 +20812,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · tussen agents",
       "whereDm": "Tussen agents",
-      "messages_one": "{{count}} bericht",
-      "messages_other": "{{count}} berichten",
       "readOnly": "Alleen lezen.",
       "steer": "Wil je bijsturen? Praat dan met {{name}}.",
       "steer_female": "Wil je bijsturen? Praat dan met {{name}}.",

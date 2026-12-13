@@ -20110,7 +20110,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · antar-agen",
       "whereDm": "Antar-agen",
-      "messages_other": "{{count}} pesan",
       "readOnly": "Hanya baca.",
       "steer": "Untuk mengubah arah, bicaralah dengan {{name}}.",
       "talk": "Bicara dengan {{name}}",

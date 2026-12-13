@@ -20050,7 +20050,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · エージェント間",
       "whereDm": "エージェント間",
-      "messages_other": "{{count}}件のメッセージ",
       "readOnly": "閲覧のみです。",
       "steer": "方向を変えるには{{name}}と話してください。",
       "talk": "{{name}}と話す",

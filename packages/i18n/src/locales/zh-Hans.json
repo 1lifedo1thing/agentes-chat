@@ -20125,7 +20125,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · 智能体之间",
       "whereDm": "智能体之间",
-      "messages_other": "{{count}} 条消息",
       "readOnly": "只读。",
       "steer": "要调整方向，请和 {{name}} 对话。",
       "steer_female": "要调整方向，请和 {{name}} 对话。",

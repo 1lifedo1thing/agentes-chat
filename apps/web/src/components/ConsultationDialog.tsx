@@ -14,7 +14,7 @@ import {
   openableConsultation,
   thoughtWithLine,
 } from "@agenteschat/client/lib/consult-group";
-import { clockAt, dayLabel, firstName, joinNames, namesText } from "@agenteschat/client/lib/format";
+import { dayLabel, firstName, joinNames, namesText } from "@agenteschat/client/lib/format";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { buildTimeline } from "@agenteschat/client/lib/timeline";
 import { Button, cx, DayDivider, Dialog, DialogFooter, Icon, Segmented } from "@agenteschat/ui";
@@ -257,15 +257,6 @@ export function ConsultationDialog({
           <MetaLine
             where={
               channelName ? t("chat.consultPanel.where", { channel: channelName }) : t("chat.consultPanel.whereDm")
-            }
-            parts={
-              // Its own exchange's, also with the whole conversation around it.
-              c && query.data?.messages.length
-                ? [
-                    t("chat.consultPanel.messages", { count: query.data.messages.length }),
-                    clockAt(i18n.language, c.createdAt),
-                  ]
-                : []
             }
           />
         }
