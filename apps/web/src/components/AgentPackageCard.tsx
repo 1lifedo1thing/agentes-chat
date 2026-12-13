@@ -130,20 +130,25 @@ function PackageApps({ card }: { card: PackageCard }) {
       ) : (
         <>
           {(all ? rows : rows.slice(0, 3)).map((row) => (
-            <div className="agent-package__app" key={row.url}>
-              <ConnectorIcon def={row.def ?? MCP_ICON} label={row.label} />
-              <div className="agent-package__app-info">
-                <div className="agent-package__app-name">
-                  <strong>
-                    <bdi>{row.label}</bdi>
-                  </strong>
-                  <bdi className="agent-package__note">{row.handles}</bdi>
-                </div>
+            <div className="agent-package__app ac-mediarow" key={row.url}>
+              <span className="ac-mediarow__face">
+                <ConnectorIcon def={row.def ?? MCP_ICON} label={row.label} />
+              </span>
+              <div className="ac-mediarow__head">
+                <b>
+                  <bdi>{row.label}</bdi>
+                </b>
+                <bdi className="ac-mediarow__meta">{row.handles}</bdi>
+              </div>
+              <div className="ac-mediarow__body">
                 <div>{row.request.why}</div>
                 {!row.request.connector && <bdi className="agent-package__note">{row.url}</bdi>}
+                {installed && !row.action && (
+                  <span className="agent-package__note">{t("agentPackage.unavailable")}</span>
+                )}
               </div>
-              {installed &&
-                (row.action ? (
+              {installed && row.action && (
+                <div className="agent-package__app-action ac-mediarow__end ac-mediarow__end--wrap">
                   <Button
                     size="sm"
                     variant={row.ready ? "ghost" : "default"}
@@ -153,9 +158,8 @@ function PackageApps({ card }: { card: PackageCard }) {
                   >
                     {row.action}
                   </Button>
-                ) : (
-                  <span className="agent-package__note">{t("agentPackage.unavailable")}</span>
-                ))}
+                </div>
+              )}
             </div>
           ))}
           {rows.length > 3 && (
@@ -210,7 +214,7 @@ export function AgentPackageCard({ message, card }: { message: Message; card: Pa
               </dl>
             )}
             {schedules.map((schedule) => (
-              <div key={schedule} className="agent-package__schedule">
+              <div key={schedule} className="agent-package__note ac-iconline">
                 <Icon name="clock" size={16} />
                 {schedule}
               </div>

@@ -4,7 +4,7 @@ import type { StickerLook, StickerMood } from "@agenteschat/ui/agent/stickers";
 import { useTranslation } from "react-i18next";
 import { useOrgMaybe } from "@/providers/org";
 import { Button, EmptyState, type EmptyStateProps, type IconName } from "@/ui";
-import { type EmptyPlace, firstUseCopy } from "./first-use";
+import { type EmptyPlace, firstUseCopy, loadFailure } from "./first-use";
 import { useDirectory } from "./hooks";
 import { agentLook } from "./logic";
 
@@ -14,26 +14,52 @@ export function useEmptyLook(): StickerLook | true {
   return lodi ? agentLook(lodi) : true;
 }
 
-/**
- * A sheet or section can explain the failure inline with its own title.
- * A full page centres the icon, short title, hint and retry button together.
- */
-export function LoadFailed({ onRetry, title, page = false }: { onRetry: () => void; title?: string; page?: boolean }) {
+/** A failed page gets its own space and one retry. A row among other useful results stays compact. */
+export function LoadFailed({
+  onRetry,
+  size,
+  title,
+}: {
+  onRetry: () => void;
+  size?: EmptyStateProps["size"];
+  title?: string;
+}) {
   const { t } = useTranslation();
-  if (page)
-    return (
-      <EmptyState
-        icon="cloud"
-        title={t("mobile.common.loadFailedTitle")}
-        subtitle={t("mobile.common.loadFailedHint")}
-        action={<Button variant="secondary" size="sm" label={t("mobile.common.retry")} onPress={onRetry} />}
-      />
-    );
+  const failure = loadFailure(size);
   return (
     <EmptyState
-      size="inline"
-      title={title ?? t("mobile.common.loadFailed")}
-      action={<Button variant="secondary" size="sm" label={t("mobile.common.retry")} onPress={onRetry} />}
+      size={failure.size}
+      icon="cloud"
+      title={title ?? t(failure.title)}
+      {...(failure.subtitle ? { subtitle: t(failure.subtitle) } : {})}
+      action={<Button variant={failure.variant} size="sm" wrap label={t("mobile.common.retry")} onPress={onRetry} />}
+    />
+  );
+}
+
+/** A filtered list still has content behind it. Leave room for the keyboard and one clear way back. */
+export function NoResults({
+  title,
+  subtitle,
+  icon = "search",
+  size = "panel",
+  label,
+  onPress,
+}: {
+  title: string;
+  subtitle?: string;
+  icon?: IconName;
+  size?: "page" | "panel";
+  label: string;
+  onPress: () => void;
+}) {
+  return (
+    <EmptyState
+      size={size}
+      icon={icon}
+      title={title}
+      {...(subtitle ? { subtitle } : {})}
+      action={<Button variant="primary" size="sm" wrap label={label} onPress={onPress} />}
     />
   );
 }

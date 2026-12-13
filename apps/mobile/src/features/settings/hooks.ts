@@ -32,7 +32,7 @@ export function usePersonalView() {
   const { orgId, org } = useOrg();
   const members = useMembers(orgId).data;
   const meId = useMeId();
-  const others = members && meId ? othersHere(members, meId) : undefined;
+  const others = useMemo(() => (members && meId ? othersHere(members, meId) : undefined), [members, meId]);
   return { personal: isPersonal(org), others, solo: isSolo(org, others) };
 }
 

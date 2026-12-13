@@ -1119,7 +1119,7 @@ export async function beginMcpOAuth(
   if (!meta) throw discoveryFailed(input.issuer);
   // Worked out again each time: a client still in use keeps the scope it was registered with, maybe without
   // offline_access.
-  const asked = oauthScope(meta, input.scopes);
+  const asked = oauthScope(meta, [...(presetForServer(input.serverUrl)?.scopes ?? input.scopes)]);
   const client = await ensureOAuthClient(deps, orgId, input.issuer, meta, {
     redirectUris: oauthRedirectUris(deps),
     scope: asked,
