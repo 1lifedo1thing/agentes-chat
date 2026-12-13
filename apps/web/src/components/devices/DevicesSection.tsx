@@ -89,6 +89,8 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
   const list = devices.data?.devices ?? [];
   const counts = deviceCounts(list);
   const rows = deviceRows(list, filter, query);
+  // No device yet: the empty state and Connect alone; the search, the tabs and the settings over devices come with one.
+  const none = devices.isSuccess && list.length === 0;
   const fix = (phone: PhoneDevice, host: ComputerDevice | null) =>
     setConnect({ step: phone.platform === "ios" ? "iphone" : "android", hostId: host?.id ?? null });
 
@@ -99,14 +101,16 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
       <Toolbar
         label={t("devices.filter.label")}
         search={
-          <SearchField
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onClear={() => setQuery("")}
-            clearLabel={t("filters.clearSearch")}
-            placeholder={t("devices.search")}
-            aria-label={t("devices.searchLabel")}
-          />
+          !none && (
+            <SearchField
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onClear={() => setQuery("")}
+              clearLabel={t("filters.clearSearch")}
+              placeholder={t("devices.search")}
+              aria-label={t("devices.searchLabel")}
+            />
+          )
         }
         actions={
           canConnect && (
@@ -116,16 +120,18 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
           )
         }
       >
-        <Segmented
-          label={t("devices.filter.label")}
-          value={filter}
-          onValueChange={setFilter}
-          options={(["all", "computers", "phones"] as const).map((v) => ({
-            value: v,
-            label: t(`devices.filter.${v}`),
-            count: counts[v],
-          }))}
-        />
+        {!none && (
+          <Segmented
+            label={t("devices.filter.label")}
+            value={filter}
+            onValueChange={setFilter}
+            options={(["all", "computers", "phones"] as const).map((v) => ({
+              value: v,
+              label: t(`devices.filter.${v}`),
+              count: counts[v],
+            }))}
+          />
+        )}
       </Toolbar>
       {(devices.data?.requests.length ?? 0) > 0 && (
         <List className="dv-list" role="list" aria-label={t("devices.request.list")}>
@@ -177,7 +183,7 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
           </EmptyState>
         ))}
       {/* The workspace's switch over every computer's help: an admin's. */}
-      {admin && devices.isSuccess && (
+      {admin && devices.isSuccess && !none && (
         <Card aria-label={t("devices.helpWorkspace")}>
           <SettingRows>
             <SettingRow id="dv-help" title={t("devices.helpWorkspace")} hint={t("devices.helpWorkspaceHint")}>
@@ -191,7 +197,7 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
         </Card>
       )}
       {/* A proxy for every computer's agents (ADR 0262): who configures the workspace sets it. */}
-      {admin && devices.isSuccess && <AgentProxyCard machineId={null} />}
+      {admin && devices.isSuccess && !none && <AgentProxyCard machineId={null} />}
       {edition === "selfhost" && (
         <>
           <HostComputerCard onlyOff />

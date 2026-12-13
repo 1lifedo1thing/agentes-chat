@@ -13540,10 +13540,6 @@ export const en = {
         anyAi: "Any AI: Claude Code, Codex, OpenCode, or a model by its key",
         beside: "Edit the files and open a terminal beside the conversation",
       },
-      removed: {
-        paste: "Copying and pasting code between the chat and the editor",
-        watch: "Watching the terminal until the agent is done",
-      },
     },
     title: "Code",
     state: {

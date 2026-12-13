@@ -12457,10 +12457,6 @@
         "worktree": "Her istek kendi worktree'sinde. Git, Dosyalar, Ekran ve Terminal ile",
         "anyAi": "Her yapay zekâ: Claude Code, Codex, OpenCode ya da anahtarıyla bir model",
         "beside": "Dosyaları düzenleyin ve sohbetin yanında terminal açın"
-      },
-      "removed": {
-        "paste": "Sohbet ile düzenleyici arasında kod kopyalayıp yapıştırmak",
-        "watch": "Ajan bitirene kadar terminali izlemek"
       }
     },
     "title": "Kod",

@@ -12528,10 +12528,6 @@
         "worktree": "Jede Anfrage in ihrem eigenen Worktree, mit Git, Dateien, Bildschirm und Terminal",
         "anyAi": "Jede KI: Claude Code, Codex, OpenCode oder ein Modell per Schlüssel",
         "beside": "Dateien bearbeiten und ein Terminal neben der Unterhaltung öffnen"
-      },
-      "removed": {
-        "paste": "Code zwischen Chat und Editor hin- und herkopieren",
-        "watch": "Aufs Terminal starren, bis der Agent fertig ist"
       }
     },
     "title": "Code",

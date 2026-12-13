@@ -12088,10 +12088,6 @@
         "worktree": "Setiap permintaan di worktree-nya sendiri, dengan Git, File, Layar, dan Terminal",
         "anyAi": "AI apa pun: Claude Code, Codex, OpenCode, atau model lewat kuncinya",
         "beside": "Edit file dan buka terminal di samping percakapan"
-      },
-      "removed": {
-        "paste": "Salin-tempel kode antara chat dan editor",
-        "watch": "Menunggui terminal sampai agen selesai"
       }
     },
     "title": "Kode",

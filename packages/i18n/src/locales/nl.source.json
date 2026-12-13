@@ -30383,12 +30383,6 @@
   "codeSessions.beta.added.beside": {
     "value": "Edit the files and open a terminal beside the conversation"
   },
-  "codeSessions.beta.removed.paste": {
-    "value": "Copying and pasting code between the chat and the editor"
-  },
-  "codeSessions.beta.removed.watch": {
-    "value": "Watching the terminal until the agent is done"
-  },
   "codeSessions.title": {
     "value": "Code"
   },

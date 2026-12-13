@@ -12596,10 +12596,6 @@
         "worktree": "Elk verzoek in een eigen worktree, met Git, Bestanden, Scherm en Terminal",
         "anyAi": "Elke AI: Claude Code, Codex, OpenCode of een model via zijn sleutel",
         "beside": "Bewerk de bestanden en open een terminal naast het gesprek"
-      },
-      "removed": {
-        "paste": "Code kopiëren en plakken tussen de chat en de editor",
-        "watch": "Naar de terminal staren tot de agent klaar is"
       }
     },
     "title": "Code",

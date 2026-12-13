@@ -13021,10 +13021,6 @@
         "worktree": "Ogni richiesta nel suo worktree, con Git, File, Schermo e Terminale",
         "anyAi": "Qualsiasi IA: Claude Code, Codex, OpenCode o un modello tramite chiave",
         "beside": "Modifica i file e apri un terminale accanto alla conversazione"
-      },
-      "removed": {
-        "paste": "Copiare e incollare codice tra la chat e l'editor",
-        "watch": "Fissare il terminale finché l'agente non ha finito"
       }
     },
     "title": "Codice",

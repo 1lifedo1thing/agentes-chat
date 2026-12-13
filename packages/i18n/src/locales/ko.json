@@ -12024,10 +12024,6 @@
         "worktree": "요청마다 자체 worktree, Git·파일·화면·터미널 포함",
         "anyAi": "어떤 AI든: Claude Code, Codex, OpenCode 또는 키로 쓰는 모델",
         "beside": "대화 옆에서 파일을 편집하고 터미널을 엽니다"
-      },
-      "removed": {
-        "paste": "채팅과 에디터 사이에서 코드 복사·붙여넣기",
-        "watch": "에이전트가 끝날 때까지 터미널 지켜보기"
       }
     },
     "title": "코드",
