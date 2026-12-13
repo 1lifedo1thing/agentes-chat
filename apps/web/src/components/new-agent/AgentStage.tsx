@@ -129,8 +129,10 @@ export function AgentStage({
         ))}
       </span>
       <div className="nac-stage__scene" aria-hidden="true">
+        {/* The bubble and the badge are siblings, so their keys differ: with one key for both, React loses one of
+            them when the stage changes and leaves it behind there. */}
         {!trying && (
-          <div className="nac-stage__bubble" ref={bubble} key={sayKey}>
+          <div className="nac-stage__bubble" ref={bubble} key={`say:${sayKey}`}>
             <p className="nac-stage__hi">{hello}</p>
             {said && <p className="nac-stage__said">{said}</p>}
           </div>
@@ -151,7 +153,7 @@ export function AgentStage({
             />
           </span>
         </span>
-        <div className="nac-stage__plate" ref={plate} key={who}>
+        <div className="nac-stage__plate" ref={plate} key={`who:${who}`}>
           <b className="nac-stage__name">{name}</b>
           {(role || handle) && (
             <span className="nac-stage__role">

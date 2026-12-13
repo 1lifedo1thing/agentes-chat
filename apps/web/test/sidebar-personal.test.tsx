@@ -207,6 +207,9 @@ describe("a personal workspace's sidebar", () => {
     expect(stage.querySelector(".nac-stage__kit")).toBeTruthy();
     await act(async () => fireEvent.pointerLeave(within(dialog).getByRole("listbox")));
     expect(stage.querySelector(".nac-stage__name")?.textContent).toBe("Lodi");
+    // The right hand back in her place: one bubble and one badge, nothing she said left behind on the stage.
+    expect(stage.querySelectorAll(".nac-stage__bubble")).toHaveLength(1);
+    expect(stage.querySelectorAll(".nac-stage__plate")).toHaveLength(1);
     // A starting point picked goes on to its AI and apps, beside Clara on her stage, introducing herself in words.
     await click(within(dialog).getByRole("option", { name: /Clara/ }));
     expect(stepOf(dialog)).toBe("Passo 2 de 3 · IA e apps");
