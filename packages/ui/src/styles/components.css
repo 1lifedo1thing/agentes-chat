@@ -9150,7 +9150,8 @@ button.ac-voice__play:active {
   text-align: center;
   border: 0;
   border-radius: var(--control-r-sm);
-  background: var(--plate);
+  /* Its plate on hover only: a gray chip at rest was a third weight beside the play button and the wave. */
+  background: none;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -9159,6 +9160,7 @@ button.ac-voice__play:active {
   cursor: pointer;
 }
 .ac-voice__speed:hover {
+  background: var(--plate);
   color: var(--ink);
 }
 .ac-voice__words {
