@@ -80,9 +80,11 @@
    gallery sets names both classes, so it wins whichever sheet the build links first. */
 .tp-gallery__item.nac__item {
   padding: 8px 12px 8px 8px;
+  /* Its line on its own edge, inside, like the chosen one's ring: every row starts and ends on the same lines. */
+  box-shadow: inset 0 0 0 1px var(--line2);
 }
 .nac__item[aria-selected="true"] {
-  box-shadow: 0 0 0 2px var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 .tp-gallery__faces.nac__face {
   min-width: 0;
@@ -102,7 +104,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 12px 2px 2px;
+  margin: var(--space-3) 0 var(--space-half);
   color: var(--faint);
   font-size: 11px;
   font-weight: 600;
@@ -115,14 +117,9 @@
 .nac__list :is(.nac__item--hero, .nac__or, .nac__group) {
   grid-column: 1 / -1;
 }
-.tp-gallery__item.nac__item--hero {
-  padding: var(--space-4);
-}
+/* The first choice stands out by its tile and its name, never by its edges: its tile and words start where every
+   face and name below do. */
 .nac__item--hero .nac__blank {
-  width: var(--control-h-lg);
-  height: var(--control-h-lg);
-  border-radius: var(--radius-lg);
-  border-bottom-left-radius: var(--radius-cut);
   background: var(--action);
   box-shadow: none;
   color: var(--on-action);
