@@ -86,7 +86,8 @@ export function HereCard({
         </span>
         <span className="dk-trayhere__text">
           <b>{t("desktop.server.title")}</b>
-          {wentBack ? (
+          {/* A held or failing state outranks the update that went back. */}
+          {wentBack && !line ? (
             <small data-tone="warn" className="ac-hintline">
               {t("desktop.server.updateBack")}
               <InfoHint name={t("common.about", { label: t("desktop.server.updateBack") })}>
