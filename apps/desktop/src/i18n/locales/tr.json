@@ -613,8 +613,7 @@
     "deniedLead": "Bu {{device}} üzerinde hiçbir şey değişmedi.",
     "unreachableTitle": "{{server}} adresine ulaşılamadı",
     "unreachableLead": "Bağlantıyı kontrol edip tekrar dene.",
-    "failedTitle": "Bu {{device}} bağlanamadı",
-    "notUsing": "Ajanları bu {{device}} cihazını kullanmıyor"
+    "failedTitle": "Bu {{device}} bağlanamadı"
   },
   "sheets": {
     "step": "Bu {{device}} · {{at}}/{{total}}",
@@ -863,7 +862,6 @@
     "tools": {
       "title": "Araçlar",
       "lead": "Tüm çalışma alanlarının ajanlarının bu {{device}} üzerinde neleri çalıştırabileceği.",
-      "connected": "Bağlı",
       "commandsOn": "Komutlar açık"
     },
     "accounts": {
@@ -1066,7 +1064,6 @@
       "title": "Klasörler ve araçlar",
       "lead": "Ajanların tüm çalışma alanlarında bu {{device}} üzerinde kullandıkları.",
       "tools": "Araçlar",
-      "commandsDesc": "Sizin olarak çalışır ve bu {{device}} cihazının geri kalanına ulaşır",
       "notHere": "Henüz bu {{device}} üzerinde yok",
       "folders": "İzin verilen klasörler",
       "addTitle": "Başka bir klasöre izin ver",

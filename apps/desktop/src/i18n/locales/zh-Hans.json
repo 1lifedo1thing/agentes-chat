@@ -610,8 +610,7 @@
     "deniedLead": "这台 {{device}} 上什么都没有改变。",
     "unreachableTitle": "无法连接 {{server}}",
     "unreachableLead": "请检查网络连接后重试。",
-    "failedTitle": "无法连接这台 {{device}}",
-    "notUsing": "该工作区的智能体不使用这台 {{device}}"
+    "failedTitle": "无法连接这台 {{device}}"
   },
   "sheets": {
     "step": "这台 {{device}} · 第 {{at}} 步，共 {{total}} 步",
@@ -859,7 +858,6 @@
     "tools": {
       "title": "工具",
       "lead": "所有工作区的智能体可以在这台 {{device}} 上运行的内容。",
-      "connected": "已连接",
       "commandsOn": "命令已开启"
     },
     "accounts": {
@@ -1061,7 +1059,6 @@
       "title": "文件夹和工具",
       "lead": "所有工作区的智能体在这台 {{device}} 上使用的内容。",
       "tools": "工具",
-      "commandsDesc": "以你的身份运行，可触及这台 {{device}} 的其他部分",
       "notHere": "这台 {{device}} 上暂不可用",
       "folders": "已允许的文件夹",
       "addTitle": "允许另一个文件夹",

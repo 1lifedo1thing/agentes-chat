@@ -613,8 +613,7 @@
     "deniedLead": "Er is niets veranderd op deze {{device}}.",
     "unreachableTitle": "{{server}} is niet bereikbaar",
     "unreachableLead": "Controleer de verbinding en probeer het opnieuw.",
-    "failedTitle": "Deze {{device}} kon niet worden verbonden",
-    "notUsing": "De agents daarvan gebruiken deze {{device}} niet"
+    "failedTitle": "Deze {{device}} kon niet worden verbonden"
   },
   "sheets": {
     "step": "Deze {{device}} · {{at}} van {{total}}",
@@ -863,7 +862,6 @@
     "tools": {
       "title": "Tools",
       "lead": "Wat agents van elke werkruimte op deze {{device}} kunnen uitvoeren.",
-      "connected": "Verbonden",
       "commandsOn": "Opdrachten staan aan"
     },
     "accounts": {
@@ -1066,7 +1064,6 @@
       "title": "Mappen en tools",
       "lead": "Wat agents op deze {{device}} gebruiken, in elke werkruimte.",
       "tools": "Hulpmiddelen",
-      "commandsDesc": "Draaien als jij en bereiken de rest van deze {{device}}",
       "notHere": "Nog niet op deze {{device}}",
       "folders": "Toegestane mappen",
       "addTitle": "Nog een map toestaan",

@@ -616,8 +616,7 @@
     "deniedLead": "Rien n'a changé sur ce {{device}}.",
     "unreachableTitle": "Impossible de joindre {{server}}",
     "unreachableLead": "Vérifiez la connexion et réessayez.",
-    "failedTitle": "Impossible de connecter ce {{device}}",
-    "notUsing": "Ses agents n'utilisent pas ce {{device}}"
+    "failedTitle": "Impossible de connecter ce {{device}}"
   },
   "sheets": {
     "step": "Ce {{device}} · {{at}} sur {{total}}",
@@ -867,7 +866,6 @@
     "tools": {
       "title": "Outils",
       "lead": "Ce que les agents de chaque espace de travail peuvent lancer sur ce {{device}}.",
-      "connected": "Connectés",
       "commandsOn": "Les commandes sont activées"
     },
     "accounts": {
@@ -1071,7 +1069,6 @@
       "title": "Dossiers et outils",
       "lead": "Ce que les agents utilisent sur ce {{device}}, dans chaque espace de travail.",
       "tools": "Outils",
-      "commandsDesc": "Tournent sous votre nom et accèdent au reste de ce {{device}}",
       "notHere": "Pas encore sur ce {{device}}",
       "folders": "Dossiers autorisés",
       "addTitle": "Autoriser un autre dossier",

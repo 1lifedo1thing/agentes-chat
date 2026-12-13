@@ -225,12 +225,7 @@ export function WhoUses({
               status={
                 <>
                   <span>
-                    {[
-                      place(server),
-                      agents.length
-                        ? t("desktop.prefs.general.agents", { count: agents.length })
-                        : t("desktop.prefs.general.noAgents"),
-                    ]
+                    {[place(server), agents.length ? null : t("desktop.prefs.general.noAgents")]
                       .filter(Boolean)
                       .join(" · ")}
                     {state && (
@@ -241,8 +236,9 @@ export function WhoUses({
                     )}
                   </span>
                   {/* After the words: a face's hat reaches up past its tile, into the title's line, not its tile. */}
+                  {/* How many can use it, on the faces' hover. */}
                   {agents.length > 0 && (
-                    <span className="dk-avs">
+                    <span className="dk-avs" title={t("desktop.prefs.general.agents", { count: agents.length })}>
                       {agents.slice(0, 5).map((a) => (
                         <AgentFace key={a.id} agent={a} size="xs" />
                       ))}
@@ -289,7 +285,7 @@ export function WhoUses({
               lead={<OrgTile logo={o.logo} size="md" />}
               title={o.name}
               hint={hint(o.name)}
-              status={[place(o.server), t("desktop.pair.notUsing")].filter(Boolean).join(" · ")}
+              status={place(o.server)}
             >
               <Button
                 size="sm"

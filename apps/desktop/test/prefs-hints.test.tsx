@@ -817,9 +817,10 @@ describe("Settings › This computer › Folders and tools", () => {
         );
         // The browser's line said what its ⓘ says: gone.
         expect(row(card, "Browser")?.line).toBeNull();
-        expect(row(card, "Commands")?.line).toBe("Run as you and reach the rest of this Mac");
-        expect(row(card, "Claude Code")?.line).toBe("Connected");
-        expect(row(card, "Cursor")?.line).toBe("Not on this Mac yet");
+        // Working, or under the fold that says it is not here: no line.
+        expect(row(card, "Commands")?.line).toBeNull();
+        expect(row(card, "Claude Code")?.line).toBeNull();
+        expect(row(card, "Cursor")?.line).toBeNull();
         // The programs not here fold into one closed line, with one Check again for them all; none on Claude Code.
         const away = card.querySelector(".ac-disclosure") as HTMLDetailsElement;
         expect(away.open).toBe(false);

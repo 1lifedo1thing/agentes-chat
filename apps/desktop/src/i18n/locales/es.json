@@ -616,8 +616,7 @@
     "deniedLead": "No cambió nada en esta {{device}}.",
     "unreachableTitle": "No logramos conectar con {{server}}",
     "unreachableLead": "Revisa la conexión y vuelve a intentarlo.",
-    "failedTitle": "No logramos conectar esta {{device}}",
-    "notUsing": "Sus agentes no usan esta {{device}}"
+    "failedTitle": "No logramos conectar esta {{device}}"
   },
   "sheets": {
     "step": "Esta {{device}} · {{at}} de {{total}}",
@@ -867,7 +866,6 @@
     "tools": {
       "title": "Herramientas",
       "lead": "Lo que los agentes de todos los espacios de trabajo pueden ejecutar en esta {{device}}.",
-      "connected": "Conectadas",
       "commandsOn": "Los comandos están activados"
     },
     "accounts": {
@@ -1071,7 +1069,6 @@
       "title": "Carpetas y herramientas",
       "lead": "Lo que usan los agentes en esta {{device}}, en todos los espacios de trabajo.",
       "tools": "Herramientas",
-      "commandsDesc": "Se ejecutan como tú y llegan al resto de esta {{device}}",
       "notHere": "Aún no está en esta {{device}}",
       "folders": "Carpetas permitidas",
       "addTitle": "Permitir otra carpeta",

@@ -173,10 +173,11 @@ function FolderRow({
 
   return (
     <SettingRow
-      title={name}
+      // Its whole path on hover: the folder's own name is what the person knows it by.
+      title={<span title={shortPath(folder.path)}>{name}</span>}
       status={
         <>
-          <span className="dk-path">{org ? `${shortPath(folder.path)} · ${org}` : shortPath(folder.path)}</span>
+          {org && <span>{org}</span>}
           <span className="dk-folder__agents">
             {using.length > 0 ? (
               <>

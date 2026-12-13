@@ -613,8 +613,7 @@
     "deniedLead": "Auf diesem {{device}} hat sich nichts geändert.",
     "unreachableTitle": "{{server}} ist nicht erreichbar",
     "unreachableLead": "Prüfe die Verbindung und versuche es noch einmal.",
-    "failedTitle": "Dieser {{device}} konnte nicht verbunden werden",
-    "notUsing": "Ihre Agenten nutzen diesen {{device}} nicht"
+    "failedTitle": "Dieser {{device}} konnte nicht verbunden werden"
   },
   "sheets": {
     "step": "Dieser {{device}} · {{at}} von {{total}}",
@@ -863,7 +862,6 @@
     "tools": {
       "title": "Tools",
       "lead": "Was Agenten aller Workspaces auf diesem {{device}} ausführen können.",
-      "connected": "Verbunden",
       "commandsOn": "Befehle sind an"
     },
     "accounts": {
@@ -1066,7 +1064,6 @@
       "title": "Ordner und Werkzeuge",
       "lead": "Was Agenten auf diesem {{device}} nutzen, in jedem Workspace.",
       "tools": "Werkzeuge",
-      "commandsDesc": "Laufen als du und erreichen alles andere auf diesem {{device}}",
       "notHere": "Noch nicht auf diesem {{device}}",
       "folders": "Erlaubte Ordner",
       "addTitle": "Einen weiteren Ordner erlauben",

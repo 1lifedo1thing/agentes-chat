@@ -710,7 +710,6 @@ export const desktopEn = {
     unreachableTitle: "Couldn't reach {{server}}",
     unreachableLead: "Check the connection and try again.",
     failedTitle: "Couldn't connect this {{device}}",
-    notUsing: "Its agents don't use this {{device}}",
   },
   /** The sheets over the site (ADR 0265): getting this computer ready for a workspace, then macOS's permissions. */
   sheets: {
@@ -999,7 +998,6 @@ export const desktopEn = {
     tools: {
       title: "Tools",
       lead: "What agents of every workspace can run on this {{device}}.",
-      connected: "Connected",
       commandsOn: "Commands are on",
     },
     accounts: {
@@ -1215,7 +1213,6 @@ export const desktopEn = {
       title: "Folders and tools",
       lead: "What agents use on this {{device}}, in every workspace.",
       tools: "Tools",
-      commandsDesc: "Run as you and reach the rest of this {{device}}",
       notHere: "Not on this {{device}} yet",
       folders: "Allowed folders",
       addTitle: "Allow another folder",

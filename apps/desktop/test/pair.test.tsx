@@ -590,26 +590,25 @@ describe("pairing from the app", () => {
         // This Mac is the kit's dialog, drawn in a portal.
         const el = document.body;
         const norte = "Estúdio Norte";
-        // Until the pairing is read every workspace reads as not here yet ("Its agents don't use this Mac"): wait for
-        // Acme's agents.
+        // Until the pairing is read every workspace reads as not here yet (Allow): wait for Acme's agents' faces,
+        // whose hover says how many can use it.
         await until(
-          () => rowOf(el, norte) && rowOf(el, "Acme")?.querySelector("small")?.textContent?.includes("can use it"),
+          () =>
+            rowOf(el, norte) &&
+            rowOf(el, "Acme")?.querySelector(".dk-avs")?.getAttribute("title")?.includes("can use it"),
         );
         const on = (title: string) => rowOf(el, title)?.querySelector('[role="switch"]')?.getAttribute("aria-checked");
         expect(on("Acme")).toBe("true");
         expect(on("Horizonte")).toBe("true");
-        // Where the workspace is, then its agents.
-        expect(rowOf(el, "Acme")?.querySelector("small")?.textContent).toMatch(/^agentes\.tail1234\.ts\.net · /);
+        // Where the workspace is, then its agents' faces.
+        expect(rowOf(el, "Acme")?.querySelector("small")?.textContent).toMatch(/^agentes\.tail1234\.ts\.net/);
         // One not here yet: Allow, never a switch.
         expect(rowOf(el, norte)?.querySelector('[role="switch"]')).toBeNull();
-        expect(rowOf(el, norte)?.querySelector("small")?.textContent).toBe(
-          "agentes.tail1234.ts.net · Its agents don't use this Mac",
-        );
+        // Allow says it: where it is, nothing more.
+        expect(rowOf(el, norte)?.querySelector("small")?.textContent).toBe("agentes.tail1234.ts.net");
         // agentes.chat's workspace too.
         expect(button(rowOf(el, "Oficina"), "Allow")).toBeTruthy();
-        expect(rowOf(el, "Oficina")?.querySelector("small")?.textContent).toBe(
-          "agentes.chat Cloud · Its agents don't use this Mac",
-        );
+        expect(rowOf(el, "Oficina")?.querySelector("small")?.textContent).toBe("agentes.chat Cloud");
         // Another workspace closes the card (opening at login is App settings' now).
         const card = rowOf(el, norte)?.closest(".ac-section");
         expect([...(card?.querySelectorAll(".ac-setrow__title") ?? [])].slice(-1).map((n) => n.textContent)).toEqual([

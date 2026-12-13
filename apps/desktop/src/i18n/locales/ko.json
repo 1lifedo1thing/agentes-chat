@@ -610,8 +610,7 @@
     "deniedLead": "이 {{device}}에서 바뀐 것은 없어요.",
     "unreachableTitle": "{{server}}에 연결할 수 없어요",
     "unreachableLead": "연결을 확인하고 다시 시도하세요.",
-    "failedTitle": "이 {{device}}를 연결하지 못했어요",
-    "notUsing": "이 워크스페이스의 에이전트는 이 {{device}}를 사용하지 않아요"
+    "failedTitle": "이 {{device}}를 연결하지 못했어요"
   },
   "sheets": {
     "step": "이 {{device}} · {{at}}/{{total}}",
@@ -859,7 +858,6 @@
     "tools": {
       "title": "도구",
       "lead": "모든 워크스페이스의 에이전트가 이 {{device}}에서 실행할 수 있는 것이에요.",
-      "connected": "연결됨",
       "commandsOn": "명령이 켜져 있어요"
     },
     "accounts": {
@@ -1061,7 +1059,6 @@
       "title": "폴더와 도구",
       "lead": "모든 워크스페이스에서 에이전트가 이 {{device}}에서 쓰는 것.",
       "tools": "도구",
-      "commandsDesc": "나로 실행되고 이 {{device}}의 다른 곳에도 닿아요",
       "notHere": "이 {{device}}에는 아직 없어요",
       "folders": "허용한 폴더",
       "addTitle": "다른 폴더 허용",

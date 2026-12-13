@@ -610,8 +610,7 @@
     "deniedLead": "Tidak ada yang berubah di {{device}} ini.",
     "unreachableTitle": "Tidak bisa menjangkau {{server}}",
     "unreachableLead": "Periksa koneksi lalu coba lagi.",
-    "failedTitle": "Tidak bisa menghubungkan {{device}} ini",
-    "notUsing": "Agennya tidak memakai {{device}} ini"
+    "failedTitle": "Tidak bisa menghubungkan {{device}} ini"
   },
   "sheets": {
     "step": "{{device}} ini · {{at}} dari {{total}}",
@@ -859,7 +858,6 @@
     "tools": {
       "title": "Alat",
       "lead": "Yang bisa dijalankan agen dari setiap ruang kerja di {{device}} ini.",
-      "connected": "Terhubung",
       "commandsOn": "Perintah aktif"
     },
     "accounts": {
@@ -1061,7 +1059,6 @@
       "title": "Folder dan alat",
       "lead": "Yang dipakai agen di {{device}} ini, di setiap ruang kerja.",
       "tools": "Alat",
-      "commandsDesc": "Berjalan sebagai kamu dan bisa menjangkau bagian lain {{device}} ini",
       "notHere": "Belum ada di {{device}} ini",
       "folders": "Folder yang diizinkan",
       "addTitle": "Izinkan folder lain",

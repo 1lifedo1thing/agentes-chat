@@ -1559,9 +1559,6 @@
   "pair.failedTitle": {
     "value": "Couldn't connect this {{device}}"
   },
-  "pair.notUsing": {
-    "value": "Its agents don't use this {{device}}"
-  },
   "sheets.step": {
     "value": "This {{device}} · {{at}} of {{total}}"
   },
@@ -2189,9 +2186,6 @@
   "prefs.tools.lead": {
     "value": "What agents of every workspace can run on this {{device}}."
   },
-  "prefs.tools.connected": {
-    "value": "Connected"
-  },
   "prefs.tools.commandsOn": {
     "value": "Commands are on"
   },
@@ -2713,9 +2707,6 @@
   },
   "settings.access.tools": {
     "value": "Tools"
-  },
-  "settings.access.commandsDesc": {
-    "value": "Run as you and reach the rest of this {{device}}"
   },
   "settings.access.notHere": {
     "value": "Not on this {{device}} yet"

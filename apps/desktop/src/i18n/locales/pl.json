@@ -619,8 +619,7 @@
     "deniedLead": "Na tym urządzeniu ({{device}}) nic się nie zmieniło.",
     "unreachableTitle": "Nie udało się połączyć z {{server}}",
     "unreachableLead": "Sprawdź połączenie i spróbuj ponownie.",
-    "failedTitle": "Nie udało się połączyć tego urządzenia ({{device}})",
-    "notUsing": "Agenci tej przestrzeni roboczej nie używają tego urządzenia ({{device}})"
+    "failedTitle": "Nie udało się połączyć tego urządzenia ({{device}})"
   },
   "sheets": {
     "step": "Ten {{device}} · {{at}} z {{total}}",
@@ -871,7 +870,6 @@
     "tools": {
       "title": "Narzędzia",
       "lead": "Co agenci każdej przestrzeni roboczej mogą uruchamiać na tym urządzeniu ({{device}}).",
-      "connected": "Połączone",
       "commandsOn": "Polecenia są włączone"
     },
     "accounts": {
@@ -1076,7 +1074,6 @@
       "title": "Foldery i narzędzia",
       "lead": "Czego agenci używają na tym urządzeniu ({{device}}), w każdej przestrzeni roboczej.",
       "tools": "Narzędzia",
-      "commandsDesc": "Działają jako ty i sięgają do reszty tego urządzenia ({{device}})",
       "notHere": "Jeszcze nie na tym urządzeniu ({{device}})",
       "folders": "Dozwolone foldery",
       "addTitle": "Zezwól na kolejny folder",

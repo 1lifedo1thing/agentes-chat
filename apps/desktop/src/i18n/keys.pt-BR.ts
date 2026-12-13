@@ -650,7 +650,6 @@ export const desktopPtBR = {
     unreachableTitle: "Não deu para falar com {{server}}",
     unreachableLead: "Confira a conexão e tente de novo.",
     failedTitle: "Não deu para conectar este {{device}}",
-    notUsing: "Os agentes de lá não usam este {{device}}",
   },
   sheets: {
     step: "Este {{device}} · {{at}} de {{total}}",
@@ -912,7 +911,6 @@ export const desktopPtBR = {
     tools: {
       title: "Ferramentas",
       lead: "O que os agentes de todos os workspaces podem rodar neste {{device}}.",
-      connected: "Conectado",
       commandsOn: "Comandos ligados",
     },
     accounts: {
@@ -1116,7 +1114,6 @@ export const desktopPtBR = {
       title: "Pastas e ferramentas",
       lead: "O que os agentes usam neste {{device}}, em todos os workspaces.",
       tools: "Ferramentas",
-      commandsDesc: "Rodam como você e alcançam o resto deste {{device}}",
       notHere: "Ainda não está neste {{device}}",
       folders: "Pastas liberadas",
       addTitle: "Liberar outra pasta",

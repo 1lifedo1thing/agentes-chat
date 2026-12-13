@@ -616,8 +616,7 @@
     "deniedLead": "Su questo {{device}} non è cambiato nulla.",
     "unreachableTitle": "Impossibile raggiungere {{server}}",
     "unreachableLead": "Controlla la connessione e riprova.",
-    "failedTitle": "Impossibile collegare questo {{device}}",
-    "notUsing": "I suoi agenti non usano questo {{device}}"
+    "failedTitle": "Impossibile collegare questo {{device}}"
   },
   "sheets": {
     "step": "Questo {{device}} · {{at}} di {{total}}",
@@ -867,7 +866,6 @@
     "tools": {
       "title": "Strumenti",
       "lead": "Cosa possono eseguire su questo {{device}} gli agenti di tutti gli spazi di lavoro.",
-      "connected": "Connesso",
       "commandsOn": "I comandi sono attivi"
     },
     "accounts": {
@@ -1071,7 +1069,6 @@
       "title": "Cartelle e strumenti",
       "lead": "Cosa usano gli agenti su questo {{device}}, in ogni spazio di lavoro.",
       "tools": "Strumenti",
-      "commandsDesc": "Girano come te e raggiungono il resto di questo {{device}}",
       "notHere": "Non ancora su questo {{device}}",
       "folders": "Cartelle consentite",
       "addTitle": "Consenti un'altra cartella",

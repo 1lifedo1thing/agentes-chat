@@ -610,8 +610,7 @@
     "deniedLead": "この{{device}}では何も変わっていません。",
     "unreachableTitle": "{{server}}に接続できません",
     "unreachableLead": "接続を確認して、もう一度お試しください。",
-    "failedTitle": "この{{device}}を接続できませんでした",
-    "notUsing": "このワークスペースのエージェントはこの{{device}}を使っていません"
+    "failedTitle": "この{{device}}を接続できませんでした"
   },
   "sheets": {
     "step": "この{{device}} · {{at}}/{{total}}",
@@ -859,7 +858,6 @@
     "tools": {
       "title": "ツール",
       "lead": "すべてのワークスペースのエージェントが、この{{device}}で実行できるもの。",
-      "connected": "接続済み",
       "commandsOn": "コマンドはオンです"
     },
     "accounts": {
@@ -1061,7 +1059,6 @@
       "title": "フォルダとツール",
       "lead": "すべてのワークスペースで、エージェントがこの{{device}}で使うもの。",
       "tools": "ツール",
-      "commandsDesc": "あなたとして実行され、この{{device}}のほかの場所にも届きます",
       "notHere": "この{{device}}ではまだ使えません",
       "folders": "許可したフォルダ",
       "addTitle": "別のフォルダを許可",
