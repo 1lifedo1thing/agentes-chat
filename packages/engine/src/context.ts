@@ -244,13 +244,6 @@ export const WORK_IN_BACKGROUND_LINE =
 export const SAY_NOW_LINE =
   "- Before work that takes more than a few seconds, make say_now your very first call: one short line on what you'll do, in the same response as your first work call, then work: your final message brings the result. Once per request, once when they correct or add to it mid-work, and per new phase of long work; never for a quick answer, nor with work_in_background (its `say` is that line).";
 
-/**
- * A code session suggested in the chat (ADR 0215 §11): the line of "How you work" for an agent that programs on a
- * computer, answering a person outside a session, with `suggest_code_session` listed.
- */
-export const CODE_SESSION_LINE =
-  "- When someone asks you to change code in a project (fix a bug, build or refactor something), suggest a code session with suggest_code_session before changing anything here or calling work_in_background, and say in a sentence or two why it fits; wait for their choice. Questions, explanations and quick looks you answer here, as usual.";
-
 export const finishWhatYouStart = (followUp: boolean) =>
   `- Before you end your turn, reread your reply. A promise or something left to check ('I'll send the numbers', 'vou checar de novo', 'I'll keep an eye on it'): do it now; a command of yours still running (tests, a build): wait for it. ${
     followUp
@@ -519,10 +512,10 @@ export interface ContextBlock extends SystemBlock {
 export const isConversationBlock = (block: SystemBlock) => (block as ContextBlock).conversation === true;
 
 /**
- * "How you work"'s lines a run gets by where it runs and who asked (`sayNowApplies`, `codeSuggestionApplies`,
- * `workMayStart`): a computer brain reads them in "# This conversation", not in its system text (`agentSystemText`).
+ * "How you work"'s lines a run gets by where it runs and who asked (`sayNowApplies`, `workMayStart`): a computer brain
+ * reads them in "# This conversation", not in its system text (`agentSystemText`).
  */
-const RUN_LINES = [SAY_NOW_LINE, CODE_SESSION_LINE, WORK_IN_BACKGROUND_LINE].map((line) => `\n${line}`);
+const RUN_LINES = [SAY_NOW_LINE, WORK_IN_BACKGROUND_LINE].map((line) => `\n${line}`);
 
 const agentBlocks = (system: readonly SystemBlock[]) =>
   system.filter((b) => !isComputerTurnBlock(b) && !isConversationBlock(b));
@@ -859,8 +852,6 @@ export async function buildRunContext(
     work?: boolean;
     /** `say_now` is available and people read this conversation as it goes (ADR 0207): one line before slow work. */
     sayNow?: boolean;
-    /** `suggest_code_session` applies (ADR 0215 §11): a change to a project's code gets a session suggested first. */
-    codeSessions?: boolean;
     /** `show_block` and `start_poll` are available: when to use them (a routine's run is refused them). */
     blocks?: boolean;
     /**
@@ -1510,7 +1501,7 @@ export async function buildRunContext(
     {
       text: [
         options.toolsAvailable
-          ? `${howYouWork(agent.approvalsLevel, personal)}\n${finishWhatYouStart(Boolean(options.followUp))}${options.sayNow ? `\n${SAY_NOW_LINE}` : ""}${options.codeSessions ? `\n${CODE_SESSION_LINE}` : ""}${options.work ? `\n${WORK_IN_BACKGROUND_LINE}` : ""}`
+          ? `${howYouWork(agent.approvalsLevel, personal)}\n${finishWhatYouStart(Boolean(options.followUp))}${options.sayNow ? `\n${SAY_NOW_LINE}` : ""}${options.work ? `\n${WORK_IN_BACKGROUND_LINE}` : ""}`
           : "",
         [
           "# How to reply",
