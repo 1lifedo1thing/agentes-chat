@@ -20,6 +20,8 @@ export interface InfoHintProps {
   align?: "start" | "center" | "end";
   /** The glyph in the ⓘ's place: a lock whose hint says who sees a private thing. */
   icon?: IconName;
+  /** In a flex row that centres its items (a card's meta line): it takes the row's middle, no nudge onto a line. */
+  centred?: boolean;
   className?: string;
 }
 
@@ -36,6 +38,7 @@ export function InfoHint({
   side = "top",
   align = "center",
   icon = "info",
+  centred = false,
   className,
 }: InfoHintProps) {
   const generated = useId();
@@ -63,7 +66,7 @@ export function InfoHint({
         <button
           ref={anchor}
           type="button"
-          className={cx("ac-hint", className)}
+          className={cx("ac-hint", centred && "ac-hint--centred", className)}
           aria-label={name}
           aria-describedby={hintId}
           data-state={open ? "open" : "closed"}

@@ -120,13 +120,9 @@ html:not([data-pointer]) .drive-table .drive-row:has(.drive-hit:focus-visible) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* A private file's lock (its hint says who sees it), above the card's own button. A flex row centres it on the line
-   already, so the inline nudge the kit gives an ⓘ is undone. */
-.ac-hint.drive-who {
+/* A private file's lock (its hint says who sees it), above the card's own button. */
+.drive-who {
   z-index: var(--z-lifted);
-}
-.drive-card__meta > .ac-hint.drive-who {
-  translate: 0 calc(-1 * var(--cap-mid));
 }
 .drive-card__when {
   margin-left: auto;

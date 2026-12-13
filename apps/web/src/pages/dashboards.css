@@ -116,12 +116,6 @@ html:not([data-pointer]) .db-card:focus-visible {
   color: var(--ink);
 }
 /* Who sees the board, an icon after its title: its hint holds that and the board's facts, a line each. */
-.ac-pagehead__count:has(> .db-meta) {
-  align-self: center;
-}
-.db-meta {
-  display: inline-flex;
-}
 .db-meta__line {
   display: block;
 }

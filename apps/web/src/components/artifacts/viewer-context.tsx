@@ -171,16 +171,19 @@ export function useWhoSees() {
  */
 export function FileLock({
   artifact,
+  centred = false,
   className,
 }: {
   artifact: Pick<Artifact, "audience" | "sharing" | "createdBy">;
+  /** In a flex row that centres its items (a card's meta line). */
+  centred?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation();
   const who = useWhoSees()(artifact);
   if (!who) return null;
   return (
-    <InfoHint icon="lock" name={t("whoSees.label")} {...(className ? { className } : {})}>
+    <InfoHint icon="lock" name={t("whoSees.label")} centred={centred} {...(className ? { className } : {})}>
       {who}
     </InfoHint>
   );

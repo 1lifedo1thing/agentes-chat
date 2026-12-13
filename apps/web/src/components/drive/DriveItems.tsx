@@ -81,7 +81,7 @@ export function DriveCard({
           </button>
           <span className="drive-card__meta">
             <span className="drive-card__name">{name}</span>
-            <FileLock artifact={a} className="drive-who" />
+            <FileLock artifact={a} centred className="drive-who" />
             <time className="drive-card__when tabular" dateTime={a.updatedAt}>
               {relativeTime(t, i18n.language, a.updatedAt)}
             </time>
