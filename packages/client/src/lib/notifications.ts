@@ -28,6 +28,8 @@ export const INBOX_FILTERS = [...NOTIFICATION_FILTERS, "requests", "proposals", 
 export type InboxFilter = (typeof INBOX_FILTERS)[number];
 export const isHistoryFilter = (filter: InboxFilter): filter is "requests" | "proposals" =>
   filter === "requests" || filter === "proposals";
+/** History views keep the default notifications query warm while they show their own lists. */
+export const inboxListFilter = (filter: InboxFilter): NotificationFilter => (isHistoryFilter(filter) ? "all" : filter);
 export const inboxFilterKey = (filter: InboxFilter) =>
   filter === "proposals" ? "proposals.title" : (`notifications.filter.${filter}` as const);
 

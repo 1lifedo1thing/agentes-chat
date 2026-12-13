@@ -82,7 +82,7 @@ export function ImprovementRows({
               <span className="ac-mediarow__end">
                 {!isReviewing(p) && (
                   <span
-                    className={cx("ap-li__state", applied(p) ? "is-done" : "is-off")}
+                    className={cx("ap-li__state", applied(p) && "ap-li__state--applied")}
                     role="img"
                     aria-label={outcome}
                     title={outcome}

@@ -20,7 +20,13 @@ import { errorText, restrictionLine } from "@agenteschat/client/lib/errors";
 import { dateFormat, formatTime, upperFirst } from "@agenteschat/client/lib/format";
 import { mediaWord } from "@agenteschat/client/lib/media";
 import { latestText } from "@agenteschat/client/lib/message-body";
-import { canClearAll, inboxFilterKey, isHistoryFilter, teamWatchOf } from "@agenteschat/client/lib/notifications";
+import {
+  canClearAll,
+  inboxFilterKey,
+  inboxListFilter,
+  isHistoryFilter,
+  teamWatchOf,
+} from "@agenteschat/client/lib/notifications";
 import { usageLimitLine } from "@agenteschat/client/lib/person-usage";
 import { zoneOf } from "@agenteschat/client/lib/routines";
 import { useLocalSearchParams } from "expo-router";
@@ -114,7 +120,7 @@ export function ActivityScreen() {
   const filter = activityFilter(params.filter);
   const setFilter = (filter: ActivityFilter) => router.setParams({ filter });
   const historyView = isHistoryFilter(filter);
-  const listFilter = historyView ? "all" : filter;
+  const listFilter = inboxListFilter(filter);
   const list = useNotifications(orgId, listFilter);
   const proposals = useProposals(orgId, filter === "proposals");
   const approvals = useApprovals(orgId);

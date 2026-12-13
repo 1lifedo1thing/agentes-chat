@@ -827,13 +827,14 @@ html:not([data-pointer]) .ap-li:focus-visible {
   }
 }
 
-/* A decided request's state at the end of its row: the icon only, in its color. */
+/* The outcome at the end of a request or improvement row is an icon on its own. */
 .ap-li__state {
   display: inline-flex;
   flex: none;
   margin-right: 2px;
   color: var(--muted);
 }
+.ap-li__state--applied,
 .ap-li__state.is-done,
 .ap-li__state.is-scheduled {
   color: var(--success);

@@ -37,6 +37,7 @@ import {
   INBOX_FILTERS,
   type InboxFilter,
   inboxFilterKey,
+  inboxListFilter,
   isExpandable,
   isHistoryFilter,
   MENTION_RE,
@@ -1261,7 +1262,7 @@ export function NotificationsPage({
   const [decidedLink, setDecidedLink] = useState(false);
   const filter = decidedLink ? "requests" : startFilter;
   const historyView = isHistoryFilter(filter);
-  const listFilter: NotificationFilter = historyView ? "all" : filter;
+  const listFilter = inboxListFilter(filter);
   const list = useNotifications(org.id, listFilter);
   const approvals = useApprovals(org.id);
   const proposals = useProposals(org.id, filter === "proposals");
