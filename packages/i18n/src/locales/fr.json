@@ -3480,7 +3480,6 @@
       "planName": "Forfait {{name}}",
       "mine": "Votre IA",
       "mineTitle": "Qui réfléchit pour {{name}}, pour vous",
-      "mineOnly": "Seulement pour votre conversation avec {{name}}.",
       "mineHelp": "Votre conversation avec {{name}} pense avec votre forfait ou un forfait partagé avec vous, et seulement la vôtre.",
       "connectMine": "Connecter mon forfait",
       "mineYours": "ton forfait",

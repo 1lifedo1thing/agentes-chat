@@ -3202,7 +3202,6 @@
       "planName": "{{name}}プラン",
       "mine": "あなたのAI",
       "mineTitle": "あなたとの会話で{{name}}の考えるAI",
-      "mineOnly": "あなたと{{name}}の会話だけに適用されます。",
       "mineHelp": "{{name}}とのあなたの会話は、あなたのプラン、または共有されたプランで考えます。あなたの会話だけです。",
       "connectMine": "自分のプランを接続",
       "mineYours": "あなたのプラン",

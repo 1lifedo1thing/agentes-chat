@@ -3344,7 +3344,6 @@
       "planName": "{{name}}-Abo",
       "mine": "Deine KI",
       "mineTitle": "Wer für {{name}} denkt, wenn du schreibst",
-      "mineOnly": "Gilt nur für dein Gespräch mit {{name}}.",
       "mineHelp": "Dein Gespräch mit {{name}} denkt mit deinem Abo oder einem, das mit dir geteilt wurde, und nur deins.",
       "connectMine": "Mein Abo verbinden",
       "mineYours": "dein Abo",

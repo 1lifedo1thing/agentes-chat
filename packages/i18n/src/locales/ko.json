@@ -3202,7 +3202,6 @@
       "planName": "{{name}} 플랜",
       "mine": "내 AI",
       "mineTitle": "내 대화에서 {{name}}의 생각하는 AI",
-      "mineOnly": "나와 {{name}}의 대화에만 적용돼요.",
       "mineHelp": "{{name}}과(와)의 내 대화는 내 플랜이나 나에게 공유된 플랜으로 생각해요. 내 대화만 그래요.",
       "connectMine": "내 플랜 연결",
       "mineYours": "내 플랜",

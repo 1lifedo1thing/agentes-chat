@@ -3615,7 +3615,6 @@
       "planName": "Plan {{name}}",
       "mine": "Twoja AI",
       "mineTitle": "Kto myśli za agenta {{name}} w rozmowie z tobą",
-      "mineOnly": "Tylko dla twojej rozmowy z agentem {{name}}.",
       "mineHelp": "Twoja rozmowa z {{name}} myśli z Twoim planem lub udostępnionym Ci planem, i tylko Twoja.",
       "connectMine": "Połącz mój plan",
       "mineYours": "twój plan",

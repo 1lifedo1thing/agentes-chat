@@ -3334,7 +3334,6 @@
       "planName": "{{name}} planı",
       "mine": "Yapay zekân",
       "mineTitle": "Sizinle konuşurken {{name}} için kim düşünüyor",
-      "mineOnly": "Yalnızca {{name}} ile konuşmanız için.",
       "mineHelp": "{{name}} ile konuşman, kendi planınla ya da seninle paylaşılan bir planla düşünür, yalnızca seninki.",
       "connectMine": "Planımı bağla",
       "mineYours": "senin planın",

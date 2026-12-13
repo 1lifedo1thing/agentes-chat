@@ -3472,7 +3472,6 @@
       "planName": "Piano {{name}}",
       "mine": "La tua IA",
       "mineTitle": "Chi pensa per {{name}}, per te",
-      "mineOnly": "Vale solo per la tua conversazione con {{name}}.",
       "mineHelp": "La tua conversazione con {{name}} pensa con il tuo piano o uno condiviso con te, e solo la tua.",
       "connectMine": "Collega il mio piano",
       "mineYours": "il tuo piano",

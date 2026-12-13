@@ -3340,7 +3340,6 @@
       "planName": "{{name}}-abonnement",
       "mine": "Jouw AI",
       "mineTitle": "Wie denkt voor {{name}}, voor jou",
-      "mineOnly": "Alleen voor jouw gesprek met {{name}}.",
       "mineHelp": "Jouw gesprek met {{name}} denkt met jouw abonnement of een abonnement dat met je gedeeld is, en alleen dat van jou.",
       "connectMine": "Mijn abonnement koppelen",
       "mineYours": "jouw abonnement",

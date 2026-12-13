@@ -3202,7 +3202,6 @@
       "planName": "Paket {{name}}",
       "mine": "AI kamu",
       "mineTitle": "Siapa yang berpikir untuk {{name}} bagi Anda",
-      "mineOnly": "Hanya untuk percakapan Anda dengan {{name}}.",
       "mineHelp": "Percakapanmu dengan {{name}} berpikir dengan paketmu atau paket yang dibagikan kepadamu, dan hanya percakapanmu.",
       "connectMine": "Hubungkan paket saya",
       "mineYours": "paket kamu",

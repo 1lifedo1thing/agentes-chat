@@ -8195,9 +8195,6 @@
   "rightHand.settings.mineTitle": {
     "value": "Who thinks for {{name}} with you"
   },
-  "rightHand.settings.mineOnly": {
-    "value": "Only for your conversation with {{name}}."
-  },
   "rightHand.settings.mineHelp": {
     "value": "Your conversation with {{name}} thinks with your plan or one shared with you, and only yours does."
   },
