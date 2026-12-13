@@ -72,10 +72,10 @@ describe("/autorizar: an AI app asks to act as this person (ADR 0119)", () => {
       "Manda mensagens em seu nome e lê as respostas.",
       "Vê agentes, canais, páginas da wiki e respostas, sem mandar nada.",
     ]);
-    expect(page().querySelector(".consent__never .ac-hintline > :first-child")?.textContent).toBe("Nunca mais do que você mesmo pode fazer.");
-    expect(
-      within(page()).getByRole("button", { name: "Sobre Nunca mais do que você mesmo pode fazer." }),
-    ).toBeTruthy();
+    expect(page().querySelector(".consent__never .ac-hintline > :first-child")?.textContent).toBe(
+      "Nunca mais do que você mesmo pode fazer.",
+    );
+    expect(within(page()).getByRole("button", { name: "Sobre Nunca mais do que você mesmo pode fazer." })).toBeTruthy();
     expect(page().querySelector(".consent__note")?.textContent).toBe("Continue só se você começou esta conexão agora.");
     // Said once: where it returns is the address it proved itself at.
     expect(page().textContent).not.toContain("Volta para");

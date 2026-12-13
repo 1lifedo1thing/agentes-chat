@@ -243,10 +243,7 @@ function DatabaseForm({
     connect.mutate(url.trim(), { onSettled: () => connect.reset() });
   };
   return (
-    <Said
-      title={t("surface.view.title.connect", { name: data.label })}
-      mark={<AppMark data={data} />}
-    >
+    <Said title={t("surface.view.title.connect", { name: data.label })} mark={<AppMark data={data} />}>
       <form className="sv-secret" onSubmit={submit} noValidate>
         {/* What it starts with and how it is kept, behind the ⓘ: the placeholder already shows its shape. */}
         <Field

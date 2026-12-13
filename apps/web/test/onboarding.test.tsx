@@ -960,7 +960,6 @@ describe("one first agent, whatever way in (ADR 0264 addendum)", () => {
     expect(screen().queryByRole("button", { name: "Voltar" })).toBeNull();
     expect(calls(state, "firstAgents.start")).toEqual([]);
   });
-
 });
 
 describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)", () => {
@@ -970,9 +969,7 @@ describe("meeting the first agent and connecting its apps (ADR 0264, ADR 0242)",
     await open(state);
     expect(heading()).toBe("Iara, do atendimento");
     expect(eyebrow()).toBe("Passo 4 de 5 · O seu primeiro agente");
-    expect(lead()).toBe(
-      "Responde e-mails e chamados de clientes, com um rascunho pronto em cada um.",
-    );
+    expect(lead()).toBe("Responde e-mails e chamados de clientes, com um rascunho pronto em cada um.");
     expect(box().querySelector(".onb-apps__label")?.textContent).toBe("Conecte onde os clientes escrevem");
     // The apps this catalog can connect: the mailbox (Zendesk and Intercom aren't in it); then Search apps, led by
     // three apps' marks.

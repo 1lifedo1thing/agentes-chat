@@ -11,9 +11,9 @@ import {
   Alert,
   Button,
   Card,
+  DAWN_MS,
   EmptyState,
   Field,
-  DAWN_MS,
   HintLine,
   type IconName,
   Locked,
@@ -28,8 +28,8 @@ import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useAuth } from "@/auth/context";
 import { AppMark } from "@/components/AiApps";
-import { TeamScene, Trail } from "@/components/arrival/TeamScene";
 import { CenteredLayout } from "@/components/AuthLayout";
+import { TeamScene, Trail } from "@/components/arrival/TeamScene";
 import { LoadingLine } from "@/components/Loading";
 import { signOutByHand } from "@/hooks/useSignOut";
 import { DEFAULT_LOCALE, type LocaleCode, locales, TYPED_VALUES, usePageT } from "@/i18n";

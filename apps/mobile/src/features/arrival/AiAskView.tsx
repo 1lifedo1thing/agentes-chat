@@ -42,10 +42,7 @@ export function AiAskView({
           <ThinksWith />
         </View>
       </SheetSky>
-      <Head
-        line={plan ? <StatusLine text={plan} /> : undefined}
-        title={t("onboarding.flow.ai.title")}
-      />
+      <Head line={plan ? <StatusLine text={plan} /> : undefined} title={t("onboarding.flow.ai.title")} />
       <GroupedList>
         {AI_CHOICES.map((choice) => (
           <GroupedRow

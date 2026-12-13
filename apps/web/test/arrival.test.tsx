@@ -164,9 +164,7 @@ describe("the welcome wizard, right after the onboarding", () => {
       { text: "GitHub conectado", done: true, action: null },
     ]);
     // What's left.
-    expect(wizard().querySelector(".wiz__text")?.textContent).toBe(
-      "Falta só uma coisa.",
-    );
+    expect(wizard().querySelector(".wiz__text")?.textContent).toBe("Falta só uma coisa.");
     // Feedback on: where to send it.
     expect(wizard().querySelector(".wiz-betaline")?.textContent).toBe(
       "Conte o que faltar em Enviar feedback, no fim da barra lateral.",
