@@ -15278,7 +15278,6 @@ export const en = {
   },
   drive: {
     title: "Drive",
-    subtitle: "Everything people and agents made or uploaded.",
     search: "Search files",
     /** The next page of files, under them. */
     loadMore: "Load more",
@@ -25093,7 +25092,6 @@ export const en = {
   // Dashboards (ADR 0135): the boards' page, a board, its dialogs. The web and the phone add their own keys here.
   dashboards: {
     title: "Dashboards",
-    subtitle: "Numbers and charts the agents keep up to date.",
     new: "New dashboard",
     back: "Dashboards",
     home: "My Home",

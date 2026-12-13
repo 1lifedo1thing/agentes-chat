@@ -14592,7 +14592,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Todo lo que las personas y los agentes hicieron o subieron.",
     "search": "Buscar archivos",
     "loadMore": "Cargar más",
     "kind": "Tipo",
@@ -23946,7 +23945,6 @@
   },
   "dashboards": {
     "title": "Paneles",
-    "subtitle": "Números y gráficos que los agentes mantienen al día.",
     "new": "Nuevo panel",
     "back": "Paneles",
     "home": "Mi inicio",

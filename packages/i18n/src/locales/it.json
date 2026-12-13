@@ -14697,7 +14697,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Tutto ciò che persone e agenti hanno creato o caricato.",
     "search": "Cerca file",
     "loadMore": "Carica altri",
     "kind": "Tipo",
@@ -24118,7 +24117,6 @@
   },
   "dashboards": {
     "title": "Dashboard",
-    "subtitle": "Numeri e grafici che gli agenti tengono aggiornati.",
     "new": "Nuova dashboard",
     "back": "Dashboard",
     "home": "La mia Home",

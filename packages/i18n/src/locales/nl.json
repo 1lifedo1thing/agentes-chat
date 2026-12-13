@@ -14222,7 +14222,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Alles wat mensen en agents hebben gemaakt of geüpload.",
     "search": "Bestanden zoeken",
     "loadMore": "Meer laden",
     "kind": "Type",
@@ -23484,7 +23483,6 @@
   },
   "dashboards": {
     "title": "Dashboards",
-    "subtitle": "Getallen en grafieken die de agents actueel houden.",
     "new": "Nieuw dashboard",
     "back": "Dashboards",
     "home": "Mijn start",

@@ -14079,7 +14079,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Kişilerin ve ajanların oluşturduğu veya yüklediği her şey.",
     "search": "Dosyalarda ara",
     "loadMore": "Daha fazla yükle",
     "kind": "Tür",
@@ -23220,7 +23219,6 @@
   },
   "dashboards": {
     "title": "Panolar",
-    "subtitle": "Ajanların güncel tuttuğu sayılar ve grafikler.",
     "new": "Yeni pano",
     "back": "Panolar",
     "home": "Ana sayfam",

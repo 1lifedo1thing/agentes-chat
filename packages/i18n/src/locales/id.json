@@ -13636,7 +13636,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Semua yang dibuat atau diunggah orang dan agen.",
     "search": "Cari file",
     "loadMore": "Muat lebih banyak",
     "kind": "Jenis",
@@ -22672,7 +22671,6 @@
   },
   "dashboards": {
     "title": "Dasbor",
-    "subtitle": "Angka dan grafik yang dijaga tetap terbaru oleh agen.",
     "new": "Dasbor baru",
     "back": "Dasbor",
     "home": "Berandaku",

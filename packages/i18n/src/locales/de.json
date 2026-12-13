@@ -14152,7 +14152,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Alles, was Personen und Agenten erstellt oder hochgeladen haben.",
     "search": "Dateien durchsuchen",
     "loadMore": "Mehr laden",
     "kind": "Typ",
@@ -23303,7 +23302,6 @@
   },
   "dashboards": {
     "title": "Dashboards",
-    "subtitle": "Zahlen und Diagramme, die die Agenten aktuell halten.",
     "new": "Neues Dashboard",
     "back": "Dashboards",
     "home": "Mein Start",

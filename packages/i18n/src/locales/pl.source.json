@@ -34427,9 +34427,6 @@
   "drive.title": {
     "value": "Drive"
   },
-  "drive.subtitle": {
-    "value": "Everything people and agents made or uploaded."
-  },
   "drive.search": {
     "value": "Search files"
   },
@@ -56720,9 +56717,6 @@
   },
   "dashboards.title": {
     "value": "Dashboards"
-  },
-  "dashboards.subtitle": {
-    "value": "Numbers and charts the agents keep up to date."
   },
   "dashboards.new": {
     "value": "New dashboard"

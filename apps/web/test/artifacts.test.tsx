@@ -821,9 +821,8 @@ describe("Drive", () => {
     );
     // One way to upload, in the middle of the page.
     expect(screen().getAllByRole("button", { name: "Enviar arquivo" })).toHaveLength(1);
-    expect(document.querySelector(".ac-pagehead__meta")?.textContent).toBe(
-      "Tudo o que pessoas e agentes criaram ou enviaram.",
-    );
+    // No line under the title restates the page's name.
+    expect(document.querySelector(".ac-pagehead__meta")).toBeNull();
   });
 
   test("grid or list, remembered", async () => {
@@ -1228,7 +1227,7 @@ describe("deleting a file", () => {
     const list = await api.artifacts.list(ORG_ID);
     const chart = list.find((a) => a.title === "Organograma do time") as Artifact;
     await act(async () => api.artifacts.remove(ORG_ID, chart.id));
-    await click(screen().getByRole("button", { name: "Lixeira" }));
+    await pick(document.querySelector(".ac-pagehead") as HTMLElement, "Mais opções", "Lixeira");
     await settle(4);
     expect(screen().getByRole("heading", { level: 1, name: "Lixeira do Drive" })).toBeTruthy();
     expect(screen().getByText("Organograma do time")).toBeTruthy();
@@ -1241,7 +1240,7 @@ describe("deleting a file", () => {
     const { api, state } = await goDrive();
     const chart = (await api.artifacts.list(ORG_ID)).find((a) => a.title === "Organograma do time") as Artifact;
     await act(async () => api.artifacts.remove(ORG_ID, chart.id));
-    await click(screen().getByRole("button", { name: "Lixeira" }));
+    await pick(document.querySelector(".ac-pagehead") as HTMLElement, "Mais opções", "Lixeira");
     await settle(4);
     // Who may restore and the storage are the header's ⓘ, not a card over the list.
     expect(hintOf("Lixeira do Drive").text).toContain("não contam no armazenamento");

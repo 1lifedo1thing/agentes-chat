@@ -14669,7 +14669,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Tout ce que les personnes et les agents ont créé ou importé.",
     "search": "Rechercher des fichiers",
     "loadMore": "Charger plus",
     "kind": "Type de fichier",
@@ -24098,7 +24097,6 @@
   },
   "dashboards": {
     "title": "Tableaux de bord",
-    "subtitle": "Des chiffres et des graphiques que les agents tiennent à jour.",
     "new": "Nouveau tableau de bord",
     "back": "Tableaux de bord",
     "home": "Mon accueil",
