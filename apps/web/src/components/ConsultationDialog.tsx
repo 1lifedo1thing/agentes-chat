@@ -170,13 +170,18 @@ export function ConsultationDialog({
   const said =
     query.data?.messages.some((m) => m.author.id === c?.consultedAgentId && m.channelId !== channelId) ?? false;
 
-  // Read only. The button beside it talks to the agent that asked: the words say so only where there is none.
-  const readOnly = (
+  // Read only. Beside the button that talks to the agent that asked, a lock says it on hover; with no such button, the
+  // words say it and where to steer.
+  const readOnly = asker ? (
+    <span className="ac-iconline" title={t("chat.consultPanel.readOnly")}>
+      <Icon name="lock" size={16} />
+      <span className="ac-visually-hidden">{t("chat.consultPanel.readOnly")}</span>
+    </span>
+  ) : (
     <span className="ac-iconline">
       <Icon name="lock" size={16} />
       <span>
-        <b>{t("chat.consultPanel.readOnly")}</b>
-        {!asker && ` ${t("chat.consultPanel.steer", { name: from.name, context: from.context })}`}
+        <b>{t("chat.consultPanel.readOnly")}</b> {t("chat.consultPanel.steer", { name: from.name, context: from.context })}
       </span>
     </span>
   );
