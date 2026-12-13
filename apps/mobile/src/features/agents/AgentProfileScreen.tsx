@@ -841,10 +841,6 @@ function Profile({ id, view }: { id: string; view?: ProfileView | undefined }) {
                 icon="plug"
                 label={t("agentPage.toolServers.title", { machine: ownMcpMachine })}
                 labelLines={2}
-                hint={{
-                  name: t("common.about", { label: t("agentPage.toolServers.title", { machine: ownMcpMachine }) }),
-                  text: t("access.ownMcp.note"),
-                }}
                 status={ownMcpSummary(t, ownMcp)}
                 subLines={2}
                 chevron
