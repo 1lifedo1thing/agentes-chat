@@ -1380,7 +1380,6 @@
     "undoneByYou": "已由你撤销"
   },
   "wiki": {
-    "map": "页面地图",
     "graph": "关联",
     "links_other": "{{count}} 个链接",
     "linksOut": "链接到",

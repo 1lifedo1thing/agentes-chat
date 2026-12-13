@@ -1638,7 +1638,6 @@
     "undoneByYou": "Отменено вами"
   },
   "wiki": {
-    "map": "Карта страниц",
     "graph": "Связи",
     "links_one": "{{count}} связь",
     "links_few": "{{count}} связи",

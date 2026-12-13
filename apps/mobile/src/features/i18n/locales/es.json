@@ -1549,7 +1549,6 @@
     "undoneByYou": "Deshecho por ti"
   },
   "wiki": {
-    "map": "Mapa de páginas",
     "graph": "Conexiones",
     "links_one": "{{count}} enlace",
     "links_other": "{{count}} enlaces",

@@ -1549,7 +1549,6 @@
     "undoneByYou": "Annulé par vous"
   },
   "wiki": {
-    "map": "Carte des pages",
     "graph": "Connexions",
     "links_one": "{{count}} lien",
     "links_other": "{{count}} liens",

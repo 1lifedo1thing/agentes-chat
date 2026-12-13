@@ -1612,8 +1612,7 @@ export const featureKeysEn = {
     undoneByYou: "Undone by you",
   },
   wiki: {
-    map: "Page map",
-    /** The wiki's links as a sky: the home's header, a page's section over its neighbours. */
+    /** The wiki's links as a sky: a page's section over its neighbours. */
     graph: "Connections",
     /** Under a page's title in the graph: how many links touch it. */
     links_one: "{{count}} link",

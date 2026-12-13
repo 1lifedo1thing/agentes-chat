@@ -1380,7 +1380,6 @@
     "undoneByYou": "あなたが元に戻しました"
   },
   "wiki": {
-    "map": "ページマップ",
     "graph": "つながり",
     "links_other": "{{count}}件のリンク",
     "linksOut": "リンク先",

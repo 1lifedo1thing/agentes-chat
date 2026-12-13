@@ -1380,7 +1380,6 @@
     "undoneByYou": "내가 되돌림"
   },
   "wiki": {
-    "map": "페이지 맵",
     "graph": "연결",
     "links_other": "링크 {{count}}개",
     "linksOut": "링크한 페이지",

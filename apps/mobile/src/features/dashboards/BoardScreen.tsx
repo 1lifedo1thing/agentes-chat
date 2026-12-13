@@ -78,7 +78,8 @@ export function BoardScreen({ id }: { id: string }) {
                 onPress: board.canManage ? share : () => toast({ ...audience(board), icon: "lock" }),
               },
             ]),
-        ...(board.canEdit
+        // Empty, the page's own "Add widget" is the one way in.
+        ...(board.canEdit && widgets.length > 0
           ? [{ icon: "plus" as const, sf: "plus" as const, label: t("widgets.add.label"), onPress: add }]
           : []),
         ...(menu ? [menu] : []),

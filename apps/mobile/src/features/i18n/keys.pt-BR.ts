@@ -1533,7 +1533,6 @@ export const featureKeysPtBR = {
     undoneByYou: "Desfeito por você",
   },
   wiki: {
-    map: "Mapa das páginas",
     graph: "Conexões",
     links_one: "{{count}} conexão",
     links_other: "{{count}} conexões",

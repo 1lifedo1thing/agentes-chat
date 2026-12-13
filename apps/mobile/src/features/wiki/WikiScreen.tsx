@@ -59,8 +59,8 @@ import {
 } from "@/ui";
 import { FadingHeaderTitle } from "@/ui/cover";
 import { router } from "@/ui/navigation";
-import { Constellation, StarCard } from "../constellation/Constellation";
-import { aroundStar, linkCount, linksOutOf, mostLinked, pagesMap, strongest } from "../constellation/logic";
+import { Constellation } from "../constellation/Constellation";
+import { aroundStar, linksOutOf, pagesMap } from "../constellation/logic";
 import { chatHref } from "../links/logic";
 import { useFailed } from "../routines/hooks";
 import { chooseAction, NEXT_FIELD, SettingsPage } from "../settings/parts";
@@ -103,9 +103,8 @@ export const openWikiLink = (title: string, page: WikiPageSummary | undefined) =
 
 /**
  * The wiki, pushed from Você, as Tarefas and Rotinas: the large title and the search, "+" (Nova página) in the bar
- * and "…" for the rest (who sees it, choosing pages, the trash). Under the search, the wiki's connections as the
- * web's graph draws them (pages and their [[links]], the most linked bigger): it lights up the first time it is seen,
- * a tap lights a page's links and a second tap opens it, "Ver o grafo" opens it whole. Then one list, each page once:
+ * and "…" for the rest (the graph of its [[links]], who sees it, choosing pages, the trash). Under the search, one
+ * list, each page once:
  * Continuar lendo (the last pages opened here), Fixadas, Pastas (with how many pages), Páginas; every row a tile in
  * the list's 40 face column with its text at 68, who changed it last and when. `folder`: the same screen for one
  * folder (its folders and pages).
@@ -124,7 +123,6 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
   const graph = useWikiGraph(orgId, folder === "");
   // A pull asks for the pages again (and the home's graph, which a folder doesn't draw).
   const pull = usePullRefresh(() => Promise.allSettled([tree.refetch(), ...(folder ? [] : [graph.refetch()])]));
-  const [picked, setPicked] = useState<string | null>(null);
   // Read again each time the home shows: a page opened from here is first when coming back.
   const [recents, setRecents] = useState(readRecents);
   useFocusEffect(useCallback(() => setRecents(readRecents()), []));
@@ -167,11 +165,6 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
     [pages, folder, search],
   );
   const map = useMemo(() => (home && graph.data && !folder ? pagesMap(graph.data) : null), [home, graph.data, folder]);
-  // The home's sky keeps the most linked pages (the whole graph is one tap away); it opens on the most linked of
-  // all, the heart of the wiki, where its lines start drawing from.
-  const sky = useMemo(() => (map ? strongest(map, HOME_STARS) : null), [map]);
-  const heart = sky ? mostLinked(sky) : null;
-  const star = sky?.stars.find((s) => s.id === (picked ?? heart));
   const when = (iso: string) => relativeTime(t, i18n.language, iso);
   const title = folder ? (folder.split("/").pop() ?? folder) : t("wiki.title");
   // The home and the search's results cross-fade as a search starts and ends, and fade in when they load.
@@ -225,9 +218,13 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
   // The pages didn't load: the failure alone, never beside the graph read apart (a failure and data at once).
   const failed = tree.isError && !tree.data;
   const empty = tree.isSuccess && pages.length === 0;
-  const hasMap = Boolean(sky && star && !folder && sky.links.length > 0) && !failed;
-  // "…": what the home no longer shows, each a line of the app's sheet with its icon.
+  const hasMap = Boolean(map && map.links.length > 0) && !failed;
+  // "…": what the home no longer shows, each a line of the app's sheet with its icon. The graph is one of them: on the
+  // home it was the heaviest card and the least read at a glance.
   const menu = [
+    ...(hasMap
+      ? [{ icon: "star" as const, sf: "sparkles" as const, label: t("wiki.openGraph"), onPress: openWikiMap }]
+      : []),
     ...(choosesAudience
       ? [
           {
@@ -395,31 +392,6 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
         )
       ) : home ? (
         <Animated.View key="home" {...fade}>
-          {hasMap && map && sky && star ? (
-            <>
-              <SectionHeader
-                title={t("mobile.wiki.graph")}
-                count={map.links.length}
-                action={{ label: t("wiki.openGraph"), onPress: openWikiMap, chevron: true }}
-              />
-              <StarCard
-                accessibilityLabel={t("mobile.wiki.map")}
-                map={sky}
-                selected={star.id}
-                height={GRAPH_HEIGHT}
-                explore={false}
-                assemble={`wiki:${orgId}`}
-                // A first tap lights the page's links; a tap on the lit page opens it.
-                onSelect={(id) => (id === star.id ? openWikiPage(id) : setPicked(id))}
-                title={star.title}
-                subtitle={[star.folder, t("mobile.wiki.links", { count: linkCount(map, star.id) })]
-                  .filter(Boolean)
-                  .join(" · ")}
-                onOpen={() => openWikiPage(star.id)}
-                style={styles.graphCard}
-              />
-            </>
-          ) : null}
           {reading.length > 0 ? (
             <>
               <SectionHeader title={t("mobile.wiki.continue")} />
@@ -467,10 +439,6 @@ const CONTEXTUAL = Platform.OS === "android";
 
 /** The rows' tile: the list row's face column, filled as a face fills it (`LIST_AVATAR`; the text at 68). */
 const ROW_TILE = LIST_AVATAR;
-/** The home's graph: tall enough to read a cluster, short enough that the list starts above the fold. */
-const GRAPH_HEIGHT = 220;
-/** How many pages the home's graph draws: past this, names collide and stars crowd the card. */
-const HOME_STARS = 24;
 /** A page's small sky of itself and its neighbours. */
 const AROUND_HEIGHT = 168;
 /**
@@ -1277,7 +1245,6 @@ const styles = StyleSheet.create({
   band: { height: 96, marginHorizontal: 16, marginTop: 8, borderRadius: 20, overflow: "hidden" },
   bandFace: { position: "absolute", left: 16, bottom: 12 },
   around: { marginHorizontal: 16, borderRadius: 20, overflow: "hidden" },
-  graphCard: { marginTop: 0 },
   pickBar: {
     position: "absolute",
     left: 0,
