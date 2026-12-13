@@ -218,12 +218,7 @@ export function ApiCard() {
               <AgentAvatar agentId={a.agentId} size="sm" name={name} />
               <b className="plan-api__name">{name}</b>
               <span className="plan-api__meter">
-                <Meter
-                  value={shown}
-                  max={100}
-                  label={t("settings.usageAgentMeter", { name })}
-                  segments={[{ key: a.agentId, value: shown, light, deep }]}
-                />
+                <Meter value={shown} max={100} label={t("settings.usageAgentMeter", { name })} fill={{ light, deep }} />
               </span>
               <b className="plan-api__pct" data-level={budgetLevel(percent)}>
                 {formatPercent(locale, percent)}

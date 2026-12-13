@@ -638,7 +638,8 @@ describe("Configurações do workspace", () => {
     ]);
     const atlas = within(api).getByRole("meter", { name: "Orçamento usado de Atlas" });
     expect(atlas.getAttribute("aria-valuenow")).toBe("23");
-    expect(atlas.querySelectorAll(".ac-meter__seg").length).toBe(1);
+    expect(atlas.dataset.fill).toBe("");
+    expect(atlas.style.getPropertyValue("--meter-deep")).not.toBe("");
     // Admins also see the API's spend by kind, and the default budget.
     const usage = screen().getByRole("region", { name: "Gastos da API por tipo" });
     expect(usage.textContent).toContain("Agentes154 chamadasUS$\u00a015,40");
