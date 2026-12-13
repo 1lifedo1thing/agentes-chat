@@ -137,10 +137,7 @@ function Installed({ id }: { id: string }) {
     });
   };
   return (
-    <SettingsPage
-      title={words ? words.plugin : t("plugins.settings.title")}
-      locked={remove.isPending}
-    >
+    <SettingsPage title={words ? words.plugin : t("plugins.settings.title")} locked={remove.isPending}>
       {install && recipe && words && said ? (
         <>
           <View style={styles.head}>

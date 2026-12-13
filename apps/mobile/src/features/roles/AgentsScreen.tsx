@@ -289,7 +289,11 @@ export function AgentWhoScreen({ roleId, agentId }: { roleId: string; agentId: s
             </>
           ) : null}
           {/* That its owner always talks to it, behind the header's ⓘ. */}
-          <GroupedHeader {...(ownerLine ? { hint: { name: t("common.about", { label: t("audience.people") }), text: ownerLine } } : {})}>
+          <GroupedHeader
+            {...(ownerLine
+              ? { hint: { name: t("common.about", { label: t("audience.people") }), text: ownerLine } }
+              : {})}
+          >
             {t("audience.people")}
           </GroupedHeader>
           <GroupedList>

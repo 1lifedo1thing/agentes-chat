@@ -349,9 +349,7 @@ describe("Quem pode: Todos and the cargos in one call", () => {
       ],
     });
     expect(whoCanChanged(roles, who)).toBe(true);
-    expect(whoCanLines(t, roles, people, who, "me")).toEqual([
-      "Deixam de poder: carla, diego e mais 3.",
-    ]);
+    expect(whoCanLines(t, roles, people, who, "me")).toEqual(["Deixam de poder: carla, diego e mais 3."]);
     // Todos again: nothing changes, Salvar stays off.
     expect(whoCanChanged(roles, { ...who, mode: "everyone" })).toBe(false);
   });

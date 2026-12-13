@@ -133,7 +133,12 @@ export function VaultScreen() {
       : [
           ...(adds
             ? [
-                { label: t("mobile.vault.newItem"), icon: "plus", sf: "plus", onPress: create } satisfies HeaderMenuItem,
+                {
+                  label: t("mobile.vault.newItem"),
+                  icon: "plus",
+                  sf: "plus",
+                  onPress: create,
+                } satisfies HeaderMenuItem,
                 {
                   label: t("vault.env.open"),
                   icon: "paste",
