@@ -6531,6 +6531,9 @@ export const en = {
     askMany_other: "I need your OK for these {{count}} to go on:",
     askManyOther_one: "I need an OK for this to go on:",
     askManyOther_other: "I need an OK for these {{count}} to go on:",
+    /** A card of several requests: its first line, who asks and how many (ApprovalGroupAsk). */
+    groupHead_one: "{{name}} asks for {{count}} approval",
+    groupHead_other: "{{name}} asks for {{count}} approvals",
     all: {
       approve: "Approve all",
       refuse: "Refuse all",

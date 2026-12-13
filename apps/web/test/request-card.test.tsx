@@ -61,23 +61,18 @@ describe("a request card on the compact rhythm", () => {
     expect(shipped).not.toContain(".rq__well>.rq__more");
   });
 
-  test("the agent's words on a card are a message's words: the person's text size on its line, as the bubbles beside it", () => {
-    for (const words of [".rq__lead", ".rq__why"])
-      for (const p of ["font-size", "line-height"]) expect(last(top, words, p)).toBe(last(top, ".ac-msg__text", p));
+  test("the agent's words on a card are a message's words; an approval's why under its action is one quiet line", () => {
+    for (const p of ["font-size", "line-height"]) expect(last(top, ".rq__lead", p)).toBe(last(top, ".ac-msg__text", p));
+    expect(last(top, ".rq__why", "font-size")).toBe("var(--text-sm)");
+    expect(last(top, ".rq__why", "-webkit-line-clamp")).toBe("1");
   });
 
-  test("in a message, an ask or an offer in the agent's words is a bubble: on a narrow window as wide as a bubble may be; a note with a title keeps the column", () => {
-    const bubble = ".ac-msg__body > :is(.rq--ask, .rq--note:has(> .rq__lead))";
-    expect(last(top, bubble, "width")).toBe("fit-content");
-    // Its widest is the bubbles' own width, which Bolhas lets take the row under 600 (chat/looks.css).
-    expect(last(top, bubble, "max-width")?.includes("--bubble-w")).toBe(true);
-    const narrow = atRule(shipped, "@media (max-width: 600px)");
-    const look = '.ac-msg[data-look="bubbles"]';
-    expect(last(narrow, `${look} .ac-msg__body > .rq`, "--bubble-w")).toBe(
-      last(narrow, `${look} .ac-msg__text`, "--bubble-w"),
-    );
-    // A note with a title (a plan's hold, an AI to connect) is no bubble: the column's width, as before.
-    expect(declarations(top, ".ac-msg__body > :is(.rq--ask, .rq--note)")).toEqual([]);
+  test("in a message, every request is a card in the one frame: the column's width up to the cards' width, never as wide as its words", () => {
+    expect(declarations(top, ".ac-msg__body > :is(.rq--ask,.rq--note:has(> .rq__lead))")).toEqual([]);
+    // Its corners, face and edge are the frame's (`.ac-msgcard`), never its own.
+    for (const p of ["background", "border-radius", "box-shadow", "width"]) expect(last(top, ".rq", p)).toBeUndefined();
+    expect(last(top, ".ac-msgcard", "border-radius")).toBe("var(--msg-card-r)");
+    expect(last(top, ".ac-msgcard", "max-width")).toBe("var(--msg-card-w)");
   });
 
   test("a grouped request is an action line: its decision beside its words while they fit on one line, else under them", () => {

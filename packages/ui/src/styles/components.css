@@ -1545,6 +1545,28 @@ html:not([data-pointer]) .ac-face-edit:focus-visible {
   --surface-sunken: var(--msg-well);
   --card-well: var(--msg-well);
 }
+/*
+ * The one frame of every card in a message (tokens.css `--msg-card-*`): the column's width up to the cards' one width,
+ * the bubble's corners with the one toward the speaker cut, one face and its hairline in every look. A card keeps its
+ * own padding and insides; it never sets its own corners, face or edge. Over a wallpaper the hairline is the bubbles'
+ * light shadow.
+ */
+.ac-msgcard {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--msg-card-w);
+  border-radius: var(--msg-card-r);
+  border-start-start-radius: var(--msg-card-cut);
+  background: var(--msg-card-face);
+  box-shadow: var(--msg-card-edge);
+}
+.ac-msg--own .ac-msgcard {
+  border-start-start-radius: var(--msg-card-r);
+  border-start-end-radius: var(--msg-card-cut);
+}
+[data-wallpaper] .ac-msgcard {
+  box-shadow: var(--e1);
+}
 /* A reply's line above its row: the curve leaves over the face and ends at the quote, in line with the name. */
 .ac-msg:has(> .ac-msg__reply) {
   flex-wrap: wrap;
@@ -8201,7 +8223,7 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
 .ac-msg--own .ac-msg__text {
   max-width: 100%;
   padding: 7px 14px;
-  border-radius: 18px;
+  border-radius: var(--bubble-r);
   background: var(--own-bubble);
   transition: filter 0.12s;
   /* A code block or a table in it is cut from the page's own color, as on anyone else's message. */
@@ -8222,14 +8244,14 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
   margin-bottom: 7px;
 }
 .ac-msg--own[data-run="start"] .ac-msg__text {
-  border-bottom-right-radius: 6px;
+  border-bottom-right-radius: var(--bubble-r-joined);
 }
 .ac-msg--own[data-run="mid"] .ac-msg__text {
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
+  border-top-right-radius: var(--bubble-r-joined);
+  border-bottom-right-radius: var(--bubble-r-joined);
 }
 .ac-msg--own[data-run="end"] .ac-msg__text {
-  border-top-right-radius: 6px;
+  border-top-right-radius: var(--bubble-r-joined);
 }
 .ac-msg--own:is([data-run="solo"], [data-run="end"]) .ac-msg__text {
   border-bottom-right-radius: var(--own-cut);
@@ -8378,7 +8400,7 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
 .ac-msg--own:has(> .ac-msg__body > .ac-msg__text ~ :not(.ac-msg__actions, .ac-msg__own-foot, :empty))
   + .ac-msg--own
   .ac-msg__text {
-  border-top-right-radius: 18px;
+  border-top-right-radius: var(--bubble-r);
 }
 
 /* The mark, the words and the time on one row however long the words: the words wrap in their own column, the mark

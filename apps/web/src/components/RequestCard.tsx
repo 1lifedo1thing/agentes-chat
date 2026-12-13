@@ -31,7 +31,7 @@ import { lookOf } from "@/lib/look";
 import { inlineWords } from "@/lib/markdown";
 import { softBreaks } from "@/lib/soft-breaks";
 import { AgentAvatar } from "./AgentAvatar";
-import { CardSky, colorOf } from "./Sky";
+import { colorOf } from "./Sky";
 import "./request-card.css";
 
 /**
@@ -415,10 +415,17 @@ export function RequestCard({
     : asker && mine
       ? t("chat.request.asksYou", { name: asker })
       : askKindWords(t, kind, mine);
-  const topLine = !headless || waitsOnTop;
+  // An approval in its conversation says what it is in its own first line (the action and its service): the row shows
+  // who asks, and the buttons that it asks the viewer. Away from it (who, where) or as a message's only part (the name
+  // in bubbles), the line stays.
+  const bare = kind === "approval" && !who && !source && !close && !head?.who;
+  const topLine = (!headless && !bare) || waitsOnTop;
+  const why =
+    !folded && lead != null && lead !== "" ? (
+      <p className={heading ? "rq__why" : "rq__lead"}>{inlineWords(lead, "rq")}</p>
+    ) : null;
   const inner = (
     <>
-      <CardSky color={colorOf(agent)} seeThrough />
       {topLine && (
         // The agent's face and what it asks, in one quiet line (the face hidden where the row shows it beside the
         // card): the message's name first in bubbles, who asks and where it was asked around the kind away from its
@@ -456,9 +463,7 @@ export function RequestCard({
           {close && <span className="rq__close ac-acts">{close}</span>}
         </div>
       )}
-      {!folded && lead != null && lead !== "" && (
-        <p className={heading ? "rq__why" : "rq__lead"}>{inlineWords(lead, "rq")}</p>
-      )}
+      {!heading && why}
       {heading && (
         <div className="rq__heading">
           <b>{heading.title}</b>
@@ -471,6 +476,7 @@ export function RequestCard({
           )}
         </div>
       )}
+      {heading && why}
       {!folded && warning && (
         <p className="rq__warning ac-iconline" data-tone={warning.tone}>
           <Icon name={warning.icon} size={14} />
@@ -525,7 +531,7 @@ export function RequestCard({
     <div
       ref={root}
       className={cx(
-        "rq",
+        "rq ac-msgcard",
         // An agent asking a person: in a message, one of its bubbles.
         ASKS.has(kind) && "rq--ask",
         muted && "rq--muted",
@@ -753,7 +759,6 @@ export function RequestOpen({
  * words leading it (`lead`), one sentence, and the footer's buttons, the main one first.
  */
 export function RequestNote({
-  agent,
   title,
   lead,
   label = title,
@@ -778,8 +783,7 @@ export function RequestNote({
   const { t } = useTranslation();
   return (
     // biome-ignore lint/a11y/useSemanticElements: a labelled group inside a message, not a fieldset
-    <div className="rq rq--note" role="group" aria-label={label}>
-      <CardSky color={colorOf(agent)} seeThrough />
+    <div className="rq rq--note ac-msgcard" role="group" aria-label={label}>
       {title && (
         <p className="rq__title">
           <span className="ac-hintline">
