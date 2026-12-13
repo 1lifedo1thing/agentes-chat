@@ -986,9 +986,9 @@ test("a return to an older /v address goes on to the connect page with what the 
   expect(screen().getByRole("heading", { level: 1, name: "Linear connected" })).toBeTruthy();
 });
 
-test("an approval page shows the request as the app's card does, and takes one decision", async () => {
+test("an approval page shows only the request, as the app's card does, and takes one decision", async () => {
   const { state } = await open(viewState("approval"));
-  expect(screen().getByRole("heading", { level: 1, name: "An agent waits for your answer" })).toBeTruthy();
+  expect(screen().queryByRole("heading", { level: 1 })).toBeNull();
   expect(text()).toContain("Ada");
   expect(text()).toContain("The release passed every check.");
   await click(screen().getByRole("button", { name: "Approve" }));

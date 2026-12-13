@@ -2685,9 +2685,6 @@
           "empty": "Colle d'abord la chaîne de connexion."
         }
       },
-      "approval": {
-        "lead": "Un agent attend ta réponse"
-      },
       "screen": {
         "hint": "Faites glisser pour déplacer. Touchez pour cliquer. Maintenez pour faire glisser. Deux doigts pour faire défiler.",
         "pasteFailed": "Impossible de lire ce que vous avez copié. Collez-le dans le champ."

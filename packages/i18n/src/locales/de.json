@@ -2599,9 +2599,6 @@
           "empty": "Füge zuerst den Verbindungsstring ein."
         }
       },
-      "approval": {
-        "lead": "Ein Agent wartet auf deine Antwort"
-      },
       "screen": {
         "hint": "Ziehen zum Bewegen. Tippen zum Klicken. Halten zum Ziehen. Zwei Finger zum Scrollen.",
         "pasteFailed": "Das Kopierte ließ sich nicht lesen. Füge es stattdessen in das Feld ein."

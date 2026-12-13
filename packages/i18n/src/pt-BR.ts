@@ -2754,9 +2754,6 @@ export const ptBR = {
           empty: "Cole a string de conexão primeiro.",
         },
       },
-      approval: {
-        lead: "Um agente espera sua resposta",
-      },
       screen: {
         hint: "Arraste para mover. Toque para clicar. Segure para arrastar. Dois dedos para rolar.",
         pasteFailed: "Não deu para ler o que você copiou. Cole no campo.",

@@ -6348,9 +6348,6 @@
   "surface.view.connect.database.empty": {
     "value": "Paste the connection string first."
   },
-  "surface.view.approval.lead": {
-    "value": "An agent waits for your answer"
-  },
   "surface.view.screen.hint": {
     "value": "Drag to move. Tap to click. Hold to drag. Two fingers to scroll."
   },

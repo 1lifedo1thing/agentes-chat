@@ -2596,9 +2596,6 @@
           "empty": "Plak eerst de verbindingsstring."
         }
       },
-      "approval": {
-        "lead": "Een agent wacht op je antwoord"
-      },
       "screen": {
         "hint": "Sleep om te bewegen. Tik om te klikken. Houd vast om te slepen. Twee vingers om te scrollen.",
         "pasteFailed": "Kon niet lezen wat je hebt gekopieerd. Plak het in het veld."

@@ -2684,9 +2684,6 @@
           "empty": "Pega la cadena de conexión primero."
         }
       },
-      "approval": {
-        "lead": "Un agente espera tu respuesta"
-      },
       "screen": {
         "hint": "Arrastra para mover. Toca para hacer clic. Mantén pulsado para arrastrar. Dos dedos para desplazarte.",
         "pasteFailed": "No se pudo leer lo que copiaste. Pégalo en el campo."

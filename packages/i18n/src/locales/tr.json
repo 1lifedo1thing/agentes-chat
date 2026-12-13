@@ -2595,9 +2595,6 @@
           "empty": "Önce bağlantı dizesini yapıştır."
         }
       },
-      "approval": {
-        "lead": "Bir ajan cevabını bekliyor"
-      },
       "screen": {
         "hint": "Taşımak için sürükleyin. Tıklamak için dokunun. Sürüklemek için basılı tutun. Kaydırmak için iki parmak.",
         "pasteFailed": "Kopyaladığınız okunamadı. Alana yapıştırın."

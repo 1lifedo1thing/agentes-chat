@@ -2773,9 +2773,6 @@
           "empty": "Najpierw wklej ciąg połączenia."
         }
       },
-      "approval": {
-        "lead": "Agent czeka na twoją odpowiedź"
-      },
       "screen": {
         "hint": "Przeciągnij, aby przesunąć. Dotknij, aby kliknąć. Przytrzymaj, aby przeciągnąć. Dwa palce, aby przewinąć.",
         "pasteFailed": "Nie udało się odczytać skopiowanej treści. Wklej ją w polu."

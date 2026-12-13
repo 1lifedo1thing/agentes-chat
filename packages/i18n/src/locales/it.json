@@ -2684,9 +2684,6 @@
           "empty": "Prima incolla la stringa di connessione."
         }
       },
-      "approval": {
-        "lead": "Un agente aspetta la tua risposta"
-      },
       "screen": {
         "hint": "Trascina per muovere. Tocca per fare clic. Tieni premuto per trascinare. Due dita per scorrere.",
         "pasteFailed": "Non è stato possibile leggere ciò che hai copiato. Incollalo nel campo."

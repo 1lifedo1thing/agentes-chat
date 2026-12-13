@@ -2508,9 +2508,6 @@
           "empty": "Tempel string koneksinya dulu."
         }
       },
-      "approval": {
-        "lead": "Ada agen yang menunggu jawabanmu"
-      },
       "screen": {
         "hint": "Geser untuk memindahkan. Ketuk untuk mengeklik. Tahan untuk menyeret. Dua jari untuk menggulir.",
         "pasteFailed": "Tidak bisa membaca yang Anda salin. Tempelkan di kolom."

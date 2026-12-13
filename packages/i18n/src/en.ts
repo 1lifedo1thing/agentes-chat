@@ -2922,10 +2922,6 @@ export const en = {
           empty: "Paste the connection string first.",
         },
       },
-      /** The page to decide an agent's request, opened from the outside chat. */
-      approval: {
-        lead: "An agent waits for your answer",
-      },
       screen: {
         /** Under the trackpad: its four gestures. */
         hint: "Drag to move. Tap to click. Hold to drag. Two fingers to scroll.",
