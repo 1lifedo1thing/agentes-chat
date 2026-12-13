@@ -909,7 +909,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
             </DialogFooter>
           ) : (
             !chosen && (
-              <DialogFooter note={<FootNote>{t("arrival.connect.without")}</FootNote>}>
+              <DialogFooter>
                 <Button onClick={onClose}>{t("arrival.connect.later")}</Button>
               </DialogFooter>
             )
@@ -1164,7 +1164,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
             </DialogFooter>
           ) : (
             !chosen && (
-              <DialogFooter note={<FootNote>{t("arrival.connect.without")}</FootNote>}>
+              <DialogFooter>
                 <Button onClick={onClose}>{t("arrival.connect.later")}</Button>
               </DialogFooter>
             )
@@ -1352,7 +1352,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
           {connected || (chosen && freeDone)
             ? doneFooter
             : !chosen && (
-                <DialogFooter note={<FootNote>{t("arrival.connect.without")}</FootNote>}>
+                <DialogFooter>
                   <Button onClick={onClose}>{t("arrival.connect.later")}</Button>
                 </DialogFooter>
               )}

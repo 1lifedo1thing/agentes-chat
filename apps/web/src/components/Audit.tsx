@@ -365,7 +365,6 @@ function AuditPanel({ row, onClose }: { row: AuditRow; onClose: () => void }) {
           <div className="audit-panel__sent">
             <h4>{t("audit.panel.sent")}</h4>
             <KeyValues entries={Object.entries(input)} />
-            <p className="audit-panel__hint">{t("audit.panel.sentHint")}</p>
           </div>
         )}
         {changeDetails && changeDetails.length > 0 && (

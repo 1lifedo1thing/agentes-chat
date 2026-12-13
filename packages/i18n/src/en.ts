@@ -7667,8 +7667,6 @@ export const en = {
         /** Who thinks as one change per screen (ADR 0032, addendum of 2026-11-10). */
         v2: {
           title: "Who thinks for {{name}}",
-          /** The first screen's footer note: one line. */
-          only: "Only for {{name}}.",
           /** A line on the first screen that opens effort, speed, context and the rest. */
           more: "More options",
           limitHelp: "Meanwhile {{name}} can think with another account that's already connected.",
@@ -20891,7 +20889,6 @@ export const en = {
       sent: "What was sent",
       details: "Details",
       hidden: "hidden",
-      sentHint: "Passwords and keys are never kept here. Long texts are cut.",
       tech: "Technical detail",
       techAction: "Action",
       techTool: "Tool",
@@ -26022,7 +26019,6 @@ export const en = {
       text: "Use a subscription you already have. Nothing changes in your plan.",
       others: "Another plan",
       free: "Start free",
-      without: "Without an AI, agents don't answer.",
       later: "Not now",
     },
   },

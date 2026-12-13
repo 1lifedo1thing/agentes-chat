@@ -7320,7 +7320,6 @@
         "offCloud": "{{computer}} nie odpowiada",
         "v2": {
           "title": "Kto myśli za agenta {{name}}",
-          "only": "Tylko dla: {{name}}.",
           "more": "Więcej opcji",
           "limitHelp": "W międzyczasie {{name}} może myśleć z innym kontem, które jest już połączone.",
           "fullWait": "Po dojściu do limitu {{name}} czeka, aż plan się odnowi.",
@@ -20825,7 +20824,6 @@
       "sent": "Co wysłano",
       "details": "Szczegóły",
       "hidden": "ukryte",
-      "sentHint": "Hasła i klucze nigdy nie są tu przechowywane. Długie teksty są skracane.",
       "tech": "Szczegóły techniczne",
       "techAction": "Akcja",
       "techTool": "Narzędzie",
@@ -25657,7 +25655,6 @@
       "text": "Użyj subskrypcji, którą już masz. W Twoim planie nic się nie zmienia.",
       "others": "Inny plan",
       "free": "Zacznij za darmo",
-      "without": "Bez AI agenci nie odpowiadają.",
       "later": "Nie teraz"
     }
   },

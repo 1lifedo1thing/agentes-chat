@@ -266,8 +266,8 @@ describe("no AI connected: above the composer", () => {
     const first = dialog("Conectar uma IA para o time") as HTMLElement;
     await click(within(first).getByRole("button", { name: /^Claude/ }), 6);
     const panel = within(first).getByRole("region", { name: "Seu plano do Claude" });
-    // Without the computer's name, in a group of its own over a hairline: never read as part of the account.
-    expect(panel.querySelector(".ai-panel__ready")?.textContent).toBe("O computador está pronto.");
+    // Said to a screen reader only: the sign-in coming on says it to the eye.
+    expect(panel.querySelector(".ac-visually-hidden[role=status]")?.textContent).toBe("O computador está pronto.");
     expect((within(first).getByRole("button", { name: "Entrar com Claude" }) as HTMLButtonElement).disabled).toBe(
       false,
     );

@@ -6785,7 +6785,6 @@
         "offCloud": "{{computer}} yanıt vermiyor",
         "v2": {
           "title": "{{name}} için kim düşünüyor",
-          "only": "Yalnızca {{name}} için.",
           "more": "Diğer seçenekler",
           "limitHelp": "Bu arada {{name}}, zaten bağlı olan başka bir hesapla düşünebilir.",
           "fullWait": "Sınırına gelince {{name}}, plan yenilenene kadar bekler.",
@@ -19516,7 +19515,6 @@
       "sent": "Ne gönderildi",
       "details": "Ayrıntılar",
       "hidden": "gizli",
-      "sentHint": "Şifreler ve anahtarlar burada asla saklanmaz. Uzun metinler kısaltılır.",
       "tech": "Teknik ayrıntı",
       "techAction": "İşlem",
       "techTool": "Araç",
@@ -24097,7 +24095,6 @@
       "text": "Zaten sahip olduğunuz bir aboneliği kullanın. Planınızda hiçbir şey değişmez.",
       "others": "Başka bir plan",
       "free": "Ücretsiz başlayın",
-      "without": "Yapay zeka olmadan ajanlar yanıt vermez.",
       "later": "Şimdi değil"
     }
   },

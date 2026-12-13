@@ -7390,9 +7390,6 @@ export const ptBR = {
         v2: {
           title: "Quem pensa pelo {{name}}",
           title_female: "Quem pensa pela {{name}}",
-          /** The first screen's footer note: one line. */
-          only: "Vale só para o {{name}}.",
-          only_female: "Vale só para a {{name}}.",
           /** A line on the first screen that opens effort, speed, context and the rest. */
           more: "Mais opções",
           limitHelp: "Enquanto isso o {{name}} pode pensar com outra conta que já está conectada.",
@@ -20426,7 +20423,6 @@ export const ptBR = {
       sent: "O que foi enviado",
       details: "Detalhes",
       hidden: "escondido",
-      sentHint: "Senhas e chaves nunca ficam guardadas aqui. Textos longos aparecem cortados.",
       tech: "Detalhe técnico",
       techAction: "Ação",
       techTool: "Ferramenta",
@@ -25477,7 +25473,6 @@ export const ptBR = {
       text: "Use uma assinatura que você já tem. Nada muda no seu plano.",
       others: "Outro plano",
       free: "Começar grátis",
-      without: "Sem uma IA, os agentes não respondem.",
       later: "Agora não",
     },
   },

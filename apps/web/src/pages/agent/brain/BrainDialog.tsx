@@ -1347,7 +1347,6 @@ function BrainFlow({ view, onClose, at: link }: { view: AgentBrain; onClose: () 
       // At its limit, its owner's account with the most room, one click away.
       const best = atLimit && can("brain") ? s.offers[0] : undefined;
       return footer({
-        note: t("agentPage.work.brain.v2.only", g),
         main: signIn ? (
           <Button
             variant="primary"

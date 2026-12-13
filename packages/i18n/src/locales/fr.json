@@ -7058,7 +7058,6 @@
         "offCloud": "{{computer}} ne répond pas",
         "v2": {
           "title": "Qui réfléchit pour {{name}}",
-          "only": "Seulement pour {{name}}.",
           "more": "Plus d'options",
           "limitHelp": "En attendant, {{name}} peut réfléchir avec un autre compte déjà connecté.",
           "fullWait": "À sa limite, {{name}} attend que le forfait se renouvelle.",
@@ -20195,7 +20194,6 @@
       "sent": "Ce qui a été envoyé",
       "details": "Détails",
       "hidden": "masqué",
-      "sentHint": "Les mots de passe et les clés ne sont jamais conservés ici. Les textes longs sont coupés.",
       "tech": "Détail technique",
       "techAction": "Action",
       "techTool": "Outil",
@@ -24976,7 +24974,6 @@
       "text": "Utilisez un abonnement que vous avez déjà. Rien ne change dans votre abonnement.",
       "others": "Autre abonnement",
       "free": "Commencer gratuitement",
-      "without": "Sans IA, les agents ne répondent pas.",
       "later": "Pas maintenant"
     }
   },

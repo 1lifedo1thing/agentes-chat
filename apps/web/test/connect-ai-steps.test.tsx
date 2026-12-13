@@ -1795,7 +1795,7 @@ describe("All agents: one plan for the team, a login per agent", () => {
     expect(dialog.querySelector(".arrival-opts .ac-optrow__side, .arrival-opts .ac-optrow__desc")).toBeNull();
     // The footer: the quiet note at its start, "Not now" at its end, a plain button.
     const foot = dialog.querySelector(".ac-dialog__foot") as HTMLElement;
-    expect(shownText(foot)).toBe("Sem uma IA, os agentes não respondem.Agora não");
+    expect(shownText(foot)).toBe("Agora não");
     expect(within(foot).getByRole("button", { name: "Agora não" }).classList.contains("ac-btn--ghost")).toBe(false);
   });
 

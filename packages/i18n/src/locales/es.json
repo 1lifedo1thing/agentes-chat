@@ -7031,7 +7031,6 @@
         "offCloud": "{{computer}} no responde",
         "v2": {
           "title": "Quién piensa por {{name}}",
-          "only": "Solo para {{name}}.",
           "more": "Más opciones",
           "limitHelp": "Mientras tanto, {{name}} puede pensar con otra cuenta que ya está conectada.",
           "fullWait": "En su límite, {{name}} espera a que el plan se renueve.",
@@ -20119,7 +20118,6 @@
       "sent": "Lo que se envió",
       "details": "Detalles",
       "hidden": "oculto",
-      "sentHint": "Aquí nunca se guardan contraseñas ni claves. Los textos largos se recortan.",
       "tech": "Detalle técnico",
       "techAction": "Acción",
       "techTool": "Herramienta",
@@ -24824,7 +24822,6 @@
       "text": "Usa una suscripción que ya tienes. Nada cambia en tu plan.",
       "others": "Otro plan",
       "free": "Empezar gratis",
-      "without": "Sin una IA, los agentes no responden.",
       "later": "Ahora no"
     }
   },

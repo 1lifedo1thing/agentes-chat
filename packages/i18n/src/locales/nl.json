@@ -6835,7 +6835,6 @@
         "offCloud": "{{computer}} reageert niet",
         "v2": {
           "title": "Wie denkt voor {{name}}",
-          "only": "Alleen voor {{name}}.",
           "more": "Meer opties",
           "limitHelp": "Tot die tijd kan {{name}} denken met een ander account dat al gekoppeld is.",
           "fullWait": "Op de limiet wacht {{name}} tot het abonnement vernieuwt.",
@@ -19656,7 +19655,6 @@
       "sent": "Wat er verstuurd is",
       "details": "Details",
       "hidden": "verborgen",
-      "sentHint": "Wachtwoorden en sleutels worden hier nooit bewaard. Lange teksten worden ingekort.",
       "tech": "Technisch detail",
       "techAction": "Actie",
       "techTool": "Tool",
@@ -24359,7 +24357,6 @@
       "text": "Gebruik een abonnement dat je al hebt. Aan je abonnement verandert niets.",
       "others": "Ander abonnement",
       "free": "Gratis beginnen",
-      "without": "Zonder AI antwoorden de agents niet.",
       "later": "Niet nu"
     }
   },

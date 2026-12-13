@@ -37,7 +37,6 @@ import { useOrg } from "@/providers/org";
 import {
   EmptyState,
   Filters,
-  GroupedFooter,
   GroupedHeader,
   GroupedList,
   GroupedRow,
@@ -357,7 +356,6 @@ export function AuditRowScreen({ id }: { id: string }) {
         <>
           <GroupedHeader>{t("audit.panel.sent")}</GroupedHeader>
           <KeyValues entries={sent} />
-          <GroupedFooter>{t("audit.panel.sentHint")}</GroupedFooter>
         </>
       ) : null}
       {changeDetails.length > 0 ? (

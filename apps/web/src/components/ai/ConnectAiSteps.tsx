@@ -1571,19 +1571,12 @@ function PlanSteps({
   return (
     <>
       {wait}
-      {ready &&
-        waited &&
-        (said ? (
-          // The rail says it to the eye, and a screen reader still hears the sign-in come on.
-          <p className="ac-visually-hidden" role="status">
-            {t("connectAi.wait.ready")}
-          </p>
-        ) : (
-          // A group of its own over a hairline, so it never reads as part of the account choice under it.
-          <SettingNote icon="check" live className="ai-panel__ready">
-            {t("connectAi.wait.ready")}
-          </SettingNote>
-        ))}
+      {/* The sign-in coming on says it to the eye; a screen reader still hears it. */}
+      {ready && waited && (
+        <p className="ac-visually-hidden" role="status">
+          {t("connectAi.wait.ready")}
+        </p>
+      )}
       {everyone && steps && !plain && (
         <ul className="ai-panel__who" aria-label={t("connectAi.agentAria")}>
           {forWhom.map((a) => {

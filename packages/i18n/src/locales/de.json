@@ -6817,7 +6817,6 @@
         "offCloud": "{{computer}} antwortet nicht",
         "v2": {
           "title": "Wer für {{name}} denkt",
-          "only": "Gilt nur für {{name}}.",
           "more": "Weitere Optionen",
           "limitHelp": "Bis dahin kann {{name}} mit einem anderen Konto denken, das schon verbunden ist.",
           "fullWait": "Am Limit wartet {{name}}, bis sich der Plan erneuert.",
@@ -19591,7 +19590,6 @@
       "sent": "Was gesendet wurde",
       "details": "Details",
       "hidden": "ausgeblendet",
-      "sentHint": "Passwörter und Schlüssel werden hier nie gespeichert. Lange Texte werden gekürzt.",
       "tech": "Technisches Detail",
       "techAction": "Aktion",
       "techTool": "Tool",
@@ -24179,7 +24177,6 @@
       "text": "Nutze ein Abo, das du schon hast. An deinem Abo ändert sich nichts.",
       "others": "Anderes Abo",
       "free": "Kostenlos starten",
-      "without": "Ohne KI antworten die Agenten nicht.",
       "later": "Nicht jetzt"
     }
   },

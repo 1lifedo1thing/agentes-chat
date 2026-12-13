@@ -6562,7 +6562,6 @@
         "offCloud": "{{computer}} tidak merespons",
         "v2": {
           "title": "Siapa yang berpikir untuk {{name}}",
-          "only": "Hanya untuk {{name}}.",
           "more": "Opsi lainnya",
           "limitHelp": "Sementara itu {{name}} bisa berpikir dengan akun lain yang sudah terhubung.",
           "fullWait": "Saat mencapai batas, {{name}} menunggu paketnya diperbarui.",
@@ -18987,7 +18986,6 @@
       "sent": "Yang dikirim",
       "details": "Detail",
       "hidden": "disembunyikan",
-      "sentHint": "Kata sandi dan kunci tidak pernah disimpan di sini. Teks panjang dipotong.",
       "tech": "Detail teknis",
       "techAction": "Tindakan",
       "techTool": "Alat",
@@ -23537,7 +23535,6 @@
       "text": "Pakai langganan yang sudah kamu punya. Tidak ada yang berubah di paketmu.",
       "others": "Paket lain",
       "free": "Mulai gratis",
-      "without": "Tanpa AI, agen tidak menjawab.",
       "later": "Nanti saja"
     }
   },

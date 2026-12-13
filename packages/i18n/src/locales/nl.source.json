@@ -16738,9 +16738,6 @@
   "agentPage.work.brain.v2.title": {
     "value": "Who thinks for {{name}}"
   },
-  "agentPage.work.brain.v2.only": {
-    "value": "Only for {{name}}."
-  },
   "agentPage.work.brain.v2.more": {
     "value": "More options"
   },
@@ -47924,9 +47921,6 @@
   "audit.panel.hidden": {
     "value": "hidden"
   },
-  "audit.panel.sentHint": {
-    "value": "Passwords and keys are never kept here. Long texts are cut."
-  },
   "audit.panel.tech": {
     "value": "Technical detail"
   },
@@ -58710,9 +58704,6 @@
   },
   "arrival.connect.free": {
     "value": "Start free"
-  },
-  "arrival.connect.without": {
-    "value": "Without an AI, agents don't answer."
   },
   "arrival.connect.later": {
     "value": "Not now"
