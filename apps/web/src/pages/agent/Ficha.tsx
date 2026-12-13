@@ -1,9 +1,9 @@
 import type { Routine } from "@agenteschat/client";
 import { useAgentDetail, useAgentSkills, useRoutines, useUsage } from "@agenteschat/client";
 import { audienceSummary, editorsMode, editorsOf, editorsSummary, modeOf } from "@agenteschat/client/lib/audience";
-import { formatMonth, formatPercent, formatUsd, whenAt } from "@agenteschat/client/lib/format";
+import { formatMonth, formatPercent, formatUsd, upcomingAt } from "@agenteschat/client/lib/format";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { routineIdleKey } from "@agenteschat/client/lib/routine-view";
+import { zoneOf } from "@agenteschat/client/lib/routines";
 import {
   Avatar,
   Button,
@@ -29,7 +29,7 @@ import { useDirectory } from "@/hooks/useDirectory";
 import { usePersonalView } from "@/hooks/usePersonalView";
 import type { Field } from "@/lib/agent-edit";
 import { planMeterText, usageShown } from "@/lib/plan-usage";
-import { isDoneOnce, useRoutineControls } from "@/pages/RoutinesPage";
+import { isDoneOnce, useRoutineControls, useWhen } from "@/pages/RoutinesPage";
 import { AgentAsksLine, agentConnectorTools } from "./AgentTools";
 import { ComputerNow } from "./ComputerNow";
 import { useAgentEdit } from "./context";
@@ -94,12 +94,9 @@ export function Ficha() {
   // A one-off that already fired and finished is past: Routines keeps it under its done ones.
   const mine = (routines.data ?? []).filter((r) => r.agentId === agent.id && !isDoneOnce(r));
   const next = mine
-    .flatMap((r) => (r.active && r.nextRunAt ? [r.nextRunAt] : []))
-    .sort()
+    .flatMap((r) => (r.nextRunAt ? [{ at: r.nextRunAt, zone: zoneOf(r) }] : []))
+    .sort((a, b) => a.at.localeCompare(b.at))
     .at(0);
-  // With no next run: what a switched-on one waits for, else paused.
-  const on = mine.find((r) => r.active);
-  const idle = (on && routineIdleKey(on)) ?? "routines.paused";
 
   return (
     <>
@@ -243,7 +240,14 @@ export function Ficha() {
               icon={<Icon name="routines" size={16} />}
               label={t("agentPage.overview.routines")}
               value={mine.map((r) => r.name).join(", ")}
-              sub={next ? t("agentPage.overview.nextRun", { when: whenAt(t, locale, next) }) : t(idle)}
+              sub={
+                next
+                  ? t("agentPage.overview.nextRun", { when: upcomingAt(t, locale, next.at, undefined, next.zone) })
+                  : // One that waits for an event (a PR, an email) has no next time and isn't paused.
+                    mine.some((r) => r.active)
+                    ? null
+                    : t("agentPage.overview.paused")
+              }
               open={shownOpen === "routines"}
               openLabel={t("agentPage.overview.routines")}
               onOpen={() => setOpen("routines")}
@@ -537,7 +541,7 @@ function RoutineLine({ routine: r, onGo }: { routine: Routine; onGo: () => void 
   const { t, i18n } = useTranslation();
   const { org } = useOrg();
   const controls = useRoutineControls(r);
-  const idle = routineIdleKey(r);
+  const when = useWhen();
   return (
     <li className="agp-li ac-faceline">
       <span className="agp-ib">
@@ -554,9 +558,14 @@ function RoutineLine({ routine: r, onGo }: { routine: Routine; onGo: () => void 
           {r.name}
         </Link>
         <span>
-          {idle || !r.nextRunAt
-            ? t(idle ?? "routines.paused")
-            : t("agentPage.overview.nextRun", { when: whenAt(t, i18n.language, r.nextRunAt) })}
+          {r.nextRunAt
+            ? t("agentPage.overview.nextRun", {
+                when: upcomingAt(t, i18n.language, r.nextRunAt, undefined, zoneOf(r)),
+              })
+            : // On and waiting for its event (a PR, an email): what starts it, never "paused".
+              r.active
+              ? when(r)
+              : t("agentPage.overview.paused")}
         </span>
       </span>
       {r.canManage && (

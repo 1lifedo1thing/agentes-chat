@@ -868,24 +868,35 @@ describe("Chat: what a routine found", () => {
 });
 
 describe("an agent's routines on its page", () => {
-  test("an event routine switched on waits for its event; one switched off is paused", async () => {
-    const { api } = withRoutines([
+  test("one on and waiting for its event says what starts it, never Pausada; a paused one says Pausada", async () => {
+    const r = withRoutines([
       routine({
-        id: "rt-ev",
-        name: "Erros novos",
-        trigger: { type: "event", event: "issue.created" },
+        id: "rt-pr",
+        name: "Revisar PR aberto",
+        agentId: ADA_ID,
+        trigger: { type: "event", event: "github.pr_opened" },
         nextRunAt: null,
       }),
-      routine({ id: "rt-off", name: "Relatório do mês", active: false, state: "paused" }),
+      routine({
+        id: "rt-month",
+        name: "Relatório do mês",
+        agentId: ADA_ID,
+        active: false,
+        nextRunAt: null,
+        state: "paused",
+      }),
     ]);
-    await renderApp(`/org/${ORG_ID}/agents/${ATLAS_ID}?tab=overview`, { api });
+    await renderApp(`/org/${ORG_ID}/agents/${ADA_ID}`, { api: r.api });
     await settle(8);
-    const team = screen().getByRole("region", { name: "Com quem" });
-    await click(within(team).getByRole("button", { name: "Rotinas" }));
+    const row = screen().getByRole("button", { name: "Rotinas" });
+    // One of them is on: the row says no "paused" for them all.
+    expect(row.textContent).not.toContain("pausada");
+    await act(async () => fireEvent.click(row));
     await settle(2);
     const dialog = screen().getByRole("dialog", { name: "Rotinas" });
-    const line = (name: string) => within(dialog).getByRole("link", { name }).nextElementSibling?.textContent;
-    expect(line("Erros novos")).toBe("Espera o próximo evento");
-    expect(line("Relatório do mês")).toBe("Pausada");
+    const line = (name: string) => within(dialog).getByRole("link", { name }).closest("li") as HTMLElement;
+    expect(line("Revisar PR aberto").textContent).toContain("PR aberto no GitHub");
+    expect(line("Revisar PR aberto").textContent).not.toContain("pausada");
+    expect(line("Relatório do mês").textContent).toContain("pausada");
   });
 });

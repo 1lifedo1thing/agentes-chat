@@ -272,6 +272,7 @@ export type NextLine =
 export function nextLine(
   r: Pick<Routine, "state" | "trigger" | "active" | "lastRun" | "recentRuns" | "nextRunAt">,
   now: Date,
+  listed?: readonly string[],
 ): NextLine {
   if (isRunning(r)) return { kind: "running" };
   if (hasFired(r)) return r.lastRun ? { kind: "fired", at: r.lastRun.at } : { kind: "canceled" };
@@ -282,25 +283,15 @@ export function nextLine(
     return { kind: waits, week };
   }
   if (!r.nextRunAt) return { kind: "none" };
-  const ms = new Date(r.nextRunAt).getTime() - now.getTime();
+  const next = Date.parse(r.nextRunAt);
+  const ms = next - now.getTime();
   if (ms <= 60_000) return { kind: "soon" };
   if (ms < 3_600_000) return { kind: "minutes", minutes: Math.floor(ms / 60_000) };
   if (ms < 20 * 3_600_000)
     return { kind: "hours", h: Math.floor(ms / 3_600_000), m: Math.floor((ms % 3_600_000) / 60_000) };
+  // The detail screen already lists its dated runs. Relative countdowns and live statuses still add information.
+  if (listed?.some((iso) => Date.parse(iso) === next)) return { kind: "none" };
   return { kind: "at", iso: r.nextRunAt };
-}
-
-/**
- * The short line under a routine's name outside Rotinas (an agent's page), when no next run is said: paused, or what a
- * switched-on one started by something happening waits for. Null: say its next run.
- */
-export function routineIdleKey(
-  r: Pick<Routine, "active" | "nextRunAt" | "trigger">,
-): "routines.paused" | (typeof WAITING_KEYS)[keyof typeof WAITING_KEYS] | null {
-  if (!r.active) return "routines.paused";
-  const waits = waitsFor(r);
-  if (waits) return WAITING_KEYS[waits];
-  return r.nextRunAt ? null : "routines.paused";
 }
 
 /**
