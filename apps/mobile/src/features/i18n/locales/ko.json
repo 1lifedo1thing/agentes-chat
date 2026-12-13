@@ -2150,7 +2150,6 @@
     "ask": {
       "called": "{{name}}님이 {{org}}에 초대했어요.",
       "calledNoName": "{{org}}의 초대예요.",
-      "approves": "{{org}}의 누군가가 참여를 승인해요.",
       "youTitle": "이제 함께하기만 하면 돼요.",
       "emailConfirmed": "이메일 확인됨",
       "haveAccount": "계정이 있어요",

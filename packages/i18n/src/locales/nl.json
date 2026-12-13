@@ -830,7 +830,7 @@
       "fullLead": "Vraag {{name}} om een nieuwe link.",
       "fullLeadNoName": "Vraag wie hem stuurde om een nieuwe link.",
       "hello": "Hoi. Dit is de uitnodiging van {{org}}.",
-      "emailLead": "Wat is je e-mailadres? Een beheerder keurt elke nieuwe persoon goed.",
+      "emailLead": "Wat is je e-mailadres?",
       "haveAccountSignIn": "Heb je al een account? Log in",
       "stepOf": "Stap {{n}} van {{total}}",
       "codeTitle": "Ik heb een code gestuurd naar {{email}}.",

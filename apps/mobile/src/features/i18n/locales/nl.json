@@ -2255,7 +2255,6 @@
     "ask": {
       "called": "{{name}} nodigt je uit voor {{org}}.",
       "calledNoName": "Dit is de uitnodiging van {{org}}.",
-      "approves": "Iemand van {{org}} keurt je aanvraag goed.",
       "youTitle": "Alleen jij ontbreekt nog.",
       "emailConfirmed": "E-mail bevestigd",
       "haveAccount": "Ik heb een account",

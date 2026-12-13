@@ -810,7 +810,7 @@
       "fullLead": "Minta tautan baru ke {{name}}.",
       "fullLeadNoName": "Minta tautan baru ke orang yang mengirimnya.",
       "hello": "Hai. Ini undangan dari {{org}}.",
-      "emailLead": "Apa email-mu? Admin menyetujui setiap orang baru.",
+      "emailLead": "Apa email-mu?",
       "haveAccountSignIn": "Sudah punya akun? Masuk",
       "stepOf": "Langkah {{n}} dari {{total}}",
       "codeTitle": "Saya sudah mengirim kode ke {{email}}.",

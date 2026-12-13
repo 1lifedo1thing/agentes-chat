@@ -2362,7 +2362,6 @@ export const featureKeysPtBR = {
     ask: {
       called: "{{name}} chamou você para a {{org}}.",
       calledNoName: "Este é o convite da {{org}}.",
-      approves: "Alguém da {{org}} aprova sua entrada.",
       youTitle: "Só falta você.",
       emailConfirmed: "E-mail confirmado",
       haveAccount: "Já tenho conta",

@@ -5543,9 +5543,6 @@
   "invite.ask.calledNoName": {
     "value": "This is {{org}}'s invitation."
   },
-  "invite.ask.approves": {
-    "value": "Someone at {{org}} approves your joining."
-  },
   "invite.ask.youTitle": {
     "value": "Only you are missing."
   },

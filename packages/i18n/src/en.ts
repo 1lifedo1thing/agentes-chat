@@ -908,7 +908,7 @@ export const en = {
       fullLeadNoName: "Ask whoever sent it for a new link.",
       // Signed out where email goes out: one question per screen, then the page waits for the answer (ADR 0090).
       hello: "Hi. This is {{org}}'s invitation.",
-      emailLead: "What's your email? An admin approves each new person.",
+      emailLead: "What's your email?",
       haveAccountSignIn: "Already have an account? Sign in",
       stepOf: "Step {{n}} of {{total}}",
       codeTitle: "I sent a code to {{email}}.",

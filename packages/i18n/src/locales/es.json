@@ -850,7 +850,7 @@
       "fullLead": "Pídele un enlace nuevo a {{name}}.",
       "fullLeadNoName": "Pide un enlace nuevo a quien te lo mandó.",
       "hello": "Hola. Esta es la invitación de {{org}}.",
-      "emailLead": "¿Cuál es tu correo? Un admin aprueba a cada persona nueva.",
+      "emailLead": "¿Cuál es tu correo?",
       "haveAccountSignIn": "¿Ya tienes una cuenta? Inicia sesión",
       "stepOf": "Paso {{n}} de {{total}}",
       "codeTitle": "Envié un código a {{email}}.",

@@ -2150,7 +2150,6 @@
     "ask": {
       "called": "{{name}}さんから{{org}}に誘われました。",
       "calledNoName": "{{org}}からの招待です。",
-      "approves": "{{org}}の誰かがあなたの参加を承認します。",
       "youTitle": "あとはあなただけです。",
       "emailConfirmed": "メールアドレスを確認しました",
       "haveAccount": "アカウントがあります",

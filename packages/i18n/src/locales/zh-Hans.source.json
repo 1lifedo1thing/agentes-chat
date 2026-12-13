@@ -2043,7 +2043,7 @@
     "value": "Hi. This is {{org}}'s invitation."
   },
   "invite.ask.emailLead": {
-    "value": "What's your email? An admin approves each new person."
+    "value": "What's your email?"
   },
   "invite.ask.haveAccountSignIn": {
     "value": "Already have an account? Sign in"

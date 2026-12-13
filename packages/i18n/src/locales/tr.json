@@ -830,7 +830,7 @@
       "fullLead": "{{name}} kişisinden yeni bir bağlantı isteyin.",
       "fullLeadNoName": "Bağlantıyı gönderen kişiden yeni bir bağlantı isteyin.",
       "hello": "Merhaba. Bu, {{org}} çalışma alanının daveti.",
-      "emailLead": "E-postanız nedir? Her yeni kişiyi bir yönetici onaylar.",
+      "emailLead": "E-postanız nedir?",
       "haveAccountSignIn": "Zaten bir hesabınız var mı? Giriş yapın",
       "stepOf": "Adım {{n}}/{{total}}",
       "codeTitle": "{{email}} adresine bir kod gönderdim.",

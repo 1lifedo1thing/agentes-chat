@@ -2150,7 +2150,6 @@
     "ask": {
       "called": "{{name}} 叫你加入 {{org}}。",
       "calledNoName": "这是 {{org}} 的邀请。",
-      "approves": "{{org}} 会有人批准你加入。",
       "youTitle": "就差你了。",
       "emailConfirmed": "邮箱已确认",
       "haveAccount": "我已有账号",

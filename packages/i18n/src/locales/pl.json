@@ -870,7 +870,7 @@
       "fullLead": "Poproś {{name}} o nowy link.",
       "fullLeadNoName": "Poproś osobę, która go wysłała, o nowy link.",
       "hello": "Cześć. To zaproszenie od {{org}}.",
-      "emailLead": "Jaki jest twój e-mail? Każdą nową osobę zatwierdza administrator.",
+      "emailLead": "Jaki jest twój e-mail?",
       "haveAccountSignIn": "Masz już konto? Zaloguj się",
       "stepOf": "Krok {{n}} z {{total}}",
       "codeTitle": "Wysłałem kod na {{email}}.",

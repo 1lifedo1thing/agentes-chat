@@ -2255,7 +2255,6 @@
     "ask": {
       "called": "{{name}} hat dich zu {{org}} eingeladen.",
       "calledNoName": "Das ist die Einladung von {{org}}.",
-      "approves": "Jemand bei {{org}} stimmt deinem Beitritt zu.",
       "youTitle": "Nur du fehlst noch.",
       "emailConfirmed": "E-Mail bestätigt",
       "haveAccount": "Ich habe ein Konto",

@@ -810,7 +810,7 @@
       "fullLead": "请向 {{name}} 要一个新链接。",
       "fullLeadNoName": "请向发送链接的人要一个新链接。",
       "hello": "你好，这是 {{org}} 的邀请。",
-      "emailLead": "你的邮箱是什么？每位新成员都需要管理员批准。",
+      "emailLead": "你的邮箱是什么？",
       "haveAccountSignIn": "已经有账号？登录",
       "stepOf": "第 {{n}} 步，共 {{total}} 步",
       "codeTitle": "我已向 {{email}} 发送了验证码。",
