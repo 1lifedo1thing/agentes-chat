@@ -40,14 +40,7 @@ import { useOpenAgentPanel } from "./agent-panel-context";
 import { SiteIcon } from "./browser/SiteIcon";
 import { ChangeInChat } from "./ChangeLine";
 import { useOrg } from "./org-context";
-import {
-  AnswerWords,
-  type RequestAnswer,
-  RequestCard,
-  RequestChoices,
-  showRequest,
-  useExpired,
-} from "./RequestCard";
+import { AnswerWords, type RequestAnswer, RequestCard, RequestChoices, showRequest, useExpired } from "./RequestCard";
 import { savesToVault, VaultSaveLine, vaultSaveInput } from "./vault/VaultSave";
 import "./proposals.css";
 

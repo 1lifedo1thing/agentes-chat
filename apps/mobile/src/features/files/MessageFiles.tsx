@@ -176,12 +176,7 @@ export function MessageFiles({ files: all, align = "start" }: { files: MessageFi
           <FileHold
             file={only.file}
             detail={only.detail}
-            onOpen={() =>
-              openMedia(
-                { id: only.file.id, title: only.file.title, detail: only.detail },
-                media,
-              )
-            }
+            onOpen={() => openMedia({ id: only.file.id, title: only.file.title, detail: only.detail }, media)}
           >
             {(onHold) => (
               <InlineImage
@@ -448,9 +443,7 @@ function InlineVideo({
           width={box.width}
           height={box.height}
           // Its corner opens the same viewer as the pictures: one place where media opens.
-          opens={
-            detail ? { file: { id: file.id, title: file.title, detail }, siblings } : undefined
-          }
+          opens={detail ? { file: { id: file.id, title: file.title, detail }, siblings } : undefined}
           onFailed={() => setFailed(true)}
         />
       ) : (

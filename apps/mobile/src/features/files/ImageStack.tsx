@@ -93,9 +93,7 @@ export function ImageStack({
   // Opening the pictures is plain navigation: no haptic (a swipe through the stack has its own).
   const open = (at: number) => {
     if (!openable) return;
-    const deck = images.map(
-      ({ file, detail }): FileRef => ({ id: file.id, title: file.title, detail }),
-    );
+    const deck = images.map(({ file, detail }): FileRef => ({ id: file.id, title: file.title, detail }));
     const tapped = deck[at];
     if (tapped) openMedia(tapped, siblings ?? deck, bringOnTop);
   };
