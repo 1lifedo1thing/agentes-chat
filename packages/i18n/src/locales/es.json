@@ -3106,7 +3106,6 @@
     "composerLabel": "Mensaje en #{{channel}}",
     "composerDm": "Mensaje para {{name}}",
     "groupYou": "Tú",
-    "composerPlaceholder": "Mensaje en #{{channel}} · usa @ para llamar a un agente",
     "send": "Enviar",
     "attach": "Adjuntar archivo",
     "writing": "escribiendo…",
@@ -5898,7 +5897,6 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Necesito tu OK para seguir:",
     "askPlainOther": "Necesito un OK para seguir:",
-    "seeEmail": "Ver el correo",
     "seeDetails": "Ver detalles",
     "notNow": "Ahora no",
     "askMany_one": "Necesito tu OK para seguir con esto:",
@@ -5907,6 +5905,9 @@
     "askManyOther_one": "Necesito un OK para seguir con esto:",
     "askManyOther_many": "Necesito un OK para seguir con estas {{count}}:",
     "askManyOther_other": "Necesito un OK para seguir con estas {{count}}:",
+    "groupHead_one": "{{name}} pide {{count}} aprobación",
+    "groupHead_many": "{{name}} pide {{count}} aprobaciones",
+    "groupHead_other": "{{name}} pide {{count}} aprobaciones",
     "all": {
       "approve": "Aprobar todo",
       "refuse": "Rechazar todo",
@@ -5915,13 +5916,6 @@
       "waitingCount_one": "{{count}} pendiente",
       "waitingCount_many": "{{count}} pendientes",
       "waitingCount_other": "{{count}} pendientes"
-    },
-    "run": {
-      "head_one": "{{count}} pedido de {{name}} para {{what}}",
-      "head_many": "{{count}} pedidos de {{name}} para {{what}}",
-      "head_other": "{{count}} pedidos de {{name}} para {{what}}",
-      "approve": "Aprobar todos",
-      "show": "Ver cada uno"
     },
     "always": {
       "button": "Aprobar siempre",
@@ -6023,8 +6017,6 @@
       "revert": "Se puede deshacer con un revert",
       "unsent": "Queda en borradores: no se envía nada"
     },
-    "seeAll": "Ver todo",
-    "seeRequest": "Ver la solicitud completa",
     "seeWholeText": "Ver el texto completo",
     "requestDetails": "Detalles de la solicitud",
     "validUntil": "Válida hasta {{when}}",
@@ -21008,8 +21000,6 @@
     },
     "line": {
       "working": "En segundo plano · {{duration}}",
-      "next": "próxima actualización en unos {{minutes}} min",
-      "nextSoon": "próxima actualización en cualquier momento",
       "queued": "En cola · empieza cuando termine otro de los trabajos de {{agent}} (n.º {{position}} en la cola)",
       "waitingApprovalYou": "Esperando tu aprobación",
       "waitingApproval": "Esperando aprobación",

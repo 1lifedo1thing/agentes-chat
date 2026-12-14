@@ -7323,9 +7323,6 @@
   "channel.groupYou": {
     "value": "You"
   },
-  "channel.composerPlaceholder": {
-    "value": "Message #{{channel}} · use @ to call an agent"
-  },
   "channel.send": {
     "value": "Send"
   },
@@ -14009,9 +14006,6 @@
   "approval.askPlainOther": {
     "value": "I need an OK to go on:"
   },
-  "approval.seeEmail": {
-    "value": "See the email"
-  },
   "approval.seeDetails": {
     "value": "See details"
   },
@@ -14028,6 +14022,12 @@
     "value": {
       "one": "I need an OK for this to go on:",
       "other": "I need an OK for these {{count}} to go on:"
+    }
+  },
+  "approval.groupHead": {
+    "value": {
+      "one": "{{name}} asks for {{count}} approval",
+      "other": "{{name}} asks for {{count}} approvals"
     }
   },
   "approval.all.approve": {
@@ -14047,18 +14047,6 @@
       "one": "{{count}} waiting",
       "other": "{{count}} waiting"
     }
-  },
-  "approval.run.head": {
-    "value": {
-      "one": "{{count}} request from {{name}} to {{what}}",
-      "other": "{{count}} requests from {{name}} to {{what}}"
-    }
-  },
-  "approval.run.approve": {
-    "value": "Approve all"
-  },
-  "approval.run.show": {
-    "value": "See each one"
   },
   "approval.always.button": {
     "value": "Always approve"
@@ -14323,12 +14311,6 @@
   },
   "approval.warning.unsent": {
     "value": "Stays in drafts: nothing is sent"
-  },
-  "approval.seeAll": {
-    "value": "See all"
-  },
-  "approval.seeRequest": {
-    "value": "See the whole request"
   },
   "approval.seeWholeText": {
     "value": "See the whole text"
@@ -50015,12 +49997,6 @@
   },
   "work.line.working": {
     "value": "In the background · {{duration}}"
-  },
-  "work.line.next": {
-    "value": "next update in about {{minutes}} min"
-  },
-  "work.line.nextSoon": {
-    "value": "next update any moment now"
   },
   "work.line.queued": {
     "value": "In line · starts when one of {{agent}}'s other jobs ends (#{{position}} in line)"

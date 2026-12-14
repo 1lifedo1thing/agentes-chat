@@ -531,3 +531,6 @@ export function durationText(t: TFunction, ms: number) {
 /** Sentences as one line, in the language's own way of joining them (`common.joinSentences`); empty ones are left out. */
 export const joinSentences = (t: TFunction, ...lines: (string | null | undefined | false)[]) =>
   lines.filter((l): l is string => Boolean(l)).reduce((a, b) => (a ? t("common.joinSentences", { a, b }) : b), "");
+
+/** Text matched as itself inside a `RegExp` (mirrors engine `format.ts`). */
+export const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

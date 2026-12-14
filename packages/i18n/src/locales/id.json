@@ -2878,7 +2878,6 @@
     "composerLabel": "Kirim pesan ke #{{channel}}",
     "composerDm": "Kirim pesan ke {{name}}",
     "groupYou": "Anda",
-    "composerPlaceholder": "Kirim pesan ke #{{channel}} · pakai @ untuk memanggil agen",
     "send": "Kirim",
     "attach": "Lampirkan file",
     "writing": "menulis…",
@@ -5517,22 +5516,17 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Aku perlu persetujuanmu untuk lanjut:",
     "askPlainOther": "Aku perlu persetujuan untuk lanjut:",
-    "seeEmail": "Lihat email",
     "seeDetails": "Lihat detail",
     "notNow": "Jangan sekarang",
     "askMany_other": "Aku perlu persetujuanmu agar {{count}} hal ini bisa lanjut:",
     "askManyOther_other": "Aku perlu persetujuan agar {{count}} hal ini bisa lanjut:",
+    "groupHead_other": "{{name}} meminta {{count}} persetujuan",
     "all": {
       "approve": "Setujui semua",
       "refuse": "Tolak semua",
       "partial": "Kamu bisa memutuskan {{mine}} dari {{count}}: Setujui semua hanya mencakup itu. Sisanya menunggu {{who}}.",
       "partialAdmin": "admin",
       "waitingCount_other": "{{count}} menunggu"
-    },
-    "run": {
-      "head_other": "{{count}} permintaan dari {{name}} untuk {{what}}",
-      "approve": "Setujui semua",
-      "show": "Lihat satu per satu"
     },
     "always": {
       "button": "Selalu setujui",
@@ -5634,8 +5628,6 @@
       "revert": "Bisa dibatalkan dengan revert",
       "unsent": "Tetap di draf: tidak ada yang dikirim"
     },
-    "seeAll": "Lihat semua",
-    "seeRequest": "Lihat seluruh permintaan",
     "seeWholeText": "Lihat seluruh teks",
     "requestDetails": "Detail permintaan",
     "validUntil": "Berlaku sampai {{when}}",
@@ -19830,8 +19822,6 @@
     },
     "line": {
       "working": "Di latar belakang · {{duration}}",
-      "next": "kabar berikutnya sekitar {{minutes}} mnt lagi",
-      "nextSoon": "kabar berikutnya sebentar lagi",
       "queued": "Dalam antrean · mulai saat salah satu pekerjaan lain {{agent}} selesai (antrean ke-{{position}})",
       "waitingApprovalYou": "Menunggu persetujuanmu",
       "waitingApproval": "Menunggu persetujuan",
