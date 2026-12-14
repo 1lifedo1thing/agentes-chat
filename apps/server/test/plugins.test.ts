@@ -353,13 +353,13 @@ test("the catalog: each plugin as the store draws it, never a field's Vault name
   expect(byId["google-play"]).toMatchObject({
     fields: [{ id: "serviceAccount", kind: "file", accept: ".json", maxBytes: 8192 }],
   });
-  // HeyGen asks for nothing: the person signs in from the agent's terminal, on the account's own credits.
+  // HeyGen asks for nothing first: the person types the code its program asks for on HeyGen's page.
   expect(byId.heygen).toMatchObject({
     category: "marketing",
-    notice: "paid",
+    notice: null,
     fields: [],
     keyOnServer: false,
-    steps: ["program", "terminal", "check"],
+    steps: ["program", "device", "check"],
   });
 });
 
