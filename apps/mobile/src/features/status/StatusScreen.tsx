@@ -38,8 +38,9 @@ const TEXT_MAX = 100;
 /**
  * Status (ADR 0084), pushed from Você on the grouped gray, "Salvar" in the bar: the line with its emoji key and ✕, the
  * suggestions (each fills the line, its emoji, when it clears and how you appear), "Limpar depois de" (with a line),
- * "Aparecer como" (Online, Ausente, Ocupado, Oculto) and "Limpar status" when one is saved. The emoji is picked in its grid's sheet, the end in the app's short menu; the
- * line sits in a grouped card as every field does, the suggestions are the app's chips.
+ * "Aparecer como" (Online, Ausente, Ocupado, Oculto) and "Limpar status" when one is saved. The emoji is picked in its
+ * grid's sheet, the end in the app's short menu; the line sits in a grouped card as every field does, the suggestions
+ * are the app's chips.
  */
 export function StatusScreen() {
   return (

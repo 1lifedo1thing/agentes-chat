@@ -1856,8 +1856,7 @@
     "sent": "보냄",
     "answered": "내 답변: {{choice}}",
     "failed": "보내지 못했어요. 다시 시도해 주세요.",
-    "all": "모두 보기",
-    "closes": "닫기"
+    "all": "모두 보기"
   },
   "contextMenu": {
     "label": "작업",
@@ -2207,7 +2206,6 @@
       "agentSettings": "{{name}} 설정"
     },
     "sidebarSetup": {
-      "description": "사이드바 위쪽에 항상 보일 항목을 고르세요. 이 워크스페이스에서 나에게만 적용돼요.",
       "always": "항상",
       "more": "더 보기 안에",
       "auto": "새 항목 있을 때",
@@ -2919,7 +2917,6 @@
     "composerLabel": "#{{channel}}에 메시지 보내기",
     "composerDm": "{{name}}에게 메시지 보내기",
     "groupYou": "나",
-    "composerPlaceholder": "#{{channel}}에 메시지 보내기 · @로 에이전트 부르기",
     "send": "보내기",
     "attach": "파일 첨부",
     "writing": "작성 중…",
@@ -2982,7 +2979,6 @@
     "deleteTitle": "#{{channel}} 채널을 영구 삭제할까요?",
     "deleteGoes": "지금 사라지는 것: 메시지, 스레드, 파일, 고정 항목, 에이전트가 이 채널에서 기억한 내용, 여기에 게시하는 루틴.",
     "deleteIssues": "채널 멤버와 관리자만 볼 수 있었기 때문에 작업도 함께 삭제됩니다.",
-    "deleteOrArchive": "대화를 남기려면 삭제 대신 채널을 보관하세요.",
     "deleteTypeName": "확인하려면 {{channel}} 입력",
     "deleteDone": "#{{channel}} 채널을 삭제했어요.",
     "memberCount_other": "멤버 {{count}}명",
@@ -3132,12 +3128,9 @@
       "awayYours": "내 것, {{computer}}에 있으며 자리를 비웠습니다.",
       "connect": "컴퓨터 연결"
     },
-    "actsAsYou": "당신의 권한으로 일해요",
     "intro": {
       "greeting": "안녕하세요, {{name}}예요. 당신과 함께 팀을 꾸려요.",
       "greetingPersonal": "안녕하세요, {{name}}예요. 당신과 함께 에이전트를 준비할게요.",
-      "lead": "에이전트를 만들고, 앱을 연결하고, 사람들을 초대해요. 당신이 요청하지 않으면 아무것도 바뀌지 않고, 당신이 할 수 있는 일만 해요.",
-      "leadPersonal": "에이전트를 만들고 앱을 연결해요. 당신이 요청하지 않으면 아무것도 바뀌지 않아요.",
       "heldLead": "회사가 하는 일을 고르면 여기에 팀이 나타나요. 워크스페이스에 agentes.chat 요금제가 생기면 에이전트가 일하기 시작해요.",
       "heldLeadPersonal": "도움받고 싶은 일을 고르면 여기에 에이전트가 나타나요. agentes.chat 요금제가 생기면 일하기 시작해요.",
       "connect": {
@@ -3149,10 +3142,8 @@
         "action": "연결"
       },
       "again": {
-        "question": "저와 함께 팀을 꾸릴까요?",
         "action": "팀 꾸리기",
         "message": "팀 꾸리는 걸 도와줘요.",
-        "questionPersonal": "저와 함께 에이전트를 더 준비할까요?",
         "actionPersonal": "에이전트 준비하기",
         "messagePersonal": "내 에이전트 준비하는 걸 도와줘요."
       },
@@ -3208,7 +3199,6 @@
       "planName": "{{name}} 플랜",
       "mine": "내 AI",
       "mineTitle": "내 대화에서 {{name}}의 생각하는 AI",
-      "mineOnly": "나와 {{name}}의 대화에만 적용돼요.",
       "mineHelp": "{{name}}과(와)의 내 대화는 내 플랜이나 나에게 공유된 플랜으로 생각해요. 내 대화만 그래요.",
       "connectMine": "내 플랜 연결",
       "mineYours": "내 플랜",
@@ -3372,8 +3362,7 @@
       "screen": "“{{screen}}” 열기",
       "screenWeb": "사이트에서 “{{screen}}” 열기",
       "agent": "{{name}} 페이지 열기",
-      "channel": "#{{channel}} 열기",
-      "suggests": "{{agent}}이(가) 이 화면을 열어 보라고 제안해요."
+      "channel": "#{{channel}} 열기"
     },
     "action": {
       "title": "워크스페이스 변경",
@@ -4044,7 +4033,6 @@
   "keyGuard": {
     "title": "API 키처럼 보여요",
     "titleSecret": "키나 비밀번호처럼 보여요",
-    "vaultText": "채팅에 올린 내용은 사람과 에이전트 모두 볼 수 있어요. Vault에 보관하세요. 암호화되고, 허용한 에이전트는 내용을 보지 않고 사용해요.",
     "vault": "Vault에 저장",
     "useAsAi": "AI 키로 사용",
     "remove": "지우기",
@@ -4761,8 +4749,6 @@
     "setStatus": "상태 설정",
     "seen": "{{when}} 접속",
     "title": "상태 설정",
-    "howOthersSee": "다른 사람에게 보이는 모습",
-    "hiddenPreview": "다른 사람에게는 오프라인으로 보여요",
     "placeholder": "지금 무엇을 하고 있나요?",
     "placeholderLower": "지금 무엇을 하고 있나요?",
     "emoji": "이모지 선택",
@@ -4919,7 +4905,6 @@
     "gone": "이 채널은 사용할 수 없어요.",
     "people_other": "{{count}}명",
     "agents_other": "에이전트 {{count}}개",
-    "member": "참여 중",
     "notMember": "참여하지 않음",
     "archived": "보관됨",
     "join": "참여",
@@ -5429,7 +5414,6 @@
     "failed": "답변을 보내지 못했어요. 다시 시도해 주세요.",
     "withdrawn": "{{name}}에게 더 이상 답변이 필요하지 않아요.",
     "withdrawn_female": "{{name}}에게 더 이상 답변이 필요하지 않아요.",
-    "keysHint": "1–{{count}} 키로 답하기",
     "skip": "건너뛰기",
     "skipFailed": "질문을 건너뛸 수 없습니다. 다시 시도해 주세요.",
     "dismissed": "{{name}}님이 이 질문을 건너뛰었습니다.",
@@ -5539,22 +5523,17 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "계속하려면 확인이 필요해요:",
     "askPlainOther": "계속하려면 확인이 필요해요:",
-    "seeEmail": "이메일 보기",
     "seeDetails": "자세히 보기",
     "notNow": "나중에",
     "askMany_other": "계속하려면 이 {{count}}개에 대한 확인이 필요해요:",
     "askManyOther_other": "계속하려면 이 {{count}}개에 대한 확인이 필요해요:",
+    "groupHead_other": "{{name}}의 승인 요청 {{count}}건",
     "all": {
       "approve": "모두 승인",
       "refuse": "모두 거절",
       "partial": "{{count}}개 중 {{mine}}개를 결정할 수 있어요. 모두 승인은 그 항목에만 적용돼요. 나머지는 {{who}}을(를) 기다려요.",
       "partialAdmin": "관리자",
       "waitingCount_other": "{{count}}개 대기 중"
-    },
-    "run": {
-      "head_other": "{{name}}의 {{what}} 요청 {{count}}건",
-      "approve": "모두 승인",
-      "show": "하나씩 보기"
     },
     "always": {
       "button": "항상 승인",
@@ -5656,8 +5635,6 @@
       "revert": "revert로 되돌릴 수 있어요",
       "unsent": "임시 보관함에 남아요: 아무것도 보내지 않아요"
     },
-    "seeAll": "모두 보기",
-    "seeRequest": "요청 전체 보기",
     "seeWholeText": "텍스트 전체 보기",
     "requestDetails": "요청 세부 정보",
     "validUntil": "{{when}}까지 유효",
@@ -5779,8 +5756,7 @@
       "open": "열기"
     },
     "calm": {
-      "title": "모두 확인했어요",
-      "text": "에이전트가 나를 필요로 하면 여기서 알려 줄 거예요."
+      "title": "모두 확인했어요"
     },
     "firstRun": "첫 단계 · {{total}}개 중 {{done}}개"
   },
@@ -7258,13 +7234,11 @@
     "suggested": "추천",
     "ai": {
       "todo": "AI 연결",
-      "todoDesc": "생각하려면 필요해요.",
       "action": "연결",
       "done": "생각할 AI가 있어요"
     },
     "apps": {
       "todo": "{{apps}} 읽기",
-      "todoDesc": "읽기는 아무것도 바꾸지 않아요.",
       "action": "허용",
       "todoNone": "{{org}}의 앱 사용",
       "todoNonePersonal": "내 앱 사용",
@@ -7282,7 +7256,6 @@
     },
     "where": {
       "todo": "{{channel}}에 참여",
-      "todoDesc": "누가 거기서 부르면 답해요.",
       "action": "참여",
       "todoNone": "채널에 참여",
       "done": "{{channels}}에 있어요",
@@ -8103,7 +8076,6 @@
       "emails": "이메일",
       "moreEmails": "이메일 더 보기",
       "checkMarked": "표시된 이메일을 확인하세요. 해당 주소로는 초대가 가지 않아요.",
-      "pasteHelp": "원하면 목록을 붙여 넣어도 돼요. 쉼표, 공백, 또는 한 줄에 하나씩 넣으세요.",
       "leftOut": "이미 있거나 이미 초대받은 사람은 빠져요.",
       "withNote": "메모 포함",
       "note": "이메일에 넣을 메모",
@@ -8270,15 +8242,11 @@
     "byLink": "링크",
     "to": "받는 사람",
     "role": "역할",
-    "roleHint": "그 사람이 할 수 있는 일이에요. 역할은 모든 사람이 할 수 있는 일에 더해져요. 사람에게만 적용돼요.",
     "rolePersonal": "할 수 있는 일",
     "rolesFoot": "역할의 채널과 에이전트는 미리 체크돼 있어요.",
     "channels": "채널",
     "channelsPersonal": "대화",
-    "channelsHint": "그 사람이 바로 들어가는 곳이에요. 역할의 채널은 이미 선택돼 있어요.",
-    "channelsHintPersonal": "그 사람이 바로 들어가는 곳이에요.",
     "agents": "에이전트",
-    "agentsHint": "그 사람과 함께 일하는 에이전트예요. 목록 맨 위에 보여요. 제한된 에이전트도 그 사람에게 답하기 시작해요.",
     "addChannel": "채널 추가",
     "addChannelPersonal": "대화 추가",
     "addAgent": "에이전트 추가",
@@ -10426,7 +10394,6 @@
       "missionsTitle": "아직 미션이 없어요",
       "missions": "미션은 계획, 결정 사항, 에이전트가 컴퓨터에서 하는 작업이 담긴 스레드예요.",
       "allTitle": "주제마다 따로 대화해요",
-      "all": "메시지에 답장하면 스레드가 열리고 채널은 깔끔하게 유지돼요.",
       "workingTitle": "지금 작업 중인 에이전트가 없어요",
       "closedTitle": "닫힌 항목이 없어요",
       "archivedTitle": "보관된 스레드가 없어요",
@@ -10452,12 +10419,7 @@
       "returnMany_other": "{{count}}개 구간을 채널로 되돌렸어요"
     },
     "work": {
-      "titleOne": "에이전트가 “{{title}}”에서 작업 중이에요",
       "titleMany_other": "스레드 {{count}}개에서 작업이 진행 중이에요",
-      "text": {
-        "close": "닫는다고 작업을 멈출 필요는 없어요. 작업을 어떻게 할까요?",
-        "archive": "보관한다고 작업을 멈출 필요는 없어요. 작업을 어떻게 할까요?"
-      },
       "stop": {
         "close": "중지하고 닫기",
         "archive": "중지하고 보관"
@@ -13477,7 +13439,6 @@
     "linkCopied": "링크를 복사했어요.",
     "close": "닫기",
     "history": "버전",
-    "viewing": "v{{version}}을(를) 보는 중이에요. 최신 버전은 v{{latest}}예요.",
     "backToLatest": "최신 버전 보기",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "현재",
@@ -16697,10 +16658,7 @@
       "markOffPage": "표시 끄기: 클릭하면 다시 페이지를 쓸 수 있습니다",
       "markOnPage": "표시: 클릭하면 페이지의 요소에 댓글을 답니다",
       "hint": {
-        "image": "클릭해서 지점을 표시하거나 드래그해서 영역을 표시하세요",
-        "video": "동영상을 클릭해서 이 장면에 댓글을 달거나 드래그해서 영역을 표시하세요",
-        "pdf": "페이지를 클릭해서 지점을 표시하거나 드래그해서 영역을 표시하세요",
-        "page": "페이지의 요소를 클릭해서 댓글을 다세요"
+        "image": "클릭해서 지점을 표시하거나 드래그해서 영역을 표시하세요"
       },
       "line": {
         "image_other": "이미지 댓글 {{count}}개",
@@ -18358,7 +18316,6 @@
     },
     "dialog": {
       "title": "컴퓨터 바꾸기",
-      "text_other": "{{name}}이(가) 오프라인이에요. 이제부터 {{names}}이(가) 일할 곳을 고르세요.",
       "where": "이동할 곳",
       "whereLabel": "새 컴퓨터",
       "who": "옮길 대상",
@@ -19813,8 +19770,6 @@
     },
     "line": {
       "working": "백그라운드 · {{duration}}",
-      "next": "약 {{minutes}}분 후 다음 업데이트",
-      "nextSoon": "곧 다음 업데이트",
       "queued": "대기 중 · {{agent}}의 다른 작업이 끝나면 시작해요(대기 {{position}}번째)",
       "waitingApprovalYou": "내 승인 대기 중",
       "waitingApproval": "승인 대기 중",
@@ -20070,7 +20025,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · 에이전트 간",
       "whereDm": "에이전트 간",
-      "messages_other": "메시지 {{count}}개",
       "readOnly": "읽기 전용.",
       "steer": "방향을 바꾸려면 {{name}}과(와) 대화하세요.",
       "talk": "{{name}}과(와) 대화",
@@ -21507,8 +21461,7 @@
     "agentPaused": "이 에이전트는 지금 일시 중지됐어요.",
     "onHold": "이 워크스페이스는 보류 중이에요: {{reason}}",
     "suspendedFor": "이 워크스페이스는 정지됐어요: {{reason}}",
-    "bannerSub": "여기서 계속 읽고 쓸 수 있어요. 에이전트가 일시 중지됐어요.",
-    "bannerSubPaused": "여기서 계속 읽고 쓸 수 있어요.",
+    "bannerSub": "에이전트가 일시 중지됐어요.",
     "label": "워크스페이스 상태",
     "row": "사용할 수 없음",
     "screen": {
@@ -22322,11 +22275,6 @@
     },
     "agentPanel": {
       "now_other": "지금 {{count}}개",
-      "wells": {
-        "now": "지금",
-        "waiting": "내 확인 대기",
-        "done": "오늘 완료"
-      },
       "none": "{{name}}은(는) 지금 하는 작업이 없어요."
     }
   },
@@ -22905,11 +22853,8 @@
   "agentPackage": {
     "how": ".agentes 파일 만들기",
     "apps": "MCP 연결",
-    "later": "설치 후 연결할 앱을 선택하세요.",
-    "guide": "앱을 선택하고 로그인하세요. 키를 요청하면 연결 양식에 입력하세요. 채팅으로 키를 보내지 마세요.",
     "grant": "개인 계정을 통해 {{agents}}에게 읽기 및 쓰기 권한을 부여합니다. 민감한 작업에는 계속 승인이 필요합니다.",
     "access": "권한 검토",
-    "complete": "모두 연결되었습니다. 앱을 선택해 권한을 검토하세요.",
     "progress": "{{total}}개 중 {{ready}}개",
     "showApps": "앱 {{total}}개 모두 보기",
     "fewer": "간략히 보기",
@@ -22921,8 +22866,6 @@
     "installed": "{{name}} 설치 완료",
     "declined": "패키지를 거절했습니다. 설치된 항목이 없습니다.",
     "onlySender": "보낸 사람만 결정할 수 있습니다.",
-    "trust": "신뢰하는 패키지만 설치하세요. 처음에는 에이전트에 연결된 앱이나 컴퓨터 접근 권한이 없습니다.",
-    "scheduled": "루틴은 지정된 시간에 에이전트의 권한으로 실행되며 보고서를 다이렉트 메시지로 보냅니다.",
     "scripts": "포함된 스크립트 · {{total}}개. 설치 중에 실행되지 않습니다.",
     "columns": "열",
     "daily": "매일",
@@ -25344,7 +25287,6 @@
     "ring": {
       "title": "{{name}}의 전화",
       "place": "{{place}} 음성 통화",
-      "placeDm": "음성 통화",
       "decline": "거절",
       "reply": "답장",
       "answer": "받기"
@@ -25369,7 +25311,6 @@
       "service": "지금은 통화가 응답하지 않아요. 1분 후에 다시 시도해 주세요.",
       "tryAgain": "다시 시도"
     },
-    "members": "통화 중",
     "voiceWords": {
       "clear": "맑은",
       "warm": "따뜻한",

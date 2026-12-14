@@ -50,8 +50,10 @@ describe("MediaRow", () => {
     expect(parts).not.toContain("numberOfLines={3}");
   });
 
-  test("Definir status has no preview card: the person's own face already shows it", () => {
-    expect(src("features/status/StatusScreen.tsx")).not.toContain("<WithPresence");
+  test("Definir status has no preview of yourself: the line and Aparecer como say it", () => {
+    const screen = src("features/status/StatusScreen.tsx");
+    expect(screen).not.toContain("WithPresence");
+    expect(screen).not.toContain("presence.howOthersSee");
   });
 
   test("a grouped row with a lead and lines under its label: lead, label and end on one line, the rest under", () => {

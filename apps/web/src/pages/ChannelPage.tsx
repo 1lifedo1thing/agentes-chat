@@ -3684,12 +3684,11 @@ function ChannelView({
                                     : t("channel.composerLabel", { channel: channel.name }))
                                 }
                                 placeholder={
-                                  // DMs and a personal workspace's group conversations name who or what ("Mensagem para
-                                  // Theo"); channels keep "#nome".
+                                  // Who or where, alone: the @ menu teaches itself when the person types @.
                                   chrome?.composerLabel ??
                                   (composerTarget
                                     ? t("channel.composerDm", { name: composerTarget })
-                                    : t("channel.composerPlaceholder", { channel: channel.name }))
+                                    : t("channel.composerLabel", { channel: channel.name }))
                                 }
                                 sendLabel={t("channel.send")}
                                 sendText={t("channel.send")}
@@ -3803,7 +3802,6 @@ function ChannelView({
                       agentId={tasksAgentId}
                       channelId={channel.id}
                       tasks={agentTasks}
-                      ended={taskView.data?.ended ?? []}
                       hidden={hiddenCount(taskView.data?.hidden, tasksAgentId)}
                       onClose={() => setTasksOpen(false)}
                     />
@@ -5453,6 +5451,8 @@ export const TimelineMessage = memo(function TimelineMessage({
     : !missionCard &&
       // A request says its action itself ("Pedido de aprovação: …" would repeat it).
       !approvalId &&
+      // A call's recap card is titled with the call: "Call recap: Standup" above it would say it twice.
+      !callRecap &&
       // A secret request's card names the key itself: its fallback text ("Theo asked for a key") is for pushes.
       !secretRequest &&
       !issueWork &&

@@ -4718,9 +4718,6 @@
   "island.all": {
     "value": "See all"
   },
-  "island.closes": {
-    "value": "closes"
-  },
   "contextMenu.label": {
     "value": "Actions"
   },
@@ -5572,9 +5569,6 @@
   },
   "shell.sidebarMenu.agentSettings": {
     "value": "{{name}} settings"
-  },
-  "shell.sidebarSetup.description": {
-    "value": "Choose what stays in sight at the top of your sidebar. Just for you, in this workspace."
   },
   "shell.sidebarSetup.always": {
     "value": "Always"
@@ -7412,9 +7406,6 @@
   "channel.groupYou": {
     "value": "You"
   },
-  "channel.composerPlaceholder": {
-    "value": "Message #{{channel}} · use @ to call an agent"
-  },
   "channel.send": {
     "value": "Send"
   },
@@ -7600,9 +7591,6 @@
   },
   "channel.deleteIssues": {
     "value": "Its tasks go too, as only the channel's members and administrators could see them."
-  },
-  "channel.deleteOrArchive": {
-    "value": "To keep the conversation, archive the channel instead."
   },
   "channel.deleteTypeName": {
     "value": "Type {{channel}} to confirm"
@@ -8027,20 +8015,11 @@
   "rightHand.unusable.connect": {
     "value": "Connect a computer"
   },
-  "rightHand.actsAsYou": {
-    "value": "acts with your permissions"
-  },
   "rightHand.intro.greeting": {
     "value": "Hi, I'm {{name}}. I'll build the team with you."
   },
   "rightHand.intro.greetingPersonal": {
     "value": "Hi, I'm {{name}}. I'll set up your agents with you."
-  },
-  "rightHand.intro.lead": {
-    "value": "I create the agents, connect the apps and invite the people. Nothing changes unless you ask, and I only do what you can do."
-  },
-  "rightHand.intro.leadPersonal": {
-    "value": "I create your agents and connect your apps. Nothing changes unless you ask."
   },
   "rightHand.intro.heldLead": {
     "value": "Pick what your business does and the team shows up here. The agents start working once the workspace has an agentes.chat plan."
@@ -8066,17 +8045,11 @@
   "rightHand.intro.connect.action": {
     "value": "Connect"
   },
-  "rightHand.intro.again.question": {
-    "value": "Want to build the team with me?"
-  },
   "rightHand.intro.again.action": {
     "value": "Build the team"
   },
   "rightHand.intro.again.message": {
     "value": "Help me build the team."
-  },
-  "rightHand.intro.again.questionPersonal": {
-    "value": "Want to set up more agents with me?"
   },
   "rightHand.intro.again.actionPersonal": {
     "value": "Set up agents"
@@ -8209,9 +8182,6 @@
   },
   "rightHand.settings.mineTitle": {
     "value": "Who thinks for {{name}} with you"
-  },
-  "rightHand.settings.mineOnly": {
-    "value": "Only for your conversation with {{name}}."
   },
   "rightHand.settings.mineHelp": {
     "value": "Your conversation with {{name}} thinks with your plan or one shared with you, and only yours does."
@@ -8656,9 +8626,6 @@
   },
   "rightHand.open.channel": {
     "value": "Open #{{channel}}"
-  },
-  "rightHand.open.suggests": {
-    "value": "{{agent}} suggests you open this screen."
   },
   "rightHand.action.title": {
     "value": "Change in the workspace"
@@ -10318,9 +10285,6 @@
   },
   "keyGuard.titleSecret": {
     "value": "This looks like a key or password"
-  },
-  "keyGuard.vaultText": {
-    "value": "Everything in the chat is visible to people and agents. Keep it in the Vault: it's encrypted, and the agents you allow use it without seeing it."
   },
   "keyGuard.vault": {
     "value": "Save in the Vault"
@@ -12127,12 +12091,6 @@
   "presence.title": {
     "value": "Set status"
   },
-  "presence.howOthersSee": {
-    "value": "How people see you"
-  },
-  "presence.hiddenPreview": {
-    "value": "To others you're offline"
-  },
   "presence.placeholder": {
     "value": "What are you up to?"
   },
@@ -12516,9 +12474,6 @@
       "one": "{{count}} agent",
       "other": "{{count}} agents"
     }
-  },
-  "channelRefs.member": {
-    "value": "you're in it"
   },
   "channelRefs.notMember": {
     "value": "you're not in it"
@@ -13843,9 +13798,6 @@
   "question.withdrawn": {
     "value": "{{name}} no longer needs an answer."
   },
-  "question.keysHint": {
-    "value": "Press 1–{{count}} to answer"
-  },
   "question.skip": {
     "value": "Skip"
   },
@@ -14101,9 +14053,6 @@
   "approval.askPlainOther": {
     "value": "I need an OK to go on:"
   },
-  "approval.seeEmail": {
-    "value": "See the email"
-  },
   "approval.seeDetails": {
     "value": "See details"
   },
@@ -14120,6 +14069,12 @@
     "value": {
       "one": "I need an OK for this to go on:",
       "other": "I need an OK for these {{count}} to go on:"
+    }
+  },
+  "approval.groupHead": {
+    "value": {
+      "one": "{{name}} asks for {{count}} approval",
+      "other": "{{name}} asks for {{count}} approvals"
     }
   },
   "approval.all.approve": {
@@ -14139,18 +14094,6 @@
       "one": "{{count}} waiting",
       "other": "{{count}} waiting"
     }
-  },
-  "approval.run.head": {
-    "value": {
-      "one": "{{count}} request from {{name}} to {{what}}",
-      "other": "{{count}} requests from {{name}} to {{what}}"
-    }
-  },
-  "approval.run.approve": {
-    "value": "Approve all"
-  },
-  "approval.run.show": {
-    "value": "See each one"
   },
   "approval.always.button": {
     "value": "Always approve"
@@ -14415,12 +14358,6 @@
   },
   "approval.warning.unsent": {
     "value": "Stays in drafts: nothing is sent"
-  },
-  "approval.seeAll": {
-    "value": "See all"
-  },
-  "approval.seeRequest": {
-    "value": "See the whole request"
   },
   "approval.seeWholeText": {
     "value": "See the whole text"
@@ -14697,9 +14634,6 @@
   },
   "home.calm.title": {
     "value": "All caught up"
-  },
-  "home.calm.text": {
-    "value": "Your agents will tell you here when they need you."
   },
   "home.firstRun": {
     "value": "First steps · {{done}} of {{total}}"
@@ -18593,9 +18527,6 @@
   "agentSetup.ai.todo": {
     "value": "Connect an AI"
   },
-  "agentSetup.ai.todoDesc": {
-    "value": "So I can think."
-  },
   "agentSetup.ai.action": {
     "value": "Connect"
   },
@@ -18604,9 +18535,6 @@
   },
   "agentSetup.apps.todo": {
     "value": "Read {{apps}}"
-  },
-  "agentSetup.apps.todoDesc": {
-    "value": "Reading never changes anything."
   },
   "agentSetup.apps.action": {
     "value": "Allow"
@@ -18652,9 +18580,6 @@
   },
   "agentSetup.where.todo": {
     "value": "Join {{channel}}"
-  },
-  "agentSetup.where.todoDesc": {
-    "value": "I answer when someone calls me there."
   },
   "agentSetup.where.action": {
     "value": "Join"
@@ -20547,9 +20472,6 @@
   "members.dialog.checkMarked": {
     "value": "Check the marked emails: they won't get an invitation."
   },
-  "members.dialog.pasteHelp": {
-    "value": "Paste a list if you like: commas, spaces or one per line."
-  },
   "members.dialog.leftOut": {
     "value": "Whoever is already in or already invited stays out."
   },
@@ -20983,9 +20905,6 @@
   "invites.role": {
     "value": "Role"
   },
-  "invites.roleHint": {
-    "value": "What the person can do. Roles add to what Everyone can. Only for people."
-  },
   "invites.rolePersonal": {
     "value": "Can"
   },
@@ -20998,17 +20917,8 @@
   "invites.channelsPersonal": {
     "value": "Conversations"
   },
-  "invites.channelsHint": {
-    "value": "Where the person starts. The role's channels come ticked."
-  },
-  "invites.channelsHintPersonal": {
-    "value": "Where the person starts."
-  },
   "invites.agents": {
     "value": "Agents"
-  },
-  "invites.agentsHint": {
-    "value": "Who the person works with. They sit at the top of their list. A restricted agent starts answering them."
   },
   "invites.addChannel": {
     "value": "Add a channel"
@@ -26288,9 +26198,6 @@
   "threads.empty.allTitle": {
     "value": "Every topic in its own conversation"
   },
-  "threads.empty.all": {
-    "value": "Reply to a message to open a thread, and the channel stays clear."
-  },
   "threads.empty.workingTitle": {
     "value": "No agent working right now"
   },
@@ -26375,20 +26282,11 @@
       "other": "{{count}} ranges returned to the channel"
     }
   },
-  "threads.work.titleOne": {
-    "value": "An agent is working in “{{title}}”"
-  },
   "threads.work.titleMany": {
     "value": {
       "one": "{{count}} thread has work running",
       "other": "{{count}} threads have work running"
     }
-  },
-  "threads.work.text.close": {
-    "value": "Closing doesn't need to stop the work. What should happen to it?"
-  },
-  "threads.work.text.archive": {
-    "value": "Archiving doesn't need to stop the work. What should happen to it?"
   },
   "threads.work.stop.close": {
     "value": "Stop and close"
@@ -34135,9 +34033,6 @@
   },
   "artifacts.history": {
     "value": "Versions"
-  },
-  "artifacts.viewing": {
-    "value": "Viewing v{{version}}. The latest is v{{latest}}."
   },
   "artifacts.backToLatest": {
     "value": "See the latest"
@@ -42255,15 +42150,6 @@
   "files.comments.hint.image": {
     "value": "Click to mark a point or drag to mark an area"
   },
-  "files.comments.hint.video": {
-    "value": "Click the video to comment at this moment, or drag to mark an area"
-  },
-  "files.comments.hint.pdf": {
-    "value": "Click a page to mark a point or drag to mark an area"
-  },
-  "files.comments.hint.page": {
-    "value": "Click an element of the page to comment on it"
-  },
   "files.comments.line.image": {
     "value": {
       "one": "{{count}} comment on the image",
@@ -46469,12 +46355,6 @@
   "outage.dialog.title": {
     "value": "Switch the computer"
   },
-  "outage.dialog.text": {
-    "value": {
-      "one": "{{name}} is offline. Choose where {{names}} works from now on.",
-      "other": "{{name}} is offline. Choose where {{names}} work from now on."
-    }
-  },
   "outage.dialog.where": {
     "value": "Where to"
   },
@@ -50126,12 +50006,6 @@
   "work.line.working": {
     "value": "In the background · {{duration}}"
   },
-  "work.line.next": {
-    "value": "next update in about {{minutes}} min"
-  },
-  "work.line.nextSoon": {
-    "value": "next update any moment now"
-  },
   "work.line.queued": {
     "value": "In line · starts when one of {{agent}}'s other jobs ends (#{{position}} in line)"
   },
@@ -50749,12 +50623,6 @@
   },
   "chat.consultPanel.whereDm": {
     "value": "Between agents"
-  },
-  "chat.consultPanel.messages": {
-    "value": {
-      "one": "{{count}} message",
-      "other": "{{count}} messages"
-    }
   },
   "chat.consultPanel.readOnly": {
     "value": "Read only."
@@ -54174,10 +54042,7 @@
     "value": "This workspace is suspended: {{reason}}"
   },
   "standing.bannerSub": {
-    "value": "You can still read and write here. Agents are paused."
-  },
-  "standing.bannerSubPaused": {
-    "value": "You can still read and write here."
+    "value": "Agents are paused."
   },
   "standing.label": {
     "value": "Workspace status"
@@ -56136,15 +56001,6 @@
       "other": "{{count}} now"
     }
   },
-  "taskManager.agentPanel.wells.now": {
-    "value": "Now"
-  },
-  "taskManager.agentPanel.wells.waiting": {
-    "value": "Waiting for you"
-  },
-  "taskManager.agentPanel.wells.done": {
-    "value": "Done today"
-  },
   "taskManager.agentPanel.none": {
     "value": "{{name}} is free now."
   },
@@ -57576,20 +57432,11 @@
   "agentPackage.apps": {
     "value": "MCP connections"
   },
-  "agentPackage.later": {
-    "value": "After installation, you choose which apps to connect."
-  },
-  "agentPackage.guide": {
-    "value": "Choose an app and sign in. If it asks for a key, enter it in the connection form. Never send it in chat."
-  },
   "agentPackage.grant": {
     "value": "This personal account gives {{agents}} read and write access. Sensitive actions still need approval."
   },
   "agentPackage.access": {
     "value": "Review access"
-  },
-  "agentPackage.complete": {
-    "value": "All connected. Choose an app to review access."
   },
   "agentPackage.progress": {
     "value": "{{ready}} of {{total}}"
@@ -57623,12 +57470,6 @@
   },
   "agentPackage.onlySender": {
     "value": "Only the sender can decide."
-  },
-  "agentPackage.trust": {
-    "value": "Only install packages you trust. Agents start without connected apps or computer access."
-  },
-  "agentPackage.scheduled": {
-    "value": "Routines start on schedule with the agent’s permissions and report in a direct message."
   },
   "agentPackage.scripts": {
     "value": "Scripts included · {{total}}. Installation does not run them."
@@ -63598,9 +63439,6 @@
   "call.ring.place": {
     "value": "Voice call in {{place}}"
   },
-  "call.ring.placeDm": {
-    "value": "Voice call"
-  },
   "call.ring.decline": {
     "value": "Decline"
   },
@@ -63651,9 +63489,6 @@
   },
   "call.problem.tryAgain": {
     "value": "Try again"
-  },
-  "call.members": {
-    "value": "In the call"
   },
   "call.voiceWords.clear": {
     "value": "Clear"
