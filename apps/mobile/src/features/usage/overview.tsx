@@ -3,6 +3,7 @@ import { formatPercent, formatTokensShort } from "@agenteschat/client/lib/format
 import { can } from "@agenteschat/client/lib/permissions";
 import { USAGE_PERIODS } from "@agenteschat/client/lib/person-usage";
 import { accountName, notSharedText, splitUsage } from "@agenteschat/client/lib/plan-usage";
+import { breaksAfterAt } from "@agenteschat/client/lib/text";
 import {
   accountLine,
   accountLost,
@@ -639,7 +640,7 @@ function AccountHead({ mark, name, sub }: { mark: ReactNode; name: string; sub: 
       </LineIcon>
       <View style={styles.grow}>
         <Text variant="subhead" tone="ink" style={styles.bold}>
-          {name}
+          {breaksAfterAt(name)}
         </Text>
         {sub ? (
           <Text variant="footnote" tone="muted">
@@ -807,7 +808,7 @@ function SourceRow({
           <SourceLogo source={s} size="xs" />
         </View>
         <Text variant="subhead" tone="ink" style={styles.grow}>
-          {s.name}
+          {breaksAfterAt(s.name)}
         </Text>
         {tokens ? (
           <Text variant="subhead" tone="ink" style={[styles.bold, styles.tabular]}>
