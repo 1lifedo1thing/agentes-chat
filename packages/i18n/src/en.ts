@@ -27778,6 +27778,30 @@ export const en = {
         "A Google Cloud service account with its JSON key, invited in Play Console. The next screens show the address to invite.",
       done: "{{name}} sees your apps: {{account}}. Every release asks you.",
     },
+    heygen: {
+      name: "HeyGen",
+      text: "An agent makes AI avatar videos in your HeyGen account, from a script or a short brief.",
+      how: "Signing in from the agent's terminal",
+      asks: "Every video asks you",
+      can: {
+        "1": "Make avatar videos from a script or a short brief",
+        "2": "Use your avatars, voices, styles and templates",
+        "3": "Find your videos and download them to share",
+        ask: "Making, changing or deleting anything in HeyGen always asks for your approval",
+      },
+      needs: "A HeyGen account, and someone who can use the agent's computer, to sign in once from its terminal.",
+      notice: {
+        title: "Uses your HeyGen account's credits",
+        text: "Each video uses the credits of the HeyGen account you sign in with, apart from agentes.chat.",
+      },
+      done: "{{name}} makes videos as {{account}}. Every video asks you first.",
+      /** How the HeyGen account pays for the videos, under the line above once it's connected. */
+      billing: {
+        subscription: "Videos use the credits of your HeyGen plan.",
+        wallet: "Videos use your HeyGen API balance.",
+        usageBased: "HeyGen bills the videos by use.",
+      },
+    },
     flow: {
       title: "{{plugin}} on {{name}}",
       doneTitle: "{{plugin}} connected",
@@ -27788,6 +27812,7 @@ export const en = {
         scan: "Making the code",
         signIn: "Signing in",
         ask: "Waiting for access",
+        terminal: "Signing in from the terminal",
         check: "Checking the account",
       },
       goesOn: "It goes on by itself. You can close this window.",
@@ -27797,6 +27822,7 @@ export const en = {
       whenAllowed: "It goes on by itself once you allow it on the service's page.",
       whenInvited: "It goes on by itself once the invitation arrives.",
       whenApiOn: "It goes on by itself once the API is on.",
+      whenSignedIn: "It goes on by itself once you sign in.",
       continue: "Continue",
       connect: "Connect",
       tryAgain: "Try again",
@@ -27867,6 +27893,13 @@ export const en = {
       waitingApi: "Waiting for the API. {{name}} checks by itself.",
       apiText: "One more step: turn on the Google Play Developer Reporting API in the service account's project.",
       openApi: "Open in Google Cloud",
+    },
+    /** A sign-in a person runs in the agent's terminal (HeyGen's): `{{plugin}}` is the service, `{{name}}` the agent. */
+    terminalFlow: {
+      text: "{{plugin}} signs in only from a terminal someone is at. Run the sign-in in {{name}}'s terminal, open the address it shows and enter its code there.",
+      run: "Run the sign-in",
+      command: "Command",
+      waiting: "Waiting for the sign-in. {{name}} checks by itself.",
     },
     state: {
       ready: "Up to date",

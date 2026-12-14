@@ -25985,6 +25985,29 @@
       "needs": "Een Google Cloud-serviceaccount met de JSON-sleutel, uitgenodigd in Play Console. De volgende schermen tonen het adres dat je moet uitnodigen.",
       "done": "{{name}} ziet je apps: {{account}}. Elke release gaat via jou."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Een agent maakt AI-avatarvideo's in je HeyGen-account, op basis van een script of een kort idee.",
+      "how": "Inloggen via de terminal van de agent",
+      "asks": "Elke video gaat via jou",
+      "can": {
+        "1": "Avatarvideo's maken op basis van een script of een kort idee",
+        "2": "Je avatars, stemmen, stijlen en sjablonen gebruiken",
+        "3": "Je video's vinden en downloaden om te delen",
+        "ask": "Iets maken, wijzigen of verwijderen in HeyGen vraagt altijd om je goedkeuring"
+      },
+      "needs": "Een HeyGen-account, en iemand die de computer van de agent kan gebruiken, om één keer in te loggen via de terminal ervan.",
+      "notice": {
+        "title": "Gebruikt de tegoeden van je HeyGen-account",
+        "text": "Elke video gebruikt de tegoeden van het HeyGen-account waarmee je inlogt, los van agentes.chat."
+      },
+      "done": "{{name}} maakt video's als {{account}}. Elke video gaat eerst via jou.",
+      "billing": {
+        "subscription": "De video's gebruiken de tegoeden van je HeyGen-abonnement.",
+        "wallet": "De video's gebruiken het saldo van je HeyGen-API.",
+        "usageBased": "HeyGen rekent de video's af op gebruik."
+      }
+    },
     "flow": {
       "title": "{{plugin}} op {{name}}",
       "doneTitle": "{{plugin}} gekoppeld",
@@ -25995,6 +26018,7 @@
         "scan": "Code maken",
         "signIn": "Inloggen",
         "ask": "Wachten op toegang",
+        "terminal": "Inloggen via de terminal",
         "check": "Account controleren"
       },
       "goesOn": "Het gaat vanzelf verder. Je kunt dit venster sluiten.",
@@ -26004,6 +26028,7 @@
       "whenAllowed": "Het gaat vanzelf verder zodra je het toestaat op de pagina van de dienst.",
       "whenInvited": "Het gaat vanzelf verder zodra de uitnodiging binnen is.",
       "whenApiOn": "Het gaat vanzelf verder zodra de API aanstaat.",
+      "whenSignedIn": "Het gaat vanzelf verder zodra je inlogt.",
       "continue": "Doorgaan",
       "connect": "Koppelen",
       "tryAgain": "Opnieuw proberen",
@@ -26071,6 +26096,12 @@
       "waitingApi": "Wachten op de API. {{name}} controleert het zelf.",
       "apiText": "Nog één stap: zet de Google Play Developer Reporting API aan in het project van het serviceaccount.",
       "openApi": "Openen in Google Cloud"
+    },
+    "terminalFlow": {
+      "text": "{{plugin}} logt alleen in via een terminal waar iemand achter zit. Start het inloggen in de terminal van {{name}}, open het adres dat daar verschijnt en voer daar de code in.",
+      "run": "Inloggen starten",
+      "command": "Opdracht",
+      "waiting": "Wachten op het inloggen. {{name}} controleert het zelf."
     },
     "state": {
       "ready": "Bijgewerkt",

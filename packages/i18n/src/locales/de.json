@@ -25806,6 +25806,29 @@
       "needs": "Ein Google Cloud-Dienstkonto mit seinem JSON-Schlüssel, eingeladen in der Play Console. Die nächsten Bildschirme zeigen die Adresse, die du einladen musst.",
       "done": "{{name}} sieht deine Apps: {{account}}. Jedes Release fragt dich."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Ein Agent erstellt KI-Avatar-Videos in deinem HeyGen-Konto, aus einem Skript oder einer kurzen Idee.",
+      "how": "Anmeldung über das Terminal des Agenten",
+      "asks": "Jedes Video fragt dich",
+      "can": {
+        "1": "Avatar-Videos aus einem Skript oder einer kurzen Idee erstellen",
+        "2": "Deine Avatare, Stimmen, Stile und Vorlagen nutzen",
+        "3": "Deine Videos finden und zum Teilen herunterladen",
+        "ask": "Etwas in HeyGen erstellen, ändern oder löschen braucht immer deine Freigabe"
+      },
+      "needs": "Ein HeyGen-Konto und jemand, der den Computer des Agenten nutzen kann, um sich einmal über dessen Terminal anzumelden.",
+      "notice": {
+        "title": "Nutzt die Credits deines HeyGen-Kontos",
+        "text": "Jedes Video nutzt die Credits des HeyGen-Kontos, mit dem du dich anmeldest, getrennt von agentes.chat."
+      },
+      "done": "{{name}} erstellt Videos als {{account}}. Jedes Video fragt dich vorher.",
+      "billing": {
+        "subscription": "Die Videos nutzen die Credits deines HeyGen-Plans.",
+        "wallet": "Die Videos nutzen das Guthaben deiner HeyGen-API.",
+        "usageBased": "HeyGen rechnet die Videos nach Nutzung ab."
+      }
+    },
     "flow": {
       "title": "{{plugin}} für {{name}}",
       "doneTitle": "{{plugin}} verbunden",
@@ -25816,6 +25839,7 @@
         "scan": "Code wird erstellt",
         "signIn": "Anmeldung läuft",
         "ask": "Warten auf den Zugriff",
+        "terminal": "Anmeldung über das Terminal",
         "check": "Konto wird geprüft"
       },
       "goesOn": "Es geht von selbst weiter. Du kannst dieses Fenster schließen.",
@@ -25825,6 +25849,7 @@
       "whenAllowed": "Es geht von selbst weiter, sobald du es auf der Seite des Dienstes erlaubst.",
       "whenInvited": "Es geht von selbst weiter, sobald die Einladung ankommt.",
       "whenApiOn": "Es geht von selbst weiter, sobald die API eingeschaltet ist.",
+      "whenSignedIn": "Es geht von selbst weiter, sobald du dich anmeldest.",
       "continue": "Weiter",
       "connect": "Verbinden",
       "tryAgain": "Erneut versuchen",
@@ -25892,6 +25917,12 @@
       "waitingApi": "Warten auf die API. {{name}} prüft das selbst.",
       "apiText": "Noch ein Schritt: Aktiviere die Google Play Developer Reporting API im Projekt des Dienstkontos.",
       "openApi": "In Google Cloud öffnen"
+    },
+    "terminalFlow": {
+      "text": "{{plugin}} meldet sich nur über ein Terminal an, vor dem jemand sitzt. Starte die Anmeldung im Terminal von {{name}}, öffne die Adresse, die es zeigt, und gib dort den Code ein.",
+      "run": "Anmeldung starten",
+      "command": "Befehl",
+      "waiting": "Warten auf die Anmeldung. {{name}} prüft das selbst."
     },
     "state": {
       "ready": "Aktuell",

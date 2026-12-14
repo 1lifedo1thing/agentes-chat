@@ -25222,6 +25222,29 @@
       "needs": "一个带 JSON 密钥的 Google Cloud 服务账号，并已在 Play Console 中邀请。接下来的页面会显示要邀请的地址。",
       "done": "{{name}} 已能查看你的应用：{{account}}。每次发布都会先问你。"
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "智能体根据脚本或简短的想法，在你的 HeyGen 账号中制作 AI 数字人视频。",
+      "how": "从智能体的终端登录",
+      "asks": "每个视频都会先问你",
+      "can": {
+        "1": "根据脚本或简短的想法制作数字人视频",
+        "2": "使用你的数字人、声音、风格和模板",
+        "3": "查找你的视频并下载以便分享",
+        "ask": "在 HeyGen 中创建、更改或删除任何内容，一定会请你审批"
+      },
+      "needs": "一个 HeyGen 账号，以及一位能使用智能体电脑的人，从它的终端登录一次。",
+      "notice": {
+        "title": "使用你 HeyGen 账号的额度",
+        "text": "每个视频都会使用你登录的 HeyGen 账号的额度，与 agentes.chat 分开计费。"
+      },
+      "done": "{{name}} 以 {{account}} 的身份制作视频。每个视频都会先问你。",
+      "billing": {
+        "subscription": "视频使用你 HeyGen 套餐的额度。",
+        "wallet": "视频使用你 HeyGen API 的余额。",
+        "usageBased": "HeyGen 按用量对视频收费。"
+      }
+    },
     "flow": {
       "title": "{{name}} 的 {{plugin}}",
       "doneTitle": "{{plugin}} 已连接",
@@ -25232,6 +25255,7 @@
         "scan": "正在生成代码",
         "signIn": "正在登录",
         "ask": "正在等待授权",
+        "terminal": "正在从终端登录",
         "check": "正在检查账号"
       },
       "goesOn": "会自动继续。你可以关闭此窗口。",
@@ -25241,6 +25265,7 @@
       "whenAllowed": "你在服务页面上允许后会自动继续。",
       "whenInvited": "收到邀请后会自动继续。",
       "whenApiOn": "API 开启后会自动继续。",
+      "whenSignedIn": "你登录后会自动继续。",
       "continue": "继续",
       "connect": "连接",
       "tryAgain": "重试",
@@ -25308,6 +25333,12 @@
       "waitingApi": "正在等待 API。{{name}} 会自动检查。",
       "apiText": "还差一步：在服务账号所在的项目中启用 Google Play Developer Reporting API。",
       "openApi": "在 Google Cloud 中打开"
+    },
+    "terminalFlow": {
+      "text": "{{plugin}} 只能从有人在场的终端登录。在 {{name}} 的终端中运行登录，打开它显示的地址，并在那里输入代码。",
+      "run": "运行登录",
+      "command": "命令",
+      "waiting": "正在等待登录。{{name}} 会自动检查。"
     },
     "state": {
       "ready": "已是最新",

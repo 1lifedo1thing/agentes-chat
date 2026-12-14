@@ -25725,6 +25725,29 @@
       "needs": "Play Console'da davet edilmiş, JSON anahtarı olan bir Google Cloud hizmet hesabı. Sonraki ekranlar davet edilecek adresi gösterir.",
       "done": "{{name}} uygulamalarınızı görüyor: {{account}}. Her sürüm size sorar."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Bir ajan, bir senaryodan ya da kısa bir fikirden HeyGen hesabınızda yapay zekâ avatar videoları hazırlar.",
+      "how": "Ajanın terminalinden giriş yaparak",
+      "asks": "Her video size sorar",
+      "can": {
+        "1": "Bir senaryodan ya da kısa bir fikirden avatar videoları hazırlamak",
+        "2": "Avatarlarınızı, seslerinizi, stillerinizi ve şablonlarınızı kullanmak",
+        "3": "Videolarınızı bulmak ve paylaşmak için indirmek",
+        "ask": "HeyGen'de bir şey oluşturmak, değiştirmek ya da silmek her zaman onayınızı ister"
+      },
+      "needs": "Bir HeyGen hesabı ve ajanın bilgisayarını kullanabilen biri, terminalinden bir kez giriş yapmak için.",
+      "notice": {
+        "title": "HeyGen hesabınızın kredilerini kullanır",
+        "text": "Her video, giriş yaptığınız HeyGen hesabının kredilerini agentes.chat'ten ayrı olarak kullanır."
+      },
+      "done": "{{name}}, {{account}} olarak video hazırlıyor. Her video önce size sorar.",
+      "billing": {
+        "subscription": "Videolar HeyGen planınızın kredilerini kullanır.",
+        "wallet": "Videolar HeyGen API bakiyenizi kullanır.",
+        "usageBased": "HeyGen videoları kullanıma göre ücretlendirir."
+      }
+    },
     "flow": {
       "title": "{{name}} ajanında {{plugin}}",
       "doneTitle": "{{plugin}} bağlandı",
@@ -25735,6 +25758,7 @@
         "scan": "Kod oluşturuluyor",
         "signIn": "Giriş yapılıyor",
         "ask": "Erişim bekleniyor",
+        "terminal": "Terminalden giriş yapılıyor",
         "check": "Hesap kontrol ediliyor"
       },
       "goesOn": "Kendiliğinden devam eder. Bu pencereyi kapatabilirsiniz.",
@@ -25744,6 +25768,7 @@
       "whenAllowed": "Hizmetin sayfasında izin verdiğinizde kendiliğinden devam eder.",
       "whenInvited": "Davet ulaştığında kendiliğinden devam eder.",
       "whenApiOn": "API açıldığında kendiliğinden devam eder.",
+      "whenSignedIn": "Giriş yaptığınızda kendiliğinden devam eder.",
       "continue": "Devam",
       "connect": "Bağla",
       "tryAgain": "Tekrar dene",
@@ -25811,6 +25836,12 @@
       "waitingApi": "API bekleniyor. {{name}} kendisi kontrol eder.",
       "apiText": "Bir adım kaldı: hizmet hesabının projesinde Google Play Developer Reporting API'yi etkinleştirin.",
       "openApi": "Google Cloud'da aç"
+    },
+    "terminalFlow": {
+      "text": "{{plugin}} yalnızca başında birinin olduğu bir terminalden giriş yapar. Girişi {{name}} ajanının terminalinde çalıştırın, gösterdiği adresi açın ve kodunu orada girin.",
+      "run": "Girişi çalıştır",
+      "command": "Komut",
+      "waiting": "Giriş bekleniyor. {{name}} kendisi kontrol eder."
     },
     "state": {
       "ready": "Güncel",

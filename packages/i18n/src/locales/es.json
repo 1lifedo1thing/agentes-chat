@@ -26474,6 +26474,29 @@
       "needs": "Una cuenta de servicio de Google Cloud con su clave JSON, invitada en Play Console. Las siguientes pantallas muestran la dirección que hay que invitar.",
       "done": "{{name}} ve tus apps: {{account}}. Cada versión te pregunta."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Un agente crea videos con avatares de IA en tu cuenta de HeyGen, a partir de un guion o de una idea breve.",
+      "how": "Iniciando sesión desde la terminal del agente",
+      "asks": "Cada video te pregunta",
+      "can": {
+        "1": "Crear videos con avatar a partir de un guion o de una idea breve",
+        "2": "Usar tus avatares, voces, estilos y plantillas",
+        "3": "Encontrar tus videos y descargarlos para compartirlos",
+        "ask": "Crear, cambiar o borrar cualquier cosa en HeyGen siempre pide tu aprobación"
+      },
+      "needs": "Una cuenta de HeyGen, y alguien que pueda usar la computadora del agente, para iniciar sesión una vez desde su terminal.",
+      "notice": {
+        "title": "Usa los créditos de tu cuenta de HeyGen",
+        "text": "Cada video usa los créditos de la cuenta de HeyGen con la que inicies sesión, aparte de agentes.chat."
+      },
+      "done": "{{name}} crea videos como {{account}}. Cada video te pregunta antes.",
+      "billing": {
+        "subscription": "Los videos usan los créditos de tu plan de HeyGen.",
+        "wallet": "Los videos usan el saldo de tu API de HeyGen.",
+        "usageBased": "HeyGen cobra los videos según el uso."
+      }
+    },
     "flow": {
       "title": "{{plugin}} en {{name}}",
       "doneTitle": "{{plugin}} conectado",
@@ -26484,6 +26507,7 @@
         "scan": "Generando el código",
         "signIn": "Iniciando sesión",
         "ask": "Esperando el acceso",
+        "terminal": "Iniciando sesión desde la terminal",
         "check": "Revisando la cuenta"
       },
       "goesOn": "Sigue por sí solo. Puedes cerrar esta ventana.",
@@ -26493,6 +26517,7 @@
       "whenAllowed": "Sigue por sí solo cuando lo permitas en la página del servicio.",
       "whenInvited": "Sigue por sí solo cuando llegue la invitación.",
       "whenApiOn": "Sigue por sí solo cuando la API esté activada.",
+      "whenSignedIn": "Sigue por sí solo cuando inicies sesión.",
       "continue": "Continuar",
       "connect": "Conectar",
       "tryAgain": "Intentar de nuevo",
@@ -26560,6 +26585,12 @@
       "waitingApi": "Esperando la API. {{name}} lo revisa por su cuenta.",
       "apiText": "Falta un paso: activar la Google Play Developer Reporting API en el proyecto de la cuenta de servicio.",
       "openApi": "Abrir en Google Cloud"
+    },
+    "terminalFlow": {
+      "text": "{{plugin}} solo inicia sesión desde una terminal con alguien delante. Ejecuta el inicio de sesión en la terminal de {{name}}, abre la dirección que muestre e introduce allí su código.",
+      "run": "Ejecutar el inicio de sesión",
+      "command": "Comando",
+      "waiting": "Esperando el inicio de sesión. {{name}} lo revisa por su cuenta."
     },
     "state": {
       "ready": "Al día",

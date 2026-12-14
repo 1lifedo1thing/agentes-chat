@@ -6288,12 +6288,6 @@
   "surface.view.plan.paidNoSession": {
     "value": "Payment received. You can go back to the chat."
   },
-  "surface.view.secret.lead.vault": {
-    "value": "It goes straight into the Vault, never through the chat. Agents use it without seeing it."
-  },
-  "surface.view.secret.lead.request": {
-    "value": "{{agent}} asked for it. It goes straight to its computer, never through the chat."
-  },
   "surface.view.secret.usedBy": {
     "value": "Used by {{agents}}"
   },
@@ -6332,12 +6326,6 @@
   },
   "surface.view.connected.lead": {
     "value": "You can go back to the chat now."
-  },
-  "surface.view.connect.lead.personal": {
-    "value": "Your own connection. Your agents use it when you ask them."
-  },
-  "surface.view.connect.lead.team": {
-    "value": "For the whole team. Agents use it within their permissions."
   },
   "surface.view.connect.signIn": {
     "value": "Sign in to {{name}}"
@@ -62785,6 +62773,51 @@
   "plugins.googlePlay.done": {
     "value": "{{name}} sees your apps: {{account}}. Every release asks you."
   },
+  "plugins.heygen.name": {
+    "value": "HeyGen"
+  },
+  "plugins.heygen.text": {
+    "value": "An agent makes AI avatar videos in your HeyGen account, from a script or a short brief."
+  },
+  "plugins.heygen.how": {
+    "value": "Signing in from the agent's terminal"
+  },
+  "plugins.heygen.asks": {
+    "value": "Every video asks you"
+  },
+  "plugins.heygen.can.1": {
+    "value": "Make avatar videos from a script or a short brief"
+  },
+  "plugins.heygen.can.2": {
+    "value": "Use your avatars, voices, styles and templates"
+  },
+  "plugins.heygen.can.3": {
+    "value": "Find your videos and download them to share"
+  },
+  "plugins.heygen.can.ask": {
+    "value": "Making, changing or deleting anything in HeyGen always asks for your approval"
+  },
+  "plugins.heygen.needs": {
+    "value": "A HeyGen account, and someone who can use the agent's computer, to sign in once from its terminal."
+  },
+  "plugins.heygen.notice.title": {
+    "value": "Uses your HeyGen account's credits"
+  },
+  "plugins.heygen.notice.text": {
+    "value": "Each video uses the credits of the HeyGen account you sign in with, apart from agentes.chat."
+  },
+  "plugins.heygen.done": {
+    "value": "{{name}} makes videos as {{account}}. Every video asks you first."
+  },
+  "plugins.heygen.billing.subscription": {
+    "value": "Videos use the credits of your HeyGen plan."
+  },
+  "plugins.heygen.billing.wallet": {
+    "value": "Videos use your HeyGen API balance."
+  },
+  "plugins.heygen.billing.usageBased": {
+    "value": "HeyGen bills the videos by use."
+  },
   "plugins.flow.title": {
     "value": "{{plugin}} on {{name}}"
   },
@@ -62809,6 +62842,9 @@
   "plugins.flow.step.ask": {
     "value": "Waiting for access"
   },
+  "plugins.flow.step.terminal": {
+    "value": "Signing in from the terminal"
+  },
   "plugins.flow.step.check": {
     "value": "Checking the account"
   },
@@ -62832,6 +62868,9 @@
   },
   "plugins.flow.whenApiOn": {
     "value": "It goes on by itself once the API is on."
+  },
+  "plugins.flow.whenSignedIn": {
+    "value": "It goes on by itself once you sign in."
   },
   "plugins.flow.continue": {
     "value": "Continue"
@@ -63000,6 +63039,18 @@
   },
   "plugins.playFlow.openApi": {
     "value": "Open in Google Cloud"
+  },
+  "plugins.terminalFlow.text": {
+    "value": "{{plugin}} signs in only from a terminal someone is at. Run the sign-in in {{name}}'s terminal, open the address it shows and enter its code there."
+  },
+  "plugins.terminalFlow.run": {
+    "value": "Run the sign-in"
+  },
+  "plugins.terminalFlow.command": {
+    "value": "Command"
+  },
+  "plugins.terminalFlow.waiting": {
+    "value": "Waiting for the sign-in. {{name}} checks by itself."
   },
   "plugins.state.ready": {
     "value": "Up to date"
