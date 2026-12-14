@@ -295,7 +295,12 @@
   height: 10px;
   border-radius: var(--radius-cut);
 }
-/* Where it stands now, in its bar's colours: amber near the limit, red at it. */
+/* Where it stands now, in its bar's colours: amber near the limit, red at it. A block of its own, so its last line
+   never holds one word alone ("min", "mês") on a phone. */
+.uso-acc__state {
+  display: block;
+  text-wrap: pretty;
+}
 .uso-acc__state[data-level="almost"] {
   color: var(--warn);
 }
@@ -312,6 +317,7 @@
   font-size: var(--text-sm);
   line-height: 18px;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 /* ---- how much was used ---- */
