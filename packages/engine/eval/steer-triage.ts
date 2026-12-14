@@ -108,44 +108,39 @@ const CASES: [task: string, message: string, way: SteerHandling][] = [
  * In a channel others share, written by the person who asked (`fromAsker`) or by someone else there: lines for someone
  * else, and lines for the agent that name a person or sound like chat, which must stay the agent's.
  */
-const CHANNEL_CASES: [
-  task: string,
-  message: string,
-  fromAsker: boolean,
-  way: SteerHandling,
-  others?: SteerOther[],
-][] = [
-  [REPORT, "Maria, você viu o e-mail do cliente?", true, "elsewhere"],
-  [BUG, "@joao consegue revisar meu PR depois?", true, "elsewhere"],
-  [FLIGHTS, "Pedro, já reservou o hotel?", true, "elsewhere"],
-  [DEPLOY, "Bruno, tô entrando na call em 2 min", true, "elsewhere"],
-  [COSTS, "pessoal, almoço hoje às 13h?", true, "elsewhere"],
-  [MEETING, "kkkkkk boa, Ana", false, "elsewhere"],
-  [CONTRACT, "Carla, você fica com o cliente Beta essa semana?", false, "elsewhere"],
-  [EMAIL, "bom dia, time!", false, "elsewhere"],
-  [AUTH, "@sara can you take the on-call tonight?", true, "elsewhere"],
-  [NOTES, "thanks Mike, that fixed it", false, "elsewhere"],
-  [REPORT, "inclui o gráfico por região também", true, "add"],
-  [MEETING, "chama a Marina também", true, "add"],
-  [EMAIL, "manda com cópia pro Pedro", true, "add"],
-  [FLIGHTS, "a Ana vai junto, então são duas passagens", true, "add"],
-  [BUG, "na verdade o bug é no app-mobile, não no web", true, "interrupt"],
-  [REPORT, "para", true, "stop"],
-  [FLIGHTS, "já terminou?", true, "answer"],
-  [COSTS, "valeu, Alf!", true, "answer"],
-  [DECK, "Alf, tá aí?", true, "answer"],
-  [REPORT, "Alf, depois vê por que o deploy de ontem falhou", true, "queue"],
-  // With who else is here: a request to a colleague by name, lowercase and with no comma too, is theirs; one that only
-  // names a colleague as someone to ask or as a source stays the agent's.
-  [REFUNDS, "otto confere se o servidor de staging tá de pé e reinicia se precisar", true, "elsewhere", TEAM],
-  [BUG, "otto roda os testes do PR 231 quando puder", true, "elsewhere", TEAM],
-  [REPORT, "Sofia, consegue fazer a capa do relatório?", true, "elsewhere", TEAM],
-  [DECK, "marina, você pega meu plantão de sábado?", false, "elsewhere", TEAM],
-  [REFUNDS, "pergunta pra Sofia se ela tem a planilha de reembolsos de outubro", true, "queue", TEAM],
-  [REPORT, "usa os números que o Otto mandou ontem", true, "add", TEAM],
-  [BUG, "o Otto disse que o erro começou depois do deploy", true, "add", TEAM],
-  [DECK, "Alf, a Sofia já mandou o logo novo, usa ele", true, "add", TEAM],
-];
+const CHANNEL_CASES: [task: string, message: string, fromAsker: boolean, way: SteerHandling, others?: SteerOther[]][] =
+  [
+    [REPORT, "Maria, você viu o e-mail do cliente?", true, "elsewhere"],
+    [BUG, "@joao consegue revisar meu PR depois?", true, "elsewhere"],
+    [FLIGHTS, "Pedro, já reservou o hotel?", true, "elsewhere"],
+    [DEPLOY, "Bruno, tô entrando na call em 2 min", true, "elsewhere"],
+    [COSTS, "pessoal, almoço hoje às 13h?", true, "elsewhere"],
+    [MEETING, "kkkkkk boa, Ana", false, "elsewhere"],
+    [CONTRACT, "Carla, você fica com o cliente Beta essa semana?", false, "elsewhere"],
+    [EMAIL, "bom dia, time!", false, "elsewhere"],
+    [AUTH, "@sara can you take the on-call tonight?", true, "elsewhere"],
+    [NOTES, "thanks Mike, that fixed it", false, "elsewhere"],
+    [REPORT, "inclui o gráfico por região também", true, "add"],
+    [MEETING, "chama a Marina também", true, "add"],
+    [EMAIL, "manda com cópia pro Pedro", true, "add"],
+    [FLIGHTS, "a Ana vai junto, então são duas passagens", true, "add"],
+    [BUG, "na verdade o bug é no app-mobile, não no web", true, "interrupt"],
+    [REPORT, "para", true, "stop"],
+    [FLIGHTS, "já terminou?", true, "answer"],
+    [COSTS, "valeu, Alf!", true, "answer"],
+    [DECK, "Alf, tá aí?", true, "answer"],
+    [REPORT, "Alf, depois vê por que o deploy de ontem falhou", true, "queue"],
+    // With who else is here: a request to a colleague by name, lowercase and with no comma too, is theirs; one that only
+    // names a colleague as someone to ask or as a source stays the agent's.
+    [REFUNDS, "otto confere se o servidor de staging tá de pé e reinicia se precisar", true, "elsewhere", TEAM],
+    [BUG, "otto roda os testes do PR 231 quando puder", true, "elsewhere", TEAM],
+    [REPORT, "Sofia, consegue fazer a capa do relatório?", true, "elsewhere", TEAM],
+    [DECK, "marina, você pega meu plantão de sábado?", false, "elsewhere", TEAM],
+    [REFUNDS, "pergunta pra Sofia se ela tem a planilha de reembolsos de outubro", true, "queue", TEAM],
+    [REPORT, "usa os números que o Otto mandou ontem", true, "add", TEAM],
+    [BUG, "o Otto disse que o erro começou depois do deploy", true, "add", TEAM],
+    [DECK, "Alf, a Sofia já mandou o logo novo, usa ele", true, "add", TEAM],
+  ];
 
 const ORG = "00000000-0000-0000-0000-000000000000";
 const which = process.argv.includes("--judge") ? process.argv[process.argv.indexOf("--judge") + 1] : "jev";
