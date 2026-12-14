@@ -8607,6 +8607,33 @@ article.ac-msg[data-look="bubbles"] {
   font-size: var(--text-xs);
   color: var(--muted);
 }
+/* Keep the latest receipt on the last reading line. The empty live region in an unread DM takes no space. */
+.ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-receipt__check) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-1h);
+  padding-inline-end: var(--space-2);
+}
+.ac-msg__text:has(> .ac-msg__bubble-receipt) > :not(.ac-msg__bubble-receipt) {
+  grid-column: 1;
+}
+.ac-msg__bubble-receipt {
+  grid-column: 2;
+  align-self: end;
+  height: var(--msg-line);
+  color: inherit;
+}
+.ac-msg__bubble-receipt:not(:has(.ac-receipt__check)),
+.ac-msg__bubble-receipt .ac-receipt__seen:empty {
+  position: absolute;
+}
+.ac-msg__bubble-receipt .ac-receipt,
+.ac-msg__bubble-receipt .ac-receipt__check:not([data-state-kind="failed"]) {
+  color: inherit;
+}
+.ac-msg__bubble-receipt .ac-receipt__check:not(:hover, :focus-visible, [aria-expanded="true"]) .ac-icon {
+  opacity: 0.72;
+}
 /* An earlier check straddles the outer corner, in the bubble's padding and the row's side margin. */
 .ac-msg__bubble-check {
   position: absolute;
@@ -8634,8 +8661,9 @@ article.ac-msg[data-look="bubbles"] {
   box-shadow: var(--e1);
 }
 .ac-msg:is(:hover, :focus-within, [data-menu-open="true"]) > .ac-msg__bubble-time,
-.ac-msg:is(:hover, :focus-within, [data-menu-open="true"]) .ac-msg__bubble-check,
-.ac-msg__bubble-check:has([aria-expanded="true"]) {
+.ac-msg:is(:has(.ac-msg__text:hover), :hover:not(:has(.ac-msg__text)), :focus-within, [data-menu-open="true"])
+  .ac-msg__bubble-check,
+.ac-msg__bubble-check:is(:hover, :has([aria-expanded="true"])) {
   opacity: 1;
   pointer-events: auto;
 }

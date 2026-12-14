@@ -7,6 +7,11 @@ import { Icon } from "../src/icons/Icon";
 
 const walter = <Avatar name="Walter" />;
 const ada = <Avatar kind="agent" name="Ada" appearance={{ color: "violet", eyes: "happy" }} />;
+const readMark = (
+  <span className="ac-receipt__check" role="img" aria-label="Read">
+    <Icon name="checks" size={14} />
+  </span>
+);
 
 const look = (style: MessageLook["style"], extra: Partial<MessageLook> = {}): MessageLook => ({
   style,
@@ -83,19 +88,7 @@ export const OwnRun: Story = {
       <Message {...args} own grouped run="mid" time="9:44 AM">
         <MessageText>Second thing.</MessageText>
       </Message>
-      <Message
-        {...args}
-        own
-        grouped
-        run="end"
-        time="9:45 AM"
-        aside={
-          // What the app puts here: the receipt's mark, never words.
-          <span className="ac-receipt__check" role="img" aria-label="Read">
-            <Icon name="checks" size={14} />
-          </span>
-        }
-      >
+      <Message {...args} own grouped run="end" time="9:45 AM" aside={readMark}>
         <MessageText>And the last one.</MessageText>
       </Message>
     </>
@@ -218,17 +211,20 @@ export const GroupedBubbles: Story = {
       <Message {...args} grouped run="end">
         <MessageText>I’d love to see the blue version.</MessageText>
       </Message>
-      <Message {...args} own run="start">
+      <Message {...args} own run="start" aside={readMark}>
         <MessageText>It’s ready!</MessageText>
       </Message>
-      <Message {...args} own grouped run="mid">
+      <Message {...args} own grouped run="mid" aside={readMark}>
         <MessageText>I just sent the file.</MessageText>
       </Message>
-      <Message {...args} own grouped run="end">
+      <Message {...args} own grouped run="end" aside={readMark} asideOnHover>
         <MessageText>Ada, can you share it here?</MessageText>
       </Message>
       <Message {...args} agent avatar={ada} author="Ada" time="9:45 AM">
         <MessageText>I made the date bigger and kept the title on one line.</MessageText>
+      </Message>
+      <Message {...args} own time="9:46 AM" aside={readMark}>
+        <MessageText>That’s the one!</MessageText>
       </Message>
     </>
   ),

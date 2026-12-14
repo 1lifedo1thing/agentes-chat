@@ -45,8 +45,19 @@ export const GroupedMessages: StoryObj = {
       // Two read messages stay as close together as two without receipts.
       const gap = (a: string, b: string) =>
         bubble(b).getBoundingClientRect().top - bubble(a).getBoundingClientRect().bottom;
-      await expect(document.querySelector('[data-message-id="share"] .ac-receipt__check')).toBeVisible();
       await expect(gap("ready", "share")).toBeCloseTo(gap("invite", "blue"), 0);
+      // After a reply, only the newest outgoing bubble keeps a check beside its last line.
+      const done = bubble("done");
+      const latest = done.querySelector(".ac-receipt__check");
+      const words = done.querySelector("p");
+      if (!latest || !words) throw new Error("Missing the last message or its receipt");
+      await expect(latest).toBeVisible();
+      const mark = latest.getBoundingClientRect();
+      const line = words.getBoundingClientRect();
+      await expect(mark.left).toBeGreaterThan(line.right);
+      await expect(mark.right).toBeLessThan(done.getBoundingClientRect().right);
+      const lastLine = line.bottom - parseFloat(getComputedStyle(words).lineHeight) / 2;
+      await expect(Math.abs(mark.top + mark.height / 2 - lastLine)).toBeLessThan(2);
       // The earlier check straddles this bubble's top corner, even while faded out.
       const check = document.querySelector('[data-message-id="ready"] .ac-receipt__check')?.getBoundingClientRect();
       if (!check) throw new Error("Missing the first receipt");

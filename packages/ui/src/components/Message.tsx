@@ -37,6 +37,8 @@ export const MessageLookContext = createContext<MessageLook | null>(null);
 
 /** In a bubble the quoted message sits directly above the words. */
 const BubbleQuote = createContext<ReactNode>(null);
+/** An outgoing bubble can carry a receipt beside the last line of text. */
+const BubbleReceipt = createContext<ReactNode>(null);
 
 export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** The avatar element. Omitted for grouped (continuation) messages. */
@@ -106,6 +108,8 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   stacked?: boolean;
   /** Muted, at the end of the header's line, or in a grouped message's gutter (e.g. the receipt check). */
   aside?: ReactNode;
+  /** Reveal a previous bubble's receipt on hover, keyboard focus or long press. */
+  asideOnHover?: boolean;
   /** A line under the message, the same on a first and a grouped one (e.g. a receipt with words). */
   foot?: ReactNode;
   /**
@@ -175,6 +179,7 @@ export function Message({
   nameColor,
   stacked,
   aside,
+  asideOnHover,
   foot,
   menu,
   className,
@@ -239,11 +244,14 @@ export function Message({
   // A grouped row's receipt: in the gutter, or with no faces (so no gutter) on the line under the words.
   const groupedAside = Boolean(aside || mark) && grouped && !mine && !bubbles;
   const headAside = !grouped && !mine && (!bubbles || (named && !waiting && !cardHead));
-  // Only the last bubble has a receipt underneath. Earlier ones keep their own details
-  // on the corner of the bubble, revealed on hover or keyboard focus.
-  const peekAside = bubbles && !last;
-  const asideNode = aside && <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check")}>{aside}</span>;
-  const stampAside = last && !headAside && asideNode;
+  const peekAside = bubbles && (!last || asideOnHover);
+  const inlineAside = inBubble && mine && !peekAside;
+  const asideNode = aside && (
+    <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check", inlineAside && "ac-msg__bubble-receipt")}>
+      {aside}
+    </span>
+  );
+  const stampAside = !peekAside && !inlineAside && !headAside && asideNode;
   const markNode = mark && <span className="ac-msg__mark">{mark}</span>;
   const gutterAside = groupedAside && look?.faces !== false;
   const footAside = groupedAside && look?.faces === false;
@@ -447,7 +455,9 @@ export function Message({
         {head}
         {/* My own name stays off screen, but the app that sent these words must still be visible. */}
         {mine && !grouped && tags}
-        <BubbleQuote.Provider value={quoteInBubble ? quote : null}>{children}</BubbleQuote.Provider>
+        <BubbleQuote.Provider value={quoteInBubble ? quote : null}>
+          <BubbleReceipt.Provider value={inlineAside ? asideNode : null}>{children}</BubbleReceipt.Provider>
+        </BubbleQuote.Provider>
         {stamp}
         {footed && (
           // The head (hidden) reads the time; here it is for the eye, its details on hover. One per run: its rows
@@ -510,10 +520,12 @@ export interface MessageTextProps extends HTMLAttributes<HTMLDivElement> {
 
 export function MessageText({ className, opens = true, children, ...rest }: MessageTextProps) {
   const quote = useContext(BubbleQuote);
+  const receipt = useContext(BubbleReceipt);
   return (
     <div className={cx("ac-msg__text", className)} {...rest}>
       {opens && quote && <div className="ac-msg__reply">{quote}</div>}
       {children}
+      {opens && receipt}
     </div>
   );
 }

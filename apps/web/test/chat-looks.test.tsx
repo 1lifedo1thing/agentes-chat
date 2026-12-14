@@ -242,7 +242,7 @@ describe("grouped bubbles", () => {
     expect(document.querySelectorAll(".ac-msg__bubble-head")).toHaveLength(2);
   });
 
-  test("only the last bubble has a check underneath, and each earlier check still opens its own receipt", async () => {
+  test("only my latest bubble carries a check inline, even across turns, and earlier receipts still open", async () => {
     const state = groupedMessages(seedState());
     const middle = said(ENG_ID, "middle", "u-walter", "A versão azul.", 4.9);
     middle.receipts = { seenBy: [ADA_ID], pickedBy: [], handled: [] };
@@ -253,28 +253,43 @@ describe("grouped bubbles", () => {
     );
     await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });
     await settle(10);
-    for (const id of ["ready", "middle"]) {
+    for (const id of ["ready", "middle", "share"]) {
       expect(row(id).querySelector(".ac-msg__stamp")).toBeNull();
       const check = row(id).querySelector<HTMLButtonElement>(".ac-msg__bubble-check .ac-receipt__check");
       expect(check?.getAttribute("aria-label")).toContain("Ada");
       expect(check?.tabIndex).toBe(0);
     }
-    expect(row("share").querySelector(".ac-msg__stamp .ac-receipt__check")).toBeTruthy();
+    expect(row("done").querySelector(".ac-msg__stamp")).toBeNull();
+    const last = row("done").querySelector<HTMLButtonElement>(".ac-msg__text .ac-receipt__check");
+    expect(last?.getAttribute("aria-label")).toContain("Ada");
+    expect(last?.closest(".ac-msg__bubble-check")).toBeNull();
     const first = row("ready").querySelector(".ac-receipt__check") as HTMLButtonElement;
     await act(async () => fireEvent.click(first));
     expect(first.getAttribute("aria-expanded")).toBe("true");
     expect(row("share").querySelector(".ac-receipt__check")?.getAttribute("aria-expanded")).toBe("false");
+    expect(last?.getAttribute("aria-expanded")).toBe("false");
   });
 
-  test("a read DM followed by an unread one keeps the check on the message that was read", async () => {
+  test("a reply leaves my DM check inline until I send again, without marking my new message read", async () => {
     const state = seedState();
     const channelId = seedDm(state, { type: "agent", id: ADA_ID }, { body: "x" });
     state.messages = [
       { ...said(channelId, "read", "u-walter", "Oi!", 5), receipts: { seenBy: [ADA_ID], pickedBy: [], handled: [] } },
-      said(channelId, "unread", "u-walter", "Tudo bem?", 4.8),
+      said(channelId, "reply", ADA_ID, "Oi!", 4.9),
     ];
-    await renderApp(`/org/${ORG_ID}/dm/agent/${ADA_ID}`, { api: createFakeApi(withChatPrefs(state)) });
+    const { sockets } = await renderApp(`/org/${ORG_ID}/dm/agent/${ADA_ID}`, {
+      api: createFakeApi(withChatPrefs(state)),
+    });
     await settle(10);
+    const socket = sockets.last();
+    await act(async () => socket.open());
+    await settle(2);
+    expect(row("read").querySelector(".ac-msg__text .ac-receipt__check")).toBeTruthy();
+    const message = said(channelId, "unread", "u-walter", "Tudo bem?", 4.8);
+    await act(async () =>
+      socket.push({ type: "event", channelId, event: { type: "message.created", messageId: message.id, message } }),
+    );
+    await settle(4);
     expect(row("read").querySelector(".ac-msg__bubble-check .ac-receipt__check")).toBeTruthy();
     expect(row("read").querySelector(".ac-msg__stamp")).toBeNull();
     expect(row("unread").querySelector(".ac-receipt__check")).toBeNull();

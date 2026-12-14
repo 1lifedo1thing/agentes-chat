@@ -21,7 +21,7 @@ export function groupedMessages(state: FakeState) {
     lineOf("details", ENG_ID, ada, "**Open Sky** · May 18 at 3 pm", 3.9, {
       reactions: [{ reaction: "❤️", count: 2, userIds: [me.id, teammate.id] }],
     }),
-    lineOf("done", ENG_ID, me, "That’s the one. I love the sky!", 3),
+    lineOf("done", ENG_ID, me, "That’s the one. I love the sky!", 3, { receipts }),
   ];
   return state;
 }
