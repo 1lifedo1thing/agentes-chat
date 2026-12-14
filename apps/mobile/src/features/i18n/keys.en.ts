@@ -2510,7 +2510,6 @@ export const featureKeysEn = {
     ask: {
       called: "{{name}} called you to {{org}}.",
       calledNoName: "This is {{org}}'s invitation.",
-      approves: "Someone at {{org}} approves your joining.",
       youTitle: "Only you are missing.",
       emailConfirmed: "Email confirmed",
       haveAccount: "I have an account",

@@ -583,7 +583,6 @@
     },
     "flow": {
       "email": "Hai. Apa emailmu?",
-      "emailLead": "Bisa untuk masuk atau membuat akun.",
       "toAsk": "Untuk meminta bergabung ke {{org}}.",
       "toJoin": "Untuk bergabung ke {{org}}.",
       "toConnectAi": "Untuk menghubungkan AI-mu.",
@@ -594,10 +593,8 @@
       "continue": "Lanjutkan",
       "change": "Ubah",
       "password": "Senang bertemu lagi.",
-      "passwordLead": "Sekarang kata sandimu.",
       "wrong": "Kata sandi itu tidak cocok.",
       "social": "Kamu masuk dengan {{providers}}.",
-      "socialLead": "Akun ini tidak punya kata sandi. Lanjutkan di sini.",
       "createPassword": "Aku lebih suka membuat kata sandi",
       "name": "Senang berkenalan. Email ini baru di sini.",
       "nameLead": "Tim kamu memanggilmu apa?",
@@ -707,7 +704,6 @@
     },
     "owner": {
       "title": "Siapkan server ini",
-      "lead": "Buat akun pemiliknya. Kamu bisa mengundang timmu setelahnya.",
       "create": "Buat akun pemilik",
       "noLink": "Buka tautan pemilik server ini",
       "noLinkLead": "Tautan itu ditampilkan saat server ini disiapkan.",
@@ -813,7 +809,7 @@
       "fullLead": "Minta tautan baru ke {{name}}.",
       "fullLeadNoName": "Minta tautan baru ke orang yang mengirimnya.",
       "hello": "Hai. Ini undangan dari {{org}}.",
-      "emailLead": "Apa email-mu? Admin menyetujui setiap orang baru.",
+      "emailLead": "Apa email-mu?",
       "haveAccountSignIn": "Sudah punya akun? Masuk",
       "stepOf": "Langkah {{n}} dari {{total}}",
       "codeTitle": "Saya sudah mengirim kode ke {{email}}.",
@@ -905,7 +901,6 @@
       },
       "ai": {
         "title": "Sekarang, AI yang sudah kamu bayar",
-        "lead": "{{name}} berpikir dengan AI ini, tanpa biaya tambahan di sini. Begitu kamu menghubungkannya, hasil kerja pertama dimulai.",
         "later": "Hubungkan nanti",
         "skipTitle": "Lanjut tanpa AI?",
         "skipText": "Tanpa AI, {{name}} tidak menjawab dan tidak mengerjakan hasil kerja pertama.",
@@ -913,7 +908,6 @@
         "connectNow": "Hubungkan sekarang"
       },
       "account": "Akunmu",
-      "switchNote": "Kamu bisa beralih nanti tanpa kehilangan apa pun.",
       "usage": {
         "ask": "Untuk meningkatkan aplikasi, bolehkah kami mencatat cara kamu memakainya, bersama emailmu? Tidak pernah apa yang kamu tulis.",
         "allow": "Izinkan",
@@ -962,7 +956,6 @@
     },
     "workspace": {
       "title": "Apa nama ruang kerjamu?",
-      "lead": "Tempat tim dan agen berbicara.",
       "zone": "Zona waktu: {{zone}}",
       "zoneChange": "Ubah",
       "logoHelp": "PNG dengan latar transparan terlihat paling bagus. Logo tampil di bilah samping untuk semua orang.",
@@ -1601,18 +1594,14 @@
       "startMoreAi": "AI lain",
       "startMoreApp": "Aplikasi lain",
       "startMore": "{{names}} dan lainnya",
-      "place": "{{name}} · {{zone}}",
-      "change": "Ubah",
-      "changeTitle": "Nama dan zona waktu",
       "list": {
         "support": {
           "title": "Layanan pelanggan",
           "line": "Menjawab email dan tiket pelanggan",
           "role": "Layanan pelanggan",
           "heading": "{{name}}, untuk layanan pelanggan",
-          "does": "Menjawab email dan tiket pelanggan, dengan draf siap untuk masing-masing. Tidak ada yang terkirim tanpa persetujuanmu.",
+          "does": "Menjawab email dan tiket pelanggan, dengan draf siap untuk masing-masing.",
           "connect": "Hubungkan tempat pelanggan menulis",
-          "today": "draf untuk email yang perlu dibalas",
           "working": "{{name}} sedang membaca emailmu",
           "instructions": "Kamu mengurus layanan pelanggan: membaca email dan tiket pelanggan, memilah mana yang perlu dibalas, dan menyiapkan draf untuk masing-masing. Tidak ada yang dikirim tanpa persetujuan orang yang memintamu.",
           "task": "Baca email 7 hari terakhir, sebutkan berapa yang perlu dibalas, dan siapkan draf untuk email hari ini."
@@ -1622,9 +1611,8 @@
           "line": "Menindaklanjuti prospek baru dan kesepakatan yang mandek",
           "role": "Penjualan",
           "heading": "{{name}}, untuk penjualan",
-          "does": "Menindaklanjuti prospek baru dan kesepakatan yang mandek, dengan pesan berikutnya siap untuk masing-masing. Tidak ada yang terkirim tanpa persetujuanmu.",
+          "does": "Menindaklanjuti prospek baru dan kesepakatan yang mandek, dengan pesan berikutnya siap untuk masing-masing.",
           "connect": "Hubungkan tempat pelangganmu berada",
-          "today": "pesan berikutnya untuk kesepakatan yang perlu perhatian",
           "working": "{{name}} sedang melihat kesepakatanmu",
           "instructions": "Kamu mengurus penjualan: menindaklanjuti prospek baru dan kesepakatan yang mandek, dan menyiapkan pesan berikutnya untuk masing-masing. Tidak ada yang dikirim tanpa persetujuan orang yang memintamu.",
           "task": "Lihat prospek baru dan kesepakatan yang mandek lebih dari 7 hari, sebutkan berapa yang perlu perhatian, dan siapkan pesan berikutnya untuk yang paling penting."
@@ -1634,9 +1622,8 @@
           "line": "Memberi tahu pembayaran yang bermasalah",
           "role": "Keuangan",
           "heading": "{{name}}, untuk keuangan",
-          "does": "Menemukan pembayaran yang bermasalah dan menyiapkan pengingat untuk pelanggan. Tidak ada yang terkirim tanpa persetujuanmu.",
+          "does": "Menemukan pembayaran yang bermasalah dan menyiapkan pengingat untuk pelanggan.",
           "connect": "Hubungkan tempat kamu menerima pembayaran",
-          "today": "pengingat untuk pembayaran yang bermasalah",
           "working": "{{name}} sedang melihat pembayaranmu",
           "instructions": "Kamu mengurus keuangan: menemukan pembayaran yang gagal atau terlambat, dan menyiapkan pengingat untuk tiap pelanggan. Tidak ada yang dikirim tanpa persetujuan orang yang memintamu.",
           "task": "Lihat pembayaran 7 hari terakhir, sebutkan berapa yang gagal atau terlambat, dan siapkan pengingat untuk tiap pelanggan."
@@ -1648,7 +1635,6 @@
           "heading": "{{name}}, untuk marketing",
           "does": "Menemukan apa yang orang katakan tentang {{org}} di internet dan membawa yang perlu dijawab.",
           "connect": "Hubungkan tempatmu memposting",
-          "today": "ringkasan apa yang orang katakan tentang {{org}} di internet",
           "working": "{{name}} sedang mencari apa yang orang katakan tentang {{org}}",
           "instructions": "Kamu mengurus marketing: menemukan apa yang orang katakan tentang {{org}} di internet dan media sosial, membawa yang perlu dijawab, dan mengusulkan ide konten. Tidak ada yang dipublikasikan tanpa persetujuan orang yang memintamu.",
           "task": "Cari apa yang orang katakan tentang {{org}} di internet dalam 7 hari terakhir, sebutkan mana yang perlu dijawab, dan bawa 3 ide konten."
@@ -1660,7 +1646,6 @@
           "heading": "{{name}}, untuk harimu",
           "does": "Merangkum email, rapat, dan tugas hari ini dalam satu ringkasan, setiap pagi.",
           "connect": "Hubungkan tempat hari-harimu berjalan",
-          "today": "ringkasan harimu",
           "working": "{{name}} sedang menyusun harimu",
           "instructions": "Kamu mengurus hari orang yang memintamu: setiap pagi, kamu merangkum email yang perlu dibalas, rapat, dan tugas hari ini dalam satu ringkasan singkat.",
           "task": "Susun ringkasan hari ini: rapat, tugas yang jatuh tempo, dan email yang perlu dibalas."
@@ -1672,7 +1657,6 @@
           "heading": "{{name}}, untuk teknologi",
           "does": "Menemukan PR yang menunggu ditinjau dan error baru, lalu memberi tahu apa yang perlu dilihat lebih dulu.",
           "connect": "Hubungkan tempat tim bekerja",
-          "today": "daftar PR dan error yang perlu perhatian",
           "working": "{{name}} sedang melihat PR dan error",
           "instructions": "Kamu mengurus teknologi: menemukan PR yang menunggu ditinjau dan error baru, lalu memberi tahu apa yang perlu dilihat tim lebih dulu. Tidak ada yang diubah tanpa persetujuan orang yang memintamu.",
           "task": "Buat daftar PR yang menunggu ditinjau dan error baru dari 7 hari terakhir, lalu sebutkan apa yang perlu dilihat lebih dulu."
@@ -1684,7 +1668,6 @@
           "heading": "{{name}}, untuk hidup yang teratur",
           "does": "Merangkum rapat, tugas, dan email hari ini dalam satu ringkasan.",
           "connect": "Hubungkan tempat hari-harimu berjalan",
-          "today": "ringkasan harimu",
           "working": "{{name}} sedang menyusun harimu",
           "instructions": "Kamu menjaga hidup orang yang memintamu tetap teratur: kalender, pengingat, dan tagihan. Setiap pagi, kamu merangkum rapat, tugas, dan email hari ini dalam satu ringkasan.",
           "task": "Susun ringkasan hari ini: rapat, tugas, email yang perlu dibalas, dan tagihan yang jatuh tempo minggu ini."
@@ -1696,7 +1679,6 @@
           "heading": "{{name}}, untuk pekerjaanmu",
           "does": "Memantau klien, invoice, dan kalendermu, lalu memberi tahu apa yang butuh kamu hari ini.",
           "connect": "Hubungkan tempat kamu bekerja",
-          "today": "daftar hal yang menunggumu",
           "working": "{{name}} sedang melihat klienmu",
           "instructions": "Kamu mengurus pekerjaan orang yang memintamu, yang bekerja mandiri: klien, invoice, dan kalender. Kamu memberi tahu apa yang perlu perhatian dan menyiapkan apa yang bisa disiapkan. Tidak ada yang dikirim tanpa persetujuan orang yang memintamu.",
           "task": "Lihat email klien, invoice yang belum dibayar, dan kalender minggu ini, lalu sebutkan apa yang perlu perhatian hari ini."
@@ -1708,7 +1690,6 @@
           "heading": "{{name}}, untuk belajarmu",
           "does": "Menyusun rencana belajarmu, mengingatkan waktu mengulang materi, dan membantu merapikan ide-idemu.",
           "connect": "Hubungkan tempat catatanmu berada",
-          "today": "rencana belajar minggu ini",
           "working": "{{name}} sedang menyusun rencanamu",
           "instructions": "Kamu mengurus belajar dan ide orang yang memintamu: menyusun rencana belajar, mengingatkan waktu mengulang materi, dan membantu merapikan apa yang ia tulis.",
           "task": "Baca catatan terbaru, susun rencana belajar minggu ini, dan sebutkan apa yang perlu diulang lebih dulu."
@@ -1720,7 +1701,6 @@
           "heading": "{{name}}, untuk perjalananmu",
           "does": "Mengumpulkan pemesanan, jadwal, dan apa yang masih kurang untuk tiap perjalanan di satu tempat.",
           "connect": "Hubungkan tempat pemesananmu masuk",
-          "today": "daftar hal yang masih kurang untuk perjalanan berikutnya",
           "working": "{{name}} sedang melihat perjalananmu",
           "instructions": "Kamu mengurus perjalanan orang yang memintamu: mengumpulkan pemesanan, penerbangan, dan jadwal, lalu memberi tahu apa yang masih kurang untuk tiap perjalanan.",
           "task": "Cari pemesanan dan perjalanan dalam 60 hari ke depan, lalu sebutkan apa yang masih kurang untuk masing-masing."
@@ -1732,7 +1712,6 @@
           "heading": "{{name}}, untuk rumahmu",
           "does": "Mengurus daftar belanja, pekerjaan rumah, dan tagihan bulan ini.",
           "connect": "Hubungkan tempat daftarmu berada",
-          "today": "daftar kebutuhan rumah minggu ini",
           "working": "{{name}} sedang melihat urusan rumahmu",
           "instructions": "Kamu mengurus rumah orang yang memintamu: daftar belanja, pekerjaan rumah, dan tagihan bulan ini. Kamu mengingatkan apa yang jatuh tempo dan apa yang masih kurang.",
           "task": "Lihat daftar dan kalender, lalu sebutkan apa yang dibutuhkan rumah minggu ini: belanja, pekerjaan rumah, dan tagihan yang jatuh tempo."
@@ -1744,7 +1723,6 @@
           "heading": "{{name}}, untuk kesehatanmu",
           "does": "Menyusun olahraga dan makan minggu ini di kalendermu dan mengingatkan di waktu yang tepat.",
           "connect": "Hubungkan tempat kalendermu berada",
-          "today": "jadwal olahragamu minggu ini",
           "working": "{{name}} sedang menyusun minggumu",
           "instructions": "Kamu mengurus kesehatan orang yang memintamu: olahraga dan makan. Kamu menyusun minggunya di kalender dan mengingatkan di waktu yang tepat.",
           "task": "Lihat kalender minggu ini dan usulkan waktu untuk olahraga dan makan."
@@ -1768,8 +1746,6 @@
       "the": "{{name}}",
       "title": "Tim {{org}} dimulai dengan {{agent}}",
       "titlePersonal": "Agen-agenmu dimulai dengan {{agent}}",
-      "lead": "Hari ini ia menyiapkan {{today}}.",
-      "leadAny": "Hari ini ia mulai mengerjakan hasil kerja pertamanya.",
       "plan": "Paket {{name}}",
       "perMonth": "per bulan",
       "discount_other": "−{{percent}}% selama {{count}} bulan",
@@ -1962,10 +1938,7 @@
       "system": "Sistem",
       "whyTitle": "Kenapa komputerku meminta konfirmasi?",
       "whyMac": "Versi Mac belum dinotarisasi oleh Apple, jadi macOS bertanya sekali sebelum membukanya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
-      "whyWindows": "Penginstal Windows belum membawa sertifikat Microsoft, jadi Windows bertanya sekali sebelum menjalankannya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri.",
-      "openSource": "Sumber terbuka",
-      "onlyHere": "Hanya diterbitkan di sini dan di rilis proyek",
-      "signedUpdates": "Pembaruan bertanda tangan"
+      "whyWindows": "Penginstal Windows belum membawa sertifikat Microsoft, jadi Windows bertanya sekali sebelum menjalankannya. Setelah itu, aplikasinya langsung terbuka dan memperbarui dirinya sendiri."
     },
     "scene": {
       "finder": "Finder",
@@ -2508,10 +2481,6 @@
         "paidNoSession": "Pembayaran diterima. Kamu bisa kembali ke chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Langsung masuk ke Vault, tidak pernah lewat obrolan. Agen memakainya tanpa melihatnya.",
-          "request": "{{agent}} memintanya. Langsung ke komputernya, tidak pernah lewat obrolan."
-        },
         "usedBy": "Dipakai oleh {{agents}}",
         "replaces": "Ini menggantikan yang sudah ada di Vault. Siapa yang boleh memakainya tetap sama.",
         "scope": {
@@ -2532,23 +2501,13 @@
       "connected": {
         "lead": "Kamu bisa kembali ke chat sekarang."
       },
-      "connectAi": {
-        "lead": "Masuk dengan paket AI-mu, atau tambahkan kunci API."
-      },
       "connect": {
-        "lead": {
-          "personal": "Koneksimu sendiri. Agenmu memakainya saat kamu minta.",
-          "team": "Untuk seluruh tim. Agen memakainya sesuai izin mereka."
-        },
         "signIn": "Masuk ke {{name}}",
         "failed": "Proses masuk ke {{name}} tidak selesai. Coba lagi.",
         "notYet": "{{name}} belum terhubung. Coba lagi.",
         "database": {
           "empty": "Tempel string koneksinya dulu."
         }
-      },
-      "approval": {
-        "lead": "Ada agen yang menunggu jawabanmu"
       },
       "screen": {
         "hint": "Geser untuk memindahkan. Ketuk untuk mengeklik. Tahan untuk menyeret. Dua jari untuk menggulir.",
@@ -3988,8 +3947,7 @@
     },
     "popup": {
       "title": "Menghubungkan {{name}}",
-      "any": "Menghubungkan AI kamu",
-      "text": "Kami sedang meminta halaman masuk ke komputer. Halaman itu terbuka di sini dalam beberapa detik."
+      "any": "Menghubungkan AI kamu"
     },
     "chatgptCode": {
       "title": "Izinkan masuk dengan kode di ChatGPT",
@@ -18438,10 +18396,8 @@
     "code": "Kode",
     "warning": "Konfirmasi hanya jika kamu baru saja membuka ini di komputermu.",
     "movesAway": "Komputer ini terhubung ke ruang kerja lain. Menghubungkannya di sini akan melepasnya dari sana.",
-    "asked": "Diminta {{when}}",
     "near": "Dekat {{place}}",
     "org": "Ruang kerja",
-    "orgHelp": "Agen-agennya bisa memakai komputer ini setelah seseorang memilihnya.",
     "noOrgsTitle": "Kamu tidak bisa menghubungkan komputer",
     "noOrgsAsk": "Minta Admin ruang kerja untuk menghubungkannya, atau untuk mengizinkanmu.",
     "confirm": "Hubungkan",
@@ -18712,27 +18668,19 @@
         "app_scheme": "Kembali ke aplikasi Cursor di komputer ini"
       },
       "reservedName": "Nama ini belum dikonfirmasi. Periksa alamat di atas.",
-      "signedInAs": "Masuk sebagai {{name}} ({{email}})",
       "switchAccount": "Ganti akun",
       "workspace": "Ruang kerja",
       "paused": "{{name}} (dijeda)",
-      "access": "Akses",
       "write": "Membaca dan mengirim tugas ke agen",
       "writeHelp": "Mengirim pesan atas namamu dan membaca balasannya.",
       "manage": "Semua yang bisa kamu lakukan",
       "manageHelp": "Juga mengubah agen, rutinitas, kanal, dan pengaturan untukmu, hanya di mana izinmu mengizinkan.",
       "read": "Hanya baca",
       "readHelp": "Melihat agen, kanal, halaman wiki, dan balasan, tanpa mengirim apa pun.",
-      "can": "Bisa",
-      "canSee": "Melihat agen, kanal, dan halaman wiki yang kamu lihat.",
-      "canSend": "Mengirim pesan atas namamu, ditandai via {{app}}.",
-      "canSendNameless": "Mengirim pesan atas namamu.",
-      "canRead": "Membaca balasan dan apa yang sedang dikerjakan agen.",
-      "canManage": "Membuat perubahan yang bisa kamu buat di agentes.chat atas namamu: agen, rutinitas, kanal, aplikasi, dan pengaturan, masing-masing dicatat dengan nama aplikasi ini.",
-      "never": "Tidak pernah",
       "neverApprove": "Memutuskan persetujuan yang tidak bisa kamu putuskan sendiri.",
       "neverSettings": "Mengubah apa pun yang tidak diizinkan oleh izinmu.",
       "neverHidden": "Melihat yang tidak bisa kamu lihat.",
+      "neverLine": "Tidak pernah lebih dari yang bisa kamu lakukan sendiri.",
       "startedNow": "Lanjutkan hanya jika kamu baru saja memulai koneksi ini.",
       "startedIn": "Lanjutkan hanya jika kamu baru saja memulai ini di {{app}}.",
       "returnsTo": "Kembali ke {{place}}",
@@ -23498,12 +23446,7 @@
         "title": "Semua siap untuk mulai",
         "word": "BETA",
         "left_other": "Tinggal {{count}} hal lagi.",
-        "later": "Daftar ini tetap ada di percakapanmu dengan {{name}}.",
-        "none": "Semuanya sudah siap. Sekarang tinggal ngobrol dengan tim.",
-        "nonePersonal": "Semuanya sudah siap. Sekarang tinggal ngobrol dengan agen-agenmu.",
         "noAi": "{{name}} belum punya AI untuk berpikir. Hubungkan satu agar hasil kerja pertama bisa dimulai.",
-        "beta": "Kami masih beta.",
-        "betaText": "Makin baik setiap minggu, dan kalau ada yang gagal, masalahnya ada di kami.",
         "feedback": "Ceritakan apa yang kurang lewat {{where}}, di bagian bawah bilah samping.",
         "delivery": {
           "done": "Hasil kerja pertama {{name}} sudah siap",
@@ -23543,7 +23486,6 @@
     },
     "connect": {
       "title": "Hubungkan AI supaya timmu bisa berpikir",
-      "text": "Pakai langganan yang sudah kamu punya. Tidak ada yang berubah di paketmu.",
       "others": "Paket lain",
       "free": "Mulai gratis",
       "later": "Nanti saja"

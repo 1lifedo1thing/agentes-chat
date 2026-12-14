@@ -2254,7 +2254,6 @@
     "ask": {
       "called": "{{name}} sizi {{org}} çalışma alanına çağırdı.",
       "calledNoName": "Bu, {{org}} çalışma alanının daveti.",
-      "approves": "{{org}} çalışma alanından biri katılımınızı onaylar.",
       "youTitle": "Bir tek siz eksiksiniz.",
       "emailConfirmed": "E-posta doğrulandı",
       "haveAccount": "Hesabım var",

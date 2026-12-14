@@ -599,7 +599,6 @@
     },
     "flow": {
       "email": "Hoi. Wat is je e-mailadres?",
-      "emailLead": "Werkt om in te loggen of een account te maken.",
       "toAsk": "Om te vragen of je bij {{org}} mag.",
       "toJoin": "Om lid te worden van {{org}}.",
       "toConnectAi": "Om je AI te koppelen.",
@@ -610,10 +609,8 @@
       "continue": "Doorgaan",
       "change": "Wijzigen",
       "password": "Fijn je weer te zien.",
-      "passwordLead": "Nu je wachtwoord.",
       "wrong": "Dat wachtwoord klopt niet.",
       "social": "Je logt in met {{providers}}.",
-      "socialLead": "Dit account heeft geen wachtwoord. Ga hier verder.",
       "createPassword": "Ik maak liever een wachtwoord",
       "name": "Leuk je te ontmoeten. Dit e-mailadres is nieuw hier.",
       "nameLead": "Hoe noemt je team je?",
@@ -723,7 +720,6 @@
     },
     "owner": {
       "title": "Deze server inrichten",
-      "lead": "Maak het eigenaarsaccount. Daarna nodig je je team uit.",
       "create": "Eigenaarsaccount maken",
       "noLink": "Open de eigenaarslink van deze server",
       "noLinkLead": "Die werd getoond toen deze server werd ingesteld.",
@@ -833,7 +829,7 @@
       "fullLead": "Vraag {{name}} om een nieuwe link.",
       "fullLeadNoName": "Vraag wie hem stuurde om een nieuwe link.",
       "hello": "Hoi. Dit is de uitnodiging van {{org}}.",
-      "emailLead": "Wat is je e-mailadres? Een beheerder keurt elke nieuwe persoon goed.",
+      "emailLead": "Wat is je e-mailadres?",
       "haveAccountSignIn": "Heb je al een account? Log in",
       "stepOf": "Stap {{n}} van {{total}}",
       "codeTitle": "Ik heb een code gestuurd naar {{email}}.",
@@ -925,7 +921,6 @@
       },
       "ai": {
         "title": "Nu de AI waar je al voor betaalt",
-        "lead": "{{name}} denkt ermee, zonder extra kosten hier. Zodra je die koppelt, begint de eerste levering.",
         "later": "Later koppelen",
         "skipTitle": "Doorgaan zonder AI?",
         "skipText": "Zonder AI antwoordt {{name}} niet en maakt de eerste levering niet.",
@@ -933,7 +928,6 @@
         "connectNow": "Nu koppelen"
       },
       "account": "Je account",
-      "switchNote": "Je kunt later wisselen zonder iets te verliezen.",
       "usage": {
         "ask": "Mogen we, om de app te verbeteren, vastleggen hoe je hem gebruikt, samen met je e-⁠mailadres? Nooit wat je schrijft.",
         "allow": "Toestaan",
@@ -984,7 +978,6 @@
     },
     "workspace": {
       "title": "Hoe heet je werkruimte?",
-      "lead": "Hier praten het team en de agents.",
       "zone": "Tijdzone: {{zone}}",
       "zoneChange": "Wijzigen",
       "logoHelp": "Een PNG met transparante achtergrond ziet er het mooist uit. Hij staat voor iedereen in de zijbalk.",
@@ -1670,18 +1663,14 @@
       "startMoreAi": "Een andere AI",
       "startMoreApp": "Een andere app",
       "startMore": "{{names}} en meer",
-      "place": "{{name}} · {{zone}}",
-      "change": "Wijzigen",
-      "changeTitle": "Naam en tijdzone",
       "list": {
         "support": {
           "title": "Klantenservice",
           "line": "Beantwoordt e-mails en tickets van klanten",
           "role": "Klantenservice",
           "heading": "{{name}}, voor de klantenservice",
-          "does": "Beantwoordt e-mails en tickets van klanten, met voor elk een concept klaar. Niets gaat de deur uit zonder je akkoord.",
+          "does": "Beantwoordt e-mails en tickets van klanten, met voor elk een concept klaar.",
           "connect": "Koppel waar klanten je schrijven",
-          "today": "de e-mails die een antwoord nodig hebben",
           "working": "{{name}} leest je e-mails",
           "instructions": "Je zorgt voor de klantenservice: je leest e-mails en tickets van klanten, zoekt uit wat een antwoord nodig heeft en zet voor elk een concept klaar. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Lees de e-mails van de afgelopen 7 dagen, zeg hoeveel er een antwoord nodig hebben en zet een concept klaar voor die van vandaag."
@@ -1691,9 +1680,8 @@
           "line": "Volgt nieuwe leads en vastgelopen deals op",
           "role": "Verkoop",
           "heading": "{{name}}, voor de verkoop",
-          "does": "Volgt nieuwe leads en vastgelopen deals op, met voor elk het volgende bericht klaar. Niets gaat de deur uit zonder je akkoord.",
+          "does": "Volgt nieuwe leads en vastgelopen deals op, met voor elk het volgende bericht klaar.",
           "connect": "Koppel waar je klanten zitten",
-          "today": "de deals die aandacht nodig hebben",
           "working": "{{name}} bekijkt je deals",
           "instructions": "Je zorgt voor de verkoop: je volgt nieuwe leads en vastgelopen deals op en zet voor elk het volgende bericht klaar. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Bekijk nieuwe leads en deals die al meer dan 7 dagen stilliggen, zeg hoeveel er aandacht nodig hebben en zet het volgende bericht klaar voor de belangrijkste."
@@ -1703,9 +1691,8 @@
           "line": "Meldt betalingen met een probleem",
           "role": "Financiën",
           "heading": "{{name}}, voor de financiën",
-          "does": "Vindt betalingen met een probleem en zet de herinnering voor de klant klaar. Niets gaat de deur uit zonder je akkoord.",
+          "does": "Vindt betalingen met een probleem en zet de herinnering voor de klant klaar.",
           "connect": "Koppel waar je betalingen binnenkomen",
-          "today": "een lijst van de betalingen met een probleem",
           "working": "{{name}} bekijkt je betalingen",
           "instructions": "Je zorgt voor de financiën: je vindt betalingen die mislukt of te laat zijn en zet voor elke klant de herinnering klaar. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Bekijk de betalingen van de afgelopen 7 dagen, zeg hoeveel er mislukt of te laat zijn en zet voor elke klant de herinnering klaar."
@@ -1717,7 +1704,6 @@
           "heading": "{{name}}, voor de marketing",
           "does": "Vindt wat mensen online over {{org}} zeggen en brengt wat een antwoord nodig heeft.",
           "connect": "Koppel waar je post",
-          "today": "een overzicht van wat mensen online over {{org}} zeggen",
           "working": "{{name}} zoekt wat mensen over {{org}} zeggen",
           "instructions": "Je zorgt voor de marketing: je vindt wat mensen online en op sociale media over {{org}} zeggen, brengt wat een antwoord nodig heeft en stelt ideeën voor content voor. Er wordt niets gepubliceerd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Zoek wat mensen de afgelopen 7 dagen online over {{org}} zeiden, zeg wat een antwoord nodig heeft en kom met 3 ideeën voor content."
@@ -1729,7 +1715,6 @@
           "heading": "{{name}}, voor je dag",
           "does": "Zet elke ochtend de e-mails, afspraken en taken van vandaag in één overzicht.",
           "connect": "Koppel waar je je dagen plant",
-          "today": "het overzicht van je dag",
           "working": "{{name}} zet je dag op een rij",
           "instructions": "Je zorgt voor de dag van degene die je de opdracht gaf: elke ochtend zet je de e-mails die een antwoord nodig hebben, de afspraken en de taken van vandaag in één kort overzicht.",
           "task": "Maak het overzicht van vandaag: de afspraken, de taken met een deadline en de e-mails die een antwoord nodig hebben."
@@ -1741,7 +1726,6 @@
           "heading": "{{name}}, voor de ontwikkeling",
           "does": "Vindt de PRs die op review wachten en de nieuwe fouten, en zegt wat je het eerst moet bekijken.",
           "connect": "Koppel waar het team werkt",
-          "today": "de PRs en fouten die aandacht nodig hebben",
           "working": "{{name}} bekijkt de PRs en fouten",
           "instructions": "Je zorgt voor de ontwikkeling: je vindt de PRs die op review wachten en de nieuwe fouten, en zegt waar het team het eerst naar moet kijken. Er wordt niets veranderd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Zet de PRs die op review wachten en de nieuwe fouten van de afgelopen 7 dagen op een rij, en zeg wat het eerst bekeken moet worden."
@@ -1753,7 +1737,6 @@
           "heading": "{{name}}, om je leven op orde te houden",
           "does": "Zet de afspraken, taken en e-mails van vandaag in één overzicht.",
           "connect": "Koppel waar je je dagen plant",
-          "today": "het overzicht van je dag",
           "working": "{{name}} zet je dag op een rij",
           "instructions": "Je houdt het leven van degene die je de opdracht gaf op orde: agenda, herinneringen en rekeningen. Elke ochtend zet je de afspraken, taken en e-mails van vandaag in één overzicht.",
           "task": "Maak het overzicht van vandaag: de afspraken, de taken, de e-mails die een antwoord nodig hebben en de rekeningen die deze week betaald moeten worden."
@@ -1765,7 +1748,6 @@
           "heading": "{{name}}, voor je werk",
           "does": "Houdt je klanten, facturen en agenda bij en zegt waar je vandaag nodig bent.",
           "connect": "Koppel waar je werkt",
-          "today": "een overzicht van wat jouw aandacht nodig heeft",
           "working": "{{name}} bekijkt je klanten",
           "instructions": "Je zorgt voor het werk van degene die je de opdracht gaf en voor zichzelf werkt: klanten, facturen en agenda. Je meldt wat aandacht nodig heeft en zet klaar wat al klaargezet kan worden. Er wordt niets verstuurd zonder akkoord van degene die je de opdracht gaf.",
           "task": "Bekijk de e-mails van klanten, de openstaande facturen en de agenda van deze week, en zeg wat vandaag aandacht nodig heeft."
@@ -1777,7 +1759,6 @@
           "heading": "{{name}}, voor je studie",
           "does": "Maakt je studieplan, herinnert je aan herhalingen en helpt je je ideeën te ordenen.",
           "connect": "Koppel waar je aantekeningen staan",
-          "today": "het studieplan voor de week",
           "working": "{{name}} maakt je plan",
           "instructions": "Je zorgt voor de studie en ideeën van degene die je de opdracht gaf: je maakt het studieplan, herinnert aan herhalingen en helpt ordenen wat diegene schrijft.",
           "task": "Lees de recente aantekeningen, maak het studieplan voor deze week en zeg wat het eerst herhaald moet worden."
@@ -1789,7 +1770,6 @@
           "heading": "{{name}}, voor je reizen",
           "does": "Houdt boekingen, tijden en wat er voor elke reis nog ontbreekt op één plek bij.",
           "connect": "Koppel waar je boekingen binnenkomen",
-          "today": "een overzicht van wat er nog ontbreekt voor je volgende reizen",
           "working": "{{name}} bekijkt je reizen",
           "instructions": "Je zorgt voor de reizen van degene die je de opdracht gaf: je verzamelt boekingen, vluchten en tijden en meldt wat er voor elke reis nog ontbreekt.",
           "task": "Zoek de boekingen en reizen in de komende 60 dagen en zeg wat er voor elke reis nog ontbreekt."
@@ -1801,7 +1781,6 @@
           "heading": "{{name}}, voor je huishouden",
           "does": "Houdt de boodschappenlijst, de klusjes en de rekeningen van de maand bij.",
           "connect": "Koppel waar je lijsten staan",
-          "today": "een overzicht van wat het huis deze week nodig heeft",
           "working": "{{name}} bekijkt je huishouden",
           "instructions": "Je zorgt voor het huishouden van degene die je de opdracht gaf: boodschappenlijst, klusjes en de rekeningen van de maand. Je herinnert aan wat betaald moet worden en wat er ontbreekt.",
           "task": "Bekijk de lijsten en de agenda en zeg wat het huis deze week nodig heeft: boodschappen, klusjes en rekeningen die betaald moeten worden."
@@ -1813,7 +1792,6 @@
           "heading": "{{name}}, voor je gezondheid",
           "does": "Plant de trainingen en maaltijden van de week in je agenda en herinnert je op het juiste moment.",
           "connect": "Koppel waar je agenda staat",
-          "today": "je trainingsschema voor de week",
           "working": "{{name}} plant je week",
           "instructions": "Je zorgt voor de gezondheid van degene die je de opdracht gaf: sporten en eten. Je plant de week in de agenda en herinnert op het juiste moment.",
           "task": "Bekijk de agenda van deze week en stel tijden voor trainingen en maaltijden voor."
@@ -1838,10 +1816,6 @@
       "the": "{{name}}",
       "title": "Het team van {{org}} begint met {{agent}}",
       "titlePersonal": "Je agents beginnen met {{agent}}",
-      "lead": "Vandaag levert hij {{today}}.",
-      "lead_female": "Vandaag levert zij {{today}}.",
-      "leadAny": "Hij begint vandaag aan zijn eerste levering.",
-      "leadAny_female": "Zij begint vandaag aan haar eerste levering.",
       "plan": "Abonnement {{name}}",
       "perMonth": "per maand",
       "discount_one": "−{{percent}}% voor {{count}} maand",
@@ -2036,10 +2010,7 @@
       "system": "Systeem",
       "whyTitle": "Waarom vraagt mijn computer om een bevestiging?",
       "whyMac": "De Mac-versie is nog niet door Apple genotariseerd, dus macOS vraagt één keer om bevestiging voordat hij opent. Daarna opent hij meteen en werkt hij zichzelf bij.",
-      "whyWindows": "Het Windows-installatieprogramma heeft nog geen Microsoft-certificaat, dus Windows vraagt één keer om bevestiging voordat het start. Daarna opent de app meteen en werkt hij zichzelf bij.",
-      "openSource": "Opensource",
-      "onlyHere": "Alleen hier en in de releases van het project gepubliceerd",
-      "signedUpdates": "Ondertekende updates"
+      "whyWindows": "Het Windows-installatieprogramma heeft nog geen Microsoft-certificaat, dus Windows vraagt één keer om bevestiging voordat het start. Daarna opent de app meteen en werkt hij zichzelf bij."
     },
     "scene": {
       "finder": "Finder",
@@ -2598,10 +2569,6 @@
         "paidNoSession": "Betaling ontvangen. Je kunt terug naar de chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Het gaat rechtstreeks naar de Vault, nooit via de chat. Agents gebruiken het zonder het te zien.",
-          "request": "{{agent}} vroeg erom. Het gaat rechtstreeks naar zijn computer, nooit via de chat."
-        },
         "usedBy": "Gebruikt door {{agents}}",
         "replaces": "Dit vervangt de waarde die al in de Vault staat. Wie hem mag gebruiken, blijft hetzelfde.",
         "scope": {
@@ -2622,23 +2589,13 @@
       "connected": {
         "lead": "Je kunt nu terug naar de chat."
       },
-      "connectAi": {
-        "lead": "Log in met je AI-abonnement of voeg een API-sleutel toe."
-      },
       "connect": {
-        "lead": {
-          "personal": "Je eigen koppeling. Je agents gebruiken hem als je erom vraagt.",
-          "team": "Voor het hele team. Agents gebruiken hem binnen hun rechten."
-        },
         "signIn": "Inloggen bij {{name}}",
         "failed": "Het inloggen bij {{name}} is niet afgerond. Probeer het opnieuw.",
         "notYet": "{{name}} is nog niet gekoppeld. Probeer het opnieuw.",
         "database": {
           "empty": "Plak eerst de verbindingsstring."
         }
-      },
-      "approval": {
-        "lead": "Een agent wacht op je antwoord"
       },
       "screen": {
         "hint": "Sleep om te bewegen. Tik om te klikken. Houd vast om te slepen. Twee vingers om te scrollen.",
@@ -4156,8 +4113,7 @@
     },
     "popup": {
       "title": "{{name}} verbinden",
-      "any": "Je AI verbinden",
-      "text": "We vragen de computer om de inlogpagina. Die opent hier over een paar seconden."
+      "any": "Je AI verbinden"
     },
     "chatgptCode": {
       "title": "Sta inloggen met een code toe in ChatGPT",
@@ -19097,10 +19053,8 @@
     "code": "Code",
     "warning": "Bevestig alleen als je dit net op je computer hebt geopend.",
     "movesAway": "Deze computer is gekoppeld aan een andere werkruimte. Als je hem hier koppelt, verdwijnt hij daar.",
-    "asked": "Aangevraagd {{when}}",
     "near": "In de buurt van {{place}}",
     "org": "Werkruimte",
-    "orgHelp": "De agents ervan kunnen deze computer gebruiken zodra iemand hem kiest.",
     "noOrgsTitle": "Je kunt geen computers koppelen",
     "noOrgsAsk": "Vraag een beheerder van de werkruimte om hem te koppelen, of om het jou toe te staan.",
     "confirm": "Koppelen",
@@ -19377,27 +19331,19 @@
         "app_scheme": "Gaat terug naar de Cursor-app op deze computer"
       },
       "reservedName": "Deze naam is niet bevestigd. Controleer het adres hierboven.",
-      "signedInAs": "Ingelogd als {{name}} ({{email}})",
       "switchAccount": "Ander account",
       "workspace": "Werkruimte",
       "paused": "{{name}} (gepauzeerd)",
-      "access": "Toegang",
       "write": "Taken lezen en naar agents sturen",
       "writeHelp": "Stuurt berichten namens jou en leest de antwoorden.",
       "manage": "Alles wat jij kunt doen",
       "manageHelp": "Wijzigt ook agents, routines, kanalen en instellingen voor je, alleen waar jouw rechten het toestaan.",
       "read": "Alleen lezen",
       "readHelp": "Ziet agents, kanalen, wikipagina's en antwoorden, zonder iets te versturen.",
-      "can": "Mag",
-      "canSee": "De agents, kanalen en wikipagina's zien die jij ziet.",
-      "canSend": "Berichten namens jou sturen, gemarkeerd met via {{app}}.",
-      "canSendNameless": "Berichten namens jou sturen.",
-      "canRead": "De antwoorden lezen en zien wat agents doen.",
-      "canManage": "Namens jou de wijzigingen doen die jij in agentes.chat kunt doen: agents, routines, kanalen, apps en instellingen, elk vastgelegd met de naam van deze app.",
-      "never": "Nooit",
       "neverApprove": "Een goedkeuring beslissen die jij zelf niet zou kunnen beslissen.",
       "neverSettings": "Iets wijzigen wat jouw rechten niet toestaan.",
       "neverHidden": "Zien wat jij niet kunt zien.",
+      "neverLine": "Nooit meer dan je zelf kunt doen.",
       "startedNow": "Ga alleen door als je deze koppeling net zelf hebt gestart.",
       "startedIn": "Ga alleen door als je dit net zelf in {{app}} hebt gestart.",
       "returnsTo": "Gaat terug naar {{place}}",
@@ -24315,12 +24261,7 @@
         "word": "BETA",
         "left_one": "Nog maar één ding.",
         "left_other": "Nog {{count}} dingen.",
-        "later": "Deze lijst blijft in je gesprek met {{name}}.",
-        "none": "Alles staat klaar. Nu gewoon met het team praten.",
-        "nonePersonal": "Alles staat klaar. Nu gewoon met je agents praten.",
         "noAi": "{{name}} heeft nog geen AI om mee te denken. Koppel er een, dan begint de eerste levering.",
-        "beta": "We zijn in bèta.",
-        "betaText": "Het wordt elke week beter, en als er iets misgaat, ligt het aan ons.",
         "feedback": "Vertel ons wat er mist via {{where}}, onderaan de zijbalk.",
         "delivery": {
           "done": "De eerste levering van {{name}} is klaar",
@@ -24364,7 +24305,6 @@
     },
     "connect": {
       "title": "Koppel een AI zodat je team kan denken",
-      "text": "Gebruik een abonnement dat je al hebt. Aan je abonnement verandert niets.",
       "others": "Ander abonnement",
       "free": "Gratis beginnen",
       "later": "Niet nu"

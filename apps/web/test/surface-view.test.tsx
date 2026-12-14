@@ -517,7 +517,7 @@ test("a secret's page for the Vault: one password field, saved once, cleared, th
   setNavigateAway((url) => left.push(url));
   const { state } = await open(viewState("secret"));
   expect(screen().getByRole("heading", { level: 1, name: "Type OpenAI key privately" })).toBeTruthy();
-  expect(text()).toContain("It goes straight into the Vault, never through the chat.");
+  expect(text()).not.toContain("never through the chat");
   expect(text()).toContain("Used by Ada and Atlas");
   // Whose Vault: the workspace by name.
   expect(text()).toContain("Acme");
@@ -548,7 +548,7 @@ test("a secret's page for an agent's request: sealed to its computer, kept in th
   };
   const view = viewState("secret", { view: viewOf("secret", { title: "Type Acme admin privately" }), secret: request });
   const { state } = await open({ ...view, vaultFails: true });
-  expect(text()).toContain("Ada asked for it. It goes straight to its computer, never through the chat.");
+  expect(text()).not.toContain("never through the chat");
   // As the app's card: the agent's own words, the workspace, and the site it will be typed on.
   expect(text()).toContain("Sign in to export the report");
   expect(text()).toContain("Acme · acme.example.com");
@@ -637,7 +637,6 @@ test("a connect_ai page is the app's own Connect an AI: every plan the app offer
   await connectAiPage();
   expect(screen().getByRole("heading", { level: 1, name: "Connect an AI" })).toBeTruthy();
   expect(text()).not.toContain("will think with it");
-  expect(text()).toContain("Sign in with your AI plan, or add an API key.");
   expect(screen().getByRole("radio", { name: "With a plan" })).toBeTruthy();
   const plans = (await openAiSelect(document.body, "Plan" as "Plano")).map((o) => o.textContent);
   for (const plan of ["Claude", "ChatGPT", "Gemini", "Grok", "Cursor", "Devin", "GLM Coding"]) {
@@ -781,6 +780,7 @@ test("a connect_ai page: a key is checked on its save, never shown, then the way
   const left: string[] = [];
   setNavigateAway((url) => left.push(url));
   const { state } = await connectAiPage({ what: "api_key", provider: "openai", agents: ["Ada"] });
+  expect(text()).not.toContain("will think with it");
   // Offered as a key, so the key leads, its maker picked.
   const field = document.querySelector("input[type=password]") as HTMLInputElement;
   expect(field.getAttribute("autocomplete")).toBe("off");
@@ -865,7 +865,7 @@ test("a connect page leaves for the app's sign-in, and back from it finishes wit
   const heading = screen().getByRole("heading", { level: 1, name: "Connect Linear" });
   // Linear by its own logo before the title, as the connectors store shows it.
   expect(heading.querySelector(".connector-icon__mark")?.getAttribute("style")).toContain("/connectors/linear.svg");
-  expect(text()).toContain("Your own connection.");
+  expect(text()).not.toContain("Your own connection.");
   await click(screen().getByRole("button", { name: "Sign in to Linear" }));
   expect(calls(first.state, "views.startConnect")).toHaveLength(1);
   expect(left).toEqual(["https://provider.example.com/authorize"]);
@@ -985,9 +985,9 @@ test("a return to an older /v address goes on to the connect page with what the 
   expect(screen().getByRole("heading", { level: 1, name: "Linear connected" })).toBeTruthy();
 });
 
-test("an approval page shows the request as the app's card does, and takes one decision", async () => {
+test("an approval page shows only the request, as the app's card does, and takes one decision", async () => {
   const { state } = await open(viewState("approval"));
-  expect(screen().getByRole("heading", { level: 1, name: "An agent waits for your answer" })).toBeTruthy();
+  expect(screen().queryByRole("heading", { level: 1 })).toBeNull();
   expect(text()).toContain("Ada");
   expect(text()).toContain("The release passed every check.");
   await click(screen().getByRole("button", { name: "Approve" }));
