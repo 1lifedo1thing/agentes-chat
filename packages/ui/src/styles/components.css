@@ -8611,7 +8611,7 @@ article.ac-msg[data-look="bubbles"] {
 .ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-receipt__check) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-1h);
+  column-gap: var(--icon-gap-sm);
   padding-inline-end: var(--space-2);
 }
 .ac-msg__text:has(> .ac-msg__bubble-receipt) > :not(.ac-msg__bubble-receipt) {
