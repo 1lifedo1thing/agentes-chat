@@ -251,7 +251,7 @@ export function Approval({
             {destination}
           </bdi>
         )}
-        {(reason === "site" || prompt.link) && <p>{t("allSites")}</p>}
+        {(title === "siteAccess" || title === "external") && <p>{t("allSites")}</p>}
       </div>
       <div className="decisions">
         <Button disabled={busy} onClick={() => decision(false)}>
