@@ -44325,7 +44325,7 @@
     "value": "Use a code"
   },
   "devices.browser.private": {
-    "value": "You choose which tabs the agent can work in."
+    "value": "The agent works only in the tabs it opens or you share."
   },
   "devices.browser.generate": {
     "value": "Generate code"
@@ -44346,7 +44346,7 @@
     "value": "Allowed agents"
   },
   "devices.browser.access": {
-    "value": "Share a tab in the extension and ask the agent in a direct message. You can take over at any time."
+    "value": "Ask in a direct message. The agent opens the sites it needs and you can take over at any time."
   },
   "devices.browser.none": {
     "value": "No agents allowed"
@@ -48084,7 +48084,7 @@
     "value": "My messages in DMs"
   },
   "settings.account.chat.toneDmsHelp": {
-    "value": "In the color of the agent you're talking to"
+    "value": "Neutral or in the agent’s color"
   },
   "settings.account.chat.toneChannels": {
     "value": "My messages in channels"
@@ -48093,7 +48093,10 @@
     "value": "My messages in groups"
   },
   "settings.account.chat.toneChannelsHelp": {
-    "value": "In blue"
+    "value": "Neutral or blue"
+  },
+  "settings.account.chat.toneInk": {
+    "value": "Neutral"
   },
   "settings.account.chat.toneLight": {
     "value": "Light"
@@ -50503,8 +50506,8 @@
   },
   "chat.notice.joinedBy": {
     "value": {
-      "one": "{{who}} joined the channel · added by {{by}}",
-      "other": "{{who}} joined the channel · added by {{by}}"
+      "one": "{{by}} added {{who}} to the channel",
+      "other": "{{by}} added {{who}} to the channel"
     }
   },
   "chat.notice.left": {
