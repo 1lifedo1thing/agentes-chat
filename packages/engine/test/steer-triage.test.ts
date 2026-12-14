@@ -105,11 +105,16 @@ describe("steerHandling", () => {
       others_in_channel: "Sofia (AI agent), Maria Souza (person)",
       message_names: "Sofia (AI agent)",
     });
-    // A person named, or this agent named too: the higher bar stands (`ELSEWHERE_SURE`).
-    const toMaria = { ...toSofia, text: "maria, viu o e-mail do cliente?" };
-    expect(await steerHandling(asking(leaning).judge, toMaria)).toBe("add");
-    const throughDev = { ...toSofia, text: "dev, pergunta pra sofia se a capa ficou pronta" };
-    expect(await steerHandling(asking(leaning).judge, throughDev)).toBe("add");
+    // A person called, a colleague named further on (someone to ask), or this agent named too: the higher bar stands.
+    for (const text of [
+      "maria, viu o e-mail do cliente?",
+      "pergunta pra sofia se a capa ficou pronta",
+      "sofia já mandou a capa, dev, usa ela",
+    ]) {
+      const named = asking(leaning);
+      expect(await steerHandling(named.judge, { ...toSofia, text })).toBe("add");
+      expect(named.seen[0]?.state.message_names).toBeDefined();
+    }
     // Naming nobody here, nothing is said to be named.
     const none = asking(leaning);
     expect(await steerHandling(none.judge, { ...toSofia, text: "pessoal, almoço?" })).toBe("add");

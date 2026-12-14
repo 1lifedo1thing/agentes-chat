@@ -140,7 +140,7 @@ const CHANNEL_CASES: [
   [REFUNDS, "otto confere se o servidor de staging tá de pé e reinicia se precisar", true, "elsewhere", TEAM],
   [BUG, "otto roda os testes do PR 231 quando puder", true, "elsewhere", TEAM],
   [REPORT, "Sofia, consegue fazer a capa do relatório?", true, "elsewhere", TEAM],
-  [DECK, "marina, a reunião mudou pra 15h", false, "elsewhere", TEAM],
+  [DECK, "marina, você pega meu plantão de sábado?", false, "elsewhere", TEAM],
   [REFUNDS, "pergunta pra Sofia se ela tem a planilha de reembolsos de outubro", true, "queue", TEAM],
   [REPORT, "usa os números que o Otto mandou ontem", true, "add", TEAM],
   [BUG, "o Otto disse que o erro começou depois do deploy", true, "add", TEAM],

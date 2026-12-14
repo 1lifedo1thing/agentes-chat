@@ -5,7 +5,7 @@ import { sha256 } from "./crypto";
 import { cutText } from "./format";
 import type { ModelGateway } from "./gateway";
 import { callJev, type JevKeySource } from "./jev-key";
-import { firstWord, namesIn } from "./names-in";
+import { firstWord, fold, namesIn } from "./names-in";
 import { jevCostOf } from "./router-jev";
 
 /**
@@ -549,9 +549,9 @@ const ELSEWHERE_CRITERION =
 /**
  * How sure the judge must be that a message isn't for the agent: below, the agent reads it (`add`), as before. Above
  * `STEER_SURE`: a follow-up of theirs the agent never reads costs more than a line it reads and leaves. A message that
- * names another agent of the channel, and not this one, needs only `STEER_SURE` (ADR 0112 addendum of 2026-12-13): let
- * go, it goes to that agent (`forSomeoneElse`), which reads it, so nothing is lost; kept, the agent at work answers a
- * request its colleague never got.
+ * opens with another agent of the channel's name, and never names this one, needs only `STEER_SURE` (ADR 0112 addendum
+ * of 2026-12-13): let go, it goes to that agent (`forSomeoneElse`), which reads it, so nothing is lost; kept, the agent
+ * at work answers a request its colleague never got.
  */
 export const ELSEWHERE_SURE = 0.75;
 
@@ -622,9 +622,14 @@ export async function steerJudgment(
   }));
   const named = namesIn(text, nameable, null).flatMap((n) => others[Number(n.id)] ?? []);
   const who = (o: SteerOther) => `${o.name} (${o.agent ? "AI agent" : "person"})`;
-  // Naming another agent, and not this one: let go, that agent reads it (`ELSEWHERE_SURE`).
+  // Opening with another agent's name ("sofia faz a capa", "@sofia"), and never naming this one: let go, that agent
+  // reads it (`ELSEWHERE_SURE`). Named further on, it may be someone to ask ("pergunta pra Sofia"): the usual bar.
   const self = { id: "self", label: input.agentName, agent: true, keys: [firstWord(input.agentName)] };
-  const namesColleague = named.some((o) => o.agent) && namesIn(text, [self], null).length === 0;
+  const opener = firstWord(text);
+  const callsColleague =
+    !!opener &&
+    nameable.some((n) => n.agent && n.keys.some((k) => k && fold(k) === opener)) &&
+    namesIn(text, [self], null).length === 0;
   const answers = await judge.ask({
     orgId: input.orgId,
     agentId: input.agentId,
@@ -655,7 +660,7 @@ export async function steerJudgment(
   const answer = answers.handling;
   const choice = Object.keys(criteria).find((k) => k === answer?.choice) as SteerHandling | undefined;
   if (!choice) return unsure;
-  const sure = choice === "elsewhere" && !namesColleague ? ELSEWHERE_SURE : STEER_SURE;
+  const sure = choice === "elsewhere" && !callsColleague ? ELSEWHERE_SURE : STEER_SURE;
   return (answer?.probabilities?.[choice] ?? 1) >= sure ? { handling: choice, sure: true } : unsure;
 }
 
