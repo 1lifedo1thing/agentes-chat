@@ -121,7 +121,6 @@
     },
     "ask": {
       "title": "Wissen, wann ein Agent dich braucht",
-      "text": "Wir sagen dir Bescheid, wenn ein Agent dein Okay braucht, fertig ist oder dich ruft.",
       "on": "Benachrichtigungen einschalten",
       "later": "Nicht jetzt",
       "done": "Benachrichtigungen an",

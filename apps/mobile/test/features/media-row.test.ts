@@ -89,8 +89,8 @@ describe("MediaRow", () => {
       // Add to role's people: a name and an email beside a small face, no media row.
       ["features/roles/PeopleScreen.tsx", 2],
       ["features/roles/LookScreen.tsx", 1],
-      ["features/vault/VaultScreen.tsx", 3],
-      ["features/vault/parts.tsx", 3],
+      ["features/vault/VaultScreen.tsx", 2],
+      ["features/vault/parts.tsx", 1],
     ];
     for (const [file, count] of uses)
       expect([file, src(file).match(/^\s*media(: true,)?$/gm)?.length ?? 0]).toEqual([file, count]);

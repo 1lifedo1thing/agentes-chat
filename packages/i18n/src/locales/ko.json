@@ -8106,8 +8106,6 @@
       "roleSaved": "{{email}}은(는) {{roles}}(으)로 참여해요."
     },
     "suggest": {
-      "lead_other": "이곳에서는 {{names}} 님이 사람을 초대하고 내 제안을 승인해요.",
-      "leadNoNames": "이곳에서 사람을 초대하는 사람이 내 제안을 승인해요.",
       "button": "누군가 제안하기",
       "dialogTitle": "{{org}}에 누군가 제안하기",
       "dialogText": "초대 담당자가 승인하면 그 사람이 이메일로 초대를 받아요.",
@@ -19065,7 +19063,6 @@
           "title": "배경",
           "help": "나에게만 바뀌고, 모든 기기에 적용돼요",
           "rowHelp": "모든 대화 뒤에 나에게만 보이고, 대화마다 메뉴에서 따로 고를 수도 있어요.",
-          "rowSub": "나에게만, 모든 대화에서",
           "onlyHere": "{{name}}에서만, 나에게만",
           "none": "배경 없음",
           "sameAsOthers": "다른 대화와 같게",
@@ -23881,9 +23878,6 @@
       "slides": "프레젠테이션",
       "canvas": "캔버스",
       "document": "문서",
-      "spreadsheetHint": "숫자와 수식을 함께",
-      "slidesHint": "보여 줄 슬라이드",
-      "canvasHint": "이미지, 메모, 자유로운 아이디어",
       "untitled": {
         "spreadsheet": "제목 없는 스프레드시트",
         "slides": "제목 없는 프레젠테이션",

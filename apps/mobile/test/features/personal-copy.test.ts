@@ -14,11 +14,9 @@ const at = (tree: object, path: string): unknown =>
 const PERSONAL = [
   "approval.leaves",
   "approval.trait.external",
-  "chats.newChannelHint",
   "chats.channelPlaceholder",
   "chats.createChannel",
   "new.channelFine",
-  "new.wikiHint",
   "chat.intent.roleIntro",
   "chat.intent.helloRole",
   "agents.teamSection",
@@ -76,8 +74,6 @@ describe("a personal workspace's words on the phone (ADR 0159)", () => {
     expect(form).toContain('label={t(modeKey(org, "mobile.chats.createChannel"))}');
     const create = src("new/NewScreen.tsx");
     expect(create).toContain('label: isPersonal(org) ? t("mobile.new.channelPersonal") : t("missions.new.channel")');
-    expect(create).toContain('sub: t(modeKey(org, "mobile.chats.newChannelHint"))');
-    expect(create).toContain('sub: t(modeKey(org, "mobile.new.wikiHint"))');
     expect(src("chat/ConversationSwitcher.tsx")).toContain(
       'isPersonal(org) ? t("shell.channelsPersonal") : t("mobile.chat.switchChannels")',
     );

@@ -120,7 +120,6 @@
     },
     "ask": {
       "title": "Ketahui saat agen membutuhkanmu",
-      "text": "Kami akan memberi tahu saat agen butuh persetujuanmu, selesai, atau memanggilmu.",
       "on": "Aktifkan notifikasi",
       "later": "Nanti saja",
       "done": "Notifikasi aktif",

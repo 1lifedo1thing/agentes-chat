@@ -9036,11 +9036,6 @@
       "roleSaved": "{{email}} dołączy jako: {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} zaprasza tu osoby i zatwierdza twoje propozycje.",
-      "lead_few": "{{names}} zapraszają tu osoby i zatwierdzają twoje propozycje.",
-      "lead_many": "{{names}} zapraszają tu osoby i zatwierdzają twoje propozycje.",
-      "lead_other": "{{names}} zapraszają tu osoby i zatwierdzają twoje propozycje.",
-      "leadNoNames": "Osoba, która tu zaprasza, zatwierdza twoje propozycje.",
       "button": "Zaproponuj kogoś",
       "dialogTitle": "Zaproponuj kogoś do {{org}}",
       "dialogText": "Osoba, która zaprasza, zatwierdza propozycję, a zaproszenie przychodzi e-mailem.",
@@ -20972,7 +20967,6 @@
           "title": "Tło",
           "help": "Zmienia się tylko dla ciebie, na wszystkich twoich urządzeniach",
           "rowHelp": "Za każdą rozmową, tylko dla ciebie, chyba że rozmowa ma własne tło ustawione w swoim menu.",
-          "rowSub": "Tylko dla ciebie, w każdej rozmowie",
           "onlyHere": "Tylko w {{name}}, tylko dla ciebie",
           "none": "Bez tła",
           "sameAsOthers": "Jak w innych rozmowach",
@@ -26119,9 +26113,6 @@
       "slides": "Prezentacja",
       "canvas": "Tablica",
       "document": "Dokument",
-      "spreadsheetHint": "Liczby i formuły, wspólnie",
-      "slidesHint": "Slajdy do pokazania",
-      "canvasHint": "Obrazy, notatki i luźne pomysły",
       "untitled": {
         "spreadsheet": "Arkusz bez tytułu",
         "slides": "Prezentacja bez tytułu",

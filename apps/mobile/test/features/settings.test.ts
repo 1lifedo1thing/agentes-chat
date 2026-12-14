@@ -605,6 +605,8 @@ describe("Armazenamento", () => {
       "Os arquivos ficam em /var/lib/agentes.",
     );
     expect(platformText(t, { kind: "database", folder: null })).toBe("Os arquivos ficam no banco de dados dele.");
+    // A disk with no path: "Este servidor" already says it.
+    expect(platformText(t, { kind: "disk", folder: null })).toBeNull();
   });
 
   test("the option in use says what its files take, and on this server's disk what is free", async () => {

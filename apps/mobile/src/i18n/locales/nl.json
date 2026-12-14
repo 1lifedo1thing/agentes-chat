@@ -121,7 +121,6 @@
     },
     "ask": {
       "title": "Weet wanneer een agent je nodig heeft",
-      "text": "We laten het je weten als een agent je akkoord nodig heeft, klaar is of je roept.",
       "on": "Meldingen aanzetten",
       "later": "Niet nu",
       "done": "Meldingen staan aan",

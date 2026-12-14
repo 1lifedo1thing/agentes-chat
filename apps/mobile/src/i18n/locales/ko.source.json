@@ -275,9 +275,6 @@
   "push.ask.title": {
     "value": "Know when an agent needs you"
   },
-  "push.ask.text": {
-    "value": "We'll tell you when an agent needs your ok, finishes or calls you."
-  },
   "push.ask.on": {
     "value": "Turn on notifications"
   },

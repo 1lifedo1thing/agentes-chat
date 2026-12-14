@@ -8472,9 +8472,6 @@
       "roleSaved": "{{email}} doet mee als {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} nodigt hier mensen uit en keurt je voorstellen goed.",
-      "lead_other": "{{names}} nodigen hier mensen uit en keuren je voorstellen goed.",
-      "leadNoNames": "Wie hier mensen uitnodigt, keurt je voorstellen goed.",
       "button": "Iemand voorstellen",
       "dialogTitle": "Iemand voorstellen voor {{org}}",
       "dialogText": "Wie uitnodigt keurt het goed, en de persoon krijgt de uitnodiging per e-mail.",
@@ -19799,7 +19796,6 @@
           "title": "Achtergrond",
           "help": "Verandert alleen voor jou, op al je apparaten",
           "rowHelp": "Achter elk gesprek, alleen voor jou, tenzij een gesprek via zijn menu een eigen achtergrond heeft.",
-          "rowSub": "Alleen voor jou, in elk gesprek",
           "onlyHere": "Alleen in {{name}}, alleen voor jou",
           "none": "Geen achtergrond",
           "sameAsOthers": "Zoals de andere gesprekken",
@@ -24815,9 +24811,6 @@
       "slides": "Presentatie",
       "canvas": "Whiteboard",
       "document": "Document",
-      "spreadsheetHint": "Getallen en formules, samen",
-      "slidesHint": "Dia's om te tonen",
-      "canvasHint": "Afbeeldingen, notities en losse ideeën",
       "untitled": {
         "spreadsheet": "Naamloze spreadsheet",
         "slides": "Naamloze presentatie",

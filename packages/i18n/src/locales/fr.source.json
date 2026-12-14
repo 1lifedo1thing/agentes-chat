@@ -20563,15 +20563,6 @@
   "members.invitations.roleSaved": {
     "value": "{{email}} joins as {{roles}}."
   },
-  "members.suggest.lead": {
-    "value": {
-      "one": "{{names}} invites people here and approves your suggestions.",
-      "other": "{{names}} invite people here and approve your suggestions."
-    }
-  },
-  "members.suggest.leadNoNames": {
-    "value": "Whoever invites people here approves your suggestions."
-  },
   "members.suggest.button": {
     "value": "Suggest someone"
   },
@@ -48276,9 +48267,6 @@
   "settings.account.chat.wallpaper.rowHelp": {
     "value": "Behind every conversation, only for you, unless a conversation has its own from its menu."
   },
-  "settings.account.chat.wallpaper.rowSub": {
-    "value": "Only for you, in every conversation"
-  },
   "settings.account.chat.wallpaper.onlyHere": {
     "value": "Only in {{name}}, only for you"
   },
@@ -59767,15 +59755,6 @@
   },
   "live.kinds.document": {
     "value": "Document"
-  },
-  "live.kinds.spreadsheetHint": {
-    "value": "Numbers and formulas, as a team"
-  },
-  "live.kinds.slidesHint": {
-    "value": "Slides to show"
-  },
-  "live.kinds.canvasHint": {
-    "value": "Images, notes and loose ideas"
   },
   "live.kinds.untitled.spreadsheet": {
     "value": "Untitled spreadsheet"

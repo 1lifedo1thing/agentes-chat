@@ -8142,8 +8142,6 @@
       "roleSaved": "{{email}} bergabung sebagai {{roles}}."
     },
     "suggest": {
-      "lead_other": "{{names}} mengundang orang ke sini dan menyetujui usulanmu.",
-      "leadNoNames": "Yang mengundang orang di sini menyetujui usulanmu.",
       "button": "Usulkan seseorang",
       "dialogTitle": "Usulkan seseorang untuk {{org}}",
       "dialogText": "Yang mengundang menyetujuinya, lalu orang itu menerima undangan lewat email.",
@@ -19131,7 +19129,6 @@
           "title": "Latar",
           "help": "Berubah hanya untukmu, di semua perangkatmu",
           "rowHelp": "Di balik semua percakapan, hanya untukmu, kecuali percakapan yang punya latar sendiri lewat menunya.",
-          "rowSub": "Hanya untukmu, di semua percakapan",
           "onlyHere": "Hanya di {{name}}, hanya untukmu",
           "none": "Tanpa latar",
           "sameAsOthers": "Sama seperti percakapan lain",
@@ -23993,9 +23990,6 @@
       "slides": "Presentasi",
       "canvas": "Kanvas",
       "document": "Dokumen",
-      "spreadsheetHint": "Angka dan rumus, bersama tim",
-      "slidesHint": "Slide untuk ditampilkan",
-      "canvasHint": "Gambar, catatan, dan ide lepas",
       "untitled": {
         "spreadsheet": "Spreadsheet tanpa judul",
         "slides": "Presentasi tanpa judul",

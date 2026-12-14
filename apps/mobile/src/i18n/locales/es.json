@@ -121,7 +121,6 @@
     },
     "ask": {
       "title": "Entérate cuando un agente te necesite",
-      "text": "Te avisamos cuando un agente necesite tu aprobación, termine o te llame.",
       "on": "Activar notificaciones",
       "later": "Ahora no",
       "done": "Notificaciones activadas",

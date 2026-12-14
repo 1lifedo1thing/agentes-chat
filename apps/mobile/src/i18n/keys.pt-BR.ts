@@ -149,7 +149,6 @@ export const mobilePtBR = {
     },
     ask: {
       title: "Saiba quando um agente precisar de você",
-      text: "Avisamos quando um agente pede seu ok, termina ou chama você.",
       on: "Ativar avisos",
       later: "Agora não",
       done: "Avisos ativados",

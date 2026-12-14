@@ -8686,10 +8686,6 @@
       "roleSaved": "{{email}} entra como {{roles}}."
     },
     "suggest": {
-      "lead_one": "{{names}} invita a las personas aquí y aprueba tus sugerencias.",
-      "lead_many": "{{names}} invitan a las personas aquí y aprueban tus sugerencias.",
-      "lead_other": "{{names}} invitan a las personas aquí y aprueban tus sugerencias.",
-      "leadNoNames": "Quien invita a personas aquí aprueba tus sugerencias.",
       "button": "Sugerir a alguien",
       "dialogTitle": "Sugerir a alguien para {{org}}",
       "dialogText": "Quien invita la aprueba, y la persona recibe la invitación por correo.",
@@ -20265,7 +20261,6 @@
           "title": "Fondo",
           "help": "Cambia solo para ti, en todos tus dispositivos",
           "rowHelp": "Detrás de todas las conversaciones, solo para ti, salvo que una conversación tenga el suyo desde su menú.",
-          "rowSub": "Solo para ti, en todas las conversaciones",
           "onlyHere": "Solo en {{name}}, solo para ti",
           "none": "Sin fondo",
           "sameAsOthers": "Igual que las demás conversaciones",
@@ -25284,9 +25279,6 @@
       "slides": "Presentación",
       "canvas": "Pizarra",
       "document": "Documento",
-      "spreadsheetHint": "Números y fórmulas, en equipo",
-      "slidesHint": "Diapositivas para mostrar",
-      "canvasHint": "Imágenes, notas e ideas sueltas",
       "untitled": {
         "spreadsheet": "Hoja de cálculo sin título",
         "slides": "Presentación sin título",

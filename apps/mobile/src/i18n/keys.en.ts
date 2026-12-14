@@ -146,7 +146,6 @@ export const mobileEn = {
     },
     ask: {
       title: "Know when an agent needs you",
-      text: "We'll tell you when an agent needs your ok, finishes or calls you.",
       on: "Turn on notifications",
       later: "Not now",
       done: "Notifications on",

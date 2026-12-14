@@ -121,7 +121,6 @@
     },
     "ask": {
       "title": "Bir ajanın size ihtiyacı olduğunda haberiniz olsun",
-      "text": "Bir ajan onayınızı istediğinde, işini bitirdiğinde ya da sizi çağırdığında haber veririz.",
       "on": "Bildirimleri aç",
       "later": "Şimdi değil",
       "done": "Bildirimler açık",

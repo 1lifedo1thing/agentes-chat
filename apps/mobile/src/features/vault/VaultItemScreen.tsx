@@ -279,7 +279,6 @@ function ItemPage({ item }: { item: VaultItemDetail }) {
               />
             )}
           </GroupedList>
-          {changing ? <GroupedFooter>{t("mobile.vault.item.changeHelp")}</GroupedFooter> : null}
         </>
       ) : null}
 

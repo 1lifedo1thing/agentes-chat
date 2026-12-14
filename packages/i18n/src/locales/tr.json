@@ -8389,9 +8389,6 @@
       "roleSaved": "{{email}} şu rolle katılacak: {{roles}}."
     },
     "suggest": {
-      "lead_one": "Buraya kişileri {{names}} davet eder ve önerilerinizi onaylar.",
-      "lead_other": "Buraya kişileri {{names}} davet eder ve önerilerinizi onaylar.",
-      "leadNoNames": "Buraya kişi davet eden, önerilerinizi onaylar.",
       "button": "Birini öner",
       "dialogTitle": "{{org}} için birini önerin",
       "dialogText": "Davet eden kişi onaylar ve önerilen kişiye davet e-postayla gider.",
@@ -19661,7 +19658,6 @@
           "title": "Arka plan",
           "help": "Yalnızca sizin için değişir, tüm cihazlarınızda",
           "rowHelp": "Tüm sohbetlerin arkasında, yalnızca sizin için, menüsünden kendi arka planını seçen sohbetler hariç.",
-          "rowSub": "Yalnızca sizin için, tüm sohbetlerde",
           "onlyHere": "Yalnızca {{name}} içinde, yalnızca sizin için",
           "none": "Arka plan yok",
           "sameAsOthers": "Diğer sohbetlerle aynı",
@@ -24555,9 +24551,6 @@
       "slides": "Sunum",
       "canvas": "Tuval",
       "document": "Belge",
-      "spreadsheetHint": "Ekip olarak sayılar ve formüller",
-      "slidesHint": "Gösterilecek slaytlar",
-      "canvasHint": "Görseller, notlar ve serbest fikirler",
       "untitled": {
         "spreadsheet": "Adsız e-tablo",
         "slides": "Adsız sunum",

@@ -8145,8 +8145,6 @@
       "roleSaved": "{{email}} 将以 {{roles}} 身份加入。"
     },
     "suggest": {
-      "lead_other": "这里由 {{names}} 负责邀请，并批准你的推荐。",
-      "leadNoNames": "这里负责邀请的人会批准你的推荐。",
       "button": "推荐成员",
       "dialogTitle": "为 {{org}} 推荐成员",
       "dialogText": "负责邀请的人批准后，对方会通过邮件收到邀请。",
@@ -19142,7 +19140,6 @@
           "title": "背景",
           "help": "只对你生效，并同步到你的所有设备",
           "rowHelp": "显示在所有对话后面，只有你能看到，单个对话也可以在它的菜单里设置自己的背景。",
-          "rowSub": "只对你，所有对话",
           "onlyHere": "仅在 {{name}}，只对你",
           "none": "无背景",
           "sameAsOthers": "与其他对话相同",
@@ -24073,9 +24070,6 @@
       "slides": "演示文稿",
       "canvas": "白板",
       "document": "文档",
-      "spreadsheetHint": "数字和公式，团队一起算",
-      "slidesHint": "用来展示的幻灯片",
-      "canvasHint": "图片、便签和零散的想法",
       "untitled": {
         "spreadsheet": "未命名电子表格",
         "slides": "未命名演示文稿",
