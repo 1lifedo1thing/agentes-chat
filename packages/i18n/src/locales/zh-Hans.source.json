@@ -44337,7 +44337,7 @@
     "value": "Use a code"
   },
   "devices.browser.private": {
-    "value": "You choose which tabs the agent can work in."
+    "value": "The agent works only in the tabs it opens or you share."
   },
   "devices.browser.generate": {
     "value": "Generate code"
@@ -44358,7 +44358,7 @@
     "value": "Allowed agents"
   },
   "devices.browser.access": {
-    "value": "Share a tab in the extension and ask the agent in a direct message. You can take over at any time."
+    "value": "Ask in a direct message. The agent opens the sites it needs and you can take over at any time."
   },
   "devices.browser.none": {
     "value": "No agents allowed"
