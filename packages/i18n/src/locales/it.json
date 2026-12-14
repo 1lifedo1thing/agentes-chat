@@ -20619,6 +20619,15 @@
   "usageOverview": {
     "title": "Quanto è stato usato",
     "situation": "A che punto siamo",
+    "pick": {
+      "label": "Account",
+      "all": "Tutti gli account"
+    },
+    "details": "Vedi dettagli",
+    "limits": "Limiti adesso",
+    "removedNote": "Questo account non è più su nessun computer. Il suo uso continua a contare qui.",
+    "oldNote": "Uso di prima che registrassimo gli account, quindi non si sa da quale account sia passato.",
+    "apiNone": "Nessun agente pensa tramite API adesso.",
     "state": {
       "short": "Non basterà",
       "at": "Al limite",
@@ -20701,6 +20710,7 @@
     },
     "days": {
       "label": "Token per giorno e per modello",
+      "byAccount": "Token per giorno e per account",
       "average": "media dei giorni feriali · {{value}}",
       "ahead": "i giorni che mancano, al ritmo di oggi",
       "today": "oggi",
@@ -20708,9 +20718,14 @@
     },
     "byModel": "Per modello",
     "byAgent": "Per agente",
+    "byAccount": "Per account",
+    "notUsed": "Non usato in questo periodo",
     "otherModels_one": "Un altro modello",
     "otherModels_many": "Altri {{count}} modelli",
     "otherModels_other": "Altri {{count}} modelli",
+    "otherAccounts_one": "Un altro account",
+    "otherAccounts_many": "Altri {{count}} account",
+    "otherAccounts_other": "Altri {{count}} account",
     "kinds": {
       "label": "Token per tipo",
       "input": "In entrata",

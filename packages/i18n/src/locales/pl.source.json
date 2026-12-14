@@ -6288,12 +6288,6 @@
   "surface.view.plan.paidNoSession": {
     "value": "Payment received. You can go back to the chat."
   },
-  "surface.view.secret.lead.vault": {
-    "value": "It goes straight into the Vault, never through the chat. Agents use it without seeing it."
-  },
-  "surface.view.secret.lead.request": {
-    "value": "{{agent}} asked for it. It goes straight to its computer, never through the chat."
-  },
   "surface.view.secret.usedBy": {
     "value": "Used by {{agents}}"
   },
@@ -6332,12 +6326,6 @@
   },
   "surface.view.connected.lead": {
     "value": "You can go back to the chat now."
-  },
-  "surface.view.connect.lead.personal": {
-    "value": "Your own connection. Your agents use it when you ask them."
-  },
-  "surface.view.connect.lead.team": {
-    "value": "For the whole team. Agents use it within their permissions."
   },
   "surface.view.connect.signIn": {
     "value": "Sign in to {{name}}"
@@ -48896,6 +48884,27 @@
   "usageOverview.situation": {
     "value": "Where things stand"
   },
+  "usageOverview.pick.label": {
+    "value": "Account"
+  },
+  "usageOverview.pick.all": {
+    "value": "All accounts"
+  },
+  "usageOverview.details": {
+    "value": "See details"
+  },
+  "usageOverview.limits": {
+    "value": "Limits now"
+  },
+  "usageOverview.removedNote": {
+    "value": "This account is no longer on any computer. Its usage still counts here."
+  },
+  "usageOverview.oldNote": {
+    "value": "Usage from before accounts were recorded, so which account it went through is not known."
+  },
+  "usageOverview.apiNone": {
+    "value": "No agent thinks through the API now."
+  },
   "usageOverview.state.short": {
     "value": "Will run out"
   },
@@ -49076,6 +49085,9 @@
   "usageOverview.days.label": {
     "value": "Tokens by day and model"
   },
+  "usageOverview.days.byAccount": {
+    "value": "Tokens by day and account"
+  },
   "usageOverview.days.average": {
     "value": "weekday average · {{value}}"
   },
@@ -49094,10 +49106,22 @@
   "usageOverview.byAgent": {
     "value": "By agent"
   },
+  "usageOverview.byAccount": {
+    "value": "By account"
+  },
+  "usageOverview.notUsed": {
+    "value": "Not used in this period"
+  },
   "usageOverview.otherModels": {
     "value": {
       "one": "Another model",
       "other": "{{count}} other models"
+    }
+  },
+  "usageOverview.otherAccounts": {
+    "value": {
+      "one": "Another account",
+      "other": "{{count}} other accounts"
     }
   },
   "usageOverview.kinds.label": {

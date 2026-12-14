@@ -20836,6 +20836,15 @@ export const ptBR = {
   usageOverview: {
     title: "Quanto foi usado",
     situation: "Situação",
+    /** The account picker at the top of Uso: every account, or one (ADR 0296, addendum of 2026-12-14). */
+    pick: { label: "Conta", all: "Todas as contas" },
+    /** Under the answer in the view of every account: opens the view of the account it speaks of. */
+    details: "Ver detalhes",
+    /** The view of one account: its windows now, under its chart. */
+    limits: "Limites agora",
+    removedNote: "Esta conta não está mais em nenhum computador. O uso dela continua contado aqui.",
+    oldNote: "Uso de antes de registrarmos as contas, então não dá para saber por qual conta foi.",
+    apiNone: "Nenhum agente pensa pela API agora.",
     state: { short: "Vai faltar", at: "No limite", ok: "Tudo certo" },
     verdict: {
       planShort: "{{name}} chega ao limite {{day}}, por volta das {{time}}.",
@@ -20912,6 +20921,7 @@ export const ptBR = {
     },
     days: {
       label: "Tokens por dia e por modelo",
+      byAccount: "Tokens por dia e por conta",
       average: "média de dia útil · {{value}}",
       ahead: "os dias que faltam, no ritmo de hoje",
       today: "hoje",
@@ -20919,8 +20929,13 @@ export const ptBR = {
     },
     byModel: "Por modelo",
     byAgent: "Por agente",
+    byAccount: "Por conta",
+    /** The heading over the accounts the period didn't use, in the list by account. */
+    notUsed: "Sem uso nesse período",
     otherModels_one: "Outro modelo",
     otherModels_other: "Outros {{count}} modelos",
+    otherAccounts_one: "Outra conta",
+    otherAccounts_other: "Outras {{count}} contas",
     kinds: {
       label: "Tokens por tipo",
       input: "Entrada",

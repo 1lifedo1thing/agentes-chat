@@ -2233,7 +2233,8 @@
       "codeSessions.summary.offline",
       "codeSessions.tabs.screenshot",
       "usageOverview.chart.budget",
-      "usageOverview.chart.budgetMoney"
+      "usageOverview.chart.budgetMoney",
+      "usageOverview.pick.label"
     ],
     "nl": [
       "call.voiceWords.warm",
@@ -2956,7 +2957,8 @@
       "usageOverview.chart.budget",
       "usageOverview.chart.budgetMoney",
       "usageOverview.total.month",
-      "usageOverview.total.lastMonth"
+      "usageOverview.total.lastMonth",
+      "usageOverview.pick.label"
     ],
     "ja": [
       "artifacts.versionShort",

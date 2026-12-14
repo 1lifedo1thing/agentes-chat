@@ -19318,6 +19318,15 @@
   "usageOverview": {
     "title": "使った量",
     "situation": "いまの状況",
+    "pick": {
+      "label": "アカウント",
+      "all": "すべてのアカウント"
+    },
+    "details": "詳しく見る",
+    "limits": "いまの上限",
+    "removedNote": "このアカウントはもうどのコンピューターにもありません。使った分はここで引き続き数えます。",
+    "oldNote": "アカウントを記録する前の利用のため、どのアカウントを通ったかはわかりません。",
+    "apiNone": "いまAPIで思考しているエージェントはいません。",
     "state": {
       "short": "足りなくなりそう",
       "at": "上限に達しています",
@@ -19394,6 +19403,7 @@
     },
     "days": {
       "label": "日別・モデル別のトークン",
+      "byAccount": "日別・アカウント別のトークン",
       "average": "平日の平均 · {{value}}",
       "ahead": "残りの日（今日のペースで）",
       "today": "今日",
@@ -19401,7 +19411,10 @@
     },
     "byModel": "モデル別",
     "byAgent": "エージェント別",
+    "byAccount": "アカウント別",
+    "notUsed": "この期間は未使用",
     "otherModels_other": "その他{{count}}モデル",
+    "otherAccounts_other": "その他{{count}}アカウント",
     "kinds": {
       "label": "種類別のトークン",
       "input": "入力",
