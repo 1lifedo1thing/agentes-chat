@@ -798,6 +798,11 @@ export function sourceSubline(t: TFunction, s: OverviewSource) {
   return t(s.removed ? "usageViews.agent.removedSub" : "usageViews.agent.oldSub");
 }
 
+/** What tells a source apart in the account picker: its plan, and which of two of one name it is ("Team · no MacBook"). */
+export function sourcePickLine(s: Pick<OverviewSource, "account" | "where">) {
+  return [s.account?.plan ? planName(s.account.plan) : null, s.where].filter(Boolean).join(" · ") || null;
+}
+
 /**
  * The chart's series when every account shows: the period's biggest accounts, then the rest as one ("Outras 3
  * contas"), as the models fold theirs. Only the accounts the period used.
