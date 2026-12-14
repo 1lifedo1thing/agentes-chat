@@ -60,38 +60,25 @@ export const GroupedMessages: StoryObj = {
         await expect(face.getBoundingClientRect().right).toBeLessThan(edge.left);
         await expect(face.getBoundingClientRect().bottom).toBeCloseTo(edge.bottom, 0);
       }
-      // A little more room on the check's side. Only the click target reaches beyond the corner.
-      const done = bubble("done");
-      const receipt = done.querySelector(":scope > .ac-msg__bubble-receipt");
-      const latest = receipt?.querySelector(".ac-receipt__check");
-      const icon = latest?.querySelector(".ac-icon");
-      const words = done.querySelector("p");
-      if (!receipt || !latest || !icon || !words) throw new Error("Missing the last message or its receipt");
-      await expect(latest).toBeVisible();
-      const mark = latest.getBoundingClientRect();
-      const glyph = icon.getBoundingClientRect();
-      const boxEnd = done.getBoundingClientRect();
-      const line = words.getBoundingClientRect();
-      const startPadding = line.left - boxEnd.left;
-      const endPadding = boxEnd.right - line.right;
-      await expect(endPadding - startPadding).toBeCloseTo(glyph.width, 0);
-      await expect(mark.left).toBeGreaterThan(line.right);
-      await expect(glyph.left - line.right).toBeGreaterThan(glyph.width / 2);
-      await expect(boxEnd.right - glyph.right).toBeGreaterThan(glyph.width / 2);
-      await expect(boxEnd.bottom - glyph.bottom).toBeGreaterThan(glyph.height / 2);
-      await expect(boxEnd.bottom - glyph.bottom).toBeLessThan(glyph.height);
-      await expect(boxEnd.right - glyph.right).toBeLessThan(glyph.width);
-      await expect(glyph.width).toBeLessThanOrEqual(mark.width / 2);
-      const bar = done.closest("article")?.querySelector(".ac-msg__actions")?.getBoundingClientRect();
-      if (bar) await expect(bar.bottom <= mark.top || bar.right <= mark.left).toBe(true);
-      // The earlier check straddles this bubble's top corner, even while faded out.
-      const check = document.querySelector('[data-message-id="ready"] .ac-receipt__check')?.getBoundingClientRect();
-      if (!check) throw new Error("Missing the first receipt");
-      const corner = bubble("ready").getBoundingClientRect();
-      await expect(check.left).toBeLessThan(corner.right);
-      await expect(check.right).toBeGreaterThan(corner.right);
-      await expect(check.top).toBeLessThanOrEqual(corner.top);
-      await expect(check.bottom).toBeGreaterThan(corner.top);
+      // My receipts wait for the pointer, each left of its own bubble, so the words keep the same room on both sides.
+      const overlaps = (a: DOMRect, b: DOMRect) =>
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      for (const id of ["ready", "share", "done"]) {
+        const box = bubble(id);
+        const check = box.querySelector(":scope > .ac-msg__bubble-check .ac-receipt__check");
+        const words = box.querySelector("p");
+        if (!check || !words) throw new Error(`Missing the receipt of ${id}`);
+        await expect(check).not.toBeVisible();
+        const edge = box.getBoundingClientRect();
+        const line = words.getBoundingClientRect();
+        await expect(edge.right - line.right).toBeCloseTo(line.left - edge.left, 0);
+        const mark = check.getBoundingClientRect();
+        await expect(mark.right).toBeLessThanOrEqual(edge.left);
+        await expect(mark.top).toBeGreaterThanOrEqual(edge.top);
+        await expect(mark.bottom).toBeLessThanOrEqual(edge.bottom);
+        const bar = box.closest("article")?.querySelector(".ac-msg__actions")?.getBoundingClientRect();
+        if (bar) await expect(overlaps(bar, mark)).toBe(false);
+      }
     },
   }),
   tags: ["mid-width", "long-text"],

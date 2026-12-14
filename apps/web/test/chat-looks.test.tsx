@@ -248,7 +248,7 @@ describe("grouped bubbles", () => {
     expect(document.querySelectorAll(".ac-msg__bubble-head")).toHaveLength(2);
   });
 
-  test("only my latest bubble keeps a check in its corner and earlier receipts still open", async () => {
+  test("every bubble of mine keeps its receipt off the words, beside it, and each still opens its own", async () => {
     const state = groupedMessages(seedState());
     const middle = said(ENG_ID, "middle", "u-walter", "A versão azul.", 4.9);
     middle.receipts = { seenBy: [ADA_ID], pickedBy: [], handled: [] };
@@ -259,16 +259,15 @@ describe("grouped bubbles", () => {
     );
     await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });
     await settle(10);
-    for (const id of ["ready", "middle", "share"]) {
+    for (const id of ["ready", "middle", "share", "done"]) {
       expect(row(id).querySelector(".ac-msg__stamp")).toBeNull();
-      const check = row(id).querySelector<HTMLButtonElement>(".ac-msg__bubble-check .ac-receipt__check");
+      const check = row(id).querySelector<HTMLButtonElement>(
+        ".ac-msg__text > .ac-msg__bubble-check .ac-receipt__check",
+      );
       expect(check?.getAttribute("aria-label")).toContain("Ada");
       expect(check?.tabIndex).toBe(0);
     }
-    expect(row("done").querySelector(".ac-msg__stamp")).toBeNull();
-    const last = row("done").querySelector<HTMLButtonElement>(".ac-msg__text .ac-receipt__check");
-    expect(last?.getAttribute("aria-label")).toContain("Ada");
-    expect(last?.closest(".ac-msg__bubble-check")).toBeNull();
+    const last = row("done").querySelector<HTMLButtonElement>(".ac-receipt__check");
     const first = row("ready").querySelector(".ac-receipt__check") as HTMLButtonElement;
     await act(async () => fireEvent.click(first));
     expect(first.getAttribute("aria-expanded")).toBe("true");
@@ -276,7 +275,7 @@ describe("grouped bubbles", () => {
     expect(last?.getAttribute("aria-expanded")).toBe("false");
   });
 
-  test("a reply leaves my DM check in the bubble until I send again, without marking my new message read", async () => {
+  test("a DM's check stays beside the message it is about when I send again, and my new one isn't read", async () => {
     const state = seedState();
     const channelId = seedDm(state, { type: "agent", id: ADA_ID }, { body: "x" });
     state.messages = [
@@ -290,7 +289,7 @@ describe("grouped bubbles", () => {
     const socket = sockets.last();
     await act(async () => socket.open());
     await settle(2);
-    expect(row("read").querySelector(".ac-msg__text .ac-receipt__check")).toBeTruthy();
+    expect(row("read").querySelector(".ac-msg__text > .ac-msg__bubble-check .ac-receipt__check")).toBeTruthy();
     const message = said(channelId, "unread", "u-walter", "Tudo bem?", 4.8);
     await act(async () =>
       socket.push({ type: "event", channelId, event: { type: "message.created", messageId: message.id, message } }),
