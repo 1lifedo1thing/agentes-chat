@@ -27335,6 +27335,20 @@
       "needs": "Konto usługi Google Cloud z kluczem JSON, zaproszone w Play Console. Następne ekrany pokażą adres do zaproszenia.",
       "done": "{{name}} widzi twoje aplikacje: {{account}}. Każda wersja pyta ciebie."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Agent tworzy filmy z awatarami AI na twoim koncie HeyGen, ze scenariusza albo krótkiego pomysłu.",
+      "how": "Logowanie kodem, w minutę",
+      "asks": "Każdy film pyta ciebie",
+      "can": {
+        "1": "Tworzyć filmy z awatarem ze scenariusza albo krótkiego pomysłu",
+        "2": "Używać twoich awatarów, głosów, stylów i szablonów",
+        "3": "Znajdować twoje filmy i pobierać je do udostępnienia",
+        "ask": "Tworzenie, zmienianie lub usuwanie czegokolwiek w HeyGen zawsze wymaga twojego zatwierdzenia"
+      },
+      "needs": "Konto HeyGen. Logujesz się raz, wpisując kod na stronie HeyGen.",
+      "done": "{{name}} tworzy już filmy w HeyGen jako {{account}}."
+    },
     "flow": {
       "title": "{{plugin}} dla agenta {{name}}",
       "title_female": "{{plugin}} dla agentki {{name}}",
@@ -27346,6 +27360,7 @@
         "scan": "Generowanie kodu",
         "signIn": "Logowanie",
         "ask": "Czekanie na dostęp",
+        "device": "Logowanie kodem",
         "check": "Sprawdzanie konta"
       },
       "goesOn": "Dalej pójdzie samo. Możesz zamknąć to okno.",
@@ -27355,6 +27370,7 @@
       "whenAllowed": "Pójdzie dalej samo, gdy zezwolisz na to na stronie usługi.",
       "whenInvited": "Pójdzie dalej samo, gdy przyjdzie zaproszenie.",
       "whenApiOn": "Pójdzie dalej samo, gdy API zostanie włączone.",
+      "whenTyped": "Pójdzie dalej samo, gdy wpiszesz kod.",
       "continue": "Kontynuuj",
       "connect": "Połącz",
       "tryAgain": "Spróbuj ponownie",
@@ -27423,6 +27439,13 @@
       "waitingApi": "Czekamy na API. {{name}} sprawdza to samodzielnie.",
       "apiText": "Jeszcze jeden krok: włącz Google Play Developer Reporting API w projekcie konta usługi.",
       "openApi": "Otwórz w Google Cloud"
+    },
+    "deviceFlow": {
+      "text": "Otwórz {{plugin}}, zaloguj się na konto, którego będzie używać {{name}}, i wpisz ten kod.",
+      "code": "Kod do wpisania w {{plugin}}",
+      "open": "Otwórz {{plugin}}",
+      "expired": "Kod wygasł.",
+      "newCode": "Wygeneruj nowy kod"
     },
     "state": {
       "ready": "Aktualne",

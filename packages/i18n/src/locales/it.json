@@ -26645,6 +26645,20 @@
       "needs": "Un account di servizio Google Cloud con la sua chiave JSON, invitato in Play Console. Le prossime schermate mostrano l'indirizzo da invitare.",
       "done": "{{name}} vede le tue app: {{account}}. Ogni versione passa da te."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Un agente crea video con avatar IA nel tuo account HeyGen, a partire da un copione o da una breve idea.",
+      "how": "Accesso con un codice, in un minuto",
+      "asks": "Ogni video passa da te",
+      "can": {
+        "1": "Creare video con avatar a partire da un copione o da una breve idea",
+        "2": "Usare i tuoi avatar, voci, stili e modelli",
+        "3": "Trovare i tuoi video e scaricarli per condividerli",
+        "ask": "Creare, cambiare o eliminare qualsiasi cosa in HeyGen chiede sempre la tua approvazione"
+      },
+      "needs": "Un account HeyGen. Accedi una volta, digitando un codice sul sito di HeyGen.",
+      "done": "{{name}} ora crea video su HeyGen come {{account}}."
+    },
     "flow": {
       "title": "{{plugin}} su {{name}}",
       "doneTitle": "{{plugin}} collegato",
@@ -26655,6 +26669,7 @@
         "scan": "Creazione del codice",
         "signIn": "Accesso all'account",
         "ask": "In attesa dell'accesso",
+        "device": "Accesso con un codice",
         "check": "Verifica dell'account"
       },
       "goesOn": "Prosegue da solo. Puoi chiudere questa finestra.",
@@ -26664,6 +26679,7 @@
       "whenAllowed": "Prosegue da solo quando dai il permesso nella pagina del servizio.",
       "whenInvited": "Prosegue da solo quando arriva l'invito.",
       "whenApiOn": "Prosegue da solo quando l'API è attiva.",
+      "whenTyped": "Prosegue da solo quando digiti il codice.",
       "continue": "Continua",
       "connect": "Connetti",
       "tryAgain": "Riprova",
@@ -26731,6 +26747,13 @@
       "waitingApi": "In attesa dell'API. {{name}} controlla da sé.",
       "apiText": "Manca un passaggio: attivare la Google Play Developer Reporting API nel progetto dell'account di servizio.",
       "openApi": "Apri in Google Cloud"
+    },
+    "deviceFlow": {
+      "text": "Apri {{plugin}}, accedi all'account che {{name}} userà e digita questo codice.",
+      "code": "Codice da digitare su {{plugin}}",
+      "open": "Apri {{plugin}}",
+      "expired": "Il codice è scaduto.",
+      "newCode": "Ottieni un altro codice"
     },
     "state": {
       "ready": "Aggiornato",

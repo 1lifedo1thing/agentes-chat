@@ -26625,6 +26625,20 @@
       "needs": "Un compte de service Google Cloud avec sa clé JSON, invité dans Play Console. Les écrans suivants indiquent l'adresse à inviter.",
       "done": "{{name}} voit vos apps : {{account}}. Chaque version passe par vous."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Un agent crée des vidéos avec des avatars IA dans votre compte HeyGen, à partir d'un script ou d'une courte idée.",
+      "how": "Connexion avec un code, en une minute",
+      "asks": "Chaque vidéo passe par vous",
+      "can": {
+        "1": "Créer des vidéos avec avatar à partir d'un script ou d'une courte idée",
+        "2": "Utiliser vos avatars, voix, styles et modèles",
+        "3": "Retrouver vos vidéos et les télécharger pour les partager",
+        "ask": "Créer, modifier ou supprimer quoi que ce soit dans HeyGen demande toujours votre approbation"
+      },
+      "needs": "Un compte HeyGen. Vous vous connectez une fois, en saisissant un code sur le site de HeyGen.",
+      "done": "{{name}} crée désormais des vidéos sur HeyGen en tant que {{account}}."
+    },
     "flow": {
       "title": "{{plugin}} sur {{name}}",
       "doneTitle": "{{plugin}} connecté",
@@ -26635,6 +26649,7 @@
         "scan": "Création du code",
         "signIn": "Connexion au compte",
         "ask": "En attente de l'accès",
+        "device": "Connexion avec un code",
         "check": "Vérification du compte"
       },
       "goesOn": "La suite se fait toute seule. Vous pouvez fermer cette fenêtre.",
@@ -26644,6 +26659,7 @@
       "whenAllowed": "La suite se fait toute seule dès que vous l'autorisez sur la page du service.",
       "whenInvited": "La suite se fait toute seule dès que l'invitation arrive.",
       "whenApiOn": "La suite se fait toute seule dès que l'API est activée.",
+      "whenTyped": "La suite se fait toute seule dès que vous saisissez le code.",
       "continue": "Continuer",
       "connect": "Connecter",
       "tryAgain": "Réessayer",
@@ -26711,6 +26727,13 @@
       "waitingApi": "En attente de l'API. {{name}} vérifie automatiquement.",
       "apiText": "Encore une étape : activer la Google Play Developer Reporting API dans le projet du compte de service.",
       "openApi": "Ouvrir dans Google Cloud"
+    },
+    "deviceFlow": {
+      "text": "Ouvrez {{plugin}}, connectez-vous au compte que {{name}} utilisera et saisissez ce code.",
+      "code": "Code à saisir sur {{plugin}}",
+      "open": "Ouvrir {{plugin}}",
+      "expired": "Le code a expiré.",
+      "newCode": "Obtenir un autre code"
     },
     "state": {
       "ready": "À jour",

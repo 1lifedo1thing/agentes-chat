@@ -6288,12 +6288,6 @@
   "surface.view.plan.paidNoSession": {
     "value": "Payment received. You can go back to the chat."
   },
-  "surface.view.secret.lead.vault": {
-    "value": "It goes straight into the Vault, never through the chat. Agents use it without seeing it."
-  },
-  "surface.view.secret.lead.request": {
-    "value": "{{agent}} asked for it. It goes straight to its computer, never through the chat."
-  },
   "surface.view.secret.usedBy": {
     "value": "Used by {{agents}}"
   },
@@ -6332,12 +6326,6 @@
   },
   "surface.view.connected.lead": {
     "value": "You can go back to the chat now."
-  },
-  "surface.view.connect.lead.personal": {
-    "value": "Your own connection. Your agents use it when you ask them."
-  },
-  "surface.view.connect.lead.team": {
-    "value": "For the whole team. Agents use it within their permissions."
   },
   "surface.view.connect.signIn": {
     "value": "Sign in to {{name}}"
@@ -62788,6 +62776,36 @@
   "plugins.googlePlay.done": {
     "value": "{{name}} sees your apps: {{account}}. Every release asks you."
   },
+  "plugins.heygen.name": {
+    "value": "HeyGen"
+  },
+  "plugins.heygen.text": {
+    "value": "An agent makes AI avatar videos in your HeyGen account, from a script or a short brief."
+  },
+  "plugins.heygen.how": {
+    "value": "Signing in with a code, in a minute"
+  },
+  "plugins.heygen.asks": {
+    "value": "Every video asks you"
+  },
+  "plugins.heygen.can.1": {
+    "value": "Make avatar videos from a script or a short brief"
+  },
+  "plugins.heygen.can.2": {
+    "value": "Use your avatars, voices, styles and templates"
+  },
+  "plugins.heygen.can.3": {
+    "value": "Find your videos and download them to share"
+  },
+  "plugins.heygen.can.ask": {
+    "value": "Making, changing or deleting anything in HeyGen always asks for your approval"
+  },
+  "plugins.heygen.needs": {
+    "value": "A HeyGen account. You sign in once, typing a code on HeyGen's site."
+  },
+  "plugins.heygen.done": {
+    "value": "{{name}} now makes videos on HeyGen as {{account}}."
+  },
   "plugins.flow.title": {
     "value": "{{plugin}} on {{name}}"
   },
@@ -62812,6 +62830,9 @@
   "plugins.flow.step.ask": {
     "value": "Waiting for access"
   },
+  "plugins.flow.step.device": {
+    "value": "Signing in with a code"
+  },
   "plugins.flow.step.check": {
     "value": "Checking the account"
   },
@@ -62835,6 +62856,9 @@
   },
   "plugins.flow.whenApiOn": {
     "value": "It goes on by itself once the API is on."
+  },
+  "plugins.flow.whenTyped": {
+    "value": "It goes on by itself once you type the code."
   },
   "plugins.flow.continue": {
     "value": "Continue"
@@ -63003,6 +63027,21 @@
   },
   "plugins.playFlow.openApi": {
     "value": "Open in Google Cloud"
+  },
+  "plugins.deviceFlow.text": {
+    "value": "Open {{plugin}}, sign in to the account {{name}} will use and type this code."
+  },
+  "plugins.deviceFlow.code": {
+    "value": "Code to type on {{plugin}}"
+  },
+  "plugins.deviceFlow.open": {
+    "value": "Open {{plugin}}"
+  },
+  "plugins.deviceFlow.expired": {
+    "value": "The code ran out."
+  },
+  "plugins.deviceFlow.newCode": {
+    "value": "Get another code"
   },
   "plugins.state.ready": {
     "value": "Up to date"

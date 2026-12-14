@@ -25726,6 +25726,20 @@
       "needs": "Play Console'da davet edilmiş, JSON anahtarı olan bir Google Cloud hizmet hesabı. Sonraki ekranlar davet edilecek adresi gösterir.",
       "done": "{{name}} uygulamalarınızı görüyor: {{account}}. Her sürüm size sorar."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Bir ajan, bir senaryodan ya da kısa bir fikirden HeyGen hesabınızda yapay zekâ avatar videoları hazırlar.",
+      "how": "Bir kodla giriş yaparak, bir dakikada",
+      "asks": "Her video size sorar",
+      "can": {
+        "1": "Bir senaryodan ya da kısa bir fikirden avatar videoları hazırlamak",
+        "2": "Avatarlarınızı, seslerinizi, stillerinizi ve şablonlarınızı kullanmak",
+        "3": "Videolarınızı bulmak ve paylaşmak için indirmek",
+        "ask": "HeyGen'de bir şey oluşturmak, değiştirmek ya da silmek her zaman onayınızı ister"
+      },
+      "needs": "Bir HeyGen hesabı. HeyGen'in sitesinde bir kod yazarak bir kez giriş yaparsınız.",
+      "done": "{{name}} artık HeyGen'de {{account}} olarak video hazırlıyor."
+    },
     "flow": {
       "title": "{{name}} ajanında {{plugin}}",
       "doneTitle": "{{plugin}} bağlandı",
@@ -25736,6 +25750,7 @@
         "scan": "Kod oluşturuluyor",
         "signIn": "Giriş yapılıyor",
         "ask": "Erişim bekleniyor",
+        "device": "Kodla giriş yapılıyor",
         "check": "Hesap kontrol ediliyor"
       },
       "goesOn": "Kendiliğinden devam eder. Bu pencereyi kapatabilirsiniz.",
@@ -25745,6 +25760,7 @@
       "whenAllowed": "Hizmetin sayfasında izin verdiğinizde kendiliğinden devam eder.",
       "whenInvited": "Davet ulaştığında kendiliğinden devam eder.",
       "whenApiOn": "API açıldığında kendiliğinden devam eder.",
+      "whenTyped": "Kodu yazdığınızda kendiliğinden devam eder.",
       "continue": "Devam",
       "connect": "Bağla",
       "tryAgain": "Tekrar dene",
@@ -25812,6 +25828,13 @@
       "waitingApi": "API bekleniyor. {{name}} kendisi kontrol eder.",
       "apiText": "Bir adım kaldı: hizmet hesabının projesinde Google Play Developer Reporting API'yi etkinleştirin.",
       "openApi": "Google Cloud'da aç"
+    },
+    "deviceFlow": {
+      "text": "{{plugin}} sitesini açın, {{name}} ajanının kullanacağı hesaba giriş yapın ve bu kodu yazın.",
+      "code": "{{plugin}} sitesine yazılacak kod",
+      "open": "{{plugin}} sitesini aç",
+      "expired": "Kodun süresi doldu.",
+      "newCode": "Yeni kod al"
     },
     "state": {
       "ready": "Güncel",
