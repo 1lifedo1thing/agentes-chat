@@ -372,8 +372,9 @@ test("the API's month by UTC day: an agent out of the viewer's sight is only par
     .update(schema.agents)
     .set({ ownerUserId: f.owner.id, audienceMode: "people", audienceUserIds: [f.owner.id] })
     .where(eq(schema.agents.id, atlas.id));
-  const now = new Date();
-  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 30));
+  // Both viewers see the same month, after the calls at 00:30 UTC even when the test runs just after midnight.
+  const now = new Date("2026-12-11T15:00:00Z");
+  const today = new Date("2026-12-11T00:30:00Z");
   await apiCall(f.agent.id, 5_000, 3, today);
   await apiCall(atlas.id, 5_000, 1, today);
   for (const [agentId, spent] of [
@@ -388,14 +389,14 @@ test("the API's month by UTC day: an agent out of the viewer's sight is only par
         set: { spentNanoUsd: spent },
       });
 
-  const owner = (await orgUsageOverview(f.db, f.owner.id, f.org.id)).outlook;
+  const owner = (await orgUsageOverview(f.db, f.owner.id, f.org.id, "month", now)).outlook;
   expect(owner?.kind).toBe("api");
   expect(owner?.steps).toHaveLength(1);
-  expect(owner?.steps[0]?.at).toBe(`${today.toISOString().slice(0, 10)}T00:00:00.000Z`);
+  expect(owner?.steps[0]?.at).toBe("2026-12-11T00:00:00.000Z");
   for (const p of owner?.parts ?? []) expect(owner?.steps[0]?.agents[p.agentId]).toBeCloseTo(p.percent, 1);
 
   const bia = await addMember(f.db, f.org.id, "member", "Bia");
-  const member = (await orgUsageOverview(f.db, bia.id, f.org.id)).outlook;
+  const member = (await orgUsageOverview(f.db, bia.id, f.org.id, "month", now)).outlook;
   expect(member?.parts.map((p) => p.agentId)).toEqual([f.agent.id]);
   expect(Object.keys(member?.steps[0]?.agents ?? {})).toEqual([f.agent.id]);
   expect(member?.steps[0]?.others).toBeCloseTo(owner?.parts.find((p) => p.agentId === atlas.id)?.percent ?? -1, 1);
