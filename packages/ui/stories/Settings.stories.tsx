@@ -71,15 +71,22 @@ export const Under: Story = {
     children: <Switch checked onCheckedChange={fn()} aria-label="Email notifications" />,
   },
 };
+/** A row's nested setting on its edge, the two a group apart from the rows before and after them. */
 export const Nested: Story = {
   render: () => (
     <Card>
       <SettingRows>
+        <SettingRow title="Email">
+          <Switch checked onCheckedChange={fn()} aria-label="Email" />
+        </SettingRow>
         <SettingRow title="Digest">
           <Switch checked onCheckedChange={fn()} aria-label="Digest" />
         </SettingRow>
-        <SettingRow title="Include drafts" nested>
+        <SettingRow title="Include drafts" hint="Drafts Atlas started and never sent." nested>
           <Switch checked={false} onCheckedChange={fn()} aria-label="Include drafts" />
+        </SettingRow>
+        <SettingRow title="Phone push" value="Walter's phone">
+          <Button size="sm">Manage</Button>
         </SettingRow>
       </SettingRows>
     </Card>
