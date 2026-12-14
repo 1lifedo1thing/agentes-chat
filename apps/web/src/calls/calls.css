@@ -80,7 +80,7 @@
 
 .call-strip__faces {
   display: inline-flex;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .call-strip__acts,
@@ -112,12 +112,6 @@
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
   box-shadow: var(--e2);
-}
-
-.call-mini__bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
 }
 
 .call-mini__who {
@@ -153,14 +147,10 @@
   font-size: var(--text-sm);
 }
 
-.voice-roster__face {
+.voice-roster__face,
+.call-face {
   display: inline-flex;
   flex-shrink: 0;
-  border-radius: var(--radius-full);
-}
-
-.voice-roster__row[data-speaking] .voice-roster__face {
-  box-shadow: 0 0 0 2px var(--ok);
 }
 
 .voice-roster__row[data-joining] {
