@@ -352,6 +352,15 @@ function BurnChart({ outlook, label }: { outlook: UsageOutlook; label: string })
   const hotWords = hot && hot.total > 0 ? barWords(t, locale, outlook, hot) : null;
   const unit = (bars[0]?.span === "week" ? 7 : 1) * DAY_MS;
   const barWidth = Math.min(BAR_MAX, ((width * unit) / span) * BAR_SHARE);
+  // Where each bar stands on the plot: drawn there, and kept clear by the words (`burnMarks`).
+  const barBox = (bar: { from: number; to: number; total: number }): MarkBox => {
+    const left = x(Math.max(bar.from, start));
+    const right = x(Math.min(bar.to, end));
+    const w = Math.max(2, Math.min(barWidth, right - left - 4));
+    const h = Math.max(2, CHART_H - y(bar.total));
+    return { left: (left + right - w) / 2, top: CHART_H - h, width: w, height: h };
+  };
+  const drawn = shaded || width <= 10 ? [] : bars.filter((bar) => bar.total > 0);
   const near = full !== null;
   const axis = burnAxis(locale, outlook);
   // The words' own widths, so none of them lands on another or past the plot's edge (`burnMarks`).
@@ -374,6 +383,7 @@ function BurnChart({ outlook, label }: { outlook: UsageOutlook; label: string })
     endWidth: sizes.end,
     renew: labels.atLimit,
     tag: { left: 4, top: y(100) - 3 - TAG_LINE, width: sizes.tag, height: TAG_LINE },
+    bars: drawn.map(barBox),
   });
   const place = (b: MarkBox | null): CSSProperties =>
     b ? { left: b.left, top: b.top } : { left: 0, top: 0, visibility: "hidden" };
@@ -395,18 +405,15 @@ function BurnChart({ outlook, label }: { outlook: UsageOutlook; label: string })
         ) : (
           width > 10 && (
             <div className="uso-burn__bars" aria-hidden="true">
-              {bars.map((bar) => {
-                if (bar.total <= 0) return null;
-                const left = x(Math.max(bar.from, start));
-                const right = x(Math.min(bar.to, end));
-                const w = Math.max(2, Math.min(barWidth, right - left - 4));
+              {drawn.map((bar) => {
+                const b = barBox(bar);
                 return (
                   <span
                     key={bar.from}
                     className="uso-burn__bar"
                     data-now={bar.now || undefined}
                     data-dim={(hot !== undefined && hot !== bar) || undefined}
-                    style={{ left: (left + right - w) / 2, width: w, height: Math.max(2, CHART_H - y(bar.total)) }}
+                    style={{ left: b.left, width: b.width, height: b.height }}
                   >
                     {bar.parts.map((p) => (
                       <i

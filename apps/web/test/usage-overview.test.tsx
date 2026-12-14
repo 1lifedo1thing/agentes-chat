@@ -426,4 +426,12 @@ test("the chart's words never land on each other: the end goes under its point, 
   const renew = burnMarks({ ...base, now: [300, 40], end: null, renew: true });
   expect(renew.end).toMatchObject({ left: 530, top: 196 });
   expect(burnMarks({ ...base, now: [590, 210], end: null, renew: true }).end).toBeNull();
+  // Over today's bar, where the limit was reached, it goes just above the bar; a bar off to the side changes nothing.
+  const today = { left: 540, top: 150, width: 30, height: 70 };
+  const aside = { left: 400, top: 60, width: 30, height: 160 };
+  expect(burnMarks({ ...base, now: [520, 40], end: null, renew: true, bars: [aside, today] }).end).toMatchObject({
+    left: 530,
+    top: 130,
+  });
+  expect(burnMarks({ ...base, now: [300, 40], end: null, renew: true, bars: [aside] }).end?.top).toBe(196);
 });
