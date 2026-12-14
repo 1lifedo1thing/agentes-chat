@@ -117,7 +117,7 @@ export function UsageScreen({ initialView = "summary" }: { initialView?: "summar
     ]);
   });
   // Android's bar takes the bars' tone once the page scrolls under it; in a pane (ADR 0212) the bar is the pane's.
-  const onScroll = useScrolledBar(!pane);
+  const onScroll = useScrolledBar(usePane() === null);
   return (
     <View style={[styles.screen, { backgroundColor: c.grouped }]}>
       <PushedHeader title={t("settings.section.usage")} {...accountsLink} solid={false} grouped />
