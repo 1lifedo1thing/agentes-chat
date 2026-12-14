@@ -154,8 +154,7 @@ import { agentLook } from "../shared/logic";
 import { ownsIn } from "../shared/owner";
 import { tapHaptic } from "../shared/parts";
 import { VOICE_MAX_W, VoiceMessage } from "../voice/VoiceMessage";
-import { FilesTextOnlyFix, ReceiptMark, ShownMark } from "./AgentReceipts";
-import type { BubbleCheck } from "./agent-receipts";
+import { FilesTextOnlyFix, ReceiptMark } from "./AgentReceipts";
 import { secretRequestOf } from "./ask-store";
 import { useBubbleCap } from "./bubble-cap";
 import { ChatMedia } from "./ChatMedia";
@@ -295,7 +294,6 @@ interface RowProps {
   onQuote?: (reply: ReplyRef) => void;
   /** The agents' receipt its mark shows: the latest person's message's, on it or on its turn's first row. */
   receipt?: MessageReceipt;
-  check?: BubbleCheck | null;
   /** A DM between people: who read this message, my latest. */
   seenBy?: string;
   /** Shown where the person can't act on it (two agents' conversation): no long press, reactions or block. */
@@ -320,7 +318,6 @@ function RowBody({
   onDiscard,
   onQuote,
   receipt,
-  check,
   seenBy,
   readOnly = false,
   inThread = false,
@@ -737,8 +734,6 @@ function RowBody({
     ) : null;
 
   if (onRight) {
-    // Only the latest check stays in view. Pull to see the time, earlier marks and other delivery states.
-    const corner = bubbled && body && !choiceReply && !seenBy ? check : null;
     const swipeTime =
       bubbled && m.local !== "failed" ? (
         <SwipeTime>
@@ -746,7 +741,7 @@ function RowBody({
           <Text variant="caption" tone="muted">
             {when.time(m.createdAt)}
           </Text>
-          {!corner && <ReceiptMark message={m} mine receipt={receipt} seenBy={seenBy} />}
+          <ReceiptMark message={m} mine receipt={receipt} seenBy={seenBy} />
         </SwipeTime>
       ) : null;
     const player = voiceOf(meta) ? (
@@ -763,7 +758,6 @@ function RowBody({
         testID={MENU_BUBBLE}
         style={[
           bubbled ? lookRows.bubble : styles.bubble,
-          corner && lookRows.checkedBubble,
           styles.bubbleEnd,
           shape,
           { backgroundColor: (bubbled && look.fill) || c.bubble },
@@ -786,9 +780,6 @@ function RowBody({
             />
           )}
         </ClippedMessage>
-        {corner ? (
-          <ShownMark message={m} view={corner.view} receipt={corner.receipt} corner ink={solidInk ?? c.ink} />
-        ) : null}
       </View>
     ) : player ? (
       player

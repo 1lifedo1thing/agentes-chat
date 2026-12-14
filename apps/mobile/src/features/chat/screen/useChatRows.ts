@@ -22,7 +22,7 @@ import { talkFolds } from "@agenteschat/client/lib/talk-line";
 import { stopsMovedOn } from "@agenteschat/client/lib/work";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { useTranslation } from "react-i18next";
-import { bubbleCheck, latestBubbleId, markRowId, receiptMessageId } from "../agent-receipts";
+import { markRowId, receiptMessageId } from "../agent-receipts";
 import { buildRows, inTimeOrder, keepSameRows, sameItems } from "../logic";
 import { timesOnPull } from "../look";
 import type { Unseen } from "../scroll";
@@ -413,14 +413,6 @@ export function useRowReceipts({
     : "";
   // biome-ignore lint/correctness/useExhaustiveDependencies: `receiptKey` stands for the receipt
   const receipt = useMemo(() => receiptNow, [receiptKey]);
-  // My latest bubble can still be on screen after someone else's message takes the conversation's receipt.
-  const bubbleId = useMemo(
-    () => (rowLook.style === "bubbles" ? latestBubbleId(shownMessages, meId) : null),
-    [rowLook.style, shownMessages, meId],
-  );
-  const steer = useSteerState(orgId, channelId, bubbleId ?? "");
-  const bubbleReceipt = bubbleId === receiptId ? receipt : bubbleId ? live.receipts[bubbleId] : undefined;
-  const check = useMemo(() => bubbleCheck(bubbleId, steer, bubbleReceipt), [bubbleId, steer, bubbleReceipt]);
   // Agents' messages that called several agents (their strip, `FanStrip`) and a person's mention of everyone one agent
   // answered for all (`EveryoneLine`). Only their receipts redraw the list.
   const fanned = useMemo(
@@ -434,7 +426,7 @@ export function useRowReceipts({
   const fanKey = JSON.stringify(fanNow);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `fanKey` stands for the receipts
   const receipts: ReceiptsState = useMemo(() => Object.fromEntries(fanNow.filter(([, r]) => r)), [fanKey]);
-  return { receiptId, receipt, markAt, receipts, check };
+  return { receiptId, receipt, markAt, receipts };
 }
 
 export type ChatRows = ReturnType<typeof useChatRows>;

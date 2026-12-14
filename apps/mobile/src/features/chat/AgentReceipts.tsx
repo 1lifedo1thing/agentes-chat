@@ -33,7 +33,6 @@ import {
   useReducedMotion,
   useToast,
 } from "@/ui";
-import { SPACE } from "@/ui/rhythm";
 import { openAgentAi, openAgentModel } from "../ai/AgentAiScreen";
 import { brainStepOf, opensAgentBrain } from "../ai/brain-flow";
 import { openAgentBrain, openConnectAi } from "../ai/NoAiCard";
@@ -47,7 +46,6 @@ import { useSheet } from "../shared/SheetHost";
 import {
   FACES,
   keptLine,
-  markIcon,
   markLabel,
   markOf,
   phaseKey,
@@ -355,24 +353,21 @@ export const ReceiptMark = memo(function ReceiptMark({
 });
 
 /** The mark `ReceiptMark` found: faces and our small marks; a tap says its words (the agents' sheet, or a note). */
-export function ShownMark({
+function ShownMark({
   message: m,
   view,
   receipt,
   ink,
-  corner = false,
 }: {
   message: Message;
   view: ReceiptMarkView;
   receipt?: MessageReceipt | undefined;
   ink?: string;
-  corner?: boolean;
 }) {
   const { t } = useRowEnv();
   const dir = useRowDirectory();
   const c = useColors();
   const tint = ink ?? c.muted;
-  const icon = markIcon(view);
   const reduced = useReducedMotion();
   const sheet = useSheet();
   const toast = useToast();
@@ -391,20 +386,32 @@ export function ShownMark({
       key={view.kind === "steer" ? view.state : view.kind === "agents" ? view.mark : view.kind}
       entering={reduced ? undefined : FadeIn.duration(200)}
       accessibilityLiveRegion="polite"
-      style={corner && styles.corner}
     >
       <Pressable
         onPress={say}
         accessibilityRole="button"
         accessibilityLabel={label}
         hitSlop={14}
-        style={({ pressed }) => [styles.mark, corner && styles.tick, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.mark, pressed && styles.pressed]}
       >
         {view.kind === "seen" ? (
           <Face who={{ type: "person", id: view.personId }} size={16} live={false} />
-        ) : icon ? (
-          <Icon name={icon} size={corner ? 10 : 12} color={tint} />
-        ) : null}
+        ) : view.kind === "steer" ? (
+          // Beside the time, a 12 mark: two checks once the agent read it, one once it got it (one that waits for
+          // the next pause has no mark: `markOf`); who read it is in the words a tap shows, never a face crowding
+          // the line.
+          view.state === "read" || view.state === "resolved" ? (
+            <Icon name="checks" size={12} color={tint} />
+          ) : view.state === "now" || view.state === "delivered" ? (
+            <Icon name="check" size={12} color={tint} />
+          ) : (
+            <Icon name="pause" size={12} color={tint} />
+          )
+        ) : view.mark === "none" && view.agentId ? (
+          <Icon name="checks" size={12} color={tint} />
+        ) : (
+          <Mark mark={view.mark} color={tint} />
+        )}
       </Pressable>
     </Animated.View>
   );
@@ -533,8 +540,6 @@ const styles = StyleSheet.create({
   // A face (16) and a mark (12, the caption's size) at most: the time's line under my turn and a name line's end
   // hold it.
   mark: { flexDirection: "row", alignItems: "center", gap: 4, height: 16 },
-  corner: { position: "absolute", right: SPACE[3] / 4, bottom: SPACE[1] / 2 },
-  tick: { justifyContent: "center", width: 20, height: 20, opacity: 0.72 },
   pressed: { opacity: 0.6 },
   fix: { alignItems: "flex-start" },
 });

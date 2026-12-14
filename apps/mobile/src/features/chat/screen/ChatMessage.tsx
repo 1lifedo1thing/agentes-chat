@@ -8,7 +8,6 @@ import { PushOfferLine } from "../../push/PushOfferLine";
 import { FanStrip } from "../../queue/parts";
 import { useColors } from "../../shared/hooks";
 import { AgentReceiptLine, EveryoneLine } from "../AgentReceipts";
-import type { BubbleCheck } from "../agent-receipts";
 import { MessageMenuFor } from "../MessageMenu";
 import { MessageRow } from "../MessageRow";
 import { useRowDirectory } from "../row-data";
@@ -54,7 +53,6 @@ export const ChatMessage = memo(function ChatMessage({
   menuThread,
   aboveThread,
   markReceipt,
-  check,
   seenBy,
   fanReceipt,
   line,
@@ -81,7 +79,6 @@ export const ChatMessage = memo(function ChatMessage({
   aboveThread: boolean;
   /** The agents' receipt its mark shows, on the row that wears it. */
   markReceipt: MessageReceipt | undefined;
-  check: BubbleCheck | null;
   seenBy: string | undefined;
   /** The receipt of an agent's message that called several agents, or of a mention of everyone. */
   fanReceipt: MessageReceipt | undefined;
@@ -134,7 +131,6 @@ export const ChatMessage = memo(function ChatMessage({
       onDiscard={hands.onDiscard}
       onQuote={hands.onQuote}
       receipt={markReceipt}
-      check={check}
       seenBy={seenBy}
     />
   );

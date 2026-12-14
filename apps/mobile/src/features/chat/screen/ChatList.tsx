@@ -686,7 +686,6 @@ export function ChatList({
   seenId,
   walled,
   markAt,
-  check,
   receipt,
   receiptId,
   receipts,
@@ -792,7 +791,7 @@ export function ChatList({
     ListPlacement,
     "placed" | "listFade" | "listFrame" | "watchList" | "listScroll" | "onListReady" | "onListScroll" | "openingLine"
   > &
-  Pick<RowReceipts, "markAt" | "receipt" | "receiptId" | "receipts" | "check"> & {
+  Pick<RowReceipts, "markAt" | "receipt" | "receiptId" | "receipts"> & {
     when: ReturnType<typeof useWhen>;
     dir: Directory;
     meId: string | null;
@@ -1012,7 +1011,6 @@ export function ChatList({
                 item.above && !isThread ? linkThreads.has(item.above.id) || replying.has(item.above.id) : false
               }
               markReceipt={item.message.id === markAt ? receipt : undefined}
-              check={item.message.id === check?.id ? check : null}
               seenBy={item.message.id === seenId ? seenBy : undefined}
               fanReceipt={receipts[item.message.id]}
               line={item.message.id === receiptId}
@@ -1036,7 +1034,6 @@ export function ChatList({
       receiptId,
       receipt,
       markAt,
-      check,
       seenId,
       seenBy,
       connectInline,

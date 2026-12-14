@@ -265,7 +265,6 @@ export const timesOnPull = (style: ChatStyle) => style === "bubbles" || style ==
 /** The rows' frames per style. */
 export const lookRows = StyleSheet.create({
   myBubbles: { paddingLeft: "15%", paddingRight: BUBBLES_EDGE },
-  checkedBubble: { paddingRight: SPACE[6] },
   bubblesRow: { paddingLeft: BUBBLES_EDGE, paddingRight: BUBBLES_END },
   bubbleTurn: { paddingLeft: ROW_BODY_INSET.bubbles.left },
   bubbleFace: { position: "absolute", left: -BUBBLE_LEAD, bottom: 0 },
