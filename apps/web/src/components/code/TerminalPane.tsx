@@ -13,7 +13,6 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ToolOffWayOut } from "@/components/devices/ToolOneClick";
 import { SocketFactoryContext } from "@/realtime/context";
-import { addressLinks } from "@/terminal/links";
 import "@xterm/xterm/css/xterm.css";
 import "./code-terminal.css";
 
@@ -66,8 +65,7 @@ export function endKeptTerminal(keep: string) {
 
 /**
  * A code session's terminal (ADR 0215): a shell on the agent's computer, as its agent's user, started in the session's
- * worktree, for the person's own scripts (the agent doesn't work in it); with no session, in the agent's own folder (a
- * plugin's sign-in, ADR 0280). xterm.js fills the pane and follows its size;
+ * worktree, for the person's own scripts (the agent doesn't work in it). xterm.js fills the pane and follows its size;
  * keys go to the shell as bytes (binary frames), its output comes back the same way, and a new size goes as a `resize`
  * text frame. Who may open it is who may drive that computer (ADR 0058 §6). Its shell's end, or a refusal, says why
  * under it, with "Open again" where opening again can change that: a new terminal is a new shell, nothing is kept.
@@ -80,16 +78,12 @@ export function TerminalPane({
   focused,
   focusKey,
   keep,
-  typed,
-  links,
-  onLive,
 }: {
   orgId: string;
   agentId: string;
   /** The agent's computer: where its terminal is off, the way to turn it on there. */
   machineId: string | null;
-  /** The code session it opens in; none: the agent's own folder. */
-  sessionId?: string;
+  sessionId: string;
   /** A terminal in a tab: the keys are its own whenever its tab comes on screen. */
   focused?: boolean;
   /**
@@ -103,22 +97,11 @@ export function TerminalPane({
    * goes off screen, and the same name comes back to it (`endKeptTerminal` ends it, when the person closes it).
    */
   keep?: string;
-  /**
-   * Words typed into the shell as from the keys, for a button beside it (a plugin's sign-in): each new `key` types its
-   * `text` once the shell is live, and the keys are the shell's then.
-   */
-  typed?: { key: number; text: string };
-  /** Its https addresses open in a new tab (`addressLinks`, `terminal/links.ts`). */
-  links?: boolean;
-  /** Whether keys reach the shell now: it is open and live. */
-  onLive?: (live: boolean) => void;
 }) {
   const { t } = useTranslation();
   const createSocket = useContext(SocketFactoryContext);
   const hostRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<Terminal | null>(null);
-  /** Bytes to the shell, while its socket is open. */
-  const sendRef = useRef<((bytes: Uint8Array) => void) | null>(null);
   const [state, setState] = useState<PaneState>("opening");
   /** Its computer is too old for the session's folder: the shell started in the agent's folder. */
   const [agentFolder, setAgentFolder] = useState(false);
@@ -145,16 +128,6 @@ export function TerminalPane({
     });
     return () => cancelAnimationFrame(frame);
   }, [focusKey, state]);
-  // Words a button types (`typed`): once per key, when the shell is live (a shell still opening types them then).
-  const typedKey = useRef<number | undefined>(undefined);
-  useEffect(() => {
-    if (!typed || typed.key === typedKey.current || state !== "live" || !sendRef.current) return;
-    typedKey.current = typed.key;
-    sendRef.current(new TextEncoder().encode(typed.text));
-    shellRef.current?.focus();
-  }, [typed, state]);
-  const live = state === "live";
-  useEffect(() => onLive?.(live), [live, onLive]);
   // Refused for want of the computer's switch: the computer, for the way to turn the terminal on.
   const machines = useMachines(orgId, state === "unavailable" && machineId !== null);
   const machine = machines.data?.find((m) => m.id === machineId) ?? null;
@@ -232,8 +205,6 @@ export function TerminalPane({
       shell.loadAddon(fit);
       shell.open(host);
       shellRef.current = shell;
-      if (links)
-        shell.registerLinkProvider(addressLinks(shell, (url) => window.open(url, "_blank", "noopener,noreferrer")));
       // The pane's room in cells, within the sizes the server takes. A room it can't read (a hidden pane) is no new
       // size: the terminal keeps its own, as xterm's own fit does.
       const fitted = () => {
@@ -250,7 +221,7 @@ export function TerminalPane({
           agentId,
           cols: first.cols,
           rows: first.rows,
-          ...(sessionId ? { session: sessionId } : {}),
+          session: sessionId,
           ...(keep ? { keep } : {}),
         }),
       );
@@ -267,7 +238,6 @@ export function TerminalPane({
       const send = (bytes: Uint8Array) => {
         if (ws.readyState === 1) ws.send(bytes);
       };
-      sendRef.current = send;
       const encoder = new TextEncoder();
       // Keys and pastes as UTF-8; text frames from here are only `resize` (the server closes on any other).
       shell.onData((data) => send(encoder.encode(data)));
@@ -294,7 +264,6 @@ export function TerminalPane({
       ws.onclose = (ev) => {
         if (done) return;
         socket = null;
-        sendRef.current = null;
         shell.options.disableStdin = true;
         shell.options.cursorBlink = false;
         const end = terminalCloseState(ev.code, (ev as { reason?: string }).reason ?? "");
@@ -338,9 +307,8 @@ export function TerminalPane({
       if (keep) enders.delete(keep);
       term?.dispose();
       shellRef.current = null;
-      sendRef.current = null;
     };
-  }, [orgId, agentId, sessionId, createSocket, round, keep, links]);
+  }, [orgId, agentId, sessionId, createSocket, round, keep]);
 
   return (
     <section className="code-term" aria-label={t("codeTerminal.label")}>

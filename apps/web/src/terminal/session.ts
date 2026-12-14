@@ -14,9 +14,7 @@ export type TerminalEvent =
   | { type: "ready" }
   | { type: "state"; state: TerminalState }
   /** Its computer, too old for the session's folder, started the shell in the agent's folder. */
-  | { type: "folder" }
-  /** An https address the person tapped in the shell's output, for the app to open in the phone's browser. */
-  | { type: "link"; url: string };
+  | { type: "folder" };
 
 /** The keys a phone keyboard lacks, as the bytes a terminal sends for them (the app's key row). */
 export const TERMINAL_KEYS = {
@@ -156,8 +154,7 @@ function bytesOf(data: unknown): Uint8Array | null {
  * `TerminalPane` does with its socket, without its pane around it. The page fills the WebView; the phone's keyboard
  * types into xterm itself, and the app's key row sends the keys it lacks (`key`) and a paste (`type`). The app opens
  * the shell (`open`) once it set the session's cookie, and again for "Open again"; it draws why a shell closed
- * itself, from `state`. `keep`: the terminal's name, so its shell stays on the computer while the app is away. With no
- * session, the shell starts in the agent's own folder (a plugin's sign-in, ADR 0280).
+ * itself, from `state`. `keep`: the terminal's name, so its shell stays on the computer while the app is away.
  */
 export class TerminalSession {
   private socket: TerminalSocket | null = null;
@@ -171,7 +168,7 @@ export class TerminalSession {
     private readonly place: {
       orgId: string;
       agentId: string;
-      sessionId?: string;
+      sessionId: string;
       keep?: string;
       base: Parameters<typeof terminalSocketUrl>[0];
     },
@@ -199,7 +196,7 @@ export class TerminalSession {
         agentId: this.place.agentId,
         cols: first.cols,
         rows: first.rows,
-        ...(this.place.sessionId ? { session: this.place.sessionId } : {}),
+        session: this.place.sessionId,
         ...(this.place.keep ? { keep: this.place.keep } : {}),
       }),
     );
