@@ -1435,7 +1435,7 @@ html:not([data-pointer]) .ac-face-edit:focus-visible {
 }
 /* "+3" after the faces a stack has no room for. */
 .ac-avatar-stack__more {
-  margin-left: var(--space-1h);
+  margin-left: var(--space-1);
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
