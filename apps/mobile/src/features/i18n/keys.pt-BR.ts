@@ -3503,9 +3503,7 @@ export const featureKeysPtBR = {
     you: "Você",
     speaking: "{{name}} está falando",
     chip: {
-      listening: "Ouvindo",
       thinking: "Pensando",
-      speaking: "Falando",
       ringing: "Chamando",
       joining: "{{name}} entra em um instante",
     },

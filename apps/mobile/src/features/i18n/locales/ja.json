@@ -3217,9 +3217,7 @@
     "you": "あなた",
     "speaking": "{{name}}が話しています",
     "chip": {
-      "listening": "聞いています",
       "thinking": "考えています",
-      "speaking": "話しています",
       "ringing": "呼び出し中",
       "joining": "{{name}}はまもなく参加します"
     },
