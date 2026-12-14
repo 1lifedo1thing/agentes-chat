@@ -27779,6 +27779,20 @@ export const en = {
         "A Google Cloud service account with its JSON key, invited in Play Console. The next screens show the address to invite.",
       done: "{{name}} sees your apps: {{account}}. Every release asks you.",
     },
+    heygen: {
+      name: "HeyGen",
+      text: "An agent makes AI avatar videos in your HeyGen account, from a script or a short brief.",
+      how: "Signing in with a code, in a minute",
+      asks: "Every video asks you",
+      can: {
+        "1": "Make avatar videos from a script or a short brief",
+        "2": "Use your avatars, voices, styles and templates",
+        "3": "Find your videos and download them to share",
+        ask: "Making, changing or deleting anything in HeyGen always asks for your approval",
+      },
+      needs: "A HeyGen account. You sign in once, typing a code on HeyGen's site.",
+      done: "{{name}} now makes videos on HeyGen as {{account}}.",
+    },
     flow: {
       title: "{{plugin}} on {{name}}",
       doneTitle: "{{plugin}} connected",
@@ -27789,6 +27803,7 @@ export const en = {
         scan: "Making the code",
         signIn: "Signing in",
         ask: "Waiting for access",
+        device: "Signing in with a code",
         check: "Checking the account",
       },
       goesOn: "It goes on by itself. You can close this window.",
@@ -27798,6 +27813,7 @@ export const en = {
       whenAllowed: "It goes on by itself once you allow it on the service's page.",
       whenInvited: "It goes on by itself once the invitation arrives.",
       whenApiOn: "It goes on by itself once the API is on.",
+      whenTyped: "It goes on by itself once you type the code.",
       continue: "Continue",
       connect: "Connect",
       tryAgain: "Try again",
@@ -27868,6 +27884,14 @@ export const en = {
       waitingApi: "Waiting for the API. {{name}} checks by itself.",
       apiText: "One more step: turn on the Google Play Developer Reporting API in the service account's project.",
       openApi: "Open in Google Cloud",
+    },
+    /** A sign-in with a code typed on the service's own page (HeyGen's): `{{plugin}}` is the service, `{{name}}` the agent. */
+    deviceFlow: {
+      text: "Open {{plugin}}, sign in to the account {{name}} will use and type this code.",
+      code: "Code to type on {{plugin}}",
+      open: "Open {{plugin}}",
+      expired: "The code ran out.",
+      newCode: "Get another code",
     },
     state: {
       ready: "Up to date",
