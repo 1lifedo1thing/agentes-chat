@@ -2058,10 +2058,10 @@ function ChannelView({
   // biome-ignore lint/correctness/useExhaustiveDependencies: the list only exists for members; re-attach when it appears
   useLayoutEffect(() => (scroller.current ? markDrawn(scroller.current) : undefined), [isMember]);
   // Pinned to the bottom: anything that grows (an agent's words, images, cards, the skeleton turning
-  // into messages, fonts) keeps the latest message in view until the person scrolls. A ResizeObserver
-  // on the rows does it (at most once a frame, after layout), not a loop per streaming delta.
+  // into messages, fonts, or `content-visibility: auto` rows expanding on first layout) keeps the latest
+  // message in view before the first paint (`useLayoutEffect`, not passive `useEffect`).
   // biome-ignore lint/correctness/useExhaustiveDependencies: the list only exists for members; re-attach when it appears
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = scroller.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const move = listMover(el);
