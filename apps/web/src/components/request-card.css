@@ -1,16 +1,27 @@
 /*
  * A request in the conversation (RequestCard), the same for every kind, in the one frame of a message's cards
- * (`.ac-msgcard`: its corners, face and hairline), 16 around. Its first line (the face and what it asks, no time) where
- * it has one; what it asks for; the decision last, the kit's 32 buttons at their words' width from the left.
+ * (`.ac-msgcard`: its corners, face and hairline), 16 around (`--rq-x` on the sides: what reaches the card's edges
+ * reaches by it). Its first line (what it asks, no time; the agent's face leading it away from a conversation) where it
+ * has one; what it asks for; the decision last, the kit's 32 buttons at their words' width from the left.
  */
 .rq {
+  --rq-x: var(--space-4);
   position: relative;
   display: block;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--rq-x);
 }
 /* Its own room outside a message: in one, the conversation's rhythm sets it (`.ac-msg .ac-msg__body > *`). */
 :where(:not(.ac-msg__body)) > .rq {
   margin: 4px 0 8px;
+}
+/*
+ * In a message every request is one width, whatever it holds: the frame's (`.ac-msgcard`), and in Bolhas a bubble's
+ * widest (`--bubble-w`, chat/looks.css), so it ends where the agent's longest words do (ADR 0273, addendum of
+ * 2026-12-13): an approval, a question and a secret in a row end on one edge instead of each at its words'.
+ */
+.ac-msg[data-look="bubbles"] .ac-msg__body > .rq {
+  width: var(--bubble-w);
+  max-width: none;
 }
 .rq > *,
 .rq > .ac-locked > *,
@@ -30,7 +41,7 @@
 .rq:has(> .rq__head > .rq__face, > .rq__well > .rq__logo, .proposal-row) {
   --rq-end: var(--rq-mark);
 }
-/* The first line: the agent's face, then what it asks in words, quiet. */
+/* The first line: the agent's face away from a conversation (the wait mark in one), then what it asks, quiet. */
 .rq__head {
   display: flex;
   align-items: center;
@@ -43,15 +54,19 @@
   width: var(--rq-mark);
   height: var(--rq-mark);
 }
-/* The row already shows the agent's face beside the card (a channel's rows, a DM drawn with faces): only the words.
-   The open item in the inbox shows it over the card. */
-.ac-msg:not([data-faces="false"]) .rq__face,
+/* The open item in the inbox shows the agent's face over the card: only the words. (In a conversation the card draws
+   none: RequestCard.) */
 .ib-read .rq__face {
   display: none;
 }
-:is(.ac-msg:not([data-faces="false"]), .ib-read) .rq:not(:has(> .rq__well > .rq__logo, .proposal-row)),
+.ib-read .rq:not(:has(> .rq__well > .rq__logo, .proposal-row)),
 .rq .rq__item {
   --rq-end: 16px;
+}
+/* Waiting for the viewer, in a conversation: the pulsing mark the bar and the divider show, where the face would be.
+   Its square, not its box, on the words' edge and the line's gap from them: the box's air (2 a side) given back. */
+.rq__head > .rq-wait {
+  margin-inline: calc(var(--space-1) / -2);
 }
 /* A close at the line's end (a choice card's ×): its 32 square centred on the 22 line without making it taller, its ×
    on the card's padding line (`.ac-acts`). */
@@ -211,7 +226,7 @@
 }
 /* What will change, at the top of the preview: its label, then the text as the conversation draws it. */
 .rq-change {
-  padding: 10px 16px 0;
+  padding: 10px var(--rq-x) 0;
 }
 .rq-change__label {
   display: block;
@@ -411,12 +426,12 @@ html:not([data-pointer]) .rq__more:focus-visible {
 /* On a card it is the card's own surface, edge to edge under a hairline. */
 .rq > .rq__details,
 .rq__item > .rq__details {
-  margin: 0 -16px;
-  padding: 12px 16px;
+  margin: 0 calc(-1 * var(--rq-x));
+  padding: var(--space-3) var(--rq-x);
   border-top: 1px solid var(--line);
 }
 .rq__item > .rq__details {
-  margin: 10px -16px 0;
+  margin: 10px calc(-1 * var(--rq-x)) 0;
 }
 /*
  * What will happen, drawn as an attachment's cover: edge to edge between hairlines, its start fading at the foot (an
@@ -425,14 +440,14 @@ html:not([data-pointer]) .rq__more:focus-visible {
 .rq__preview {
   position: relative;
   max-height: 168px;
-  margin: 12px -16px 0;
+  margin: var(--space-3) calc(-1 * var(--rq-x)) 0;
   overflow: hidden;
   border-top: 1px solid var(--line);
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
   mask-image: linear-gradient(#000 70%, transparent);
 }
 .rq-mail {
-  padding: 10px 16px 12px;
+  padding: 10px var(--rq-x) var(--space-3);
   font-size: 13.5px;
   line-height: 20px;
   color: var(--ink2);
@@ -482,7 +497,7 @@ html:not([data-pointer]) .rq__more:focus-visible {
 }
 /* On a card, the quoted original runs to the card's edges and foot, as its details do. */
 :is(.rq, .rq__item) > .rq__details .email-letter__original {
-  margin: 10px -16px -12px;
+  margin: 10px calc(-1 * var(--rq-x)) calc(-1 * var(--space-3));
 }
 .rq__origin {
   margin: 0;
@@ -607,8 +622,10 @@ html:not([data-pointer]) .rq__more:focus-visible {
   padding: 9px 12px;
   border: 0;
   border-radius: var(--control-r-sm);
-  background: var(--card-well);
-  box-shadow: var(--card-well-shadow);
+  /* The kit's plate, a gray see-through step over whatever the card's face is: a step darker in light, a step
+     lighter in dark (a sunken well read as a hole in dark). */
+  background: var(--plate);
+  box-shadow: none;
   font: inherit;
   font-size: 14.5px;
   line-height: 20px;
@@ -620,7 +637,7 @@ html:not([data-pointer]) .rq__more:focus-visible {
   transition: background-color 0.12s;
 }
 .rq__choice:hover:not(:disabled) {
-  background: var(--plate);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .rq__choice:disabled {
   cursor: default;
@@ -914,13 +931,13 @@ html:not([data-pointer]) .rq__choice:focus-visible {
 .rq__items {
   display: flex;
   flex-direction: column;
-  margin: 12px -16px 0;
+  margin: var(--space-3) calc(-1 * var(--rq-x)) 0;
   padding: 0;
   list-style: none;
 }
 .rq__item {
   align-items: center;
-  padding: var(--row-py) 16px;
+  padding: var(--row-py) var(--rq-x);
   border-top: 1px solid var(--line);
 }
 /* Its buttons under its words end it 12 above the next hairline, as the footer's start 12 under theirs. */
@@ -1073,8 +1090,8 @@ html:not([data-pointer]) .rq__choice:focus-visible {
   margin-top: 8px;
 }
 .rq__items + .rq__note {
-  margin: 0 -16px;
-  padding: 10px 16px;
+  margin: 0 calc(-1 * var(--rq-x));
+  padding: 10px var(--rq-x);
   border-top: 1px solid var(--line);
 }
 .rq__note {
