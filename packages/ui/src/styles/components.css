@@ -2407,11 +2407,13 @@ html:not([data-pointer]) .ac-msg__time--details:focus-visible {
 .ac-eventpill--waiting .ac-eventpill__text {
   color: var(--ink);
 }
-/* Let a request wrap beside its button. Stack them only when the words would get too narrow. */
-.ac-msg[data-look="bubbles"]
-  .ac-eventpill--waiting:has(.ac-eventpill__actions > .ac-btn:only-child)
-  .ac-eventpill__main {
+/* Let a request wrap beside a single action, whether it's a button or a text link.
+   If the action needs its own line, keep it at the trailing edge. */
+.ac-msg[data-look="bubbles"] .ac-eventpill--waiting:has(.ac-eventpill__actions > :only-child) .ac-eventpill__main {
   flex: 1 1 16ch;
+}
+.ac-msg[data-look="bubbles"] .ac-eventpill--waiting .ac-eventpill__actions:has(> :only-child) {
+  margin-inline-start: auto;
 }
 /* When several actions wrap, keep a gap between rows and use both edges of the tab. */
 .ac-msg[data-look="bubbles"] .ac-eventpill--waiting .ac-eventpill__actions {
