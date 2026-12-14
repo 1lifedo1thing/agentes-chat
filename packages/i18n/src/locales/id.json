@@ -1856,8 +1856,7 @@
     "sent": "Terkirim",
     "answered": "Jawabanmu: {{choice}}",
     "failed": "Gagal terkirim. Coba lagi.",
-    "all": "Lihat semua",
-    "closes": "menutup"
+    "all": "Lihat semua"
   },
   "contextMenu": {
     "label": "Tindakan",
@@ -2207,7 +2206,6 @@
       "agentSettings": "Pengaturan {{name}}"
     },
     "sidebarSetup": {
-      "description": "Pilih apa yang selalu terlihat di bagian atas sidebar-mu. Hanya untukmu, di ruang kerja ini.",
       "always": "Selalu",
       "more": "Di Lainnya",
       "auto": "Jika ada baru",
@@ -2981,7 +2979,6 @@
     "deleteTitle": "Hapus #{{channel}} untuk selamanya?",
     "deleteGoes": "Hilang sekarang: pesan, utas, file dan sematan, apa yang diingat agen dari kanal ini, serta rutinitas yang memposting di sini.",
     "deleteIssues": "Tugasnya juga ikut terhapus, karena hanya anggota channel dan admin yang bisa melihatnya.",
-    "deleteOrArchive": "Untuk menyimpan percakapannya, arsipkan kanal alih-alih menghapusnya.",
     "deleteTypeName": "Ketik {{channel}} untuk mengonfirmasi",
     "deleteDone": "#{{channel}} telah dihapus.",
     "memberCount_other": "{{count}} anggota",
@@ -3131,12 +3128,9 @@
       "awayYours": "Milik Anda, di {{computer}}, yang sedang tidak aktif.",
       "connect": "Hubungkan komputer"
     },
-    "actsAsYou": "bertindak dengan izin Anda",
     "intro": {
       "greeting": "Halo, saya {{name}}. Saya menyusun tim bersama Anda.",
       "greetingPersonal": "Halo, saya {{name}}. Saya akan menyiapkan agen-agenmu bersama kamu.",
-      "lead": "Saya membuat agen, menghubungkan aplikasi, dan mengundang orang. Tidak ada yang berubah tanpa permintaan Anda, dan saya hanya melakukan apa yang bisa Anda lakukan.",
-      "leadPersonal": "Saya membuat agenmu dan menghubungkan aplikasimu. Tidak ada yang berubah tanpa permintaanmu.",
       "heldLead": "Pilih bidang usahamu dan timnya muncul di sini. Agen mulai bekerja setelah workspace punya paket agentes.chat.",
       "heldLeadPersonal": "Pilih hal yang ingin dibantu, lalu agenmu muncul di sini. Mereka mulai bekerja setelah kamu punya paket agentes.chat.",
       "connect": {
@@ -3148,10 +3142,8 @@
         "action": "Hubungkan"
       },
       "again": {
-        "question": "Mau menyusun tim bersama saya?",
         "action": "Susun tim",
         "message": "Bantu saya menyusun tim.",
-        "questionPersonal": "Mau menyiapkan lebih banyak agen bersama saya?",
         "actionPersonal": "Siapkan agen",
         "messagePersonal": "Bantu saya menyiapkan agen-agen saya."
       },
@@ -3207,7 +3199,6 @@
       "planName": "Paket {{name}}",
       "mine": "AI kamu",
       "mineTitle": "Siapa yang berpikir untuk {{name}} bagi Anda",
-      "mineOnly": "Hanya untuk percakapan Anda dengan {{name}}.",
       "mineHelp": "Percakapanmu dengan {{name}} berpikir dengan paketmu atau paket yang dibagikan kepadamu, dan hanya percakapanmu.",
       "connectMine": "Hubungkan paket saya",
       "mineYours": "paket kamu",
@@ -3371,8 +3362,7 @@
       "screen": "Buka “{{screen}}”",
       "screenWeb": "Buka “{{screen}}” di situs",
       "agent": "Buka halaman {{name}}",
-      "channel": "Buka #{{channel}}",
-      "suggests": "{{agent}} menyarankan kamu membuka layar ini."
+      "channel": "Buka #{{channel}}"
     },
     "action": {
       "title": "Perubahan di ruang kerja",
@@ -4062,7 +4052,6 @@
   "keyGuard": {
     "title": "Ini sepertinya kunci API",
     "titleSecret": "Ini sepertinya kunci atau kata sandi",
-    "vaultText": "Semua yang ada di chat terlihat oleh orang dan agen. Simpan di Vault: dienkripsi, dan agen yang kamu izinkan menggunakannya tanpa melihatnya.",
     "vault": "Simpan di Vault",
     "useAsAi": "Gunakan sebagai kunci AI",
     "remove": "Hapus",
@@ -4780,8 +4769,6 @@
     "setStatus": "Atur status",
     "seen": "terlihat {{when}}",
     "title": "Atur status",
-    "howOthersSee": "Cara orang melihatmu",
-    "hiddenPreview": "Bagi orang lain kamu offline",
     "placeholder": "Sedang apa?",
     "placeholderLower": "sedang apa?",
     "emoji": "Pilih emoji",
@@ -4938,7 +4925,6 @@
     "gone": "Kanal ini tidak tersedia.",
     "people_other": "{{count}} orang",
     "agents_other": "{{count}} agen",
-    "member": "kamu ada di dalamnya",
     "notMember": "kamu tidak ada di dalamnya",
     "archived": "Diarsipkan",
     "join": "Gabung",
@@ -5448,7 +5434,6 @@
     "failed": "Jawaban tidak bisa dikirim. Coba lagi.",
     "withdrawn": "{{name}} tidak butuh jawaban lagi.",
     "withdrawn_female": "{{name}} tidak butuh jawaban lagi.",
-    "keysHint": "Tekan 1–{{count}} untuk menjawab",
     "skip": "Lewati",
     "skipFailed": "Tidak dapat melewati pertanyaan. Coba lagi.",
     "dismissed": "{{name}} melewati pertanyaan ini.",
@@ -5793,8 +5778,7 @@
       "open": "Buka"
     },
     "calm": {
-      "title": "Semua beres",
-      "text": "Agenmu akan memberi tahu di sini saat mereka membutuhkanmu."
+      "title": "Semua beres"
     },
     "firstRun": "Langkah pertama · {{done}} dari {{total}}"
   },
@@ -7277,13 +7261,11 @@
     "suggested": "Disarankan",
     "ai": {
       "todo": "Hubungkan AI",
-      "todoDesc": "Supaya aku bisa berpikir.",
       "action": "Hubungkan",
       "done": "Aku punya AI untuk berpikir"
     },
     "apps": {
       "todo": "Baca {{apps}}",
-      "todoDesc": "Membaca tidak mengubah apa pun.",
       "action": "Izinkan",
       "todoNone": "Pakai aplikasi {{org}}",
       "todoNonePersonal": "Pakai aplikasimu",
@@ -7301,7 +7283,6 @@
     },
     "where": {
       "todo": "Gabung ke {{channel}}",
-      "todoDesc": "Aku menjawab kalau ada yang memanggilku di sana.",
       "action": "Gabung",
       "todoNone": "Gabung ke kanal",
       "done": "Aku ada di {{channels}}",
@@ -8131,7 +8112,6 @@
       "emails": "Email",
       "moreEmails": "Email lainnya",
       "checkMarked": "Periksa email yang ditandai: mereka tidak akan menerima undangan.",
-      "pasteHelp": "Tempel daftar kalau mau: koma, spasi, atau satu per baris.",
       "leftOut": "Yang sudah ada atau sudah diundang tidak ikut.",
       "withNote": "dengan catatan",
       "note": "Catatan di email",
@@ -8300,15 +8280,11 @@
     "byLink": "Tautan",
     "to": "Kepada",
     "role": "Peran",
-    "roleHint": "Apa yang bisa dilakukan orang ini. Peran menambah apa yang bisa dilakukan Semua orang. Hanya untuk orang.",
     "rolePersonal": "Bisa",
     "rolesFoot": "Kanal dan agen dari peran sudah dicentang.",
     "channels": "Kanal",
     "channelsPersonal": "Percakapan",
-    "channelsHint": "Tempat orang ini langsung masuk. Kanal dari peran sudah dicentang.",
-    "channelsHintPersonal": "Tempat orang ini langsung masuk.",
     "agents": "Agen",
-    "agentsHint": "Dengan siapa orang ini bekerja. Mereka ada di atas daftarnya. Agen yang dibatasi mulai menjawabnya.",
     "addChannel": "Tambah kanal",
     "addChannelPersonal": "Tambah percakapan",
     "addAgent": "Tambah agen",
@@ -10480,7 +10456,6 @@
       "missionsTitle": "Belum ada misi",
       "missions": "Misi adalah utas dengan rencana, keputusan, dan pekerjaan agen di komputernya.",
       "allTitle": "Setiap topik di percakapannya sendiri",
-      "all": "Balas pesan untuk membuka utas, dan kanal tetap rapi.",
       "workingTitle": "Tidak ada agen yang sedang bekerja",
       "closedTitle": "Tidak ada yang ditutup di sini",
       "archivedTitle": "Tidak ada utas yang diarsipkan",
@@ -10506,12 +10481,7 @@
       "returnMany_other": "{{count}} rentang dikembalikan ke kanal"
     },
     "work": {
-      "titleOne": "Ada agen yang sedang bekerja di “{{title}}”",
       "titleMany_other": "{{count}} utas punya pekerjaan yang sedang berjalan",
-      "text": {
-        "close": "Menutup tidak harus menghentikan pekerjaannya. Apa yang sebaiknya terjadi?",
-        "archive": "Mengarsipkan tidak harus menghentikan pekerjaannya. Apa yang sebaiknya terjadi?"
-      },
       "stop": {
         "close": "Hentikan dan tutup",
         "archive": "Hentikan dan arsipkan"
@@ -13535,7 +13505,6 @@
     "linkCopied": "Tautan disalin.",
     "close": "Tutup",
     "history": "Versi",
-    "viewing": "Melihat v{{version}}. Yang terbaru v{{latest}}.",
     "backToLatest": "Lihat yang terbaru",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Saat ini",
@@ -16755,10 +16724,7 @@
       "markOffPage": "Berhenti menandai: klik kembali memakai halaman",
       "markOnPage": "Tandai: klik mengomentari satu elemen halaman",
       "hint": {
-        "image": "Klik untuk menandai titik atau seret untuk menandai bagian",
-        "video": "Klik video untuk berkomentar di momen ini, atau seret untuk menandai bagian",
-        "pdf": "Klik halaman untuk menandai titik atau seret untuk menandai bagian",
-        "page": "Klik elemen halaman untuk mengomentarinya"
+        "image": "Klik untuk menandai titik atau seret untuk menandai bagian"
       },
       "line": {
         "image_other": "{{count}} komentar di gambar",
@@ -18418,7 +18384,6 @@
     },
     "dialog": {
       "title": "Ganti komputer",
-      "text_other": "{{name}} sedang offline. Pilih tempat {{names}} bekerja mulai sekarang.",
       "where": "Pindah ke",
       "whereLabel": "Komputer baru",
       "who": "Siapa yang pindah",
@@ -20129,7 +20094,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · antar-agen",
       "whereDm": "Antar-agen",
-      "messages_other": "{{count}} pesan",
       "readOnly": "Hanya baca.",
       "steer": "Untuk mengubah arah, bicaralah dengan {{name}}.",
       "talk": "Bicara dengan {{name}}",
@@ -21566,8 +21530,7 @@
     "agentPaused": "Agen ini sedang dijeda.",
     "onHold": "Ruang kerja ini ditangguhkan sementara: {{reason}}",
     "suspendedFor": "Ruang kerja ini dibekukan: {{reason}}",
-    "bannerSub": "Kamu tetap bisa membaca dan menulis di sini. Agen sedang dijeda.",
-    "bannerSubPaused": "Kamu tetap bisa membaca dan menulis di sini.",
+    "bannerSub": "Agen sedang dijeda.",
     "label": "Status ruang kerja",
     "row": "Tidak tersedia",
     "screen": {
@@ -22427,11 +22390,6 @@
     },
     "agentPanel": {
       "now_other": "{{count}} sekarang",
-      "wells": {
-        "now": "Sekarang",
-        "waiting": "Menunggumu",
-        "done": "Selesai hari ini"
-      },
       "none": "{{name}} sedang luang."
     }
   },
@@ -23010,11 +22968,8 @@
   "agentPackage": {
     "how": "Membuat file .agentes",
     "apps": "Koneksi MCP",
-    "later": "Setelah instalasi, pilih aplikasi yang ingin dihubungkan.",
-    "guide": "Pilih aplikasi dan masuk. Jika diminta kunci, masukkan di formulir koneksi. Jangan pernah mengirimnya di chat.",
     "grant": "Akun pribadi Anda memberi {{agents}} akses baca dan tulis. Tindakan sensitif tetap memerlukan persetujuan.",
     "access": "Tinjau akses",
-    "complete": "Semua terhubung. Pilih aplikasi untuk meninjau akses.",
     "progress": "{{ready}} dari {{total}}",
     "showApps": "Lihat semua {{total}} aplikasi",
     "fewer": "Tampilkan lebih sedikit",
@@ -23026,8 +22981,6 @@
     "installed": "{{name}} diinstal",
     "declined": "Paket diabaikan. Tidak ada yang diinstal.",
     "onlySender": "Hanya pengirim yang bisa memutuskan.",
-    "trust": "Instal hanya paket tepercaya. Awalnya agen tidak memiliki aplikasi terhubung atau akses ke komputer.",
-    "scheduled": "Rutinitas berjalan sesuai jadwal dengan izin agen dan mengirim laporan melalui pesan langsung.",
     "scripts": "Skrip yang disertakan · {{total}}. Skrip tidak dijalankan saat penginstalan.",
     "columns": "Kolom",
     "daily": "Setiap hari",
@@ -25453,7 +25406,6 @@
     "ring": {
       "title": "{{name}} menelepon",
       "place": "Panggilan suara di {{place}}",
-      "placeDm": "Panggilan suara",
       "decline": "Tolak",
       "reply": "Balas",
       "answer": "Angkat"
@@ -25478,7 +25430,6 @@
       "service": "Panggilan sedang tidak merespons. Coba lagi dalam satu menit.",
       "tryAgain": "Coba lagi"
     },
-    "members": "Dalam panggilan",
     "voiceWords": {
       "clear": "Jernih",
       "warm": "Hangat",

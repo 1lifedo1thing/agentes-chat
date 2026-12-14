@@ -1927,8 +1927,7 @@
     "sent": "Gönderildi",
     "answered": "Yanıtın: {{choice}}",
     "failed": "Gönderilemedi. Tekrar dene.",
-    "all": "Tümünü gör",
-    "closes": "kapatır"
+    "all": "Tümünü gör"
   },
   "contextMenu": {
     "label": "İşlemler",
@@ -2278,7 +2277,6 @@
       "agentSettings": "{{name}} ayarları"
     },
     "sidebarSetup": {
-      "description": "Kenar çubuğunuzun üstünde nelerin görünür kalacağını seçin. Yalnızca sizin için, bu çalışma alanında.",
       "always": "Her zaman",
       "more": "Daha fazla içinde",
       "auto": "Yeni varsa",
@@ -3096,7 +3094,6 @@
     "deleteTitle": "#{{channel}} kalıcı olarak silinsin mi?",
     "deleteGoes": "Hemen gider: mesajlar, ileti dizileri, dosyalar ve sabitlenenler, ajanların bu kanaldan hatırladıkları ve buraya gönderi yapan rutinler.",
     "deleteIssues": "Görevleri de silinir, çünkü onları yalnızca kanalın üyeleri ve yöneticiler görebiliyordu.",
-    "deleteOrArchive": "Konuşmayı saklamak için kanalı silmek yerine arşivle.",
     "deleteTypeName": "Onaylamak için {{channel}} yaz",
     "deleteDone": "#{{channel}} silindi.",
     "memberCount_one": "{{count}} üye",
@@ -3262,12 +3259,9 @@
       "awayYours": "Senin, {{computer}} üzerinde, şu an uzakta.",
       "connect": "Bilgisayar bağla"
     },
-    "actsAsYou": "senin izinlerinle çalışır",
     "intro": {
       "greeting": "Merhaba, ben {{name}}. Ekibi seninle birlikte kuruyorum.",
       "greetingPersonal": "Merhaba, ben {{name}}. Ajanlarını seninle birlikte kuruyorum.",
-      "lead": "Ajanları oluşturur, uygulamaları bağlar ve kişileri davet ederim. Sen istemeden hiçbir şey değişmez ve yalnızca senin yapabildiklerini yaparım.",
-      "leadPersonal": "Ajanlarını oluşturur, uygulamalarını bağlarım. Sen istemeden hiçbir şey değişmez.",
       "heldLead": "İşletmenin ne yaptığını seç, ekip burada belirsin. Çalışma alanının agentes.chat planı olunca ajanlar çalışmaya başlar.",
       "heldLeadPersonal": "Neyle ilgili yardım istediğini seç, ajanların burada belirsin. agentes.chat planın olunca çalışmaya başlarlar.",
       "connect": {
@@ -3279,10 +3273,8 @@
         "action": "Bağla"
       },
       "again": {
-        "question": "Ekibi benimle kurmak ister misin?",
         "action": "Ekibi kur",
         "message": "Ekibi kurmama yardım et.",
-        "questionPersonal": "Benimle daha fazla ajan kurmak ister misin?",
         "actionPersonal": "Ajanları kur",
         "messagePersonal": "Ajanlarımı kurmama yardım et."
       },
@@ -3338,7 +3330,6 @@
       "planName": "{{name}} planı",
       "mine": "Yapay zekân",
       "mineTitle": "Sizinle konuşurken {{name}} için kim düşünüyor",
-      "mineOnly": "Yalnızca {{name}} ile konuşmanız için.",
       "mineHelp": "{{name}} ile konuşman, kendi planınla ya da seninle paylaşılan bir planla düşünür, yalnızca seninki.",
       "connectMine": "Planımı bağla",
       "mineYours": "senin planın",
@@ -3508,8 +3499,7 @@
       "screen": "“{{screen}}” ekranını aç",
       "screenWeb": "“{{screen}}” ekranını sitede aç",
       "agent": "{{name}} ajanının sayfasını aç",
-      "channel": "#{{channel}} kanalını aç",
-      "suggests": "{{agent}} bu ekranı açmanızı öneriyor."
+      "channel": "#{{channel}} kanalını aç"
     },
     "action": {
       "title": "Çalışma alanında değişiklik",
@@ -4206,7 +4196,6 @@
   "keyGuard": {
     "title": "Bu bir API anahtarına benziyor",
     "titleSecret": "Bu bir anahtar ya da şifreye benziyor",
-    "vaultText": "Sohbete giden her şeyi kişiler ve ajanlar görür. Vault'ta saklayın: şifrelenir ve izin verdiğiniz ajanlar onu görmeden kullanır.",
     "vault": "Vault'a kaydet",
     "useAsAi": "Yapay zekâ anahtarı olarak kullan",
     "remove": "Kaldır",
@@ -4932,8 +4921,6 @@
     "setStatus": "Durum belirle",
     "seen": "{{when}} görüldü",
     "title": "Durum belirle",
-    "howOthersSee": "Başkaları sizi nasıl görüyor",
-    "hiddenPreview": "Başkalarına çevrimdışı görünüyorsunuz",
     "placeholder": "Ne yapıyorsunuz?",
     "placeholderLower": "ne yapıyorsunuz?",
     "emoji": "Emoji seç",
@@ -5092,7 +5079,6 @@
     "people_other": "{{count}} kişi",
     "agents_one": "{{count}} ajan",
     "agents_other": "{{count}} ajan",
-    "member": "içindesiniz",
     "notMember": "içinde değilsiniz",
     "archived": "Arşivlendi",
     "join": "Katıl",
@@ -5628,7 +5614,6 @@
     "closed": "Yanıtlanmadan kapatıldı.",
     "failed": "Yanıt gönderilemedi. Yeniden deneyin.",
     "withdrawn": "{{name}} artık yanıt beklemiyor.",
-    "keysHint": "Yanıtlamak için 1–{{count}} tuşuna basın",
     "skip": "Atla",
     "skipFailed": "Soru atlanamadı. Tekrar deneyin.",
     "dismissed": "{{name}} bu soruyu atladı.",
@@ -5982,8 +5967,7 @@
       "open": "Aç"
     },
     "calm": {
-      "title": "Her şey yolunda",
-      "text": "Ajanlarınız size ihtiyaç duyduklarında burada haber verecek."
+      "title": "Her şey yolunda"
     },
     "firstRun": "İlk adımlar · {{total}} adımdan {{done}}"
   },
@@ -7512,13 +7496,11 @@
     "suggested": "Önerilen",
     "ai": {
       "todo": "Bir yapay zeka bağlayın",
-      "todoDesc": "Düşünebilmem için.",
       "action": "Bağlayın",
       "done": "Düşünebileceğim bir yapay zekam var"
     },
     "apps": {
       "todo": "{{apps}} içindekileri okuyun",
-      "todoDesc": "Okumak hiçbir şeyi değiştirmez.",
       "action": "İzin verin",
       "todoNone": "{{org}} uygulamalarını kullanın",
       "todoNonePersonal": "Uygulamalarınızı kullanın",
@@ -7537,7 +7519,6 @@
     },
     "where": {
       "todo": "{{channel}} kanalına katılın",
-      "todoDesc": "Orada biri bana seslendiğinde yanıt veririm.",
       "action": "Katılın",
       "todoNone": "Bir kanala katılın",
       "done": "{{channels}} içindeyim",
@@ -8375,7 +8356,6 @@
       "emails": "E-postalar",
       "moreEmails": "Daha fazla e-posta",
       "checkMarked": "İşaretli e-postaları kontrol edin: bunlara davet gitmeyecek.",
-      "pasteHelp": "İsterseniz bir liste yapıştırın: virgül, boşluk ya da satır başına bir adres.",
       "leftOut": "Zaten katılmış ya da davet edilmiş olanlar dışarıda kalır.",
       "withNote": "notla",
       "note": "E-postadaki not",
@@ -8550,15 +8530,11 @@
     "byLink": "Bağlantı",
     "to": "Kime",
     "role": "Rol",
-    "roleHint": "Kişinin neler yapabileceği. Roller, Herkes'in yapabildiklerine eklenir. Yalnızca kişiler için geçerlidir.",
     "rolePersonal": "Yapabilir",
     "rolesFoot": "Rolün kanalları ve ajanları işaretli gelir.",
     "channels": "Kanallar",
     "channelsPersonal": "Sohbetler",
-    "channelsHint": "Kişinin hemen gireceği yerler. Rolün kanalları zaten işaretli.",
-    "channelsHintPersonal": "Kişinin hemen gireceği yerler.",
     "agents": "Ajanlar",
-    "agentsHint": "Kişinin birlikte çalışacağı ajanlar. Listesinin en üstünde görünürler. Kısıtlı bir ajan da ona yanıt vermeye başlar.",
     "addChannel": "Kanal ekle",
     "addChannelPersonal": "Sohbet ekle",
     "addAgent": "Ajan ekle",
@@ -10790,7 +10766,6 @@
       "missionsTitle": "Henüz misyon yok",
       "missions": "Misyon, bir planı, kararları ve bir ajanın bilgisayarındaki çalışmasını içeren bir ileti dizisidir.",
       "allTitle": "Her konu kendi sohbetinde",
-      "all": "Bir ileti dizisi açmak için bir mesajı yanıtlayın, kanal düzenli kalır.",
       "workingTitle": "Şu anda çalışan ajan yok",
       "closedTitle": "Burada kapalı bir şey yok",
       "archivedTitle": "Arşivlenmiş ileti dizisi yok",
@@ -10823,13 +10798,8 @@
       "returnMany_other": "{{count}} bölüm kanala geri döndürüldü"
     },
     "work": {
-      "titleOne": "“{{title}}” içinde bir ajan çalışıyor",
       "titleMany_one": "{{count}} ileti dizisinde süren iş var",
       "titleMany_other": "{{count}} ileti dizisinde süren iş var",
-      "text": {
-        "close": "Kapatmak işi durdurmak zorunda değil. İşe ne olsun?",
-        "archive": "Arşivlemek işi durdurmak zorunda değil. İşe ne olsun?"
-      },
       "stop": {
         "close": "Durdur ve kapat",
         "archive": "Durdur ve arşivle"
@@ -13975,7 +13945,6 @@
     "linkCopied": "Bağlantı kopyalandı.",
     "close": "Kapat",
     "history": "Sürümler",
-    "viewing": "s{{version}} görüntüleniyor. En yenisi s{{latest}}.",
     "backToLatest": "En yenisini gör",
     "versionBy": "s{{version}} · {{name}} · {{when}}",
     "latest": "Güncel",
@@ -17253,10 +17222,7 @@
       "markOffPage": "İşaretlemeyi bırak: tıklama yine sayfada çalışır",
       "markOnPage": "İşaretle: tıklama sayfadaki bir öğeye yorum yapar",
       "hint": {
-        "image": "Bir nokta işaretlemek için tıklayın veya bir alan işaretlemek için sürükleyin",
-        "video": "Bu ana yorum yapmak için videoya tıklayın veya bir alan işaretlemek için sürükleyin",
-        "pdf": "Bir nokta işaretlemek için sayfaya tıklayın veya bir alan işaretlemek için sürükleyin",
-        "page": "Yorum yapmak için sayfadaki bir öğeye tıklayın"
+        "image": "Bir nokta işaretlemek için tıklayın veya bir alan işaretlemek için sürükleyin"
       },
       "line": {
         "image_one": "Görselde {{count}} yorum",
@@ -18933,8 +18899,6 @@
     },
     "dialog": {
       "title": "Bilgisayarı değiştirin",
-      "text_one": "{{name}} çevrimdışı. {{names}} bundan sonra nerede çalışsın, seçin.",
-      "text_other": "{{name}} çevrimdışı. {{names}} bundan sonra nerede çalışsın, seçin.",
       "where": "Nereye",
       "whereLabel": "Yeni bilgisayar",
       "who": "Kim geçiyor",
@@ -20677,8 +20641,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · ajanlar arasında",
       "whereDm": "Ajanlar arasında",
-      "messages_one": "{{count}} mesaj",
-      "messages_other": "{{count}} mesaj",
       "readOnly": "Yalnızca okuma.",
       "steer": "Yönü değiştirmek için {{name}} ile konuşun.",
       "talk": "{{name}} ile konuş",
@@ -22127,8 +22089,7 @@
     "agentPaused": "Bu ajan şimdilik duraklatıldı.",
     "onHold": "Bu çalışma alanı beklemede: {{reason}}",
     "suspendedFor": "Bu çalışma alanı askıya alındı: {{reason}}",
-    "bannerSub": "Burada yine okuyup yazabilirsiniz. Ajanlar duraklatıldı.",
-    "bannerSubPaused": "Burada yine okuyup yazabilirsiniz.",
+    "bannerSub": "Ajanlar duraklatıldı.",
     "label": "Çalışma alanı durumu",
     "row": "Kullanılamıyor",
     "screen": {
@@ -22972,11 +22933,6 @@
     "agentPanel": {
       "now_one": "Şu an {{count}}",
       "now_other": "Şu an {{count}}",
-      "wells": {
-        "now": "Şu an",
-        "waiting": "Sizi bekliyor",
-        "done": "Bugün bitenler"
-      },
       "none": "{{name}} şu an boşta."
     }
   },
@@ -23565,11 +23521,8 @@
   "agentPackage": {
     "how": "Bir .agentes dosyası oluşturun",
     "apps": "MCP bağlantıları",
-    "later": "Kurulumdan sonra hangi uygulamaları bağlayacağınızı seçin.",
-    "guide": "Bir uygulama seçip oturum açın. Anahtar istenirse bağlantı formuna girin. Anahtarı asla sohbette göndermeyin.",
     "grant": "Kişisel hesabınız {{agents}} için okuma ve yazma erişimi verir. Hassas işlemler yine onay gerektirir.",
     "access": "Erişimi incele",
-    "complete": "Hepsi bağlandı. Erişimi incelemek için bir uygulama seçin.",
     "progress": "{{ready}} / {{total}}",
     "showApps": "Tüm uygulamaları göster ({{total}})",
     "fewer": "Daha az göster",
@@ -23581,8 +23534,6 @@
     "installed": "{{name}} yüklendi",
     "declined": "Paket reddedildi. Hiçbir şey yüklenmedi.",
     "onlySender": "Yalnızca paketi gönderen kişi karar verebilir.",
-    "trust": "Sadece güvendiğiniz paketleri yükleyin. Ajanlar bağlı uygulamalar veya bilgisayar erişimi olmadan başlar.",
-    "scheduled": "Rutinler belirtilen saatlerde ajanın izinleriyle çalışır ve raporları doğrudan mesajla iletir.",
     "scripts": "Dahil edilen betikler · {{total}}. Yükleme sırasında çalıştırılmazlar.",
     "columns": "Sütunlar",
     "daily": "Her gün",
@@ -26039,7 +25990,6 @@
     "ring": {
       "title": "{{name}} arıyor",
       "place": "{{place}} içinde sesli arama",
-      "placeDm": "Sesli arama",
       "decline": "Reddet",
       "reply": "Yanıtla",
       "answer": "Cevapla"
@@ -26064,7 +26014,6 @@
       "service": "Aramalar şu anda yanıt vermiyor. Bir dakika sonra tekrar deneyin.",
       "tryAgain": "Tekrar dene"
     },
-    "members": "Aramada",
     "voiceWords": {
       "clear": "Net",
       "warm": "Sıcak",

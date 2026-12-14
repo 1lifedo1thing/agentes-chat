@@ -1933,8 +1933,7 @@
     "sent": "Gesendet",
     "answered": "Deine Antwort: {{choice}}",
     "failed": "Hat nicht geklappt. Versuch es noch mal.",
-    "all": "Alle ansehen",
-    "closes": "schließt"
+    "all": "Alle ansehen"
   },
   "contextMenu": {
     "label": "Aktionen",
@@ -2284,7 +2283,6 @@
       "agentSettings": "Einstellungen von {{name}}"
     },
     "sidebarSetup": {
-      "description": "Wähle, was oben in deiner Seitenleiste sichtbar bleibt. Nur für dich, in diesem Workspace.",
       "always": "Immer",
       "more": "Unter Mehr",
       "auto": "Bei Neuem",
@@ -3102,7 +3100,6 @@
     "deleteTitle": "#{{channel}} endgültig löschen?",
     "deleteGoes": "Weg ist sofort: Nachrichten, Threads, Dateien und Angeheftetes, was die Agenten sich aus dem Kanal gemerkt haben, und die Routinen, die dort posten.",
     "deleteIssues": "Seine Aufgaben sind auch weg, da nur die Mitglieder des Kanals und Administratoren sie sehen konnten.",
-    "deleteOrArchive": "Um das Gespräch zu behalten, archiviere den Kanal stattdessen.",
     "deleteTypeName": "Gib {{channel}} zur Bestätigung ein",
     "deleteDone": "#{{channel}} wurde gelöscht.",
     "memberCount_one": "{{count}} Mitglied",
@@ -3272,12 +3269,9 @@
       "awayYours": "Deiner, auf {{computer}}, der gerade nicht erreichbar ist.",
       "connect": "Computer verbinden"
     },
-    "actsAsYou": "handelt mit deinen Berechtigungen",
     "intro": {
       "greeting": "Hallo, ich bin {{name}}. Ich stelle das Team mit dir zusammen.",
       "greetingPersonal": "Hallo, ich bin {{name}}. Ich richte deine Agenten mit dir ein.",
-      "lead": "Ich erstelle die Agenten, verbinde die Apps und lade die Leute ein. Nichts ändert sich, ohne dass du darum bittest, und ich tue nur, was du tun darfst.",
-      "leadPersonal": "Ich erstelle deine Agenten und verbinde deine Apps. Nichts ändert sich, ohne dass du darum bittest.",
       "heldLead": "Wähle, was dein Unternehmen macht, und das Team erscheint hier. Die Agenten beginnen zu arbeiten, sobald der Workspace einen agentes.chat-Tarif hat.",
       "heldLeadPersonal": "Wähle, wobei du Hilfe möchtest, und deine Agenten erscheinen hier. Sie beginnen zu arbeiten, sobald du einen agentes.chat-Tarif hast.",
       "connect": {
@@ -3289,10 +3283,8 @@
         "action": "Verbinden"
       },
       "again": {
-        "question": "Willst du das Team mit mir aufbauen?",
         "action": "Team aufbauen",
         "message": "Hilf mir, das Team aufzubauen.",
-        "questionPersonal": "Willst du mit mir weitere Agenten einrichten?",
         "actionPersonal": "Agenten einrichten",
         "messagePersonal": "Hilf mir, meine Agenten einzurichten."
       },
@@ -3348,7 +3340,6 @@
       "planName": "{{name}}-Abo",
       "mine": "Deine KI",
       "mineTitle": "Wer für {{name}} denkt, wenn du schreibst",
-      "mineOnly": "Gilt nur für dein Gespräch mit {{name}}.",
       "mineHelp": "Dein Gespräch mit {{name}} denkt mit deinem Abo oder einem, das mit dir geteilt wurde, und nur deins.",
       "connectMine": "Mein Abo verbinden",
       "mineYours": "dein Abo",
@@ -3518,8 +3509,7 @@
       "screen": "„{{screen}}“ öffnen",
       "screenWeb": "„{{screen}}“ auf der Website öffnen",
       "agent": "Seite von {{name}} öffnen",
-      "channel": "#{{channel}} öffnen",
-      "suggests": "{{agent}} schlägt vor, dass du diese Seite öffnest."
+      "channel": "#{{channel}} öffnen"
     },
     "action": {
       "title": "Änderung im Workspace",
@@ -4231,7 +4221,6 @@
   "keyGuard": {
     "title": "Das sieht nach einem API-Schlüssel aus",
     "titleSecret": "Das sieht nach einem Schlüssel oder Passwort aus",
-    "vaultText": "Alles im Chat sehen Menschen und Agenten. Bewahre ihn im Vault auf: Er ist verschlüsselt, und die Agenten, die du erlaubst, verwenden ihn, ohne ihn zu sehen.",
     "vault": "Im Vault speichern",
     "useAsAi": "Als KI-Schlüssel verwenden",
     "remove": "Entfernen",
@@ -4961,8 +4950,6 @@
     "setStatus": "Status festlegen",
     "seen": "zuletzt {{when}} gesehen",
     "title": "Status festlegen",
-    "howOthersSee": "So sehen andere dich",
-    "hiddenPreview": "Für andere bist du offline",
     "placeholder": "Was machst du gerade?",
     "placeholderLower": "was machst du gerade?",
     "emoji": "Emoji auswählen",
@@ -5121,7 +5108,6 @@
     "people_other": "{{count}} Personen",
     "agents_one": "{{count}} Agent",
     "agents_other": "{{count}} Agenten",
-    "member": "du bist dabei",
     "notMember": "du bist nicht dabei",
     "archived": "Archiviert",
     "join": "Beitreten",
@@ -5658,7 +5644,6 @@
     "failed": "Die Antwort konnte nicht gesendet werden. Versuch es noch einmal.",
     "withdrawn": "{{name}} braucht keine Antwort mehr.",
     "withdrawn_female": "{{name}} braucht keine Antwort mehr.",
-    "keysHint": "Drücke 1–{{count}}, um zu antworten",
     "skip": "Überspringen",
     "skipFailed": "Die Frage konnte nicht übersprungen werden. Versuch es noch einmal.",
     "dismissed": "{{name}} hat diese Frage übersprungen.",
@@ -6012,8 +5997,7 @@
       "open": "Öffnen"
     },
     "calm": {
-      "title": "Alles erledigt",
-      "text": "Deine Agenten sagen dir hier Bescheid, wenn sie dich brauchen."
+      "title": "Alles erledigt"
     },
     "firstRun": "Erste Schritte · {{done}} von {{total}}"
   },
@@ -7555,13 +7539,11 @@
     "suggested": "Vorgeschlagen",
     "ai": {
       "todo": "Eine KI verbinden",
-      "todoDesc": "Damit ich denken kann.",
       "action": "Verbinden",
       "done": "Ich habe eine KI zum Denken"
     },
     "apps": {
       "todo": "{{apps}} lesen",
-      "todoDesc": "Lesen ändert nie etwas.",
       "action": "Erlauben",
       "todoNone": "Die Apps von {{org}} nutzen",
       "todoNonePersonal": "Deine Apps nutzen",
@@ -7580,7 +7562,6 @@
     },
     "where": {
       "todo": "{{channel}} beitreten",
-      "todoDesc": "Ich antworte, wenn mich dort jemand ruft.",
       "action": "Beitreten",
       "todoNone": "Einem Kanal beitreten",
       "done": "Ich bin in {{channels}}",
@@ -8426,7 +8407,6 @@
       "emails": "E-Mails",
       "moreEmails": "Weitere E-Mails",
       "checkMarked": "Prüfe die markierten E-Mail-Adressen: Sie bekommen keine Einladung.",
-      "pasteHelp": "Füge eine Liste ein, wenn du willst: Kommas, Leerzeichen oder eine pro Zeile.",
       "leftOut": "Wer schon dabei oder schon eingeladen ist, bleibt außen vor.",
       "withNote": "mit einer Notiz",
       "note": "Notiz in der E-Mail",
@@ -8602,15 +8582,11 @@
     "byLink": "Link",
     "to": "An",
     "role": "Rolle",
-    "roleHint": "Was die Person tun kann. Rollen kommen zu dem hinzu, was Alle können. Gilt nur für Personen.",
     "rolePersonal": "Darf",
     "rolesFoot": "Die Kanäle und Agenten der Rolle sind schon markiert.",
     "channels": "Kanäle",
     "channelsPersonal": "Gespräche",
-    "channelsHint": "Wo die Person gleich dabei ist. Die Kanäle der Rolle sind schon angehakt.",
-    "channelsHintPersonal": "Wo die Person gleich dabei ist.",
     "agents": "Agenten",
-    "agentsHint": "Mit wem die Person arbeitet. Sie stehen oben in ihrer Liste. Ein eingeschränkter Agent antwortet ihr dann auch.",
     "addChannel": "Kanal hinzufügen",
     "addChannelPersonal": "Gespräch hinzufügen",
     "addAgent": "Agenten hinzufügen",
@@ -10856,7 +10832,6 @@
       "missionsTitle": "Noch keine Missionen",
       "missions": "Eine Mission ist ein Thread mit einem Plan, Entscheidungen und der Arbeit eines Agenten auf seinem Computer.",
       "allTitle": "Jedes Thema in seiner eigenen Unterhaltung",
-      "all": "Antworte auf eine Nachricht, um einen Thread zu öffnen, und der Kanal bleibt übersichtlich.",
       "workingTitle": "Gerade arbeitet kein Agent",
       "closedTitle": "Hier ist nichts geschlossen",
       "archivedTitle": "Keine archivierten Threads",
@@ -10889,13 +10864,8 @@
       "returnMany_other": "{{count}} Abschnitte in den Kanal zurückgeholt"
     },
     "work": {
-      "titleOne": "Ein Agent arbeitet in „{{title}}“",
       "titleMany_one": "In {{count}} Thread läuft Arbeit",
       "titleMany_other": "In {{count}} Threads läuft Arbeit",
-      "text": {
-        "close": "Schließen muss die Arbeit nicht stoppen. Was soll mit ihr passieren?",
-        "archive": "Archivieren muss die Arbeit nicht stoppen. Was soll mit ihr passieren?"
-      },
       "stop": {
         "close": "Stoppen und schließen",
         "archive": "Stoppen und archivieren"
@@ -14046,7 +14016,6 @@
     "linkCopied": "Link kopiert.",
     "close": "Schließen",
     "history": "Versionen",
-    "viewing": "Du siehst v{{version}}. Die neueste ist v{{latest}}.",
     "backToLatest": "Neueste ansehen",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Aktuell",
@@ -17328,10 +17297,7 @@
       "markOffPage": "Markieren beenden: Ein Klick nutzt wieder die Seite",
       "markOnPage": "Markieren: Ein Klick kommentiert ein Element der Seite",
       "hint": {
-        "image": "Klicken, um einen Punkt zu markieren, oder ziehen, um einen Bereich zu markieren",
-        "video": "Aufs Video klicken, um diesen Moment zu kommentieren, oder ziehen, um einen Bereich zu markieren",
-        "pdf": "Auf eine Seite klicken, um einen Punkt zu markieren, oder ziehen, um einen Bereich zu markieren",
-        "page": "Auf ein Element der Seite klicken, um es zu kommentieren"
+        "image": "Klicken, um einen Punkt zu markieren, oder ziehen, um einen Bereich zu markieren"
       },
       "line": {
         "image_one": "{{count}} Kommentar im Bild",
@@ -19008,8 +18974,6 @@
     },
     "dialog": {
       "title": "Computer wechseln",
-      "text_one": "{{name}} ist offline. Wähle, wo {{names}} ab jetzt arbeitet.",
-      "text_other": "{{name}} ist offline. Wähle, wo {{names}} ab jetzt arbeiten.",
       "where": "Wohin",
       "whereLabel": "Neuer Computer",
       "who": "Wer wechselt",
@@ -20758,8 +20722,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · unter Agenten",
       "whereDm": "Unter Agenten",
-      "messages_one": "{{count}} Nachricht",
-      "messages_other": "{{count}} Nachrichten",
       "readOnly": "Nur lesen.",
       "steer": "Um die Richtung zu ändern, sprich mit {{name}}.",
       "talk": "Mit {{name}} sprechen",
@@ -22208,8 +22170,7 @@
     "agentPaused": "Dieser Agent ist vorerst pausiert.",
     "onHold": "Dieser Workspace ist angehalten: {{reason}}",
     "suspendedFor": "Dieser Workspace ist gesperrt: {{reason}}",
-    "bannerSub": "Du kannst hier weiterhin lesen und schreiben. Die Agenten sind pausiert.",
-    "bannerSubPaused": "Du kannst hier weiterhin lesen und schreiben.",
+    "bannerSub": "Die Agenten sind pausiert.",
     "label": "Status des Workspace",
     "row": "Nicht verfügbar",
     "screen": {
@@ -23053,11 +23014,6 @@
     "agentPanel": {
       "now_one": "{{count}} aktiv",
       "now_other": "{{count}} aktiv",
-      "wells": {
-        "now": "Jetzt",
-        "waiting": "Wartet auf dich",
-        "done": "Heute erledigt"
-      },
       "none": "{{name}} ist gerade frei."
     }
   },
@@ -23646,11 +23602,8 @@
   "agentPackage": {
     "how": "Eine .agentes-Datei erstellen",
     "apps": "MCP-Verbindungen",
-    "later": "Nach der Installation wählst du aus, welche Apps du verbindest.",
-    "guide": "Wähle eine App und melde dich an. Gib einen benötigten Schlüssel nur im Verbindungsformular ein. Sende ihn nie im Chat.",
     "grant": "Über dein persönliches Konto erhält {{agents}} Lese- und Schreibzugriff. Sensible Aktionen brauchen weiterhin deine Zustimmung.",
     "access": "Zugriff prüfen",
-    "complete": "Alles verbunden. Wähle eine App, um den Zugriff zu prüfen.",
     "progress": "{{ready}} von {{total}}",
     "showApps": "Alle {{total}} Apps anzeigen",
     "fewer": "Weniger anzeigen",
@@ -23662,8 +23615,6 @@
     "installed": "{{name}} installiert",
     "declined": "Paket verworfen. Es wurde nichts installiert.",
     "onlySender": "Nur die Person, die das Paket gesendet hat, kann entscheiden.",
-    "trust": "Installiere nur vertrauenswürdige Pakete. Die Agenten starten ohne verbundene Apps oder Computerzugriff.",
-    "scheduled": "Routinen starten planmäßig mit den Berechtigungen des Agenten und senden Berichte per Direktnachricht.",
     "scripts": "Enthaltene Skripte · {{total}}. Sie werden bei der Installation nicht ausgeführt.",
     "columns": "Spalten",
     "daily": "Jeden Tag",
@@ -26122,7 +26073,6 @@
     "ring": {
       "title": "{{name}} ruft an",
       "place": "Sprachanruf in {{place}}",
-      "placeDm": "Sprachanruf",
       "decline": "Ablehnen",
       "reply": "Antworten",
       "answer": "Annehmen"
@@ -26147,7 +26097,6 @@
       "service": "Anrufe antworten gerade nicht. Versuch es in einer Minute noch einmal.",
       "tryAgain": "Erneut versuchen"
     },
-    "members": "Im Anruf",
     "voiceWords": {
       "clear": "Klar",
       "warm": "Warm",

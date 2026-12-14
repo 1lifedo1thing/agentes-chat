@@ -2000,8 +2000,7 @@
     "sent": "Inviato",
     "answered": "Hai risposto: {{choice}}",
     "failed": "Non è andato a buon fine. Riprova.",
-    "all": "Vedi tutte",
-    "closes": "chiude"
+    "all": "Vedi tutte"
   },
   "contextMenu": {
     "label": "Azioni",
@@ -2351,7 +2350,6 @@
       "agentSettings": "Impostazioni di {{name}}"
     },
     "sidebarSetup": {
-      "description": "Scegli cosa resta in vista in cima alla barra laterale. Solo per te, in questo spazio di lavoro.",
       "always": "Sempre",
       "more": "In Altro",
       "auto": "Con novità",
@@ -3213,7 +3211,6 @@
     "deleteTitle": "Eliminare #{{channel}} per sempre?",
     "deleteGoes": "Sparisce subito: messaggi, thread, file e fissati, ciò che gli agenti hanno tenuto del canale e le routine che ci pubblicano.",
     "deleteIssues": "Anche le sue attività spariscono, perché solo i membri del canale e gli amministratori potevano vederle.",
-    "deleteOrArchive": "Per conservare la conversazione, archivia il canale invece di eliminarlo.",
     "deleteTypeName": "Scrivi {{channel}} per confermare",
     "deleteDone": "#{{channel}} è stato eliminato.",
     "memberCount_one": "{{count}} membro",
@@ -3399,12 +3396,9 @@
       "awayYours": "Tuo, su {{computer}}, che è assente.",
       "connect": "Connetti un computer"
     },
-    "actsAsYou": "agisce con i tuoi permessi",
     "intro": {
       "greeting": "Ciao, sono {{name}}. Costruisco il team con te.",
       "greetingPersonal": "Ciao, sono {{name}}. Preparo i tuoi agenti con te.",
-      "lead": "Creo gli agenti, collego le app e invito le persone. Nulla cambia se non lo chiedi, e faccio solo quello che puoi fare tu.",
-      "leadPersonal": "Creo i tuoi agenti e collego le tue app. Nulla cambia se non lo chiedi.",
       "heldLead": "Scegli di cosa si occupa la tua azienda e il team appare qui. Gli agenti iniziano a lavorare quando il workspace ha un piano agentes.chat.",
       "heldLeadPersonal": "Scegli in cosa vuoi aiuto e i tuoi agenti appaiono qui. Iniziano a lavorare quando hai un piano agentes.chat.",
       "connect": {
@@ -3416,10 +3410,8 @@
         "action": "Collega"
       },
       "again": {
-        "question": "Vuoi costruire il team con me?",
         "action": "Costruisci il team",
         "message": "Aiutami a costruire il team.",
-        "questionPersonal": "Vuoi preparare altri agenti con me?",
         "actionPersonal": "Prepara gli agenti",
         "messagePersonal": "Aiutami a preparare i miei agenti."
       },
@@ -3475,7 +3467,6 @@
       "planName": "Piano {{name}}",
       "mine": "La tua IA",
       "mineTitle": "Chi pensa per {{name}}, per te",
-      "mineOnly": "Vale solo per la tua conversazione con {{name}}.",
       "mineHelp": "La tua conversazione con {{name}} pensa con il tuo piano o uno condiviso con te, e solo la tua.",
       "connectMine": "Collega il mio piano",
       "mineYours": "il tuo piano",
@@ -3651,8 +3642,7 @@
       "screen": "Apri “{{screen}}”",
       "screenWeb": "Apri “{{screen}}” sul sito",
       "agent": "Apri la pagina di {{name}}",
-      "channel": "Apri #{{channel}}",
-      "suggests": "{{agent}} ti suggerisce di aprire questa schermata."
+      "channel": "Apri #{{channel}}"
     },
     "action": {
       "title": "Modifica nello spazio di lavoro",
@@ -4391,7 +4381,6 @@
   "keyGuard": {
     "title": "Sembra una chiave API",
     "titleSecret": "Sembra una chiave o una password",
-    "vaultText": "Tutto ciò che va in chat è visibile a persone e agenti. Conservala nel Vault: è cifrata, e gli agenti che autorizzi la usano senza vederla.",
     "vault": "Salva nel Vault",
     "useAsAi": "Usa come chiave IA",
     "remove": "Rimuovila",
@@ -5130,8 +5119,6 @@
     "setStatus": "Imposta stato",
     "seen": "visto {{when}}",
     "title": "Imposta stato",
-    "howOthersSee": "Come ti vedono gli altri",
-    "hiddenPreview": "Per gli altri sei offline",
     "placeholder": "Cosa stai facendo?",
     "placeholderLower": "cosa stai facendo?",
     "emoji": "Scegli un'emoji",
@@ -5292,7 +5279,6 @@
     "agents_one": "{{count}} agente",
     "agents_many": "{{count}} agenti",
     "agents_other": "{{count}} agenti",
-    "member": "ne fai parte",
     "notMember": "non ne fai parte",
     "archived": "Archiviato",
     "join": "Entra",
@@ -5837,7 +5823,6 @@
     "closed": "Chiusa senza risposta.",
     "failed": "Non è stato possibile inviare la risposta. Riprova.",
     "withdrawn": "{{name}} non ha più bisogno di una risposta.",
-    "keysHint": "Premi 1–{{count}} per rispondere",
     "skip": "Salta",
     "skipFailed": "Impossibile saltare la domanda. Riprova.",
     "dismissed": "{{name}} ha saltato questa domanda.",
@@ -6205,8 +6190,7 @@
       "open": "Apri"
     },
     "calm": {
-      "title": "Tutto in pari",
-      "text": "I tuoi agenti ti avviseranno qui quando avranno bisogno di te."
+      "title": "Tutto in pari"
     },
     "firstRun": "Primi passi · {{done}} di {{total}}"
   },
@@ -7843,13 +7827,11 @@
     "suggested": "Suggerito",
     "ai": {
       "todo": "Collega un'IA",
-      "todoDesc": "Così posso ragionare.",
       "action": "Collega",
       "done": "Ho un'IA con cui ragionare"
     },
     "apps": {
       "todo": "Leggi {{apps}}",
-      "todoDesc": "Leggere non cambia mai nulla.",
       "action": "Consenti",
       "todoNone": "Usa le app di {{org}}",
       "todoNonePersonal": "Usa le tue app",
@@ -7869,7 +7851,6 @@
     },
     "where": {
       "todo": "Unisciti a {{channel}}",
-      "todoDesc": "Rispondo quando qualcuno mi chiama lì.",
       "action": "Unisciti",
       "todoNone": "Unisciti a un canale",
       "done": "Sono in {{channels}}",
@@ -8735,7 +8716,6 @@
       "emails": "Email",
       "moreEmails": "Altre email",
       "checkMarked": "Controlla le email segnate: non riceveranno l'invito.",
-      "pasteHelp": "Incolla una lista, se vuoi: virgole, spazi o una per riga.",
       "leftOut": "Chi è già dentro o ha già un invito resta fuori.",
       "withNote": "con una nota",
       "note": "Nota nell'email",
@@ -8916,15 +8896,11 @@
     "byLink": "Link",
     "to": "A",
     "role": "Ruolo",
-    "roleHint": "Cosa può fare la persona. I ruoli si aggiungono a quello che può fare Tutti. Vale solo per le persone.",
     "rolePersonal": "Può",
     "rolesFoot": "I canali e gli agenti del ruolo sono già spuntati.",
     "channels": "Canali",
     "channelsPersonal": "Conversazioni",
-    "channelsHint": "Dove la persona entra subito. I canali del ruolo sono già spuntati.",
-    "channelsHintPersonal": "Dove la persona entra subito.",
     "agents": "Agenti",
-    "agentsHint": "Con chi lavora la persona. Stanno in cima alla sua lista. Un agente limitato inizia a risponderle.",
     "addChannel": "Aggiungi un canale",
     "addChannelPersonal": "Aggiungi una conversazione",
     "addAgent": "Aggiungi un agente",
@@ -11260,7 +11236,6 @@
       "missionsTitle": "Ancora nessuna missione",
       "missions": "Una missione è un thread con un piano, delle decisioni e il lavoro di un agente sul suo computer.",
       "allTitle": "Ogni argomento nella sua conversazione",
-      "all": "Rispondi a un messaggio per aprire un thread, e il canale resta ordinato.",
       "workingTitle": "Nessun agente al lavoro in questo momento",
       "closedTitle": "Niente di chiuso qui",
       "archivedTitle": "Nessun thread archiviato",
@@ -11300,14 +11275,9 @@
       "returnMany_other": "{{count}} blocchi riportati nel canale"
     },
     "work": {
-      "titleOne": "Un agente sta lavorando in “{{title}}”",
       "titleMany_one": "{{count}} thread ha lavoro in corso",
       "titleMany_many": "{{count}} thread hanno lavoro in corso",
       "titleMany_other": "{{count}} thread hanno lavoro in corso",
-      "text": {
-        "close": "Chiudere non significa per forza fermare il lavoro. Cosa vuoi che succeda?",
-        "archive": "Archiviare non significa per forza fermare il lavoro. Cosa vuoi che succeda?"
-      },
       "stop": {
         "close": "Ferma e chiudi",
         "archive": "Ferma e archivia"
@@ -14585,7 +14555,6 @@
     "linkCopied": "Link copiato.",
     "close": "Chiudi",
     "history": "Versioni",
-    "viewing": "Stai vedendo la v{{version}}. L'ultima è la v{{latest}}.",
     "backToLatest": "Vedi l'ultima",
     "versionBy": "v{{version}} · {{name}} · {{when}}",
     "latest": "Attuale",
@@ -17923,10 +17892,7 @@
       "markOffPage": "Smetti di segnare: il clic torna a usare la pagina",
       "markOnPage": "Segna: il clic commenta un elemento della pagina",
       "hint": {
-        "image": "Fai clic per segnare un punto o trascina per segnare una zona",
-        "video": "Fai clic sul video per commentare questo momento, o trascina per segnare una zona",
-        "pdf": "Fai clic su una pagina per segnare un punto o trascina per segnare una zona",
-        "page": "Fai clic su un elemento della pagina per commentarlo"
+        "image": "Fai clic per segnare un punto o trascina per segnare una zona"
       },
       "line": {
         "image_one": "{{count}} commento sull'immagine",
@@ -19620,9 +19586,6 @@
     },
     "dialog": {
       "title": "Cambia il computer",
-      "text_one": "{{name}} è offline. Scegli dove lavora {{names}} da ora in poi.",
-      "text_many": "{{name}} è offline. Scegli dove lavorano {{names}} da ora in poi.",
-      "text_other": "{{name}} è offline. Scegli dove lavorano {{names}} da ora in poi.",
       "where": "Dove",
       "whereLabel": "Nuovo computer",
       "who": "Chi cambia",
@@ -21412,9 +21375,6 @@
       "title": "{{from}} ⇄ {{to}}",
       "where": "#{{channel}} · tra agenti",
       "whereDm": "Tra agenti",
-      "messages_one": "{{count}} messaggio",
-      "messages_many": "{{count}} messaggi",
-      "messages_other": "{{count}} messaggi",
       "readOnly": "Sola lettura.",
       "steer": "Per cambiare direzione, parla con {{name}}.",
       "steer_female": "Per cambiare direzione, parla con {{name}}.",
@@ -22926,8 +22886,7 @@
     "agentPaused": "Questo agente per ora è in pausa.",
     "onHold": "Questo spazio di lavoro è sospeso temporaneamente: {{reason}}",
     "suspendedFor": "Questo spazio di lavoro è sospeso: {{reason}}",
-    "bannerSub": "Puoi comunque leggere e scrivere qui. Gli agenti sono in pausa.",
-    "bannerSubPaused": "Puoi comunque leggere e scrivere qui.",
+    "bannerSub": "Gli agenti sono in pausa.",
     "label": "Stato dello spazio di lavoro",
     "row": "Non disponibile",
     "screen": {
@@ -23862,11 +23821,6 @@
       "now_one": "{{count}} in corso",
       "now_many": "{{count}} in corso",
       "now_other": "{{count}} in corso",
-      "wells": {
-        "now": "In corso",
-        "waiting": "Ti aspetta",
-        "done": "Concluse oggi"
-      },
       "none": "{{name}} ora è disponibile."
     }
   },
@@ -24462,11 +24416,8 @@
   "agentPackage": {
     "how": "Crea un file .agentes",
     "apps": "Connessioni MCP",
-    "later": "Dopo l’installazione scegli quali app collegare.",
-    "guide": "Scegli un’app e accedi. Se richiede una chiave, inseriscila nel modulo di connessione. Non inviarla mai in chat.",
     "grant": "Con il tuo account personale concedi a {{agents}} accesso in lettura e scrittura. Le azioni sensibili richiedono sempre l’approvazione.",
     "access": "Verifica accesso",
-    "complete": "Tutto collegato. Scegli un’app per verificare gli accessi.",
     "progress": "{{ready}} di {{total}}",
     "showApps": "Mostra tutte le {{total}} app",
     "fewer": "Mostra meno",
@@ -24478,8 +24429,6 @@
     "installed": "{{name}} installato",
     "declined": "Pacchetto scartato. Non è stato installato nulla.",
     "onlySender": "Solo chi ha inviato il pacchetto può decidere.",
-    "trust": "Installa solo pacchetti affidabili. Gli agenti iniziano senza app collegate e senza accesso al computer.",
-    "scheduled": "Le routine si attivano agli orari indicati con i permessi dell’agente e inviano resoconti per messaggio diretto.",
     "scripts": "Script inclusi · {{total}}. Non vengono eseguiti durante l’installazione.",
     "columns": "Colonne",
     "daily": "Ogni giorno",
@@ -26963,7 +26912,6 @@
     "ring": {
       "title": "{{name}} ti sta chiamando",
       "place": "Chiamata vocale in {{place}}",
-      "placeDm": "Chiamata vocale",
       "decline": "Rifiuta",
       "reply": "Rispondi",
       "answer": "Accetta"
@@ -26988,7 +26936,6 @@
       "service": "Le chiamate non rispondono in questo momento. Riprova tra un minuto.",
       "tryAgain": "Riprova"
     },
-    "members": "Nella chiamata",
     "voiceWords": {
       "clear": "Chiara",
       "warm": "Calda",

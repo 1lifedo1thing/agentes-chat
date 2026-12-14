@@ -930,13 +930,6 @@ export function RequestChoices({
   );
 }
 
-/** The footer's "Tecle 1–3 para responder" under a list of two or more answers. */
-export function RequestKeys({ count }: { count: number }) {
-  const { t } = useTranslation();
-  if (count < 2) return null;
-  return <span className="rq__keys">{t("question.keysHint", { count: Math.min(count, CHOICE_KEYS) })}</span>;
-}
-
 /**
  * Waiting for you: a small pixel square outline that pulses inside the conversation (the bar above the composer, the
  * divider, the cards); `still` in lists and chips.
