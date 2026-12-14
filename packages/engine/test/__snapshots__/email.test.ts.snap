@@ -1636,7 +1636,7 @@ exports[`every email, in both languages disk_full-warning.en: snapshot 1`] = `
 :root{color-scheme:light dark;supported-color-schemes:light dark}
 </style>
 <style>
-@media (prefers-color-scheme:dark){.bg{background:#0f0f0e!important}.card{background:#1c1c1b!important;border-color:#4e4e4d!important}.ink{color:#efefec!important}.tx{color:#d6d6d2!important}.mu{color:#aaaaa5!important}.fa{color:#999993!important}.well{background:#0a0a09!important;border:1px solid #2c2c2b!important}.wh{border-color:#2c2c2b!important}.num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}.btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}.btn span{color:#0f0f0e!important}.ln{color:#efefec!important}.avp{background:#0a0a09!important;color:#d6d6d2!important;border-color:#4e4e4d!important}.ln-m{color:#aaaaa5!important}.logo-ink{display:none!important}.logo-bone{display:block!important}}
+@media (prefers-color-scheme:dark){.bg{background:#0f0f0e!important}.card{background:#1c1c1b!important;border-color:#4e4e4d!important}.ink{color:#efefec!important}.tx{color:#d6d6d2!important}.mu{color:#aaaaa5!important}.fa{color:#999993!important}.well{background:#0a0a09!important;border:1px solid #2c2c2b!important}.wh{border-color:#4e4e4d!important}.num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}.btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}.btn span{color:#0f0f0e!important}.ln{color:#efefec!important}.avp{background:#0a0a09!important;color:#d6d6d2!important;border-color:#4e4e4d!important}.ln-m{color:#aaaaa5!important}.logo-ink{display:none!important}.logo-bone{display:block!important}}
 </style>
 <style>
 [data-ogsc] .bg{background:#0f0f0e!important}[data-ogsb] .bg{background:#0f0f0e!important}
@@ -1646,7 +1646,7 @@ exports[`every email, in both languages disk_full-warning.en: snapshot 1`] = `
 [data-ogsc] .mu{color:#aaaaa5!important}[data-ogsb] .mu{color:#aaaaa5!important}
 [data-ogsc] .fa{color:#999993!important}[data-ogsb] .fa{color:#999993!important}
 [data-ogsc] .well{background:#0a0a09!important;border:1px solid #2c2c2b!important}[data-ogsb] .well{background:#0a0a09!important;border:1px solid #2c2c2b!important}
-[data-ogsc] .wh{border-color:#2c2c2b!important}[data-ogsb] .wh{border-color:#2c2c2b!important}
+[data-ogsc] .wh{border-color:#4e4e4d!important}[data-ogsb] .wh{border-color:#4e4e4d!important}
 [data-ogsc] .num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}[data-ogsb] .num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}
 [data-ogsc] .btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}[data-ogsb] .btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}
 [data-ogsc] .btn span{color:#0f0f0e!important}[data-ogsb] .btn span{color:#0f0f0e!important}
@@ -1719,7 +1719,7 @@ exports[`every email, in both languages disk_full-last.pt-BR: snapshot 1`] = `
 :root{color-scheme:light dark;supported-color-schemes:light dark}
 </style>
 <style>
-@media (prefers-color-scheme:dark){.bg{background:#0f0f0e!important}.card{background:#1c1c1b!important;border-color:#4e4e4d!important}.ink{color:#efefec!important}.tx{color:#d6d6d2!important}.mu{color:#aaaaa5!important}.fa{color:#999993!important}.well{background:#0a0a09!important;border:1px solid #2c2c2b!important}.wh{border-color:#2c2c2b!important}.num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}.btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}.btn span{color:#0f0f0e!important}.ln{color:#efefec!important}.avp{background:#0a0a09!important;color:#d6d6d2!important;border-color:#4e4e4d!important}.ln-m{color:#aaaaa5!important}.logo-ink{display:none!important}.logo-bone{display:block!important}}
+@media (prefers-color-scheme:dark){.bg{background:#0f0f0e!important}.card{background:#1c1c1b!important;border-color:#4e4e4d!important}.ink{color:#efefec!important}.tx{color:#d6d6d2!important}.mu{color:#aaaaa5!important}.fa{color:#999993!important}.well{background:#0a0a09!important;border:1px solid #2c2c2b!important}.wh{border-color:#4e4e4d!important}.num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}.btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}.btn span{color:#0f0f0e!important}.ln{color:#efefec!important}.avp{background:#0a0a09!important;color:#d6d6d2!important;border-color:#4e4e4d!important}.ln-m{color:#aaaaa5!important}.logo-ink{display:none!important}.logo-bone{display:block!important}}
 </style>
 <style>
 [data-ogsc] .bg{background:#0f0f0e!important}[data-ogsb] .bg{background:#0f0f0e!important}
@@ -1729,7 +1729,7 @@ exports[`every email, in both languages disk_full-last.pt-BR: snapshot 1`] = `
 [data-ogsc] .mu{color:#aaaaa5!important}[data-ogsb] .mu{color:#aaaaa5!important}
 [data-ogsc] .fa{color:#999993!important}[data-ogsb] .fa{color:#999993!important}
 [data-ogsc] .well{background:#0a0a09!important;border:1px solid #2c2c2b!important}[data-ogsb] .well{background:#0a0a09!important;border:1px solid #2c2c2b!important}
-[data-ogsc] .wh{border-color:#2c2c2b!important}[data-ogsb] .wh{border-color:#2c2c2b!important}
+[data-ogsc] .wh{border-color:#4e4e4d!important}[data-ogsb] .wh{border-color:#4e4e4d!important}
 [data-ogsc] .num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}[data-ogsb] .num{background:#1c1c1b!important;border-color:#4e4e4d!important;color:#aaaaa5!important}
 [data-ogsc] .btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}[data-ogsb] .btn{background:#efefec!important;color:#0f0f0e!important;border-color:#efefec!important}
 [data-ogsc] .btn span{color:#0f0f0e!important}[data-ogsb] .btn span{color:#0f0f0e!important}
