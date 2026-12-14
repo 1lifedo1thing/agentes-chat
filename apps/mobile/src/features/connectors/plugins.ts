@@ -1,12 +1,13 @@
 import {
   type Agent,
   type ConnectorDef,
+  type PluginDetail,
   type PluginId,
   type PluginInstall,
   type PluginRecipe,
   pluginBusy,
 } from "@agenteschat/client";
-import { pluginKey } from "@agenteschat/client/lib/plugins";
+import { pairingCode, pluginKey } from "@agenteschat/client/lib/plugins";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 
 /**
@@ -104,19 +105,13 @@ export function installLine(
   return { text: [install.account, words.ready].filter(Boolean).join(" · "), amber: false };
 }
 
-/** A plugin's sign-in in the agent's own terminal, pushed from its sheet (ADR 0280). */
-export const pluginTerminalHref = (installId: string) => `/connectors/plugin-terminal/${installId}`;
-
 /**
- * Where a sign-in in the agent's terminal is, for its screen: `signIn` while the server waits for it, `checking` while
- * it works on its own (the account looked at once signed in), then `done` or `stopped`.
+ * What a sign-in with a code typed on the service's page shows (HeyGen's, ADR 0280): the agent at work until the code
+ * comes, then the code, and a new one once it ran out.
  */
-export function terminalStage(
-  install: Pick<PluginInstall, "status" | "step">,
-): "signIn" | "checking" | "done" | "stopped" {
-  if (install.status === "ready") return "done";
-  if (install.status === "failed" || install.status === "broken") return "stopped";
-  return install.status === "waiting" && install.step === "terminal" ? "signIn" : "checking";
+export function deviceStage(detail: Pick<PluginDetail, "code" | "expired">): "waiting" | "code" | "expired" {
+  if (detail.expired) return "expired";
+  return pairingCode(detail.code) ? "code" : "waiting";
 }
 
 /**

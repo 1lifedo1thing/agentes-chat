@@ -4,15 +4,14 @@ import { connectedItems } from "@agenteschat/client/lib/connected";
 import { catalogShelves, suggestionsOf } from "../../src/features/connectors/logic";
 import {
   defaultPluginAgent,
+  deviceStage,
   installLine,
   installOpens,
   isPluginTile,
   pluginAgents,
   pluginOfKey,
-  pluginTerminalHref,
   pluginTiles,
   searchPlugins,
-  terminalStage,
   xReturnSearch,
 } from "../../src/features/connectors/plugins";
 
@@ -174,18 +173,11 @@ describe("installing on an agent", () => {
     expect(installLine({ status: "broken", account: "@acme" }, words)).toEqual({ text: "Parou", amber: true });
   });
 
-  test("a sign-in in the agent's terminal (HeyGen): its screen's address, and what it shows by the install", () => {
-    expect(pluginTerminalHref("i-heygen-ada")).toBe("/connectors/plugin-terminal/i-heygen-ada");
-    const at = (status: PluginInstall["status"], step: PluginInstall["step"]) =>
-      terminalStage(install("heygen", "ada", { status, step }));
-    // The command is typed only while the server waits for the sign-in.
-    expect(at("waiting", "terminal")).toBe("signIn");
-    expect(at("installing", "check")).toBe("checking");
-    expect(at("installing", "program")).toBe("checking");
-    expect(at("waiting", "ask")).toBe("checking");
-    expect(at("ready", null)).toBe("done");
-    expect(at("failed", "terminal")).toBe("stopped");
-    expect(at("broken", null)).toBe("stopped");
+  test("a code to type on HeyGen's page: the agent at work until it comes, then the code, a new one once it ran out", () => {
+    expect(deviceStage({})).toBe("waiting");
+    expect(deviceStage({ code: "-" })).toBe("waiting");
+    expect(deviceStage({ code: "WXYZ-2345" })).toBe("code");
+    expect(deviceStage({ code: "WXYZ-2345", expired: true })).toBe("expired");
   });
 
   test("X's sign-in comes back to the app's own link, its query handed to the server", () => {
