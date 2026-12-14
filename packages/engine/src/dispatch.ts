@@ -69,7 +69,9 @@ export interface DispatchResult {
 type Trigger = Pick<
   Message,
   "id" | "orgId" | "channelId" | "threadId" | "hop" | "stretchId" | "authorAgentId" | "authorUserId" | "agentRunId"
->;
+> &
+  /** Its files: a message of one picture, video, PDF or page is never answered in a thread under it (ADR 0214). */
+  Partial<Pick<Message, "meta">>;
 
 /**
  * Creates one `agent_run` per agent for a trigger message and enqueues its
