@@ -236,6 +236,19 @@ export class Tabs {
     return !!site && (await reaches(site.href));
   }
 
+  /** A command can come while the page the last action led to still loads. Wait for it and for its new grant. */
+  private async loaded(handle: string, active: () => boolean) {
+    const grant = this.grants.get(handle);
+    const tab = grant && (await chrome.tabs.get(grant.tabId).catch(() => undefined));
+    if (!grant || !tab || (tab.status !== "loading" && !tab.pendingUrl)) return grant;
+    const same = () => active() && this.grants.get(handle) === grant;
+    await settled(grant.tabId, same).catch(() => {});
+    const end = Date.now() + 3000;
+    for (const before = grant.documentId; same() && grant.documentId === before && Date.now() < end; )
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    return this.grants.get(handle);
+  }
+
   private async checked(grant: Grant, documentId: string, active: () => boolean) {
     const tab = await chrome.tabs.get(grant.tabId);
     if (
@@ -284,7 +297,7 @@ export class Tabs {
 
   private async perform({ offer, agent, approve, begin, active }: Context): Promise<BrowserAnswer> {
     const { agentId, expiresAt, command } = offer;
-    const grant = "tab" in command ? this.grants.get(command.tab) : undefined;
+    const grant = "tab" in command ? await this.loaded(command.tab, active) : undefined;
     const documentId = grant?.documentId ?? "";
     if (!active()) throw stopped();
     if ("tab" in command && (!grant || grant.agentId !== agentId)) throw stopped();
