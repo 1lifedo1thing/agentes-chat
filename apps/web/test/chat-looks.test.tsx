@@ -242,7 +242,7 @@ describe("grouped bubbles", () => {
     expect(document.querySelectorAll(".ac-msg__bubble-head")).toHaveLength(2);
   });
 
-  test("only my latest bubble carries a check inline, even across turns, and earlier receipts still open", async () => {
+  test("only my latest bubble keeps a check in its corner and earlier receipts still open", async () => {
     const state = groupedMessages(seedState());
     const middle = said(ENG_ID, "middle", "u-walter", "A versão azul.", 4.9);
     middle.receipts = { seenBy: [ADA_ID], pickedBy: [], handled: [] };
@@ -270,7 +270,7 @@ describe("grouped bubbles", () => {
     expect(last?.getAttribute("aria-expanded")).toBe("false");
   });
 
-  test("a reply leaves my DM check inline until I send again, without marking my new message read", async () => {
+  test("a reply leaves my DM check in the bubble until I send again, without marking my new message read", async () => {
     const state = seedState();
     const channelId = seedDm(state, { type: "agent", id: ADA_ID }, { body: "x" });
     state.messages = [

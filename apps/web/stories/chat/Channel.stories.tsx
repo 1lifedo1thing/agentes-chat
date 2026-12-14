@@ -46,18 +46,24 @@ export const GroupedMessages: StoryObj = {
       const gap = (a: string, b: string) =>
         bubble(b).getBoundingClientRect().top - bubble(a).getBoundingClientRect().bottom;
       await expect(gap("ready", "share")).toBeCloseTo(gap("invite", "blue"), 0);
-      // After a reply, only the newest outgoing bubble keeps a check beside its last line.
+      // Only the latest outgoing bubble has a small check in its lower corner, with a larger hit area.
       const done = bubble("done");
       const latest = done.querySelector(".ac-receipt__check");
+      const icon = latest?.querySelector(".ac-icon");
       const words = done.querySelector("p");
-      if (!latest || !words) throw new Error("Missing the last message or its receipt");
+      if (!latest || !icon || !words) throw new Error("Missing the last message or its receipt");
       await expect(latest).toBeVisible();
       const mark = latest.getBoundingClientRect();
+      const glyph = icon.getBoundingClientRect();
+      const boxEnd = done.getBoundingClientRect();
       const line = words.getBoundingClientRect();
       await expect(mark.left).toBeGreaterThan(line.right);
-      await expect(mark.right).toBeLessThan(done.getBoundingClientRect().right);
-      const lastLine = line.bottom - parseFloat(getComputedStyle(words).lineHeight) / 2;
-      await expect(Math.abs(mark.top + mark.height / 2 - lastLine)).toBeLessThan(2);
+      await expect(mark.right).toBeLessThan(boxEnd.right);
+      await expect(mark.bottom).toBeLessThanOrEqual(boxEnd.bottom);
+      await expect(glyph.width).toBeLessThanOrEqual(mark.width / 2);
+      await expect(glyph.top).toBeGreaterThan(line.bottom - parseFloat(getComputedStyle(words).lineHeight) / 2);
+      await expect(boxEnd.bottom - glyph.bottom).toBeLessThan(glyph.height);
+      await expect(boxEnd.right - glyph.right).toBeLessThan(glyph.width);
       const bar = done.closest("article")?.querySelector(".ac-msg__actions")?.getBoundingClientRect();
       if (bar) await expect(bar.bottom <= mark.top || bar.right <= mark.left).toBe(true);
       // The earlier check straddles this bubble's top corner, even while faded out.

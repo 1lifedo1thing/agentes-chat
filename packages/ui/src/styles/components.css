@@ -8614,8 +8614,27 @@ article.ac-msg[data-look="bubbles"] {
   font-size: var(--text-xs);
   color: var(--muted);
 }
-/* Keep the latest receipt on the last reading line. The empty live region in an unread DM takes no space. */
+/* Pin the small check in the rounded corner. Keep the full button clear of the words. */
 .ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-receipt__check) {
+  padding-inline-end: var(--space-6);
+}
+.ac-msg__bubble-receipt {
+  position: absolute;
+  inset-inline-end: var(--space-half);
+  bottom: 0;
+  color: inherit;
+}
+.ac-msg__bubble-receipt .ac-receipt__check:has(> .ac-icon:only-child) {
+  margin: 0;
+  border-radius: var(--radius-full);
+}
+.ac-msg__bubble-receipt .ac-receipt__check .ac-icon {
+  width: var(--space-2h);
+  height: var(--space-2h);
+  stroke-width: 2;
+}
+/* A reader's face in a DM keeps its natural size beside the last line, even with an agent check. */
+.ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-avatar) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--icon-gap-sm);
@@ -8624,13 +8643,12 @@ article.ac-msg[data-look="bubbles"] {
 .ac-msg__text:has(> .ac-msg__bubble-receipt) > :not(.ac-msg__bubble-receipt) {
   grid-column: 1;
 }
-.ac-msg__bubble-receipt {
+.ac-msg__bubble-receipt:has(.ac-avatar) {
+  position: static;
   grid-column: 2;
   align-self: end;
   height: var(--msg-line);
-  color: inherit;
 }
-.ac-msg__bubble-receipt:not(:has(.ac-receipt__check)),
 .ac-msg__bubble-receipt .ac-receipt__seen:empty {
   position: absolute;
 }

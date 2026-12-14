@@ -9,7 +9,7 @@ const walter = <Avatar name="Walter" />;
 const ada = <Avatar kind="agent" name="Ada" appearance={{ color: "violet", eyes: "happy" }} />;
 const readMark = (
   <span className="ac-receipt__check" role="img" aria-label="Read">
-    <Icon name="checks" size={14} />
+    <Icon name="checks" />
   </span>
 );
 
