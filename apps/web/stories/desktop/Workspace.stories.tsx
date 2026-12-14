@@ -6,7 +6,8 @@ import { dialogOpen, press, rightClick } from "../plays";
 import { edited, openNav } from "../shell/shell";
 
 // The workspace in the desktop app's main window: the page draws the window's title bar (desktop.css), with room for
-// a Mac's window buttons, which the system draws over its left end and no picture shows.
+// a Mac's window buttons, which the system draws over its left end and no picture shows. On Windows the page draws the
+// window's minimize, maximize and close too, at the bar's right end (ADR 0306).
 const meta = {
   title: "Desktop/Web app/Workspace",
   tags: ["fixed-size"],
@@ -15,6 +16,8 @@ const meta = {
       route: "/org/$orgId/c/$channelId",
       desktop: [
         "routes/org.$orgId.tsx#OrgLayout",
+        "components/DesktopTitleBar.tsx#DesktopTitleBar",
+        "components/DesktopWindowButtons.tsx#DesktopWindowButtons",
         "pages/ChannelPage.tsx#ChannelView",
         "components/WebPush.tsx#PushAskInline",
         "components/Sidebar.tsx#SettingsEntry",
@@ -23,6 +26,7 @@ const meta = {
         "components/Sidebar.tsx#MenuWorkspaces",
         "css/:root",
         "css/html[data-desktop=mac]:not([data-fullscreen], :fullscreen), html[data-window-buttons]:not([data-system-bar], [data-fullscreen], :fullscreen)",
+        "css/html[data-window-buttons]:not([data-system-bar], [data-fullscreen], :fullscreen)",
         "css/html[data-desktop]",
         "css/.titlebar",
         "css/(min-width: 761px) html[data-desktop] .titlebar",
@@ -66,11 +70,23 @@ export const PersonalWorkspace: StoryObj = screen(path, { state: personal, deskt
 PersonalWorkspace.name = "Title bar over a personal workspace";
 
 /**
- * Windows keeps the system's own title bar above the page: no room for window buttons in the page's. A Mac's window in
- * full screen draws the same, its buttons hidden.
+ * On Windows the page's bar is the window's only one: the sidebar toggle at its start, the window's minimize, maximize
+ * and close at its end, which the page draws (ADR 0306). A Mac's window in full screen starts the bar the same, its
+ * buttons hidden.
  */
 export const Windows: StoryObj = screen(path, { desktop: { platform: "windows" } });
 Windows.name = "Title bar on Windows";
+
+/** The window maximized: the middle button restores it. */
+export const WindowsMaximized: StoryObj = screen(path, { desktop: { platform: "windows", maximized: true } });
+WindowsMaximized.name = "Title bar on Windows, maximized";
+
+/**
+ * The system's own title bar back above the page (a page shown before it said it draws the window's buttons): the page
+ * draws none, and what reaches the window's top starts there again.
+ */
+export const WindowsSystemBar: StoryObj = screen(path, { desktop: { platform: "windows", systemBar: true } });
+WindowsSystemBar.name = "Title bar on Windows under the system's own";
 
 /** Linux painting in software: glass turns solid (a menu over the messages, no blur) and the skies stand still. */
 export const Linux: StoryObj = screen(path, {
