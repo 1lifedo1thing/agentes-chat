@@ -8452,7 +8452,8 @@ article.ac-msg[data-look="bubbles"] {
   --msg-inline: var(--space-2);
   --own-cut: var(--radius-xl);
   --own-bubble: color-mix(in srgb, var(--msg-mine) var(--msg-mine-mix), var(--bg));
-  --bubble-w: min(680px, max(76%, min(460px, 100% - var(--space-8) - var(--space-2))));
+  --bubble-clear: calc(var(--space-8) + var(--space-2));
+  --bubble-w: min(680px, max(76%, min(460px, 100% - var(--bubble-clear))));
   container: ac-bubble / inline-size;
   --bubble-x: calc(var(--space-3) + var(--space-1) / 2);
   --name-face: calc(var(--space-6) - var(--space-1) / 2);
@@ -8574,6 +8575,11 @@ article.ac-msg[data-look="bubbles"] {
 article.ac-msg[data-bubble-face] {
   --name-face: var(--bubble-face-size);
   padding-inline-start: calc(var(--msg-inline) + var(--bubble-lead));
+}
+/* The first bubble has its clock beside the name. Its avatar already takes a column, so leave just
+   enough room at the other end for the check on hover. Later bubbles keep their side clock clear. */
+article.ac-msg[data-bubble-face]:not(:has(> .ac-msg__bubble-time)) {
+  --bubble-clear: var(--space-2);
 }
 .ac-msg__bubble-face {
   position: absolute;
