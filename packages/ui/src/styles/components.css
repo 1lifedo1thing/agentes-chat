@@ -11983,6 +11983,19 @@ html:not([data-pointer]) .ac-grouphead__title > button:focus-visible {
   border-radius: var(--tool-r);
 }
 /*
+ * A select there reads as a filter (`.ac-filter__trigger`): as wide as its value up to 280, and on a phone up to half
+ * its screen, so the control after it starts in sight. A longer value ends in "…" (the select's own rule), its list
+ * showing it whole. One alone on its line that fills it (below) keeps filling it.
+ */
+.ac-toolbar .ac-select {
+  max-width: 280px;
+}
+@media (max-width: 640px) {
+  .ac-toolbar .ac-select {
+    max-width: min(280px, 50vw);
+  }
+}
+/*
  * A page's toolbar (one with a search) keeps one row from 761px: the search on the left gives way first (280 down to
  * 160), every other control sits at the end, 8 apart. When even that can't fit, Toolbar sets `data-stack` and it takes
  * the phone's two rows. A toolbar without a search wraps.
@@ -12098,6 +12111,9 @@ html:not([data-pointer]) .ac-grouphead__title > button:focus-visible {
 .ac-toolbar[data-stack="split"]:not(:has(> .ac-toolbar__filters)) > .ac-toolbar__actions > :only-child {
   flex: 1 1 auto;
 }
+.ac-toolbar[data-stack="split"]:not(:has(> .ac-toolbar__filters)) > .ac-toolbar__actions > .ac-select:only-child {
+  max-width: none;
+}
 /*
  * Stacked, no control sits alone on a row beside an empty stretch. A lone small filter (Tarefas' Filtro) shares a row:
  * with actions it goes under the search with them, the search filling its own row, and without them it stays beside
@@ -12177,6 +12193,11 @@ html:not([data-pointer]) .ac-grouphead__title > button:focus-visible {
     > :is(.ac-toolbar__filters, .ac-toolbar__actions)
     > :only-child:is(.ac-seg, .ac-select) {
     flex: 1 1 auto;
+  }
+  .ac-toolbar:not(:has(> .ac-toolbar__search))
+    > :is(.ac-toolbar__filters, .ac-toolbar__actions)
+    > .ac-select:only-child {
+    max-width: none;
   }
 }
 
@@ -13104,6 +13125,14 @@ html:not([data-pointer]) .ac-filter__option:focus-visible {
     > .ac-menu__leading:has(> .ac-icon, > .ac-brand--xs) {
     translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
   }
+}
+/* An option with nothing under its name in a select where others say more takes their room, its name in the middle
+   (above): its lead goes there with it, on that line's capitals. Left at the first line, it sat 9px over the name. */
+.ac-menu--select:has(.ac-menu__desc):not(:has(.ac-menu__leading > :is(.ac-avatar, .ac-rolemark)))
+  .ac-menu__item:not(:has(> .ac-menu__label > .ac-menu__desc))
+  > .ac-menu__leading:has(> .ac-icon, > .ac-brand--xs) {
+  align-self: center;
+  translate: 0 calc(-1 * var(--cap-mid));
 }
 @media (max-width: 640px) {
   .ac-suggest {
@@ -14184,10 +14213,12 @@ html:not([data-pointer])
   gap: 2px;
   min-width: 0;
 }
+/* An address as the title (an account's email) breaks where it must, as the lines under it do, never runs out. */
 .ac-setrow__title {
   display: block;
   font-size: 14px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 label.ac-setrow__title {
   cursor: pointer;

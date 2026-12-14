@@ -1765,6 +1765,8 @@ export const WORLDS: Record<string, World> = {
         days: [],
         agents: [],
         models: [],
+        // No account yet, so nothing to pick or list by account.
+        sources: [],
       });
       state.messages = [];
       state.approvals = [];

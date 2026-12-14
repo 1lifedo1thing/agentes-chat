@@ -19914,6 +19914,15 @@
   "usageOverview": {
     "title": "Ne kadar kullanıldı",
     "situation": "Durum",
+    "pick": {
+      "label": "Hesap",
+      "all": "Tüm hesaplar"
+    },
+    "details": "Ayrıntıları gör",
+    "limits": "Şu anki sınırlar",
+    "removedNote": "Bu hesap artık hiçbir bilgisayarda değil. Kullanımı burada sayılmaya devam ediyor.",
+    "oldNote": "Hesaplar kaydedilmeden önceki kullanım, bu yüzden hangi hesaptan geçtiği bilinmiyor.",
+    "apiNone": "Şu an hiçbir ajan API üzerinden düşünmüyor.",
     "state": {
       "short": "Yetmeyecek",
       "at": "Sınırda",
@@ -19993,6 +20002,7 @@
     },
     "days": {
       "label": "Güne ve modele göre token",
+      "byAccount": "Güne ve hesaba göre token",
       "average": "hafta içi ortalaması · {{value}}",
       "ahead": "kalan günler, bugünkü hızla",
       "today": "bugün",
@@ -20000,8 +20010,12 @@
     },
     "byModel": "Modele göre",
     "byAgent": "Ajana göre",
+    "byAccount": "Hesaba göre",
+    "notUsed": "Bu dönemde kullanılmadı",
     "otherModels_one": "Başka bir model",
     "otherModels_other": "{{count}} model daha",
+    "otherAccounts_one": "Başka bir hesap",
+    "otherAccounts_other": "{{count}} hesap daha",
     "kinds": {
       "label": "Türe göre token",
       "input": "Giriş",

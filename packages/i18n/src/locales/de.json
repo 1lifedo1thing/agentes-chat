@@ -19987,6 +19987,15 @@
   "usageOverview": {
     "title": "Wie viel verbraucht wurde",
     "situation": "Stand der Dinge",
+    "pick": {
+      "label": "Konto",
+      "all": "Alle Konten"
+    },
+    "details": "Details ansehen",
+    "limits": "Limits jetzt",
+    "removedNote": "Dieses Konto ist auf keinem Computer mehr. Seine Nutzung zählt hier weiter.",
+    "oldNote": "Nutzung aus der Zeit, bevor Konten erfasst wurden, daher ist nicht bekannt, über welches Konto sie lief.",
+    "apiNone": "Derzeit denkt kein Agent über die API.",
     "state": {
       "short": "Reicht nicht",
       "at": "Am Limit",
@@ -20066,6 +20075,7 @@
     },
     "days": {
       "label": "Tokens nach Tag und Modell",
+      "byAccount": "Tokens nach Tag und Konto",
       "average": "Schnitt an Werktagen · {{value}}",
       "ahead": "die restlichen Tage, im heutigen Tempo",
       "today": "heute",
@@ -20073,8 +20083,12 @@
     },
     "byModel": "Nach Modell",
     "byAgent": "Nach Agent",
+    "byAccount": "Nach Konto",
+    "notUsed": "In diesem Zeitraum nicht genutzt",
     "otherModels_one": "Ein weiteres Modell",
     "otherModels_other": "{{count}} weitere Modelle",
+    "otherAccounts_one": "Ein weiteres Konto",
+    "otherAccounts_other": "{{count}} weitere Konten",
     "kinds": {
       "label": "Tokens nach Art",
       "input": "Eingabe",

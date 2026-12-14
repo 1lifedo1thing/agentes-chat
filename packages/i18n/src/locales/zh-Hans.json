@@ -19388,6 +19388,15 @@
   "usageOverview": {
     "title": "用了多少",
     "situation": "目前情况",
+    "pick": {
+      "label": "账号",
+      "all": "所有账号"
+    },
+    "details": "查看详情",
+    "limits": "当前限额",
+    "removedNote": "这个账号已不在任何电脑上。它的用量仍计入这里。",
+    "oldNote": "这是开始记录账号之前的用量，所以不知道走的是哪个账号。",
+    "apiNone": "目前没有智能体通过 API 思考。",
     "state": {
       "short": "会不够用",
       "at": "已达上限",
@@ -19464,6 +19473,7 @@
     },
     "days": {
       "label": "按日期和模型的 Token",
+      "byAccount": "按日期和账号的 Token",
       "average": "工作日平均 · {{value}}",
       "ahead": "剩下的天数，按今天的速度",
       "today": "今天",
@@ -19471,7 +19481,10 @@
     },
     "byModel": "按模型",
     "byAgent": "按智能体",
+    "byAccount": "按账号",
+    "notUsed": "这段时间未使用",
     "otherModels_other": "其他{{count}}个模型",
+    "otherAccounts_other": "其他{{count}}个账号",
     "kinds": {
       "label": "按类型的 Token",
       "input": "输入",

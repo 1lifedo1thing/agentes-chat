@@ -19377,6 +19377,15 @@
   "usageOverview": {
     "title": "Seberapa banyak yang terpakai",
     "situation": "Kondisi saat ini",
+    "pick": {
+      "label": "Akun",
+      "all": "Semua akun"
+    },
+    "details": "Lihat detail",
+    "limits": "Batas saat ini",
+    "removedNote": "Akun ini sudah tidak ada di komputer mana pun. Penggunaannya tetap dihitung di sini.",
+    "oldNote": "Penggunaan dari sebelum akun dicatat, jadi tidak diketahui lewat akun mana.",
+    "apiNone": "Tidak ada agen yang berpikir lewat API sekarang.",
     "state": {
       "short": "Akan habis",
       "at": "Sudah di batas",
@@ -19453,6 +19462,7 @@
     },
     "days": {
       "label": "Token per hari dan per model",
+      "byAccount": "Token per hari dan per akun",
       "average": "rata-rata hari kerja · {{value}}",
       "ahead": "sisa hari, dengan laju hari ini",
       "today": "hari ini",
@@ -19460,7 +19470,10 @@
     },
     "byModel": "Per model",
     "byAgent": "Per agen",
+    "byAccount": "Per akun",
+    "notUsed": "Tidak dipakai di periode ini",
     "otherModels_other": "{{count}} model lain",
+    "otherAccounts_other": "{{count}} akun lain",
     "kinds": {
       "label": "Token per jenis",
       "input": "Masukan",
