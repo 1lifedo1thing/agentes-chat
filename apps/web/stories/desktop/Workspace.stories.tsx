@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { island } from "@/lib/island";
 import { fakeMachinesOf } from "../../test/fake-api";
+import { notification } from "../../test/fakes/notifications";
 import { ADA_ID, ENG_ID, ORG_ID, screen } from "../app";
 import { dialogOpen, press, rightClick } from "../plays";
 import { edited, openNav } from "../shell/shell";
@@ -27,6 +29,7 @@ const meta = {
         "css/:root",
         "css/html[data-desktop=mac]:not([data-fullscreen], :fullscreen), html[data-window-buttons]:not([data-system-bar], [data-fullscreen], :fullscreen)",
         "css/html[data-window-buttons]:not([data-system-bar], [data-fullscreen], :fullscreen)",
+        "css/html[data-window-buttons]:not([data-system-bar], [data-fullscreen]) .ni-wrap",
         "css/html[data-desktop]",
         "css/.titlebar",
         "css/(min-width: 761px) html[data-desktop] .titlebar",
@@ -170,6 +173,43 @@ export const WorkspaceMenu: StoryObj = screen(path, {
   },
 });
 WorkspaceMenu.name = "Workspace menu with other servers";
+
+/** On Windows the menu over the whole window keeps its × under the window's buttons, out of their corner. */
+export const WorkspaceMenuOnWindows: StoryObj = screen(path, {
+  desktop: { platform: "windows" },
+  play: async () => {
+    await openNav();
+    const [button] = await page().findAllByRole("button", { name: "Acme workspace menu" }, { timeout: 5000 });
+    await userEvent.click(button as HTMLElement);
+    // The menu's own ×: the window's close has the same name, outside the menu.
+    const menu = await page().findByRole("dialog", {}, { timeout: 5000 });
+    await expect(await within(menu).findByRole("button", { name: "Close" })).toBeVisible();
+  },
+});
+WorkspaceMenuOnWindows.name = "Workspace menu on Windows";
+
+/**
+ * A notice arrives on a page with no conversation header: on Windows, as on a Mac, the island stays in the bar's middle,
+ * clear of the window's buttons. Held still: notices leave after a few seconds.
+ */
+export const IslandOnWindows: StoryObj = screen(`/org/${ORG_ID}/home`, {
+  desktop: { platform: "windows" },
+  play: async () => {
+    island.pause("story", true);
+    island.arrive(
+      notification({
+        id: "n-reply",
+        kind: "agent_reply",
+        actors: [{ type: "agent", id: ADA_ID }],
+        source: { channelId: ENG_ID, messageId: "m-1" },
+        latest: { text: "The release notes are ready for a look." },
+        updatedAt: "2026-10-14T13:43:00Z",
+      }),
+    );
+    await waitFor(() => expect(document.querySelector(".ni__pill")).not.toBeNull(), { timeout: 5000 });
+  },
+});
+IslandOnWindows.name = "Notice island on Windows";
 
 /** The agent's computer: its window centres in the room under the title bar, not in the whole window. */
 export const ComputerWindow: StoryObj = screen(`/org/${ORG_ID}/agents/${ADA_ID}`, {
