@@ -18,7 +18,7 @@ export interface InfoHintProps {
   id?: string;
   side?: "top" | "bottom" | "left" | "right";
   align?: "start" | "center" | "end";
-  /** The glyph in the ⓘ's place: a lock whose hint says who sees a private thing. */
+  /** The mark in place of the ⓘ, for a fact rather than an explanation: `lock` for who can see something. */
   icon?: IconName;
   /** In a flex row that centres its items (a card's meta line): it takes the row's middle, no nudge onto a line. */
   centred?: boolean;

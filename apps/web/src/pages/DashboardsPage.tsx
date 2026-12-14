@@ -143,7 +143,7 @@ function BoardGroup({
   if (boards.length === 0) return null;
   return (
     <section className="db-group" aria-label={title}>
-      <GroupHeading title={title} note={hint} />
+      <GroupHeading title={title} hint={hint ? { name: hint, text: hint, icon: "person" } : undefined} />
       <div className="db-list">
         {boards.map((b) => (
           <BoardCard key={b.id} board={b} onHome={b.id === homeId} />
