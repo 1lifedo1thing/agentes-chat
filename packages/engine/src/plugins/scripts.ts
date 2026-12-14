@@ -13,11 +13,18 @@ import { type PluginId, type PluginPlatform, type PluginProgram, type PluginReci
 
 /** Where plugins' programs go: not secret (the agent runs them), never on top of a program it didn't install. */
 export const PLUGIN_BIN = ".local/share/agentes-plugins/bin";
-/** The launchers of programs that ask the server for short-lived tokens (`serverToken`), under the program's name. */
+/**
+ * The launchers, under the program's name: of programs that ask the server for short-lived tokens (`serverToken`) and
+ * of programs that run with variables of their own (`launcher`).
+ */
 export const PLUGIN_RUN = ".local/share/agentes-plugins/run";
 /** What the agent runs: its launcher when the recipe has one, else the program; empty for a plugin with none. */
-export const pluginCommand = (recipe: Pick<PluginRecipe, "program" | "serverToken">) =>
-  recipe.program ? `~/${recipe.serverToken ? PLUGIN_RUN : PLUGIN_BIN}/${recipe.program.name}` : "";
+export const pluginCommand = (recipe: Pick<PluginRecipe, "program" | "serverToken" | "launcher">) =>
+  recipe.program ? `~/${recipe.serverToken || recipe.launcher ? PLUGIN_RUN : PLUGIN_BIN}/${recipe.program.name}` : "";
+/** What a person runs at the `terminal` step, as they type it in the agent's terminal. */
+export const pluginTerminalCommand = (
+  recipe: Pick<PluginRecipe, "program" | "serverToken" | "launcher" | "terminal">,
+) => (recipe.program && recipe.terminal ? `${pluginCommand(recipe)} ${recipe.terminal}` : null);
 /** Where the computer asks for a short-lived token (`plugins/tokens.ts`). */
 export const pluginTokenUrl = (publicUrl: string) => `${publicUrl.replace(/\/$/, "")}/api/plugins/token`;
 
@@ -56,20 +63,59 @@ const PLATFORM_CASE = [
   "esac",
 ].join("\n");
 
+/** A variable's name, and a value a launcher sets as it is (`{dir}` aside): nothing the shell would read in it. */
+const VARIABLE = /^[A-Z_][A-Z0-9_]*$/;
+const PLAIN_VALUE = /^[\w./{}-]*$/;
+
+/**
+ * A recipe's launcher (`launcher`), the program's own words passed on as they are: the variables the program never
+ * takes from a command cleared, its own set (`{dir}`: the plugin's folder), then the program in its place.
+ */
+export function launcherText(
+  plugin: PluginId,
+  program: PluginProgram,
+  launcher: NonNullable<PluginRecipe["launcher"]>,
+): string {
+  const names = [...launcher.clear, ...Object.keys(launcher.set)];
+  const values = Object.values(launcher.set);
+  if (!names.every((n) => VARIABLE.test(n)) || !values.every((v) => PLAIN_VALUE.test(v))) {
+    throw new Error(`${plugin}'s launcher sets something the shell would read`);
+  }
+  return [
+    "#!/bin/sh",
+    ...(launcher.clear.length > 0 ? [`unset ${launcher.clear.join(" ")}`] : []),
+    ...Object.entries(launcher.set).map(
+      ([name, value]) => `${name}="${value.replaceAll("{dir}", `$HOME/${pluginDir(plugin)}`)}"; export ${name}`,
+    ),
+    `exec "$HOME/${PLUGIN_BIN}/${program.name}" "$@"`,
+  ].join("\n");
+}
+
 /**
  * Downloads the pinned release for this computer, checks its SHA-256, and puts the program in place (atomically, so a
- * running one keeps going). Ends `installed` or `have` (that version is already there), else `unsupported`,
- * `no_downloader`, `download`, `checksum`, `unpack` or `runs` (it doesn't start here: a missing library).
+ * running one keeps going), with its launcher when the recipe has one (`launcher`). Ends `installed` or `have` (that
+ * version is already there), else `unsupported`, `no_downloader`, `download`, `checksum`, `unpack` or `runs` (it
+ * doesn't start here: a missing library).
  */
-export function installScript(plugin: PluginId, program: PluginProgram): string {
+export function installScript(plugin: PluginId, program: PluginProgram, launcher?: PluginRecipe["launcher"]): string {
   const builds = Object.entries(program.builds) as [PluginPlatform, PluginProgram["builds"][PluginPlatform]][];
   const name = program.name;
+  // A program with a launcher is checked through it, with its own variables: it starts as the agent will run it.
+  const runs = launcher ? `"$HOME/${PLUGIN_RUN}/${name}"` : `"$B/${name}"`;
   return [
     prelude(plugin),
     PLATFORM_CASE,
     'case "$k" in',
     ...builds.map(([k, b]) => `  ${k}) u=${shq(b.url)}; s=${shq(b.sha256)}; a=${shq(b.archive)} ;;`),
     "esac",
+    // The launcher first: a program already in place gets it too.
+    ...(launcher
+      ? [
+          `R="$HOME/${PLUGIN_RUN}"`,
+          'mkdir -p "$R" || exit 2',
+          `printf '%s\\n' ${shq(launcherText(plugin, program, launcher))} > "$R/.${name}.new" && chmod 755 "$R/.${name}.new" && mv -f "$R/.${name}.new" "$R/${name}" || { echo "${MARK} unpack"; exit 8; }`,
+        ]
+      : []),
     `if [ -x "$B/${name}" ] && [ "$(cat "$P/version" 2>/dev/null)" = ${shq(program.version)} ]; then echo "${MARK} have"; exit 0; fi`,
     't="$(mktemp -d "${TMPDIR:-/tmp}/agentes-plugin.XXXXXX")" || exit 4',
     `trap 'rm -rf "$t"' EXIT`,
@@ -89,7 +135,7 @@ export function installScript(plugin: PluginId, program: PluginProgram): string 
     `chmod 755 "$f" && cp "$f" "$B/.${name}.new" && chmod 755 "$B/.${name}.new" && mv -f "$B/.${name}.new" "$B/${name}" || { echo "${MARK} unpack"; exit 8; }`,
     `if [ "$(uname -s)" = Darwin ]; then xattr -d com.apple.quarantine "$B/${name}" 2>/dev/null; fi`,
     // A program built against a C library this computer hasn't (wacli on Alpine) fails here, not at its first use.
-    `"$B/${name}" --version >/dev/null 2>&1 || "$B/${name}" version >/dev/null 2>&1 || "$B/${name}" --help >/dev/null 2>&1 || { echo "${MARK} runs"; exit 9; }`,
+    `${runs} --version >/dev/null 2>&1 || ${runs} version >/dev/null 2>&1 || ${runs} --help >/dev/null 2>&1 || { echo "${MARK} runs"; exit 9; }`,
     `printf '%s' ${shq(program.version)} > "$P/version"`,
     `echo "${MARK} installed"`,
   ].join("\n");
@@ -298,6 +344,36 @@ export const gplayCheckScript = () =>
     `echo "${MARK} checked $?"`,
   ].join("\n");
 
+// ── HeyGen (heygen) ──────────────────────────────────────────────
+
+/**
+ * The account heygen is signed in to, and on whose credits it works: `heygen user me get`, through its launcher (its
+ * session is in the plugin's folder). `waitSeconds`: it first waits there, up to that long, for the session to change
+ * since the last look (the person signing in, in the agent's terminal), so a sign-in shows within a second while the
+ * computer is asked twice a minute. Ends `checked <exit code>`.
+ */
+export function heygenCheckScript(waitSeconds = 0): string {
+  const wait = Math.max(0, Math.floor(waitSeconds));
+  return [
+    prelude("heygen"),
+    'F="$P/config/credentials"',
+    'S="$P/looked"',
+    ...(wait > 0
+      ? [
+          "n=0",
+          `while [ "$n" -lt ${wait} ]; do`,
+          '  if [ -s "$F" ] && { [ ! -f "$S" ] || [ -n "$(find "$F" -newer "$S" 2>/dev/null)" ]; }; then break; fi',
+          "  sleep 1; n=$((n+1))",
+          "done",
+        ]
+      : []),
+    // Marked before the look: a sign-in written after it is a change the next look sees.
+    'touch "$S"',
+    `"$HOME/${PLUGIN_RUN}/heygen" user me get 2>&1`,
+    `echo "${MARK} checked $?"`,
+  ].join("\n");
+}
+
 // ── Removing ─────────────────────────────────────────────────────
 
 /**
@@ -311,6 +387,18 @@ export function removeScript(plugin: PluginId, program: PluginProgram | null): s
   ];
   if (plugin === "whatsapp") out.push('[ -x "$B/wacli" ] && "$B/wacli" auth logout >/dev/null 2>&1');
   if (plugin === "x-api") out.push(`[ -x "$B/xurl" ] && "$B/xurl" auth apps remove ${X_APP} >/dev/null 2>&1`);
+  // Through its launcher, so the session signed out (and revoked at HeyGen) is the plugin's, never a person's own. It
+  // asks HeyGen over the network: given 15 seconds, so the folder still goes when HeyGen doesn't answer.
+  if (plugin === "heygen") {
+    out.push(
+      `if [ -x "$HOME/${PLUGIN_RUN}/heygen" ]; then`,
+      `  "$HOME/${PLUGIN_RUN}/heygen" auth logout >/dev/null 2>&1 &`,
+      "  l=$!; n=0",
+      '  while kill -0 "$l" 2>/dev/null && [ "$n" -lt 15 ]; do sleep 1; n=$((n+1)); done',
+      '  kill "$l" 2>/dev/null',
+      "fi",
+    );
+  }
   if (program) {
     out.push(
       `if [ -f "$P/version" ]; then rm -f "$B/${program.name}"; fi`,

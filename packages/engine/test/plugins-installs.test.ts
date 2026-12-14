@@ -5,6 +5,8 @@ import {
   MACHINE_PROTOCOL_VERSION,
   type MachineRequest,
   openSecret,
+  orgTopic,
+  type RealtimeEvent,
   VAULT_PROTOCOL,
   vaultAad,
 } from "@agenteschat/adapters";
@@ -94,8 +96,16 @@ async function p8Pair() {
   return { pem, publicKey: pair.publicKey };
 }
 
+/** heygen's `user me get`, signed in to an account on its plan's credits, and signed out. */
+const HEYGEN_ME = `${JSON.stringify({ data: { email: "nico@acme.example", username: "nico", billing_type: "subscription" } })}\nAGENTES_PLUGIN checked 0\n`;
+const HEYGEN_OUT = `${JSON.stringify({ error: { code: "auth_error", message: "No stored credentials" } })}\nAGENTES_PLUGIN checked 3\n`;
+const HEYGEN_SIGN_IN = "~/.local/share/agentes-plugins/run/heygen auth login --device";
+/** How long a HeyGen check script waits on the computer for a sign-in; 0 when it looks at once. */
+const heygenWait = (req: Exec) => Number(/-lt (\d+)/.exec(req.command)?.[1] ?? 0);
+
 /** What each check script answers by default: signed in. */
 function checked(req: Exec): string {
+  if (req.command.includes('/heygen" user me get')) return HEYGEN_ME;
   if (req.command.includes('"$B/wacli" --json auth status'))
     return `${JSON.stringify({ success: true, data: { authenticated: true, phone: "5511999990000" } })}\nAGENTES_PLUGIN checked\n`;
   if (req.command.includes('"$B/xurl" /2/users/me'))
@@ -564,6 +574,122 @@ describe("installing", () => {
     p.computer.answers.checked = (req) => checked(req);
     await drivePlugin(p.deps, view.id);
     expect(await p.rowOf(view.id)).toMatchObject({ status: "ready", account: "com.acme.rockets" });
+  });
+});
+
+describe("HeyGen: a sign-in the person runs in the agent's terminal", () => {
+  /**
+   * HeyGen installed up to its command in the terminal: the person signs in when `signIn` opens. Each look that waits
+   * on the computer moves the server's clock by its wait, as the computer would take it.
+   */
+  async function heygenUpToTerminal(p: Setup) {
+    const person = gate();
+    const state = { signedIn: false, looks: [] as number[] };
+    p.computer.answers.checked = async (req) => {
+      if (!req.command.includes('/heygen" user me get')) return checked(req);
+      const wait = heygenWait(req);
+      state.looks.push(wait);
+      if (!state.signedIn && wait > 0) {
+        await Promise.race([person.opened, Bun.sleep(5)]);
+        p.clock.skewMs += wait * 1000;
+      }
+      return state.signedIn ? HEYGEN_ME : HEYGEN_OUT;
+    };
+    const view = await p.install("heygen");
+    const waiting = await p.until(
+      view.id,
+      (r) => r.status === "waiting" && r.step === "terminal" && r.detail.command !== undefined,
+      "the command in the terminal",
+    );
+    const signIn = () => {
+      state.signedIn = true;
+      person.open();
+    };
+    return { view, waiting, state, signIn };
+  }
+
+  test("the program with its launcher, the command shown, the person signs in: ready on the plan's credits", async () => {
+    const p = await pluginsSetup();
+    const heard: RealtimeEvent[] = [];
+    f.pubsub.subscribe(orgTopic(f.org.id), (e) => heard.push(e));
+    const { view, waiting, state, signIn } = await heygenUpToTerminal(p);
+    // The launcher went with the program: its session in the plugin's folder, nothing that would send it elsewhere.
+    const install = p.computer.calls.find((c): c is Exec => c.op === "exec" && c.label === "Plugin heygen: install");
+    expect(install?.command).toContain("HEYGEN_CONFIG_DIR=");
+    expect(install?.command).toContain("unset HEYGEN_API_KEY HEYGEN_API_BASE");
+    // What the flow shows: the command to run there, nothing else; no key was asked for or kept.
+    expect(waiting.detail).toMatchObject({ command: HEYGEN_SIGN_IN });
+    expect(waiting.vaultItemIds).toEqual([]);
+    const shown = await getPlugin(p.deps, f.owner.id, f.org.id, view.id);
+    expect(shown).toMatchObject({ status: "waiting", step: "terminal" });
+    expect(shown.detail).toEqual({ command: HEYGEN_SIGN_IN });
+
+    // Its looks while nobody has signed in yet are quiet: the apps heard of the wait once.
+    const before = heard.length;
+    const looksBefore = state.looks.length;
+    const end = Date.now() + 5_000;
+    while (state.looks.length < looksBefore + 2 && Date.now() < end) await Bun.sleep(2);
+    expect(state.looks.length).toBeGreaterThanOrEqual(looksBefore + 2);
+    expect(heard.length).toBe(before);
+
+    signIn();
+    const ready = await p.settled(view.id);
+    expect(ready).toMatchObject({ status: "ready", account: "nico@acme.example", error: null });
+    expect(ready.detail).toMatchObject({ billing: "subscription" });
+    expect(ready.detail.command).toBeUndefined();
+    const done = await getPlugin(p.deps, f.owner.id, f.org.id, view.id);
+    expect(done.detail).toEqual({ billing: "subscription" });
+    // The first look at once (a session already there needs no sign-in), then each waiting on the computer.
+    expect(state.looks[0]).toBe(0);
+    expect(state.looks.slice(1, -1).every((w) => w === 20)).toBe(true);
+    // Its last check looks at once.
+    expect(state.looks.at(-1)).toBe(0);
+    // Never run for the person: nothing the server sent signs in.
+    for (const call of p.computer.calls) {
+      if (call.op === "exec") expect(call.command).not.toContain("auth login");
+    }
+
+    await removePlugin(p.deps, f.owner.id, f.org.id, view.id);
+    expect(p.computer.ran().at(-1)).toBe("Plugin heygen: remove");
+    const removal = p.computer.calls.at(-1) as Exec;
+    expect(removal.command).toContain('"$HOME/.local/share/agentes-plugins/run/heygen" auth logout');
+  });
+
+  test("past the flow's 15 minutes the sweep looks every 10 minutes, at once; signed in then, it is ready", async () => {
+    const p = await pluginsSetup();
+    const { view, state, signIn } = await heygenUpToTerminal(p);
+    const left = await p.settled(view.id);
+    expect(left).toMatchObject({ status: "waiting", step: "terminal" });
+    // About 15 minutes of looks of 20 seconds each, then the drive let go.
+    expect(state.looks.length).toBeGreaterThanOrEqual(45);
+    expect(state.looks.length).toBeLessThanOrEqual(48);
+
+    // Not yet 10 minutes: nothing to look at.
+    expect(await sweepPlugins(p.deps)).toBe(0);
+    p.clock.skewMs += 11 * 60_000;
+    const looks = state.looks.length;
+    expect(await sweepPlugins(p.deps)).toBe(1);
+    // One look, at once: nobody is watching.
+    expect(state.looks.slice(looks)).toEqual([0]);
+    expect(await p.rowOf(view.id)).toMatchObject({ status: "waiting", step: "terminal", leaseUntil: null });
+
+    signIn();
+    p.clock.skewMs += 11 * 60_000;
+    expect(await sweepPlugins(p.deps)).toBe(1);
+    expect(await p.rowOf(view.id)).toMatchObject({ status: "ready", account: "nico@acme.example" });
+  });
+
+  test("a ready HeyGen signed out elsewhere is broken at the next look; a recipe without a command fails there", async () => {
+    const p = await pluginsSetup();
+    const view = await p.install("heygen");
+    // Signed in already (an install made again over its session): no wait in the terminal.
+    expect(await p.settled(view.id)).toMatchObject({ status: "ready", account: "nico@acme.example" });
+    expect(p.computer.ran()).toEqual(["Plugin heygen: install", "Plugin heygen: check", "Plugin heygen: check"]);
+
+    p.clock.skewMs = 7 * 60 * 60_000;
+    p.computer.answers.checked = () => HEYGEN_OUT;
+    expect(await sweepPlugins(p.deps)).toBe(1);
+    expect(await p.rowOf(view.id)).toMatchObject({ status: "broken", error: "signed_out" });
   });
 });
 
