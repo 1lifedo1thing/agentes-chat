@@ -14312,9 +14312,10 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
   .ac-setrow__title {
   color: var(--ink-muted);
 }
-/* A setting that only applies while the row above is on: in from that row's words. */
-.ac-setrow--nested {
-  padding-inline-start: var(--space-6);
+/* A setting that only applies while the row above is on: its words on that row's edge, never in from it (a title set in
+   from the bold one above read as crooked words), its title in the body's weight under that bold one. */
+.ac-setrow--nested > .ac-setrow__text .ac-setrow__title {
+  font-weight: 400;
 }
 /* On a phone what ends a row of several lines sits on its first line's top. A title alone, a switch or a chevron stays
    centred on the words: a one-line title stood 10px over its button's middle. */
@@ -14357,8 +14358,11 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
   min-height: calc(var(--control-h-sm) + 2 * var(--row-py));
   padding: var(--row-py) var(--card-pad);
 }
-.ac-setrows > .ac-setrow--nested {
-  padding-inline-start: calc(var(--card-pad) + var(--space-6));
+/* A row and the nested rows under it are one group, a step of room apart from the rows around it: two such pairs read
+   as two groups, never as one list of four rows packed together. */
+.ac-setrows > .ac-setrow + .ac-setrow:not(.ac-setrow--nested):has(+ .ac-setrow--nested),
+.ac-setrows > .ac-setrow--nested + .ac-setrow:not(.ac-setrow--nested) {
+  margin-top: var(--space-4);
 }
 .ac-setrows
   > .ac-setrow
