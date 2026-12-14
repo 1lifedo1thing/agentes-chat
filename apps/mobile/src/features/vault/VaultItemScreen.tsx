@@ -23,7 +23,6 @@ import { LoadFailed } from "../shared/FirstUse";
 import { useNow, useOrgId } from "../shared/hooks";
 import { goBack, successHaptic } from "../shared/parts";
 import {
-  accessSentence,
   agentsSummary,
   CONTACT_FIELDS,
   editProblem,
@@ -341,37 +340,32 @@ function ItemPage({ item }: { item: VaultItemDetail }) {
           />
         ) : null}
       </GroupedList>
-      <GroupedFooter>
-        {[
-          accessSentence(t, item.scope, item.access, names),
-          external && item.accessFromConnection ? t("mobile.vault.access.followsConnection") : null,
-        ]
-          .filter(Boolean)
-          .join(" ")}
-      </GroupedFooter>
+      {external && item.accessFromConnection ? (
+        <GroupedFooter>{t("mobile.vault.access.followsConnection")}</GroupedFooter>
+      ) : null}
 
-      <GroupedHeader>{t("mobile.vault.uses.title")}</GroupedHeader>
-      {item.uses.length === 0 ? (
-        <GroupedFooter>{t("mobile.vault.uses.none")}</GroupedFooter>
-      ) : (
-        <GroupedList>
-          {item.uses.map((use) => (
-            <GroupedRow
-              key={use.id}
-              leading={
-                <Face
-                  who={use.agentId ? { type: "agent", id: use.agentId } : { type: "person", id: use.userId }}
-                  size={32}
-                  live={false}
-                />
-              }
-              label={usageWords(t, use, names)}
-              labelLines={2}
-              sub={usageFacts(t, i18n.language, use, names, new Date(now))}
-            />
-          ))}
-        </GroupedList>
-      )}
+      {item.uses.length > 0 ? (
+        <>
+          <GroupedHeader>{t("mobile.vault.uses.title")}</GroupedHeader>
+          <GroupedList>
+            {item.uses.map((use) => (
+              <GroupedRow
+                key={use.id}
+                leading={
+                  <Face
+                    who={use.agentId ? { type: "agent", id: use.agentId } : { type: "person", id: use.userId }}
+                    size={32}
+                    live={false}
+                  />
+                }
+                label={usageWords(t, use, names)}
+                labelLines={2}
+                sub={usageFacts(t, i18n.language, use, names, new Date(now))}
+              />
+            ))}
+          </GroupedList>
+        </>
+      ) : null}
 
       {item.can.delete ? (
         <>

@@ -2212,8 +2212,6 @@
     "stepOf": "{{step}}/{{total}}",
     "forAgent": "供 {{name}} 使用。账号留在 {{computer}} 上。",
     "forAgent_female": "供 {{name}} 使用。账号留在 {{computer}} 上。",
-    "forAgentKey": "{{name}} 将用它来思考。按用量付费，直接付给提供方。",
-    "forAgentKey_female": "{{name}} 将用它来思考。按用量付费，直接付给提供方。",
     "useOn": "用于 {{name}}",
     "useOn_female": "用于 {{name}}"
   },
@@ -2623,8 +2621,7 @@
       "routine": "例行工作 {{name}}"
     },
     "uses": {
-      "title": "最近使用",
-      "none": "尚未使用。"
+      "title": "最近使用"
     },
     "card": {
       "save": "保存到 Vault",

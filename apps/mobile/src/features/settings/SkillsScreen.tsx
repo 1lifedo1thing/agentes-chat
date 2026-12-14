@@ -205,7 +205,6 @@ export function SkillsScreen() {
           />
         </View>
       ) : null}
-      {/* An empty list's own words say what a skill is; a list that failed shows only why. */}
       {/* Why there is nothing to do here, in the footer's column under it (an icon's note started elsewhere). */}
       {!mayInstall && none ? (
         <GroupedFooter>{t("settings.readOnly")}</GroupedFooter>

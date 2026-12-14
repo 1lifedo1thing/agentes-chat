@@ -5073,8 +5073,13 @@ html:not([data-pointer]) .settings__link:focus-visible {
   align-self: flex-start;
 }
 /* Pessoal's note under Equipe | Pessoal, in the settings panel's own stack: no browser margins of its own. */
-.connected-note {
-  margin: 0;
+/* A list's tabs at their own width, the personal list's lock beside them. */
+.owner-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
 }
 /* "Pessoal de <name>": one run of words that wraps, the name isolated in its own direction (`bdi`). */
 .owner-of {
@@ -11067,10 +11072,6 @@ html:not([data-pointer]) .agp-asks__see:focus-visible {
   background: var(--raised);
   box-shadow: var(--e1), var(--top);
 }
-.agp-attn__sub {
-  color: var(--muted);
-  font-size: 12.5px;
-}
 .agp-list {
   display: flex;
   flex-direction: column;
@@ -13624,19 +13625,6 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   }
   .ai-panel--plan > .ac-setnote {
     margin-block: calc(var(--cap-top) - 0.5lh) calc(var(--cap-top) - 2 * var(--cap-mid) - 0.5lh);
-  }
-}
-/* The computer ready, where nothing beside the panel says so: a group of its own over a hairline edge to edge, as the
-   head is, its baseline 16px over it as the next group's capitals are under it. */
-.ai-panel--plan > .ai-panel__ready {
-  margin-inline: calc(-1 * var(--card-pad));
-  margin-bottom: 0;
-  padding: 0 var(--card-pad) calc(16px + var(--cap-top) - 2 * var(--cap-mid) - 9px);
-  border-bottom: 1px solid var(--line);
-}
-@supports (top: 1lh) {
-  .ai-panel--plan > .ai-panel__ready {
-    padding-bottom: calc(16px + var(--cap-top) - 2 * var(--cap-mid) - 0.5lh);
   }
 }
 /* Who the agents answer ends a plan's panel, as its foot: the icon on the switch's line in the mark's column, the

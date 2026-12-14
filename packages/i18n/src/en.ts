@@ -273,7 +273,6 @@ export const en = {
       title: "Who can {{short}}",
       everyoneDesc: "Every person in the workspace",
       some: "Only some roles",
-      owners: "Owners always can.",
       losing: "Losing it:",
       gaining: "Getting it:",
       everyoneGains: "Everyone gets it.",
@@ -2842,10 +2841,8 @@ export const en = {
     localOnly: "This server only opens on the computer it runs on, so your phone can't reach it.",
     localOnlyHow:
       "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}. Then come back here.",
-    localOnlyHere: "Turn on Reach it from your phone and teammates. Then come back here.",
     /** The dialog's title and its row in Your account: the phone's QR code, or a code and a link for another computer. */
     title: "Open on another device",
-    rowHint: "Sign in on your phone or another computer",
     tabPhone: "Phone",
     tabComputer: "Computer",
     /** The desktop app's server with access from other devices off: no other computer reaches it. */
@@ -2965,9 +2962,6 @@ export const en = {
       /** The page to connect an AI, opened from the outside chat. */
       connectAi: {
         lead: "Sign in with your AI plan, or add an API key.",
-        /** {{agents}} names the agents that think with it ("Ada and Atlas"). */
-        forAgents_one: "{{agents}} will think with it.",
-        forAgents_other: "{{agents}} will think with it.",
       },
       /** The page to connect an app, a mailbox or a database, opened from the outside chat. {{name}} is its name. */
       connect: {
@@ -3235,9 +3229,6 @@ export const en = {
     },
     /** The team map: people on top, a column per channel, the right hand below. */
     map: {
-      lead: "Who looks after the agents, the channels they are in, what each one does on its own and what waits for a person. Dashed lines are agents that asked each other in the last day.",
-      /** The one line over the map, with `lead` behind its ⓘ. */
-      short: "Who looks after each agent and where it works.",
       lodi: "Organizes the team with you",
       hint: "Drag an agent to another channel and {{name}} prepares the change for you to apply",
       proposed: "{{name}} prepared the change in your conversation. Apply it there.",
@@ -3257,6 +3248,8 @@ export const en = {
       others: "Other channels",
       band: "Supervisors",
       reportsTo: "Reports to {{name}}",
+      /** The ⓘ on the map while dashed lines show: what they mean. */
+      asked: "Dashed lines: agents that asked each other in the last day.",
     },
     sectors: {
       ask: "Talk to {{name}}",
@@ -4582,8 +4575,6 @@ export const en = {
       title: "Already connected",
       other: "Or connect another",
       manageKeys: "Manage or delete keys",
-      /** Over the accounts already connected: what picking one does. */
-      pickLine: "Pick an account already connected here. {{name}} thinks with it.",
       /** Under a person's group: their accounts the viewer can't pick (not lent, or signed out), counted per account. */
       onlyOwner_one: "{{count}} more of {{name}}'s accounts only {{name}} can give.",
       onlyOwner_other: "{{count}} more of {{name}}'s accounts only {{name}} can give.",
@@ -4720,12 +4711,8 @@ export const en = {
     key: {
       title: "API key",
       makers: "Claude, OpenAI, Gemini, OpenRouter and others",
-      sub: "You pay per use, straight to the provider.",
       create: "Create your {{provider}} API key",
       paste: "Paste it here",
-      forAll: "Every agent without a plan thinks with it.",
-      /** Before saving, opened for one agent: the key goes on that agent. */
-      forAgent: "{{agent}} will think with it.",
       saved: "Saved. Every agent without a plan thinks with it.",
       useForAll: "Use this key for everyone",
       /** A workspace endpoint ({{name}}, its own name) none of whose models has answered a test call. */
@@ -6102,7 +6089,6 @@ export const en = {
       newPassword: "New password",
       newValue: "New value",
       newValueHelp: "It replaces the saved one when you save.",
-      sealedHelp: "For safety, what's saved here never shows again.",
       keepValue: "Keep the current one",
       /** Under a saved value, for who may show or copy it. */
       saved: "Saved",
@@ -6113,7 +6099,6 @@ export const en = {
     },
     use: {
       title: "Recent uses",
-      none: "No one has used it yet.",
       fill: "{{agent}}, on {{host}}",
       fillSomewhere: "{{agent}} typed it",
       key: "{{agent}}, in a command",
@@ -6180,7 +6165,6 @@ export const en = {
     new: {
       open: "New item",
       title: "New item",
-      text: "Agents use it without seeing passwords or keys.",
       what: "What do you want to save?",
       who: "Who can use it",
       teamLocked: "Only people who manage the Vault can save team items. This one stays yours.",
@@ -6189,7 +6173,6 @@ export const en = {
       saved: "Saved to the Vault",
     },
     import: {
-      open: "Import",
       title: "Import passwords",
       dropTitle: "Drop the file here",
       dropText: "or click to choose it on your computer",
@@ -6280,7 +6263,6 @@ export const en = {
       forPersonal: "Its items are yours alone.",
       teamLocked: "Its items will be yours alone. Only who manages the Vault connects one for the team.",
       teamLockedPersonal: "Its items will be yours alone. Only who manages the Vault connects one to share.",
-      sealed: "What you type here is encrypted and never shown again.",
       connected_one: "{{name}} connected. {{count}} item came in.",
       connected_other: "{{name}} connected. {{count}} items came in.",
       ready: "Connected",
@@ -7583,8 +7565,6 @@ export const en = {
           haveNote:
             "You already have {{accounts}} here. For another account, copy the link and open it in a private window.",
           againNote: "Sign in again as {{account}}. {{name}} thinks with it again as soon as you're done.",
-          footSignIn: "You type your password on {{brand}}'s page.",
-          footKey: "The key goes encrypted straight to {{computer}}.",
           title: {
             claude_code: "Add a Claude account",
             codex: "Add a ChatGPT account",
@@ -7710,8 +7690,6 @@ export const en = {
         /** Who thinks as one change per screen (ADR 0032, addendum of 2026-11-10). */
         v2: {
           title: "Who thinks for {{name}}",
-          /** The first screen's footer note: one line. */
-          only: "Only for {{name}}.",
           /** A line on the first screen that opens effort, speed, context and the rest. */
           more: "More options",
           limitHelp: "Meanwhile {{name}} can think with another account that's already connected.",
@@ -7925,7 +7903,6 @@ export const en = {
     overview: {
       approvals_one: "{{count}} approval request",
       approvals_other: "{{count}} approval requests",
-      approvalsWait: "Waiting for the owner or an admin",
       seeApprovals: "See requests",
       does: "What {{name}} does",
       readAll: "Read all",
@@ -8299,7 +8276,6 @@ export const en = {
     },
     files: {
       title: "{{name}}'s files",
-      subtitle: "The Drive files {{name}} made or changed, newest first.",
       drive: "Open the Drive",
       search: "Search a file or channel",
       all: "All",
@@ -8308,7 +8284,6 @@ export const en = {
       emptyText: "Everything {{name}} delivers in a conversation is kept here.",
       ask: "Ask for a file",
       askText: "Put a summary of your work in a file.",
-      note: "Only files from conversations you can see.",
     },
     panel: {
       label: "{{name}}'s profile",
@@ -8733,8 +8708,6 @@ export const en = {
       identity: {
         name: "Identity",
         title: "Who it is",
-        lead: "How the team calls and recognizes it in chat.",
-        leadPersonal: "How you call and recognize it in chat.",
       },
       instructions: {
         name: "Instructions",
@@ -8744,19 +8717,15 @@ export const en = {
       tools: {
         name: "Tools and access",
         title: "Tools and access",
-        lead: "Choose how far {{name}} can go in each app.",
         leadNoAccess: "{{name}} starts without access to the workspace's apps.",
       },
       where: {
         name: "Where and who",
         title: "Where it works and with whom",
-        lead: "{{name}} joins the channels you check and has an owner on the team.",
-        leadPersonal: "{{name}} talks to you in its own chat and joins the group conversations you check.",
       },
       model: {
         name: "Model and budget",
         title: "Model and budget",
-        lead: "Who thinks behind it and how much it can spend per month.",
       },
       review: {
         name: "Review and create",
@@ -8917,7 +8886,6 @@ export const en = {
       customers: "Customers",
       operations: "Operations",
     },
-    startsAs: "Starts as {{name}}",
     name: "Name",
     namePlaceholder: "E.g. Iris",
     handle: "In chat",
@@ -8955,9 +8923,6 @@ export const en = {
     all: "All:",
     connectorsLabel: "Apps and levels",
     connectOther: "Connect another app",
-    approvalsNote: "Merge, deploy and rollback ask for approval in chat, unless the agent never asks.",
-    approverOwner: "{{name}} approves.",
-    approverAdmins: "An admin approves.",
     skillsTitle: "Workspace skills",
     skillsHelp: "Manuals {{name}} opens when needed.",
     importCard: "From another app",
@@ -9031,22 +8996,10 @@ export const en = {
     onlyContext: "Only the workspace context",
     noChannelsReview: "No channels: call it by @ or direct message",
     editSection: "Edit {{section}}",
-    hints: {
-      role: "Pick a starting point",
-      identity: "Called @{{handle}}",
-      instructions: "continues from here",
-      tools_one: "{{count}} app granted",
-      tools_other: "{{count}} apps granted",
-      noTools: "No apps: just talks",
-      where_one: "Joins {{count}} channel",
-      where_other: "Joins {{count}} channels",
-      review: "You can change everything later on the profile",
-    },
     noChannelsYet: "No channels yet",
     preview: {
       label: "Agent preview",
       title: "Preview",
-      draft: "Draft",
       show: "Show details",
       hide: "Hide details",
       uses: "Can use",
@@ -9707,7 +9660,6 @@ export const en = {
       "This server only opens on the computer it runs on, so the people you invite can't open their invitation.",
     localOnlyHow:
       "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}, or run agentes.chat on a server they can open. Then invite them.",
-    localOnlyHere: "Turn on Reach it from your phone and teammates. Then invite them.",
     never: "Never expires",
     untilDate: "Until {{date}}",
     validFor: "Works for {{ttl}} once made.",
@@ -12642,7 +12594,6 @@ export const en = {
     title: "Jev",
     about:
       "A fast model by TypeSafe, made for quick decisions. agentes.chat asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price.",
-    lead: "Helps your agents work as a team.",
     how: "How Jev works",
     why: {
       route: "Picks who answers",
@@ -12661,7 +12612,6 @@ export const en = {
       openKeys: "Open API keys",
       paste: "Paste it here",
       placeholder: "Your TypeSafe key",
-      sealed: "Encrypted on this server. Never shown again.",
       invalid: "TypeSafe didn't accept this key. Copy it again from the keys page.",
       savedNoCredit: "Saved. Add credit at TypeSafe and Jev starts by itself.",
     },
@@ -12722,10 +12672,6 @@ export const en = {
     of: "{{name}}'s",
     moreSpeed: "Speed and context window",
     whoThinks: "Who thinks",
-    /** Under an account in AI accounts: the agents that think with it (`names` lists them). */
-    thinks_one: "{{names}} thinks with it",
-    thinks_other: "{{names}} think with it",
-    thinksNone: "No agent thinks with it",
     bulk: {
       sub: "Pick the AI, then the agents that take it.",
     },
@@ -12748,7 +12694,6 @@ export const en = {
     },
     order: {
       title: "Order of use",
-      tip: "Which account agents use first",
       sub: "At a limit, agents move on to the next account.",
       group: "{{maker}} · {{computer}}",
       signedOut: "Disconnected · skipped",
@@ -12894,7 +12839,6 @@ export const en = {
       keyTitle: "Paste the key here",
       keyLabel: "{{plan}} key",
       keyShape: "That doesn't look like a key for {{plan}}. Copy the whole key.",
-      keySafe: "The key goes encrypted to {{computer}} and stays only there.",
       keySendFailed: "Couldn't send the key. Check that it's whole and try again.",
       keySending: "Sending the key to {{computer}}…",
       keySent: "Key sent. Finishing the sign-in on {{computer}}.",
@@ -13308,7 +13252,6 @@ export const en = {
       keyPlaceholder: "Paste here",
       test: "Test",
       tested: "It works. Voice messages now reach the agents as text.",
-      sealed: "Kept encrypted on your server and never shown again.",
       leaves: "Audio from voice messages goes to {{name}} to become text.",
       invalid: "The saved key doesn't open on this server. Paste it again.",
     },
@@ -15604,7 +15547,6 @@ export const en = {
       open: "Connect storage",
       edit: "Edit connection",
       pickTitle: "Where is your storage?",
-      pickText: "Pick the service. We'll show where to click there and what to paste here.",
       provider: {
         r2: "Cloudflare R2",
         s3: "Amazon S3",
@@ -16102,7 +16044,6 @@ export const en = {
     searchPlaceholder: "Search by name or what it does",
     empty: "No app matches “{{q}}”",
     emptyText: "You can connect any service by its address.",
-    none: "Agents start working in your tools, with only the access you allow.",
     noneTitle: "Connect your team's apps",
     noneTitlePersonal: "Connect your apps",
     connectedFilter: "Connected",
@@ -16381,7 +16322,6 @@ export const en = {
     toolsName: "{{name}} tools",
     connect: "Connect",
     apiKey: "API key",
-    apiKeyHelp: "Stored encrypted on the server. Nobody sees it again.",
     apiKeyInvalid: "Paste the API key (at least 8 characters).",
     serverUrl: "MCP server address",
     serverUrlInvalid: "Use an address that starts with https://.",
@@ -17479,7 +17419,6 @@ export const en = {
     title: "Review what the agent can do on its own",
     lead_one: "We sorted the {{count}} tool of {{name}}. What we couldn't tell asks for your approval.",
     lead_other: "We sorted the {{count}} tools of {{name}}. What we couldn't tell asks for your approval.",
-    catalogLead: "The {{name}} tools agents can get. Anything sensitive always asks for approval.",
     all_one: "The {{count}} tool, by subject",
     all_other: "All {{count}} tools, by subject",
     search: "Search tools",
@@ -17627,7 +17566,6 @@ export const en = {
     toolsTitle: "What {{name}} does",
     whoTitle: "Who can use {{name}}",
     oauthHelp: "You authorize on {{name}}'s page and come back here.",
-    urlHelp: "The server's https address.",
     name: "Name",
     namePlaceholder: "E.g. Support",
     continueIn: "Continue on {{name}}",
@@ -17791,7 +17729,6 @@ export const en = {
       /** The server said no to a connection that sent headers and no API key. */
       refused: "The server didn't accept these headers. Check their values, or connect with an API key.",
     },
-    nothingYet: "Agents get nothing until you choose who uses it.",
     replace: "Replaces the current sign-in. Who uses it stays the same.",
     replaceUnchecked:
       "Sign in to the same account as before. We can't check which one it is, and who uses it stays the same.",
@@ -17890,10 +17827,8 @@ export const en = {
       render: "Render",
       other: "Another server",
     },
-    nameHelp: "How the database shows for you and for the agents.",
     namePlaceholder: "E.g.: Production",
     url: "Database address",
-    urlHelp: "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents.",
     urlPlaceholder: "postgres://user:password@host/db",
     urlInvalid: "Paste an address that starts with postgres://, or fill in the fields under Advanced.",
     scope: "Which databases",
@@ -18074,7 +18009,6 @@ export const en = {
     addressInvalid: "Type a valid email, like you@company.com.",
     icloudHint: "Use your iCloud Mail address, like name@icloud.com, even if your Apple Account uses {{name}}.",
     password: "App password",
-    passwordHelp: "Stored encrypted on the server. Nobody sees it again.",
     passwordInvalid: "Paste the app password.",
     whatIs: "What is an app password?",
     whatIsText:
@@ -19528,8 +19462,6 @@ export const en = {
         automation: "Automation",
       },
     },
-    leadCloud: "Where your agents work: the workspace computer and the devices people connect.",
-    lead: "Your agents can work on connected computers, phones and browsers.",
     connect: "Connect a device",
     connectPhone: "Connect a phone",
     connectComputer: "Connect a computer",
@@ -20100,10 +20032,8 @@ export const en = {
         "Xcode on {{mac}} waits for its license to be accepted. Run this in Terminal, it asks for the Mac's password.",
       xcodeFix: {
         /** Apple's name "Command Line Tools" stays in English. Above "Fix it for me". */
-        commandLineTools:
-          "The Mac still uses the Command Line Tools. Fixing it asks for the Mac's password, in a window that opens on that Mac.",
-        license:
-          "Xcode on {{mac}} waits for its license to be accepted. Fixing it asks for the Mac's password, in a window that opens on that Mac.",
+        commandLineTools: "The Mac still uses the Command Line Tools.",
+        license: "Xcode on {{mac}} waits for its license to be accepted.",
         fix: "Fix it for me",
         update: "Update it for me",
         terminal: "I'd rather use Terminal",
@@ -21027,11 +20957,9 @@ export const en = {
       secretDelivered: "Delivered",
       secretDeclined: "Declined",
       someone: "someone",
-      when: "When",
       sent: "What was sent",
       details: "Details",
       hidden: "hidden",
-      sentHint: "Passwords and keys are never kept here. Long texts are cut.",
       tech: "Technical detail",
       techAction: "Action",
       techTool: "Tool",
@@ -21365,7 +21293,6 @@ export const en = {
     removeDefaultBlocked: "Pick another default key before deleting this one.",
     provider: "Provider",
     keysTitle: "Provider keys",
-    keysSubtitle: "Encrypted on the server and never shown again. Agents use the key you choose.",
     keyEndsIn: "Ends in {{hint}}",
     keyAdded: "Added {{when}}",
     makeDefault: "Make default",
@@ -21473,7 +21400,6 @@ export const en = {
           openSite: "Open GIPHY Developers",
           paste: "Paste it here",
           placeholder: "Your GIPHY key",
-          sealed: "Encrypted on this server. Never shown again.",
         },
         state: { off: "Off", on: "On", invalid: "Invalid key" },
         line: {
@@ -21502,7 +21428,6 @@ export const en = {
       channels: "Channels and people in the sidebar",
       roles: "Inviting people, with roles for what each one can do",
       admin: "Approving for others and the audit log, back in Settings",
-      stays: "Your agents, conversations, routines and files stay as they are.",
       name: "Workspace name",
       confirm: "Switch to team",
       done: "{{name}} is now a team workspace.",
@@ -21516,7 +21441,6 @@ export const en = {
       bubbles: "Conversations open as bubbles",
       others_one: "The other person here sees it this way too",
       others_other: "The {{count}} other people here see it this way too",
-      stays: "Nothing is lost: agents, conversations, routines, files and everyone's access stay as they are.",
       confirm: "Switch to personal",
       done: "This workspace is now personal.",
     },
@@ -24619,7 +24543,7 @@ export const en = {
     pictureNow: "A moment ago",
     choose: "Choose a computer",
     status: {
-      available: "Available · nobody's using it",
+      available: "Available",
       working: "Working · {{now}}",
       workingPlain: "Working",
       needsYou: "Needs you · {{ask}}",
@@ -25186,7 +25110,6 @@ export const en = {
     search: "Search agents",
     list: "Agents",
     empty: "No agent matches “{{q}}”",
-    noConnectors: "No apps",
     more: "+{{count}}",
   },
   // Dashboards (ADR 0135): the boards' page, a board, its dialogs. The web and the phone add their own keys here.
@@ -25356,7 +25279,6 @@ export const en = {
       stillWorking: "Still working. Real data can take a minute or two.",
       failedTitle: "{{name}} couldn't build it",
       whoButton: "Who looks after it: {{name}}",
-      whoHint: "Whoever looks after it builds the widget from what it reads through its apps.",
       alert: "Alert",
       alertOn: "Alerts",
       alertDone: "Done",
@@ -26185,7 +26107,6 @@ export const en = {
       text: "Use a subscription you already have. Nothing changes in your plan.",
       others: "Another plan",
       free: "Start free",
-      without: "Without an AI, agents don't answer.",
       later: "Not now",
     },
   },

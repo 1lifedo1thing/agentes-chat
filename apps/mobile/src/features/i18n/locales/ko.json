@@ -2212,8 +2212,6 @@
     "stepOf": "{{step}}/{{total}}",
     "forAgent": "{{name}}용. 계정은 {{computer}}에 남아요.",
     "forAgent_female": "{{name}}용. 계정은 {{computer}}에 남아요.",
-    "forAgentKey": "{{name}}은(는) 이 키로 생각해요. 사용한 만큼 제공사에 직접 결제해요.",
-    "forAgentKey_female": "{{name}}은(는) 이 키로 생각해요. 사용한 만큼 제공사에 직접 결제해요.",
     "useOn": "{{name}}에 사용",
     "useOn_female": "{{name}}에 사용"
   },
@@ -2623,8 +2621,7 @@
       "routine": "루틴 {{name}}"
     },
     "uses": {
-      "title": "최근 사용",
-      "none": "아직 사용하지 않았어요."
+      "title": "최근 사용"
     },
     "card": {
       "save": "Vault에 저장",

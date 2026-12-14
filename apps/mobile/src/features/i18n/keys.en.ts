@@ -2590,9 +2590,6 @@ export const featureKeysEn = {
     /** Under an agent's own sign-in's title: for whom, and where the account stays. */
     forAgent: "For {{name}}. The account stays on {{computer}}.",
     forAgent_female: "For {{name}}. The account stays on {{computer}}.",
-    /** Under an agent's API key's title. */
-    forAgentKey: "{{name}} will think with it. You pay for use, straight to the provider.",
-    forAgentKey_female: "{{name}} will think with it. You pay for use, straight to the provider.",
     /** The key screen's one button: saves the key and puts the agent on it. */
     useOn: "Use on {{name}}",
     useOn_female: "Use on {{name}}",
@@ -3064,7 +3061,6 @@ export const featureKeysEn = {
     },
     uses: {
       title: "Recent uses",
-      none: "Not used yet.",
     },
     card: {
       save: "Save to the Vault",

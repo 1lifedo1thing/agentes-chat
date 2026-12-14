@@ -232,7 +232,6 @@
       "title": "谁可以{{short}}",
       "everyoneDesc": "工作区中的每个人",
       "some": "仅部分角色",
-      "owners": "所有者始终可以。",
       "losing": "将不再可以：",
       "gaining": "将可以：",
       "everyoneGains": "所有人都将可以。",
@@ -2456,9 +2455,7 @@
     "tooMany_other": "过去一小时内创建的登录码过多。{{count}} 分钟后可以创建新的登录码。",
     "localOnly": "这台服务器只能在运行它的电脑上打开，所以你的手机无法访问它。",
     "localOnlyHow": "在那台电脑的 agentes.chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，然后回到这里。",
-    "localOnlyHere": "打开“从你的手机和队友那里访问”，然后回到这里。",
     "title": "在其他设备上打开",
-    "rowHint": "在手机或另一台电脑上登录",
     "tabPhone": "手机",
     "tabComputer": "电脑",
     "localOnlyComputer": "这台服务器只能在运行它的电脑上打开，所以其他电脑无法访问它。",
@@ -2538,8 +2535,7 @@
         "lead": "现在可以回到聊天了。"
       },
       "connectAi": {
-        "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。",
-        "forAgents_other": "{{agents}} 会用它思考。"
+        "lead": "用你的 AI 套餐登录，或添加一个 API 密钥。"
       },
       "connect": {
         "lead": {
@@ -2740,8 +2736,6 @@
       "dragSector": "拖到一个智能体上，让这个部门的智能体向它汇报"
     },
     "map": {
-      "lead": "谁负责这些智能体、它们在哪些频道、各自独立做什么、哪些在等人处理。虚线表示过去一天里互相求助过的智能体。",
-      "short": "谁负责每个智能体，以及它在哪里工作。",
       "lodi": "和你一起整理团队",
       "hint": "把智能体拖到另一个频道，{{name}} 会准备好更改，由你来应用",
       "proposed": "{{name}} 已在你们的对话中准备好更改。请在那里应用。",
@@ -2756,7 +2750,8 @@
       "emptyViewer": "管理智能体的成员把它们加入频道后，地图会显示在这里。",
       "others": "其他频道",
       "band": "主管",
-      "reportsTo": "向 {{name}} 汇报"
+      "reportsTo": "向 {{name}} 汇报",
+      "asked": "虚线：过去一天内互相询问过的智能体。"
     },
     "sectors": {
       "ask": "和 {{name}} 对话",
@@ -3822,7 +3817,6 @@
       "title": "已连接",
       "other": "或连接其他",
       "manageKeys": "管理或删除密钥",
-      "pickLine": "选择一个已在这里连接的账号。{{name}} 会用它思考。",
       "onlyOwner_other": "还有 {{count}} 个账号，只有 {{name}} 能提供。",
       "moreAgents_other": "以及另外 {{count}} 个智能体",
       "plenty": "余量充足"
@@ -3947,11 +3941,8 @@
     "key": {
       "title": "API 密钥",
       "makers": "Claude、OpenAI、Gemini、OpenRouter 等",
-      "sub": "按用量付费，直接付给服务商。",
       "create": "创建你的 {{provider}} API 密钥",
       "paste": "粘贴到这里",
-      "forAll": "所有没有套餐的智能体都用它来思考。",
-      "forAgent": "{{agent}} 将用它思考。",
       "saved": "已保存。所有没有套餐的智能体都用它来思考。",
       "useForAll": "为所有人使用此密钥",
       "untested": "{{name}} 的模型还没有通过测试。",
@@ -5164,7 +5155,6 @@
       "newPassword": "新密码",
       "newValue": "新值",
       "newValueHelp": "保存时会替换已保存的值。",
-      "sealedHelp": "为了安全，这里保存的内容不会再显示。",
       "keepValue": "保留当前值",
       "saved": "已保存",
       "delete": "删除",
@@ -5174,7 +5164,6 @@
     },
     "use": {
       "title": "最近使用",
-      "none": "还没有人使用过。",
       "fill": "{{agent}}，在 {{host}}",
       "fillSomewhere": "{{agent}} 输入了它",
       "key": "{{agent}}，在命令中",
@@ -5234,7 +5223,6 @@
     "new": {
       "open": "新建项目",
       "title": "新建项目",
-      "text": "智能体使用时看不到密码或密钥。",
       "what": "你想保存什么？",
       "who": "谁可以使用",
       "teamLocked": "只有管理 Vault 的人才能保存团队项目。此项将保留为你的个人项目。",
@@ -5243,7 +5231,6 @@
       "saved": "已保存到 Vault"
     },
     "import": {
-      "open": "导入",
       "title": "导入密码",
       "dropTitle": "将文件拖放到这里",
       "dropText": "或点击从电脑中选择",
@@ -5321,7 +5308,6 @@
       "forPersonal": "其中的项目只属于你。",
       "teamLocked": "其中的项目将只属于你。只有管理 Vault 的人才能为团队连接。",
       "teamLockedPersonal": "其中的项目将只属于你。只有管理 Vault 的人才能连接一个用于共享。",
-      "sealed": "你在这里输入的内容会加密，不会再次显示。",
       "connected_other": "已连接 {{name}}。导入了 {{count}} 个项目。",
       "ready": "已连接",
       "syncing": "正在同步",
@@ -6494,8 +6480,6 @@
           "againTitle": "重新登录 {{brand}}",
           "haveNote": "你在这里已经有 {{accounts}}。要用其他账号，请复制链接并在无痕窗口中打开。",
           "againNote": "以 {{account}} 重新登录。你一完成，{{name}} 就会再次用它思考。",
-          "footSignIn": "你在 {{brand}} 的页面上输入密码。",
-          "footKey": "密钥会加密后直接发送到 {{computer}}。",
           "title": {
             "claude_code": "添加 Claude 账号",
             "codex": "添加 ChatGPT 账号",
@@ -6587,7 +6571,6 @@
         "offCloud": "{{computer}} 无响应",
         "v2": {
           "title": "{{name}} 的思考方式",
-          "only": "仅适用于 {{name}}。",
           "more": "更多选项",
           "limitHelp": "在此期间，{{name}} 可以用另一个已连接的账号思考。",
           "fullWait": "达到上限时，{{name}} 会等到套餐续期。",
@@ -6766,7 +6749,6 @@
     },
     "overview": {
       "approvals_other": "{{count}} 个审批请求",
-      "approvalsWait": "等待所有者或管理员处理",
       "seeApprovals": "查看请求",
       "does": "{{name}} 做什么",
       "does_female": "{{name}} 做什么",
@@ -7090,8 +7072,6 @@
     "files": {
       "title": "{{name}} 的文件",
       "title_female": "{{name}} 的文件",
-      "subtitle": "{{name}} 创建或修改的 Drive 文件，最新的在前。",
-      "subtitle_female": "{{name}} 创建或修改的 Drive 文件，最新的在前。",
       "drive": "打开 Drive",
       "search": "搜索文件或频道",
       "all": "全部",
@@ -7100,8 +7080,7 @@
       "empty": "可以让它做报告、表格或文档",
       "emptyText": "{{name}} 在对话中交付的内容都保存在这里。",
       "ask": "请它做文件",
-      "askText": "把你的工作总结成一个文件。",
-      "note": "只显示你能看到的对话中的文件。"
+      "askText": "把你的工作总结成一个文件。"
     },
     "panel": {
       "label": "{{name}} 的资料",
@@ -7505,9 +7484,7 @@
       },
       "identity": {
         "name": "身份",
-        "title": "它是谁",
-        "lead": "团队在聊天中如何称呼和认出它。",
-        "leadPersonal": "你在聊天中如何称呼和认出它。"
+        "title": "它是谁"
       },
       "instructions": {
         "name": "指令",
@@ -7517,19 +7494,15 @@
       "tools": {
         "name": "工具和访问权限",
         "title": "工具和访问权限",
-        "lead": "选择 {{name}} 在每个应用中能做到什么程度。",
         "leadNoAccess": "{{name}} 开始时没有工作区应用的访问权限。"
       },
       "where": {
         "name": "在哪里，和谁",
-        "title": "在哪里工作，和谁一起",
-        "lead": "{{name}} 会加入你勾选的频道，并在团队中有一位负责人。",
-        "leadPersonal": "{{name}} 会在专属聊天里和你交流，并加入你勾选的群聊。"
+        "title": "在哪里工作，和谁一起"
       },
       "model": {
         "name": "模型和预算",
-        "title": "模型和预算",
-        "lead": "由谁在背后思考，以及每月能花多少。"
+        "title": "模型和预算"
       },
       "review": {
         "name": "检查并创建",
@@ -7692,7 +7665,6 @@
       "customers": "客户",
       "operations": "运营"
     },
-    "startsAs": "以 {{name}} 为起点",
     "name": "名称",
     "namePlaceholder": "例如：Iris",
     "handle": "在聊天中",
@@ -7735,9 +7707,6 @@
     "all": "全部：",
     "connectorsLabel": "应用和权限级别",
     "connectOther": "连接其他应用",
-    "approvalsNote": "合并、部署和回滚会在聊天中请求审批，除非智能体设为“从不询问”。",
-    "approverOwner": "由 {{name}} 审批。",
-    "approverAdmins": "由管理员审批。",
     "skillsTitle": "工作区的技能",
     "skillsHelp": "{{name}} 需要时会查阅的手册。",
     "importCard": "来自其他应用",
@@ -7803,20 +7772,10 @@
     "onlyContext": "只有工作区的背景信息",
     "noChannelsReview": "没有频道：通过 @ 或私信叫它",
     "editSection": "编辑{{section}}",
-    "hints": {
-      "role": "选一个起点",
-      "identity": "称为 @{{handle}}",
-      "instructions": "从这里继续",
-      "tools_other": "已授权 {{count}} 个应用",
-      "noTools": "没有应用：只聊天",
-      "where_other": "加入 {{count}} 个频道",
-      "review": "之后都可以在个人资料中修改"
-    },
     "noChannelsYet": "还没有频道",
     "preview": {
       "label": "智能体预览",
       "title": "预览",
-      "draft": "草稿",
       "show": "显示详情",
       "hide": "隐藏详情",
       "uses": "可以使用",
@@ -8401,7 +8360,6 @@
     "linkFailed": "无法创建链接。{{cause}}",
     "localOnly": "这台服务器只能在运行它的电脑上打开，所以你邀请的人打不开邀请。",
     "localOnlyHow": "在那台电脑的 agentes.chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，或者在他们能打开的服务器上运行 agentes.chat。然后再邀请他们。",
-    "localOnlyHere": "打开“从你的手机和队友那里访问”，然后再邀请他们。",
     "never": "永不过期",
     "untilDate": "至 {{date}}",
     "validFor": "创建后 {{ttl}}内有效。",
@@ -11293,7 +11251,6 @@
   "jev": {
     "title": "Jev",
     "about": "TypeSafe 推出的快速模型，专为快速决策而生。agentes.chat 会问它一些小问题，比如该由谁来回复。费用直接付给 TypeSafe，或以同样的价格通过 OpenRouter 支付。",
-    "lead": "帮你的智能体像团队一样协作。",
     "how": "Jev 如何工作",
     "why": {
       "route": "决定谁来回复",
@@ -11312,7 +11269,6 @@
       "openKeys": "打开 API 密钥",
       "paste": "粘贴到这里",
       "placeholder": "你的 TypeSafe 密钥",
-      "sealed": "已在此服务器上加密，不会再次显示。",
       "invalid": "TypeSafe 不接受这个密钥。请从密钥页面重新复制。",
       "savedNoCredit": "已保存。在 TypeSafe 充值后，Jev 会自动开始工作。"
     },
@@ -11368,8 +11324,6 @@
     "of": "{{name}} 的",
     "moreSpeed": "速度和上下文窗口",
     "whoThinks": "由谁思考",
-    "thinks_other": "{{names}} 用它思考",
-    "thinksNone": "没有智能体用它思考",
     "bulk": {
       "sub": "先选 AI，再选使用它的智能体。"
     },
@@ -11391,7 +11345,6 @@
     },
     "order": {
       "title": "使用顺序",
-      "tip": "智能体先用哪个账号",
       "sub": "达到上限时，智能体会换到下一个账号。",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "已断开 · 跳过",
@@ -11522,7 +11475,6 @@
       "keyTitle": "在这里粘贴密钥",
       "keyLabel": "{{plan}} 密钥",
       "keyShape": "这看起来不像 {{plan}} 密钥。请复制完整的密钥。",
-      "keySafe": "密钥会加密发送到 {{computer}}，并只保存在那里。",
       "keySendFailed": "无法发送密钥。请确认密钥完整后重试。",
       "keySending": "正在把密钥发送到 {{computer}}…",
       "keySent": "密钥已发送。正在 {{computer}} 上完成登录。",
@@ -11885,7 +11837,6 @@
       "keyPlaceholder": "粘贴到这里",
       "test": "测试",
       "tested": "可以用了。现在语音消息会以文字形式传给智能体。",
-      "sealed": "加密保存在你的服务器上，不会再次显示。",
       "leaves": "语音消息的音频会发送到 {{name}} 转成文字。",
       "invalid": "保存的密钥无法在这台服务器上打开。请重新粘贴。"
     },
@@ -13924,7 +13875,6 @@
       "open": "连接存储",
       "edit": "编辑连接",
       "pickTitle": "你的存储在哪里？",
-      "pickText": "选择服务。我们会告诉你在那边点哪里、在这里粘贴什么。",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -14338,7 +14288,6 @@
     "searchPlaceholder": "按名称或功能搜索",
     "empty": "没有与“{{q}}”匹配的应用",
     "emptyText": "你可以通过地址连接任意服务。",
-    "none": "智能体会在你的工具里工作，只使用你允许的权限。",
     "noneTitle": "连接团队的应用",
     "noneTitlePersonal": "连接你的应用",
     "connectedFilter": "已连接",
@@ -14878,7 +14827,6 @@
     "toolsName": "{{name}} 的工具",
     "connect": "连接",
     "apiKey": "API 密钥",
-    "apiKeyHelp": "加密保存在服务器上，之后任何人都无法再查看。",
     "apiKeyInvalid": "请粘贴 API 密钥（至少 8 个字符）。",
     "serverUrl": "MCP 服务器地址",
     "serverUrlInvalid": "请使用以 https:// 开头的地址。",
@@ -15936,7 +15884,6 @@
   "toolReview": {
     "title": "检查智能体可以自行做什么",
     "lead_other": "我们已为 {{name}} 的 {{count}} 个工具分好类。无法判断的会先请你审批。",
-    "catalogLead": "智能体可以获得的 {{name}} 工具。任何敏感操作都始终需要审批。",
     "all_other": "全部 {{count}} 个工具，按主题分类",
     "search": "搜索工具",
     "clearSearch": "清除搜索",
@@ -16079,7 +16026,6 @@
     "toolsTitle": "{{name}} 能做什么",
     "whoTitle": "谁可以使用 {{name}}",
     "oauthHelp": "你在 {{name}} 的页面上授权，然后回到这里。",
-    "urlHelp": "服务器的 https 地址。",
     "name": "名称",
     "namePlaceholder": "例如：客服",
     "continueIn": "在 {{name}} 上继续",
@@ -16199,7 +16145,6 @@
       "undo": "撤销",
       "refused": "服务器没有接受这些标头。请检查它们的值，或用 API 密钥连接。"
     },
-    "nothingYet": "在你选择谁使用之前，智能体什么也拿不到。",
     "replace": "替换当前的登录，使用者保持不变。",
     "replaceUnchecked": "请登录与之前相同的账号。我们无法核实是哪个账号，使用者保持不变。",
     "newAccountUnchecked": "请登录一个尚未连接的账号，我们无法核实。",
@@ -16283,10 +16228,8 @@
       "render": "Render",
       "other": "其他服务器"
     },
-    "nameHelp": "这个数据库对你和智能体显示的名称。",
     "namePlaceholder": "例如：生产环境",
     "url": "数据库地址",
-    "urlHelp": "以 postgres:// 开头。加密保存，之后没人能再看到，智能体也不能。",
     "urlPlaceholder": "postgres://user:password@host/db",
     "urlInvalid": "请粘贴以 postgres:// 开头的地址，或填写“高级”下的各项。",
     "scope": "哪些数据库",
@@ -16477,7 +16420,6 @@
     "addressInvalid": "请输入有效的邮箱，比如 you@company.com。",
     "icloudHint": "请使用你的 iCloud 邮件地址，比如 name@icloud.com，即使你的 Apple 账户使用的是 {{name}}。",
     "password": "应用专用密码",
-    "passwordHelp": "在服务器上加密存储。之后谁也看不到。",
     "passwordInvalid": "请粘贴应用专用密码。",
     "whatIs": "什么是应用专用密码？",
     "whatIsText": "专供智能体使用的密码。你在邮箱服务商的网站上创建，随时可以删除，不会影响你自己的密码。",
@@ -17802,8 +17744,6 @@
         "automation": "自动化"
       }
     },
-    "leadCloud": "你的智能体工作的地方：工作区的电脑，以及成员连接的设备。",
-    "lead": "智能体可以在已连接的电脑、手机和浏览器中工作。",
     "connect": "连接设备",
     "connectPhone": "连接手机",
     "connectComputer": "连接电脑",
@@ -18301,8 +18241,8 @@
       "xcodeCommandLineTools": "这台 Mac 仍在使用 Command Line Tools。在终端中运行下面的命令，它会要求输入 Mac 的密码。",
       "xcodeLicense": "{{mac}} 上的 Xcode 正在等待接受其许可协议。在终端中运行下面的命令，它会要求输入 Mac 的密码。",
       "xcodeFix": {
-        "commandLineTools": "这台 Mac 仍在使用 Command Line Tools。修复需要输入 Mac 的密码，窗口会在那台 Mac 上打开。",
-        "license": "{{mac}} 上的 Xcode 正等待接受许可协议。修复需要输入 Mac 的密码，窗口会在那台 Mac 上打开。",
+        "commandLineTools": "这台 Mac 仍在使用 Command Line Tools。",
+        "license": "{{mac}} 上的 Xcode 正等待接受许可协议。",
         "fix": "帮我修复",
         "update": "帮我更新",
         "terminal": "我想用终端",
@@ -19106,11 +19046,9 @@
       "secretDelivered": "已提供",
       "secretDeclined": "已拒绝",
       "someone": "某人",
-      "when": "时间",
       "sent": "发送的内容",
       "details": "详情",
       "hidden": "已隐藏",
-      "sentHint": "这里从不保存密码和密钥。长文本会被截断。",
       "tech": "技术细节",
       "techAction": "操作",
       "techTool": "工具",
@@ -19407,7 +19345,6 @@
     "removeDefaultBlocked": "删除前请先选择另一个默认密钥。",
     "provider": "服务商",
     "keysTitle": "服务商密钥",
-    "keysSubtitle": "在服务器上加密保存，不会再显示。智能体使用你选择的密钥。",
     "keyEndsIn": "结尾为 {{hint}}",
     "keyAdded": "{{when}}添加",
     "makeDefault": "设为默认",
@@ -19507,8 +19444,7 @@
           "appHint": "免费：选择 API，然后复制应用的密钥。",
           "openSite": "打开 GIPHY Developers",
           "paste": "粘贴到这里",
-          "placeholder": "你的 GIPHY 密钥",
-          "sealed": "已在此服务器上加密，不会再次显示。"
+          "placeholder": "你的 GIPHY 密钥"
         },
         "state": {
           "off": "已关闭",
@@ -19537,7 +19473,6 @@
       "channels": "侧边栏中的频道和成员",
       "roles": "邀请成员，并用角色决定每个人能做什么",
       "admin": "代他人审批和审计日志，回到设置中",
-      "stays": "你的智能体、对话、例行任务和文件都保持不变。",
       "name": "工作区名称",
       "confirm": "切换为团队",
       "done": "{{name}} 现在是团队工作区。"
@@ -19550,7 +19485,6 @@
       "settings": "设置变短，其余的在“高级”里",
       "bubbles": "对话以气泡形式打开",
       "others_other": "这里的其他 {{count}} 人看到的也会是这样",
-      "stays": "什么都不会丢失：智能体、对话、例行任务、文件和每个人的访问权限都保持不变。",
       "confirm": "切换为个人",
       "done": "这个工作区现在是个人工作区。"
     },
@@ -22283,7 +22217,7 @@
     "pictureNow": "刚刚",
     "choose": "选择电脑",
     "status": {
-      "available": "空闲 · 无人使用",
+      "available": "空闲",
       "working": "工作中 · {{now}}",
       "workingPlain": "工作中",
       "needsYou": "需要你 · {{ask}}",
@@ -22821,7 +22755,6 @@
     "search": "搜索智能体",
     "list": "智能体",
     "empty": "没有与“{{q}}”匹配的智能体",
-    "noConnectors": "无应用",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -22977,7 +22910,6 @@
       "stillWorking": "仍在处理。真实数据可能需要一两分钟。",
       "failedTitle": "{{name}} 未能制作成功",
       "whoButton": "由谁负责：{{name}}",
-      "whoHint": "负责的智能体会根据它通过应用读取的内容制作小组件。",
       "alert": "提醒",
       "alertOn": "提醒已开",
       "alertDone": "完成",
@@ -23748,7 +23680,6 @@
       "text": "用你已有的订阅即可，你的套餐不会有任何变化。",
       "others": "其他套餐",
       "free": "免费开始",
-      "without": "没有 AI，智能体不会回复。",
       "later": "暂时不用"
     }
   },

@@ -5683,10 +5683,6 @@
     "value": "For {{name}}. The account stays on {{computer}}.",
     "female": "For {{name}}. The account stays on {{computer}}."
   },
-  "ai.forAgentKey": {
-    "value": "{{name}} will think with it. You pay for use, straight to the provider.",
-    "female": "{{name}} will think with it. You pay for use, straight to the provider."
-  },
   "ai.useOn": {
     "value": "Use on {{name}}",
     "female": "Use on {{name}}"
@@ -6714,9 +6710,6 @@
   },
   "vault.uses.title": {
     "value": "Recent uses"
-  },
-  "vault.uses.none": {
-    "value": "Not used yet."
   },
   "vault.card.save": {
     "value": "Save to the Vault"

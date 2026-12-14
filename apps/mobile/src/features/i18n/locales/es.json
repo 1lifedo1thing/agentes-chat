@@ -2422,8 +2422,6 @@
     "stepOf": "{{step}} de {{total}}",
     "forAgent": "Para {{name}}. La cuenta se queda en {{computer}}.",
     "forAgent_female": "Para {{name}}. La cuenta se queda en {{computer}}.",
-    "forAgentKey": "{{name}} pensará con ella. Pagas por uso, directo al proveedor.",
-    "forAgentKey_female": "{{name}} pensará con ella. Pagas por uso, directo al proveedor.",
     "useOn": "Usar en {{name}}",
     "useOn_female": "Usar en {{name}}"
   },
@@ -2853,8 +2851,7 @@
       "routine": "rutina {{name}}"
     },
     "uses": {
-      "title": "Usos recientes",
-      "none": "Aún no se ha usado."
+      "title": "Usos recientes"
     },
     "card": {
       "save": "Guardar en el Vault",

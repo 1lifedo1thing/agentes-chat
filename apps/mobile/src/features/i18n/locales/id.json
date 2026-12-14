@@ -2212,8 +2212,6 @@
     "stepOf": "{{step}} dari {{total}}",
     "forAgent": "Untuk {{name}}. Akunnya tetap di {{computer}}.",
     "forAgent_female": "Untuk {{name}}. Akunnya tetap di {{computer}}.",
-    "forAgentKey": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
-    "forAgentKey_female": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
     "useOn": "Pakai di {{name}}",
     "useOn_female": "Pakai di {{name}}"
   },
@@ -2623,8 +2621,7 @@
       "routine": "rutinitas {{name}}"
     },
     "uses": {
-      "title": "Penggunaan terbaru",
-      "none": "Belum pernah digunakan."
+      "title": "Penggunaan terbaru"
     },
     "card": {
       "save": "Simpan ke Vault",

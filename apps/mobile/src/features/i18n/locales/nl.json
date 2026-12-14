@@ -2319,8 +2319,6 @@
     "stepOf": "{{step}} van {{total}}",
     "forAgent": "Voor {{name}}. Het account blijft op {{computer}}.",
     "forAgent_female": "Voor {{name}}. Het account blijft op {{computer}}.",
-    "forAgentKey": "{{name}} denkt ermee. Je betaalt per gebruik, rechtstreeks aan de aanbieder.",
-    "forAgentKey_female": "{{name}} denkt ermee. Je betaalt per gebruik, rechtstreeks aan de aanbieder.",
     "useOn": "Gebruiken voor {{name}}",
     "useOn_female": "Gebruiken voor {{name}}"
   },
@@ -2743,8 +2741,7 @@
       "routine": "routine {{name}}"
     },
     "uses": {
-      "title": "Recent gebruik",
-      "none": "Nog niet gebruikt."
+      "title": "Recent gebruik"
     },
     "card": {
       "save": "Opslaan in de Vault",
