@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { apiBudgets, manyUsageRows, usageAtTheLimit, usageRunsOut } from "../../test/fakes/usage-overview";
 import { ORG_ID } from "../app";
-import { dialogOpen, onPage, press } from "../plays";
+import { dialogOpen, onPage } from "../plays";
 import { asMember, settingsScreen } from "./page";
 
 const meta = {
@@ -67,13 +67,17 @@ export const PickAccount: StoryObj = settingsScreen(`/org/${ORG_ID}/settings/usa
   },
 });
 
-/** The answer's account opened from its See details: its week at the limit drawn, its limits now and its own use. */
+/**
+ * The answer's account opened from its See details: its week at the limit drawn, its limits now and its own use. The
+ * button and the account's chart are found by where they are, not by their words: the long-text stories play in German
+ * too.
+ */
 export const AccountAtTheLimit: StoryObj = {
   ...settingsScreen(`/org/${ORG_ID}/settings/usage`, {
     state: usageAtTheLimit,
     play: async () => {
-      await press("See details");
-      await within(document.body).findByRole("region", { name: "Limits now" }, { timeout: 5000 });
+      await userEvent.click(await onPage(".uso-top .uso-act > button:last-child"));
+      await onPage(".uso-top .uso-burn");
     },
   }),
   tags: ["long-text"],
