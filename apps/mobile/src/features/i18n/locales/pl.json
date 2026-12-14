@@ -3687,9 +3687,7 @@
     "you": "Ty",
     "speaking": "{{name}} mówi",
     "chip": {
-      "listening": "Słucha",
       "thinking": "Myśli",
-      "speaking": "Mówi",
       "ringing": "Dzwoni",
       "joining": "{{name}} zaraz dołączy"
     },

@@ -3687,9 +3687,7 @@
     "you": "Вы",
     "speaking": "{{name}} говорит",
     "chip": {
-      "listening": "Слушает",
       "thinking": "Думает",
-      "speaking": "Говорит",
       "ringing": "Звонит",
       "joining": "{{name}} сейчас присоединится"
     },

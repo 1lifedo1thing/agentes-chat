@@ -3791,9 +3791,7 @@ export const featureKeysEn = {
     you: "You",
     speaking: "{{name}} is speaking",
     chip: {
-      listening: "Listening",
       thinking: "Thinking",
-      speaking: "Speaking",
       ringing: "Ringing",
       joining: "{{name}} will join in a moment",
     },
