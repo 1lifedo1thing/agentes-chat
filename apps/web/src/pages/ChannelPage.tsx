@@ -4187,10 +4187,6 @@ const Timeline = memo(function Timeline({
   );
   const shownMessages = useMemo(() => items.flatMap((i) => (i.kind === "message" ? [i.message] : [])), [items]);
   const myId = useOrg().me.user.id;
-  // A reply or a change of day ends a run, but only a newer message of mine moves the visible check.
-  const latestOwnId = shownMessages.findLast(
-    (m) => m.author.type === "person" && m.author.id === myId && !noticeOf(m.meta),
-  )?.id;
   const answers = useMemo(
     () => answerIds(shownMessages.map((m) => ({ id: m.id, mine: m.author.type === "person" && m.author.id === myId }))),
     [shownMessages, myId],
@@ -4327,7 +4323,6 @@ const Timeline = memo(function Timeline({
           lastOfRun={Boolean(m.agentRunId && lastByRun.get(m.agentRunId) === item.key)}
           dmPersonId={dmPersonId}
           seen={m.id === seenId}
-          latestOwn={m.id === latestOwnId}
           helping={m.agentRunId && !isMediaAfterReply(m.meta) ? consultGroups.helping.get(m.agentRunId) : undefined}
           run={run}
           answer={answers.has(m.id)}
@@ -5181,7 +5176,6 @@ export const TimelineMessage = memo(function TimelineMessage({
   lastOfRun = false,
   dmPersonId,
   seen = false,
-  latestOwn = false,
   helping,
   readOnly = false,
   run = "solo",
@@ -5205,8 +5199,6 @@ export const TimelineMessage = memo(function TimelineMessage({
   dmPersonId?: string;
   /** My latest message, which they read: their face in that slot. */
   seen?: boolean;
-  /** My latest message in this conversation keeps its check visible in the bubble. */
-  latestOwn?: boolean;
   /** Posted by a run answering another agent's question from here: "ajudando o Theo · Ver conversa". */
   helping?: RunConsultation;
   /** Shown where the person can't act on it (a question opened in the panel): no feedback, reactions or menu. */
@@ -5625,7 +5617,6 @@ export const TimelineMessage = memo(function TimelineMessage({
         }
         grouped={grouped && !waiting && !pair}
         own={own}
-        asideOnHover={!latestOwn}
         run={run}
         bare={waiting || !bodyShown}
         cardHead={askOnly && bubbled}
