@@ -194,10 +194,12 @@ class Session {
     }
   }
 
-  async removed(origins: string[]) {
-    const lost = (url: string) =>
-      origins.includes(permissionPattern(url)) || origins.some((o) => o.includes("*://") || o === "<all_urls>");
-    if (lost(this.credential.server)) {
+  /**
+   * The person limited the extension's site access in the browser. Every site goes at once, even when the app and the
+   * sites of their own choice stay, so ask the browser what the extension still reaches.
+   */
+  async removed() {
+    if (!(await permits(this.credential.server))) {
       this.online = false;
       notice = "access";
       this.cancel();
@@ -206,7 +208,7 @@ class Session {
       return;
     }
     for (const g of this.tabs.shared) {
-      if (lost(g.origin)) await this.handle({ type: "unshare", handle: g.handle });
+      if (!(await permits(g.origin))) await this.handle({ type: "unshare", handle: g.handle });
     }
   }
 
@@ -393,7 +395,7 @@ chrome.tabs.onUpdated.addListener((id, change, tab) => {
   void current?.tabs.changedTab(id, change, tab);
 });
 chrome.permissions.onRemoved.addListener(({ origins }) => {
-  if (origins?.length) void current?.removed(origins);
+  if (origins?.length) void current?.removed();
 });
 
 let windowId: number | undefined;
