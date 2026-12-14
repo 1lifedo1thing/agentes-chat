@@ -383,6 +383,8 @@ export interface WorkspaceLimits {
   connectors?: { usedUsd: number; limitUsd: number | null };
   /** The computer another plan gives, offered while agents wait for room (`queue.full`); null or absent: none. */
   biggerComputer?: { cpus: number; memoryGb: number } | null;
+  /** The disk another plan gives, in GB, offered once the computer's disk is almost full; null or absent: none. */
+  biggerDisk?: { gb: number } | null;
 }
 
 /** Where in the app a billing link is opened from: the billing service opens on what it came for (ADR 0079). */
@@ -395,7 +397,8 @@ export type BillingFrom =
   | "upload_full"
   | "storage"
   | "surface"
-  | "computer_full";
+  | "computer_full"
+  | "disk_full";
 
 export type SignInProvider = "google" | "github" | "apple";
 
@@ -4992,6 +4995,10 @@ export interface ArtifactFilters {
   sort?: "recent" | "name" | "kind";
   /** In this Drive folder; null = the top level; absent = anywhere. */
   folderId?: string | null;
+  /** Page size override (defaults to 100 on the server). */
+  limit?: number;
+  /** Pass false to omit kind counts on the first page when only the rows are shown (e.g. recent files). */
+  counts?: boolean;
 }
 
 /** A page of the Drive: the next one starts at `nextCursor`; the first also counts the files per kind. */
@@ -8716,6 +8723,8 @@ export interface NotificationLatest {
   /** `computer_disk_full`: the share of the disk in use (0 to 1) and the GB left. */
   diskUse?: number;
   diskFreeGb?: number;
+  /** `computer_disk_full`: the workspace's own Cloud computer, whose disk Settings › Storage shows. */
+  storage?: boolean;
   /** `computer_down`, `computer_back`: when the outage began (ISO), the webhook calls that waited (`runs`: the runs). */
   since?: string;
   calls?: number;
