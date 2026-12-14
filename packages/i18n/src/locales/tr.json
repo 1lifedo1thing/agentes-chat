@@ -2874,7 +2874,9 @@
       "quiet": "O zamandan beri hiçbir ajan buraya yazmadı.",
       "approvals_one": "Sizi bekleyen {{count}} onay var.",
       "approvals_other": "Sizi bekleyen {{count}} onay var.",
-      "dismiss": "Özeti kapat"
+      "dismiss": "Özeti kapat",
+      "read": "Oku",
+      "see": "Gör"
     },
     "boot": "Çalışma alanınız açılıyor",
     "busy": {

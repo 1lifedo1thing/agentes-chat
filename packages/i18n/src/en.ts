@@ -3263,6 +3263,10 @@ export const en = {
       approvals_one: "{{count}} approval is waiting for you.",
       approvals_other: "{{count}} approvals are waiting for you.",
       dismiss: "Close summary",
+      /** Goes to the first message the agents left here since the last visit. */
+      read: "Read",
+      /** Opens the requests waiting for me in the inbox. */
+      see: "See",
     },
     boot: "Opening your workspace",
     busy: { thinking: "working", writing: "writing" },

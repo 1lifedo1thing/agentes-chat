@@ -3102,7 +3102,9 @@
       "approvals_few": "{{count}} zatwierdzenia czekają na ciebie.",
       "approvals_many": "{{count}} zatwierdzeń czeka na ciebie.",
       "approvals_other": "{{count}} zatwierdzenia czekają na ciebie.",
-      "dismiss": "Zamknij podsumowanie"
+      "dismiss": "Zamknij podsumowanie",
+      "read": "Czytaj",
+      "see": "Zobacz"
     },
     "boot": "Otwieram twoją przestrzeń roboczą",
     "busy": {

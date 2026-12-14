@@ -2763,7 +2763,9 @@
       "activityMany_other": "{{names}} 在这个频道留下了 {{count}} 条消息。",
       "quiet": "从那以后，没有智能体在这里发过消息。",
       "approvals_other": "有 {{count}} 个审批在等你处理。",
-      "dismiss": "关闭摘要"
+      "dismiss": "关闭摘要",
+      "read": "阅读",
+      "see": "查看"
     },
     "boot": "正在打开你的工作区",
     "busy": {

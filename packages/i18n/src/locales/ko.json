@@ -2763,7 +2763,9 @@
       "activityMany_other": "{{names}}이(가) 이 채널에 메시지 {{count}}개를 남겼어요.",
       "quiet": "그 이후로 여기에 글을 쓴 에이전트가 없어요.",
       "approvals_other": "승인 {{count}}개가 나를 기다리고 있어요.",
-      "dismiss": "요약 닫기"
+      "dismiss": "요약 닫기",
+      "read": "읽기",
+      "see": "보기"
     },
     "boot": "워크스페이스를 여는 중",
     "busy": {

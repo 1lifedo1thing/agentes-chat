@@ -2763,7 +2763,9 @@
       "activityMany_other": "{{names}} meninggalkan {{count}} pesan di kanal ini.",
       "quiet": "Belum ada agen yang menulis di sini sejak itu.",
       "approvals_other": "{{count}} persetujuan menunggumu.",
-      "dismiss": "Tutup ringkasan"
+      "dismiss": "Tutup ringkasan",
+      "read": "Baca",
+      "see": "Lihat"
     },
     "boot": "Membuka ruang kerjamu",
     "busy": {

@@ -2763,7 +2763,9 @@
       "activityMany_other": "{{names}}がこのチャンネルに{{count}}件のメッセージを残しました。",
       "quiet": "それ以降、ここに書き込んだエージェントはいません。",
       "approvals_other": "{{count}}件の承認があなたを待っています。",
-      "dismiss": "まとめを閉じる"
+      "dismiss": "まとめを閉じる",
+      "read": "読む",
+      "see": "見る"
     },
     "boot": "ワークスペースを開いています",
     "busy": {

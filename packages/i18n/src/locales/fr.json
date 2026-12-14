@@ -2989,7 +2989,9 @@
       "approvals_one": "{{count}} approbation vous attend.",
       "approvals_many": "{{count}} approbations vous attendent.",
       "approvals_other": "{{count}} approbations vous attendent.",
-      "dismiss": "Fermer le résumé"
+      "dismiss": "Fermer le résumé",
+      "read": "Lire",
+      "see": "Voir"
     },
     "boot": "Ouverture de votre espace de travail",
     "busy": {
