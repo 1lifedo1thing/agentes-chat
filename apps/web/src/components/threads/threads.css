@@ -98,6 +98,8 @@ html:not([data-pointer]) .thread-marker__open:focus-visible {
   align-self: flex-start;
   max-width: 100%;
   margin-inline: 0;
+  border-radius: var(--msg-card-r);
+  border-start-start-radius: var(--msg-card-cut);
 }
 .thread-closed__text {
   min-width: 0;

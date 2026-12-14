@@ -545,13 +545,17 @@ html:not([data-pointer]) .rq__more:focus-visible {
     inset: calc((var(--control-h-sm) - var(--touch-target)) / 2) 0;
   }
 }
-/* A request's ⋯ (`ApprovalMore`): its trigger alone in the row, as tall as the buttons beside it. */
+/* A request's ⋯ (`ApprovalMore`): its trigger alone in the row, as tall as the buttons beside it. Its quiet buttons
+   after an item's decision are that row's own, each wrapping to the next line on its own. */
 .ap-more {
   display: flex;
 }
-/* Its buttons 8 apart, a ghost too: it keeps its own padding instead of reaching into the gap. */
-.rq__foot,
-.rq__item-acts {
+.rq__item-acts > .ap-more {
+  display: contents;
+}
+/* Its buttons 8 apart, a ghost too: it keeps its own padding instead of reaching into the gap. An item's buttons are
+   a kit `.ac-acts`, spaced by it. */
+.rq__foot {
   column-gap: var(--space-2);
 }
 /*

@@ -1549,9 +1549,10 @@ html:not([data-pointer]) .ac-face-edit:focus-visible {
  * The one frame of every card in a message (tokens.css `--msg-card-*`): the column's width up to the cards' one width,
  * the bubble's corners with the one toward the speaker cut, one face and its hairline in every look. A card keeps its
  * own padding and insides; it never sets its own corners, face or edge. Over a wallpaper the hairline is the bubbles'
- * light shadow.
+ * light shadow. A kit card (`Card`) placed straight in a message is one of them too.
  */
-.ac-msgcard {
+.ac-msgcard,
+.ac-msg__body > .ac-card {
   box-sizing: border-box;
   width: 100%;
   max-width: var(--msg-card-w);
@@ -1560,11 +1561,13 @@ html:not([data-pointer]) .ac-face-edit:focus-visible {
   background: var(--msg-card-face);
   box-shadow: var(--msg-card-edge);
 }
-.ac-msg--own .ac-msgcard {
+.ac-msg--own .ac-msgcard,
+.ac-msg--own .ac-msg__body > .ac-card {
   border-start-start-radius: var(--msg-card-r);
   border-start-end-radius: var(--msg-card-cut);
 }
-[data-wallpaper] .ac-msgcard {
+[data-wallpaper] .ac-msgcard,
+[data-wallpaper] .ac-msg__body > .ac-card {
   box-shadow: var(--e1);
 }
 /* A reply's line above its row: the curve leaves over the face and ends at the quote, in line with the name. */
@@ -10662,12 +10665,12 @@ button.ac-tools__row {
 button.ac-tools__row:hover {
   background: var(--plate-soft);
 }
-html:not([data-pointer]) button.ac-tools__row:focus-visible {
+html:not([data-pointer]) .ac-tools__row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
 /* One call: its line is the card, 2 inside the card's clip, so its ring goes inside. */
-html:not([data-pointer]) .ac-tools--one button.ac-tools__row:focus-visible {
+html:not([data-pointer]) .ac-tools--one .ac-tools__row:focus-visible {
   box-shadow: var(--focus-ring-inset);
 }
 /* One column for the logo on every line, with a logo or without: the words, the why and the open view start on one

@@ -30,6 +30,7 @@ import {
   approvalAskLine,
   approvalGroupWaitsFor,
   approvalLetter,
+  approvalLetterKeys,
   approvalLetterTo,
   approvalOwnerOf,
   approvalTitle,
@@ -272,7 +273,7 @@ function ApprovalDetails({
       )}
       <ApprovalPreview approval={approval} />
       {glance.change && <ApprovalChange change={glance.change} />}
-      <ExactAction approval={approval} without={glance.change?.key} />
+      <ExactAction approval={approval} without={[glance.change?.key, ...approvalLetterKeys(approval)]} />
       {origin && <p className="rq__origin">{tt(origin.key, origin.values)}</p>}
       {requester && <p className="rq__origin">{requester}</p>}
     </>
@@ -314,7 +315,7 @@ function ApprovalDecided({ approval, members }: { approval: Approval; members: M
           <>
             <ApprovalPreview approval={approval} />
             {glance.change && <ApprovalChange change={glance.change} />}
-            <ExactAction approval={approval} without={glance.change?.key} />
+            <ExactAction approval={approval} without={[glance.change?.key, ...approvalLetterKeys(approval)]} />
           </>
         ),
       }}

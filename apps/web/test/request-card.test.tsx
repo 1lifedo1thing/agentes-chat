@@ -25,7 +25,9 @@ describe("a request card on the compact rhythm", () => {
     expect(last(top, ".rq__foot", "min-height")).toBeUndefined();
     expect(last(top, ".rq:not(.rq--ask) .rq__foot > .ac-btn:not(.ac-btn--wrap)", "height")).toBe("32px");
     expect(last(top, ".rq__foot", "column-gap")).toBe("var(--space-2)");
-    expect(last(top, ".rq__item-acts", "column-gap")).toBe("var(--space-2)");
+    // An item's buttons are a kit `.ac-acts`: its gap and its plated pair's margin set them 8 apart, never the app.
+    expect(last(top, ".rq__item-acts", "column-gap")).toBeUndefined();
+    expect(last(top, ".rq__item-acts > .ap-more", "display")).toBe("contents");
     // A ghost keeps its own padding: no reach into the gap, so its plate never meets the button before it.
     expect(declarations(top, ".rq__foot > .ac-btn--ghost")).toEqual([]);
     const touch = atRule(shipped, "@media (pointer: coarse)");

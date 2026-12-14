@@ -418,6 +418,13 @@ export function approvalLetter(
   };
 }
 
+/** The values a connector's message (`approvalLetter`) already shows, for its exact rows to leave out. */
+export function approvalLetterKeys(
+  approval: Pick<Approval, "params" | "connector" | "email"> & Partial<Pick<Approval, "tool">>,
+): string[] {
+  return approvalLetter(approval) && !innerTool(approval) ? ["to", "subject", ...BODY_KEYS] : [];
+}
+
 /** Who a connector's message goes to, in words: its addresses, or the sender of the message it answers. */
 export const approvalLetterTo = (t: TFunction, letter: NonNullable<ReturnType<typeof approvalLetter>>) =>
   letter.to ? t("approval.email.toList", { to: letter.to }) : letter.reply ? t("approval.email.toSender") : "";
