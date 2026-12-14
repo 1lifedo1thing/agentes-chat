@@ -8410,7 +8410,7 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
     right: 8px;
   }
   .ac-msg--own[data-look="bubbles"] > .ac-msg__body > .ac-msg__actions {
-    /* Clear the inline receipt even at the lower end of the bar's entrance animation. */
+    /* Clear the floating receipt even at the lower end of the bar's entrance animation. */
     top: calc(-1 * var(--space-4));
     right: var(--bubble-bar-end, var(--space-2));
   }
@@ -8614,50 +8614,33 @@ article.ac-msg[data-look="bubbles"] {
   font-size: var(--text-xs);
   color: var(--muted);
 }
-/* Pin the small check in the rounded corner. Keep the full button clear of the words. */
-.ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-receipt__check) {
-  padding-inline-end: var(--space-6);
-}
+/* Float across the lower corner, in the bubble's existing padding and the row's side margin.
+   In a DM an agent check and a reader's face share that edge without changing the text measure. */
 .ac-msg__bubble-receipt {
   position: absolute;
-  inset-inline-end: var(--space-half);
-  bottom: 0;
-  color: inherit;
+  inset-inline-end: calc(-1 * var(--msg-inline));
+  bottom: calc(-1 * var(--space-1));
+  flex-direction: column;
+  gap: 0;
 }
+/* The small circle masks the bubble edge. The transparent rim is still clickable. */
 .ac-msg__bubble-receipt .ac-receipt__check:has(> .ac-icon:only-child) {
   margin: 0;
+  border: var(--space-half) solid transparent;
   border-radius: var(--radius-full);
+  background: var(--bg) padding-box;
 }
 .ac-msg__bubble-receipt .ac-receipt__check .ac-icon {
   width: var(--space-2h);
   height: var(--space-2h);
   stroke-width: 2;
 }
-/* A reader's face in a DM keeps its natural size beside the last line, even with an agent check. */
-.ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-avatar) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--icon-gap-sm);
-  padding-inline-end: var(--space-2);
+.ac-msg__bubble-receipt .ac-receipt__seen {
+  height: auto;
 }
-.ac-msg__text:has(> .ac-msg__bubble-receipt) > :not(.ac-msg__bubble-receipt) {
-  grid-column: 1;
-}
-.ac-msg__bubble-receipt:has(.ac-avatar) {
-  position: static;
-  grid-column: 2;
-  align-self: end;
-  height: var(--msg-line);
-}
-.ac-msg__bubble-receipt .ac-receipt__seen:empty {
-  position: absolute;
-}
-.ac-msg__bubble-receipt .ac-receipt,
-.ac-msg__bubble-receipt .ac-receipt__check:not([data-state-kind="failed"]) {
-  color: inherit;
-}
-.ac-msg__bubble-receipt .ac-receipt__check:not(:hover, :focus-visible, [aria-expanded="true"]) .ac-icon {
-  opacity: 0.72;
+.ac-msg__bubble-receipt .ac-receipt__check:has(> .ac-avatar) {
+  background: var(--bg);
+  box-shadow: 0 0 0 var(--space-half) var(--bg);
 }
 /* An earlier check straddles the outer corner, in the bubble's padding and the row's side margin. */
 .ac-msg__bubble-check {
@@ -8673,7 +8656,8 @@ article.ac-msg[data-look="bubbles"] {
   inset-inline: auto 0;
 }
 /* On a narrow screen the actions sit above the words, clear of the check and its focus ring. */
-.ac-msg__bubble-check:has(.ac-receipt__check) ~ .ac-msg__body {
+.ac-msg__bubble-check:has(.ac-receipt__check) ~ .ac-msg__body,
+.ac-msg__body:has(> .ac-msg__text .ac-msg__bubble-receipt .ac-receipt__seen .ac-avatar) {
   --bubble-bar-end: var(--space-6);
 }
 .ac-msg__bubble-head .ac-msg__bubble-check {

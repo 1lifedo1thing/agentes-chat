@@ -46,24 +46,32 @@ export const GroupedMessages: StoryObj = {
       const gap = (a: string, b: string) =>
         bubble(b).getBoundingClientRect().top - bubble(a).getBoundingClientRect().bottom;
       await expect(gap("ready", "share")).toBeCloseTo(gap("invite", "blue"), 0);
-      // Only the latest outgoing bubble has a small check in its lower corner, with a larger hit area.
+      // The latest check floats across the lower corner. Its arrival cannot resize or rewrap the bubble.
       const done = bubble("done");
-      const latest = done.querySelector(".ac-receipt__check");
+      const receipt = done.querySelector(":scope > .ac-msg__bubble-receipt");
+      const latest = receipt?.querySelector(".ac-receipt__check");
       const icon = latest?.querySelector(".ac-icon");
       const words = done.querySelector("p");
-      if (!latest || !icon || !words) throw new Error("Missing the last message or its receipt");
+      if (!receipt || !latest || !icon || !words) throw new Error("Missing the last message or its receipt");
       await expect(latest).toBeVisible();
       const mark = latest.getBoundingClientRect();
       const glyph = icon.getBoundingClientRect();
       const boxEnd = done.getBoundingClientRect();
       const line = words.getBoundingClientRect();
+      receipt.remove();
+      const plain = done.getBoundingClientRect();
+      const plainLine = words.getBoundingClientRect();
+      done.append(receipt);
+      await expect(boxEnd.width).toBe(plain.width);
+      await expect(boxEnd.height).toBe(plain.height);
+      await expect(line.width).toBe(plainLine.width);
+      await expect(line.height).toBe(plainLine.height);
       await expect(mark.left).toBeGreaterThan(line.right);
-      await expect(mark.right).toBeLessThan(boxEnd.right);
-      await expect(mark.bottom).toBeLessThanOrEqual(boxEnd.bottom);
+      await expect(glyph.left).toBeLessThan(boxEnd.right);
+      await expect(glyph.right).toBeGreaterThan(boxEnd.right);
+      await expect(mark.top).toBeLessThan(boxEnd.bottom);
+      await expect(mark.bottom).toBeGreaterThan(boxEnd.bottom);
       await expect(glyph.width).toBeLessThanOrEqual(mark.width / 2);
-      await expect(glyph.top).toBeGreaterThan(line.bottom - parseFloat(getComputedStyle(words).lineHeight) / 2);
-      await expect(boxEnd.bottom - glyph.bottom).toBeLessThan(glyph.height);
-      await expect(boxEnd.right - glyph.right).toBeLessThan(glyph.width);
       const bar = done.closest("article")?.querySelector(".ac-msg__actions")?.getBoundingClientRect();
       if (bar) await expect(bar.bottom <= mark.top || bar.right <= mark.left).toBe(true);
       // The earlier check straddles this bubble's top corner, even while faded out.

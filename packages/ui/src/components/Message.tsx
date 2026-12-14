@@ -37,7 +37,7 @@ export const MessageLookContext = createContext<MessageLook | null>(null);
 
 /** In a bubble the quoted message sits directly above the words. */
 const BubbleQuote = createContext<ReactNode>(null);
-/** An outgoing bubble can carry a receipt beside the last line of text. */
+/** A receipt can float over the lower corner of an outgoing bubble. */
 const BubbleReceipt = createContext<ReactNode>(null);
 
 export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -245,13 +245,13 @@ export function Message({
   const groupedAside = Boolean(aside || mark) && grouped && !mine && !bubbles;
   const headAside = !grouped && !mine && (!bubbles || (named && !waiting && !cardHead));
   const peekAside = bubbles && (!last || asideOnHover);
-  const inlineAside = inBubble && mine && !peekAside;
+  const bubbleAside = inBubble && mine && !peekAside;
   const asideNode = aside && (
-    <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check", inlineAside && "ac-msg__bubble-receipt")}>
+    <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check", bubbleAside && "ac-msg__bubble-receipt")}>
       {aside}
     </span>
   );
-  const stampAside = !peekAside && !inlineAside && !headAside && asideNode;
+  const stampAside = !peekAside && !bubbleAside && !headAside && asideNode;
   const markNode = mark && <span className="ac-msg__mark">{mark}</span>;
   const gutterAside = groupedAside && look?.faces !== false;
   const footAside = groupedAside && look?.faces === false;
@@ -456,7 +456,7 @@ export function Message({
         {/* My own name stays off screen, but the app that sent these words must still be visible. */}
         {mine && !grouped && tags}
         <BubbleQuote.Provider value={quoteInBubble ? quote : null}>
-          <BubbleReceipt.Provider value={inlineAside ? asideNode : null}>{children}</BubbleReceipt.Provider>
+          <BubbleReceipt.Provider value={bubbleAside ? asideNode : null}>{children}</BubbleReceipt.Provider>
         </BubbleQuote.Provider>
         {stamp}
         {footed && (
