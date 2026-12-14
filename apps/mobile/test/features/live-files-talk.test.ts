@@ -461,8 +461,11 @@ describe("a message whose talk is its file's comments (ADR 0199, addendum of 202
     expect(screen).toContain("const file = isThread ? null : messageTalkFile(qc, orgId, m);");
     expect(screen).toContain("if (!file) return quoteReply(m);");
     expect(screen).toContain("openFileTalkOf(api, qc, orgId, file)");
-    // No "Responder em thread" on it: its comments are where its talk goes.
-    expect(src("features/chat/sheets.tsx")).toContain("!inThread && !m.local && !messageTalkFile(qc, orgId, m)");
+    // No "Responder em thread" on it: its comments are where its talk goes. A thread it started earlier keeps
+    // "Abrir thread", the phone's only way back to it.
+    expect(src("features/chat/sheets.tsx")).toContain(
+      "!inThread && !m.local && (thread || !messageTalkFile(qc, orgId, m))",
+    );
     const hooks = src("features/live-files/talk/hooks.ts");
     expect(hooks).toContain("if (m.threadId || m.local) return null;");
     expect(hooks).toContain("router.push(chatHref(at.channelId, at.rootId));");
