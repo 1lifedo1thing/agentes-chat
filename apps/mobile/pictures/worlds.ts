@@ -22,6 +22,7 @@ import { renameSheet, SYSTEM, setValues, sheetIds, sheetLocale, writeDocument } 
 import { type ExampleWords, exampleWidgetSpec } from "@agenteschat/ui/widgets/spec";
 import { macWith, planAccount, used } from "../../web/stories/agents/limits";
 import { bundle, installedStudio, packageStory, studioApps } from "../../web/stories/chat/agent-package";
+import { groupedMessages } from "../../web/stories/chat/grouped";
 import { lineOf, lodiOffers, OPEN_PAGE_WHY, openPageOffer } from "../../web/stories/chat/open-page";
 import { lodiViews, VIEW_TASK_TITLE, viewTask } from "../../web/stories/chat/view-chips";
 import { codeSession, codeTerminals } from "../../web/test/code-session-fixture";
@@ -1601,6 +1602,7 @@ const statusWorld: World = {
 export const WORLDS: Record<string, World> = {
   calls: callsWorld,
   "agent-status": statusWorld,
+  grouped: { signedIn: true, state: groupedMessages },
   team: { signedIn: true, state: team, prepare: teamApi, made: firstFile },
   "package-review": { signedIn: true, ...packageStory(bundle) },
   "package-apps": { signedIn: true, ...packageStory(studioApps) },
