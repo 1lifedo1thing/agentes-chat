@@ -607,7 +607,6 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
         locked={!mayAddKey}
         saved={keySaved}
         savedNote={savedLine || undefined}
-        {...(keyAgent ? { forLine: t("connectAi.key.forAgent", { agent: keyAgent.name }) } : {})}
         saving={add.isPending}
         onSave={saveKey}
         endpoint={
@@ -923,7 +922,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
             </DialogFooter>
           ) : (
             !chosen && (
-              <DialogFooter note={<FootNote>{t("arrival.connect.without")}</FootNote>}>
+              <DialogFooter>
                 <Button onClick={onClose}>{t("arrival.connect.later")}</Button>
               </DialogFooter>
             )
@@ -1089,7 +1088,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
       if (selected.kind === "key") return void have.pickKey(selected.key);
       const a = selected.choice.login;
       if (wide) return pick(planOfAccount(a), a);
-      if (selected.act === "use") return void have.pickAccount(a);
+      if (selected.act === "use" || selected.act === "move") return void have.pickAccount(a, selected.act === "move");
       // One more sign-in of that account, for this agent: its plan's steps.
       setLogin({
         choice: planOfAccount(a),
@@ -1190,7 +1189,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
             </DialogFooter>
           ) : (
             !chosen && (
-              <DialogFooter note={<FootNote>{t("arrival.connect.without")}</FootNote>}>
+              <DialogFooter>
                 <Button onClick={onClose}>{t("arrival.connect.later")}</Button>
               </DialogFooter>
             )
@@ -1354,7 +1353,6 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
               <CloseButton onClick={onClose} />
             </span>
           </div>
-          {!chosen && <p className="ac-dialog__desc">{t("arrival.connect.text")}</p>}
           <DialogBody>
             {!ready ? (
               <Spinner />
@@ -1382,7 +1380,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
           {connected || (chosen && freeDone)
             ? doneFooter
             : !chosen && (
-                <DialogFooter note={<FootNote>{t("arrival.connect.without")}</FootNote>}>
+                <DialogFooter>
                   <Button onClick={onClose}>{t("arrival.connect.later")}</Button>
                 </DialogFooter>
               )}

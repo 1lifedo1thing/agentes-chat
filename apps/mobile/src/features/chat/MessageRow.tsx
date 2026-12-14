@@ -15,6 +15,7 @@ import {
   type SurfaceLinks,
   type ThreadInfo,
   useApi,
+  useArtifact,
   useContinuedRun,
   useWaiting,
   type WorkView,
@@ -27,6 +28,7 @@ import {
   teamProposalOf,
 } from "@agenteschat/client/lib/action-cards";
 import { APP_BRANDS } from "@agenteschat/client/lib/apps";
+import { artifactRefs, talkFileOf } from "@agenteschat/client/lib/artifacts";
 import { managesAgent } from "@agenteschat/client/lib/audience";
 import { channelRefsOf } from "@agenteschat/client/lib/channel-refs";
 import { type RunPosition, runAround } from "@agenteschat/client/lib/chat";
@@ -311,8 +313,8 @@ function RowBody({
   message: m,
   grouped: groupedIn,
   meId,
-  thread,
-  replying,
+  thread: threadIn,
+  replying: replyingIn,
   onLongPress,
   onRetry,
   onDiscard,
@@ -552,6 +554,12 @@ function RowBody({
   // A code session it suggested for a change asked here (ADR 0215 §11): the person's card under the reply.
   const suggestion = m.author.type === "agent" && !m.local ? codeSuggestionOf(meta) : null;
   const files = artifactsOf(meta);
+  // One picture, video, PDF or page: its comments are the message's talk, the only line under it (ADR 0199).
+  const one = files.length === 1 && !files[0]?.deleted ? files[0] : undefined;
+  const oneFile = useArtifact(orgId, one?.id ?? null).data;
+  const talkFile = talkFileOf(artifactRefs(meta), () => oneFile);
+  const thread = talkFile ? undefined : threadIn;
+  const replying = talkFile ? undefined : replyingIn;
   // Mine, just sent: drawn from the phone while they upload.
   const localFiles = localFilesOf(meta);
   // The message above's reactions as the cache has them (never fetched here); with no message above, nothing to follow.
@@ -1120,7 +1128,9 @@ function RowBody({
     ) : null;
   const bubbleHead = askAlone ? { who: speaker } : null;
   const nameOrWords = Boolean(inBubble || (nameLine && !bubbled) || pinLine || reportOpened || opener || words);
-  const bubblePart = bubbled ? { fill: otherFill, edge: bubbleEdge } : null;
+  // In bubbles, the cards under these words are parts of the same message (`BubblePartContext`): the one gap under it
+  // (`cardTop`) and its edge over a background, on the cards' own raised face, never the bubble's gray.
+  const bubblePart = bubbled ? { fill: c.raised, edge: bubbleEdge } : null;
   return (
     <>
       {pairRow && m.author.id ? (

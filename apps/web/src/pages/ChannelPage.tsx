@@ -56,6 +56,7 @@ import {
   useAiStatus,
   useApproval,
   useApprovals,
+  useArtifact,
   useCachedMessages,
   useCardApprovals,
   useChannelMembers,
@@ -108,7 +109,7 @@ import { foldTalk, TALK_LINE_CHARS, talksToAgent } from "@agenteschat/client/lib
 import { returnsHere } from "@agenteschat/client/lib/agent-work";
 import { type FoundKey, looksLikeApiKey } from "@agenteschat/client/lib/api-key-text";
 import { approvalCardItems, asOfNow, cardDeadline } from "@agenteschat/client/lib/approval-card";
-import { artifactRefs } from "@agenteschat/client/lib/artifacts";
+import { artifactRefs, talkFileOf } from "@agenteschat/client/lib/artifacts";
 import { canTalk, planKeepsOut, unavailableNotice } from "@agenteschat/client/lib/audience";
 import { callRecapOf } from "@agenteschat/client/lib/call-card";
 import { accessInput, accessOf, accessValid, type ChannelAccess } from "@agenteschat/client/lib/channel-access";
@@ -310,6 +311,7 @@ import { ModelStandInLine } from "@/components/ai/ModelPicker";
 import { objectUrls } from "@/components/artifacts/FileView";
 import { ImageMaking } from "@/components/artifacts/ImageMaking";
 import { MessageFileCards } from "@/components/artifacts/MessageFileCards";
+import { useMaybeArtifactViewer } from "@/components/artifacts/viewer-context";
 import { HandedWorkLines, MessageWorkLine, RoutineRunLines } from "@/components/BackgroundWork";
 import { usePlanToast } from "@/components/BillingLinkButton";
 import { HeldBrowserCard, RunBrowserCard, useHeldTakeover } from "@/components/browser/BrowserCard";
@@ -1431,6 +1433,7 @@ function ChannelView({
   const toast = useToast();
   const planToast = usePlanToast();
   const qc = useQueryClient();
+  const viewer = useMaybeArtifactViewer();
   const post = usePostMessage(org.id, channel.id, {
     me: { id: me.user.id },
     mentioned,
@@ -3082,7 +3085,11 @@ function ChannelView({
       : (message) => {
           if (profileKeeps()) return;
           setSearchOpen(false);
-          setPanel({ id: message.threadId ?? message.id, reply: true });
+          const file = message.threadId
+            ? null
+            : talkFileOf(artifactRefs(message.meta), (id) => qc.getQueryData(keys.artifact(org.id, id)));
+          if (file && viewer) viewer.open(file, undefined, undefined, {});
+          else setPanel({ id: message.threadId ?? message.id, reply: true });
         },
     openThread: (id, focus) => {
       if (profileKeeps()) return;
@@ -3182,6 +3189,13 @@ function ChannelView({
   const columnDocked = !filePlace && (dmDocked || membersDocked);
   // The work's sheet the page stands on, where the docked column goes beside it.
   const pages = page?.parentElement?.classList.contains("shell__pages") ? page.parentElement : null;
+  // The column needs `page`, so it comes one commit after the mount: re-pin in the commit that narrows the list, not a
+  // resize later.
+  const columnShown = columnDocked && Boolean(page);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-pins when the column beside the list comes or goes
+  useLayoutEffect(() => {
+    if (stick.current && Date.now() >= autoScrollUntil.current) follow();
+  }, [columnShown]);
   const sideColumn =
     dmDocked && dmAgent ? (
       <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={side?.toggle} />
@@ -3679,12 +3693,11 @@ function ChannelView({
                                     : t("channel.composerLabel", { channel: channel.name }))
                                 }
                                 placeholder={
-                                  // DMs and a personal workspace's group conversations name who or what ("Mensagem para
-                                  // Theo"); channels keep "#nome".
+                                  // Who or where, alone: the @ menu teaches itself when the person types @.
                                   chrome?.composerLabel ??
                                   (composerTarget
                                     ? t("channel.composerDm", { name: composerTarget })
-                                    : t("channel.composerPlaceholder", { channel: channel.name }))
+                                    : t("channel.composerLabel", { channel: channel.name }))
                                 }
                                 sendLabel={t("channel.send")}
                                 sendText={t("channel.send")}
@@ -3798,7 +3811,6 @@ function ChannelView({
                       agentId={tasksAgentId}
                       channelId={channel.id}
                       tasks={agentTasks}
-                      ended={taskView.data?.ended ?? []}
                       hidden={hiddenCount(taskView.data?.hidden, tasksAgentId)}
                       onClose={() => setTasksOpen(false)}
                     />
@@ -5350,6 +5362,10 @@ export const TimelineMessage = memo(function TimelineMessage({
   // In a code session a phone's recording or screenshot is a line that opens its tab (ADR 0215 §18), not a card.
   const captures = screenPanel ? artifacts.filter(isPhoneCapture) : [];
   const fileCards = captures.length > 0 ? artifacts.filter((r) => !isPhoneCapture(r)) : artifacts;
+  // One picture, video, PDF or page: its comments are the message's talk, the only line under it.
+  const one = fileCards.length === 1 && !fileCards[0]?.deleted ? fileCards[0] : undefined;
+  const oneFile = useArtifact(org.id, one?.id ?? null).data;
+  const talkFile = talkFileOf(fileCards, () => oneFile);
   // A GIF or a sticker (ADR 0091); with no words, the message is the picture alone.
   const media = useMemo(() => messageMediaOf(m.meta), [m.meta]);
   // A voice message is its recording: the player, under the text typed beside it if any (ADR 0100).
@@ -5466,6 +5482,8 @@ export const TimelineMessage = memo(function TimelineMessage({
     : !missionCard &&
       // A request says its action itself ("Pedido de aprovação: …" would repeat it).
       !approvalId &&
+      // A call's recap card is titled with the call: "Call recap: Standup" above it would say it twice.
+      !callRecap &&
       // A secret request's card names the key itself: its fallback text ("Theo asked for a key") is for pushes.
       !secretRequest &&
       !issueWork &&
@@ -5954,13 +5972,14 @@ export const TimelineMessage = memo(function TimelineMessage({
               {m.author.type === "agent" && !m.local && m.meta?.routineRuns ? <RoutineRunLines message={m} /> : null}
               {/* A "Responder" thread went on from here: its line (opens the panel). */}
               {threadLine &&
+                !talkFile &&
                 (closedByItself(threadLine.thread) ? (
                   <ClosedThreadLine thread={threadLine.thread} under />
                 ) : (
                   <ThreadReplyLine thread={threadLine.thread} count={threadLine.count} />
                 ))}
               {/* Its agents answer in its thread (ADR 0214) and no reply is there yet: who is replying. */}
-              {inChannel && !threadLine && !m.threadId && !m.local && !threadKnown && (
+              {inChannel && !threadLine && !talkFile && !m.threadId && !m.local && !threadKnown && (
                 <ThreadReplyingLine messageId={m.id} channelId={m.channelId} />
               )}
               {/* A comment on a picture, a video or a PDF that was resolved (ADR 0208): by whom, when. */}

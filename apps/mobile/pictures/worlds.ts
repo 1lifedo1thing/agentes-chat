@@ -17,6 +17,7 @@ import {
   type VaultItemDetail,
   type VaultOverview,
 } from "@agenteschat/client";
+import type { AppLocale } from "@agenteschat/i18n/locale";
 import { renameSheet, SYSTEM, setValues, sheetIds, sheetLocale, writeDocument } from "@agenteschat/live";
 import { type ExampleWords, exampleWidgetSpec } from "@agenteschat/ui/widgets/spec";
 import { macWith, planAccount, used } from "../../web/stories/agents/limits";
@@ -71,6 +72,8 @@ export type World = {
   forms?: true;
   /** The computers that went offline (`GET …/machines/outages`, read outside the api: host.tsx answers it). */
   outages?: MachineOutages;
+  /** The language the person picked (`/me`'s locale); English when unset. */
+  locale?: AppLocale;
 };
 
 const plain = (value: unknown): value is Record<string, unknown> =>
@@ -1318,6 +1321,11 @@ async function memberMade(api: ApiClient) {
  */
 function worst(state: FakeState) {
   work(state);
+  return longNames(state);
+}
+
+/** The longest names and an unbreakable email in whatever world `state` holds. */
+function longNames(state: FakeState) {
   const long = {
     ada: "Ada Lovelace, research and quarterly planning assistant",
     atlas: "Atlas Operations and Infrastructure on-call",
@@ -1647,9 +1655,18 @@ export const WORLDS: Record<string, World> = {
   work: workWorld,
   member: { ...workWorld, state: member, prepare: memberApi, made: memberMade },
   worst: { ...workWorld, state: worst },
+  "worst-de": { ...workWorld, state: worst, locale: "de" },
   forms: { ...workWorld, forms: true },
   "signed-out-steps": { signedIn: false, forms: true },
   live: { signedIn: true, state: team, prepare: teamApi, made: liveMade },
+  "live-worst": { signedIn: true, state: (s) => longNames(team(s)), prepare: teamApi, made: liveMade },
+  "live-worst-de": {
+    signedIn: true,
+    state: (s) => longNames(team(s)),
+    prepare: teamApi,
+    made: liveMade,
+    locale: "de",
+  },
   /** The team's, its own computer being prepared: installing, about three minutes left. */
   preparing: {
     signedIn: true,

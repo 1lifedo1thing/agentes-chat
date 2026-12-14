@@ -171,10 +171,9 @@ export function useMessageCardCorners(): Corners | null {
 }
 
 /**
- * The one frame of a card that shows in a message, spread last over the card's own: under someone else's words in a
- * conversation of bubbles it is a bubble of that message (its fill, its light edge over a background, no outline); in
- * a message of the other looks the raised surface with a hairline; outside a message (a mission's screen, the inbox)
- * the app's raised card with its shadow, at the card's own corners. `fill`: the color behind its content, for what
+ * The one frame of a card that shows in a message, spread last over the card's own: in a message the raised surface
+ * with a hairline, never the bubble's gray (in bubbles also its light edge over a background); outside a message (a
+ * mission's screen, the inbox) the app's raised card with its shadow, at the card's own corners. `fill`: the color behind its content, for what
  * fades into it or rings a face on it; `bubble`: whether it is a bubble part.
  */
 export function useMessageCardFrame(): { style: StyleProp<ViewStyle>; fill: string; bubble: boolean } {
@@ -185,7 +184,11 @@ export function useMessageCardFrame(): { style: StyleProp<ViewStyle>; fill: stri
   return useMemo(() => {
     if (part)
       return {
-        style: [{ backgroundColor: part.fill, borderWidth: 0 }, cardCorners, part.edge],
+        style: [
+          { backgroundColor: part.fill, borderColor: colors.line2, borderWidth: StyleSheet.hairlineWidth },
+          cardCorners,
+          part.edge,
+        ],
         fill: part.fill,
         bubble: true,
       };

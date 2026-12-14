@@ -80,7 +80,7 @@ import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, type ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import { paysHere } from "@/lib/store";
 import {
   Button,
@@ -103,7 +103,7 @@ import { goBack, router } from "@/ui/navigation";
 import { SetupWait } from "../computer/SetupWait";
 import { closeAgentPick, openAgentPick } from "../dashboards/agent-pick";
 import { ToolOffWayOut } from "../devices/ToolOneClick";
-import { CommandBlock } from "../settings/parts";
+import { CommandBlock, Gap } from "../settings/parts";
 import { AgentFace } from "../shared/Face";
 import { useMeId } from "../shared/hooks";
 import { PickList } from "../shared/PickList";
@@ -111,7 +111,16 @@ import { AddAccount } from "./AddAccount";
 import type { ConnectKey } from "./ConnectAi";
 import { type ConnectAiFlow, connectAiNow, type PushedPage, patchConnectAi } from "./connect-flow";
 import { EndpointForm } from "./EndpointForm";
-import { existingNotes, existingRows, type FlowView, haveLayout, offersKeyNow, PLAN_POLL_MS, pollsPlan } from "./logic";
+import {
+  existingNotes,
+  existingRows,
+  type FlowView,
+  haveLayout,
+  offersKeyNow,
+  PLAN_POLL_MS,
+  pollsPlan,
+  takenFrom,
+} from "./logic";
 import { useAiOrg } from "./org";
 import {
   AiRow,
@@ -278,8 +287,6 @@ export interface ConnectAiFlowProps {
   onSaveKey?: () => void;
   /** An endpoint ("Outro provedor") was saved on the key page, with its models' tests. */
   onEndpointSaved?: (key: Credential) => Promise<void>;
-  /** Before saving, whom the key will think for, in place of the usual line. */
-  keyForLine?: string;
   /** The person came because the computer just got ready: said first, once it is. */
   justReady?: boolean;
   /** Self-host with no computer for the agent: where one is connected. */
@@ -422,14 +429,31 @@ export function ConnectAiPage(props: ConnectAiFlowProps) {
     }
     const a = row.choice.login;
     const choice = planOfAccount(a);
-    if (row.act === "use")
-      return void save(
+    const take = (moveAccount: boolean) =>
+      void save(
         forAgent,
         accountTitle(t, a),
-        () => api.agents.setBrain(orgId, forAgent.id, { brain: a.kind, account: a.id }),
+        () =>
+          api.agents.setBrain(orgId, forAgent.id, {
+            brain: a.kind,
+            account: a.id,
+            ...(moveAccount ? { moveAccount } : {}),
+          }),
         gates.view?.scope,
         saved,
       );
+    if (row.act === "use") return take(false);
+    if (row.act === "move") {
+      // One account thinks for one agent: picking another agent's takes it from that one.
+      return Alert.alert(
+        accountTitle(t, a),
+        t("agentPage.work.brain.accountMove", { agents: takenFrom(a, forAgent.name).join(", ") }),
+        [
+          { text: t("common.cancel"), style: "cancel" },
+          { text: t("mobile.ai.moveHere"), onPress: () => take(true) },
+        ],
+      );
+    }
     if (row.act === "also" || row.act === "again") {
       // That account's page, for this agent: the row's sign-in goes with it.
       patchConnectAi(flowId, {
@@ -470,7 +494,6 @@ export function ConnectAiPage(props: ConnectAiFlowProps) {
         }}
         have={have}
         haveNotes={haveNotes}
-        agentName={forAgent?.name ?? ""}
         busy={busy}
         onHave={pickHave}
       />
@@ -520,7 +543,6 @@ function Home({
   dimmedOut,
   have,
   haveNotes,
-  agentName,
   busy,
   onHave,
 }: {
@@ -534,7 +556,6 @@ function Home({
   have: ReturnType<typeof existingRows>;
   /** Someone else's accounts the person can't pick, a line per person (`existingNotes`). */
   haveNotes: readonly { key: string; text: string }[];
-  agentName: string;
   busy: boolean;
   onHave: (row: ExistingAi) => void;
 }) {
@@ -564,9 +585,6 @@ function Home({
     <View>
       {have.length > 0 || haveNotes.length > 0 ? (
         <>
-          {agentName && have.length > 0 ? (
-            <GroupedFooter>{t("connectAi.have.pickLine", agentGrammar(agentName))}</GroupedFooter>
-          ) : null}
           {layout.best ? (
             <>
               <GroupedHeader>{t("connectAi.chat.best")}</GroupedHeader>
@@ -1657,7 +1675,6 @@ function KeyPage({
   keySaved,
   onSaveKey,
   onEndpointSaved,
-  keyForLine,
   onMakers,
 }: ConnectAiFlowProps & { onMakers: () => void }) {
   const { t } = useTranslation();
@@ -1696,7 +1713,8 @@ function KeyPage({
   const site = maker ? new URL(`https://${maker.site}`) : null;
   return (
     <View>
-      <GroupedHeader>{t("mobile.ai.whose")}</GroupedHeader>
+      {/* The provider's own row, its logo and name, is the way to another provider's key: no heading over it. */}
+      <Gap />
       <Locked when={form.saving}>
         <GroupedList>
           <GroupedRow
@@ -1707,7 +1725,6 @@ function KeyPage({
           />
         </GroupedList>
       </Locked>
-      <GroupedFooter>{t("connectAi.key.sub")}</GroupedFooter>
       {custom ? (
         <View style={styles.keySteps}>
           <EndpointForm
@@ -1784,11 +1801,7 @@ function KeyPage({
             <Note icon="x" live inset>
               {t("mobile.ai.failed")}
             </Note>
-          ) : (
-            <Note icon="info" inset>
-              {keyForLine ?? t("connectAi.key.forAll")}
-            </Note>
-          )}
+          ) : null}
           <View style={styles.save}>
             <Button
               variant="primary"

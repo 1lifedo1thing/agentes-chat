@@ -359,11 +359,12 @@ export function useExistingAi({
       setBusy(false);
     }
   };
-  const pickAccount = (a: MachineAccount) =>
+  const pickAccount = (a: MachineAccount, move: boolean) =>
     save(async () => {
       const next = await api.agents.setBrain(org.id, agent.id, {
         brain: a.kind,
         account: a.id,
+        ...(move ? { moveAccount: true } : {}),
         ...(toEveryone ? { onlyOwner: false } : {}),
       });
       return {
@@ -481,7 +482,7 @@ export function ExistingRows({
     if (r.kind === "key") return void pickKey(r.key);
     const a = r.choice.login;
     const choice = planOfAccount(a);
-    if (r.act === "use") void pickAccount(a);
+    if (r.act === "use" || r.act === "move") void pickAccount(a, r.act === "move");
     else if (r.act === "also") onSignIn({ choice, from: a.id, email: a.email });
     else if (r.act === "again") onSignIn({ choice, from: a.id, again: a.id, email: a.email });
   };
@@ -489,7 +490,7 @@ export function ExistingRows({
     <ExistingList
       rows={rows}
       agentName={agent.name}
-      lead={t("connectAi.have.pickLine", agentGrammar(agent.name))}
+      lead={t("connectAi.have.title")}
       value={signIn ? `account:${signIn.from}` : undefined}
       dims={(choice) => gateDims(gates.gateOf(choice))}
       onPick={pick}
@@ -1570,19 +1571,12 @@ function PlanSteps({
   return (
     <>
       {wait}
-      {ready &&
-        waited &&
-        (said ? (
-          // The rail says it to the eye, and a screen reader still hears the sign-in come on.
-          <p className="ac-visually-hidden" role="status">
-            {t("connectAi.wait.ready")}
-          </p>
-        ) : (
-          // A group of its own over a hairline, so it never reads as part of the account choice under it.
-          <SettingNote icon="check" live className="ai-panel__ready">
-            {t("connectAi.wait.ready")}
-          </SettingNote>
-        ))}
+      {/* The sign-in coming on says it to the eye; a screen reader still hears it. */}
+      {ready && waited && (
+        <p className="ac-visually-hidden" role="status">
+          {t("connectAi.wait.ready")}
+        </p>
+      )}
       {everyone && steps && !plain && (
         <ul className="ai-panel__who" aria-label={t("connectAi.agentAria")}>
           {forWhom.map((a) => {
@@ -1941,7 +1935,6 @@ export function KeyPanel({
   locked,
   saved,
   savedNote,
-  forLine,
   refused,
   saving,
   onSave,
@@ -1957,8 +1950,6 @@ export function KeyPanel({
   saved?: boolean;
   /** What the save came to, as its own line, in place of the usual one (whom it thinks for, a check that got no answer). */
   savedNote?: ReactNode;
-  /** Before saving, whom the key will think for, in place of the usual line (the one agent it goes on). */
-  forLine?: string;
   /** The provider refused the key on its test call: nothing was kept. */
   refused?: ReturnType<typeof keyRefusal>;
   saving?: boolean;
@@ -1979,11 +1970,6 @@ export function KeyPanel({
   const pick = (next: ProviderId) => onDraft({ provider: next, apiKey });
   return (
     <Card as="section" className="ai-panel" aria-label={t("connectAi.key.title")}>
-      {keyOf && (
-        <p className="small muted" style={{ margin: 0 }}>
-          {t("connectAi.key.sub")}
-        </p>
-      )}
       {locked ? (
         <SettingNote icon="lock">{t("connectAi.keyLocked")}</SettingNote>
       ) : saved ? (
@@ -2051,7 +2037,6 @@ export function KeyPanel({
             )}
             {refused && <KeyRefused refusal={refused} />}
           </Step>
-          <SettingNote icon="agent">{forLine ?? t("connectAi.key.forAll")}</SettingNote>
         </>
       ) : null}
     </Card>

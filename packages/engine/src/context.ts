@@ -330,7 +330,15 @@ const STOP_ASKING_ALWAYS =
  * approves at once, instead of one card and one wait per action. Every brain reads it ("# How to reply").
  */
 export const ASK_APPROVALS_TOGETHER =
-  "When a task needs several such actions (four monthly goals to record, three issues to close), plan them first and call them all in the same response, one tool call each: the person approves them together on one card. Don't ask for one, wait for the decision, then ask for the next.";
+  "When a task needs several such actions (four monthly goals to record, three issues to close), plan them first and call them all in the same response, one tool call each: the person approves them together on one card. Don't ask for one, wait for the decision, then ask for the next. Only independent actions go together: one that needs an earlier one's result (the id of a draft it creates) waits for that decision.";
+
+/**
+ * What a call that asked for approval tells the agent to do next (run-tools `suspendRunForTool`). A computer's brain
+ * obeys a tool result over its prompt: told only to stop, it never asks for the other actions, and the person gets one
+ * card per turn. Gated calls made before the turn ends join the same pause and card (`joinsPause`); ungated ones run.
+ */
+export const APPROVAL_PAUSE_NEXT =
+  "Its card is up. If this task needs other actions that also need approval and don't depend on this one's result, call them now: they join the same card, and the person decides them together. Do nothing else that assumes this one is approved. Then end your turn; you'll be resumed with the decisions.";
 
 /**
  * True when a reply is the old "nothing to report" word (tolerates spacing, a trailing period and
@@ -782,8 +790,11 @@ export async function teammatesNowAgain(
 export interface RunContext {
   system: ContextBlock[];
   messages: ModelMessage[];
-  /** `truncated`: the thread itself was cut (its summary applies); `earlierCut`: any older message was left out. */
-  stats: { historyMessages: number; systemChars: number; truncated: boolean; earlierCut: boolean };
+  /**
+   * `truncated`: the thread itself was cut (its summary applies), its history starting at `keptFrom`'s reply;
+   * `earlierCut`: any older message was left out.
+   */
+  stats: { historyMessages: number; systemChars: number; truncated: boolean; earlierCut: boolean; keptFrom?: Date };
   /** The issue this run works on: its thread is this agent's work on it, or its trigger starts that work. */
   issueId: string | null;
   /**
@@ -1088,6 +1099,7 @@ export async function buildRunContext(
   if (threadCut && thread.length > HISTORY_ANCHOR_WINDOW) {
     thread.splice(thread.length - historyStart([...thread].reverse().map((m) => m.id)));
   }
+  const keptFrom = threadCut ? thread.at(-1)?.createdAt : undefined;
   const fetched = before.length;
   before.splice(threadCut ? 0 : Math.max(0, options.maxMessages - thread.length - 1));
   // Older messages were left out: start at an anchor, so the history's start (and its cached prefix) stays the same
@@ -1803,7 +1815,7 @@ export async function buildRunContext(
       blocks: await blockStateNotes(db, run.orgId, history, zone, options.blockSpec),
       personal,
     }),
-    stats: { historyMessages: history.length, systemChars, truncated: threadCut, earlierCut },
+    stats: { historyMessages: history.length, systemChars, truncated: threadCut, earlierCut, keptFrom },
     issueId:
       workIssueId ??
       (taskAsked && taskHere ? taskHere.issueId : null) ??
