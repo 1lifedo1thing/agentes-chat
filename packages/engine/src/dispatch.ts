@@ -267,7 +267,7 @@ export async function startOrJoinRun(
       channelId: message.channelId,
       threadRootId,
       triggerMessageId: message.id,
-      replyInThread: place?.replyInThread ?? repliesInThreadSql(message.channelId, message.threadId),
+      replyInThread: place?.replyInThread ?? repliesInThreadSql(message.channelId, message.threadId, message.meta),
       trigger,
       hop: options.granted ? 1 : message.hop + 1,
       stretchId: options.granted ?? stretchOf(message),
