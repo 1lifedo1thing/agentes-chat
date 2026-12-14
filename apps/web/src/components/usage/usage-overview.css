@@ -10,9 +10,11 @@
   gap: var(--space-4);
   min-width: 0;
 }
-.uso-body {
+/* The kit's Refreshing takes its parent's gap: under the toolbar the parts keep their own space instead. */
+.uso > .uso-body {
   display: flex;
   flex-direction: column;
+  gap: 0;
   min-width: 0;
 }
 /* Over the kit's space between two sections: these are the page's parts. The first one starts under the toolbar. */
