@@ -111,8 +111,9 @@ class Session {
       while (this === current) {
         const { offer } = await this.api.poll();
         if (this !== current) break;
-        // A change to the profile wakes the poll. The server separately checks every offer and begin.
-        if (!offer || this.profile?.paused || !this.profile?.agents.some((a) => a.id === offer.agentId))
+        // A change to the profile wakes the poll. The server separately checks every offer and begin. A poll that
+        // answered while the worker counted itself offline, as after a change to site access, proves it is back.
+        if (!offer || !this.online || this.profile?.paused || !this.profile?.agents.some((a) => a.id === offer.agentId))
           await this.sync();
         if (offer && this === current) void this.perform(offer).catch(() => {});
       }
@@ -396,6 +397,10 @@ chrome.tabs.onUpdated.addListener((id, change, tab) => {
 });
 chrome.permissions.onRemoved.addListener(({ origins }) => {
   if (origins?.length) void current?.removed();
+});
+// The person allowed the app's site again in the browser: reconnect now rather than at the next retry.
+chrome.permissions.onAdded.addListener(({ origins }) => {
+  if (origins?.length && notice === "access") void current?.handle({ type: "refresh" }).catch(() => {});
 });
 
 let windowId: number | undefined;
