@@ -125,6 +125,16 @@
   gap: var(--space-2);
 }
 
+/* The agent's own terminal in the flow, for a sign-in a person runs there: room for its lines and the address. */
+.plugin-terminal {
+  display: flex;
+  flex-direction: column;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
 /* Before a key file is picked: Choose file at the end of the input's frame, the kit's height. */
 .plugin-choose {
   display: flex;

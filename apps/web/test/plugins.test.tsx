@@ -16,6 +16,7 @@ import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { setNavigateAway } from "@/lib/navigate";
 import { openService, openStore, service } from "./catalog";
 import { ADA_ID, ATLAS_ID, CATALOG, createFakeApi, ORG_ID, seedState } from "./fake-api";
+import { type FakeSocket, fakeSockets } from "./fake-socket";
 import { renderApp, screen, settle } from "./render";
 
 /** A PEM block's label, joined at run time: two blocks in one file read as one key to the secret scan. */
@@ -107,6 +108,17 @@ const RECIPES: PluginRecipe[] = [
     notice: null,
     keyOnServer: false,
   },
+  {
+    id: "heygen",
+    category: "marketing",
+    brand: "heygen",
+    brandColor: null,
+    program: program("heygen", "0.13.0"),
+    steps: ["program", "terminal", "check"],
+    fields: [],
+    notice: "paid",
+    keyOnServer: false,
+  },
 ];
 
 const X_CALLBACK = "https://chat.example.com/api/app/plugins/x-api/callback";
@@ -116,6 +128,8 @@ const PLAY_EMAIL = "agentes@acme-play.iam.gserviceaccount.com";
 const PLAY_API =
   "https://console.cloud.google.com/apis/library/playdeveloperreporting.googleapis.com?project=acme-play";
 const MAC = { id: "machine-mac", name: "mac-mini" };
+/** What the person runs in the agent's terminal to sign HeyGen's program in, as the server sends it. */
+const HEYGEN_SIGN_IN = "~/.local/share/agentes-plugins/run/heygen auth login --device";
 const AT = "2026-12-01T12:00:00.000Z";
 
 /** An install as the server lists it. */
@@ -915,5 +929,89 @@ describe("the app store: plugins (ADR 0280)", () => {
     );
     expect(done.textContent).toContain("O link do bot");
     expect(done.querySelector<HTMLInputElement>(".plugin-copy input")?.value).toBe("https://t.me/acme_bot");
+  });
+
+  test("HeyGen: what it costs first, the program, then a sign-in the person runs in the agent's own terminal; done says how the account pays", async () => {
+    const sockets = fakeSockets();
+    const { api, fake } = withPlugins();
+    const { services } = await renderApp(`/org/${ORG_ID}/connectors?service=${encodeURIComponent("plugin:heygen")}`, {
+      api,
+      createSocket: sockets.factory,
+    });
+    await settle(8);
+    const page = service("HeyGen");
+    expect(page.querySelector(".plugin-notice b")?.textContent).toBe("Usa os créditos da sua conta do HeyGen");
+    expect(page.querySelector(".plugin-notice__text")?.textContent).toBe(
+      "Cada vídeo usa os créditos da conta do HeyGen com que você entrar, à parte do agentes.chat.",
+    );
+    // No other way to offer: HeyGen's own MCP server doesn't take this server's sign-in.
+    expect(page.querySelector(".plugin-notice__other")).toBeNull();
+    expect(stripOf(page)).toEqual([
+      ["Como conecta", "Entrando pelo terminal do agente"],
+      ["Quem usa", "Só o agente escolhido"],
+      ["Aprovação", "Todo vídeo pede você"],
+    ]);
+    expect(
+      [...page.querySelectorAll(".store-caps li")].map((li) => [li.textContent, li.hasAttribute("data-asks")]),
+    ).toEqual([
+      ["Criar vídeos com avatar a partir de um roteiro ou de uma ideia", false],
+      ["Usar os seus avatares, vozes, estilos e modelos", false],
+      ["Achar os seus vídeos e baixar para compartilhar", false],
+      ["Criar, mudar ou apagar qualquer coisa no HeyGen sempre pede sua aprovação", true],
+    ]);
+
+    // Nothing to fill in: Install starts it.
+    await click(button(page, "Instalar na Ada"));
+    await settle(6);
+    expect(installsCalled(fake)).toEqual([{ plugin: "heygen", agentId: ADA_ID }]);
+    const id = fake.installs.at(-1)?.id as string;
+    let flow = dialogNamed("HeyGen na Ada");
+    expect(stepsOf(flow)).toBe("Passo 1 de 3 · Instalando no computador");
+    expect(sockets.sockets.some((s) => s.url.includes("/api/terminal"))).toBe(false);
+
+    // The program is in: the agent's own terminal (no code session's), the command to copy, the server looking.
+    await advance(services, fake, id, { status: "waiting", step: "terminal", detail: { command: HEYGEN_SIGN_IN } });
+    flow = dialogNamed("HeyGen na Ada");
+    expect(flow.textContent).toContain(
+      "O HeyGen só entra por um terminal com alguém na frente. Rode o login no terminal da Ada, abra o endereço que ele mostrar e digite o código lá.",
+    );
+    expect(flow.querySelector<HTMLInputElement>(".plugin-copy input")?.value).toBe(HEYGEN_SIGN_IN);
+    // The terminal says its own state too: the waiting line is the flow's.
+    expect(flow.querySelector('.plugin-line[role="status"]')?.textContent).toBe(
+      "Esperando o login. Ada confere sozinha.",
+    );
+    expect(noteOf(flow)).toBe("Segue sozinho quando você entrar.");
+    const term = sockets.sockets.find((s) => s.url.includes("/api/terminal")) as FakeSocket;
+    const opened = new URL(term.url).searchParams;
+    expect([opened.get("orgId"), opened.get("agentId"), opened.has("session")]).toEqual([ORG_ID, ADA_ID, false]);
+
+    // Run the sign-in types the command once the shell is live (its prompt came), and only on a press: never by itself.
+    const run = button(flow, "Rodar o login");
+    expect(isOff(run)).toBe(true);
+    await act(async () => term.open());
+    await settle(2);
+    expect(isOff(run)).toBe(true);
+    await act(async () => term.onmessage?.({ data: new TextEncoder().encode("ada@mac-mini ~ % ").buffer }));
+    await settle(2);
+    expect(isOff(run)).toBe(false);
+    expect(term.binary).toEqual([]);
+    await click(run);
+    await settle(2);
+    expect(term.binary.map((bytes) => new TextDecoder().decode(bytes))).toEqual([`${HEYGEN_SIGN_IN}\r`]);
+
+    // Signed in: done, as whom, and what the videos use.
+    await advance(services, fake, id, {
+      status: "ready",
+      step: null,
+      account: "ada@example.com",
+      version: "0.13.0",
+      detail: { billing: "subscription" },
+    });
+    const done = dialogNamed("HeyGen conectado");
+    expect(done.textContent).toContain("Ada cria vídeos como ada@example.com. Todo vídeo pede você antes.");
+    expect(done.querySelector(".plugin-lock")?.textContent).toBe("Os vídeos usam os créditos do seu plano do HeyGen.");
+    await click(button(done, "Pronto"));
+    expect(noDialog()).toBe(true);
+    expect(fake.calls.some((c) => c[0] === "remove")).toBe(false);
   });
 });

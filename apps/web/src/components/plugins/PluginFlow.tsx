@@ -15,6 +15,7 @@ import {
   drivenSteps,
   keyOnComputer,
   pairingCode,
+  pluginBillingText,
   pluginErrorText,
   pluginFieldLabel,
   serviceAccountEmail,
@@ -39,6 +40,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useFilePicker } from "@/components/artifacts/Upload";
+import { TerminalPane } from "@/components/code/TerminalPane";
 import { FlowTitle } from "@/components/FlowTitle";
 import { useCopied } from "@/components/invite/copied";
 import { useOrg } from "@/components/org-context";
@@ -50,7 +52,8 @@ import { navigateAway } from "@/lib/navigate";
  * A plugin's install (ADR 0280), from "Install on <agent>" to done: what the person gives first (keys, a key file, a
  * bot's token) as a form; then the server's steps on the agent's computer as the agent at work with the service's mark
  * and the steps as bars; and the person's own part where it comes (a code to scan or type, the service's sign-in page,
- * an invitation in Play Console). Closing it leaves the install going: Settings › Connectors shows it.
+ * an invitation in Play Console, a sign-in to run in the agent's terminal). Closing it leaves the install going:
+ * Settings › Connectors shows it.
  */
 export interface PluginFlowState {
   plugin: PluginId;
@@ -366,6 +369,8 @@ function Underway({
     );
   if (waiting && step === "ask")
     return <Invite recipe={recipe} row={row} agentId={agentId} agentName={agentName} onCancel={onCancel} />;
+  if (waiting && step === "terminal")
+    return <TerminalSignIn recipe={recipe} row={row} agentId={agentId} agentName={agentName} onCancel={onCancel} />;
   // A code to scan comes after the program: the phone's steps show already, to open WhatsApp meanwhile.
   const beforeCode = recipe.steps.includes("scan") && step === "program";
   const linked = step === "scan" && row.detail.linked === true;
@@ -643,6 +648,70 @@ function Invite({
   );
 }
 
+/**
+ * A sign-in the person runs in the agent's terminal (HeyGen's, whose program signs in only for someone at a terminal):
+ * the agent's own terminal, Run the sign-in to type its command there, the command to copy, and the server looking by
+ * itself until the account answers. Never run for the person: the address and the code it prints are theirs to use.
+ */
+function TerminalSignIn({
+  recipe,
+  row,
+  agentId,
+  agentName,
+  onCancel,
+}: {
+  recipe: PluginRecipe;
+  row: PluginInstall;
+  agentId: string;
+  agentName: string;
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  const g = agentGrammar(agentName);
+  const command = row.detail.command ?? "";
+  const [typed, setTyped] = useState<{ key: number; text: string } | undefined>(undefined);
+  const [live, setLive] = useState(false);
+  return (
+    <>
+      <DialogBody className="cflow__body plugin-stack">
+        <p className="muted cflow__text">
+          {t("plugins.terminalFlow.text", { ...g, plugin: pluginName(t, recipe.id) })}
+        </p>
+        <div className="plugin-terminal">
+          <TerminalPane
+            orgId={org.id}
+            agentId={agentId}
+            machineId={row.machine?.id ?? null}
+            typed={typed}
+            links
+            onLive={setLive}
+          />
+        </div>
+        {command && (
+          <Field label={t("plugins.terminalFlow.command")}>
+            <CopyLine value={command} />
+          </Field>
+        )}
+        <p className="setup-progress setup-progress--line ac-iconline plugin-line" role="status">
+          <AgentAvatar agentId={agentId} name={agentName} size="xs" state="thinking" />
+          <span>{t("plugins.terminalFlow.waiting", g)}</span>
+        </p>
+      </DialogBody>
+      <DialogFooter bar note={t("plugins.flow.whenSignedIn")}>
+        <Button onClick={onCancel}>{t("common.cancel")}</Button>
+        <Button
+          variant="primary"
+          disabled={!live || !command}
+          onClick={() => setTyped((last) => ({ key: (last?.key ?? 0) + 1, text: `${command}\r` }))}
+        >
+          {t("plugins.terminalFlow.run")}
+        </Button>
+      </DialogFooter>
+    </>
+  );
+}
+
 /** The address to invite, to copy, and where Play Console takes it. */
 function InviteLine({ email, agentName }: { email: string; agentName: string }) {
   const { t } = useTranslation();
@@ -902,10 +971,17 @@ function Done({
   const { t } = useTranslation();
   const words = pluginWords(recipe.id);
   const account = row.account ?? pluginName(t, recipe.id);
+  const billing = pluginBillingText(t, row);
   return (
     <>
       <DialogBody className="cflow__body plugin-stack">
         <p className="cflow__text">{t(`plugins.${words}.done`, { ...agentGrammar(agentName), account })}</p>
+        {billing && (
+          <p className="small muted ac-iconline plugin-lock">
+            <Icon name="coin" size={16} />
+            <span>{billing}</span>
+          </p>
+        )}
         {row.detail.link && (
           <Field label={t("plugins.telegramFlow.link")}>
             <CopyLine value={row.detail.link} />
