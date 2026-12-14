@@ -6281,9 +6281,6 @@
   "openOnPhone.localOnlyHow": {
     "value": "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}. Then come back here."
   },
-  "openOnPhone.localOnlyHere": {
-    "value": "Turn on Reach it from your phone and teammates. Then come back here."
-  },
   "openOnPhone.title": {
     "value": "Open on another device"
   },
@@ -21261,9 +21258,6 @@
   },
   "invites.localOnlyHow": {
     "value": "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}, or run agentes.chat on a server they can open. Then invite them."
-  },
-  "invites.localOnlyHere": {
-    "value": "Turn on Reach it from your phone and teammates. Then invite them."
   },
   "invites.never": {
     "value": "Never expires"
@@ -46167,10 +46161,10 @@
     "value": "Xcode on {{mac}} waits for its license to be accepted. Run this in Terminal, it asks for the Mac's password."
   },
   "devices.iphone.xcodeFix.commandLineTools": {
-    "value": "The Mac still uses the Command Line Tools. Fixing it asks for the Mac's password, in a window that opens on that Mac."
+    "value": "The Mac still uses the Command Line Tools."
   },
   "devices.iphone.xcodeFix.license": {
-    "value": "Xcode on {{mac}} waits for its license to be accepted. Fixing it asks for the Mac's password, in a window that opens on that Mac."
+    "value": "Xcode on {{mac}} waits for its license to be accepted."
   },
   "devices.iphone.xcodeFix.fix": {
     "value": "Fix it for me"
