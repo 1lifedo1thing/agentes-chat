@@ -2,6 +2,7 @@ import { type BrowserOffer, DEVICE_LIMITS } from "@agenteschat/adapters/browser-
 import { deviceApi, exchange } from "./link";
 import {
   type Activity,
+  ALL_SITES,
   type Credential,
   type Issue,
   type Message,
@@ -24,13 +25,17 @@ let current: Session | undefined;
 let notice: Issue | undefined;
 let pairing = false;
 
-/** The native grant is wider than a tab. Drop it when the last tab or pending navigation on that host ends. */
+/**
+ * Every site is the manifest's own grant and is never given back: removing it would withhold it from the extension
+ * until the person allows it again (ADR 0304, addendum of 2026-12-14). Only when the person limited the extension's
+ * site access are there one-site grants, from their gesture: drop each when the last tab or navigation there ends.
+ */
 async function releaseUnusedHosts() {
   const { origins = [] } = await chrome.permissions.getAll();
-  if (pairing) return;
+  if (pairing || origins.includes(ALL_SITES)) return;
   const keep = new Set(current?.hosts ?? []);
   const unused = origins.filter((origin) => !keep.has(origin));
-  if (unused.length) await chrome.permissions.remove({ origins: unused });
+  if (unused.length) await chrome.permissions.remove({ origins: unused }).catch(() => {});
 }
 
 function view(): View {
@@ -273,8 +278,9 @@ class Session {
           notice = "disconnected";
         }
       }
-      const { origins } = await chrome.permissions.getAll();
-      if (origins?.length) await chrome.permissions.remove({ origins });
+      // One-site grants go. Every site stays with the installation, which acts on nothing without a credential.
+      const origins = (await chrome.permissions.getAll()).origins?.filter((origin) => origin !== ALL_SITES) ?? [];
+      if (origins.length) await chrome.permissions.remove({ origins }).catch(() => {});
     } finally {
       pairing = false;
       publish();

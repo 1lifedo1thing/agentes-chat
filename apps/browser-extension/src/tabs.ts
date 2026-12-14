@@ -95,6 +95,8 @@ async function inject(tabId: number, task: PageTask, documentId?: string) {
 export async function hide(grant: Pick<Grant, "handle" | "origin" | "tabId" | "documentId">) {
   await inject(grant.tabId, { kind: "hide", ...address(grant) }, grant.documentId).catch(() => {});
 }
+/** Whether the browser lets the extension into this site now. It does everywhere unless the person limited it. */
+const reaches = (url: string) => chrome.permissions.contains({ origins: [permissionPattern(url)] });
 
 async function settled(id: number, active: () => boolean) {
   const end = Date.now() + 15_000;
@@ -289,7 +291,7 @@ export class Tabs {
       link = outcome.link;
       if (link && !allowed(link, offer.domains)) throw stopped();
     }
-    const hasHost = () => site && chrome.permissions.contains({ origins: [permissionPattern(site.href)] });
+    const hasHost = () => site && reaches(site.href);
     const permitted = !!(await hasHost());
     const access = "url" in command ? siteAccess(command, agentId, this.shared, permitted) : undefined;
     const externalLink = link && new URL(link).origin !== origin ? link : undefined;
@@ -321,7 +323,7 @@ export class Tabs {
     const { domains } = await begin();
     if (
       !active() ||
-      (access === "site" && "url" in command && siteAccess(command, agentId, this.shared, true) !== "site") ||
+      (site && access !== "tab" && !(await hasHost())) ||
       (destination && !allowed(destination, domains)) ||
       (link && !allowed(link, domains)) ||
       (grant && !allowed(grant.origin, domains))

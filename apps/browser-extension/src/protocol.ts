@@ -144,7 +144,14 @@ export function validOffer(offer: BrowserOffer, profile: Profile): BrowserComman
   return browserCommand(offer.command);
 }
 
-/** The native host grant can cover more tabs, agents and ports than the owner actually shared. */
+/** The manifest asks for every site (ADR 0304, addendum of 2026-12-14). The person can still limit it in the browser. */
+export const ALL_SITES = "<all_urls>";
+
+/**
+ * Whether a site command needs a person (ADR 0304, addendum of 2026-12-14). Within its own tab and origin it never
+ * does. Elsewhere the agent decides while the browser lets the extension reach the site. Only a site the person kept
+ * from the extension in the browser's own settings takes their gesture (`ask`), which grants that one site.
+ */
 export function siteAccess(
   command: Extract<BrowserCommand, { url: string }>,
   agentId: string,
@@ -152,10 +159,9 @@ export function siteAccess(
   hostPermission: boolean,
 ) {
   const origin = new URL(command.url).origin;
-  const mine = shared.filter((tab) => tab.origin === origin && tab.agentId === agentId);
-  // A toolbar grant follows the same tab within its origin. It does not extend to a newly created tab.
-  if (command.action === "navigate" && mine.some((tab) => tab.handle === command.tab)) return "tab";
-  return hostPermission && mine.length ? "site" : "ask";
+  const handle = command.action === "navigate" ? command.tab : undefined;
+  if (shared.some((tab) => tab.handle === handle && tab.agentId === agentId && tab.origin === origin)) return "tab";
+  return hostPermission ? "site" : "ask";
 }
 
 export function reviewReason(

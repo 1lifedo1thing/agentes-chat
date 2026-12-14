@@ -142,19 +142,25 @@ test("sharing once covers the whole ordinary task, including the screenshot and 
   for (const step of steps) expect(reviewReason(step)).toBeUndefined();
 });
 
-test("a site's native grant alone never expands the agent's access to a new origin", () => {
+test("the agent opens and leaves sites on its own while the browser lets the extension in", () => {
   const go = { action: "navigate", tab: "one", url: "https://example.com/path" } as const;
   const open = { action: "open", url: go.url } as const;
+  // Its own tab, within its origin, needs no site grant from the browser.
   expect(siteAccess(go, "dev", shared, false)).toBe("tab");
-  expect(siteAccess(open, "dev", shared, false)).toBe("ask");
-  expect(siteAccess(open, "dev", shared, true)).toBe("site");
-  expect(siteAccess(open, "other", shared, true)).toBe("ask");
-  expect(siteAccess(go, "dev", [], true)).toBe("ask");
-  for (const url of ["https://example.com:8443", "https://other.example.com", "http://example.com"]) {
-    expect(siteAccess({ ...go, url }, "dev", shared, true)).toBe("ask");
-  }
   expect(reviewReason(go, undefined, "tab")).toBeUndefined();
+  // Anywhere else the agent decides: a new tab, another origin, another agent, a site nobody shared.
+  for (const url of ["https://example.com:8443", "https://other.example.com", "http://example.com"])
+    expect(siteAccess({ ...go, url }, "dev", shared, true)).toBe("site");
+  expect(siteAccess(open, "dev", shared, true)).toBe("site");
+  expect(siteAccess(open, "other", shared, true)).toBe("site");
+  expect(siteAccess(open, "dev", [], true)).toBe("site");
+  expect(siteAccess(go, "other", shared, true)).toBe("site");
   expect(reviewReason(open, undefined, "site")).toBeUndefined();
+  // The person kept the site from the extension in the browser's settings: their gesture grants that one site.
+  for (const url of ["https://example.com:8443", "https://other.example.com", "http://example.com"])
+    expect(siteAccess({ ...go, url }, "dev", shared, false)).toBe("ask");
+  expect(siteAccess(open, "dev", shared, false)).toBe("ask");
+  expect(siteAccess(go, "other", shared, false)).toBe("ask");
   expect(reviewReason(go, undefined, "ask")).toBe("site");
   expect(reviewReason(go)).toBe("site");
 });
