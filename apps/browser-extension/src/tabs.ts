@@ -12,6 +12,9 @@ import type { PageTask } from "./page";
 import {
   allowedSite,
   currentTab,
+  FOLLOW_MS,
+  type Follow,
+  followedSite,
   Problem,
   type Prompt,
   permissionPattern,
@@ -26,6 +29,8 @@ declare const agentesPage: typeof import("./page");
 interface Grant extends SharedTab {
   documentId: string;
   agent: BrowserAgent;
+  /** Set by the agent's own action on the page: until then the grant may follow the tab to another site. */
+  follow?: Follow;
 }
 export type Approve = (question: Prompt) => Promise<boolean>;
 type Context = {
@@ -187,13 +192,22 @@ export class Tabs {
     return grant;
   }
 
-  /** Same-site document loads discard all old references. A redirect, lost permission or hidden URL ends sharing. */
+  /**
+   * Same-site document loads discard all old references. Another site, a lost permission or a hidden URL ends sharing,
+   * unless the agent's own action led the tab there: then the grant follows it (ADR 0304, addendum of 2026-12-14).
+   */
   async changedTab(tabId: number, change: chrome.tabs.OnUpdatedInfo, tab: chrome.tabs.Tab) {
     const grant = this.byId(tabId);
     if (!grant || (!change.status && !change.url)) return;
-    if (!tab.url || allowedSite(tab.url, this.server)?.origin !== grant.origin || tab.incognito) {
+    const site = tab.incognito ? null : allowedSite(tab.url, this.server);
+    if (!site || (site.origin !== grant.origin && !(await this.follows(grant, site.href)))) {
       await this.unshare(grant.handle);
       return;
+    }
+    if (this.grants.get(grant.handle) !== grant) return;
+    if (site.origin !== grant.origin) {
+      grant.origin = site.origin;
+      this.changed();
     }
     if (change.status !== "complete") return;
     try {
@@ -214,6 +228,12 @@ export class Tabs {
     } catch {
       if (this.grants.get(grant.handle) === grant) await this.unshare(grant.handle);
     }
+  }
+
+  /** The site must be in the agent's list when it acted, and the browser must let the extension in. */
+  private async follows(grant: Grant, url: string) {
+    const site = followedSite(url, this.server, grant.follow);
+    return !!site && (await reaches(site.href));
   }
 
   private async checked(grant: Grant, documentId: string, active: () => boolean) {
@@ -294,7 +314,9 @@ export class Tabs {
     const hasHost = () => site && reaches(site.href);
     const permitted = !!(await hasHost());
     const access = "url" in command ? siteAccess(command, agentId, this.shared, permitted) : undefined;
-    const externalLink = link && new URL(link).origin !== origin ? link : undefined;
+    const leaving = link && new URL(link).origin !== origin ? link : undefined;
+    // The grant follows a link or form to a site the extension reaches. Anywhere else it would end there, so ask.
+    const externalLink = leaving && !(await reaches(leaving)) ? leaving : undefined;
     const reason = reviewReason(command, control, access, externalLink);
     if (!active()) throw stopped();
     if (
@@ -374,6 +396,9 @@ export class Tabs {
       return success("Closed.");
     }
     if (command.action === "screenshot") return this.capture(grant, documentId, command, active);
+    // A click, a key or a choice can take the tab to another site. Its grant may follow there for a short while.
+    if (command.action === "click" || command.action === "press" || command.action === "select")
+      grant.follow = { until: Date.now() + FOLLOW_MS, domains };
     const { text } = await inject(
       tabId,
       { kind: "act", command, reviewed: control, link, ...address(grant) },

@@ -2,6 +2,8 @@ import { expect, test } from "bun:test";
 import type { BrowserCommand, BrowserOffer } from "@agenteschat/adapters/browser-device";
 import {
   allowedSite,
+  FOLLOW_MS,
+  followedSite,
   type Profile,
   parsePairing,
   permissionPattern,
@@ -165,9 +167,39 @@ test("the agent opens and leaves sites on its own while the browser lets the ext
   expect(reviewReason(go)).toBe("site");
 });
 
+test("a tab's grant follows the agent's own action to another listed site, for a short while only", () => {
+  const now = 1_000_000;
+  const follow = { until: now + FOLLOW_MS, domains: ["*.example.com"] };
+  expect(followedSite("https://docs.example.com/guide", server, follow, now)?.origin).toBe("https://docs.example.com");
+  expect(followedSite("https://docs.example.com/guide", server, follow, now + FOLLOW_MS)?.origin).toBe(
+    "https://docs.example.com",
+  );
+  expect(followedSite("https://docs.example.com/guide", server, follow, now + FOLLOW_MS + 1)).toBeNull();
+  expect(followedSite("https://docs.example.com/guide", server, undefined, now)).toBeNull();
+  expect(followedSite("https://example.org/", server, follow, now)).toBeNull();
+  const anywhere = { until: now + 1, domains: null };
+  expect(followedSite("https://shop.example.net/cart", server, anywhere, now)?.host).toBe("shop.example.net");
+  for (const url of [
+    undefined,
+    server,
+    `${server}/org/one`,
+    "https://chromewebstore.google.com/detail/id",
+    "http://name:pass@example.com",
+    "chrome://settings",
+    "about:blank",
+  ])
+    expect(followedSite(url, server, anywhere, now)).toBeNull();
+});
+
 test("model signals can add a review and never suppress local evidence", () => {
   const click = { action: "click", tab: "one", ref: "go" } as const;
   expect(reviewReason({ ...click, risk: "access" })).toBe("access");
   expect(reviewReason({ ...click, risk: "access" }, "payment")).toBe("payment");
+  expect(reviewReason({ action: "open", url: "https://example.com", risk: "disclosure" }, undefined, "site")).toBe(
+    "disclosure",
+  );
+  // A link or form the grant can't follow, because the browser keeps the extension from its site.
   expect(reviewReason(click, undefined, undefined, "https://elsewhere.example/")).toBe("disclosure");
+  // One the grant follows is the agent's own step.
+  expect(reviewReason(click)).toBeUndefined();
 });

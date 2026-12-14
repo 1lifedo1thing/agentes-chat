@@ -164,6 +164,20 @@ export function siteAccess(
   return hostPermission ? "site" : "ask";
 }
 
+/** After the agent's own action on a page, its tab's grant follows the tab to another site for a short while. */
+export const FOLLOW_MS = 15_000;
+export type Follow = { until: number; domains: readonly string[] | null };
+
+/** The site a granted tab moved to, when the grant may follow it there. The browser's own access is checked apart. */
+export function followedSite(url: string | undefined, server: string, follow?: Follow, now = Date.now()) {
+  return follow && now <= follow.until ? allowedSite(url, server, follow.domains) : null;
+}
+
+/**
+ * Why a person decides before this action, if anyone does. A critical consequence the page shows and the agent's own
+ * `risk` always ask. Leaving the site asks only where the browser keeps the extension out: a site command it can't
+ * reach (`site`), and a link or form its grant can't follow (`externalLink`).
+ */
 export function reviewReason(
   command: BrowserCommand,
   control?: BrowserRisk,
