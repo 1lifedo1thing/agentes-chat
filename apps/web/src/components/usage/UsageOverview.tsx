@@ -2,8 +2,9 @@ import type { UsageOverview as Overview, UsageOutlook, UsageOverviewPeriod } fro
 import { useUsageOverview } from "@agenteschat/client";
 import { formatPercent, formatShortDate, formatTime, formatTokensShort } from "@agenteschat/client/lib/format";
 import { USAGE_PERIODS } from "@agenteschat/client/lib/person-usage";
-import { accountName, notSharedText, planMeterText } from "@agenteschat/client/lib/plan-usage";
+import { accountName, planMeterText } from "@agenteschat/client/lib/plan-usage";
 import {
+  accountLost,
   barWords,
   burnAxis,
   burnBars,
@@ -27,6 +28,7 @@ import {
   overviewSources,
   partLine,
   sourceLine,
+  sourceNote,
   sourcePickLine,
   sourceSeries,
   sourceState,
@@ -63,7 +65,6 @@ import {
   useElementWidth,
 } from "@agenteschat/ui";
 import { chartInk, chartSlices, colorTones, nearestPoint, smoothPath } from "@agenteschat/ui/sky/chart";
-import type { TFunction } from "i18next";
 import {
   type CSSProperties,
   type PointerEvent,
@@ -131,21 +132,22 @@ export function UsageOverview({ orgId, children }: { orgId: string; children?: R
   const view = query.data;
   const sources = useMemo(() => overviewSources(t, view?.sources ?? []), [t, view?.sources]);
   // An account that is gone (removed since it was picked) shows every account again.
-  const lost =
-    account !== null &&
-    view !== undefined &&
-    !query.isPlaceholderData &&
-    view.account === account &&
-    !sources.some((s) => s.key === account);
+  const lost = accountLost(account, view, query.isPlaceholderData, sources);
   useEffect(() => {
     if (lost) setAccount(null);
   }, [lost]);
+  const top = useRef<HTMLDivElement>(null);
+  // From a row down the page, or the answer's Ver detalhes: the account's view from its start.
+  const open = (key: string) => {
+    setAccount(key);
+    top.current?.scrollIntoView?.({ block: "start" });
+  };
   if (query.error && !view) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   if (!view) return <LoadingPage rows={3} />;
   // What the numbers on screen are for: the last view's while the next one loads.
   const shown = view.account ? (sources.find((s) => s.key === view.account) ?? null) : null;
   return (
-    <div className="uso">
+    <div className="uso" ref={top}>
       <Toolbar size="sm">
         {sources.length > 0 && <AccountPick sources={sources} value={account} onChange={setAccount} />}
         <Select
@@ -165,11 +167,11 @@ export function UsageOverview({ orgId, children }: { orgId: string; children?: R
               <Outlook
                 outlook={view.outlook}
                 plans={1 + view.accounts.length}
-                onDetails={((key) => (key ? () => setAccount(key) : undefined))(outlookSource(view))}
+                onDetails={((key) => (key ? () => open(key) : undefined))(outlookSource(view))}
               />
             )}
             <Section className="uso-sec" title={t("usageOverview.title")}>
-              <Used view={view} sources={sources} onPick={setAccount} />
+              <Used view={view} sources={sources} onPick={open} />
             </Section>
             {children}
           </>
@@ -243,19 +245,6 @@ function AccountView({ view, source }: { view: Overview; source: OverviewSource 
       </Section>
     </>
   );
-}
-
-/**
- * Why one account's view has no answer to give: no agent on the API, an account whose maker doesn't tell or that
- * wasn't read yet, a removed account, a plan's use from before accounts were recorded.
- */
-function sourceNote(t: TFunction, s: OverviewSource) {
-  if (s.type === "api") return s.agents.length === 0 ? t("usageOverview.apiNone") : null;
-  if (s.account)
-    return s.usage
-      ? null
-      : (notSharedText(t, s.account) ?? t(s.agents.length > 0 ? "usageViews.noWindows" : "usageViews.unused"));
-  return t(s.removed ? "usageOverview.removedNote" : "usageOverview.oldNote");
 }
 
 // ── Will it last ─────────────────────────────────────────────────────────────
