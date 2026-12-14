@@ -29,7 +29,7 @@ declare const agentesPage: typeof import("./page");
 interface Grant extends SharedTab {
   documentId: string;
   agent: BrowserAgent;
-  /** Set by the agent's own action on the page: until then the grant may follow the tab to another site. */
+  /** Set by the agent's own action on the page. Until then, or its next command, the grant follows the tab's site. */
   follow?: Follow;
 }
 export type Approve = (question: Prompt) => Promise<boolean>;
@@ -301,6 +301,8 @@ export class Tabs {
     const documentId = grant?.documentId ?? "";
     if (!active()) throw stopped();
     if ("tab" in command && (!grant || grant.agentId !== agentId)) throw stopped();
+    // Where the agent's last action led the tab, it has arrived. Only this command's own action may lead it further.
+    if (grant) grant.follow = undefined;
     const allowed = (url: string, domains: string[] | null) => allowedSite(url, this.server, domains);
     const destination = "url" in command ? command.url : undefined;
     const site = destination ? allowed(destination, offer.domains) : null;
