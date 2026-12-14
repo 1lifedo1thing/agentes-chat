@@ -2875,7 +2875,9 @@
       "quiet": "Sindsdien heeft geen agent hier geschreven.",
       "approvals_one": "{{count}} goedkeuring wacht op jou.",
       "approvals_other": "{{count}} goedkeuringen wachten op jou.",
-      "dismiss": "Samenvatting sluiten"
+      "dismiss": "Samenvatting sluiten",
+      "read": "Lezen",
+      "see": "Bekijken"
     },
     "boot": "Je werkruimte openen",
     "busy": {

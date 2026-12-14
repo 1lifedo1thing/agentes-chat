@@ -2878,7 +2878,9 @@
       "quiet": "Seitdem hat hier kein Agent geschrieben.",
       "approvals_one": "{{count}} Freigabe wartet auf dich.",
       "approvals_other": "{{count}} Freigaben warten auf dich.",
-      "dismiss": "Zusammenfassung schließen"
+      "dismiss": "Zusammenfassung schließen",
+      "read": "Lesen",
+      "see": "Ansehen"
     },
     "boot": "Dein Workspace wird geöffnet",
     "busy": {

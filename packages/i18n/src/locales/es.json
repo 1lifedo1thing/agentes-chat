@@ -2987,7 +2987,9 @@
       "approvals_one": "{{count}} aprobación te espera.",
       "approvals_many": "{{count}} aprobaciones te esperan.",
       "approvals_other": "{{count}} aprobaciones te esperan.",
-      "dismiss": "Cerrar resumen"
+      "dismiss": "Cerrar resumen",
+      "read": "Leer",
+      "see": "Ver"
     },
     "boot": "Abriendo tu espacio de trabajo",
     "busy": {

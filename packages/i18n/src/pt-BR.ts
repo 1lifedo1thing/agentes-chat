@@ -3050,6 +3050,10 @@ export const ptBR = {
       approvals_one: "{{count}} aprovação espera por você.",
       approvals_other: "{{count}} aprovações esperam por você.",
       dismiss: "Fechar resumo",
+      /** Goes to the first message the agents left here since the last visit. */
+      read: "Ler",
+      /** Opens the requests waiting for me in the inbox. */
+      see: "Ver",
     },
     boot: "Abrindo seu workspace",
     busy: { thinking: "trabalhando", writing: "escrevendo" },

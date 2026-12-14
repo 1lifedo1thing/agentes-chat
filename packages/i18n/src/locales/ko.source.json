@@ -7044,6 +7044,12 @@
   "sky.welcome.dismiss": {
     "value": "Close summary"
   },
+  "sky.welcome.read": {
+    "value": "Read"
+  },
+  "sky.welcome.see": {
+    "value": "See"
+  },
   "sky.boot": {
     "value": "Opening your workspace"
   },
