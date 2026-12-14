@@ -75,7 +75,7 @@ import {
   providerOf,
   providersForKey,
 } from "@agenteschat/client/lib/providers";
-import { agentOnKey, rightHandOnKey, savedKeyLine, thinksWithLine } from "@agenteschat/client/lib/right-hand";
+import { agentOnKey, rightHandOnKey, thinksWithLine } from "@agenteschat/client/lib/right-hand";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, type ReactNode, useCallback, useEffect, useState } from "react";
@@ -494,7 +494,6 @@ export function ConnectAiPage(props: ConnectAiFlowProps) {
         }}
         have={have}
         haveNotes={haveNotes}
-        agentName={forAgent?.name ?? ""}
         busy={busy}
         onHave={pickHave}
       />
@@ -544,7 +543,6 @@ function Home({
   dimmedOut,
   have,
   haveNotes,
-  agentName,
   busy,
   onHave,
 }: {
@@ -558,7 +556,6 @@ function Home({
   have: ReturnType<typeof existingRows>;
   /** Someone else's accounts the person can't pick, a line per person (`existingNotes`). */
   haveNotes: readonly { key: string; text: string }[];
-  agentName: string;
   busy: boolean;
   onHave: (row: ExistingAi) => void;
 }) {
@@ -588,9 +585,6 @@ function Home({
     <View>
       {have.length > 0 || haveNotes.length > 0 ? (
         <>
-          {agentName && have.length > 0 ? (
-            <GroupedFooter>{t("connectAi.have.pickLine", agentGrammar(agentName))}</GroupedFooter>
-          ) : null}
           {layout.best ? (
             <>
               <GroupedHeader>{t("connectAi.chat.best")}</GroupedHeader>
@@ -1671,7 +1665,9 @@ function GateWait({
 
 /**
  * The API key's page: whose key (one row that opens the makers; paid per use, straight to its maker), then the web's
- * two numbered steps: create the key on the maker's page, paste it here. Saved by its button.
+ * two numbered steps: create the key on the maker's page, paste it here. Saved by its button. What the save came to is
+ * the flow's result screen (`FlowScreen`), a refusal too; this page says only that a key was saved that doesn't think
+ * yet (an endpoint none of whose models passed a test).
  */
 function KeyPage({
   mayAddKey,
@@ -1702,23 +1698,14 @@ function KeyPage({
       <View style={styles.done}>
         <ProviderLogo id={custom ? CUSTOM_PROVIDER : form.provider} size="hero" />
         <Text variant="title2" tone="ink" style={styles.center}>
-          {settled
-            ? (keyThinks(settled.key) && form.savedNote) || savedKeyLine(t, settled.outcome, settled.key)
-            : form.savedNote || t("connectAi.key.saved")}
+          {settled && !keyThinks(settled.key)
+            ? t("connectAi.key.untested", { name: keyName(settled.key) })
+            : t("connectAi.key.saved")}
         </Text>
         {form.resaved || settled?.key.reused ? (
           <Text variant="subhead" tone="muted" style={styles.center}>
             {t("settings.keyResaved")}
           </Text>
-        ) : null}
-        {settled?.outcome.kind === "other" && keyThinks(settled.key) ? (
-          <Button
-            variant="secondary"
-            label={t("connectAi.key.useForAll")}
-            loading={form.makingDefault}
-            disabled={form.makingDefault}
-            onPress={() => void form.forAll()}
-          />
         ) : null}
       </View>
     );
@@ -1810,14 +1797,7 @@ function KeyPage({
               ) : null}
             </Step>
           </StepsCard>
-          {form.refused ? (
-            <>
-              <Note icon="x" live inset>
-                {form.refused.text}
-              </Note>
-              {form.refused.href ? <OpenPage href={form.refused.href} label={form.refused.site} /> : null}
-            </>
-          ) : form.failed ? (
+          {form.failed ? (
             <Note icon="x" live inset>
               {t("mobile.ai.failed")}
             </Note>

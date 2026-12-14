@@ -1,6 +1,9 @@
+import { useDms } from "@agenteschat/client";
 import { Button, Dialog, DialogBody, DialogFooter } from "@agenteschat/ui";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";
+import { useOrg } from "@/components/org-context";
 import { useCallState, useCalls } from "./CallProvider";
 import { CallControls } from "./CallStage";
 import { CallTile, useCallName } from "./CallTile";
@@ -56,16 +59,24 @@ function RingDialog() {
   const place = useConversationName();
   const open = useOpenConversation();
   const isDmOf = useIsDm();
+  const { org } = useOrg();
+  const dms = useDms(org.id);
   const ring = calls?.ringing ?? null;
+  const known = Boolean(ring && place(ring.channelId));
+  const refetchDms = dms.refetch;
+  // A DM someone opened just to call me isn't in my list yet: read the list again, so Reply opens it by its name.
+  useEffect(() => {
+    if (ring && !known) void refetchDms();
+  }, [ring, known, refetchDms]);
   if (!calls || !ring) return null;
   const who = name(ring.from.kind, ring.from.id);
-  const isDm = isDmOf(ring.channelId);
+  const isDm = isDmOf(ring.channelId) || !known;
   return (
     <Dialog
       open
       onOpenChange={(o) => !o && calls.decline()}
       title={t("call.ring.title", { name: who })}
-      description={isDm ? t("call.ring.placeDm") : t("call.ring.place", { place: place(ring.channelId) })}
+      description={isDm ? undefined : t("call.ring.place", { place: place(ring.channelId) })}
       size="sm"
     >
       <DialogBody>
@@ -76,6 +87,7 @@ function RingDialog() {
       <DialogFooter>
         <Button onClick={calls.decline}>{t("call.ring.decline")}</Button>
         <Button
+          variant="ghost"
           icon="comment"
           onClick={() => {
             calls.decline();

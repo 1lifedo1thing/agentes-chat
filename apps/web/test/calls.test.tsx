@@ -62,7 +62,7 @@ describe("calls in a conversation", () => {
     expect(screen().queryByRole("button", { name: "Entrar" })).toBeNull();
   });
 
-  test("someone's call: Join; in it, the tiles with Ada listening, captions, and leaving says so", async () => {
+  test("someone's call: Join; in it, the tiles (Ada listening, with no chip for it), captions, and leaving says so", async () => {
     const state = withCall(seedState(), {
       captions: [
         { id: "k1", speaker: `a:${ADA_ID}`, text: "O deploy das 10h falhou na migração.", final: true, lang: "pt" },
@@ -72,7 +72,7 @@ describe("calls in a conversation", () => {
     await click(screen().getByRole("button", { name: "Entrar" }));
     const room = stage();
     expect(room.textContent).toContain("Ada");
-    expect(room.textContent).toContain("Ouvindo");
+    expect(room.textContent).not.toContain("Ouvindo");
     expect(room.textContent).toContain("Você");
     expect(within(room).getByRole("region", { name: "Legendas" }).textContent).toContain("falhou na migração");
     await click(within(room).getByRole("button", { name: "Sair" }));
@@ -250,6 +250,26 @@ describe("a call ringing me", () => {
     );
     expect(state.calls.some((c) => c.method === "calls.start" && c.args[0] === ENG_ID)).toBe(true);
     expect(screen().queryByRole("dialog", { name: "Atlas está ligando" })).toBeNull();
+  });
+});
+
+describe("a call ringing me from a DM I don't have yet", () => {
+  test("the ring says who calls alone, never a place with no name", async () => {
+    const state = withCall(seedState());
+    const r = await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });
+    await settle(6);
+    const ring = {
+      type: "call.ringing",
+      callId: "call-new",
+      channelId: "dm-just-opened",
+      from: { kind: "agent", id: ATLAS_ID },
+    };
+    const socket = r.sockets.sockets.find((s) => s.url.includes("/api/ws")) ?? r.sockets.last();
+    await act(async () => socket.open());
+    await act(async () => socket.push({ type: "event", scope: "user", event: ring }));
+    await settle(6);
+    const dialog = screen().getByRole("dialog", { name: "Atlas está ligando" });
+    expect(dialog.textContent).not.toContain("Chamada de voz");
   });
 });
 
