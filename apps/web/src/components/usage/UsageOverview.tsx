@@ -137,10 +137,11 @@ export function UsageOverview({ orgId, children }: { orgId: string; children?: R
     if (lost) setAccount(null);
   }, [lost]);
   const top = useRef<HTMLDivElement>(null);
-  // From a row down the page, or the answer's Ver detalhes: the account's view from its start.
+  // From a row down the page, or the answer's Ver detalhes: the account's view from its start. The page moves only
+  // when the toolbar (the first child) is out of sight, as from the list, never from the answer just under it.
   const open = (key: string) => {
     setAccount(key);
-    top.current?.scrollIntoView?.({ block: "start" });
+    top.current?.firstElementChild?.scrollIntoView?.({ block: "nearest" });
   };
   if (query.error && !view) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   if (!view) return <LoadingPage rows={3} />;
