@@ -3282,9 +3282,6 @@ function ChannelView({
                         onClose={arrival.close}
                       />
                     )}
-                    {!chrome && isMember && !arriving && (
-                      <ChannelWelcome channelId={channel.id} messages={messages.data} agents={channelAgents} />
-                    )}
 
                     {!readable ? (
                       <div className="channel__empty">
@@ -3530,7 +3527,7 @@ function ChannelView({
                         </RowsProvider>
                         <div className="channel__composer">
                           {/* Over its top edge, stacked up from there and taking no room in the conversation: the
-                              ways down to the latest messages. */}
+                              day's greeting stands on it, the ways down to the latest messages float over that. */}
                           <div className="channel__floor">
                             <ToLatest
                               shown={!adjustThreadId && (far || pillOn || gap)}
@@ -3550,6 +3547,9 @@ function ChannelView({
                                   {t("channel.endOfReply")}
                                 </Button>
                               </div>
+                            )}
+                            {!chrome && isMember && !arriving && (
+                              <ChannelWelcome channelId={channel.id} messages={messages.data} onRead={jumpTo} />
                             )}
                           </div>
                           {chrome?.composerSky}
