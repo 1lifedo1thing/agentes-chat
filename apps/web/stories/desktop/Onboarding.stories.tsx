@@ -10,8 +10,8 @@ const meta = {
     covers: {
       route: "/onboarding",
       desktop: [
-        "css/html[data-desktop=mac]:not([data-fullscreen]) .onbw__top",
-        "css/html[data-desktop=mac]:not([data-fullscreen]) .onb__rail",
+        "css/html[data-desktop=mac]:not([data-fullscreen]) .onbw__top, html[data-window-buttons]:not([data-system-bar], [data-fullscreen]) .onbw__top",
+        "css/html[data-desktop=mac]:not([data-fullscreen]) .onb__rail, html[data-window-buttons]:not([data-system-bar], [data-fullscreen]) .onb__rail",
         "css/pages/new-agent.css html[data-desktop] .shell .newag",
       ],
     },

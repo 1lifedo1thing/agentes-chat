@@ -22,7 +22,7 @@ const meta = {
         "components/Sidebar.tsx#WorkspaceMenuOptions",
         "components/Sidebar.tsx#MenuWorkspaces",
         "css/:root",
-        "css/html[data-desktop=mac]:not([data-fullscreen], :fullscreen)",
+        "css/html[data-desktop=mac]:not([data-fullscreen], :fullscreen), html[data-window-buttons]:not([data-system-bar], [data-fullscreen], :fullscreen)",
         "css/html[data-desktop]",
         "css/.titlebar",
         "css/(min-width: 761px) html[data-desktop] .titlebar",
