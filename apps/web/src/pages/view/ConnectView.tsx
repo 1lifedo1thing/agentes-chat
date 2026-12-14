@@ -161,10 +161,9 @@ function ConnectForm({
 
   if (complete.isPending)
     return <Said title={t("connectAi.popup.title", { name })} busy mark={<AppMark data={data} />} />;
-  const lead = data.personal ? t("surface.view.connect.lead.personal") : t("surface.view.connect.lead.team");
   if (data.way === "database") return <DatabaseForm api={api} data={data} onDone={onDone} onError={onError} />;
   return (
-    <Said title={t("surface.view.title.connect", { name })} lead={lead} mark={<AppMark data={data} />}>
+    <Said title={t("surface.view.title.connect", { name })} mark={<AppMark data={data} />}>
       <div className="sv-secret">
         {problem && <p className="sv-secret__note">{problem}</p>}
         {viaComputer && <p className="sv-secret__note">{t("connectFlow.computer.pasteAfter", { name })}</p>}
@@ -244,11 +243,7 @@ function DatabaseForm({
     connect.mutate(url.trim(), { onSettled: () => connect.reset() });
   };
   return (
-    <Said
-      title={t("surface.view.title.connect", { name: data.label })}
-      lead={data.personal ? t("surface.view.connect.lead.personal") : t("surface.view.connect.lead.team")}
-      mark={<AppMark data={data} />}
-    >
+    <Said title={t("surface.view.title.connect", { name: data.label })} mark={<AppMark data={data} />}>
       <form className="sv-secret" onSubmit={submit} noValidate>
         <Field label={t("database.url")} error={problem ?? undefined}>
           <Input

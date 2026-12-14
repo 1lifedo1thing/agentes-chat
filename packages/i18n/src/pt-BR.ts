@@ -632,7 +632,6 @@ export const ptBR = {
     },
     flow: {
       email: "Oi. Qual é o seu e-mail?",
-      emailLead: "Vale para entrar ou para criar uma conta.",
       toAsk: "Para pedir para entrar na {{org}}.",
       toJoin: "Para entrar na {{org}}.",
       toConnectAi: "Para conectar sua IA.",
@@ -643,10 +642,8 @@ export const ptBR = {
       continue: "Continuar",
       change: "Trocar",
       password: "Bom te ver de novo.",
-      passwordLead: "Agora a sua senha.",
       wrong: "Essa senha não bateu.",
       social: "Você entra com {{providers}}.",
-      socialLead: "Essa conta não tem senha. Continue por aqui.",
       createPassword: "Prefiro criar uma senha",
       name: "Prazer. Esse e-mail é novo por aqui.",
       nameLead: "Como o time te chama?",
@@ -768,7 +765,6 @@ export const ptBR = {
     },
     owner: {
       title: "Configurar este servidor",
-      lead: "Crie a conta de dono. Depois você convida a sua equipe.",
       create: "Criar a conta de dono",
       noLink: "Abra o link de dono deste servidor",
       noLinkLead: "Ele aparece quando este servidor é configurado.",
@@ -886,7 +882,7 @@ export const ptBR = {
       fullLeadNoName: "Peça um link novo a quem mandou.",
       // Signed out where email goes out: one question per screen, then the page waits for the answer (ADR 0090).
       hello: "Oi. Este é o convite da {{org}}.",
-      emailLead: "Qual é o seu e-mail? Um admin aprova cada pessoa nova.",
+      emailLead: "Qual é o seu e-mail?",
       haveAccountSignIn: "Já tem conta? Entrar",
       stepOf: "Passo {{n}} de {{total}}",
       codeTitle: "Mandei um código para {{email}}.",
@@ -984,9 +980,6 @@ export const ptBR = {
       },
       ai: {
         title: "Agora, a IA que você já assina",
-        lead: "O {{name}} pensa com ela, sem custo a mais aqui. Assim que conectar, ele começa a primeira entrega.",
-        lead_female:
-          "A {{name}} pensa com ela, sem custo a mais aqui. Assim que conectar, ela começa a primeira entrega.",
         later: "Conectar depois",
         skipTitle: "Continuar sem uma IA?",
         skipText: "Sem uma IA, o {{name}} não responde nem faz a primeira entrega.",
@@ -995,7 +988,6 @@ export const ptBR = {
         connectNow: "Conectar agora",
       },
       account: "Sua conta",
-      switchNote: "Dá para trocar depois, sem perder nada.",
       /** `\u2060` (word joiner) keeps "e-mail" on one line. */
       usage: {
         /** Instead, where the law asks first (the EEA, the UK, Switzerland): off until they allow it. The privacy policy's link follows. */
@@ -1048,7 +1040,6 @@ export const ptBR = {
     },
     workspace: {
       title: "Como se chama o seu workspace?",
-      lead: "É onde o time e os agentes conversam.",
       zone: "Fuso horário: {{zone}}",
       zoneChange: "Trocar",
       logoHelp: "PNG com fundo transparente fica melhor. Aparece na barra lateral para todo mundo.",
@@ -1779,18 +1770,14 @@ export const ptBR = {
       startMoreAi: "Outra IA",
       startMoreApp: "Outro app",
       startMore: "{{names}} e mais",
-      place: "{{name}} · {{zone}}",
-      change: "Trocar",
-      changeTitle: "Nome e fuso horário",
       list: {
         support: {
           title: "Atendimento",
           line: "Responde e-mails e chamados de clientes",
           role: "Atendimento",
           heading: "{{name}}, do atendimento",
-          does: "Responde e-mails e chamados de clientes, com um rascunho pronto em cada um. Nada sai sem o seu ok.",
+          does: "Responde e-mails e chamados de clientes, com um rascunho pronto em cada um.",
           connect: "Conecte onde os clientes escrevem",
-          today: "os e-mails que pedem resposta",
           working: "O {{name}} está lendo os seus e-mails",
           working_female: "A {{name}} está lendo os seus e-mails",
           instructions:
@@ -1802,9 +1789,8 @@ export const ptBR = {
           line: "Segue contatos novos e negócios parados",
           role: "Vendas",
           heading: "{{name}}, de vendas",
-          does: "Segue os contatos novos e os negócios parados, com a próxima mensagem pronta para cada um. Nada sai sem o seu ok.",
+          does: "Segue os contatos novos e os negócios parados, com a próxima mensagem pronta para cada um.",
           connect: "Conecte onde estão os seus clientes",
-          today: "os negócios que pedem atenção",
           working: "O {{name}} está olhando os seus negócios",
           working_female: "A {{name}} está olhando os seus negócios",
           instructions:
@@ -1816,9 +1802,8 @@ export const ptBR = {
           line: "Avisa de pagamentos com problema",
           role: "Financeiro",
           heading: "{{name}}, do financeiro",
-          does: "Acha os pagamentos com problema e deixa o lembrete para o cliente pronto. Nada sai sem o seu ok.",
+          does: "Acha os pagamentos com problema e deixa o lembrete para o cliente pronto.",
           connect: "Conecte onde você recebe",
-          today: "os pagamentos com problema",
           working: "O {{name}} está olhando os seus pagamentos",
           working_female: "A {{name}} está olhando os seus pagamentos",
           instructions:
@@ -1832,7 +1817,6 @@ export const ptBR = {
           heading: "{{name}}, do marketing",
           does: "Acha o que falam da {{org}} na internet e traz o que pede resposta.",
           connect: "Conecte onde você posta",
-          today: "o que falam da {{org}} na internet",
           working: "O {{name}} está procurando o que falam da {{org}}",
           working_female: "A {{name}} está procurando o que falam da {{org}}",
           instructions:
@@ -1846,7 +1830,6 @@ export const ptBR = {
           heading: "{{name}}, do seu dia",
           does: "Junta os e-mails, as reuniões e as tarefas de hoje num resumo só, toda manhã.",
           connect: "Conecte onde estão os seus dias",
-          today: "o resumo do seu dia",
           working: "O {{name}} está montando o seu dia",
           working_female: "A {{name}} está montando o seu dia",
           instructions:
@@ -1860,7 +1843,6 @@ export const ptBR = {
           heading: "{{name}}, da tecnologia",
           does: "Acha os PRs esperando revisão e os erros novos, e diz o que olhar primeiro.",
           connect: "Conecte onde o time trabalha",
-          today: "os PRs e os erros que pedem atenção",
           working: "O {{name}} está olhando os PRs e os erros",
           working_female: "A {{name}} está olhando os PRs e os erros",
           instructions:
@@ -1874,7 +1856,6 @@ export const ptBR = {
           heading: "{{name}}, da sua vida em ordem",
           does: "Junta as reuniões, as tarefas e os e-mails de hoje num resumo só.",
           connect: "Conecte onde estão os seus dias",
-          today: "o resumo do seu dia",
           working: "O {{name}} está montando o seu dia",
           working_female: "A {{name}} está montando o seu dia",
           instructions:
@@ -1888,7 +1869,6 @@ export const ptBR = {
           heading: "{{name}}, do seu trabalho",
           does: "Acompanha os clientes, as cobranças e a agenda, e avisa do que precisa de você hoje.",
           connect: "Conecte onde você trabalha",
-          today: "o que precisa de você",
           working: "O {{name}} está olhando os seus clientes",
           working_female: "A {{name}} está olhando os seus clientes",
           instructions:
@@ -1902,7 +1882,6 @@ export const ptBR = {
           heading: "{{name}}, dos seus estudos",
           does: "Monta o plano de estudos, lembra das revisões e ajuda a organizar as suas ideias.",
           connect: "Conecte onde estão as suas anotações",
-          today: "o plano de estudos da semana",
           working: "O {{name}} está montando o seu plano",
           working_female: "A {{name}} está montando o seu plano",
           instructions:
@@ -1916,7 +1895,6 @@ export const ptBR = {
           heading: "{{name}}, das suas viagens",
           does: "Junta reservas, horários e o que falta para cada viagem, num lugar só.",
           connect: "Conecte onde chegam as suas reservas",
-          today: "o que falta para as próximas viagens",
           working: "O {{name}} está olhando as suas viagens",
           working_female: "A {{name}} está olhando as suas viagens",
           instructions:
@@ -1930,7 +1908,6 @@ export const ptBR = {
           heading: "{{name}}, da sua casa",
           does: "Cuida da lista de compras, das tarefas da casa e das contas do mês.",
           connect: "Conecte onde estão as suas listas",
-          today: "o que a casa pede esta semana",
           working: "O {{name}} está olhando a sua casa",
           working_female: "A {{name}} está olhando a sua casa",
           instructions:
@@ -1944,7 +1921,6 @@ export const ptBR = {
           heading: "{{name}}, da sua saúde",
           does: "Monta a semana de treinos e de refeições na sua agenda e lembra na hora certa.",
           connect: "Conecte onde está a sua agenda",
-          today: "a sua semana de treinos",
           working: "O {{name}} está montando a sua semana",
           working_female: "A {{name}} está montando a sua semana",
           instructions:
@@ -1976,10 +1952,6 @@ export const ptBR = {
       the_female: "a {{name}}",
       title: "O time da {{org}} começa com {{agent}}",
       titlePersonal: "Os seus agentes começam com {{agent}}",
-      lead: "Hoje ele já entrega {{today}}.",
-      lead_female: "Hoje ela já entrega {{today}}.",
-      leadAny: "Hoje ele já começa a primeira entrega.",
-      leadAny_female: "Hoje ela já começa a primeira entrega.",
       plan: "Plano {{name}}",
       perMonth: "por mês",
       discount_one: "−{{percent}}% por {{count}} mês",
@@ -2192,9 +2164,6 @@ export const ptBR = {
         "A versão para Mac ainda não é notarizada pela Apple, então o macOS pergunta uma vez antes de abrir. Depois disso, ele abre direto e se atualiza sozinho.",
       whyWindows:
         "O instalador do Windows ainda não tem o certificado da Microsoft, então o Windows pergunta uma vez antes de rodar. Depois disso, ele abre direto e se atualiza sozinho.",
-      openSource: "Código aberto",
-      onlyHere: "Publicado só aqui e nas releases do projeto",
-      signedUpdates: "Atualizações assinadas",
     },
     /** As palavras do próprio sistema nos desenhos: como o macOS, o Windows e o Ubuntu mostram em português. */
     scene: {
@@ -2762,10 +2731,6 @@ export const ptBR = {
         paidNoSession: "Pagamento recebido. Você já pode voltar para a conversa.",
       },
       secret: {
-        lead: {
-          vault: "Vai direto para o Cofre, nunca pela conversa. Os agentes usam sem ver.",
-          request: "{{agent}} pediu. Vai direto para o computador dele, nunca pela conversa.",
-        },
         usedBy: "Usado por {{agents}}",
         replaces: "Isto substitui o que já está no Cofre. Quem pode usar continua igual.",
         scope: {
@@ -2786,23 +2751,13 @@ export const ptBR = {
       connected: {
         lead: "Você já pode voltar para a conversa.",
       },
-      connectAi: {
-        lead: "Entre com seu plano de IA ou adicione uma chave de API.",
-      },
       connect: {
-        lead: {
-          personal: "Sua própria conexão. Seus agentes usam quando você pede.",
-          team: "Para a equipe toda. Os agentes usam dentro das permissões deles.",
-        },
         signIn: "Entrar no {{name}}",
         failed: "O login no {{name}} não terminou. Tente de novo.",
         notYet: "{{name}} ainda não está conectado. Tente de novo.",
         database: {
           empty: "Cole a string de conexão primeiro.",
         },
-      },
-      approval: {
-        lead: "Um agente espera sua resposta",
       },
       screen: {
         hint: "Arraste para mover. Toque para clicar. Segure para arrastar. Dois dedos para rolar.",
@@ -4528,7 +4483,6 @@ export const ptBR = {
     popup: {
       title: "Conectando {{name}}",
       any: "Conectando a sua IA",
-      text: "Estamos pedindo a página de entrada ao computador. Ela abre aqui em alguns segundos.",
     },
     chatgptCode: {
       title: "Permita o login com código no ChatGPT",
@@ -9224,9 +9178,6 @@ export const ptBR = {
     },
     // A member who may not invite suggests someone: a request for whoever invites (ADR 0090).
     suggest: {
-      lead_one: "Quem convida aqui é {{names}}, que aprova as suas sugestões.",
-      lead_other: "Quem convida aqui são {{names}}, que aprovam as suas sugestões.",
-      leadNoNames: "Quem convida pessoas aqui aprova as suas sugestões.",
       button: "Sugerir pessoa",
       dialogTitle: "Sugerir alguém para a {{org}}",
       dialogText: "Quem convida aprova, e a pessoa recebe o convite por e-mail.",
@@ -19861,10 +19812,8 @@ export const ptBR = {
     code: "Código",
     warning: "Só confirme se você acabou de abrir isso no seu computador.",
     movesAway: "Este computador está conectado a outro workspace. Conectar aqui tira ele de lá.",
-    asked: "Pediu {{when}}",
     near: "Perto de {{place}}",
     org: "Workspace",
-    orgHelp: "Os agentes dela vão poder usar este computador, depois que alguém escolher.",
     noOrgsTitle: "Você não pode conectar computadores",
     noOrgsAsk: "Peça a um admin do workspace para conectar ou para liberar você.",
     confirm: "Conectar",
@@ -20147,28 +20096,19 @@ export const ptBR = {
         app_scheme: "Volta para o app Cursor neste computador",
       },
       reservedName: "Este nome não foi confirmado. Confira o endereço acima.",
-      signedInAs: "Entrando como {{name}} ({{email}})",
       switchAccount: "Trocar de conta",
       workspace: "Workspace",
       paused: "{{name}} (pausado)",
-      access: "Acesso",
       write: "Ler e mandar tarefas aos agentes",
       writeHelp: "Manda mensagens em seu nome e lê as respostas.",
       manage: "Tudo o que você pode fazer",
       manageHelp: "Também muda agentes, rotinas, canais e configurações por você, só onde as suas permissões deixam.",
       read: "Só ler",
       readHelp: "Vê agentes, canais, páginas da wiki e respostas, sem mandar nada.",
-      can: "Pode",
-      canSee: "Ver os agentes, os canais e as páginas da wiki que você vê.",
-      canSend: "Mandar mensagens como você, marcadas com via {{app}}.",
-      canSendNameless: "Mandar mensagens como você.",
-      canRead: "Ler as respostas e o que os agentes estão fazendo.",
-      canManage:
-        "Fazer as mudanças que você pode fazer no agentes.chat, como você: agentes, rotinas, canais, aplicativos e configurações, cada uma registrada com o nome deste app.",
-      never: "Nunca",
       neverApprove: "Decidir uma aprovação que você não poderia decidir.",
       neverSettings: "Mudar o que as suas permissões não deixam.",
       neverHidden: "Ver o que você não vê.",
+      neverLine: "Nunca mais do que você mesmo pode fazer.",
       startedNow: "Continue só se você começou esta conexão agora.",
       startedIn: "Continue só se você acabou de pedir isto no {{app}}.",
       returnsTo: "Volta para {{place}}",
@@ -20640,7 +20580,6 @@ export const ptBR = {
           title: "Fundo",
           help: "Muda só para você, em todos os seus aparelhos",
           rowHelp: "Atrás de todas as conversas, só para você, a não ser que uma conversa tenha o seu pelo menu dela.",
-          rowSub: "Só para você, em todas as conversas",
           onlyHere: "Só em {{name}}, só para você",
           none: "Sem fundo",
           sameAsOthers: "Igual às outras conversas",
@@ -25438,14 +25377,8 @@ export const ptBR = {
         word: "BETA",
         left_one: "Falta só uma coisa.",
         left_other: "Faltam {{count}} coisas.",
-        later: "Esta lista continua na sua conversa com o {{name}}.",
-        later_female: "Esta lista continua na sua conversa com a {{name}}.",
-        none: "Está tudo no lugar. Agora é só conversar com o time.",
-        nonePersonal: "Está tudo no lugar. Agora é só conversar com os seus agentes.",
         noAi: "O {{name}} ainda não tem uma IA para pensar. Conecte uma para a primeira entrega começar.",
         noAi_female: "A {{name}} ainda não tem uma IA para pensar. Conecte uma para a primeira entrega começar.",
-        beta: "Estamos em beta.",
-        betaText: "Melhora toda semana, e se algo falhar, o problema é nosso.",
         feedback: "Conte o que faltar em {{where}}, no fim da barra lateral.",
         /** The first agent's first delivery, the list's first row (`useFirstDelivery`). */
         delivery: {
@@ -25492,7 +25425,6 @@ export const ptBR = {
     },
     connect: {
       title: "Conecte uma IA para o seu time pensar",
-      text: "Use uma assinatura que você já tem. Nada muda no seu plano.",
       others: "Outro plano",
       free: "Começar grátis",
       later: "Agora não",
@@ -26011,9 +25943,6 @@ export const ptBR = {
       slides: "Apresentação",
       canvas: "Quadro",
       document: "Documento",
-      spreadsheetHint: "Números e fórmulas, em equipe",
-      slidesHint: "Slides para mostrar",
-      canvasHint: "Imagens, notas e ideias soltas",
       untitled: {
         spreadsheet: "Planilha sem título",
         slides: "Apresentação sem título",

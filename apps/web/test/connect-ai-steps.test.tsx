@@ -1473,7 +1473,7 @@ describe("Conectar uma IA: one picker, plans first", () => {
     // Right under its select; Claude's panel is gone from above it.
     expect(aiSelect(dialog, "Provedor").closest(".ac-select")?.nextElementSibling).toBe(panel);
     expect(within(dialog).queryByRole("region", { name: "Seu plano do Claude" })).toBeNull();
-    // The way to pay just chosen already names it: no head again, and who charges for it, once.
+    // The way to pay just chosen already names it: no head again.
     expect(panel.querySelector(".ai-panel__head")).toBeNull();
     expect(shownText(panel)).not.toContain("pensa com ela");
     // Every maker, the most used first; a workspace's own endpoint last (ADR 0146).
@@ -1795,7 +1795,7 @@ describe("All agents: one plan for the team, a login per agent", () => {
     // agent there says so on its steps, one agent at a time.
     expect(dialog.querySelector(".ai-picker")).toBeNull();
     expect(dialog.querySelector(".arrival-opts .ac-optrow__side, .arrival-opts .ac-optrow__desc")).toBeNull();
-    // The footer: the quiet note at its start, "Not now" at its end, a plain button.
+    // The footer: "Not now" alone, a plain button.
     const foot = dialog.querySelector(".ac-dialog__foot") as HTMLElement;
     expect(shownText(foot)).toBe("Agora não");
     expect(within(foot).getByRole("button", { name: "Agora não" }).classList.contains("ac-btn--ghost")).toBe(false);
