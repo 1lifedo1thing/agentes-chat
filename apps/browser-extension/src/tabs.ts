@@ -123,7 +123,6 @@ export class Tabs {
     readonly server: string,
     private indicators: TabIndicators,
     private changed: () => void,
-    private releaseHosts: () => Promise<void>,
   ) {}
   get shared() {
     return [...this.grants.values()].map(publicTab);
@@ -144,7 +143,6 @@ export class Tabs {
     this.grants.delete(handle);
     this.changed();
     await Promise.all([hide(grant), this.navigating.has(grant.tabId) ? undefined : this.indicators.clear(grant.tabId)]);
-    await this.releaseHosts();
   }
   async clear(allowed: string[] = []) {
     await Promise.all(

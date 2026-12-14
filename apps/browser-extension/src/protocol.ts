@@ -144,9 +144,6 @@ export function validOffer(offer: BrowserOffer, profile: Profile): BrowserComman
   return browserCommand(offer.command);
 }
 
-/** The manifest asks for every site (ADR 0304, addendum of 2026-12-14). The person can still limit it in the browser. */
-export const ALL_SITES = "<all_urls>";
-
 /**
  * Whether a site command needs a person (ADR 0304, addendum of 2026-12-14). Within its own tab and origin it never
  * does. Elsewhere the agent decides while the browser lets the extension reach the site. Only a site the person kept

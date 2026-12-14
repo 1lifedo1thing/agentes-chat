@@ -1,5 +1,4 @@
 import { type BrowserOffer, DEVICE_LIMITS } from "@agenteschat/adapters/browser-device";
-import { LentHosts } from "./hosts";
 import { deviceApi, exchange } from "./link";
 import {
   type Activity,
@@ -24,16 +23,6 @@ const permits = (url: string) => chrome.permissions.contains({ origins: [permiss
 let current: Session | undefined;
 let notice: Issue | undefined;
 let pairing = false;
-const lent = new LentHosts();
-
-/**
- * Every site is the manifest's own grant and is never given back: removing it would withhold it from the extension
- * until the person allows it again (ADR 0304, addendum of 2026-12-14). A site a question lent goes back when the last
- * tab or request there ends.
- */
-async function releaseUnusedHosts() {
-  if (!pairing) await lent.giveBack(current?.hosts ?? []);
-}
 
 function view(): View {
   return {
@@ -75,11 +64,6 @@ class Session {
   get workingTab() {
     return this.job?.handle;
   }
-  get hosts() {
-    const sites = [this.credential.server, ...this.tabs.shared.map((g) => g.origin)];
-    if (this.job?.destination) sites.push(this.job.destination);
-    return sites.map(permissionPattern);
-  }
   private polling = false;
   private updatingPause = false;
   private retry?: ReturnType<typeof setTimeout>;
@@ -89,14 +73,9 @@ class Session {
     private localPause = false,
   ) {
     this.api = deviceApi(credential, this.lifetime.signal);
-    this.tabs = new Tabs(
-      credential.server,
-      indicators,
-      () => {
-        if (this === current) publish();
-      },
-      releaseUnusedHosts,
-    );
+    this.tabs = new Tabs(credential.server, indicators, () => {
+      if (this === current) publish();
+    });
   }
   private cancel() {
     this.job = undefined;
@@ -192,12 +171,7 @@ class Session {
       const { answer, state, capture } = await this.tabs.run({
         offer: { ...offer, command },
         agent,
-        approve: async (prompt) => {
-          const allowed = active() && (await this.confirm(prompt));
-          // The panel asked the browser for this site in the person's gesture.
-          if (allowed && prompt.requestHost && prompt.destination) await lent.lend(prompt.destination);
-          return allowed;
-        },
+        approve: (prompt) => (active() ? this.confirm(prompt) : Promise.resolve(false)),
         begin: () => this.api.begin(offer.id),
         active,
       });
@@ -217,7 +191,6 @@ class Session {
         this.question?.answer(false);
       }
       if (this === current) publish();
-      if (job.destination) await releaseUnusedHosts();
     }
   }
 
@@ -280,8 +253,6 @@ class Session {
           notice = "disconnected";
         }
       }
-      // What a question lent goes back. Every site stays with the installation, which acts on nothing without a credential.
-      await lent.giveBack([]);
     } finally {
       pairing = false;
       publish();
@@ -354,7 +325,6 @@ async function restore() {
     current = new Session(credential, paused === true);
     void current.listen();
   }
-  await releaseUnusedHosts();
   publish();
   if (!(await chrome.alarms.get("reconnect"))) await chrome.alarms.create("reconnect", { periodInMinutes: 1 });
 }
@@ -383,7 +353,6 @@ async function receive(message: Message) {
       void current.listen();
     } finally {
       pairing = false;
-      void releaseUnusedHosts();
     }
     return view();
   }
@@ -393,7 +362,6 @@ async function receive(message: Message) {
     return await session.handle(message);
   } catch (error) {
     if (issue(error) === "revoked") await session.forget("revoked");
-    if (message.type === "decide") void releaseUnusedHosts();
     throw error;
   }
 }
