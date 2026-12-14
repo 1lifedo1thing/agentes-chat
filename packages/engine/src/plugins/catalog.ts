@@ -371,7 +371,7 @@ export const PLUGIN_RECIPES: Record<PluginId, PluginRecipe> = {
     brandColor: null,
     program: HEYGEN,
     // The person signs in with HeyGen's own device sign-in (`auth login --device`): the code it asks for shows in the
-    // app, and they type it on HeyGen's page with their account (`deviceStep`).
+    // app, and they type it on HeyGen's page with their account (`signInStep` in `installs.ts`).
     steps: ["program", "device", "check"],
     fields: [],
     notice: null,
