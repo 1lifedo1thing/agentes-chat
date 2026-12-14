@@ -20,6 +20,7 @@ import {
   postPersonMessage,
   queueApprovalDigests,
   queueBudgetEmail,
+  queueDiskFullEmail,
   queueEmail,
   queueInvitationEmail,
   RIGHT_HAND_DEFAULTS,
@@ -139,6 +140,7 @@ describe("every email, in both languages", () => {
       early_access: true,
       early_access_allowed: true,
       budget: true,
+      disk_full: true,
       approval_digest: true,
       computer_ready: true,
       join_request: true,
@@ -996,6 +998,43 @@ describe("outbox delivery", () => {
         url: `https://chat.example.com/org/${f.org.id}/agents/${f.agent.id}?tab=settings&sec=budget`,
       },
     });
+  });
+
+  test("disk email once a line a day, to whom it names, for the Cloud's computer only: it opens Storage and offers the bigger disk", async () => {
+    f = await setup();
+    await f.db
+      .update(schema.organizations)
+      .set({ limitBiggerDisk: { gb: 1000 } })
+      .where(eq(schema.organizations.id, f.org.id));
+    const machine = { id: crypto.randomUUID(), orgId: f.org.id, name: "Build box", kind: "managed" };
+    const e = { machine, userIds: [f.owner.id], level: "last" as const, diskUse: 0.96, diskFreeGb: 20, diskGb: 500 };
+    await queueDiskFullEmail(f.db, "https://chat.example.com", e);
+    await queueDiskFullEmail(f.db, "https://chat.example.com", e);
+    await queueDiskFullEmail(f.db, "https://chat.example.com", { ...e, userIds: [] });
+    const jobs = (await f.db.select().from(schema.outbox)).filter((j) => j.kind === "email.send");
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]?.payload).toMatchObject({
+      to: [f.owner.email],
+      template: {
+        kind: "disk_full",
+        level: "last",
+        usedGb: 480,
+        sizeGb: 500,
+        biggerGb: 1000,
+        url: `https://chat.example.com/org/${f.org.id}/settings/storage`,
+      },
+    });
+    const template = (jobs[0]?.payload as { template: EmailTemplate } | undefined)?.template as EmailTemplate;
+    expect(renderEmail({ ...template, locale: "en" }).text).toContain("Another plan comes with a 1,000 GB disk.");
+    // A paired computer is its owner's to clear and no plan grows it: no email at either line.
+    for (const level of ["warning", "last"] as const) {
+      await queueDiskFullEmail(f.db, "https://chat.example.com", {
+        ...e,
+        machine: { ...machine, id: crypto.randomUUID(), kind: "connected" },
+        level,
+      });
+    }
+    expect((await f.db.select().from(schema.outbox)).filter((j) => j.kind === "email.send")).toHaveLength(1);
   });
 
   test("approval digest: one email per person told for requests waiting too long, never twice, opening a lone request", async () => {
