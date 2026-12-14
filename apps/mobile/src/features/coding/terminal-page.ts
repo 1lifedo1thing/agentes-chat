@@ -13,7 +13,12 @@ import { sessionCookieScript } from "../computer/screen-page";
 export type TerminalState = "opening" | "live" | "dropped" | "moved" | TerminalEnd;
 
 /** What the page says (`apps/web/src/terminal/session.ts`). */
-export type TerminalEvent = { type: "ready" } | { type: "state"; state: TerminalState } | { type: "folder" };
+export type TerminalEvent =
+  | { type: "ready" }
+  | { type: "state"; state: TerminalState }
+  | { type: "folder" }
+  /** An https address the person tapped in the shell's output, to open in the phone's browser. */
+  | { type: "link"; url: string };
 
 const STATES: ReadonlySet<string> = new Set<TerminalState>([
   "opening",
@@ -66,11 +71,37 @@ export const terminalOpensAgain = (state: TerminalState) =>
  */
 export const phoneTerminalKeep = (sessionId: string) => `phone-${sessionId}`;
 
-/** The page's address for one session's terminal. */
-export const terminalPageUrl = (server: string, v: { orgId: string; agentId: string; sessionId: string }) => {
-  const query = new URLSearchParams({ o: v.orgId, a: v.agentId, s: v.sessionId, k: phoneTerminalKeep(v.sessionId) });
+/**
+ * The page's address for one session's terminal, kept by its name; with no session, a shell in the agent's own folder
+ * that ends with the screen (a plugin's sign-in, ADR 0280). `links`: the https addresses in its output open in the
+ * phone's browser on a tap.
+ */
+export const terminalPageUrl = (
+  server: string,
+  v: { orgId: string; agentId: string; sessionId?: string; links?: boolean },
+) => {
+  const query = new URLSearchParams({ o: v.orgId, a: v.agentId });
+  if (v.sessionId) {
+    query.set("s", v.sessionId);
+    query.set("k", phoneTerminalKeep(v.sessionId));
+  }
+  if (v.links) query.set("l", "1");
   return `${server}/terminal.html?${query.toString()}`;
 };
+
+/** The longest address the app opens from a terminal: a sign-in's page, never a page of text. */
+const LINK_MAX = 2048;
+
+/** An address from the page the app may open: https, whole, and short enough to be one. */
+export function terminalLink(url: unknown): string | null {
+  if (typeof url !== "string" || url.length > LINK_MAX) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" && parsed.hostname !== "" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
 
 /** This WebView holds a session, so only the server's own page ever loads in it: never a link, a redirect or a frame. */
 export function terminalPageStays(server: string, url: string): boolean {
@@ -95,6 +126,10 @@ export function terminalEvent(server: string, from: { url: string; data: string 
     return null;
   }
   if (m.type === "ready" || m.type === "folder") return { type: m.type };
+  if (m.type === "link") {
+    const url = terminalLink(m.url);
+    return url ? { type: "link", url } : null;
+  }
   if (m.type === "state" && typeof m.state === "string" && STATES.has(m.state)) {
     return { type: "state", state: m.state as TerminalState };
   }

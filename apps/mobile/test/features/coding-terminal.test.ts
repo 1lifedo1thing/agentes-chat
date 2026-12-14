@@ -7,6 +7,7 @@ import {
   TERMINAL_END_WORDS,
   terminalCall,
   terminalEvent,
+  terminalLink,
   terminalOpensAgain,
   terminalPageStays,
   terminalPageUrl,
@@ -25,6 +26,37 @@ describe("a code session's terminal on the phone (ADR 0215)", () => {
     // Within what the server takes for a name, and never the web drawer's.
     expect(phoneTerminalKeep("cs_1")).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
     expect(phoneTerminalKeep("cs_1")).not.toBe("drawer-cs_1");
+  });
+
+  test("with no session, the agent's own folder: no session and no name, so the shell ends with the screen; links on asking", () => {
+    const own = new URL(terminalPageUrl(SERVER, { orgId: "org_1", agentId: "ag_1" }));
+    expect(Object.fromEntries(own.searchParams)).toEqual({ o: "org_1", a: "ag_1" });
+    const signIn = new URL(terminalPageUrl(SERVER, { orgId: "org_1", agentId: "ag_1", links: true }));
+    expect(Object.fromEntries(signIn.searchParams)).toEqual({ o: "org_1", a: "ag_1", l: "1" });
+  });
+
+  test("an address tapped in the shell opens only when it is a whole https address", () => {
+    const from = (url: unknown) =>
+      terminalEvent(SERVER, { url: `${SERVER}/terminal.html`, data: JSON.stringify({ type: "link", url }) });
+    expect(from("https://app.heygen.com/device")).toEqual({ type: "link", url: "https://app.heygen.com/device" });
+    for (const url of [
+      "http://app.heygen.com/device",
+      "javascript:alert(1)",
+      "agenteschat://connectors",
+      "https://",
+      `https://example.com/${"a".repeat(2048)}`,
+      42,
+      null,
+    ])
+      expect(from(url)).toBeNull();
+    expect(terminalLink("https://example.com/a b")).toBe("https://example.com/a%20b");
+    // Only the server's own page says one.
+    expect(
+      terminalEvent(SERVER, {
+        url: "https://elsewhere.test/terminal.html",
+        data: JSON.stringify({ type: "link", url: "https://example.com" }),
+      }),
+    ).toBeNull();
   });
 
   test("only the server's own page loads in the WebView", () => {
