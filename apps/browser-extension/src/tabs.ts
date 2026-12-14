@@ -92,7 +92,11 @@ async function inject(tabId: number, task: PageTask, documentId?: string) {
   }
   const [top] = await chrome.scripting.executeScript({
     target: documentId ? { tabId, documentIds: [documentId] } : { tabId },
-    func: (input: PageTask) => agentesPage.onPage(input),
+    // The browser can hold a script for a tab that is loading and run it in the next document, without the page script.
+    func: (input: PageTask) =>
+      typeof agentesPage === "undefined"
+        ? { ok: false as const, text: "The tab or control changed. Ask for a fresh read." }
+        : agentesPage.onPage(input),
     args: [task],
   });
   if (top?.frameId !== 0 || !top.documentId || !top.result) throw stopped();
