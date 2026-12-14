@@ -26,7 +26,7 @@ import { canTalkTo, isPrivateAgent, knowsPrivateAgent, speakerFor, viaAgent } fr
 import { messagePrincipal, runAuthorityById, runChain, runPrincipal } from "./authority";
 import { routineBriefOfRun } from "./background";
 import { BRAIN_PLAN_NAMES, isComputerBrain } from "./brains/types";
-import { type BrakeOutcome, brakeWakes, callableAgents, LATER_JOB, notCallableText } from "./brakes";
+import { type BrakeOutcome, brakeWakes, callableAgents, endsAsking, LATER_JOB, notCallableText } from "./brakes";
 import { canceledBy, stopRun } from "./cancel";
 import { isConfidentialRun, threadIsConfidential } from "./confidential";
 import { deliverNotice, publishDelivery } from "./delivery";
@@ -1723,19 +1723,28 @@ async function settleOwed(
       if (c) closed.push(c);
       continue;
     }
-    // With no judge, or when it fails, a reply counts as one the sender needs.
+    // A question from a run nobody reads (`asksThroughAsker`) is for the sender to take to the person, unless its work
+    // already posted it where the person is (`handedHome`): the sender asking too would ask twice. Otherwise, with no
+    // judge or when it fails, a reply counts as one the sender needs.
+    const relayedAsk =
+      row.kind === "note" &&
+      reply !== null &&
+      endsAsking(reply) &&
+      Boolean(await asksThroughAsker(deps.db, { id: run.id, orgId: run.orgId, channelId: row.channelId }));
     const told =
       row.kind === "note" &&
       !row.answer &&
       reply !== null &&
-      Boolean(deps.judge) &&
-      !(await noteReplyMatters(deps.judge as Judge, {
-        orgId: run.orgId,
-        agentId: row.targetAgentId,
-        runId: run.id,
-        note: row.question,
-        reply,
-      }).catch(() => true));
+      (relayedAsk
+        ? (await handedHomeOf(deps.db, run.orgId, [row.id], false)).size > 0
+        : Boolean(deps.judge) &&
+          !(await noteReplyMatters(deps.judge as Judge, {
+            orgId: run.orgId,
+            agentId: row.targetAgentId,
+            runId: run.id,
+            note: row.question,
+            reply,
+          }).catch(() => true)));
     const c = await closeConsultation(deps, row, "answered", text, { told, owedBy: run.id });
     if (c) closed.push(c);
   }
@@ -3344,8 +3353,45 @@ export const NO_PERSON_READS =
   "No person reads this conversation: you are answering another agent. Answer with what you know and say in your answer what is missing.";
 
 /**
+ * The handle of the agent that handed this run its task (`askAgentToImplement` with `by`, ADR 0137 §13) when the run
+ * works in that task's conversation and the person it works for isn't in it: nobody there reads what it asks, as in an
+ * agents' DM, so its question goes back in its answer to that agent, which talks with the person where they are (the
+ * app, or the outside chat only the right hand writes in). Null for any other run.
+ */
+export async function asksThroughAsker(
+  db: Executor,
+  run: Pick<AgentRun, "id" | "orgId" | "channelId">,
+): Promise<string | null> {
+  const [row] = await db
+    .select({ handle: agents.handle })
+    .from(agentConsultations)
+    .innerJoin(channels, eq(channels.id, agentConsultations.channelId))
+    .innerJoin(agents, eq(agents.id, agentConsultations.askerAgentId))
+    .where(
+      and(
+        eq(agentConsultations.orgId, run.orgId),
+        eq(agentConsultations.targetRunId, run.id),
+        eq(agentConsultations.channelId, run.channelId),
+        eq(agentConsultations.status, "open"),
+        eq(channels.kind, "task"),
+        isNotNull(agentConsultations.forUserId),
+        sql`not exists (select 1 from ${channelMembers} m where m.channel_id = ${agentConsultations.channelId}
+          and m.user_id = ${agentConsultations.forUserId})`,
+      ),
+    )
+    .orderBy(desc(agentConsultations.createdAt))
+    .limit(1);
+  return row?.handle ?? null;
+}
+
+/** What `ask_user` says from a run whose questions go back through the agent that handed it the work. */
+export const askThrough = (handle: string) =>
+  `Not asked: no person reads this task's conversation. @${handle} handed you this work and talks with the person. If it is a choice of taste or approach and you can recommend one, don't ask: go on with it, and say in your answer which you chose and that they can ask for another. If you really need their answer, end your turn now with your question in your answer, addressed to the person, with the choices: it goes back to @${handle}, which asks them where they are and hands you their answer.`;
+
+/**
  * Where a run's card for a person goes (a Connect card, an invite, a proposal): where it replies, or, from an agents'
- * DM, which no person reads, the conversation where the person behind the chain asked (`consultationOrigin`, as
+ * DM or a handed task's conversation the person isn't in (`asksThroughAsker`), which no person reads, the conversation
+ * where the person behind the chain asked (`consultationOrigin`, as
  * `postPauseCards` places questions). Null when no person would see it there.
  */
 export async function cardPlace(
@@ -3357,7 +3403,8 @@ export async function cardPlace(
     .select({ kind: channels.kind, dmKey: channels.dmKey })
     .from(channels)
     .where(and(eq(channels.orgId, ctx.orgId), eq(channels.id, ctx.channelId)));
-  if (!here || !isAgentOnlyDm(here))
+  const relayed = here?.kind === "task" && ctx.runId && (await asksThroughAsker(ctx.db, { ...ctx, id: ctx.runId }));
+  if (!here || (!isAgentOnlyDm(here) && !relayed))
     return { channelId: ctx.channelId, threadId: replyThreadOf({ ...ctx, replyInThread: ctx.replyInThread === true }) };
   const origin = ctx.runId ? await consultationOrigin(ctx.db, ctx.orgId, ctx.runId) : null;
   return origin ? { channelId: origin.channelId, threadId: origin.threadId } : null;
