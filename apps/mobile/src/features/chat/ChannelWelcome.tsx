@@ -40,6 +40,8 @@ const ARRIVING_MS = 86_400_000;
 const CREW = 3;
 /** The agents the day's greeting shows by face and by name, as the web's; the rest are a count. */
 const GREETING_FACES = 2;
+/** The greeting's sky as the web's: bare card behind the title, the sky in from 38% of the width, whole from 86%. */
+const GREETING_SKY_SIDE = [0.38, 0.86] as const;
 /** A face on a fact's line, which the line's words and "Ler" centre on. */
 const FACT_FACE = 24;
 /** The card's surface around each face of a stack, cutting the one before it. */
@@ -280,7 +282,7 @@ export function ChannelWelcome({
           onTouchCancel={lift}
         >
           <View style={[styles.card, styles.greeting, surface]}>
-            <WorkspaceSky fade={0.3} style={styles.sky} />
+            <WorkspaceSky fade={0.3} fadeLeft={GREETING_SKY_SIDE} style={styles.sky} />
             <View style={[styles.head, styles.greetingHead]}>
               <View style={styles.grow}>
                 <Text variant="title" numberOfLines={2}>
