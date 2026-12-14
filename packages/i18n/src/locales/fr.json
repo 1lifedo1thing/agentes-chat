@@ -4352,7 +4352,6 @@
   },
   "approvalsLevel": {
     "title": "Approbations",
-    "lead": "Quand {{name}} demande à une personne avant d’agir.",
     "always": {
       "title": "Toujours demander",
       "text": "Demande avant de modifier quoi que ce soit, ici, sur son ordinateur ou dans une app.",
@@ -4378,7 +4377,6 @@
     "everyAgent": "Pour tous les agents du workspace",
     "follows": "{{level}} · du workspace",
     "edit": "Changer",
-    "workspaceLead": "Quand les agents demandent à une personne avant d’agir.",
     "workspaceHelp": "Chaque agent suit ce choix jusqu’à ce que quelqu’un change le sien sur la page de l’agent.",
     "ownAgents_one": "{{count}} agent a son propre choix et ne change pas.",
     "ownAgents_many": "{{count}} agents ont leur propre choix et ne changent pas.",
@@ -9546,8 +9544,6 @@
       "criterionShort": "Modifier le critère",
       "hint": "Enregistré quand vous quittez le champ ou appuyez sur Échap."
     },
-    "askTitle": "Demander à {{name}} de faire cette tâche",
-    "askTitle_female": "Demander à {{name}} de faire cette tâche",
     "after": {
       "label": "Après une tâche",
       "value": "Après #{{number}}",
@@ -9558,8 +9554,6 @@
       "waits": "{{name}} commence quand #{{number}} est terminée",
       "startNow": "Commencer maintenant"
     },
-    "askText": "{{name}} lit ce dont il a besoin, commente le plan ici et s'en charge.",
-    "askText_female": "{{name}} lit ce dont elle a besoin, commente le plan ici et s'en charge.",
     "askFirst": "Aide-moi à créer les premières tâches de l'équipe.",
     "askButton": "Demander à {{name}}",
     "askButton_female": "Demander à {{name}}",
@@ -10260,8 +10254,7 @@
       "skipped_other": "{{count}} sautées",
       "failed_one": "{{count}} a échoué",
       "failed_many": "{{count}} ont échoué",
-      "failed_other": "{{count}} ont échoué",
-      "none": "Aucune exécution cette semaine"
+      "failed_other": "{{count}} ont échoué"
     },
     "usage": {
       "runs_one": "{{count}} exécution",
@@ -10907,7 +10900,6 @@
       "agentOn": "Sur {{computer}} · {{state}}",
       "open": "Nouvelle mission",
       "title": "Nouvelle mission",
-      "text": "Un projet au long cours pour un agent. Il propose un plan, travaille sur son ordinateur et demande décisions et relectures dans le fil.",
       "goal": "Objectif",
       "goalPlaceholder": "Par ex. créer l'app mobile agentes.chat avec Expo, à partir de l'app web actuelle.",
       "agent": "Agent",
@@ -10921,7 +10913,6 @@
       "homeHint": "La mission a son fil : c'est là que {{name}} parle, demande des décisions et montre son travail.",
       "homeHint_female": "La mission a son fil : c'est là que {{name}} parle, demande des décisions et montre son travail.",
       "offline": "{{name}} est hors ligne. Le plan démarre à son retour.",
-      "approvals": "Par défaut, le merge, le déploiement et le rollback demandent une approbation",
       "start": "Démarrer la mission",
       "created": "Mission créée : {{name}} prépare le plan.",
       "who": "Qui programme"
@@ -11629,7 +11620,6 @@
       "participants": "Participants",
       "participantsSearch": "Rechercher des personnes et des agents",
       "participantsEmpty": "Personne de ce nom.",
-      "participantsHelp": "Les agents participants reçoivent l'ordre du jour et peuvent préparer un résumé à l'avance.",
       "location": "Lieu ou lien",
       "locationPlaceholder": "Salle, adresse ou lien d'appel",
       "description": "Description",
@@ -11948,7 +11938,6 @@
       "askLodi": "Demander à {{name}}",
       "askPlaceholder": "Dites ce qu'il faut changer. Ex. : ajouter les ventes par vendeur",
       "askSend": "Demander",
-      "askHelp": "Rien ne change tant que vous n'appliquez pas.",
       "proposal": "{{name}} propose une modification",
       "proposalAsked": "Vous avez demandé : « {{words}} »",
       "proposalSame": "Le texte resterait identique. Essayez de le demander autrement.",
@@ -12885,10 +12874,6 @@
         "worktree": "Chaque demande dans son propre worktree, avec Git, Fichiers, Écran et Terminal",
         "anyAi": "N'importe quelle IA : Claude Code, Codex, OpenCode ou un modèle par sa clé",
         "beside": "Modifiez les fichiers et ouvrez un terminal à côté de la conversation"
-      },
-      "removed": {
-        "paste": "Copier-coller du code entre le chat et l'éditeur",
-        "watch": "Surveiller le terminal jusqu'à ce que l'agent ait fini"
       }
     },
     "title": "Code",
@@ -13717,7 +13702,6 @@
     "deleteTitle": "Mettre {{title}} à la corbeille ?",
     "deleteText": "Elle va dans la corbeille du wiki pendant 30 jours, et vous pouvez la restaurer de là. En attendant, les liens vers elle deviennent « page à créer ».",
     "deleted": "{{title}} mise à la corbeille.",
-    "noBacklinksHint": "Aucune page ne pointe encore ici.",
     "allVersions": "Voir les {{count}} versions",
     "historyText": "Chaque enregistrement est une version, avec qui l'a faite et qui l'a demandée.",
     "pickVersion": "Choisissez une version pour voir ce qui a changé.",
@@ -13732,8 +13716,7 @@
       "week_many": "{{count}} consultations cette semaine",
       "week_other": "{{count}} consultations cette semaine",
       "last": "{{name}} l'a utilisée {{when}}",
-      "lastIn": "{{name}} l'a utilisée {{when}}, en répondant dans #{{channel}}",
-      "none": "Aucun agent ne l'a encore utilisée."
+      "lastIn": "{{name}} l'a utilisée {{when}}, en répondant dans #{{channel}}"
     },
     "editedWhen": "a modifié {{when}}",
     "access": {
@@ -14553,7 +14536,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Tout ce que les personnes et les agents ont créé ou importé.",
     "search": "Rechercher des fichiers",
     "loadMore": "Charger plus",
     "kind": "Type de fichier",
@@ -23621,8 +23603,6 @@
       "computerWait": "Attend l'ordinateur",
       "computerWaitNext": "Reprend quand il est prêt",
       "computerOfflineNext": "Reprend quand il est allumé",
-      "okNext": "Continue dès que quelqu'un approuve",
-      "answerNext": "Continue dès que quelqu'un répond",
       "back": "Reprend {{when}}",
       "whenRenews": "au renouvellement",
       "whenSoon": "dans un instant"
@@ -23988,7 +23968,6 @@
   },
   "dashboards": {
     "title": "Tableaux de bord",
-    "subtitle": "Des chiffres et des graphiques que les agents tiennent à jour.",
     "new": "Nouveau tableau de bord",
     "back": "Tableaux de bord",
     "home": "Mon accueil",

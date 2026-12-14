@@ -354,7 +354,8 @@ function Details({ routine: r, refetch }: { routine: Routine; refetch: () => Pro
 
           <Section title={t("routines.panel.week")}>
             <Block>
-              <Text variant="body">{health ? health.map(say).join(" · ") : t("routines.health.none")}</Text>
+              {/* No run this week: the last run's line below says it, no "none" line over it. */}
+              {health ? <Text variant="body">{health.map(say).join(" · ")}</Text> : null}
               {usageText ? (
                 <Text variant="footnote" tone="muted">
                   {`${t("routines.panel.usage")}: ${usageText}`}

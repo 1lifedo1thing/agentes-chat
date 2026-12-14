@@ -65,12 +65,12 @@ describe("the phone's Drive folders", () => {
     }
     // Compartilhar opens who sees it, as the web's right click does.
     expect(folders).toContain('onPress: () => router.push({ pathname: "/file-share", params: { id: a.id } })');
-    // A private card says who sees it after a lock, on lines of its own under who made it and when, never cut.
+    // A private card shows a lock beside who made it; who sees it is in its label, never a line of its own.
     const card = read("src/features/drive/DriveCard.tsx");
     expect(card).toContain('const who = whoSees(t, a, dir.nameOf, useMeId() ?? "");');
     expect(card).toContain('<LineIcon name="lock" size={12} color={c.faint} variant="footnote" />');
     expect(card).toContain('t("mobile.drive.by", { name: author, when: when.short(a.updatedAt) })');
-    expect(card).not.toMatch(/numberOfLines=\{\d\}[^>]*>\s*\{who\}/);
+    expect(card).not.toMatch(/>\s*\{who\}\s*</);
     expect(folders).toContain('label: t("artifacts.delete")');
     expect(folders).toContain('label: t("drive.openFolder")');
     expect(folders).toContain("folderAndInside(all, movingFolder)");

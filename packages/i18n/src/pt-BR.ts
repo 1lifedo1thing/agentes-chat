@@ -4576,7 +4576,6 @@ export const ptBR = {
   /** How much an agent asks before acting (ADR 0173): the row on its page and the three choices behind it. */
   approvalsLevel: {
     title: "Aprovações",
-    lead: "Quando {{name}} pergunta a uma pessoa antes de agir.",
     always: {
       title: "Sempre perguntar",
       text: "Pergunta antes de mudar qualquer coisa, aqui, no computador ou em um app.",
@@ -4617,8 +4616,6 @@ export const ptBR = {
     follows: "{{level}} · do workspace",
     /** Settings → Aprovações: the button that opens the three choices. */
     edit: "Mudar",
-    /** Settings → Aprovações: the workspace's level. */
-    workspaceLead: "Quando os agentes perguntam a uma pessoa antes de agir.",
     workspaceHelp: "Cada agente segue esta escolha até alguém mudar a dele na página do agente.",
     ownAgents_one: "{{count}} agente tem a própria escolha e não muda.",
     ownAgents_other: "{{count}} agentes têm a própria escolha e não mudam.",
@@ -9945,7 +9942,6 @@ export const ptBR = {
       criterionShort: "Editar o critério",
       hint: "Salva quando você sai do campo ou aperta Esc.",
     },
-    askTitle: "Pedir ao {{name}} para fazer esta tarefa",
     /** "Depois de": the task this one waits on; its first agent starts on its own when that one is done. */
     after: {
       label: "Depois de uma tarefa",
@@ -9958,9 +9954,6 @@ export const ptBR = {
       waits_female: "A {{name}} começa quando a #{{number}} estiver feita",
       startNow: "Começar agora",
     },
-    askTitle_female: "Pedir à {{name}} para fazer esta tarefa",
-    askText: "O {{name}} lê o que precisa, comenta o plano aqui e faz.",
-    askText_female: "A {{name}} lê o que precisa, comenta o plano aqui e faz.",
     askFirst: "Me ajuda a criar as primeiras tarefas do time.",
     askButton: "Pedir ao {{name}}",
     askButton_female: "Pedir à {{name}}",
@@ -10657,7 +10650,6 @@ export const ptBR = {
       skipped_other: "{{count}} puladas",
       failed_one: "{{count}} não deu certo",
       failed_other: "{{count}} não deram certo",
-      none: "Nenhuma execução esta semana",
     },
     usage: {
       runs_one: "{{count}} execução",
@@ -11259,7 +11251,6 @@ export const ptBR = {
       agentOn: "No {{computer}} · {{state}}",
       open: "Nova missão",
       title: "Nova missão",
-      text: "Um projeto longo para um agente. Ele propõe um plano, trabalha no computador dele e pede decisões e revisões na thread.",
       goal: "Objetivo",
       goalPlaceholder: "Ex.: construir o app mobile do agentes.chat em Expo, com base no web atual.",
       agent: "Agente",
@@ -11272,7 +11263,6 @@ export const ptBR = {
       dmWith: "DM com {{name}}",
       homeHint: "A missão ganha uma thread: é lá que {{name}} conversa, pede decisões e mostra o que fez.",
       offline: "{{name}} está offline. O plano começa quando ele voltar.",
-      approvals: "Por padrão, merge, deploy e rollback pedem aprovação",
       start: "Começar missão",
       created: "Missão criada: {{name}} está montando o plano.",
       who: "Quem programa",
@@ -11895,7 +11885,6 @@ export const ptBR = {
       participants: "Participantes",
       participantsSearch: "Buscar pessoas e agentes",
       participantsEmpty: "Ninguém com esse nome.",
-      participantsHelp: "Agentes participantes recebem a pauta e podem preparar um resumo antes.",
       location: "Local ou link",
       locationPlaceholder: "Sala, endereço ou link da chamada",
       description: "Descrição",
@@ -12205,7 +12194,6 @@ export const ptBR = {
       askLodi_female: "Pedir à {{name}}",
       askPlaceholder: "Diga o que mudar. Ex.: inclua as vendas por vendedor",
       askSend: "Pedir",
-      askHelp: "Nada muda até você aplicar.",
       proposal: "O {{name}} propõe uma mudança",
       proposal_female: "A {{name}} propõe uma mudança",
       proposalAsked: "Você pediu: “{{words}}”",
@@ -13240,10 +13228,6 @@ export const ptBR = {
         anyAi: "Qualquer IA: Claude Code, Codex, OpenCode ou um modelo pela chave",
         beside: "Edite os arquivos e abra o terminal ao lado da conversa",
       },
-      removed: {
-        paste: "Copiar e colar código entre o chat e o editor",
-        watch: "Ficar olhando o terminal até o agente terminar",
-      },
     },
     title: "Código",
     state: {
@@ -14137,7 +14121,6 @@ export const ptBR = {
     deleteText:
       "Vai para a Lixeira da wiki por 30 dias, e dá para restaurar de lá. Enquanto isso, os links para ela viram “página para criar”.",
     deleted: "{{title}} foi para a lixeira.",
-    noBacklinksHint: "Nenhuma página aponta para esta ainda.",
     allVersions: "Ver as {{count}} versões",
     historyText: "Cada salvamento vira uma versão, com quem fez e a pedido de quem.",
     pickVersion: "Escolha uma versão para ver o que mudou.",
@@ -14151,7 +14134,6 @@ export const ptBR = {
       week_other: "{{count}} consultas na semana",
       last: "{{name}} usou {{when}}",
       lastIn: "{{name}} usou {{when}}, respondendo no #{{channel}}",
-      none: "Nenhum agente consultou ainda.",
     },
     editedWhen: "editou {{when}}",
     access: {
@@ -14954,7 +14936,6 @@ export const ptBR = {
   },
   drive: {
     title: "Drive",
-    subtitle: "Tudo o que pessoas e agentes criaram ou enviaram.",
     search: "Buscar arquivos",
     loadMore: "Carregar mais",
     kind: "Tipo",
@@ -24158,8 +24139,6 @@ export const ptBR = {
       computerWait: "Esperando o computador",
       computerWaitNext: "Volta quando ele estiver pronto",
       computerOfflineNext: "Volta quando ele ligar",
-      okNext: "Segue quando alguém aprovar",
-      answerNext: "Segue quando alguém responder",
       back: "Volta {{when}}",
       whenRenews: "quando renovar",
       whenSoon: "em instantes",
@@ -24499,7 +24478,6 @@ export const ptBR = {
   // Painéis (ADR 0135).
   dashboards: {
     title: "Painéis",
-    subtitle: "Números e gráficos que os agentes mantêm em dia.",
     new: "Novo painel",
     back: "Painéis",
     home: "Meu Início",

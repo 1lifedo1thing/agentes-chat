@@ -4176,7 +4176,6 @@
   },
   "approvalsLevel": {
     "title": "Onaylar",
-    "lead": "{{name}} harekete geçmeden önce birine ne zaman sorar.",
     "always": {
       "title": "Her zaman sor",
       "text": "Burada, bilgisayarında veya bir uygulamada bir şeyi değiştirmeden önce sorar.",
@@ -4202,7 +4201,6 @@
     "everyAgent": "Workspace’teki tüm ajanlar için",
     "follows": "{{level}} · workspace’ten",
     "edit": "Değiştir",
-    "workspaceLead": "Ajanların harekete geçmeden önce birine ne zaman sorduğu.",
     "workspaceHelp": "Biri ajanın sayfasında kendi seçimini değiştirene kadar her ajan bu seçimi izler.",
     "ownAgents_one": "{{count}} ajanın kendi seçimi var ve değişmez.",
     "ownAgents_other": "{{count}} ajanın kendi seçimi var ve değişmez."
@@ -9177,7 +9175,6 @@
       "criterionShort": "Kriteri düzenle",
       "hint": "Alandan çıktığınızda veya Esc'ye bastığınızda kaydedilir."
     },
-    "askTitle": "Bu görevi {{name}} ajanından isteyin",
     "after": {
       "label": "Başka bir görevden sonra",
       "value": "#{{number}} sonrası",
@@ -9188,8 +9185,6 @@
       "waits": "{{name}}, #{{number}} tamamlanınca başlar",
       "startNow": "Şimdi başla"
     },
-    "askText": "{{name}} ihtiyaç duyduğu şeyleri okur, planı buraya yorum olarak yazar ve uygular.",
-    "askText_female": "{{name}} ihtiyaç duyduğu şeyleri okur, planı buraya yorum olarak yazar ve uygular.",
     "askFirst": "Ekibin ilk görevlerini oluşturmama yardım edin.",
     "askButton": "{{name}} ajanına sor",
     "askSection": "Bir ajana sorun",
@@ -9875,8 +9870,7 @@
       "skipped_one": "{{count}} atlandı",
       "skipped_other": "{{count}} atlandı",
       "failed_one": "{{count}} çalışmadı",
-      "failed_other": "{{count}} çalışmadı",
-      "none": "Bu hafta çalıştırma yok"
+      "failed_other": "{{count}} çalışmadı"
     },
     "usage": {
       "runs_one": "{{count}} çalıştırma",
@@ -10473,7 +10467,6 @@
       "agentOn": "{{computer}} üzerinde · {{state}}",
       "open": "Yeni misyon",
       "title": "Yeni misyon",
-      "text": "Bir ajan için uzun bir proje. Ajan bir plan önerir, kendi bilgisayarında çalışır ve ileti dizisinde karar ve inceleme ister.",
       "goal": "Hedef",
       "goalPlaceholder": "Örn. mevcut web uygulamasını temel alarak Expo ile agentes.chat mobil uygulamasını geliştir.",
       "agent": "Ajan",
@@ -10487,7 +10480,6 @@
       "homeHint": "Misyonun bir ileti dizisi olur: {{name}} orada konuşur, karar ister ve çalışmasını gösterir.",
       "homeHint_female": "Misyonun bir ileti dizisi olur: {{name}} orada konuşur, karar ister ve çalışmasını gösterir.",
       "offline": "{{name}} çevrimdışı. Geri gelince plan başlar.",
-      "approvals": "Varsayılan olarak birleştirme, dağıtım ve geri alma onay ister",
       "start": "Misyonu başlat",
       "created": "Misyon oluşturuldu: {{name}} planı hazırlıyor.",
       "who": "Kim programlıyor"
@@ -11157,7 +11149,6 @@
       "participants": "Katılımcılar",
       "participantsSearch": "Kişi ve ajan ara",
       "participantsEmpty": "Bu adda kimse yok.",
-      "participantsHelp": "Katılan ajanlar gündemi alır ve önceden bir özet hazırlayabilir.",
       "location": "Konum veya bağlantı",
       "locationPlaceholder": "Oda, adres veya görüşme bağlantısı",
       "description": "Açıklama",
@@ -11464,7 +11455,6 @@
       "askLodi": "{{name}} ile iste",
       "askPlaceholder": "Neyin değişeceğini yazın. Örneğin: satıcıya göre satışları ekle",
       "askSend": "İste",
-      "askHelp": "Siz uygulayana kadar hiçbir şey değişmez.",
       "proposal": "{{name}} bir değişiklik öneriyor",
       "proposalAsked": "İsteğiniz: “{{words}}”",
       "proposalSame": "Metin aynı kalırdı. Başka bir şekilde isteyin.",
@@ -12358,10 +12348,6 @@
         "worktree": "Her istek kendi worktree'sinde. Git, Dosyalar, Ekran ve Terminal ile",
         "anyAi": "Her yapay zekâ: Claude Code, Codex, OpenCode ya da anahtarıyla bir model",
         "beside": "Dosyaları düzenleyin ve sohbetin yanında terminal açın"
-      },
-      "removed": {
-        "paste": "Sohbet ile düzenleyici arasında kod kopyalayıp yapıştırmak",
-        "watch": "Ajan bitirene kadar terminali izlemek"
       }
     },
     "title": "Kod",
@@ -13174,7 +13160,6 @@
     "deleteTitle": "{{title}} çöp kutusuna taşınsın mı?",
     "deleteText": "30 gün boyunca wiki'nin çöp kutusuna gider ve oradan geri yükleyebilirsin. Bu arada ona giden bağlantılar “oluşturulacak sayfa” olur.",
     "deleted": "{{title}} çöp kutusuna taşındı.",
-    "noBacklinksHint": "Henüz buraya bağlantı veren bir sayfa yok.",
     "allVersions": "{{count}} sürümün tümünü gör",
     "historyText": "Her kayıt bir sürümdür, kimin yaptığı ve kimin istediğiyle birlikte.",
     "pickVersion": "Neyin değiştiğini görmek için bir sürüm seçin.",
@@ -13187,8 +13172,7 @@
       "week_one": "Bu hafta {{count}} kez başvuruldu",
       "week_other": "Bu hafta {{count}} kez başvuruldu",
       "last": "{{name}} {{when}} kullandı",
-      "lastIn": "{{name}} {{when}}, #{{channel}} kanalında yanıt verirken kullandı",
-      "none": "Henüz hiçbir ajan kullanmadı."
+      "lastIn": "{{name}} {{when}}, #{{channel}} kanalında yanıt verirken kullandı"
     },
     "editedWhen": "{{when}} düzenledi",
     "access": {
@@ -13971,7 +13955,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Kişilerin ve ajanların oluşturduğu veya yüklediği her şey.",
     "search": "Dosyalarda ara",
     "loadMore": "Daha fazla yükle",
     "kind": "Tür",
@@ -22763,8 +22746,6 @@
       "computerWait": "Bilgisayarı bekliyor",
       "computerWaitNext": "Hazır olunca devam eder",
       "computerOfflineNext": "Açılınca devam eder",
-      "okNext": "Biri onaylayınca devam eder",
-      "answerNext": "Biri yanıtlayınca devam eder",
       "back": "{{when}} devam eder",
       "whenRenews": "sıfırlanınca",
       "whenSoon": "birazdan"
@@ -23119,7 +23100,6 @@
   },
   "dashboards": {
     "title": "Panolar",
-    "subtitle": "Ajanların güncel tuttuğu sayılar ve grafikler.",
     "new": "Yeni pano",
     "back": "Panolar",
     "home": "Ana sayfam",

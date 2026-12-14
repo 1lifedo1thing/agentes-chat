@@ -4199,7 +4199,6 @@
   },
   "approvalsLevel": {
     "title": "Freigaben",
-    "lead": "Wann {{name}} vor dem Handeln eine Person fragt.",
     "always": {
       "title": "Immer fragen",
       "text": "Fragt vor jeder Änderung, hier, auf seinem Computer oder in einer App.",
@@ -4225,7 +4224,6 @@
     "everyAgent": "Für alle Agenten im Workspace",
     "follows": "{{level}} · vom Workspace",
     "edit": "Ändern",
-    "workspaceLead": "Wann die Agenten vor dem Handeln eine Person fragen.",
     "workspaceHelp": "Jeder Agent folgt dieser Wahl, bis jemand seine eigene auf der Seite des Agenten ändert.",
     "ownAgents_one": "{{count}} Agent hat eine eigene Wahl und ändert sich nicht.",
     "ownAgents_other": "{{count}} Agenten haben eine eigene Wahl und ändern sich nicht."
@@ -9227,7 +9225,6 @@
       "criterionShort": "Kriterium bearbeiten",
       "hint": "Wird gespeichert, wenn du das Feld verlässt oder Esc drückst."
     },
-    "askTitle": "{{name}} bitten, diese Aufgabe zu erledigen",
     "after": {
       "label": "Nach einer Aufgabe",
       "value": "Nach #{{number}}",
@@ -9238,8 +9235,6 @@
       "waits": "{{name}} beginnt, wenn #{{number}} erledigt ist",
       "startNow": "Jetzt beginnen"
     },
-    "askText": "{{name}} liest, was er braucht, kommentiert hier den Plan und setzt ihn um.",
-    "askText_female": "{{name}} liest, was sie braucht, kommentiert hier den Plan und setzt ihn um.",
     "askFirst": "Hilf mir, die ersten Aufgaben des Teams zu erstellen.",
     "askButton": "{{name}} fragen",
     "askSection": "Einen Agent fragen",
@@ -9927,8 +9922,7 @@
       "skipped_one": "{{count}} übersprungen",
       "skipped_other": "{{count}} übersprungen",
       "failed_one": "{{count}} hat nicht funktioniert",
-      "failed_other": "{{count}} haben nicht funktioniert",
-      "none": "Keine Ausführungen diese Woche"
+      "failed_other": "{{count}} haben nicht funktioniert"
     },
     "usage": {
       "runs_one": "{{count}} Ausführung",
@@ -10532,7 +10526,6 @@
       "agentOn": "Auf {{computer}} · {{state}}",
       "open": "Neue Mission",
       "title": "Neue Mission",
-      "text": "Ein langes Projekt für einen Agenten. Er schlägt einen Plan vor, arbeitet auf seinem Computer und bittet im Thread um Entscheidungen und Prüfungen.",
       "goal": "Ziel",
       "goalPlaceholder": "Z. B. die Handy-App von agentes.chat in Expo bauen, auf Basis der aktuellen Web-App.",
       "agent": "Agent",
@@ -10546,7 +10539,6 @@
       "homeHint": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt seine Arbeit.",
       "homeHint_female": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt ihre Arbeit.",
       "offline": "{{name}} ist offline. Der Plan startet, sobald er wieder da ist.",
-      "approvals": "Standardmäßig fragen Merge, Deploy und Rollback nach Freigabe",
       "start": "Mission starten",
       "created": "Mission erstellt: {{name}} stellt den Plan zusammen.",
       "who": "Wer programmiert"
@@ -11221,7 +11213,6 @@
       "participants": "Teilnehmende",
       "participantsSearch": "Personen und Agenten suchen",
       "participantsEmpty": "Niemand mit diesem Namen.",
-      "participantsHelp": "Teilnehmende Agenten bekommen die Agenda und können vorab eine Zusammenfassung vorbereiten.",
       "location": "Ort oder Link",
       "locationPlaceholder": "Raum, Adresse oder Link zum Call",
       "description": "Beschreibung",
@@ -11528,7 +11519,6 @@
       "askLodi": "{{name}} fragen",
       "askPlaceholder": "Sag, was geändert werden soll. Z. B.: die Verkäufe pro Verkäufer hinzufügen",
       "askSend": "Anfragen",
-      "askHelp": "Nichts ändert sich, bis du es übernimmst.",
       "proposal": "{{name}} schlägt eine Änderung vor",
       "proposalAsked": "Du hast gebeten: „{{words}}“",
       "proposalSame": "Der Text bliebe gleich. Formuliere die Bitte anders.",
@@ -12425,10 +12415,6 @@
         "worktree": "Jede Anfrage in ihrem eigenen Worktree, mit Git, Dateien, Bildschirm und Terminal",
         "anyAi": "Jede KI: Claude Code, Codex, OpenCode oder ein Modell per Schlüssel",
         "beside": "Dateien bearbeiten und ein Terminal neben der Unterhaltung öffnen"
-      },
-      "removed": {
-        "paste": "Code zwischen Chat und Editor hin- und herkopieren",
-        "watch": "Aufs Terminal starren, bis der Agent fertig ist"
       }
     },
     "title": "Code",
@@ -13241,7 +13227,6 @@
     "deleteTitle": "{{title}} in den Papierkorb verschieben?",
     "deleteText": "Sie kommt 30 Tage in den Papierkorb des Wikis und lässt sich dort wiederherstellen. Solange werden Links darauf zu „Seite erstellen“.",
     "deleted": "{{title}} in den Papierkorb verschoben.",
-    "noBacklinksHint": "Noch verlinkt keine Seite hierher.",
     "allVersions": "Alle {{count}} Versionen ansehen",
     "historyText": "Jedes Speichern ist eine Version, mit wer sie erstellt und wer darum gebeten hat.",
     "pickVersion": "Wähle eine Version, um zu sehen, was sich geändert hat.",
@@ -13254,8 +13239,7 @@
       "week_one": "{{count}} Abruf diese Woche",
       "week_other": "{{count}} Abrufe diese Woche",
       "last": "{{name}} hat sie {{when}} genutzt",
-      "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}",
-      "none": "Noch hat kein Agent sie genutzt."
+      "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}"
     },
     "editedWhen": "hat {{when}} bearbeitet",
     "access": {
@@ -14040,7 +14024,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Alles, was Personen und Agenten erstellt oder hochgeladen haben.",
     "search": "Dateien durchsuchen",
     "loadMore": "Mehr laden",
     "kind": "Typ",
@@ -22842,8 +22825,6 @@
       "computerWait": "Wartet auf den Computer",
       "computerWaitNext": "Geht weiter, wenn er bereit ist",
       "computerOfflineNext": "Geht weiter, wenn er an ist",
-      "okNext": "Geht weiter, sobald jemand freigibt",
-      "answerNext": "Geht weiter, sobald jemand antwortet",
       "back": "Geht {{when}} weiter",
       "whenRenews": "nach der Erneuerung",
       "whenSoon": "gleich"
@@ -23198,7 +23179,6 @@
   },
   "dashboards": {
     "title": "Dashboards",
-    "subtitle": "Zahlen und Diagramme, die die Agenten aktuell halten.",
     "new": "Neues Dashboard",
     "back": "Dashboards",
     "home": "Mein Start",

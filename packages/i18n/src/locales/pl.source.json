@@ -10242,9 +10242,6 @@
   "approvalsLevel.title": {
     "value": "Approvals"
   },
-  "approvalsLevel.lead": {
-    "value": "When {{name}} asks a person before acting."
-  },
   "approvalsLevel.always.title": {
     "value": "Always ask"
   },
@@ -10301,9 +10298,6 @@
   },
   "approvalsLevel.edit": {
     "value": "Change"
-  },
-  "approvalsLevel.workspaceLead": {
-    "value": "When agents ask a person before acting."
   },
   "approvalsLevel.workspaceHelp": {
     "value": "Each agent follows this choice until someone changes its own on the agent's page."
@@ -22315,9 +22309,6 @@
   "issues.edit.hint": {
     "value": "Saves when you leave the field or press Esc."
   },
-  "issues.askTitle": {
-    "value": "Ask {{name}} to do this task"
-  },
   "issues.after.label": {
     "value": "After a task"
   },
@@ -22341,10 +22332,6 @@
   },
   "issues.after.startNow": {
     "value": "Start now"
-  },
-  "issues.askText": {
-    "value": "{{name}} reads what he needs, comments the plan here and does it.",
-    "female": "{{name}} reads what she needs, comments the plan here and does it."
   },
   "issues.askFirst": {
     "value": "Help me create the team's first tasks."
@@ -23969,9 +23956,6 @@
       "other": "{{count}} didn't work"
     }
   },
-  "routines.health.none": {
-    "value": "No runs this week"
-  },
   "routines.usage.runs": {
     "value": {
       "one": "{{count}} run",
@@ -25486,9 +25470,6 @@
   "missions.new.title": {
     "value": "New mission"
   },
-  "missions.new.text": {
-    "value": "A long project for an agent. It proposes a plan, works on its computer and asks for decisions and reviews in the thread."
-  },
   "missions.new.goal": {
     "value": "Goal"
   },
@@ -25525,9 +25506,6 @@
   },
   "missions.new.offline": {
     "value": "{{name}} is offline. The plan starts when it's back."
-  },
-  "missions.new.approvals": {
-    "value": "By default, merge, deploy and rollback ask for approval"
   },
   "missions.new.start": {
     "value": "Start mission"
@@ -27180,9 +27158,6 @@
   "calendar.form.participantsEmpty": {
     "value": "Nobody by that name."
   },
-  "calendar.form.participantsHelp": {
-    "value": "Agents taking part get the agenda and can prepare a summary beforehand."
-  },
   "calendar.form.location": {
     "value": "Location or link"
   },
@@ -27981,9 +27956,6 @@
   },
   "skills.one.askSend": {
     "value": "Ask"
-  },
-  "skills.one.askHelp": {
-    "value": "Nothing changes until you apply it."
   },
   "skills.one.proposal": {
     "value": "{{name}} suggests a change"
@@ -30118,12 +30090,6 @@
   "codeSessions.beta.added.beside": {
     "value": "Edit the files and open a terminal beside the conversation"
   },
-  "codeSessions.beta.removed.paste": {
-    "value": "Copying and pasting code between the chat and the editor"
-  },
-  "codeSessions.beta.removed.watch": {
-    "value": "Watching the terminal until the agent is done"
-  },
   "codeSessions.title": {
     "value": "Code"
   },
@@ -32178,9 +32144,6 @@
   "wiki.deleted": {
     "value": "{{title}} moved to the trash."
   },
-  "wiki.noBacklinksHint": {
-    "value": "No page links here yet."
-  },
   "wiki.allVersions": {
     "value": "See all {{count}} versions"
   },
@@ -32216,9 +32179,6 @@
   },
   "wiki.uses.lastIn": {
     "value": "{{name}} used it {{when}}, answering in #{{channel}}"
-  },
-  "wiki.uses.none": {
-    "value": "No agent has used it yet."
   },
   "wiki.editedWhen": {
     "value": "edited {{when}}"
@@ -34136,9 +34096,6 @@
   },
   "drive.title": {
     "value": "Drive"
-  },
-  "drive.subtitle": {
-    "value": "Everything people and agents made or uploaded."
   },
   "drive.search": {
     "value": "Search files"
@@ -55621,12 +55578,6 @@
   "taskManager.wait.computerOfflineNext": {
     "value": "Back when it's on"
   },
-  "taskManager.wait.okNext": {
-    "value": "Goes on once someone approves"
-  },
-  "taskManager.wait.answerNext": {
-    "value": "Goes on once someone answers"
-  },
   "taskManager.wait.back": {
     "value": "Back {{when}}"
   },
@@ -56433,9 +56384,6 @@
   },
   "dashboards.title": {
     "value": "Dashboards"
-  },
-  "dashboards.subtitle": {
-    "value": "Numbers and charts the agents keep up to date."
   },
   "dashboards.new": {
     "value": "New dashboard"

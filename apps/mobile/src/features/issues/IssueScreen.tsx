@@ -665,6 +665,8 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 function Description({ issue: i }: { issue: Issue }) {
   const { t } = useTranslation();
+  // A closed task with none: no empty section on a record, as the web's.
+  if (!isOpen(i) && !i.description.trim()) return null;
   return (
     <Group title={t("issues.description")}>
       <View style={styles.desc}>
