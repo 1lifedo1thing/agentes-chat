@@ -51,9 +51,14 @@ A group needs to identify each speaker while leaving enough width for a reply. W
 same grouped bubbles by default in channels and direct messages. A saved choice of layout or tone still wins
 independently for each kind of conversation. Existing memberships need no update.
 
-- One byline above an incoming turn carries a small face, a single-line name and the time. A long name shortens
-  visually while the profile and accessible name keep the complete name. In direct messages the sides identify
-  the speakers. A phone swipe and the web’s focus or hover reveal individual times.
+- In a group, the speaker's name lines up with the first bubble's text. The avatar sits beside the bottom of
+  the last bubble, above any reactions. The rows keep the same left edge as the turn grows. Long names truncate
+  on one line and keep their full accessible label. In direct messages the sides identify the speakers.
+  A swipe on the phone or focus or hover on the web reveals each message's time.
+- Only the latest outgoing text bubble keeps its delivery or read check visible. A reply leaves it in place.
+  Sending another message retires it. The check sits inside the rounded corner, with extra padding on that side
+  only when the check is present. On the web, hovering or focusing an older message reveals its receipt without
+  moving its text. A tap or click opens the receipt details.
 - Flat fills replace the gradient described above. My words use the theme’s action colors by default. The light
   and strong tones are still available. A table or code block keeps its own reading surface.
 - Consecutive bubbles stand 4 points apart. Only adjoining corners on the speaker’s side tighten from 18 to 6.
