@@ -27337,7 +27337,7 @@
     "heygen": {
       "name": "HeyGen",
       "text": "Agent tworzy filmy z awatarami AI na twoim koncie HeyGen, ze scenariusza albo krótkiego pomysłu.",
-      "how": "Logowanie z terminala agenta",
+      "how": "Logowanie kodem, w minutę",
       "asks": "Każdy film pyta ciebie",
       "can": {
         "1": "Tworzyć filmy z awatarem ze scenariusza albo krótkiego pomysłu",
@@ -27345,17 +27345,8 @@
         "3": "Znajdować twoje filmy i pobierać je do udostępnienia",
         "ask": "Tworzenie, zmienianie lub usuwanie czegokolwiek w HeyGen zawsze wymaga twojego zatwierdzenia"
       },
-      "needs": "Konto HeyGen i ktoś, kto może korzystać z komputera agenta, żeby raz zalogować się z jego terminala.",
-      "notice": {
-        "title": "Korzysta z kredytów twojego konta HeyGen",
-        "text": "Każdy film zużywa kredyty konta HeyGen, na które się zalogujesz, osobno od agentes.chat."
-      },
-      "done": "{{name}} tworzy filmy jako {{account}}. Każdy film najpierw pyta ciebie.",
-      "billing": {
-        "subscription": "Filmy zużywają kredyty twojego planu HeyGen.",
-        "wallet": "Filmy zużywają saldo twojego API HeyGen.",
-        "usageBased": "HeyGen rozlicza filmy według użycia."
-      }
+      "needs": "Konto HeyGen. Logujesz się raz, wpisując kod na stronie HeyGen.",
+      "done": "{{name}} tworzy już filmy w HeyGen jako {{account}}."
     },
     "flow": {
       "title": "{{plugin}} dla agenta {{name}}",
@@ -27368,7 +27359,7 @@
         "scan": "Generowanie kodu",
         "signIn": "Logowanie",
         "ask": "Czekanie na dostęp",
-        "terminal": "Logowanie z terminala",
+        "device": "Logowanie kodem",
         "check": "Sprawdzanie konta"
       },
       "goesOn": "Dalej pójdzie samo. Możesz zamknąć to okno.",
@@ -27378,7 +27369,7 @@
       "whenAllowed": "Pójdzie dalej samo, gdy zezwolisz na to na stronie usługi.",
       "whenInvited": "Pójdzie dalej samo, gdy przyjdzie zaproszenie.",
       "whenApiOn": "Pójdzie dalej samo, gdy API zostanie włączone.",
-      "whenSignedIn": "Pójdzie dalej samo, gdy się zalogujesz.",
+      "whenTyped": "Pójdzie dalej samo, gdy wpiszesz kod.",
       "continue": "Kontynuuj",
       "connect": "Połącz",
       "tryAgain": "Spróbuj ponownie",
@@ -27448,12 +27439,12 @@
       "apiText": "Jeszcze jeden krok: włącz Google Play Developer Reporting API w projekcie konta usługi.",
       "openApi": "Otwórz w Google Cloud"
     },
-    "terminalFlow": {
-      "text": "{{plugin}} loguje się tylko z terminala, przy którym ktoś siedzi. Uruchom logowanie w terminalu agenta {{name}}, otwórz adres, który pokaże, i wpisz tam jego kod.",
-      "text_female": "{{plugin}} loguje się tylko z terminala, przy którym ktoś siedzi. Uruchom logowanie w terminalu agentki {{name}}, otwórz adres, który pokaże, i wpisz tam jego kod.",
-      "run": "Uruchom logowanie",
-      "command": "Polecenie",
-      "waiting": "Czekamy na logowanie. {{name}} sprawdza to samodzielnie."
+    "deviceFlow": {
+      "text": "Otwórz {{plugin}}, zaloguj się na konto, którego będzie używać {{name}}, i wpisz ten kod.",
+      "code": "Kod do wpisania w {{plugin}}",
+      "open": "Otwórz {{plugin}}",
+      "expired": "Kod wygasł.",
+      "newCode": "Wygeneruj nowy kod"
     },
     "state": {
       "ready": "Aktualne",

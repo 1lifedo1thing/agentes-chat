@@ -27138,7 +27138,7 @@ export const ptBR = {
     heygen: {
       name: "HeyGen",
       text: "Um agente cria vídeos com avatares de IA na sua conta do HeyGen, a partir de um roteiro ou de uma ideia.",
-      how: "Entrando pelo terminal do agente",
+      how: "Entrando com um código, em um minuto",
       asks: "Todo vídeo pede você",
       can: {
         "1": "Criar vídeos com avatar a partir de um roteiro ou de uma ideia",
@@ -27146,18 +27146,8 @@ export const ptBR = {
         "3": "Achar os seus vídeos e baixar para compartilhar",
         ask: "Criar, mudar ou apagar qualquer coisa no HeyGen sempre pede sua aprovação",
       },
-      needs:
-        "Uma conta do HeyGen, e alguém que possa usar o computador do agente, para entrar uma vez pelo terminal dele.",
-      notice: {
-        title: "Usa os créditos da sua conta do HeyGen",
-        text: "Cada vídeo usa os créditos da conta do HeyGen com que você entrar, à parte do agentes.chat.",
-      },
-      done: "{{name}} cria vídeos como {{account}}. Todo vídeo pede você antes.",
-      billing: {
-        subscription: "Os vídeos usam os créditos do seu plano do HeyGen.",
-        wallet: "Os vídeos usam o saldo da sua API do HeyGen.",
-        usageBased: "O HeyGen cobra os vídeos pelo uso.",
-      },
+      needs: "Uma conta do HeyGen. Você entra uma vez, digitando um código no site do HeyGen.",
+      done: "{{name}} já cria vídeos no HeyGen na conta {{account}}.",
     },
     flow: {
       title: "{{plugin}} no {{name}}",
@@ -27170,7 +27160,7 @@ export const ptBR = {
         scan: "Gerando o código",
         signIn: "Entrando na conta",
         ask: "Esperando o acesso",
-        terminal: "Entrando pelo terminal",
+        device: "Entrando com um código",
         check: "Conferindo a conta",
       },
       goesOn: "Segue sozinho. Pode fechar esta janela.",
@@ -27180,7 +27170,7 @@ export const ptBR = {
       whenAllowed: "Segue sozinho quando você permitir na página do serviço.",
       whenInvited: "Segue sozinho quando o convite chegar.",
       whenApiOn: "Segue sozinho quando a API estiver ligada.",
-      whenSignedIn: "Segue sozinho quando você entrar.",
+      whenTyped: "Segue sozinho quando você digitar o código.",
       continue: "Continuar",
       connect: "Conectar",
       tryAgain: "Tentar de novo",
@@ -27254,14 +27244,13 @@ export const ptBR = {
       apiText: "Falta um passo: ligar a API Google Play Developer Reporting no projeto da conta de serviço.",
       openApi: "Abrir no Google Cloud",
     },
-    terminalFlow: {
-      text: "O {{plugin}} só entra por um terminal com alguém na frente. Rode o login no terminal do {{name}}, abra o endereço que ele mostrar e digite o código lá.",
-      text_female:
-        "O {{plugin}} só entra por um terminal com alguém na frente. Rode o login no terminal da {{name}}, abra o endereço que ele mostrar e digite o código lá.",
-      run: "Rodar o login",
-      command: "Comando",
-      waiting: "Esperando o login. {{name}} confere sozinho.",
-      waiting_female: "Esperando o login. {{name}} confere sozinha.",
+    deviceFlow: {
+      text: "Abra o {{plugin}}, entre na conta que o {{name}} vai usar e digite este código.",
+      text_female: "Abra o {{plugin}}, entre na conta que a {{name}} vai usar e digite este código.",
+      code: "Código para digitar no {{plugin}}",
+      open: "Abrir o {{plugin}}",
+      expired: "O código venceu.",
+      newCode: "Gerar outro código",
     },
     state: {
       ready: "Em dia",

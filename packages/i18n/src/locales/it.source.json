@@ -62780,7 +62780,7 @@
     "value": "An agent makes AI avatar videos in your HeyGen account, from a script or a short brief."
   },
   "plugins.heygen.how": {
-    "value": "Signing in from the agent's terminal"
+    "value": "Signing in with a code, in a minute"
   },
   "plugins.heygen.asks": {
     "value": "Every video asks you"
@@ -62798,25 +62798,10 @@
     "value": "Making, changing or deleting anything in HeyGen always asks for your approval"
   },
   "plugins.heygen.needs": {
-    "value": "A HeyGen account, and someone who can use the agent's computer, to sign in once from its terminal."
-  },
-  "plugins.heygen.notice.title": {
-    "value": "Uses your HeyGen account's credits"
-  },
-  "plugins.heygen.notice.text": {
-    "value": "Each video uses the credits of the HeyGen account you sign in with, apart from agentes.chat."
+    "value": "A HeyGen account. You sign in once, typing a code on HeyGen's site."
   },
   "plugins.heygen.done": {
-    "value": "{{name}} makes videos as {{account}}. Every video asks you first."
-  },
-  "plugins.heygen.billing.subscription": {
-    "value": "Videos use the credits of your HeyGen plan."
-  },
-  "plugins.heygen.billing.wallet": {
-    "value": "Videos use your HeyGen API balance."
-  },
-  "plugins.heygen.billing.usageBased": {
-    "value": "HeyGen bills the videos by use."
+    "value": "{{name}} now makes videos on HeyGen as {{account}}."
   },
   "plugins.flow.title": {
     "value": "{{plugin}} on {{name}}"
@@ -62842,8 +62827,8 @@
   "plugins.flow.step.ask": {
     "value": "Waiting for access"
   },
-  "plugins.flow.step.terminal": {
-    "value": "Signing in from the terminal"
+  "plugins.flow.step.device": {
+    "value": "Signing in with a code"
   },
   "plugins.flow.step.check": {
     "value": "Checking the account"
@@ -62869,8 +62854,8 @@
   "plugins.flow.whenApiOn": {
     "value": "It goes on by itself once the API is on."
   },
-  "plugins.flow.whenSignedIn": {
-    "value": "It goes on by itself once you sign in."
+  "plugins.flow.whenTyped": {
+    "value": "It goes on by itself once you type the code."
   },
   "plugins.flow.continue": {
     "value": "Continue"
@@ -63040,17 +63025,20 @@
   "plugins.playFlow.openApi": {
     "value": "Open in Google Cloud"
   },
-  "plugins.terminalFlow.text": {
-    "value": "{{plugin}} signs in only from a terminal someone is at. Run the sign-in in {{name}}'s terminal, open the address it shows and enter its code there."
+  "plugins.deviceFlow.text": {
+    "value": "Open {{plugin}}, sign in to the account {{name}} will use and type this code."
   },
-  "plugins.terminalFlow.run": {
-    "value": "Run the sign-in"
+  "plugins.deviceFlow.code": {
+    "value": "Code to type on {{plugin}}"
   },
-  "plugins.terminalFlow.command": {
-    "value": "Command"
+  "plugins.deviceFlow.open": {
+    "value": "Open {{plugin}}"
   },
-  "plugins.terminalFlow.waiting": {
-    "value": "Waiting for the sign-in. {{name}} checks by itself."
+  "plugins.deviceFlow.expired": {
+    "value": "The code ran out."
+  },
+  "plugins.deviceFlow.newCode": {
+    "value": "Get another code"
   },
   "plugins.state.ready": {
     "value": "Up to date"

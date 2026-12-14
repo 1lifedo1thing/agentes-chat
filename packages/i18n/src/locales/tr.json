@@ -25728,7 +25728,7 @@
     "heygen": {
       "name": "HeyGen",
       "text": "Bir ajan, bir senaryodan ya da kısa bir fikirden HeyGen hesabınızda yapay zekâ avatar videoları hazırlar.",
-      "how": "Ajanın terminalinden giriş yaparak",
+      "how": "Bir kodla giriş yaparak, bir dakikada",
       "asks": "Her video size sorar",
       "can": {
         "1": "Bir senaryodan ya da kısa bir fikirden avatar videoları hazırlamak",
@@ -25736,17 +25736,8 @@
         "3": "Videolarınızı bulmak ve paylaşmak için indirmek",
         "ask": "HeyGen'de bir şey oluşturmak, değiştirmek ya da silmek her zaman onayınızı ister"
       },
-      "needs": "Bir HeyGen hesabı ve ajanın bilgisayarını kullanabilen biri, terminalinden bir kez giriş yapmak için.",
-      "notice": {
-        "title": "HeyGen hesabınızın kredilerini kullanır",
-        "text": "Her video, giriş yaptığınız HeyGen hesabının kredilerini agentes.chat'ten ayrı olarak kullanır."
-      },
-      "done": "{{name}}, {{account}} olarak video hazırlıyor. Her video önce size sorar.",
-      "billing": {
-        "subscription": "Videolar HeyGen planınızın kredilerini kullanır.",
-        "wallet": "Videolar HeyGen API bakiyenizi kullanır.",
-        "usageBased": "HeyGen videoları kullanıma göre ücretlendirir."
-      }
+      "needs": "Bir HeyGen hesabı. HeyGen'in sitesinde bir kod yazarak bir kez giriş yaparsınız.",
+      "done": "{{name}} artık HeyGen'de {{account}} olarak video hazırlıyor."
     },
     "flow": {
       "title": "{{name}} ajanında {{plugin}}",
@@ -25758,7 +25749,7 @@
         "scan": "Kod oluşturuluyor",
         "signIn": "Giriş yapılıyor",
         "ask": "Erişim bekleniyor",
-        "terminal": "Terminalden giriş yapılıyor",
+        "device": "Kodla giriş yapılıyor",
         "check": "Hesap kontrol ediliyor"
       },
       "goesOn": "Kendiliğinden devam eder. Bu pencereyi kapatabilirsiniz.",
@@ -25768,7 +25759,7 @@
       "whenAllowed": "Hizmetin sayfasında izin verdiğinizde kendiliğinden devam eder.",
       "whenInvited": "Davet ulaştığında kendiliğinden devam eder.",
       "whenApiOn": "API açıldığında kendiliğinden devam eder.",
-      "whenSignedIn": "Giriş yaptığınızda kendiliğinden devam eder.",
+      "whenTyped": "Kodu yazdığınızda kendiliğinden devam eder.",
       "continue": "Devam",
       "connect": "Bağla",
       "tryAgain": "Tekrar dene",
@@ -25837,11 +25828,12 @@
       "apiText": "Bir adım kaldı: hizmet hesabının projesinde Google Play Developer Reporting API'yi etkinleştirin.",
       "openApi": "Google Cloud'da aç"
     },
-    "terminalFlow": {
-      "text": "{{plugin}} yalnızca başında birinin olduğu bir terminalden giriş yapar. Girişi {{name}} ajanının terminalinde çalıştırın, gösterdiği adresi açın ve kodunu orada girin.",
-      "run": "Girişi çalıştır",
-      "command": "Komut",
-      "waiting": "Giriş bekleniyor. {{name}} kendisi kontrol eder."
+    "deviceFlow": {
+      "text": "{{plugin}} sitesini açın, {{name}} ajanının kullanacağı hesaba giriş yapın ve bu kodu yazın.",
+      "code": "{{plugin}} sitesine yazılacak kod",
+      "open": "{{plugin}} sitesini aç",
+      "expired": "Kodun süresi doldu.",
+      "newCode": "Yeni kod al"
     },
     "state": {
       "ready": "Güncel",

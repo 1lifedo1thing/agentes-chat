@@ -25145,7 +25145,7 @@
     "heygen": {
       "name": "HeyGen",
       "text": "Agen membuat video avatar AI di akun HeyGen-mu, dari naskah atau ide singkat.",
-      "how": "Masuk dari terminal agen",
+      "how": "Masuk dengan kode, dalam satu menit",
       "asks": "Setiap video menanyakan kamu",
       "can": {
         "1": "Membuat video avatar dari naskah atau ide singkat",
@@ -25153,17 +25153,8 @@
         "3": "Menemukan videomu dan mengunduhnya untuk dibagikan",
         "ask": "Membuat, mengubah, atau menghapus apa pun di HeyGen selalu meminta persetujuanmu"
       },
-      "needs": "Akun HeyGen, dan seseorang yang bisa memakai komputer agen, untuk masuk sekali dari terminalnya.",
-      "notice": {
-        "title": "Memakai kredit akun HeyGen-mu",
-        "text": "Setiap video memakai kredit akun HeyGen yang kamu pakai untuk masuk, terpisah dari agentes.chat."
-      },
-      "done": "{{name}} membuat video sebagai {{account}}. Setiap video menanyakan kamu dulu.",
-      "billing": {
-        "subscription": "Video memakai kredit paket HeyGen-mu.",
-        "wallet": "Video memakai saldo API HeyGen-mu.",
-        "usageBased": "HeyGen menagih video sesuai pemakaian."
-      }
+      "needs": "Akun HeyGen. Kamu masuk sekali, dengan mengetik kode di situs HeyGen.",
+      "done": "{{name}} sekarang membuat video di HeyGen sebagai {{account}}."
     },
     "flow": {
       "title": "{{plugin}} di {{name}}",
@@ -25175,7 +25166,7 @@
         "scan": "Membuat kode",
         "signIn": "Masuk ke akun",
         "ask": "Menunggu akses",
-        "terminal": "Masuk dari terminal",
+        "device": "Masuk dengan kode",
         "check": "Memeriksa akun"
       },
       "goesOn": "Prosesnya berlanjut sendiri. Kamu bisa menutup jendela ini.",
@@ -25185,7 +25176,7 @@
       "whenAllowed": "Prosesnya berlanjut sendiri setelah kamu mengizinkannya di halaman layanan.",
       "whenInvited": "Prosesnya berlanjut sendiri setelah undangan diterima.",
       "whenApiOn": "Prosesnya berlanjut sendiri setelah API diaktifkan.",
-      "whenSignedIn": "Prosesnya berlanjut sendiri setelah kamu masuk.",
+      "whenTyped": "Prosesnya berlanjut sendiri setelah kamu mengetik kodenya.",
       "continue": "Lanjutkan",
       "connect": "Hubungkan",
       "tryAgain": "Coba lagi",
@@ -25254,11 +25245,12 @@
       "apiText": "Satu langkah lagi: aktifkan Google Play Developer Reporting API di proyek akun layanan.",
       "openApi": "Buka di Google Cloud"
     },
-    "terminalFlow": {
-      "text": "{{plugin}} hanya bisa masuk dari terminal yang ada orangnya. Jalankan proses masuk di terminal {{name}}, buka alamat yang ditampilkannya, lalu masukkan kodenya di sana.",
-      "run": "Jalankan proses masuk",
-      "command": "Perintah",
-      "waiting": "Menunggu proses masuk. {{name}} memeriksanya sendiri."
+    "deviceFlow": {
+      "text": "Buka {{plugin}}, masuk ke akun yang akan dipakai {{name}}, lalu ketik kode ini.",
+      "code": "Kode untuk diketik di {{plugin}}",
+      "open": "Buka {{plugin}}",
+      "expired": "Kode sudah kedaluwarsa.",
+      "newCode": "Dapatkan kode lain"
     },
     "state": {
       "ready": "Sudah terbaru",

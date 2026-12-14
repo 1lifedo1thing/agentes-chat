@@ -25809,7 +25809,7 @@
     "heygen": {
       "name": "HeyGen",
       "text": "Ein Agent erstellt KI-Avatar-Videos in deinem HeyGen-Konto, aus einem Skript oder einer kurzen Idee.",
-      "how": "Anmeldung über das Terminal des Agenten",
+      "how": "Anmeldung mit einem Code, in einer Minute",
       "asks": "Jedes Video fragt dich",
       "can": {
         "1": "Avatar-Videos aus einem Skript oder einer kurzen Idee erstellen",
@@ -25817,17 +25817,8 @@
         "3": "Deine Videos finden und zum Teilen herunterladen",
         "ask": "Etwas in HeyGen erstellen, ändern oder löschen braucht immer deine Freigabe"
       },
-      "needs": "Ein HeyGen-Konto und jemand, der den Computer des Agenten nutzen kann, um sich einmal über dessen Terminal anzumelden.",
-      "notice": {
-        "title": "Nutzt die Credits deines HeyGen-Kontos",
-        "text": "Jedes Video nutzt die Credits des HeyGen-Kontos, mit dem du dich anmeldest, getrennt von agentes.chat."
-      },
-      "done": "{{name}} erstellt Videos als {{account}}. Jedes Video fragt dich vorher.",
-      "billing": {
-        "subscription": "Die Videos nutzen die Credits deines HeyGen-Plans.",
-        "wallet": "Die Videos nutzen das Guthaben deiner HeyGen-API.",
-        "usageBased": "HeyGen rechnet die Videos nach Nutzung ab."
-      }
+      "needs": "Ein HeyGen-Konto. Du meldest dich einmal an und tippst dazu einen Code auf der Website von HeyGen ein.",
+      "done": "{{name}} erstellt jetzt Videos auf HeyGen als {{account}}."
     },
     "flow": {
       "title": "{{plugin}} für {{name}}",
@@ -25839,7 +25830,7 @@
         "scan": "Code wird erstellt",
         "signIn": "Anmeldung läuft",
         "ask": "Warten auf den Zugriff",
-        "terminal": "Anmeldung über das Terminal",
+        "device": "Anmeldung mit einem Code",
         "check": "Konto wird geprüft"
       },
       "goesOn": "Es geht von selbst weiter. Du kannst dieses Fenster schließen.",
@@ -25849,7 +25840,7 @@
       "whenAllowed": "Es geht von selbst weiter, sobald du es auf der Seite des Dienstes erlaubst.",
       "whenInvited": "Es geht von selbst weiter, sobald die Einladung ankommt.",
       "whenApiOn": "Es geht von selbst weiter, sobald die API eingeschaltet ist.",
-      "whenSignedIn": "Es geht von selbst weiter, sobald du dich anmeldest.",
+      "whenTyped": "Es geht von selbst weiter, sobald du den Code eintippst.",
       "continue": "Weiter",
       "connect": "Verbinden",
       "tryAgain": "Erneut versuchen",
@@ -25918,11 +25909,12 @@
       "apiText": "Noch ein Schritt: Aktiviere die Google Play Developer Reporting API im Projekt des Dienstkontos.",
       "openApi": "In Google Cloud öffnen"
     },
-    "terminalFlow": {
-      "text": "{{plugin}} meldet sich nur über ein Terminal an, vor dem jemand sitzt. Starte die Anmeldung im Terminal von {{name}}, öffne die Adresse, die es zeigt, und gib dort den Code ein.",
-      "run": "Anmeldung starten",
-      "command": "Befehl",
-      "waiting": "Warten auf die Anmeldung. {{name}} prüft das selbst."
+    "deviceFlow": {
+      "text": "Öffne {{plugin}}, melde dich bei dem Konto an, das {{name}} nutzen wird, und tippe diesen Code ein.",
+      "code": "Code zum Eintippen auf {{plugin}}",
+      "open": "{{plugin}} öffnen",
+      "expired": "Der Code ist abgelaufen.",
+      "newCode": "Neuen Code erstellen"
     },
     "state": {
       "ready": "Aktuell",
