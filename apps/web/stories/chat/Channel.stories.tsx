@@ -58,6 +58,8 @@ export const GroupedMessages: StoryObj = {
       await expect(mark.right).toBeLessThan(done.getBoundingClientRect().right);
       const lastLine = line.bottom - parseFloat(getComputedStyle(words).lineHeight) / 2;
       await expect(Math.abs(mark.top + mark.height / 2 - lastLine)).toBeLessThan(2);
+      const bar = done.closest("article")?.querySelector(".ac-msg__actions")?.getBoundingClientRect();
+      if (bar) await expect(bar.bottom <= mark.top || bar.right <= mark.left).toBe(true);
       // The earlier check straddles this bubble's top corner, even while faded out.
       const check = document.querySelector('[data-message-id="ready"] .ac-receipt__check')?.getBoundingClientRect();
       if (!check) throw new Error("Missing the first receipt");
