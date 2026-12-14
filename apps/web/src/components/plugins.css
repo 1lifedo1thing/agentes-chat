@@ -125,14 +125,12 @@
   gap: var(--space-2);
 }
 
-/* The agent's own terminal in the flow, for a sign-in a person runs there: room for its lines and the address. */
-.plugin-terminal {
+/* A code to type on the service's own page (HeyGen's): the code, Copy under it. */
+.plugin-device {
   display: flex;
   flex-direction: column;
-  height: 240px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* Before a key file is picked: Choose file at the end of the input's frame, the kit's height. */

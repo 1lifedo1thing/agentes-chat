@@ -42,12 +42,12 @@ export function PluginNotice({ recipe, onOther }: { recipe: PluginRecipe; onOthe
   const { t } = useTranslation();
   if (!recipe.notice) return null;
   const words = pluginWords(recipe.id);
-  if (words !== "whatsapp" && words !== "xApi" && words !== "heygen") return null;
+  if (words !== "whatsapp" && words !== "xApi") return null;
   return (
     <Alert tone="neutral" icon={recipe.notice === "paid" ? "coin" : "alert"} iconTone="warn" className="plugin-notice">
       <b>{t(`plugins.${words}.notice.title`)}</b>
       <span className="plugin-notice__text">{t(`plugins.${words}.notice.text`)}</span>
-      {onOther && words !== "heygen" && (
+      {onOther && (
         <Button variant="link" className="plugin-notice__other" onClick={onOther}>
           {t(`plugins.${words}.notice.other`)}
           <Icon name="chevronRight" size={14} />
