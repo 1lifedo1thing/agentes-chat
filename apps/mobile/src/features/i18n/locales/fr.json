@@ -2270,7 +2270,6 @@
     "asks": "{{text}} · demande votre approbation",
     "connect": "Connecter",
     "keyLabel": "Clé {{name}}",
-    "keyHelp": "Stockée chiffrée. Ni vous ni les agents ne la reverrez.",
     "keyShort": "La clé semble trop courte.",
     "paste": "Coller",
     "addressLabel": "Adresse",
@@ -2464,8 +2463,6 @@
     "stepOf": "{{step}} sur {{total}}",
     "forAgent": "Pour {{name}}. Le compte reste sur {{computer}}.",
     "forAgent_female": "Pour {{name}}. Le compte reste sur {{computer}}.",
-    "forAgentKey": "{{name}} réfléchira avec. Vous payez à l'usage, directement au fournisseur.",
-    "forAgentKey_female": "{{name}} réfléchira avec. Vous payez à l'usage, directement au fournisseur.",
     "useOn": "Utiliser pour {{name}}",
     "useOn_female": "Utiliser pour {{name}}"
   },
@@ -2792,7 +2789,6 @@
       "unreadable": "Les coordonnées de ce contact ne peuvent pas être lues ici. La personne qui le gère peut les saisir à nouveau et enregistrer.",
       "externalText": "Il vient de {{name}}. Modifiez son nom, son adresse, son nom d'utilisateur ou son mot de passe là-bas.",
       "noValue": "Aucune valeur n'est encore enregistrée.",
-      "sealedHelp": "Par sécurité, ce qui est enregistré ici ne s'affiche plus.",
       "changePassword": "Changer le mot de passe",
       "changeValue": "Changer la valeur",
       "changeHelp": "Les agents utilisent le nouveau dès que vous enregistrez.",
@@ -2915,8 +2911,7 @@
       "routine": "routine {{name}}"
     },
     "uses": {
-      "title": "Utilisations récentes",
-      "none": "Pas encore utilisé."
+      "title": "Utilisations récentes"
     },
     "card": {
       "save": "Enregistrer dans le Vault",

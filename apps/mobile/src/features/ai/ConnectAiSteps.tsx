@@ -494,7 +494,6 @@ export function ConnectAiPage(props: ConnectAiFlowProps) {
         }}
         have={have}
         haveNotes={haveNotes}
-        agentName={forAgent?.name ?? ""}
         busy={busy}
         onHave={pickHave}
       />
@@ -544,7 +543,6 @@ function Home({
   dimmedOut,
   have,
   haveNotes,
-  agentName,
   busy,
   onHave,
 }: {
@@ -558,7 +556,6 @@ function Home({
   have: ReturnType<typeof existingRows>;
   /** Someone else's accounts the person can't pick, a line per person (`existingNotes`). */
   haveNotes: readonly { key: string; text: string }[];
-  agentName: string;
   busy: boolean;
   onHave: (row: ExistingAi) => void;
 }) {
@@ -588,9 +585,6 @@ function Home({
     <View>
       {have.length > 0 || haveNotes.length > 0 ? (
         <>
-          {agentName && have.length > 0 ? (
-            <GroupedFooter>{t("connectAi.have.pickLine", agentGrammar(agentName))}</GroupedFooter>
-          ) : null}
           {layout.best ? (
             <>
               <GroupedHeader>{t("connectAi.chat.best")}</GroupedHeader>

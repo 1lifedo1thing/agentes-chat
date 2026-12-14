@@ -727,7 +727,7 @@ const OWN_KEY = {
 test("a connect_ai page offers what the person already has first, and one tap uses it", async () => {
   const have = { accounts: [OWN_ACCOUNT], account: null, canUseOthersPlans: false, keys: [OWN_KEY], ownerId: null };
   const { state } = await connectAiPage({ agents: ["Ada"], have });
-  expect(text()).toContain("Pick an account already connected here. Ada thinks with it.");
+  expect(text()).toContain("Already connected");
   expect(text()).toContain("Team OpenAI");
   await click(screen().getByRole("button", { name: /Work Claude/ }));
   expect(calls(state, "views.pickHave")).toEqual([[{ account: OWN_ACCOUNT.id }]]);
@@ -852,7 +852,6 @@ test("a connect_ai page signs in to Cursor, and with a coding plan's key, as the
   await click(again.find((o) => o.textContent?.startsWith("GLM")) as Element);
   expect(calls(state, "views.cancelSignIn")).toEqual([["login-view"]]);
   // Its key goes sealed to the workspace's computer: the sign-in begins as the app's does, for that plan.
-  expect(text()).toContain("The key goes encrypted to Acme's computer and stays only there.");
   await typeIn(document.querySelector("input[type=password]") as HTMLInputElement, "zai-test-FAKE-0123456789abcdef");
   await click(screen().getByRole("button", { name: "Send to Acme's computer" }));
   expect(calls(state, "views.beginSignIn").at(-1)).toEqual([{ kind: "claude_code", provider: "zai" }]);

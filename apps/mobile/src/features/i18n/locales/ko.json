@@ -2068,7 +2068,6 @@
     "asks": "{{text}} · 승인을 요청해요",
     "connect": "연결",
     "keyLabel": "{{name}} 키",
-    "keyHelp": "암호화해서 저장해요. 나도 에이전트도 다시 볼 수 없어요.",
     "keyShort": "키가 너무 짧은 것 같아요.",
     "paste": "붙여넣기",
     "addressLabel": "주소",
@@ -2252,8 +2251,6 @@
     "stepOf": "{{step}}/{{total}}",
     "forAgent": "{{name}}용. 계정은 {{computer}}에 남아요.",
     "forAgent_female": "{{name}}용. 계정은 {{computer}}에 남아요.",
-    "forAgentKey": "{{name}}은(는) 이 키로 생각해요. 사용한 만큼 제공사에 직접 결제해요.",
-    "forAgentKey_female": "{{name}}은(는) 이 키로 생각해요. 사용한 만큼 제공사에 직접 결제해요.",
     "useOn": "{{name}}에 사용",
     "useOn_female": "{{name}}에 사용"
   },
@@ -2564,7 +2561,6 @@
       "unreadable": "이 연락처의 정보를 여기서 읽을 수 없습니다. 관리하는 사람이 다시 입력하고 저장할 수 있습니다.",
       "externalText": "{{name}}에서 가져온 항목이에요. 이름, 주소, 사용자 이름, 비밀번호는 거기서 바꾸세요.",
       "noValue": "아직 저장된 값이 없어요.",
-      "sealedHelp": "보안을 위해 여기에 저장한 내용은 다시 보이지 않아요.",
       "changePassword": "비밀번호 변경",
       "changeValue": "값 변경",
       "changeHelp": "저장하면 에이전트가 새 값을 써요.",
@@ -2683,8 +2679,7 @@
       "routine": "루틴 {{name}}"
     },
     "uses": {
-      "title": "최근 사용",
-      "none": "아직 사용하지 않았어요."
+      "title": "최근 사용"
     },
     "card": {
       "save": "Vault에 저장",

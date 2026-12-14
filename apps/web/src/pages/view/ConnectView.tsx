@@ -245,12 +245,7 @@ function DatabaseForm({
   return (
     <Said title={t("surface.view.title.connect", { name: data.label })} mark={<AppMark data={data} />}>
       <form className="sv-secret" onSubmit={submit} noValidate>
-        {/* What it starts with and how it is kept, behind the ⓘ: the placeholder already shows its shape. */}
-        <Field
-          label={t("database.url")}
-          error={problem ?? undefined}
-          hint={{ name: t("common.about", { label: t("database.url") }), text: t("database.urlHelp") }}
-        >
+        <Field label={t("database.url")} error={problem ?? undefined}>
           <Input
             type="password"
             autoComplete="off"

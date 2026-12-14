@@ -195,7 +195,6 @@ export const SHOWN_ONLY: Record<Condition, readonly string[]> = {
     "settings.media.giphy.",
     // The speech key's card, in Settings › Voice: only the owner of a self-hosted server gets it (ADR 0100).
     "voice.settings.own",
-    "voice.settings.sealed",
     "voice.settings.invalid",
     // No speech engine yet: Settings › Voice, a tab only a self-hosted server shows.
     "voice.settings.noEngineAsk",

@@ -2269,7 +2269,6 @@ export const featureKeysPtBR = {
     asks: "{{text}} · pede sua aprovação",
     connect: "Conectar",
     keyLabel: "Chave do {{name}}",
-    keyHelp: "Fica guardada cifrada. Nem você nem os agentes a veem de novo.",
     keyShort: "A chave parece curta demais.",
     paste: "Colar",
     addressLabel: "Endereço",
@@ -2485,9 +2484,6 @@ export const featureKeysPtBR = {
     /** Under an agent's own sign-in's title: for whom, and where the account stays. */
     forAgent: "Para o {{name}}. A conta fica no {{computer}}.",
     forAgent_female: "Para a {{name}}. A conta fica no {{computer}}.",
-    /** Under an agent's API key's title. */
-    forAgentKey: "O {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
-    forAgentKey_female: "A {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
     /** The key screen's one button: saves the key and puts the agent on it. */
     useOn: "Usar no {{name}}",
     useOn_female: "Usar na {{name}}",
@@ -2815,7 +2811,6 @@ export const featureKeysPtBR = {
         "Os dados deste contato não podem ser lidos aqui. Quem gerencia o contato pode digitá-los de novo e salvar.",
       externalText: "Vem do {{name}}. Mude nome, endereço, usuário ou senha lá.",
       noValue: "Ainda não há valor salvo.",
-      sealedHelp: "Por segurança, o que foi salvo aqui não aparece mais.",
       changePassword: "Trocar senha",
       changeValue: "Trocar valor",
       changeHelp: "Os agentes passam a usar o novo depois que você salvar.",
@@ -2939,7 +2934,6 @@ export const featureKeysPtBR = {
     },
     uses: {
       title: "Usos recentes",
-      none: "Ainda não foi usado.",
     },
     card: {
       save: "Salvar no Cofre",

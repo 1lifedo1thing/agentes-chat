@@ -245,7 +245,6 @@
       "title": "Wie mag {{short}}",
       "everyoneDesc": "Elke persoon in de werkruimte",
       "some": "Alleen sommige rollen",
-      "owners": "Eigenaren mogen het altijd.",
       "losing": "Verliezen het:",
       "gaining": "Krijgen het:",
       "everyoneGains": "Iedereen krijgt het.",
@@ -2518,7 +2517,6 @@
     "localOnly": "Deze server opent alleen op de computer waarop hij draait, dus je telefoon kan hem niet bereiken.",
     "localOnlyHow": "Zet in de agentes.chat-app op die computer Bereik het vanaf je telefoon en je teamgenoten aan bij Instellingen › Server op deze {{device}}. Kom daarna hier terug.",
     "title": "Op een ander apparaat openen",
-    "rowHint": "Log in op je telefoon of een andere computer",
     "tabPhone": "Telefoon",
     "tabComputer": "Computer",
     "localOnlyComputer": "Deze server opent alleen op de computer waarop hij draait, dus geen andere computer kan hem bereiken.",
@@ -2801,8 +2799,6 @@
       "dragSector": "Sleep op een agent zodat de agenten van deze sector aan hem rapporteren"
     },
     "map": {
-      "lead": "Wie voor de agenten zorgt, in welke kanalen ze zitten, wat elk zelfstandig doet en wat op een persoon wacht. Stippellijnen zijn agenten die elkaar de afgelopen dag om hulp vroegen.",
-      "short": "Wie voor elke agent zorgt en waar die werkt.",
       "lodi": "Organiseert het team met jou",
       "hint": "Sleep een agent naar een ander kanaal en {{name}} bereidt de wijziging voor zodat jij die toepast",
       "proposed": "{{name}} heeft de wijziging voorbereid in je gesprek. Pas die daar toe.",
@@ -2819,7 +2815,8 @@
       "emptyViewer": "Wie de agents beheert, voegt ze toe aan kanalen, en de kaart verschijnt hier.",
       "others": "Andere kanalen",
       "band": "Supervisors",
-      "reportsTo": "Rapporteert aan {{name}}"
+      "reportsTo": "Rapporteert aan {{name}}",
+      "asked": "Stippellijnen: agents die elkaar de afgelopen dag iets hebben gevraagd."
     },
     "sectors": {
       "ask": "Praat met {{name}}",
@@ -3953,7 +3950,6 @@
       "title": "Al gekoppeld",
       "other": "Of koppel een ander",
       "manageKeys": "Sleutels beheren of verwijderen",
-      "pickLine": "Kies een account dat hier al verbonden is. {{name}} denkt ermee.",
       "onlyOwner_one": "Nog {{count}} account dat alleen {{name}} kan geven.",
       "onlyOwner_other": "Nog {{count}} accounts die alleen {{name}} kan geven.",
       "moreAgents_one": "en nog {{count}} agent",
@@ -5323,7 +5319,6 @@
       "newPassword": "Nieuw wachtwoord",
       "newValue": "Nieuwe waarde",
       "newValueHelp": "Vervangt de opgeslagen waarde zodra je opslaat.",
-      "sealedHelp": "Voor de veiligheid wordt wat hier is opgeslagen niet meer getoond.",
       "keepValue": "De huidige houden",
       "saved": "Opgeslagen",
       "delete": "Verwijderen",
@@ -5333,7 +5328,6 @@
     },
     "use": {
       "title": "Recent gebruik",
-      "none": "Nog niemand heeft het gebruikt.",
       "fill": "{{agent}}, op {{host}}",
       "fillSomewhere": "{{agent}} heeft het getypt",
       "key": "{{agent}}, in een opdracht",
@@ -5397,7 +5391,6 @@
     "new": {
       "open": "Nieuw item",
       "title": "Nieuw item",
-      "text": "Agenten gebruiken het zonder wachtwoorden of sleutels te zien.",
       "what": "Wat wil je opslaan?",
       "who": "Wie het mag gebruiken",
       "teamLocked": "Alleen wie de Vault beheert, kan items van het team opslaan. Dit item blijft van jou.",
@@ -5406,7 +5399,6 @@
       "saved": "Opgeslagen in de Vault"
     },
     "import": {
-      "open": "Importeren",
       "title": "Wachtwoorden importeren",
       "dropTitle": "Zet het bestand hier neer",
       "dropText": "of klik om het op je computer te kiezen",
@@ -5493,7 +5485,6 @@
       "forPersonal": "De items zijn alleen van jou.",
       "teamLocked": "De items worden alleen van jou. Alleen wie de Vault beheert, koppelt er een voor het team.",
       "teamLockedPersonal": "De items worden alleen van jou. Alleen wie de Vault beheert, koppelt er een om te delen.",
-      "sealed": "Wat je hier typt, wordt versleuteld en nooit meer getoond.",
       "connected_one": "{{name}} gekoppeld. Er is {{count}} item binnengekomen.",
       "connected_other": "{{name}} gekoppeld. Er zijn {{count}} items binnengekomen.",
       "ready": "Gekoppeld",
@@ -6719,8 +6710,6 @@
           "againTitle": "Opnieuw inloggen bij {{brand}}",
           "haveNote": "Je hebt hier al {{accounts}}. Voor een ander account kopieer je de link en open je die in een privévenster.",
           "againNote": "Log opnieuw in als {{account}}. {{name}} denkt er weer mee zodra je klaar bent.",
-          "footSignIn": "Je typt je wachtwoord op de pagina van {{brand}}.",
-          "footKey": "De sleutel gaat versleuteld rechtstreeks naar {{computer}}.",
           "title": {
             "claude_code": "Claude-account toevoegen",
             "codex": "ChatGPT-account toevoegen",
@@ -6812,7 +6801,6 @@
         "offCloud": "{{computer}} reageert niet",
         "v2": {
           "title": "Wie denkt voor {{name}}",
-          "only": "Alleen voor {{name}}.",
           "more": "Meer opties",
           "limitHelp": "Tot die tijd kan {{name}} denken met een ander account dat al gekoppeld is.",
           "fullWait": "Op de limiet wacht {{name}} tot het abonnement vernieuwt.",
@@ -7001,7 +6989,6 @@
     "overview": {
       "approvals_one": "{{count}} goedkeuringsverzoek",
       "approvals_other": "{{count}} goedkeuringsverzoeken",
-      "approvalsWait": "Wacht op de eigenaar of een beheerder",
       "seeApprovals": "Verzoeken bekijken",
       "does": "Wat {{name}} doet",
       "does_female": "Wat {{name}} doet",
@@ -7335,8 +7322,6 @@
     "files": {
       "title": "Bestanden van {{name}}",
       "title_female": "Bestanden van {{name}}",
-      "subtitle": "De bestanden in Drive die {{name}} maakte of wijzigde, nieuwste eerst.",
-      "subtitle_female": "De bestanden in Drive die {{name}} maakte of wijzigde, nieuwste eerst.",
       "drive": "Drive openen",
       "search": "Zoek een bestand of kanaal",
       "all": "Alle",
@@ -7345,8 +7330,7 @@
       "empty": "Vraag om een rapport, een tabel of een document",
       "emptyText": "Alles wat {{name}} in een gesprek oplevert, wordt hier bewaard.",
       "ask": "Om een bestand vragen",
-      "askText": "Zet een samenvatting van je werk in een bestand.",
-      "note": "Alleen bestanden uit gesprekken die jij kunt zien."
+      "askText": "Zet een samenvatting van je werk in een bestand."
     },
     "panel": {
       "label": "Profiel van {{name}}",
@@ -7761,9 +7745,7 @@
       },
       "identity": {
         "name": "Identiteit",
-        "title": "Wie hij is",
-        "lead": "Hoe het team hem noemt en herkent in de chat.",
-        "leadPersonal": "Hoe je hem noemt en herkent in de chat."
+        "title": "Wie hij is"
       },
       "instructions": {
         "name": "Instructies",
@@ -7774,22 +7756,16 @@
       "tools": {
         "name": "Tools en toegang",
         "title": "Tools en toegang",
-        "lead": "Kies hoe ver {{name}} mag gaan in elke app.",
-        "lead_female": "Kies hoe ver {{name}} mag gaan in elke app.",
         "leadNoAccess": "{{name}} begint zonder toegang tot de apps van de werkruimte.",
         "leadNoAccess_female": "{{name}} begint zonder toegang tot de apps van de werkruimte."
       },
       "where": {
         "name": "Waar en met wie",
-        "title": "Waar hij werkt en met wie",
-        "lead": "{{name}} komt in de kanalen die je aanvinkt en heeft een eigenaar in het team.",
-        "lead_female": "{{name}} komt in de kanalen die je aanvinkt en heeft een eigenaar in het team.",
-        "leadPersonal": "{{name}} praat met je in een eigen chat en doet mee in de groepsgesprekken die je aanvinkt."
+        "title": "Waar hij werkt en met wie"
       },
       "model": {
         "name": "Model en budget",
-        "title": "Model en budget",
-        "lead": "Wie erachter denkt en hoeveel hij per maand mag uitgeven."
+        "title": "Model en budget"
       },
       "review": {
         "name": "Controleren en maken",
@@ -7953,7 +7929,6 @@
       "customers": "Klanten",
       "operations": "Operatie"
     },
-    "startsAs": "Start als {{name}}",
     "name": "Naam",
     "namePlaceholder": "Bijv. Iris",
     "handle": "In de chat",
@@ -7999,9 +7974,6 @@
     "all": "Alle:",
     "connectorsLabel": "Apps en niveaus",
     "connectOther": "Een andere app koppelen",
-    "approvalsNote": "Merge, deploy en rollback vragen om goedkeuring in de chat, tenzij de agent nooit vraagt.",
-    "approverOwner": "{{name}} keurt goed.",
-    "approverAdmins": "Een beheerder keurt goed.",
     "skillsTitle": "Skills van de werkruimte",
     "skillsHelp": "Handleidingen die {{name}} opent als het nodig is.",
     "skillsHelp_female": "Handleidingen die {{name}} opent als het nodig is.",
@@ -8071,22 +8043,10 @@
     "onlyContext": "Alleen de context van de werkruimte",
     "noChannelsReview": "Geen kanalen: roep hem aan met @ of een direct bericht",
     "editSection": "{{section}} bewerken",
-    "hints": {
-      "role": "Kies een startpunt",
-      "identity": "Heet @{{handle}}",
-      "instructions": "gaat hier verder",
-      "tools_one": "{{count}} app toegestaan",
-      "tools_other": "{{count}} apps toegestaan",
-      "noTools": "Geen apps: praat alleen",
-      "where_one": "Komt in {{count}} kanaal",
-      "where_other": "Komt in {{count}} kanalen",
-      "review": "Je kunt later alles wijzigen op het profiel"
-    },
     "noChannelsYet": "Nog geen kanalen",
     "preview": {
       "label": "Voorbeeld van de agent",
       "title": "Voorbeeld",
-      "draft": "Concept",
       "show": "Details tonen",
       "hide": "Details verbergen",
       "uses": "Mag gebruiken",
@@ -11724,7 +11684,6 @@
   "jev": {
     "title": "Jev",
     "about": "Een snel model van TypeSafe, gemaakt voor snelle beslissingen. agentes.chat stelt het kleine vragen, zoals wie moet antwoorden. Je betaalt TypeSafe rechtstreeks, of via OpenRouter voor dezelfde prijs.",
-    "lead": "Helpt je agents samen te werken als team.",
     "how": "Hoe Jev werkt",
     "why": {
       "route": "Kiest wie antwoordt",
@@ -11743,7 +11702,6 @@
       "openKeys": "API-sleutels openen",
       "paste": "Plak hem hier",
       "placeholder": "Je TypeSafe-sleutel",
-      "sealed": "Versleuteld op deze server. Wordt nooit meer getoond.",
       "invalid": "TypeSafe heeft deze sleutel niet geaccepteerd. Kopieer hem opnieuw van de sleutelpagina.",
       "savedNoCredit": "Opgeslagen. Voeg tegoed toe bij TypeSafe en Jev begint vanzelf."
     },
@@ -11800,9 +11758,6 @@
     "of": "van {{name}}",
     "moreSpeed": "Snelheid en contextvenster",
     "whoThinks": "Wie denkt",
-    "thinks_one": "{{names}} denkt ermee",
-    "thinks_other": "{{names}} denken ermee",
-    "thinksNone": "Geen agent denkt ermee",
     "bulk": {
       "sub": "Kies de AI en daarna de agents die hem nemen."
     },
@@ -11824,7 +11779,6 @@
     },
     "order": {
       "title": "Gebruiksvolgorde",
-      "tip": "Welk account agents eerst gebruiken",
       "sub": "Bij een limiet gaan agents door naar het volgende account.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Losgekoppeld · overgeslagen",
@@ -11957,7 +11911,6 @@
       "keyTitle": "Plak de sleutel hier",
       "keyLabel": "{{plan}}-sleutel",
       "keyShape": "Dat lijkt geen {{plan}}-sleutel. Kopieer de hele sleutel.",
-      "keySafe": "De sleutel gaat versleuteld naar {{computer}} en blijft alleen daar.",
       "keySendFailed": "Kon de sleutel niet versturen. Controleer of hij compleet is en probeer het opnieuw.",
       "keySending": "Sleutel naar {{computer}} sturen…",
       "keySent": "Sleutel verstuurd. Inloggen wordt afgerond op {{computer}}.",
@@ -12328,7 +12281,6 @@
       "keyPlaceholder": "Hier plakken",
       "test": "Testen",
       "tested": "Het werkt. Spraakberichten komen nu als tekst bij de agents.",
-      "sealed": "Versleuteld bewaard op je server en nooit meer getoond.",
       "leaves": "Audio van spraakberichten gaat naar {{name}} om tekst te worden.",
       "invalid": "De opgeslagen sleutel opent niet op deze server. Plak hem opnieuw."
     },
@@ -14461,7 +14413,6 @@
       "open": "Opslag koppelen",
       "edit": "Koppeling bewerken",
       "pickTitle": "Waar staat je opslag?",
-      "pickText": "Kies de dienst. We laten zien waar je daar klikt en wat je hier plakt.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -14883,7 +14834,6 @@
     "searchPlaceholder": "Zoek op naam of op wat het doet",
     "empty": "Geen app gevonden voor “{{q}}”",
     "emptyText": "Je kunt elke dienst koppelen via zijn adres.",
-    "none": "Agents gaan in je tools werken, met alleen de toegang die jij geeft.",
     "noneTitle": "Verbind de apps van je team",
     "noneTitlePersonal": "Verbind je apps",
     "connectedFilter": "Gekoppeld",
@@ -15425,7 +15375,6 @@
     "toolsName": "Tools van {{name}}",
     "connect": "Koppelen",
     "apiKey": "API-sleutel",
-    "apiKeyHelp": "Versleuteld opgeslagen op de server. Niemand ziet hem nog.",
     "apiKeyInvalid": "Plak de API-sleutel (minstens 8 tekens).",
     "serverUrl": "Adres van de MCP-server",
     "serverUrlInvalid": "Gebruik een adres dat begint met https://.",
@@ -16486,7 +16435,6 @@
     "title": "Bekijk wat de agent zelf kan doen",
     "lead_one": "We hebben de {{count}} tool van {{name}} ingedeeld. Wat we niet konden bepalen, vraagt om jouw goedkeuring.",
     "lead_other": "We hebben de {{count}} tools van {{name}} ingedeeld. Wat we niet konden bepalen, vraagt om jouw goedkeuring.",
-    "catalogLead": "De tools van {{name}} die agents kunnen krijgen. Alles wat gevoelig is, vraagt altijd om goedkeuring.",
     "all_one": "De {{count}} tool, per onderwerp",
     "all_other": "Alle {{count}} tools, per onderwerp",
     "search": "Tools zoeken",
@@ -16644,7 +16592,6 @@
     "toolsTitle": "Wat {{name}} doet",
     "whoTitle": "Wie {{name}} mag gebruiken",
     "oauthHelp": "Je geeft toestemming op de pagina van {{name}} en komt hier terug.",
-    "urlHelp": "Het https-adres van de server.",
     "name": "Naam",
     "namePlaceholder": "Bijv. Support",
     "continueIn": "Verder op {{name}}",
@@ -16766,7 +16713,6 @@
       "undo": "Ongedaan maken",
       "refused": "De server accepteerde deze headers niet. Controleer de waarden, of koppel met een API-sleutel."
     },
-    "nothingYet": "Agents krijgen niets tot je kiest wie het gebruikt.",
     "replace": "Vervangt de huidige login. Wie het gebruikt, blijft hetzelfde.",
     "replaceUnchecked": "Log in met hetzelfde account als eerst. We kunnen niet controleren welk het is, en wie het gebruikt, blijft hetzelfde.",
     "newAccountUnchecked": "Log in met een account dat nog niet gekoppeld is, wij kunnen dat niet controleren.",
@@ -16853,10 +16799,8 @@
       "render": "Render",
       "other": "Een andere server"
     },
-    "nameHelp": "Hoe de database er voor jou en de agents uitziet.",
     "namePlaceholder": "Bijv.: Productie",
     "url": "Adres van de database",
-    "urlHelp": "Begint met postgres://. Versleuteld opgeslagen. Niemand ziet het nog, ook de agents niet.",
     "urlPlaceholder": "postgres://user:wachtwoord@host/db",
     "urlInvalid": "Plak een adres dat begint met postgres://, of vul de velden onder Geavanceerd in.",
     "scope": "Welke databases",
@@ -17053,7 +16997,6 @@
     "addressInvalid": "Typ een geldig e-mailadres, zoals jij@bedrijf.nl.",
     "icloudHint": "Gebruik je iCloud Mail-adres, zoals naam@icloud.com, ook als je Apple-account {{name}} gebruikt.",
     "password": "App-wachtwoord",
-    "passwordHelp": "Versleuteld opgeslagen op de server. Niemand ziet het nog.",
     "passwordInvalid": "Plak het app-wachtwoord.",
     "whatIs": "Wat is een app-wachtwoord?",
     "whatIsText": "Een wachtwoord alleen voor de agents. Je maakt het aan op de site van je mail en kunt het altijd verwijderen, zonder je eigen wachtwoord te wijzigen.",
@@ -18393,8 +18336,6 @@
         "automation": "Automatisering"
       }
     },
-    "leadCloud": "Waar je agents werken: de computer van de werkruimte en de apparaten die mensen koppelen.",
-    "lead": "Je agenten kunnen werken op verbonden computers, telefoons en browsers.",
     "connect": "Apparaat koppelen",
     "connectPhone": "Telefoon koppelen",
     "connectComputer": "Computer koppelen",
@@ -19711,11 +19652,9 @@
       "secretDelivered": "Geleverd",
       "secretDeclined": "Geweigerd",
       "someone": "iemand",
-      "when": "Wanneer",
       "sent": "Wat er verstuurd is",
       "details": "Details",
       "hidden": "verborgen",
-      "sentHint": "Wachtwoorden en sleutels worden hier nooit bewaard. Lange teksten worden ingekort.",
       "tech": "Technisch detail",
       "techAction": "Actie",
       "techTool": "Tool",
@@ -20016,7 +19955,6 @@
     "removeDefaultBlocked": "Kies een andere standaardsleutel voordat je deze verwijdert.",
     "provider": "Aanbieder",
     "keysTitle": "Sleutels van aanbieders",
-    "keysSubtitle": "Versleuteld op de server en nooit meer getoond. Agents gebruiken de sleutel die jij kiest.",
     "keyEndsIn": "Eindigt op {{hint}}",
     "keyAdded": "Toegevoegd {{when}}",
     "makeDefault": "Standaard maken",
@@ -20121,8 +20059,7 @@
           "appHint": "Het is gratis: kies API en kopieer de sleutel van de app.",
           "openSite": "GIPHY Developers openen",
           "paste": "Plak hem hier",
-          "placeholder": "Je GIPHY-sleutel",
-          "sealed": "Versleuteld op deze server. Wordt nooit meer getoond."
+          "placeholder": "Je GIPHY-sleutel"
         },
         "state": {
           "off": "Uit",
@@ -20151,7 +20088,6 @@
       "channels": "Kanalen en mensen in de zijbalk",
       "roles": "Mensen uitnodigen, met rollen voor wat ieder mag doen",
       "admin": "Goedkeuren voor anderen en het auditlog, terug in Instellingen",
-      "stays": "Je agents, gesprekken, routines en bestanden blijven zoals ze zijn.",
       "name": "Naam van de werkruimte",
       "confirm": "Naar team wisselen",
       "done": "{{name}} is nu een teamwerkruimte."
@@ -20165,7 +20101,6 @@
       "bubbles": "Gesprekken openen als ballonnen",
       "others_one": "De andere persoon hier ziet het ook zo",
       "others_other": "De {{count}} andere mensen hier zien het ook zo",
-      "stays": "Er gaat niets verloren: agents, gesprekken, routines, bestanden en ieders toegang blijven zoals ze zijn.",
       "confirm": "Naar persoonlijk wisselen",
       "done": "Deze werkruimte is nu persoonlijk."
     },
@@ -22938,7 +22873,7 @@
     "pictureNow": "Zojuist",
     "choose": "Kies een computer",
     "status": {
-      "available": "Beschikbaar · niemand gebruikt hem",
+      "available": "Beschikbaar",
       "working": "Aan het werk · {{now}}",
       "workingPlain": "Aan het werk",
       "needsYou": "Heeft je nodig · {{ask}}",
@@ -23497,7 +23432,6 @@
     "search": "Agents zoeken",
     "list": "Agents",
     "empty": "Geen agent past bij “{{q}}”",
-    "noConnectors": "Geen apps",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -23657,7 +23591,6 @@
       "stillWorking": "Nog bezig. Echte gegevens kunnen een minuut of twee duren.",
       "failedTitle": "{{name}} kon hem niet bouwen",
       "whoButton": "Wie ervoor zorgt: {{name}}",
-      "whoHint": "Wie ervoor zorgt, bouwt de widget met wat hij via zijn apps leest.",
       "alert": "Melding",
       "alertOn": "Melding aan",
       "alertDone": "Klaar",

@@ -2171,7 +2171,6 @@
     "asks": "{{text}} · bittet um deine Freigabe",
     "connect": "Verbinden",
     "keyLabel": "Schlüssel für {{name}}",
-    "keyHelp": "Verschlüsselt gespeichert. Weder du noch die Agenten sehen ihn wieder.",
     "keyShort": "Der Schlüssel scheint zu kurz.",
     "paste": "Einfügen",
     "addressLabel": "Adresse",
@@ -2360,8 +2359,6 @@
     "stepOf": "{{step}} von {{total}}",
     "forAgent": "Für {{name}}. Das Konto bleibt auf {{computer}}.",
     "forAgent_female": "Für {{name}}. Das Konto bleibt auf {{computer}}.",
-    "forAgentKey": "{{name}} denkt damit. Du zahlst nach Nutzung, direkt an den Anbieter.",
-    "forAgentKey_female": "{{name}} denkt damit. Du zahlst nach Nutzung, direkt an den Anbieter.",
     "useOn": "Für {{name}} verwenden",
     "useOn_female": "Für {{name}} verwenden"
   },
@@ -2681,7 +2678,6 @@
       "unreadable": "Die Angaben dieses Kontakts können hier nicht gelesen werden. Wer ihn verwaltet, kann sie neu eingeben und speichern.",
       "externalText": "Er kommt aus {{name}}. Ändere Namen, Adresse, Benutzernamen oder Passwort dort.",
       "noValue": "Noch kein Wert gespeichert.",
-      "sealedHelp": "Aus Sicherheitsgründen wird das hier Gespeicherte nicht mehr angezeigt.",
       "changePassword": "Passwort ändern",
       "changeValue": "Wert ändern",
       "changeHelp": "Nach dem Speichern verwenden die Agenten das neue.",
@@ -2804,8 +2800,7 @@
       "routine": "Routine {{name}}"
     },
     "uses": {
-      "title": "Letzte Verwendungen",
-      "none": "Noch nicht verwendet."
+      "title": "Letzte Verwendungen"
     },
     "card": {
       "save": "Im Vault speichern",

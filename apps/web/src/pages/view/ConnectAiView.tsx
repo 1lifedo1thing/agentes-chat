@@ -3,7 +3,6 @@ import { ApiError, useHealth } from "@agenteschat/client";
 import { existingAi, lendsOthersPlan, pickable } from "@agenteschat/client/lib/ai-accounts";
 import { CUSTOM_PROVIDER } from "@agenteschat/client/lib/endpoints";
 import { errorText, keyRefusal } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import {
   type AiChoice,
   dimmedLine,
@@ -186,9 +185,7 @@ function ConnectAiForm({
     <ExistingList
       rows={rows}
       agentName={one ?? ""}
-      lead={
-        one && data.agents.length === 1 ? t("connectAi.have.pickLine", agentGrammar(one)) : t("connectAi.have.title")
-      }
+      lead={t("connectAi.have.title")}
       dims={dims}
       onPick={pickRow}
       busy={use.isPending}

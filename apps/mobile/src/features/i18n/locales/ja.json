@@ -2068,7 +2068,6 @@
     "asks": "{{text}} · あなたの承認が必要",
     "connect": "接続",
     "keyLabel": "{{name}}のキー",
-    "keyHelp": "暗号化して保存されます。あなたもエージェントも、二度と見ることはできません。",
     "keyShort": "キーが短すぎるようです。",
     "paste": "貼り付け",
     "addressLabel": "アドレス",
@@ -2252,8 +2251,6 @@
     "stepOf": "{{step}}/{{total}}",
     "forAgent": "{{name}}用。アカウントは{{computer}}に残ります。",
     "forAgent_female": "{{name}}用。アカウントは{{computer}}に残ります。",
-    "forAgentKey": "{{name}}はこのキーで考えます。使った分だけ、提供元に直接支払います。",
-    "forAgentKey_female": "{{name}}はこのキーで考えます。使った分だけ、提供元に直接支払います。",
     "useOn": "{{name}}で使う",
     "useOn_female": "{{name}}で使う"
   },
@@ -2564,7 +2561,6 @@
       "unreadable": "この連絡先の情報はここでは読み取れません。管理している人がもう一度入力して保存できます。",
       "externalText": "{{name}}から来ています。名前、アドレス、ユーザー名、パスワードはそちらで変更してください。",
       "noValue": "まだ値が保存されていません。",
-      "sealedHelp": "安全のため、ここに保存した内容は二度と表示されません。",
       "changePassword": "パスワードを変更",
       "changeValue": "値を変更",
       "changeHelp": "保存すると、エージェントは新しいものを使います。",
@@ -2683,8 +2679,7 @@
       "routine": "ルーティン{{name}}"
     },
     "uses": {
-      "title": "最近の使用",
-      "none": "まだ使われていません。"
+      "title": "最近の使用"
     },
     "card": {
       "save": "Vaultに保存",

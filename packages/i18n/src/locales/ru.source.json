@@ -641,9 +641,6 @@
   "rolesPage.who.some": {
     "value": "Only some roles"
   },
-  "rolesPage.who.owners": {
-    "value": "Owners always can."
-  },
   "rolesPage.who.losing": {
     "value": "Losing it:"
   },
@@ -6201,9 +6198,6 @@
   "openOnPhone.title": {
     "value": "Open on another device"
   },
-  "openOnPhone.rowHint": {
-    "value": "Sign in on your phone or another computer"
-  },
   "openOnPhone.tabPhone": {
     "value": "Phone"
   },
@@ -6867,12 +6861,6 @@
   "team.chart.dragSector": {
     "value": "Drag onto an agent to make this sector's agents report to it"
   },
-  "team.map.lead": {
-    "value": "Who looks after the agents, the channels they are in, what each one does on its own and what waits for a person. Dashed lines are agents that asked each other in the last day."
-  },
-  "team.map.short": {
-    "value": "Who looks after each agent and where it works."
-  },
   "team.map.lodi": {
     "value": "Organizes the team with you"
   },
@@ -6923,6 +6911,9 @@
   },
   "team.map.reportsTo": {
     "value": "Reports to {{name}}"
+  },
+  "team.map.asked": {
+    "value": "Dashed lines: agents that asked each other in the last day."
   },
   "team.sectors.ask": {
     "value": "Talk to {{name}}"
@@ -9718,9 +9709,6 @@
   },
   "connectAi.have.manageKeys": {
     "value": "Manage or delete keys"
-  },
-  "connectAi.have.pickLine": {
-    "value": "Pick an account already connected here. {{name}} thinks with it."
   },
   "connectAi.have.onlyOwner": {
     "value": {
@@ -13052,9 +13040,6 @@
   "vault.item.newValueHelp": {
     "value": "It replaces the saved one when you save."
   },
-  "vault.item.sealedHelp": {
-    "value": "For safety, what's saved here never shows again."
-  },
   "vault.item.keepValue": {
     "value": "Keep the current one"
   },
@@ -13075,9 +13060,6 @@
   },
   "vault.use.title": {
     "value": "Recent uses"
-  },
-  "vault.use.none": {
-    "value": "No one has used it yet."
   },
   "vault.use.fill": {
     "value": "{{agent}}, on {{host}}"
@@ -13238,9 +13220,6 @@
   "vault.new.title": {
     "value": "New item"
   },
-  "vault.new.text": {
-    "value": "Agents use it without seeing passwords or keys."
-  },
   "vault.new.what": {
     "value": "What do you want to save?"
   },
@@ -13258,9 +13237,6 @@
   },
   "vault.new.saved": {
     "value": "Saved to the Vault"
-  },
-  "vault.import.open": {
-    "value": "Import"
   },
   "vault.import.title": {
     "value": "Import passwords"
@@ -13483,9 +13459,6 @@
   },
   "vault.connections.teamLockedPersonal": {
     "value": "Its items will be yours alone. Only who manages the Vault connects one to share."
-  },
-  "vault.connections.sealed": {
-    "value": "What you type here is encrypted and never shown again."
   },
   "vault.connections.connected": {
     "value": {
@@ -16460,12 +16433,6 @@
   "agentPage.work.brain.add.againNote": {
     "value": "Sign in again as {{account}}. {{name}} thinks with it again as soon as you're done."
   },
-  "agentPage.work.brain.add.footSignIn": {
-    "value": "You type your password on {{brand}}'s page."
-  },
-  "agentPage.work.brain.add.footKey": {
-    "value": "The key goes encrypted straight to {{computer}}."
-  },
   "agentPage.work.brain.add.title.claude_code": {
     "value": "Add a Claude account"
   },
@@ -16702,9 +16669,6 @@
   },
   "agentPage.work.brain.v2.title": {
     "value": "Who thinks for {{name}}"
-  },
-  "agentPage.work.brain.v2.only": {
-    "value": "Only for {{name}}."
   },
   "agentPage.work.brain.v2.more": {
     "value": "More options"
@@ -17151,9 +17115,6 @@
       "one": "{{count}} approval request",
       "other": "{{count}} approval requests"
     }
-  },
-  "agentPage.overview.approvalsWait": {
-    "value": "Waiting for the owner or an admin"
   },
   "agentPage.overview.seeApprovals": {
     "value": "See requests"
@@ -17984,9 +17945,6 @@
   "agentPage.files.title": {
     "value": "{{name}}'s files"
   },
-  "agentPage.files.subtitle": {
-    "value": "The Drive files {{name}} made or changed, newest first."
-  },
   "agentPage.files.drive": {
     "value": "Open the Drive"
   },
@@ -18010,9 +17968,6 @@
   },
   "agentPage.files.askText": {
     "value": "Put a summary of your work in a file."
-  },
-  "agentPage.files.note": {
-    "value": "Only files from conversations you can see."
   },
   "agentPage.panel.label": {
     "value": "{{name}}'s profile"
@@ -18996,12 +18951,6 @@
   "newAgent.steps.identity.title": {
     "value": "Who it is"
   },
-  "newAgent.steps.identity.lead": {
-    "value": "How the team calls and recognizes it in chat."
-  },
-  "newAgent.steps.identity.leadPersonal": {
-    "value": "How you call and recognize it in chat."
-  },
   "newAgent.steps.instructions.name": {
     "value": "Instructions"
   },
@@ -19017,9 +18966,6 @@
   "newAgent.steps.tools.title": {
     "value": "Tools and access"
   },
-  "newAgent.steps.tools.lead": {
-    "value": "Choose how far {{name}} can go in each app."
-  },
   "newAgent.steps.tools.leadNoAccess": {
     "value": "{{name}} starts without access to the workspace's apps."
   },
@@ -19029,20 +18975,11 @@
   "newAgent.steps.where.title": {
     "value": "Where it works and with whom"
   },
-  "newAgent.steps.where.lead": {
-    "value": "{{name}} joins the channels you check and has an owner on the team."
-  },
-  "newAgent.steps.where.leadPersonal": {
-    "value": "{{name}} talks to you in its own chat and joins the group conversations you check."
-  },
   "newAgent.steps.model.name": {
     "value": "Model and budget"
   },
   "newAgent.steps.model.title": {
     "value": "Model and budget"
-  },
-  "newAgent.steps.model.lead": {
-    "value": "Who thinks behind it and how much it can spend per month."
   },
   "newAgent.steps.review.name": {
     "value": "Review and create"
@@ -19344,9 +19281,6 @@
   "newAgent.roleGroups.operations": {
     "value": "Operations"
   },
-  "newAgent.startsAs": {
-    "value": "Starts as {{name}}"
-  },
   "newAgent.name": {
     "value": "Name"
   },
@@ -19448,15 +19382,6 @@
   },
   "newAgent.connectOther": {
     "value": "Connect another app"
-  },
-  "newAgent.approvalsNote": {
-    "value": "Merge, deploy and rollback ask for approval in chat, unless the agent never asks."
-  },
-  "newAgent.approverOwner": {
-    "value": "{{name}} approves."
-  },
-  "newAgent.approverAdmins": {
-    "value": "An admin approves."
   },
   "newAgent.skillsTitle": {
     "value": "Workspace skills"
@@ -19636,33 +19561,6 @@
   "newAgent.editSection": {
     "value": "Edit {{section}}"
   },
-  "newAgent.hints.role": {
-    "value": "Pick a starting point"
-  },
-  "newAgent.hints.identity": {
-    "value": "Called @{{handle}}"
-  },
-  "newAgent.hints.instructions": {
-    "value": "continues from here"
-  },
-  "newAgent.hints.tools": {
-    "value": {
-      "one": "{{count}} app granted",
-      "other": "{{count}} apps granted"
-    }
-  },
-  "newAgent.hints.noTools": {
-    "value": "No apps: just talks"
-  },
-  "newAgent.hints.where": {
-    "value": {
-      "one": "Joins {{count}} channel",
-      "other": "Joins {{count}} channels"
-    }
-  },
-  "newAgent.hints.review": {
-    "value": "You can change everything later on the profile"
-  },
   "newAgent.noChannelsYet": {
     "value": "No channels yet"
   },
@@ -19671,9 +19569,6 @@
   },
   "newAgent.preview.title": {
     "value": "Preview"
-  },
-  "newAgent.preview.draft": {
-    "value": "Draft"
   },
   "newAgent.preview.show": {
     "value": "Show details"
@@ -28363,9 +28258,6 @@
   "jev.about": {
     "value": "A fast model by TypeSafe, made for quick decisions. agentes.chat asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price."
   },
-  "jev.lead": {
-    "value": "Helps your agents work as a team."
-  },
   "jev.how": {
     "value": "How Jev works"
   },
@@ -28410,9 +28302,6 @@
   },
   "jev.steps.placeholder": {
     "value": "Your TypeSafe key"
-  },
-  "jev.steps.sealed": {
-    "value": "Encrypted on this server. Never shown again."
   },
   "jev.steps.invalid": {
     "value": "TypeSafe didn't accept this key. Copy it again from the keys page."
@@ -28537,15 +28426,6 @@
   "aiHub.whoThinks": {
     "value": "Who thinks"
   },
-  "aiHub.thinks": {
-    "value": {
-      "one": "{{names}} thinks with it",
-      "other": "{{names}} think with it"
-    }
-  },
-  "aiHub.thinksNone": {
-    "value": "No agent thinks with it"
-  },
   "aiHub.bulk.sub": {
     "value": "Pick the AI, then the agents that take it."
   },
@@ -28587,9 +28467,6 @@
   },
   "aiHub.order.title": {
     "value": "Order of use"
-  },
-  "aiHub.order.tip": {
-    "value": "Which account agents use first"
   },
   "aiHub.order.sub": {
     "value": "At a limit, agents move on to the next account."
@@ -28877,9 +28754,6 @@
   },
   "aiAccounts.add.keyShape": {
     "value": "That doesn't look like a key for {{plan}}. Copy the whole key."
-  },
-  "aiAccounts.add.keySafe": {
-    "value": "The key goes encrypted to {{computer}} and stays only there."
   },
   "aiAccounts.add.keySendFailed": {
     "value": "Couldn't send the key. Check that it's whole and try again."
@@ -29745,9 +29619,6 @@
   },
   "voice.settings.tested": {
     "value": "It works. Voice messages now reach the agents as text."
-  },
-  "voice.settings.sealed": {
-    "value": "Kept encrypted on your server and never shown again."
   },
   "voice.settings.leaves": {
     "value": "Audio from voice messages goes to {{name}} to become text."
@@ -35097,9 +34968,6 @@
   "storage.connect.pickTitle": {
     "value": "Where is your storage?"
   },
-  "storage.connect.pickText": {
-    "value": "Pick the service. We'll show where to click there and what to paste here."
-  },
   "storage.connect.provider.r2": {
     "value": "Cloudflare R2"
   },
@@ -36166,9 +36034,6 @@
   "connectors.emptyText": {
     "value": "You can connect any service by its address."
   },
-  "connectors.none": {
-    "value": "Agents start working in your tools, with only the access you allow."
-  },
   "connectors.noneTitle": {
     "value": "Connect your team's apps"
   },
@@ -36999,9 +36864,6 @@
   },
   "connectors.apiKey": {
     "value": "API key"
-  },
-  "connectors.apiKeyHelp": {
-    "value": "Stored encrypted on the server. Nobody sees it again."
   },
   "connectors.apiKeyInvalid": {
     "value": "Paste the API key (at least 8 characters)."
@@ -40129,9 +39991,6 @@
       "other": "We sorted the {{count}} tools of {{name}}. What we couldn't tell asks for your approval."
     }
   },
-  "toolReview.catalogLead": {
-    "value": "The {{name}} tools agents can get. Anything sensitive always asks for approval."
-  },
   "toolReview.all": {
     "value": {
       "one": "The {{count}} tool, by subject",
@@ -40507,9 +40366,6 @@
   "connectFlow.oauthHelp": {
     "value": "You authorize on {{name}}'s page and come back here."
   },
-  "connectFlow.urlHelp": {
-    "value": "The server's https address."
-  },
   "connectFlow.name": {
     "value": "Name"
   },
@@ -40807,9 +40663,6 @@
   "connectFlow.headers.refused": {
     "value": "The server didn't accept these headers. Check their values, or connect with an API key."
   },
-  "connectFlow.nothingYet": {
-    "value": "Agents get nothing until you choose who uses it."
-  },
   "connectFlow.replace": {
     "value": "Replaces the current sign-in. Who uses it stays the same."
   },
@@ -41014,17 +40867,11 @@
   "database.provider.other": {
     "value": "Another server"
   },
-  "database.nameHelp": {
-    "value": "How the database shows for you and for the agents."
-  },
   "database.namePlaceholder": {
     "value": "E.g.: Production"
   },
   "database.url": {
     "value": "Database address"
-  },
-  "database.urlHelp": {
-    "value": "Starts with postgres://. Stored encrypted. Nobody sees it again, not even the agents."
   },
   "database.urlPlaceholder": {
     "value": "postgres://user:password@host/db"
@@ -41463,9 +41310,6 @@
   },
   "mail.password": {
     "value": "App password"
-  },
-  "mail.passwordHelp": {
-    "value": "Stored encrypted on the server. Nobody sees it again."
   },
   "mail.passwordInvalid": {
     "value": "Paste the app password."
@@ -44735,12 +44579,6 @@
   },
   "devices.permission.names.automation": {
     "value": "Automation"
-  },
-  "devices.leadCloud": {
-    "value": "Where your agents work: the workspace computer and the devices people connect."
-  },
-  "devices.lead": {
-    "value": "Your agents can work on connected computers, phones and browsers."
   },
   "devices.connect": {
     "value": "Connect a device"
@@ -48057,9 +47895,6 @@
   "audit.panel.someone": {
     "value": "someone"
   },
-  "audit.panel.when": {
-    "value": "When"
-  },
   "audit.panel.sent": {
     "value": "What was sent"
   },
@@ -48068,9 +47903,6 @@
   },
   "audit.panel.hidden": {
     "value": "hidden"
-  },
-  "audit.panel.sentHint": {
-    "value": "Passwords and keys are never kept here. Long texts are cut."
   },
   "audit.panel.tech": {
     "value": "Technical detail"
@@ -48849,9 +48681,6 @@
   "settings.keysTitle": {
     "value": "Provider keys"
   },
-  "settings.keysSubtitle": {
-    "value": "Encrypted on the server and never shown again. Agents use the key you choose."
-  },
   "settings.keyEndsIn": {
     "value": "Ends in {{hint}}"
   },
@@ -49134,9 +48963,6 @@
   "settings.media.giphy.steps.placeholder": {
     "value": "Your GIPHY key"
   },
-  "settings.media.giphy.steps.sealed": {
-    "value": "Encrypted on this server. Never shown again."
-  },
   "settings.media.giphy.state.off": {
     "value": "Off"
   },
@@ -49185,9 +49011,6 @@
   "personalMode.toTeam.admin": {
     "value": "Approving for others and the audit log, back in Settings"
   },
-  "personalMode.toTeam.stays": {
-    "value": "Your agents, conversations, routines and files stay as they are."
-  },
   "personalMode.toTeam.name": {
     "value": "Workspace name"
   },
@@ -49220,9 +49043,6 @@
       "one": "The other person here sees it this way too",
       "other": "The {{count}} other people here see it this way too"
     }
-  },
-  "personalMode.toPersonal.stays": {
-    "value": "Nothing is lost: agents, conversations, routines, files and everyone's access stay as they are."
   },
   "personalMode.toPersonal.confirm": {
     "value": "Switch to personal"
@@ -55466,7 +55286,7 @@
     "value": "Choose a computer"
   },
   "agentComputer.status.available": {
-    "value": "Available · nobody's using it"
+    "value": "Available"
   },
   "agentComputer.status.working": {
     "value": "Working · {{now}}"
@@ -56764,9 +56584,6 @@
   "agentPicker.empty": {
     "value": "No agent matches “{{q}}”"
   },
-  "agentPicker.noConnectors": {
-    "value": "No apps"
-  },
   "agentPicker.more": {
     "value": "+{{count}}"
   },
@@ -57168,9 +56985,6 @@
   },
   "dashboards.newWidget.whoButton": {
     "value": "Who looks after it: {{name}}"
-  },
-  "dashboards.newWidget.whoHint": {
-    "value": "Whoever looks after it builds the widget from what it reads through its apps."
   },
   "dashboards.newWidget.alert": {
     "value": "Alert"
