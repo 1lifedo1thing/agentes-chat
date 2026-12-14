@@ -277,6 +277,8 @@ function useScreenOptions(stack: "main" | "sheet") {
       "browser-profile/[profileId]": solid,
       // A session's terminal (ADR 0215): the shell's page and its key row lay out below an opaque bar.
       "coding/[sessionId]/terminal": solid,
+      // A plugin's sign-in in the agent's terminal (ADR 0280): the same, under the install's line.
+      "connectors/plugin-terminal/[id]": solid,
     };
     return ({ route }: { route: { name: string; params?: object } }): NativeStackNavigationOptions => {
       if (route.name === SECTION_ROUTE) return section(route.params);

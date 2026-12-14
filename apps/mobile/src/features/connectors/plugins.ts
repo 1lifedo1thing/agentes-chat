@@ -104,6 +104,21 @@ export function installLine(
   return { text: [install.account, words.ready].filter(Boolean).join(" · "), amber: false };
 }
 
+/** A plugin's sign-in in the agent's own terminal, pushed from its sheet (ADR 0280). */
+export const pluginTerminalHref = (installId: string) => `/connectors/plugin-terminal/${installId}`;
+
+/**
+ * Where a sign-in in the agent's terminal is, for its screen: `signIn` while the server waits for it, `checking` while
+ * it works on its own (the account looked at once signed in), then `done` or `stopped`.
+ */
+export function terminalStage(
+  install: Pick<PluginInstall, "status" | "step">,
+): "signIn" | "checking" | "done" | "stopped" {
+  if (install.status === "ready") return "done";
+  if (install.status === "failed" || install.status === "broken") return "stopped";
+  return install.status === "waiting" && install.step === "terminal" ? "signIn" : "checking";
+}
+
 /**
  * Where X's sign-in comes back to the app (the server's `X_APP_RETURN`), when the app opened it: the app finishes it
  * with its own session (`…/plugins/x-api/return`).

@@ -16,6 +16,7 @@ import {
   drivenSteps,
   keyOnComputer,
   pairingCode,
+  pluginBillingText,
   pluginErrorText,
   pluginFieldLabel,
   pluginName,
@@ -30,6 +31,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Linking, StyleSheet, TextInput, View } from "react-native";
 import { Button, fieldText, Icon, type IconName, Text, useToast } from "@/ui";
+import { router } from "@/ui/navigation";
 import { boldParts } from "../auth/links";
 import { AgentFace } from "../shared/Face";
 import { useColors, useDirectory, useOrgId } from "../shared/hooks";
@@ -39,15 +41,16 @@ import { useSheet } from "../shared/SheetHost";
 import { ConnectorIcon } from "./ConnectorIcon";
 import { doneFinishing, markFinishing, stateOf } from "./logic";
 import { Problem } from "./Problem";
-import { pluginMarkOf, X_RETURN_URL, xReturnSearch } from "./plugins";
+import { pluginMarkOf, pluginTerminalHref, X_RETURN_URL, xReturnSearch } from "./plugins";
 
 /**
  * A plugin's install on the phone (ADR 0280), in a sheet over its page or Conectores, as the web's flow: what the
  * person gives first (keys, a key file, a bot's token; WhatsApp's number, since the phone that reads a code is this
  * one) as a form; then the server's steps on the agent's computer as the agent at work with the service's mark and the
  * steps as dashes; and the person's own part where it comes (a code to type in WhatsApp, X's sign-in page, an
- * invitation in Play Console). The sheet follows the install as the server moves it on, in place: closing it leaves
- * the install going (Conectores shows it). `installId`: the install it picks up again; none, it starts from the form.
+ * invitation in Play Console, a sign-in to run in the agent's terminal). The sheet follows the install as the server
+ * moves it on, in place: closing it leaves the install going (Conectores shows it). `installId`: the install it picks
+ * up again; none, it starts from the form, or at once for a plugin with nothing to ask (HeyGen).
  */
 export function PluginSheet({
   plugin,
@@ -101,10 +104,22 @@ function Flow({
         onError: () => errorHaptic(),
       },
     );
+  // Nothing to ask first (HeyGen; WhatsApp asks for its number here): it starts on the press that opened this, once
+  // per try.
+  const asksFirst = recipe.fields.length > 0 || pluginWords(recipe.id) === "whatsapp";
+  const [attempt, setAttempt] = useState(0);
+  const started = useRef(-1);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once per try, never again for a new `send`
+  useEffect(() => {
+    if (asksFirst || installId || started.current === attempt) return;
+    started.current = attempt;
+    send({});
+  }, [attempt, asksFirst, installId]);
   const retry = () => {
     install.reset();
     setInstallId(null);
     setSent(false);
+    setAttempt((n) => n + 1);
   };
   const cancel = () => {
     if (row && row.status !== "ready") remove.mutate(row.id);
@@ -122,7 +137,18 @@ function Flow({
   }, [done]);
 
   let body: ReactNode;
-  if (!installId) {
+  if (!installId && !asksFirst) {
+    // On its way to the server, or refused before there was an install.
+    body = sentError ? (
+      <>
+        <Problem key={sentError} text={sentError} />
+        <Button variant="primary" wide label={t("plugins.flow.tryAgain")} onPress={retry} />
+        <Button variant="secondary" wide label={t("common.cancel")} onPress={sheet.close} />
+      </>
+    ) : (
+      <Waiting recipe={recipe} agentId={agentId} step={drivenSteps(recipe)[0] ?? "program"} />
+    );
+  } else if (!installId) {
     body = (
       <PluginForm
         recipe={recipe}
@@ -296,6 +322,8 @@ function Underway({
     return <SignIn recipe={recipe} row={row} agentId={agentId} sent={sent} onOpened={onOpened} onCancel={onCancel} />;
   if (waiting && step === "ask")
     return <Invite recipe={recipe} row={row} agentId={agentId} agentName={agentName} onCancel={onCancel} />;
+  if (waiting && step === "terminal")
+    return <TerminalSignIn recipe={recipe} row={row} agentId={agentId} agentName={agentName} onCancel={onCancel} />;
   // A code comes after the program: where to type it shows already, to open WhatsApp meanwhile.
   const beforeCode = recipe.steps.includes("scan") && step === "program";
   const linked = step === "scan" && row.detail.linked === true;
@@ -585,6 +613,59 @@ function Invite({
       <LockLine recipe={recipe} agentName={agentName} />
       <Button variant="secondary" wide label={t("common.cancel")} onPress={onCancel} />
       <After text={t(api ? "plugins.flow.whenApiOn" : "plugins.flow.whenInvited")} />
+    </>
+  );
+}
+
+/**
+ * A sign-in the person runs in the agent's terminal (HeyGen's, whose program signs in only for someone at a
+ * terminal): what to do, the command to copy, the server looking by itself, and Run the sign-in, which opens the
+ * agent's own terminal over the app and types the command there once its shell is live. Never run for the person:
+ * the address and the code it prints are theirs to use.
+ */
+function TerminalSignIn({
+  recipe,
+  row,
+  agentId,
+  agentName,
+  onCancel,
+}: {
+  recipe: PluginRecipe;
+  row: PluginInstall;
+  agentId: string;
+  agentName: string;
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation();
+  const sheet = useSheet();
+  const g = agentGrammar(agentName);
+  const command = row.detail.command ?? "";
+  return (
+    <>
+      <Text variant="small" tone="muted">
+        {t("plugins.terminalFlow.text", { ...g, plugin: pluginName(t, recipe.id) })}
+      </Text>
+      {command ? (
+        <Field label={t("plugins.terminalFlow.command")}>
+          <CopyLine value={command} />
+        </Field>
+      ) : null}
+      <View style={styles.line} accessibilityRole="progressbar">
+        <AgentFace agentId={agentId} size={20} mode="think" />
+        <Text variant="small" tone="muted" style={styles.grow}>
+          {t("plugins.terminalFlow.waiting", g)}
+        </Text>
+      </View>
+      <Button
+        variant="primary"
+        wide
+        label={t("plugins.terminalFlow.run")}
+        disabled={!command}
+        // The sheet goes first: the terminal is a screen of its own, under the app's bar.
+        onPress={() => sheet.close(() => router.push(pluginTerminalHref(row.id) as never))}
+      />
+      <Button variant="secondary" wide label={t("common.cancel")} onPress={onCancel} />
+      <After text={t("plugins.flow.whenSignedIn")} />
     </>
   );
 }
@@ -912,11 +993,21 @@ function Done({
 }) {
   const { t } = useTranslation();
   const words = pluginWords(recipe.id);
+  const c = useColors();
   const account = row.account ?? pluginName(t, recipe.id);
   const link = row.detail.link;
+  const billing = pluginBillingText(t, row);
   return (
     <>
       <Text variant="body">{t(`plugins.${words}.done`, { ...agentGrammar(agentName), account })}</Text>
+      {billing ? (
+        <View style={styles.line}>
+          <Icon name="wallet" size={15} color={c.faint} />
+          <Text variant="footnote" tone="faint" style={styles.grow}>
+            {billing}
+          </Text>
+        </View>
+      ) : null}
       {link ? (
         <Field label={t("plugins.telegramFlow.link")}>
           <CopyLine value={link} />

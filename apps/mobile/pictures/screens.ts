@@ -1384,6 +1384,8 @@ export const NOT_PICTURED: Record<string, string> = {
   "(app)/(main,sheet)/me/support-chat.tsx": "the support service's own page, where the server has one",
   "(app)/(main,sheet)/coding/[sessionId]/terminal.tsx":
     "streams over the computer's socket, which the made-up workspace does not serve",
+  "(app)/(main,sheet)/connectors/plugin-terminal/[id].tsx":
+    "a plugin's sign-in in the agent's terminal, which streams over the computer's socket the made-up workspace does not serve",
   "(app)/(main,sheet)/images.tsx":
     "a picture file: the web fake makes no file with an image's bytes, and the viewer draws them natively from the server",
   "(app)/(main,sheet)/slide-text/[id].tsx":

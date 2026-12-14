@@ -9,8 +9,10 @@ import {
   isPluginTile,
   pluginAgents,
   pluginOfKey,
+  pluginTerminalHref,
   pluginTiles,
   searchPlugins,
+  terminalStage,
   xReturnSearch,
 } from "../../src/features/connectors/plugins";
 
@@ -117,6 +119,14 @@ describe("plugins in the store", () => {
     ]);
   });
 
+  test("HeyGen on the marketing shelf, beside the marketing services", () => {
+    const tiles = pluginTiles([recipe("heygen", { category: "marketing" })], []);
+    const shelves = catalogShelves([def("mailchimp", { category: "marketing" }), ...tiles]);
+    expect(shelves.map((s) => [s.key, s.defs.map((d) => d.id)])).toEqual([
+      ["marketing", ["mailchimp", "plugin:heygen"]],
+    ]);
+  });
+
   test("search over a plugin's id and its words", () => {
     const tiles = pluginTiles([recipe("x-api"), recipe("telegram")], []);
     const shown = (p: (typeof tiles)[number]) => (p.recipe.id === "x-api" ? "X API posts" : "Telegram bot");
@@ -162,6 +172,20 @@ describe("installing on an agent", () => {
     expect(installLine({ status: "installing", account: null }, words)).toEqual({ text: "Instalando", amber: false });
     expect(installLine({ status: "waiting", account: null }, words)).toEqual({ text: "Esperando você", amber: true });
     expect(installLine({ status: "broken", account: "@acme" }, words)).toEqual({ text: "Parou", amber: true });
+  });
+
+  test("a sign-in in the agent's terminal (HeyGen): its screen's address, and what it shows by the install", () => {
+    expect(pluginTerminalHref("i-heygen-ada")).toBe("/connectors/plugin-terminal/i-heygen-ada");
+    const at = (status: PluginInstall["status"], step: PluginInstall["step"]) =>
+      terminalStage(install("heygen", "ada", { status, step }));
+    // The command is typed only while the server waits for the sign-in.
+    expect(at("waiting", "terminal")).toBe("signIn");
+    expect(at("installing", "check")).toBe("checking");
+    expect(at("installing", "program")).toBe("checking");
+    expect(at("waiting", "ask")).toBe("checking");
+    expect(at("ready", null)).toBe("done");
+    expect(at("failed", "terminal")).toBe("stopped");
+    expect(at("broken", null)).toBe("stopped");
   });
 
   test("X's sign-in comes back to the app's own link, its query handed to the server", () => {

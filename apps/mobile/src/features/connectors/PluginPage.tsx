@@ -100,7 +100,8 @@ function Page({ plugin, g }: { plugin: PluginTile; g: ReturnType<typeof useGalle
   // The store's other way to its service, when it opens here (WhatsApp Business, the X connector).
   const otherId = PLUGIN_OTHER[recipe.id];
   const other = otherId ? g.list.find((d) => d.id === otherId && d.available) : undefined;
-  const notice = recipe.notice && (words === "whatsapp" || words === "xApi") ? recipe.notice : null;
+  const notice =
+    recipe.notice && (words === "whatsapp" || words === "xApi" || words === "heygen") ? recipe.notice : null;
   useEffect(() => () => closeAgentChoose(), []);
   const choose = () => {
     if (!agent) return;
