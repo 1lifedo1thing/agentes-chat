@@ -14358,6 +14358,12 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
   min-height: calc(var(--control-h-sm) + 2 * var(--row-py));
   padding: var(--row-py) var(--card-pad);
 }
+/* A row and the nested rows under it are one group, a step of room apart from the rows around it: two such pairs read
+   as two groups, never as one list of four rows packed together. */
+.ac-setrows > .ac-setrow + .ac-setrow:not(.ac-setrow--nested):has(+ .ac-setrow--nested),
+.ac-setrows > .ac-setrow--nested + .ac-setrow:not(.ac-setrow--nested) {
+  margin-top: var(--space-4);
+}
 .ac-setrows
   > .ac-setrow
   :is(.ac-select__trigger, .ac-input:not(textarea), .ac-input-affix, .ac-btn:not(.ac-btn--glyph, .ac-btn--icon)) {
