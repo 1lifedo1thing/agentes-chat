@@ -7,17 +7,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput } from "react-native";
 import { useOrg } from "@/providers/org";
-import {
-  Button,
-  fieldText,
-  GROUPED_ROW,
-  GroupedFooter,
-  GroupedHeader,
-  GroupedList,
-  GroupedRow,
-  Text,
-  useToast,
-} from "@/ui";
+import { Button, fieldText, GROUPED_ROW, GroupedHeader, GroupedList, GroupedRow, Text, useToast } from "@/ui";
 import { useColors } from "../shared/hooks";
 import { errorHaptic, goBack, successHaptic } from "../shared/parts";
 import { usePersonalView } from "./hooks";
@@ -108,7 +98,6 @@ export function ModeScreen() {
           />
         ))}
       </GroupedList>
-      <GroupedFooter>{t(`personalMode.${words}.stays`)}</GroupedFooter>
       {team && editable ? (
         <>
           <GroupedHeader>{t("personalMode.toTeam.name")}</GroupedHeader>

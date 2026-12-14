@@ -5329,9 +5329,6 @@
   "connectors.keyLabel": {
     "value": "{{name}} key"
   },
-  "connectors.keyHelp": {
-    "value": "Stored encrypted. Neither you nor the agents see it again."
-  },
   "connectors.keyShort": {
     "value": "The key looks too short."
   },
@@ -5790,10 +5787,6 @@
   "ai.forAgent": {
     "value": "For {{name}}. The account stays on {{computer}}.",
     "female": "For {{name}}. The account stays on {{computer}}."
-  },
-  "ai.forAgentKey": {
-    "value": "{{name}} will think with it. You pay for use, straight to the provider.",
-    "female": "{{name}} will think with it. You pay for use, straight to the provider."
   },
   "ai.useOn": {
     "value": "Use on {{name}}",
@@ -6571,9 +6564,6 @@
   "vault.item.noValue": {
     "value": "No value is saved yet."
   },
-  "vault.item.sealedHelp": {
-    "value": "For safety, what's saved here never shows again."
-  },
   "vault.item.changePassword": {
     "value": "Change password"
   },
@@ -6882,9 +6872,6 @@
   },
   "vault.uses.title": {
     "value": "Recent uses"
-  },
-  "vault.uses.none": {
-    "value": "Not used yet."
   },
   "vault.card.save": {
     "value": "Save to the Vault"

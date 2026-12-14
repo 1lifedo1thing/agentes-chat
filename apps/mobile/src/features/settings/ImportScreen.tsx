@@ -62,10 +62,7 @@ export function ImportScreen() {
     <SettingsPage title={t("settings.section.import")}>
       {/* Export and Import over their rows say what the page does: the line only for who can't use them. */}
       {!allowed ? (
-        <>
-          <GroupedFooter>{t("settings.sectionText.import")}</GroupedFooter>
-          <ReadOnlyNote />
-        </>
+        <ReadOnlyNote />
       ) : (
         <>
           {mayExport ? (

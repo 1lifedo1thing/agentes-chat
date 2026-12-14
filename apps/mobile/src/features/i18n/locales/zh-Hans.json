@@ -2068,7 +2068,6 @@
     "asks": "{{text}} · 需要你审批",
     "connect": "连接",
     "keyLabel": "{{name}} 密钥",
-    "keyHelp": "加密存储。你和智能体都无法再次查看。",
     "keyShort": "密钥看起来太短了。",
     "paste": "粘贴",
     "addressLabel": "地址",
@@ -2253,8 +2252,6 @@
     "stepOf": "{{step}}/{{total}}",
     "forAgent": "供 {{name}} 使用。账号留在 {{computer}} 上。",
     "forAgent_female": "供 {{name}} 使用。账号留在 {{computer}} 上。",
-    "forAgentKey": "{{name}} 将用它来思考。按用量付费，直接付给提供方。",
-    "forAgentKey_female": "{{name}} 将用它来思考。按用量付费，直接付给提供方。",
     "useOn": "用于 {{name}}",
     "useOn_female": "用于 {{name}}"
   },
@@ -2565,7 +2562,6 @@
       "unreadable": "此处无法读取该联系人的信息。管理它的人可以重新输入并保存。",
       "externalText": "它来自 {{name}}。请在那里修改名称、地址、用户名或密码。",
       "noValue": "还没有保存任何值。",
-      "sealedHelp": "为了安全，这里保存的内容不会再显示。",
       "changePassword": "更改密码",
       "changeValue": "更改值",
       "changeHelp": "保存后，智能体就会使用新的值。",
@@ -2684,8 +2680,7 @@
       "routine": "例行工作 {{name}}"
     },
     "uses": {
-      "title": "最近使用",
-      "none": "尚未使用。"
+      "title": "最近使用"
     },
     "card": {
       "save": "保存到 Vault",

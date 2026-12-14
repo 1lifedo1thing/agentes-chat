@@ -71,7 +71,6 @@ export function AppsScreen() {
   return (
     <SettingsPage title={title} frozen={settingsFrozen(org, "apps")}>
       <Loaded>
-        <GroupedFooter>{t("settings.sectionText.apps")}</GroupedFooter>
         <GroupedHeader>{t("apps.server")}</GroupedHeader>
         <CommandBlock command={data.serverUrl} copiedTitle={t("apps.serverCopied")} />
         {/* Connecting is one row whether apps are connected or not: an empty state under the address repeated the

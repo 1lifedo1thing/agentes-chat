@@ -112,7 +112,6 @@ export function IntegrationsScreen() {
   return (
     <SettingsPage title={title} frozen={settingsFrozen(org, "connectors")}>
       <Loaded>
-        <GroupedFooter>{t("settings.sectionText.integrations")}</GroupedFooter>
         {shown ? (
           <>
             <GroupedHeader>{t("integrations.tokenTitle", { name: shown.name })}</GroupedHeader>
