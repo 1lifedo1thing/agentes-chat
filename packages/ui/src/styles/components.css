@@ -13892,14 +13892,10 @@ html:not([data-pointer]) .ac-setrow--open:focus-visible {
   .ac-setrow:not(:has(> .ac-setrow__text > :is(.ac-setrow__sub, .ac-setrow__status))) {
     align-items: center;
   }
-  /* A title alone and a wide end share the line while both fit, as wide as the title says: only a longer title sends
-     the end under it (a 220 basis for any title sends a short one's value and button under it). */
-  .ac-setrow:not(
-    .ac-setrow--toggle,
-    .ac-setrow--open,
-    .ac-setrow--lead,
-    :has(> .ac-setrow__text > :is(.ac-setrow__sub, .ac-setrow__status))
-  ) > .ac-setrow__text {
+  /* The words and a wide end share the line while both fit, as wide as the words say: only a longer title, or a longer
+     line under it, sends the end under them. A 220 basis for any words sends a short title's value and button under it,
+     and kept a long state line beside a button, squeezed to three lines and more (a full workspace's, in a 390 sheet). */
+  .ac-setrow:not(.ac-setrow--toggle, .ac-setrow--open, .ac-setrow--lead) > .ac-setrow__text {
     flex-basis: content;
   }
 }
