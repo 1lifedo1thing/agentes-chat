@@ -1403,9 +1403,6 @@
   "auth.flow.email": {
     "value": "Hi. What's your email?"
   },
-  "auth.flow.emailLead": {
-    "value": "It works to sign in or to create an account."
-  },
   "auth.flow.toAsk": {
     "value": "To ask to join {{org}}."
   },
@@ -1436,17 +1433,11 @@
   "auth.flow.password": {
     "value": "Good to see you again."
   },
-  "auth.flow.passwordLead": {
-    "value": "Now your password."
-  },
   "auth.flow.wrong": {
     "value": "That password didn't match."
   },
   "auth.flow.social": {
     "value": "You sign in with {{providers}}."
-  },
-  "auth.flow.socialLead": {
-    "value": "This account has no password. Continue here."
   },
   "auth.flow.createPassword": {
     "value": "I'd rather create a password"
@@ -1732,9 +1723,6 @@
   },
   "auth.owner.title": {
     "value": "Set up this server"
-  },
-  "auth.owner.lead": {
-    "value": "Create its owner account. You'll invite your team after."
   },
   "auth.owner.create": {
     "value": "Create the owner account"
@@ -2052,7 +2040,7 @@
     "value": "Hi. This is {{org}}'s invitation."
   },
   "invite.ask.emailLead": {
-    "value": "What's your email? An admin approves each new person."
+    "value": "What's your email?"
   },
   "invite.ask.haveAccountSignIn": {
     "value": "Already have an account? Sign in"
@@ -2264,9 +2252,6 @@
   "onboarding.flow.ai.title": {
     "value": "Now, the AI you already pay for"
   },
-  "onboarding.flow.ai.lead": {
-    "value": "{{name}} thinks with it, at no extra cost here. As soon as you connect it, the first delivery starts."
-  },
   "onboarding.flow.ai.later": {
     "value": "Connect later"
   },
@@ -2284,9 +2269,6 @@
   },
   "onboarding.flow.account": {
     "value": "Your account"
-  },
-  "onboarding.flow.switchNote": {
-    "value": "You can switch later without losing anything."
   },
   "onboarding.flow.usage.ask": {
     "value": "To improve the app, can we record how you use it, along with your email? Never what you write."
@@ -2401,9 +2383,6 @@
   },
   "onboarding.workspace.title": {
     "value": "What's your workspace called?"
-  },
-  "onboarding.workspace.lead": {
-    "value": "It's where the team and the agents talk."
   },
   "onboarding.workspace.zone": {
     "value": "Time zone: {{zone}}"
@@ -4058,15 +4037,6 @@
   "onboarding.areas.startMore": {
     "value": "{{names}} and more"
   },
-  "onboarding.areas.place": {
-    "value": "{{name}} · {{zone}}"
-  },
-  "onboarding.areas.change": {
-    "value": "Change"
-  },
-  "onboarding.areas.changeTitle": {
-    "value": "Name and time zone"
-  },
   "onboarding.areas.list.support.title": {
     "value": "Support"
   },
@@ -4080,13 +4050,10 @@
     "value": "{{name}}, for support"
   },
   "onboarding.areas.list.support.does": {
-    "value": "Answers customer emails and tickets, with a draft ready for each one. Nothing goes out without your OK."
+    "value": "Answers customer emails and tickets, with a draft ready for each one."
   },
   "onboarding.areas.list.support.connect": {
     "value": "Connect where customers write"
-  },
-  "onboarding.areas.list.support.today": {
-    "value": "the emails that need a reply"
   },
   "onboarding.areas.list.support.working": {
     "value": "{{name}} is reading your emails"
@@ -4110,13 +4077,10 @@
     "value": "{{name}}, for sales"
   },
   "onboarding.areas.list.sales.does": {
-    "value": "Follows up new leads and stalled deals, with the next message ready for each one. Nothing goes out without your OK."
+    "value": "Follows up new leads and stalled deals, with the next message ready for each one."
   },
   "onboarding.areas.list.sales.connect": {
     "value": "Connect where your customers are"
-  },
-  "onboarding.areas.list.sales.today": {
-    "value": "the deals that need attention"
   },
   "onboarding.areas.list.sales.working": {
     "value": "{{name}} is looking at your deals"
@@ -4140,13 +4104,10 @@
     "value": "{{name}}, for finance"
   },
   "onboarding.areas.list.finance.does": {
-    "value": "Finds payments with a problem and leaves the reminder to the customer ready. Nothing goes out without your OK."
+    "value": "Finds payments with a problem and leaves the reminder to the customer ready."
   },
   "onboarding.areas.list.finance.connect": {
     "value": "Connect where you get paid"
-  },
-  "onboarding.areas.list.finance.today": {
-    "value": "the payments with a problem"
   },
   "onboarding.areas.list.finance.working": {
     "value": "{{name}} is looking at your payments"
@@ -4175,9 +4136,6 @@
   "onboarding.areas.list.marketing.connect": {
     "value": "Connect where you post"
   },
-  "onboarding.areas.list.marketing.today": {
-    "value": "what people say about {{org}} online"
-  },
   "onboarding.areas.list.marketing.working": {
     "value": "{{name}} is looking for what people say about {{org}}"
   },
@@ -4204,9 +4162,6 @@
   },
   "onboarding.areas.list.day.connect": {
     "value": "Connect where your days are"
-  },
-  "onboarding.areas.list.day.today": {
-    "value": "your day's summary"
   },
   "onboarding.areas.list.day.working": {
     "value": "{{name}} is putting your day together"
@@ -4235,9 +4190,6 @@
   "onboarding.areas.list.tech.connect": {
     "value": "Connect where the team works"
   },
-  "onboarding.areas.list.tech.today": {
-    "value": "the PRs and errors that need attention"
-  },
   "onboarding.areas.list.tech.working": {
     "value": "{{name}} is looking at the PRs and errors"
   },
@@ -4264,9 +4216,6 @@
   },
   "onboarding.areas.list.life.connect": {
     "value": "Connect where your days are"
-  },
-  "onboarding.areas.list.life.today": {
-    "value": "your day's summary"
   },
   "onboarding.areas.list.life.working": {
     "value": "{{name}} is putting your day together"
@@ -4295,9 +4244,6 @@
   "onboarding.areas.list.freelance.connect": {
     "value": "Connect where you work"
   },
-  "onboarding.areas.list.freelance.today": {
-    "value": "what needs you"
-  },
   "onboarding.areas.list.freelance.working": {
     "value": "{{name}} is looking at your clients"
   },
@@ -4324,9 +4270,6 @@
   },
   "onboarding.areas.list.study.connect": {
     "value": "Connect where your notes are"
-  },
-  "onboarding.areas.list.study.today": {
-    "value": "the week's study plan"
   },
   "onboarding.areas.list.study.working": {
     "value": "{{name}} is making your plan"
@@ -4355,9 +4298,6 @@
   "onboarding.areas.list.travel.connect": {
     "value": "Connect where your bookings arrive"
   },
-  "onboarding.areas.list.travel.today": {
-    "value": "what's missing for your next trips"
-  },
   "onboarding.areas.list.travel.working": {
     "value": "{{name}} is looking at your trips"
   },
@@ -4385,9 +4325,6 @@
   "onboarding.areas.list.home.connect": {
     "value": "Connect where your lists are"
   },
-  "onboarding.areas.list.home.today": {
-    "value": "what the house needs this week"
-  },
   "onboarding.areas.list.home.working": {
     "value": "{{name}} is looking at your home"
   },
@@ -4414,9 +4351,6 @@
   },
   "onboarding.areas.list.health.connect": {
     "value": "Connect where your calendar is"
-  },
-  "onboarding.areas.list.health.today": {
-    "value": "your week of workouts"
   },
   "onboarding.areas.list.health.working": {
     "value": "{{name}} is planning your week"
@@ -4469,14 +4403,6 @@
   },
   "onboarding.hire.titlePersonal": {
     "value": "Your agents start with {{agent}}"
-  },
-  "onboarding.hire.lead": {
-    "value": "Today he already delivers {{today}}.",
-    "female": "Today she already delivers {{today}}."
-  },
-  "onboarding.hire.leadAny": {
-    "value": "Today he already starts his first delivery.",
-    "female": "Today she already starts her first delivery."
   },
   "onboarding.hire.plan": {
     "value": "{{name}} plan"
@@ -5002,15 +4928,6 @@
   },
   "install.page.whyWindows": {
     "value": "The Windows installer doesn't carry a Microsoft certificate yet, so Windows asks once before it runs. After that it opens straight away and updates itself."
-  },
-  "install.page.openSource": {
-    "value": "Open source"
-  },
-  "install.page.onlyHere": {
-    "value": "Published only here and in the project's releases"
-  },
-  "install.page.signedUpdates": {
-    "value": "Signed updates"
   },
   "install.scene.finder": {
     "value": "Finder"
@@ -6416,9 +6333,6 @@
   "surface.view.connected.lead": {
     "value": "You can go back to the chat now."
   },
-  "surface.view.connectAi.lead": {
-    "value": "Sign in with your AI plan, or add an API key."
-  },
   "surface.view.connect.lead.personal": {
     "value": "Your own connection. Your agents use it when you ask them."
   },
@@ -6436,9 +6350,6 @@
   },
   "surface.view.connect.database.empty": {
     "value": "Paste the connection string first."
-  },
-  "surface.view.approval.lead": {
-    "value": "An agent waits for your answer"
   },
   "surface.view.screen.hint": {
     "value": "Drag to move. Tap to click. Hold to drag. Two fingers to scroll."
@@ -10146,9 +10057,6 @@
   },
   "connectAi.popup.any": {
     "value": "Connecting your AI"
-  },
-  "connectAi.popup.text": {
-    "value": "We're asking the computer for the sign-in page. It opens here in a few seconds."
   },
   "connectAi.chatgptCode.title": {
     "value": "Allow sign-in with a code in ChatGPT"
@@ -46493,17 +46401,11 @@
   "connect.movesAway": {
     "value": "This computer is connected to another workspace. Connecting it here takes it from there."
   },
-  "connect.asked": {
-    "value": "Asked {{when}}"
-  },
   "connect.near": {
     "value": "Near {{place}}"
   },
   "connect.org": {
     "value": "Workspace"
-  },
-  "connect.orgHelp": {
-    "value": "Its agents will be able to use this computer, once someone picks it."
   },
   "connect.noOrgsTitle": {
     "value": "You can't connect computers"
@@ -47186,9 +47088,6 @@
   "apps.consent.reservedName": {
     "value": "This name wasn't confirmed. Check the address above."
   },
-  "apps.consent.signedInAs": {
-    "value": "Signed in as {{name}} ({{email}})"
-  },
   "apps.consent.switchAccount": {
     "value": "Switch account"
   },
@@ -47197,9 +47096,6 @@
   },
   "apps.consent.paused": {
     "value": "{{name}} (paused)"
-  },
-  "apps.consent.access": {
-    "value": "Access"
   },
   "apps.consent.write": {
     "value": "Read and send tasks to agents"
@@ -47219,27 +47115,6 @@
   "apps.consent.readHelp": {
     "value": "Sees agents, channels, wiki pages and replies, without sending anything."
   },
-  "apps.consent.can": {
-    "value": "Can"
-  },
-  "apps.consent.canSee": {
-    "value": "See the agents, channels and wiki pages you see."
-  },
-  "apps.consent.canSend": {
-    "value": "Send messages as you, marked via {{app}}."
-  },
-  "apps.consent.canSendNameless": {
-    "value": "Send messages as you."
-  },
-  "apps.consent.canRead": {
-    "value": "Read the replies and what agents are doing."
-  },
-  "apps.consent.canManage": {
-    "value": "Make the changes you can make in agentes.chat, as you: agents, routines, channels, apps and settings, each recorded with this app's name."
-  },
-  "apps.consent.never": {
-    "value": "Never"
-  },
   "apps.consent.neverApprove": {
     "value": "Decide an approval you couldn't decide yourself."
   },
@@ -47248,6 +47123,9 @@
   },
   "apps.consent.neverHidden": {
     "value": "See what you can't see."
+  },
+  "apps.consent.neverLine": {
+    "value": "Never more than you can do yourself."
   },
   "apps.consent.startedNow": {
     "value": "Continue only if you started this connection just now."
@@ -58557,23 +58435,8 @@
       "other": "{{count}} things left."
     }
   },
-  "arrival.welcome.ready.later": {
-    "value": "This list stays in your conversation with {{name}}."
-  },
-  "arrival.welcome.ready.none": {
-    "value": "Everything is in place. Now just talk to the team."
-  },
-  "arrival.welcome.ready.nonePersonal": {
-    "value": "Everything is in place. Now just talk to your agents."
-  },
   "arrival.welcome.ready.noAi": {
     "value": "{{name}} has no AI to think with yet. Connect one so its first delivery can start."
-  },
-  "arrival.welcome.ready.beta": {
-    "value": "We're in beta."
-  },
-  "arrival.welcome.ready.betaText": {
-    "value": "It gets better every week, and if something fails, the problem is ours."
   },
   "arrival.welcome.ready.feedback": {
     "value": "Tell us what's missing in {{where}}, at the bottom of the sidebar."
@@ -58674,9 +58537,6 @@
   },
   "arrival.connect.title": {
     "value": "Connect an AI for your team to think"
-  },
-  "arrival.connect.text": {
-    "value": "Use a subscription you already have. Nothing changes in your plan."
   },
   "arrival.connect.others": {
     "value": "Another plan"

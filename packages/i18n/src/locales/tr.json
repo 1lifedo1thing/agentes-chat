@@ -599,7 +599,6 @@
     },
     "flow": {
       "email": "Merhaba. E-postanız nedir?",
-      "emailLead": "Hem giriş yapmak hem de hesap oluşturmak için geçerli.",
       "toAsk": "{{org}} çalışma alanına katılmak istemek için.",
       "toJoin": "{{org}} çalışma alanına katılmak için.",
       "toConnectAi": "Yapay zekanızı bağlamak için.",
@@ -610,10 +609,8 @@
       "continue": "Devam",
       "change": "Değiştir",
       "password": "Sizi yeniden görmek güzel.",
-      "passwordLead": "Şimdi şifreniz.",
       "wrong": "Bu şifre eşleşmedi.",
       "social": "{{providers}} ile giriş yapıyorsunuz.",
-      "socialLead": "Bu hesabın şifresi yok. Buradan devam edin.",
       "createPassword": "Bir şifre oluşturmayı tercih ederim",
       "name": "Tanıştığımıza memnun oldum. Bu e-posta burada yeni.",
       "nameLead": "Ekibiniz size nasıl hitap ediyor?",
@@ -723,7 +720,6 @@
     },
     "owner": {
       "title": "Bu sunucuyu kurun",
-      "lead": "Sahip hesabını oluşturun. Ekibinizi sonra davet edersiniz.",
       "create": "Sahip hesabını oluştur",
       "noLink": "Bu sunucunun sahip bağlantısını açın",
       "noLinkLead": "Bu sunucu kurulurken gösterilmişti.",
@@ -833,7 +829,7 @@
       "fullLead": "{{name}} kişisinden yeni bir bağlantı isteyin.",
       "fullLeadNoName": "Bağlantıyı gönderen kişiden yeni bir bağlantı isteyin.",
       "hello": "Merhaba. Bu, {{org}} çalışma alanının daveti.",
-      "emailLead": "E-postanız nedir? Her yeni kişiyi bir yönetici onaylar.",
+      "emailLead": "E-postanız nedir?",
       "haveAccountSignIn": "Zaten bir hesabınız var mı? Giriş yapın",
       "stepOf": "Adım {{n}}/{{total}}",
       "codeTitle": "{{email}} adresine bir kod gönderdim.",
@@ -925,7 +921,6 @@
       },
       "ai": {
         "title": "Şimdi, zaten ödediğiniz yapay zeka",
-        "lead": "{{name}} onunla düşünür, burada ek ücret yok. Bağladığınız anda ilk teslimat başlar.",
         "later": "Sonra bağla",
         "skipTitle": "Yapay zeka olmadan devam edilsin mi?",
         "skipText": "Yapay zeka olmadan {{name}} yanıt vermez ve ilk teslimatı yapmaz.",
@@ -933,7 +928,6 @@
         "connectNow": "Şimdi bağla"
       },
       "account": "Hesabın",
-      "switchNote": "Daha sonra hiçbir şey kaybetmeden değiştirebilirsiniz.",
       "usage": {
         "ask": "Uygulamayı geliştirmek için onu nasıl kullandığınızı e-⁠posta adresinizle birlikte kaydedebilir miyiz? Yazdıklarınızı asla kaydetmeyiz.",
         "allow": "İzin ver",
@@ -984,7 +978,6 @@
     },
     "workspace": {
       "title": "Çalışma alanınızın adı ne?",
-      "lead": "Ekibin ve ajanların konuştuğu yer.",
       "zone": "Saat dilimi: {{zone}}",
       "zoneChange": "Değiştir",
       "logoHelp": "Şeffaf arka planlı bir PNG en iyi görünür. Kenar çubuğunda herkese gösterilir.",
@@ -1670,18 +1663,14 @@
       "startMoreAi": "Başka bir yapay zeka",
       "startMoreApp": "Başka bir uygulama",
       "startMore": "{{names}} ve daha fazlası",
-      "place": "{{name}} · {{zone}}",
-      "change": "Değiştir",
-      "changeTitle": "Ad ve saat dilimi",
       "list": {
         "support": {
           "title": "Destek",
           "line": "Müşteri e-postalarını ve taleplerini yanıtlar",
           "role": "Destek",
           "heading": "{{name}}, destek ajanı",
-          "does": "Müşteri e-postalarını ve taleplerini yanıtlar, her biri için hazır bir taslak bırakır. Onayınız olmadan hiçbir şey gönderilmez.",
+          "does": "Müşteri e-postalarını ve taleplerini yanıtlar, her biri için hazır bir taslak bırakır.",
           "connect": "Müşterilerin yazdığı yerleri bağlayın",
-          "today": "yanıt bekleyen e-postalar için taslakları",
           "working": "{{name}} e-postalarınızı okuyor",
           "instructions": "Müşteri desteğinden siz sorumlusunuz: müşteri e-postalarını ve taleplerini okur, yanıt bekleyenleri ayırır ve her biri için hazır bir taslak bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Son 7 günün e-postalarını okuyun, kaçının yanıt beklediğini söyleyin ve bugünküler için hazır bir taslak bırakın."
@@ -1691,9 +1680,8 @@
           "line": "Yeni potansiyel müşterileri ve duran fırsatları takip eder",
           "role": "Satış",
           "heading": "{{name}}, satış ajanı",
-          "does": "Yeni potansiyel müşterileri ve duran fırsatları takip eder, her biri için sonraki mesajı hazır bırakır. Onayınız olmadan hiçbir şey gönderilmez.",
+          "does": "Yeni potansiyel müşterileri ve duran fırsatları takip eder, her biri için sonraki mesajı hazır bırakır.",
           "connect": "Müşterilerinizin olduğu yerleri bağlayın",
-          "today": "ilgi bekleyen fırsatlar için sonraki mesajları",
           "working": "{{name}} fırsatlarınıza bakıyor",
           "instructions": "Satıştan siz sorumlusunuz: yeni potansiyel müşterileri ve duran fırsatları takip eder, her biri için sonraki mesajı hazır bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Yeni potansiyel müşterilere ve 7 günden uzun süredir duran fırsatlara bakın, kaçının ilgi beklediğini söyleyin ve en önemlileri için sonraki mesajı hazır bırakın."
@@ -1703,9 +1691,8 @@
           "line": "Sorunlu ödemeleri bildirir",
           "role": "Finans",
           "heading": "{{name}}, finans ajanı",
-          "does": "Sorunlu ödemeleri bulur ve müşteriye gidecek hatırlatmayı hazır bırakır. Onayınız olmadan hiçbir şey gönderilmez.",
+          "does": "Sorunlu ödemeleri bulur ve müşteriye gidecek hatırlatmayı hazır bırakır.",
           "connect": "Ödeme aldığınız yerleri bağlayın",
-          "today": "sorunlu ödemeler için hatırlatmaları",
           "working": "{{name}} ödemelerinize bakıyor",
           "instructions": "Finanstan siz sorumlusunuz: başarısız olan ya da geciken ödemeleri bulur, her müşteri için hatırlatmayı hazır bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Son 7 günün ödemelerine bakın, kaçının başarısız olduğunu ya da geciktiğini söyleyin ve her müşteri için hatırlatmayı hazır bırakın."
@@ -1717,7 +1704,6 @@
           "heading": "{{name}}, pazarlama ajanı",
           "does": "İnternette {{org}} hakkında söylenenleri bulur ve yanıt gerektirenleri getirir.",
           "connect": "Paylaşım yaptığınız yerleri bağlayın",
-          "today": "internette {{org}} hakkında söylenenlerin özetini",
           "working": "{{name}}, {{org}} hakkında söylenenleri arıyor",
           "instructions": "Pazarlamadan siz sorumlusunuz: internette ve sosyal medyada {{org}} hakkında söylenenleri bulur, yanıt gerektirenleri getirir ve içerik fikirleri önerirsiniz. Sizi isteyen kişinin onayı olmadan hiçbir şey yayımlanmaz.",
           "task": "Son 7 günde internette {{org}} hakkında söylenenleri arayın, neyin yanıt gerektirdiğini söyleyin ve 3 içerik fikri getirin."
@@ -1729,7 +1715,6 @@
           "heading": "{{name}}, gününüz için",
           "does": "Her sabah bugünün e-postalarını, toplantılarını ve görevlerini tek bir özette toplar.",
           "connect": "Günlerinizin geçtiği yerleri bağlayın",
-          "today": "gününüzün özetini",
           "working": "{{name}} gününüzü hazırlıyor",
           "instructions": "Sizi isteyen kişinin gününü siz düzenlersiniz: her sabah yanıt bekleyen e-postaları, toplantıları ve bugünün görevlerini kısa bir özette toplarsınız.",
           "task": "Bugünün özetini hazırlayın: toplantılar, son tarihi gelen görevler ve yanıt bekleyen e-postalar."
@@ -1741,7 +1726,6 @@
           "heading": "{{name}}, mühendislik ajanı",
           "does": "İnceleme bekleyen PR'ları ve yeni hataları bulur, önce neye bakılacağını söyler.",
           "connect": "Ekibin çalıştığı yerleri bağlayın",
-          "today": "dikkat isteyen PR'ların ve hataların listesini",
           "working": "{{name}} PR'lara ve hatalara bakıyor",
           "instructions": "Mühendislikten siz sorumlusunuz: inceleme bekleyen PR'ları ve yeni hataları bulur, ekibin önce neye bakması gerektiğini söylersiniz. Sizi isteyen kişinin onayı olmadan hiçbir şey değiştirilmez.",
           "task": "İnceleme bekleyen PR'ları ve son 7 günün yeni hatalarını listeleyin, önce neye bakılacağını söyleyin."
@@ -1753,7 +1737,6 @@
           "heading": "{{name}}, düzenli bir hayat için",
           "does": "Bugünün toplantılarını, görevlerini ve e-postalarını tek bir özette toplar.",
           "connect": "Günlerinizin geçtiği yerleri bağlayın",
-          "today": "gününüzün özetini",
           "working": "{{name}} gününüzü hazırlıyor",
           "instructions": "Sizi isteyen kişinin hayatını düzende tutarsınız: takvim, hatırlatmalar ve faturalar. Her sabah bugünün toplantılarını, görevlerini ve e-postalarını tek bir özette toplarsınız.",
           "task": "Bugünün özetini hazırlayın: toplantılar, görevler, yanıt bekleyen e-postalar ve bu hafta ödenecek faturalar."
@@ -1765,7 +1748,6 @@
           "heading": "{{name}}, işiniz için",
           "does": "Müşterilerinizi, faturalarınızı ve takviminizi takip eder, bugün sizi bekleyenleri söyler.",
           "connect": "Çalıştığınız yerleri bağlayın",
-          "today": "sizi bekleyen işlerin listesini",
           "working": "{{name}} müşterilerinize bakıyor",
           "instructions": "Sizi isteyen kişi kendi işini yapıyor ve siz onun işiyle ilgilenirsiniz: müşteriler, faturalar ve takvim. Dikkat gerektirenleri bildirir, hazırlanabilecek olanı hazır bırakırsınız. Sizi isteyen kişinin onayı olmadan hiçbir şey gönderilmez.",
           "task": "Müşteri e-postalarına, ödenmemiş faturalara ve bu haftanın takvimine bakın, bugün neyin dikkat gerektirdiğini söyleyin."
@@ -1777,7 +1759,6 @@
           "heading": "{{name}}, dersleriniz için",
           "does": "Ders planınızı hazırlar, tekrarları hatırlatır ve fikirlerinizi düzenlemenize yardım eder.",
           "connect": "Notlarınızın olduğu yerleri bağlayın",
-          "today": "haftanın ders planını",
           "working": "{{name}} planınızı hazırlıyor",
           "instructions": "Sizi isteyen kişinin dersleri ve fikirleriyle siz ilgilenirsiniz: ders planını hazırlar, tekrarları hatırlatır ve yazdıklarını düzenlemesine yardım edersiniz.",
           "task": "Son notları okuyun, bu haftanın ders planını hazırlayın ve önce neyin tekrar edileceğini söyleyin."
@@ -1789,7 +1770,6 @@
           "heading": "{{name}}, seyahatleriniz için",
           "does": "Her seyahat için rezervasyonları, saatleri ve eksikleri tek bir yerde toplar.",
           "connect": "Rezervasyonlarınızın geldiği yerleri bağlayın",
-          "today": "sonraki seyahatleriniz için eksiklerin listesini",
           "working": "{{name}} seyahatlerinize bakıyor",
           "instructions": "Sizi isteyen kişinin seyahatleriyle siz ilgilenirsiniz: rezervasyonları, uçuşları ve saatleri toplar, her seyahat için eksik olanı bildirirsiniz.",
           "task": "Önümüzdeki 60 günün rezervasyonlarını ve seyahatlerini arayın, her biri için neyin eksik olduğunu söyleyin."
@@ -1801,7 +1781,6 @@
           "heading": "{{name}}, eviniz için",
           "does": "Alışveriş listesini, ev işlerini ve ayın faturalarını takip eder.",
           "connect": "Listelerinizin olduğu yerleri bağlayın",
-          "today": "evin bu hafta ihtiyaç duyduklarının listesini",
           "working": "{{name}} evinizin işlerine bakıyor",
           "instructions": "Sizi isteyen kişinin eviyle siz ilgilenirsiniz: alışveriş listesi, ev işleri ve ayın faturaları. Ödeme günü gelenleri ve eksikleri hatırlatırsınız.",
           "task": "Listelere ve takvime bakın, evin bu hafta neye ihtiyacı olduğunu söyleyin: alışveriş, ev işleri ve ödenecek faturalar."
@@ -1813,7 +1792,6 @@
           "heading": "{{name}}, sağlığınız için",
           "does": "Haftanın antrenmanlarını ve öğünlerini takviminize yerleştirir, doğru zamanda hatırlatır.",
           "connect": "Takviminizin olduğu yeri bağlayın",
-          "today": "haftalık antrenman planınızı",
           "working": "{{name}} haftanızı planlıyor",
           "instructions": "Sizi isteyen kişinin sağlığıyla siz ilgilenirsiniz: antrenman ve beslenme. Haftayı takvimine yerleştirir, doğru zamanda hatırlatırsınız.",
           "task": "Bu haftanın takvimine bakın, antrenmanlar ve öğünler için saat önerin."
@@ -1837,8 +1815,6 @@
       "the": "{{name}}",
       "title": "{{org}} ekibi {{agent}} ile başlıyor",
       "titlePersonal": "Ajanlarınız {{agent}} ile başlıyor",
-      "lead": "Bugün {{today}} hazırlayacak.",
-      "leadAny": "İlk teslimatına bugün başlıyor.",
       "plan": "{{name}} planı",
       "perMonth": "aylık ücret",
       "discount_one": "{{count}} ay boyunca −%{{percent}}",
@@ -2033,10 +2009,7 @@
       "system": "Sistem",
       "whyTitle": "Bilgisayarım neden onay istiyor?",
       "whyMac": "Mac sürümü henüz Apple tarafından onaylanmadı (notarize edilmedi), bu yüzden macOS açmadan önce bir kez sorar. Sonrasında doğrudan açılır ve kendini günceller.",
-      "whyWindows": "Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor, bu yüzden Windows çalıştırmadan önce bir kez sorar. Sonrasında uygulama doğrudan açılır ve kendini günceller.",
-      "openSource": "Açık kaynak",
-      "onlyHere": "Yalnızca burada ve projenin sürümlerinde yayımlanır",
-      "signedUpdates": "İmzalı güncellemeler"
+      "whyWindows": "Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor, bu yüzden Windows çalıştırmadan önce bir kez sorar. Sonrasında uygulama doğrudan açılır ve kendini günceller."
     },
     "scene": {
       "finder": "Finder",
@@ -2595,10 +2568,6 @@
         "paidNoSession": "Ödeme alındı. Sohbete dönebilirsiniz."
       },
       "secret": {
-        "lead": {
-          "vault": "Doğrudan Vault'a gider, asla sohbetten geçmez. Ajanlar onu görmeden kullanır.",
-          "request": "{{agent}} bunu istedi. Doğrudan onun bilgisayarına gider, asla sohbetten geçmez."
-        },
         "usedBy": "Kullananlar: {{agents}}",
         "replaces": "Bu, Vault'taki mevcut değerin yerine geçer. Kimin kullanabileceği aynı kalır.",
         "scope": {
@@ -2619,23 +2588,13 @@
       "connected": {
         "lead": "Artık sohbete dönebilirsin."
       },
-      "connectAi": {
-        "lead": "Yapay zekâ planınla giriş yap ya da bir API anahtarı ekle."
-      },
       "connect": {
-        "lead": {
-          "personal": "Kendi bağlantın. Ajanların sen isteyince kullanır.",
-          "team": "Tüm ekip için. Ajanlar izinleri içinde kullanır."
-        },
         "signIn": "{{name}} hesabına giriş yap",
         "failed": "{{name}} girişi tamamlanmadı. Yeniden dene.",
         "notYet": "{{name}} henüz bağlı değil. Yeniden dene.",
         "database": {
           "empty": "Önce bağlantı dizesini yapıştır."
         }
-      },
-      "approval": {
-        "lead": "Bir ajan cevabını bekliyor"
       },
       "screen": {
         "hint": "Taşımak için sürükleyin. Tıklamak için dokunun. Sürüklemek için basılı tutun. Kaydırmak için iki parmak.",
@@ -4133,8 +4092,7 @@
     },
     "popup": {
       "title": "{{name}} bağlanıyor",
-      "any": "Yapay zekan bağlanıyor",
-      "text": "Bilgisayardan giriş sayfasını istiyoruz. Birkaç saniye içinde burada açılacak."
+      "any": "Yapay zekan bağlanıyor"
     },
     "chatgptCode": {
       "title": "ChatGPT'de kodla girişe izin verin",
@@ -18957,10 +18915,8 @@
     "code": "Kod",
     "warning": "Yalnızca bunu az önce kendi bilgisayarınızda açtıysanız onaylayın.",
     "movesAway": "Bu bilgisayar başka bir çalışma alanına bağlı. Burada bağlamak onu oradan çıkarır.",
-    "asked": "İstenme zamanı: {{when}}",
     "near": "Konum: {{place}} yakınları",
     "org": "Çalışma alanı",
-    "orgHelp": "Biri seçtiğinde, ajanları bu bilgisayarı kullanabilecek.",
     "noOrgsTitle": "Bilgisayar bağlayamazsınız",
     "noOrgsAsk": "Bir çalışma alanı yöneticisinden bilgisayarı bağlamasını ya da size izin vermesini isteyin.",
     "confirm": "Bağla",
@@ -19237,27 +19193,19 @@
         "app_scheme": "Bu bilgisayardaki Cursor uygulamasına geri döner"
       },
       "reservedName": "Bu ad doğrulanmadı. Yukarıdaki adresi kontrol edin.",
-      "signedInAs": "{{name}} ({{email}}) olarak giriş yapıldı",
       "switchAccount": "Hesap değiştir",
       "workspace": "Çalışma alanı",
       "paused": "{{name}} (duraklatıldı)",
-      "access": "Erişim",
       "write": "Ajanlara görev gönderme ve okuma",
       "writeHelp": "Sizin adınıza mesaj gönderir ve yanıtları okur.",
       "manage": "Yapabileceğiniz her şey",
       "manageHelp": "Ayrıca yalnızca izinlerinizin izin verdiği yerlerde sizin için ajanları, rutinleri, kanalları ve ayarları değiştirir.",
       "read": "Yalnızca okuma",
       "readHelp": "Hiçbir şey göndermeden ajanları, kanalları, wiki sayfalarını ve yanıtları görür.",
-      "can": "Yapabilecekleri",
-      "canSee": "Sizin gördüğünüz ajanları, kanalları ve wiki sayfalarını görme.",
-      "canSend": "{{app}} üzerinden gönderildiği belirtilerek sizin adınıza mesaj gönderme.",
-      "canSendNameless": "Sizin adınıza mesaj gönderme.",
-      "canRead": "Yanıtları ve ajanların ne yaptığını okuma.",
-      "canManage": "agentes.chat'te yapabileceğiniz değişiklikleri sizin adınıza yapma: ajanlar, rutinler, kanallar, uygulamalar ve ayarlar. Her biri bu uygulamanın adıyla kaydedilir.",
-      "never": "Asla",
       "neverApprove": "Sizin karar veremeyeceğiniz bir onaya karar vermez.",
       "neverSettings": "İzinlerinizin izin vermediği hiçbir şeyi değiştirmez.",
       "neverHidden": "Sizin göremediğinizi göremez.",
+      "neverLine": "Asla kendi yapabileceğinizden fazlasını yapmaz.",
       "startedNow": "Yalnızca bu bağlantıyı az önce siz başlattıysanız devam edin.",
       "startedIn": "Yalnızca bu bağlantıyı az önce {{app}} içinde siz başlattıysanız devam edin.",
       "returnsTo": "Dönüş: {{place}}",
@@ -24054,12 +24002,7 @@
         "word": "BETA",
         "left_one": "Yalnızca bir şey kaldı.",
         "left_other": "{{count}} şey kaldı.",
-        "later": "Bu liste {{name}} ile olan sohbetinizde kalır.",
-        "none": "Her şey yerinde. Artık ekiple konuşmanız yeterli.",
-        "nonePersonal": "Her şey yerinde. Artık ajanlarınızla konuşmanız yeterli.",
         "noAi": "{{name}} ajanının henüz düşünmek için bir yapay zekası yok. İlk teslimatın başlaması için bir tane bağlayın.",
-        "beta": "Beta aşamasındayız.",
-        "betaText": "Her hafta daha iyi oluyor, bir şey ters giderse sorun bizde.",
         "feedback": "Eksik olanı kenar çubuğunun en altındaki {{where}} bölümünden bize söyleyin.",
         "delivery": {
           "done": "{{name}} ajanının ilk teslimatı hazır",
@@ -24102,7 +24045,6 @@
     },
     "connect": {
       "title": "Ekibiniz düşünebilsin diye bir yapay zeka bağlayın",
-      "text": "Zaten sahip olduğunuz bir aboneliği kullanın. Planınızda hiçbir şey değişmez.",
       "others": "Başka bir plan",
       "free": "Ücretsiz başlayın",
       "later": "Şimdi değil"

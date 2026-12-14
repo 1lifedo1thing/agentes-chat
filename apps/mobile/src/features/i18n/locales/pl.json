@@ -2464,7 +2464,6 @@
     "ask": {
       "called": "{{name}} zaprasza cię do {{org}}.",
       "calledNoName": "To zaproszenie do {{org}}.",
-      "approves": "Ktoś z {{org}} zatwierdzi twoje dołączenie.",
       "youTitle": "Brakuje już tylko ciebie.",
       "emailConfirmed": "E-mail potwierdzony",
       "haveAccount": "Mam konto",

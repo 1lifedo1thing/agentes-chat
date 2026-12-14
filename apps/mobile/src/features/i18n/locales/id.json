@@ -2149,7 +2149,6 @@
     "ask": {
       "called": "{{name}} mengajakmu ke {{org}}.",
       "calledNoName": "Ini undangan dari {{org}}.",
-      "approves": "Seseorang di {{org}} menyetujui permintaan bergabungmu.",
       "youTitle": "Tinggal kamu saja.",
       "emailConfirmed": "Email terkonfirmasi",
       "haveAccount": "Aku sudah punya akun",

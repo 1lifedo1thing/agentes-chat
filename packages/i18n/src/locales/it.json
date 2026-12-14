@@ -615,7 +615,6 @@
     },
     "flow": {
       "email": "Ciao. Qual è la tua email?",
-      "emailLead": "Serve per accedere o per creare un account.",
       "toAsk": "Per chiedere di entrare in {{org}}.",
       "toJoin": "Per entrare in {{org}}.",
       "toConnectAi": "Per collegare la tua IA.",
@@ -626,10 +625,8 @@
       "continue": "Continua",
       "change": "Cambia",
       "password": "Che bello rivederti.",
-      "passwordLead": "Ora la tua password.",
       "wrong": "Quella password non corrisponde.",
       "social": "Accedi con {{providers}}.",
-      "socialLead": "Questo account non ha una password. Continua qui.",
       "createPassword": "Preferisco creare una password",
       "name": "Piacere di conoscerti. Questa email è nuova qui.",
       "nameLead": "Come ti chiama il tuo team?",
@@ -739,7 +736,6 @@
     },
     "owner": {
       "title": "Configura questo server",
-      "lead": "Crea l'account del proprietario. Inviterai il tuo team dopo.",
       "create": "Crea l'account del proprietario",
       "noLink": "Apri il link del proprietario di questo server",
       "noLinkLead": "È stato mostrato durante la configurazione di questo server.",
@@ -853,7 +849,7 @@
       "fullLead": "Chiedi un link nuovo a {{name}}.",
       "fullLeadNoName": "Chiedi un link nuovo a chi te l'ha mandato.",
       "hello": "Ciao. Questo è l'invito di {{org}}.",
-      "emailLead": "Qual è la tua email? Un admin approva ogni nuova persona.",
+      "emailLead": "Qual è la tua email?",
       "haveAccountSignIn": "Hai già un account? Accedi",
       "stepOf": "Passo {{n}} di {{total}}",
       "codeTitle": "Ho inviato un codice a {{email}}.",
@@ -945,7 +941,6 @@
       },
       "ai": {
         "title": "Ora, l'IA che paghi già",
-        "lead": "{{name}} ragiona con lei, senza costi in più qui. Appena la colleghi, parte la prima consegna.",
         "later": "Collega dopo",
         "skipTitle": "Continuare senza un'IA?",
         "skipText": "Senza un'IA, {{name}} non risponde e non fa la prima consegna.",
@@ -953,7 +948,6 @@
         "connectNow": "Collega ora"
       },
       "account": "Il tuo account",
-      "switchNote": "Puoi cambiare più tardi senza perdere nulla.",
       "usage": {
         "ask": "Per migliorare l'app, possiamo registrare come la usi, insieme alla tua email? Mai quello che scrivi.",
         "allow": "Consenti",
@@ -1006,7 +1000,6 @@
     },
     "workspace": {
       "title": "Come si chiama il tuo spazio di lavoro?",
-      "lead": "È dove il team e gli agenti parlano.",
       "zone": "Fuso orario: {{zone}}",
       "zoneChange": "Cambia",
       "logoHelp": "Un PNG con sfondo trasparente rende al meglio. Appare nella barra laterale per tutti.",
@@ -1738,18 +1731,14 @@
       "startMoreAi": "Un'altra IA",
       "startMoreApp": "Un'altra app",
       "startMore": "{{names}} e altri",
-      "place": "{{name}} · {{zone}}",
-      "change": "Cambia",
-      "changeTitle": "Nome e fuso orario",
       "list": {
         "support": {
           "title": "Assistenza clienti",
           "line": "Risponde a email e ticket dei clienti",
           "role": "Assistenza clienti",
           "heading": "{{name}}, per l'assistenza clienti",
-          "does": "Risponde a email e ticket dei clienti, con una bozza pronta per ognuno. Niente parte senza il tuo ok.",
+          "does": "Risponde a email e ticket dei clienti, con una bozza pronta per ognuno.",
           "connect": "Collega dove ti scrivono i clienti",
-          "today": "le email che chiedono una risposta",
           "working": "{{name}} sta leggendo le tue email",
           "instructions": "Ti occupi dell'assistenza clienti: leggi le email e i ticket dei clienti, separi quello che chiede una risposta e lasci una bozza pronta per ognuno. Niente viene inviato senza l'ok di chi te l'ha chiesto.",
           "task": "Leggi le email degli ultimi 7 giorni, di' quante chiedono una risposta e lascia una bozza pronta per quelle di oggi."
@@ -1759,9 +1748,8 @@
           "line": "Segue nuovi contatti e trattative ferme",
           "role": "Vendite",
           "heading": "{{name}}, per le vendite",
-          "does": "Segue i nuovi contatti e le trattative ferme, con il prossimo messaggio pronto per ognuno. Niente parte senza il tuo ok.",
+          "does": "Segue i nuovi contatti e le trattative ferme, con il prossimo messaggio pronto per ognuno.",
           "connect": "Collega dove sono i tuoi clienti",
-          "today": "le trattative che chiedono attenzione",
           "working": "{{name}} sta guardando le tue trattative",
           "instructions": "Ti occupi delle vendite: segui i nuovi contatti e le trattative ferme e lasci pronto il prossimo messaggio per ognuno. Niente viene inviato senza l'ok di chi te l'ha chiesto.",
           "task": "Guarda i nuovi contatti e le trattative ferme da più di 7 giorni, di' quanti chiedono attenzione e lascia pronto il prossimo messaggio per i più importanti."
@@ -1771,9 +1759,8 @@
           "line": "Segnala i pagamenti con problemi",
           "role": "Finanza",
           "heading": "{{name}}, per la finanza",
-          "does": "Trova i pagamenti con problemi e lascia pronto il promemoria per il cliente. Niente parte senza il tuo ok.",
+          "does": "Trova i pagamenti con problemi e lascia pronto il promemoria per il cliente.",
           "connect": "Collega dove ricevi i pagamenti",
-          "today": "i pagamenti con problemi",
           "working": "{{name}} sta guardando i tuoi pagamenti",
           "instructions": "Ti occupi della finanza: trovi i pagamenti non riusciti o in ritardo e lasci pronto il promemoria per ogni cliente. Niente viene inviato senza l'ok di chi te l'ha chiesto.",
           "task": "Guarda i pagamenti degli ultimi 7 giorni, di' quanti non sono riusciti o sono in ritardo e lascia pronto il promemoria per ogni cliente."
@@ -1785,7 +1772,6 @@
           "heading": "{{name}}, per il marketing",
           "does": "Trova cosa si dice di {{org}} online e ti porta quello che chiede una risposta.",
           "connect": "Collega dove pubblichi",
-          "today": "cosa si dice di {{org}} online",
           "working": "{{name}} sta cercando cosa si dice di {{org}}",
           "instructions": "Ti occupi del marketing: trovi cosa si dice di {{org}} online e sui social, porti quello che chiede una risposta e suggerisci idee per i contenuti. Niente viene pubblicato senza l'ok di chi te l'ha chiesto.",
           "task": "Cerca cosa si è detto di {{org}} online negli ultimi 7 giorni, di' cosa chiede una risposta e porta 3 idee per i contenuti."
@@ -1797,7 +1783,6 @@
           "heading": "{{name}}, per la tua giornata",
           "does": "Raccoglie le email, le riunioni e le attività di oggi in un solo riepilogo, ogni mattina.",
           "connect": "Collega dove organizzi le tue giornate",
-          "today": "il riepilogo della tua giornata",
           "working": "{{name}} sta preparando la tua giornata",
           "instructions": "Ti occupi della giornata di chi te l'ha chiesto: ogni mattina raccogli in un breve riepilogo le email che chiedono una risposta, le riunioni e le attività di oggi.",
           "task": "Prepara il riepilogo di oggi: le riunioni, le attività in scadenza e le email che chiedono una risposta."
@@ -1809,7 +1794,6 @@
           "heading": "{{name}}, per lo sviluppo",
           "does": "Trova le PR in attesa di revisione e gli errori nuovi, e dice cosa guardare per primo.",
           "connect": "Collega dove lavora il team",
-          "today": "le PR e gli errori che chiedono attenzione",
           "working": "{{name}} sta guardando le PR e gli errori",
           "instructions": "Ti occupi dello sviluppo: trovi le PR in attesa di revisione e gli errori nuovi, e dici cosa il team deve guardare per primo. Niente viene cambiato senza l'ok di chi te l'ha chiesto.",
           "task": "Elenca le PR in attesa di revisione e gli errori nuovi degli ultimi 7 giorni, e di' cosa guardare per primo."
@@ -1821,7 +1805,6 @@
           "heading": "{{name}}, per la tua vita in ordine",
           "does": "Raccoglie le riunioni, le attività e le email di oggi in un solo riepilogo.",
           "connect": "Collega dove organizzi le tue giornate",
-          "today": "il riepilogo della tua giornata",
           "working": "{{name}} sta preparando la tua giornata",
           "instructions": "Tieni in ordine la vita di chi te l'ha chiesto: calendario, promemoria e bollette. Ogni mattina raccogli in un solo riepilogo le riunioni, le attività e le email di oggi.",
           "task": "Prepara il riepilogo di oggi: le riunioni, le attività, le email che chiedono una risposta e le bollette in scadenza questa settimana."
@@ -1833,7 +1816,6 @@
           "heading": "{{name}}, per il tuo lavoro",
           "does": "Segue i tuoi clienti, le fatture e il calendario, e ti avvisa di cosa ha bisogno di te oggi.",
           "connect": "Collega dove lavori",
-          "today": "ciò che richiede la tua attenzione",
           "working": "{{name}} sta guardando i tuoi clienti",
           "instructions": "Ti occupi del lavoro di chi te l'ha chiesto, che lavora in proprio: clienti, fatture e calendario. Segnali quello che chiede attenzione e prepari quello che si può preparare. Niente viene inviato senza l'ok di chi te l'ha chiesto.",
           "task": "Guarda le email dei clienti, le fatture da incassare e il calendario di questa settimana, e di' cosa chiede attenzione oggi."
@@ -1845,7 +1827,6 @@
           "heading": "{{name}}, per i tuoi studi",
           "does": "Prepara il tuo piano di studio, ti ricorda i ripassi e ti aiuta a mettere in ordine le tue idee.",
           "connect": "Collega dove sono i tuoi appunti",
-          "today": "il piano di studio della settimana",
           "working": "{{name}} sta preparando il tuo piano",
           "instructions": "Ti occupi dello studio e delle idee di chi te l'ha chiesto: prepari il piano di studio, ricordi i ripassi e aiuti a mettere in ordine quello che scrive.",
           "task": "Leggi gli appunti recenti, prepara il piano di studio di questa settimana e di' cosa ripassare per primo."
@@ -1857,7 +1838,6 @@
           "heading": "{{name}}, per i tuoi viaggi",
           "does": "Tiene in un solo posto prenotazioni, orari e quello che manca per ogni viaggio.",
           "connect": "Collega dove arrivano le tue prenotazioni",
-          "today": "quello che manca per i tuoi prossimi viaggi",
           "working": "{{name}} sta guardando i tuoi viaggi",
           "instructions": "Ti occupi dei viaggi di chi te l'ha chiesto: raccogli prenotazioni, voli e orari, e segnali quello che manca per ogni viaggio.",
           "task": "Cerca le prenotazioni e i viaggi dei prossimi 60 giorni e di' cosa manca per ognuno."
@@ -1869,7 +1849,6 @@
           "heading": "{{name}}, per la tua casa",
           "does": "Si occupa della lista della spesa, delle faccende di casa e delle bollette del mese.",
           "connect": "Collega dove tieni le tue liste",
-          "today": "quello che serve in casa questa settimana",
           "working": "{{name}} sta guardando la tua casa",
           "instructions": "Ti occupi della casa di chi te l'ha chiesto: lista della spesa, faccende e bollette del mese. Ricordi cosa scade e cosa manca.",
           "task": "Guarda le liste e il calendario e di' cosa serve in casa questa settimana: spesa, faccende e bollette in scadenza."
@@ -1881,7 +1860,6 @@
           "heading": "{{name}}, per la tua salute",
           "does": "Organizza nel tuo calendario la settimana di allenamenti e pasti, e te li ricorda al momento giusto.",
           "connect": "Collega dove tieni il calendario",
-          "today": "la tua settimana di allenamenti",
           "working": "{{name}} sta organizzando la tua settimana",
           "instructions": "Ti occupi della salute di chi te l'ha chiesto: allenamenti e alimentazione. Organizzi la settimana nel suo calendario e ricordi le cose al momento giusto.",
           "task": "Guarda il calendario di questa settimana e proponi gli orari per gli allenamenti e i pasti."
@@ -1905,8 +1883,6 @@
       "the": "{{name}}",
       "title": "Il team di {{org}} inizia con {{agent}}",
       "titlePersonal": "I tuoi agenti iniziano con {{agent}}",
-      "lead": "Oggi ti consegna {{today}}.",
-      "leadAny": "Oggi inizia la sua prima consegna.",
       "plan": "Piano {{name}}",
       "perMonth": "al mese",
       "discount_one": "−{{percent}}% per {{count}} mese",
@@ -2106,10 +2082,7 @@
       "system": "Sistema",
       "whyTitle": "Perché il mio computer chiede di confermare?",
       "whyMac": "La versione per Mac non è ancora autenticata da Apple, quindi macOS chiede una volta prima di aprirla. Dopo, si apre subito e si aggiorna da sola.",
-      "whyWindows": "Il programma di installazione per Windows non ha ancora un certificato Microsoft, quindi Windows chiede una volta prima di avviarlo. Dopo, l'app si apre subito e si aggiorna da sola.",
-      "openSource": "Codice aperto",
-      "onlyHere": "Pubblicata solo qui e nelle release del progetto",
-      "signedUpdates": "Aggiornamenti firmati"
+      "whyWindows": "Il programma di installazione per Windows non ha ancora un certificato Microsoft, quindi Windows chiede una volta prima di avviarlo. Dopo, l'app si apre subito e si aggiorna da sola."
     },
     "scene": {
       "finder": "Finder",
@@ -2684,10 +2657,6 @@
         "paidNoSession": "Pagamento ricevuto. Puoi tornare alla chat."
       },
       "secret": {
-        "lead": {
-          "vault": "Va dritto nel Vault, mai nella chat. Gli agenti lo usano senza vederlo.",
-          "request": "L'ha chiesto {{agent}}. Va dritto al suo computer, mai nella chat."
-        },
         "usedBy": "Usato da {{agents}}",
         "replaces": "Sostituisce quello già nel Vault. Chi può usarlo resta uguale.",
         "scope": {
@@ -2708,23 +2677,13 @@
       "connected": {
         "lead": "Ora puoi tornare alla chat."
       },
-      "connectAi": {
-        "lead": "Accedi con il tuo piano IA o aggiungi una chiave API."
-      },
       "connect": {
-        "lead": {
-          "personal": "La tua connessione. I tuoi agenti la usano quando glielo chiedi.",
-          "team": "Per tutto il team. Gli agenti la usano nei limiti dei loro permessi."
-        },
         "signIn": "Accedi a {{name}}",
         "failed": "L'accesso a {{name}} non è andato a buon fine. Riprova.",
         "notYet": "{{name}} non è ancora collegato. Riprova.",
         "database": {
           "empty": "Prima incolla la stringa di connessione."
         }
-      },
-      "approval": {
-        "lead": "Un agente aspetta la tua risposta"
       },
       "screen": {
         "hint": "Trascina per muovere. Tocca per fare clic. Tieni premuto per trascinare. Due dita per scorrere.",
@@ -4317,8 +4276,7 @@
     },
     "popup": {
       "title": "Connessione a {{name}}",
-      "any": "Connessione alla tua IA",
-      "text": "Stiamo chiedendo la pagina di accesso al computer. Si apre qui tra pochi secondi."
+      "any": "Connessione alla tua IA"
     },
     "chatgptCode": {
       "title": "Consenti l'accesso con un codice in ChatGPT",
@@ -19648,10 +19606,8 @@
     "code": "Codice",
     "warning": "Conferma solo se l'hai appena aperto sul tuo computer.",
     "movesAway": "Questo computer è collegato a un altro spazio di lavoro. Collegarlo qui lo toglie da lì.",
-    "asked": "Richiesto {{when}}",
     "near": "Vicino a {{place}}",
     "org": "Spazio di lavoro",
-    "orgHelp": "I suoi agenti potranno usare questo computer, appena qualcuno lo sceglie.",
     "noOrgsTitle": "Non puoi collegare computer",
     "noOrgsAsk": "Chiedi a un admin dello spazio di lavoro di collegarlo, o di permetterti di farlo.",
     "confirm": "Collega",
@@ -19934,27 +19890,19 @@
         "app_scheme": "Torna all'app Cursor su questo computer"
       },
       "reservedName": "Questo nome non è stato confermato. Controlla l'indirizzo qui sopra.",
-      "signedInAs": "Accesso effettuato come {{name}} ({{email}})",
       "switchAccount": "Cambia account",
       "workspace": "Spazio di lavoro",
       "paused": "{{name}} (in pausa)",
-      "access": "Accesso",
       "write": "Leggere e inviare attività agli agenti",
       "writeHelp": "Invia messaggi a tuo nome e legge le risposte.",
       "manage": "Tutto ciò che puoi fare",
       "manageHelp": "Cambia anche agenti, routine, canali e impostazioni per te, solo dove i tuoi permessi lo consentono.",
       "read": "Sola lettura",
       "readHelp": "Vede agenti, canali, pagine della wiki e risposte, senza inviare nulla.",
-      "can": "Può",
-      "canSee": "Vedere gli agenti, i canali e le pagine della wiki che vedi tu.",
-      "canSend": "Inviare messaggi a tuo nome, con l'indicazione tramite {{app}}.",
-      "canSendNameless": "Inviare messaggi a tuo nome.",
-      "canRead": "Leggere le risposte e cosa stanno facendo gli agenti.",
-      "canManage": "Fare a tuo nome le modifiche che puoi fare in agentes.chat: agenti, routine, canali, app e impostazioni, ognuna registrata con il nome di questa app.",
-      "never": "Mai",
       "neverApprove": "Decidere un'approvazione che non potresti decidere tu.",
       "neverSettings": "Cambiare ciò che i tuoi permessi non consentono.",
       "neverHidden": "Vedere ciò che non puoi vedere tu.",
+      "neverLine": "Mai più di quanto puoi fare tu.",
       "startedNow": "Continua solo se hai avviato questo collegamento proprio ora.",
       "startedIn": "Continua solo se hai appena avviato questo collegamento in {{app}}.",
       "returnsTo": "Torna a {{place}}",
@@ -24949,12 +24897,7 @@
         "word": "BETA",
         "left_one": "Manca solo una cosa.",
         "left_other": "Mancano {{count}} cose.",
-        "later": "Questa lista resta nella tua conversazione con {{name}}.",
-        "none": "È tutto a posto. Ora basta parlare con il team.",
-        "nonePersonal": "È tutto a posto. Ora basta parlare con i tuoi agenti.",
         "noAi": "{{name}} non ha ancora un'IA per pensare. Collegane una perché la prima consegna cominci.",
-        "beta": "Siamo in beta.",
-        "betaText": "Migliora ogni settimana, e se qualcosa non va, il problema è nostro.",
         "feedback": "Dicci cosa manca in {{where}}, in fondo alla barra laterale.",
         "delivery": {
           "done": "La prima consegna di {{name}} è pronta",
@@ -24997,7 +24940,6 @@
     },
     "connect": {
       "title": "Collega un'IA per far ragionare il tuo team",
-      "text": "Usa un abbonamento che hai già. Nel tuo piano non cambia nulla.",
       "others": "Un altro piano",
       "free": "Inizia gratis",
       "later": "Non ora"

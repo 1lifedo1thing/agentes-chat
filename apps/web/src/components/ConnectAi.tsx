@@ -1353,7 +1353,6 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
               <CloseButton onClick={onClose} />
             </span>
           </div>
-          {!chosen && <p className="ac-dialog__desc">{t("arrival.connect.text")}</p>}
           <DialogBody>
             {!ready ? (
               <Spinner />

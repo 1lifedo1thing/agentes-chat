@@ -13188,6 +13188,10 @@ html:not([data-pointer]) .ac-optcard > .ac-optrow:focus-visible {
 .ac-optlist--attached .ac-optrow--lead {
   padding-left: 16px;
 }
+/* A chosen row with no settings under it looks as the attached card does: no fill, the ink border alone. */
+.ac-optlist--attached > .ac-optrow[data-state="checked"] {
+  background: var(--raised);
+}
 .ac-optrow__more--card {
   gap: var(--space-4);
   padding: var(--space-3) var(--space-4) var(--space-4);
