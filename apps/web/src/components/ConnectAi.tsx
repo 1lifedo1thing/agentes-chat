@@ -1089,7 +1089,7 @@ function ConnectAiFlow({ request, poll, settingUp, onClose, onConnected, onPairC
       if (selected.kind === "key") return void have.pickKey(selected.key);
       const a = selected.choice.login;
       if (wide) return pick(planOfAccount(a), a);
-      if (selected.act === "use") return void have.pickAccount(a);
+      if (selected.act === "use" || selected.act === "move") return void have.pickAccount(a, selected.act === "move");
       // One more sign-in of that account, for this agent: its plan's steps.
       setLogin({
         choice: planOfAccount(a),
