@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { apiBudgets, manyUsageRows, usageAtTheLimit, usageRunsOut } from "../../test/fakes/usage-overview";
 import { ORG_ID } from "../app";
-import { dialogOpen, onPage } from "../plays";
+import { dialogOpen, onPage, press } from "../plays";
 import { asMember, settingsScreen } from "./page";
 
 const meta = {
@@ -37,9 +37,45 @@ export const Summaries = breakdown();
 export const AllModels = breakdown("model");
 export const AllAgents = breakdown("agent");
 
-/** The answer's account at its limit until it renews, and every kind of row the other accounts can have. */
+/** The answer's account at its limit until it renews, and every kind of account the list by account can have. */
 export const AtTheLimit: StoryObj = {
   ...settingsScreen(`/org/${ORG_ID}/settings/usage`, { state: usageAtTheLimit }),
+  tags: ["long-text"],
+};
+
+/**
+ * Every account's list, by its share of the period: the tone it has in the chart, where each stands now (amber near a
+ * limit, red at it), and the accounts the period didn't use under their own heading.
+ */
+export const ByAccount: StoryObj = {
+  ...settingsScreen(`/org/${ORG_ID}/settings/usage`, {
+    state: usageAtTheLimit,
+    play: async () => {
+      (await onPage('[aria-labelledby="uso-by-account"]')).scrollIntoView({ block: "center" });
+    },
+  }),
+  tags: ["long-text", "mid-width"],
+};
+
+/** The account picker open: every account, then each one with its logo, its plan and what tells two apart. */
+export const PickAccount: StoryObj = settingsScreen(`/org/${ORG_ID}/settings/usage`, {
+  state: usageAtTheLimit,
+  play: async () => {
+    const [select] = await within(document.body).findAllByRole("combobox", { name: "Account" }, { timeout: 5000 });
+    await userEvent.click(select as HTMLElement);
+    await within(document.body).findByRole("listbox", {}, { timeout: 5000 });
+  },
+});
+
+/** The answer's account opened from its See details: its week at the limit drawn, its limits now and its own use. */
+export const AccountAtTheLimit: StoryObj = {
+  ...settingsScreen(`/org/${ORG_ID}/settings/usage`, {
+    state: usageAtTheLimit,
+    play: async () => {
+      await press("See details");
+      await within(document.body).findByRole("region", { name: "Limits now" }, { timeout: 5000 });
+    },
+  }),
   tags: ["long-text"],
 };
 
