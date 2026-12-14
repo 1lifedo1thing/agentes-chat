@@ -46,7 +46,8 @@ approval of ADR 0303 §5. §1, §3 and §5 are unchanged.
 
 1. **Every site is the installation's own.** The manifest asks for `<all_urls>` in `host_permissions`, so the browser
    grants it with the installation, and to an unpacked folder each time it is loaded or reloaded. A screenshot no
-   longer needs the toolbar gesture on its tab.
+   longer needs the toolbar gesture on its tab. Only http and https pages are sites (`browserSite`), so file pages
+   stay out even where the browser lets the extension read them.
 2. **Opening and leaving a site is the agent's call.** Opening a site in a new tab and navigating its own tab to another
    site need no local decision while the browser lets the extension reach the site (`siteAccess` answers `site`). The
    agent's site list (`agents.browser_allowed_domains`), the workspace policy, the owner's own request in their DM, the
