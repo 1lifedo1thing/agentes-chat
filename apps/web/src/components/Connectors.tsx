@@ -54,6 +54,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
+import { useAppStore } from "@/components/app-store-context";
 import { ConnectedRow } from "@/components/ConnectedRow";
 import { ConnectFlow, type FlowState, useConnectorReturn } from "@/components/ConnectFlow";
 import {
@@ -129,8 +130,8 @@ interface Linked {
 }
 
 /**
- * Settings → Conectores: a line with a few services' marks and "Browse connectors" (the store, a page of its own:
- * `/connectors`), then what is connected, one line per connection whatever its kind (a service, an MCP server, a
+ * Settings › Apps: a line with a few services' marks and "Browse apps" (the app store, a dialog over the page:
+ * `useAppStore`), then what is connected, one line per connection whatever its kind (a service, an MCP server, a
  * mailbox, a database, this server's GitHub app). Only what needs a person shows a state, with the button that settles
  * it. A service's line opens its dialog over the list (`?service=on:…`: who uses it, what they can do, its routine,
  * its ⋯); a mailbox's or a database's opens its page.
@@ -614,8 +615,9 @@ export function ConnectorsSection({
   const listed = first([...(serverAppRow && !setUp ? [serverAppRow] : []), ...linked]);
   const everyLinked = [...ownMail, ...(setUp ? [setUp] : []), ...listed];
 
-  // The store is a page of its own (Browse connectors); a service by its address connects in the dialog right here.
-  const openStore = () => void navigate({ to: "/org/$orgId/connectors", params: { orgId: org.id } });
+  // The app store opens over this page; a service by its address connects in the dialog right here.
+  const appStore = useAppStore();
+  const openStore = () => appStore?.();
   const { entries } = useCatalogEntries({
     connectors: personal ? defs.filter((d) => personalAllowed(d.id)) : defs,
     connected: connectedIds(items),
@@ -686,7 +688,7 @@ export function ConnectorsSection({
                 <span className="store-state" data-s={current.need ? "wait" : "ok"}>
                   {current.need ? current.need.text : t("connectors.store.connected")}
                 </span>
-                {current.sub.length > 0 && ` · ${current.sub.join(" · ")}`}
+                {current.sub.length > 0 && softBreaks(` · ${current.sub.join(" · ")}`, "@.\\-")}
               </p>
             </div>
             {current.mayChange && current.more.length > 0 && (
@@ -715,8 +717,13 @@ export function ConnectorsSection({
               </ul>
               {current.disconnect && (
                 <p className="store-foot">
-                  <Button variant="link" className="store-danger" onClick={current.disconnect}>
-                    {current.disconnectLabel ?? t("connectors.disconnectName", { name: current.name })}
+                  <Button variant="link" wrap className="store-danger" onClick={current.disconnect}>
+                    <span>
+                      {softBreaks(
+                        current.disconnectLabel ?? t("connectors.disconnectName", { name: current.name }),
+                        "@.\\-",
+                      )}
+                    </span>
                   </Button>
                 </p>
               )}

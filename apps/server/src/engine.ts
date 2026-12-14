@@ -44,7 +44,6 @@ import {
   createChatToolSource,
   createClaudeCodeBrain,
   createCoAuthorToolSource,
-  createCodeSuggestionToolSource,
   createCommentToolSource,
   createConnectorToolSource,
   createContextToolSource,
@@ -85,6 +84,7 @@ import {
   createPassToolSource,
   createPermissionToolSource,
   createPersonAppsToolSource,
+  createPersonalBrowserToolSource,
   createProductHelpToolSource,
   createReactToolSource,
   createReleaseAsksToolSource,
@@ -117,6 +117,7 @@ import {
   deviceWaitHooks,
   type EmailArt,
   emailArtAt,
+  endpointPricesFromUsd,
   ensureCodeSessionsOn,
   envSpeechEngines,
   feedbackDestination,
@@ -535,8 +536,6 @@ export function buildEngine(o: EngineOptions) {
       }),
       createReactToolSource({ pubsub: adapters.pubsub }),
       createSayNowToolSource({ pubsub: adapters.pubsub }),
-      // An agent that programs on a computer suggests a code session for a change asked in the chat (ADR 0215 §11).
-      createCodeSuggestionToolSource(),
       // A GIF or the agent's sticker when asked (ADR 0091): listed by the workspace's switches and the agent's.
       createMediaToolSource({ pubsub: adapters.pubsub, gifs: adapters.gifs ?? null }),
       // Long work goes to the background and reports back by itself, on every brain (ADR 0121).
@@ -671,6 +670,7 @@ export function buildEngine(o: EngineOptions) {
         rateLimiter: adapters.rateLimiter,
       }),
       browserTools,
+      createPersonalBrowserToolSource({ pubsub: adapters.pubsub, secret: config.AGENTES_SECRET }),
       // Reading the web, for every agent and run (ADR 0109): a search service when configured, else the agent's
       // own browser, else DuckDuckGo's HTML page.
       createWebToolSource({
@@ -967,8 +967,8 @@ export function buildEngine(o: EngineOptions) {
         }
       : null,
   };
-  // Calls with agents (ADR 0298): only with a voice service; spoken answers on the small model, the recap on the
-  // summary one.
+  // Calls with agents (ADR 0298): only with a voice service; spoken answers and the recap on the server's own model
+  // when set, else the workspace's small and summary ones.
   const calls: CallsEngine | undefined = adapters.voice
     ? {
         db,
@@ -977,6 +977,22 @@ export function buildEngine(o: EngineOptions) {
         gateway,
         replyModel: (orgId) => smallModelFor({ db, gateway }, orgId, smallModels),
         recapModel: (orgId) => resolveSummaryModel(context, orgId),
+        ...(config.VOICE_REPLY_URL &&
+        config.VOICE_REPLY_API_KEY &&
+        config.VOICE_REPLY_MODEL &&
+        config.VOICE_REPLY_PRICES
+          ? {
+              serverModel: {
+                endpoint: {
+                  style: config.VOICE_REPLY_STYLE ?? "openai",
+                  baseURL: config.VOICE_REPLY_URL.replace(/\/+$/, ""),
+                },
+                apiKey: config.VOICE_REPLY_API_KEY,
+                model: config.VOICE_REPLY_MODEL,
+                prices: endpointPricesFromUsd(config.VOICE_REPLY_PRICES),
+              },
+            }
+          : {}),
         wake: () => void adapters.pubsub.publish(WAKE_TOPIC, { type: "wake" }).catch(() => {}),
       }
     : undefined;

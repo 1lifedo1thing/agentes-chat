@@ -675,7 +675,7 @@ export function compactSchema(schema: JsonSchema) {
 /** How a person gets a connector the agent lacks, with the place in the app. */
 export const HOW_TO_GET: Record<MissingConnector["state"], (label: string) => string> = {
   not_connected: (label) =>
-    `Not connected in this workspace: an admin connects it in ${place("connectors_browse")}, under ${label}.`,
+    `Not connected in this workspace: an admin connects it in ${place("app_store")}, under ${label}.`,
   not_given: () =>
     `Connected in this workspace but not given to you: an admin gives you access on your page, in ${place("agent_access")}.`,
   unavailable: () => "Not available on this installation: whoever runs the installation has to turn it on first.",
@@ -851,6 +851,10 @@ export const HAND_OVER_STEP = handOverStep();
 export function turnMeans(names: ReadonlySet<string>, teammates: string[] = [], personal = false): string[] {
   const out: string[] = [];
   if (names.has("web_search")) out.push("the web: `web_search` to search it, `web_fetch` to read any public page");
+  if (names.has("personal_browser"))
+    out.push(
+      "the person's own signed-in browser (personal_browser), only when they ask to use it or a tab they shared",
+    );
   if (names.has("browser_open") || names.has("browser_do"))
     out.push(
       "your browser (`browser_*`): any website or web app, search engines included, used as a person would, signed in to their account with their help (a service with no connector but a web version)",

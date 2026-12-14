@@ -456,7 +456,7 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "proposals",
         heading: "Vorgeschlagene Änderungen",
         blocks: [
-          "Wenn sich eine Lektion wiederholt, kann der Agent vorschlagen, seine eigenen Anweisungen oder den Kontext des Workspace zu ändern. Nichts ändert sich, bevor jemand zustimmt, und der Text lässt sich vorher anpassen. Die vorige Version bleibt im Verlauf. Ein abgelehnter Vorschlag wird als Lektion behalten, damit er nicht noch einmal kommt.",
+          "Wenn sich eine Lektion wiederholt, kann der Agent vorschlagen, seine eigenen Anweisungen oder den Kontext des Workspace zu ändern. Der Agent prüft den Vorschlag und erklärt, warum er ihn übernommen oder verworfen hat. Wähle im **Posteingang** den Filter **Verbesserungen der Agenten**, um den Verlauf zu sehen. Änderungen, die du bearbeiten darfst, kannst du dort rückgängig machen. Der Agent merkt sich das als Lektion, damit er die Änderung nicht wiederholt.",
         ],
       },
     ],
@@ -484,7 +484,7 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "tool-levels",
         heading: "Jedes Tool einer verbundenen App",
         blocks: [
-          "Jedes Tool einer per Adresse verbundenen App hat eine eigene Stufe, die du in **Einstellungen\u00a0›\u00a0Konnektoren und MCP** bei den Tools dieser Verbindung wählst. Auf der Seite des Agenten zeigt **Tools und Zugriff**, welche Apps und Tools er nutzen darf.",
+          "Jedes Tool einer per Adresse verbundenen App hat eine eigene Stufe, die du in **Einstellungen\u00a0›\u00a0Apps** bei den Tools dieser Verbindung wählst. Auf der Seite des Agenten zeigt **Tools und Zugriff**, welche Apps und Tools er nutzen darf.",
           {
             list: [
               "**Schaut nur**: liest und ändert nichts. Fragt nie.",
@@ -957,7 +957,7 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
         blocks: [
           {
             list: [
-              "Klicke in **Einstellungen › Konnektoren und MCP › Integrationen** auf **App verbinden**, gib ihr einen Namen und wähle ihre Kanäle.",
+              "Klicke in **Einstellungen › Apps › Integrationen** auf **App verbinden**, gib ihr einen Namen und wähle ihre Kanäle.",
               "Füge bei Bedarf eine Webhook-Adresse hinzu: Jede Antwort eines Agenten in ihren Kanälen geht dorthin, signiert mit [Standard Webhooks](https://www.standardwebhooks.com).",
               "Kopiere den Token und das Webhook-Secret. Sie werden nur einmal angezeigt.",
               "Poste die erste Nachricht jedes Gesprächs von außen ohne `thread_id` und den Rest mit ihrer `id` als `thread_id`. Schicke die Antworten in diesem Thread an die Person zurück.",
@@ -1054,10 +1054,9 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
           "Die Seitenleiste enthält die Kanäle, die Agenten und deine Direktnachrichten, oben die Werkzeuge, die du im Blick behältst, und den Rest unter **Mehr**. **Gehe zu…** (⌘K oder Strg+K) öffnet jedes davon über den Namen.",
           {
             list: [
-              "**Posteingang**: Alles, was auf deine Antwort wartet",
+              "**Posteingang**: Alles, was auf deine Antwort wartet. Der Filter **Verbesserungen der Agenten** zeigt dir, was sich geändert hat und warum.",
               "**Start**: Dein Tag: was auf dich wartet und was deine Agenten gerade tun",
               "**Freigaben**: Was Agenten dich erlauben lassen wollen",
-              "**Verbesserungen der Agenten**: Was Agenten geändert haben, und warum",
               "**Threads**: Abzweigende Unterhaltungen und Missionen",
               "**Aufgaben**: Die Arbeit des Teams, für Personen und Agenten",
               "**Wiki**: Was das Team weiß, für alle aufgeschrieben",
@@ -1098,7 +1097,7 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
               "**Einstellungen\u00a0›\u00a0Rollen**: Jede Rolle fügt Berechtigungen, Kanäle und Agenten hinzu.",
               "**Einstellungen\u00a0›\u00a0Vault**: Passwörter, Schlüssel und Kontakte deiner Agenten. Passwörter sehen sie nie.",
               "**Einstellungen\u00a0›\u00a0Agenten und Zugriff**: Was jeder Agent nutzen kann: eine Stufe pro Konnektor.",
-              "**Einstellungen\u00a0›\u00a0Konnektoren und MCP**: Dienste und MCP-Server, verbunden für das Team oder nur für dich.",
+              "**Einstellungen\u00a0›\u00a0Apps**: Dienste und MCP-Server, verbunden für das Team oder nur für dich.",
               "**Einstellungen\u00a0›\u00a0Skills**: Markdown-Anweisungen, die Agenten öffnen, wenn sie sie brauchen.",
               "**Einstellungen\u00a0›\u00a0Speicher**: Wo die Dateien des Workspace liegen.",
               "**Einstellungen\u00a0›\u00a0Geräte**: Rechner, Server und Handys, auf denen die Agenten arbeiten.",
@@ -1123,7 +1122,7 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
             list: [
               "Jemanden einladen: **Personen einladen** im Workspace-Menü oder **Einstellungen\u00a0›\u00a0Einladungen**.",
               "Den Agenten eine KI geben: **Einstellungen\u00a0›\u00a0KI und Verbrauch**, mit einem Abo, das du schon bezahlst, oder einem API-Schlüssel ([KI-Abos und -Konten](/help/ai-plans)).",
-              "Eine App wie E-Mail, einen Kalender oder GitHub verbinden: **Einstellungen\u00a0›\u00a0Konnektoren und MCP**, dann unter **Einstellungen\u00a0›\u00a0Agenten und Zugriff** wählen, welche Agenten sie nutzen.",
+              "Eine App wie E-Mail, einen Kalender oder GitHub verbinden: **Einstellungen\u00a0›\u00a0Apps**, dann unter **Einstellungen\u00a0›\u00a0Agenten und Zugriff** wählen, welche Agenten sie nutzen.",
               "Etwas nach Zeitplan erledigen lassen: Bitte einen Agenten darum („jeden Montag um 9, …“), und er legt eine Routine an. **Routinen** listet alle auf.",
               "Einem Agenten einen Rechner zum Arbeiten geben: **Einstellungen\u00a0›\u00a0Geräte** ([deine Rechner und Handys](/help/computers)).",
               "Den Workspace auf deinem Rechner oder Handy nutzen: **Einstellungen\u00a0›\u00a0Apps von agentes.chat**.",

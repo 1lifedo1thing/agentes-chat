@@ -97,6 +97,7 @@ import type {
   BlockState,
   BrainMachine,
   BrowserHandoff,
+  BrowserPairing,
   BrowserProfile,
   CalendarEvent,
   CalendarRange,
@@ -379,6 +380,8 @@ const artifactQuery = (f: ArtifactFilters) => ({
   who: f.who,
   sort: f.sort && f.sort !== "recent" ? f.sort : undefined,
   folder: f.folderId === null ? "root" : f.folderId,
+  limit: f.limit,
+  counts: f.counts === false ? "0" : undefined,
 });
 
 /**
@@ -1543,6 +1546,10 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         }),
     },
     devices: {
+      pairBrowser: (orgId) => request<BrowserPairing>(`${org(orgId)}/devices/browsers`, { json: {} }),
+      updateBrowser: (orgId, id, input) =>
+        request<void>(`${org(orgId)}/devices/browsers/${enc(id)}`, { method: "PATCH", json: input }),
+      removeBrowser: (orgId, id) => request<void>(`${org(orgId)}/devices/browsers/${enc(id)}`, { method: "DELETE" }),
       list: (orgId) => request<DevicesList>(`${org(orgId)}/devices`),
       updateComputer: (orgId, machineId, input) =>
         request<ComputerDevice>(`${org(orgId)}/devices/computers/${enc(machineId)}`, { method: "PATCH", json: input }),

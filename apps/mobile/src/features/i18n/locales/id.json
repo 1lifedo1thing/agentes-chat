@@ -1005,7 +1005,7 @@
       "invites": "undang, undangan, tautan",
       "roles": "izin, peran",
       "usage": "biaya, pengeluaran, paket, token, anggaran, grafik penggunaan AI, konsumsi, model",
-      "connectors": "integrasi, MCP, layanan",
+      "connectors": "integrasi, MCP, layanan, konektor, toko aplikasi",
       "skills": "keterampilan",
       "vault": "kata sandi, kunci, login, rahasia, vault, cofre, password, login, key, senha",
       "access": "izin, akses agen",
@@ -1063,7 +1063,7 @@
     "accountSub": "@{{handle}} · foto, nama, dan akun",
     "issues": "Tugas",
     "issuesWithMe_other": "{{count}} bersamamu",
-    "connectors": "Konektor dan MCP",
+    "connectors": "Aplikasi",
     "preferences": "Preferensi",
     "yourAgents": "Agenmu",
     "newAgent": "Baru",
@@ -2036,14 +2036,14 @@
     }
   },
   "connectors": {
-    "title": "Konektor",
+    "title": "Aplikasi",
     "nonePicked": "Belum ada yang dipilih",
     "search": "Cari atau tempel alamat",
     "connected": "Terhubung",
     "seeAll": "Lihat semua",
-    "noResults": "Tidak ada layanan dengan nama itu. Coba alamatnya.",
+    "noResults": "Tidak ada aplikasi dengan nama itu. Coba alamatnya.",
     "soon": "Segera",
-    "adminsOnly": "Hanya admin {{org}} yang bisa menghubungkan layanan. Minta ke salah satunya.",
+    "adminsOnly": "Hanya admin {{org}} yang bisa menghubungkan aplikasi. Minta ke salah satunya.",
     "adminsOnlyPersonal": "Hanya yang mengelola ruang kerja ini yang bisa menghubungkan aplikasi. Minta ke orang itu.",
     "asks": "{{text}} · meminta persetujuanmu",
     "connect": "Hubungkan",
@@ -2057,7 +2057,7 @@
     "failed": "Tidak bisa menghubungkan. Coba lagi.",
     "refused": "{{name}} tidak memberi izin. Tidak ada yang terhubung.",
     "connectedTitle": "{{name}} terhubung",
-    "connectedDone": "Layanan terhubung.",
+    "connectedDone": "Aplikasi terhubung.",
     "levelFailed": "Tidak bisa mengubah akses {{name}}. Coba lagi.",
     "everyoneFailed": "Tidak bisa mengubah akses semua orang. Coba lagi.",
     "disconnectFailed": "Tidak bisa memutus {{name}}. Coba lagi.",
@@ -2083,7 +2083,7 @@
       "canTitle": "Apa yang dilakukan agen dengannya",
       "address": "Alamat"
     },
-    "fromAgent": "Hubungkan layanan",
+    "fromAgent": "Hubungkan aplikasi",
     "githubApp": {
       "createInBrowser": "Buat di browser"
     },
@@ -2236,7 +2236,7 @@
       "members": "Anggota",
       "roles": "Peran",
       "access": "Akses agen",
-      "connectors": "Konektor"
+      "connectors": "Aplikasi"
     },
     "mediaAgents": "Agen yang mengirimnya",
     "ofOnline": "{{online}} dari {{count}} online",
@@ -2849,10 +2849,10 @@
     },
     "access": {
       "title": "Pilih yang boleh dipakai tiap agen",
-      "text": "Hubungkan layanan dan atur akses tiap agen di sini.",
+      "text": "Hubungkan aplikasi dan atur akses tiap agen di sini.",
       "viewerTitle": "Akses tiap agen muncul di sini",
-      "viewerText": "Orang yang mengelola konektor menghubungkan layanan pertama.",
-      "action": "Hubungkan layanan"
+      "viewerText": "Orang yang mengelola aplikasi menghubungkan aplikasi pertama.",
+      "action": "Hubungkan aplikasi"
     },
     "board": {
       "title": "Lihat yang penting di satu dasbor",
@@ -2868,9 +2868,9 @@
     },
     "connectors": {
       "title": "Beri agenmu alat",
-      "text": "Hubungkan layanan dan mereka mulai membaca dan bertindak di sana.",
+      "text": "Hubungkan aplikasi dan mereka mulai membaca dan bertindak di sana.",
       "viewerTitle": "Alat agenmu muncul di sini",
-      "viewerText": "Orang yang mengelola konektor menghubungkan layanan di bawah."
+      "viewerText": "Orang yang mengelola aplikasi menghubungkannya, lalu muncul di sini."
     },
     "audit": {
       "title": "Tidak ada yang perlu ditinjau",

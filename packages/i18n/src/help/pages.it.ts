@@ -454,7 +454,7 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "proposals",
         heading: "Modifiche proposte",
         blocks: [
-          "Quando una lezione si ripete, l’agente può proporre di cambiare le sue istruzioni o il contesto dello spazio di lavoro. Non cambia nulla finché qualcuno non accetta, e prima si può ritoccare il testo. La versione precedente resta nella cronologia. Una proposta rifiutata resta come lezione, così non viene riproposta.",
+          "Quando una lezione si ripete, l’agente può proporre di cambiare le sue istruzioni o il contesto dello spazio di lavoro. L’agente esamina la proposta e spiega perché ha applicato la modifica o l’ha scartata. In **Posta in arrivo**, scegli il filtro **Miglioramenti degli agenti** per consultare la cronologia e annullare le modifiche per cui hai i permessi necessari. L’agente conserva ogni modifica annullata come lezione per evitare di ripeterla.",
         ],
       },
     ],
@@ -482,7 +482,7 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "tool-levels",
         heading: "Ogni strumento di un'app collegata",
         blocks: [
-          "Ogni strumento di un'app collegata tramite il suo indirizzo ha un proprio livello, che scegli in **Impostazioni\u00a0›\u00a0Connettori e MCP**, tra gli strumenti di quella connessione. Nella pagina dell'agente, **Strumenti e accesso** mostra quali app e strumenti può usare.",
+          "Ogni strumento di un'app collegata tramite il suo indirizzo ha un proprio livello, che scegli in **Impostazioni\u00a0›\u00a0App**, tra gli strumenti di quella connessione. Nella pagina dell'agente, **Strumenti e accesso** mostra quali app e strumenti può usare.",
           {
             list: [
               "**Solo lettura**: legge e non cambia niente. Non chiede mai.",
@@ -954,7 +954,7 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
         blocks: [
           {
             list: [
-              "In **Impostazioni › Connettori e MCP › Integrazioni**, fai clic su **Collega un'app**, dalle un nome e scegli i suoi canali.",
+              "In **Impostazioni › App › Integrazioni**, fai clic su **Collega un'app**, dalle un nome e scegli i suoi canali.",
               "Se vuoi, aggiungi un indirizzo di webhook: ogni risposta di un agente nei suoi canali viene inviata lì, firmata con [Standard Webhooks](https://www.standardwebhooks.com).",
               "Copia il token e il segreto del webhook. Vengono mostrati una sola volta.",
               "Pubblica il primo messaggio di ogni conversazione esterna senza `thread_id`, e il resto con il suo `id` come `thread_id`. Rimanda le risposte di quel thread alla persona.",
@@ -1051,10 +1051,9 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
           "La barra laterale contiene i canali, gli agenti e i tuoi messaggi diretti, con in alto gli strumenti che tieni in vista e il resto in **Altro**. **Vai a…** (⌘K, o Ctrl+K) apre qualsiasi cosa per nome.",
           {
             list: [
-              "**Posta in arrivo**: Tutto ciò che aspetta una tua risposta",
+              "**Posta in arrivo**: Tutto ciò che aspetta una tua risposta. Usa il filtro **Miglioramenti degli agenti** per vedere cosa è cambiato e perché.",
               "**Home**: La tua giornata: cosa ti aspetta e cosa fanno i tuoi agenti",
               "**Approvazioni**: Cosa ti chiedono di consentire gli agenti",
-              "**Miglioramenti degli agenti**: Cosa hanno cambiato gli agenti, e perché",
               "**Thread**: Conversazioni che si diramano, e missioni",
               "**Attività**: Il lavoro del team, per persone e agenti",
               "**Wiki**: Ciò che sa il team, scritto per tutti",
@@ -1095,7 +1094,7 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
               "**Impostazioni\u00a0›\u00a0Ruoli**: Ogni ruolo aggiunge permessi, canali e agenti.",
               "**Impostazioni\u00a0›\u00a0Vault**: Password, chiavi e contatti dei tuoi agenti. Non vedono mai una password.",
               "**Impostazioni\u00a0›\u00a0Agenti e accessi**: Cosa può usare ogni agente: un livello per connettore.",
-              "**Impostazioni\u00a0›\u00a0Connettori e MCP**: Servizi e server MCP, collegati per il team o solo per te.",
+              "**Impostazioni\u00a0›\u00a0App**: Servizi e server MCP, collegati per il team o solo per te.",
               "**Impostazioni\u00a0›\u00a0Skill**: Istruzioni in Markdown che gli agenti aprono quando ne hanno bisogno.",
               "**Impostazioni\u00a0›\u00a0Archiviazione**: Dove si trovano i file dello spazio di lavoro.",
               "**Impostazioni\u00a0›\u00a0Dispositivi**: Computer, server e telefoni su cui lavorano gli agenti.",
@@ -1120,7 +1119,7 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
             list: [
               "Invitare qualcuno: **Invita persone** nel menu dello spazio di lavoro, o **Impostazioni\u00a0›\u00a0Inviti**.",
               "Dare un'IA agli agenti: **Impostazioni\u00a0›\u00a0IA e consumi**, con un piano che paghi già o una chiave API ([piani e account IA](/help/ai-plans)).",
-              "Collegare un'app come l'email, un calendario o GitHub: **Impostazioni\u00a0›\u00a0Connettori e MCP**, poi scegli quali agenti la usano in **Impostazioni\u00a0›\u00a0Agenti e accessi**.",
+              "Collegare un'app come l'email, un calendario o GitHub: **Impostazioni\u00a0›\u00a0App**, poi scegli quali agenti la usano in **Impostazioni\u00a0›\u00a0Agenti e accessi**.",
               "Far fare qualcosa a orari fissi: chiedilo a un agente («ogni lunedì alle 9, …») e crea una routine. **Routine** le elenca tutte.",
               "Dare a un agente un computer su cui lavorare: **Impostazioni\u00a0›\u00a0Dispositivi** ([i tuoi computer e telefoni](/help/computers)).",
               "Usare lo spazio di lavoro sul computer o sul telefono: **Impostazioni\u00a0›\u00a0App di agentes.chat**.",

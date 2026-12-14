@@ -456,7 +456,7 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "proposals",
         heading: "Changements proposés",
         blocks: [
-          "Quand une leçon se répète, l’agent peut proposer de modifier ses propres instructions ou le contexte de l’espace de travail. Rien ne change tant que quelqu’un n’accepte pas, et le texte peut être ajusté avant. La version précédente reste dans l’historique. Une proposition refusée est gardée comme leçon, pour qu’elle ne soit pas proposée à nouveau.",
+          "Quand une leçon se répète, l’agent peut proposer de modifier ses propres instructions ou le contexte de l’espace de travail. L’agent examine la proposition et explique pourquoi il a appliqué ou écarté la modification. Dans la **Boîte de réception**, choisissez le filtre **Améliorations des agents** pour consulter l’historique et annuler les modifications pour lesquelles vous avez les droits nécessaires. L’agent garde en mémoire chaque modification annulée pour éviter de la répéter.",
         ],
       },
     ],
@@ -484,7 +484,7 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "tool-levels",
         heading: "Chaque outil d'une app connectée",
         blocks: [
-          "Chaque outil d'une app connectée par son adresse a son propre niveau, choisi dans **Paramètres\u00a0›\u00a0Connecteurs et MCP**, parmi les outils de cette connexion. Sur la page de l'agent, **Outils et accès** montre les apps et les outils qu'il peut utiliser.",
+          "Chaque outil d'une app connectée par son adresse a son propre niveau, choisi dans **Paramètres\u00a0›\u00a0Applications**, parmi les outils de cette connexion. Sur la page de l'agent, **Outils et accès** montre les apps et les outils qu'il peut utiliser.",
           {
             list: [
               "**Regarde seulement** : lit et ne change rien. Ne demande jamais.",
@@ -957,7 +957,7 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
         blocks: [
           {
             list: [
-              "Dans **Paramètres › Connecteurs et MCP › Intégrations**, cliquez sur **Connecter une app**, nommez-la et choisissez ses canaux.",
+              "Dans **Paramètres › Applications › Intégrations**, cliquez sur **Connecter une app**, nommez-la et choisissez ses canaux.",
               "Ajoutez si vous voulez une adresse de webhook : chaque réponse d'agent dans ses canaux y est envoyée, signée avec [Standard Webhooks](https://www.standardwebhooks.com).",
               "Copiez le token et le secret du webhook. Ils ne sont affichés qu'une fois.",
               "Publiez le premier message de chaque conversation extérieure sans `thread_id`, et la suite avec son `id` comme `thread_id`. Renvoyez les réponses de ce fil à la personne.",
@@ -1054,10 +1054,9 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
           "La barre latérale contient les canaux, les agents et vos messages directs, avec en haut les outils que vous gardez en vue et le reste sous **Plus**. **Aller à…** (⌘K, ou Ctrl+K) ouvre n'importe lequel par son nom.",
           {
             list: [
-              "**Boîte de réception** : Tout ce qui attend votre réponse",
+              "**Boîte de réception** : Tout ce qui attend votre réponse. Le filtre **Améliorations des agents** indique ce qui a changé et pourquoi.",
               "**Accueil** : Ta journée : ce qui t'attend et ce que font tes agents",
               "**Approbations** : Ce que les agents vous demandent d'autoriser",
-              "**Améliorations des agents** : Ce que les agents ont changé, et pourquoi",
               "**Fils** : Les conversations qui partent en fil, et les missions",
               "**Tâches** : Le travail de l'équipe, pour les personnes et les agents",
               "**Wiki** : Ce que l'équipe sait, écrit pour tous",
@@ -1098,7 +1097,7 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
               "**Paramètres\u00a0›\u00a0Rôles** : Chaque rôle ajoute des autorisations, des canaux et des agents.",
               "**Paramètres\u00a0›\u00a0Vault** : Mots de passe, clés et contacts de vos agents. Ils ne voient jamais un mot de passe.",
               "**Paramètres\u00a0›\u00a0Agents et accès** : Ce que chaque agent peut utiliser\u00a0: un niveau par connecteur.",
-              "**Paramètres\u00a0›\u00a0Connecteurs et MCP** : Services et serveurs MCP, connectés pour l'équipe ou rien que pour vous.",
+              "**Paramètres\u00a0›\u00a0Applications** : Services et serveurs MCP, connectés pour l'équipe ou rien que pour vous.",
               "**Paramètres\u00a0›\u00a0Compétences** : Instructions en Markdown que les agents ouvrent quand ils en ont besoin.",
               "**Paramètres\u00a0›\u00a0Stockage** : Où sont stockés les fichiers de l'espace de travail.",
               "**Paramètres\u00a0›\u00a0Appareils** : Les ordinateurs, serveurs et téléphones sur lesquels les agents travaillent.",
@@ -1123,7 +1122,7 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
             list: [
               "Inviter quelqu'un : **Inviter des personnes** dans le menu de l'espace de travail, ou **Paramètres\u00a0›\u00a0Invitations**.",
               "Donner une IA aux agents : **Paramètres\u00a0›\u00a0IA et utilisation**, avec un abonnement que vous payez déjà ou une clé API ([abonnements et comptes IA](/help/ai-plans)).",
-              "Connecter une app comme l'e-mail, un agenda ou GitHub : **Paramètres\u00a0›\u00a0Connecteurs et MCP**, puis choisissez quels agents l'utilisent dans **Paramètres\u00a0›\u00a0Agents et accès**.",
+              "Connecter une app comme l'e-mail, un agenda ou GitHub : **Paramètres\u00a0›\u00a0Applications**, puis choisissez quels agents l'utilisent dans **Paramètres\u00a0›\u00a0Agents et accès**.",
               "Faire faire quelque chose à heure fixe : demandez-le à un agent (« chaque lundi à 9 h, … ») et il crée une routine. **Routines** les liste toutes.",
               "Donner à un agent un ordinateur où travailler : **Paramètres\u00a0›\u00a0Appareils** ([vos ordinateurs et téléphones](/help/computers)).",
               "Utiliser l'espace de travail sur votre ordinateur ou votre téléphone : **Paramètres\u00a0›\u00a0Apps agentes.chat**.",
