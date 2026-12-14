@@ -28,6 +28,7 @@ import { BUBBLE_PART_CORNERS, BUBBLE_RADIUS, MESSAGE_CARD_CORNERS, useBubblePart
 import { BUBBLE_PAD_V } from "./bubble-cap";
 import { keepSize, keptSize } from "./kept-sizes";
 import {
+  BUBBLE_LEAD,
   BUBBLES_EDGE,
   BUBBLES_END,
   bubbleFill,
@@ -37,6 +38,7 @@ import {
   incomingFill,
   MSG_INSET,
   quietInset,
+  ROW_BODY_INSET,
   rowBodyInset,
 } from "./logic";
 import { useRowEnv } from "./row-env";
@@ -260,7 +262,12 @@ export const timesOnPull = (style: ChatStyle) => style === "bubbles" || style ==
 /** The rows' frames per style. */
 export const lookRows = StyleSheet.create({
   myBubbles: { paddingLeft: "15%", paddingRight: BUBBLES_EDGE },
+  checkedBubble: { paddingRight: SPACE[6] },
   bubblesRow: { paddingLeft: BUBBLES_EDGE, paddingRight: BUBBLES_END },
+  bubbleTurn: { paddingLeft: ROW_BODY_INSET.bubbles.left },
+  bubbleFace: { position: "absolute", left: -BUBBLE_LEAD, bottom: 0 },
+  bubbleLabel: { paddingLeft: SPACE[3] + SPACE[1] / 2 },
+  bubbleName: { fontWeight: "500" },
   bubbleHead: { flexDirection: "row", alignItems: "center", gap: SPACE[2], paddingLeft: SPACE[1] },
   bubbleAuthor: { flexShrink: 1, minWidth: 0 },
   compactRow: { paddingLeft: MSG_INSET, paddingRight: 12, gap: COMPACT_GAP },

@@ -51,13 +51,12 @@ describe("a pull to the left shows the times", () => {
     expect(row).toContain('me: { paddingLeft: 64, paddingRight: BUBBLES_EDGE, alignItems: "flex-end" },');
   });
 
-  test("bubbles hold no time and no mark: the pull shows them, beside every bubble", () => {
+  test("pulling shows the times beside the bubbles", () => {
     const row = src("features/chat/MessageRow.tsx");
     expect(row).not.toContain("styles.stamp");
     expect(row).not.toContain("bubbleLine");
     // Mine slides over with the pull; its time and what became of it come in at the edge.
     expect(row).toContain("<SwipeSlide on={bubbled} style={styles.meSlide}>");
-    expect(row).toContain("<ReceiptMark message={m} mine receipt={receipt} seenBy={seenBy} />\n        </SwipeTime>");
     // Someone else's has its time there too, and gives way, face and body together, only when too wide.
     expect(row).toMatch(/\{inBubble \|\| compact \? \(\s+<SwipeTime>/);
     expect(row).toContain("<View onLayout={inBubble ? lane.onArea : undefined}>");

@@ -139,8 +139,8 @@ function PreviewRow({ line, first, dm, color }: { line: Line; first: boolean; dm
   const nameText = (
     <Text
       variant="footnote"
-      tone="ink2"
-      style={[styles.name, nameSize]}
+      tone={bubbled ? "muted" : "ink2"}
+      style={[styles.name, nameSize, bubbled && lookRows.bubbleName]}
       maxFontSizeMultiplier={CHAT_TEXT_MAX_SCALE}
       numberOfLines={1}
     >
@@ -149,17 +149,10 @@ function PreviewRow({ line, first, dm, color }: { line: Line; first: boolean; dm
   );
   if (bubbled)
     return (
-      <View style={[lookRows.bubblesRow, { marginTop: top, gap: rhythm.part }]}>
-        {faced ? (
-          <View style={lookRows.bubbleHead}>
-            {face}
-            {nameText}
-            <Text variant="footnote" tone="muted" style={timeSize} maxFontSizeMultiplier={CHAT_TEXT_MAX_SCALE}>
-              {line.time}
-            </Text>
-          </View>
-        ) : null}
+      <View style={[lookRows.bubblesRow, faced && lookRows.bubbleTurn, { marginTop: top, gap: rhythm.part }]}>
+        {faced ? <View style={[lookRows.bubbleHead, lookRows.bubbleLabel]}>{nameText}</View> : null}
         <View style={[lookRows.bubble, { backgroundColor: incomingFill(c, scheme, lifted) }, bubbleShadow]}>
+          {faced ? <View style={lookRows.bubbleFace}>{face}</View> : null}
           {words}
         </View>
       </View>

@@ -1,11 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { runPosition } from "@agenteschat/client/lib/chat";
 import { CHAT_RHYTHM } from "@agenteschat/client/lib/chat-look";
 import { BUBBLE_PAD_V } from "../../src/features/chat/bubble-cap";
 import {
+  BUBBLE_LEAD,
   BUBBLES_EDGE,
   BUBBLES_END,
+  bubbleFaceAt,
   buildRows,
   CHAT_TEXT,
   type ChatRow,
@@ -22,14 +25,30 @@ const at = (hh: number, mm: number, day = 18) => new Date(2026, 10, day, hh, mm)
 const shape = (rows: ChatRow[]) => rows.map((r) => (r.kind === "day" ? (r.at ? "time" : "day") : r.message.id));
 
 describe("a conversation of bubbles breathes", () => {
-  test("bubbles stand 16 from both edges; someone else's stop 40 from the right", () => {
+  test("group bubbles reserve a face column and keep their trailing edge", () => {
     expect(BUBBLES_EDGE).toBe(16);
     expect(BUBBLES_END).toBe(40);
     expect(ROW_BODY_INSET.bubbles.right).toBe(BUBBLES_END);
-    expect(ROW_BODY_INSET.bubbles.left).toBe(BUBBLES_EDGE);
+    expect(ROW_BODY_INSET.bubbles.left).toBe(BUBBLES_EDGE + BUBBLE_LEAD);
     expect(CHAT_TEXT.md.lineHeight + 2 * BUBBLE_PAD_V).toBe(39);
     expect(CHAT_RHYTHM.bubbles.part).toBe(4);
     expect(CHAT_RHYTHM.bubbles.turn).toBe(16);
+  });
+
+  test("the avatar moves to the last bubble, independently of the corner shape or reactions", () => {
+    expect(bubbleFaceAt("solo", true)).toBe("base");
+    expect(bubbleFaceAt("solo", false)).toBe("heading");
+    const messages = [
+      message({ id: "one" }),
+      message({ id: "two", reactions: [{ reaction: "👍", userIds: ["reader"], count: 1 }] }),
+      message({ id: "three" }),
+    ];
+    const turns = buildRows(messages).filter((row) => row.kind === "message");
+    expect(turns.map((row) => bubbleFaceAt(runPosition(row.grouped, Boolean(row.continued)), true))).toEqual([
+      "space",
+      "space",
+      "base",
+    ]);
   });
 
   test("an unread marker breaks both facing corners and brings back the speaker on the next row", () => {

@@ -46,7 +46,21 @@ export const GroupedMessages: StoryObj = {
       const gap = (a: string, b: string) =>
         bubble(b).getBoundingClientRect().top - bubble(a).getBoundingClientRect().bottom;
       await expect(gap("ready", "share")).toBeCloseTo(gap("invite", "blue"), 0);
-      // The latest check floats across the lower corner. Its arrival cannot resize or rewrap the bubble.
+      // One face per incoming turn, aligned to the last bubble even when reactions follow.
+      for (const [start, end] of [
+        ["invite", "blue"],
+        ["date", "details"],
+      ] as const) {
+        const last = bubble(end);
+        const face = last.querySelector(".ac-msg__bubble-face");
+        if (!face) throw new Error("Missing the speaker on the last bubble");
+        await expect(bubble(start).querySelector(".ac-msg__bubble-face")).toBeNull();
+        const edge = last.getBoundingClientRect();
+        await expect(bubble(start).getBoundingClientRect().left).toBeCloseTo(edge.left, 0);
+        await expect(face.getBoundingClientRect().right).toBeLessThan(edge.left);
+        await expect(face.getBoundingClientRect().bottom).toBeCloseTo(edge.bottom, 0);
+      }
+      // A little more room on the check's side. Only the click target reaches beyond the corner.
       const done = bubble("done");
       const receipt = done.querySelector(":scope > .ac-msg__bubble-receipt");
       const latest = receipt?.querySelector(".ac-receipt__check");
@@ -58,19 +72,15 @@ export const GroupedMessages: StoryObj = {
       const glyph = icon.getBoundingClientRect();
       const boxEnd = done.getBoundingClientRect();
       const line = words.getBoundingClientRect();
-      receipt.remove();
-      const plain = done.getBoundingClientRect();
-      const plainLine = words.getBoundingClientRect();
-      done.append(receipt);
-      await expect(boxEnd.width).toBe(plain.width);
-      await expect(boxEnd.height).toBe(plain.height);
-      await expect(line.width).toBe(plainLine.width);
-      await expect(line.height).toBe(plainLine.height);
+      const startPadding = line.left - boxEnd.left;
+      const endPadding = boxEnd.right - line.right;
+      await expect(endPadding - startPadding).toBeCloseTo(glyph.width, 0);
       await expect(mark.left).toBeGreaterThan(line.right);
-      await expect(glyph.left).toBeLessThan(boxEnd.right);
-      await expect(glyph.right).toBeGreaterThan(boxEnd.right);
-      await expect(mark.top).toBeLessThan(boxEnd.bottom);
-      await expect(mark.bottom).toBeGreaterThan(boxEnd.bottom);
+      await expect(glyph.left - line.right).toBeGreaterThan(glyph.width / 2);
+      await expect(boxEnd.right - glyph.right).toBeGreaterThan(glyph.width / 2);
+      await expect(boxEnd.bottom - glyph.bottom).toBeGreaterThan(glyph.height / 2);
+      await expect(boxEnd.bottom - glyph.bottom).toBeLessThan(glyph.height);
+      await expect(boxEnd.right - glyph.right).toBeLessThan(glyph.width);
       await expect(glyph.width).toBeLessThanOrEqual(mark.width / 2);
       const bar = done.closest("article")?.querySelector(".ac-msg__actions")?.getBoundingClientRect();
       if (bar) await expect(bar.bottom <= mark.top || bar.right <= mark.left).toBe(true);

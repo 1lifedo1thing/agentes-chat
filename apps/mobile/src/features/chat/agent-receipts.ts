@@ -180,6 +180,34 @@ export function markOf(
   return { kind: "agents", agentId: line.faces[0] ?? null, mark: line.mark, label: line.label };
 }
 
+/** Replies leave my check in place. Sending again, even a file or a pending message, retires it. */
+export function latestBubbleId(messages: readonly Message[], meId: string | null) {
+  if (!meId) return null;
+  const last = messages.findLast((m) => m.author.type === "person" && m.author.id === meId && !isEventLine(m.meta));
+  return last?.body && !last.local ? last.id : null;
+}
+
+export function markIcon(view: ReceiptMarkView) {
+  if (view.kind === "seen") return null;
+  if (view.kind === "steer") {
+    if (view.state === "read" || view.state === "resolved") return "checks";
+    if (view.state === "now" || view.state === "delivered") return "check";
+    return "pause";
+  }
+  return view.mark === "none" ? (view.agentId ? "checks" : null) : view.mark;
+}
+
+/** Only actual delivery/read ticks get space inside a bubble. The pull still reveals other states. */
+export function bubbleCheck(id: string | null, steer: SteerState | null, receipt: MessageReceipt | undefined) {
+  if (!id) return null;
+  const view = markOf(steer, null, receipt);
+  if (!view) return null;
+  const icon = markIcon(view);
+  return icon === "check" || icon === "checks" ? { id, receipt, view } : null;
+}
+
+export type BubbleCheck = NonNullable<ReturnType<typeof bubbleCheck>>;
+
 /** The mark's words: its accessibility label, and what a tap on it says. */
 export function markLabel(
   t: TFunction,

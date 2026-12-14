@@ -513,7 +513,7 @@ function Chat({
   const codePlan = codeSession?.plan?.items.length ? codeSession : null;
   const hasPins = useMemo(() => pinsIn(pinsData ?? [], threadId).length > 0, [pinsData, threadId]);
 
-  const { receiptId, receipt, markAt, receipts } = useRowReceipts({
+  const { receiptId, receipt, markAt, receipts, check } = useRowReceipts({
     orgId,
     channelId,
     meId,
@@ -926,6 +926,7 @@ function Chat({
                     seenId={seenId}
                     walled={walled}
                     markAt={markAt}
+                    check={check}
                     receipt={receipt}
                     receiptId={receiptId}
                     receipts={receipts}

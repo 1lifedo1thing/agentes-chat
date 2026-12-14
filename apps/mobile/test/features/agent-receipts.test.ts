@@ -11,8 +11,11 @@ import {
 } from "@agenteschat/client";
 import { deciderOf } from "@agenteschat/client/lib/routing";
 import {
+  bubbleCheck,
   keepsLine,
   keptLine,
+  latestBubbleId,
+  markIcon,
   markLabel,
   markOf,
   markRowId,
@@ -487,6 +490,38 @@ describe("the agents' receipt line under a person's message", () => {
 });
 
 describe("which message carries the line", () => {
+  test("my latest check survives replies but never moves to an unsent or unread bubble", () => {
+    const list = [
+      message({ id: "first" }),
+      message({ id: "last" }),
+      message({ id: "reply", author: { type: "agent", id: "ada" } }),
+      message({ id: "other", author: { type: "person", id: "u2" } }),
+    ];
+    const mine = latestBubbleId(list, "u1");
+    expect(mine).toBe("last");
+    expect(latestBubbleId(list, null)).toBeNull();
+    for (const next of [message({ id: "file", body: "" }), message({ id: "sending", local: "pending" })]) {
+      expect(latestBubbleId([...list, next], "u1")).toBeNull();
+    }
+    const seen = routed({}, { pickedBy: [] }).m1;
+    expect(bubbleCheck(mine, null, seen)).toMatchObject({ id: "last", view: { kind: "agents", mark: "checks" } });
+    expect(bubbleCheck(null, null, seen)).toBeNull();
+    expect(bubbleCheck(mine, null, undefined)).toBeNull();
+    expect(bubbleCheck(mine, null, handled(routed({}), "ada", "failed").m1)).toBeNull();
+    expect(bubbleCheck("m1", null, picking(seedReceipt({}, message({ id: "m1" }))).m1)).toBeNull();
+  });
+
+  test("only a delivery or read tick occupies the corner while an agent works", () => {
+    const steer = { runId: "r1", agentId: "ada" };
+    for (const state of ["waiting", "held"] as const) {
+      expect(bubbleCheck("m1", { ...steer, state }, undefined)).toBeNull();
+    }
+    for (const state of ["delivered", "read", "resolved"] as const) {
+      const check = bubbleCheck("m1", { ...steer, state }, undefined);
+      expect(check && markIcon(check.view)).toBe(state === "delivered" ? "check" : "checks");
+    }
+  });
+
   test("the latest person's message the server has, skipping agents, ones still sending and event lines", () => {
     const list = [
       message({ id: "a" }),

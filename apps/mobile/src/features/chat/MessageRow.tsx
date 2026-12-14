@@ -152,7 +152,8 @@ import { agentLook } from "../shared/logic";
 import { ownsIn } from "../shared/owner";
 import { tapHaptic } from "../shared/parts";
 import { VOICE_MAX_W, VoiceMessage } from "../voice/VoiceMessage";
-import { FilesTextOnlyFix, ReceiptMark } from "./AgentReceipts";
+import { FilesTextOnlyFix, ReceiptMark, ShownMark } from "./AgentReceipts";
+import type { BubbleCheck } from "./agent-receipts";
 import { secretRequestOf } from "./ask-store";
 import { useBubbleCap } from "./bubble-cap";
 import { ChatMedia } from "./ChatMedia";
@@ -170,6 +171,7 @@ import {
   artifactsOf,
   BUBBLE_FACE_SIZE,
   BUBBLES_EDGE,
+  bubbleFaceAt,
   bubbleInk,
   CHAT_TEXT_MAX_SCALE,
   chatNameOf,
@@ -291,6 +293,7 @@ interface RowProps {
   onQuote?: (reply: ReplyRef) => void;
   /** The agents' receipt its mark shows: the latest person's message's, on it or on its turn's first row. */
   receipt?: MessageReceipt;
+  check?: BubbleCheck | null;
   /** A DM between people: who read this message, my latest. */
   seenBy?: string;
   /** Shown where the person can't act on it (two agents' conversation): no long press, reactions or block. */
@@ -315,6 +318,7 @@ function RowBody({
   onDiscard,
   onQuote,
   receipt,
+  check,
   seenBy,
   readOnly = false,
   inThread = false,
@@ -725,8 +729,8 @@ function RowBody({
     ) : null;
 
   if (onRight) {
-    // In bubbles the time and what became of the message are never in it (a mark coming in or swapping changed the
-    // bubble's width): a pull to the left shows them (`SwipeTime`). A send in flight has its place too.
+    // Only the latest check stays in view. Pull to see the time, earlier marks and other delivery states.
+    const corner = bubbled && body && !choiceReply && !seenBy ? check : null;
     const swipeTime =
       bubbled && m.local !== "failed" ? (
         <SwipeTime>
@@ -734,7 +738,7 @@ function RowBody({
           <Text variant="caption" tone="muted">
             {when.time(m.createdAt)}
           </Text>
-          <ReceiptMark message={m} mine receipt={receipt} seenBy={seenBy} />
+          {!corner && <ReceiptMark message={m} mine receipt={receipt} seenBy={seenBy} />}
         </SwipeTime>
       ) : null;
     const player = voiceOf(meta) ? (
@@ -751,6 +755,7 @@ function RowBody({
         testID={MENU_BUBBLE}
         style={[
           bubbled ? lookRows.bubble : styles.bubble,
+          corner && lookRows.checkedBubble,
           styles.bubbleEnd,
           shape,
           { backgroundColor: (bubbled && look.fill) || c.bubble },
@@ -773,6 +778,9 @@ function RowBody({
             />
           )}
         </ClippedMessage>
+        {corner ? (
+          <ShownMark message={m} view={corner.view} receipt={corner.receipt} corner ink={solidInk ?? c.ink} />
+        ) : null}
       </View>
     ) : player ? (
       player
@@ -872,8 +880,8 @@ function RowBody({
   const authorName = (
     <Text
       variant="footnote"
-      tone="ink2"
-      style={[styles.name, nameSize, nameColor ? { color: nameColor } : undefined]}
+      tone={bubbled ? "muted" : "ink2"}
+      style={[styles.name, nameSize, bubbled && lookRows.bubbleName, nameColor ? { color: nameColor } : undefined]}
       numberOfLines={1}
       accessibilityLabel={name}
       maxFontSizeMultiplier={nameSize ? CHAT_TEXT_MAX_SCALE : undefined}
@@ -904,7 +912,7 @@ function RowBody({
       {inBubble && showBubbleAuthor(look.names, Boolean(helping)) ? (
         <View style={styles.byline}>
           {authorName}
-          {look.names && !askAlone ? clock(true) : null}
+          {look.names && !askAlone && !faceLane ? clock(true) : null}
         </View>
       ) : !inBubble ? (
         authorName
@@ -1098,12 +1106,15 @@ function RowBody({
     !voiceOf(meta) &&
     [approvalId, question, secret].filter(Boolean).length === 1;
   const askAlone = bubbled && askOnly;
+  const placement = bubbled && look.faces ? bubbleFaceAt(askAlone ? "solo" : runAt, inBubble) : null;
+  const faceLane = placement === "base" || placement === "space";
   const face = (size: number) =>
     app ? <AppMark color={app.color} name={app.name} size={size} /> : <Face who={m.author} size={size} live={false} />;
+  const endFace = placement === "base" ? <View style={lookRows.bubbleFace}>{face(BUBBLE_FACE_SIZE)}</View> : null;
   const speaker =
     bubbled && nameLine ? (
-      <View style={lookRows.bubbleHead}>
-        {look.faces ? face(BUBBLE_FACE_SIZE) : null}
+      <View style={[lookRows.bubbleHead, faceLane && lookRows.bubbleLabel]}>
+        {placement === "heading" ? face(21) : null}
         <View style={lookRows.bubbleAuthor}>{who(true)}</View>
       </View>
     ) : null;
@@ -1132,6 +1143,7 @@ function RowBody({
         style={({ pressed }) => [
           styles.msg,
           bubbled && lookRows.bubblesRow,
+          faceLane && lookRows.bubbleTurn,
           // A bubble row paints nothing past its own box: the list puts the next row right under it, and a bubble
           // drawn taller than its row (its frame lagging its layout) covered the messages after it.
           bubbled && styles.ownBox,
@@ -1188,10 +1200,12 @@ function RowBody({
               <EventPillStart.Provider value>
                 <RowParts top={cardTop} part={bubblePart} head={bubbleHead}>
                   {askAlone ? null : speaker}
+                  {!inBubble && endFace}
                   {nameOrWords ? (
                     <View onLayout={inBubble ? lane.onArea : undefined}>
                       {inBubble ? (
                         <>
+                          {endFace}
                           {pinLine}
                           {reportOpened}
                           <View

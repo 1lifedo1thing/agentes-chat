@@ -8563,7 +8563,37 @@ article.ac-msg[data-look="bubbles"] {
   }
 }
 
-/* One compact byline above the first bubble, no avatar column on the rest. */
+/* A single face beside the last bubble. Every row starts at the same edge, even while a turn grows. */
+article.ac-msg[data-bubble-face] {
+  --name-face: calc(var(--space-6) + var(--space-1));
+  --bubble-lead: calc(var(--name-face) + var(--space-2));
+  padding-inline-start: calc(var(--msg-inline) + var(--bubble-lead));
+}
+.ac-msg__bubble-face {
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--bubble-lead));
+  bottom: 0;
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+.ac-msg > .ac-msg__bubble-face {
+  inset-inline-start: var(--msg-inline);
+  bottom: var(--msg-block);
+}
+.ac-msg[data-bubble-face] .ac-msg__bubble-head {
+  --msg-byline-height: var(--msg-line-tight);
+  --byline-ink: var(--muted);
+  padding-inline-start: var(--bubble-x);
+}
+.ac-msg[data-bubble-face] .ac-msg__author {
+  font-weight: 500;
+}
+.ac-msg[data-bubble-face]:not(:hover, :focus-within, [data-menu-open="true"], [data-live])
+  .ac-msg__bubble-head
+  .ac-msg__time {
+  opacity: 0;
+}
+/* One compact byline above the first bubble. */
 .ac-msg .ac-msg__body > .ac-msg__bubble-head + :is(.ac-msg__text, .ac-eventpill) {
   margin-top: var(--msg-part-gap);
 }
@@ -8579,10 +8609,10 @@ article.ac-msg[data-look="bubbles"] {
 }
 /* Match the role preview for members with a role color. Otherwise the name uses plain ink. */
 .ac-msg__bubble-head .ac-msg__author {
-  color: color-mix(in oklab, var(--msg-name, var(--ink)) 70%, black);
+  color: color-mix(in oklab, var(--msg-name, var(--byline-ink, var(--ink))) 70%, black);
 }
 [data-theme="dark"] .ac-msg__bubble-head .ac-msg__author {
-  color: color-mix(in oklab, var(--msg-name-dark, var(--ink)) 85%, white);
+  color: color-mix(in oklab, var(--msg-name-dark, var(--byline-ink, var(--ink))) 85%, white);
 }
 .ac-msg__bubble-head .ac-msg__time {
   flex: none;
@@ -8614,26 +8644,42 @@ article.ac-msg[data-look="bubbles"] {
   font-size: var(--text-xs);
   color: var(--muted);
 }
-/* Float across the lower corner, in the bubble's existing padding and the row's side margin.
-   In a DM an agent check and a reader's face share that edge without changing the text measure. */
+/* Leave room for the visible check, with space on both sides. Hover never moves an older message. */
+.ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-receipt__check > .ac-icon) {
+  padding-inline-end: var(--space-6);
+}
+/* The check is centered in its larger tap target, clear of the rounded corner. */
 .ac-msg__bubble-receipt {
   position: absolute;
-  inset-inline-end: calc(-1 * var(--msg-inline));
-  bottom: calc(-1 * var(--space-1));
-  flex-direction: column;
+  inset-inline-end: calc(var(--space-1h) / 2);
+  bottom: var(--space-half);
   gap: 0;
+  color: inherit;
 }
-/* The small circle masks the bubble edge. The transparent rim is still clickable. */
+.ac-msg__bubble-receipt .ac-receipt,
+.ac-msg__bubble-receipt .ac-receipt__check:not([data-state-kind="failed"]) {
+  color: inherit;
+}
 .ac-msg__bubble-receipt .ac-receipt__check:has(> .ac-icon:only-child) {
   margin: 0;
-  border: var(--space-half) solid transparent;
-  border-radius: var(--radius-full);
-  background: var(--bg) padding-box;
 }
 .ac-msg__bubble-receipt .ac-receipt__check .ac-icon {
   width: var(--space-2h);
   height: var(--space-2h);
   stroke-width: 2;
+}
+.ac-msg__bubble-receipt .ac-receipt__check:not(:hover, :focus-visible, [aria-expanded="true"]) .ac-icon {
+  opacity: 0.72;
+}
+/* A reader's face in a DM stays on the edge, also when an agent check is present. */
+.ac-msg__bubble-receipt:not(:has(.ac-receipt__check > .ac-icon)) {
+  inset-inline-end: calc(-1 * var(--space-1h));
+  bottom: calc(-1 * var(--space-1));
+}
+.ac-msg__bubble-receipt:has(.ac-receipt__check > .ac-icon) .ac-receipt__seen {
+  position: absolute;
+  inset-inline-end: calc(-1 * var(--space-2));
+  bottom: 100%;
 }
 .ac-msg__bubble-receipt .ac-receipt__seen {
   height: auto;
@@ -8654,6 +8700,10 @@ article.ac-msg[data-look="bubbles"] {
 }
 .ac-msg--own .ac-msg__bubble-check {
   inset-inline: auto 0;
+}
+/* A teammate's hover action leaves the profile at the other end of the bubble clickable. */
+.ac-msg__text > .ac-msg__bubble-check {
+  inset-inline: auto calc(-1 * var(--space-2));
 }
 /* On a narrow screen the actions sit above the words, clear of the check and its focus ring. */
 .ac-msg__bubble-check:has(.ac-receipt__check) ~ .ac-msg__body,

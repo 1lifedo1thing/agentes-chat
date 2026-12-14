@@ -73,7 +73,7 @@ async function openDm(prefs?: ChatPrefs) {
 }
 
 describe("the defaults", () => {
-  test("a group starts each turn with a face, name and time above the words, except my own", async () => {
+  test("in a group, a single incoming bubble has its name above and the profile at its base", async () => {
     await openChannel();
     for (const [id, name] of [
       ["j1", "João"],
@@ -82,7 +82,8 @@ describe("the defaults", () => {
       const turn = row(id);
       expect(turn.dataset.look).toBe("bubbles");
       const head = turn.querySelector(".ac-msg__bubble-head");
-      expect(head?.querySelector(".ac-msg__avatar")).toBeTruthy();
+      expect(head?.querySelector(".ac-msg__avatar")).toBeNull();
+      expect(turn.querySelector(".ac-msg__text > .ac-msg__bubble-face .ac-avatar")).toBeTruthy();
       expect(head?.querySelector(".ac-msg__author")?.textContent).toContain(name);
       expect(head?.querySelector(".ac-msg__time")?.textContent).toContain(":");
       expect(head?.nextElementSibling).toBe(turn.querySelector(".ac-msg__text"));
@@ -231,6 +232,10 @@ describe("grouped bubbles", () => {
     ] as const) {
       expect(row(first).dataset.run).toBe("start");
       expect(row(last).dataset.run).toBe("end");
+      if (first !== "ready") {
+        expect(row(first).querySelector(".ac-msg__avatar")).toBeNull();
+        expect(row(last).querySelectorAll(".ac-msg__text > .ac-msg__bubble-face")).toHaveLength(1);
+      }
       expect(row(last).querySelector(".ac-msg__bubble-head, .ac-msg__gutter")).toBeNull();
       expect(row(last).querySelector(".ac-msg__bubble-time .ac-msg__time")).toBeTruthy();
     }
@@ -498,7 +503,8 @@ describe("opening at the last read message", () => {
     expect(document.querySelector(".channel__unread")?.nextElementSibling).toBe(row("new"));
     for (const id of ["seen", "new"]) {
       expect(row(id).dataset.run).toBe("solo");
-      expect(row(id).querySelector(".ac-msg__bubble-head .ac-msg__avatar")).toBeTruthy();
+      expect(row(id).querySelector(".ac-msg__bubble-head .ac-msg__name")).toBeTruthy();
+      expect(row(id).querySelector(".ac-msg__text > .ac-msg__bubble-face")).toBeTruthy();
     }
   });
 

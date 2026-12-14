@@ -9,6 +9,7 @@ import {
 } from "@agenteschat/client/lib/chat-look";
 import { AGENT_GRADIENTS, type AgentColorName, contrastOf, gradientOf, mixHex } from "@agenteschat/ui/agent/engine";
 import {
+  BUBBLE_LEAD,
   BUBBLES_EDGE,
   bubbleFill,
   CHAT_TEXT,
@@ -140,13 +141,13 @@ describe("the rows follow the same choice as the web", () => {
     expect(rowBodyInset(dm("bubbles"))).toEqual({ left: BUBBLES_EDGE, right: ROW_BODY_INSET.bubbles.right });
     expect(rowBodyInset(dm("comfortable"))).toEqual({ left: MSG_INSET, right: ROW_BODY_INSET.comfortable.right });
     expect(quietInset(dm("bubbles"))).toBe(BUBBLES_EDGE);
-    expect(rowBodyInset({ style: "bubbles", faces: true })).toEqual(rowBodyInset(dm("bubbles")));
+    expect(rowBodyInset({ style: "bubbles", faces: true }).left).toBe(BUBBLES_EDGE + BUBBLE_LEAD);
     expect(quietInset(dm("comfortable"))).toBe(MSG_INSET);
     // A channel, and a DM in a look with everyone on the left, keep the face and the words' column.
     for (const style of ["comfortable", "bubbles", "left", "compact"] as const) {
       expect(rowBodyInset({ style, faces: facesShown(style, false) })).toEqual(ROW_BODY_INSET[style]);
       expect(quietInset({ style, faces: facesShown(style, false) })).toBe(
-        style === "bubbles" ? BUBBLES_EDGE : MSG_TEXT,
+        style === "bubbles" ? BUBBLES_EDGE + BUBBLE_LEAD : MSG_TEXT,
       );
     }
     expect(quietInset({ style: "left", faces: facesShown("left", true) })).toBe(MSG_TEXT);

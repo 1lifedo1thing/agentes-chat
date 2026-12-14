@@ -37,11 +37,11 @@ export const MessageLookContext = createContext<MessageLook | null>(null);
 
 /** In a bubble the quoted message sits directly above the words. */
 const BubbleQuote = createContext<ReactNode>(null);
-/** A receipt can float over the lower corner of an outgoing bubble. */
-const BubbleReceipt = createContext<ReactNode>(null);
+/** Anchor to the bubble itself, even when reactions, a file or a thread follow it. */
+const BubbleEdge = createContext<ReactNode>(null);
 
 export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
-  /** The avatar element. Omitted for grouped (continuation) messages. */
+  /** In grouped bubbles, the last message carries the turn's avatar. */
   avatar?: ReactNode;
   author: ReactNode;
   /** Plain name in place of a profile trigger when the author is off screen. */
@@ -74,7 +74,7 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   status?: { icon?: IconName; mark?: ReactNode; label: ReactNode };
   /** A new row: slides in (opacity/transform only; none with reduced motion). */
   entering?: boolean;
-  /** Same author as the previous message: hide avatar and header (text keeps its column). */
+  /** Same author as the previous message: continue in the same column without another header. */
   grouped?: boolean;
   /** Agent still writing: adds the `agent` cursor at the end of the text. */
   streaming?: boolean;
@@ -240,11 +240,16 @@ export function Message({
   };
   const menuOpen = Boolean(menu) && menuAt !== null;
   const last = run === "end" || run === "solo";
+  // A group keeps one column through the turn. A standalone card keeps its own heading.
+  const faceLane =
+    bubbles && !mine && named && look?.faces !== false && !waiting && !cardHead && (inBubble || grouped || !last);
+  const endFace = faceLane && last && avatar && <span className="ac-msg__avatar ac-msg__bubble-face">{avatar}</span>;
   const footed = mine && !bubbles && last;
   // A grouped row's receipt: in the gutter, or with no faces (so no gutter) on the line under the words.
   const groupedAside = Boolean(aside || mark) && grouped && !mine && !bubbles;
   const headAside = !grouped && !mine && (!bubbles || (named && !waiting && !cardHead));
   const peekAside = bubbles && (!last || asideOnHover);
+  const cornerAside = faceLane && inBubble && peekAside;
   const bubbleAside = inBubble && mine && !peekAside;
   const asideNode = aside && (
     <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check", bubbleAside && "ac-msg__bubble-receipt")}>
@@ -308,7 +313,9 @@ export function Message({
     );
   const head = (
     <div className={!showHead ? "ac-visually-hidden" : bubbles ? "ac-msg__head ac-msg__bubble-head" : "ac-msg__head"}>
-      {bubbles && showName && look?.faces !== false && avatar && <span className="ac-msg__avatar">{avatar}</span>}
+      {bubbles && !faceLane && showName && look?.faces !== false && avatar && (
+        <span className="ac-msg__avatar">{avatar}</span>
+      )}
       <span className={cx("ac-msg__author", showHead && !showName && "ac-visually-hidden")}>
         {showName ? speaker : (authorLabel ?? author)}
         {showName && tags}
@@ -336,7 +343,7 @@ export function Message({
       {/* A run's earlier row of mine has no line under it once sent, so none while it sends: its hidden head
           reads the state out. */}
       {headStatus && statusNode}
-      {headAside && asideNode}
+      {headAside && !cornerAside && asideNode}
     </div>
   );
   // A delivery mark or a live run’s stop button stays visible without changing how the words wrap.
@@ -372,6 +379,7 @@ export function Message({
       data-tone={mine && drawn === "bubbles" ? look?.tone : undefined}
       data-names={bubbles && !named ? "false" : undefined}
       data-faces={look?.faces === false && !mine ? "false" : undefined}
+      data-bubble-face={faceLane || undefined}
       data-run={mine || drawn === "bubbles" ? run : undefined}
       data-menu-open={menuOpen ? "true" : undefined}
       data-hold-menu={menu ? "" : undefined}
@@ -429,7 +437,8 @@ export function Message({
         </span>
       )}
       {peekTime && <span className="ac-msg__bubble-time">{clock}</span>}
-      {peekAside && !headAside && asideNode}
+      {peekAside && !headAside && !cornerAside && asideNode}
+      {!inBubble && endFace}
       {mine || look?.faces === false || (bubbles && !waiting) ? null : grouped ? (
         // Same width as the avatar column; the time shows here on hover (it's also in the hidden header). A grouped
         // row's receipt stands here too, always seen, the time appearing on its left: the row's bar, at its right
@@ -456,7 +465,20 @@ export function Message({
         {/* My own name stays off screen, but the app that sent these words must still be visible. */}
         {mine && !grouped && tags}
         <BubbleQuote.Provider value={quoteInBubble ? quote : null}>
-          <BubbleReceipt.Provider value={bubbleAside ? asideNode : null}>{children}</BubbleReceipt.Provider>
+          <BubbleEdge.Provider
+            value={
+              bubbleAside ? (
+                asideNode
+              ) : faceLane && inBubble ? (
+                <>
+                  {endFace}
+                  {cornerAside && asideNode}
+                </>
+              ) : null
+            }
+          >
+            {children}
+          </BubbleEdge.Provider>
         </BubbleQuote.Provider>
         {stamp}
         {footed && (
@@ -520,12 +542,12 @@ export interface MessageTextProps extends HTMLAttributes<HTMLDivElement> {
 
 export function MessageText({ className, opens = true, children, ...rest }: MessageTextProps) {
   const quote = useContext(BubbleQuote);
-  const receipt = useContext(BubbleReceipt);
+  const edge = useContext(BubbleEdge);
   return (
     <div className={cx("ac-msg__text", className)} {...rest}>
       {opens && quote && <div className="ac-msg__reply">{quote}</div>}
       {children}
-      {opens && receipt}
+      {opens && edge}
     </div>
   );
 }

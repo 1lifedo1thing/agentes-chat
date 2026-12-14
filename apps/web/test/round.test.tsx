@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { modelChoices } from "@agenteschat/client/lib/providers";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { channelNameError, toChannelName } from "@/components/NewChannelDialog";
-import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, ORG_ID, seedDm, seedState } from "./fake-api";
+import { ADA_ID, ATLAS_ID, comfortable, createFakeApi, ENG_ID, ORG_ID, seedDm, seedState } from "./fake-api";
 import { proceed, startAs } from "./new-agent-flow";
 import { endExit, exitsLast, openChannelSettings, renderApp, screen, settle } from "./render";
 
@@ -31,13 +31,26 @@ const pick = async (combobox: HTMLElement, option: RegExp | string) => {
 };
 const nav = () => screen().getByRole("navigation", { name: "Navegação do workspace" });
 
-describe("receipt on the right of the header line", () => {
-  test("a person's message carries the check in the header aside", async () => {
-    await go(`c/${ENG_ID}`);
-    const ask = screen()
+describe("a teammate's receipt", () => {
+  const ask = () => {
+    const message = screen()
       .getAllByRole("article")
-      .find((a) => a.textContent?.includes("o login está devolvendo 401")) as HTMLElement;
-    expect(ask.querySelector(".ac-msg__head .ac-msg__aside .ac-receipt__check")).not.toBeNull();
+      .find((a) => a.textContent?.includes("o login está devolvendo 401"));
+    if (!message) throw new Error("Missing teammate's question");
+    return message;
+  };
+
+  test("comfortable keeps the check in the header aside", async () => {
+    await go(`c/${ENG_ID}`, comfortable(seedState()));
+    expect(ask().querySelector(".ac-msg__head .ac-msg__aside .ac-receipt__check")).not.toBeNull();
+  });
+
+  test("bubbles keep the hover check opposite the avatar, out of the byline", async () => {
+    await go(`c/${ENG_ID}`);
+    const message = ask();
+    expect(message.querySelectorAll(".ac-receipt__check")).toHaveLength(1);
+    expect(message.querySelector(".ac-msg__text > .ac-msg__bubble-check .ac-receipt__check")).not.toBeNull();
+    expect(message.querySelector(".ac-msg__text > .ac-msg__bubble-face")).not.toBeNull();
   });
 });
 

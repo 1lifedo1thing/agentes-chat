@@ -15,6 +15,7 @@ import type {
 import { actionCardOf, agentProposalOf, costlyProposalOf, stretchCardOf } from "@agenteschat/client/lib/action-cards";
 import { type ActivityEntry, barEntries, type barWords, markedPieces, markInk } from "@agenteschat/client/lib/activity";
 import { splitChannelRefs } from "@agenteschat/client/lib/channel-refs";
+import type { RunPosition } from "@agenteschat/client/lib/chat";
 import type { ChatStyle, ChatTextSize, ChatTone } from "@agenteschat/client/lib/chat-look";
 import type { ConsultPairItem } from "@agenteschat/client/lib/consult-group";
 import { agentsByAnyHandle } from "@agenteschat/client/lib/directory";
@@ -43,6 +44,7 @@ import type { TalkNotice } from "@agenteschat/client/lib/talk-line";
 import { usagePauseCardOf } from "@agenteschat/client/lib/usage-pause";
 import { sameByline } from "@agenteschat/client/lib/via";
 import { voiceOf } from "@agenteschat/client/lib/voice";
+import { space } from "@agenteschat/tokens";
 import { type AgentColorName, gradientOf, mentionTone, mixHex } from "@agenteschat/ui/agent/engine";
 import { WALLPAPER_LIFT } from "@agenteschat/ui/sky/wallpaper";
 import type { TFunction } from "i18next";
@@ -64,9 +66,15 @@ export const MSG_AVATAR = 34;
 export const MSG_GAP = 12;
 /** Where a message's words start: event lines, receipts and what hangs under a message line up there. */
 export const MSG_TEXT = MSG_INSET + MSG_AVATAR + MSG_GAP;
-/** Both sides align to the same edge. In groups the small face goes above the words, beside the name. */
+/** A group leaves the same space beside every incoming bubble, even before its turn ends. */
 export const BUBBLES_EDGE = 16;
-export const BUBBLE_FACE_SIZE = 21;
+export const BUBBLE_FACE_SIZE = 28;
+export const BUBBLE_LEAD = BUBBLE_FACE_SIZE + space[2];
+/** Use the speaker's turn, not the joined corners: a reaction can break the join without changing speakers. */
+export function bubbleFaceAt(run: RunPosition, hasBubble: boolean) {
+  if (!hasBubble && run === "solo") return "heading";
+  return run === "solo" || run === "end" ? "base" : "space";
+}
 /**
  * Where someone else's bubbles stop at the right: air beside them, and room for the times a pull shows. 40, not 60: at
  * 60 a long reply read in a column of about 40 letters, its text 32 from the left edge and 76 from the right (ADR 0259).
@@ -84,7 +92,7 @@ export const COMPACT_GAP = 6;
 export const ROW_BODY_INSET: Record<ChatStyle, { left: number; right: number }> = {
   left: { left: MSG_TEXT, right: 16 },
   comfortable: { left: MSG_TEXT, right: 16 },
-  bubbles: { left: BUBBLES_EDGE, right: BUBBLES_END },
+  bubbles: { left: BUBBLES_EDGE + BUBBLE_LEAD, right: BUBBLES_END },
   compact: { left: MSG_INSET + COMPACT_FACE + COMPACT_GAP, right: 12 },
 };
 
@@ -97,7 +105,7 @@ interface InsetLook {
 /** `ROW_BODY_INSET` in a look: a row with no face starts its body at its own padding. */
 export function rowBodyInset({ style, faces }: InsetLook) {
   const inset = ROW_BODY_INSET[style];
-  return faces || style === "bubbles" ? inset : { ...inset, left: MSG_INSET };
+  return faces ? inset : { ...inset, left: style === "bubbles" ? BUBBLES_EDGE : MSG_INSET };
 }
 
 /**

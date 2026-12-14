@@ -220,8 +220,11 @@ export const GroupedBubbles: Story = {
       <Message {...args} own grouped run="end" aside={readMark} asideOnHover>
         <MessageText>Ada, can you share it here?</MessageText>
       </Message>
-      <Message {...args} agent avatar={ada} author="Ada" time="9:45 AM">
+      <Message {...args} agent avatar={ada} author="Ada" time="9:45 AM" run="start">
         <MessageText>I made the date bigger and kept the title on one line.</MessageText>
+      </Message>
+      <Message {...args} agent avatar={ada} author="Ada" time="9:45 AM" grouped run="end">
+        <MessageText>Here’s the new version.</MessageText>
       </Message>
       <Message {...args} own time="9:46 AM" aside={readMark}>
         <MessageText>That’s the one!</MessageText>
