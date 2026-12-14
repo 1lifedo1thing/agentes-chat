@@ -14213,10 +14213,12 @@ html:not([data-pointer])
   gap: 2px;
   min-width: 0;
 }
+/* An address as the title (an account's email) breaks where it must, as the lines under it do, never runs out. */
 .ac-setrow__title {
   display: block;
   font-size: 14px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 label.ac-setrow__title {
   cursor: pointer;
