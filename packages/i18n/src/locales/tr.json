@@ -3032,7 +3032,6 @@
     "composerLabel": "#{{channel}} kanalına mesaj",
     "composerDm": "{{name}} kişisine mesaj",
     "groupYou": "Siz",
-    "composerPlaceholder": "#{{channel}} kanalına mesaj · bir ajana seslenmek için @ kullanın",
     "send": "Gönder",
     "attach": "Dosya ekle",
     "writing": "yazıyor…",
@@ -5741,13 +5740,14 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Devam etmek için onayınız gerekiyor:",
     "askPlainOther": "Devam etmek için bir onay gerekiyor:",
-    "seeEmail": "E-postayı gör",
     "seeDetails": "Ayrıntıları gör",
     "notNow": "Şimdi değil",
     "askMany_one": "Bunun devam etmesi için onayınız gerekiyor:",
     "askMany_other": "Bu {{count}} işlemin devam etmesi için onayınız gerekiyor:",
     "askManyOther_one": "Bunun devam etmesi için bir onay gerekiyor:",
     "askManyOther_other": "Bu {{count}} işlemin devam etmesi için bir onay gerekiyor:",
+    "groupHead_one": "{{name}} {{count}} onay istiyor",
+    "groupHead_other": "{{name}} {{count}} onay istiyor",
     "all": {
       "approve": "Tümünü onayla",
       "refuse": "Tümünü reddet",
@@ -5755,12 +5755,6 @@
       "partialAdmin": "bir yönetici",
       "waitingCount_one": "{{count}} bekliyor",
       "waitingCount_other": "{{count}} bekliyor"
-    },
-    "run": {
-      "head_one": "{{name}} adlı ajandan {{count}} istek: {{what}}",
-      "head_other": "{{name}} adlı ajandan {{count}} istek: {{what}}",
-      "approve": "Tümünü onayla",
-      "show": "Tek tek gör"
     },
     "always": {
       "button": "Her zaman onayla",
@@ -5862,8 +5856,6 @@
       "revert": "Bir revert ile geri alınabilir",
       "unsent": "Taslaklarda kalır: hiçbir şey gönderilmez"
     },
-    "seeAll": "Tümünü gör",
-    "seeRequest": "Talebin tamamını gör",
     "seeWholeText": "Metnin tamamını gör",
     "requestDetails": "Talep ayrıntıları",
     "validUntil": "Son geçerlilik: {{when}}",
@@ -20429,8 +20421,6 @@
     },
     "line": {
       "working": "Arka planda · {{duration}}",
-      "next": "sonraki güncelleme yaklaşık {{minutes}} dk içinde",
-      "nextSoon": "sonraki güncelleme her an gelebilir",
       "queued": "Sırada · {{agent}} ajanının diğer işlerinden biri bitince başlar (sırada {{position}}.)",
       "waitingApprovalYou": "Onayınız bekleniyor",
       "waitingApproval": "Onay bekleniyor",

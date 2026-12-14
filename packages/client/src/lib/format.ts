@@ -527,3 +527,6 @@ export function durationText(t: TFunction, ms: number) {
   const hours = Math.round(minutes / 60);
   return hours < 48 ? t("format.inHours", { count: hours }) : t("format.inDays", { count: Math.round(hours / 24) });
 }
+
+/** Text matched as itself inside a `RegExp` (mirrors engine `format.ts`). */
+export const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

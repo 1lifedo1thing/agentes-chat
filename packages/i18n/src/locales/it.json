@@ -3147,7 +3147,6 @@
     "composerLabel": "Scrivi in #{{channel}}",
     "composerDm": "Scrivi a {{name}}",
     "groupYou": "Tu",
-    "composerPlaceholder": "Scrivi in #{{channel}} · usa @ per chiamare un agente",
     "send": "Invia",
     "attach": "Allega file",
     "writing": "sta scrivendo…",
@@ -5952,7 +5951,6 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Mi serve il tuo OK per andare avanti:",
     "askPlainOther": "Mi serve un OK per andare avanti:",
-    "seeEmail": "Vedi l'email",
     "seeDetails": "Vedi i dettagli",
     "notNow": "Non ora",
     "askMany_one": "Mi serve il tuo OK per andare avanti con questa:",
@@ -5961,6 +5959,9 @@
     "askManyOther_one": "Mi serve un OK per andare avanti con questa:",
     "askManyOther_many": "Mi serve un OK per andare avanti con queste {{count}}:",
     "askManyOther_other": "Mi serve un OK per andare avanti con queste {{count}}:",
+    "groupHead_one": "{{name}} chiede {{count}} approvazione",
+    "groupHead_many": "{{name}} chiede {{count}} approvazioni",
+    "groupHead_other": "{{name}} chiede {{count}} approvazioni",
     "all": {
       "approve": "Approva tutto",
       "refuse": "Rifiuta tutto",
@@ -5969,13 +5970,6 @@
       "waitingCount_one": "{{count}} in attesa",
       "waitingCount_many": "{{count}} in attesa",
       "waitingCount_other": "{{count}} in attesa"
-    },
-    "run": {
-      "head_one": "{{count}} richiesta di {{name}} per {{what}}",
-      "head_many": "{{count}} richieste di {{name}} per {{what}}",
-      "head_other": "{{count}} richieste di {{name}} per {{what}}",
-      "approve": "Approva tutte",
-      "show": "Vedi una per una"
     },
     "always": {
       "button": "Approva sempre",
@@ -6078,8 +6072,6 @@
       "revert": "Si può annullare con un revert",
       "unsent": "Resta nelle bozze: non viene inviato nulla"
     },
-    "seeAll": "Vedi tutto",
-    "seeRequest": "Vedi tutta la richiesta",
     "seeWholeText": "Vedi tutto il testo",
     "requestDetails": "Dettagli della richiesta",
     "validUntil": "Valida fino a {{when}}",
@@ -21152,8 +21144,6 @@
     },
     "line": {
       "working": "In background · {{duration}}",
-      "next": "prossimo aggiornamento tra circa {{minutes}} min",
-      "nextSoon": "prossimo aggiornamento a momenti",
       "queued": "In coda · parte quando finisce uno degli altri lavori di {{agent}} (#{{position}} in coda)",
       "waitingApprovalYou": "In attesa della tua approvazione",
       "waitingApproval": "In attesa di approvazione",
