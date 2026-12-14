@@ -2171,7 +2171,6 @@
     "asks": "{{text}} · onayınızı ister",
     "connect": "Bağlan",
     "keyLabel": "{{name}} anahtarı",
-    "keyHelp": "Şifrelenmiş olarak saklanır. Ne siz ne de ajanlar onu bir daha görür.",
     "keyShort": "Anahtar çok kısa görünüyor.",
     "paste": "Yapıştır",
     "addressLabel": "Adres",
@@ -2361,8 +2360,6 @@
     "stepOf": "{{step}} / {{total}}",
     "forAgent": "{{name}} için. Hesap {{computer}} üzerinde kalır.",
     "forAgent_female": "{{name}} için. Hesap {{computer}} üzerinde kalır.",
-    "forAgentKey": "{{name}} bununla düşünecek. Kullandıkça doğrudan sağlayıcıya ödersiniz.",
-    "forAgentKey_female": "{{name}} bununla düşünecek. Kullandıkça doğrudan sağlayıcıya ödersiniz.",
     "useOn": "{{name}} için kullan",
     "useOn_female": "{{name}} için kullan"
   },
@@ -2682,7 +2679,6 @@
       "unreadable": "Bu kişinin bilgileri burada okunamıyor. Onu yöneten kişi bilgileri yeniden girip kaydedebilir.",
       "externalText": "{{name}} kaynağından geliyor. Adını, adresini, kullanıcı adını ya da şifresini orada değiştirin.",
       "noValue": "Henüz kayıtlı bir değer yok.",
-      "sealedHelp": "Güvenlik için burada kaydedilenler bir daha gösterilmez.",
       "changePassword": "Şifreyi değiştir",
       "changeValue": "Değeri değiştir",
       "changeHelp": "Kaydettikten sonra ajanlar yenisini kullanır.",
@@ -2805,8 +2801,7 @@
       "routine": "rutin: {{name}}"
     },
     "uses": {
-      "title": "Son kullanımlar",
-      "none": "Henüz kullanılmadı."
+      "title": "Son kullanımlar"
     },
     "card": {
       "save": "Vault'a kaydet",

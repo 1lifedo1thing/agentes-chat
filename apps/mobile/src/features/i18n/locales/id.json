@@ -2068,7 +2068,6 @@
     "asks": "{{text}} · meminta persetujuanmu",
     "connect": "Hubungkan",
     "keyLabel": "Kunci {{name}}",
-    "keyHelp": "Disimpan terenkripsi. Kamu maupun agen tidak akan melihatnya lagi.",
     "keyShort": "Kuncinya tampak terlalu pendek.",
     "paste": "Tempel",
     "addressLabel": "Alamat",
@@ -2253,8 +2252,6 @@
     "stepOf": "{{step}} dari {{total}}",
     "forAgent": "Untuk {{name}}. Akunnya tetap di {{computer}}.",
     "forAgent_female": "Untuk {{name}}. Akunnya tetap di {{computer}}.",
-    "forAgentKey": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
-    "forAgentKey_female": "{{name}} akan berpikir dengannya. Kamu bayar per pemakaian, langsung ke penyedia.",
     "useOn": "Pakai di {{name}}",
     "useOn_female": "Pakai di {{name}}"
   },
@@ -2565,7 +2562,6 @@
       "unreadable": "Detail kontak ini tidak bisa dibaca di sini. Orang yang mengelolanya bisa mengetiknya lagi lalu menyimpan.",
       "externalText": "Item ini berasal dari {{name}}. Ubah nama, alamat, nama pengguna, atau kata sandinya di sana.",
       "noValue": "Belum ada nilai yang tersimpan.",
-      "sealedHelp": "Demi keamanan, yang tersimpan di sini tidak ditampilkan lagi.",
       "changePassword": "Ganti kata sandi",
       "changeValue": "Ganti nilai",
       "changeHelp": "Agen menggunakan yang baru setelah kamu menyimpan.",
@@ -2684,8 +2680,7 @@
       "routine": "rutinitas {{name}}"
     },
     "uses": {
-      "title": "Penggunaan terbaru",
-      "none": "Belum pernah digunakan."
+      "title": "Penggunaan terbaru"
     },
     "card": {
       "save": "Simpan ke Vault",

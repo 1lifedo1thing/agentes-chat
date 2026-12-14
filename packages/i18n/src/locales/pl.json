@@ -271,7 +271,6 @@
       "title": "Kto ma uprawnienie: {{short}}",
       "everyoneDesc": "Każda osoba w przestrzeni roboczej",
       "some": "Tylko niektóre role",
-      "owners": "Właściciele zawsze mogą.",
       "losing": "Tracą to:",
       "gaining": "Dostają to:",
       "everyoneGains": "Wszyscy to dostają.",
@@ -2722,7 +2721,6 @@
     "localOnly": "Ten serwer otwiera się tylko na komputerze, na którym działa, więc telefon się do niego nie dostanie.",
     "localOnlyHow": "W aplikacji agentes.chat na tamtym komputerze włącz Dostęp z telefonu i dla zespołu w Ustawienia › Serwer na tym urządzeniu ({{device}}). Potem wróć tutaj.",
     "title": "Otwórz na innym urządzeniu",
-    "rowHint": "Zaloguj się na telefonie lub innym komputerze",
     "tabPhone": "Telefon",
     "tabComputer": "Komputer",
     "localOnlyComputer": "Ten serwer otwiera się tylko na komputerze, na którym działa, więc żaden inny komputer się do niego nie dostanie.",
@@ -2802,11 +2800,7 @@
         "lead": "Możesz już wrócić do czatu."
       },
       "connectAi": {
-        "lead": "Zaloguj się swoim planem AI albo dodaj klucz API.",
-        "forAgents_one": "{{agents}} będzie z nim myśleć.",
-        "forAgents_few": "{{agents}} będą z nim myśleć.",
-        "forAgents_many": "{{agents}} będą z nim myśleć.",
-        "forAgents_other": "{{agents}} będą z nim myśleć."
+        "lead": "Zaloguj się swoim planem AI albo dodaj klucz API."
       },
       "connect": {
         "lead": {
@@ -3057,8 +3051,6 @@
       "dragSector": "Przeciągnij na agenta, aby agenci tego działu mu podlegali"
     },
     "map": {
-      "lead": "Kto opiekuje się agentami, w jakich kanałach są, co każdy robi sam i co czeka na człowieka. Linie przerywane to agenci, którzy w ostatniej dobie prosili się nawzajem o pomoc.",
-      "short": "Kto opiekuje się każdym agentem i gdzie on pracuje.",
       "lodi": "Porządkuje zespół razem z tobą",
       "hint": "Przeciągnij agenta do innego kanału, a {{name}} przygotuje zmianę do zastosowania",
       "proposed": "{{name}} przygotował zmianę w waszej rozmowie. Zastosuj ją tam.",
@@ -3079,7 +3071,8 @@
       "emptyViewer": "Osoba zarządzająca agentami dodaje ich do kanałów, a mapa pojawi się tutaj.",
       "others": "Inne kanały",
       "band": "Przełożeni",
-      "reportsTo": "Podlega: {{name}}"
+      "reportsTo": "Podlega: {{name}}",
+      "asked": "Linie przerywane: agenci, którzy pytali się nawzajem w ciągu ostatniego dnia."
     },
     "sectors": {
       "ask": "Porozmawiaj z {{name}}",
@@ -4306,7 +4299,6 @@
       "title": "Już połączone",
       "other": "Albo połącz inne",
       "manageKeys": "Zarządzaj kluczami lub je usuń",
-      "pickLine": "Wybierz konto już tu połączone. {{name}} myśli z jego pomocą.",
       "onlyOwner_one": "Jeszcze {{count}} konto, które może przekazać tylko {{name}}.",
       "onlyOwner_few": "Jeszcze {{count}} konta, które może przekazać tylko {{name}}.",
       "onlyOwner_many": "Jeszcze {{count}} kont, które może przekazać tylko {{name}}.",
@@ -4450,11 +4442,8 @@
     "key": {
       "title": "Klucz API",
       "makers": "Claude, OpenAI, Gemini, OpenRouter i inne",
-      "sub": "Płacisz za użycie, bezpośrednio dostawcy.",
       "create": "Utwórz klucz API {{provider}}",
       "paste": "Wklej go tutaj",
-      "forAll": "Myślą z nim wszyscy agenci bez planu.",
-      "forAgent": "{{agent}} będzie z nim myśleć.",
       "saved": "Zapisano. Myślą z nim wszyscy agenci bez planu.",
       "useForAll": "Użyj tego klucza dla wszystkich",
       "untested": "Żaden model {{name}} nie przeszedł jeszcze testu.",
@@ -5735,7 +5724,6 @@
       "newPassword": "Nowe hasło",
       "newValue": "Nowa wartość",
       "newValueHelp": "Zastąpi zapisaną wartość, gdy zapiszesz.",
-      "sealedHelp": "Ze względów bezpieczeństwa to, co tu zapisano, nie jest już pokazywane.",
       "keepValue": "Zachowaj obecną",
       "saved": "Zapisano",
       "delete": "Usuń",
@@ -5745,7 +5733,6 @@
     },
     "use": {
       "title": "Ostatnie użycia",
-      "none": "Nikt jeszcze go nie użył.",
       "fill": "{{agent}}, na {{host}}",
       "fillSomewhere": "{{agent}}: wpisanie",
       "key": "{{agent}}, w poleceniu",
@@ -5817,7 +5804,6 @@
     "new": {
       "open": "Nowy element",
       "title": "Nowy element",
-      "text": "Agenci używają tego, nie widząc haseł ani kluczy.",
       "what": "Co chcesz zapisać?",
       "who": "Kto może tego używać",
       "teamLocked": "Elementy zespołu mogą zapisywać tylko zarządzający Vault. Ten zostaje twój.",
@@ -5826,7 +5812,6 @@
       "saved": "Zapisano w Vault"
     },
     "import": {
-      "open": "Importuj",
       "title": "Importuj hasła",
       "dropTitle": "Upuść plik tutaj",
       "dropText": "albo kliknij, aby wybrać go na komputerze",
@@ -5931,7 +5916,6 @@
       "forPersonal": "Jego elementy należą tylko do ciebie.",
       "teamLocked": "Jego elementy będą należeć tylko do ciebie. Tylko zarządzający Vault łączą menedżer dla zespołu.",
       "teamLockedPersonal": "Jego elementy będą należeć tylko do ciebie. Tylko zarządzający Vault łączą menedżer do udostępniania.",
-      "sealed": "To, co tu wpiszesz, zostanie zaszyfrowane i nigdy więcej nie będzie pokazane.",
       "connected_one": "Połączono z {{name}}. Przyszedł {{count}} element.",
       "connected_few": "Połączono z {{name}}. Przyszły {{count}} elementy.",
       "connected_many": "Połączono z {{name}}. Przyszło {{count}} elementów.",
@@ -7255,8 +7239,6 @@
           "againTitle": "Zaloguj się ponownie do {{brand}}",
           "haveNote": "Masz tu już {{accounts}}. Aby użyć innego konta, skopiuj link i otwórz go w oknie prywatnym.",
           "againNote": "Zaloguj się ponownie jako {{account}}. {{name}} znów będzie myśleć z tym kontem, gdy tylko skończysz.",
-          "footSignIn": "Hasło wpisujesz na stronie {{brand}}.",
-          "footKey": "Klucz trafia zaszyfrowany prosto do: {{computer}}.",
           "title": {
             "claude_code": "Dodaj konto Claude",
             "codex": "Dodaj konto ChatGPT",
@@ -7348,7 +7330,6 @@
         "offCloud": "{{computer}} nie odpowiada",
         "v2": {
           "title": "Kto myśli za agenta {{name}}",
-          "only": "Tylko dla: {{name}}.",
           "more": "Więcej opcji",
           "limitHelp": "W międzyczasie {{name}} może myśleć z innym kontem, które jest już połączone.",
           "fullWait": "Po dojściu do limitu {{name}} czeka, aż plan się odnowi.",
@@ -7559,7 +7540,6 @@
       "approvals_few": "{{count}} prośby o zatwierdzenie",
       "approvals_many": "{{count}} próśb o zatwierdzenie",
       "approvals_other": "{{count}} prośby o zatwierdzenie",
-      "approvalsWait": "Czeka na właściciela lub administratora",
       "seeApprovals": "Zobacz prośby",
       "does": "Co robi {{name}}",
       "does_female": "Co robi {{name}}",
@@ -7910,8 +7890,6 @@
     "files": {
       "title": "Pliki agenta {{name}}",
       "title_female": "Pliki agentki {{name}}",
-      "subtitle": "Pliki na Drive, które {{name}} utworzył lub zmienił, od najnowszych.",
-      "subtitle_female": "Pliki na Drive, które {{name}} utworzyła lub zmieniła, od najnowszych.",
       "drive": "Otwórz Drive",
       "search": "Szukaj pliku lub kanału",
       "all": "Wszystko",
@@ -7920,8 +7898,7 @@
       "empty": "Poproś o raport, tabelę albo dokument",
       "emptyText": "Wszystko, co {{name}} dostarczy w rozmowie, zostaje tutaj.",
       "ask": "Poproś o plik",
-      "askText": "Zrób podsumowanie swojej pracy w pliku.",
-      "note": "Tylko pliki z rozmów, które widzisz."
+      "askText": "Zrób podsumowanie swojej pracy w pliku."
     },
     "panel": {
       "label": "Profil agenta {{name}}",
@@ -8346,9 +8323,7 @@
       },
       "identity": {
         "name": "Tożsamość",
-        "title": "Kim jest",
-        "lead": "Jak zespół go woła i rozpoznaje na czacie.",
-        "leadPersonal": "Jak go wołasz i rozpoznajesz na czacie."
+        "title": "Kim jest"
       },
       "instructions": {
         "name": "Instrukcje",
@@ -8358,19 +8333,15 @@
       "tools": {
         "name": "Narzędzia i dostęp",
         "title": "Narzędzia i dostęp",
-        "lead": "Wybierz, jak daleko {{name}} może sięgać w każdej aplikacji.",
         "leadNoAccess": "{{name}} zaczyna bez dostępu do aplikacji przestrzeni roboczej."
       },
       "where": {
         "name": "Gdzie i z kim",
-        "title": "Gdzie pracuje i z kim",
-        "lead": "{{name}} dołączy do zaznaczonych kanałów i będzie mieć opiekuna w zespole.",
-        "leadPersonal": "{{name}} rozmawia z tobą na własnym czacie i dołącza do rozmów grupowych, które zaznaczysz."
+        "title": "Gdzie pracuje i z kim"
       },
       "model": {
         "name": "Model i budżet",
-        "title": "Model i budżet",
-        "lead": "Kto za nim myśli i ile może wydać miesięcznie."
+        "title": "Model i budżet"
       },
       "review": {
         "name": "Sprawdź i utwórz",
@@ -8533,7 +8504,6 @@
       "customers": "Klienci",
       "operations": "Operacje"
     },
-    "startsAs": "Zaczyna jako {{name}}",
     "name": "Imię",
     "namePlaceholder": "Np. Iris",
     "handle": "Na czacie",
@@ -8582,9 +8552,6 @@
     "all": "Wszystkie:",
     "connectorsLabel": "Aplikacje i poziomy",
     "connectOther": "Podłącz inną aplikację",
-    "approvalsNote": "Merge, wdrożenie i rollback wymagają zatwierdzenia na czacie, chyba że agent nigdy nie pyta.",
-    "approverOwner": "Zatwierdza {{name}}.",
-    "approverAdmins": "Zatwierdza administrator.",
     "skillsTitle": "Umiejętności przestrzeni roboczej",
     "skillsHelp": "Instrukcje, które {{name}} otwiera, gdy ich potrzebuje.",
     "importCard": "Z innej aplikacji",
@@ -8650,26 +8617,10 @@
     "onlyContext": "Tylko kontekst przestrzeni roboczej",
     "noChannelsReview": "Brak kanałów: wołaj go przez @ lub wiadomością bezpośrednią",
     "editSection": "Edytuj: {{section}}",
-    "hints": {
-      "role": "Wybierz punkt wyjścia",
-      "identity": "Wołany jako @{{handle}}",
-      "instructions": "ciąg dalszy tutaj",
-      "tools_one": "Dostęp do {{count}} aplikacji",
-      "tools_few": "Dostęp do {{count}} aplikacji",
-      "tools_many": "Dostęp do {{count}} aplikacji",
-      "tools_other": "Dostęp do {{count}} aplikacji",
-      "noTools": "Brak aplikacji: tylko rozmawia",
-      "where_one": "Dołącza do {{count}} kanału",
-      "where_few": "Dołącza do {{count}} kanałów",
-      "where_many": "Dołącza do {{count}} kanałów",
-      "where_other": "Dołącza do {{count}} kanału",
-      "review": "Wszystko możesz później zmienić w profilu"
-    },
     "noChannelsYet": "Na razie brak kanałów",
     "preview": {
       "label": "Podgląd agenta",
       "title": "Podgląd",
-      "draft": "Wersja robocza",
       "show": "Pokaż szczegóły",
       "hide": "Ukryj szczegóły",
       "uses": "Może używać",
@@ -12585,7 +12536,6 @@
   "jev": {
     "title": "Jev",
     "about": "Szybki model od TypeSafe, stworzony do szybkich decyzji. agentes.chat zadaje mu drobne pytania, na przykład kto ma odpowiedzieć. Płacisz bezpośrednio TypeSafe albo przez OpenRouter w tej samej cenie.",
-    "lead": "Pomaga twoim agentom działać jak zespół.",
     "how": "Jak działa Jev",
     "why": {
       "route": "Wybiera, kto odpowiada",
@@ -12604,7 +12554,6 @@
       "openKeys": "Otwórz klucze API",
       "paste": "Wklej go tutaj",
       "placeholder": "Twój klucz TypeSafe",
-      "sealed": "Zaszyfrowany na tym serwerze. Nie zostanie już pokazany.",
       "invalid": "TypeSafe nie przyjął tego klucza. Skopiuj go ponownie ze strony kluczy.",
       "savedNoCredit": "Zapisano. Doładuj środki w TypeSafe, a Jev ruszy sam."
     },
@@ -12663,11 +12612,6 @@
     "of": "należy do: {{name}}",
     "moreSpeed": "Szybkość i okno kontekstu",
     "whoThinks": "Kto myśli",
-    "thinks_one": "{{names}} myśli z tym kontem",
-    "thinks_few": "{{names}} myślą z tym kontem",
-    "thinks_many": "{{names}} myślą z tym kontem",
-    "thinks_other": "{{names}} myślą z tym kontem",
-    "thinksNone": "Żaden agent nie myśli z tym kontem",
     "bulk": {
       "sub": "Wybierz AI, a potem agentów, którzy mają jej używać."
     },
@@ -12689,7 +12633,6 @@
     },
     "order": {
       "title": "Kolejność użycia",
-      "tip": "Którego konta agenci używają najpierw",
       "sub": "Po osiągnięciu limitu agenci przechodzą na kolejne konto.",
       "group": "{{maker}} · {{computer}}",
       "signedOut": "Rozłączono · pominięte",
@@ -12826,7 +12769,6 @@
       "keyTitle": "Wklej tutaj klucz",
       "keyLabel": "Klucz {{plan}}",
       "keyShape": "To nie wygląda na klucz {{plan}}. Skopiuj cały klucz.",
-      "keySafe": "Klucz trafia zaszyfrowany na {{computer}} i zostaje tylko tam.",
       "keySendFailed": "Nie udało się wysłać klucza. Sprawdź, czy jest cały, i spróbuj ponownie.",
       "keySending": "Wysyłanie klucza na {{computer}}…",
       "keySent": "Klucz wysłany. Kończenie logowania na komputerze {{computer}}.",
@@ -13211,7 +13153,6 @@
       "keyPlaceholder": "Wklej tutaj",
       "test": "Sprawdź",
       "tested": "Działa. Teraz wiadomości głosowe trafiają do agentów jako tekst.",
-      "sealed": "Przechowywany w postaci zaszyfrowanej na twoim serwerze i nigdy więcej nie pokazywany.",
       "leaves": "Dźwięk z wiadomości głosowych trafia do {{name}}, aby stać się tekstem.",
       "invalid": "Zapisany klucz nie otwiera się na tym serwerze. Wklej go ponownie."
     },
@@ -15528,7 +15469,6 @@
       "open": "Podłącz miejsce na dane",
       "edit": "Edytuj połączenie",
       "pickTitle": "Gdzie jest twoje miejsce na dane?",
-      "pickText": "Wybierz usługę. Pokażemy, gdzie tam kliknąć i co tu wkleić.",
       "provider": {
         "r2": "Cloudflare R2",
         "s3": "Amazon S3",
@@ -15966,7 +15906,6 @@
     "searchPlaceholder": "Szukaj po nazwie lub po tym, co robi",
     "empty": "Żadna aplikacja nie pasuje do „{{q}}”",
     "emptyText": "Możesz połączyć dowolną usługę po jej adresie.",
-    "none": "Agenci zaczną pracować w twoich narzędziach, tylko z dostępem, na który pozwolisz.",
     "noneTitle": "Połącz aplikacje swojego zespołu",
     "noneTitlePersonal": "Połącz swoje aplikacje",
     "connectedFilter": "Połączone",
@@ -16512,7 +16451,6 @@
     "toolsName": "Narzędzia {{name}}",
     "connect": "Połącz",
     "apiKey": "Klucz API",
-    "apiKeyHelp": "Przechowywany na serwerze w postaci zaszyfrowanej. Nikt już go nie zobaczy.",
     "apiKeyInvalid": "Wklej klucz API (co najmniej 8 znaków).",
     "serverUrl": "Adres serwera MCP",
     "serverUrlInvalid": "Użyj adresu, który zaczyna się od https://.",
@@ -17579,7 +17517,6 @@
     "lead_few": "Posortowaliśmy {{count}} narzędzia {{name}}. To, czego nie umieliśmy ocenić, prosi o twoje zatwierdzenie.",
     "lead_many": "Posortowaliśmy {{count}} narzędzi {{name}}. To, czego nie umieliśmy ocenić, prosi o twoje zatwierdzenie.",
     "lead_other": "Posortowaliśmy {{count}} narzędzia {{name}}. To, czego nie umieliśmy ocenić, prosi o twoje zatwierdzenie.",
-    "catalogLead": "Narzędzia {{name}}, które mogą dostać agenci. Wszystko, co wrażliwe, zawsze prosi o zatwierdzenie.",
     "all_one": "{{count}} narzędzie według tematu",
     "all_few": "Wszystkie {{count}} narzędzia według tematu",
     "all_many": "Wszystkie {{count}} narzędzi według tematu",
@@ -17767,7 +17704,6 @@
     "toolsTitle": "Co robi {{name}}",
     "whoTitle": "Kto może używać {{name}}",
     "oauthHelp": "Autoryzujesz na stronie {{name}} i wracasz tutaj.",
-    "urlHelp": "Adres https serwera.",
     "name": "Nazwa",
     "namePlaceholder": "Np. Wsparcie",
     "continueIn": "Kontynuuj w {{name}}",
@@ -17893,7 +17829,6 @@
       "undo": "Cofnij",
       "refused": "Serwer nie przyjął tych nagłówków. Sprawdź ich wartości albo połącz go kluczem API."
     },
-    "nothingYet": "Agenci nic nie dostaną, dopóki nie wybierzesz, kto z tego korzysta.",
     "replace": "Zastępuje obecne logowanie. Kto z niego korzysta, pozostaje bez zmian.",
     "replaceUnchecked": "Zaloguj się na to samo konto co wcześniej. Nie możemy sprawdzić, które to konto, a kto z niego korzysta, pozostaje bez zmian.",
     "newAccountUnchecked": "Zaloguj się na konto, które nie jest jeszcze połączone, bo nie możemy tego sprawdzić.",
@@ -17986,10 +17921,8 @@
       "render": "Render",
       "other": "Inny serwer"
     },
-    "nameHelp": "Jak baza danych będzie się wyświetlać tobie i agentom.",
     "namePlaceholder": "Np. Produkcja",
     "url": "Adres bazy danych",
-    "urlHelp": "Zaczyna się od postgres://. Zapisany w postaci zaszyfrowanej. Nikt go już nie zobaczy, nawet agenci.",
     "urlPlaceholder": "postgres://user:haslo@host/db",
     "urlInvalid": "Wklej adres zaczynający się od postgres:// albo wypełnij pola w sekcji Zaawansowane.",
     "scope": "Które bazy",
@@ -18198,7 +18131,6 @@
     "addressInvalid": "Wpisz prawidłowy adres e-mail, na przykład ty@firma.com.",
     "icloudHint": "Użyj adresu iCloud Mail, na przykład imie@icloud.com, nawet jeśli twoje Konto Apple używa {{name}}.",
     "password": "Hasło aplikacji",
-    "passwordHelp": "Przechowywane w postaci zaszyfrowanej na serwerze. Nikt go już nie zobaczy.",
     "passwordInvalid": "Wklej hasło aplikacji.",
     "whatIs": "Co to jest hasło aplikacji?",
     "whatIsText": "Hasło tylko dla agentów. Tworzysz je na stronie swojej poczty i możesz je usunąć w dowolnej chwili, bez zmiany własnego hasła.",
@@ -19568,8 +19500,6 @@
         "automation": "Automatyzacja"
       }
     },
-    "leadCloud": "Gdzie pracują twoi agenci: komputer przestrzeni roboczej i urządzenia, które podłączają osoby z zespołu.",
-    "lead": "Agenci mogą pracować na połączonych komputerach i telefonach oraz w przeglądarkach.",
     "connect": "Podłącz urządzenie",
     "connectPhone": "Podłącz telefon",
     "connectComputer": "Podłącz komputer",
@@ -20945,11 +20875,9 @@
       "secretDelivered": "Przekazano",
       "secretDeclined": "Odmówiono",
       "someone": "ktoś",
-      "when": "Kiedy",
       "sent": "Co wysłano",
       "details": "Szczegóły",
       "hidden": "ukryte",
-      "sentHint": "Hasła i klucze nigdy nie są tu przechowywane. Długie teksty są skracane.",
       "tech": "Szczegóły techniczne",
       "techAction": "Akcja",
       "techTool": "Narzędzie",
@@ -21256,7 +21184,6 @@
     "removeDefaultBlocked": "Zanim usuniesz ten klucz, wybierz inny domyślny.",
     "provider": "Dostawca",
     "keysTitle": "Klucze dostawców",
-    "keysSubtitle": "Zaszyfrowane na serwerze i już nigdy niepokazywane. Agenci używają klucza, który wybierzesz.",
     "keyEndsIn": "Kończy się na {{hint}}",
     "keyAdded": "Dodano {{when}}",
     "makeDefault": "Ustaw jako domyślny",
@@ -21371,8 +21298,7 @@
           "appHint": "To nic nie kosztuje: wybierz API i skopiuj klucz aplikacji.",
           "openSite": "Otwórz GIPHY Developers",
           "paste": "Wklej go tutaj",
-          "placeholder": "Twój klucz GIPHY",
-          "sealed": "Zaszyfrowany na tym serwerze. Już nigdy się nie pokaże."
+          "placeholder": "Twój klucz GIPHY"
         },
         "state": {
           "off": "Wyłączony",
@@ -21401,7 +21327,6 @@
       "channels": "Kanały i osoby na pasku bocznym",
       "roles": "Zapraszanie osób, z rolami określającymi, co każda może robić",
       "admin": "Zatwierdzanie za innych i dziennik audytu, z powrotem w Ustawieniach",
-      "stays": "Twoi agenci, rozmowy, rutyny i pliki zostają bez zmian.",
       "name": "Nazwa przestrzeni roboczej",
       "confirm": "Przełącz na zespół",
       "done": "{{name}} to teraz przestrzeń zespołu."
@@ -21417,7 +21342,6 @@
       "others_few": "Pozostałe {{count}} osoby tutaj też tak to zobaczą",
       "others_many": "Pozostałych {{count}} osób tutaj też tak to zobaczy",
       "others_other": "Pozostałe {{count}} osoby tutaj też tak to zobaczą",
-      "stays": "Nic nie ginie: agenci, rozmowy, rutyny, pliki i dostęp każdej osoby zostają bez zmian.",
       "confirm": "Przełącz na osobistą",
       "done": "Ta przestrzeń robocza jest teraz osobista."
     },
@@ -24233,7 +24157,7 @@
     "pictureNow": "Przed chwilą",
     "choose": "Wybierz komputer",
     "status": {
-      "available": "Dostępny · nikt go nie używa",
+      "available": "Dostępny",
       "working": "Pracuje · {{now}}",
       "workingPlain": "Pracuje",
       "needsYou": "Potrzebuje ciebie · {{ask}}",
@@ -24834,7 +24758,6 @@
     "search": "Szukaj agentów",
     "list": "Agenci",
     "empty": "Żaden agent nie pasuje do „{{q}}”",
-    "noConnectors": "Brak aplikacji",
     "more": "+{{count}}"
   },
   "dashboards": {
@@ -25002,7 +24925,6 @@
       "stillWorking": "Nadal pracuje. Prawdziwe dane mogą zająć minutę lub dwie.",
       "failedTitle": "{{name}}: nie udało się zbudować",
       "whoButton": "Kto się nim zajmuje: {{name}}",
-      "whoHint": "Ten, kto się nim zajmuje, buduje widżet z tego, co czyta przez swoje aplikacje.",
       "alert": "Alert",
       "alertOn": "Alert włączony",
       "alertDone": "Gotowe",
@@ -25804,7 +25726,6 @@
       "text": "Użyj subskrypcji, którą już masz. W Twoim planie nic się nie zmienia.",
       "others": "Inny plan",
       "free": "Zacznij za darmo",
-      "without": "Bez AI agenci nie odpowiadają.",
       "later": "Nie teraz"
     }
   },
