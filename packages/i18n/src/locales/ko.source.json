@@ -30213,9 +30213,6 @@
   "media.gifs.attribution": {
     "value": "Powered by GIPHY"
   },
-  "media.gifs.hint": {
-    "value": "One click sends"
-  },
   "media.gifs.categories.celebrate": {
     "value": "Celebrate"
   },
@@ -30257,9 +30254,6 @@
   },
   "media.stickers.empty": {
     "value": "No stickers found."
-  },
-  "media.stickers.foot": {
-    "value": "Made from each agent's look"
   },
   "correctionAsk.title": {
     "value": "Want {{name}} to redo it or explain what was missing?"
@@ -63811,14 +63805,8 @@
   "call.reconnecting": {
     "value": "Reconnecting"
   },
-  "call.chip.listening": {
-    "value": "Listening"
-  },
   "call.chip.thinking": {
     "value": "Thinking"
-  },
-  "call.chip.speaking": {
-    "value": "Speaking"
   },
   "call.joiningSoon": {
     "value": "{{name}} will join in a moment"

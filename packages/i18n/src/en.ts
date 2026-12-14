@@ -13479,7 +13479,6 @@ export const en = {
       error: "Couldn't search GIFs right now.",
       retry: "Try again",
       attribution: "Powered by GIPHY",
-      hint: "One click sends",
       categories: {
         celebrate: "Celebrate",
         thanks: "Thanks",
@@ -13498,7 +13497,6 @@ export const en = {
       search: "Search stickers",
       clear: "Clear search",
       empty: "No stickers found.",
-      foot: "Made from each agent's look",
     },
   },
   correctionAsk: {
@@ -28193,9 +28191,7 @@ export const en = {
     reconnecting: "Reconnecting",
     /** An agent's state on its tile. */
     chip: {
-      listening: "Listening",
       thinking: "Thinking",
-      speaking: "Speaking",
     },
     /** An agent waiting for its voice to start: never "full" or "unavailable". */
     joiningSoon: "{{name}} will join in a moment",
