@@ -7,7 +7,7 @@ export const PLUGIN_IDS = ["whatsapp", "x-api", "telegram", "app-store-connect",
 export type PluginId = (typeof PLUGIN_IDS)[number];
 export const isPluginId = (v: unknown): v is PluginId => PLUGIN_IDS.some((id) => id === v);
 
-/** A step of the flow: a person's (`keys`, `file`, `token`, `scan`, `signIn`, `ask`, `terminal`) or the server's. */
+/** A step of the flow: a person's (`keys`, `file`, `token`, `scan`, `signIn`, `ask`, `device`) or the server's. */
 export type PluginStep =
   | "keys"
   | "file"
@@ -17,7 +17,7 @@ export type PluginStep =
   | "scan"
   | "signIn"
   | "ask"
-  | "terminal"
+  | "device"
   | "check";
 
 /** What a person fills in: `text` (an id, shown back), `secret` (never shown again), `file` (a key file's text). */
@@ -55,9 +55,9 @@ export type PluginStatus = "installing" | "waiting" | "ready" | "broken" | "fail
 export interface PluginDetail {
   /** A code to scan with the phone (WhatsApp). */
   qr?: string;
-  /** A code to type on the phone instead (WhatsApp). */
+  /** A code to type: on the phone instead of scanning (WhatsApp), or on the service's page (HeyGen). */
   code?: string;
-  /** The service's sign-in page (X). */
+  /** The service's sign-in page (X), or where its code is typed (HeyGen). */
   url?: string;
   callbackUrl?: string;
   /** The phone linked it; `phase` says what follows. */
@@ -75,10 +75,6 @@ export interface PluginDetail {
   /** The bot's link (Telegram). */
   link?: string;
   phone?: string;
-  /** What the person runs in the agent's terminal to sign the program in (HeyGen). */
-  command?: string;
-  /** How the account pays for what the program does (HeyGen): its plan's credits, its API balance, or by use. */
-  billing?: "subscription" | "wallet" | "usage_based";
 }
 
 export interface PluginInstall {

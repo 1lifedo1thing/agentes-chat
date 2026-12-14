@@ -59,16 +59,6 @@ export function pluginErrorText(
   });
 }
 
-/** How a HeyGen account pays, as its words' key under `plugins.heygen.billing`. */
-const BILLING = { subscription: "subscription", wallet: "wallet", usage_based: "usageBased" } as const;
-
-/** How the account pays for what the plugin does (HeyGen's `billing`), in words; null where the server didn't say. */
-export function pluginBillingText(t: TFunction, install: Pick<PluginInstall, "plugin" | "detail">): string | null {
-  const billing = install.detail.billing;
-  if (install.plugin !== "heygen" || !billing || !(billing in BILLING)) return null;
-  return t(`plugins.heygen.billing.${BILLING[billing]}`);
-}
-
 /** A Google service account's address, from its key's JSON; null for anything else. */
 export function serviceAccountEmail(text: string): string | null {
   try {
