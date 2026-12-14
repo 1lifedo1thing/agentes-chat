@@ -31,6 +31,8 @@ interface Grant extends SharedTab {
   agent: BrowserAgent;
   /** Set by the agent's own action on the page. Until then, or its next command, the grant follows the tab's site. */
   follow?: Follow;
+  /** A page began to load in the tab. Its new document is not covered until the grant is shown there again. */
+  loading?: boolean;
 }
 export type Approve = (question: Prompt) => Promise<boolean>;
 type Context = {
@@ -209,7 +211,10 @@ export class Tabs {
       grant.origin = site.origin;
       this.changed();
     }
-    if (change.status !== "complete") return;
+    if (change.status !== "complete") {
+      if (change.status === "loading") grant.loading = true;
+      return;
+    }
     try {
       const look = indicator(grant.agent);
       const next = await inject(tabId, {
@@ -223,6 +228,7 @@ export class Tabs {
       }
       grant.documentId = next.documentId;
       grant.title = next.text;
+      grant.loading = false;
       await this.indicators.show(tabId, grant.agentId, look);
       this.changed();
     } catch {
@@ -240,12 +246,11 @@ export class Tabs {
   private async loaded(handle: string, active: () => boolean) {
     const grant = this.grants.get(handle);
     const tab = grant && (await chrome.tabs.get(grant.tabId).catch(() => undefined));
-    if (!grant || !tab || (tab.status !== "loading" && !tab.pendingUrl)) return grant;
+    if (!grant || !tab || (!grant.loading && tab.status !== "loading" && !tab.pendingUrl)) return grant;
     const same = () => active() && this.grants.get(handle) === grant;
     await settled(grant.tabId, same).catch(() => {});
     const end = Date.now() + 3000;
-    for (const before = grant.documentId; same() && grant.documentId === before && Date.now() < end; )
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    while (same() && grant.loading && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 50));
     return this.grants.get(handle);
   }
 
