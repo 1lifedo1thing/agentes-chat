@@ -7777,6 +7777,10 @@ html:not([data-pointer]) .ac-seg__item:focus-visible {
     translate: 0 calc(0.5lh - var(--cap-mid) - 7px);
   }
 }
+/* In a flex row that centres it already: the row's middle, which is its capitals' within --cap-mid. */
+.ac-hint.ac-hint--centred {
+  translate: 0 calc(-1 * var(--cap-mid));
+}
 .ac-hint:hover,
 .ac-hint[data-state="open"] {
   color: var(--ink);

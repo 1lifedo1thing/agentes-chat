@@ -4013,7 +4013,6 @@
   },
   "approvalsLevel": {
     "title": "승인",
-    "lead": "{{name}}이(가) 실행 전에 사람에게 묻는 경우.",
     "always": {
       "title": "항상 묻기",
       "text": "여기서든, 컴퓨터에서든, 앱에서든 무언가를 바꾸기 전에 묻습니다.",
@@ -4039,7 +4038,6 @@
     "everyAgent": "워크스페이스의 모든 에이전트에 적용",
     "follows": "{{level}} · 워크스페이스 설정",
     "edit": "변경",
-    "workspaceLead": "에이전트가 실행 전에 사람에게 묻는 경우.",
     "workspaceHelp": "누군가 에이전트 페이지에서 따로 바꾸기 전까지 각 에이전트는 이 선택을 따릅니다.",
     "ownAgents_other": "에이전트 {{count}}개는 자체 선택이 있어 바뀌지 않습니다."
   },
@@ -8875,7 +8873,6 @@
       "criterionShort": "조건 편집",
       "hint": "칸을 벗어나거나 Esc를 누르면 저장돼요."
     },
-    "askTitle": "{{name}}에게 이 작업 맡기기",
     "after": {
       "label": "다른 작업 다음에",
       "value": "#{{number}} 다음",
@@ -8886,8 +8883,6 @@
       "waits": "#{{number}}이(가) 완료되면 {{name}}이(가) 시작해요",
       "startNow": "지금 시작"
     },
-    "askText": "{{name}}이(가) 필요한 내용을 읽고, 여기에 계획을 댓글로 남긴 뒤 진행해요.",
-    "askText_female": "{{name}}이(가) 필요한 내용을 읽고, 여기에 계획을 댓글로 남긴 뒤 진행해요.",
     "askFirst": "팀의 첫 작업을 만드는 걸 도와주세요.",
     "askButton": "{{name}}에게 맡기기",
     "askSection": "에이전트에게 맡기기",
@@ -9564,8 +9559,7 @@
     "health": {
       "ok": "이번 주 {{total}}번 중 {{ok}}번 정상",
       "skipped_other": "{{count}}번 건너뜀",
-      "failed_other": "{{count}}번 실패",
-      "none": "이번 주 실행 기록 없음"
+      "failed_other": "{{count}}번 실패"
     },
     "usage": {
       "runs_other": "실행 {{count}}번",
@@ -10112,7 +10106,6 @@
       "agentOn": "{{computer}} · {{state}}",
       "open": "새 미션",
       "title": "새 미션",
-      "text": "에이전트에게 맡기는 긴 프로젝트예요. 에이전트가 계획을 제안하고, 자기 컴퓨터에서 작업하며, 스레드에서 결정과 검토를 요청해요.",
       "goal": "목표",
       "goalPlaceholder": "예: 현재 웹 앱을 바탕으로 Expo로 agentes.chat 모바일 앱 만들기.",
       "agent": "에이전트",
@@ -10125,7 +10118,6 @@
       "dmWith": "{{name}}과(와)의 DM",
       "homeHint": "미션에는 스레드가 생겨요. {{name}}은(는) 그곳에서 이야기하고, 결정을 요청하고, 작업을 보여 줘요.",
       "offline": "{{name}}이(가) 오프라인이에요. 다시 연결되면 계획이 시작돼요.",
-      "approvals": "기본적으로 머지, 배포, 롤백은 승인을 요청해요",
       "start": "미션 시작",
       "created": "미션을 만들었어요. {{name}}이(가) 계획을 세우고 있어요.",
       "who": "프로그래밍 담당"
@@ -10756,7 +10748,6 @@
       "participants": "참석자",
       "participantsSearch": "사람과 에이전트 검색",
       "participantsEmpty": "그 이름을 가진 사람이 없어요.",
-      "participantsHelp": "참석하는 에이전트는 안건을 받고 미리 요약을 준비할 수 있어요.",
       "location": "장소 또는 링크",
       "locationPlaceholder": "회의실, 주소 또는 통화 링크",
       "description": "설명",
@@ -11050,7 +11041,6 @@
       "askLodi": "{{name}}에게 부탁하기",
       "askPlaceholder": "무엇을 바꿀지 말해 주세요. 예: 판매자별 매출 추가",
       "askSend": "요청",
-      "askHelp": "적용하기 전에는 아무것도 바뀌지 않아요.",
       "proposal": "{{name}}이(가) 변경을 제안해요",
       "proposalAsked": "요청: “{{words}}”",
       "proposalSame": "텍스트가 그대로예요. 다른 방식으로 부탁해 보세요.",
@@ -11929,10 +11919,6 @@
         "worktree": "요청마다 자체 worktree, Git·파일·화면·터미널 포함",
         "anyAi": "어떤 AI든: Claude Code, Codex, OpenCode 또는 키로 쓰는 모델",
         "beside": "대화 옆에서 파일을 편집하고 터미널을 엽니다"
-      },
-      "removed": {
-        "paste": "채팅과 에디터 사이에서 코드 복사·붙여넣기",
-        "watch": "에이전트가 끝날 때까지 터미널 지켜보기"
       }
     },
     "title": "코드",
@@ -12713,7 +12699,6 @@
     "deleteTitle": "{{title}}을(를) 휴지통으로 옮길까요?",
     "deleteText": "Wiki 휴지통에 30일 동안 보관되고, 거기서 복원할 수 있어요. 그동안 이 페이지로 가는 링크는 “만들 페이지”가 돼요.",
     "deleted": "{{title}}을(를) 휴지통으로 옮겼어요.",
-    "noBacklinksHint": "아직 이 페이지를 링크한 페이지가 없어요.",
     "allVersions": "버전 {{count}}개 모두 보기",
     "historyText": "저장할 때마다 누가 만들고 누가 요청했는지와 함께 버전이 남아요.",
     "pickVersion": "바뀐 내용을 보려면 버전을 고르세요.",
@@ -12724,8 +12709,7 @@
       "count_other": "최근 7일 사용 횟수",
       "week_other": "이번 주 {{count}}회 참조",
       "last": "{{name}}이(가) {{when}} 사용했어요",
-      "lastIn": "{{name}}이(가) {{when}} #{{channel}}에서 답하며 사용했어요",
-      "none": "아직 이 페이지를 쓴 에이전트가 없어요."
+      "lastIn": "{{name}}이(가) {{when}} #{{channel}}에서 답하며 사용했어요"
     },
     "editedWhen": "{{when}} 편집",
     "access": {
@@ -13464,7 +13448,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "사람과 에이전트가 만들거나 업로드한 모든 것.",
     "search": "파일 검색",
     "loadMore": "더 불러오기",
     "kind": "유형",
@@ -22115,8 +22098,6 @@
       "computerWait": "컴퓨터 대기 중",
       "computerWaitNext": "준비되면 다시 시작해요",
       "computerOfflineNext": "켜지면 다시 시작해요",
-      "okNext": "누군가 승인하면 이어서 해요",
-      "answerNext": "누군가 답하면 이어서 해요",
       "back": "다시 시작: {{when}}",
       "whenRenews": "초기화 후",
       "whenSoon": "곧"
@@ -22460,7 +22441,6 @@
   },
   "dashboards": {
     "title": "대시보드",
-    "subtitle": "에이전트가 최신 상태로 유지하는 숫자와 차트예요.",
     "new": "새 대시보드",
     "back": "대시보드",
     "home": "내 홈",

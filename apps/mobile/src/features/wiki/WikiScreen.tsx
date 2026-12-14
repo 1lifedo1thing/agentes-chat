@@ -902,14 +902,14 @@ export function WikiPageScreen({ slug }: { slug: string }) {
                 ))}
               </>
             ) : null}
-            <SectionHeader title={t("wiki.backlinks")} count={p.backlinks.length} />
-            {p.backlinks.length === 0 ? (
-              <Text variant="footnote" tone="faint" style={styles.lead}>
-                {t("wiki.noBacklinksHint", { title: p.title })}
-              </Text>
-            ) : (
-              p.backlinks.map((b, i) => <BacklinkRow key={backlinkKey(b)} link={b} divider={i > 0} />)
-            )}
+            {p.backlinks.length > 0 ? (
+              <>
+                <SectionHeader title={t("wiki.backlinks")} count={p.backlinks.length} />
+                {p.backlinks.map((b, i) => (
+                  <BacklinkRow key={backlinkKey(b)} link={b} divider={i > 0} />
+                ))}
+              </>
+            ) : null}
             {readers.length > 0 ? (
               <>
                 <SectionHeader title={t("mobile.wiki.usedBy")} />

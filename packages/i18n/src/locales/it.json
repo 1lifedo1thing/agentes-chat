@@ -4361,7 +4361,6 @@
   },
   "approvalsLevel": {
     "title": "Approvazioni",
-    "lead": "Quando {{name}} chiede a una persona prima di agire.",
     "always": {
       "title": "Chiedere sempre",
       "text": "Chiede prima di cambiare qualsiasi cosa, qui, sul suo computer o in un’app.",
@@ -4387,7 +4386,6 @@
     "everyAgent": "Per tutti gli agenti del workspace",
     "follows": "{{level}} · del workspace",
     "edit": "Cambia",
-    "workspaceLead": "Quando gli agenti chiedono a una persona prima di agire.",
     "workspaceHelp": "Ogni agente segue questa scelta finché qualcuno non cambia la sua nella pagina dell’agente.",
     "ownAgents_one": "{{count}} agente ha una scelta propria e non cambia.",
     "ownAgents_many": "{{count}} agenti hanno una scelta propria e non cambiano.",
@@ -9563,8 +9561,6 @@
       "criterionShort": "Modifica il criterio",
       "hint": "Si salva quando esci dal campo o premi Esc."
     },
-    "askTitle": "Chiedi a {{name}} di fare questa attività",
-    "askTitle_female": "Chiedi a {{name}} di fare questa attività",
     "after": {
       "label": "Dopo un'attività",
       "value": "Dopo #{{number}}",
@@ -9575,8 +9571,6 @@
       "waits": "{{name}} inizia quando #{{number}} è fatta",
       "startNow": "Inizia ora"
     },
-    "askText": "{{name}} legge ciò che gli serve, commenta qui il piano e lo esegue.",
-    "askText_female": "{{name}} legge ciò che le serve, commenta qui il piano e lo esegue.",
     "askFirst": "Aiutami a creare le prime attività del team.",
     "askButton": "Chiedi a {{name}}",
     "askButton_female": "Chiedi a {{name}}",
@@ -10275,8 +10269,7 @@
       "skipped_other": "{{count}} saltate",
       "failed_one": "{{count}} non ha funzionato",
       "failed_many": "{{count}} non hanno funzionato",
-      "failed_other": "{{count}} non hanno funzionato",
-      "none": "Nessuna esecuzione questa settimana"
+      "failed_other": "{{count}} non hanno funzionato"
     },
     "usage": {
       "runs_one": "{{count}} esecuzione",
@@ -10929,7 +10922,6 @@
       "agentOn": "Su {{computer}} · {{state}}",
       "open": "Nuova missione",
       "title": "Nuova missione",
-      "text": "Un progetto lungo per un agente. Propone un piano, lavora sul suo computer e chiede decisioni e revisioni nel thread.",
       "goal": "Obiettivo",
       "goalPlaceholder": "Es. crea l'app mobile di agentes.chat in Expo, partendo dall'app web attuale.",
       "agent": "Agente",
@@ -10943,7 +10935,6 @@
       "homeHint": "La missione ha un thread: è lì che {{name}} parla, chiede decisioni e mostra il suo lavoro.",
       "homeHint_female": "La missione ha un thread: è lì che {{name}} parla, chiede decisioni e mostra il suo lavoro.",
       "offline": "{{name}} è offline. Il piano parte quando torna.",
-      "approvals": "Di norma merge, deploy e rollback chiedono l'approvazione",
       "start": "Avvia missione",
       "created": "Missione creata: {{name}} sta preparando il piano.",
       "who": "Chi programma"
@@ -11656,7 +11647,6 @@
       "participants": "Partecipanti",
       "participantsSearch": "Cerca persone e agenti",
       "participantsEmpty": "Nessuno con quel nome.",
-      "participantsHelp": "Gli agenti che partecipano ricevono l'ordine del giorno e possono preparare un riepilogo in anticipo.",
       "location": "Luogo o link",
       "locationPlaceholder": "Sala, indirizzo o link della chiamata",
       "description": "Descrizione",
@@ -11975,7 +11965,6 @@
       "askLodi": "Chiedi a {{name}}",
       "askPlaceholder": "Di' cosa cambiare. Es.: aggiungi le vendite per venditore",
       "askSend": "Chiedi",
-      "askHelp": "Non cambia nulla finché non applichi.",
       "proposal": "{{name}} propone una modifica",
       "proposalAsked": "Hai chiesto: “{{words}}”",
       "proposalSame": "Il testo resterebbe uguale. Prova a chiederlo in un altro modo.",
@@ -12914,10 +12903,6 @@
         "worktree": "Ogni richiesta nel suo worktree, con Git, File, Schermo e Terminale",
         "anyAi": "Qualsiasi IA: Claude Code, Codex, OpenCode o un modello tramite chiave",
         "beside": "Modifica i file e apri un terminale accanto alla conversazione"
-      },
-      "removed": {
-        "paste": "Copiare e incollare codice tra la chat e l'editor",
-        "watch": "Fissare il terminale finché l'agente non ha finito"
       }
     },
     "title": "Codice",
@@ -13744,7 +13729,6 @@
     "deleteTitle": "Spostare {{title}} nel cestino?",
     "deleteText": "Va nel cestino del wiki per 30 giorni, e puoi ripristinarla da lì. Intanto i link a questa pagina diventano “pagina da creare”.",
     "deleted": "{{title}} spostata nel cestino.",
-    "noBacklinksHint": "Ancora nessuna pagina punta qui.",
     "allVersions": "Vedi tutte le {{count}} versioni",
     "historyText": "Ogni salvataggio è una versione, con chi l'ha fatta e chi l'ha chiesta.",
     "pickVersion": "Scegli una versione per vedere cosa è cambiato.",
@@ -13759,8 +13743,7 @@
       "week_many": "{{count}} consultazioni questa settimana",
       "week_other": "{{count}} consultazioni questa settimana",
       "last": "{{name}} l'ha usata {{when}}",
-      "lastIn": "{{name}} l'ha usata {{when}}, rispondendo in #{{channel}}",
-      "none": "Nessun agente l'ha ancora usata."
+      "lastIn": "{{name}} l'ha usata {{when}}, rispondendo in #{{channel}}"
     },
     "editedWhen": "ha modificato {{when}}",
     "access": {
@@ -14578,7 +14561,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Tutto ciò che persone e agenti hanno creato o caricato.",
     "search": "Cerca file",
     "loadMore": "Carica altri",
     "kind": "Tipo",
@@ -23638,8 +23620,6 @@
       "computerWait": "Aspetta il computer",
       "computerWaitNext": "Riprende quando è pronto",
       "computerOfflineNext": "Riprende quando si accende",
-      "okNext": "Continua quando qualcuno approva",
-      "answerNext": "Continua quando qualcuno risponde",
       "back": "Riprende {{when}}",
       "whenRenews": "quando si rinnova",
       "whenSoon": "tra un attimo"
@@ -24005,7 +23985,6 @@
   },
   "dashboards": {
     "title": "Dashboard",
-    "subtitle": "Numeri e grafici che gli agenti tengono aggiornati.",
     "new": "Nuova dashboard",
     "back": "Dashboard",
     "home": "La mia Home",

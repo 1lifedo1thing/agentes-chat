@@ -4032,7 +4032,6 @@
   },
   "approvalsLevel": {
     "title": "Persetujuan",
-    "lead": "Kapan {{name}} bertanya kepada seseorang sebelum bertindak.",
     "always": {
       "title": "Selalu tanya",
       "text": "Bertanya sebelum mengubah apa pun, di sini, di komputernya, atau di aplikasi.",
@@ -4058,7 +4057,6 @@
     "everyAgent": "Untuk semua agen di workspace",
     "follows": "{{level}} · dari workspace",
     "edit": "Ubah",
-    "workspaceLead": "Kapan agen bertanya kepada seseorang sebelum bertindak.",
     "workspaceHelp": "Setiap agen mengikuti pilihan ini sampai seseorang mengubah pilihannya di halaman agen.",
     "ownAgents_other": "{{count}} agen punya pilihan sendiri dan tidak berubah."
   },
@@ -8917,8 +8915,6 @@
       "criterionShort": "Edit kriteria",
       "hint": "Tersimpan saat kamu keluar dari kolom atau menekan Esc."
     },
-    "askTitle": "Minta {{name}} mengerjakan tugas ini",
-    "askTitle_female": "Minta {{name}} mengerjakan tugas ini",
     "after": {
       "label": "Setelah tugas lain",
       "value": "Setelah #{{number}}",
@@ -8929,8 +8925,6 @@
       "waits": "{{name}} mulai saat #{{number}} selesai",
       "startNow": "Mulai sekarang"
     },
-    "askText": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya.",
-    "askText_female": "{{name}} membaca apa yang dibutuhkannya, menulis rencananya di sini, lalu mengerjakannya.",
     "askFirst": "Bantu aku membuat tugas pertama tim.",
     "askButton": "Minta {{name}}",
     "askButton_female": "Minta {{name}}",
@@ -9609,8 +9603,7 @@
     "health": {
       "ok": "{{ok}} dari {{total}} berhasil minggu ini",
       "skipped_other": "{{count}} dilewati",
-      "failed_other": "{{count}} gagal",
-      "none": "Tidak ada yang jalan minggu ini"
+      "failed_other": "{{count}} gagal"
     },
     "usage": {
       "runs_other": "{{count}} proses",
@@ -10165,7 +10158,6 @@
       "agentOn": "Di {{computer}} · {{state}}",
       "open": "Misi baru",
       "title": "Misi baru",
-      "text": "Proyek panjang untuk agen. Agen mengusulkan rencana, bekerja di komputernya, dan meminta keputusan serta tinjauan di utas.",
       "goal": "Tujuan",
       "goalPlaceholder": "Misalnya, bangun aplikasi seluler agentes.chat dengan Expo, berdasarkan aplikasi web saat ini.",
       "agent": "Agen",
@@ -10179,7 +10171,6 @@
       "homeHint": "Misi mendapat utas: di sanalah {{name}} berbicara, meminta keputusan, dan menunjukkan hasil kerjanya.",
       "homeHint_female": "Misi mendapat utas: di sanalah {{name}} berbicara, meminta keputusan, dan menunjukkan hasil kerjanya.",
       "offline": "{{name}} sedang offline. Rencana dimulai saat ia kembali.",
-      "approvals": "Secara default, merge, deploy, dan rollback meminta persetujuan",
       "start": "Mulai misi",
       "created": "Misi dibuat: {{name}} sedang menyusun rencananya.",
       "who": "Siapa yang menulis kode"
@@ -10816,7 +10807,6 @@
       "participants": "Peserta",
       "participantsSearch": "Cari orang dan agen",
       "participantsEmpty": "Tidak ada yang bernama itu.",
-      "participantsHelp": "Agen yang ikut serta mendapat agendanya dan bisa menyiapkan ringkasan sebelumnya.",
       "location": "Lokasi atau tautan",
       "locationPlaceholder": "Ruangan, alamat, atau tautan panggilan",
       "description": "Deskripsi",
@@ -11110,7 +11100,6 @@
       "askLodi": "Minta ke {{name}}",
       "askPlaceholder": "Sebutkan apa yang perlu diubah. Misalnya: tambahkan penjualan per penjual",
       "askSend": "Minta",
-      "askHelp": "Tidak ada yang berubah sampai Anda menerapkannya.",
       "proposal": "{{name}} mengusulkan perubahan",
       "proposalAsked": "Anda meminta: “{{words}}”",
       "proposalSame": "Teksnya akan tetap sama. Coba minta dengan cara lain.",
@@ -11992,10 +11981,6 @@
         "worktree": "Setiap permintaan di worktree-nya sendiri, dengan Git, File, Layar, dan Terminal",
         "anyAi": "AI apa pun: Claude Code, Codex, OpenCode, atau model lewat kuncinya",
         "beside": "Edit file dan buka terminal di samping percakapan"
-      },
-      "removed": {
-        "paste": "Salin-tempel kode antara chat dan editor",
-        "watch": "Menunggui terminal sampai agen selesai"
       }
     },
     "title": "Kode",
@@ -12776,7 +12761,6 @@
     "deleteTitle": "Pindahkan {{title}} ke sampah?",
     "deleteText": "Halaman masuk ke sampah wiki selama 30 hari, dan bisa dipulihkan dari sana. Sementara itu, tautan ke halaman ini menjadi “halaman untuk dibuat”.",
     "deleted": "{{title}} dipindahkan ke sampah.",
-    "noBacklinksHint": "Belum ada halaman yang menautkan ke sini.",
     "allVersions": "Lihat semua {{count}} versi",
     "historyText": "Setiap simpanan adalah versi, lengkap dengan siapa yang membuatnya dan siapa yang memintanya.",
     "pickVersion": "Pilih versi untuk melihat apa yang berubah.",
@@ -12787,8 +12771,7 @@
       "count_other": "kali dipakai dalam 7 hari terakhir",
       "week_other": "{{count}} kali dirujuk minggu ini",
       "last": "{{name}} memakainya {{when}}",
-      "lastIn": "{{name}} memakainya {{when}}, saat menjawab di #{{channel}}",
-      "none": "Belum ada agen yang memakainya."
+      "lastIn": "{{name}} memakainya {{when}}, saat menjawab di #{{channel}}"
     },
     "editedWhen": "mengedit {{when}}",
     "access": {
@@ -13528,7 +13511,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Semua yang dibuat atau diunggah orang dan agen.",
     "search": "Cari file",
     "loadMore": "Muat lebih banyak",
     "kind": "Jenis",
@@ -22227,8 +22209,6 @@
       "computerWait": "Menunggu komputer",
       "computerWaitNext": "Lanjut saat komputer siap",
       "computerOfflineNext": "Lanjut saat komputer menyala",
-      "okNext": "Lanjut saat ada yang menyetujui",
-      "answerNext": "Lanjut saat ada yang menjawab",
       "back": "Lanjut {{when}}",
       "whenRenews": "saat diperbarui",
       "whenSoon": "sebentar lagi"
@@ -22572,7 +22552,6 @@
   },
   "dashboards": {
     "title": "Dasbor",
-    "subtitle": "Angka dan grafik yang dijaga tetap terbaru oleh agen.",
     "new": "Dasbor baru",
     "back": "Dasbor",
     "home": "Berandaku",

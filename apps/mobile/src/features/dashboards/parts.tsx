@@ -158,11 +158,13 @@ export function useBoardAudience() {
               .map((r) => r.name)
               .join(", ") || t("dashboards.audience.roles")
           : t("dashboards.audience.private");
-    const by = board.owner
-      ? board.owner.kind === "person" && board.mine
-        ? t("dashboards.meta.byYou")
-        : t("dashboards.meta.by", { name: board.owner.name })
-      : undefined;
+    // A board only you see leaves out who made it, as the web's.
+    const by =
+      board.owner && board.audience !== "private"
+        ? board.owner.kind === "person" && board.mine
+          ? t("dashboards.meta.byYou")
+          : t("dashboards.meta.by", { name: board.owner.name })
+        : undefined;
     return { title: who, ...(by ? { subtitle: by } : {}) };
   };
 }

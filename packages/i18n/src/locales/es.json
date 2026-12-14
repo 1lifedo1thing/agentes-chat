@@ -4347,7 +4347,6 @@
   },
   "approvalsLevel": {
     "title": "Aprobaciones",
-    "lead": "Cuándo {{name}} pregunta a una persona antes de actuar.",
     "always": {
       "title": "Preguntar siempre",
       "text": "Pregunta antes de cambiar cualquier cosa, aquí, en su computadora o en una app.",
@@ -4373,7 +4372,6 @@
     "everyAgent": "Para todos los agentes del workspace",
     "follows": "{{level}} · del workspace",
     "edit": "Cambiar",
-    "workspaceLead": "Cuándo los agentes preguntan a una persona antes de actuar.",
     "workspaceHelp": "Cada agente sigue esta elección hasta que alguien cambie la suya en la página del agente.",
     "ownAgents_one": "{{count}} agente tiene su propia elección y no cambia.",
     "ownAgents_many": "{{count}} agentes tienen su propia elección y no cambian.",
@@ -9497,8 +9495,6 @@
       "criterionShort": "Editar el criterio",
       "hint": "Se guarda cuando sales del campo o pulsas Esc."
     },
-    "askTitle": "Pídele a {{name}} que haga esta tarea",
-    "askTitle_female": "Pídele a {{name}} que haga esta tarea",
     "after": {
       "label": "Después de una tarea",
       "value": "Después de #{{number}}",
@@ -9509,8 +9505,6 @@
       "waits": "{{name}} empieza cuando #{{number}} esté hecha",
       "startNow": "Empezar ahora"
     },
-    "askText": "{{name}} lee lo que necesita, comenta el plan aquí y lo hace.",
-    "askText_female": "{{name}} lee lo que necesita, comenta el plan aquí y lo hace.",
     "askFirst": "Ayúdame a crear las primeras tareas del equipo.",
     "askButton": "Pedírselo a {{name}}",
     "askButton_female": "Pedírselo a {{name}}",
@@ -10211,8 +10205,7 @@
       "skipped_other": "{{count}} omitidas",
       "failed_one": "{{count}} no funcionó",
       "failed_many": "{{count}} no funcionaron",
-      "failed_other": "{{count}} no funcionaron",
-      "none": "Sin ejecuciones esta semana"
+      "failed_other": "{{count}} no funcionaron"
     },
     "usage": {
       "runs_one": "{{count}} ejecución",
@@ -10858,7 +10851,6 @@
       "agentOn": "En {{computer}} · {{state}}",
       "open": "Nueva misión",
       "title": "Nueva misión",
-      "text": "Un proyecto largo para un agente. Propone un plan, trabaja en su computadora y pide decisiones y revisiones en el hilo.",
       "goal": "Objetivo",
       "goalPlaceholder": "Ej.: crear la app móvil de agentes.chat en Expo, basada en la app web actual.",
       "agent": "Agente",
@@ -10872,7 +10864,6 @@
       "homeHint": "La misión tiene un hilo: ahí {{name}} habla, pide decisiones y muestra su trabajo.",
       "homeHint_female": "La misión tiene un hilo: ahí {{name}} habla, pide decisiones y muestra su trabajo.",
       "offline": "{{name}} está sin conexión. El plan empieza cuando vuelva.",
-      "approvals": "Por defecto, merge, deploy y rollback piden aprobación",
       "start": "Empezar misión",
       "created": "Misión creada: {{name}} está armando el plan.",
       "who": "Quién programa"
@@ -11580,7 +11571,6 @@
       "participants": "Participantes",
       "participantsSearch": "Buscar personas y agentes",
       "participantsEmpty": "Nadie con ese nombre.",
-      "participantsHelp": "Los agentes que participan reciben la agenda y pueden preparar un resumen antes.",
       "location": "Lugar o enlace",
       "locationPlaceholder": "Sala, dirección o enlace de la llamada",
       "description": "Descripción",
@@ -11899,7 +11889,6 @@
       "askLodi": "Pedir a {{name}}",
       "askPlaceholder": "Di qué cambiar. Ej.: agrega las ventas por vendedor",
       "askSend": "Pedir",
-      "askHelp": "Nada cambia hasta que lo apliques.",
       "proposal": "{{name}} propone un cambio",
       "proposalAsked": "Pediste: “{{words}}”",
       "proposalSame": "El texto quedaría igual. Prueba a pedirlo de otra forma.",
@@ -12812,10 +12801,6 @@
         "worktree": "Cada pedido en su propio worktree, con Git, Archivos, Pantalla y Terminal",
         "anyAi": "Cualquier IA: Claude Code, Codex, OpenCode o un modelo por su clave",
         "beside": "Edita los archivos y abre un terminal junto a la conversación"
-      },
-      "removed": {
-        "paste": "Copiar y pegar código entre el chat y el editor",
-        "watch": "Quedarse mirando el terminal hasta que el agente termine"
       }
     },
     "title": "Código",
@@ -13642,7 +13627,6 @@
     "deleteTitle": "¿Mover {{title}} a la papelera?",
     "deleteText": "Va a la papelera de la wiki durante 30 días, y puedes restaurarla desde allí. Mientras tanto, los enlaces a ella pasan a “página por crear”.",
     "deleted": "{{title}} se movió a la papelera.",
-    "noBacklinksHint": "Ninguna página enlaza aquí todavía.",
     "allVersions": "Ver las {{count}} versiones",
     "historyText": "Cada vez que se guarda es una versión, con quién la hizo y quién la pidió.",
     "pickVersion": "Elige una versión para ver qué cambió.",
@@ -13657,8 +13641,7 @@
       "week_many": "{{count}} consultas esta semana",
       "week_other": "{{count}} consultas esta semana",
       "last": "{{name}} la usó {{when}}",
-      "lastIn": "{{name}} la usó {{when}}, respondiendo en #{{channel}}",
-      "none": "Ningún agente la ha usado todavía."
+      "lastIn": "{{name}} la usó {{when}}, respondiendo en #{{channel}}"
     },
     "editedWhen": "editó {{when}}",
     "access": {
@@ -14476,7 +14459,6 @@
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Todo lo que las personas y los agentes hicieron o subieron.",
     "search": "Buscar archivos",
     "loadMore": "Cargar más",
     "kind": "Tipo",
@@ -23469,8 +23451,6 @@
       "computerWait": "Espera la computadora",
       "computerWaitNext": "Vuelve cuando esté lista",
       "computerOfflineNext": "Vuelve cuando se encienda",
-      "okNext": "Sigue cuando alguien apruebe",
-      "answerNext": "Sigue cuando alguien responda",
       "back": "Vuelve {{when}}",
       "whenRenews": "cuando se renueve",
       "whenSoon": "en un momento"
@@ -23836,7 +23816,6 @@
   },
   "dashboards": {
     "title": "Paneles",
-    "subtitle": "Números y gráficos que los agentes mantienen al día.",
     "new": "Nuevo panel",
     "back": "Paneles",
     "home": "Mi inicio",

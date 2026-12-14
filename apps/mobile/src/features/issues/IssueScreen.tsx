@@ -667,14 +667,20 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** The task's description; none, no section (an empty heading over "No description" says nothing). */
 function Description({ issue: i }: { issue: Issue }) {
   const { t } = useTranslation();
-  if (!i.description.trim()) return null;
+  // A closed task with none: no empty section on a record, as the web's.
+  if (!isOpen(i) && !i.description.trim()) return null;
   return (
     <Group title={t("issues.description")}>
       <View style={styles.desc}>
-        <MessageText body={i.description} />
+        {i.description.trim() ? (
+          <MessageText body={i.description} />
+        ) : (
+          <Text variant="body" tone="faint">
+            {t("issues.noDescription")}
+          </Text>
+        )}
       </View>
     </Group>
   );
