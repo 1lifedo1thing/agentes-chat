@@ -1987,6 +1987,12 @@ html:not([data-pointer]) .artifact-tile__open:focus-visible {
    take it a word a line (a table's cover keeps two columns, the rest wouldn't read); alone, the whole width up to its
    size. */
 @media (max-width: 640px) {
+  /* My row fits its contents. Give a group of percentage-sized tiles a width before any picture decodes,
+     capped by the space the message actually has. A lone tile keeps its own dimensions. */
+  .artifact-cards:has(> .artifact-tile:not(:only-child)) {
+    width: var(--msg-card-w);
+    max-width: 100%;
+  }
   .artifact-tile {
     --tile-w: calc(50% - 5px);
     --tile-cover: 120px;
@@ -6044,6 +6050,8 @@ html:not([data-pointer]) .tr-subj__h:focus-visible {
   translate: 0 var(--anchor-held);
 }
 /*
+ * Measure a DM's greeting and its cards on the first layout. At the placeholder height the conversation can
+ * appear to fit without scrolling, then jump to the end when the cards are drawn.
  * The newest rows are never skipped either (the last three): a row that just came in starts skipped, at the 56px
  * placeholder, until the next frame finds it on screen. The glide down to a message I sent reads the list's end in
  * that state, stops short of the row's real height (a bubble and its time: ~72px), and the end is caught up with a
@@ -6053,6 +6061,7 @@ html:not([data-pointer]) .tr-subj__h:focus-visible {
  */
 .channel__messages .ac-msg:is(:hover, :focus-within, .ac-msg--streaming),
 .channel__messages .ac-msg:has(.ac-msg__actions[data-open="true"], [aria-expanded="true"]),
+.channel__messages > .dm-intro,
 .channel__messages > .ac-msg:nth-last-of-type(-n + 3) {
   content-visibility: visible;
   overflow-anchor: auto;

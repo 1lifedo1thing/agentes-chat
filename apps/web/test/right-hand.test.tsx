@@ -283,7 +283,7 @@ describe("the right hand elsewhere", () => {
     expect(screen().queryByRole("button", { name: "Montar o time" })).toBeNull();
     await act(async () => arrive());
     await settle(8);
-    expect(text()).toContain("Oi, eu sou o Lodi");
+    expect(document.querySelector(".channel__messages > .dm-intro")?.textContent).toContain("Oi, eu sou o Lodi");
     expect(text()).toContain("Você acabou de entrar na Acme.");
     expect(text()).not.toContain("Como prefere que eu fale com você?");
   });

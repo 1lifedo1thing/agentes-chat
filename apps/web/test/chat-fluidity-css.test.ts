@@ -64,6 +64,10 @@ test("a file's name wraps whole, never ending in …; on a phone a file takes th
     expect(last(topLevel(css), part, "white-space")).toBeUndefined();
   }
   const phone = atRule(css, "@media (max-width: 640px)");
+  // Give percentage widths a basis even while both images have no intrinsic size.
+  const group = ".artifact-cards:has(> .artifact-tile:not(:only-child))";
+  expect(last(phone, group, "width")).toBe("var(--msg-card-w)");
+  expect(last(phone, group, "max-width")).toBe("100%");
   expect(last(phone, ".artifact-tile", "--tile-w")).toBe("calc(50% - 5px)");
   // A tile still loading too: it knows whether it is a picture, so it has its row before its details arrive.
   expect(last(phone, ".artifact-tile:not([data-media])", "--tile-w")).toBe("100%");
@@ -77,7 +81,8 @@ test("two tiles to a row on a small phone: a document's cover is drawn smaller, 
   expect(last(narrow, ":is(.artifact-tile__doc, .artifact-tile__text)", "zoom")).toBe("0.75");
 });
 
-test("the newest rows are never skipped: a message I send is its own height when the glide down reads the end", () => {
+test("a DM's intro and the newest rows have their real height when the list first measures its end", () => {
+  expect(last(topLevel(css), ".channel__messages > .dm-intro", "content-visibility")).toBe("visible");
   // A row that just came in would start skipped, at the 56px placeholder: the glide would stop short of its real
   // height, and the list jump up the rest once it ends.
   const newest = ".channel__messages > .ac-msg:nth-last-of-type(-n + 3)";
