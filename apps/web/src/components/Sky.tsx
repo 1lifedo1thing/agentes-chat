@@ -152,7 +152,7 @@ export function ChannelWelcome({
     const gone = () => setClosed(true);
     // First its shadow leaves the composer (the cut closes on the composer's edge), then the card goes behind it.
     const leaving = reduced
-      ? card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "linear", fill: "forwards" })
+      ? card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
       : floor.animate(
           [
             {

@@ -7758,7 +7758,6 @@ html:not([data-pointer]) .run-continue:focus-visible {
 .sky-welcome-dock {
   flex: none;
   padding: 0 var(--composer-side) var(--space-2);
-  animation: sky-welcome-dock 0.44s linear backwards;
 }
 /* While the card rises it is cut at the composer's edge alone (its shadow still spreads above it and to its sides);
    as it settles the cut opens downward, and its shadow falls on the composer as an overlay's does. */
@@ -7782,26 +7781,25 @@ html:not([data-pointer]) .run-continue:focus-visible {
   box-shadow: var(--e3);
   color: var(--ink);
   pointer-events: auto;
-  animation: sky-welcome-rise 0.44s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-/* From behind the composer's edge, its whole height and the gap under it; with reduced motion it only fades in. */
+/* From behind the composer's edge, its whole height and the gap under it. */
 @keyframes sky-welcome-rise {
   from {
     translate: 0 calc(100% + var(--space-2));
   }
 }
-@keyframes sky-welcome-fade {
-  from {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .sky-welcome-dock {
-    animation: none;
+    animation: sky-welcome-dock 0.44s linear backwards;
   }
   .sky-welcome {
-    animation-name: sky-welcome-fade;
-    animation-duration: 0.16s;
+    animation: sky-welcome-rise 0.44s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+/* With reduced motion it only fades in, and out (`ChannelWelcome`'s close). */
+@media (prefers-reduced-motion: reduce) {
+  .sky-welcome {
+    animation: ac-fade-in 120ms ease-out;
   }
 }
 /* The greeting on its sky, the close beside its first line. */
