@@ -1,10 +1,10 @@
-import type { Message } from "@agenteschat/client";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { forgetGreetings, markVisit } from "@/lib/welcome";
 import type { FakeState } from "../../test/fake-api";
-import { ADA_ID, ATLAS_ID, ENG_ID, NOW, ORG_ID, screen } from "../app";
+import { ADA_ID, ENG_ID, ORG_ID, screen } from "../app";
 import { onPage } from "../plays";
+import { OVERNIGHT as overnight, VISITED_YESTERDAY } from "./overnight";
 import { said } from "./said";
 import { listStill } from "./still";
 
@@ -24,28 +24,11 @@ const ENG = `/org/${ORG_ID}/c/${ENG_ID}`;
 const BEA_ID = "00000000-0000-4000-8000-0000000000b3";
 const page = () => within(document.body);
 
-/**
- * The visit before this one: yesterday at 09:58 on this browser's clock, so the first channel opened greets. The
- * greetings this page load already gave are forgotten, as a new page load does.
- */
+/** Yesterday's visit (`overnight.ts`), with the greetings this page load already gave forgotten, as a new load does. */
 const visitedYesterday = () => {
   forgetGreetings();
-  const day = new Date(NOW);
-  markVisit(ORG_ID, new Date(day.getFullYear(), day.getMonth(), day.getDate() - 1, 9, 58).getTime());
+  markVisit(ORG_ID, VISITED_YESTERDAY);
 };
-
-/** What the agents left in #eng overnight, before the seeded morning (João's 401, Ada's fix and her merge request). */
-const overnight: Message[] = [
-  said("m-night-1", { type: "agent", id: ATLAS_ID }, "Nightly backup finished: 14 GB, checksum verified.", 60 * 15),
-  said("m-night-2", { type: "agent", id: ATLAS_ID }, "Disk on db-2 is at 81%. I'll clean the old snapshots.", 60 * 14),
-  said("m-night-3", { type: "agent", id: ATLAS_ID }, "Done: 9 snapshots removed, db-2 is at 63%.", 60 * 13),
-  said(
-    "m-night-4",
-    { type: "agent", id: ADA_ID },
-    "The flaky checkout test failed twice tonight. Opened #118.",
-    60 * 6,
-  ),
-];
 
 /** The greeting on screen, the list under it still. */
 const greets = async () => {
