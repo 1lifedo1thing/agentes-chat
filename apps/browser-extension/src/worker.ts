@@ -1,8 +1,8 @@
 import { type BrowserOffer, DEVICE_LIMITS } from "@agenteschat/adapters/browser-device";
+import { LentHosts } from "./hosts";
 import { deviceApi, exchange } from "./link";
 import {
   type Activity,
-  ALL_SITES,
   type Credential,
   type Issue,
   type Message,
@@ -24,18 +24,15 @@ const permits = (url: string) => chrome.permissions.contains({ origins: [permiss
 let current: Session | undefined;
 let notice: Issue | undefined;
 let pairing = false;
+const lent = new LentHosts();
 
 /**
  * Every site is the manifest's own grant and is never given back: removing it would withhold it from the extension
- * until the person allows it again (ADR 0304, addendum of 2026-12-14). Only when the person limited the extension's
- * site access are there one-site grants, from their gesture: drop each when the last tab or navigation there ends.
+ * until the person allows it again (ADR 0304, addendum of 2026-12-14). A site a question lent goes back when the last
+ * tab or request there ends.
  */
 async function releaseUnusedHosts() {
-  const { origins = [] } = await chrome.permissions.getAll();
-  if (pairing || origins.includes(ALL_SITES)) return;
-  const keep = new Set(current?.hosts ?? []);
-  const unused = origins.filter((origin) => !keep.has(origin));
-  if (unused.length) await chrome.permissions.remove({ origins: unused }).catch(() => {});
+  if (!pairing) await lent.giveBack(current?.hosts ?? []);
 }
 
 function view(): View {
@@ -195,7 +192,12 @@ class Session {
       const { answer, state, capture } = await this.tabs.run({
         offer: { ...offer, command },
         agent,
-        approve: (prompt) => (active() ? this.confirm(prompt) : Promise.resolve(false)),
+        approve: async (prompt) => {
+          const allowed = active() && (await this.confirm(prompt));
+          // The panel asked the browser for this site in the person's gesture.
+          if (allowed && prompt.requestHost && prompt.destination) await lent.lend(prompt.destination);
+          return allowed;
+        },
         begin: () => this.api.begin(offer.id),
         active,
       });
@@ -278,9 +280,8 @@ class Session {
           notice = "disconnected";
         }
       }
-      // One-site grants go. Every site stays with the installation, which acts on nothing without a credential.
-      const origins = (await chrome.permissions.getAll()).origins?.filter((origin) => origin !== ALL_SITES) ?? [];
-      if (origins.length) await chrome.permissions.remove({ origins }).catch(() => {});
+      // What a question lent goes back. Every site stays with the installation, which acts on nothing without a credential.
+      await lent.giveBack([]);
     } finally {
       pairing = false;
       publish();
