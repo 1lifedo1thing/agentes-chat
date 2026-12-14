@@ -3180,6 +3180,13 @@ function ChannelView({
   const columnDocked = !filePlace && (dmDocked || membersDocked);
   // The work's sheet the page stands on, where the docked column goes beside it.
   const pages = page?.parentElement?.classList.contains("shell__pages") ? page.parentElement : null;
+  // The column needs `page`, so it comes one commit after the mount: re-pin in the commit that narrows the list, not a
+  // resize later.
+  const columnShown = columnDocked && Boolean(page);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-pins when the column beside the list comes or goes
+  useLayoutEffect(() => {
+    if (stick.current && Date.now() >= autoScrollUntil.current) follow();
+  }, [columnShown]);
   const sideColumn =
     dmDocked && dmAgent ? (
       <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={side?.toggle} />
