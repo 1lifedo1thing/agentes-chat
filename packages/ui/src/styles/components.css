@@ -8430,11 +8430,6 @@ html:not([data-pointer]) .ac-msg:focus-within .ac-msg__actions,
     top: -4px;
     right: 8px;
   }
-  .ac-msg--own[data-look="bubbles"] > .ac-msg__body > .ac-msg__actions {
-    /* Clear the floating receipt even at the lower end of the bar's entrance animation. */
-    top: calc(-1 * var(--space-4));
-    right: var(--bubble-bar-end, var(--space-2));
-  }
   /* A small mark, a finger: the button reaches past it, over nothing else it could press. */
   .ac-msg__own-foot .ac-receipt__check::after {
     content: "";
@@ -8565,18 +8560,38 @@ article.ac-msg[data-look="bubbles"] {
   border-top-right-radius: var(--bubble-r);
 }
 
-/* A mouse gets the same three buttons beside my words as in the comfortable look. Leave room for the clock
-   beside them. In a narrow thread or window, let the text keep the width and lift the bar above the first line. */
+/* A mouse gets the same three buttons beside my words as in the comfortable look. Leave room for the clock and my
+   receipt beside them: the receipt next to the bubble on its first line, the bar past it, both on the capitals of the
+   bubble's first line. The room is kept whether a receipt came yet or not, so one coming never rewraps the words. In a
+   narrow thread or window, let the text keep the width and lift the bar above the first line. */
 @media not ((hover: none) or (pointer: coarse)) {
   @container ac-bubble (min-width: 480px) {
     .ac-msg--own[data-look="bubbles"] > .ac-msg__body {
-      --own-max: min(var(--bubble-w), 100% - 132px);
+      --own-max: min(var(--bubble-w), 100% - 156px);
+    }
+    .ac-msg--own[data-look="bubbles"] :is(.ac-msg__text, .ac-msg__body) > .ac-msg__bubble-check {
+      top: calc(var(--msg-line) / 2 - var(--cap-mid));
+      bottom: auto;
+    }
+    .ac-msg--own[data-look="bubbles"] > .ac-msg__body > .ac-msg__actions {
+      top: calc(var(--space-2) + var(--msg-line) / 2 - var(--cap-mid) - 14px);
+    }
+    /* One mark (the check, or a DM's face) is 20px past the receipt's 4px; both, 40px. */
+    .ac-msg--own[data-look="bubbles"] > .ac-msg__body:has(.ac-msg__bubble-check .ac-receipt__check) > .ac-msg__actions {
+      right: calc(100% + var(--space-6));
+    }
+    .ac-msg--own[data-look="bubbles"]
+      > .ac-msg__body:has(.ac-msg__bubble-check .ac-receipt .ac-receipt__check):has(
+        .ac-msg__bubble-check .ac-receipt__seen .ac-receipt__check
+      )
+      > .ac-msg__actions {
+      right: calc(100% + var(--space-6) + 20px);
     }
   }
   @container ac-bubble (max-width: 479px) {
     article.ac-msg--own[data-look="bubbles"] > .ac-msg__body > .ac-msg__actions {
       top: var(--space-1);
-      right: var(--bubble-bar-end, var(--space-2));
+      right: var(--space-2);
       transform: translateY(-100%);
       background: var(--raised);
       box-shadow: var(--e1);
@@ -8674,51 +8689,11 @@ article.ac-msg[data-bubble-face]:not(:has(> .ac-msg__bubble-time)) {
   font-size: var(--text-xs);
   color: var(--muted);
 }
-/* Leave room for the visible check, with space on both sides. Hover never moves an older message. */
-.ac-msg[data-look="bubbles"] .ac-msg__text:has(> .ac-msg__bubble-receipt .ac-receipt__check > .ac-icon) {
-  padding-inline-end: var(--space-6);
-}
-/* The check is centered in its larger tap target, clear of the rounded corner. */
-.ac-msg__bubble-receipt {
-  position: absolute;
-  inset-inline-end: calc(var(--space-1h) / 2);
-  bottom: var(--space-half);
-  gap: 0;
-  color: inherit;
-}
-.ac-msg__bubble-receipt .ac-receipt,
-.ac-msg__bubble-receipt .ac-receipt__check:not([data-state-kind="failed"]) {
-  color: inherit;
-}
-.ac-msg__bubble-receipt .ac-receipt__check:has(> .ac-icon:only-child) {
-  margin: 0;
-}
-.ac-msg__bubble-receipt .ac-receipt__check .ac-icon {
-  width: var(--space-2h);
-  height: var(--space-2h);
-  stroke-width: 2;
-}
-.ac-msg__bubble-receipt .ac-receipt__check:not(:hover, :focus-visible, [aria-expanded="true"]) .ac-icon {
-  opacity: 0.72;
-}
-/* A reader's face in a DM stays on the edge, also when an agent check is present. */
-.ac-msg__bubble-receipt:not(:has(.ac-receipt__check > .ac-icon)) {
-  inset-inline-end: calc(-1 * var(--space-1h));
-  bottom: calc(-1 * var(--space-1));
-}
-.ac-msg__bubble-receipt:has(.ac-receipt__check > .ac-icon) .ac-receipt__seen {
-  position: absolute;
-  inset-inline-end: calc(-1 * var(--space-2));
-  bottom: 100%;
-}
-.ac-msg__bubble-receipt .ac-receipt__seen {
-  height: auto;
-}
-.ac-msg__bubble-receipt .ac-receipt__check:has(> .ac-avatar) {
-  background: var(--bg);
-  box-shadow: 0 0 0 var(--space-half) var(--bg);
-}
-/* An earlier check straddles the outer corner, in the bubble's padding and the row's side margin. */
+/*
+ * A receipt in bubbles is never on the words: it shows with the time, on hover, keyboard focus or a long press, and
+ * opens its details from there. Someone else's straddles their bubble's outer corner on a plate, the profile at the
+ * other end still clickable.
+ */
 .ac-msg__bubble-check {
   position: absolute;
   top: 0;
@@ -8728,29 +8703,41 @@ article.ac-msg[data-bubble-face]:not(:has(> .ac-msg__bubble-time)) {
   opacity: 0;
   pointer-events: none;
 }
-.ac-msg--own .ac-msg__bubble-check {
-  inset-inline: auto 0;
-}
-/* A teammate's hover action leaves the profile at the other end of the bubble clickable. */
 .ac-msg__text > .ac-msg__bubble-check {
   inset-inline: auto calc(-1 * var(--space-2));
-}
-/* On a narrow screen the actions sit above the words, clear of the check and its focus ring. */
-.ac-msg__bubble-check:has(.ac-receipt__check) ~ .ac-msg__body,
-.ac-msg__body:has(> .ac-msg__text .ac-msg__bubble-receipt .ac-receipt__seen .ac-avatar) {
-  --bubble-bar-end: var(--space-6);
 }
 .ac-msg__bubble-head .ac-msg__bubble-check {
   top: calc(var(--msg-byline-height) + var(--msg-part-gap));
 }
-.ac-msg__bubble-check .ac-receipt__check {
+.ac-msg:not(.ac-msg--own) .ac-msg__bubble-check .ac-receipt__check {
   margin: 0;
   border-radius: var(--radius-full);
   background: var(--raised);
   box-shadow: var(--e1);
 }
+/*
+ * Mine stands on the page left of what I sent (my bubble, or a file alone), no plate, its box reaching that edge so a
+ * pointer going to it never leaves the row's hover. On the last line's capitals: the time holds the first line's left
+ * end. A mouse with room beside the bubble puts it on the first line instead, between the bubble and the bar.
+ */
+.ac-msg--own :is(.ac-msg__text, .ac-msg__body) > .ac-msg__bubble-check {
+  top: auto;
+  bottom: calc(var(--msg-line) / 2 + var(--cap-mid));
+  inset-inline: auto 100%;
+  padding-inline-end: var(--space-1);
+}
+.ac-msg--own .ac-msg__bubble-check .ac-receipt__check .ac-icon {
+  width: 14px;
+  height: 14px;
+}
 .ac-msg:is(:hover, :focus-within, [data-menu-open="true"]) > .ac-msg__bubble-time,
-.ac-msg:is(:has(.ac-msg__text:hover), :hover:not(:has(.ac-msg__text)), :focus-within, [data-menu-open="true"])
+.ac-msg--own:is(:hover, :focus-within, [data-menu-open="true"]) .ac-msg__bubble-check,
+.ac-msg:not(.ac-msg--own):is(
+    :has(.ac-msg__text:hover),
+    :hover:not(:has(.ac-msg__text)),
+    :focus-within,
+    [data-menu-open="true"]
+  )
   .ac-msg__bubble-check,
 .ac-msg__bubble-check:is(:hover, :has([aria-expanded="true"])) {
   opacity: 1;
@@ -8785,15 +8772,10 @@ article.ac-msg[data-bubble-face]:not(:has(> .ac-msg__bubble-time)) {
     translate: 0 calc(0.5lh - var(--cap-mid) - 50%);
   }
 }
-.ac-msg__stamp .ac-msg__aside {
-  margin: 0;
-}
-/* An empty receipt slot and a send still under half a second take no space. */
-.ac-msg__stamp:empty,
-.ac-msg__stamp:has(> .ac-msg__aside:only-child:empty) {
+/* Nothing to show takes no space, nor a send still under half a second (its state said to screen readers alone). */
+.ac-msg__stamp:empty {
   display: none;
 }
-.ac-msg__stamp:has(> .ac-msg__aside:only-child > .ac-receipt__seen:only-child:empty),
 .ac-msg__stamp:has(> .ac-msg__status:only-child > .ac-visually-hidden:only-child) {
   position: absolute;
 }

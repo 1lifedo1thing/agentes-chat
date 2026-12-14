@@ -217,7 +217,7 @@ export const GroupedBubbles: Story = {
       <Message {...args} own grouped run="mid" aside={readMark}>
         <MessageText>I just sent the file.</MessageText>
       </Message>
-      <Message {...args} own grouped run="end" aside={readMark} asideOnHover>
+      <Message {...args} own grouped run="end" aside={readMark}>
         <MessageText>Ada, can you share it here?</MessageText>
       </Message>
       <Message {...args} agent avatar={ada} author="Ada" time="9:45 AM" run="start">

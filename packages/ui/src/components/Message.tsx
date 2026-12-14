@@ -106,10 +106,11 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   nameColor?: readonly [string, string];
   /** Lays the body out as a column (approval cards). */
   stacked?: boolean;
-  /** Muted, at the end of the header's line, or in a grouped message's gutter (e.g. the receipt check). */
+  /**
+   * Muted, at the end of the header's line, or in a grouped message's gutter (e.g. the receipt check). In `bubbles`
+   * never on the words: it shows beside the bubble on hover, keyboard focus or a long press, mine on its left.
+   */
   aside?: ReactNode;
-  /** Reveal a previous bubble's receipt on hover, keyboard focus or long press. */
-  asideOnHover?: boolean;
   /** A line under the message, the same on a first and a grouped one (e.g. a receipt with words). */
   foot?: ReactNode;
   /**
@@ -179,7 +180,6 @@ export function Message({
   nameColor,
   stacked,
   aside,
-  asideOnHover,
   foot,
   menu,
   className,
@@ -248,15 +248,12 @@ export function Message({
   // A grouped row's receipt: in the gutter, or with no faces (so no gutter) on the line under the words.
   const groupedAside = Boolean(aside || mark) && grouped && !mine && !bubbles;
   const headAside = !grouped && !mine && (!bubbles || (named && !waiting && !cardHead));
-  const peekAside = bubbles && (!last || asideOnHover);
-  const cornerAside = faceLane && inBubble && peekAside;
-  const bubbleAside = inBubble && mine && !peekAside;
-  const asideNode = aside && (
-    <span className={cx("ac-msg__aside", peekAside && "ac-msg__bubble-check", bubbleAside && "ac-msg__bubble-receipt")}>
-      {aside}
-    </span>
-  );
-  const stampAside = !peekAside && !bubbleAside && !headAside && asideNode;
+  // In bubbles a receipt never sits on the words: it shows on hover, keyboard focus or a long press. In a bubble's own
+  // box when there is one (mine on its left, someone else's on the corner away from their face); mine with no bubble
+  // (a file alone) beside what it sent.
+  const cornerAside = inBubble && (mine || faceLane);
+  const bodyAside = mine && bubbles && !inBubble;
+  const asideNode = aside && <span className={cx("ac-msg__aside", bubbles && "ac-msg__bubble-check")}>{aside}</span>;
   const markNode = mark && <span className="ac-msg__mark">{mark}</span>;
   const gutterAside = groupedAside && look?.faces !== false;
   const footAside = groupedAside && look?.faces === false;
@@ -348,11 +345,10 @@ export function Message({
   );
   // A delivery mark or a live run’s stop button stays visible without changing how the words wrap.
   const stamp =
-    bubbles && (mark || (!headStatus && status) || stampAside) ? (
+    bubbles && (mark || (!headStatus && status)) ? (
       <div className="ac-msg__stamp">
         {markNode}
         {!headStatus && statusNode}
-        {stampAside}
       </div>
     ) : null;
   const rowVars = {
@@ -437,7 +433,7 @@ export function Message({
         </span>
       )}
       {peekTime && <span className="ac-msg__bubble-time">{clock}</span>}
-      {peekAside && !headAside && !cornerAside && asideNode}
+      {bubbles && !headAside && !cornerAside && !bodyAside && asideNode}
       {!inBubble && endFace}
       {mine || look?.faces === false || (bubbles && !waiting) ? null : grouped ? (
         // Same width as the avatar column; the time shows here on hover (it's also in the hidden header). A grouped
@@ -467,19 +463,20 @@ export function Message({
         <BubbleQuote.Provider value={quoteInBubble ? quote : null}>
           <BubbleEdge.Provider
             value={
-              bubbleAside ? (
-                asideNode
-              ) : faceLane && inBubble ? (
+              faceLane && inBubble ? (
                 <>
                   {endFace}
-                  {cornerAside && asideNode}
+                  {asideNode}
                 </>
+              ) : cornerAside ? (
+                asideNode
               ) : null
             }
           >
             {children}
           </BubbleEdge.Provider>
         </BubbleQuote.Provider>
+        {bodyAside && asideNode}
         {stamp}
         {footed && (
           // The head (hidden) reads the time; here it is for the eye, its details on hover. One per run: its rows
