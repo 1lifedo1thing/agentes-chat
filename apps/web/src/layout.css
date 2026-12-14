@@ -13527,6 +13527,11 @@ html:not([data-pointer]) .ac-typing__see:focus-visible {
   box-shadow: none;
   border-radius: 0;
 }
+/* With no card's padding round it, a plan's note keeps its own line: trimmed to its capitals (below) the last one
+   would stand past the panel, and the dialog's body would scroll by that much. */
+.ac-dialog .ai-panel--plan > .ac-setnote {
+  margin-block: 0;
+}
 /* Under the key's steps a note's icon sits centred in the numbers' 20px, its words the kit's gap after it. */
 .ai-panel > .agp-addacct__step ~ .ac-setnote > :first-child {
   margin-inline-start: calc((20px - 14px) / 2);
