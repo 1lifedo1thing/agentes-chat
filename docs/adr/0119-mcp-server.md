@@ -237,3 +237,10 @@ only" line of the 2026-12-09 addendum (3).
    plate with pixels walking between them. The mark keeps `appMark`'s rules: a program gets the computer, and only a
    verified app its brand. On Allow day comes and the team wakes, and the browser goes back after `DAWN_MS` plus a
    beat (`LEAVE_MS`). On Cancel it stays night. Decorative: `aria-hidden`, what it says is said in words.
+
+## Addendum (2026-12-13): a `manage` connection's messages are the person's words (changes §7)
+
+`send_to_agent` and `send_message` through a connection holding `manage` no longer carry `meta.readOutside`: they are
+the person's own words, as if typed in the app (ADR 0250, amendment of 2026-12-13), so an agent may set a routine, a
+rule or a memory from them as from the app. A `write`-only connection's messages stay outside content as §7 says.
+`meta.via` and the "sent through" line are unchanged. `add_memory` (addendum of 2026-11-02 §5) is unchanged.
