@@ -21,10 +21,6 @@ export const PLUGIN_RUN = ".local/share/agentes-plugins/run";
 /** What the agent runs: its launcher when the recipe has one, else the program; empty for a plugin with none. */
 export const pluginCommand = (recipe: Pick<PluginRecipe, "program" | "serverToken" | "launcher">) =>
   recipe.program ? `~/${recipe.serverToken || recipe.launcher ? PLUGIN_RUN : PLUGIN_BIN}/${recipe.program.name}` : "";
-/** What a person runs at the `terminal` step, as they type it in the agent's terminal. */
-export const pluginTerminalCommand = (
-  recipe: Pick<PluginRecipe, "program" | "serverToken" | "launcher" | "terminal">,
-) => (recipe.program && recipe.terminal ? `${pluginCommand(recipe)} ${recipe.terminal}` : null);
 /** Where the computer asks for a short-lived token (`plugins/tokens.ts`). */
 export const pluginTokenUrl = (publicUrl: string) => `${publicUrl.replace(/\/$/, "")}/api/plugins/token`;
 
@@ -63,9 +59,12 @@ const PLATFORM_CASE = [
   "esac",
 ].join("\n");
 
-/** A variable's name, and a value a launcher sets as it is (`{dir}` aside): nothing the shell would read in it. */
+/**
+ * A variable's name, and a value a launcher sets as it is (`{dir}` aside, an address's `:` too): nothing the shell
+ * would read in it.
+ */
 const VARIABLE = /^[A-Z_][A-Z0-9_]*$/;
-const PLAIN_VALUE = /^[\w./{}-]*$/;
+const PLAIN_VALUE = /^[\w./{}:-]*$/;
 
 /**
  * A recipe's launcher (`launcher`), the program's own words passed on as they are: the variables the program never
@@ -141,16 +140,20 @@ export function installScript(plugin: PluginId, program: PluginProgram, launcher
   ].join("\n");
 }
 
+/** Stops what a sign-in in the background runs (`login/pid`, and `login/child`, a program it waits on). */
+const STOP_LOGIN = 'for f in child pid; do if [ -f "$L/$f" ]; then kill "$(cat "$L/$f")" 2>/dev/null; fi; done';
+
 /**
  * Starts a sign-in that waits for a person, in the background: its output in `login/out`, its exit code in
  * `login/exit` once it ends, its pid in `login/pid` (a sign-in started again stops the one before). `body` runs with
- * `$L` (that folder) and `$B` set; it must not read the command's own input.
+ * `$L` (that folder) and `$B` set; it must not read the command's own input. A body that waits on a program of its
+ * own writes that program's pid to `login/child`, so stopping the sign-in stops it too.
  */
 function backgroundLogin(plugin: PluginId, body: string): string {
   return [
     prelude(plugin),
     'L="$P/login"',
-    'if [ -f "$L/pid" ]; then kill "$(cat "$L/pid")" 2>/dev/null; fi',
+    STOP_LOGIN,
     'rm -rf "$L" && mkdir -p "$L" || exit 2',
     `cat > "$L/run.sh" <<'AGENTES_PLUGIN_RUN'`,
     'L="$1"; B="$2"',
@@ -197,13 +200,7 @@ export function loginStatusOf(stdout: string): { size: number; exit: number | nu
 
 /** Stops a sign-in in the background (closing the flow, or a new one). */
 export function stopLoginScript(plugin: PluginId): string {
-  return [
-    prelude(plugin),
-    'L="$P/login"',
-    'if [ -f "$L/pid" ]; then kill "$(cat "$L/pid")" 2>/dev/null; fi',
-    'rm -rf "$L"',
-    `echo "${MARK} stopped"`,
-  ].join("\n");
+  return [prelude(plugin), 'L="$P/login"', STOP_LOGIN, 'rm -rf "$L"', `echo "${MARK} stopped"`].join("\n");
 }
 
 // ── WhatsApp (wacli) ─────────────────────────────────────────────
@@ -347,32 +344,33 @@ export const gplayCheckScript = () =>
 // ── HeyGen (heygen) ──────────────────────────────────────────────
 
 /**
- * The account heygen is signed in to, and on whose credits it works: `heygen user me get`, through its launcher (its
- * session is in the plugin's folder). `waitSeconds`: it first waits there, up to that long, for the session to change
- * since the last look (the person signing in, in the agent's terminal), so a sign-in shows within a second while the
- * computer is asked twice a minute. Ends `checked <exit code>`.
+ * HeyGen's device sign-in in the background (`heygen auth login --device`, through its launcher, so the session goes
+ * to the plugin's folder): it prints HeyGen's page and a code, then waits until the person types the code there and
+ * approves, or the code runs out (10 minutes). The program starts it only on a terminal, so it runs on one of its own
+ * that nobody sees: `script` (util-linux's or BusyBox's, the BSD one on macOS), its screen in `login/out`, read by
+ * the server like any sign-in's (`loginStatusScript`). A plain one (`TERM=dumb`): no colours, and no questions to a
+ * terminal nobody answers. The program is the terminal's own process (`exec`), so stopping `script` stops it.
  */
-export function heygenCheckScript(waitSeconds = 0): string {
-  const wait = Math.max(0, Math.floor(waitSeconds));
-  return [
-    prelude("heygen"),
-    'F="$P/config/credentials"',
-    'S="$P/looked"',
-    ...(wait > 0
-      ? [
-          "n=0",
-          `while [ "$n" -lt ${wait} ]; do`,
-          '  if [ -s "$F" ] && { [ ! -f "$S" ] || [ -n "$(find "$F" -newer "$S" 2>/dev/null)" ]; }; then break; fi',
-          "  sleep 1; n=$((n+1))",
-          "done",
-        ]
-      : []),
-    // Marked before the look: a sign-in written after it is a change the next look sees.
-    'touch "$S"',
-    `"$HOME/${PLUGIN_RUN}/heygen" user me get 2>&1`,
-    `echo "${MARK} checked $?"`,
-  ].join("\n");
+export function heygenLoginScript(): string {
+  return backgroundLogin(
+    "heygen",
+    [
+      `cd "$HOME/${PLUGIN_RUN}" || exit 2`,
+      'command -v script >/dev/null 2>&1 || { echo "script: not found" > "$L/out"; exit 127; }',
+      "TERM=dumb; export TERM",
+      'case "$(uname -s)" in',
+      '  Darwin) script -q /dev/null ./heygen auth login --device > "$L/out" 2>&1 & ;;',
+      '  *) SHELL=/bin/sh script -qfc "exec ./heygen auth login --device" /dev/null > "$L/out" 2>&1 & ;;',
+      "esac",
+      'echo "$!" > "$L/child"',
+      'wait "$!"',
+    ].join("\n"),
+  );
 }
+
+/** The account heygen is signed in to: `heygen user me get`, through its launcher. Ends `checked <exit code>`. */
+export const heygenCheckScript = () =>
+  [prelude("heygen"), `"$HOME/${PLUGIN_RUN}/heygen" user me get 2>&1`, `echo "${MARK} checked $?"`].join("\n");
 
 // ── Removing ─────────────────────────────────────────────────────
 
@@ -381,10 +379,7 @@ export function heygenCheckScript(waitSeconds = 0): string {
  * installed), and the sign-in it made. A person's own config of the same program (another asc profile) stays.
  */
 export function removeScript(plugin: PluginId, program: PluginProgram | null): string {
-  const out: string[] = [
-    prelude(plugin),
-    'if [ -f "$P/login/pid" ]; then kill "$(cat "$P/login/pid")" 2>/dev/null; fi',
-  ];
+  const out: string[] = [prelude(plugin), 'L="$P/login"', STOP_LOGIN];
   if (plugin === "whatsapp") out.push('[ -x "$B/wacli" ] && "$B/wacli" auth logout >/dev/null 2>&1');
   if (plugin === "x-api") out.push(`[ -x "$B/xurl" ] && "$B/xurl" auth apps remove ${X_APP} >/dev/null 2>&1`);
   // Through its launcher, so the session signed out (and revoked at HeyGen) is the plugin's, never a person's own. It

@@ -35,8 +35,8 @@ export interface PluginProgram {
 /**
  * A step of the flow. The server does `program` (install), `configure` (gives the program its keys) and `check`;
  * a person does `keys` and `file` (a form), `token` (Telegram's), `scan` (a code to scan or type on the phone),
- * `signIn` (the service's own sign-in page), `ask` (something to do in the service, checked until it works) and
- * `terminal` (the recipe's command, run in the agent's terminal, checked until it works).
+ * `signIn` (the service's own sign-in page), `device` (a code to type on the service's own page, which the program
+ * asked for) and `ask` (something to do in the service, checked until it works).
  */
 export type PluginStep =
   | "keys"
@@ -46,8 +46,8 @@ export type PluginStep =
   | "configure"
   | "scan"
   | "signIn"
+  | "device"
   | "ask"
-  | "terminal"
   | "check";
 
 /** What a person fills in at `keys`, `file` or `token`. */
@@ -89,8 +89,6 @@ export interface PluginRecipe {
    * command (an address that would send the account's token elsewhere).
    */
   launcher?: { set: Record<string, string>; clear: string[] };
-  /** The `terminal` step: what the person runs after the program's command, in the agent's terminal. */
-  terminal?: string;
   /** Folders under the agent's home where the program keeps its session and keys: secret to every read. */
   private: string[];
   /** The agent's context while it is ready (ADR 0017): how to use it, in the model's language; `{cmd}` is its program's path. */
@@ -259,6 +257,9 @@ export const HEYGEN_CLEARED = [
   "HEYGEN_OAUTH_RESOURCE",
 ] as const;
 
+/** What HeyGen registered the program's sign-in for, which its launcher names in place of the API's address. */
+export const HEYGEN_SIGN_IN_RESOURCE = "https://api2.heygen.com";
+
 /** The folder each plugin keeps its own files in, under the agent's home (`~/.agentes-plugins/<id>`). */
 export const PLUGIN_HOME = ".agentes-plugins";
 export const pluginDir = (id: PluginId) => `${PLUGIN_HOME}/${id}`;
@@ -369,23 +370,26 @@ export const PLUGIN_RECIPES: Record<PluginId, PluginRecipe> = {
     brand: "heygen",
     brandColor: null,
     program: HEYGEN,
-    // HeyGen signs its program in only for a person at a terminal (`auth login --device`): the person runs it in the
-    // agent's own terminal, and an OAuth session works on the credits of the account's HeyGen plan.
-    steps: ["program", "terminal", "check"],
+    // The person signs in with HeyGen's own device sign-in (`auth login --device`): the code it asks for shows in the
+    // app, and they type it on HeyGen's page with their account (`deviceStep`).
+    steps: ["program", "device", "check"],
     fields: [],
-    notice: "paid",
+    notice: null,
     // Its settings and session in the plugin's folder, never a person's own `~/.heygen`; the build is pinned; no usage
     // reports, which a sign-in ties to the person's account; JSON whatever its settings say, which the check reads.
+    // HeyGen registered the program's sign-in for its API at `api2`, but 0.13.0 names the API's own address there and
+    // is refused ("Requested resource does not match"): the launcher names the registered one (only that sign-in reads
+    // it).
     launcher: {
       set: {
         HEYGEN_CONFIG_DIR: "{dir}/config",
         HEYGEN_NO_UPDATE_CHECK: "1",
         HEYGEN_NO_ANALYTICS: "1",
         HEYGEN_OUTPUT: "json",
+        HEYGEN_OAUTH_RESOURCE: HEYGEN_SIGN_IN_RESOURCE,
       },
       clear: [...HEYGEN_CLEARED],
     },
-    terminal: "auth login --device",
     private: [".heygen", pluginDir("heygen")],
     teach: [
       "HeyGen, through `heygen` (run it as `{cmd}`; below it's written `heygen`), signed in to the person's HeyGen account. Every video it makes uses that account's credits: make what was asked, never drafts of your own. Its output is JSON.",

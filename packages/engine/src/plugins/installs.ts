@@ -3,7 +3,7 @@
  * the server keeps it in the Vault, shared with that agent only, then drives the rest on the agent's computer, one
  * `exec` at a time as the agent, approved by the person's click: the program (`program`), its keys (`configure`, the
  * values sealed to the computer as the Vault's keys are, ADR 0144), a sign-in a person finishes (`scan`, `signIn`,
- * `ask`, `terminal`) and a last look at the account (`check`).
+ * `device`, `ask`) and a last look at the account (`check`).
  *
  * Nothing waits on a socket: a replica takes a lease on the install (`leaseUntil`) and drives it while it has work
  * there, and whoever looks at it next (the flow's polling, the worker's sweep) picks it up where it stopped, on any
@@ -53,12 +53,12 @@ import {
   gplayCheckScript,
   gplayConfigureScript,
   heygenCheckScript,
+  heygenLoginScript,
   installScript,
   loginStatusOf,
   loginStatusScript,
   markerOf,
   PLUGIN_CREDENTIAL,
-  pluginTerminalCommand,
   pluginTokenUrl,
   removeScript,
   serverTokenConfigureScript,
@@ -116,21 +116,19 @@ const driven = (recipe: PluginRecipe) => recipe.steps.filter((s) => !INPUT_STEPS
 
 /** A lease on an install, renewed at each step: longer than the longest step (the program's download). */
 const LEASE_MS = 6 * 60_000;
-/** How long a code to scan or a sign-in page stays up before the person asks for a new one. */
+/**
+ * How long a code to scan, a sign-in page or a code to type on the service's page (HeyGen's lasts 10 minutes) stays
+ * up before the person asks for a new one.
+ */
 const SCAN_FOR_MS = 5 * 60_000;
 const SIGN_IN_FOR_MS = 15 * 60_000;
+const DEVICE_FOR_MS = 10 * 60_000;
 /** How long the flow keeps checking an invitation in Play Console itself, and how often; the sweep goes on after. */
 const ASK_FOR_MS = 15 * 60_000;
 const ASK_EVERY_MS = 20_000;
-/**
- * How long one drive keeps looking at a command in the agent's terminal while someone has its flow open, and how long
- * each look waits on the computer for the person's sign-in; the sweep looks once now and then after.
- */
-const TERMINAL_FOR_MS = 15 * 60_000;
-const TERMINAL_WAIT_SECONDS = 20;
 /** A ready plugin is looked at again this often (WhatsApp is kept linked by it). */
 export const PLUGIN_CHECK_EVERY_MS = 6 * 60 * 60_000;
-/** A waiting invitation, or a command waiting in the terminal, is looked at by the sweep this often. */
+/** A waiting invitation is looked at by the sweep this often. */
 const ASK_SWEEP_EVERY_MS = 10 * 60_000;
 
 /** What an install's screen shows of `detail`: nothing secret, nothing only the server uses. */
@@ -148,8 +146,6 @@ const SHOWN_DETAIL = [
   "expired",
   "link",
   "phone",
-  "command",
-  "billing",
 ] as const;
 
 export interface PluginInstallView {
@@ -244,8 +240,7 @@ async function rowOf(db: Database, orgId: string, id: string): Promise<Row> {
 export async function getPlugin(deps: PluginDeps, actorId: string, orgId: string, id: string) {
   await requirePermission(deps.db, actorId, orgId, "read");
   const row = await rowOf(deps.db, orgId, id);
-  // Its flow polls it: someone is there, so a command in the terminal is looked at closely (`terminalStep`).
-  if (resumable(row, nowOf(deps))) void drivePlugin(deps, row.id, { watched: true });
+  if (resumable(row, nowOf(deps))) void drivePlugin(deps, row.id);
   const [view] = await viewsOf(deps.db, [row]);
   return view as PluginInstallView;
 }
@@ -485,7 +480,7 @@ export async function installPlugin(
     }
   }
   await publishPluginsChanged(deps.pubsub, orgId);
-  void drivePlugin(deps, row.id, { watched: true });
+  void drivePlugin(deps, row.id);
   return (await viewsOf(db, [row]))[0] as PluginInstallView;
 }
 
@@ -645,16 +640,11 @@ async function claim(deps: PluginDeps, id: string): Promise<Row | null> {
 }
 
 /**
- * Changes an install still under way (and renews its lease, so a long wait keeps it), telling the apps (`quiet`: a
- * look that changed nothing they show). One that someone ended meanwhile (a sign-in refused on the service's page,
- * Remove) stays as they left it: the install as it is now comes back, so whoever drives it stops there.
+ * Changes an install still under way (and renews its lease, so a long wait keeps it), telling the apps. One that
+ * someone ended meanwhile (a sign-in refused on the service's page, Remove) stays as they left it: the install as it is
+ * now comes back, so whoever drives it stops there.
  */
-async function save(
-  deps: PluginDeps,
-  row: Row,
-  patch: Partial<typeof agentPlugins.$inferInsert>,
-  opts: { quiet?: boolean } = {},
-): Promise<Row> {
+async function save(deps: PluginDeps, row: Row, patch: Partial<typeof agentPlugins.$inferInsert>): Promise<Row> {
   const now = nowOf(deps);
   const [next] = await deps.db
     .update(agentPlugins)
@@ -665,7 +655,7 @@ async function save(
     const [current] = await deps.db.select().from(agentPlugins).where(eq(agentPlugins.id, row.id));
     return current ?? { ...row, status: "failed" };
   }
-  if (!opts.quiet) await publishPluginsChanged(deps.pubsub, row.orgId);
+  await publishPluginsChanged(deps.pubsub, row.orgId);
   return next;
 }
 
@@ -682,30 +672,18 @@ async function fail(deps: PluginDeps, row: Row, error: string, said?: string): P
 type Next = "go" | "stop";
 
 /**
- * One drive of an install: when it started, whether someone has its flow open (`watched`: it was just installed, or
- * its flow polls it), and how often it has looked at a command in the terminal.
- */
-interface Drive {
-  startedAt: number;
-  watched: boolean;
-  looks: number;
-}
-
-/**
  * Drives an install while there is work on the computer: each step in turn, each a short command, until it waits for
  * a person with nothing to look at, ends or fails. Safe to call anywhere, any number of times: only the lease holder
- * drives. `watched`: someone has its flow open (`getPlugin`), so a person's step is looked at closely.
+ * drives.
  */
-export async function drivePlugin(deps: PluginDeps, id: string, opts: { watched?: boolean } = {}): Promise<void> {
+export async function drivePlugin(deps: PluginDeps, id: string): Promise<void> {
   let row = await claim(deps, id).catch(() => null);
   if (!row) return;
-  const drive: Drive = { startedAt: nowOf(deps).getTime(), watched: opts.watched === true, looks: 0 };
   try {
-    // A turn per step, and per look at a command in the terminal: 15 minutes of looks fit well within.
     for (let turns = 0; turns < 200; turns++) {
       const recipe = pluginRecipe(row.plugin as PluginId);
       const step = (row.step as PluginStep | null) ?? "check";
-      const { next, row: after } = await runStep(deps, recipe, row, step, drive);
+      const { next, row: after } = await runStep(deps, recipe, row, step);
       row = after;
       if (next === "stop" || (row.status !== "installing" && row.status !== "waiting")) break;
     }
@@ -750,7 +728,6 @@ async function runStep(
   recipe: PluginRecipe,
   row: Row,
   step: PluginStep,
-  drive: Drive,
 ): Promise<{ next: Next; row: Row }> {
   switch (step) {
     case "program": {
@@ -782,11 +759,10 @@ async function runStep(
     }
     case "scan":
     case "signIn":
+    case "device":
       return signInStep(deps, recipe, row, step);
     case "ask":
       return askStep(deps, recipe, row);
-    case "terminal":
-      return terminalStep(deps, recipe, row, drive);
     case "check": {
       const checked = await checkAccount(deps, row);
       if (checked.ok) {
@@ -798,7 +774,7 @@ async function runStep(
             step: null,
             error: null,
             account: checked.account,
-            detail: keepDetail({ ...row.detail, ...billingOf(checked) }),
+            detail: keepDetail(row.detail),
             readyAt: now,
             checkedAt: now,
             leaseUntil: null,
@@ -812,32 +788,35 @@ async function runStep(
   }
 }
 
-/** What a ready install keeps of its flow's detail: only what the server needs later, and how the account pays. */
+/** What a ready install keeps of its flow's detail: only what the server needs later. */
 const keepDetail = (detail: Record<string, unknown>) => ({
   ...(detail.keys ? { keys: detail.keys } : {}),
   ...(detail.routineId ? { routineId: detail.routineId } : {}),
   ...(detail.link ? { link: detail.link } : {}),
-  ...(detail.billing ? { billing: detail.billing } : {}),
 });
-
-/** How the account a check found pays for what the program does, for its detail (HeyGen's `billing_type`). */
-const billingOf = (checked: Checked) => (checked.ok && checked.billing ? { billing: checked.billing } : {});
 
 /**
  * A sign-in a person finishes: started in the background on the computer once, then read until it ends. WhatsApp's
- * codes to scan change every few seconds; X's page shows once. Past its time it stops, and the person starts a new one.
+ * codes to scan change every few seconds; X's page and HeyGen's code show once. Past its time it stops, and the person
+ * starts a new one.
  */
 async function signInStep(
   deps: PluginDeps,
   recipe: PluginRecipe,
   row: Row,
-  step: "scan" | "signIn",
+  step: "scan" | "signIn" | "device",
 ): Promise<{ next: Next; row: Row }> {
   const now = nowOf(deps);
   const startedAt = typeof row.detail.loginStartedAt === "string" ? Date.parse(row.detail.loginStartedAt) : null;
   if (startedAt === null) {
     const phone = typeof row.detail.phone === "string" ? row.detail.phone : null;
-    const script = step === "scan" ? whatsappLoginScript(phone) : xLoginScript(xCallbackUrl(deps.publicUrl));
+    // HeyGen's is the one device sign-in.
+    const script =
+      step === "scan"
+        ? whatsappLoginScript(phone)
+        : step === "device"
+          ? heygenLoginScript()
+          : xLoginScript(xCallbackUrl(deps.publicUrl));
     const r = await exec(deps, row, script, { label: "sign in", seconds: 30 });
     if (markerOf(r.stdout)?.word !== "started") {
       return { next: "stop", row: await fail(deps, row, "signin_failed", tail(r)) };
@@ -850,7 +829,7 @@ async function signInStep(
     };
     return { next: "go", row: await save(deps, row, { status: "waiting", step, detail }) };
   }
-  const limit = step === "scan" ? SCAN_FOR_MS : SIGN_IN_FOR_MS;
+  const limit = step === "scan" ? SCAN_FOR_MS : step === "device" ? DEVICE_FOR_MS : SIGN_IN_FOR_MS;
   if (now.getTime() - startedAt > limit && !row.detail.linked) {
     await exec(deps, row, stopLoginScript(recipe.id), { label: "sign in", seconds: 30 }).catch(() => undefined);
     const detail = { ...stripLogin(row.detail), expired: true };
@@ -862,7 +841,22 @@ async function signInStep(
   if (status.none) return { next: "stop", row: await fail(deps, row, "signin_failed") };
   const detail: Record<string, unknown> = { ...row.detail, seen: status.size };
   if (step === "scan") Object.assign(detail, whatsappEvents(status.out));
+  else if (step === "device") Object.assign(detail, heygenDevicePrompt(status.out));
   else Object.assign(detail, xSignInPage(status.out));
+  if (status.exit !== null && step === "device") {
+    // Its terminal's exit code says nothing (util-linux's `script` ends 0 either way): what the program printed does.
+    const end = heygenDeviceEnd(status.out);
+    if (end === "signed") return goOn(deps, recipe, row, step, { detail: stripLogin(detail) });
+    if (end === "expired") {
+      const expired = { ...stripLogin(detail), expired: true };
+      return {
+        next: "stop",
+        row: await save(deps, row, { status: "waiting", step, detail: expired, leaseUntil: null }),
+      };
+    }
+    const said = status.out.replaceAll("\r", "").slice(-600);
+    return { next: "stop", row: await fail(deps, row, end === "refused" ? "signin_refused" : "signin_failed", said) };
+  }
   if (status.exit !== null) {
     if (status.exit === 0 || detail.linked === true)
       return goOn(deps, recipe, row, step, { detail: stripLogin(detail) });
@@ -912,6 +906,31 @@ export function xSignInPage(out: string): Record<string, unknown> {
   return { url, ...(state ? { state } : {}) };
 }
 
+/** HeyGen's own pages: the only address its device sign-in may send a person to. */
+const HEYGEN_PAGE = /^https:\/\/(?:[a-z0-9-]+\.)*heygen\.com(?:\/\S*)?$/i;
+
+/**
+ * What heygen's device sign-in printed on its terminal (`Open <page>`, `Enter code: <code>`): the page, when it is
+ * HeyGen's, and the code to type there.
+ */
+export function heygenDevicePrompt(out: string): Record<string, unknown> {
+  const text = out.replaceAll("\r", "");
+  const url = /^Open (\S+)$/m.exec(text)?.[1];
+  const code = /^Enter code: ([A-Za-z0-9-]{4,24})$/m.exec(text)?.[1];
+  return { ...(url && HEYGEN_PAGE.test(url) ? { url } : {}), ...(code ? { code: code.toUpperCase() } : {}) };
+}
+
+/**
+ * How heygen's device sign-in ended, by what it printed: signed in (its session saved), the code ran out, the person
+ * refused it on HeyGen's page, or anything else.
+ */
+export function heygenDeviceEnd(out: string): "signed" | "expired" | "refused" | "failed" {
+  if (/Signed in via device authorization/.test(out)) return "signed";
+  if (/device authorization failed: expired_token/.test(out)) return "expired";
+  if (/device authorization failed: access_denied/.test(out)) return "refused";
+  return "failed";
+}
+
 /**
  * Google Play's invitation: the service account reaches no app until a person adds it in Play Console (Users and
  * permissions). Checked here while the flow is open, then by the sweep.
@@ -934,38 +953,6 @@ async function askStep(deps: PluginDeps, recipe: PluginRecipe, row: Row): Promis
   return { next: "go", row: saved };
 }
 
-/**
- * A command a person runs in the agent's terminal (HeyGen's sign-in, which its program takes only from a person at a
- * terminal): shown to them (`command`), never run for them, and looked at until the program answers for an account.
- * Each drive looks at once first (an install made again over a session still there needs no new sign-in); while
- * someone has the flow open, the next looks wait on the computer for the session to change, for 15 minutes; the sweep
- * looks once every 10 minutes after.
- */
-async function terminalStep(
-  deps: PluginDeps,
-  recipe: PluginRecipe,
-  row: Row,
-  drive: Drive,
-): Promise<{ next: Next; row: Row }> {
-  const close = drive.watched && nowOf(deps).getTime() - drive.startedAt < TERMINAL_FOR_MS;
-  const checked = await checkAccount(deps, row, { wait: close && drive.looks > 0 ? TERMINAL_WAIT_SECONDS : 0 });
-  drive.looks++;
-  if (checked.ok) {
-    return goOn(deps, recipe, row, "terminal", {
-      account: checked.account,
-      detail: keepDetail({ ...row.detail, ...billingOf(checked) }),
-    });
-  }
-  const command = pluginTerminalCommand(recipe);
-  if (!command) return { next: "stop", row: await fail(deps, row, "failed") };
-  // Shown once; a look that found nothing new changes nothing the apps show.
-  const shown = row.status === "waiting" && row.step === "terminal" && row.detail.command === command;
-  const saved = shown
-    ? await save(deps, row, {}, { quiet: true })
-    : await save(deps, row, { status: "waiting", step: "terminal", detail: { ...row.detail, command } });
-  return { next: close ? "go" : "stop", row: saved };
-}
-
 /** The service account's address, from the key the person gave (kept in the Vault). */
 async function serviceAccountOf(deps: PluginDeps, row: Row): Promise<string | null> {
   const values = await vaultValues(deps, row);
@@ -974,30 +961,22 @@ async function serviceAccountOf(deps: PluginDeps, row: Row): Promise<string | nu
 }
 
 type Checked =
-  | { ok: true; account: string | null; billing?: string }
+  | { ok: true; account: string | null }
   | { ok: false; said?: string; need?: "invite" | "api"; apiLink?: string };
 
-/** How a HeyGen account pays (`billing_type`): its plan's credits, its API balance, or billed by use. */
-const HEYGEN_BILLING = new Set(["subscription", "wallet", "usage_based"]);
-
-/**
- * The account the program is signed in to now, as people know it, or why not. `wait`: HeyGen's look first waits on
- * the computer for its session to change, up to that many seconds (`heygenCheckScript`).
- */
-async function checkAccount(deps: PluginDeps, row: Row, opts: { wait?: number } = {}): Promise<Checked> {
+/** The account the program is signed in to now, as people know it, or why not. */
+async function checkAccount(deps: PluginDeps, row: Row): Promise<Checked> {
   const plugin = row.plugin as PluginId;
   if (plugin === "telegram") return { ok: true, account: row.account };
   if (plugin === "heygen") {
-    const wait = opts.wait ?? 0;
-    const r = await exec(deps, row, heygenCheckScript(wait), { label: "check", seconds: 60 + wait });
-    const me = firstJson<{
-      data?: { email?: string; username?: string; first_name?: string; last_name?: string; billing_type?: string };
-    }>(r.stdout);
+    const r = await exec(deps, row, heygenCheckScript(), { label: "check", seconds: 60 });
+    const me = firstJson<{ data?: { email?: string; username?: string; first_name?: string; last_name?: string } }>(
+      r.stdout,
+    );
     const data = me?.data;
     if (markerOf(r.stdout)?.rest !== "0" || !data) return { ok: false, said: tail(r) };
     const name = [data.first_name, data.last_name].filter(Boolean).join(" ");
-    const billing = data.billing_type && HEYGEN_BILLING.has(data.billing_type) ? data.billing_type : undefined;
-    return { ok: true, account: data.email || data.username || name || null, ...(billing ? { billing } : {}) };
+    return { ok: true, account: data.email || data.username || name || null };
   }
   if (plugin === "whatsapp") {
     const r = await exec(deps, row, whatsappCheckScript(), { label: "check", seconds: 60 });
@@ -1172,7 +1151,8 @@ export async function restartPluginSignIn(
   await requirePermission(deps.db, actorId, orgId, "read");
   const row = await rowOf(deps.db, orgId, id);
   if (row.installedByUserId !== actorId) throw new NotFoundError("Plugin not found", "plugin.not_found");
-  if (row.status !== "waiting" || (row.step !== "scan" && row.step !== "signIn" && row.step !== "ask")) {
+  const step = row.step;
+  if (row.status !== "waiting" || (step !== "scan" && step !== "signIn" && step !== "device" && step !== "ask")) {
     throw new ConflictError("It isn't waiting for a sign-in", "plugin.not_waiting");
   }
   const phone = input.phone?.replace(/\D/g, "") ?? "";
@@ -1187,7 +1167,7 @@ export async function restartPluginSignIn(
     .where(eq(agentPlugins.id, row.id))
     .returning();
   await publishPluginsChanged(deps.pubsub, orgId);
-  void drivePlugin(deps, row.id, { watched: true });
+  void drivePlugin(deps, row.id);
   return (await viewsOf(deps.db, [next ?? row]))[0] as PluginInstallView;
 }
 
@@ -1315,9 +1295,8 @@ async function undoInstall(deps: PluginDeps, actorId: string, row: Row, opts: { 
 
 /**
  * The worker's look at every plugin (each minute): installs left mid-way that nobody drives, Play Console invitations
- * and commands in the terminal still waiting (every 10 minutes, one look each), and ready plugins every 6 hours
- * (WhatsApp stays linked by it). One that no longer answers for its account is `broken`; one that answers again is
- * `ready`.
+ * still waiting (every 10 minutes), and ready plugins every 6 hours (WhatsApp stays linked by it). One that no longer
+ * answers for its account is `broken`; one that answers again is `ready`.
  */
 export async function sweepPlugins(deps: PluginDeps): Promise<number> {
   const now = nowOf(deps);
@@ -1335,7 +1314,7 @@ export async function sweepPlugins(deps: PluginDeps): Promise<number> {
           and(eq(agentPlugins.status, "installing"), lt(agentPlugins.updatedAt, new Date(now.getTime() - 60_000))),
           and(
             eq(agentPlugins.status, "waiting"),
-            inArray(agentPlugins.step, ["ask", "terminal"]),
+            eq(agentPlugins.step, "ask"),
             lt(agentPlugins.updatedAt, new Date(now.getTime() - ASK_SWEEP_EVERY_MS)),
           ),
           and(
@@ -1351,8 +1330,7 @@ export async function sweepPlugins(deps: PluginDeps): Promise<number> {
     .limit(50);
   let done = 0;
   for (const row of rows) {
-    // An invitation past the flow's own minutes of looking is looked at once here (`askStep`), as a command in the
-    // terminal is (`terminalStep`: nobody is watching this drive).
+    // An invitation past the flow's own minutes of looking is looked at once here (`askStep`).
     if (row.status === "installing" || row.status === "waiting") await drivePlugin(deps, row.id);
     else {
       await recheckPlugin(deps, row);

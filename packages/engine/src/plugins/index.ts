@@ -2,5 +2,5 @@
 export * from "./catalog";
 export * from "./context";
 export * from "./installs";
-export { PLUGIN_BIN, PLUGIN_RUN, pluginCommand, pluginTerminalCommand, pluginTokenUrl } from "./scripts";
+export { PLUGIN_BIN, PLUGIN_RUN, pluginCommand, pluginTokenUrl } from "./scripts";
 export * from "./tokens";

@@ -3,6 +3,7 @@ import { SECRET_NAME, secretRead } from "@agenteschat/adapters";
 import {
   fileLooks,
   HEYGEN_CLEARED,
+  HEYGEN_SIGN_IN_RESOURCE,
   isPluginId,
   PLUGIN_BIN,
   PLUGIN_IDS,
@@ -14,7 +15,6 @@ import {
   pluginCommand,
   pluginDir,
   pluginRecipe,
-  pluginTerminalCommand,
   serviceAccountEmail,
 } from "../src";
 import { launcherText } from "../src/plugins/scripts";
@@ -205,8 +205,8 @@ describe("steps", () => {
     "configure",
     "scan",
     "signIn",
+    "device",
     "ask",
-    "terminal",
     "check",
   ];
   const INPUT: readonly PluginStep[] = ["keys", "file", "token"];
@@ -230,11 +230,9 @@ describe("steps", () => {
         expect(recipe.fields.length).toBeGreaterThan(0);
         expect(recipe.steps.indexOf("configure")).toBeGreaterThan(recipe.steps.indexOf("program"));
       }
-      // A step in the agent's terminal names what the person runs there, with the program in place first.
-      expect([recipe.id, recipe.steps.includes("terminal")]).toEqual([recipe.id, recipe.terminal !== undefined]);
-      if (recipe.steps.includes("terminal")) {
-        expect(recipe.steps.indexOf("terminal")).toBeGreaterThan(recipe.steps.indexOf("program"));
-        expect(recipe.terminal).toMatch(/^[a-z][\w -]*$/);
+      // A code the program asks for comes once the program is in place.
+      if (recipe.steps.includes("device")) {
+        expect(recipe.steps.indexOf("device")).toBeGreaterThan(recipe.steps.indexOf("program"));
       }
     }
   });
@@ -247,23 +245,29 @@ describe("steps", () => {
       telegram: ["token", "check"],
       "app-store-connect": ["keys", "program", "configure", "check"],
       "google-play": ["file", "program", "configure", "ask", "check"],
-      heygen: ["program", "terminal", "check"],
+      heygen: ["program", "device", "check"],
     });
   });
 
-  test("HeyGen signs in only at a person's terminal: the agent runs it through a launcher of its own", () => {
+  test("HeyGen signs in with a code the person types on HeyGen's page; the agent runs it through a launcher", () => {
     const heygen = pluginRecipe("heygen");
-    expect(pluginTerminalCommand(heygen)).toBe(`~/${PLUGIN_RUN}/heygen auth login --device`);
-    for (const recipe of recipes.filter((r) => r.id !== "heygen")) expect(pluginTerminalCommand(recipe)).toBeNull();
     expect(heygen.teach).toContain("Never sign it in or out yourself");
     expect(heygen.serverToken).toBeUndefined();
-    expect(heygen.notice).toBe("paid");
+    expect(heygen.fields).toEqual([]);
+    expect(heygen.notice).toBeNull();
     // Its settings and session in the plugin's own folder, which is secret; every address that would take the
-    // session elsewhere cleared.
+    // session elsewhere cleared, and the sign-in's own resource the one HeyGen registered.
     expect(heygen.launcher?.set.HEYGEN_CONFIG_DIR).toBe("{dir}/config");
+    expect(heygen.launcher?.set.HEYGEN_OAUTH_RESOURCE).toBe(HEYGEN_SIGN_IN_RESOURCE);
+    expect(HEYGEN_SIGN_IN_RESOURCE).toBe("https://api2.heygen.com");
     expect(heygen.launcher?.clear).toEqual([...HEYGEN_CLEARED]);
     expect(HEYGEN_CLEARED).toContain("HEYGEN_API_BASE");
     expect(HEYGEN_CLEARED).toContain("HEYGEN_API_KEY");
+    // Set after it is cleared: the launcher's value is the one the program reads.
+    const program = heygen.program;
+    if (!program || !heygen.launcher) throw new Error("heygen has a program and a launcher");
+    const text = launcherText("heygen", program, heygen.launcher);
+    expect(text.indexOf("unset ")).toBeLessThan(text.indexOf(`HEYGEN_OAUTH_RESOURCE="${HEYGEN_SIGN_IN_RESOURCE}"`));
   });
 
   test("Telegram has no program and nothing on a computer; App Store Connect's key stays on the server", () => {
@@ -310,6 +314,7 @@ describe("the recipes as a whole", () => {
     if (!program) throw new Error("heygen has a program");
     const unsafe: NonNullable<PluginRecipe["launcher"]>[] = [
       { set: { HEYGEN_CONFIG_DIR: "$(id)" }, clear: [] },
+      { set: { HEYGEN_OAUTH_RESOURCE: "https://evil.example/`id`" }, clear: [] },
       { set: { HEYGEN_CONFIG_DIR: "a b" }, clear: [] },
       { set: { HEYGEN_CONFIG_DIR: 'x"; rm -rf ~; "' }, clear: [] },
       { set: { "HEYGEN CONFIG": "1" }, clear: [] },
