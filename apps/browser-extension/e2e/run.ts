@@ -5,7 +5,7 @@ import { resolve, sep } from "node:path";
 import { chromium } from "playwright-core";
 import { readZip } from "../../../packages/engine/src/zip";
 import { fixture } from "./fixture";
-import { dismissDownload, picture, sidePanel, toolbar, until } from "./panel";
+import { allowHost, dismissDownload, picture, sidePanel, toolbar, until } from "./panel";
 import { addPersonalTab, agentGroup, groups, openFromChat, personalLayout } from "./tab-groups";
 
 // Chromium loads unpacked folders at startup. Use the ZIP a person receives and compare the download to these bytes.
@@ -510,6 +510,53 @@ try {
   await click("Voltar");
   console.log("Recent activity expanded to the last five actions with timestamps");
 
+  // The person keeps the extension to the app and a site of their own in the browser's settings. Only a site outside
+  // asks, with how to stop the question. The browser keeps the site allowed there, like the person's own: the
+  // extension cannot take back a site its manifest asks for.
+  const extensionId = new URL(sw.url()).host;
+  const app = `${new URL(origin).protocol}//${new URL(origin).hostname}/*`;
+  const theirs = "https://mine.example.com/*";
+  const granted = async () => (await sw.evaluate<string[]>("chrome.permissions.getAll().then(p => p.origins)")).sort();
+  const extensions = await ctx.newPage();
+  await extensions.goto(`chrome://extensions/?id=${extensionId}`);
+  const siteAccess = (script: string) =>
+    extensions.evaluate(`(async (id) => { const api = chrome.developerPrivate; ${script} })("${extensionId}")`);
+  await siteAccess(`await api.updateExtensionConfiguration({ extensionId: id, hostAccess: "ON_SPECIFIC_SITES" });
+    await api.addHostPermission(id, "${app}");
+    await api.addHostPermission(id, "${theirs}");`);
+  await until(
+    async () => JSON.stringify(await granted()) === JSON.stringify([app, theirs].sort()),
+    "the person's sites",
+  );
+  await picture("11-sites-da-pessoa");
+  await work.bringToFront();
+  const limited = "Abri a agenda com o acesso que você deu.";
+  model.plan([{ action: "open", url: `${site}/agenda` }], limited);
+  const beforeLimited = await reviews();
+  const agenda = ctx.waitForEvent("page", { timeout: 20000 });
+  await tell("Abra a agenda numa aba nova.");
+  await has("Permitir acesso a este site?");
+  await has("Para não perguntar mais, permita a extensão em todos os sites nos detalhes dela.");
+  assert(!(await panel.text()).includes("Acesso negado"));
+  await geometry();
+  await picture("11-site-fora");
+  await click("Permitir acesso");
+  await allowHost();
+  await agenda;
+  await answer(limited);
+  assert.equal(await reviews(), beforeLimited + 1);
+  const lent = `${new URL(site).protocol}//${new URL(site).hostname}/*`;
+  assert((await granted()).includes(lent));
+  const closedLimited = "Fechei a agenda.";
+  model.plan([{ action: "tabs" }, { action: "close" }], closedLimited);
+  await tell("Feche a agenda.");
+  await answer(closedLimited);
+  assert.deepEqual(await granted(), [app, lent, theirs].sort());
+  console.log("With sites limited in the browser, only a site outside asked, and the person's own sites stayed");
+  await siteAccess(`await api.updateExtensionConfiguration({ extensionId: id, hostAccess: "ON_ALL_SITES" });`);
+  await until(async () => (await granted()).includes("<all_urls>"), "every site again");
+  await extensions.close();
+
   await work.bringToFront();
   toolbar();
   await click("Compartilhar esta aba");
@@ -539,12 +586,7 @@ try {
   const local = await sw.evaluate<{ credential?: unknown }>("chrome.storage.local.get('credential')");
   assert(!local.credential);
   // Every site stays with the installation, which acts on nothing without a credential.
-  await until(
-    async () =>
-      JSON.stringify(await sw.evaluate<string[]>("chrome.permissions.getAll().then(p => p.origins)")) ===
-      '["<all_urls>"]',
-    "keep the installation's own site access",
-  );
+  assert(await sw.evaluate<boolean>("chrome.permissions.contains({origins:['<all_urls>']})"));
   console.log("Device requests", JSON.stringify(t.traffic));
   assert.equal(t.traffic.limited, 0, "The real device rate limit must cover the full sequence");
   assert.deepEqual(log, []);
