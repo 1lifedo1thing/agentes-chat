@@ -10,7 +10,7 @@ import { Image } from "expo-image";
 import { memo, type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Platform, Text as RNText, StyleSheet, View } from "react-native";
-import { LineIcon, PressScale, SCREEN_X, systemText, Text, useFontScale, useTheme, weights } from "@/ui";
+import { PressScale, SCREEN_X, systemText, Text, useFontScale, useInfoHint, useTheme, weights } from "@/ui";
 import { cropLine } from "@/ui/crop";
 import { useContentWidth } from "@/ui/pane";
 import { readableSide } from "@/ui/readable";
@@ -55,10 +55,10 @@ export const driveRef = (a: Pick<Artifact, "id" | "kind" | "title" | "version">)
  * A Drive card: the real preview at the item's version (a document's first lines under its title, a table's first
  * rows, a diff's first changed lines, the picture itself, a PDF's first page, a file's type tile, a live file's grid,
  * first slide or canvas map), then the name, who made it, when, and the faces of who is in a live file now (`present`,
- * asked for the whole grid at once); a private one, a lock beside who made it (who sees it is in its accessibility
- * label), as the web card's. The kind is only in that label: the preview shows it. A tap opens it as every file opens
- * (`openFile`): a picture or a video in the picture viewer, among the grid's (`siblings`, in the grid's order), a
- * live file on its own screen.
+ * asked for the whole grid at once); a private one, a lock beside who made it whose tap says who sees it (also in the
+ * card's accessibility label), as the web card's. The kind is only in that label: the preview shows it. A tap opens it
+ * as every file opens (`openFile`): a picture or a video in the picture viewer, among the grid's (`siblings`, in the
+ * grid's order), a live file on its own screen.
  */
 export const DriveCard = memo(function DriveCard({
   artifact: a,
@@ -84,6 +84,7 @@ export const DriveCard = memo(function DriveCard({
   const kind = kindKey(a);
   const author = dir.nameOf(a.createdBy);
   const who = whoSees(t, a, dir.nameOf, useMeId() ?? "");
+  const lock = useInfoHint({ name: who ?? "", text: who ?? "", icon: "lock", size: 12, variant: "footnote" });
   const open = useOpenFile();
   return (
     // Opening it is navigation, as every file's: the card gives under the finger, no tap.
@@ -120,14 +121,10 @@ export const DriveCard = memo(function DriveCard({
         <Text variant="footnote" tone="faint" numberOfLines={wide ? 2 : 1} style={styles.grow}>
           {author ? t("mobile.drive.by", { name: author, when: when.short(a.updatedAt) }) : when.short(a.updatedAt)}
         </Text>
-        {/* A private file: a lock; who sees it is in its label and in the file's details. */}
-        {who ? (
-          <View style={styles.lock}>
-            <LineIcon name="lock" size={12} color={c.faint} variant="footnote" />
-          </View>
-        ) : null}
+        {who ? lock.button : null}
         <PresentFaces present={present} ring={c.bg} />
       </View>
+      {who ? lock.text : null}
     </PressScale>
   );
 });
@@ -414,7 +411,6 @@ const styles = StyleSheet.create({
   fileExt: { ...systemText("caption", weights.bold) },
   name: { fontWeight: "600", marginTop: 8 },
   by: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
-  lock: { width: 14, alignItems: "center" },
   grow: { flex: 1, minWidth: 0 },
   waiting: { alignItems: "center", justifyContent: "center" },
   sending: { marginTop: 4 },

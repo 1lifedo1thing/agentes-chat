@@ -6588,7 +6588,6 @@
           "row": "Diğer ajanlarda kullan",
           "rowLine": "Aynı yapay zeka, model, çaba ve özerklik",
           "title": "Diğer ajanlarda kullan",
-          "sub": "{{setup}} ile düşünecekler.",
           "all": "Tümü",
           "allLine_one": "{{count}} ajan bunu alabilir",
           "allLine_other": "{{count}} ajan bunu alabilir",
@@ -12958,7 +12957,6 @@
     "edit": "Düzenle",
     "editorLabel": "{{title}} metni",
     "rename": "Yeniden adlandır",
-    "renameHelp": "Ona verilen bağlantılar yeni adı izler.",
     "renamed": "Sayfa yeniden adlandırıldı.",
     "aside": "Sayfa hakkında",
     "outline": "Bu sayfada",
@@ -12984,7 +12982,6 @@
       "folderPlaceholder": "Süreçler",
       "title": "Başlık",
       "folder": "Klasör (isteğe bağlı)",
-      "folderHelp": "Alt klasörler için / kullanın: Süreçler/Satış.",
       "required": "Sayfaya bir başlık verin."
     },
     "editor": {
@@ -23520,8 +23517,6 @@
     "agent": "Ajan",
     "role": "Rol",
     "remove": "{{name}} kişisini çıkar",
-    "admins": "Yöneticiler her zaman görür.",
-    "adminsPersonal": "Burayı yöneten kişiler de görür.",
     "copyLink": "Bağlantıyı kopyala",
     "copied": "Bağlantı kopyalandı.",
     "onlyHere": "Bu sohbette olmayanlar bağlantıyı açamaz.",

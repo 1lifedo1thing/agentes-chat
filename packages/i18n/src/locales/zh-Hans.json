@@ -6370,7 +6370,6 @@
           "row": "用于其他智能体",
           "rowLine": "相同的 AI、模型、投入程度和自主权限",
           "title": "用于其他智能体",
-          "sub": "它们将使用 {{setup}} 思考。",
           "all": "全部",
           "allLine_other": "{{count}} 个智能体可以使用",
           "none": "目前没有其他智能体可以使用。",
@@ -12594,7 +12593,6 @@
     "edit": "编辑",
     "editorLabel": "{{title}} 的正文",
     "rename": "重命名",
-    "renameHelp": "指向它的链接会跟随新名称。",
     "renamed": "页面已重命名。",
     "aside": "关于此页面",
     "outline": "本页内容",
@@ -12620,7 +12618,6 @@
       "folderPlaceholder": "流程",
       "title": "标题",
       "folder": "文件夹（可选）",
-      "folderHelp": "用 / 表示子文件夹：流程/销售。",
       "required": "请给页面起个标题。"
     },
     "editor": {
@@ -23047,8 +23044,6 @@
     "agent": "智能体",
     "role": "角色",
     "remove": "移除 {{name}}",
-    "admins": "管理员始终可以看到。",
-    "adminsPersonal": "管理这里的人也能看到。",
     "copyLink": "复制链接",
     "copied": "链接已复制。",
     "onlyHere": "不在这个对话里的人打不开这个链接。",

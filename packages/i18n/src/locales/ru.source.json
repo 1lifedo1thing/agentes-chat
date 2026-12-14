@@ -16229,9 +16229,6 @@
   "agentPage.work.brain.copy.title": {
     "value": "Use on other agents"
   },
-  "agentPage.work.brain.copy.sub": {
-    "value": "They'll think with {{setup}}."
-  },
   "agentPage.work.brain.copy.all": {
     "value": "All"
   },
@@ -31586,9 +31583,6 @@
   "wiki.rename": {
     "value": "Rename"
   },
-  "wiki.renameHelp": {
-    "value": "Links to it follow the new name."
-  },
   "wiki.renamed": {
     "value": "Page renamed."
   },
@@ -31660,9 +31654,6 @@
   },
   "wiki.form.folder": {
     "value": "Folder (optional)"
-  },
-  "wiki.form.folderHelp": {
-    "value": "Use / for subfolders: Processes/Sales."
   },
   "wiki.form.required": {
     "value": "Give the page a title."
@@ -57470,12 +57461,6 @@
   },
   "share.remove": {
     "value": "Remove {{name}}"
-  },
-  "share.admins": {
-    "value": "Administrators always see it."
-  },
-  "share.adminsPersonal": {
-    "value": "The people who run this space see it too."
   },
   "share.copyLink": {
     "value": "Copy link"

@@ -7111,7 +7111,6 @@
           "row": "Użyj u innych agentów",
           "rowLine": "To samo AI, model, wysiłek i autonomia",
           "title": "Użyj u innych agentów",
-          "sub": "Będą myśleć z {{setup}}.",
           "all": "Wszyscy",
           "allLine_one": "Może to przyjąć {{count}} agent",
           "allLine_few": "Mogą to przyjąć {{count}} agenci",
@@ -13948,7 +13947,6 @@
     "edit": "Edytuj",
     "editorLabel": "Tekst: {{title}}",
     "rename": "Zmień nazwę",
-    "renameHelp": "Linki do niej przejdą na nową nazwę.",
     "renamed": "Nazwa strony zmieniona.",
     "aside": "O stronie",
     "outline": "Na tej stronie",
@@ -13974,7 +13972,6 @@
       "folderPlaceholder": "Procesy",
       "title": "Tytuł",
       "folder": "Folder (opcjonalnie)",
-      "folderHelp": "Użyj / dla podfolderów: Procesy/Sprzedaż.",
       "required": "Nadaj stronie tytuł."
     },
     "editor": {
@@ -25063,8 +25060,6 @@
     "agent": "Agent",
     "role": "Rola",
     "remove": "Usuń: {{name}}",
-    "admins": "Administratorzy zawsze to widzą.",
-    "adminsPersonal": "Osoby, które zarządzają tą przestrzenią, też to widzą.",
     "copyLink": "Kopiuj link",
     "copied": "Skopiowano link.",
     "onlyHere": "Osoby spoza tej rozmowy nie otworzą linku.",

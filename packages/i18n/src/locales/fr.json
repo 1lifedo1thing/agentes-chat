@@ -6853,7 +6853,6 @@
           "row": "Utiliser sur d'autres agents",
           "rowLine": "La même IA, le même modèle, le même effort et la même autonomie",
           "title": "Utiliser sur d'autres agents",
-          "sub": "Ils réfléchiront avec {{setup}}.",
           "all": "Tous",
           "allLine_one": "{{count}} agent peut le reprendre",
           "allLine_many": "{{count}} agents peuvent le reprendre",
@@ -13497,7 +13496,6 @@
     "edit": "Modifier",
     "editorLabel": "Texte de {{title}}",
     "rename": "Renommer",
-    "renameHelp": "Les liens vers elle suivent le nouveau nom.",
     "renamed": "Page renommée.",
     "aside": "À propos de la page",
     "outline": "Sur cette page",
@@ -13523,7 +13521,6 @@
       "folderPlaceholder": "Processus",
       "title": "Titre",
       "folder": "Dossier (facultatif)",
-      "folderHelp": "Utilisez / pour les sous-dossiers : Processus/Ventes.",
       "required": "Donnez un titre à la page."
     },
     "editor": {
@@ -24393,8 +24390,6 @@
     "agent": "Agent",
     "role": "Rôle",
     "remove": "Retirer {{name}}",
-    "admins": "Les administrateurs le voient toujours.",
-    "adminsPersonal": "Les personnes qui gèrent cet espace le voient aussi.",
     "copyLink": "Copier le lien",
     "copied": "Lien copié.",
     "onlyHere": "Les personnes hors de cette conversation n'ouvriront pas le lien.",

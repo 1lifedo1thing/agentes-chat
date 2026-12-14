@@ -6862,7 +6862,6 @@
           "row": "Usa su altri agenti",
           "rowLine": "Stessa IA, modello, impegno e autonomia",
           "title": "Usa su altri agenti",
-          "sub": "Penseranno con {{setup}}.",
           "all": "Tutti",
           "allLine_one": "{{count}} agente può riceverla",
           "allLine_many": "{{count}} agenti possono riceverla",
@@ -13527,7 +13526,6 @@
     "edit": "Modifica",
     "editorLabel": "Testo di {{title}}",
     "rename": "Rinomina",
-    "renameHelp": "I link che puntano qui seguono il nuovo nome.",
     "renamed": "Pagina rinominata.",
     "aside": "Informazioni sulla pagina",
     "outline": "In questa pagina",
@@ -13553,7 +13551,6 @@
       "folderPlaceholder": "Processi",
       "title": "Titolo",
       "folder": "Cartella (facoltativa)",
-      "folderHelp": "Usa / per le sottocartelle: Processi/Vendite.",
       "required": "Dai un titolo alla pagina."
     },
     "editor": {
@@ -24413,8 +24410,6 @@
     "agent": "Agente",
     "role": "Ruolo",
     "remove": "Togli {{name}}",
-    "admins": "Gli amministratori lo vedono sempre.",
-    "adminsPersonal": "Lo vede anche chi gestisce questo spazio.",
     "copyLink": "Copia link",
     "copied": "Link copiato.",
     "onlyHere": "Chi non è in questa conversazione non aprirà il link.",

@@ -6371,7 +6371,6 @@
           "row": "Pakai di agen lain",
           "rowLine": "AI, model, upaya, dan otonomi yang sama",
           "title": "Pakai di agen lain",
-          "sub": "Mereka akan berpikir dengan {{setup}}.",
           "all": "Semua",
           "allLine_other": "{{count}} agen bisa memakainya",
           "none": "Tidak ada agen lain yang bisa memakainya sekarang.",
@@ -12579,7 +12578,6 @@
     "edit": "Ubah",
     "editorLabel": "Teks {{title}}",
     "rename": "Ganti nama",
-    "renameHelp": "Tautan ke halaman ini mengikuti nama baru.",
     "renamed": "Nama halaman diganti.",
     "aside": "Tentang halaman ini",
     "outline": "Di halaman ini",
@@ -12605,7 +12603,6 @@
       "folderPlaceholder": "Proses",
       "title": "Judul",
       "folder": "Folder (opsional)",
-      "folderHelp": "Pakai / untuk subfolder: Proses/Penjualan.",
       "required": "Beri judul halaman ini."
     },
     "editor": {
@@ -22967,8 +22964,6 @@
     "agent": "Agen",
     "role": "Peran",
     "remove": "Keluarkan {{name}}",
-    "admins": "Administrator selalu bisa melihat.",
-    "adminsPersonal": "Orang yang mengelola ruang ini juga bisa melihatnya.",
     "copyLink": "Salin tautan",
     "copied": "Tautan disalin.",
     "onlyHere": "Orang di luar percakapan ini tidak akan bisa membuka tautannya.",

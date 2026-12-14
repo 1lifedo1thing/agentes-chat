@@ -6828,7 +6828,6 @@
           "row": "Usar en otros agentes",
           "rowLine": "La misma IA, modelo, esfuerzo y autonomía",
           "title": "Usar en otros agentes",
-          "sub": "Pensarán con {{setup}}.",
           "all": "Todos",
           "allLine_one": "{{count}} agente puede usarlo",
           "allLine_many": "{{count}} agentes pueden usarlo",
@@ -13425,7 +13424,6 @@
     "edit": "Editar",
     "editorLabel": "Texto de {{title}}",
     "rename": "Renombrar",
-    "renameHelp": "Los enlaces a ella siguen el nuevo nombre.",
     "renamed": "Página renombrada.",
     "aside": "Sobre la página",
     "outline": "En esta página",
@@ -13451,7 +13449,6 @@
       "folderPlaceholder": "Procesos",
       "title": "Título",
       "folder": "Carpeta (opcional)",
-      "folderHelp": "Usa / para subcarpetas: Procesos/Ventas.",
       "required": "Ponle un título a la página."
     },
     "editor": {
@@ -24244,8 +24241,6 @@
     "agent": "Agente",
     "role": "Rol",
     "remove": "Quitar a {{name}}",
-    "admins": "Los administradores siempre lo ven.",
-    "adminsPersonal": "Quienes administran este espacio también lo ven.",
     "copyLink": "Copiar enlace",
     "copied": "Enlace copiado.",
     "onlyHere": "Quien no está en esta conversación no podrá abrir el enlace.",
