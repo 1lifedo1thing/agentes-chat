@@ -1,6 +1,5 @@
-import { terminalEndParams, useCodeSession } from "@agenteschat/client";
+import { type CodeSession, terminalEndParams, useCodeSession } from "@agenteschat/client";
 import * as Clipboard from "expo-clipboard";
-import * as WebBrowser from "expo-web-browser";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, ScrollView, StyleSheet, View } from "react-native";
@@ -71,29 +70,14 @@ export function TerminalScreen({ sessionId }: { sessionId: string }) {
           )}
         </ScrollView>
       ) : (
-        <TerminalView agentId={s.agentId} sessionId={s.id} />
+        <TerminalView session={s} />
       )}
     </>
   );
 }
 
-/**
- * The page, what it says around the shell, and the key row: a session's terminal, or with no session the agent's own
- * folder's (a plugin's sign-in, ADR 0280). `typeWhenLive`: words typed once its shell is live, for the press that
- * opened this screen (and again for "Open again"); `links`: an https address tapped in its output opens in the
- * phone's browser.
- */
-export function TerminalView({
-  agentId,
-  sessionId,
-  typeWhenLive,
-  links,
-}: {
-  agentId: string;
-  sessionId?: string;
-  typeWhenLive?: string;
-  links?: boolean;
-}) {
+/** The page, what it says around the shell, and the key row. */
+function TerminalView({ session }: { session: CodeSession }) {
   const { t } = useTranslation();
   const { colors, scheme } = useTheme();
   const insets = useSafeAreaInsets();
@@ -122,17 +106,8 @@ export function TerminalView({
       hidden.remove();
     };
   }, []);
-  // Typed once per shell: this screen's own press opened it.
-  const typed = useRef(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: once per shell, when it comes live
-  useEffect(() => {
-    if (!typeWhenLive || typed.current || state !== "live") return;
-    typed.current = true;
-    call("type", typeWhenLive);
-  }, [state, typeWhenLive]);
   const openAgain = () => {
     setAgentFolder(false);
-    typed.current = false;
     call("open");
   };
   const paste = async () => {
@@ -153,14 +128,7 @@ export function TerminalView({
       <View style={styles.fill}>
         <WebView
           ref={web}
-          source={{
-            uri: terminalPageUrl(server, {
-              orgId,
-              agentId,
-              ...(sessionId ? { sessionId } : {}),
-              ...(links ? { links } : {}),
-            }),
-          }}
+          source={{ uri: terminalPageUrl(server, { orgId, agentId: session.agentId, sessionId: session.id }) }}
           originWhitelist={[new URL(server).origin]}
           onShouldStartLoadWithRequest={(request) => terminalPageStays(server, request.url)}
           injectedJavaScriptBeforeContentLoaded={sessionCookieScript(lastCookie(), server)}
@@ -187,9 +155,7 @@ export function TerminalView({
               call("look", look);
               call("open");
             } else if (event.type === "state") setState(event.state);
-            else if (event.type === "link") {
-              if (links) void WebBrowser.openBrowserAsync(event.url);
-            } else setAgentFolder(true);
+            else setAgentFolder(true);
           }}
           onContentProcessDidTerminate={() => web.current?.reload()}
           onRenderProcessGone={() => web.current?.reload()}
