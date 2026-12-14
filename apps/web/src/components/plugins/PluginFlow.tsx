@@ -643,7 +643,8 @@ function Invite({
 /**
  * A sign-in with a code typed on the service's own page (HeyGen's): its program on the agent's computer asks for the
  * code and waits, and the person opens the page, signs in to the account the agent will use and types the code there.
- * Until the code comes, the agent at work; once it runs out, a new one.
+ * The page takes the tab, so opening it copies the code too, to paste there. Until the code comes, the agent at work;
+ * once it runs out, a new one.
  */
 function DeviceSignIn({
   recipe,
@@ -715,7 +716,7 @@ function DeviceSignIn({
         <Button onClick={onCancel}>{t("common.cancel")}</Button>
         {url && (
           <Button asChild variant="primary">
-            <a href={url} target="_blank" rel="noreferrer">
+            <a href={url} target="_blank" rel="noreferrer" onClick={() => copy("code", code)}>
               {t("plugins.deviceFlow.open", { plugin })}
               <Icon name="external" size={14} />
             </a>

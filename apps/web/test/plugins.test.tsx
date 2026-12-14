@@ -993,11 +993,15 @@ describe("the app store: plugins (ADR 0280)", () => {
       const open = within(flow).getByRole("link", { name: "Abrir o HeyGen" });
       expect([open.getAttribute("href"), open.getAttribute("target")]).toEqual([HEYGEN_PAGE, "_blank"]);
       expect(noteOf(flow)).toBe("Segue sozinho quando você digitar o código.");
-      // Copy takes the code as HeyGen wrote it.
+      // Copy takes the code as HeyGen wrote it, and opening the page copies it too, to paste there.
       await click(button(flow, "Copiar"));
       await settle(2);
       expect(clip).toBe("WXYZ-2345");
       expect(button(flow, "Copiado")).toBeTruthy();
+      clip = "";
+      await click(open);
+      await settle(2);
+      expect(clip).toBe("WXYZ-2345");
 
       // It ran out: another on a press.
       await advance(services, fake, id, { detail: { expired: true } });
