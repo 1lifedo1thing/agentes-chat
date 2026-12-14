@@ -83,6 +83,7 @@ import { useOrg } from "@/components/org-context";
 import { colorOf } from "@/components/Sky";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useDarkTheme } from "@/lib/grow";
+import { softBreaks } from "@/lib/soft-breaks";
 import { burnMarks, type MarkBox } from "./burn-marks";
 import "./usage-overview.css";
 
@@ -770,7 +771,7 @@ function AccountRow({
           <SourceLogo source={s} />
         </span>
       }
-      title={s.name}
+      title={softBreaks(s.name, "@")}
       sub={sub || undefined}
       status={
         state ? (
