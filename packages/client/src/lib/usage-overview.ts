@@ -861,6 +861,41 @@ export function sourceState(
 }
 
 /**
+ * Why one account's view has no answer to give: no agent on the API, an account whose maker doesn't tell or that
+ * wasn't read yet, a removed account, a plan's use from before accounts were recorded. Null when it has one to give.
+ */
+export function sourceNote(
+  t: TFunction,
+  s: Pick<UsageOverviewSource, "type" | "account" | "usage" | "agents" | "removed">,
+): string | null {
+  if (s.type === "api") return s.agents.length === 0 ? t("usageOverview.apiNone") : null;
+  if (s.account)
+    return s.usage
+      ? null
+      : (notSharedText(t, s.account) ?? t(s.agents.length > 0 ? "usageViews.noWindows" : "usageViews.unused"));
+  return t(s.removed ? "usageOverview.removedNote" : "usageOverview.oldNote");
+}
+
+/**
+ * Whether the account picked is gone (removed since it was picked): the server answered for it and no longer lists it,
+ * so every account shows again. Never while the last view stands in for the next one.
+ */
+export function accountLost(
+  account: string | null,
+  view: Pick<UsageOverview, "account"> | undefined,
+  placeholder: boolean,
+  sources: readonly Pick<UsageOverviewSource, "key">[],
+) {
+  return (
+    account !== null &&
+    view !== undefined &&
+    !placeholder &&
+    view.account === account &&
+    !sources.some((s) => s.key === account)
+  );
+}
+
+/**
  * The source the outlook speaks of (a plan's account, one seat's logins as one, or the API), to open its own view;
  * null without one, or from an older server.
  */

@@ -5,6 +5,7 @@ import type { PlanAccountInfo, UsageOutlook, UsageOverview, UsageOverviewSource 
 import { formatTokensShort } from "../src/lib/format";
 import {
   accountLine,
+  accountLost,
   accountSubline,
   apiPace,
   barParts,
@@ -29,6 +30,7 @@ import {
   overviewSources,
   partLine,
   sourceLine,
+  sourceNote,
   sourceSeries,
   sourceState,
   sourceSubline,
@@ -684,5 +686,34 @@ describe("every account, or one", () => {
     expect(outlookSource({ outlook: null, sources })).toBeNull();
     // An older server lists no sources.
     expect(outlookSource({ outlook })).toBeNull();
+  });
+
+  test("why one account's view has no answer: the API with no agent, a plan not read, one removed, the old use", () => {
+    const ada = [{ agentId: "ada", name: "Ada" }];
+    expect(sourceNote(pt, api())).toBe("Nenhum agente pensa pela API agora.");
+    expect(sourceNote(pt, api({ agents: ada }))).toBeNull();
+    expect(sourceNote(pt, source({ agents: ada }))).toBe("O limite aparece depois do próximo uso desta conta.");
+    expect(sourceNote(pt, source({}))).toBe(pt("usageViews.unused"));
+    const gemini = source({ kind: "antigravity", account: { ...account, kind: "antigravity" } });
+    expect(sourceNote(pt, gemini)).toBe(pt("aiAccounts.usage.geminiNotShared"));
+    const read = { at: "2026-12-11T14:58:00.000Z", source: "turn" as const, windows: [] };
+    expect(sourceNote(pt, source({ usage: read }))).toBeNull();
+    expect(sourceNote(pt, source({ account: null, removed: true }))).toBe(
+      "Esta conta não está mais em nenhum computador. O uso dela continua contado aqui.",
+    );
+    expect(sourceNote(pt, source({ key: "plan:claude_code", account: null }))).toBe(
+      "Uso de antes de registrarmos as contas, então não dá para saber por qual conta foi.",
+    );
+  });
+
+  test("an account picked that is gone shows every account again, never while the last view stands in", () => {
+    const sources = [{ key: "m1:claude_code:a1" }, { key: "api" }];
+    expect(accountLost("m9:codex:a9", { account: "m9:codex:a9" }, false, sources)).toBe(true);
+    // The last view's numbers while the account's load, the server's answer for another, one it lists, none picked.
+    expect(accountLost("m9:codex:a9", { account: null }, true, sources)).toBe(false);
+    expect(accountLost("m9:codex:a9", { account: "api" }, false, sources)).toBe(false);
+    expect(accountLost("api", { account: "api" }, false, sources)).toBe(false);
+    expect(accountLost(null, { account: null }, false, sources)).toBe(false);
+    expect(accountLost("api", undefined, false, sources)).toBe(false);
   });
 });
