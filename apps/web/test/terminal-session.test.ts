@@ -112,6 +112,30 @@ describe("a code session's terminal page for the phone (ADR 0215)", () => {
     expect(states()).toEqual(["opening"]);
   });
 
+  test("with no session, the agent's own folder's shell: no session in the address (a plugin's sign-in, ADR 0280)", () => {
+    const urls: string[] = [];
+    const session = new TerminalSession(
+      fakeShell().shell,
+      { orgId: "org_1", agentId: "ag_1", base: "https://app.example.test" },
+      {
+        createSocket: (url) => {
+          urls.push(url);
+          return fakeSocket(url);
+        },
+        post: () => {},
+        room: () => ({ cols: 100, rows: 30 }),
+      },
+    );
+    session.open();
+    const url = new URL(urls[0] ?? "");
+    expect(url.pathname).toBe("/api/terminal");
+    expect([url.searchParams.get("agentId"), url.searchParams.has("session"), url.searchParams.has("keep")]).toEqual([
+      "ag_1",
+      false,
+      false,
+    ]);
+  });
+
   test("the shell's first bytes make it live; typing goes out as bytes", () => {
     const { session, on, live, shell, states } = setUp();
     session.open();

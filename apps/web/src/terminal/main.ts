@@ -1,5 +1,6 @@
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "@xterm/xterm/css/xterm.css";
+import { addressLinks } from "./links";
 import { type TerminalEvent, TerminalSession, type TerminalSocket } from "./session";
 
 declare global {
@@ -28,11 +29,14 @@ const pick = (key: string) => {
 };
 const orgId = pick("o");
 const agentId = pick("a");
+// None: the agent's own folder (a plugin's sign-in, ADR 0280).
 const sessionId = pick("s");
 const keep = pick("k");
+/** Its https addresses open in the phone's browser: the app opens what the page says was tapped. */
+const links = query.get("l") === "1";
 
 // xterm loads apart, as on the web. The app waits for `ready` before it asks for anything.
-if (host && orgId && agentId && sessionId) {
+if (host && orgId && agentId) {
   void (async () => {
     const [xterm, { FitAddon }] = await Promise.all([import("@xterm/xterm"), import("@xterm/addon-fit")]);
     // Cells measured in a face that isn't loaded yet would all be off once it is.
@@ -50,9 +54,16 @@ if (host && orgId && agentId && sessionId) {
     const fit = new FitAddon();
     shell.loadAddon(fit);
     shell.open(host);
+    if (links) shell.registerLinkProvider(addressLinks(shell, (url) => post({ type: "link", url })));
     const session = new TerminalSession(
       shell,
-      { orgId, agentId, sessionId, ...(keep ? { keep } : {}), base: window.location },
+      {
+        orgId,
+        agentId,
+        ...(sessionId ? { sessionId } : {}),
+        ...(keep ? { keep } : {}),
+        base: window.location,
+      },
       {
         // The browser's socket: its handlers get the events whose fields the session reads (`data`, `code`, `reason`).
         createSocket: (url) => new WebSocket(url) as unknown as TerminalSocket,
